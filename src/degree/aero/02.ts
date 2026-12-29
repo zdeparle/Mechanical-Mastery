@@ -9,7 +9,7 @@ export default {
   sections:[
     s('Scale the terms that compete',
       t('Choose reference length c and speed U for two geometrically similar flows. Scale time by c/U and pressure variations by ρU². For a Newtonian fluid of constant density and viscosity without a body force, divide the momentum equation by ρU²/c. Stars denote dimensionless variables.',String.raw`\frac{\partial\mathbf u^*}{\partial t^*}+(\mathbf u^*\cdot\nabla^*)\mathbf u^*=-\nabla^*p^*+\frac{1}{Re_c}\nabla^{*2}\mathbf u^*`),
-      t('The multiplier on the viscous term is the inverse Reynolds number. The outer flow may have weak viscous effects while large velocity gradients near a wall keep viscosity important.',String.raw`Re_c=\frac{\rho Uc}{\mu}=\frac{Uc}{\nu},\qquad M=\frac{U}{a}`),
+      t('The viscous stress gradient scales as μU/c². Dividing by ρU²/c leaves μ/(ρUc) = 1/Re. Here pressure variations use ρU², twice the reference pressure used in the force coefficients. The outer flow may have weak viscous effects while large velocity gradients near a wall keep viscosity important.',String.raw`Re_c=\frac{\rho Uc}{\mu}=\frac{Uc}{\nu},\qquad M=\frac{U}{a}`),
       t('Mach number M compares speed with sound speed a and matters when density changes enter the problem. A pitching experiment also needs the correct nondimensional timing. Relative surface roughness, inlet disturbances and the distance to tunnel walls can change the result at matched Re.')),
     s('Check the constraints before booking the tunnel',
       t('At the same kinematic viscosity, matching Re requires speed to increase in inverse proportion to model length. At the same sound speed, matching M requires model and full-scale speeds to agree. The two demands conflict for a smaller model in the same air.'),
@@ -23,7 +23,7 @@ export default {
   worked:[
     ex('Match the viscous scale','A 0.90 m wing at 12 m/s is modeled with a 0.30 m chord in air with ν = 1.5 × 10⁻⁵ m²/s and a = 340 m/s. Find both Reynolds and Mach numbers with matched Re.',[
       t('Full Reynolds number is 12 × 0.90/0.000015 = 720,000. The model needs 36 m/s.'),
-      t('Mach numbers are about 0.0353 and 0.1059. The model Mach number triples.')],
+      t('Mach numbers are about 0.0353 and 0.1059. The model Mach number triples. For simultaneous Mach matching in this air the speed would instead be 12 m/s, giving a model Reynolds number of only 240,000.')],
       'Both speeds may be low enough for a chosen incompressible approximation, but exact Mach similarity is absent.'),
     ex('Use the measured pressure difference','Lift is 40.0 ± 0.4 N, dynamic pressure 200 ± 4 Pa and area 0.400 ± 0.002 m². Interpret these as independent standard uncertainties. Find CL and its first-order standard uncertainty.',[
       t('CL = 40/(200 × 0.400) = 0.500. Fractional uncertainties are 0.010, 0.020 and 0.005.'),
@@ -49,10 +49,10 @@ export default {
       t('The fraction is 0.040/0.80 = 0.050 or 5%.')],
       'This ratio alone cannot specify a correction to the forces.')
   ],
-  assignment:assignment('Audit a proposed scale test','A small glider has c = 0.60 m at 18 m/s. A model has c = 0.20 m. Both use air with ν = 1.5 × 10⁻⁵ m²/s and a = 340 m/s. The tunnel reaches 42 m/s. Its balance records 26.0 N lift for q = 1050 Pa and S = 0.080 m². For this reduction take bounds of ±0.4 N on lift, ±20 Pa on q and ±0.001 m² on area, with all combinations possible.',
+  assignment:assignment('Audit a proposed scale test','A small glider has c = 0.60 m at 18 m/s. A model has c = 0.20 m. Both use air with ν = 1.5 × 10⁻⁵ m²/s and a = 340 m/s. The tunnel reaches 42 m/s. At that setting the balance records 26.0 N lift for q = 1050 Pa and S = 0.080 m². For this reduction take bounds of ±0.4 N on lift, ±20 Pa on q and ±0.001 m² on area, with all combinations possible.',
     ['Compare the achievable and required Reynolds numbers and report the two actual Mach numbers.','Give exact limiting lift coefficients under the stated bounds.','Write a claim that the test can support and describe one change that would improve the comparison.'],
     [t('Full Re is 720,000. Matching would require 54 m/s. At 42 m/s the model reaches 560,000. Actual Mach numbers are about 0.053 and 0.124.'),
      t('The central value is 26/84 ≈ 0.3095. The lower bound is 25.6/(1070 × 0.081) ≈ 0.2954. The upper bound is 26.4/(1030 × 0.079) ≈ 0.3244.'),
-     t('Report a model coefficient at the tested Re with the stated instrument bounds. Those bounds omit scale and wall effects. Increasing chord to at least 18 × 0.60/42 ≈ 0.2572 m permits a Reynolds match if the larger geometry and wall clearance are acceptable.')]),
+     t('Report a model coefficient at the tested Re with the stated instrument bounds. Those bounds omit scale and wall effects. The minimum model chord for a Reynolds match at the tunnel limit is 18 × 0.60/42 = 9/35 m. A geometrically similar model with 0.260 m chord would need about 41.54 m/s. Check its increased blockage and the remaining Mach mismatch.')]),
   readings:[reading("NASA Glenn · Similarity parameters","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/similarity-parameters/",'Compare Reynolds and Mach similarity in model tests.'),reading("Embry-Riddle · Dynamic similarity","https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/dynamic-similarity/",'Connect the dimensionless equations to matching conditions.'),reading("Virginia Tech AOE 3054 · Tunnel corrections","https://borgoltz.aoe.vt.edu/aoe3054/manual/expt7/AOE3054_2018_Exp7.pdf",'Distinguish solid blockage and wake effects in a wind tunnel.')]
 } satisfies Week

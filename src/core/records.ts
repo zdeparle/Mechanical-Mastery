@@ -1,3 +1,4 @@
+import {fixedExample} from '../degree/tutorial/validation.js'
 import {fixedPractice} from '../degree/first-validation.js'
 import {fixedDraft} from '../degree/writing/validation.js'
 import {fixedRecall} from '../degree/recall/validation.js'
@@ -28,7 +29,7 @@ export function transferable(e:unknown):e is Entry{
 }
 // Opening the independent data commits the written forecast, including an
 // explicit skip. As with exam submissions, a late draft cannot replace it.
-export const handInRecord=(key:string)=>fixedPractice(key)||fixedCheck(key)||fixedRecall(key)||fixedDraft(key)||key.startsWith('submit:')||key.startsWith('coursegrade:')||
+export const handInRecord=(key:string)=>fixedExample(key)||fixedPractice(key)||fixedCheck(key)||fixedRecall(key)||fixedDraft(key)||key.startsWith('submit:')||key.startsWith('coursegrade:')||
   /^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):lab-[a-f0-9]{12}-release[12]$/.test(key)
 export function newer(next:Entry,old?:Entry){
   if(!old)return true

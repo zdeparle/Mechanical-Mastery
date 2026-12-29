@@ -13,12 +13,12 @@ export default {
         {text:'Terminate successfully on verified task tolerances and feasible joint values. A small step with large residual indicates stagnation. Possible explanations include a singular initial pose, a local minimum, an active limit or an unreachable target.'},
       ]},
     {title:'Regularize weak directions',steps:[
-        {text:'Along a singular direction with gain σ, the unconstrained inverse multiplies the error by 1/σ. When that gain is small, a tiny task error can command a very large joint change. Damped least squares penalizes motion in addition to residual error.',math:String.raw`\min_d\ \|Jd-e\|^2+\lambda^2\|d\|^2,\qquad (J^TJ+\lambda^2I)d=J^Te`},
-        {text:'Here λ is positive and has the units of a Jacobian gain in the selected metric. Along one singular direction the damped update gain is σ/(σ² + λ²). Damping caps the amplification but generally leaves a residual, even when an exact linear step exists.'},
+        {text:'Along a singular direction with positive gain σ, the undamped inverse multiplies the error by 1/σ. With σ = 0 the task component cannot be changed by the local model. The pseudoinverse assigns zero motion in that direction. When that gain is small, a tiny task error can command a very large joint change. Damped least squares penalizes motion in addition to residual error.',math:String.raw`\min_d\ \|Jd-e\|^2+\lambda^2\|d\|^2,\qquad (J^TJ+\lambda^2I)d=J^Te`},
+        {text:'Here λ is positive and has the units of a Jacobian gain in the selected metric. For one direction minimize (σd − e)² + λ²d². Setting its derivative to zero gives an update gain of σ/(σ² + λ²). Since (σ − λ)² ≥ 0, the gain is at most 1/(2λ), attained at σ = λ. Damping caps the amplification but generally leaves a residual, even when an exact linear step exists.'},
         {text:'A penalty on step size cannot guarantee hard joint limits. A constrained local solve can impose feasible step bounds directly. Recheck collisions and nonlinear constraints after taking any finite step.'},
       ]},
     {title:'Use redundant coordinates deliberately',steps:[
-        {text:'With more joint coordinates than independent tasks, a family of increments can give the same first-order output. The exact pseudoinverse J⁺ gives an orthogonal projection onto directions invisible to the linearized task.',math:String.raw`d=J^+e+(I-J^+J)z,\qquad J(I-J^+J)=0`},
+        {text:'With more joint coordinates than independent tasks, a family of increments can give the same first-order output. The product J⁺J projects a joint increment onto the row space of J. Subtracting that projection leaves the orthogonal component in the null space. The projector onto these invisible directions is I − J⁺J.',math:String.raw`d=J^+e+(I-J^+J)z,\qquad J(I-J^+J)=0`},
         {text:'A secondary vector z can favor a central posture or increase measured clearance. A damped approximation substituted into this formula generally fails to annihilate J exactly. Test the primary motion after adding the secondary change.'},
         {text:'Even an exact null-space motion is instantaneous. On a curved task manifold the finite step can drift off target. Reproject by solving again and check the physical path between successive accepted configurations.'},
       ]},
@@ -77,9 +77,9 @@ print(first, print_value)`,output:'(10, 20) (10, 100)',explain:'Both steps achie
   assignment:{title:'Compare three choices near a weak direction',brief:'A local Jacobian in orthogonal coordinates has diagonal gains 0.40 and 0.020 m/rad. Desired corrections are +8 and +4 mm. Each joint increment must stay within ±0.080 rad. Compare an undamped inverse, a damped step with λ = 0.040 m/rad, and an undamped least-squares step subject to the bounds. Treat this as one local linear problem.',
     deliverables:['Compute each joint increment and its predicted residual vector.','Rank feasible results by residual norm and discuss when damping remains useful.','Explain how to integrate the chosen update in a nonlinear solver and what to report if the next pose violates a constraint.'],
     review:[
-        {text:'The direct step is (0.020,0.200) rad and exceeds the second bound. The damped step is about (0.019802,0.040) rad, leaving about (0.0792,3.2) mm residual.'},
+        {text:'The direct step is (0.020,0.200) rad. It leaves zero predicted residual but exceeds the second bound by 0.120 rad. The damped step is about (0.019802,0.040) rad, leaving about (0.0792,3.2) mm residual.'},
         {text:'With a diagonal map the constrained undamped problem separates. Keep the first joint at 0.020 rad and cap the second at 0.080 rad. The residual is (0,2.4) mm.'},
-        {text:'For this linear one-step objective the bounded solution has the smaller feasible residual. Damping can defend against excessive motion from noisy weak directions. Componentwise clipping is generally insufficient for a coupled Jacobian.'},
+        {text:'The bounded step leaves a 2.400 mm residual norm, compared with about 3.201 mm for the damped step. This ranking describes just the local one-step objective. Damping can defend against excessive motion from noisy weak directions. Componentwise clipping is generally insufficient for a coupled Jacobian.'},
         {text:'Recompute forward kinematics, accepted task error and clearance after the step. Reject an infeasible trial and tighten the step or revise the constrained solve. Report the last feasible pose, residual and active constraints if progress stalls.'},
       ]},
   readings:[

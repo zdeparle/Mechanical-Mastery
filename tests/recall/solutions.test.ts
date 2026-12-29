@@ -12,7 +12,8 @@ const simple=(s:string)=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 test('fresh return problems differ from the weekly work and agree with independent calculations',async()=>{
 const known=new Set<string>()
 const index=readFileSync('src/degree/returns.ts','utf8')
-assert(recallSets.length>=4)
+assert.deepEqual(new Set(recallSets.map(s=>s.course)),new Set(weeks.map(r=>r.course)))
+assert.equal(recallSets.reduce((n,s)=>n+s.items.length,0),weeks.length)
 for(const {course:id,read,items} of recallSets){
   const bank=await read()
   const proof:Proof[]=(await import('./proof/'+id+'.ts')).default

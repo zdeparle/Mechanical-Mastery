@@ -25,23 +25,23 @@ export default {
       t('Pump input is 10 and turbine output is 1040 kJ/kg. Net delivery is 1030 kJ/kg.'),
       t('Heat input is 3200 kJ/kg. Efficiency is 1030/3200 ≈ 32.19%.')],
       'Rejection is 2350 − 180 = 2170 kJ/kg. Rejection plus work returns 3200.'),
-    ex('Account for the second heater','For the same pump and boiler states take ha = 2910, hb = 3510 and h₄ = 2610 kJ/kg in the reheat design. Compare delivery and efficiency.',[
+    ex('Account for the second heater','Use h₁ = 180, h₂ = 190 and h₃ = 3390 kJ/kg. For reheat take hₐ = 2910, hᵦ = 3510 and h₄ = 2610 kJ/kg. Compare net work and efficiency with the single expansion ending at 2350 kJ/kg.',[
       t('Expansion work is (3390 − 2910) + (3510 − 2610) = 1380 kJ/kg. Net work is 1370 kJ/kg.'),
       t('Total supply is 3200 + 600 = 3800 kJ/kg. Efficiency becomes 1370/3800 ≈ 36.05%.')],
       'Ignoring reheat input would falsely report about 42.81%.'),
     ex('Determine the bleed fraction','In an insulated open heater the pumped condensate enters at 200 kJ/kg and extraction steam at 2800 kJ/kg. Mixed outlet is at 720 kJ/kg. For 50 kg/s main flow find the steam diverted.',[
       t('The required fraction is (720 − 200)/(2800 − 200) = 0.20.'),
-      t('The heater gets 10 kg/s steam and 40 kg/s returning condensate.')],
+      t('Extraction is 0.20(50) = 10 kg/s. Only the remaining 40 kg/s flows through the low-pressure turbine, condenser and condensate pump before returning to the heater.')],
       'The two inlet enthalpy rates add to 36,000 kW, exactly 50 × 720.')
   ],
   practice:[
     num('An incompressible condensate pump has v = 0.0010 m³/kg. It raises pressure by 8 MPa with ηp = 0.80. Find actual specific work input.','Pump work','kJ/kg',10,.001,'Convert MPa to kPa when using m³/kg for kJ/kg.',[
       t('The ideal work is 0.0010 × 8000 = 8 kJ/kg. Actual input is 8/0.80 = 10 kJ/kg.')],
       'The pressure rise fixes a minimum work for a reversible pump.',[[8,'Apply the stated pump efficiency to the ideal work.']]),
-    num('Steam enters a turbine at 3300 kJ/kg and reaches an extraction point at 2800 kJ/kg. Twenty percent leaves there. The rest exits at 2300 kJ/kg. Find total work per kilogram entering.','Turbine work','kJ/kg',900,.01,'Weight only the second drop by the remaining fraction.',[
+    num('Steam enters a steady adiabatic turbine at 3300 kJ/kg and reaches an extraction point at 2800 kJ/kg. Twenty percent leaves there. The rest exits at 2300 kJ/kg. Neglect kinetic and potential energy changes. Find shaft work per kilogram entering.','Turbine work','kJ/kg',900,.01,'Weight only the second drop by the remaining fraction.',[
       t('First-stage output is 500 kJ/kg of main flow. The second contributes 0.80 × 500 = 400, giving 900 kJ/kg.')],
       'This is below the 1000 kJ/kg possible with all mass taking both drops.',[[1000,'Only 80% of the flow reaches the final stage.']]),
-    num('An open heater mixes feedwater at 180 kJ/kg with steam at 2580 kJ/kg. The outlet is 780 kJ/kg. Find extracted steam as a percentage of total mixed flow.','Bleed fraction','%',25,.01,'Divide the required feedwater enthalpy increase by the span between inlets.',[
+    num('A steady insulated open heater mixes feedwater at 180 kJ/kg with steam at 2580 kJ/kg. The outlet is 780 kJ/kg. Neglect work and changes in kinetic and potential energy. Find extracted steam as a percentage of total mixed flow.','Bleed fraction','%',25,.01,'Divide the required feedwater enthalpy increase by the span between inlets.',[
       t('The mixing fraction is 600/2400 = 0.25 or 25%.')],
       'The hotter stream contributes less mass.'),
     decide('At the turbine outlet pressure, a simplified steam table gives saturated liquid and vapor enthalpies of 200 and 2600 kJ/kg. The actual outlet estimate is 2680 kJ/kg. What is the state?',[
@@ -53,6 +53,6 @@ export default {
     ['Find bleed fraction and both pump contributions per kilogram of main steam.','Close the work, input and rejection ledger. Report efficiency.','A proposal quotes 40% by treating both turbine stages as full flow. Check how the error affects the estimate.'],
     [t('Extraction is (705 − 185)/(2785 − 185) = 0.20. Pump inputs are 0.80 × 5 = 4 and 10 kJ/kg main flow.'),
      t('Turbine output is 530 + 0.80 × 500 = 930. Net work is 916. Heat input is 3315 − 715 = 2600. Rejection is 0.80 × (2285 − 180) = 1684. The balance closes and efficiency is about 35.23%.'),
-     t('At full flow through the second stage the estimate adds a fictitious 100 kJ/kg. With the same pump charges this gives 1016/2600 ≈ 39.08%. The quoted 40% still needs explanation and the mass balance already disqualifies that model.')]),
+     t('At full flow through the second stage the estimate adds a fictitious 100 kJ/kg. With the same pump charges this gives 1016/2600 ≈ 39.08%. Even this incorrect work estimate falls short of 40%. A second check exposes the missing mass. Combining that 1016 kJ/kg with the stated rejection gives 2700 kJ/kg of output for only 2600 kJ/kg supplied.')]),
   readings:[reading("MIT Unified Engineering · 8.5 Rankine Power Cycles","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node65.html",'Build the four-state Rankine balance from a consistent set of properties.'),reading("MIT Unified Engineering · 8.6 Enhancements of Rankine Cycles","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node66.html",'Compare extraction and reheat using mass fractions at each stage.'),reading("MIT Unified Engineering · 8.1 Behavior of Two-Phase Systems","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node61.html",'Locate an exhaust state relative to the saturated boundaries.')]
 } satisfies Week

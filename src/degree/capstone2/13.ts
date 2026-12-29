@@ -12,11 +12,11 @@ export default {
       t('Index the requirements, revision history, approved parts list, interface definitions, calibration data, raw records, analysis version, unresolved discrepancies and review decisions. Give each conclusion an evidence identifier. A summary graph without its units and source cannot be independently reviewed.'),
       t('Write an operator page focused on visible job status. Explain how an incomplete file is distinguished from an accepted file and where the attempted work is recorded. Keep maintenance decisions and unresolved physical safety questions with qualified personnel. This exercise uses only the paper system.')),
     s('Budget the archive behind the archive',
-      t('Estimate storage from the retention policy. Let n denote attempts, B the raw payload per attempt, m additional bytes per record and c the number of complete copies. Add fixed records such as the calibration packet separately.',String.raw`S=c\,n(B+m)+S_{\mathrm{fixed}}`),
+      t('Estimate storage from the retention policy. Let n denote attempts, B the raw payload per attempt, m additional bytes per record and c the number of complete copies. Add fixed records such as the calibration packet separately. Count their actual retained copies in the fixed total too. The multiplier c in this expression acts only on the records repeated per attempt.',String.raw`S=c\,n(B+m)+S_{\mathrm{fixed}}`),
       t('Count rejected attempts if the policy retains them. Count derived previews and logs on their own terms. A compression ratio measured on one sparse drawing may say little about the next high-detail chart. Use consistent decimal or binary units.'),
       t('A successful file copy is only part of recovery. Restore a selected synthetic job in a separate analysis context, reproduce the decision from its original settings and check that a later correction did not overwrite the earlier result.')),
     s('Estimate service interruption',
-      t('For one recorded observation window H, add the union of all unavailable intervals. If repair and calibration overlap, do not double count the shared period. State whether scheduled work belongs in the agreed definition.',String.raw`A_{\mathrm{observed}}=\frac{H-\left|\bigcup_j I_j\right|}{H}`),
+      t('For an observation window of duration H, clip each outage to the observed window. Merge overlapping intervals and sum the durations of the resulting disjoint pieces. If repair and calibration overlap, do not double count the shared period. State whether scheduled work belongs in the agreed definition.',String.raw`A_{\mathrm{observed}}=\frac{H-\left|\bigcup_j I_j\right|}{H}`),
       t('An observed fraction from one shift is descriptive. It does not estimate long-run reliability without a model and representative data. Also distinguish available time from useful output. A station can be running while producing invalid files.'),
       t('Map a replacement to the affected controls. A new camera can change pitch, response latency, brightness, heat and file encoding. Define a reference check, retest scope, authority and explicit return condition before considering the revised configuration supported.'))
   ],
@@ -30,7 +30,7 @@ export default {
       t('Availability is 260/300 = 86.67%.') ],
       'Timeline endpoints prevent double counting.'),
     ex('Test the replacement argument','The replacement camera has the same sample count but adds 0.18 ms to the exposure midpoint delay at 50 mm/s. Estimate the position change before correction.',[
-      t('The extra delay shifts the effective read location by 50 × 0.18 = 9 µm in the direction of travel.'),
+      t('The extra delay shifts the effective read location by 50 × 0.18 = 9 µm in the direction of travel. If software retains the earlier trigger-based position, reported minus actual X is −9 µm on a forward pass.'),
       t('Update the delay model and independently check position and motion. Retain the old setting for reproducing prior files.')],
       'The matching resolution specification alone cannot establish interchangeability.')
   ],
@@ -49,6 +49,6 @@ export default {
     ['Compute availability and storage using decimal units.','Write the index for one reproducible released or withheld decision.','Identify affected tests and a recovery rehearsal that can be completed with supplied records.'],[
       t('The union of interruptions is 50 min. Observed availability is 370/420 = 88.095%. Two copies take 2 × 40 × 49 = 3,920 MB or 3.92 GB.'),
       t('Link one attempt to configuration, raw data, reference chart, event definitions, calibration, software revision, decision and unresolved items. Include a human-readable description of units and axes.'),
-      t('Replay a known line pattern with the changed encoding. Check decoding, payload rate, storage, file identity and reader performance. Restore an earlier synthetic case with its original analysis and reproduce its decision without applying the new settings.')]),
+      t('Replay a known pattern that includes a blank line, alternating extremes and the largest representable value. Predict the decoded sample sequence first. A reversal or packing change can preserve byte count while changing every interpreted value. Check decoding, payload rate, storage, file identity and reader performance. Restore an earlier synthetic case with its original analysis and reproduce its decision without applying the new settings.')]),
   readings:[reading("NASA · Technical management processes","https://www.nasa.gov/reference/6-0-crosscutting-technical-management/",'Identify the technical data needed across a product transition.'),reading("NASA · Configuration management","https://www.nasa.gov/reference/6-5-configuration-management/",'Compare a replacement record with the approved configuration.'),reading("NIST · Assessing product reliability","https://itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",'Distinguish observed downtime from a prediction about future service.')]
 } satisfies Week

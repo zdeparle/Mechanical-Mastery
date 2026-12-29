@@ -6,6 +6,7 @@ import {caseUrl} from '../src/degree/cases/record'
 import {investigations} from '../src/degree/investigations'
 import {labUrl} from '../src/degree/labs/record'
 import {writing} from '../src/degree/assignments'
+import {tutorials} from '../src/degree/tutorials'
 import {CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
@@ -125,6 +126,7 @@ await page('/courses','Undergraduate coursework','Start with Calculus II and Phy
 for(const course of courses){
   const rows=weeks.filter(w=>w.course===course.id)
   if(!rows.length)continue
+  const walkthroughs=await tutorials.find(r=>r.course===course.id)?.read()
   const guidance=await writing.find(r=>r.course===course.id)?.read()
   const check=readiness.find(r=>r.course===course.id)
   if(check)await page(entryPath(course.id),'Prerequisite check · '+course.title,
@@ -134,7 +136,7 @@ for(const course of courses){
   for(const [i,row] of rows.entries()){
     const unit=await row.read()
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
-      <WeekReading course={course} unit={unit} next={rows[i+1]} guide={guidance?.[i]}/>)
+      <WeekReading course={course} unit={unit} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
   }
 }
 for(const row of investigations){

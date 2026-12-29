@@ -12,12 +12,12 @@ export default {
       t('For a first model represent the residual after a disturbance by one damped mode with an envelope amplitude A, decay rate σ, damped angular frequency ωd and phase φ.',String.raw`e(t)=A e^{-\sigma t}\cos(\omega_d t+\phi),\qquad \omega_n^2=\omega_d^2+\sigma^2`),
       t('A free response needs an interval with no appreciable continuing drive excitation. A repeating belt force can sustain motion. In that case a ratio of two peaks can reflect forcing as well as damping.')),
     s('Choose peaks at the same phase',
-      t('Take two positive maxima n full cycles apart at times ti and tj. Their trigonometric factors agree in the single-mode model. Dividing cancels the unknown phase factor and taking a logarithm isolates the decay.',String.raw`f_d=\frac{n}{t_j-t_i},\qquad \sigma=\frac{\ln(e_i/e_j)}{t_j-t_i},\qquad \zeta=\frac{\sigma}{\sqrt{(2\pi f_d)^2+\sigma^2}}`),
+      t('Take two positive maxima n full cycles apart at times ti and tj. A maximum of the damped trace satisfies tan(ωd t + φ) = −σ/ωd, obtained by setting its derivative to zero. Positive maxima repeat one full period apart. Their cosine factors agree even though each is slightly below one. Dividing cancels the unknown phase factor and taking a logarithm isolates the decay.',String.raw`f_d=\frac{n}{t_j-t_i},\qquad \sigma=\frac{\ln(e_i/e_j)}{t_j-t_i},\qquad \zeta=\frac{\sigma}{\sqrt{(2\pi f_d)^2+\sigma^2}}`),
       t('Two adjacent extrema of opposite sign are a half-cycle apart. If using magnitudes, account for that interval explicitly. A baseline error matters increasingly as amplitude approaches the noise floor.'),
       t('Compare estimates from several windows. Alternating peak ratios or a late revival may indicate multiple modes, excitation or a changing sensor reference. Save a later window to challenge the identified model.')),
     s('Use an envelope to bound the wait',
       t('For a confirmed upper envelope A exp(−σt), find a time after which the magnitude stays under a positive limit b. A single zero crossing gives no such guarantee.',String.raw`t_s=\max\left(0,\frac{\ln(A/b)}{\sigma}\right),\quad A>0,\quad \sigma>0`),
-      t('If initial amplitude is uncertain, use the larger supported amplitude and smaller supported decay rate. A sampled maximum may underestimate the continuous envelope. Include phase and measurement bandwidth in the argument.'),
+      t('For a decay bound maintained over the whole interval, require A exp(−σt) ≤ b. Taking logs gives σt ≥ ln(A/b). If the initial amplitude is uncertain, use the largest supported amplitude and smallest supported decay rate. A sampled maximum may underestimate the continuous envelope. Include phase and measurement bandwidth in the argument.'),
       t('Insert any settling delay into the actual motion timeline. A longer wait can reduce ringdown yet leave insufficient time for file completion. Confirm whether the disturbance occurs before or after the part of the image that matters.'))
   ],
   worked:[
@@ -28,7 +28,7 @@ export default {
     ex('Budget a delay','A validated model envelope begins at 60 µm and decays at 8 s⁻¹. The residual allowance is 10 µm. How long must elapse?',[
       t('Solve 60 exp(−8t) ≤ 10. The minimum is ln(6)/8 = 0.2240 s approximately.'),
       t('A 0.20 s wait leaves an envelope near 12.11 µm, still above the allowance.')],
-      'Round a commanded wait upward if the clock has discrete ticks.'),
+      'With 10 ms ticks, 0.22 s leaves about 10.32 µm. The first qualifying delay is 0.23 s, giving about 9.53 µm.'),
     ex('Expose aliasing','A 25 Hz oscillation is read at 25 evenly spaced samples per second, beginning at a zero crossing. Assume exact timing.',[
       t('Successive samples are separated by one full period, so every sample occurs at the same phase.'),
       t('All samples can be zero while the continuous oscillation reaches large values between them.')],
@@ -49,6 +49,6 @@ export default {
     ['Estimate damped frequency, decay and damping ratio.','Predict the reserved peak, then compare with its interval.','Assess a claim of staying within 12 µm from 0.40 s onward. Specify a discriminating follow-up.'],[
       t('Frequency is 20 Hz. Decay is ln(96/54)/0.10 = 5.754 s⁻¹ and damping ratio about 0.0457.'),
       t('The peak ratio per period is 0.75, predicting 96 × 0.75⁴ = 30.375 µm at 0.20 s. The observed interval 41–45 µm excludes that prediction.'),
-      t('A positive peak at zero sets tan φ = −σ/ωd by the zero slope condition. The fitted envelope starts at A = 96√(1 + (σ/ωd)²) ≈ 96.10 µm and reaches 12 µm near 0.362 s. The reserved peak contradicts the model, so it cannot justify the claim at 0.40 s. Compare the optical trace with the drive command, vary excitation in the replay and check for a second mode or shifting reference.')]),
+      t('A positive peak at zero sets tan φ = −σ/ωd by the zero slope condition. The fitted envelope starts at A = 96√(1 + (σ/ωd)²) ≈ 96.10 µm and reaches 12 µm near 0.362 s. The fitted envelope would be about 9.62 µm at 0.40 s. The reserved peak is at least 10.625 µm above its prediction at 0.20 s, so that extrapolation cannot certify the later interval. The discrepancy alone does not prove that the 0.40 s requirement fails. Compare the optical trace with the drive command, vary excitation in the replay and check for a second mode or shifting reference.')]),
   readings:[reading("MIT · Precision machine design","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/",'Connect structural dynamics to performance at the working point.'),reading("NIST · Controlling measurement processes","https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",'Consider how to tell a changing measurement process from changing hardware.')]
 } satisfies Week

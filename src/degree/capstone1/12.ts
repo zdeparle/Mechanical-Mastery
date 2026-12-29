@@ -17,7 +17,7 @@ export default {
       t('If installing one support changes the height of the other, record a coupled model or measure after assembly. An arbitrary pairing of single-part extremes can overstate or miss an installed effect.')),
     s('Tell the supplier how to demonstrate the limit',
       t('A two-sided specification from l to u and an instrument error bound b leave an inner acceptance interval. If a measured value lies inside it, every possible true value under the bound lies within the original specification.',String.raw`l+b\le x_{\mathrm{meas}}\le u-b`),
-      t('If the interval is empty, improve the measurement method or review the specification. A better display resolution alone does not establish a smaller bound. Preserve the raw reading, serial, method, inspection condition and any calibration correction.'),
+      t('At either acceptance edge, one end of the possible true-value interval just touches a specification limit. If 2b = u − l, only the midpoint can be accepted by this rule. If 2b exceeds the width, improve the measurement method or review the specification. A better display resolution alone does not establish a smaller bound. Preserve the raw reading, serial, method, inspection condition and any calibration correction.'),
       t('A few accepted parts say little about future production. Before estimating capability investigate process stability, sampling across lots, centering and distribution. If parts are selectively matched, identify the pair and explain replacement restrictions.'))
   ],
   worked:[
@@ -28,7 +28,7 @@ export default {
     ex('Allocate a relative height','A 75 mm offset can contribute at most 6 µm of X error. Supports are 150 mm apart. Translate this into an installed height difference.',[
       t('The small tilt limit is 6 µm/75 mm = 80 µrad.'),
       t('The height difference can reach 150 mm × 80 × 10⁻⁶ = 12 µm. Two independently bounded equal nominal heights could each vary by ±6 µm.')],
-      'A shared height bias cancels in the difference if both are measured on the same basis.'),
+      'The same additive height bias cancels in the difference. Separate ±3 µm reading errors can add to 6 µm in the difference even on a common datum.'),
     ex('Read an inspection sheet','An allowed height difference is ±12 µm. The measured difference is +10 µm, with a 3 µm bound on that difference.',[
       t('Possible values span +7 to +13 µm. Automatic acceptance requires a magnitude no greater than 9 µm.'),
       t('Hold for a better measurement or an authorized disposition.')],
@@ -48,7 +48,7 @@ export default {
   assignment:assignment('Issue a supplier review package','Two independently interchangeable support pads each have nominal installed height 16 mm. Their separation is 180 mm. An offset of 90 mm must contribute at most 8 µm due to tilt. A proposed inspection has a 2 µm error bound on each individual height and uses a common reference plane.',
     ['Derive the largest equal symmetric height tolerance that establishes the tilt limit.','Give guarded measurement limits on each pad.','Specify the installed check, traceability fields and disposition of a pad reading 16.007 mm.'],[
       t('The relative height can differ by at most 8 × 180/90 = 16 µm. Opposed individual limits give ±8 µm per pad about 16 mm.'),
-      t('Allow measured heights from 15.994 through 16.006 mm for automatic acceptance. A 16.007 mm reading could correspond to 16.009 mm and remains open.'),
+      t('Allow measured heights from 15.994 through 16.006 mm for automatic acceptance. A 16.007 mm reading permits 16.005–16.009 mm. It could meet or exceed the 16.008 mm upper limit, so hold it for another measurement. If measuring the installed pair with those same individual error bounds, allow up to 4 µm of error on the difference and accept measured differences through 12 µm in magnitude.'),
       t('Identify each pad, datum simulator, seating state, instrument, correction and version. Check the installed difference at the actual support positions. If selecting pairs instead, record the pair and revisit the replacement policy.')]),
   readings:[reading("MIT · Mechanical assembly and product development","https://live.ocw.mit.edu/courses/2-875-mechanical-assembly-and-its-role-in-product-development-fall-2004/pages/syllabus/",'Relate variation in individual parts to an assembled functional measure.'),reading("NIST · Control of artifact calibration","https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc35.htm",'Identify records needed to keep a measurement reference under control.')]
 } satisfies Week

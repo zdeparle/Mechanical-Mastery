@@ -1,3 +1,4 @@
+import {tutorials} from './tutorials'
 import {recallSets} from './returns'
 import {writing} from './assignments'
 import {readiness} from './readiness'
@@ -15,6 +16,8 @@ export function courseInventory(){
   return {
     plannedSubjects:courses.length,openSubjects:open.filter(Boolean).length,fullSequences:open.filter(n=>n===weeksInTerm).length,
     weeklyUnits:weeks.length,courseProblems:weeks.reduce((n,row)=>n+row.problems.length,0),
+    guidedSubjects:tutorials.length,guidedExamples:tutorials.reduce((n,r)=>n+r.items.length,0),
+    exampleDecisions:tutorials.reduce((n,r)=>n+r.items.length*2,0),
     courseExamples:weeks.reduce((n,row)=>n+row.examples,0),
     subjectsWithChecks:readiness.length,entrySkills:readiness.reduce((n,r)=>n+r.skills.length,0),
     entryQuestions:readiness.reduce((n,r)=>n+2*r.skills.length,0),

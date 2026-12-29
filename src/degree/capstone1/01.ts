@@ -25,11 +25,11 @@ export default {
       t('Scanning falls to 10 s. Total time per sheet becomes 110 s.'),
       t('The batch saves 36 × 10 = 360 s, or 6 min. Even instantaneous scanning would leave 60 min of other work.')],
       'A 54 min target also requires a change outside the scan.'),
-    ex('Count what the archive receives','A 30 min observation includes 20 attempts. Two are rejected and one other image is linked to the wrong sheet. The three exceptions are distinct. Find occupied time per accepted sheet.',[
+    ex('Count what the archive receives','A single station is occupied continuously for 30 min over 20 attempts on different sheets. Two are rejected and one other image is linked to the wrong sheet. The three exceptions are distinct. Find occupied time per accepted sheet.',[
       t('Accepted count is 20 − 2 − 1 = 17. The wrongly linked image cannot serve the reader.'),
       t('Divide 1,800 s by 17 to get 105.9 s per accepted sheet.')],
       'The tempting 90 s describes time per attempt.'),
-    ex('Ask whether two clocks overlap','A file needs 14 s to convert. Returning the carriage takes 12 s. Both begin at the end of acquisition and both must finish before the next step. Assume independent resources.',[
+    ex('Ask whether two clocks overlap','A file needs 14 s to convert. Returning the carriage takes 12 s. Both begin at the end of acquisition and both must finish before the next step. Assume independent resources. How long does this joint step take, and how would the result change if conversion had to finish first?',[
       t('The next step waits for the slower activity, so the joint interval is 14 s.'),
       t('If one interlock forced conversion to finish before return, the interval would grow to 26 s.')],
       'A timeline exposes which timing assumption the estimate needs.')
@@ -37,7 +37,7 @@ export default {
   practice:[
     num('The archive gives one station 54 min of usable time and requires 36 accepted sheets. Find the largest allowable average time per accepted sheet.','Time budget','s',90,.01,'Convert the window to seconds first.',[
       t('54 × 60/36 = 90 s per accepted sheet.')],'At this mean the whole window is occupied.',[[1.5,'That is the time in minutes.']]),
-    num('A log has 45 attempts. Exactly 80% pass every check. How many accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
+    num('A log has 45 attempts on 45 different sheets. Exactly 80% yield a correctly linked image meeting every check. How many distinct accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
       t('Multiply 45 by 0.80 to get 36.')],'Nine attempts consumed time without producing an accepted result.'),
     decide('An operator suggests buying a faster motor because a job feels slow. Which record most directly tests the proposed explanation?',[
       ['The highest motor speed available for this carriage.','A catalog misses other parts of the job.'],['Per-job times from carriage travel through file review.','Matched events show how much of the occupied interval the motor could change.'],['A daily count of jobs still waiting at noon.','A queue alone cannot identify its cause.']],1,'Find the fraction of time exposed to the proposed change.',[
@@ -47,7 +47,7 @@ export default {
   ],
   assignment:assignment('Write the project charter','The custodian allows only expendable flat facsimiles in development. The operator has 54 usable minutes for 36 accepted images. The reader must distinguish 12 marked revision details on a 600 × 400 mm test drawing. Today a typical uninterrupted job takes 24 s to load, 20 s to acquire, 16 s to return and 60 s to review and file, all serial. Rework has yet to be observed.',
     ['Draw a one-sheet timeline and a boundary around the proposed service.','Write one outcome for each role and two questions the figures cannot settle.','Estimate the best possible gain from faster acquisition alone. Start a list of assumptions to revisit.'],[
-      t('The uninterrupted baseline totals 120 s. Removing all acquisition still leaves 100 s, ten seconds above the average budget before rework.'),
+      t('A charter could require the custodian’s flat expendable facsimiles, a record of 36 distinct linked acceptances in the operator’s 54 min block and correct identification of all 12 marks by the designated reader. The serial baseline reaches the end of loading at 24 s, acquisition at 44 s, return at 60 s and filing at 120 s. Even eliminating acquisition entirely saves only 36(20) = 720 s per batch. The remaining 100 s per sheet requires 60 min, six minutes more than the available block before rework.'),
       t('Propose a trial that timestamps review and filing separately and records which marks are missed. Check whether return can overlap processing without imposing a second job on the operator.'),
       t('Keep preservation of original documents outside the claim. Ask which reader judges a mark and how to handle a correctly imaged sheet linked to an incorrect identifier. Carry the decisions forward with the dated charter.')]),
   readings:[reading("NASA Systems Engineering Handbook · Fundamentals","https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/",'Locate the distinction between stakeholder expectations and technical work.'),reading("MIT 2.009 · Product engineering process","https://www.ocw.mit.edu/courses/2-009-product-engineering-process-fall-2021/",'Compare the sequence of decisions with the milestones in a product engineering course.')]

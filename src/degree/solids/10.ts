@@ -28,7 +28,7 @@ export default {
       {text:'The normal projection is 80 cos² 30° = 60 MPa. The tangent projection is −80 cos 30° sin 30° = −34.64 MPa.'},
       {text:'On the perpendicular face the normal stress is 20 MPa. The two normal stresses add to 80 MPa.'},
     ],check:'The vector sum of the resolved components has magnitude 69.28 MPa. The inclined area is larger than a normal cut through the tie.'},
-    {title:'Recover a principal direction in the second quadrant',prompt:'A plane stress state has σₓ = −10 MPa, σᵧ = 50 MPa and τ = 40 MPa. Determine both in-plane principal stresses and the normal of the larger one.',steps:[
+    {title:'Find the orientation of the principal planes',prompt:'A plane stress state has σₓ = −10 MPa, σᵧ = 50 MPa and τ = 40 MPa. Determine both in-plane principal stresses and the normal of the larger one.',steps:[
       {text:'C = 20 MPa and A = −30 MPa. The radius is 50 MPa, so the principal values are +70 and −30 MPa.'},
       {text:'For the larger principal stress, cos 2θ₁ = A/R = −0.6 and sin 2θ₁ = τ/R = +0.8. The doubled angle is in the second quadrant at 126.87°. The physical normal for +70 MPa is at 63.435°. The perpendicular normal at 153.435° carries −30 MPa.'},
       {text:'Substitution gives σₙ = 20 + 18 + 32 = 70 MPa and τₙₘ = 24 − 24 = 0. Using a single inverse tangent could have selected the smaller principal stress.'},

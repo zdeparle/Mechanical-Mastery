@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'After both radial allowances the usable band is 0.24 to 0.66 m. At line center the radii are 0.15, 0.30 and 0.60 m. At either end they are about 0.4272, 0.5000 and 0.7211 m.',
+      'Only the middle base clears both limits. Its positive elbow angle decreases from about 141.06° at the center to 93.82° at either endpoint.',
+      'Evaluate the second link’s absolute heading continuously on each branch. An independent wrist centered at the scan point could compensate if its travel, rate and clearance also pass.',
+    ],
+    excerpt: 'The first base reaches both ends of the line, so I accepted its smaller footprint.',
+    diagnosis: 'The line comes closest to the base at its midpoint. The folded arm has a nonzero minimum reach even before the extra margin.',
+    revision: 'At x = 0 the first base needs a radius of 0.15 m, below the 0.20 m geometric minimum and the 0.24 m working minimum.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'The A–B direction rotates +90° and A maps to (500, 100) mm. Rotate the negative translation by the inverse rotation to obtain (−100, +500) mm.',
+      'Predict C at (350, 100) mm. The residual (+0.6, +0.8) mm has norm 1.0 mm, exceeding 0.75. One discrepancy cannot isolate the cause.',
+      'Offset the camera target to (105, 40) before transforming, giving nominal base coordinates (460, 205) mm. Repeat C and off-axis marks at several distances to test placement versus systematic error.',
+    ],
+    excerpt: 'I added the 25 mm tool offset to the transformed target’s base x coordinate.',
+    diagnosis: 'The offset is specified along camera +x. Calibration maps that direction to base +y.',
+    revision: 'Transform (80, 40) to (460, 180) mm, then add (0, 25) mm. Keep this result provisional until the held-out check is resolved.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'The normalized lower screw block is (−0.10, −0.20, 0.005) m/rad. At 4 rad/s add angular velocity crossed with the current origin to the scaled block. Origin velocities are (−0.80, 1.20, 0.020) in space and (1.20, 0.80, 0.020) m/s in body axes.',
+      'A quarter turn gives (0, 0.20, 0.25 + 0.005π/2) m. Transverse radius stays √0.13 m.',
+      'Use paired positions at angles ±4Δt and divide their difference by 2Δt. Halving the step should roughly quarter rotation error before roundoff dominates.',
+    ],
+    excerpt: 'I took the lower spatial twist entries as the velocity of the carriage origin.',
+    diagnosis: 'Those entries describe the spatial velocity field at the space origin. A rotating body has different point velocities.',
+    revision: 'Add (0, 0, 4) crossed with (0.50, 0.10, 0.25). The added (−0.40, 2.00, 0) m/s gives the requested carriage velocity.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Bare endpoints (500, 0), (0, 500), (200, 300), (200, −300) mm become marker positions (540, 20), (−20, 540), (240, 320), (240, −280) mm.',
+      'Both space axes point along +z. Linear blocks are zero and (0, −300, 0) mm/rad. Include the marker once in the identity-oriented home transform at (540, 20, 0) mm.',
+      'Residuals turn with the second link. At absolute heading 180° predict (−40, −20) mm. A base translation would keep a fixed direction.',
+    ],
+    excerpt: 'The first and third poses have the same error vector, proving a fixed translation.',
+    diagnosis: 'Those two poses also have the same absolute second-link direction. They cannot distinguish a rotating marker offset from a translation.',
+    revision: 'Compare the second pose with the first. The residual turns from (40, 20) to (−20, 40) mm as heading rotates by 90°.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Positive-elbow start and end solutions are about (−29.28°, 109.47°) and (14.52°, 73.04°). Negative ones are (57.35°, −109.47°) and (75.48°, −73.04°). Only the negative branch passes both ends.',
+      'With the second link horizontal, elbow x is 0.10 m and y about 0.38730 m on the path. Shoulder angle 75.5225° exceeds the limit by about 0.0225°.',
+      'The branches never meet on this segment. Revise base placement or the path and check internal extrema with calibration uncertainty. Time scaling leaves these angles unchanged.',
+    ],
+    excerpt: 'The shoulder has 0.02° left at the upper endpoint, so the move fits if I go slowly.',
+    diagnosis: 'A straight tool path need not produce monotone joint motion. Slowing a motion can reduce rate without changing its required poses.',
+    revision: 'Check the interior configuration with q₁ + q₂ = 0. The shoulder has already passed its limit before the tool reaches the final height.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Use q̇₁ + q̇₂ = −0.060/(0.30 sin q₂). The four rate pairs in rad/s are about (0, −0.200), (0.260, −0.660), (0.851, −2.002), (1.715, −4.009). Forward multiplication must restore zero vertical speed.',
+      'Elbow rate sets every speed ceiling. The maxima are about 0.300, 0.09094, 0.02996 and 0.01497 m/s in angle order.',
+      'Required rates diverge at fixed positive horizontal speed. At exact extension the horizontal Jacobian row vanishes for every finite rate pair.',
+    ],
+    excerpt: 'I capped both joint rates at 1 rad/s independently to obtain the fastest horizontal move.',
+    diagnosis: 'Independent clipping generally changes the velocity direction. Horizontal motion requires coordinated cancellation of vertical components.',
+    revision: 'Scale the entire solution by the reciprocal of the largest required rate magnitude. At 10° that gives only about 0.030 m/s horizontally.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Direct inversion requests (0.020, 0.200) rad for zero residual. Damping gives (0.019802, 0.040) rad and residual (0.0792, 3.2) mm. The bounded inverse gives (0.020, 0.080) rad and (0, 2.4) mm.',
+      'Rank feasible steps by their residual norms. The bounded result wins this noiseless diagonal example. Damping can reduce amplification of uncertain weak-direction measurements.',
+      'Recompute the actual pose, task residual and clearance. Reject a violating trial and tighten or reformulate the step. Preserve the last feasible pose and limiting constraints.',
+    ],
+    excerpt: 'Clipping the inverse solution gave the optimum here, so I used that rule for every arm configuration.',
+    diagnosis: 'This map separates corrections by component. A coupled Jacobian lets one joint affect several task directions at once.',
+    revision: 'For the diagonal map retain the exact first increment and constrain the second. For a coupled pose solve the bounded problem with the full map and verify the nonlinear result.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The force moments are +15 N·m at the shoulder and zero at the elbow. The applied couple adds 0.80 N·m to each. Both joint demands pass.',
+      'The tangential forces must sum to 50 N and differ by 20 N. The required 15 and 35 N imply μ ≥ 35/90 ≈ 0.389.',
+      'At μ = 0.35 put 31.5 N on the right and 18.5 N on the left. The 0.52 N·m attainable couple is below the arm-only limit of 1 N·m.',
+    ],
+    excerpt: 'The jaws can provide 63 N of total friction, more than the required 50 N. The grasp passes.',
+    diagnosis: 'The positive moment shifts tangential demand to one side. Total capacity alone does not show that each contact can supply its share.',
+    revision: 'Check the right contact separately. Its 35 N demand exceeds the conservative 31.5 N capacity, even with maximum normal force.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Include both rotor inertias for diagonal entries 0.58 and 0.10 kg·m². Motion plus gravity requires (10.752, 0.610) N·m. With +10 N tool force the result is (7.752, −2.390) N·m. The elbow fails.',
+      'Endpoint velocity (−0.30, +0.80) m/s gives tool power −3 W. The two force-induced torque terms give the same power. Total joint power is 17.894 W.',
+      'Reversing the force gives (13.752, 3.610) N·m. Both magnitudes now exceed limits. Retain signs before combining the motion and task demands.',
+    ],
+    excerpt: 'I added 3 N·m to each joint because the requested horizontal force is positive.',
+    diagnosis: 'The force acts above both joint axes and its moment is clockwise. A positive Cartesian force can produce a negative generalized torque.',
+    revision: 'Use −0.30 m times 10 N for both moments. Verify with power at the tool using the negative horizontal velocity.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Torque limits allow acceleration intervals [−11, 3] and [−2, 5.333] rad/s². Equal positive and negative quintic extrema reduce the usable magnitudes to 3 and 2.',
+      'Speed gives duration bounds 1.25 and 1.50 s. Acceleration adds about 1.387 and 1.51967 s. Round the largest upward to 1.52 s.',
+      'At 1.52 s peak rates are 1.234 and 0.987 rad/s. Torque ranges are about 0.751 to 3.249 and −1.100 to +0.100 N·m. Compare at full precision. This schedule optimizes only the specified time law.',
+    ],
+    excerpt: 'The second axis moves negatively, so I used only its negative acceleration bound.',
+    diagnosis: 'A rest-to-rest move needs acceleration and deceleration of opposite signs. The torque offset makes the allowable magnitudes unequal.',
+    revision: 'Derive both bounds first. The negative side does govern axis two here, but the positive side governs axis one.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Inflate the obstacle to a 48 mm center-distance requirement. Minimum distances are zero direct, about 51.45 mm via A, 41.04 via B and 55 via C and D.',
+      'Choose A at about 233.24 mm over the feasible 242.79 mm detour. The shortcut S–D clears the center by only 36.57 mm.',
+      'After smoothing repeat continuous clearance, carried-shape and tracking-error checks. Test speed, acceleration, torque and moving-obstacle timing through the blend.',
+    ],
+    excerpt: 'The shortcut ends at D, which belongs to a valid route, so it should be valid too.',
+    diagnosis: 'A valid endpoint leaves the interior of the new segment unchecked. The shortest approach can occur well before reaching D.',
+    revision: 'Project the obstacle center onto S–D. The projection falls inside the segment, where the 36.57 mm distance is short of 48 mm.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Series rates 16.667, 28.571 and 50 N/mm require overlaps 1.80, 1.05 and 0.60 mm. Force intervals are about 23.33–36.67, 18.57–41.43 and 10–50 N.',
+      'The softest passes force but exceeds travel. Require 20 to 25 N/mm effective, corresponding to robot stiffness 25 to 33.33 N/mm. None listed fits both.',
+      'Separate tangential motion from normal force control with approach and release states. Record normal force, displacement, command and saturation through contact onset and the pass.',
+    ],
+    excerpt: 'I chose a 20 N/mm robot stiffness because the minimum required effective stiffness is 20 N/mm.',
+    diagnosis: 'Surface deformation uses some commanded overlap. The robot and environment act as series compliances.',
+    revision: 'At 30 N the robot compresses 1.50 mm and the environment 0.30 mm. The required 1.80 mm total exceeds the permitted overlap.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The first arc gives yaw +0.20 rad and position near (0.29800, 0.02990) m. After the straight segment the base reaches (0.78804, 0.12923) m and the tool (1.18006, 0.20870) m.',
+      'Summed wheel distances give the same final yaw but one arc ends at (0.79468, 0.07973) m. The true turn occurs earlier.',
+      'With translation exact, +0.0075 rad yaw could explain the 3 mm leftward tool residual. Compare two separated reference points to distinguish rotation from lateral translation.',
+    ],
+    excerpt: 'The wheel totals agree, so integrating the complete motion as one arc is exact.',
+    diagnosis: 'Total distances determine net heading for this model. Position also depends on when the heading changed during translation.',
+    revision: 'Apply the straight 0.50 m advance along the already rotated axis. It adds almost 0.10 m in world y, explaining the larger final lateral coordinate.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Positive elbow gives q₁ = θ and q₂ = 90°. Negative elbow adds about 73.74° to θ and has q₂ = −90°. Travel and determinant magnitude 0.12 pass on both. The negative elbow coincides with the post at θ = 0.',
+      'Rotate the post by −θ and bound y′ below by 0.27655 m and x′ above by 0.2890 m. First and second link distances exceed 0.075 m throughout.',
+      'At 2 kg choose 1.5 s with 1.309 rad/s, 1.7735 N·m shoulder and 0.895 N·m elbow bound. At 3 kg require 1.9 s. Check independent mass, envelope, tracking and interruption models before any transfer.',
+    ],
+    excerpt: 'The determinant never approaches zero and all angles fit. Either branch should work.',
+    diagnosis: 'The determinant describes local velocity mapping. It provides no assurance about the physical space occupied by a link.',
+    revision: 'Check the negative elbow at mid-transfer. Its (0.112, 0.384) m position is the post center. Continue only with the continuously cleared positive branch.',
+  },
+]

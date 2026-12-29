@@ -20,7 +20,7 @@ export default {
     {title:'Constrain the contact forces',steps:[
         {text:'For two opposing planar point contacts on vertical faces, let each normal force have magnitude N, with equal and opposite directions. Under a simple Coulomb model each contact’s tangential force fᵢ is bounded by μN. Compression must be nonnegative and an open contact cannot provide friction.'},
         {text:'Take the contacts at x = −a and x = +a on a horizontal line through the center. For upward resultant W and a required positive counterclockwise contact moment M, equilibrium determines the two tangential forces.',math:String.raw`f_L+f_R=W,\qquad a(f_R-f_L)=M,\qquad |f_i|\le\mu N`},
-        {text:'The symmetric lift condition alone uses only the sum. An added moment redistributes the two tangential loads. A grasp that balances one specified wrench need not resist arbitrary perturbations in three dimensions. Check actual contact locations and the force capacity of each finger mechanism.'},
+        {text:'Add and subtract the two balance equations after dividing the moment by a. Then fᵣ = (W + M/a)/2 and fₗ = (W − M/a)/2. If M > aW for an upward lift, the left force points downward even though the pair lifts the object. The symmetric lift condition alone uses only the sum. An added moment redistributes the two tangential loads. A grasp that balances one specified wrench need not resist arbitrary perturbations in three dimensions. Check actual contact locations and the force capacity of each finger mechanism.'},
       ]},
   ],
   worked:[
@@ -69,13 +69,13 @@ export default {
         {text:'The larger tangential load needs 40/0.40 = 100 N normal force at each equally driven jaw.'},
       ],check:'Reversing moment exchanges the left and right demands without changing the minimum equal normal force.'},
   ],
-  assignment:{title:'Audit a grasp and the arm that carries it',brief:'A horizontal two-link arm has shoulder at (0,0), elbow at (0.30,0) and tool at (0.30,0.20) m. A task requires the robot to exert a +50 N vertical in-plane force and a +0.80 N·m local couple at the tool center. Disregard gravity and dynamics of the arm. Limits are 16 and 1 N·m magnitude for the two joints. A symmetric gripper at the center has contacts x = ±0.040 m relative to the center and normal capacity 90 N per contact. Friction coefficient lies between 0.35 and 0.50.',
+  assignment:{title:'Audit a grasp and the arm that carries it',brief:'A two-link arm moves in the xy plane, with +y up on the diagram and positive joint rotations counterclockwise. The shoulder is at (0,0), elbow at (0.30,0) and tool at (0.30,0.20) m. A task requires the robot to exert a +50 N vertical in-plane force and a +0.80 N·m local couple at the tool center. Disregard gravity and dynamics of the arm. Limits are 16 and 1 N·m magnitude for the two joints. A symmetric gripper at the center has contacts x = ±0.040 m relative to the center and normal capacity 90 N per contact. Friction coefficient lies between 0.35 and 0.50.',
     deliverables:['Calculate the force and moment contributions to each joint and check both torque limits.','Solve for the gripper tangential forces and the least friction coefficient needed at maximum normal force.','Determine the largest positive couple feasible at μ = 0.35 for a 50 N force, considering the arm and gripper together.'],
     review:[
         {text:'The force contributes +15 N·m at the shoulder and zero at the elbow. Both planar joint rotations contribute to tool heading, so the local couple adds +0.80 N·m to each. The totals 15.80 and 0.80 N·m pass.'},
         {text:'The required tangential forces are 15 and 35 N. Friction coefficient must reach 35/90 ≈ 0.389 at maximum normal force. The grasp cannot be guaranteed over the specified interval.'},
         {text:'At μ = 0.35 each tangential capacity is 31.5 N. For maximum positive couple use 31.5 N on the right and 18.5 N on the left. The resulting couple is 0.040(13) = 0.52 N·m.'},
-        {text:'Both joint torque limits would permit up to 1 N·m additional couple at this force. Contact friction governs the combined model. A physical change to contact spacing requires checking geometry and the changed grasp as well.'},
+        {text:'The shoulder and elbow each permit a total positive tool couple up to 1 N·m at this force. At 0.52 N·m the joint torques are 15.52 and 0.52 N·m, leaving 0.48 N·m at each actuator. Contact friction governs the combined model. A physical change to contact spacing requires checking geometry and the changed grasp as well.'},
       ]},
   readings:[
     {title:'Northwestern, Modern Robotics, wrenches',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-4-wrenches/',lookFor:'Relate the reference point of a wrench to the corresponding power expression.'},

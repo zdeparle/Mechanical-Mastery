@@ -19,10 +19,20 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Make the next decision in a worked example',
+    changes:[
+      ['/courses/calc2/01#guide-4','When does the heat arrive?','The heater records total energy. Choose what should carry the weight in a time average, then see what happens when the meter has a fixed offset.'],
+      ['/courses/physics1/01#guide-4','Catch a turn between readings','Two motion schedules end at the same speed. Find the instant the carriage reaches its leftmost position and explain what the two displacements tell you.'],
+      ['/courses/physics1?view=record','Read your Physics I course record','Find a first attempt, a draft or a point you flagged in a report. A guided example stays separate from your independent work.'],
+      ['/courses/practice/04#problem-1','Compare annual costs','Write your answer in dollars per year or cents per year. A percentage describes a rate of return and cannot be used for an annual cost.'],
+      ['/courses/capstone2/14#assignment','Defend the release decision','Find a flaw in a sample argument and identify the lines of your own work that support your decision. Every assignment now has a review like this.']
+    ]
+  },
+  {
     title:'Come back to a different problem',
     changes:[
       ['/courses/recall','Practice from memory','Start from any of the listed weeks. When you return, the new question leaves out the lesson title and your earlier answer until you respond.'],
-      ['/courses/physics1/01#problem-2','Compare two attempts','The guide reverses direction. Work out what a travel counter would record. After you edit a checked answer, you can compare the two values and revisit the original feedback.'],
+      ['/courses/physics1/01#problem-2','Compare two attempts','The carriage reverses direction. Work out what a travel counter would record. After you edit a checked answer, you can compare the two values and revisit the original feedback.'],
       ['/courses/calc2/01#assignment','Test a fixture recommendation','Two loads have the same total force. Compare their moments before deciding where to put one equivalent force. Save your draft and diagnose a sample answer.'],
       ['/courses/physics1/01#assignment','Review your first physics assignment','Compare the reasoning in your notes with a worked solution. Point to the line in your work that supports each conclusion.'],
       ['/courses/fluids/06#problem-1','Predict the force from a jet','Separate the normal force on a plate from the force parallel to it. Check which assumptions you need to find the total.'],
@@ -344,6 +354,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.guidedExamples&&<p><Link href="/courses/calc2/01#guide-4">Guided examples</Link> give you {v.counts.exampleDecisions} places to try a step before reading its solution. There are {v.counts.guidedExamples} examples in {v.counts.guidedSubjects} subjects.</p>}
       {!!v.counts.assignmentGuides&&<p>There are {v.counts.assignmentGuides} take-home assignments with a sample argument to critique. The review notes cover {v.counts.evidencePoints} specific checks across {v.counts.subjectsWithGuides} subjects.</p>}
       {!!v.counts.reviewQuestions&&<p><Link href="/courses/recall">Practice from memory</Link> has {v.counts.reviewQuestions} fresh questions for {v.counts.reviewWeeks} weeks in {v.counts.reviewSubjects} subjects. Your schedule uses the date of your own work.</p>}
       {!!v.counts.subjectsWithChecks&&<p><Link href="/courses/calc2/readiness">Prerequisite checks</Link> sample {v.counts.entrySkills} starting skills across {v.counts.subjectsWithChecks} subjects. Each skill has a worked refresher between two questions, with {v.counts.entryQuestions} questions in total.</p>}

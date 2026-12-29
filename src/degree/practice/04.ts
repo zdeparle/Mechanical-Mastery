@@ -28,7 +28,7 @@ export default {
           math: String.raw`AC=\left[C-\frac{S}{(1+i)^n}\right](A/P,i,n)+M`,
         },
         {
-          text: 'An equivalent expression is (C − S)(A/P,i,n) + iS + M. The amount recovered by resale still ties up capital during service. Omitting the iS term would make the second expression understate cost at positive rates.',
+          text: 'Split the present capital cost into C − S plus S[1 − (1 + i)⁻ⁿ]. Multiplying the second piece by the capital recovery factor gives iS. The resulting equivalent annual cost is (C − S)(A/P,i,n) + iS + M. The amount recovered by resale still ties up capital during service. Omitting the iS term would make the second expression understate cost at positive rates.',
         },
         {
           text: 'At zero interest the capital component becomes (C − S)/n. At positive rates an asset sold for exactly its purchase price still has an annual capital cost of iC. Operating outlays that change over time must be discounted first and then annualized.',
@@ -128,13 +128,13 @@ print(capital)`,
   practice: [
     {
       kind: 'number',
-      label: 'Annual cost in USD',
-      unit: '',
+      label: 'Annual cost',
+      unit: 'USD/yr',
       value: 1210,
       abs: 0.005,
       slips: [{ value: 1050, feedback: 'Straight division omits the positive time value of the purchase.' }],
       prompt:
-        'A two-year fixture costs USD 2100 today and has zero salvage or operating charges. At 10% effective annually, find the equivalent year-end cost in USD.',
+        'A two-year fixture costs USD 2100 today and has zero salvage or operating charges. At an effective annual rate of 10%, find the equivalent annual cost in USD per year. Assume both payments occur at year-end.',
       hint: 'Set the sum of two equal discounted payments equal to 2100.',
       solution: [{ text: 'Divide 2100 by 1/1.10 + 1/1.10². This yields USD 1210 per year.' }],
       check: 'The discounted payments are USD 1100 and USD 1000, totaling USD 2100.',
@@ -169,8 +169,8 @@ print(capital)`,
     },
     {
       kind: 'number',
-      label: 'Annual cost in USD',
-      unit: '',
+      label: 'Annual cost',
+      unit: 'USD/yr',
       value: 800 + ((5000 - 1000 / 1.1 ** 3) * 0.1) / (1 - 1.1 ** -3),
       abs: 0.0055,
       slips: [
@@ -216,8 +216,8 @@ print(capital)`,
     },
     {
       kind: 'number',
-      label: 'Annual capital cost in USD',
-      unit: '',
+      label: 'Annual capital cost',
+      unit: 'USD/yr',
       value: 480,
       abs: 0.005,
       slips: [
@@ -248,13 +248,13 @@ print(capital)`,
     ],
     review: [
       {
-        text: 'The annual costs are about USD 3451.79 for A and USD 3063.52 for B. Over six years A includes purchase net of first resale at year 3. The present costs are about USD 15957.21 for A and USD 14162.30 for B. B wins with repeatable service.',
+        text: 'The annual costs are about USD 3451.79 for A and USD 3063.52 for B. Over six years the A ledger in USD is 6200, 1200, 1200, 6900, 1200, 1200, 700. The fourth entry covers year 3 operation and replacement net of first resale. B pays 10800 now and 850 each year-end, with 900 recovered at year 6. The present costs are about USD 15957.21 for A and USD 14162.30 for B. B wins with repeatable service.',
       },
       {
-        text: 'For the four-year contract A’s cost entries are 6200, 1200, 1200, 6900 and −3900 USD. B’s are 10800, 850, 850, 850 and −2550 USD. Present costs are about USD 10950.74 and USD 11116.21. A now wins by about USD 165.46.',
+        text: 'For the four-year contract A’s cost entries are 6200, 1200, 1200, 6900 and −3900 USD. B’s are 10800, 850, 850, 850 and −2550 USD. Present costs are about USD 10950.74 and USD 11116.21. The unrounded present costs favor A by about USD 165.46.',
       },
       {
-        text: 'A can lose the year-four equivalent of that margin before tying. Its tie resale is about USD 4874.89. Verify the age-one net resale and any contract-end removal cost, since a modest decline could erase A’s advantage.',
+        text: 'A dollar less in A’s resale increases its present cost by 1/1.08⁴ dollars. The age-one resale could fall by about 165.46(1.08)⁴ ≈ USD 225.11 before the comparison reversed. Its tie resale is about USD 4874.89. Verify the age-one net resale and any contract-end removal cost, since a modest decline could erase A’s advantage.',
       },
     ],
   },

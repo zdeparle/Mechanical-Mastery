@@ -152,7 +152,7 @@ export default {
           math: String.raw`E'(t)=\frac{30\,\mathrm J}{T}(1-u),\qquad \bar t=\frac{\int_0^T t\,dE}{E(T)-E(0)}`,
         },
         {
-          text: 'The counter already measures a primitive of power. Keep its value at the final time in the product term. Integrating by parts avoids taking differences between nearby readings.',
+          text: 'Power is the slope of the energy record. Integration by parts lets us work directly with the recorded energies, so we can avoid estimating that slope from tiny differences. Keep the product at the final time.',
           math: String.raw`\int_0^T t\,dE=T E(T)-\int_0^T E(t)\,dt`,
         },
         {

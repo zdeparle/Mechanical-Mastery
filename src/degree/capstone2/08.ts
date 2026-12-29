@@ -13,7 +13,7 @@ export default {
       t('The spread estimates repeatability under the stated procedure. A small spread can coexist with a large coordinate error. Include the reference uncertainty when interpreting an apparent bias.')),
     s('Separate a mount shift from a shape change',
       t('In a simple model a run has a common displacement aj, a stable field pattern bi and local variation. Two positions recorded on the same run share the displacement.',String.raw`e_{ij}=a_j+b_i+\epsilon_{ij},\qquad e_{Rj}-e_{Lj}=b_R-b_L+\epsilon_{Rj}-\epsilon_{Lj}`),
-      t('A paired edge difference removes the common displacement. It helps diagnose scale or distortion while leaving the original absolute requirement in force. The field pattern and common offset need a reference convention to be separately identifiable.'),
+      t('A paired edge difference removes the common displacement. It helps diagnose scale or distortion while leaving the original absolute requirement in force. Adding a constant to every run shift and subtracting it from every field term leaves all predictions unchanged. Choose a convention such as zero mean run shift to separate the fitted terms. Keep the original residuals for the acceptance decision.'),
       t('Repeat several scans without reseating to observe short-term scatter. Then remove and replace the simulated sheet between blocks. The second protocol includes placement variation. Use independent placements as the replication unit for a placement claim.')),
     s('Apply the actual requirement',
       t('The pointwise limit is 80 µm on absolute X error. Find the largest guarded magnitude across all required locations and passes. A low root-mean-square error cannot compensate for one excessive edge.',String.raw`M=80\,\mathrm{\mu m}-\max_{i,j}\left(|e_{ij}|+u_{ij}\right)`),
@@ -22,7 +22,7 @@ export default {
   ],
   worked:[
     ex('Find a precise error','At a right edge the three residuals are +87, +89 and +88 µm. The comparison bound is 4 µm per reading.',[
-      t('Mean residual is +88 µm. The sample standard deviation is 1 µm.'),
+      t('Mean residual is +88 µm. The deviations −1, +1 and 0 µm have squared sum 2 µm². Dividing by n − 1 = 2 gives variance 1 µm², so the sample standard deviation is 1 µm.'),
       t('Even the lowest reading has lower magnitude 87 − 4 = 83 µm. Each trial establishes a violation.')],
       'Precision does not correct a displaced datum.'),
     ex('Use a within-run contrast','Left and right residuals in three runs are (−30, 30), (−18, 42) and (−41, 19) µm. What stays constant?',[
@@ -47,8 +47,8 @@ export default {
   ],
   assignment:assignment('Map the first qualification block','Three independent reseatings give left, center and right residuals in µm of (−25, 21, 76), (−21, 25, 80) and (−14, 32, 87). All comparisons have a 5 µm bound. The chart is independent. The R2 ceiling is 80 µm.',
     ['Compute location means, within-run right-minus-left differences and the worst guarded margin.','Classify each right-edge result, distinguishing unresolved from failed.','Suggest two separable hypotheses and one test of each.'],[
-      t('The means are −20, +26 and +81 µm. Right minus left is +101 µm in every run. Worst guarded magnitude is 92 µm, leaving −12 µm margin.'),
+      t('The means are −20, +26 and +81 µm. Right minus left is +101 µm in every run. Subtracting the location means gives the same changes at every station, −5 µm for run one, −1 µm for run two and +6 µm for run three. This common pattern is useful for diagnosis. Worst guarded magnitude is 92 µm, leaving −12 µm margin.'),
       t('The first two edge intervals are 71–81 and 75–85 µm, both unresolved. The last spans 82–92 µm and establishes a violation. The block cannot pass.'),
-      t('The fixed edge difference suggests a stable mapping pattern. Vary chart orientation with a known coordinate transform. For the common run shift, compare repeated fixed placements with independent reseatings. Keep the original failure attached to B2.')]),
+      t('The fixed edge difference suggests a stable mapping pattern. Rotate the chart with a known coordinate transform and track mark identities. An artifact-specific defect follows its mark. A scanner-specific distortion stays at the same tray coordinate. Use an independent chart to challenge any apparent symmetry. For the common run shift, compare repeated fixed placements with independent reseatings. Keep the original failure attached to B2.')]),
   readings:[reading("NIST · Analysis of bias","https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc45.htm",'Distinguish a persistent location error from random repeat variation.'),reading("NIST · Measurement process characterization","https://www.itl.nist.gov/div898/handbook/toolaids/pff/mpc.pdf",'Plan an experiment separating repeatability from variation between setups.')]
 } satisfies Week

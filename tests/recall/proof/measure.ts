@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:250-(248.6-241.2), slip:241.2-(250-248.6), pick:1,
+    reason:"Offsets 12 and 12+0.2(T−20) both fit the reference, but predict 12 and 18 at use. Neither unconditional sign choice establishes bias removal."},
+  {answer:(1660-160)/30, slip:(1660-100)/30, pick:2,
+    reason:"Both 48 and 53 have admissible measurement histories. Their midpoint is a separate estimate and need not be the force under either history."},
+  {answer:(12050-2*Math.sqrt(3**2+4**2))/1000, slip:12.05-.002*(3+4), pick:0,
+    reason:"The two witness values 9.98 and 10.02 belong to the reported interval. One satisfies the tolerance while the other fails, triggering review."},
+  {answer:-8/Math.log((42-36)/(42-12)), slip:8, pick:2,
+    reason:"In the zero-lag limit the sensor follows the ramp and the 63% crossing remains finite. The ideal-step rule cannot identify τ for such an input, and crossing times are not additive."},
+  {answer:360*80e-6/(1/250), slip:-360*250*80e-6, pick:0,
+    reason:"For a fixed delay τ in seconds, dφ/df=2πτ. With zero phase at f=0, scaling frequency by three scales the unwrapped phase by three."},
+  {answer:1000*((2*2.048)/.5)/(2**11), slip:1000*(2.048/.5)/2048, pick:1,
+    reason:"The bin-width ratio is (5/4096)/(5/1024)=.25. The highest code index is one less than the count."},
+  {answer:384/(1024*.5*.5), slip:384/(1024*.5), pick:2,
+    reason:"The zero-bin sum is exactly 80. Doubling gives 4 V after gain correction. Dividing by N=80 alone returns 1 V."},
+  {answer:70*(310+90)/1000, slip:70*(310+90)/2000, pick:0,
+    reason:"With common strain c and shear γ, the readings are c±γ/2. Their difference is γ. Their mean is c and twice the first is γ+2c."},
+  {answer:(.2*74-.02*20)/.18, slip:74-(74-20)/9, pick:1,
+    reason:"The air-induced deficit below pipe temperature is (Tp−Ta)Ga/(Gp+Ga), increasing strictly with Ga for positive contact conductance. Reducing Ga therefore raises the reading."},
+  {answer:Math.sqrt(.4**2*(10-1)), slip:Math.sqrt(.16*10), pick:2,
+    reason:"At true Δp=b and Δp=100b the inferred ratios are √2 and √1.01. The expression decreases monotonically for positive Δp."},
+  {answer:1000*integral(t=>-.003*t,0,8), slip:1000*(-.003*8)*8, pick:0,
+    reason:"The first differences 1,3,5 have second differences 2,2. The quadratic acceleration model alone produces that nonzero constant second difference."},
+  {answer:15.002+3*Math.sqrt(4*(.003/4)**2), slip:15.002+3*.003, pick:2,
+    reason:"An independent product can be nonconforming with a perfectly stable reference instrument. Conversely, passing a control check cannot bound every error in a different measurement setup."},
+  {answer:(74+87+61-70-90-56)/3, slip:(4+3+5)/3, pick:0,
+    reason:"With one level per machine the machine and treatment indicators coincide. Adding both settings to both machines breaks that equality. Repeating measurements or aligning operators alone does not."},
+  {answer:100*4.8/6-2*1.8, slip:100*(4.8/6-.018), pick:1,
+    reason:"The required inequality 77≥80 fails. A true efficiency of 82% is still compatible with the observation, so the third alternative also fails."},
+] satisfies Proof[]

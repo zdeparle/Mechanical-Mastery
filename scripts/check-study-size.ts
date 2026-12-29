@@ -18,6 +18,7 @@ import {extended} from '../src/degree/extended'
 import {blankStage,caseKey} from '../src/degree/cases/record'
 import {entryKey} from '../src/degree/entry/record'
 import {readiness} from '../src/degree/readiness'
+import {byLesson,stopKey} from '../src/degree/tutorial/record'
 import {writing} from '../src/degree/assignments'
 import {copyKey,guideKey} from '../src/degree/writing/record'
 import {topics} from '../src/degree/recall/queue'
@@ -56,6 +57,10 @@ for(const row of weeks){
   add(copyKey(row),{text:first,reviewed:false})
   add(workbookKey(row.course,row.id,'notes'),first.slice(0,700)+prose(500))
   add(workbookKey(row.course,row.id,'review'),true)
+}
+for(const item of byLesson.values())for(const phase of ['start','pause'] as const){
+  add(stopKey(item,phase,'draft'),2)
+  add(stopKey(item,phase,'response'),{choice:2})
 }
 for(const guide of writing)for(const item of guide.items){
   const info={...item,row:{course:guide.course,id:item.week}}
@@ -136,5 +141,5 @@ do{
   if(!result.more)break
 }while(cursor<journal.revision)
 assert.equal(recovered.size,rows.size)
-console.log({weeks:weeks.length,guidedAssignments:writing.reduce((n,r)=>n+r.items.length,0),reviewPairs:topics.length,records:rows.size,
+console.log({weeks:weeks.length,guidedAssignments:writing.reduce((n,r)=>n+r.items.length,0),reviewPairs:topics.length,guidedExamples:byLesson.size,records:rows.size,
   archiveBytes:Buffer.byteLength(archive),journalBytes:raw.length,compressedBytes:stored.length,batches,downloads})

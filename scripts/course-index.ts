@@ -399,3 +399,40 @@ const guideFile='src/degree/assignments.ts'
 if(process.argv.includes('--write'))writeFileSync(guideFile,guideIndex)
 else assert.equal(readFileSync(guideFile,'utf8'),guideIndex,'Run npm run courses:index to refresh assignment reviews.')
 console.log({assignmentGuides:guides.length,writingWeeks,evidence})
+
+const guidedRows:string[]=[]
+let guidedExamples=0
+const questionCount=prompts.size
+for(const {id:course} of courses){
+  if(!existsSync('src/degree/tutorial/'+course+'.ts'))continue
+  const rows:import('../src/degree/tutorial/schema').Tutorial[]=(await import('../src/degree/tutorial/'+course+'.ts')).default
+  assert.equal(rows.length,weeksInTerm,course)
+  const items=await Promise.all(rows.map(async({week,example,after,start,pause},i)=>{
+    const where=course+'/'+week
+    assert.equal(week,weekId(i))
+    const source:Week=(await import('../src/degree/'+course+'/'+week+'.ts')).default
+    const exercise=source.worked[example-1]
+    assert(Number.isInteger(example)&&exercise,where)
+    assert(Number.isInteger(after)&&after>0&&after<exercise.steps.length,where)
+    const pair=[start,pause].map(f=>{
+      assert(f.prompt.trim().length>10&&f.prompt!==exercise.prompt&&!prompts.has(f.prompt),where+' '+f.prompt)
+      prompts.add(f.prompt)
+      math(f.math)
+      assert.equal(f.options.length,3,where)
+      assert(Number.isInteger(f.correct)&&f.options[f.correct],where)
+      assert.equal(new Set(f.options.map(o=>o.text.trim().toLowerCase())).size,3,where)
+      assert.equal(new Set(f.options.map(o=>o.feedback.trim())).size,3,where)
+      for(const o of f.options)assert(o.text.trim()&&o.feedback.trim().length>=12,where)
+      return [f.prompt,f.math,f.options.map(o=>o.text),f.correct]
+    })
+    const edition=createHash('sha256').update(text([course,week,example,exercise.prompt,after,pair])).digest('hex').slice(0,12)
+    guidedExamples++
+    return {week,example,edition}
+  }))
+  guidedRows.push('  {'+text({course,items}).slice(1,-1)+",read:()=>import('./tutorial/"+course+"').then(m=>m.default)},")
+}
+const tutorialIndex="// Generated course and example pointers. No answer keys.\nimport type {Library} from './tutorial/record'\nexport const tutorials:Library[]=[\n"+guidedRows.join('\n')+'\n]\n'
+const guidedFile='src/degree/tutorials.ts'
+if(process.argv.includes('--write'))writeFileSync(guidedFile,tutorialIndex)
+else assert.equal(readFileSync(guidedFile,'utf8'),tutorialIndex,'Run npm run courses:index to refresh the guided examples.')
+console.log({guidedSubjects:guidedRows.length,guidedExamples,exampleDecisions:prompts.size-questionCount})

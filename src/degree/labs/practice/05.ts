@@ -34,8 +34,8 @@ export default {
   tasks: [
     num(
       'Calculate the present worth of moving from A to B at the required rate.',
-      'Incremental worth in USD',
-      '',
+      'Incremental worth',
+      'USD',
       178.47141588689,
       0.0055,
       'Subtract A from B for each date first. Combine both year-four differences before discounting.',
@@ -68,8 +68,8 @@ export default {
     ),
     num(
       'What minimum net B disposal receipt preserves a tie or a positive incremental worth at 10%, holding everything else fixed?',
-      'Minimum B receipt in USD',
-      '',
+      'Minimum B receipt',
+      'USD',
       638.7,
       0.005,
       'Move the current incremental worth to year 4 before subtracting from B’s sale quote.',

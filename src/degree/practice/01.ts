@@ -56,7 +56,7 @@ export default {
       title: 'Follow material through the process',
       steps: [
         {
-          text: 'Distinguish started parts from accepted output. For a deterministic yield y, an exact divisible lot with D accepted pieces requires D/y starts. For indivisible lots use the stated rounding and acceptance rules. A random yield with the same mean does not guarantee delivery of D good parts.',
+          text: 'Distinguish started parts from accepted output. If a fixed positive fraction y of starts is accepted, yS = D. Thus S = D/y when that many starts can be scheduled exactly. For example, at y = 0.80 each 100 starts supplies 80 accepted pieces. For indivisible lots use the stated rounding and acceptance rules. A random yield with the same mean does not guarantee delivery of D good parts.',
         },
         {
           text: 'For S starts and D accepted parts, a setup F, variable amount v per start, recovery r per rejected piece and an opportunity cost give the following total. Include any further inspection, freight and rework that differs between routes.',
@@ -119,14 +119,14 @@ print(total)`,
         { text: 'Twelve rejected pieces recover USD 36. The net batch cost is 360 + 120·9 − 36 = USD 1404.' },
         { text: 'Divide by 108 accepted pieces to obtain USD 13 per accepted part.' },
       ],
-      check: 'The accepted-output price times the delivered quantity recovers the whole batch cost.',
+      check: 'The average cost per accepted piece times 108 recovers USD 1404. Multiplying by the 120 starts would charge for rejects a second time.',
     },
   ],
   practice: [
     {
       kind: 'number',
-      label: 'Avoidable cost in USD',
-      unit: '',
+      label: 'Avoidable cost',
+      unit: 'USD',
       value: 2450,
       abs: 0.005,
       slips: [
@@ -217,8 +217,8 @@ print(total)`,
     },
     {
       kind: 'number',
-      label: 'Opportunity cost in USD',
-      unit: '',
+      label: 'Opportunity cost',
+      unit: 'USD',
       value: 960,
       abs: 0.005,
       slips: [
@@ -251,7 +251,7 @@ print(total)`,
         text: 'Repair outlays net of recovery are 2000 + 8000 − 80 = USD 9920. Add USD 1800 in forgone contribution to get USD 11720. Supply costs 920·12 + 400 = USD 11440. Supplier minus repair is −USD 280.',
       },
       {
-        text: 'Outsourcing wins under the stated inputs. A tie occurs at (11440 − 9920)/30 ≈ USD 50.67 per displaced hour. Check the order book and avoidable costs for those hours. If yield varies, quantify the probability of meeting delivery within available capacity and price any contingency.',
+        text: 'Outsourcing wins under the stated inputs. Let m be net contribution per displaced hour. Supplier minus repair is 11440 − (9920 + 30m) = 1520 − 30m. The routes tie at m = 1520/30 ≈ USD 50.67 per hour. Below that value the repair wins. Check the order book and avoidable costs for those hours. The 110 available hours permit at most 1100 starts. Under random yield, estimate the probability of at least 920 acceptable pieces by that cap, using evidence on rejects within and across lots. Price a contingency for any shortfall.',
       },
     ],
   },

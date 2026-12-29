@@ -14,14 +14,14 @@ export default {
         {text:'This matrix maps to the linear velocity of the specified endpoint. A full spatial screw Jacobian uses the spatial twist convention and its lower block can require a point shift to recover endpoint velocity.'},
       ]},
     {title:'Locate the lost direction',steps:[
-        {text:'The determinant of the square two-link position Jacobian simplifies to ab sin q₂. At collinear extension or folding the columns lie in one line. A velocity along the links is then unavailable to first order.',math:String.raw`\det J=ab\sin q_2`},
+        {text:'Expand the determinant along the first row. The two b² terms cancel, leaving ab[sin(q₁ + q₂) cos q₁ − cos(q₁ + q₂) sin q₁]. The sine difference reduces this to ab sin q₂. At collinear extension or folding the columns lie in one line. A velocity along the links is then unavailable to first order.',math:String.raw`\det J=ab\sin q_2`},
         {text:'A singularity is a loss of rank relative to the greatest rank achievable for the chosen map. A different task can have different singularities. At a singular pose some requests may have many solutions while others have none.'},
         {text:'Near a singularity a full-rank inverse exists but can amplify small task velocities into excessive joint rates. Verify the signs and magnitudes by multiplying J by the candidate rates. A solution with one exceeded actuator limit is infeasible for the stated timing.'},
       ]},
     {title:'Compare geometric and actuator limits',steps:[
         {text:'A singular value decomposition describes how J stretches orthogonal unit directions. For a full-row-rank task the smallest singular value gives the smallest principal semiaxis of the velocity ellipsoid produced by a unit ball of joint rates. The ratio of largest to smallest is a condition number.'},
         {text:'Choose scales before mixing metres with radians or prismatic and revolute joints. Geometry alone can obscure different actuator limits. Independent bounds on each joint rate define a box, whose image under J generally differs from a velocity ellipsoid.'},
-        {text:'For a square nonsingular map and a desired unit direction d, solve Jr = d. The greatest nonnegative task speed along d is the smallest joint speed bound divided by its required rate per unit speed, omitting components with rᵢ = 0.',math:String.raw`v_{\max}=\min_{i:\,r_i\ne0}\frac{\dot q_{i,\max}}{|r_i|}`},
+        {text:'For a square nonsingular map and a desired unit direction d, solve Jr = d. At task speed v ≥ 0 the joint rates are vr. Assuming symmetric rate limits, divide each joint limit by its own |rᵢ| and take the smallest resulting speed. A joint with rᵢ = 0 imposes no restriction here.',math:String.raw`v_{\max}=\min_{i:\,r_i\ne0}\frac{\dot q_{i,\max}}{|r_i|}`},
       ]},
   ],
   worked:[
@@ -79,9 +79,9 @@ print(round((x(q+h)-x(q-h))/(2*h), 5))`,output:'-0.3',explain:'A positive elbow 
     deliverables:['Solve for the rate sum and individual joint rates at each pose. Verify them by forward multiplication.','Find the maximum positive x speed at each pose and identify the limiting actuator.','Take the limit as q₂ approaches zero from above. State whether reducing the requested speed can recover a nonzero horizontal speed at exactly zero.'],
     review:[
         {text:'For a positive elbow angle q, the x equation gives a rate sum of −0.060/(0.30 sin q). The y equation gives shoulder rate 0.060 cot q/0.40. Subtract to find elbow rate.'},
-        {text:'The rate pairs in rad/s are approximately (0,−0.200), (0.260,−0.660), (0.851,−2.002) and (1.715,−4.009). Only the first two poses meet both limits.'},
+        {text:'The rate pairs in rad/s are approximately (0,−0.200), (0.260,−0.660), (0.851,−2.002) and (1.715,−4.009). At 30°, check ẋ = −0.15(−0.40) = 0.060 m/s and ẏ = 0.40(0.25981) + 0.30 cos 30°(−0.40) ≈ 0. Only the first two poses meet both limits.'},
         {text:'The elbow governs all four. Maximum speeds are about 0.300, 0.09094, 0.02996 and 0.01497 m/s. These follow by scaling the request by the reciprocal of the largest required rate magnitude.'},
-        {text:'Both required rates grow without bound for this fixed positive speed as the elbow straightens. At zero the x row vanishes. A different configuration or path direction is needed for nonzero horizontal motion.'},
+        {text:'As q approaches zero in radians, the rates approach +0.15/q and −0.35/q rad/s in leading order. Thus the horizontal speed ceiling shrinks like (0.060/0.35)q m/s. At zero the x row vanishes. A different configuration or path direction is needed for nonzero horizontal motion.'},
       ]},
   readings:[
     {title:'Northwestern, Modern Robotics, velocity kinematics and statics',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/',lookFor:'Connect a geometric column to the velocity of the endpoint.'},

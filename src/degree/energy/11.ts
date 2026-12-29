@@ -18,18 +18,18 @@ export default {
     s('Include the drain in the energy balance',
       t('For a coil receiving dry air at rate ṁa, a fall in humidity ratio sets the condensate rate. Assume steady flow, no fan inside the boundary and condensate leaving as liquid at Td in °C.',String.raw`\dot m_d=\dot m_a(\omega_i-\omega_o),\qquad h_d\simeq 4.18T_d`),
       t('Both the conditioned air and liquid carry energy out. Express heat removed as a positive magnitude. The last term prevents liquid enthalpy from being counted as heat transferred to the coolant.',String.raw`\dot Q_{\rm removed}=\dot m_a(h_i-h_o)-\dot m_d h_d`),
-      t('The correction can be small with this reference. If the reference changes, use it consistently for both vapor and liquid. Dropping one water stream makes the result depend on that choice.'))
+      t('The correction can be small with this reference. If the reference changes, use it consistently for both vapor and liquid. To see the cancellation, shift the water reference by c kJ/kg. The air-side enthalpy difference then gains (ωᵢ − ωₒ)c per kilogram of dry air. Subtracting the drain term cancels exactly the same contribution. Dropping the drain would make the answer depend on the reference.'))
   ],
   worked:[
     ex('Convert a humidity measurement','At 100 kPa total pressure a sensor reads 60% relative humidity. At the sensor temperature saturation pressure is 3.00 kPa. Find the humidity ratio.',[
       t('The vapor partial pressure is 0.60 × 3.00 = 1.80 kPa. Dry air contributes 98.20 kPa.'),
       t('The ratio is 0.622 × 1.80/98.20 ≈ 0.01140 kg/kg, or 11.40 g/kg.')],
       'A reported 60% relative humidity corresponds here to only about 11 grams of vapor per kilogram of dry air.'),
-    ex('Predict a mixed state','Outdoor air supplies 0.40 kg/s dry air at h = 80 kJ/kg and ω = 0.018. Return air supplies 1.20 kg/s at h = 44 and ω = 0.008. Use 100 kPa total pressure and 3.4 kPa approximate saturation pressure near the mixed state.',[
+    ex('Predict a mixed state','Outdoor air supplies 0.40 kg/s dry air at h = 80 kJ/kg and ω = 0.018. Return air supplies 1.20 kg/s at h = 44 and ω = 0.008. At 100 kPa, find the mixed humidity ratio, specific enthalpy and temperature. Check whether an all-vapor outlet is plausible using 3.4 kPa as the approximate saturation pressure near the mixed state.',[
       t('Outdoor fraction is one quarter. Mixed h = 53 kJ/kg and ω = 0.0105 kg/kg.'),
       t('Temperature is (53 − 2501 × 0.0105)/(1.006 + 1.86 × 0.0105) ≈ 26.07°C. Vapor pressure is 100 × 0.0105/(0.622 + 0.0105) ≈ 1.66 kPa.')],
       'The vapor pressure lies below saturation, so the assumed gas outlet is plausible.'),
-    ex('Read a condensate meter','A coil handles 2 kg/s dry air. Humidity ratio falls from 15 to 9 g/kg. Enthalpy drops by 25 kJ/kg dry air. The drain leaves at 10°C.',[
+    ex('Read a condensate meter','A coil handles 2 kg/s dry air. Humidity ratio falls from 15 to 9 g/kg. Enthalpy drops by 25 kJ/kg dry air. Liquid leaves through the drain at 10 °C. Find its mass rate and the heat removal rate at the coolant boundary.',[
       t('Liquid flow is 2 × 0.006 = 0.012 kg/s. It carries 0.012 × 41.8 = 0.5016 kW.'),
       t('The coil removes 50 − 0.5016 ≈ 49.50 kW.')],
       'An independent water collection over one hour should approach 43.2 kg if the drain has reached steady flow.')
@@ -53,6 +53,6 @@ export default {
     ['Find duty and condensate at 25% outdoor dry-air fraction.','Repeat at 40% and check the duty limit.','Solve for the limiting outdoor fraction under this model. Explain what additional decision this calculation leaves open.'],
     [t('At one quarter the mixture is at h = 55 and ω = 0.011. Drain flow is 0.016 kg/s and required duty is 80 − 0.672 = 79.328 kW.'),
      t('At 40% the mixture is at h = 61 and ω = 0.0128. Drain flow is 0.0232 kg/s and duty is 104 − 0.9744 = 103.0256 kW. The coil cannot meet both outlet targets.'),
-     t('For fraction f, duty is 4(10 + 40f) − 168(0.001 + 0.012f) = 39.832 + 157.984f kW. The 90 kW limit gives f ≈ 0.3176. The ventilation requirement is an independent constraint. Check whether a larger coil or upstream treatment is needed to meet it.')]),
+     t('For fraction f, duty is 4(10 + 40f) − 168(0.001 + 0.012f) = 39.832 + 157.984f kW. The limiting fraction is f = (90 − 39.832)/157.984 ≈ 0.317551. With a setting increment of 0.0001, 0.3175 stays below 90 kW but 0.3176 would demand about 90.008 kW. The ventilation requirement is an independent constraint. Check whether a larger coil or upstream treatment is needed to meet it.')]),
   readings:[reading("Cornell · Psychrometrics","https://es.aap.cornell.edu/ESCourseReader/psychrometrics.html",'Trace constant humidity ratio and dew point on a psychrometric chart.'),reading("Purdue ME 418 · Psychrometric applications","https://www.purdue.edu/freeform/me418/wp-content/uploads/sites/30/2024/09/me-418-Psychrometric-Applications_Completed-1.pdf",'Set up a mixing or dehumidifying control volume using dry-air flow.'),reading("MIT Unified Engineering · 18.5 Heat Exchangers","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node131.html",'Compare thermal duties on opposite sides of an exchanger.')]
 } satisfies Week

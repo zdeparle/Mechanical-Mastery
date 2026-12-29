@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Keep D1 and B1 separate. The encoder increment changed from 5 to 4 µm while the command stayed at 20 counts. Mark coverage failed and distinguish requested lines from delivered exposure evidence across R1–R7.',
+      'Pitch is 80 µm and 6000 cells cover just 480 mm. At 50 mm/s the 625 Hz demand exceeds capacity by 95 Hz. Travel in 0.40 ms is still 20 µm.',
+      'Preserve the B1 log. A new 25-count revision would recover 100 µm pitch and 500 Hz. Recheck coverage, registration, time, reader response and affected exposure evidence.',
+    ],
+    excerpt: 'The smaller count increment improves resolution, so I carried forward the original R1 pass.',
+    diagnosis: 'The same number of more closely spaced cells covers less length. The camera also receives requests faster than its specified capacity.',
+    revision: 'Compare 6000 × 0.080 mm with the required 600 mm field. Verify accepted line identities on the revised configuration before claiming restored coverage.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'A and B each stay within 6 µm. C spans +8 to +10 µm, touching the allowed edge and extending beyond it. Pair mismatch bounds are 12 µm for A–B and 6 µm for A–C.',
+      'Use offset divided by support spacing, 90/180. The two mapped contributions are bounded by 6 and 3 µm.',
+      'A–B can proceed under these checks. Hold C for better measurement. Preserve matched identities and require a fresh alignment decision on substitution if the policy changes.',
+    ],
+    excerpt: 'I preferred A–C because its mismatch is smaller, and I marked C as individually acceptable.',
+    diagnosis: 'Pair matching and individual interchangeability have different limits. C’s true height could exceed the individual tolerance even in a well-matched pair.',
+    revision: 'Record the A–C matching pass separately. A value of +8 µm would meet the individual limit, while +10 would not. The current interval cannot decide.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'An empty-to-empty queue with 6000 arrivals and 5998 departures implies two lost entries. The file has two excess copies and lacks two distinct identities. Location of the duplication remains unknown.',
+      'Replay a missing input, a legal permutation and a repeated identity. Reject loss and duplication. For allowed reordering restore the complete position map before accepting.',
+      'Keep the affected attempt unaccepted. Preserve trace, identity map, fault and analysis revision. Assign any retry a new attempt ID linked to the same sheet.',
+    ],
+    excerpt: 'The stored file has 6000 rows with valid identifiers, so no line was lost.',
+    diagnosis: 'Each identifier can be legal while appearing twice. The required set must also be complete with exactly one copy of each identity.',
+    revision: 'Compare the expected and observed identity multisets. The 5998 unique entries reveal two missing identities even though the row total appears correct.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Indication is 0.030 mm plus 1.0003 times reference. The held-out indication exceeds its predicted 450.165 mm by 0.080 mm. Divide by the slope for 79.976 µm object error.',
+      'The guarded interval is roughly 73.976 to 85.976 µm. This point remains unresolved despite zero calibration residuals.',
+      'Repeat independent neighboring marks in alternating order with a fixed interleaved reference. Preserve the frozen model and reserve new points for any proposed revision.',
+    ],
+    excerpt: 'I added the 450 mm point to the calibration and used its improved residual to pass the check.',
+    diagnosis: 'Including that mark makes the model depend on its result. The residual no longer tests prediction at an independent point.',
+    revision: 'Report the original check against the unmodified fit. If investigating a new fit, evaluate it on fresh marks separated from its calibration inputs.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Successive positive peaks give a 0.05 s period or 20 Hz. The ratio 0.75 yields decay 5.754 s⁻¹ and damping ratio about 0.0457.',
+      'Four periods after the first peak, predict 30.375 µm. The independent interval from 41 to 45 µm excludes the prediction.',
+      'The fitted envelope crosses 12 µm near 0.362 s after accounting for peak phase. Withhold the 0.40 s claim. Compare the drive command and optical trace across varied excitation.',
+    ],
+    excerpt: 'The fitted envelope has already fallen below 12 µm at 0.40 s, so the settling rule is proven.',
+    diagnosis: 'The held-out point conflicts with the decay model. Its late envelope is an extrapolation from a challenged fit.',
+    revision: 'Keep the conditional envelope calculation and the failed 0.20 s prediction together. Investigate extra modes, continued forcing or baseline motion on an independent replay.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Follow A from capture through verification to fault. File completion cannot clear the fault. After recovery, B owns a fresh attempt and the late A event leaves B in capture.',
+      'Two 5 ms polls plus 6 ms response give at most 16 ms. At 52 mm/s that is 0.832 mm before response begins.',
+      'Replay a fault simultaneous with final file completion. Require a deterministic hold while unresolved and verify that every accepted attempt owns its complete, fault-free event history.',
+    ],
+    excerpt: 'The duplicate completion belongs to the same sheet, so I allowed it to finish B.',
+    diagnosis: 'A shared sheet ID does not establish that two events belong to the same attempt. The delayed completion originated before recovery.',
+    revision: 'Use the attempt ID and state when validating each event. A stays unaccepted and B must acquire all its own rows before entering verification.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Defer the campaign. Job IDs and rejection of the known repeated row support those functions alone. Separate missing comparisons, broken clock alignment and calibration leakage from demonstrated product defects.',
+      'Six absent readings represent about 1.852% of 324. Compare each expected job–fiducial combination for exact membership and multiplicity before scoring.',
+      'Restore a time mapping with shared markers after restart. Freeze the correction and collect a separate reference chart excluded from development.',
+    ],
+    excerpt: 'I recovered every job ID and used the nominal evaluation chart to improve calibration, so qualification can begin.',
+    diagnosis: 'Job identity does not guarantee complete reference data. The revised calibration also depends on the intended evaluation chart.',
+    revision: 'Locate the six missing records and verify time alignment on both sides of the restart. Reserve a fresh chart for the independent registration decision.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Location means are −20, +26 and +81 µm. Within each run the right edge exceeds the left by 101 µm. Worst guarded magnitude 92 µm leaves −12 µm margin.',
+      'Right-edge intervals are 71–81, 75–85 and 82–92 µm. The first two remain open. The third lies entirely beyond 80 µm, so the block fails.',
+      'Test the fixed spatial pattern by reorienting a known chart with its transform recorded. Compare repeated fixed placements against reseatings to investigate common shifts.',
+    ],
+    excerpt: 'The first right-edge result is a confirmed failure because the upper bound reaches 81 µm.',
+    diagnosis: 'The interval still includes conforming values. Its upper endpoint prevents a guaranteed pass without proving a violation.',
+    revision: 'Use both interval edges. The final reading alone has a lower edge above 80 µm, so retain it as the demonstrated B2 failure.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Use the later completion event for 19.92 − 2.00 = 17.92 s, guarded to 17.96 s. Integrating the two linear speed ramps gives 10.4 + 16.2 = 26.6 µm.',
+      'This pass meets R4. The selected exposure fails R3 by 1.6 µm. The block misses R7 by one unique acceptance even though there were 38 attempts.',
+      'Compare actual exposure gate edges, speed extrema and request timestamps with the planned envelope. Determine whether the 58 mm/s peak affected spacing before claiming a missed line.',
+    ],
+    excerpt: 'I used the commanded 50 mm/s and the measured 0.50 ms for exactly 25 µm, so I passed R3.',
+    diagnosis: 'The supplied trace has changing speed. Its mean over exposure exceeds the nominal command.',
+    revision: 'Average each pair of adjacent trace speeds and weight by that segment’s duration. The full 26.6 µm movement violates the inclusive 25 µm limit.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'The load effects rise from 12 to 44 µm with warming. Equivalently the warming effects rise from 21 to 53 µm with load. Interaction is +32 µm with conservative bounds +16 to +48.',
+      'Guarded magnitudes 26, 38 and 47 µm pass. The warm-heavy lower magnitude is 83 µm, exceeding 80 µm.',
+      'Repeat complete blocks in different orders. Compare an independent scale and rotations inferred from two heights under each load. Keep variation across repeats separate from measurement bounds.',
+    ],
+    excerpt: 'The interaction interval excludes zero, proving that the mount softened as it warmed.',
+    diagnosis: 'The contrast identifies nonadditivity in the supplied readings. A single observation per condition cannot separate changing compliance from drift or other interactions.',
+    revision: 'Measure angular response and scale independently. A repeatable load-sensitive rotation with stable scale would support the mount hypothesis more directly.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The 24 µm difference over 120 mm implies 0.20 mrad with about ±0.0333 mrad uncertainty. Central translation is 4 µm. The middle prediction 22 ± 2 µm overlaps the measured interval.',
+      'Shortening the arm by 100 mm removes 20 µm centrally. Prediction 67 ± 7.33 µm approximately agrees with the new 63–73 µm interval, which passes at that point.',
+      'Preserve the failed B2 record and mark the changed arm B3. Recheck geometry, angular response, vibration, clearances, triggers and heating. Reopen on renewed combined-load sensitivity.',
+    ],
+    excerpt: 'The whole 87 µm error scales with arm length, so I predicted 29 µm after the change.',
+    diagnosis: 'Only the rotation contribution scales with the specified offset. Other signed contributions stay fixed in this prediction.',
+    revision: 'Subtract the change in offset times the inferred angle from the old error. The resulting 67 µm central estimate is compatible with the independent 68 µm reading.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The observed 3200 s include every attempt. Removing the wrong association leaves 35 valid images, or about 91.43 s per accepted sheet.',
+      'The reader’s unaided 11/12 fails R6. The observed block lacks its thirty-sixth valid acceptance, leaving R7 unproven. Forty seconds remained when the record ended.',
+      'Check identity against an independent manifest. Use unseen charts with randomized IDs, preserve first answers before cues and log correction time separately.',
+    ],
+    excerpt: 'The final cue made all marks readable, and the file counter already showed 36 acceptances.',
+    diagnosis: 'The reader requirement is unaided. The file counter also included a wrong sheet association that the audit never resolved.',
+    revision: 'Keep the first reader outcome separate from recovery. Count only 35 correctly linked files and document the remaining unobserved time without assuming a successful retry.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The interruption union runs from minute 120 to 170. Availability is 370/420 ≈ 88.095%. Two complete copies of 40 attempts at 49 MB each require 3920 MB or 3.92 GB.',
+      'Trace one attempt through configuration, raw file and events, chart, axes and units, calibration revision, analysis version, decision and unresolved items.',
+      'Replay a known pattern through the revised encoding. Check decoding, payload, storage, identity and reader behavior. Independently restore an earlier attempt with its original version and reproduce the decision.',
+    ],
+    excerpt: 'I subtracted 35 min of maintenance and 25 min of calibration, leaving 360 min of service.',
+    diagnosis: 'The activities overlap from minute 145 through 155. Subtracting both full durations counts ten unavailable minutes twice.',
+    revision: 'Take the union 35 + 25 − 10 = 50 min. The same ten minutes cannot represent two separate losses of station time.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Index the B3 configuration against all seven rows. Preserve the supported coverage, registration, motion, time and service results separately from open heat evidence and the failed reader test.',
+      'Guarded margins for R2–R4 are 2 µm, 1 µm and 0.05 s. R5 could reach 2.03 K. The 36 accepted files in 53 min support R7 but cannot replace the 11/12 chart result.',
+      'Withhold the full claim. Test a controlled optical revision against all 12 unaided marks and upper rise ≤ 2 K. Recheck registration, exposure motion and timing and reconcile the earlier identity failure.',
+    ],
+    excerpt: 'I accepted heating because 1.82 + 0.11 = 1.93 K and the independent service block passed.',
+    diagnosis: 'The thermal uncertainty excludes a further possible missed peak. The service block tests throughput and identity, while thermal and reader claims need their own evidence.',
+    revision: 'Add the possible 0.10 K missed rise for an upper 2.03 K. The interval crosses 2 K, so heating remains open. Keep the unaided reader miss as a separate failure.',
+  },
+]

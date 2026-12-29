@@ -9,7 +9,7 @@ export default {
     {title:'Compose the physical chain',steps:[
         {text:'A revolute encoder normally reports a rotation relative to the preceding link. For a planar arm with two revolute joints, lengths a and b, zero angles along base +x and positive counterclockwise rotation, link headings are q₁ and q₁ + q₂. The second link inherits the shoulder rotation.'},
         {text:'Add the two link displacement vectors in one frame. For a tool aligned with the second link, the planar pose is as follows.',math:String.raw`\begin{aligned}x&=a\cos q_1+b\cos(q_1+q_2)\\y&=a\sin q_1+b\sin(q_1+q_2)\\\psi&=q_1+q_2\end{aligned}`},
-        {text:'The same result follows from rotating by q₁, translating along the new x-axis by a, rotating locally by q₂ and translating along the final x-axis by b. Write the map as an ordered matrix product before substituting numbers.'},
+        {text:'The same result follows from rotating by q₁, translating along the new x-axis by a, rotating locally by q₂ and translating along the final x-axis by b. Using homogeneous rotations R and local x translations X, write T = R(q₁) X(a) R(q₂) X(b). The final local translation therefore reaches the base frame through both rotations.'},
         {text:'A rotary alignment offset in the tool mount changes the final tool orientation. A translation expressed in the final link frame rotates with that frame. Keep the tool center point separate from the last joint axis.'},
       ]},
     {title:'Use home geometry for a spatial chain',steps:[
@@ -20,7 +20,7 @@ export default {
       ]},
     {title:'Test the chain before calibration',steps:[
         {text:'At zero coordinates the transform must equal M. Next move one joint at a time. Points on a revolute axis must remain on that axis, and a lone prismatic displacement cannot rotate the tool. Use a second calculation based on direct geometry for selected cases.'},
-        {text:'A measured encoder value may need a sign, scale or zero correction before entering the model. A consistent heading error across poses could arise from a tool mounting angle. A wrong link length instead tends to produce a position residual rotating with that link.'},
+        {text:'A measured encoder value may need a sign, scale or zero correction before entering the model. A consistent heading error across poses could arise from a tool mounting angle or a zero error on the final encoder. A second measurement on the last link, upstream of the mount, can separate those explanations. A wrong link length instead tends to produce a position residual rotating with that link.'},
         {text:'Predict the printed position for the two-link code. The second coordinate is relative and Python trigonometric functions use radians.',program:{source:String.raw`from math import cos, sin, radians
 q1, q2 = map(radians, (30, 60))
 x = 400*cos(q1) + 250*cos(q1+q2)
@@ -35,7 +35,7 @@ print(round(x, 2), round(y, 2))`,output:'346.41 450.0',explain:'The second link 
         {text:'The link end is 0.30 m farther along base x, at (0.50,0.34641) m.'},
         {text:'The offset is already aligned with base axes in this pose. The tool point is (0.55,0.36641) m and the heading is 0°.'},
       ],check:'Using −60° as the absolute second heading would incorrectly introduce a downward component even though the rotations cancel.'},
-    {title:'Evaluate a revolute-prismatic chain',prompt:'A horizontal radial slide starts 0.25 m from a vertical base axis along +x. The revolute joint turns by +90° and the slide extends by 0.15 m. Give the home transform data and resulting tool position.',
+    {title:'Evaluate a revolute-prismatic chain',prompt:'A horizontal radial slide starts 0.25 m from a vertical base axis along +x. Align the tool axes with the base at home. The revolute joint turns by +90° and the slide extends by 0.15 m. Give the home transform data and resulting tool position.',
       steps:[
         {text:'The home tool orientation is identity and translation is (0.25,0,0) m. The first home screw is pure rotation about the origin along z.'},
         {text:'The second home screw is pure translation along +x. Its exponential adds 0.15 m to the home radius before the first rotation acts.'},
@@ -74,7 +74,7 @@ print(round(x, 2), round(y, 2))`,output:'346.41 450.0',explain:'The second link 
         {text:'The x coordinate decreases by 30 mm.'},
       ],check:'The same offset at zero heading would change only base y.'},
   ],
-  assignment:{title:'Audit the geometry of a marker arm',brief:'A two-link arm has a = 300 mm and b = 200 mm. A fixed marker offset relative to the second link is (40,20) mm. Zero joints align both links with base +x. A controller accidentally omits the marker offset. Test poses (q₁,q₂) in degrees are (0,0), (90,0), (90,−90) and (−90,90).',
+  assignment:{title:'Audit the geometry of a marker arm',brief:'A two-link arm has a = 300 mm and b = 200 mm. Start at the end of link two and add (40,20) mm in that link’s frame to reach the marker. Its axes are parallel to the link axes. Zero joints align both links with base +x. A controller accidentally omits the marker offset. Test poses (q₁,q₂) in degrees are (0,0), (90,0), (90,−90) and (−90,90).',
     deliverables:['Calculate the correct marker and the uncorrected link end at all four poses.','Give the two space screws and the marker home transform. Explain whether they represent the offset once or twice.','Use the residual pattern to distinguish a fixed base translation from an offset rotating with the end link. Propose one more informative pose.'],
     review:[
         {text:'Uncorrected endpoints are (500,0), (0,500), (200,300) and (200,−300) mm. Correct marker points are (540,20), (−20,540), (240,320) and (240,−280) mm.'},

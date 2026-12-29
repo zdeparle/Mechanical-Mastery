@@ -14,11 +14,11 @@ export default {
       ]},
     {title:'Choose endpoint conditions',steps:[
         {text:'For duration T define u = t/T on the move. A common cubic law with zero endpoint velocity has nonzero acceleration at its ends. A quintic can set endpoint acceleration to zero as well. A dwell joined to the quintic therefore avoids an acceleration jump.',math:String.raw`s_3=3u^2-2u^3,\qquad s_5=10u^3-15u^4+6u^5`},
-        {text:'For the quintic, peak progress speed occurs halfway through. Acceleration extrema occur at u = (3 ± √3)/6 where the third derivative vanishes. These bounds apply to a straight interpolation in joint coordinates when multiplied by each absolute joint displacement.',math:String.raw`\max\dot s_5=\frac{15}{8T},\qquad \max|\ddot s_5|=\frac{10}{\sqrt3 T^2}`},
+        {text:'Differentiating the quintic gives 30u²(1 − u)²/T for speed and 60u(1 − u)(1 − 2u)/T² for acceleration. The product u(1 − u) peaks at one half of the duration. At that point speed is largest and acceleration is zero. Acceleration extrema occur at u = (3 ± √3)/6 where the third derivative vanishes. These bounds apply to a straight interpolation in joint coordinates when multiplied by each absolute joint displacement.',math:String.raw`\max\dot s_5=\frac{15}{8T},\qquad \max|\ddot s_5|=\frac{10}{\sqrt3 T^2}`},
         {text:'The quintic has nonzero endpoint jerk, the time derivative of acceleration. A jerk-limited requirement needs its own check. A polynomial passing through waypoints may also overshoot a joint interval unless interior extrema are verified.'},
       ]},
     {title:'Intersect torque inequalities along a path',steps:[
-        {text:'Substituting the path derivatives into inverse dynamics often produces an expression affine in path acceleration at a specified progress and speed. Here b includes the known curvature, velocity and gravity demand at that state.',math:String.raw`\tau_i=a_i(s)\ddot s+b_i(s,\dot s),\qquad \tau_i^-\le a_i\ddot s+b_i\le\tau_i^+`},
+        {text:'Substituting the path derivatives into inverse dynamics often produces an expression affine in path acceleration at a specified progress and speed. The coefficient vector a = Mq′ multiplies the unknown progress acceleration. The term b includes Mq″ ṡ² plus velocity, gravity and any known applied load demand at that state.',math:String.raw`\tau_i=a_i(s)\ddot s+b_i(s,\dot s),\qquad \tau_i^-\le a_i\ddot s+b_i\le\tau_i^+`},
         {text:'For a positive coefficient divide the two residual limits by aᵢ. For a negative coefficient reverse their order. When aᵢ is zero, the known term must already lie within bounds. Intersect the intervals from every joint and any other restrictions.'},
         {text:'An empty interval rules out that combination of position and progress speed. A nonempty interval at one point is a local result. A complete timing law must also reach later speeds, brake to the final condition and respect speed-dependent motor limits.'},
       ]},
@@ -78,7 +78,7 @@ print(round(v, 5), round(a, 4))`,output:'1.40625 2.7063',explain:'Speed scales i
     review:[
         {text:'The first torque inequality permits joint acceleration from −11 to +3 rad/s². The second permits −2 to about +5.333 rad/s². Since each profile reaches equal positive and negative acceleration magnitudes, the usable symmetric bounds are 3 and 2 rad/s².'},
         {text:'Speed requires at least 1.25 and 1.50 s. Acceleration requires at least about 1.387 and 1.520 s. The scheduled duration is 1.52 s because the unrounded governing bound is approximately 1.51967 s.'},
-        {text:'At that duration peak speeds are about 1.234 and 0.987 rad/s. Peak acceleration magnitudes are about 2.499 and 1.999 rad/s². Torque ranges are approximately 0.751 to 3.249 and −1.100 to +0.100 N·m. Retain full precision near the lower second-joint limit.'},
+        {text:'At that duration peak speeds are about 1.234 and 0.987 rad/s. Peak acceleration magnitudes are about 2.499 and 1.999 rad/s². Torque ranges are approximately 0.751 to 3.249 and −1.100 to +0.100 N·m. At 1.52 s the minimum second-joint torque is about −1.0997406 N·m, leaving 0.0002594 N·m. At 1.51 s it would be about −1.10771 N·m, below the permitted minimum.'},
         {text:'The selected value minimizes duration among the specified scheduled quintic commands. A different time law could use asymmetric torque limits more fully. Check load uncertainty because the nominal torque reserve is very small.'},
       ]},
   readings:[

@@ -9,12 +9,12 @@ export default {
     {title:'Interpret both parameters',steps:[
         {text:'Let η > 0 be a time scale and β > 0 a shape parameter for a two-parameter Weibull lifetime model. This model takes the time origin as zero without an added threshold duration. Check notation carefully because some sources swap the symbols used for shape and scale.',math:String.raw`S(t)=\exp[-(t/\eta)^\beta],\qquad h(t)=\frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta-1}`},
         {text:'At t = η the survival probability is exp(−1) ≈ 0.368. Thus about 63.2% of the population has failed at its characteristic life under this model. Neither the median nor a low failure quantile generally equals η.'},
-        {text:'Shape below one describes decreasing hazard, one gives the constant-hazard exponential and values above one give increasing hazard. These trends are statistical descriptions. A mixture of production lots or exposure conditions can distort the apparent trend even with no change in an individual damage law.'},
+        {text:'The cumulative hazard −ln S(t) equals (t/η)ᵝ. Its derivative is the displayed hazard. At positive ages, shape below one gives decreasing hazard, one gives the constant-hazard exponential and values above one give increasing hazard. These trends are statistical descriptions. A mixture of production lots or exposure conditions can distort the apparent trend even with no change in an individual damage law.'},
       ]},
     {title:'Solve for the fraction that matters',steps:[
         {text:'Let tₚ be the time by which a fraction p has failed. Set S(tₚ) = 1 − p, take the logarithm and solve for time. For B10 life enter p = 0.10.',math:String.raw`t_p=\eta[-\ln(1-p)]^{1/\beta}`},
         {text:'At a fixed scale and small p, a larger β pushes early quantiles closer to η. Changing the estimated slope can therefore change a low-percentile decision substantially while all fitted curves cross the same characteristic point.'},
-        {text:'For an item already in service at age t, use S(t + s)/S(t) for an additional interval s. This ratio depends on starting age whenever β differs from one. Compare this conditional probability with survival of a new unit over the same duration.'},
+        {text:'For an item already in service at age t, use S(t + s)/S(t) for an additional interval s. This ratio depends on starting age whenever β differs from one. For example, raising a component’s age from η/2 to η adds cumulative hazard 1 − (1/2)ᵝ. The first half of that mission adds only (1/2)ᵝ. For β > 1 the second increment is larger.'},
       ]},
     {title:'Inspect the fit and its limitations',steps:[
         {text:'Transform positive times and estimated survival levels strictly between zero and one. A two-parameter Weibull model gives a straight line in the following coordinates, with slope β. Take time ratios against a fixed reference t₀ so logarithm arguments are dimensionless.',math:String.raw`\ln[-\ln S(t)]=\beta\ln(t/t_0)-\beta\ln(\eta/t_0)`},
@@ -71,9 +71,9 @@ export default {
   assignment:{title:'Review a proposed early replacement time',brief:'A supplier gives characteristic life η = 2000 h and estimates β = 2 from a small test. For sensitivity only, also consider β = 1.5 and 2.5 at the same η. A planner proposes a 400 h replacement age and seeks no more than 5% failures before replacement for a fresh unit. Assume identical duty and no repair before 400 h.',
     deliverables:['Compute the B5 time in all three cases and screen the proposed age.','Compare the three estimates of survival through 1000 h and the conditional probability of reaching 2000 h from 1000 h.','Describe what evidence would convert this sensitivity study into a defensible statistical recommendation.'],
     review:[
-        {text:'Using η[−ln(0.95)]^(1/β), the B5 values for β = 1.5, 2 and 2.5 are about 276.10, 452.96 and 609.61 h. The 400 h proposal fails for the lowest shape and passes for the other two.'},
+        {text:'Using η[−ln(0.95)]^(1/β), the B5 values for β = 1.5, 2 and 2.5 are about 276.10, 452.96 and 609.61 h. At 400 h compute 1 − exp[−(400/2000)ᵝ]. Predicted failure fractions are about 8.56%, 3.92% and 1.77%, respectively. The first exceeds 5% and the other two fall below it.'},
         {text:'First-interval survival is about 0.7022, 0.7788 and 0.8380. Corresponding second-interval conditional survival is about 0.5239, 0.4724 and 0.4390.'},
-        {text:'Each pair multiplies to exp(−1). The higher shape shifts more failures into the later interval in this comparison.'},
+        {text:'Each pair multiplies to exp(−1). For β = 2.5, the fraction of original units failing in the second interval is about 0.8380 − 0.3679 = 0.4701. The failure fraction among its starters is instead 1 − 0.4390 = 0.5610.'},
         {text:'Request raw time, censoring and mechanism records. Assess a compatible population model, the joint uncertainty in shape and scale, and the resulting lower confidence bound on the early quantile. The three hypothetical shapes do not establish confidence coverage.'},
       ]},
   readings:[

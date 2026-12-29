@@ -129,3 +129,14 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
   .study-print .design-page .study-print-lines i{height:16pt}
 }
 .degree .original-reply{overflow-wrap:anywhere;white-space:pre-wrap}
+
+.guided-example>summary span{color:var(--oxide)}
+.guided-example .example-walk{padding-block:1rem;gap:1.5rem}
+.example-decision{background:var(--wash);padding:clamp(1.15rem,3vw,2rem)}
+.example-decision .choices label{border-color:var(--rule);background:transparent}
+.example-decision .choices input{flex:none}
+.example-response{min-width:0}
+.choice-reason{border-left:.19rem solid var(--oxide);padding-left:1rem}
+.choice-reason .fold{margin-top:.6rem}
+.choice-reason .fold .stack{padding:.55em 0}
+@media(max-width:500px){.example-decision .choices label{padding-inline:.45rem}.example-decision .actions{gap:.5rem}}

@@ -10,7 +10,7 @@ export default {
     s('Match the load in both time and temperature',
       t('A combined heat and power plant exports electricity and delivers heat to another process. A meter on the recovery exchanger measures what leaves the engine. A meter at the process measures what the user can take. Between them lie pipe losses, bypasses, shutdowns and supply-temperature limits.'),
       t('In each interval, first identify recoverable heat that meets the required temperature and pressure after distribution losses. Without storage or export, credit only the smaller of eligible supply R and demand D.',String.raw`H_{{\rm use},i}=\min(R_i,D_i),\qquad H_{{\rm backup},i}=\max(0,D_i-R_i)`),
-      t('These quantities can be rates or interval energies if used consistently. A supply at 65 °C may serve a wash tank directly but cannot passively supply a process that must receive heat at 90 °C. A lower-temperature preheat service would need its own balance.')),
+      t('For constant rates within a block, match the rates first and then multiply by duration. Matching two energy totals is valid only when their timing permits that delivery. An hour of supply followed by an hour of demand cannot exchange heat without storage. A supply at 65 °C may serve a wash tank directly but cannot passively supply a process that must receive heat at 90 °C. A lower-temperature preheat service would need its own balance.')),
     s('Compare equal deliveries',
       t('Report electric yield separately from total useful energy fraction. Count net electric output E and delivered useful heat H, with one fuel basis F. The sum credits thermal and electric energy equally, so retain the individual values.',String.raw`\eta_e=\frac{E}{F},\qquad \eta_{\rm total}=\frac{E+H}{F}`),
       t('A reference system meeting these exact services separately uses an electric supply with delivered efficiency ηe,ref and a boiler with delivered efficiency ηb. Use common fuel-energy conventions and include distribution losses once.',String.raw`F_{\rm ref}=\frac{E}{\eta_{e,\rm ref}}+\frac{H}{\eta_b},\qquad S=1-\frac{F}{F_{\rm ref}}`),
@@ -21,7 +21,7 @@ export default {
       t('A positive saving presumes an actual sink for the extra heat. During a shutdown the same extraction would sacrifice electricity for a product the site cannot use.'))
   ],
   worked:[
-    ex('Find the hidden boiler load','A recovery plant can deliver 100 kW on each of two 4 h shifts. Process demand is 160 kW on the first and 40 kW on the second. There is no store.',[
+    ex('Find the hidden boiler load','A recovery plant can deliver 100 kW on each of two 4 h shifts. Process demand is 160 kW on the first and 40 kW on the second. There is no store. Determine useful recovery, required backup heat and unused recovery for the two shifts.',[
       t('Available and requested energy are both 800 kWh. The first shift accepts 400 kWh, the second accepts 160 kWh.'),
       t('Useful recovery totals 560 kWh. Backup supplies 240 kWh during the first shift, and 240 kWh is unused during the second.')],
       'Moving the second shift surplus to the first would require stored energy from an earlier period.'),
@@ -29,7 +29,7 @@ export default {
       t('Total useful energy fraction is 73%. The separate supply requires 32/0.40 + 41/0.82 = 130 MWh of fuel.'),
       t('The saving is 30 MWh or 30/130 ≈ 23.08% of the reference.')],
       'Use the reference fuel as the denominator when quoting a reduction from the reference.'),
-    ex('Test a steam extraction','Additional useful heat of 100 kWh costs 20 kWh of electrical output and 10 kWh extra fuel. Reference electricity is 40% efficient and the boiler is 80% efficient.',[
+    ex('Test a steam extraction','Additional useful heat of 100 kWh costs 20 kWh of electrical output and 10 kWh extra fuel. Reference electricity is 40% efficient and the boiler is 80% efficient. Keeping process service and electric delivery fixed, how much primary energy does extraction save?',[
       t('The boiler would need 125 kWh fuel. Replacing the lost power needs 20/0.40 = 50 kWh fuel.'),
       t('After the extra plant input the net saving is 125 − 50 − 10 = 65 kWh fuel.')],
       'With fixed power loss and fuel increase, useful delivery must exceed 0.80 × 60 = 48 kWh to save fuel.')
@@ -53,6 +53,6 @@ export default {
     ['Compute the matched thermal rate, reference fuel and hourly fuel saving in each block.','Compare a continuous day with a daytime-only schedule on an equal-service basis.','Find the break-even thermal demand and state which assumptions might change the schedule.'],
     [t('By day the unit displaces 80/0.40 + 110/0.80 = 337.5 kW fuel. The 20 kW remaining heat demand is served identically in either case. The saving is 97.5 kW fuel. By night it displaces only 231.25 kW, so the saving is −8.75 kW.'),
      t('Continuous operation saves 12(97.5 − 8.75) = 1065 kWh fuel each day. Daytime-only operation saves 1170 kWh, a further reduction of 105 kWh.'),
-     t('Break-even useful heat is (240 − 80/0.40) × 0.80 = 32 kW. A costly restart, changes in the electricity source or a store with verified capacity may change the choice.')]),
+     t('Break-even useful heat is (240 − 80/0.40) × 0.80 = 32 kW. If the daytime-only schedule requires one extra start per day, 105 kWh of start fuel would exactly erase its advantage. A different marginal electricity supply or a store with verified capacity and losses could also change the decision.')]),
   readings:[reading("US EPA · Expressing CHP efficiency","https://www.epa.gov/sites/default/files/2015-07/documents/catalog_of_chp_technologies_appendix_a_expressing_chp_efficiency.pdf",'Distinguish the useful thermal output from all heat recoverable at the plant.'),reading("MIT Unified Engineering · 3.7.4 MIT Cogenerator","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html",'Trace the electricity and thermal products of a cogeneration plant.'),reading("US Department of Energy · Thermal energy storage","https://www.energy.gov/sites/default/files/2021/03/f83/Thermal_Energy_Storage_Fact_Sheet.pdf",'Examine when storage can reduce a mismatch between generation and demand.')]
 } satisfies Week

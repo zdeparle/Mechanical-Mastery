@@ -249,13 +249,13 @@ print(assigned)`,
     ],
     review: [
       {
-        text: 'There are 24 return trips. The return contribution is 0.45 kg CO₂-equivalent per delivery and washing adds 0.09, for 0.54 recurring. Disposable totals are 1440 kg CO₂-equivalent and 360 L of water.',
+        text: 'At 50 successful deliveries per return, 1200 deliveries require 24 trips. Each trip contributes 30(0.75) = 22.5 kg CO₂-equivalent. The fleet total is 540 kg CO₂-equivalent. The return contribution is 0.45 kg CO₂-equivalent per delivery and washing adds 0.09, for 0.54 recurring. Disposable totals are 1440 kg CO₂-equivalent and 360 L of water.',
       },
       {
-        text: 'At 24 uses, 50 crates contribute 630 kg fixed plus 648 recurring, totaling 1278 kg CO₂-equivalent and 2650 L of water. At 16 uses, 75 crates give 1593 kg CO₂-equivalent and 2775 L. The shorter life reverses the climate ranking.',
+        text: 'At 24 uses, 50 crates contribute 630 kg fixed plus 648 recurring, totaling 1278 kg CO₂-equivalent and 2650 L of water. At 16 uses, 75 crates give 1593 kg CO₂-equivalent and 2775 L. Full return loads remain possible. Divide the crates into three groups of 25 and rotate the pairs AB, BC and CA eight times. Each group completes 16 trips. Per delivery the 24-use case gives 1.065 kg CO₂-equivalent and about 2.208 L of water. The 16-use case gives 1.3275 kg CO₂-equivalent and 2.3125 L. The shorter life reverses the climate ranking relative to 1.20 kg per disposable package.',
       },
       {
-        text: 'The repeating threshold is n greater than 12.6/(1.20 − 0.54) ≈ 19.09, so at least 20 full uses. Neither reuse scenario improves water use. Request completed-trip histories, actual truck occupancy, retirement reasons and wash records. Report both indicators and the consequences of water scarcity separately.',
+        text: 'The repeating threshold is n greater than 12.6/(1.20 − 0.54) ≈ 19.09, so at least 20 full uses. At 24 uses the climate indicator falls by 162 kg CO₂-equivalent over the campaign while water use increases by 2290 L. At 16 uses the disposable is lower on both measures. Request completed-trip histories, actual truck occupancy, retirement reasons and wash records. Report both indicators and the consequences of water scarcity separately.',
       },
     ],
   },

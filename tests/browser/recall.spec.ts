@@ -139,3 +139,32 @@ test('home resumes a saved lesson without projecting coursework onto workshop ma
   await expect(p.locator('main')).toContainText('Start with calculus and physics')
   await expect(desk).toHaveCount(0)
 })
+
+test('a corrected unit keeps the earlier response out of the active schedule',async({page:p})=>{
+  const archived='coursework:computing:11:recall-70db727e3330-a-'
+  const at=Date.now()
+  const entries=[
+    {key:archived+'opened',at:at-100,rev:'opened',value:{from:at-500,due:1,offset:0}},
+    {key:archived+'answer',at,rev:'old',value:{entry:'277.15 K',confidence:'sure',helped:false,skipped:false,offset:0,wait:7}}
+  ]
+  await p.setViewportSize({width:320,height:730})
+  await p.goto('/settings')
+  await p.getByLabel('Progress export').setInputFiles({
+    name:'earlier.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({app:'mechanical-mastery',schema:2,entries}))
+  })
+  await button(p,'Merge work').click()
+  await expect(p.locator('#data')).toContainText('2 records')
+  await p.goto(path)
+  await expect(p.locator('.recall-counts dd').first()).toHaveText('0')
+  await p.getByRole('link',{name:/Computing for engineers · Week 11 · First return/}).click()
+  await expect(p.locator('main')).toContainText('interpret C as a temperature')
+  await expect(p.locator('.original-reply')).toHaveText('277.15 K')
+  await expect(p.locator('main')).not.toContainText('Pump samples')
+  await expect(p.getByRole('button',{name:'Check answer'})).toHaveCount(0)
+  await p.reload()
+  await expect(p.locator('.original-reply')).toHaveText('277.15 K')
+  await p.goto(path+'?round=70db727e3330-b')
+  await expect(p.locator('main')).not.toContainText('Pump samples')
+  await expect(p.locator('main')).not.toContainText('277.15 K')
+})

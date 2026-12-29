@@ -4,7 +4,7 @@ import type {Exercise} from './types'
 // prompt identifies the question across devices, readers and worksheets.
 // The value stored for a selection is still its original index. Neither the
 // key nor the wording or length of an option affects its position.
-export function displayed(task:Extract<Exercise,{kind:'choice'}>){
+export function displayed<T extends Pick<Extract<Exercise,{kind:'choice'}>,'options'|'prompt'>>(task:T){
   let state=2166136261
   for(const letter of task.prompt)state=Math.imul(state^letter.codePointAt(0)!,16777619)
   function next(){

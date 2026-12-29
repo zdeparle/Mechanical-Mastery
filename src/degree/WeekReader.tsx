@@ -8,10 +8,13 @@ import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
 import {isDesign,fromLesson} from './project/brief'
 import {entryPath} from './entry/record'
+import {guidedAt,exampleId} from './tutorial/record'
+import {Guide} from './tutorial/Guide'
 import {Worksheet} from './Worksheet'
 import {titleFor} from '../course/catalog'
 import {href,findCourse} from './catalog'
 import {termUrl} from './term'
+import {recordPath} from './record/path'
 import {caseFor,caseUrl} from './cases/record'
 import {investigationFor,labUrl} from './labs/record'
 import {weeks} from './editions'
@@ -136,6 +139,7 @@ function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
 
 function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   const db=useVault()
+  const example=guidedAt(row.course,row.id)
   const answers=row.problems.map((_,i)=>practiceWork(db,problemKey(row,i)))
   const attempts=answers.filter(w=>w?.tries).length
   const first=answers.filter(w=>w?.first==='met').length
@@ -145,6 +149,12 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
       <span className="mini">This week</span>
       {unit.sections.map((s,i)=><Link key={s.title} href={'#idea-'+(i+1)}>{s.title}</Link>)}
       <Link href="#examples">Worked examples</Link>
+      {example&&<Link href={'#'+exampleId(example.example)} onClick={event=>{
+        // Reopening the same fragment does not fire a new hashchange.
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||location.hash!==event.currentTarget.hash)return
+        const fold=document.getElementById(exampleId(example.example))?.querySelector('details')
+        if(fold)fold.open=true
+      }}>Try example {example.example} step by step</Link>}
       <Link href="#problems">Problem set</Link>
       <Link href="#assignment">Take-home assignment</Link>
       <Link href="#readings">Further reading</Link>
@@ -164,6 +174,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
 
 export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
   const course=findCourse(row.course)!
+  const guided=guidedAt(row.course,row.id)
   const study=investigationFor(row.course,row.id)
   const extended=caseFor(row.course,row.id)
   const next=weeks.find(r=>r.course===row.course&&Number(r.id)===Number(row.id)+1)
@@ -175,7 +186,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
       <Tag>Term {course.term} / Week {row.id}</Tag>
       <h1>{u.title}</h1>
       <p className="lead">{u.question}</p>
-      <div className="actions"><Link href="#problems">Go to problems</Link>{row.id==='01'&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
+      <div className="actions"><Link href="#problems">Go to problems</Link>{row.id==='01'&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link><Link href={recordPath(course.id)}>Course record</Link></div>
     </div>
     <div className="degree-spread">
       <Sidebar row={row} unit={u}/>
@@ -192,8 +203,11 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
         <section id="examples" className="flow">
           <h2>Worked examples</h2>
           {u.worked.map((ex,i)=><section key={ex.title} id={'example-'+(i+1)} className="head-rule stack">
-            <Tag>Example {i+1}</Tag>
-            <h3>{ex.title}</h3><p>{ex.prompt}</p>
+            <div className="stack" id={guided?.example===i+1?exampleId(guided.example):undefined}>
+              <Tag>Example {i+1}</Tag>
+              <h3>{ex.title}</h3><p>{ex.prompt}</p>
+              {guided?.example===i+1&&<Guide item={guided} example={ex}/>}
+            </div>
             <Fold title="Work through the steps"><Steps rows={ex.steps}/><p className="inkline">{ex.check}</p></Fold>
           </section>)}
         </section>

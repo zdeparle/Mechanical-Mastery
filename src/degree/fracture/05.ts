@@ -14,19 +14,19 @@ export default {
       ]},
     {title:'Fit the part of the curve you can defend',steps:[
         {text:'An S–N curve associates stress with cycles to a defined endpoint at stated loading ratio, environment, surface condition and specimen preparation. Identify whether the ordinate is amplitude, range or maximum stress and whether the horizontal axis counts cycles or reversals.'},
-        {text:'On a finite interval approximated by a straight line in log stress versus log cycles, interpolate using a power law. The exponent is negative for decreasing amplitude with longer life.',math:String.raw`S=S_1\left(\frac{N}{N_1}\right)^b,\qquad b=\frac{\ln(S_2/S_1)}{\ln(N_2/N_1)},\qquad N=N_1\left(\frac{S}{S_1}\right)^{1/b}`},
+        {text:'On a finite interval approximated by a straight line in log stress versus log cycles, interpolate using a power law. Subtract the two endpoint equations on log axes. The change ln(S₂/S₁) equals b ln(N₂/N₁), so the slope b is negative when longer life corresponds to lower amplitude. Inverting the fit amplifies fractional amplitude changes by a factor 1/b to first order.',math:String.raw`S=S_1\left(\frac{N}{N_1}\right)^b,\qquad b=\frac{\ln(S_2/S_1)}{\ln(N_2/N_1)},\qquad N=N_1\left(\frac{S}{S_1}\right)^{1/b}`},
         {text:'An interrupted specimen that has not failed is a runout. Keep its observed exposure as a lower bound on life. A runout at a particular stress cannot prove infinite life, and the line fitted between two higher stresses need not extrapolate through it.'},
       ]},
     {title:'Account for a notch and a tensile bias',steps:[
         {text:'For this week use an illustrative fatigue notch sensitivity q between zero and one. It maps a theoretical elastic concentration Kₜ to a fatigue factor Kf on nominal amplitude. Use the supplied mean-stress convention separately.',math:String.raw`K_f=1+q(K_t-1)`},
-        {text:'Suppose the target curve is fully reversed, the effective tensile mean is supplied, and the exercise specifies a linear Goodman correction with ultimate strength Sᵤ. Solve for the equivalent fully reversed amplitude. The denominator must remain positive.',math:String.raw`S_{\rm eq}=\frac{K_f\sigma_{a,\rm nominal}}{1-\sigma_{m,\rm eff}/S_u}`},
+        {text:'Suppose the target curve is fully reversed, the effective tensile mean is supplied, and the exercise specifies a linear Goodman correction with ultimate strength Sᵤ. On the linear interaction diagram the ratios Kf σₐ,nominal/Sₑq and σₘ,eff/Sᵤ sum to one. Rearranging gives the equivalent fully reversed amplitude below. Require a positive denominator.',math:String.raw`S_{\rm eq}=\frac{K_f\sigma_{a,\rm nominal}}{1-\sigma_{m,\rm eff}/S_u}`},
         {text:'A curve already obtained on the production notch at the operating stress ratio may incorporate both effects. Repeating them changes its interpretation. Check peak elastic stress using the appropriate geometric or local stress model and consider strain life if the local response yields.'},
       ]},
   ],
   worked:[
     {title:'Compare two cycles of the same range',prompt:'A fully reversed specimen cycles between −160 and +160 MPa. A second unnotched specimen cycles between −40 and +280 MPa. Apply the stated tensile-mean correction with Sᵤ = 600 MPa.',
       steps:[
-        {text:'Both amplitudes equal 160 MPa. Mean stresses are 0 and 120 MPa.'},
+        {text:'Both specimens are unnotched in this comparison, so use Kf = 1. Both amplitudes equal 160 MPa. Mean stresses are 0 and 120 MPa.'},
         {text:'The first equivalent amplitude is 160 MPa. For the second it is 160/(1 − 120/600) = 200 MPa.'},
         {text:'A decreasing fully reversed S–N curve therefore predicts a shorter life for the second cycle under this model.'},
       ],check:'The second ratio is −40/280 ≈ −0.143. Its peak stress is larger even though the ranges match.'},
@@ -76,7 +76,7 @@ print(round(ratio, 3))`,output:'0.531',explain:'A 10% amplitude increase reduces
     deliverables:['Estimate equivalent amplitudes and lives for both designs. Compare them with 350000 required cycles.','A supplier instead offers a curve for the revised geometry under the exact nominal loading ratio. State which factors need rechecking before using it.','Explain what additional evidence is needed to make a reliability statement or infer remaining cycles on a part with an existing crack.'],
     review:[
         {text:'The equivalent amplitudes are 192/0.80 = 240 MPa and 180/0.80 = 225 MPa. The fitted exponent is about −0.150515.'},
-        {text:'The estimates are about 297804 and 457246 cycles. Only the revised detail clears 350000 on the stated deterministic model. The small stress reduction produces a large change in the inverted life.'},
+        {text:'The estimates are about 297804 and 457246 cycles. Only the revised detail clears 350000 on the stated deterministic model. At the required 350,000 cycles the interpolated reference amplitude is about 234.24 MPa, between 240 and 225 MPa. This independent stress comparison gives the same ranking. The 6.25% amplitude reduction raises the life estimate by about 53.5%.'},
         {text:'Check the supplier’s stress definition, treatment, residual stresses, geometry, stress ratio and endpoint. A matching nominal component curve may already include notch and mean effects.'},
         {text:'Scatter, sampling, confidence and survival assumptions are missing from a reliability claim. A part with an existing crack needs its actual defect state and a crack-growth assessment. Initiation life cannot simply be restarted.'},
       ]},

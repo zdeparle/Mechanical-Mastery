@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'At 310 K separate convection of 7.0 W from net radiation of about 5.15 W. Use absolute temperatures and subtract irradiation from emission.',
+      'Generation exceeds loss by about 5.85 W. Compare losses of about 17.15 and 18.42 W at 314 and 315 K. The increasing loss curve crosses 18 W once in that interval.',
+      'Measure the drop from the component to the exterior at operating power. Verify that several exterior locations support the uniform-shell assumption.',
+    ],
+    excerpt: 'I evaluated 12.15 W of cooling at 310 K, so this enclosure will settle there.',
+    diagnosis: 'Cooling is present at that temperature, but it carries away less power than the instrument produces.',
+    revision: 'Write storage as generation minus the two losses. Its positive sign at 310 K means the case is warming. Solve for zero storage before claiming a steady temperature.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'For the cylindrical coating k/h = 4 mm. Use convection at the actual outside radius and conduction from the wire surface. Total resistances are 10.61, 6.33 and 7.17 K/W.',
+      'At fixed wire temperature heat rates are 4.71, 7.90 and 6.97 W. The gain in outer area dominates up to 4 mm and still matters at 10 mm.',
+      'With power fixed and only one exit path, all three must reject the same steady power. The 4 mm option instead gives the smallest wire temperature rise.',
+    ],
+    excerpt: 'The 10 mm coating lies beyond the critical radius, so it insulates better than the bare wire.',
+    diagnosis: 'Passing the critical radius changes the slope of resistance with radius. It does not restore the original resistance immediately.',
+    revision: 'Compare 7.17 K/W directly with 10.61 K/W. At 50 K fixed difference the thicker coating still loses about 2.26 W more than the bare wire.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'For a 0.010 m step the source term in the second difference is 10 K. Equations 2T₁ − T₂ = 50 and 2T₂ − T₁ = 50 give 50 °C at both interior nodes.',
+      'The quadratic profile peaks at 15 mm and 51.25 °C. Exact temperatures at 10 and 20 mm can miss the peak between them.',
+      'Each face must reject 6000 W/m². The 4000 W/m² magnitude from the first interval represents its midpoint. Add 2000 W/m² generated in the outer half-cell.',
+    ],
+    excerpt: 'Both interior temperatures are equal, so the slab has a flat central region.',
+    diagnosis: 'Equal endpoint values allow curvature between them. Positive uniform generation requires a changing slope.',
+    revision: 'Evaluate the exact center rise from symmetry using 15 mm as the half-thickness. It exceeds the two interior samples by 1.25 K.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Subtract occupied base patches before adding efficiency-weighted fin area. Effective areas 0.03650 and 0.05264 m² give 35.77 and 33.16 W with the supplied coefficients.',
+      'At fixed B efficiency, equating rates requires about 19.41 W/(m²·K), above the installed 18.',
+      'Changing airflow alters fin efficiency too. Compare base rises at equal controlled power, interface condition and fan setting and check the actual flow distribution.',
+    ],
+    excerpt: 'With more fins and better fin efficiency, B must remove more heat at the same temperature.',
+    diagnosis: 'The installed coefficient drops when the array changes. Effective area alone leaves out that loss.',
+    revision: 'Compare products hA. A provides 1.022 W/K against B’s 0.9475 W/K, so A rejects more at the stated 35 K rise.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Fit the first halving of excess temperature only. A 14.43 s time constant predicts 40 and 30 °C at the reserved times. Residuals are zero and +4 K.',
+      'The late ratio of excesses is 14/20. Over 10 s that implies about 28.04 s, substantially slower than the initial fit.',
+      'Compare a local independent bath trace with simultaneous surface and internal readings. Separate a changing boundary temperature from a gradient within the sensor.',
+    ],
+    excerpt: 'The last point lies outside tolerance, so I refitted the time constant to all four readings and reported the smaller error.',
+    diagnosis: 'Refitting consumes the independent check and conceals the late change in cooling rate.',
+    revision: 'Preserve the first fit. Even taking the most favorable initial readings, its 30 s forecast reaches only 30.51 °C, below the lowest compatible observation of 33.5 °C.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The coordinate x/(2√(αt)) falls from 1 to 0.5. At 8 mm the corresponding temperatures are 154.83 and 103.28 °C. Heat flows toward negative x in the half-space.',
+      'Diffusion lengths √(αt) are 4 and 8 mm. Both exceed the 2 mm remaining to the wall’s other cooled face.',
+      'Explicit interior stability requires Δt ≤ 0.125 s at 1 mm spacing. Impose both cooled boundaries and repeat at half spacing with a reduced time step.',
+    ],
+    excerpt: 'At four seconds the diffusion length is below the 10 mm wall thickness, so the distant boundary is irrelevant.',
+    diagnosis: 'The sensor sits close to the second cooled face. That boundary can influence the sensor before cooling crosses the full wall.',
+    revision: 'Compare 4 mm with the 2 mm separation instead. A finite-wall calculation is justified already at the earlier reading.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Flow lengths 0.60 and 0.15 m give Reynolds numbers 200000 and 50000. Average Nusselt values 267.25 and 133.63 correspond to h about 12.03 and 24.05 W/(m²·K).',
+      'Apply both coefficients to the same 0.090 m² face. Rates near 37.88 and 75.77 W reflect the larger share of surface near the leading edge in the short orientation.',
+      'Check edge effects on the narrow span, inlet flow uniformity and fan performance at both orientations before transferring the two-dimensional comparison.',
+    ],
+    excerpt: 'Rotating the plate halves the Nusselt number, so I halved the heat rate.',
+    diagnosis: 'Nusselt number scales h by the streamwise length, which also changes when the plate turns.',
+    revision: 'The Nusselt number halves while its length divisor falls by four. With unchanged conductivity, h doubles. So does the ideal heat rate.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The first section halves the wall-to-bulk gap. The capacity rate 160 W/K gives hPL = 160 ln 2 ≈ 110.90 W/K and h ≈ 588.36 W/(m²·K).',
+      'The second section halves the remaining gap to 15 K, giving 60 °C at exit and 7200 W total transfer.',
+      'With wall temperature fixed, local heating weakens as the fluid approaches the wall temperature. Uniform imposed heat flux and constant capacity rate would give a linear rise.',
+    ],
+    excerpt: 'An identical added section supplies another 4800 W because the same fluid passes through it.',
+    diagnosis: 'At the new entrance the wall-to-fluid temperature difference has already halved. The second section starts with a weaker driving force.',
+    revision: 'Heat the stream from 45 to 60 °C in the second section. Its contribution is 160 × 15 = 2400 W.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The plate height gives Gr = 2.50 × 10⁸. Include Pr = 0.70 to obtain Ra = 1.75 × 10⁸.',
+      'Ri = 0.40/U² gives 10, about 1.11 and 0.10. All are flagged since the interval includes speeds from 0.20 through 2.0 m/s.',
+      'At 0.60 m/s match actual speed, inlet and wall temperatures in both directions. Compare the required power after accounting for supports and radiation.',
+    ],
+    excerpt: 'Fan reversal leaves Ri unchanged, so I expect exactly the same heat transfer.',
+    diagnosis: 'The magnitude screen uses speed squared. It cannot encode whether the imposed flow aids or opposes buoyant motion.',
+    revision: 'Mark both settings for mixed-flow analysis. Use direction as a separate experimental factor with the other conditions held fixed.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Convection removes 60 W at 355 K. The black-surface difference is about 409.86 W/m² before multiplying by area and emissivity. Net radiation is 16.39 or 65.58 W.',
+      'Compare 76.39 and 125.58 W with 110 W. Only the higher emissivity meets this nominal limit.',
+      'If surrounding surfaces exceed 355 K, net radiation enters the panel. Neither finish can then reject 110 W with 60 W of convection.',
+    ],
+    excerpt: 'I chose the high-emissivity surface for all environments because it emits more at the same temperature.',
+    diagnosis: 'The same finish also absorbs more from the surroundings under the gray-surface assumptions. Net exchange depends on both temperatures.',
+    revision: 'Use the sign of the difference of fourth powers. When the walls are hotter, increased emissivity raises the radiative heat gain and reduces net cooling.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Full condensation predicts 15.20 kW. Water gains 14.1075 kW. Divide the 1.0925 kW gap by the vapor-side prediction for 7.19%, outside the 4% rule.',
+      'If water captures all released energy at the stated pressure, 14.1075/15.20 is the condensed fraction. About 0.0719 vapor quality would remain.',
+      'Check phase independently along with flow calibration, ambient losses and inlet condition. A temperature at saturation alone cannot identify mixture quality.',
+    ],
+    excerpt: 'The heat balance tells me 7.19% of the vapor definitely leaves uncondensed.',
+    diagnosis: 'That result depends on exact flow and temperature records and on excluding other heat paths. The discrepancy itself cannot identify a phase fraction.',
+    revision: 'Report the inferred quality conditionally. Full condensation with 1.0925 kW lost elsewhere could produce the same water record.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The target 240 kW at equal 20 K end gaps needs 12 kW/K and 15 m² clean area. Both current stream balances yield 192 kW.',
+      'Present end gaps are each 32 K. Subtract inverse conductances to obtain 1/6 − 1/12 ≈ 0.0833 K/kW added total resistance.',
+      'Equal-capacity parallel flow can approach only 160 kW. Check bypass position and pressure loss at matched rates to distinguish lost active area from deposits.',
+    ],
+    excerpt: 'The current hot outlet is colder than the cold outlet. I rejected the run as physically impossible.',
+    diagnosis: 'Those outlets belong to opposite ends of a counterflow exchanger. Compare local temperatures across the same end.',
+    revision: 'At one end 100 − 68 = 32 K. At the other 52 − 20 = 32 K. Both differences drive heat from hot to cold.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The first total resistance is 200 s/m. Subtract the 100 s/m gas term and divide 0.00020 m by the remaining resistance for diffusivity 2 × 10⁻⁶ m²/s.',
+      'The second total is 150 s/m. Against 0.80/150 mol/(m²·s) the observed signed relative error is −0.0625%, inside the 1% criterion.',
+      'Even with negligible gas resistance the coating limits flux to 0.0080 mol/(m²·s). Check surface temperature and source concentration for drift.',
+    ],
+    excerpt: 'I doubled the gas coefficient, so I expected twice the first flux at the second setting.',
+    diagnosis: 'The coating and gas both resist transfer. Doubling gas conductance halves only one contribution to the total resistance.',
+    revision: 'The total falls from 200 to 150 s/m. At fixed driving difference the flux therefore rises by a factor of 4/3.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'For 50, 45 and 40 W the cabinet case roots fall in 330–331, 327–328 and 324–325 K. Add the package drops of 30, 27 and 24 K for hot spots 360.50, 354.71 and 348.87 K.',
+      'Guarded cabinet values are 362.50, 356.71 and 350.87 K. Select 40 W among the listed options. Even 50 W on the bench reaches 355.78 K after the guard.',
+      'The held-out reading minus unadjusted prediction is +1.13 K, within the 1.5 K band. Test the longest intended pulse with simultaneous case and hot-spot traces under the warmest conditions.',
+    ],
+    excerpt: 'The 45 W prediction is below 355 K so I recommended 45 W.',
+    diagnosis: 'The raw prediction is the reference for measurement comparison. The operating decision calls for an additional 2 K allowance.',
+    revision: 'Add the allowance once. At 45 W the protected comparison is 356.71 K, whereas 40 W leaves about 4.13 K of margin.',
+  },
+]

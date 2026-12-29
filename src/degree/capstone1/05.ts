@@ -25,12 +25,12 @@ export default {
       t('X pitch is 600/8,000 = 0.075 mm. Y pitch is 400/3,000 ≈ 0.133 mm.'),
       t('The Y pitch exceeds 0.100 mm even though the total count is 24 million.')],
       'Discarding edge pixels would leave still fewer samples across the same field.'),
-    ex('Test a bridge','Allow 18 s overall with 5 s assigned to all noncruise events. Camera limit is 600 Hz at 0.100 mm pitch and exposure is 0.40 ms. Travel during exposure is limited to 25 µm.',[
+    ex('Test a bridge','Allow 18 s overall with 5 s assigned to all noncruise events. Over the 600 mm field the camera accepts at most 600 lines/s at 0.100 mm pitch. Each exposure lasts 0.40 ms and allows 25 µm of travel. What range of constant speeds works, and does 50 mm/s lie inside it?',[
       t('Lower speed is 600/13 = 46.154 mm/s. Motion imposes 0.025/0.00040 = 62.5 mm/s. Sampling imposes 60 mm/s.'),
       t('The intersection spans about 46.154 to 60 mm/s. A 50 mm/s study point is feasible on these three checks.')],
       'The noncruise allowance and illumination still need support.'),
     ex('Give a shuttle room','A 640 mm long translating bed moves a total of 610 mm between extremes. Its projected footprint must fit 1,200 mm along the translation axis without overhang.',[
-      t('The union of the two end positions spans 640 + 610 = 1,250 mm.'),
+      t('In a coordinate fixed to the bay, the two extreme bed intervals can be written [0,640] and [610,1250] mm. Their union spans 1250 mm.'),
       t('The bed alone exceeds the available length by 50 mm, before any enclosure allowance.')],
       'The stationary bed remains in contention on this constraint.')
   ],
@@ -48,7 +48,7 @@ export default {
   assignment:assignment('Eliminate one concept fairly','Compare a single 6,400 × 3,800 usable area image, a bridge limited to 480 lines/s at 0.100 mm pitch, and a shuttle needing 1,250 mm in a 1,200 mm bay. Use the full 600 × 400 mm field. The bridge has 5 s noncruise time, 0.50 ms exposure and an 18 s pass limit. Keep the 25 µm motion limit.',
     ['Draw a functional sketch for each and derive a feasibility test.','Report the width of the allowable bridge speed interval.','Propose one revision to a rejected option and one test of the surviving option.'],[
       t('The area image gives 0.09375 and 0.10526 mm pitches. The second exceeds the limit. The shuttle exceeds the bay by 50 mm.'),
-      t('Bridge speed must reach 600/13 = 46.154 mm/s. Blur caps it at 50 mm/s and acquisition at 48 mm/s. The common interval is about 1.846 mm/s wide.'),
-      t('A sensor with at least 4,000 usable transverse samples could restore the area concept. For the bridge, challenge the assumed 5 s allowance with file verification delays and motion ramps at both ends of the proposed range.')]),
+      t('Bridge speed must reach 600/13 = 46.154 mm/s. Blur caps it at 50 mm/s and acquisition at 48 mm/s. The feasible interval is [600/13, 48] mm/s, about 1.846 mm/s wide. At 47 mm/s the trial takes 5 + 600/47 ≈ 17.77 s, requests 470 lines/s and moves 23.5 µm per exposure. The 50 mm/s reference from the earlier example would exceed this variant’s camera limit.'),
+      t('Keeping at least 6000 usable X samples and increasing usable Y samples to at least 4000 could restore the area concept. Verify corrected edge coverage and repeat the reader test for the new sensor. For the bridge, challenge the assumed 5 s allowance with file verification delays and motion ramps at both ends of the proposed range.')]),
   readings:[reading("MIT · Concept generation","https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/aa38be3463667d088c7a51c73712382e_clas7_cncpt_genr.pdf",'Compare decomposing a functional problem with drawing a complete product first.'),reading("MIT · Product design and development notes","https://live.ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/lecture-notes/",'Find how early concept work changes the evidence needed for selection.')]
 } satisfies Week

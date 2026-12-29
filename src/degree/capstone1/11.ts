@@ -13,7 +13,7 @@ export default {
       t('Ask first whether the hazardous interaction can be removed by design. Then consider a different operating principle, separation and engineered controls before relying on instructions. A project review must refer actual machine safety decisions to qualified people with the applicable requirements and physical evidence.')),
     s('Bound what happens before rest',
       t('In an illustrative fault model speed stays at v for detection and response delay d. Deceleration then has magnitude at least a until rest. With no further drive or rebound the resulting forward travel is bounded above.',String.raw`s_{\mathrm{fault}}\le vd+\frac{v^2}{2a}`),
-      t('If forward acceleration A can continue during the delay, integrate that phase and update the braking speed. The delayed speed enters quadratically.',String.raw`s_{\mathrm{model}}=vd+\tfrac12Ad^2+\frac{(v+Ad)^2}{2a}`),
+      t('If constant forward acceleration A continues for d seconds, the speed at the changeover is v + Ad. The area under the speed trace before braking is d times the mean of v and v + Ad. Add the triangular braking area for constant deceleration a. The delayed speed enters quadratically.',String.raw`s_{\mathrm{model}}=vd+\tfrac12Ad^2+\frac{(v+Ad)^2}{2a}`),
       t('Include position uncertainty, compliance, relevant direction and starting point in the review. A planned 5 mm deceleration ramp is a trajectory choice. A possible fault at another position has its own distance requirement. Neither calculation establishes protective separation for a person.')),
     s('Draw the common cause',
       t('Suppose two diagnostic channels each miss a fault with conditional probabilities p and q when their common supply is healthy. Assume conditional independence in that state. With probability c the common cause defeats both. Partition by the common event.',String.raw`P(\mathrm{both\ miss})=c+(1-c)pq`),
@@ -22,7 +22,7 @@ export default {
   ],
   worked:[
     ex('Count the whole delay','At 50 mm/s the illustrative monitor samples every 20 ms. Decision and response take up to 60 ms more. Use 250 mm/s² deceleration after the response and constant speed until then.',[
-      t('A missed sample can add a full 20 ms. Total delay is 0.080 s and travel during delay is 4 mm.'),
+      t('An event just after a sample can wait nearly 20 ms for the next reading. Use a full period as a bound and assume every scheduled reading arrives. Total delay is 0.080 s and travel during delay is 4 mm.'),
       t('The braking distance is 50²/(2 × 250) = 5 mm. Modeled total is at most 9 mm.')],
       'This already exceeds the nominal 5 mm ramp distance.'),
     ex('Challenge a frozen-speed assumption','In the same model forward acceleration could continue at 100 mm/s² during the 0.080 s delay. Use the same subsequent deceleration.',[
@@ -31,7 +31,7 @@ export default {
       'The largest change comes from braking at the higher starting speed.'),
     ex('Find the dominant failure path','Two checks each miss 1% of cases independently when their shared clock works. In 0.2% of all cases a shared clock fault defeats both.',[
       t('The joint miss probability is 0.002 + 0.998 × 0.01² = 0.0020998.'),
-      t('This is 0.20998%, well above the 0.01% estimate obtained by ignoring the shared path.')],
+      t('In ten million simulated cases, expect 20,000 shared misses plus 998 misses when the clock works. That is 0.20998% overall, compared with 0.01% if the clock always works.')],
       'These are assumed teaching probabilities per case.')
   ],
   practice:[
@@ -48,7 +48,7 @@ export default {
   assignment:assignment('Present a fault review','A simulated stale-position event occurs at 55 mm/s with 12 mm of modeled runway. Delay can reach 0.10 s at constant speed. Guaranteed modeled deceleration after that delay is 220 mm/s². The actual start can be 1 mm farther forward than the recorded position used to compute that runway. File identity and illumination both use the same controller state.',
     ['Draw two consequence chains and one shared dependency.','Calculate the modeled overrun including position error.','Specify an architectural change and a purely simulated challenge that could expose a remaining defect.'],[
       t('Stale position can duplicate lines in an apparently complete image and leave a light command active. A separate issue is the relation between actual motion and reported rest. Keep those consequences distinct.'),
-      t('Travel is 5.5 + 55²/440 = 12.375 mm. Adding 1 mm requires 13.375 mm in this model, which exceeds available runway by 1.375 mm.'),
+      t('With the slowest allowed braking, the model gives a maximum travel of 5.5 + 55²/440 = 12.375 mm. At the most advanced starting point only 11 mm remains. Adding 1 mm requires 13.375 mm in this model, which exceeds available runway by 1.375 mm.'),
       t('Reconsider the permitted motion region and separate data validity from the motion report. Replay a frozen packet with advancing independent reference positions. Require invalid file status and explicit recovery. Escalate physical safeguarding and fault response for qualified review.')]),
   readings:[reading("NIOSH · Prevention through design","https://www.cdc.gov/niosh/ptd/process/index.html",'Identify an opportunity to remove exposure through the design itself.'),reading("NIOSH · Hierarchy of controls","https://www.cdc.gov/niosh/hierarchy-of-controls/about/",'Compare controls by how much they rely on a person remembering a step.'),reading("NIST · Redundant systems","https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",'Locate the independence assumption in a redundant-system model.')]
 } satisfies Week

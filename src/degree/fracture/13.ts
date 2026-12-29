@@ -9,7 +9,7 @@ export default {
     {title:'Trace a loss of function in both directions',steps:[
         {text:'A failure modes and effects analysis starts with an item and its required function. Describe a specific departure such as a valve failing to close on command. Identify the immediate effect, the effect one level higher and the consequence for the mission. Include the operating phase.'},
         {text:'Keep cause, mode and effect in separate fields. A worn guide can be a cause of sticking. Sticking can be the valve mode that permits continued flow. Continued flow can be a local effect or a system hazard depending on the connected process.'},
-        {text:'A fault tree starts from a defined undesirable outcome and works toward combinations of contributing events. Use an OR when any input suffices and an AND when all inputs must occur. Repeated appearances of the same underlying event must preserve its identity.'},
+        {text:'A fault tree starts from a defined undesirable outcome and works toward combinations of contributing events. Use an OR when any input suffices and an AND when all inputs must occur. A repeated event keeps the same identity everywhere in the tree. If two branches fail on either a common outage C or their respective faults A and B, losing both means C occurs or both A and B occur. Counting two copies of C as independent would give a different result.'},
         {text:'Prioritize severe consequences and single points of failure explicitly. Ordinal scores may help structure discussion, but products of rating labels do not automatically represent physical event probabilities or expected losses.'},
       ]},
     {title:'Define what a change should alter',steps:[
@@ -29,7 +29,7 @@ export default {
         {text:'The contribution from missed detection is 0.01(0.05) = 0.0005.'},
         {text:'The contribution from ineffective response after detection is 0.01(0.95)(0.20) = 0.0019.'},
         {text:'Total loss probability is 0.0024, or 0.24%. The larger remaining contribution follows a successful detection.'},
-      ],check:'Making detection perfect alone leaves 0.20% mission loss in this model. A response improvement deserves investigation.'},
+      ],check:'Making detection perfect alone leaves 0.20% mission loss. Making the response perfect at the original detection level leaves just 0.05%. A response improvement deserves investigation.'},
     {title:'Interpret paired evidence',prompt:'Ten independent matched pairs compare an old and a revised notch. The revised part has lower measured peak strain in nine pairs and higher strain in one. No ties occur. Lower strain was the prespecified direction. Evaluate a one-sided fair-sign test.',
       steps:[
         {text:'Under the null there are 2¹⁰ equally probable sign patterns. Exactly nine favorable signs can occur ten ways.'},
@@ -73,8 +73,8 @@ export default {
     deliverables:['Calculate the one-sided sign probability and the mean paired change. Count revised parts exceeding the requirement.','Build a mode and effects record covering reversal, mount motion, the measurement consequence and at least one alternative cause.','Write a decision separating evidence of improvement, compliance and fleet performance. Specify a test that checks the proposed mechanism more directly.'],
     review:[
         {text:'Seven of eight pairs improve. The fair-sign tail is (8 + 1)/256 = 0.03515625. The signed differences sum to −49 μm, giving a mean change of −6.125 μm.'},
-        {text:'Three revised readings, 52, 55 and 51 μm, exceed the limit. A trend toward improvement can coexist with observed failures of the specified requirement.'},
-        {text:'One path is loss of retained preload, interface slip on reversal and an erroneous sensor datum. A compliant bracket or reference drift could also alter observed position. Measure joint slip directly while recording clamp and output motion under controlled reversing load.'},
+        {text:'Three revised readings, 52, 55 and 51 μm, exceed the limit. Pairs 2, 4 and 7 improve by 8, 7 and 6 µm, respectively, yet each revised reading still exceeds 50 µm. A sign comparison rewards improvement even when it falls short of the specification.'},
+        {text:'One path is loss of retained preload, interface slip on reversal and an erroneous sensor datum. A compliant bracket or reference drift could also alter observed position. Measure retained preload, relative slip across the joint and sensor output during matched reversals. A slipping joint predicts a step in the relative reading. An elastic bracket can change output while the faces remain fixed and return on unloading. Include an unloaded reference to check drift.'},
         {text:'The data support further study of the revision and fail to demonstrate universal compliance. A fleet claim requires a defined mission population, representative service conditions and a suitable reliability assessment.'},
       ]},
   readings:[

@@ -21,11 +21,11 @@ export default {
       t('A temperature program must satisfy every station. Check terminal approach, available branch pressure, minimum stable source flow and equipment operating limits before ranking energy use. Recalculate at part load with the actual control rule.'))
   ],
   worked:[
-    ex('Explain a large meter reading','A customer needs 420 kW. Use cp = 4.2 kJ/(kg K) and density 1000 kg/m³. Compare 10 K and 5 K water temperature drops.',[
+    ex('Explain a large meter reading','A customer needs 420 kW. Use cp = 4.2 kJ/(kg K) and density 1000 kg/m³. Compare required flow for 10 K and 5 K water temperature drops. If resistance is purely quadratic and efficiency is unchanged, how does pump input change?',[
       t('For 10 K, mass flow is 420/(4.2 × 10) = 10 kg/s. Volume flow is 0.010 m³/s or 10 L/s.'),
       t('At 5 K the required volume flow is 20 L/s. A purely quadratic resistance now requires four times the pressure difference.')],
-      'The thermal duty stays fixed. The increase in pumping power follows from two changes, in flow and pressure.'),
-    ex('Retain the terminal differential','At 20 L/s a circuit needs 120 kPa for friction plus a fixed 40 kPa across its terminal. Reduce flow to 10 L/s at unchanged efficiency 0.70.',[
+      'The thermal duty stays fixed. At half the temperature drop, double the flow and four times the pressure difference require eight times the pump input at fixed efficiency.'),
+    ex('Retain the terminal differential','At 20 L/s a circuit needs 120 kPa for friction plus a fixed 40 kPa across its terminal. Assume line friction scales with flow squared. Reduce flow to 10 L/s at unchanged efficiency 0.70. Compare pump input at the two flows.',[
       t('Friction drops to 120/4 = 30 kPa. Total pressure decreases from 160 to 70 kPa.'),
       t('Inputs are 160 × 0.020/0.70 ≈ 4.57 kW and 70 × 0.010/0.70 = 1.00 kW.')],
       'The ratio is 0.21875, higher than the pure friction prediction of 0.125.'),
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Review a proposed supply reset','A district customer needs 840 kW. Scheme A achieves 10 K at the customer and loses 24 kW in the lines. B achieves 15 K and loses 48 kW. Use cp = 4.2 kJ/(kg K), density 1000 kg/m³, and combined pump efficiency 0.75. Line friction is 180 kPa at 20 L/s and scales quadratically. Maintain 45 kPa across the terminal. Heating COP is 4.0 for A and 3.8 for B. Neglect pump heat.',
     ['Find both flows, head requirements in pressure units and pump inputs.','Choose a scheme by site electricity and find the COP needed for B to break even.','Name a field measurement that challenges the assumed temperature program.'],
     [t('Flows are 20 and 13.333 L/s. A requires 225 kPa. B requires 45 + 180(2/3)² = 125 kPa. Pump inputs are 6.000 and about 2.222 kW.'),
-     t('Total A input is 864/4 + 6 = 222 kW. B uses 888/3.8 + 2.222 ≈ 235.91 kW. Choose A. At fixed flow and losses, B needs COP 888/(222 − 2.222) ≈ 4.04 to tie.'),
+     t('Total A input is 864/4 + 6 = 222 kW. B uses 888/3.8 + 2.222 ≈ 235.91 kW. Choose A. At fixed flow and losses B must satisfy 888/COP + 2.222… = 222 kW. The tie is at COP ≈ 4.040445. At 4.04 the rounded setting still draws about 222.024 kW.'),
      t('Measure both terminal temperatures and branch flow simultaneously at the required load. If the exchanger cannot sustain the proposed 15 K drop, B must be recalculated even before the electrical comparison.')]),
   readings:[reading("US Department of Energy · Improving pumping system performance","https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf",'Look for restrictions on applying affinity laws to a complete pump system.'),reading("MIT Unified Engineering · 18.5 Heat Exchangers","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node131.html",'Check heat transfer and approach temperatures at a terminal.'),reading("MIT Unified Engineering · 2.5 Control volume form of the conservation laws","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node19.html",'Identify which heat transfers belong to a loop balance.')]
 } satisfies Week

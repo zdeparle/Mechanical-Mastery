@@ -51,8 +51,8 @@ export default {
     ),
     num(
       'Under base automation, what is the signed daily public net value?',
-      'Daily net value in USD',
-      '',
+      'Daily net value',
+      'USD',
       87.5,
       0.005,
       'Assign the fee once as a payment and once as a receipt before consolidating the two accounts.',
@@ -74,8 +74,8 @@ export default {
     ),
     num(
       'Under the revised proposal what is the operator’s daily net outlay?',
-      'Daily outlay in USD',
-      '',
+      'Daily outlay',
+      'USD',
       225,
       0.005,
       'Use the cost of the added staffing. Fee revenue now comes only from mobile tickets.',

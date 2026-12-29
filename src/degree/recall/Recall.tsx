@@ -10,6 +10,8 @@ import {outcome} from '../entry/record'
 import {recallSets} from '../returns'
 import {useToday} from './Reminder'
 import {topics} from './queue'
+import {earlierRounds} from './archive/read'
+import {EarlierList,EarlierResponse} from './archive/Archive'
 import {early,elapsed,firstLook,plan,planReply,recallPath,roundId,roundPath,slot,trail,
   type Round,type Topic} from './record'
 import type {RecallPair} from './types'
@@ -131,6 +133,7 @@ function Schedule({list,missing}:{list:ReturnType<typeof plan>,missing:boolean})
         </section>}
         <Enroll/>
         <Past rows={history}/>
+        <EarlierList/>
       </div>
     </div>
   </article>
@@ -192,5 +195,7 @@ export default function Recall(){
   const id=query.get('round')
   const round=id&&[...list.ready,...list.more,...list.history].find(r=>r.opened&&roundId(r)===id)
   if(round)return <Selected key={roundId(round)} round={round} next={list.ready[0]}/>
+  const earlier=id&&earlierRounds(db).find(r=>r.id===id)
+  if(earlier)return <EarlierResponse row={earlier}/>
   return <Schedule list={list} missing={!!id}/>
 }

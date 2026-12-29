@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'The service starts with an identified expendable facsimile and ends with the correct accepted file and station ready again. Include loading, acquisition, return, review and any rework.',
+      'Identify what the custodian permits, what the operator must deliver and all 12 details the reader must recognize. Ask who judges a disputed mark and how an identity mismatch is handled.',
+      'The serial baseline is 120 s against 90 s available. Even eliminating the entire 20 s acquisition leaves 100 s per sheet. Check proposed overlap and unmeasured rework.',
+    ],
+    excerpt: 'I assigned the full 30 s saving to a faster scanner because acquisition is the function we can redesign.',
+    diagnosis: 'The present acquisition consumes only 20 s. Even an instantaneous scan leaves more work than the available service time.',
+    revision: 'At 100 s each, 36 sheets would occupy 60 min. Time review and filing separately and determine whether the operator can overlap another task without losing identity control.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Link R1 through R7 respectively to a grid and field record, held-out positions, exposure travel, park and file clocks, thermal trace, reader responses and a timed queue of distinct acceptances.',
+      'Grid pitch 0.100 mm and pass duration 17 s meet their rows. The two guarded position magnitudes 73 and 83 µm leave R2 open. No other rows or ambient extremes have been demonstrated.',
+      'Freeze the fiducial map before calibration, reader viewing conditions and exact event definitions for starting and completing the automatic pass.',
+    ],
+    excerpt: 'Both position readings are smaller than 80 µm in magnitude, so I closed R2.',
+    diagnosis: 'The stated comparison bound leaves the second position on either side of the limit. R2 requires evidence at every designated point.',
+    revision: 'Preserve −77 µm and its interval −83 to −71 µm. Mark it unresolved until a tighter measurement or revised design supports a decision.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'New class means are 82 and 134 s. At 19 clean jobs in 20 the estimate is 84.6 s. The expected queue gives 95 s or 57 min for 36 sheets.',
+      'Set 82 + 52f ≤ 90. Faint sheets may occupy about 15.38% at most under this mean-time model. Five in 36 fit and six do not.',
+      'Track sheet identities, attempts and rejection reasons alongside timestamps. Include more faint cases across shifts and reserve a consecutive later queue for evaluation.',
+    ],
+    excerpt: 'I used the 84.6 s pilot average to approve the 54 min block.',
+    diagnosis: 'The pilot contains just one faint sheet. The forecast gives faint work five times its pilot share, and its service time is substantially longer.',
+    revision: 'Weight 82 s by 0.75 and 134 s by 0.25. This yields a three-minute modeled deficit before allowing for uncertainty in the class estimates.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Trace a position count to exposure, the resulting line to the queue and receiver, and an overflow to invalid image status and operator recovery. State the clock used at each boundary.',
+      'At 550 lines/s and 8000 bytes per line, the input rate is 4.4 MB/s. A half-open 0.20 s pause adds 110 lines or 0.88 MB. Net drain 1.1 MB/s needs another 0.80 s.',
+      'Timing contributes at most 8.25 µm against 10 µm. Obtain a pause recurrence bound and account for existing traffic and overhead before declaring queue capacity sufficient.',
+    ],
+    excerpt: 'I divided 0.88 MB by 5.5 MB/s and allowed 0.16 s to empty the queue.',
+    diagnosis: 'Line acquisition continues during recovery. Only receiver capacity left after new arrivals can clear the old backlog.',
+    revision: 'Subtract 4.4 MB/s from the receiver rate. Reserve at least 0.80 s uninterrupted recovery for this isolated pause from an empty queue.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'For the area image compare 0.09375 and 0.10526 mm pitches. The transverse count fails. The shuttle exceeds the bay by 50 mm. The bridge must meet time, trigger and travel limits together.',
+      'The bridge has 13 s to cover 600 mm. Its lower speed is 600/13 mm/s. The camera caps speed at 48 and motion at 50 mm/s, leaving only about 1.846 mm/s of range.',
+      'Recheck an area camera with 4000 usable transverse cells. Challenge the bridge’s 5 s noncruise allowance with ramp and file-verification records near both speed limits.',
+    ],
+    excerpt: 'At 50 mm/s the bridge uses exactly 25 µm of motion, so I set that speed.',
+    diagnosis: 'At fixed position pitch the line rate increases with speed. A passing exposure displacement leaves another independent constraint.',
+    revision: 'At 50 mm/s the camera would need 500 lines/s against 480 available. At 48 mm/s check 24 µm exposure travel and 17.5 s overall time.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Bridge score 60 + 28w and area score 80 − 12w intersect at 0.50. The nominal bridge advantage rises from 2 to 10 points over the supplied range.',
+      'At the adverse independent service ratings the difference is 34w − 20. Its minimum is −1.3 at w = 0.55.',
+      'Keep both concepts available. Identify the provisional lead, run a paired service comparison and reserve a separate reader trial for each. State who resolves a remaining trade.',
+    ],
+    excerpt: 'Both service ratings have the same ±3 uncertainty, so their effect cancels.',
+    diagnosis: 'Cancellation would require identical shifts. The permitted ratings can move independently in opposite directions.',
+    revision: 'Compare bridge service 85 against area service 71. At 0.55 service weight the smaller advantage cannot offset the bridge’s 20-point maintenance deficit.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Slow capture, two ramps and file time give 17.74 s. Fast capture demands 520 lines/s and up to 23.4 µm exposure motion. Remaining allowances are 0.26 s, 10 lines/s and 1.6 µm.',
+      'Request a bound on file delays, the smallest time between consecutive position triggers and the maximum speed during each exposure. Tie each record to its claimed limit.',
+      'Allow the bridge into simulated interface and structure studies conditionally. Leave reading, heating and registration open. Revisit area imaging if the exposure needed for legibility leaves no feasible speed.',
+    ],
+    excerpt: 'I tested all three limits at 50 mm/s because that is the nominal cruise speed.',
+    diagnosis: 'The longest pass occurs at low speed. The highest line rate and largest exposure motion arise at the other end of the interval.',
+    revision: 'Use 48 mm/s in the pass calculation and 52 mm/s with the longest exposure in the two local checks. Preserve both operating cases.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The beam estimate gives 30 µm vertical sag, bounded by 6 µm in registered X. Rotation adds 9 µm at 100 mm offset. With 7 µm direct error the sum is 22 µm.',
+      'After direct and sag effects, 7 µm remains for rotation. At 90 µrad the allowable offset is 7/90 m, about 77.78 mm.',
+      'At 100 mm offset the vertical sag must stay within 20 µm, requiring EI ≥ 4500 N·m². Compare two measurement heights for rotation and vary target height separately for optical sensitivity.',
+    ],
+    excerpt: 'I combined all three errors by a root sum of squares and approved the section.',
+    diagnosis: 'The inputs are absolute bounds with no probability or cancellation model. Their effects could align in the adverse direction.',
+    revision: 'Add the three registered-axis contributions directly. Exceeding 20 µm by 2 µm leaves the guarantee open and points to offset or stiffness as revision choices.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'At 250 mm/s² each 50 mm/s ramp takes 0.20 s over 5 mm. From −5 to 605 mm the stroke is 610 mm. Add 4 s after parking for 16.4 s automatic time.',
+      'Advance triggers by 20 µm to land exposure centers at half-pitch positions. The first and last triggers are 0.030 and 599.930 mm. Use 5999 intervals of 20 scale counts.',
+      'The exposure itself spans 20 µm. Reintegrate any jerk-limited profile to verify sufficient approach distance and the start of uniform capture.',
+    ],
+    excerpt: 'I triggered on the first center at 0.050 mm because the encoder resolves that coordinate.',
+    diagnosis: 'The center of exposure arrives after the opening delay and half the exposure duration. The head continues moving in that time.',
+    revision: 'At 50 mm/s the combined 0.40 ms advances the image center by 0.020 mm. Trigger four scale counts early to place it at the intended center.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'At 15 s the retained fraction is about 0.60653. Repeated peak rise tends to 2.796 K, above 2 K. The model needs spacing at least −30 ln(0.45) ≈ 23.96 s.',
+      'At 54 mm/s the 25 µm travel allowance permits up to 25/54 ms. The reader needs at least 0.38 ms. The modeled 0.40 ms lies inside.',
+      'For a simulated study, 30 s spacing at 0.40 ms gives about 1.74 K limiting rise. Check local heating and cooling across ambient conditions and investigate a stalled light separately.',
+    ],
+    excerpt: 'Two visits 15 seconds apart give less than 2 K rise, so any number of retries at that interval is acceptable.',
+    diagnosis: 'The residual from earlier visits survives more than one interval. The second peak understates the repeated maximum.',
+    revision: 'Sum the geometric progression. By the third visit the modeled rise is already about 2.17 K, despite the first two passing.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Trace stale position separately to duplicated image lines and to a persistent illumination command. Identify the controller state shared by both and the difference between reported and actual motion.',
+      'The delay consumes 5.5 mm and braking another 6.875 mm. Include 1 mm of initial position error for 13.375 mm required, 1.375 mm beyond the modeled runway.',
+      'Separate data validity from reported motion state. Replay frozen packets against an independent advancing position trace and require a visibly invalid file and explicit recovery state.',
+    ],
+    excerpt: 'I cleared the stale event once the same controller reported that the head had stopped.',
+    diagnosis: 'The rest report can depend on the same stale data as the trigger and illumination logic. It supplies no independent check.',
+    revision: 'In the simulation compare advancing reference motion with the frozen controller state. Track file identity and light command independently throughout the fault and recovery.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'At the 90 mm offset the displacement is half the height difference across 180 mm. Limit that difference to 16 µm, allowing ±8 µm per interchangeable pad.',
+      'Reserve 2 µm measurement error at each edge. The automatic acceptance band is 15.994 through 16.006 mm per pad.',
+      'A 16.007 mm reading spans 16.005 to 16.009 mm and stays open. Record pad ID, reference plane, seating, instrument correction and revision. Check the installed height difference separately.',
+    ],
+    excerpt: 'A pair of measured pads has nearly zero difference. I released either one as an interchangeable spare.',
+    diagnosis: 'A favorable pairing can hide two equally high pads. Each spare must still work with the opposite permitted extreme.',
+    revision: 'Check each measured height against the guarded interval. If selection by pair is necessary, record the pairing and change the replacement claim explicitly.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Three ambients, two speeds, two placements and three reseatings give 36 passes and 324 comparisons. Use ≤ 74 µm measured magnitude everywhere and ≤ 17.96 s for the timed pass.',
+      'Randomize within ambient blocks. Freeze calibration using different points. Save all job IDs, failed attempts, invalid data reasons, timestamps and file associations.',
+      'Even with independent equal-risk jobs, zero errors in 36 gives about 7.98% upper probability at 95% confidence. Define the intended job mix before a separate reliability claim.',
+    ],
+    excerpt: 'I counted all 324 positions as independent successes for the file identity goal.',
+    diagnosis: 'A wrong file association affects an entire job. Nine coordinate comparisons inside the same file do not create nine independent opportunities for that error.',
+    revision: 'Use 36 jobs for the illustrative binomial calculation. Distinct climates and placements also call the equal-risk assumption into question.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Connect R1 to coverage and pitch, R2 to frozen registration, R3 to motion during exposure and R4 to timed park and file evidence. Assign tests for sheet heating, all twelve marks and accepted queue throughput.',
+      'The adverse cases leave 0.26 s, 10 lines/s, 1.6 µm motion and 11 µm geometric reserve. At 52 mm/s and 250 mm/s² each end ramp needs 5.408 mm if it reaches that speed.',
+      'Carry D1 into simulated integration only. Record the faint-mark concern, test owners and a fallback if no common exposure survives. Preserve D1 and issue a revision for any changed assumptions.',
+    ],
+    excerpt: 'The pass-time margin proves the existing travel allowance can accommodate the fastest approach.',
+    diagnosis: 'Time capacity and physical stroke are separate constraints. A ramp can fit within the allotted time and still travel beyond the reserved space.',
+    revision: 'At 52 mm/s the ramp takes 0.208 s but needs 0.408 mm more than the nominal 5 mm. Reserve extra travel or demonstrate a lower edge speed in the trace.',
+  },
+]

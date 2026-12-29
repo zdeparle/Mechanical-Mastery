@@ -45,17 +45,31 @@ The link stores only the term and week. Attempts, help and drafts come from the 
 
 Use physical equipment with appropriate supervision. A simulated trial only tests the stated model. An engineering program also needs team experience, supervised fabrication, physical experiments, design critique and assessed communication.
 
+## Pause within a worked example
+
+Try [the heat pulse](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/01#guide-4) or [the moving carriage](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/01#guide-4). Read the givens, choose the next step and explain it on paper before pressing **Check my reasoning**. Read the comparison, follow the first part of the calculation and make the second decision. **Skip and read** works at either stop. **Work through the steps** always opens the uninterrupted solution. In the reading version, compare answers on paper and open the remaining steps separately.
+
+**Your coursework** returns to the latest saved choice, even if you have yet to check it. A draft is editable. Checking or skipping a step fixes the response. Completing a guided example earns no independent credit and does not start the memory schedule.
+
+The [guide index](../src/degree/tutorials.ts) lists the lesson, example number and edition. Each course loads its own questions on demand. For every example, [the reviewer’s file](../tests/tutorial/proof) checks both answers and supplies a separate rationale. A change to the question, options, answer, original example prompt or position of the pause changes the edition. A change to feedback alone keeps the original response.
+
+## Your course record
+
+Open **Course record** on a syllabus, in a lesson or on the weekly timetable. **Change course** selects another term and subject. **Up next** links to an open paper first, then a question ready for recall, a problem you edited, an assignment you marked, a guided example in progress or another piece of coursework. A filter can narrow the list to unchecked edits, first attempts that need review, written work, investigations or extended problems.
+
+A record counts a weekly problem once, even if you answer it several times. A correct answer after an earlier hint remains a guided first try. Opening a worked example has no effect on the total. Choose **Download study record** to save counts, links and review labels. The text omits your answer values, notes, drafts, exam questions and solutions. Anyone who opens the link sees their own record. A browser with scripting disabled shows the syllabus.
+
 ## Reviewing a written assignment
 
 Try [the first Calculus II assignment](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/01#assignment). Write the argument you would submit, including the limits on your model. Opening the review saves a copy of that draft. You can keep editing the current version. If you first read the feedback before this feature was available, the page identifies the saved copy as later work.
 
-Where a sample is available, read it as a reviewer. Locate the unsupported step and explain which conclusion it affects. **Compare your diagnosis** opens the explanation and one possible repair. Look for evidence in your own answer for each requested deliverable. A bare check mark records a judgment, so quote the line or calculation that supports it. Use **Download assignment notes** to keep both drafts, your comments and the checks together. This file can contain private work. The blank worksheet excludes personal responses.
+Each of the 476 assignments includes a sample argument. Read it as a reviewer. Locate the unsupported step and explain which conclusion it affects. **Compare your diagnosis** opens the explanation and one possible repair. Look for evidence in your own answer for each requested deliverable. A bare check mark records a judgment, so quote the line or calculation that supports it. Use **Download assignment notes** to keep both drafts, your comments and the checks together. This file can contain private work. The blank worksheet excludes personal responses.
 
 ## Practice from memory
 
-[The review schedule](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/recall) lists fresh questions prompted by practice in a lesson. To see how it works, check [problem 2 in Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/01#problem-2) or open its solution. The first follow-up is available immediately after help or a missed answer, or the next local day after a correct first try without help. Editing the weekly answer cannot postpone a scheduled review.
+[The review schedule](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/recall) covers all 34 subjects. Each of the 476 weekly lessons has one designated problem linked to a pair of new questions. One asks for a calculation. The other asks you to choose a method or interpretation. Explain your choice before checking it. To see how it works, check [problem 2 in Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/01#problem-2) or open its solution. The first follow-up is available immediately after help or a missed answer, or the next local day after a correct first try without help. Editing the weekly answer cannot postpone a scheduled review.
 
-The first question asks you to select or apply a method without seeing the lesson title. Try it before opening the hint. The second problem comes seven local days after an unaided correct answer, or the following day after help, a miss or a skip. Opening a question early stays in its record even if you answer it later. The report distinguishes elapsed time from dates on the calendar. An interrupted question takes priority, followed by a mix of subjects when possible.
+The first question asks you to select or apply a method without seeing the lesson title. Try it before opening the hint. The second problem comes seven local days after an unaided correct answer unless you marked it unsure. You see the next problem the following day after help, uncertainty, a miss or a skip. Opening a question early stays in its record even if you answer it later. The report distinguishes elapsed time from dates on the calendar. An interrupted question takes priority, followed by a mix of subjects when possible.
 
 Each response, including a skip, is recorded separately. Use the solution and the link back to the lesson to diagnose an error. Two examples can expose a gap. They cannot establish mastery of a topic or predict an exam score.
 
@@ -85,11 +99,15 @@ Use [the authored record](../src/degree/types.ts) and [the first calculus week](
 
 Supply separate solutions to the numerical practice in `tests/weekly/<subject>.ts` and check the results in the requested units. The test runner rejects a missing solution set. The earlier computing, graphics and chemistry suites live in `tests/core`.
 
+For narrow-screen verification, build the site and run `npm run preview -- --port 5275 --strictPort`. From a second terminal, run `node --import tsx scripts/check-lessons.ts 5275` to try the guided decisions and assignment reviews. Run `node --import tsx scripts/check-recall.ts 5275` for practice from memory. Either command accepts course IDs after the port. Both use temporary browser profiles. Keep the compiled content and source files on the same revision during a scan.
+
 Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` for the curriculum audit and tests. The audit checks prerequisites, titles, week order, coverage, answer parsing, distractors and strict KaTeX rendering. Review arithmetic independently as well. The index uses a separate key for each problem's givens, choices and answer contract. A changed problem cannot inherit the first attempt from an earlier version. **Work from an earlier edition** shows your previous prompt, checked response and draft. Choice records use their original labels. The prompt archive contains only the public wording. Personal responses stay in the active profile. A numerical field that now specifies a physical unit requires a fresh answer. Private assignments are separate by subject and week. Practice outcomes stay separate from the workshop evidence model.
 
 ## Answer units
 
 A bare number takes the unit next to the field. Include a unit to work in a different scale. For example, a cooling rate of −90 K/min is −1.5 K/s. A temperature on its own cannot specify a cooling rate. Percentage points denote a difference between rates expressed in percent. A rise from 60% to 63% is three percentage points, or a five percent increase relative to the original rate.
+
+Engineering economics uses US dollars. A field marked USD accepts `18.50`, `$18.50`, `USD 18.50` or `1850 cents`. A cost per year takes `USD/yr` or `cents/yr`. A cost per project day takes `USD/day` or `cents/day`. A bare number always inherits the field unit. Leave out thousands separators. The rate of return is a separate quantity.
 
 Storage exercises follow the [NIST table of decimal and binary prefixes](https://physics.nist.gov/cuu/Units/binary.html). A megabyte contains a million bytes. A mebibyte contains 1,048,576. A link rated in bits per second requires eight bits for each unencoded byte, plus any overhead stated in the question.
 
@@ -100,6 +118,8 @@ When changing a weekly or investigation prompt, option or numerical contract, re
 [Investigation fingerprints](../scripts/lab-editions.json) track the evidence and grading separately. If the data, model or instructions change, check whether the meaning of the work has changed before updating the record fingerprint. Reuse the original notebook and column selections only if they still describe the same experiment. A changed question receives a new key even where its report remains valid. [The staged tests](../tests/investigations/visible-solutions.test.ts) recompute each available answer with the unreleased values masked.
 
 When revising a two-part problem, find the old subject, week and fingerprint in [the list of issued problems](../scripts/case-editions.json). Copy the original source to `src/degree/cases/<subject>/<week>-<fingerprint>.ts` before changing the live `<week>.ts`. Regenerate the index with `npm run courses:index`. Keep every earlier edition. A reader with saved work can reopen that version, including the original options and explanation. [Tests for saved problems](../tests/cases/versions.test.ts) check the separation of attempts.
+
+When a recall question changes its unit contract, keep the earlier example and its edition in [the recall archive](../src/degree/recall/archive/earlier.json). A student can still open the earlier link. The schedule shows the response in **Earlier versions** and does not regrade it. Openings and drafts from other profiles remain private. The first entry records the correction from a temperature unit to charge in Computing, week 11.
 
 Run `npm run courses:index` when adding [new practice](../src/degree/recall) or [assignment guidance](../src/degree/writing). Match each pair to the intended weekly question, use two distinct contexts and check units independently. Match every written criterion to one requested deliverable. Run `node --import tsx --test tests/recall/*.test.ts tests/writing/*.test.ts`. To exercise the review forms at phone width, build the site, serve it locally with `npm run preview -- --port 5275` and run `node --import tsx scripts/check-recall.ts 5275`. Append one or more subject IDs to limit the browser pass.
 

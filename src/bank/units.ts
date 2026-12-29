@@ -37,6 +37,10 @@ function add(dimension: string, ...groups: [number, string, number?][]) {
     }
   }
 }
+// Course cash flows use a fixed currency. No exchange rates are implied.
+add('US currency',[1,'USD|US dollar|US dollars|dollar|dollars|$|US$'],[.01,'cent|cents|¢'])
+add('annual cash flow',[1,'USD/yr|USD/year|USD per year|$/yr|$/year|$ per year|dollars per year'],[.01,'cents/yr|cents/year|cents per year|¢/yr'])
+add('cost per project day',[1,'USD/day|USD per day|$/day|$ per day|dollars per day'],[.01,'cents/day|cents per day|¢/day'])
 add('ratio', [1,'|ratio|strain|m/m|mm/mm'],[1e-2,'%|percent'],[1e-6,'με|microstrain|ppm'])
 add('fraction of rated speed',[1e-2,'% rated|% of rated speed'],[1,'fraction of rated speed'])
 add('fraction of movement',[1e-2,'% of move'],[1,'fraction of move'])
@@ -289,6 +293,7 @@ add('labor time per day',[60/86400,'person-minutes/day|person-min/day'],[3600/86
 // Keep the menus short. Spelling variants belong in the input vocabulary.
 // The requested unit always stays first, including the empty ratio unit.
 const menus:Record<string,string[]> = {
+  'US currency':['USD','cents'],'annual cash flow':['USD/yr','cents/yr'],'cost per project day':['USD/day','cents/day'],
   'ratio':['ratio','%'],
   'fraction of rated speed':['% rated','fraction of rated speed'],
   'fraction of movement':['% of move','fraction of move'],
@@ -457,6 +462,15 @@ export function quantityParts(raw:string) {
 }
 
 export function parseQuantity(raw: string, unit: string): Parsed {
+  // Only US currency prompts accept leading currency notation. Keep the
+  // same decimal, range and separator rules as every engineering value.
+  if(unit.startsWith('USD')&&typeof raw==='string'&&raw.length<=100){
+    const money=/^([+−-]?)(?:US\$|USD|\$)\s*([+−-]?)([0-9.][0-9.eE+−-]*)(?:\s*(?:\/\s*|per\s+)(yr|year|day))?$/u.exec(raw.trim())
+    if(money){
+      if(money[1]&&money[2])return formatError()
+      raw=(money[1]||money[2])+money[3]+(money[4]?' USD/'+money[4]:' USD')
+    }
+  }
   const parts=quantityParts(raw)
   if ('error' in parts) return parts
   const {given,suffix}=parts

@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:(.04*(36/.04-650)), slip:650*.04, pick:1,
+    reason:"The volume-integrated heat equation with zero normal flux gives dU/dt equal to total generation. A positive source rules out steady storage."},
+  {answer:30/integral(r=>1/(2*Math.PI*r*.2*.5),.01,.02), slip:.2*2*Math.PI*.01*.5*30/.01, pick:2,
+    reason:"The two integrals of dr/r from 5 to 10 and 10 to 20 are equal under the substitution r=2u. Neither layer has a larger drop."},
+  {answer:45+integral(x=>4e6*x/15,0,.015), slip:45+4e6*.03**2/30, pick:0,
+    reason:"Integrating −kT″=q with zero center slope gives outward flux qx at positive distance x. Evaluating at L yields qL on each side."},
+  {answer:(.65*25*.012*20)/(25*.00060*20), slip:65/100, pick:1,
+    reason:"The statements are Qfin<Qideal and Qfin>Qbare simultaneously. Choosing 1,1.5,2 for bare, actual and ideal satisfies both."},
+  {answer:integral(t=>600/(50-5*(t-25)),25,32), slip:7*600/50, pick:2,
+    reason:"The net powers at 20, 35 and 25 °C are +15, −30 and 0 W. The unique equilibrium is 25 °C with negative derivative of net power."},
+  {answer:.03**2/(4*6.25e-6), slip:.03**2/6.25e-6, pick:0,
+    reason:"The missing boundary influences a dimensionless solution through αt/L². A large value signals possible influence. A surface step rescaling and a spatial gradient do not supply that evidence."},
+  {answer:integral(x=>.4*25*(18+12*x),0,1), slip:30*.40*25, pick:2,
+    reason:"Normalize L=1. The first integral is √2 and the second 2−√2, so the first strictly exceeds the second."},
+  {answer:80-60*Math.exp(-2*Math.log(2)), slip:50+(50-20), pick:0,
+    reason:"The differential balance gives dTb/dx=q″P/(ṁcp), a positive constant. Neither an exponential decay of slope nor zero slope can fit that boundary condition."},
+  {answer:Math.sqrt(.45*.6**2/.05), slip:.45*.60/.05, pick:2,
+    reason:"With upward velocity positive the buoyancy term is positive and the fan velocity negative. Comparable magnitudes exclude both forced-only screening and an aiding interaction."},
+  {answer:1/(2.4/.018), slip:1, pick:0,
+    reason:"Set the smaller area to 4 and the larger to 8. One area unit times factor one is exchanged each way, giving 1/8. The other choices violate the exchange-area identity."},
+  {answer:(.8*300-9/.06)/300, slip:9/(.06*300), pick:1,
+    reason:"At fixed pressure enthalpy exceeds hg by 0.15 hfg, excluding dry saturation and any liquid-vapor mixture. Constant pressure then requires superheat for a pure fluid."},
+  {answer:30+(110-(110-.75*(110-30)))*.9/1.5, slip:30+80*.75, pick:1,
+    reason:"Assign hot and cold capacity rates 2 and 1. The common duty is 60 and the inlet bound 70. Using 30 drops a factor of two and using 30 in the denominator exceeds unity."},
+  {answer:(11*120+3*40)/(120+40), slip:(11*40+3*120)/160, pick:2,
+    reason:"Taking a unit flux, unit thickness and unit diffusivity gives a first drop of one. The second gives 2/2, again one. Neither layer takes twice the other drop."},
+  {answer:61+12*(.4+.55)/2+1.5+12*(.55-.4)/2, slip:61+6.6-1.5, pick:0,
+    reason:"Constant 83 °C and a continuous curve with 83 °C observations and an isolated 86 °C pulse both fit. The common implication is compliance at sample times only."},
+] satisfies Proof[]

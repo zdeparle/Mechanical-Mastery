@@ -12,13 +12,16 @@ import {readiness} from './readiness'
 import {entryKey,entryLink,type Draft,type Response} from './entry/record'
 import {Reminder} from './recall/Reminder'
 import {weeks} from './editions'
+import {recordPath} from './record/path'
 import {problemKey,workbookKey} from './mark'
+import {guidedAt,exampleProgress,exampleId} from './tutorial/record'
 import {practiceEntry} from './first'
 
 /** No completion flag inferred from a visit or a revealed solution. Use only
  * records that belong to the current problem edition and active profile. */
 export function studyProgress(db:Pick<Vault,'entry'|'get'>,course?:string){
   return courses.filter(c=>!course||c.id===course).flatMap(c=>{
+    let decisions=0,passedOver=0
     let tried=0,first=0,assignments=0,at=-1,back='',label=''
     let revision='',reviewName='',older=0,previousLink='',lastEarlier=-1
     function includeOld(slot:string,former:string[]|undefined,target:string){
@@ -52,6 +55,17 @@ export function studyProgress(db:Pick<Vault,'entry'|'get'>,course?:string){
     for(const w of weeks){
       if(w.course!==c.id)continue
       const path=href(c.id,w.id)
+      const tutorial=guidedAt(c.id,w.id)
+      if(tutorial){
+        const result=exampleProgress(db,tutorial)
+        decisions+=result.tried
+        passedOver+=result.skipped
+        if(result.at>at){
+          at=result.at
+          back=path+'#'+exampleId(tutorial.example)
+          label='Week '+w.id+' · Guided example'
+        }
+      }
       const assignment=db.entry<string>(workbookKey(c.id,w.id,'notes'))
       const earlier=db.entry<Copy>(copyKey(w))
       const changed=Math.max(assignment?.value?.trim()?assignment.at:-1,earlier?.value?.text.trim()?earlier.at:-1)
@@ -159,7 +173,7 @@ export function studyProgress(db:Pick<Vault,'entry'|'get'>,course?:string){
         }
       }
     }
-    return back?[{c,older,previousLink,sampled,skipped,followed,tried,first,assignments,labFirst,labTried,reports,parts,independent,at,back,label,revision,reviewName}]:[]
+    return back?[{c,older,previousLink,decisions,passedOver,sampled,skipped,followed,tried,first,assignments,labFirst,labTried,reports,parts,independent,at,back,label,revision,reviewName}]:[]
   }).sort((a,b)=>b.at-a.at)
 }
 export function StudyRecord({course}:{course?:string}){
@@ -169,14 +183,16 @@ export function StudyRecord({course}:{course?:string}){
   return <section className="stack head-rule" aria-labelledby="study-record-title">
     <h2 id="study-record-title">Your coursework</h2>
     <Reminder course={course}/>
-    {started.map(({c,older,previousLink,sampled,skipped,followed,tried,first,assignments,labFirst,labTried,reports,parts,independent,back,label,revision,reviewName})=><div key={c.id} className="stack-tight">
+    {started.map(({c,older,previousLink,decisions,passedOver,sampled,skipped,followed,tried,first,assignments,labFirst,labTried,reports,parts,independent,back,label,revision,reviewName})=><div key={c.id} className="stack-tight">
       {!course&&<h3><Link href={href(c.id)}>{c.title}</Link></h3>}
       {older>0&&<small>Earlier editions · {older} saved {older===1?'record':'records'}{previousLink!==back&&<> · <Link href={previousLink}>View most recent</Link></>}</small>}
       {sampled>0&&<small>Prerequisites · {sampled} of 3 recorded · {skipped} skipped · {followed} follow-ups tried</small>}
       <small>{tried} {tried===1?'problem':'problems'} tried · {first} correct on the first try without help · {assignments} {assignments===1?'assignment':'assignments'} started</small>
+      {(decisions+passedOver>0)&&<small>Guided examples · {decisions} {decisions===1?'decision':'decisions'} tried · {passedOver} skipped</small>}
       {(labTried>0||reports>0)&&<small>Investigations · {labTried} tried · {labFirst} correct on the first try without help · {reports} {reports===1?'report':'reports'} started</small>}
       {parts>0&&<small>Extended problems · {parts} {parts===1?'part':'parts'} checked · {independent} fully correct on the first try without help</small>}
       <div className="actions"><Link href={back}>Return to {label} <ArrowUpRight size={16}/></Link>
+        {!course&&<Link href={recordPath(c.id)} aria-label={c.title+' course record'}>Course record</Link>}
         {revision&&revision!==back&&<Link href={revision}>Revisit {reviewName}</Link>}</div>
     </div>)}
     {started.some(r=>r.revision&&r.revision!==r.back)&&<small>Revisit a problem you first missed or solved with help. Corrections keep the original attempt on record.</small>}

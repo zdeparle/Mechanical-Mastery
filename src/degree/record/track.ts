@@ -1,0 +1,143 @@
+import type {Vault} from '../../core/vault'
+import {courses,href,type Course} from '../catalog'
+import {weeks} from '../editions'
+import {problemKey,workbookKey,type WeekEntry} from '../mark'
+import {practiceWork} from '../first'
+import {previous} from '../previous'
+import {writing} from '../assignments'
+import {copyKey,guideKey,assignments,summary,type Copy,type Reflection} from '../writing/record'
+import {entryKey,type Response} from '../entry/record'
+import {readiness} from '../readiness'
+import {investigationFor,labKey,labUrl} from '../labs/record'
+import {caseFor,caseProgress,caseUrl,copyUrl} from '../cases/record'
+import {exampleId,exampleProgress,guidedAt} from '../tutorial/record'
+import {byWeek} from '../recall/queue'
+import {trail,early,roundPath} from '../recall/record'
+import type {Script} from '../paper'
+
+type Book=Pick<Vault,'get'|'entry'>
+export {recordPath} from './path'
+export type ExamLog={active:Script[],finished:Script[]}
+export const courseAt=(term:number,preferred:string)=>{
+  const options=courses.filter(c=>c.term===term)
+  return options.find(c=>c.id===preferred)??options[0]??courses[0]
+}
+function counts(db:Book,keys:string[],path:string,former?:Record<number,string[]>){
+  const items=keys.map((key,i)=>{
+    const w=practiceWork(db,key)
+    const prior=previous(db,key,former?.[i+1])
+    return {number:i+1,path:path+'#problem-'+(i+1),older:prior.length,
+      outcome:w?.first??'open',
+      editing:!!w&&w.entry!==w.submitted,
+      tried:!!w?.tries,usedHelp:!!(w?.help||w?.reveal),
+      opened:!!(w?.entry.trim()||w?.tries||w?.help||w?.reveal)}
+  })
+  const checked=items.filter(i=>i.tried)
+  const missed=checked.filter(i=>i.outcome==='miss')
+  const guided=checked.filter(i=>i.outcome==='guided')
+  const first=checked.filter(i=>i.outcome==='met')
+  const revealed=items.filter(i=>!i.tried&&i.usedHelp)
+  return {items,total:keys.length,tried:checked.length,missed:missed.length,guided:guided.length,first:first.length,
+    revealed:revealed.length,earlier:items.reduce((n,i)=>n+i.older,0)}
+}
+
+function assignment(db:Book,row:WeekEntry){
+  const draft=db.get<string>(workbookKey(row.course,row.id,'notes'))
+  const copy=db.get<Copy>(copyKey(row))
+  const started=!!draft?.trim()||!!copy?.text.trim()
+  const pub=writing.find(g=>g.course===row.course)
+  const item=pub?.items.find(t=>row.id===t.week)
+  const info=item?{row,...item}:null
+  const notes=info?assignments(db,info):[]
+  const {shown,revisit,unread}=summary(notes)
+  const critique=info?db.get<Reflection>(guideKey(info)):null
+  // An older review can be closed again. A stored false flag is still
+  // evidence of opening it, even if the student did the work on paper.
+  const seen=!!copy||db.get<boolean>(workbookKey(row.course,row.id,'review'))!==undefined
+  return {started,seen,available:!!item,checked:shown+revisit,total:notes.length,
+    shown,revisit,unread,commented:!!critique?.response.trim(),
+    revised:!!draft?.trim()&&!!copy?.text.trim()&&draft!==copy.text,
+    path:href(row.course,row.id)+'#assignment'}
+}
+
+function investigation(db:Book,unit:WeekEntry){
+  const row=investigationFor(unit.course,unit.id)
+  if(!row)return
+  const path=labUrl(row)
+  const questions=counts(db,Array.from({length:row.tasks},(_,i)=>labKey(row,`q${i+1}`)),path,row.former)
+  const report=!!db.get<string>(labKey(row,'report'))?.trim()
+  const prediction=!!db.get<string>(labKey(row,'prediction'))?.trim()
+  const released=([1,2] as const).slice(0,row.trials).flatMap(n=>{
+    const e=db.get<{text:string}>(labKey(row,`release${n}`))
+    return e?[e]:[]
+  })
+  return {title:row.title,path,questions,report,prediction,released:released.length,trials:row.trials,
+    forecasts:released.filter(r=>r.text.trim()).length}
+}
+
+function extended(db:Book,unit:WeekEntry){
+  const row=caseFor(unit.course,unit.id)
+  if(!row)return
+  const {stages}=caseProgress(db,row)
+  const review=stages.find(s=>s.review)?.review
+  return {title:row.title,path:review?copyUrl(review):caseUrl(row),
+    checked:stages.filter(s=>s.checked).length,first:stages.filter(s=>s.independent).length}
+}
+
+export function detailsFor(db:Book,row:WeekEntry,today:number){
+  const path=href(row.course,row.id)
+  const tutorial=guidedAt(row.course,row.id)
+  const example=tutorial?{path:path+'#'+exampleId(tutorial.example),...exampleProgress(db,tutorial)}:null
+  const set=counts(db,row.problems.map((_,i)=>problemKey(row,i)),path,row.former)
+  const report=assignment(db,row)
+  const lab=investigation(db,row)
+  const pair=extended(db,row)
+  const topic=byWeek.get(row)
+  const memory=topic?trail(db,topic).map(r=>({
+    part:r.variant,answered:!!r.answer,skipped:!!r.answer?.value.skipped,helped:!!r.answer?.value.helped,
+    early:early(r),path:r.opened?roundPath(r):undefined,due:r.due,opened:!!r.opened,
+    ready:!r.answer&&(!!r.opened||r.due<=today)
+  })):[]
+  const revisit=!!(set.missed+set.guided+set.revealed+report.revisit||
+    lab&&(lab.questions.missed+lab.questions.guided+lab.questions.revealed)||pair&&pair.checked>pair.first)
+  const active=!!(example&&example.at>=0||set.items.some(i=>i.opened)||report.started||report.seen||
+    lab&&(lab.questions.items.some(i=>i.opened)||lab.prediction||lab.report||lab.released)||
+    pair?.checked||memory.length)
+  return {row,path,set,report,lab,pair,memory,revisit,active,example}
+}
+export type WeeklyRecord=ReturnType<typeof detailsFor>
+export type QuestionTallies=WeeklyRecord['set']
+export function combine(sets:QuestionTallies[]){
+  return sets.reduce((all,q)=>({
+    total:all.total+q.total,tried:all.tried+q.tried,first:all.first+q.first,guided:all.guided+q.guided,
+    missed:all.missed+q.missed,revealed:all.revealed+q.revealed,earlier:all.earlier+q.earlier
+  }),{total:0,tried:0,first:0,guided:0,missed:0,revealed:0,earlier:0})
+}
+export function courseRecord(db:Book,c:Course,history:ExamLog,today:number){
+  const rows=weeks.filter(w=>w.course===c.id).map(w=>detailsFor(db,w,today))
+  const active=history.active.filter(a=>a.course===c.id).sort((a,b)=>b.observed-a.observed)
+  const finished=history.finished.filter(a=>a.course===c.id).sort((a,b)=>b.finished-a.finished)
+  const entry=readiness.find(e=>e.course===c.id)
+  const checks=entry?entry.skills.map((_,i)=>{
+    const initial=db.get<Response>(entryKey(entry,i,'initial','answer'))
+    const follow=initial&&db.get<Response>(entryKey(entry,i,'followup','answer'))
+    return {tried:!!initial&&!initial.skipped,skipped:!!initial?.skipped,follow:!!follow&&!follow.skipped}
+  }):[]
+  const labs=rows.flatMap(w=>w.lab?[w.lab]:[])
+  const cases=rows.flatMap(w=>w.pair?[w.pair]:[])
+  const memory=rows.flatMap(w=>w.memory)
+  const examples=rows.flatMap(r=>r.example?[r.example]:[])
+  return {c,rows,active,finished,checks,
+    decisions:examples.reduce((n,e)=>n+e.tried,0),
+    passedOver:examples.reduce((n,e)=>n+e.skipped,0),
+    ready:memory.filter(v=>v.ready).length,
+    returned:memory.filter(v=>v.answered&&!v.skipped).length,
+    skipped:memory.filter(v=>v.skipped).length,
+    set:combine(rows.map(r=>r.set)),lab:combine(labs.map(l=>l.questions)),
+    reports:labs.filter(l=>l.report).length,labs:labs.length,
+    checked:cases.reduce((n,r)=>n+r.checked,0),parts:cases.length*2,
+    written:rows.filter(w=>w.report.started).length,
+    revised:rows.filter(w=>w.report.revised).length,
+    flagged:rows.reduce((n,r)=>n+r.report.revisit,0)}
+}
+export type CourseRecord=ReturnType<typeof courseRecord>

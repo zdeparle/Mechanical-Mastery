@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Ten complete groups require 1000 starts and yield 920 deliveries plus 80 rejects. Of 100 machine hours, 30 displace other work and fit the 40-hour allowance.',
+      'Repair costs USD 9920 after reject recovery, plus USD 1800 forgone contribution. Supplier cost is USD 11440. Supplier minus repair is −USD 280. At USD 50.67 per displaced hour the routes approximately tie.',
+      'Prefer supply at the stated rate. Verify the displaced order book and its avoidable costs. Under random yield assess the chance of finishing within 110 available hours.',
+    ],
+    excerpt: 'I charged all 100 machine hours at USD 60 because that is the contribution rate.',
+    diagnosis: 'Seventy hours are idle. Only hours replacing otherwise profitable work have the stated opportunity cost.',
+    revision: 'Use 30 × USD 60 and exclude the earlier study and unchanged rent from the comparison. Those costs do not vary with this decision.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Quarterly interest is 1.5% and effective annual interest about 6.1364%. B costs USD 13741.30 today against USD 14500. At quarter eight compare USD 15479.48 for B with USD 16334.14 for A.',
+      'Carry the USD 11500 difference in initial payments forward eight quarters for a tie balance near USD 12954.66.',
+      'The two-year factor 12100/11500 implies about 2.5755% effective annually. A wins at zero rate and B at the supplied rate. Check any financing fee or changed warranty.',
+    ],
+    excerpt: 'I discounted the entire USD 15100 bid over the two years because its last installment comes due then.',
+    diagnosis: 'The initial USD 3000 is due today. Discounting that amount treats the supplier as financing a payment already made.',
+    revision: 'Keep USD 3000 at time zero and discount only USD 12100 by 1.015⁸. Verify the same choice after moving both ledgers to quarter eight.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'List the dated net amounts −17000, 4000, 4300, 2800, 4900 and 6400 USD. At 8% the net present worth is about +USD 570.37.',
+      'Separate USD 15970.84 of level savings from USD 2211.73 of gradient. Cleaning subtracts USD 1428.90 today and disposal adds USD 816.70.',
+      'The maximum initial price is about USD 17570.37, leaving USD 570.37 over the quoted cost. Check actual recoverable heat, operating hours and cleaning downtime.',
+    ],
+    excerpt: 'I added the USD 300 growth amount to each of the five annual savings, starting with year one.',
+    diagnosis: 'The first year is specified as exactly USD 4000. Five year-end payments contain only four increases.',
+    revision: 'Index the growth term as 300(t − 1). At year three apply cleaning to USD 4600 of savings, leaving USD 2800 before discounting.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Annual costs are about USD 3451.79 for A and USD 3063.52 for B. At six years include replacement of A in year three for present costs USD 15957.21 versus USD 14162.30.',
+      'Over four years A has a year-three cost of USD 6900 and year-four net recovery of USD 3900. Present costs USD 10950.74 and USD 11116.21 reverse the ranking.',
+      'B suits repeated service. A leads the short contract if its age-one resale exceeds about USD 4874.89. Verify the resale market and removal charges.',
+    ],
+    excerpt: 'I used the three-year resale value of A at the end of year four because the model is unchanged.',
+    diagnosis: 'The replacement bought at year three is only one year old at contract end. Terminal market value depends on age.',
+    revision: 'Use USD 5100 as the replacement’s year-four sale and deduct the final operating outlay. That recovery explains A’s narrow contract advantage.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'A and B individually return about 16.65% and 13.90%. At 10% their present worths are USD 952.67 and USD 1040.20. B creates more total value.',
+      'B minus A spends USD 7000 for three USD 2850 receipts. Its crossover lies between 10.70% and 10.71%. At 12% present worths are USD 646.59 for A and USD 491.81 for B.',
+      'The extra annual savings required at 10% are USD 2814.80. The assumed difference clears that by USD 35.20. Verify incremental energy per cycle and annual throughput.',
+    ],
+    excerpt: 'I chose A because the smaller investment earns a higher percentage return.',
+    diagnosis: 'For mutually exclusive service and adequate funding the additional amount can still earn more than the comparison rate.',
+    revision: 'At 10% discount the incremental receipts and subtract USD 7000. The extra USD 87.53 of value favors B, with little protection against a savings shortfall.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Combine price inflation and real return multiplicatively for 6.6% nominal. A escalates about 2.9268% in real terms. Nominal payments start at USD 12660 for A and USD 12300 for B.',
+      'Both consistent methods should give USD 46774.44 for A and USD 43558.74 for B before its fee. B’s fee ceiling is about USD 3215.70.',
+      'The stated fee leaves B ahead by USD 15.70. Discounting nominal A payments at 4% would yield USD 49755.91. Test escalation assumptions at the scale of the actual margin.',
+    ],
+    excerpt: 'I retained the 5.5% price increases in A and discounted the resulting cash amounts at the real 4% rate.',
+    diagnosis: 'The payment series contains general price growth, while the discount rate excludes it. The resulting present cost overstates the burden.',
+    revision: 'Either discount the original payments at 6.6% or divide each payment by 1.025 raised to its year before using 4%. Reconcile the two results.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Starting cash is −USD 33000. Closing book values are 24000, 18000, 12000 or 18000, 12000, 9000 USD. After operating tax, sale effects and capital release, final cash receipts are 21000 and 19500 USD.',
+      'Undiscounted net cash is USD 9000 in either case. Moving USD 1500 from year three to year one raises present worth from about USD 1000.75 to USD 1237.42.',
+      'Removing the assumed disposal-loss benefit takes the first case to about −USD 126.22. Keep the fictional tax treatment explicit and verify any applicable rules before transferring the result.',
+    ],
+    excerpt: 'I deducted depreciation again after subtracting tax from the operating cash margin.',
+    diagnosis: 'The initial outlay already records the asset purchase. Here depreciation changes the tax base without requiring another cash payment.',
+    revision: 'Under the first schedule, tax is 25% of USD 6000. Subtract USD 1500 from the USD 12000 cash margin to obtain USD 10500 operating cash.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Marginal costs are USD 5060, 4304, 3820 and 4900. Their discounted partial sums should reproduce each purchase-plus-operation-minus-resale ledger. Annual costs bottom at USD 4426.54 for three years.',
+      'Against immediate replacement a one-year wait saves about USD 157.90 today and a two-year wait adds USD 42.26. Retire the existing coil after one more year.',
+      'At a first-year operating cost near USD 2970.54 the one-year delay ties. Check repeatability of service, replacement availability and the quoted market values.',
+    ],
+    excerpt: 'I kept the old assembly for two years because both operating bills are below the new unit’s annual cost.',
+    diagnosis: 'The existing assembly has sale value today. Waiting consumes both capital return and market value in addition to operating outlay.',
+    revision: 'Its second marginal cost is 1.08 × 2000 + 3800 − 1300 = USD 4660. This makes the second year more costly than the recurring alternative.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Cost lines cross at 4000 units. Prior expected costs are USD 38400 and USD 36800. Without a study choose B. Perfect information would reduce expected cost to USD 32000.',
+      'Positive and negative signals each have probability 0.50. Posterior high-demand probabilities 0.64 and 0.16 imply B after positive and A after negative. Joint weighting gives USD 34720 before the fee.',
+      'Gross value USD 2080 is below the USD 4800 perfect-information bound. Purchase yields USD 280 expected net saving. A false negative with probability 0.08 costs USD 16000 extra before fees.',
+    ],
+    excerpt: 'A positive report means an 80% probability of high demand.',
+    diagnosis: 'The 80% describes positive reports among high-demand cases. The reverse conditional must include low-demand cases that also produce positive reports.',
+    revision: 'Positive reports combine joint probabilities 0.32 and 0.18. Divide 0.32 by 0.50 to obtain a 64% chance of high demand after that signal.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'In thousands of USD, library costs are 114.448 and 185.338 while social costs are 154.448 and 225.338. Ratios about 1.175 and 1.144 accompany net benefits 27.046 and 32.384.',
+      'Moving to B adds about 76.228 benefit for 70.890 additional cost. The annual extra benefit needed for a tie is 19.529, below the projected 21.',
+      'A leads by stand-alone ratio. B adds 5.338 in net benefit when both are fundable. Compare attendance and waiting-time effects by user group before assuming equal access gains.',
+    ],
+    excerpt: 'I deducted the grant from the social cost because the library does not repay it.',
+    diagnosis: 'The regional grantor is inside the chosen social boundary. The transfer lowers one agency’s funding burden without reducing resources consumed.',
+    revision: 'Remove the grant from the library’s cash requirement but retain the full project cost in the combined resource ledger. Compare the incremental public benefit with incremental resources.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The campaign needs 24 return trips and either 50 or 75 crates. Recurring climate impact is 0.54 kg CO₂e per delivery. Disposable totals are 1440 kg CO₂e and 360 L water.',
+      'At 24 uses totals are 1278 kg CO₂e and 2650 L. At 16 uses they are 1593 kg CO₂e and 2775 L. Strict climate improvement requires at least 20 complete uses.',
+      'Report climate and water separately. Verify actual return occupancy, completed uses per crate, retirement causes and washing records. Even the longer-lifetime case increases water use.',
+    ],
+    excerpt: 'I divided the entire return and washing burden by 24 because each crate makes 24 deliveries.',
+    diagnosis: 'Manufacture and retirement occur once per crate. The prompt includes a wash and a return on every delivery.',
+    revision: 'At 24 uses add 12.6/24 to 0.54 for 1.065 kg CO₂e per delivery. Multiply by all 1200 successful deliveries for the campaign.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Without the stand constraint, C and E each have two days of float. D runs 6–9 and E runs 5–7 in the early schedule, conflicting from day 6 to day 7.',
+      'D first and E first finish at days 14 and 13 unchanged, 13 and 13 with B shortened, 14 and 12 with C shortened. Choose the USD 500 change to C with E first.',
+      'Record the constrained day-13 baseline and day-12 forecast. Reserve E from day 4 to 6 and D from 6 to 9. Identify the cost approver and retain full test acceptance records.',
+    ],
+    excerpt: 'C has float, so spending money on C cannot improve the completion date.',
+    diagnosis: 'The float calculation ignores the shared test stand. Earlier completion of C can release the stand before D is ready.',
+    revision: 'With C reduced to two days, E occupies days 4 through 6. D then starts as soon as B ends, eliminating the delay without cutting test scope.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Count 28 completed successes, two confirmed failures and two interruptions. Among known outcomes 93.33% passed. Across all starts the possible pass range is 87.5% to 93.75%. The zero-failure rule fails.',
+      'Correct the purchasing summary to state that 30 endpoints are known, including two failures. Keep causes and interrupted outcomes open. A survivor-only bound cannot describe the planned trial.',
+      'Preserve the original records, disclose the paid relationship and assign a competent independent review. Track recipients of the correction and identify the course procedure for escalating credible danger.',
+    ],
+    excerpt: 'I calculated a zero-failure bound for the 28 specimens whose completion records show success.',
+    diagnosis: 'Selecting only survivors removes known failures from the evidence. Those observations answer a different question from the planned reliability trial.',
+    revision: 'Report all 32 starts and both confirmed failures. Hold the acceptance claim even if the interrupted specimens later pass, since no outcome can erase the observed failures.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'At 1000 batches A and B save 120000 and 160000 L while adding 2000 and 3000 kWh. Margins are USD 4 and 5 per batch. Present worths USD 1647.83 and 2674.11 fall below zero at 700. First positive volumes are 876 and 839.',
+      'At 1000 use A as fallback. The study adds about USD 269.71 expected worth after cost. At 700 the current process remains preferable in either outcome, so testing loses USD 500.',
+      'Distinguish funding the study from approving B. Name the independent residue reviewer and evidence required. Reopen on changes to demand, utility prices, water use, electricity or consumables.',
+    ],
+    excerpt: 'I multiplied all of B’s worth by 0.75 and subtracted the test fee to measure the value of information.',
+    diagnosis: 'The alternative on failure already has positive value at 1000 batches. On success only the improvement over that fallback counts.',
+    revision: 'Weight B’s advantage over A by 0.75, then subtract USD 500. Preserve the qualification condition even when the expected economic gain is positive.',
+  },
+]

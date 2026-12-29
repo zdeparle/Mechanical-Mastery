@@ -12,7 +12,7 @@ export default {
       t('Make a blank decision record for a single job. From a trace recover the first valid start, far-end parking and successful file verification. From the raw mapping recover each requested coordinate and its exposure. An absent timestamp can invalidate a duration comparison even when the displayed file is excellent.'),
       t('Run a rehearsal with a known failure. If the processing never flags a repeated row, the procedure is unready for the completeness claim. Keep rehearsal data separate from the evaluation population.')),
     s('Check whether the instrument can decide',
-      t('For an upper limit U and comparison error magnitude bounded by b, a central measurement m establishes a pass when m + b ≤ U. If the smallest expected demand is already above U − b, this method is unlikely to demonstrate a pass even for a good article.',String.raw`m_{\mathrm{accept}}\le U-b,\qquad m_{\mathrm{fail}}>U+b`),
+      t('For an upper limit U and comparison error magnitude bounded by b, a central measurement m establishes a pass when m + b ≤ U. If every anticipated central reading is above U − b, none would demonstrate a pass with this method, even if the true article meets the requirement. Bounds alone do not specify the probability of that outcome.',String.raw`m_{\mathrm{accept}}\le U-b,\qquad m_{\mathrm{fail}}>U+b`),
       t('An unresolved interval is neither success nor proof of failure. If uncertainty is too large, improve the method, adjust the design to create margin or report the unresolved status. Do not discard uncertainty after observing a near miss.'),
       t('For a measured rise based on two readings, an exactly common offset cancels. Bound separate drift, lag and spatial undersampling. If the missing peak could be arbitrarily large under the model, the method cannot verify a peak requirement.')),
     s('Separate a lost run from a failed article',
@@ -22,7 +22,7 @@ export default {
   ],
   worked:[
     ex('Check a timing instrument','An 18 s upper limit has an expected nominal run of 17.85 s. Each of two independently timed events is bounded by 0.10 s. Can the nominal result demonstrate compliance?',[
-      t('Allow up to 0.20 s for the difference. A measured 17.85 s has an upper value of 18.05 s.'),
+      t('Allow up to 0.20 s for the difference. A measured 17.85 s permits 17.65–18.05 s. The interval includes both conforming and nonconforming durations.'),
       t('A total bound no greater than 0.15 s would suffice at that exact measured time.')],
       'A common clock offset could cancel, but that needs an explicit model.'),
     ex('Find a missing view','The thermal camera observes only the center strip. The peak requirement applies to the entire field. The team has no bound from the edges to the center.',[
@@ -47,8 +47,8 @@ export default {
   ],
   assignment:assignment('Decide whether to start the campaign','The B2 rehearsal recovers all 36 job IDs but only 318 of 324 expected reference readings. One camera clock restarts mid-block with no shared marker after the restart. Position references have independent clocks. A known repeated-row fault is rejected correctly. The new calibration was fitted on the nominal evaluation chart.',
     ['Give a decision by affected claim and distinguish data loss from a demonstrated product failure.','Calculate the missing fraction and specify an automatic completeness check.','Write recovery conditions for timing and registration.'],[
-      t('Six readings are missing, or 6/324 = 1.852%. Require the complete job-by-location identity set once each. Determine whether the article or the logging system lost the entries.'),
-      t('Hold comparisons requiring the reset clock until shared markers support a new time mapping. Independent position records do not automatically repair the time base.'),
+      t('Six readings are missing, or 6/324 = 1.852%. Form the expected set by pairing each of 36 job IDs with each of nine mark IDs. Compare the observed records with that set. Flag missing, repeated and unexpected pairs separately. The six-reading shortfall is a minimum missing-pair count until uniqueness is checked. Determine whether the article or the logging system lost the entries.'),
+      t('Hold R3 and any R4 comparison crossing the reset unless the required events have an independent common time base. Fit a new offset and rate for each clock segment using two separated shared markers. Use a third to test that fit before accepting affected timestamps. Independent position records do not automatically repair the time base.'),
       t('The evaluation chart is now part of development. Reserve a separate reference and freeze the correction before collecting new evidence. Keep the successful repeated-row challenge as evidence for that function alone. Defer the full campaign.')]),
   readings:[reading("NASA · Systems engineering templates and review criteria","https://www.nasa.gov/reference/system-engineering-handbook-appendix/",'Compare the entry and exit conditions for a test readiness review.'),reading("NASA · Product verification","https://www.nasa.gov/reference/5-3-product-verification/",'Locate requirements for recording a verification discrepancy.')]
 } satisfies Week

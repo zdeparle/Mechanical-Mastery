@@ -24,7 +24,7 @@ export default {
     {week:'09',task:{
       kind:'number',
       prompt:'A maker space chooses a small or large workbench lot before demand is known. Payoff in USD for small is 4000 under low demand and 3000 under high. For large it is 1000 under low and 7000 under high. Prior demand probabilities are equal. A survey predicts low or high correctly with probability 0.80 in either state. How much does the survey increase expected payoff before its price is deducted? Optimize the lot choice with and without the forecast.',
-      label:'Value of sample information (USD)', unit:'', value:800, abs:0.51,
+      label:'Value of sample information', unit:'USD', value:800, abs:0.51,
       slips:[
         {value:1500,feedback:'That is the gain with perfect demand knowledge. This survey still misclassifies one fifth of either state.'},
         {value:4800,feedback:'This is expected payoff using the signal. Subtract the best expected payoff available without it.'},
@@ -40,7 +40,7 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A lab can make 300 accepted spacers internally for 5 USD per passing piece plus one setup of 300 USD. It would displace a job with 1900 USD receipts and 1100 USD avoidable cash expenses. Buying inspected spacers costs 9 USD each delivered and permits the other job. All outputs and timing otherwise match. Find signed economic saving from making, defined as buy cost minus internal economic cost.',
-      label:'Saving from making (USD)', unit:'', value:100, abs:0.51,
+      label:'Saving from making', unit:'USD', value:100, abs:0.51,
       slips:[
         {value:900,feedback:'That amount ignores the net contribution of the job displaced by internal production.'},
         {value:-1000,feedback:'This counts the full displaced revenue. The displaced job would also have required 1100 USD of cash expenses.'},
@@ -55,7 +55,7 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'A community lighting demonstration uses 48 000 USD of construction resources now. A regional agency transfers 18 000 USD to the city to help fund them. Visitors receive measured benefits worth 22 000 USD each year for three years and maintenance consumes 4000 USD each year. Visitors, the city and the agency are all inside the social boundary. All annual flows are at year-end. Find net social present worth at 5% effective annually.',
-      label:'Net social worth (USD)', unit:'', value:18000*(1-1.05**-3)/.05-48000, abs:0.51,
+      label:'Net social worth', unit:'USD', value:18000*(1-1.05**-3)/.05-48000, abs:0.51,
       slips:[
         {value:18000*(1-1.05**-3)/.05-30000,feedback:'The grant lowers the city outlay but is paid by another included party. There is no corresponding construction resource saving.'},
         {value:6000,feedback:'This totals three years at face value. Discount each year-end net benefit.'},
@@ -88,7 +88,7 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'At a stated classroom effective annual rate of 10%, compare two payment plans for the same instrument. Plan A costs 7500 USD now. Plan B costs 2000 USD now, 2200 USD at the end of year 1 and a final amount at the end of year 2. Find the year-2 payment that makes the plans equivalent.',
-      label:'Final payment (USD)', unit:'', value:4235, abs:0.51,
+      label:'Final payment', unit:'USD', value:4235, abs:0.51,
       slips:[
         {value:3500,feedback:'This is the portion of present cost available for the last payment. Accumulate it to year 2.'},
         {value:3300,feedback:'This subtracts dated nominal payments without adjusting their timing.'},
@@ -169,7 +169,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A repeatable four-year service alternative has a present life-cycle cost of 21 000 USD after all sale credits, measured at the start of each cycle. At 6% effective annually, find the present cost for exactly twelve years of identical service using successive replacements. No transaction is needed after service ends.',
-      label:'Twelve-year cost (USD)', unit:'', value:21000*(1+1.06**-4+1.06**-8), abs:0.51,
+      label:'Twelve-year cost', unit:'USD', value:21000*(1+1.06**-4+1.06**-8), abs:0.51,
       slips:[
         {value:63000,feedback:'Each cycle has the same cost at its own start. Move the later two equivalents to today.'},
         {value:21000*(1+1.06**-4+1.06**-8+1.06**-12),feedback:'A fourth cycle would begin at the end of the required service. No year-12 replacement is needed.'},
@@ -184,7 +184,7 @@ export default {
     {week:'08',task:{
       kind:'number',
       prompt:'The current market value of a calibration machine is 12 000 USD. At 10% effective annually, possible sale values after years 1, 2 and 3 are 9700, 7100 and 5000 USD. Operating costs at the corresponding year-ends are 1300, 1600 and 2700 USD. Using today’s value as the initial opportunity cost and crediting the sale at retirement, find the minimum equivalent annual cost over all three holding periods.',
-      label:'Minimum annual cost (USD per year)', unit:'', value:4800, abs:0.51,
+      label:'Minimum annual cost', unit:'USD/yr', value:4800, abs:0.51,
       slips:[
         {value:(12000-7100/1.1**2+1300/1.1+1600/1.1**2)*.1/(1-1.1**-2),feedback:'This is the two-year equivalent. Compare it with both other feasible ages.'},
         {value:(12000-5000/1.1**3+1300/1.1+1600/1.1**2+2700/1.1**3)*.1/(1-1.1**-3),feedback:'This is the three-year equivalent. A shorter life can have a lower annual cost.'},
@@ -217,7 +217,7 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'Two public plans have equal timing. The more costly plan adds 140 000 USD of present resource cost. It also adds 105 000 USD of measured access benefit and reduces a separately measured adverse effect by 12 000 USD in present terms. Another distinct benefit has not yet been valued. What minimum additional present benefit would make the upgrade’s incremental net benefit relative to the cheaper plan nonnegative?',
-      label:'Threshold benefit (USD)', unit:'', value:23000, abs:0.51,
+      label:'Threshold benefit', unit:'USD', value:23000, abs:0.51,
       slips:[
         {value:35000,feedback:'This excludes the measured reduction in an adverse effect. Avoided harm is a benefit on the supplied boundary.'},
         {value:47000,feedback:'The adverse effect falls under the upgrade. Counting its reduction as a harm reverses the sign.'},
@@ -233,7 +233,7 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'A repair at year 4 is estimated at 12 000 USD in year-zero purchasing power. Its real cost stays fixed. The general price index rises 3% per year and the effective annual money discount rate is 8.15%. Find year-zero present cost.',
-      label:'Present cost (USD)', unit:'', value:12000/(1.05**4), abs:0.51,
+      label:'Present cost', unit:'USD', value:12000/(1.05**4), abs:0.51,
       slips:[
         {value:12000/1.0815**4,feedback:'The amount is expressed in constant purchasing power. A money rate alone would apply extra deflation.'},
         {value:12000/1.0515**4,feedback:'Subtracting percentage rates gives only an approximation. Use the ratio of accumulation factors.'},
@@ -265,7 +265,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'At the end of year 2 a training asset is sold immediately after its second annual depreciation deduction. Its basis was 18 000 USD and straight-line deductions reduce the book amount to 3000 USD over five years. Sale proceeds are 14 000 USD. Under a hypothetical immediate 25% tax on the excess of sale over book, find the net disposal cash flow at year 2.',
-      label:'Net disposal proceeds (USD)', unit:'', value:13500, abs:0.51,
+      label:'Net disposal proceeds', unit:'USD', value:13500, abs:0.51,
       slips:[
         {value:14000,feedback:'Sale is below original cost but above the remaining book amount. Check the taxable gain under the assigned rule.'},
         {value:10500,feedback:'This taxes gross sale proceeds rather than the excess over book value.'},

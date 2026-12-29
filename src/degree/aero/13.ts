@@ -17,14 +17,14 @@ export default {
       t('The ratio of slopes is unchanged if both use degrees or both use radians. For an actual moment increment, multiply the slope by an angle in its matching unit. If the normal slope is near zero, a neutral point inferred by division becomes unreliable.')),
     s('Solve for trim separately',
       t('Eliminate angle on a linear branch. Let Cm0 be the moment coefficient where normal force is zero. A positive static margin gives a negative slope on the moment versus normal force plot.',String.raw`C_m=C_{m0}-(h_n-h)C_N,\qquad C_{N,t}=\frac{C_{m0}}{h_n-h}`),
-      t('Moving the center of gravity aft can increase the normal force needed for trim and reduce the restoring tendency at the same time. A control adjustment can move the intercept. It may also change the slope and the accessible range.'),
+      t('For a positive moment intercept and positive static margin, an aft shift increases the normal force needed for trim and reduces the restoring tendency. At zero margin division fails. In this linear model a nonzero intercept then gives no trim and a zero intercept gives zero moment throughout the fitted branch. A control adjustment can move the intercept. It may also change the slope and the accessible range.'),
       t('A negative static slope describes the direction of the initial moment. Dynamic return requires inertia, rate-dependent moments and coupling to the rest of the motion. The static test alone cannot establish whether oscillations decay.'))
   ],
   worked:[
     ex('Find the neutral point from two readings','At h = 0.22 a balance gives Cm = 0.036 at CN = 0.20 and Cm = −0.018 at CN = 0.80. Estimate the neutral point and trim on that linear segment.',[
       t('The slope ΔCm/ΔCN is −0.054/0.60 = −0.090. Thus hn = 0.22 + 0.090 = 0.31.'),
       t('The intercept at CN = 0 is 0.054. The fitted trim value is 0.054/0.09 = 0.60.')],
-      'The two readings bracket zero and the predicted trim lies between them.'),
+      'The readings bracket zero, so the trim prediction interpolates. The 0.054 intercept is an extrapolated model parameter here. The balance was never read at zero normal force.'),
     ex('Shift the moment center','At h = 0.24 a measurement gives Cm = −0.012 with CN = 0.60. Find the moment coefficient referenced to h = 0.28.',[
       t('The reference moves aft by 0.04 chord. Add 0.04 × 0.60 = 0.024.'),
       t('The resulting moment coefficient is +0.012.')],
@@ -51,8 +51,8 @@ export default {
   ],
   assignment:assignment('Assess a change in model loading','A tunnel model has fixed controls. Over 0.20 ≤ CN ≤ 0.90 its moment relation about h = 0.23 is Cm = 0.045 − 0.10 CN. A layout change moves the center of gravity from 0.23 to 0.28 chord with no aerodynamic change. The design requires static margin at least 0.06 and trim at 0.40 ≤ CN ≤ 0.75. Ignore other moments and take the fitted law as exact.',
     ['Recover the neutral point. Test both configurations against both requirements.','Find the complete range of h satisfying the two requirements in this model.','Check a proposed h = 0.26 with uncertainty ±0.015. State what a tunnel reference transfer cannot demonstrate.'],
-    [t('The neutral point is 0.33 chord. At h = 0.23 the margin is 0.10 and trim is at 0.45, meeting both. At h = 0.28 the margin is 0.05 and trim is 0.90. Both requirements fail.'),
+    [t('Assuming CN varies with incidence, the moment slope with respect to CN is −0.10 at h = 0.23, giving a neutral point at 0.33 chord. At h = 0.23 the margin is 0.10 and trim is at 0.45, meeting both. At h = 0.28 the margin is 0.05 and trim is 0.90. Both requirements fail.'),
      t('For positive margin, 0.40 ≤ 0.045/(0.33 − h) ≤ 0.75 requires 0.060 ≤ 0.33 − h ≤ 0.1125. The static margin bound agrees. Feasible h runs from 0.2175 to 0.2700 inclusive.'),
-     t('The proposed interval is 0.245 to 0.275. Its aft extreme exceeds 0.270 by 0.005 chord. The nominal fit therefore cannot guarantee compliance across the stated variation. A moment transfer cannot verify damping or full force equilibrium.')]),
+     t('The proposed interval is 0.245 to 0.275. At h = 0.275 the margin is 0.055 and trim needs CN ≈ 0.8182. Both miss their targets despite a passing nominal h. With symmetric ±0.015 uncertainty, a nominal choice must lie between 0.2325 and 0.2550 for the entire tolerance interval to fit. The nominal fit therefore cannot guarantee compliance across the stated variation. A moment transfer cannot verify damping or full force equilibrium.')]),
   readings:[reading("MIT 16.333 · Stability and the neutral point","https://ocw.mit.edu/courses/16-333-aircraft-stability-and-control-fall-2004/99dac83da0ad7eb8906ebac40e9e6ae1_lecture_2.pdf",'Identify the neutral point as a derivative condition and check the sign of the static margin.'),reading("Embry-Riddle · Examples in flight dynamics and stability","https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/worked-examples-flight-dynamics-stability-control/",'Compare a zero-moment calculation with an analysis of a perturbation.')]
 } satisfies Week

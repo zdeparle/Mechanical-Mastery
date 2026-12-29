@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Rigid-grip extension PL/(EA) gives 0.050 and 0.125 mm. Observed minus simulated is +0.055 mm for both coupons.',
+      'Subtract the two grip readings to isolate strain 0.075/150 = 0.0005. Under 100 MPa that gives E = 200 GPa and shared compliance 0.01375 mm/kN. The new grip prediction is 0.0675 mm.',
+      'Measure both the gauge length and grip separation independently over loading and unloading. A changing compliance or hysteresis would challenge the fitted series model.',
+    ],
+    excerpt: 'I inferred the material modulus from 0.105 mm extension over the first 100 mm.',
+    diagnosis: 'The grip reading includes fixture motion. Treating it all as specimen strain makes the material appear too soft.',
+    revision: 'Use the length difference at identical force to cancel the common motion. At 2 kN predict 0.040 mm bar extension plus 0.0275 mm fixture motion.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Check diagonal entries 20, 60, 60, 20 N/mm and adjacent couplings −20, −40, −20. After including u₄ the two free right sides are 100 and −20 N. Solve for 2.6 and 1.4 mm.',
+      'Extensions 2.6, −1.2 and −0.4 mm give reactions −52 and −8 N. Applied work 102 N·mm plus support work −4 N·mm matches stored energy 98 N·mm.',
+      'Reassemble from the last element backward and compare every matrix entry, displacement and reaction. Shared nodes must accumulate all adjacent contributions.',
+    ],
+    excerpt: 'I assigned zero work to the supports, leaving 4 N·mm of energy missing.',
+    diagnosis: 'A prescribed support can move. Its reaction does work during that motion, which is negative at the right end here.',
+    revision: 'Under proportional loading include half of −8 N times +1 mm. The resulting 98 N·mm accounts for all three springs.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Cut the right portion to obtain N(x) = 4(400 − x) N with x in mm. Its area under the force curve divided by EA gives 0.400 mm end motion. Support stress is 200 MPa.',
+      'All three meshes give −1600 N reaction and 0.400 mm tip travel. First-element stresses rise from 100 through 150 to 175 MPa.',
+      'Each linear element returns the stress at its midpoint here. Relative shortfall 1/(2n) requires n ≥ 25. The exact section force from the reaction offers a stronger estimate for this uniform bar.',
+    ],
+    excerpt: 'The tip result was unchanged under refinement, so the support stress must also be converged.',
+    diagnosis: 'Displacement at a node and strain inside an element are different predictions. The first coarse element averages the entire force distribution.',
+    revision: 'For four elements the first midpoint is 50 mm from the clamp. The 175 MPa stress there still understates the 200 MPa support value by 12.5%.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Add mechanical (+300, +300) N and thermal (−120, +120) N vectors. End travel is +0.420 mm and the support balances −600 N.',
+      'Subtract 0.0004 from total element strain to recover 300 N elastic force. The exact section force decreases from 600 through 300 to zero N.',
+      'At 150 mm the mechanical term gives 0.225 mm and thermal expansion 0.060 mm. The quadratic value 0.285 mm exceeds the linear interpolant by 0.075 mm.',
+    ],
+    excerpt: 'I added 120 N of thermal tension to the mechanical reaction at the clamp.',
+    diagnosis: 'The free right end permits uniform expansion. Equivalent thermal nodal terms sum to zero and change the displacement without adding a net applied force.',
+    revision: 'Use total strain for extension and elastic strain for stress. The external line load alone accounts for the 600 N reaction magnitude.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Sum directional stiffness contributions for diagonal entries 960 and 640 with coupling 480 N/mm. Motion (+0.400, −0.550) mm gives axial forces +240 and −200 N.',
+      'The projected forces recover (+120, −160) N. Element energies 48 and 20 N·mm match half the applied force dot displacement.',
+      'With the shallow support, forces approach +1712 and −1600 N and motion (+2.853, −44.39) mm. Recomputing the diagonal length gives 301.69 mm despite predicted shortening.',
+    ],
+    excerpt: 'Force balance closes perfectly at the new angle, so I accepted the 44 mm downward displacement.',
+    diagnosis: 'The balance used the original directions. Motion near 15% of member length can rotate a shallow diagonal enough to reverse the predicted length change.',
+    revision: 'Compare the deformed vector length with 300 mm. Its positive extension contradicts the linear projection. Re-solve equilibrium with updated geometry and assess stability.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The consistent end loads are −1200 N, −400 N·m, −1200 N and +400 N·m. Tip motion is −0.010 m with rotation −0.006667 rad. Fixed reactions are +2400 N and +2400 N·m.',
+      'At half span combine 0.5 times tip translation with −0.25 m times tip rotation. The cubic gives −3.333 mm against −3.542 mm exact.',
+      'Uniform loading produces a quartic field. Add a midpoint node with consistent element loads and compare the middle displacement, support reactions and an interior point.',
+    ],
+    excerpt: 'I took half the tip displacement to estimate the middle of the one-element beam.',
+    diagnosis: 'A bending element interpolates slope as well as translation. A straight chord misses the clamped-end condition.',
+    revision: 'Include the positive 1.667 mm contribution from the negative rotation. The resulting cubic interpolation still understates the exact deflection magnitude by about 5.88%.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Engineering strain is (0.001, −0.0002, 0.0003). Plane stress gives normal stresses (120, 0, 0) MPa and plane strain gives about (126.667, 6.667, 26.667) MPa. Both have 15 MPa shear.',
+      'For 4000 mm³ the energies are 249 and 259.67 N·mm. Plane-stress traction on the right gives (+12000, +1500) N.',
+      'Translation contributes zero gradient. A small rotation contributes equal and opposite cross derivatives. Confirm unchanged first-order strain, stress and energy.',
+    ],
+    excerpt: 'I counted the added out-of-plane stress as a separate energy term in plane strain.',
+    diagnosis: 'That stress acts through zero out-of-plane strain. The energy difference comes from changed in-plane stresses under restraint.',
+    revision: 'Evaluate half of the stress-strain dot product using engineering shear once. Multiply by patch volume to recover the two energies.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The interior displacement is (+0.0370, −0.0197) mm. Constant strain (0.001, 0.0005, −0.0001) gives plane stresses (120, 80, −4) MPa.',
+      'From the bottom edge around the patch the interior force contributions are (−240, 4800), (−4800, 160), (240, −4800) and (4800, −160) N. Opposite pairs sum to zero.',
+      'Volume 4800 mm³ gives 384.96 N·mm. Replace the original motion with a translation plus u = −ωy and v = ωx. Verify zero strain and zero energy.',
+    ],
+    excerpt: 'Because the interior node has no applied load, every triangular contribution there should be zero.',
+    diagnosis: 'Each stressed triangle transmits an internal force at the shared node. Equilibrium applies to their assembled sum.',
+    revision: 'Multiply the common stress matrix by the oriented edge-normal factors. The lower triangle contributes a large vertical force balanced by the upper triangle.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Vertices (0,0), (4,0), (8,4) and (0,4) mm give a 24 mm² trapezoid. The determinant 2(3 + η) spans 4 to 8 mm². Both quadrature rules integrate it exactly.',
+      'The physical x coordinate and prescribed displacement share the interpolation. Uniform axial strain 0.001 produces 100 MPa axial stress and 2.4 N·mm energy.',
+      'The second field gives zero gradient at the center. At (0,1), the physical derivatives are 0.0025 and −0.00125. A center-only stiffness misses this deforming pattern.',
+    ],
+    excerpt: 'My one-point rule reproduced the exact area. I took that as proof of accurate stiffness.',
+    diagnosis: 'Area uses only the geometric determinant. Energy also contains the transformed displacement derivatives, which may vanish at one isolated point.',
+    revision: 'Test the second field away from the center. Nonzero normal and shear strain near the upper edge demonstrate deformation with zero sampled center energy.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'For each overlapping triple, successive differences shrink by four. Both displacement and fixed-offset stress give order two, extrapolating to 0.800 mm and 84 MPa.',
+      'Clamp peak increments grow from 43 to 56 to 76 MPa. This trend cannot justify a finite positive-order extrapolation or the claimed 210 MPa local pass.',
+      'Represent the actual support footprint and edge geometry. Compare the extrapolated displacement plus an explicit upper error allowance with 0.800 mm. No positive allowance currently fits.',
+    ],
+    excerpt: 'The second mesh stays below both limits, so I used that one for the release report.',
+    diagnosis: 'A passing mesh chosen after seeing the sequence conceals the growing local peak. The converged offset stress addresses another location.',
+    revision: 'Report each quantity at a consistent physical location across all meshes. Resolve the restraint model and the lack of displacement reserve before deciding.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The rows (4, −4, 0), (−4, 6, −2) and (0, −2, 3) W/K act on Celsius temperatures with right side (12, 0, 22) W. Series drops 3, 6 and 12 K confirm 43, 40 and 34 °C.',
+      'Tying the contact nodes eliminates a 6 K jump and reports 37 °C. Both versions reject 12 W at steady state.',
+      'At 16 W the internal links consume 12 K of the 23 K allowance. Require film conductance at least 16/11 W/K.',
+    ],
+    excerpt: 'The heater input and room loss agree exactly, so my merged contact representation is correct.',
+    diagnosis: 'Global energy conservation does not reveal whether a temperature drop was omitted from a series path.',
+    revision: 'Compare temperatures on both sides of the contact. A 2 W/K link carrying 12 W requires a 6 K discontinuity.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'In units of 2 MN/m the reduced stiffness rows are (2, −1) and (−1, 1). Consistent mass rows are (4, 1) and (1, 2) divided by three in kg. Lumped entries are 2 and 1 kg.',
+      'Use the lower root of each generalized eigenproblem. Frequencies 128.23 and 121.81 Hz bracket the 125 Hz continuum benchmark here.',
+      'With positive unit tip motion both midpoints are about +0.707. A short impact can excite higher modes and needs a separate time and spatial resolution check.',
+    ],
+    excerpt: 'I row-summed the reduced consistent mass and used those diagonal entries for the lumped solve.',
+    diagnosis: 'Removing the clamped coordinate first discards an off-diagonal mass contribution that belongs to the midpoint’s row sum.',
+    revision: 'Lump each two-node element before eliminating the prescribed motion. Each adjacent half-bar contributes 1 kg to the midpoint.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Rigid displacements in order are 0, 0.15, 0.25, 0.25, 0.20 and 0 mm. Touch at 50 N carries no pressure. Only 90 N produces a 40 N reaction.',
+      'Peak penetrations 0.020 and 0.002 mm give forces 36 and 39.6 N. Only the larger penalty meets both the penetration and force tolerances.',
+      'At 40 N unloading the 0.20 mm free solution has 0.05 mm clearance and zero residual. Check contact release and final zero reaction.',
+    ],
+    excerpt: 'I held the slider at the stop on unloading and got zero force residual with a −10 N contact reaction.',
+    diagnosis: 'The assumed stop can push but cannot sustain tension. Algebraic balance alone admits a reaction prohibited by the model.',
+    revision: 'Release the constraint and solve 200u = 40. The resulting positive gap and zero contact force satisfy the unilateral conditions.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Net area 300 mm² gives 60 MPa nominal stress. Projected pressure is 75 MPa and cosine amplitude 95.49 MPa. The reported forces balance and energy is 0.565875 J. Verify support moments about the bore separately.',
+      'Displacement and bore stress both show order two with estimates 0.063 mm and 162 MPa. Sharp-clamp increments grow, leaving the peak without a credible finite extrapolation.',
+      'The alternative fixture adds 0.004 mm against only 0.002 mm reserve. Resolve support compliance, clamp geometry, pin contact and material behavior before claiming whole-lug conformity.',
+    ],
+    excerpt: 'The bore stress converged below 170 MPa. The whole lug therefore satisfies the local limit.',
+    diagnosis: 'The limit applies throughout the lug. The attachment region has a separate unresolved trend and the alternative restraint also changes motion.',
+    revision: 'State the bore result for the original model only. Compare the second displacement estimate of 0.067 mm with 0.065 mm and request independent support-motion evidence.',
+  },
+]

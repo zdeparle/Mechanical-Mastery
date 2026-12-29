@@ -14,7 +14,7 @@ export default {
     s('Make the comparison within a sheet',
       t('Pair by sheet and reviewer when the same sheet can be judged twice. Define d as old time minus new time, so a positive result favors the new procedure. Alternate or randomize the order within blocks to limit a systematic learning advantage.'),
       t('For n independent pairs sampled under comparable conditions, use the scatter of the differences to estimate the standard error of their mean.',String.raw`s_d^2=\frac{\sum_i(d_i-\bar d)^2}{n-1},\qquad \widehat{\mathrm{SE}}(\bar d)=\frac{s_d}{\sqrt n}`),
-      t('For small n, the usual Student interval needs a defensible normal model for the independent differences. A standard error alone is neither a worst case nor an interval for one future job. Report the raw differences and identify a repeated operator or shared shift.')),
+      t('For small n, the usual Student interval needs a defensible normal model for the independent differences. The standard error estimates the scatter of independently repeated sample means. A single future job still has job-to-job variation. A hard timing bound needs separate evidence. Report the raw differences and identify a repeated operator or shared shift.')),
     s('Rebuild the expected queue',
       t('Suppose 70% of incoming sheets are clean and the others are faint. If the trial used half of each, the raw trial mean describes the wrong mix. Weight each class mean by its anticipated share.',String.raw`\bar t_{\mathrm{queue}}=\sum_j w_j\bar t_j,\qquad\sum_j w_j=1`),
       t('Use the share of accepted jobs when each job time already includes its retries. If the class counts refer to attempts, reconstruct the accepted jobs first. The denominator determines what the estimate predicts.'),
@@ -36,7 +36,7 @@ export default {
   ],
   practice:[
     num('Four consecutive accepted jobs including retries occupy 90, 110, 80 and 120 s. Find the observed mean.','Mean time','s',100,.01,'Count each accepted job once.',[
-      t('The jobs occupy 400 s for four accepted sheets.')],'The 120 s job remains part of the load.'),
+      t('The jobs occupy 400 s for four accepted sheets.')],'Dividing all 400 s by four gives 100 s per acceptance. Removing the 120 s observation would silently change the sample and understate this block’s workload.'),
     num('Each timestamp can differ from its event by at most 0.25 s in either direction. With no further relation, bound the magnitude of the elapsed-time error.','Bound','s',.5,.001,'A late end can coincide with an early start.',[
       t('The difference of the errors ranges from −0.5 to +0.5 s.')],'A root-sum-square calculation would need a different error model.'),
     decide('The old method always runs first on a page. Reviewers remember the revision on the second attempt. Which change best isolates the method effect?',[
@@ -48,7 +48,7 @@ export default {
   assignment:assignment('Challenge a timing claim','A proposal saves 20 s on clean jobs and 4 s on faint jobs. The present times including rework are 102 and 138 s. The archive forecasts 75% clean jobs. A two-day pilot included 19 clean jobs and a single faint job. Treat times as class means for a scenario calculation.',
     ['Compare the pilot mix and the projected queue under the new procedure.','Find the largest fraction of faint sheets compatible with a 90 s mean.','Design the next timing study, including a check on rejected work.'],[
       t('Predicted class means are 82 and 134 s. The pilot mix gives 84.6 s, while the forecast gives 95 s. A 36-sheet forecast needs 57 min.'),
-      t('With faint fraction f the mean is 82 + 52f. The upper fraction is 8/52 = 0.15385. One faint observation cannot support a precise class estimate.'),
-      t('Record separate job identifiers, attempts, event definitions and reviewer order. Sample across multiple shifts, deliberately include faint cases and reserve a later consecutive queue for comparison. Check the accepted image count and identity along with elapsed time.')]),
+      t('With faint fraction f the mean is 82 + 52f. The mean reaches 90 s at f = 8/52 = 2/13. If every job took its class mean, 36 jobs could include at most five faint sheets. Five would use 3212 s and six would use 3264 s against 3240 s available. One faint observation cannot support a precise class estimate.'),
+      t('Record separate job identifiers, attempts, event definitions and reviewer order. Sample across multiple shifts, deliberately include faint cases and reserve a later consecutive queue for comparison. For each class record elapsed time to final acceptance and count every failed attempt under its original sheet. Report unresolved sheets separately. A lower mean obtained by abandoning difficult cases cannot establish the service requirement.')]),
   readings:[reading("NIST · Controlling measurement processes","https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",'Decide which repeat measurements could reveal changes over time.'),reading("NIST · Analysis of bias","https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc45.htm",'Identify one error a longer series of repetitions would leave intact.')]
 } satisfies Week

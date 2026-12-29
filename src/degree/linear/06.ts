@@ -73,7 +73,7 @@ export default {
   ],
   worked: [
     {
-      title: 'Same motion in two skew coordinates',
+      title: 'One displacement in two different bases',
       prompt:
         'A displacement uses coefficient pair (3, 1) in the ordered basis (1, 1), (1, −1). Find standard coordinates and then its coefficients in the ordered basis (2, 0), (1, 1).',
       steps: [

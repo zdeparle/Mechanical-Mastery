@@ -47,7 +47,7 @@ print(round(present, 2))`,
       title: 'Place the annuity one period before its first payment',
       steps: [
         {
-          text: 'Let v = 1/(1 + i). A uniform end-of-period series A at t = 1 through n has present worth A(v + v² + … + vⁿ). Multiplying by v and subtracting cancels all interior terms. Solving for the sum gives the ordinary annuity factor.',
+          text: 'Let v = 1/(1 + i). A uniform end-of-period series A at t = 1 through n has present worth A(v + v² + … + vⁿ). Subtract vP from P. All interior terms cancel, leaving (1 − v)P = Av(1 − vⁿ). For nonzero i, use v/(1 − v) = 1/i to obtain the ordinary annuity factor.',
           math: String.raw`P=A\frac{1-(1+i)^{-n}}{i}\equiv A(P/A,i,n)`,
         },
         {
@@ -117,8 +117,8 @@ print(round(present, 2))`,
   practice: [
     {
       kind: 'number',
-      label: 'Present cost in USD',
-      unit: '',
+      label: 'Present cost',
+      unit: 'USD',
       value: (1500 * (1 - 1.06 ** -4)) / 0.06,
       abs: 0.0055,
       slips: [
@@ -154,8 +154,8 @@ print(round(present, 2))`,
     },
     {
       kind: 'number',
-      label: 'Net present worth in USD',
-      unit: '',
+      label: 'Net present worth',
+      unit: 'USD',
       value: (1800 * (1 - 1.1 ** -4)) / 0.1 - 5000,
       abs: 0.0055,
       slips: [
@@ -191,7 +191,7 @@ print(round(present, 2))`,
       correct: 2,
       solution: [
         {
-          text: 'Use payment at t equal to 800 + 120(t − 1). Substituting t = 1, 2 and 3 gives the third sequence.',
+          text: 'Use payment at t equal to 800 + 120(t − 1). The first three payments are USD 800, 920 and 1040. The two increases are both USD 120.',
         },
       ],
       check:
@@ -199,8 +199,8 @@ print(round(present, 2))`,
     },
     {
       kind: 'number',
-      label: 'Present cost in USD',
-      unit: '',
+      label: 'Present cost',
+      unit: 'USD',
       value: 3000,
       abs: 0.005,
       slips: [
@@ -234,10 +234,10 @@ print(round(present, 2))`,
         text: 'The signed entries from years 0 to 5 are −17000, 4000, 4300, 2800, 4900 and 6400 USD. Their signed present worth is about +USD 570.37.',
       },
       {
-        text: 'The uniform series contributes about USD 15970.84. The additional 0, 300, 600, 900 and 1200 USD payments contribute about USD 2211.73. Cleaning subtracts USD 1428.90 today and disposal adds USD 816.70.',
+        text: 'The uniform series contributes about USD 15970.84. The gradient contributes 300/1.08² + 600/1.08³ + 900/1.08⁴ + 1200/1.08⁵ ≈ USD 2211.73. The first increment occurs in year 2. Its last payment is distinct from the equal-sized disposal credit in year 5. Cleaning subtracts USD 1428.90 today and disposal adds USD 816.70.',
       },
       {
-        text: 'The initial price ceiling is roughly USD 17570.37, leaving USD 570.37 above the quote. Verify the assumed savings growth against production hours and recoverable heat. Confirm the maintenance shutdown and disposal assumptions because the margin is small.',
+        text: 'The initial price ceiling is roughly USD 17570.37, leaving USD 570.37 above the quote. The break-even annual shortfall is the present margin divided by the five-year annuity factor, about USD 142.85 per year. A recurring USD 143 shortfall erases the margin. Compare that amount with the uncertainty in production hours and recoverable heat. Confirm the maintenance shutdown and disposal assumptions because the margin is small.',
       },
     ],
   },

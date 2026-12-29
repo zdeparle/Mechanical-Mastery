@@ -14,7 +14,7 @@ export default {
     {title:'Condition on the shared cause once',steps:[
         {text:'A common power supply, blocked cooling path, shared software command or contaminated material batch can affect several branches simultaneously. Explicitly identify the event and condition the remaining calculations on its absence or presence.'},
         {text:'Suppose a common event disables all branches with probability q. Given that it does not happen, the branches have independent failure probabilities pᵢ. The common event is mutually exclusive with the second term below.',math:String.raw`P(\text{all fail})=q+(1-q)\prod_i p_i`},
-        {text:'Do not use an unconditional branch failure rate already including that same event in place of pᵢ. When only marginal probabilities are available, exact joint failure may be unidentified. For two events, the joint probability lies between max(0, p₁ + p₂ − 1) and min(p₁,p₂).'},
+        {text:'Do not use an unconditional branch failure rate already including that same event in place of pᵢ. When only marginal probabilities are available, exact joint failure may be unidentified. For two events with unconditional probabilities r₁ and r₂, their intersection cannot exceed either marginal. Since the union has probability at most one, the intersection is at least r₁ + r₂ − 1 and at least zero. This gives the bounds max(0, r₁ + r₂ − 1) and min(r₁,r₂).'},
         {text:'For three independent identical channels with a perfect two-out-of-three voter, success requires either exactly two successes or three. Predict the printed mission success probability when each channel has probability 0.9.',program:{source:String.raw`p = 0.9
 two = 3*p*p*(1-p)
 three = p**3
@@ -22,12 +22,12 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
       ]},
     {title:'Separate failure mechanisms from repairs',steps:[
         {text:'For a nonrepairable component with independent latent failure times for two mechanisms, the first to occur ends the mission. Survival requires both latent times to exceed the mission duration, so the two survival functions multiply and their hazard rates add.',math:String.raw`S(t)=S_1(t)S_2(t),\qquad h(t)=h_1(t)+h_2(t)`},
-        {text:'A competing failure can prevent observing another mechanism. The fraction of all tested units that actually fail from a particular cause depends on the other causes also operating. Do not equate a single-mechanism failure distribution with the observed cumulative incidence without examining the competition.'},
+        {text:'To see why the hazards add, take the negative logarithm of the survival product and differentiate with respect to time. A competing failure can prevent observing another mechanism. The fraction of all tested units that actually fail from a particular cause depends on the other causes also operating. Do not equate a single-mechanism failure distribution with the observed cumulative incidence without examining the competition.'},
         {text:'For a repairable machine, service restoration can improve availability. If an interruption itself fails the mission, recovery afterward does not convert that attempt into a success. State which metric the redesign is intended to improve.'},
       ]},
   ],
   worked:[
-    {title:'Compare two physically similar arrangements',prompt:'Two identical pumps each have independent mission reliability 0.96 at the specified load. A low-flow mission needs one working pump. A high-flow mission needs both. Assume ratings hold in either arrangement.',
+    {title:'Compare two physically similar arrangements',prompt:'Two identical pumps each have independent mission reliability 0.96 at the specified load. A low-flow mission needs one working pump. A high-flow mission needs both. Assume that each stated reliability still applies when its companion stops, with no switchover penalty in the low-flow case.',
       steps:[
         {text:'For low flow both would have to fail to interrupt the mission. Failure probability is 0.04² = 0.0016.'},
         {text:'The low-flow reliability is 0.9984. The high-flow reliability is 0.96² = 0.9216.'},
@@ -59,7 +59,7 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
       ],check:'A shared-cause model or paired mission records could narrow this range.'},
     {kind:'number',label:'Probability of system failure',unit:'%',value:1.99,abs:0.002,slips:[
         {value:2,feedback:'The 1% branch-pair failure probability is conditional on supply survival and needs its 0.99 weight.'},
-      ],prompt:'Two independent branches each fail with probability 0.10 given that a shared supply works. Loss of supply has probability 0.01 and disables both. Find total mission failure probability in percent if either working branch suffices.',hint:'Use disjoint supply-down and supply-up cases.',
+      ],prompt:'Given that the shared supply works, two branches fail independently with probability 0.10 each. Supply loss has probability 0.01 and disables both. Find total mission failure probability in percent if either working branch suffices.',hint:'Use disjoint supply-down and supply-up cases.',
       solution:[
         {text:'The supply-down case contributes 0.01.'},
         {text:'The supply-up case contributes 0.99(0.10²) = 0.0099. Total is 0.0199, or 1.99%.'},
@@ -75,8 +75,8 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
   assignment:{title:'Choose between another branch and a better interface',brief:'A machine must complete a mission without repair. The controller works with probability 0.990. Independent of it, a common interface works with probability 0.995. Either of two branches can supply the full load. Given controller and interface success, branches independently succeed with probability 0.96 each. The required system reliability is at least 0.985. Compare adding a third identical branch with improving the shared interface to 0.998.',
     deliverables:['Calculate baseline reliability and both redesign results. Preserve full precision at the requirement.','Determine the maximum possible success probability with the original controller and interface, even with perfect branches.','Identify one change in duty that would invalidate the branch model and specify the data to request before recommending a design.'],
     review:[
-        {text:'Baseline reliability is 0.990(0.995)(1 − 0.04²) = 0.98347392. A third branch gives 0.990(0.995)(1 − 0.04³) = 0.9849869568. It misses the requirement even though three decimals would display 0.985.'},
-        {text:'The interface improvement gives 0.990(0.998)(1 − 0.04²) = 0.986439168, clearing the stated target in the model.'},
+        {text:'Baseline reliability is 0.990(0.995)(1 − 0.04²) = 0.98347392. A third branch gives 0.990(0.995)(1 − 0.04³) = 0.9849869568. The shortfall is 0.0000130432 in absolute probability. Comparing after rounding to three decimals would incorrectly give a pass.'},
+        {text:'The interface improvement gives 0.990(0.998)(1 − 0.04²) = 0.986439168, clearing the stated target in the model. The conditional probability that at least one branch works stays at 0.9984. The improvement comes from raising the probability that both common components work.'},
         {text:'With the original shared elements, the ceiling is 0.990(0.995) = 0.98505. That leaves only 0.00005 absolute probability above the target before branch failures are considered.'},
         {text:'A load increase that requires two branches simultaneously changes the success logic. Ask for load capability, behavior after one loss, paired failure records and dependence on shared environmental events.'},
       ]},

@@ -13,7 +13,7 @@ export default {
       t('Separate individual feature tolerances from the installed matching rule. If the drawing requires both, a good match cannot waive an incorrect feature. The design authority would need to approve any departure with evidence of its implications.')),
     s('Form the quantity that matters',
       t('Write measured deviations from nominal as a and b with individual residual error bounds uA and uB. If unknown errors can align adversely in subtraction, the magnitude of the true difference lies between two nonnegative values.',String.raw`d_{\min}=\max(0,|a-b|-u_A-u_B),\quad d_{\max}=|a-b|+u_A+u_B`),
-      t('A shared additive offset cancels in a difference taken on the same basis. Remove it from the difference budget only with evidence of the common measurement state. A setup drift between readings might mimic a real mismatch.'),
+      t('For independent bounded errors, first form the signed difference a − b with allowance ±(uA + uB). If that interval crosses zero, equal true heights are possible. This explains the zero floor in the magnitude formula. A shared additive offset cancels in a difference taken on the same basis. Remove it from the difference budget only with evidence of the common measurement state. A setup drift between readings might mimic a real mismatch.'),
       t('For supports separated by L, a sensitive offset h sees approximately |h| times the slope. The installed allowance may be much smaller than either pad height tolerance.',String.raw`|e|\simeq \frac{|h|}{L}d`)),
     s('Give each item a disposition',
       t('For a maximum permitted difference D, accept automatically when dmax ≤ D. When dmin > D the result establishes a violation under the model. A straddling interval calls for more information. Use a more informative measurement or seek a controlled disposition.'),
@@ -31,7 +31,7 @@ export default {
       'Rezeroing between parts can break the common-offset argument.'),
     ex('Test a substitute','The installed mismatch bound is 14 µm across 175 mm. The original 80 mm lever arm changes to 120 mm. The assigned contribution is 8 µm.',[
       t('Original contribution is 80 × 14/175 = 6.4 µm. The new value is 120 × 14/175 = 9.6 µm.'),
-      t('The same pads no longer establish the assigned bound with the larger offset.')],
+      t('At the 120 mm offset the largest allowable mismatch falls to 8 × 175/120 ≈ 11.67 µm. The existing 14 µm bound is insufficient to clear the substitute.')],
       'This change affects the measurement loop even if the pads fit mechanically.')
   ],
   practice:[
@@ -49,6 +49,6 @@ export default {
     ['Classify the three individual measurements and both matching results.','Compute each conservative tilt contribution.','Write an action for each proposed pair and a service restriction if matching replaces interchangeability.'],[
       t('A and B reach at most 6 µm individually. C spans +8 to +10 µm, leaving its status open because equality is allowed.'),
       t('A–B has upper mismatch 12 µm and A–C has 6 µm, giving at most 6 and 3 µm of mapped error. The better matched pair includes the unresolved pad.'),
-      t('A–B can proceed on these checks. Hold C for a more precise measurement. If the design later accepts matched sets only, preserve pad identities and require a new alignment decision after substitution.')]),
+      t('A–B can proceed on these checks. Hold C pending a new measurement with a tighter bound. A measured deviation that stays at +9 µm cannot establish acceptance even with a smaller bound. With a 0.5 µm bound it would confirm a violation. If the design later accepts matched sets only, preserve pad identities and require a new alignment decision after substitution.')]),
   readings:[reading("NASA · Product realization","https://www.nasa.gov/reference/5-0-product-realization/",'Trace a nonconforming observation into verification or rework.'),reading("NIST · Measurement process characterization","https://www.itl.nist.gov/div898/handbook/toolaids/pff/mpc.pdf",'Review how a common measurement reference can affect a difference.')]
 } satisfies Week

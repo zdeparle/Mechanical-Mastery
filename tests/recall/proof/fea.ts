@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:integral(a=>a*(5*.30+2*.45),0,1), slip:5*.3+2*.45, pick:2,
+    reason:"A spring of positive stiffness k driven from 0 to d stores kd²/2 with zero free-coordinate loads and no gravity. The fixture work integral supplies exactly that energy."},
+  {answer:(40+70)*.2-40*(-.1)-70*.5-6, slip:(40+70)*.2-40*(-.1)-70*.5, pick:0,
+    reason:"Writing internal force minus separately imposed nodal force recovers the reaction. Under a rigid translation Ku vanishes and the reaction is −F, excluding both remaining options."},
+  {answer:integral(x=>100+600*(.5-x),0,.5)/.5, slip:100+600*.5, pick:1,
+    reason:"The continuum force q(L−x) integrates to the correct extension with constant average qL/2. This nonzero average in the linear space requires no extra endpoint force and is distinct from the exact field."},
+  {answer:100000*(.16-.24)/400, slip:1e5*.16/400, pick:0,
+    reason:"The field u=αΔTx satisfies the left displacement and free right traction exactly. Either nonzero uniform stress would violate the traction condition."},
+  {answer:750*(-.8)*.6*.20, slip:-750*(-.8)*.6*.20, pick:1,
+    reason:"For length L and vertical step δ, exact extension divided by δ equals δ/(√(L²+δ²)+L), approaching zero. The two offered nonzero linear coefficients are impossible."},
+  {answer:integral(x=>22500*(6/1.5**2-12*x/1.5**3)**2*(-.002),0,1.5), slip:3*22500*(-.002)/1.5**3, pick:2,
+    reason:"For a fixed translation, a guided end uses a cubic displacement with zero slopes. Integrating its curvature energy gives stiffness 12EI/L³ versus 3EI/L³ from a triangular cantilever moment field, a ratio of four."},
+  {answer:(20-.25*48)/.25, slip:.25*20-48, pick:0,
+    reason:"Superimposing two equal positive uniaxial plane stresses yields thickness strain −2νσ/E and zero normal traction. Both alternatives contradict this constitutive response."},
+  {answer:43-(4*8-2*3+20), slip:43-(4*8-2*3), pick:1,
+    reason:"Boundary interpolation gives the exact displacement of the constant-stress boundary problem. Only the interior solve checks reproduction through assembly, since prescribing every value bypasses it and summing forces permits internal cancellation."},
+  {answer:5+2*(-1)-.5, slip:5-2, pick:2,
+    reason:"Evaluating at (−0.5,−0.5) gives zero exactly, with negative values past it. Positive average determinant or a presumed constant cannot prevent inversion."},
+  {answer:(9*2.26-2.10)/8, slip:(4*2.26-2.10)/3, pick:0,
+    reason:"The ratio of consecutive differences is −4/11, whereas the model requires 2^(−p)>0. A tensile result or diminishing magnitudes cannot remove this algebraic contradiction."},
+  {answer:20+(90-20)/(1/2+1/3)/3, slip:90*2/(3+2), pick:1,
+    reason:"Differentiating the boundary residual with respect to the nodal temperature gives the same h-weighted matrix at both ambients. The residual shift is the nonzero ambient load difference."},
+  {answer:Math.sqrt(.5/integral(x=>x*x,0,1)), slip:.5/(1/3), pick:0,
+    reason:"Multiplying either mass matrix by the vector (1,1) gives the same pair of row sums M/2. Equal rigid velocities produce equal quadratic forms even though unequal velocities need not."},
+  {answer:(140+1800*.50)/(200+1800)-.50, slip:(140-200*.5)/1800, pick:1,
+    reason:"Unilateral complementarity requires a nonnegative compressive multiplier as well as a nonnegative gap. An equality of forces and a zero gap satisfy neither missing sign constraint automatically."},
+  {answer:integral(t=>.025*12*8*Math.cos(t),-Math.PI/2,Math.PI/2), slip:25*12*8*Math.PI/1000, pick:2,
+    reason:"The normalized vector integral over 0 to 2π of (cos θ,sin θ) vanishes. Both magnitude-only tests retain positive values with no information on signed force."},
+] satisfies Proof[]

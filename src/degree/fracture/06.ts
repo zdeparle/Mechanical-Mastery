@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Map strain amplitude to reversals',steps:[
         {text:'A common fully reversed strain–life representation combines a strength term and a ductility term. Nf is cycles to the stated test endpoint and 2Nf counts reversals. The four fitted constants are material and test specific.',math:String.raw`\varepsilon_a=\frac{\sigma_f'}{E}(2N_f)^b+\varepsilon_f'(2N_f)^c`},
-        {text:'Typically both exponents are negative and c is more negative than b. At short life the plastic term can dominate. For a given amplitude, bracket N in the calibrated interval, evaluate both terms at the trial life and increase life if the computed strain is too high.'},
+        {text:'Typically both exponents are negative and c is more negative than b. At short life the plastic term can dominate. For positive fitted prefactors and negative exponents, the predicted amplitude decreases strictly with life. Find two permitted lives whose predictions bracket the measured strain. Try their geometric mean to split the interval equally on a log scale. If predicted strain is high, keep the longer-life half. Otherwise keep the shorter-life half.'},
         {text:'When actual mean stress differs from the test, use a supported correction or appropriate data. Do not assume a strain-controlled test has the same mean stress history as a load-controlled part. Cyclic relaxation may change the stress over time.'},
       ]},
     {title:'Reduce the duty record without losing important excursions',steps:[
@@ -70,13 +70,13 @@ export default {
         {text:'The total is 0.035 per block.'},
       ],check:'Repeating this exact histogram 28 times would give D = 0.98 and 29 times would give 1.015.'},
   ],
-  assignment:{title:'Separate a rare startup from high-volume production',brief:'A machine sees 12 local startup cycles and 10000 production cycles per shift. Fully reversed calibration gives total amplitude 0.005(2N)^−0.1 + 0.30(2N)^−0.5. Startups reach amplitude 0.00499054. Production reaches 0.00155594. Both lie within the calibration range and use the same initiation endpoint. Assume stabilized conditions and a repeating duty.',
+  assignment:{title:'Separate a rare startup from high-volume production',brief:'A machine sees 12 local startup cycles and 10000 production cycles per shift. Fully reversed calibration gives total amplitude 0.005(2N)^−0.1 + 0.30(2N)^−0.5. Startups reach amplitude 0.00499054. Production reaches 0.00155594. Both lie within the calibration range and use the same initiation endpoint. Assume stabilized fully reversed local cycles, a repeating duty and a linear damage sum. Treat the proposed production change as a direct change in damage per cycle.',
     deliverables:['Solve both life estimates by trial or bisection. Show the elastic and plastic contributions for each.','Estimate shift damage and equivalent shifts at D = 1. Compare the benefit of halving startups with reducing production damage per cycle by 20%.','Propose a test for an effect the linear sum omits. Specify two controlled histories and the measurement that would distinguish them.'],
     review:[
         {text:'Trial lives of about 5000 and 500000 cycles give elastic contributions 0.001991 and 0.001256, and plastic contributions 0.0030 and 0.00030. Their sums match the supplied amplitudes within rounding.'},
         {text:'The damage terms are about 0.0024 and 0.0200 per shift. Total 0.0224 gives roughly 44.64 equivalent shifts at the index boundary. Frequent production cycles dominate this particular duty.'},
-        {text:'Halving startups gives 0.0212 per shift. Reducing production damage by 20% gives 0.0184, or about 54.35 equivalent shifts. Neither figure is a guaranteed service interval.'},
-        {text:'Compare representative specimens under the same counted cycles but different ordering of startup bursts. Keep temperature and surface preparation fixed and measure cycles to the same crack-initiation criterion.'},
+        {text:'Halving startups gives 0.0212 per shift, or about 47.17 equivalent shifts. It saves 0.0012 of damage per shift, compared with 0.0040 for the proposed change to production. Reducing production damage by 20% gives 0.0184, or about 54.35 equivalent shifts. Neither figure is a guaranteed service interval.'},
+        {text:'For example, compare one block with all twelve startups followed by 10,000 production cycles against four repeats of three startups and 2,500 production cycles. Verify that the stabilized local ranges and means agree across the two histories. Keep temperature and surface preparation fixed and measure cycles to the same crack-initiation criterion.'},
       ]},
   readings:[
     {title:'MIT 2.002, low-cycle fatigue',url:'https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/resources/lec22_ex_prob/',lookFor:'Work from local strain amplitude to the reversals used by the low-cycle model.'},

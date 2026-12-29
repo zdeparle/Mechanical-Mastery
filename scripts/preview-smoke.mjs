@@ -176,7 +176,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,reviewSubjects:19,reviewWeeks:266,reviewQuestions:532,assignmentGuides:294,evidencePoints:903,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:21,guidedExamples:294,exampleDecisions:588,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -690,6 +690,16 @@ try{
     await a.getByRole('link',{name:'Back to Today',exact:true}).click()
     const nextTopic=a.getByRole('combobox',{name:'Choose an experiment'})
     await nextTopic.locator('option:checked').filter({hasText:'Centroids'}).waitFor({state:'attached'})
+    stage='guided worked example'
+    await a.goto('/courses/calc2/01#guide-4')
+    const tutorial=a.locator('#guide-4')
+    await tutorial.getByRole('radio',{name:/increase in the counter/}).check()
+    await tutorial.getByRole('button',{name:'Check my reasoning'}).click()
+    await tutorial.locator('.example-response').filter({hasText:'That works.'}).waitFor()
+    await tutorial.getByRole('radio',{name:/both gain 30/}).check()
+    if(await tutorial.locator('.steps-reading').count()!==1)throw Error('later steps revealed before the choice')
+    await tutorial.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'guided')
     stage='private coursework'
     await a.goto('/courses/calc2/01#assignment')
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
@@ -709,6 +719,11 @@ try{
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill(draftChange)
     await a.locator('#assignment .evidence-lines').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
     await capture(a,'evidence')
+    stage='individual course record'
+    await a.getByRole('link',{name:'Course record',exact:true}).click()
+    await a.locator('#record-detail').filter({hasText:'1 decision tried · 0 skipped'}).waitFor()
+    await a.locator('.record-next').filter({hasText:'Revise week 01'}).waitFor()
+    await capture(a,'course-record')
     stage='return to a physics question'
     await a.goto('/courses/physics1/01#problem-2')
     const distanceEntry=a.locator('#problem-2').getByRole('textbox')
@@ -836,6 +851,16 @@ try{
     await b.getByText(/isn’t on this device/).waitFor()
     stage='second browser'
     await identity(b)
+    stage='recovered guided decisions'
+    await b.goto('/courses/calc2/01#guide-4')
+    const guided=b.locator('#guide-4')
+    await guided.locator('.example-response').filter({hasText:'That works.'}).waitFor()
+    if(!await guided.getByRole('radio',{name:/both gain 30/}).isChecked())throw Error('guided choice did not transfer')
+    if(await guided.locator('.steps-reading').count()!==1)throw Error('second answer prematurely shown')
+    await guided.getByRole('button',{name:'Check my reasoning'}).click()
+    await guided.locator('.example-response').nth(1).filter({hasText:'That works.'}).waitFor()
+    await guided.locator('.steps-reading').nth(1).filter({hasText:'The mean arrival is 2.00 s'}).waitFor()
+    console.log('Verified the guided response and a separate unchecked choice across browsers')
     stage='resumed coursework'
     await b.goto('/courses/calc2/01#assignment')
     await btn(b,'Hide review').waitFor()

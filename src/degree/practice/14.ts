@@ -110,7 +110,7 @@ print(max(eligible))`,
     {
       title: 'Value a verification option',
       prompt:
-        'A study costs USD 600 today. Its stipulated probability of confirming all missing requirements is 0.35. If confirmed, a candidate adds USD 2000 of present value over the current feasible choice. If unsuccessful the current choice is unchanged. Ignore delay and assume risk neutrality.',
+        'A study costs USD 600 today. Its stipulated probability of confirming all missing requirements is 0.35. If confirmed, a candidate adds USD 2000 of present value over the current feasible choice. If unsuccessful the current choice is unchanged. Ignore delay and assume risk neutrality. Find the expected gain after the fee and the success probability at which the study would break even.',
       steps: [
         {
           text: 'The expected improvement before the fee is 0.35·2000 = USD 700. After the fee it is USD 100.',
@@ -126,8 +126,8 @@ print(max(eligible))`,
   practice: [
     {
       kind: 'number',
-      label: 'Annual saving in USD',
-      unit: '',
+      label: 'Annual saving',
+      unit: 'USD/yr',
       value: 1800,
       abs: 0.005,
       slips: [
@@ -175,8 +175,8 @@ print(max(eligible))`,
     },
     {
       kind: 'number',
-      label: 'Net present worth in USD',
-      unit: '',
+      label: 'Net present worth',
+      unit: 'USD',
       value: -4000 + 1800 / 1.1 + 1800 / 1.1 ** 2 + 2100 / 1.1 ** 3,
       abs: 0.0055,
       slips: [
@@ -251,13 +251,13 @@ print(max(eligible))`,
     ],
     review: [
       {
-        text: 'At 1000 batches, A and B save 120000 and 160000 L annually while using 2000 and 3000 additional kWh. Net margins are USD 4 and 5 per batch. At 1000 batches annual savings after fixed costs are USD 2500 and 3800. At 700 they are USD 1300 and 2300.',
+        text: 'At 1000 batches, A and B save 120000 and 160000 L annually while using 2000 and 3000 additional kWh. At 700 batches water savings fall to 84000 and 112000 L while electricity rises by 1400 and 2100 kWh relative to baseline. A saves 120(0.04) − 2(0.20) − 0.40 = USD 4 per batch. B saves 160(0.04) − 3(0.20) − 0.80 = USD 5. At 1000 batches annual savings after fixed costs are USD 2500 and 3800. At 700 they are USD 1300 and 2300.',
       },
       {
-        text: 'The four-year factor is about 3.31213. At 1000 batches annual demand the present worths are about USD 1647.83 and 2674.11. At 700 they are −USD 2326.72 and −USD 2294.08. Break-even annual volumes are about 875.62 for A and 838.53 for B, so the first strictly positive whole counts are 876 and 839.',
+        text: 'For example, at 1000 batches B has signed entries of −10500, 3800, 3800, 3800 and 4600 USD. The final receipt includes its USD 800 recovery. For either design the four-year annuity factor is about 3.31213. At 1000 batches annual demand the present worths are about USD 1647.83 and 2674.11. At 700 they are −USD 2326.72 and −USD 2294.08. Break-even annual volumes are about 875.62 for A and 838.53 for B, so the first strictly positive whole counts are 876 and 839.',
       },
       {
-        text: 'At 1000 the best currently eligible option is A. Testing B adds 0.75·(2674.11 − 1647.83) − 500 ≈ USD 269.71 using unrounded values. Fund the study under the stated rule, select B only after confirmation and otherwise retain A as the choice. At 700 the baseline wins even if B qualifies. Testing then costs USD 500 without an economic gain.',
+        text: 'At 1000 the best currently eligible option is A. Testing B adds 0.75·(2674.11 − 1647.83) − 500 ≈ USD 269.71 using unrounded values. The break-even study probability is 500/(2674.11 − 1647.83) ≈ 48.72%, below the assumed 75%. Fund the study under the stated rule, select B only after confirmation and otherwise retain A as the choice. At 700 the baseline wins even if B qualifies. Testing then costs USD 500 without an economic gain.',
       },
       {
         text: 'An independent process reviewer should document the residue criterion, model revision, test evidence and signoff. Verify annual throughput, water and energy tariffs, measured consumption and the study probability. Report the added electricity and consumables. Reopen the choice if demand shifts, the check fails or service assumptions change.',

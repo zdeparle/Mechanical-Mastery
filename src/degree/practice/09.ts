@@ -73,7 +73,7 @@ print(before, informed, before-informed)`,
           math: String.raw`P(s\mid z)=\frac{P(z\mid s)p_s}{\sum_u P(z\mid u)p_u}`,
         },
         {
-          text: 'Average the conditional minimum costs over signals to get C_SI before the study fee. Then compare C₀ − C_SI with the fee and other effects such as delay. A signal that never changes the optimizing action has zero gross decision value under this model.',
+          text: 'Average the conditional minimum costs over signals to get C_SI before the study fee. Then compare C₀ − C_SI with the fee and other effects such as delay. If the same action remains optimal after every signal, averaging its conditional costs recovers its original expected cost. The signal then has zero gross decision value, even if the probabilities changed appreciably.',
         },
         {
           text: 'A risk-neutral expected value is a long-run or preference-based criterion. Report downside outcomes, probabilities and sensitivity separately. If safety or service failure is prohibited, a favorable average does not waive that constraint.',
@@ -178,8 +178,8 @@ print(before, informed, before-informed)`,
     },
     {
       kind: 'number',
-      label: 'Expected cost in USD',
-      unit: '',
+      label: 'Expected cost',
+      unit: 'USD',
       value: 5800,
       abs: 0.005,
       slips: [
@@ -261,10 +261,10 @@ print(before, informed, before-informed)`,
         text: 'The cost lines cross at 4 thousand units. In low and high states A costs 24 and 60, B costs 32 and 44. Prior expected costs are 38.4 and 36.8 thousand USD. Choose B without a study. Perfect information gives 32, worth 4.8 thousand USD.',
       },
       {
-        text: 'The positive probability is 0.32 + 0.18 = 0.50. Conditional high probabilities are 0.64 after positive and 0.16 after negative. Choose B for positive and A for negative. Joint weighting gives 0.32·44 + 0.18·32 + 0.08·60 + 0.42·24 = 34.72 thousand USD.',
+        text: 'The positive probability is 0.32 + 0.18 = 0.50. Conditional high probabilities are 0.64 after positive and 0.16 after negative. After a positive signal, conditional costs are 24(0.36) + 60(0.64) = 47.04 for A and 32(0.36) + 44(0.64) = 39.68 for B in thousands of USD. After a negative signal, A costs 29.76 and B costs 33.92 on the same basis. Choose B after a positive and A after a negative. Joint weighting gives 0.32·44 + 0.18·32 + 0.08·60 + 0.42·24 = 34.72 thousand USD.',
       },
       {
-        text: 'The study saves USD 2080 gross, below the USD 4800 perfect-information bound. After its fee the expected saving is USD 280. Purchase under the supplied criterion. A high state with a negative signal has probability 0.08 and puts the line on a USD 16000 cost disadvantage before the fee.',
+        text: 'The conditional check gives 0.50(39.68) + 0.50(29.76) = 34.72 thousand USD. The study saves 36.80 − 34.72 = 2.08 thousand USD gross, below the USD 4800 perfect-information bound. After its fee the expected saving is USD 280. Purchase under the supplied criterion. A high state with a negative signal has probability 0.08 and puts the line on a USD 16000 cost disadvantage before the fee.',
       },
     ],
   },

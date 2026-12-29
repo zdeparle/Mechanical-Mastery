@@ -21,7 +21,7 @@ export default {
     {title:'Account for dwell time and temperature',steps:[
         {text:'At sufficient temperature and stress, a component can accumulate strain during a stationary hold. A creep record can show a decreasing primary rate, an approximately steady secondary stage and accelerating tertiary deformation. A secondary-rate fit cannot be extended through all stages without evidence.'},
         {text:'One empirical steady-rate model combines a power of stress with a thermally activated term. Here R is the molar gas constant, Q is activation energy per mole and T is absolute temperature. The prefactor A carries units consistent with the chosen stress and time units.',math:String.raw`\dot\varepsilon=A\sigma^n e^{-Q/(RT)}`},
-        {text:'At the same temperature a stress ratio enters as its nth power. At the same stress the logarithm of the rate ratio scales with reciprocal temperature difference. Use the calibrated range and mechanism. Materials with different microstructures or phases can follow different laws.'},
+        {text:'At the same temperature a stress ratio enters as its nth power. At fixed stress the natural logarithm of the rate ratio at T₂ and T₁ is (Q/R)(1/T₁ − 1/T₂). For example, Q/R = 12,000 K and a shift from 600 to 630 K give a rate multiplier of exp(0.9524) ≈ 2.59 if the same fitted mechanism applies. Use the calibrated range and mechanism. Materials with different microstructures or phases can follow different laws.'},
       ]},
   ],
   worked:[
@@ -70,11 +70,11 @@ export default {
         {text:'Cubing 1.2 gives 1.728.'},
       ],check:'The rise in rate is about 72.8%, much larger than the 20% stress rise.'},
   ],
-  assignment:{title:'Distinguish progressive clearance loss from dwell damage',brief:'A sliding spacer has a 500 mm² contact track and hardness 1500 N/mm². Under 250 N it travels 3000 m in a verified regime with dimensionless k = 1.2 × 10⁻⁵. The measured lost volume is 7 ± 2 mm³ and the deepest groove is 45 μm. A separate 100 mm support accumulates compressive secondary creep during a stationary hot hold at a measured magnitude of 3 × 10⁻⁷ per hour for 400 h. The two losses are assumed to add directly to clearance.',
+  assignment:{title:'Separate sliding wear from dwell damage',brief:'A sliding spacer has a 500 mm² contact track and hardness 1500 N/mm². Under 250 N it travels 3000 m in a verified regime with dimensionless k = 1.2 × 10⁻⁵. The measured lost volume is 7 ± 2 mm³ and the deepest groove is 45 μm. A separate 100 mm support accumulates compressive secondary creep during a stationary hot hold at a measured magnitude of 3 × 10⁻⁷ per hour for 400 h. Define clearance change as final gap minus initial gap. In this arrangement both wear and support shortening increase the gap. Hold load, lubrication, temperature and material state fixed in the comparison.',
     deliverables:['Compare the wear-volume estimate and average depth with the supplied profile data.','Estimate the contribution of support shortening and a combined mean clearance change. Explain why that mean need not predict a local loss of function.','A second unit has the same travel but twice the hot hold duration. Predict what should change under each hypothesis and propose distinguishing measurements.'],
     review:[
-        {text:'Use distance 3000000 mm to get volume 6 mm³, within the measured interval. Mean predicted depth is 6/500 = 0.012 mm, or 12 μm. A 45 μm maximum indicates spatial concentration.'},
-        {text:'Creep strain magnitude is 0.00012. Support shortening is 100(0.00012) = 0.012 mm. The model gives a combined mean clearance increase of 24 μm.'},
+        {text:'Use distance 3000000 mm to get volume 6 mm³, within the measured interval. Mean predicted depth is 6/500 = 0.012 mm, or 12 μm. The measured 5–9 mm³ corresponds to a track-average depth of 10–18 µm. The 45 µm maximum is at least 2.5 times this mean. It cannot be extrapolated across the whole track.'},
+        {text:'Creep strain magnitude is 0.00012. Support shortening is 100(0.00012) = 0.012 mm. The model gives a combined mean clearance increase of 24 μm. Using the measured volume bounds instead gives a mean increase of 22–30 µm at the same assumed creep rate.'},
         {text:'Doubling the dwell with unchanged rate doubles shortening to 24 μm, making the combined mean estimate 36 μm if the wear volume stays the same. An actual local contact can be governed by the groove geometry or changed load distribution.'},
         {text:'Map the worn track and independently measure support length at a common reference temperature. Check material condition, contact load and lubrication to determine whether the two presumed mechanisms remain independent.'},
       ]},

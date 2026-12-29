@@ -19,7 +19,7 @@ export default {
         {text:'A mechanism with more joint variables than locally independent task constraints can use remaining motion to avoid limits or obstacles. An equal count alone does not establish reach, and some poses lose an available direction even when the joints can still move.'},
       ]},
     {title:'Check reach before planning motion',steps:[
-        {text:'For an obstacle-free planar arm with two full-turn revolute joints and link lengths a and b, the distance r from the base to the tip varies between the folded and extended limits. The relative angle of the second link is q₂.',math:String.raw`r^2=a^2+b^2+2ab\cos q_2,\qquad |a-b|\le r\le a+b`},
+        {text:'For an obstacle-free planar arm with two full-turn revolute joints and link lengths a and b, the distance r from the base to the tip varies between the folded and extended limits. Let u and v be the first and second link vectors, both pointing toward the tool. Their included angle is the relative joint angle q₂. Expand r² = (u + v) · (u + v) and let cos q₂ range from −1 to +1.',math:String.raw`r^2=a^2+b^2+2ab\cos q_2,\qquad |a-b|\le r\le a+b`},
         {text:'The reachable position set is an annulus, or a disk for equal lengths. At the inner and outer boundaries the arm is collinear. The position may be reachable while first-order motion in an important direction is lost.'},
         {text:'Real joint intervals, cables, tool geometry and obstacles reduce this set. A path must admit a continuous, allowed sequence q(t). Independent endpoint checks cannot establish that sequence or its required rates.'},
       ]},
@@ -29,7 +29,7 @@ export default {
       steps:[
         {text:'The inner and outer radii are 0.25 and 0.75 m. Both endpoints have radius √0.17 ≈ 0.412 m.'},
         {text:'Along this horizontal segment the smallest radius occurs at x = 0 and equals 0.10 m. This lies inside the unreachable central region.'},
-        {text:'The straight transfer fails the position test. A curved path around the inner region could pass the radial screen if the task permits it.'},
+        {text:'The straight transfer fails the position test. The excluded segment satisfies |x| < √(0.25² − 0.10²) ≈ 0.229 m. If the task permits a detour, an arc centered at the base through the endpoints keeps the entire move at radius √0.17 m.'},
       ],check:'At the midpoint, even the fully folded links leave the tip 0.25 m from the base. Slowing the motion cannot resolve this geometric obstruction.'},
     {title:'Count task constraints at a worktable',prompt:'A mechanism has two independent planar translation axes and a vertical-axis wrist. Compare placing a circular puck at specified x and y with placing a keyed part at the same point and at a specified heading.',
       steps:[
@@ -73,9 +73,9 @@ export default {
   assignment:{title:'Choose a base location for a line scan',brief:'A two-link planar scanner has lengths 0.45 and 0.25 m with full joint travel. Its tip must trace every point of a horizontal line from (−0.40,0) to (0.40,0) m. Candidate bases are at (0,−0.15), (0,−0.30) and (0,−0.60) m. Initially ignore obstacles, rate limits and scanner heading. Require at least 0.04 m radial clearance from each boundary of reach.',
     deliverables:['Derive the minimum and maximum radius along the line for each candidate. Screen the full path.','Calculate the range of positive relative elbow angles required at the feasible base.','A revised scanner must also remain at a fixed heading. Explain how to test that requirement and propose a mechanism change if needed.'],
     review:[
-        {text:'The geometric annulus is 0.20 to 0.70 m. The required working band is 0.24 to 0.66 m. Minimum radii are the vertical offsets. Maximum radii are approximately 0.4272, 0.5000 and 0.7211 m. Only the middle base satisfies both bounds.'},
+        {text:'The geometric annulus is 0.20 to 0.70 m. The required working band is 0.24 to 0.66 m. For base offset d the squared radius is x² + d². It is smallest at the midpoint, where r = d, and largest at either end. Maximum radii are approximately 0.4272, 0.5000 and 0.7211 m. Only the middle base satisfies both bounds.'},
         {text:'For the middle base solve cos q₂ = (r² − 0.45² − 0.25²)/(2 × 0.45 × 0.25). As r runs from 0.30 to 0.50 m the positive angle decreases from about 141.06° to 93.82°.'},
-        {text:'At each point the two links generally determine the heading once a posture is chosen. Compare the second link’s absolute orientation with the required scanner heading on each continuous branch.'},
+        {text:'A fixed scanner heading fixes the second link vector for a rigid mount. Subtract that same vector from every requested tip point. The elbow would have to trace a straight segment while remaining on a circle of radius 0.45 m about the base. A line intersects a circle in at most two points, so neither posture can deliver the full scan.'},
         {text:'An independently driven wrist centered on the scanning point can compensate for orientation change. Its own range and speed, the tool envelope and all clearances still need verification.'},
       ]},
   readings:[

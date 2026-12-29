@@ -9,14 +9,14 @@ export default {
   sections:[
     s('Specify the claim before drawing the curve',
       t('A small wing carries an instrument through a duct. The designer needs lift and a drag limit at specified incidences, speeds and surface states. For this review assume a rigid model, steady low-speed inflow and a calibrated tunnel. The data below are a classroom test record.'),
-      t('Freeze geometry, projected reference area, chord, balance axes and surface preparation. Log fluid properties and tunnel speed for every run. Matching speed alone does not preserve a boundary layer on a smaller article.',String.raw`q=\tfrac12\rho U^2,\qquad Re_c=\frac{\rho U c}{\mu},\qquad C_D=\frac{D}{qS}`),
+      t('Freeze geometry, planform reference area, chord, balance axes and surface preparation. Record the frontal area at each incidence separately when screening for tunnel blockage. Log fluid properties and tunnel speed for every run. Matching speed alone does not preserve a boundary layer on a smaller article.',String.raw`q=\tfrac12\rho U^2,\qquad Re_c=\frac{\rho U c}{\mu},\qquad C_D=\frac{D}{qS}`),
       t('Block the run order by surface condition. Revisit a reference angle between blocks to detect drift. Sweep both ways through a suspected change in separation and retain the direction with each point. Averages can hide two distinct flow states.')),
     s('Trace what was subtracted',
       t('A no-flow reading can remove the dead load and instrument zero at the same orientation. A separate flow-on support test estimates aerodynamic tare. Interference between a support and a wing may leave a residual even after both subtractions.'),
       t('Suppose the zero changes linearly between bracketing readings z₀ and z₁. Write f for the fraction of elapsed time. With a streamwise balance and support drag T already zero-corrected, reduce the gross signal G once.',String.raw`D=G-[(1-f)z_0+fz_1]-T`),
       t('Record the basis for the drift model. A sudden shift during remounting breaks linear interpolation. Repeat the reference point or reject that block. For a balance in body axes, transform both loads consistently before interpreting a small drag difference.')),
     s('Keep uncertainty attached to the decision',
-      t('For positive drag and area, the largest plausible coefficient combines high force with low dynamic pressure and low area. For bounded inputs this corner calculation is conservative if those extremes can occur together.',String.raw`C_{D,\mathrm{hi}}=\frac{D+b_D}{(q-b_q)(S-b_S)}`),
+      t('For positive drag and area, the largest plausible coefficient combines high force with low dynamic pressure and low area. Require q − bq > 0 and S − bS > 0. This corner gives the exact maximum if all extremes can occur together. With coupled inputs it may still give a conservative upper bound, even when no run can attain that combination.',String.raw`C_{D,\mathrm{hi}}=\frac{D+b_D}{(q-b_q)(S-b_S)}`),
       t('An incidence offset moves a point along a slope. On a locally linear branch bound the extra coefficient error by the slope magnitude times the angle bound. Near stall use neighboring measurements in both directions.'),
       t('Compare with a wake survey on a compatible control volume. Two estimates sharing a pressure calibration can agree and still share the same bias. Close the argument with a table of tested points, conditional interpolations and open regions.'))
   ],
@@ -24,7 +24,7 @@ export default {
     ex('Recover a small force','Gross streamwise reading is 0.735 N ten minutes into a 40 minute block. Zero rises from 0.100 to 0.160 N. Zero-corrected support drag is 0.140 N. At qS = 20 N, estimate CD.',[
       t('Elapsed fraction is 0.25. Interpolated zero is 0.115 N. Wing drag estimate is 0.735 − 0.115 − 0.140 = 0.480 N.'),
       t('Divide by 20 N to get CD = 0.0240.')],
-      'Using the final zero throughout would understate the early drag.'),
+      'Using the final zero throughout gives 0.435 N instead of 0.480 N, a 9.375% underestimate in this early run.'),
     ex('Guard a drag ceiling','At a required incidence, D = 0.60 ± 0.03 N and q = 200 ± 4 Pa. S = 0.100 m² is treated as exact. Can the bounded result establish CD ≤ 0.032?',[
       t('The central estimate is 0.030. The upper bound is 0.63/(196 × 0.100) = 0.03214.'),
       t('The lower bound is 0.57/20.4 = 0.02794. The interval straddles the ceiling.')],
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Sign the tunnel report','A client requires CL ≥ 0.55 and CD ≤ 0.040 at 4° and 6°, smooth and rough, at one specified Reynolds number. At both smooth points qS is exactly 30 N. Corrected lift is 17.4 and 21.0 N, drag 1.08 and 1.17 N. Total force bounds including incidence are ±0.6 N in lift and ±0.06 N in drag. The only rough run at 4° lost its zero record. No other evidence is available.',
     ['Build a four-row acceptance matrix with lower lift and upper drag bounds.','Distinguish missing data from a limit comparison that remains open.','Request the smallest defensible follow-up program and state what a wake check could miss.'],[
       t('The force thresholds are 16.5 N and 1.20 N. Smooth 4° has CL at least 16.8/30 = 0.56 and CD at most 1.14/30 = 0.038. Both meet the requirement.'),
-      t('Smooth 6° gives CL at least 0.68 and CD at most 0.041. The lower drag bound is 1.11/30 = 0.037. Reduce the drag uncertainty or obtain stronger evidence. Neither rough point has a usable result.'),
+      t('Smooth 6° gives CL at least 0.68 and CD at most 0.041. The lower drag bound is 1.11/30 = 0.037. At unchanged central drag, the 6° smooth run needs an inclusive bound of at most 1.20 − 1.17 = 0.03 N, half the current allowance. For rough 4° the lost zero prevents reduction. Rough 6° has no run at all.'),
       t('Repeat the three open conditions with bracketed zeros and a reference return. Match the surface specification and check spanwise coverage of the wake. A shared speed bias could escape a comparison of the two coefficient estimates. Limit sign-off to the one supported point.')]),
   readings:[reading("Embry-Riddle · Wind tunnel testing","https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/wind-tunnel-testing/",'Identify the tunnel measurements needed to reduce a force coefficient.'),reading("NASA Glenn · Similarity parameters","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/similarity-parameters/",'Check the conditions for transferring data between scales.'),reading("Embry-Riddle · Test data examples","https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/worked-examples-wind-tunnel-flight-testing/",'Trace an example from a measured load to its interpretation.')]
 } satisfies Week

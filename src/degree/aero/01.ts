@@ -9,7 +9,7 @@ export default {
   sections:[
     s('Decide which force the balance reports',
       t('A wind tunnel holds the wing fixed. Air approaches horizontally from the left. Let drag D on the wing point downstream and lift L point upward. The support force on the wing balances its aerodynamic force after accounting for weight. Record the sign convention of the instrument and subtract the no-flow tare at the same orientation.'),
-      t('Let the chord run from leading to trailing edge, descending at positive angle α to the horizontal. Define an axial force A positive along this chord and a normal force N positive toward the upper side. Project their unit vectors onto the horizontal and vertical axes.',String.raw`D=A\cos\alpha+N\sin\alpha,\qquad L=N\cos\alpha-A\sin\alpha`),
+      t('Let the chord run from leading to trailing edge, descending at positive angle α to the horizontal. Define an axial force A positive along this chord and a normal force N positive toward the upper side. In downstream and upward coordinates the chord unit vector is (cos α, −sin α). Rotating it a quarter turn counterclockwise gives the upper normal (sin α, cos α). Multiply those directions by A and N and add their components.',String.raw`D=A\cos\alpha+N\sin\alpha,\qquad L=N\cos\alpha-A\sin\alpha`),
       t('At zero incidence these formulas give D = A and L = N. At small angles the normal projection into drag can be comparable to the entire drag reading. Rounding the angle or dropping that term can give a plausible lift and a poor drag estimate.')),
     s('Give every coefficient a reference',
       t('Use the undisturbed air density and speed to form dynamic pressure q. Multiplying pressure by a reference area gives a force. Multiplying by a further reference length gives a moment.',String.raw`q_\infty=\frac12\rho U^2,\qquad C_L=\frac{L}{q_\infty S},\quad C_D=\frac{D}{q_\infty S},\quad C_m=\frac{M}{q_\infty S c_{\rm ref}}`),
@@ -17,14 +17,14 @@ export default {
       t('Use the same area for lift and drag if quoting their coefficient ratio as L/D. A coefficient can change with incidence, Reynolds number, surface condition and Mach number even when all reference choices stay fixed.')),
     s('Report the moment center',
       t('Use nose-up pitching moment as positive. Measure x aft along the chord. A positive normal force acting behind a reference point tends to raise the tail and lower the nose. Its contribution there is negative.'),
-      t('Move the reporting point from x₁ to x₂ along the chord. The lever arm of the normal force shortens by the same amount. A force along the chord has zero moment about either point.',String.raw`M_2=M_1+(x_2-x_1)N,\qquad C_{m,2}=C_{m,1}+\frac{x_2-x_1}{c_{\rm ref}}C_N`),
+      t('Move the reporting point from x₁ to x₂ along the chord. The lever arm of the normal force shortens by the same amount. A force along the chord has zero moment about either point. For the normal component use Cₙ = N/(q∞S), even when the wind-axis lift differs appreciably from N.',String.raw`M_2=M_1+(x_2-x_1)N,\qquad C_{m,2}=C_{m,1}+\frac{x_2-x_1}{c_{\rm ref}}C_N`),
       t('The center of pressure is the point where this moment vanishes, provided the normal force is nonzero. When N approaches zero the inferred location is very sensitive to balance offsets. Retain a moment about a fixed reference for comparing a series of tests.'))
   ],
   worked:[
     ex('Rotate the balance reading','The aerodynamic force resolved on chord axes has N = 30 N and A = −2 N at 6° positive incidence. Find wind-axis forces.',[
       t('Drag is −2 cos 6° + 30 sin 6° ≈ 1.147 N. The negative axial component partly cancels the normal projection.'),
       t('Lift is 30 cos 6° + 2 sin 6° ≈ 30.045 N.')],
-      'A rotation preserves the squared magnitude. Both component pairs give about 904 N².'),
+      'A rotation preserves the squared magnitude. Both component pairs give 904 N² before rounding. Using the normal projection alone would predict about 3.136 N of drag, nearly three times the true result in this example.'),
     ex('Recover the reference area','A rectangular wing spans 1.20 m with 0.25 m chord. Dynamic pressure is 300 Pa. The lift reading is 54 N. One report lists CL = 0.30.',[
       t('Planform area is 0.300 m². Lift on that convention gives CL = 54/90 = 0.60.'),
       t('The reported value implies S = 54/(300 × 0.30) = 0.60 m². Ask whether both faces were counted.')],
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Repair a balance reduction','At zero incidence a rectangular wing of span 1.00 m and chord 0.20 m runs at 25 m/s in air of density 1.20 kg/m³. The balance already reports loads on the wing. Lift channel readings are 8 N without flow and 53 N with flow. Drag readings are 0.4 and 3.4 N. Nose-up moment readings about the leading edge are +0.10 and −2.90 N·m. Assume additive tares only.',
     ['Reduce the three channels and report CL, CD and leading-edge Cm.','Find the quarter-chord moment and the center of pressure.','Explain what an empty-support run at speed would test that a no-flow tare cannot.'],
     [t('Subtract the wind-off readings. Lift is 45 N, drag 3 N and leading-edge moment −3.00 N·m. Dynamic pressure is 375 Pa. Force and moment references are 75 N and 15 N·m. Coefficients are 0.60, 0.040 and −0.20.'),
-     t('Moving 0.050 m aft adds 2.25 N·m. The new moment is −0.75 N·m or Cm = −0.050. The center of pressure is 3/45 = 0.0667 m aft of the leading edge.'),
+     t('Moving 0.050 m aft adds 2.25 N·m. The new moment is −0.75 N·m or Cm = −0.050. At zero incidence N = L. The center of pressure is 3/45 ≈ 0.0667 m aft of the leading edge. Measured from the quarter chord, its arm is 0.0167 m and its moment is again about −0.75 N·m.'),
      t('A wind-on support run can estimate aerodynamic load on exposed hardware. Flow interaction between the wing and support may change that loading, so subtraction would still need an interference check.')]),
   readings:[reading("NASA Glenn · Dynamic pressure","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure/",'Trace the pressure scale back to the speed of the undisturbed flow.'),reading("NASA Glenn · Drag coefficient","https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-coefficient/",'Compare area choices for the same dimensional drag.'),reading("Embry-Riddle · Wind tunnel testing","https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/wind-tunnel-testing/",'Review how a tunnel balance separates model forces and moments.')]
 } satisfies Week

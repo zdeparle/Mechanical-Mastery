@@ -206,7 +206,7 @@ export default [
     week:"11", anchor:3, objective:"Integrate signed samples on their own unequal intervals and state what interpolation assumes.",
     checks:[
       numerical("A current logger gives +2 A at 0 s, −2 A at 0.5 s and +6 A at 2.5 s. Assume linear changes between readings. Find the net signed charge transferred.",
-        "Charge", "C", 4, .005,
+        "Charge", "coulomb", 4, .005,
         "Use the average of the endpoints separately on each time span.", [
           text("The first segment has opposite endpoints of equal size, so its signed area vanishes."),
           text("The second segment lasts 2 s with average current (−2 + 6)/2 = 2 A. Net charge is +4 C."),

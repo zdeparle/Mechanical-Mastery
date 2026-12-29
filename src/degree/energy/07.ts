@@ -21,11 +21,11 @@ export default {
       t('When the gas turbine unloads, both gas flow and exhaust temperature can change. A design-point steam fraction should not be carried unchanged into that new condition.'))
   ],
   worked:[
-    ex('Estimate plant efficiency','A gas cycle converts 36% of the fuel energy to net power. Recovery captures 75% of the remainder. A steam loop converts 30% of that recovered energy to net power.',[
+    ex('Estimate plant efficiency','A gas cycle converts 36% of the fuel energy to net power. Recovery captures 75% of the remainder. A steam loop converts 30% of that recovered energy to net power. Assume no other fuel input. Find the combined net efficiency and account for the remaining energy.',[
       t('For each 100 MW supplied, 36 MW goes to the first generator and 64 MW remains. The steam loop takes 48 MW and delivers 14.4 MW.'),
       t('Net output is 50.4 MW, giving 50.4% combined efficiency.')],
       'Unrecovered energy of 16 MW plus steam rejection of 33.6 MW closes the plant balance.'),
-    ex('Find the binding limit','Gas enters at 600 °C with Cg = 30 kW/K. Water needs 2000 kJ/kg from saturated liquid to final steam and 2500 kJ/kg overall. Boiling is at 250 °C, minimum pinch is 20 K and the minimum stack temperature is 140 °C.',[
+    ex('Find the binding limit','Gas enters at 600 °C with Cg = 30 kW/K. Water needs 2000 kJ/kg from saturated liquid to final steam and 2500 kJ/kg overall. Boiling is at 250 °C, minimum pinch is 20 K and the minimum stack temperature is 140 °C. Considering only those two constraints, find the tighter steam-rate bound. Check the stack temperature there.',[
       t('The evaporator condition gives 30(600 − 250 − 20)/2000 = 4.95 kg/s. The stack condition gives 30(600 − 140)/2500 = 5.52 kg/s.'),
       t('The smaller ceiling is 4.95 kg/s. At that flow the predicted stack is 600 − 4.95 × 2500/30 = 187.5 °C.')],
       'A stack warmer than the minimum does not prove that more boiling duty is possible.'),
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Check a revised steam contract','A simplified recovery plant receives gas at 550 °C with Cg = 24 kW/K. Water enters at 90 °C, boils at 230 °C and leaves at 480 °C. Use assigned enthalpy gains of 600 kJ/kg in the economizer and 2100 kJ/kg through boiling and superheat. Require 20 K minimum pinch, at least 25 K at the hot end and at least 150 °C stack temperature. A customer requests 3.5 kg/s.',
     ['Find both flow ceilings and the hot-end gap.','Show which measured temperature could appear acceptable at the requested flow while a local condition fails.','Repeat the upper-bound analysis if Cg falls 10%, holding temperatures and enthalpy gains fixed.'],
     [t('Pinch allows 24 × 300/2100 ≈ 3.429 kg/s. Stack allows 24 × 400/2700 ≈ 3.556 kg/s. The hot-end gap is 70 K.'),
-     t('At 3.5 kg/s the stack is 156.25 °C, above the floor. Gas after evaporation is 243.75 °C. The local gap is just 13.75 K, below the specified 20 K.'),
-     t('With 21.6 kW/K, the bounds become about 3.086 and 3.200 kg/s. The evaporator still sets the tighter ceiling. Report it as an upper bound pending surface-area and flow checks.')]),
+     t('At 3.5 kg/s the gas loses 3.5(2100)/24 = 306.25 K before the economizer and reaches 243.75 °C. The economizer removes another 3.5(600)/24 = 87.50 K. The stack at 156.25 °C clears its floor and exceeds entering water temperature by 66.25 K. The local gap is just 13.75 K, below the specified 20 K.'),
+     t('With 21.6 kW/K, the bounds become about 3.086 and 3.200 kg/s. At that lower capacity rate the evaporator still sets the tighter ceiling. At 3.5 kg/s the predicted gas after boiling would be 550 − 3.5(2100)/21.6 ≈ 209.72 °C, below the 230 °C boiling stream. This is an infeasible trial balance. Report it as an upper bound pending surface-area and flow checks.')]),
   readings:[reading("MIT Unified Engineering · 8.7 Combined Cycles for Power Production","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node67.html",'Connect the topping and bottoming cycles in a single energy ledger.'),reading("MIT Unified Engineering · 18.5 Heat Exchangers","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node131.html",'Match the temperature gaps at the physical ends of a counterflow exchanger.'),reading("MIT Unified Engineering · 8.5 Rankine Power Cycles","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node65.html",'Locate the external heat input in the steam cycle.')]
 } satisfies Week

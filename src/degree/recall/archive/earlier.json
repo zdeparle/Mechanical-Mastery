@@ -1,0 +1,24 @@
+[
+  {
+    "course": "computing",
+    "week": "11",
+    "anchor": 3,
+    "edition": "70db727e3330",
+    "reason": "The old checker could interpret C as a temperature. This exercise asks for electric charge. The revised checker accepts coulombs and equivalent units.",
+    "checks": [
+      {
+        "prompt": "A current logger gives +2 A at 0 s, −2 A at 0.5 s and +6 A at 2.5 s. Assume linear changes between readings. Find the net signed charge transferred.",
+        "unit": "C",
+        "label": "Charge"
+      },
+      {
+        "prompt": "Pump samples at 0, 1 and 5 s read 0, 6 and 0 L/s. A script joins adjacent points by straight lines. Which statement describes its volume estimate?",
+        "options": [
+          "The estimate is 10 L from the simple average.",
+          "The estimate is exactly 15 L for every smooth trace.",
+          "The estimate is 15 L under the stated interpolation."
+        ]
+      }
+    ]
+  }
+]

@@ -7,7 +7,7 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A campus workshop must deliver 900 accepted guide plates. Under the assigned deterministic yield, 90% of starts pass and rejects have no recovery. Each start costs 7 USD. Using the only available machine also displaces a job worth 1200 USD in net contribution. A 600 USD feasibility study was completed and paid for last month. Find the incremental economic cost of making the plates today.',
-      label:'Economic cost (USD)', unit:'', value:8200, abs:0.51,
+      label:'Economic cost', unit:'USD', value:8200, abs:0.51,
       slips:[
         {value:7000,feedback:'The machine time has a specified alternative use. Count the displaced net contribution.'},
         {value:8800,feedback:'The study is paid and does not change with the decision. Exclude that historical expenditure.'},
@@ -40,7 +40,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'A replacement filter contract requires four payments of 1800 USD at the ends of years 3, 4, 5 and 6. At 8% effective annually, find the present cost at year zero.',
-      label:'Present cost (USD)', unit:'', value:1800*(1-1.08**-4)/.08/1.08**2, abs:0.51,
+      label:'Present cost', unit:'USD', value:1800*(1-1.08**-4)/.08/1.08**2, abs:0.51,
       slips:[
         {value:1800*(1-1.08**-4)/.08,feedback:'The ordinary series value lies one period before the first payment. Discount that amount from year 2.'},
         {value:1800*(1-1.08**-4)/.08/1.08**3,feedback:'Discounting the ordinary series by three more periods moves the first payment to year 4.'},
@@ -55,7 +55,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A four-year measuring station costs 24 000 USD now. At each year-end it requires 1800 USD in service. It can be sold at the end of year 4 for 4000 USD immediately after the last service payment. At 10% effective annually, find the equivalent uniform end-of-year cost over the four years.',
-      label:'Annual cost (USD per year)', unit:'', value:(24000-4000/1.1**4)*.1/(1-1.1**-4)+1800, abs:0.51,
+      label:'Annual cost', unit:'USD/yr', value:(24000-4000/1.1**4)*.1/(1-1.1**-4)+1800, abs:0.51,
       slips:[
         {value:24000*.1/(1-1.1**-4)+1800,feedback:'The terminal sale lowers the present cost. Include its discounted credit before annualizing.'},
         {value:20000*.1/(1-1.1**-4)+1800,feedback:'The resale arrives in year 4. Subtracting its full amount at time zero overstates that credit.'},
@@ -103,7 +103,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'Under an assigned classroom model, a machine earns 42 000 USD in end-year receipts and has 18 000 USD in deductible cash expenses. Depreciation for that year is 8000 USD. A 25% tax applies immediately to operating receipts less both expenses and depreciation. Find after-tax operating cash flow before investment or disposal.',
-      label:'Operating cash flow (USD)', unit:'', value:20000, abs:0.51,
+      label:'Operating cash flow', unit:'USD', value:20000, abs:0.51,
       slips:[
         {value:12000,feedback:'This is income after the deduction and tax. Depreciation is a noncash deduction and must be added back to obtain cash.'},
         {value:18000,feedback:'This taxes the full cash margin and misses the depreciation deduction.'},
@@ -152,7 +152,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'A rail inspection program costs 1200 USD at the end of year 1. Each of the next three end-year payments is exactly 200 USD higher than the preceding one. At 10% effective annually, find the present cost of all four payments.',
-      label:'Present cost (USD)', unit:'', value:1200/1.1+1400/1.1**2+1600/1.1**3+1800/1.1**4, abs:0.51,
+      label:'Present cost', unit:'USD', value:1200/1.1+1400/1.1**2+1600/1.1**3+1800/1.1**4, abs:0.51,
       slips:[
         {value:6000,feedback:'This is the undiscounted sum. Each payment arrives at a different end date.'},
         {value:1500*(1-1.1**-4)/.1,feedback:'The arithmetic mean preserves the undiscounted total while moving part of the cost earlier.'},
@@ -184,7 +184,7 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'Relative to an eligible baseline, a design change costs an additional 5000 USD today and generates an additional 2100 USD at the end of each of the next three years. Both alternatives then end with no residual difference. Find signed incremental present worth at 10% effective annually.',
-      label:'Incremental present worth (USD)', unit:'', value:2100*(1-1.1**-3)/.1-5000, abs:0.51,
+      label:'Incremental present worth', unit:'USD', value:2100*(1-1.1**-3)/.1-5000, abs:0.51,
       slips:[
         {value:1300,feedback:'This uses undiscounted receipts. Apply each dated benefit at the required rate.'},
         {value:2100*(1-1.1**-3)/.1,feedback:'This is the worth of the receipts alone. The extra initial outlay remains.'},

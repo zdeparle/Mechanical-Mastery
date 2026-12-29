@@ -7,7 +7,7 @@ export default {
     {week:'08',task:{
       kind:'number',
       prompt:'A department owns an alignment bench that could be sold today for 18 000 USD. Keeping it one more year requires 2600 USD of end-year operation and leaves a 13 000 USD sale value. The original cost was 45 000 USD. At an 8% effective annual comparison rate, find the cost at the end of that year of holding the bench instead of selling it today.',
-      label:'One-year holding cost (USD)', unit:'', value:9040, abs:0.51,
+      label:'One-year holding cost', unit:'USD', value:9040, abs:0.51,
       slips:[
         {value:7600,feedback:'This includes the market-value decline and operation but omits the return forgone on today’s sale proceeds.'},
         {value:4040,feedback:'This counts operation and the return forgone but misses the drop in market value.'},
@@ -39,7 +39,7 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'A fictional public exhibit redesign has a one-year accounting boundary with all flows at year-end. Visitors receive 32 000 USD of measured time benefit before fees. They pay 7000 USD of fees to the city operator. Operator labor and supplies consume 11 000 USD of real resources, and nearby residents incur 3000 USD of disturbance. All parties are within the societal boundary. Find annual net social benefit.',
-      label:'Net benefit (USD)', unit:'', value:18000, abs:0.51,
+      label:'Net benefit', unit:'USD', value:18000, abs:0.51,
       slips:[
         {value:25000,feedback:'The city’s receipts are also payments by visitors. Including only the receipt makes a transfer look like an added benefit.'},
         {value:21000,feedback:'Disturbance is a real effect on included residents and belongs in the social ledger.'},
@@ -102,7 +102,7 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A synthetic tooling charge of 18 000 USD will be paid 30 months from now. The classroom accumulation force is 6% per year continuously compounded. Find present cost today using a 12-month year.',
-      label:'Present cost (USD)', unit:'', value:18000*Math.exp(-.06*2.5), abs:0.51,
+      label:'Present cost', unit:'USD', value:18000*Math.exp(-.06*2.5), abs:0.51,
       slips:[
         {value:18000/(1.06**2.5),feedback:'The stated 6% is a continuous accumulation force rather than an effective annual rate.'},
         {value:18000/(1+.06*2.5),feedback:'Simple linear accumulation omits compounding. Use the exponential law.'},
@@ -134,7 +134,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'A supplier charges a community exhibit operator 900 USD at signing and another 900 USD at the end of year 1 for equipment access. The supplier returns a 250 USD deposit credit to the operator at the end of year 2. At 6% effective annually, find the net present cost to the exhibit operator.',
-      label:'Net present cost (USD)', unit:'', value:900+900/1.06-250/1.06**2, abs:0.51,
+      label:'Net present cost', unit:'USD', value:900+900/1.06-250/1.06**2, abs:0.51,
       slips:[
         {value:1550,feedback:'This adds dated amounts without moving them to one date.'},
         {value:900+900/1.06+250/1.06**2,feedback:'The final refund is a cost reduction. Keep its sign distinct from the two fees.'},
@@ -167,7 +167,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A modular test stand costs 18 000 USD now, requires two end-year service payments of 2000 and 3300 USD respectively, and sells for 11 000 USD immediately after the second payment. At 10% effective annually, find equivalent uniform end-year cost over its two years.',
-      label:'Annual cost (USD per year)', unit:'', value:(18000-11000/1.1**2+2000/1.1+3300/1.1**2)*.1/(1-1.1**-2), abs:0.51,
+      label:'Annual cost', unit:'USD/yr', value:(18000-11000/1.1**2+2000/1.1+3300/1.1**2)*.1/(1-1.1**-2), abs:0.51,
       slips:[
         {value:6150,feedback:'This divides undiscounted net spending by two. Include the timing and required return on the initial outlay.'},
         {value:18000+2000/1.1-7700/1.1**2,feedback:'This is present cost at acquisition. Convert it to the equal pair of year-end payments.'},
@@ -199,7 +199,7 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'Two mutually exclusive training rigs meet identical requirements. The larger costs an extra 12 000 USD at time zero and saves 5000 USD at the end of each of years 1 through 3. There is no terminal difference. Find the signed change in present worth from selecting the larger rig at 8% effective annually.',
-      label:'Change in worth (USD)', unit:'', value:5000*(1-1.08**-3)/.08-12000, abs:0.51,
+      label:'Change in worth', unit:'USD', value:5000*(1-1.08**-3)/.08-12000, abs:0.51,
       slips:[
         {value:-3000,feedback:'Check the direction of the savings and discount each annual receipt. The initial difference is negative.'},
         {value:3000,feedback:'This is the undiscounted excess of savings over cost. Convert the savings to present worth.'},
@@ -215,7 +215,7 @@ export default {
       kind:'number',
       prompt:'A school must select a workshop layout before class enrollment is known. Estimated annual costs in USD are given for a small and a large cohort. The small-cohort probability is 0.60 and the large-cohort probability is 0.40. With expected cost as criterion, what is the maximum expected saving from learning enrollment perfectly before choosing?',
       math:String.raw`\begin{array}{c|rr}&\text{small}&\text{large}\\\hline A&3000&9000\\B&5000&5500\end{array}`,
-      label:'Value of perfect information (USD)', unit:'', value:1200, abs:0.51,
+      label:'Value of perfect information', unit:'USD', value:1200, abs:0.51,
       slips:[
         {value:200,feedback:'This is the difference between the two fixed choices. Perfect information allows a different layout in each state.'},
         {value:1400,feedback:'That is the expected large-state improvement over always choosing A. The best fixed decision is B.'},
@@ -262,7 +262,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A fictional classroom project produces 21 000 USD of annual operating margin before depreciation. A separate year-end equipment sale brings 6000 USD. The year’s deduction is 9000 USD and book value immediately after that deduction is 4000 USD. Apply a 30% immediate tax to margin less depreciation and separately to sale proceeds less book value. Find total after-tax cash received at year-end.',
-      label:'Year-end cash (USD)', unit:'', value:22800, abs:0.51,
+      label:'Year-end cash', unit:'USD', value:22800, abs:0.51,
       slips:[
         {value:23400,feedback:'This subtracts tax on operations alone. The sale also creates a taxable 2000 USD gain under the stated model.'},
         {value:13800,feedback:'That amount removes depreciation from cash after its tax effect has already been recognized.'},
@@ -310,7 +310,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A verified energy-saving rig costs an additional 30 000 USD today. Its only monetary effect is an equal net saving at each of the next five year-ends. At 8% effective annually and zero terminal difference, what annual saving gives zero incremental present worth? Report the threshold to the nearest dollar.',
-      label:'Saving threshold (USD per year)', unit:'', value:30000*.08/(1-1.08**-5), abs:0.51,
+      label:'Saving threshold', unit:'USD/yr', value:30000*.08/(1-1.08**-5), abs:0.51,
       slips:[
         {value:6000,feedback:'This treats all five savings as time-zero receipts. Discount their individual dates.'},
         {value:2400,feedback:'This covers interest on the initial amount alone. The outlay also needs recovery over five years.'},

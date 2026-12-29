@@ -10,7 +10,7 @@ export default {
     {title:'Name the defect and the loading mode',steps:[
         {text:'A smooth notch has a finite root radius. In linear elasticity a concentration factor Kₜ relates a specified local stress to a specified nominal stress. For an ellipse in a large plate, elongating the opening across the tensile load can make that concentration very large as the tip radius shrinks.'},
         {text:'An ideal sharp crack instead has a near-tip elastic field whose leading stress varies as the inverse square root of distance r. For symmetric opening along the axis immediately ahead of the tip, the amplitude is the mode I stress intensity factor.',math:String.raw`\sigma_{\rm opening}(r,0)\sim\frac{K_I}{\sqrt{2\pi r}}`},
-        {text:'Mode I separates crack faces, mode II slides them within the plane of the cross section and mode III tears them in the out-of-plane direction. A test for pure opening requires a loading and crack orientation consistent with that mode. Mixed loading needs a compatible fracture criterion.'},
+        {text:'Mode I separates faces normal to the local crack plane. Modes II and III slide the faces within that plane. Their relative displacements are respectively perpendicular and parallel to the local crack front. A test for pure opening requires a loading and crack orientation consistent with that mode. Mixed loading needs a compatible fracture criterion.'},
         {text:'The elastic asymptote cannot represent unbounded physical stress at a real tip. Plastic flow and other local processes matter close to it. Stress intensity can characterize the surrounding field when the nonlinear region is small compared with crack and ligament dimensions.'},
       ]},
     {title:'Match the geometry factor and stress convention',steps:[
@@ -21,7 +21,7 @@ export default {
     {title:'Invert the screen with care',steps:[
         {text:'A provisional opening criterion compares K with a suitable critical value Kc at the relevant temperature, thickness, orientation, environment and loading rate. For constant Y and positive tensile stress, solve directly for critical a.',math:String.raw`a_c=\frac1\pi\left(\frac{K_c}{Y\sigma}\right)^2,\qquad \sigma_c=\frac{K_c}{Y\sqrt{\pi a}}`},
         {text:'With a geometry factor that varies appreciably with crack size, solve the original equation for a within the published range of the geometry solution. A constant-Y extrapolation can be badly misleading when the ligament becomes short.'},
-        {text:'At fixed geometry a doubled crack dimension increases K by √2, while a doubled stress doubles K. The critical size falls to a quarter if stress doubles. Also check net-section collapse and whether linear elasticity remains credible.'},
+        {text:'At constant Y and remote stress, doubling the crack dimension increases K by √2. At fixed crack size and Y, doubling the stress doubles K. The critical size falls to a quarter if stress doubles. Also check net-section collapse and whether linear elasticity remains credible.'},
       ]},
   ],
   worked:[
@@ -35,7 +35,7 @@ export default {
       steps:[
         {text:'Set Yσ = 168 MPa. The critical size is (35/168)²/π ≈ 0.013816 m, or 13.82 mm.'},
         {text:'At 4 mm depth the intensity is about 18.83 MPa·√m, below the criterion.'},
-        {text:'The ratio of intensities is the square root of the ratio of depths. A linear extrapolation in depth would give an incorrect remaining size interval.'},
+        {text:'At 4 mm the flaw has reached about 29% of the critical depth but about 54% of the critical intensity. The latter fraction equals the square root of the former for this constant Y. A linear extrapolation in depth would give an incorrect remaining size interval.'},
       ],check:'This describes an instantaneous fracture screen. The cycle count to reach the boundary requires a growth law and loading history.'},
   ],
   practice:[
@@ -74,7 +74,7 @@ export default {
     deliverables:['Find the interval of stress intensity. Decide whether all admissible cases satisfy the criterion.','At the largest stress and factor, invert the relation for the limiting depth and compare with the measured range.','A second examination narrows the interval to 6.2 to 6.6 mm. Recheck the upper intensity and state what further information a return-to-service decision would require.'],
     review:[
         {text:'The low corner gives 1.18(145)√(π × 0.006) ≈ 23.49 MPa·√m. The high corner gives 1.22(155)√(π × 0.008) ≈ 29.98 MPa·√m. The criterion lies inside this range.'},
-        {text:'The limiting depth at the upper stress and factor is about 6.979 mm. The original depth interval spans the boundary.'},
+        {text:'The limiting depth at the upper stress and factor is about 6.979 mm. The original depth interval spans the boundary. Because 6.979 mm is a rounded report of the equality, use the unrounded value for a comparison close to it.'},
         {text:'At 6.6 mm the upper intensity becomes about 27.23 MPa·√m. This narrower interval clears only the stated instantaneous model.'},
         {text:'Verify flaw-sizing uncertainty, factor applicability, residual stress, material data, constraint, growth and future exposure. An engineering disposition requires the applicable review process and cannot rest on this single idealization.'},
       ]},

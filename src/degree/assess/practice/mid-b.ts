@@ -39,7 +39,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'An inspection service is billed at the ends of years 1, 2 and 3. The year-1 invoice is 4000 USD and each later invoice rises by 4% over the previous one. Using an annual effective discount rate of 8%, find the present cost.',
-      label:'Present cost (USD)', unit:'', value:4000*(1-(1.04/1.08)**3)/.04, abs:0.51,
+      label:'Present cost', unit:'USD', value:4000*(1-(1.04/1.08)**3)/.04, abs:0.51,
       slips:[
         {value:4000*(1-1.08**-3)/.08,feedback:'A uniform series misses the increases on the later invoices.'},
         {value:4000*1.04*(1-(1.04/1.08)**3)/.04,feedback:'The first payment is already given for year 1. The first escalation occurs in year 2.'},
@@ -104,7 +104,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'Under an assigned classroom disposal rule, a machine cost 30 000 USD and receives a 4000 USD deduction at each of the first four year-ends. Immediately after the fourth deduction it sells for 11 000 USD. Tax equals 20% of the difference between sale proceeds and book value, with a negative tax credited immediately. Find the net sale receipt excluding the year’s operating flows.',
-      label:'Net sale (USD)', unit:'', value:11600, abs:0.51,
+      label:'Net sale', unit:'USD', value:11600, abs:0.51,
       slips:[
         {value:10400,feedback:'The sale is below book value, so the stated symmetric rule gives a credit. Check the tax sign.'},
         {value:8800,feedback:'The hypothetical tax applies to the difference between proceeds and book value, not to gross proceeds.'},
@@ -119,7 +119,7 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A one-shift print job must supply 560 passing housings. Each start costs 14 USD and exactly 80% pass. Rejected housings can be sold immediately for 2 USD each. A dedicated setup adds 840 USD. The shift has adequate capacity. Find cost per passing housing including the sale credits. Give the price per passing housing to the nearest cent.',
-      label:'Cost per passing housing (USD)', unit:'', value:18.5, abs:0.005,
+      label:'Cost per passing housing', unit:'USD', value:18.5, abs:0.005,
       slips:[
         {value:19,feedback:'This includes setup and gross start cost but omits the sale of rejects.'},
         {value:17,feedback:'This credits rejects but leaves out the setup contribution per passing housing.'},
@@ -151,7 +151,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'An instrument must operate for five years. Each unit costs 9000 USD when acquired and has a three-year service life. Replace the first at the end of year 3 with no resale credit. The second can be sold after two years of use at the end of the contract for 3000 USD. At 8% effective annually, find present capital cost.',
-      label:'Present cost (USD)', unit:'', value:9000+9000/1.08**3-3000/1.08**5, abs:0.51,
+      label:'Present cost', unit:'USD', value:9000+9000/1.08**3-3000/1.08**5, abs:0.51,
       slips:[
         {value:9000+9000/1.08**3,feedback:'This omits the two-year-old unit’s terminal market value.'},
         {value:9000+6000/1.08**3,feedback:'This takes the final credit at year 3. It arrives two years later.'},
@@ -166,7 +166,7 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'Current annual consumable use costs 5000 USD. The nominal price per unit is projected to rise 8% per year and physical use to fall 5% per year. General inflation is 2% annually. Estimate the year-3 expenditure in year-zero purchasing power, without discounting for time preference.',
-      label:'Real year-3 amount (USD)', unit:'', value:5000*(1.08*.95/1.02)**3, abs:0.51,
+      label:'Real year-3 amount', unit:'USD', value:5000*(1.08*.95/1.02)**3, abs:0.51,
       slips:[
         {value:5000*(1.08*.95)**3,feedback:'That amount is in year-3 money. Deflate by the general price index.'},
         {value:5000*(1.08/1.02)**3,feedback:'Unit-price escalation is only one contribution. Physical use falls each year.'},
@@ -182,7 +182,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A teaching project ties up 6000 USD in additional inventory today and recovers the same nominal amount when it ends in year 3. Inventory has no tax effect or other carrying charge under the supplied model. At 10% effective annually, what positive present cost arises solely from tying up this cash?',
-      label:'Present cost (USD)', unit:'', value:6000-6000/1.1**3, abs:0.51,
+      label:'Present cost', unit:'USD', value:6000-6000/1.1**3, abs:0.51,
       slips:[
         {value:0,feedback:'The nominal receipts cancel, but the receipt is three years later than the outlay.'},
         {value:6000/1.1**3,feedback:'That is the present value of recovered cash. Subtract it from the initial investment.'},

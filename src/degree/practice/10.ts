@@ -83,7 +83,7 @@ print(ratio, net)`,
     {
       title: 'Reconcile a grant and an administrative cost',
       prompt:
-        'A municipal project uses USD 200000 of resources. A regional body pays the city a USD 75000 grant and incurs USD 3000 in additional administration. Both entities belong to the societal boundary. Ignore other effects and use one date.',
+        'A municipal project uses USD 200000 of resources. A regional body pays the city a USD 75000 grant and incurs USD 3000 in additional administration. Both entities belong to the societal boundary. Ignore other effects and use one date. What does each agency fund, and what resource cost remains after internal payments cancel?',
       steps: [
         {
           text: 'The city funds 200000 − 75000 = USD 125000. The regional body spends 75000 + 3000 = USD 78000.',
@@ -98,7 +98,7 @@ print(ratio, net)`,
     {
       title: 'Price one user benefit once',
       prompt:
-        'A service saves 8000 visits per year six minutes each. A stipulated value of USD 12 per hour covers that entire time saving. What annual benefit enters the ledger if another report labels the same minutes a productivity gain?',
+        'On 8000 visits per year, users each save six minutes of waiting. A stipulated value of USD 12 per hour covers that entire time saving. What annual benefit enters the ledger if another report labels the same minutes a productivity gain?',
       steps: [
         {
           text: 'The total is 8000·6/60 = 800 hours per year. Applying the stipulated unit value gives USD 9600 per year.',
@@ -128,8 +128,8 @@ print(ratio, net)`,
   practice: [
     {
       kind: 'number',
-      label: 'Societal cost in USD',
-      unit: '',
+      label: 'Societal cost',
+      unit: 'USD',
       value: 94000,
       abs: 0.005,
       slips: [
@@ -175,8 +175,8 @@ print(ratio, net)`,
     },
     {
       kind: 'number',
-      label: 'Annual time saving in USD',
-      unit: '',
+      label: 'Annual time saving',
+      unit: 'USD/yr',
       value: 18000,
       abs: 0.005,
       slips: [
@@ -253,10 +253,10 @@ print(ratio, net)`,
         text: 'The four-year factor is about 3.62990. Net funding obligations for the library have present costs about 114.448 and 185.338. Societal costs include the full resource outlay, about 154.448 and 225.338, all in thousands of USD.',
       },
       {
-        text: 'Benefits are about 181.495 and 257.723. The stand-alone ratios are about 1.175 and 1.144. Net benefits are 27.046 and 32.384. B adds 76.228 of benefit at extra cost 70.890, a ratio near 1.075 and a net gain of about 5.338.',
+        text: 'Benefits are about 181.495 and 257.723. The stand-alone ratios are about 1.175 and 1.144. Net benefits are 27.046 and 32.384. A has the larger stand-alone ratio. For the expansion from A to B, the common grant cancels. Extra cost is 60 + 3(3.62990) ≈ 70.890 and extra benefit is 21(3.62990) ≈ 76.228 in thousands of USD. Their ratio is about 1.075 and the net gain about 5.338.',
       },
       {
-        text: 'B needs annual extra benefit of 60/3.62990 + 3 ≈ 19.529 thousand USD to tie. Its estimated 21 favors B when both are fundable. Review service-hour gains and travel or waiting changes across user groups, supported by attendance and access records, before presenting an overall recommendation.',
+        text: 'B needs annual extra benefit of 60/3.62990 + 3 ≈ 19.529 thousand USD to tie. Its estimated 21 favors B when both are fundable. An omitted present harm unique to B above about USD 5338 would reverse that monetary ranking if it could be valued on the same basis. Review service-hour gains and travel or waiting changes across user groups, supported by attendance and access records, before presenting an overall recommendation.',
       },
     ],
   },

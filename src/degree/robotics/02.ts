@@ -9,7 +9,7 @@ export default {
     {title:'Read the frame names in order',steps:[
         {text:'Write R_AB for a matrix that maps coordinates expressed in frame B into frame A. Its columns are the unit axes of B expressed in A. A valid rotation has mutually orthogonal unit columns and determinant +1. A matrix with determinant −1 may preserve lengths but includes a reflection.'},
         {text:'For planar rotation write c = cos θ and s = sin θ. Positive θ places the B x-axis counterclockwise from the A x-axis. Its first column gives the coordinates of that new axis.',math:String.raw`R_{AB}=\begin{bmatrix}c&-s\\s&c\end{bmatrix},\qquad R_{AB}^{-1}=R_{AB}^T`},
-        {text:'In space use a three-by-three rotation with the same orthogonality and right-handedness conditions. Rotation order generally matters. A 90° turn about fixed x followed by 90° about fixed y can send a tool axis in a different direction than the opposite order.'},
+        {text:'In space use a three-by-three rotation with the same orthogonality and right-handedness conditions. Rotation order generally matters. Start with a tool axis along +z. A positive 90° turn about fixed x sends it to −y, where a subsequent positive 90° turn about fixed y leaves it. In the opposite order the first turn sends it to +x and the last leaves it there.'},
       ]},
     {title:'Transform a point and a direction differently',steps:[
         {text:'Let t_AB denote the position of the B origin in A. The coordinates of a point p transform by rotation followed by translation. A direction d is a difference of two points and the translation cancels.',math:String.raw`p_A=R_{AB}p_B+t_{AB},\qquad d_A=R_{AB}d_B`},
@@ -18,7 +18,7 @@ export default {
       ]},
     {title:'Test an extrinsic calibration',steps:[
         {text:'Camera extrinsics describe the rigid pose of the camera relative to another frame. The examples start with calibrated metric point coordinates in a known plane. A raw image pixel is not a metric position. Camera intrinsics, projection and depth or a known plane are needed to recover geometry.'},
-        {text:'For two distinct corresponding planar fiducials, subtract each pair to remove translation. Their direction change gives the planar rotation if the point ordering is known and reflections are excluded. Solve for translation using either point. Check that both coordinate systems use the same scale.'},
+        {text:'For two distinct corresponding planar fiducials, subtract each pair to remove translation. Their direction change gives the planar rotation if the point ordering is known and reflections are excluded. For corresponding nonzero baselines u and v in the source and destination frames, compute the signed rotation as atan2(uₓvᵧ − uᵧvₓ, u · v). Then solve for translation using either point. Check that both coordinate systems use the same scale.'},
         {text:'In space, one baseline cannot determine rotation about itself. Use suitable noncollinear data, estimate the transform and evaluate independent targets across the working region. A very small angle error creates a position error proportional to distance from the calibration origin.'},
       ]},
   ],
@@ -73,10 +73,10 @@ print(apply(120, -50, 1), apply(1, 0, 0))`,output:'(650, 320) (0, 1)',explain:'T
   assignment:{title:'Audit a camera-to-base registration',brief:'Three planar metric fiducials have camera coordinates A = (0,0), B = (200,0) and C = (0,150) mm. Their measured base coordinates are (500,100), (500,300) and (350.6,100.8) mm. Use A and B as exact calibration inputs. Point C is a held-out check. The acceptance criterion is Euclidean error no greater than 0.75 mm. For a target at (80,40) mm in camera coordinates, the desired tool center lies 25 mm farther along camera +x.',
     deliverables:['Find the proper planar transformation and its inverse translation.','Predict the held-out point and assess the error. Identify what one residual cannot reveal.','Compute the nominal tool center. Compare two alternative explanations for the failed check and design an additional measurement.'],
     review:[
-        {text:'A defines translation (500,100) mm. The baseline rotates from +x into +y, so the rotation is +90°. Inverse translation is (−100,+500) mm.'},
+        {text:'A defines translation (500,100) mm. The baseline rotates from +x into +y, so the rotation is +90°. The inverse maps (x,y) to (y − 100, 500 − x) mm when the inputs are in millimetres. Its translation (−100,+500) mm sends the base origin to its camera coordinates.'},
         {text:'The predicted C is (350,100) mm. Measured minus predicted is (0.6,0.8) mm, with magnitude 1.0 mm. The check fails. This one discrepancy cannot identify the physical cause.'},
         {text:'The desired tool point in camera coordinates is (105,40) mm, giving (460,205) mm in the base. This is a nominal calculation under a calibration that needs investigation.'},
-        {text:'Repeat measurements of C and several off-axis targets at different distances. A systematic scale or angular error, a misplaced fiducial and random measurement error predict different residual patterns.'},
+        {text:'Repeat measurements of C and several off-axis targets at different distances. A mislocated C would give a repeatable error at C alone. An error in the camera y scale could leave A and B exact while producing base x errors proportional to camera y. That effect alone cannot explain the 0.8 mm base y residual. Add checks at both signs of camera y to test this prediction.'},
       ]},
   readings:[
     {title:'Northwestern, Modern Robotics, rotation matrices',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/',lookFor:'Check how rotation columns represent the axes of one frame in another.'},

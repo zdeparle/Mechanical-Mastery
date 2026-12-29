@@ -59,7 +59,7 @@ print([round(p, 4) for p in lower])`,
           },
         },
         {
-          text: 'For a target bound p₀ between zero and one, solve the logarithmic inequality and round up to a whole count for an at-least requirement. This is a calculation for the specified zero-failure plan, not a universal qualification rule.',
+          text: 'For a target bound 0 < p₀ < 1, require p₀ⁿ ≤ α. Take logs and divide by ln p₀, reversing the inequality because that logarithm is negative. Round up to ensure the lower bound is at least the target. This is a calculation for the specified zero-failure plan, not a universal qualification rule.',
           math: String.raw`n\ge\frac{\ln\alpha}{\ln p_0}`,
         },
       ],
@@ -251,7 +251,7 @@ print([round(p, 4) for p in lower])`,
         text: 'Thirty outcomes are known, including two failures. Among them 28/30 ≈ 93.33% passed. Possible completed-sample fractions range from 28/32 = 87.5% to 30/32 = 93.75%. The required outcome count is met and the zero-failure condition is violated.',
       },
       {
-        text: 'The all-success bound cannot be applied after selecting only survivors. A replacement statement should report all four counts, the failed criterion, the pending interruption review and the limited scope of the test. No failure cause or broader product reliability has been established here.',
+        text: 'The all-success bound cannot be applied after selecting only survivors. A purchasing summary could read “The trial started with 32 specimens. Twenty-eight reached the target intact, two failed early and two runs ended before their outcomes were known. The required 30 known outcomes are available, but two observed failures violate the acceptance rule. Hold this decision for independent review of the results and interruptions.” The record establishes neither a failure cause nor a fleet success probability. Even if both interrupted specimens later met the target, the two recorded failures would still violate the rule.',
       },
       {
         text: 'Preserve the original log and draft. Disclose the consulting relationship and assign a competent independent reviewer. Correct the claim for all affected recipients and record the decision hold. Escalate credible danger promptly under applicable procedures, including the NSPE provisions on overruled judgment where relevant. Protect confidential information throughout.',

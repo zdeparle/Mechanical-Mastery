@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:Math.min(...[4,7].flatMap(a=>[10,15].map(b=>19+a-b))), slip:19-15, pick:2,
+    reason:"The extreme physical differences switch minus load are 6−12+2=−4 ms and 6−6+6=+6 ms. Either order and simultaneity are feasible."},
+  {answer:6/(96-60)*1000, slip:6000/(96-72), pick:0,
+    reason:"At the same force a smaller remaining area gives higher stress than an intact specimen. No intact overload threshold or mapping from surface marks to cycle count is supplied."},
+  {answer:2*14**2*1e3/(Math.PI*100**2), slip:14**2*1e3/(Math.PI*100**2), pick:1,
+    reason:"Squaring the ratio gives Kwrong²/Ktrue²=2. Positive intensity fixes the root at √2, excluding two and one half."},
+  {answer:Math.sqrt(2000*192e9/(1-.2**2))/1e6, slip:Math.sqrt(2000*192e9)/1e6, pick:2,
+    reason:"Large nonlinear work and crack advance are outside the simple fixed-crack elastic interpretation unless validity is established. Repeating or increasing a load does not verify that condition."},
+  {answer:(1-.25)/(1.5/240), slip:240*(1-150/600), pick:2,
+    reason:"The supplied life function has arguments nominal amplitude, fixed notch and fixed ratio. Feeding a second adjusted amplitude or changing ratio moves outside that definition. Direct matched use preserves it."},
+  {answer:Array.from({length:40},(_,n)=>n).filter(n=>.31+n*(.02+.03)<=1).length-1, slip:Math.round(.69/.05), pick:0,
+    reason:"For two levels the damage formula n₁/N₁+n₂/N₂ is symmetric in block order for fixed counts. It contains no measured sequence dependence and imposes no ranking of the two terms."},
+  {answer:integral(x=>1/(.0002*x**1.5),1,4), slip:3/.0002, pick:1,
+    reason:"Rate laws with different high-intensity extensions can agree on every fitted measurement. Neither arrest nor continuation at the same exponent is identified by the calibration."},
+  {answer:100/(1+(.90*.95)/(.10*.10)), slip:100*(1-.90), pick:2,
+    reason:"For prior p the posterior is 0.05p/(0.98−0.93p), strictly increasing with derivative 0.049/(0.98−0.93p)². Both a reverse ordering and a constant value are excluded."},
+  {answer:1e6*2e-5*150*800/(1.2e9*250e-6), slip:2/250, pick:1,
+    reason:"Changing a uniform depth d into equal halves at d/2 and 3d/2 preserves volume and area but alters both extrema. Only the mean survives."},
+  {answer:(1-3/12)*(1-2/(12-3-3)), slip:1-(3+2)/12, pick:0,
+    reason:"A censoring time with d=0 has product factor 1−d/n=1 and changes later n by one. Neither a failure at censoring nor indefinite continued exposure is consistent."},
+  {answer:Math.sqrt(-Math.log(.5)*600**2), slip:Math.sqrt(1)*600, pick:2,
+    reason:"The early survival ratio S₃/S₁=exp(x−x³) exceeds one strictly for 0<x<1. This establishes strict ordering on the requested interval."},
+  {answer:100*Math.max(1-.12,1-.07), slip:100*(1-.12*.07), pick:1,
+    reason:"Fréchet lower intersection bound max(0,0.04+0.04−1)=0. The positive product and maximal overlap are attainable under other dependence choices but are not lower bounds."},
+  {answer:100*Array.from({length:128},(_,n)=>n.toString(2).split('1').length-1).filter(k=>k>=6).length/128, slip:700/2**7, pick:0,
+    reason:"For n eligible pairs the two unanimous sign strings have total probability 2/2ⁿ under fair independent signs. Neither post-selection nor deletion reduces that reference set legitimately."},
+  {answer:integral(x=>(.8*Math.sqrt(x))**-3,1,4)/integral(x=>x**-1.5,1,4), slip:.8*.8*.8, pick:1,
+    reason:"Writing total as T₀+P with P′=0.5P gives no unique total ratio for unknown T₀ and T₀′. The equation constrains only P, so initiation and total claims are unsupported."},
+] satisfies Proof[]

@@ -13,8 +13,8 @@ export default {
       ]},
     {title:'Check the edges of a path',steps:[
         {text:'For a point moving along a line from a to b past a circular obstacle centered at c, project c onto the line and clamp the line parameter to the segment. The resulting distance is the smallest center distance along that segment. Handle a = b as a stationary point.',math:String.raw`u_*=\operatorname{clip}_{[0,1]}\frac{(c-a)^T(b-a)}{\|b-a\|^2},\qquad d_{\min}=\|a+u_*(b-a)-c\|`},
-        {text:'A straight interpolation of joint coordinates generally gives a curved workspace path. For one joint interval with monotone linear interpolation, let rᵢ bound the distance from the ith revolute axis to every downstream point. Then a bound on material point travel is the sum of rᵢ times absolute angular changes in radians.'},
-        {text:'With fixed obstacles, minimum separation can decrease by no more than the largest material point movement. If the initial surface gap exceeds the required gap plus that bound, the entire interval passes. Otherwise subdivide, evaluate a tighter continuous bound or find a collision. A failed sufficient test alone cannot prove intersection.',math:String.raw`B=\sum_i r_i|\Delta q_i|,\qquad d_{\rm start}-B\ge d_{\rm required}`},
+        {text:'A straight interpolation of joint coordinates generally gives a curved workspace path. For one joint interval with monotone linear interpolation, let rᵢ bound the distance from the ith revolute axis to every downstream point. Each joint’s tangential speed contribution is at most rᵢ|q̇ᵢ|. Integrate the sum. Monotonicity makes the integral of each |q̇ᵢ| equal to its absolute angle change. With reversals, use total angular travel, since a joint can return to its starting angle after sweeping a large arc.'},
+        {text:'With fixed obstacles, minimum separation can decrease by no more than the largest material point movement. For a positive minimum clearance, an initial surface gap at least as large as the required gap plus that bound certifies the interval. If touching counts as collision and no extra clearance is specified, require a strictly positive lower bound. Otherwise subdivide, evaluate a tighter continuous bound or find a collision. A failed sufficient test alone cannot prove intersection.',math:String.raw`B=\sum_i r_i|\Delta q_i|,\qquad d_{\rm start}-B\ge d_{\rm required}`},
       ]},
     {title:'Search with one physical definition of a valid edge',steps:[
         {text:'A graph stores valid configurations as vertices and admissible local paths as edges. Dijkstra’s search expands low accumulated cost g on nonnegative edges. A* prioritizes g + h with a lower estimate h of remaining cost. A consistent heuristic and proper bookkeeping permit optimal graph search without reopening closed vertices.'},
@@ -27,7 +27,7 @@ export default {
       steps:[
         {text:'The projected parameter is 90/200 = 0.45. The closest point lies inside the segment at (90,0) mm.'},
         {text:'The smallest center distance is 25 mm. Subtract the combined radii 30 mm to obtain −5 mm clearance.'},
-        {text:'Both endpoints clear the inflated obstacle. Predict the signed gaps at the endpoints and the projected point.',program:{source:String.raw`from math import hypot
+        {text:'Both endpoints clear the inflated obstacle. Interior contact occurs where (x − 90)² + 25² = 30², at x ≈ 73.42 and 106.58 mm. A sample at x = 50 followed by one at x = 110 mm would skip the entire overlap. Predict the signed gaps at the endpoints and the projected point.',program:{source:String.raw`from math import hypot
 gaps = [hypot(x-90, 25)-30 for x in (0, 90, 200)]
 print([round(g, 1) for g in gaps])`,output:'[63.4, -5.0, 82.8]',explain:'Both endpoint gaps are positive. At the projected point the disk radii overlap by five millimetres.'}},
       ],check:'The internal minimum reveals an intersection missed by checking endpoints alone. Slowing the movement cannot change that geometric result.'},
@@ -74,7 +74,7 @@ print([round(g, 1) for g in gaps])`,output:'[63.4, -5.0, 82.8]',explain:'Both en
     deliverables:['Screen every segment by projection against the inflated disk. List minimum center distance for each complete route.','Choose the shortest feasible listed path. Check a shortcut from S directly to D.','A planner then smooths the accepted route. State what geometric and time-dependent checks must be repeated before using it.'],
     review:[
         {text:'Required planned center distance is 15 + 25 + 5 + 3 = 48 mm. Direct travel passes through the center. Via A the minimum distance is 6000/√13600 ≈ 51.45 mm. Via B it is 4500/√12025 ≈ 41.04 mm.'},
-        {text:'The C–D segment passes 55 mm above the center. The two outside segments stay farther away, so the route minimum is 55 mm. Both A and C–D routes are feasible.'},
+        {text:'The C–D segment passes 55 mm above the center. The closest point on S–C occurs at fraction 6,000/6,625 of the segment. Its distance is 5,500/√6,625 ≈ 67.57 mm. Reflection gives the same for D–G, so the route minimum is 55 mm. Both A and C–D routes are feasible.'},
         {text:'The route via A is about 233.24 mm long. Via C and D it is about 242.79 mm. The S–D shortcut passes at about 36.57 mm and fails. Choose A within the given graph.'},
         {text:'Recheck the continuous smoothed path, tracking errors and the full carried shape. Then evaluate speed, acceleration, torque and any moving-obstacle timing. An instantaneous turn at a waypoint requires stopping or a feasible blend.'},
       ]},

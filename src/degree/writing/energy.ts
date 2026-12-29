@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Both plants deliver 330 kWh net. Running, idle and start inputs total 1115 kWh for A and about 1078.45 kWh for B. Net efficiencies are 29.60% and 30.60%.',
+      'At equal service B can spend an additional 36.55 kWh on starts across this shift before reaching A’s total. This is in addition to the included 25 kWh.',
+      'Preserve the chronological load and shutdown history with start conditions and metered input by event. Separate warm and cold restarts.',
+    ],
+    excerpt: 'I averaged each plant’s two running efficiencies using the hours in each block.',
+    diagnosis: 'An hour at high load delivers more energy than one at low load. Idle and start input also contribute to the denominator.',
+    revision: 'Divide delivered shift energy by the sum of each block’s actual input energy. For A those inputs are 500, 600, 3 and 12 kWh.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Use 0.0500 dry oxygen mole fraction. Solving the dry-product balance gives air ratio about 1.2795 or 27.95% excess air.',
+      'Fuel flow 0.020 kg/s gives 43 MJ useful heat per kg. At 1000 kW lower-basis and 1110 kW higher-basis input, useful efficiencies are 86.0% and 77.48%.',
+      'Locate both sample ports relative to the reaction and possible leakage paths. Check whether the downstream oxygen reading includes dilution by extra air.',
+    ],
+    excerpt: 'The higher heating value gave lower efficiency, so the second meter must be underreporting useful heat.',
+    diagnosis: 'Changing the heating-value convention changes the denominator even with identical fuel rate and heat delivery.',
+    revision: 'Keep the measured 860 kW in both numerators. Report the energy basis beside each percentage before comparing plants or meters.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Both streams exchange 240 kW. The sum 3 ln(380/460) + 4 ln(360/300) gives about 0.1561 kW/K generated entropy or 46.84 kW destroyed exergy.',
+      'Hot-stream exergy changes by about −68.05 kW while the cold stream gains 21.21 kW. Their sum is the negative of destruction.',
+      'At fixed stream rates and terminal states the entropy ledger is fixed. Investigate better temperature matching with changed stream conditions or another work interaction.',
+    ],
+    excerpt: 'Since all the energy lost by the hot stream reaches the cold stream, the exchanger is reversible.',
+    diagnosis: 'Conserving energy does not preserve the ability to do work. A finite driving temperature difference generates entropy.',
+    revision: 'Compare the two signed exergy changes. The unrecovered 46.84 kW equals 300 K times generated entropy rate even without external heat leakage.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'At nominal speed the curves cross at 10 L/s and 30 m. At 0.80 speed ratio the pump curve becomes 32 − 0.20q². The new point is √40 L/s at 24 m.',
+      'With equal efficiencies the power ratio is √40 × 24/300 ≈ 0.5060. The cubic estimate 0.512 assumes a corresponding point at 8 L/s.',
+      'Delivery near 6.325 L/s misses the minimum. At speed ratio √0.4 ≈ 0.6325 the shutoff head only balances static lift.',
+    ],
+    excerpt: 'The pump runs 20% slower, so I forecast 8 L/s and approved the 7 L/s requirement.',
+    diagnosis: 'Static lift stays at 20 m as speed changes. The old duty scaled in both axes need not land on the system curve.',
+    revision: 'At 8 L/s the slowed pump offers 19.2 m against a required 26.4 m. Solve the intersection before predicting power or delivery.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Morning specific work 165 kJ/kg gives 1544 kW after generator loss and auxiliaries. Afternoon work falls to 135 kJ/kg and net capacity to 1160 kW, a 40 kW shortfall.',
+      'Holding mass flow at 10 kg/s would give 1256 kW. Density change at fixed inlet volume reduces flow to 9.259 kg/s, costing another 96 kW.',
+      'Verify actual inlet flow and compressor operating speed along with turbine-entry temperature and pressure losses under afternoon conditions.',
+    ],
+    excerpt: 'The warmer day still gives 1256 kW. I held flow fixed as instructed.',
+    diagnosis: 'The stated constant is volume per time. At fixed pressure the warmer air carries less mass through the same volume.',
+    revision: 'Multiply the original mass rate by 300/324 before applying specific work. This changes the contract decision.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Mix the two heater streams to obtain bleed fraction 0.20. The first pump carries 80% of main flow and costs 4 kJ/kg main steam. The second costs 10 kJ/kg.',
+      'Turbine output 930 less 14 kJ/kg pumping gives net work 916. Check 2600 input minus 1684 rejected and efficiency about 35.23%.',
+      'Full flow through the second expansion would add 100 kJ/kg of fictitious work. Even that gives only 39.08% with the stated pump terms.',
+    ],
+    excerpt: 'Steam reaches both turbines, so I applied the entire 3315 to 2285 kJ/kg enthalpy drop to every kilogram.',
+    diagnosis: 'The extracted fraction exits before the second stage. The heater balance accounts for where that mass goes.',
+    revision: 'Apply the first 530 kJ/kg drop to all flow and the second 500 kJ/kg drop to 0.80 of it. Verify the same fraction enters the condenser.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The pinch allows about 3.429 kg/s and the stack floor permits 3.556 kg/s. The hot-end gap of 70 K exceeds 25 K.',
+      'At 3.5 kg/s stack temperature is 156.25 °C. Gas immediately after evaporation is only 243.75 °C, giving a local 13.75 K approach.',
+      'At 21.6 kW/K the ceilings become about 3.086 and 3.200 kg/s. The evaporation pinch still controls, pending area and flow checks.',
+    ],
+    excerpt: 'I accepted the higher steam request because both measured terminal temperatures clear their limits.',
+    diagnosis: 'The internal temperature difference where boiling occurs can be smaller than either terminal check.',
+    revision: 'Subtract the gas cooling required by 3.5 × 2100 kW before comparing with 230 °C. The remaining gap misses the pinch by 6.25 K.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Daytime useful heat 110 kW displaces 337.5 kW reference fuel including electricity. Nighttime useful heat 25 kW displaces 231.25 kW. Savings are +97.5 and −8.75 kW.',
+      'Continuous operation saves 1065 kWh fuel per day. Daytime-only operation saves 1170 kWh with the same service. The remaining daytime heat load is common to both comparisons.',
+      'The break-even useful heat rate is 32 kW. Revisit restart input, the alternative electricity source and any usable thermal storage before changing schedules.',
+    ],
+    excerpt: 'I credited 110 kW of boiler heat displacement overnight because the unit still produces it.',
+    diagnosis: 'Only 25 kW serves an overnight demand. The remaining heat has no specified store or other customer.',
+    revision: 'Use 80/0.40 + 25/0.80 for displaced input. Running through the twelve night hours costs an extra 105 kWh of fuel under this model.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Throttling preserves enthalpy. Refrigerating effects 150 and 170 kJ/kg imply 0.400 and 0.35294 kg/s. Compressor electricity is about 22.222 and 19.608 kW.',
+      'The reduction leaves at most 2.614 kW for additional fan input at equal electricity use.',
+      'Adding 3.0 kW gives about 22.608 kW. Retain the original configuration under the assumptions. Compare actual condenser pressure and compressor input at equal cooling duty.',
+    ],
+    excerpt: 'The cooler saves 2.353 kW at the shaft, so that is also my allowable electrical fan draw.',
+    diagnosis: 'The fan and compressor must be compared at the same energy boundary. Compressor electrical input includes motor loss.',
+    revision: 'Divide the shaft saving by 0.90 before comparing it with the added fan electricity. The 3.0 kW proposal still costs about 0.386 kW extra.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Heat-pump energy across the bins is 5000, 3200 and 600 kWh. Backup provides 0, 800 and 900 kWh. Electricity totals 1250, 1866.67 and 1200 kWh respectively.',
+      'The seasonal ratio is 10500/4316.67 ≈ 2.43. Peak input 6/2 + 9 = 12 kW fits the 13 kW circuit limit.',
+      'With lockout the unconstrained requirement rises by 300 kWh. The actual ceiling permits 13 kW at the coldest condition, leaving 200 kWh of heat unmet.',
+    ],
+    excerpt: 'The lockout only adds 100 kWh at the meter, so I treated that as its full service cost.',
+    diagnosis: 'The circuit cap cuts demand served. Meter totals at unequal delivered heat conceal the shortfall.',
+    revision: 'For full delivery resistance heating would need 15 kW instead of 12 kW input. Under the cap, report both actual electricity and the 2 kW deficit over 100 h.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'At outdoor fraction 0.25 the mixture is at 55 kJ/kg dry air and humidity ratio 0.011. Drain flow 0.016 kg/s carries 0.672 kW, leaving 79.328 kW coil duty.',
+      'At 0.40 the condensate rate reaches 0.0232 kg/s. Duty 103.0256 kW exceeds the 90 kW capacity by about 13.03 kW.',
+      'Set 39.832 + 157.984f = 90 in kW. The maximum outdoor dry-air fraction is about 0.3176. Check the separate ventilation requirement before choosing a setting.',
+    ],
+    excerpt: 'I added the condensate enthalpy to the air-stream enthalpy decrease to size the coil.',
+    diagnosis: 'The drained liquid already removes some energy from the control volume. Adding it again assigns too much of that decrease to the coil.',
+    revision: 'At one quarter outdoor flow, subtract 0.016 × 42 kW from the 80 kW air enthalpy decrease. Keep dry-air and liquid mass rates distinct.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Work backward from 90 kWh delivered. The required three-hour charge rate is about 43.86 kW, below 60 kW. The 45 kW output also fits the 50 kW delivery cap.',
+      'Inventory proceeds from zero to 118.42 kWh, falls to 112.50 kWh after the hold and returns to zero. Peak internal inventory fits 130 kWh.',
+      'Charging electricity is about 26.32 kWh against 22.5 kWh for direct cooling if available. Break-even night COP is about 5.85. Storage supplies capacity at an energy cost.',
+    ],
+    excerpt: 'Charging requires 131.58 kWh, so I rejected a tank that holds 130 kWh.',
+    diagnosis: 'The charge input crosses the efficiency loss before becoming stored inventory. The capacity limit applies inside the store.',
+    revision: 'Multiply 131.58 kWh by 0.90. Peak internal energy is about 118.42 kWh, with space remaining before the hold.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Customer temperature drops imply 20 and 13.333 L/s. Include the fixed terminal pressure for totals 225 and 125 kPa and pump inputs 6.000 and 2.222 kW.',
+      'Include line losses before dividing by heating COP. A uses 222 kW on site against 235.91 for B. B would need COP about 4.04 at its stated duty.',
+      'Measure terminal inlet and outlet temperatures and branch flow together at 840 kW. A smaller achieved temperature drop would increase required flow and pumping power.',
+    ],
+    excerpt: 'Scheme B more than halves pumping input, so I chose it for lower total electricity.',
+    diagnosis: 'The heating plant also handles larger line losses at a lower COP. Its extra electrical demand can exceed the pump saving.',
+    revision: 'Combine 888/3.8 with 2.222 kW. That total exceeds A by about 13.91 kW despite saving about 3.78 kW at the pump.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Equal annual service includes 1650 MWh of water heat and 375 MWh of steam. Existing fuel is 2250 MWh. The proposal uses 583.33 MWh fuel and 470 MWh electricity including auxiliaries.',
+      'Normal winter backup is 300 kW water and 150 kW steam. Peak input 260 kW leaves 10 kW grid margin. A full winter outage needs 900 kW water plus 150 kW steam.',
+      'The annual change is −16000 at the stated prices and the electricity threshold is about 134.04 per MWh. Check cold-weather water flow, temperature difference, total grid draw and steam duty independently.',
+    ],
+    excerpt: 'I retained 450 kW of boilers because that covers the highest residual load.',
+    diagnosis: 'That residual assumes the heat pump remains available. A full outage removes another 600 kW of winter water heating.',
+    revision: 'Separate normal backup from outage reserve. Maintaining full service calls for alternatives able to deliver both 900 kW of hot water and 150 kW of steam simultaneously.',
+  },
+]

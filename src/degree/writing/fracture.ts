@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'On the controller clock the current event spans 3.228 to 3.234 s. Subtract camera lead and processing delay for a decoupling interval of 3.223 to 3.234 s. The overlap permits either order.',
+      'The duty gives 97200 cycles and 194400 reversals. Obtain pin section geometry and transmitted force history with the relevant dynamic response.',
+      'A jam could raise load before separation. Existing damage could allow separation and then obstruction. Preserve oriented fracture records and original synchronized force and position traces.',
+    ],
+    excerpt: 'The alarm came five milliseconds before the picture, proving the jam broke the pin.',
+    diagnosis: 'The logged order includes different detection delays and a clock offset. Visible separation also need not coincide with crack initiation.',
+    revision: 'Compare the corrected event intervals. Even a current event at 3.230 s could precede or follow visible decoupling within the stated bounds.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Original area 150 mm² gives 106.7 to 126.7 MPa. Remaining area 45 to 60 mm² gives about 267 to 422 MPa. At 18 kN nominal yield occurs at 10.29 mm remaining width.',
+      'The recorded range can yield a reduced ligament under some admissible conditions. A ductile remainder cannot establish an unrecorded 25 kN spike or a unique rupture force.',
+      'Seek a force history with known bandwidth and an independent map of the progressive front. Check eccentricity, local material variation and evidence of prior damage.',
+    ],
+    excerpt: 'The original area needs 52.5 kN to yield. The fracture therefore proves the force record missed a major overload.',
+    diagnosis: 'The final event acts on the remaining load-bearing ligament. Using the intact area ignores the mapped progressive region.',
+    revision: 'At 18 kN a 9 mm wide ligament carries an average 400 MPa. That exceeds the nominal yield screen without a load outside the record.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Combine low stress, factor and depth, then all high values. With depths in meters the intensity ranges from about 23.49 to 29.98 MPa·√m. The 28 threshold lies inside.',
+      'At 155 MPa and factor 1.22 the limiting depth is (28/(1.22 × 155))²/π ≈ 0.006979 m. The first interval crosses it.',
+      'The revised upper depth 6.6 mm gives 27.23 MPa·√m. Keep the decision limited to the stated model. Verify sizing, constraint, residual stress, growth, material data and future duty separately.',
+    ],
+    excerpt: 'I used the midpoint depth and nominal stress to clear the entire first interval.',
+    diagnosis: 'The exercise permits simultaneous adverse values. A central estimate gives no bound on the intensity at that corner.',
+    revision: 'Test the 8 mm upper depth with 155 MPa and 1.22. Its intensity exceeds the illustrative criterion, so the entire original range cannot be cleared.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Compliance increases 0.002 mm/kN per millimeter, giving 2 × 10⁻⁶ N⁻¹. At 8 kN on a 0.020 m front the initial release rate is 3200 J/m².',
+      'At 11 mm fixed force retains 3200 J/m². Fixed displacement 0.096 mm lowers force to 6.857 kN and release rate to about 2351 J/m². Both are below 3500 J/m².',
+      'Describe the 11 mm states as hypothetical. Compare local resistance and driving-force slopes under the actual control law before inferring stability along the path.',
+    ],
+    excerpt: 'Because both extended states have less driving force than resistance, the crack grew one millimeter and then arrested.',
+    diagnosis: 'Comparing two trial sizes supplies no history of the intervening growth. The initial equality alone cannot identify the next realized state.',
+    revision: 'Report the two deficits at 11 mm. Obtain the intermediate resistance curve and loading response before proposing an extension or arrest location.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Mean correction factor 1/0.80 gives amplitudes 240 and 225 MPa. Inverting the fitted log-log relation gives about 297804 and 457246 cycles. Only the revision exceeds 350000.',
+      'Check the supplier curve’s stress basis, load ratio, treatment, notch geometry and initiation endpoint. Mark which effects it already represents.',
+      'Document scatter, population and confidence assumptions for a reliability claim. An existing crack calls for a separate initial size and growth model.',
+    ],
+    excerpt: 'I applied the revised notch factor and mean correction to the supplier’s component data as well.',
+    diagnosis: 'A nominal curve for the exact geometry and loading ratio may already embody both effects. Applying them again can penalize the same mechanism twice.',
+    revision: 'Match the service stress definition to the supplier’s test variable first. Retain explicit corrections only for differences the matched curve has not captured.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The startup solution near 5000 cycles combines about 0.001991 elastic and 0.0030 plastic amplitude. Production near 500000 combines 0.001256 and 0.00030. Use 2N in both terms.',
+      'Damage contributions 0.0024 and 0.0200 give roughly 44.64 equivalent shifts. Halving starts lowers the sum to 0.0212. Reducing production damage by 20% lowers it to 0.0184.',
+      'Hold counted cycles, temperature and surface preparation fixed while changing startup order. Compare the same initiation endpoint across repeated specimens.',
+    ],
+    excerpt: 'A startup consumes a hundred times the life fraction of one production cycle, so startup reduction must help more.',
+    diagnosis: 'A per-cycle ratio leaves out the vastly different numbers of events. The production block contributes most of the shift index.',
+    revision: 'Halving startup count saves 0.0012 per shift. The production change saves 0.0040, over three times as much under the linear sum.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Across 2 to 8 mm the two ΔK ranges are about 9.512–19.024 and 10.463–20.926 MPa·√m. Divide by 0.80 for maximum peak values near 23.78 and 26.16.',
+      'At 100 MPa, starting at 3 or 2 mm gives about 147101 or 232389 cycles. The 2–4 mm interval takes about 136131 cycles and 4–8 mm about 96259.',
+      'At 110 MPa scale by (100/110)³ for about 110519 to 174598 cycles. Verify sizing, detection, geometry, environment and stress ratio before using this endpoint in planning.',
+    ],
+    excerpt: 'Growth over the last 4 mm should take twice as long as the first 2 mm.',
+    diagnosis: 'Stress intensity increases with the square root of depth. In this cubic growth fit the rate rises strongly as the front advances.',
+    revision: 'Integrate reciprocal growth rate over each interval. The longer 4–8 mm interval takes fewer cycles, illustrating the cost of a larger starting flaw.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Checks at 30000, 60000 and 90000 cycles lead to completions at 48000, 78000 and 108000 cycles. Only the first two precede the 105000-cycle endpoint.',
+      'Conditional on access, misses multiply to 0.045. Weight accessible flaws by 0.96 and add the inaccessible 0.04 for 0.0832 overall.',
+      'With faster intervention all three detections can help and the miss probability becomes 0.04216. Full access with original delay gives 0.045. Compare only within the assumed population and path.',
+    ],
+    excerpt: 'I added the 4% access loss independently to each inspection’s miss probability.',
+    diagnosis: 'The same flaws are inaccessible on every visit. Treating access as a fresh draw each time would allow an impossible recovery on a later inspection.',
+    revision: 'Partition once by accessibility. The inaccessible group contributes its full 0.04 regardless of the number of timely visits.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Convert 3000 m to 3000000 mm. The predicted 6 mm³ lies in the 5 to 9 mm³ record and averages 12 µm across the track. Compare separately with the 45 µm groove.',
+      'A strain magnitude of 0.00012 shortens the support by 12 µm. Combined mean clearance change is 24 µm. A concentrated groove can govern local motion.',
+      'At equal travel and double dwell, predicted wear stays fixed while shortening rises to 24 µm. Compare the 36 µm combined estimate with independent track profiles and support lengths at common temperature.',
+    ],
+    excerpt: 'The average wear depth is far below the deepest groove, so I rejected the volume estimate.',
+    diagnosis: 'Depth averaged over the full track and the maximum at one location answer different questions. Wear can concentrate in a narrow strip.',
+    revision: 'Integrate a measured depth map to compare volumes. Retain peak depth and its position for a separate local contact assessment.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Failure-time risk counts are 8, 6 and 2. Apply factors 7/8, 4/6 and 1/2, processing the tied withdrawal after the two failures. The estimated median is 600 h.',
+      'All eight records contribute 3000 unit-hours. Four failures imply constant hazard 4/3000 per hour and survival exp(−0.8) ≈ 0.4493 at 600 h.',
+      'The step estimate there is 0.2917. Only two units faced the last failure time. Check withdrawal reasons, duty comparability and additional data before attributing the gap to aging.',
+    ],
+    excerpt: 'I removed the censored unit before counting the two failures at 300 h.',
+    diagnosis: 'That unit was still under observation when failures at the tied time were processed under the stated rule.',
+    revision: 'Start the 300 h event with six units. Apply survival factor 4/6, then withdraw one of the four survivors before proceeding.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'For shapes 1.5, 2 and 2.5 the fifth-percentile times are about 276.10, 452.96 and 609.61 h. A 400 h policy exceeds the earliest of these limits.',
+      'First-1000 h survivals are 0.7022, 0.7788 and 0.8380. Conditional survival over the next 1000 h is 0.5239, 0.4724 and 0.4390. Each pair multiplies to exp(−1).',
+      'Request uncensored and censored histories, duty and mechanisms. Estimate joint uncertainty in shape and scale and a lower confidence bound on the early quantile.',
+    ],
+    excerpt: 'The three shapes share the same characteristic life, so the 400 h risk must be identical.',
+    diagnosis: 'Fixing the scale forces agreement at 2000 h only. Shape controls how the cumulative hazard develops before and after that point.',
+    revision: 'Compare each fitted fifth percentile with 400 h. The lowest shape violates the early-risk screen even though all three curves meet at their scale.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The two-branch result is 0.98347392. A third raises it to 0.9849869568, just below 0.985. The improved interface gives 0.986439168 and passes the model screen.',
+      'Perfect branches still leave the shared ceiling of 0.990 × 0.995 = 0.98505. Only 0.00005 remains above the target.',
+      'Check whether one surviving branch still carries full duty. Request load redistribution, paired failures and shared-event records before transferring the independence assumptions.',
+    ],
+    excerpt: 'The third branch yields 0.985 in my three-decimal report. That meets the requirement.',
+    diagnosis: 'The printed value rounds upward across the acceptance boundary. Its small shortfall matters under the exact rule.',
+    revision: 'Subtract 0.9849869568 from 0.985 before formatting. The shortfall is 0.0000130432, while the improved common interface clears the target.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Seven favorable signs give one-sided probability 9/256 = 0.03515625. Mean paired change is −6.125 µm. Revised errors 52, 55 and 51 µm exceed the limit.',
+      'Trace lost clamp retention through reversal slip to a displaced sensor datum. Include bracket compliance or reference drift as an alternative with a different observable.',
+      'Separate evidence of improvement from the three individual misses and any fleet claim. Record clamp retention and relative interface displacement alongside output motion during matched reversals.',
+    ],
+    excerpt: 'The sign test was significant, proving every revised mount meets 50 µm.',
+    diagnosis: 'The test asks whether improvements occur more often than expected by chance. A smaller error can still exceed an absolute limit.',
+    revision: 'Preserve the favorable paired result and report three failures among eight revised specimens. Test the proposed mechanism directly before extending the conclusion.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'At 16 kN the original section carries 160 MPa. Remaining 74 to 76 mm² gives about 211–216 MPa. Peak intensity over the reported front is 24.56–25.56 MPa·√m, straddling the illustrative criterion.',
+      'To 4.5 mm the fit predicts about 116136 cycles from 1.5 mm or 79322 from 2 mm. The latter leaves 20678 cycles before the reported event. Do not extend the fit beyond its intensity range.',
+      'Progressive damage is consistent with the record. Compare matched surfaces with quantified tool marks at common duty and separately assess blind detection of representative bore flaws. Preserve load and geometry uncertainty.',
+    ],
+    excerpt: 'A negative inspection rules out a 2 mm crack, so I assumed a smaller starting flaw.',
+    diagnosis: 'At 2 mm the stated detection probability still permits a 15% miss. A negative call does not establish initial size.',
+    revision: 'Compare both growth histories with the 100000 available cycles. The 1.5 mm case takes too long even to reach the intermediate point. The 2 mm case leaves an unresolved final segment.',
+  },
+]

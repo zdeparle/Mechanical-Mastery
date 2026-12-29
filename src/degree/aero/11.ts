@@ -13,10 +13,10 @@ export default {
       t('For a lossless incompressible flow the pressure difference equals q. When the density changes during deceleration, measuring pt − p does not directly measure q. Even an ideal probe then needs a compressible reduction.')),
     s('Decelerate a streamline reversibly',
       t('For steady adiabatic flow without shaft work or appreciable elevation change, the upstream enthalpy plus kinetic energy per mass equals enthalpy at rest. With constant cp and cp = γR/(γ − 1), express the temperature rise in terms of Mach number.',String.raw`c_p T_t=c_pT+\frac{U^2}{2},\qquad \frac{T_t}{T}=1+\frac{\gamma-1}{2}M^2`),
-      t('If deceleration is also reversible, entropy is constant and the pressure ratio follows. Solve for M using the positive square root.',String.raw`\frac{p_t}{p}=\left(1+\frac{\gamma-1}{2}M^2\right)^{\gamma/(\gamma-1)},\quad M=\sqrt{\frac{2}{\gamma-1}\left[\left(\frac{p_t}{p}\right)^{(\gamma-1)/\gamma}-1\right]}`),
+      t('If deceleration is also reversible, the entropy change cp ln(Tt/T) − R ln(pt/p) vanishes. Hence pt/p = (Tt/T) raised to cp/R, with cp/R = γ/(γ − 1). Solve for M using the positive square root.',String.raw`\frac{p_t}{p}=\left(1+\frac{\gamma-1}{2}M^2\right)^{\gamma/(\gamma-1)},\quad M=\sqrt{\frac{2}{\gamma-1}\left[\left(\frac{p_t}{p}\right)^{(\gamma-1)/\gamma}-1\right]}`),
       t('These are ideal subsonic probe calculations. A shock, probe misalignment, location in a wake, heat transfer or total pressure loss along the measurement path requires an appropriate correction. Use a consistent local static temperature for sound speed.')),
     s('Make a quantitative approximation decision',
-      t('Expand the pressure ratio about zero Mach number. Its first pressure increment is q. The next term is positive and expresses the leading difference between impact and dynamic pressures.',String.raw`\frac{p_t-p}{q}=1+\frac{M^2}{4}+O(M^4)`),
+      t('Expand the pressure ratio about zero Mach number. The binomial expansion gives (pt − p)/p = γM²/2 + γM⁴/8 plus terms of order M⁶. The first term is q/p. Dividing through by it gives the leading difference between impact and dynamic pressures.',String.raw`\frac{p_t-p}{q}=1+\frac{M^2}{4}+O(M^4)`),
       t('If the reduction uses the actual static density but substitutes impact pressure for q, its speed divided by the correct speed is the square root of that ratio. Its leading fractional bias is M²/8. A coefficient using impact pressure instead of q has a different bias.'),
       t('Set an error budget first. A low-Mach approximation acceptable for a classroom estimate can still exceed a calibration allowance. At very low speed, pressure resolution and zero drift become more important as the signal shrinks.'))
   ],
@@ -32,7 +32,7 @@ export default {
     ex('Estimate a low-speed measurement floor','A pressure transducer has a bounded zero error of ±2 Pa. Assume density is exact and incompressibility adequate. Compare fractional speed errors at 50 and 500 Pa signals.',[
       t('Differentiating the square root gives a fractional speed bound of about half the fractional pressure bound.'),
       t('At 50 Pa the first-order estimate is 2%. At 500 Pa it is 0.2%.')],
-      'These are linearized estimates. Use the exact square roots of the pressure endpoints if a decision is close.')
+      'At a true signal of 50 Pa the exact range runs from √(48/50) − 1 to √(52/50) − 1, about −2.02% to +1.98%. The first-order ±2% estimate would miss the negative extreme.')
   ],
   practice:[
     num('An ideal stream has γ = 1.4, static temperature 256 K and Mach number 0.50. Find stagnation temperature minus static temperature.','Temperature rise','ΔK',12.8,.001,'Use the additive term in the total-to-static ratio.',[
@@ -49,7 +49,7 @@ export default {
       t('The result is √[5(1.20^(2/7) − 1)] ≈ 0.51707.')],
       'The positive solution lies in the assumed subsonic range.')
   ],
-  assignment:assignment('Write a reduction rule for the tunnel','At M = 0.20, 0.35 and 0.50 take dry air as a calorically perfect gas with γ = 1.40. A reduction script uses measured impact pressure as q. Assume static density is exact and there are no probe losses. A speed estimate must be within 1% of true speed and a coefficient based on the pressure must be within 2% of the coefficient based on q. Use the exact pressure relation.',
+  assignment:assignment('Write a reduction rule for the tunnel','At M = 0.20, 0.35 and 0.50 take dry air as a calorically perfect gas with γ = 1.40. A reduction script uses measured impact pressure as q. Assume static density is exact and there are no probe losses. A speed estimate must be within 1% of true speed. Hold a positive measured force and reference area fixed. Its coefficient F/(qS) must be reproduced to within 2% when changing the pressure reduction. Use the exact pressure relation.',
     ['Calculate the impact-to-dynamic ratio and the two fractional biases at each Mach number.','Identify which test states meet both requirements.','Explain how to revise the script and what calibration evidence the mathematical correction still needs.'],
     [t('At each M evaluate R = [(1 + 0.2M²)^3.5 − 1]/(0.7M²). Values are about 1.01004, 1.03100 and 1.06407. Speed bias is √R − 1. Coefficient bias is 1/R − 1.'),
      t('Speed biases are about +0.50%, +1.54% and +3.15%. Coefficient biases are about −0.99%, −3.01% and −6.02%. Only M = 0.20 passes both.'),

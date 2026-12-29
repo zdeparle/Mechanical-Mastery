@@ -124,8 +124,8 @@ print([sum(row) for row in schedules], for_tax)`,
   practice: [
     {
       kind: 'number',
-      label: 'Remaining book value in USD',
-      unit: '',
+      label: 'Remaining book value',
+      unit: 'USD',
       value: 14000,
       abs: 0.005,
       slips: [
@@ -176,8 +176,8 @@ print([sum(row) for row in schedules], for_tax)`,
     },
     {
       kind: 'number',
-      label: 'After-tax operating cash in USD',
-      unit: '',
+      label: 'After-tax operating cash',
+      unit: 'USD',
       value: 7600,
       abs: 0.005,
       slips: [
@@ -222,8 +222,8 @@ print([sum(row) for row in schedules], for_tax)`,
     },
     {
       kind: 'number',
-      label: 'Net disposal cash in USD',
-      unit: '',
+      label: 'Net disposal cash',
+      unit: 'USD',
       value: 11000,
       abs: 0.005,
       slips: [
@@ -250,13 +250,13 @@ print([sum(row) for row in schedules], for_tax)`,
     ],
     review: [
       {
-        text: 'Both schedules start at −USD 33000. The first has closing book values 24000, 18000 and 12000 USD. Operating cash is USD 10500 each year. The USD 6000 disposal loss adds a USD 1500 offset to sale proceeds. With working-capital recovery the final inflow is USD 21000.',
+        text: 'Both schedules start at −USD 33000. The first has closing book values of USD 24000, 18000 and 12000. Each year the taxable operating margin is 12000 − 6000 = USD 6000. Tax is USD 1500 and operating cash is USD 10500. The USD 6000 disposal loss adds a USD 1500 offset to sale proceeds. With working-capital recovery the final inflow is USD 21000.',
       },
       {
-        text: 'The second has book values 18000, 12000 and 9000 USD. Operating cash is 12000, 10500 and 9750 USD. After-tax sale is USD 6750, so the final inflow is USD 19500. Both ledgers net USD 9000 undiscounted.',
+        text: 'The second has closing book values of USD 18000, 12000 and 9000. Taxable operating margins are USD 0, 6000 and 9000. Applying 25% gives cash taxes of USD 0, 1500 and 2250. Operating cash is USD 12000, 10500 and 9750. After-tax sale is USD 6750, so the final inflow is USD 19500. Both ledgers net USD 9000 undiscounted.',
       },
       {
-        text: 'Present worths are about USD 1000.75 and USD 1237.42. The second moves USD 1500 from year 3 to year 1, adding about USD 236.66 today. With no disposal-loss benefit, the first schedule’s final inflow falls to USD 19500 and present worth to about −USD 126.22. The fictional treatment is decisive.',
+        text: 'Present worths are about USD 1000.75 and USD 1237.42. The second schedule increases year-one operating cash by USD 1500. At year 3 it reduces operating cash by USD 750 and the sale offset by another USD 750. The timing advantage is 1500/1.10 − 1500/1.10³ ≈ USD 236.66 today. With no disposal-loss benefit, the first schedule’s final inflow falls to USD 19500 and present worth to about −USD 126.22. The fictional treatment is decisive.',
       },
     ],
   },

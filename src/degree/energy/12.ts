@@ -8,7 +8,7 @@ export default {
   needs:['Specific heat, phase change and changes of internal energy.','Integration of piecewise constant loads.'],workshop:'11-04',
   sections:[
     s('Measure storage against a delivery temperature',
-      t('For a chilled-water tank define positive inventory as cooling still available to a load. Cold water gains energy when it warms, so the inventory of useful cooling falls. Choose a return temperature and a lowest usable supply temperature.'),
+      t('For a chilled-water tank define positive inventory as cooling still available to a load. Cold water gains energy when it warms, so the inventory of useful cooling falls. Choose a charged supply temperature and a return temperature. State the highest outlet temperature the load can accept during discharge.'),
       t('If the entire mass can use the temperature interval, the ideal sensible inventory equals the integral of specific heat over that interval times mass. For a constant specific heat, divide kilojoules by 3600 to get kWh.',String.raw`E_s=\frac{m c_p(T_r-T_s)}{3600},\qquad E_{\ell}=\frac{m_{\rm phase}\,\Delta h_{\rm fus}}{3600}`),
       t('The latent expression counts only material that changes phase. Count sensible heat outside the phase transition separately. A mixed tank can lose the required supply temperature with substantial energy still available at a less demanding temperature.')),
     s('Locate the inventory meter',
@@ -29,7 +29,7 @@ export default {
       t('Frozen mass is 1500 kg. Melting it absorbs 501,000 kJ or 139.17 kWh.'),
       t('After discharge losses the useful latent delivery is 125.25 kWh.')],
       'Liquid that never froze has no latent credit.'),
-    ex('Check a rate constraint','At noon 150 kWh remains in a tank. It can deliver 50 kW through the exchanger with discharge efficiency 0.90. A one-hour peak requires 80 kW beyond the chiller.',[
+    ex('Check a rate constraint','At noon 150 kWh remains in a tank. It can deliver 50 kW through the exchanger with discharge efficiency 0.90. A one-hour peak requires 80 kW beyond the chiller. Neglect standing losses. Find the unmet load and final inventory when the store delivers as much as it can.',[
       t('Energy could support 135 kWh at the load. The exchanger allows only 50 kWh in this hour.'),
       t('Unmet load is 30 kWh. Remaining inventory is 150 − 50/0.90 ≈ 94.44 kWh.')],
       'Increasing tank volume alone would leave the same shortfall.')
@@ -51,8 +51,8 @@ export default {
   ],
   assignment:assignment('Move a two-hour peak','A cooling plant has 60 kW of spare thermal output during a three-hour night window. It must cover a 45 kW deficit for two hours the next afternoon. The store starts empty and can hold 130 kWh internally. Charging efficiency is 0.90. A single hold retains 0.95 of the charge. Discharge efficiency is 0.80 with a 50 kW delivered limit. Night COP is 5. Direct daytime cooling would have COP 4 if extra plant capacity were available. Ignore other losses.',
     ['Find the minimum constant charge rate and check all limits.','Tabulate the inventory at the end of each stage.','Compare electricity to an unconstrained direct plant and solve for the break-even night COP.'],
-    [t('Delivery requires 90 kWh. Before discharge the tank needs 112.5 kWh. Before the hold it needs 112.5/0.95 ≈ 118.42 kWh, below 130. Input is 118.42/0.90 ≈ 131.58 kWh over three hours or 43.86 kW.'),
+    [t('Delivery requires 90 kWh. Before discharge the tank needs 112.5 kWh. Before the hold it needs 112.5/0.95 ≈ 118.42 kWh, below 130. The minimum constant charge rate is 90/(3 × 0.90 × 0.95 × 0.80) ≈ 43.86 kW. The three-hour charging input is about 131.58 kWh.'),
      t('Inventories are 0, 118.42, 112.50 and 0 kWh. The charge rate is within 60 kW and delivery of 45 kW is below 50. This schedule can repeat.'),
-     t('Charging consumes about 26.32 kWh of electricity. Direct cooling would consume 22.5 kWh. Break-even night COP is 131.58/22.5 ≈ 5.85. Storage covers a capacity deficit here at an energy penalty.')]),
+     t('Charging consumes about 26.32 kWh of electricity. Direct cooling would consume 22.5 kWh. Set charging electricity equal to the direct 22.5 kWh. The break-even night COP is therefore 131.58/22.5 ≈ 5.85, equivalently 4/(0.90 × 0.95 × 0.80). Storage covers a capacity deficit here at an energy penalty.')]),
   readings:[reading("US Department of Energy · Thermal energy storage","https://www.energy.gov/sites/default/files/2021/03/f83/Thermal_Energy_Storage_Fact_Sheet.pdf",'Compare chilled water and ice storage in a plant layout.'),reading("Oregon State ESE 471 · Energy storage fundamentals","https://web.engr.oregonstate.edu/~webbky/ESE471_files/Section%202%20Energy%20Storage%20Fundamentals.pdf",'Separate energy capacity, power, efficiency and duration.'),reading("MIT Unified Engineering · 2.5 Control volume form of the conservation laws","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node19.html",'Derive an inventory recurrence from a finite-interval balance.')]
 } satisfies Week

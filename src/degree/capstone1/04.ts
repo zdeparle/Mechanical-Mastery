@@ -16,7 +16,7 @@ export default {
       t('Here Ny is transverse samples per line and k is stored bytes per sample. The expression gives raw payload. Account separately for packet headers, encoding, callbacks and storage delays. Count an unpacked 12-bit signal stored in a 16-bit word as two bytes.'),
       t('If the receiver pauses while acquisition continues, integrate the excess rate over the pause. A buffer can bridge a temporary deficit only if later service can empty it before the next deficit.')),
     s('Assign the error once',
-      t('Use a closed loop from the sheet datum through the guide and encoder to the optical center and back to the registered file. Write signed X contributions on that loop. First-order translation, small rotation at an offset h and timing error produce different physical terms.',String.raw`e_x\simeq e_{\mathrm{datum}}+e_{\mathrm{scale}}+h\theta+v\delta t+e_{\mathrm{map}}`),
+      t('Use a closed loop from the sheet datum through the guide and encoder to the optical center and back to the registered file. Write signed X contributions on that loop. Define positive X along the scan. For a small counterclockwise rotation θ, a point at transverse coordinate y moves by approximately −yθ along X. In the equation use signed lever arm h = −y. A positive timing error means the exposure midpoint is late.',String.raw`e_x\simeq e_{\mathrm{datum}}+e_{\mathrm{scale}}+h\theta+v\delta t+e_{\mathrm{map}}`),
       t('An 80 µm budget can reserve 20 for datum transfer, 15 for scale, 10 for timing and 20 for structural geometry. The remaining 15 must cover mapping and any design reserve. Verification uncertainty will also consume part of the demonstrated margin.'),
       t('If an end-to-end calibration has already absorbed repeatable scale error, include its residual after calibration. Charging the original scale error and the full end-to-end residual to the same sum can count the same effect twice.'))
   ],
@@ -25,11 +25,11 @@ export default {
       t('Multiply 50 mm/s by 0.00030 s to get 0.015 mm or 15 µm.'),
       t('A constant offset can enter the coordinate calibration. A changing offset remains after that correction.')],
       'Distinguish displacement to the midpoint from travel during exposure.'),
-    ex('Absorb a pause','The sensor produces 4 MB/s. The receiver stalls for 0.12 s, then accepts 6 MB/s while acquisition continues. Use decimal MB.',[
+    ex('Absorb a pause','The sensor produces 4 MB/s. An initially empty queue receives every byte while the receiver stalls for 0.12 s. Service resumes at 6 MB/s while acquisition continues. Using decimal MB and continuous rates, find peak backlog and time to drain it.',[
       t('An initially empty queue accumulates 0.48 MB. The net clearing rate after restart is 2 MB/s.'),
       t('Draining the backlog takes 0.24 s after service resumes.')],
       'A second pause sooner than this starts with retained data.'),
-    ex('Inspect the time base','A clock triggers at 500 Hz. The stage travels at 49 mm/s for a second while software assumes 50 mm/s. Ignore endpoint counts.',[
+    ex('Inspect the time base','A clock triggers at 500 Hz. The stage travels at 49 mm/s for one second while software assumes 50 mm/s. Compare actual and assigned pitches and calculate the signed file-coordinate error over 500 complete intervals.',[
       t('Actual pitch is 49/500 = 0.098 mm. The stored pitch is 0.100 mm.'),
       t('Over 500 intervals the coordinate record grows 1 mm ahead of the mechanism.')],
       'A complete line count can coexist with an incorrect image scale.')
@@ -49,6 +49,6 @@ export default {
     ['Draw the position, exposure, storage and fault paths.','Size the raw queue and compute the recovery interval at the fastest speed.','Test the 10 µm timing allocation and identify a missing service guarantee.'],[
       t('Peak trigger rate is 550 Hz. The stream reaches 4.4 MB/s. One such pause at full rate adds 110 lines, or 0.88 MB before overhead. Counting an arrival at both endpoints before a service event could require space for 111 lines.'),
       t('The net drain is 1.1 MB/s, so a further 0.80 s of uninterrupted service is needed. Ask how often pauses can recur and what earlier traffic shares the memory.'),
-      t('Position variation from timing is 55 × 0.00015 = 0.00825 mm, or 8.25 µm. The timing allocation holds under the stated bound. Record who detects an overflow and how the operator knows to reacquire the sheet.')]),
+      t('Position variation from timing is 55 × 0.00015 = 0.00825 mm, or 8.25 µm. The timing allocation holds under the stated bound. Link encoder position and trigger ID to exposure time, line ID, queue status and saved row. A missing or repeated row must prevent acceptance of that file. Preserve the raw counters and mark the sheet for another attempt under the same identifier.')]),
   readings:[reading("NASA · System design processes","https://www.nasa.gov/reference/4-0-system-design-processes/",'Follow the allocation from a system function to its interfaces.'),reading("MIT · Errors in precision machines","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/6587342c5f6ffe66f4da3e4e634891a2_topic4errorsinprecisionmachines.pdf",'Trace the geometry connecting a measured coordinate to the point of interest.')]
 } satisfies Week

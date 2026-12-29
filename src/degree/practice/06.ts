@@ -114,7 +114,7 @@ print([round(x) for x in real])`,
       steps: [
         { text: 'Next year requires 1050 inserts at USD 2.08, giving a nominal cost of USD 2184.' },
         {
-          text: 'The base-purchasing-power amount is 2184/1.02 ≈ USD 2141.18. The increased use and the unit price rising faster than general inflation both contribute.',
+          text: 'The base-purchasing-power amount is 2184/1.02 ≈ USD 2141.18. At the original unit price the 50 extra inserts add USD 100. Real price growth on all 1050 inserts adds another USD 41.18. These changes account for the rise from USD 2000 to USD 2141.18 in base purchasing power.',
         },
       ],
       check:
@@ -205,8 +205,8 @@ print([round(x) for x in real])`,
     },
     {
       kind: 'number',
-      label: 'Present worth in base USD',
-      unit: '',
+      label: 'Present worth in base-year prices',
+      unit: 'USD',
       value: 8000 / 1.05 ** 2,
       abs: 0.0055,
       slips: [
@@ -233,13 +233,13 @@ print([round(x) for x in real])`,
     ],
     review: [
       {
-        text: 'The nominal rate is 1.04·1.025 − 1 = 6.6%. A’s real escalation is 1.055/1.025 − 1 ≈ 2.9268%. Payments are 12000·1.055ᵗ or 12000·1.025ᵗ beginning at t = 1. A’s first payment is USD 12660 and its last about USD 14865.90.',
+        text: 'The nominal rate is 1.04·1.025 − 1 = 6.6%. A’s real escalation is 1.055/1.025 − 1 ≈ 2.9268%. Payments are 12000·1.055ᵗ or 12000·1.025ᵗ beginning at t = 1. Nominal payments in USD for A are 12660.00, 13356.30, 14090.90 and 14865.90. For B they are 12300.00, 12607.50, 12922.69 and 13245.75. The fee is separate at time zero. Discount the unrounded amounts.',
       },
       {
         text: 'At 6.6% nominal, A has present cost about USD 46774.44. B’s operating cost has present value USD 43558.74 before the fee, yielding USD 46758.74 total. In base prices A grows at its real escalation and B stays at USD 12000 before discounting both at 4%.',
       },
       {
-        text: 'The fee ceiling is approximately USD 3215.70. B wins by only about USD 15.70. Discounting nominal A payments at 4% would give USD 49755.91. Check the price basis and the actual escalation clause carefully, then test alternative price paths before claiming a durable saving.',
+        text: 'The fee ceiling is approximately USD 3215.70. B wins by only about USD 15.70. Discounting nominal A payments at 4% would give USD 49755.91. The overstatement is roughly USD 2981.47, about 190 times the actual margin between bids. Check the price basis and the actual escalation clause carefully, then test alternative price paths before claiming a durable saving.',
       },
     ],
   },

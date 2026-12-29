@@ -9,12 +9,12 @@ export default {
     {title:'Track energy at a moving crack front',steps:[
         {text:'Define G as the decrease in total potential energy per increase in projected crack area, with the chosen external loading conditions held fixed. Use a single front of length B advancing by da across a specimen so that the increase in projected area is B da. The two newly exposed surfaces are represented by this one projected crack area convention.'},
         {text:'For a linearly elastic specimen with compliance C(a) = displacement divided by load, the strain energy at a fixed load P is P²C/2. External force potential contributes −P²C. Their sum decreases when the crack makes the specimen more compliant.',math:String.raw`G=-\frac{1}{B}\frac{d\Pi}{da}=\frac{P^2}{2B}\frac{dC}{da}`},
-        {text:'Under prescribed displacement δ the stored energy is δ²/(2C). Differentiating at fixed δ gives the same instantaneous expression with P = δ/C. As a crack advances, the load history differs between a fixed-force and a fixed-grip experiment.'},
+        {text:'Under prescribed displacement δ the stored energy is δ²/(2C). At fixed δ, differentiating δ²/(2C) gives −δ²(dC/da)/(2C²). Negating and dividing by B gives the same instantaneous G when P = δ/C. Holding displacement constant also means that the external load does no incremental work. As a crack advances, the load history differs between a fixed-force and a fixed-grip experiment.'},
         {text:'Keep the area convention aligned with the derivative. For example, simultaneous growth at both ends of a central through crack changes projected area by 2B da when a is the half-length.'},
       ]},
     {title:'Connect energy and intensity',steps:[
         {text:'For isotropic linear elasticity under mode I, energy release equals the square of intensity divided by an effective modulus. Express K in Pa·√m and modulus in Pa for energy per area in J/m².',math:String.raw`G=\frac{K_I^2}{E'},\qquad E'=E\ \text{in plane stress},\qquad E'=\frac{E}{1-\nu^2}\ \text{in plane strain}`},
-        {text:'At the same K, the plane strain value of G is lower by a factor of 1 − ν². This elastic relation alone cannot predict how changing thickness affects a measured critical toughness. Local plastic deformation and constraint can also change fracture resistance.'},
+        {text:'At the same K, multiply the plane stress G by 1 − ν² to get the plane strain G. With ν = 0.30 the reduction is 9%. This elastic relation alone cannot predict how changing thickness affects a measured critical toughness. Local plastic deformation and constraint can also change fracture resistance.'},
         {text:'For stable ductile tearing the resistance R can rise with crack extension. At a crossing G = R, examine the slopes for the prescribed control mode. A small advance with G growing faster than R can drive further growth. A rising resistance can arrest a small advance when the driving force falls below it.'},
       ]},
     {title:'Check whether a single parameter can carry the result',steps:[
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'The compliance slope is 0.002 (mm/kN)/mm, or 2 × 10⁻⁶ per newton. At 8 kN, G = 3200 J/m², matching the starting resistance.'},
         {text:'At fixed force G stays 3200 J/m² because the local slope is unchanged. The initial displacement is 8(0.012) = 0.096 mm. Fixed grips therefore give 0.096/0.014 ≈ 6.857 kN at 11 mm.'},
-        {text:'Fixed-grip G falls to 3200(6/7)² ≈ 2351 J/m². Both values at 11 mm lie below the stated resistance, with the larger deficit under fixed grips.'},
+        {text:'Fixed-grip G falls to 3200(6/7)² ≈ 2351 J/m². At 11 mm the driving forces fall short of the stated resistance by 300 J/m² for constant load and about 1,149 J/m² for fixed grips. One interval gives an average resistance slope of 300 J/m² per mm, which need not equal the local slope at the initial crossing.'},
         {text:'This is a comparison of trial extended states. It does not establish that the crack will propagate through that millimetre. A local stability claim needs the resistance slope and control behavior throughout the relevant interval.'},
       ]},
   readings:[

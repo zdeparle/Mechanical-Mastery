@@ -12,7 +12,7 @@ export default {
       t('A preliminary review asks whether detailed work on this architecture is justified. Include why it meets hard screens, which alternatives remain, which estimates depend on each other and which unknown could reverse the decision.'),
       t('Label every figure with its origin. A requirement, a design choice, a model prediction and a test result have different uses. The 25 µm movement ceiling comes from the case. The 0.40 ms exposure is a candidate setting. Legibility at that exposure is still a question.')),
     s('Make the numbers fit the same machine',
-      t('Use a 600 mm capture stroke, 50 mm/s cruise, 0.100 mm pitch, two 0.20 s ramps and 4.0 s for sequential file completion after stopping. For this first budget the ramps are outside the captured field.'),
+      t('Use a 600 mm capture stroke, 50 mm/s cruise, 0.100 mm pitch, two 0.20 s ramps and 4.0 s for sequential file completion after stopping. Both ramps lie outside the captured field. The forward stop counts as park. Allow any later return for the next sheet in the station service time.'),
       t('Compute a signed margin as limit minus demand for an upper limit. Positive is favorable. Use one denominator consistently in comparisons.',String.raw`M=T_{\max}-\left(2t_r+\frac{L}{v}+t_f\right),\qquad m=\frac{M}{T_{\max}}`),
       t('The same speed sets the trigger rate, motion during the exposure and receiver traffic. Each outcome needs its own units and limit. Adding leftover seconds to spare micrometres has no meaning.')),
     s('Push the assumptions together',
@@ -25,14 +25,14 @@ export default {
       t('Capture takes 600/50 = 12 s. The two ramps add 0.4 s and sequential completion adds 4.0 s. Demand is 16.4 s.'),
       t('The margin is 1.6 s, or 8.89% of the limit.')],
       'No return time belongs in this particular budget.'),
-    ex('Check whether a slower run is covered','Suppose the lowest sustained speed is 47 mm/s and file completion may take 4.9 s. Use 0.4 s total for ramps.',[
+    ex('Check whether a slower run is covered','Suppose speed stays at or above 47 mm/s throughout capture and file completion takes at most 4.9 s. Both extremes can occur together. Use 0.4 s total for ramps.',[
       t('Time is bounded above by 600/47 + 0.4 + 4.9 = 18.066 s.'),
       t('The allowed assumptions include an overrun. At that speed the available completion allowance is 18 − 0.4 − 600/47 ≈ 4.834 s.')],
       'An upper estimate above the limit is a reason to resolve the assumptions before making a guarantee.'),
     ex('Couple a setting to a second budget','A reviewer requests 0.55 ms exposure for better signal at the planned 50 mm/s. Assess the change.',[
       t('Motion becomes 50 × 0.00055 = 0.0275 mm, or 27.5 µm.'),
       t('At that exposure the motion limit demands at most 45.45 mm/s. The original proof at 50 mm/s no longer applies.')],
-      'Recompute timing and reader performance together before choosing a slower setting.')
+      'With the original ramp and file times, speed must also reach 600/(18 − 0.4 − 4) ≈ 44.12 mm/s. A 45 mm/s trial would take 17.73 s and move 24.75 µm during exposure. Repeat the reader check at that setting.')
   ],
   practice:[
     num('An automatic pass has 600 mm at 50 mm/s, two ramps totaling 0.4 s and a final 4 s serial file check. Find the signed margin below 18 s.','Time margin','s',1.6,.001,'Subtract demand from the limit.',[
@@ -48,7 +48,7 @@ export default {
   assignment:assignment('Chair the preliminary design review','Use the reference bridge. Let capture speed vary from 48 to 52 mm/s. Each ramp takes at most 0.22 s, serial file handling at most 4.8 s and exposure at most 0.45 ms. The camera accepts up to 530 lines/s. Position pitch is 0.100 mm. Treat the bounds as compatible. No reader trial is available.',
     ['Submit one page with a functional diagram and three worst-direction checks.','Identify the weakest assumption for each check and a measurement that could refute it.','Give a review disposition and an explicit fallback trigger.'],[
       t('Slow travel gives at most 600/48 + 0.44 + 4.8 = 17.74 s. Fast travel gives 520 lines/s and 52 × 0.45 = 23.4 µm during exposure.'),
-      t('The margins are 0.26 s, 10 lines/s and 1.6 µm. An average speed cannot establish a maximum trigger rate. Request peak spacing and exposure records and a bound on file delays.'),
+      t('The margins are 0.26 s, 10 lines/s and 1.6 µm. An average speed cannot establish a maximum trigger rate. Measure the shortest trigger interval and compare it with 1/530 s, about 1.887 ms. Record the longest exposure and bound file delays.'),
       t('Proceed conditionally to structural and interface studies. Keep the legibility trial, geometric error budget and heating check open. Revisit the area camera if the required exposure and feasible speed ranges cease to overlap.')]),
   readings:[reading("NASA · Systems engineering templates and review criteria","https://www.nasa.gov/reference/system-engineering-handbook-appendix/",'Look for the evidence a preliminary design review needs before detailed work.'),reading("MIT 2.007 · Design milestones","https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/assignments/",'Compare the timing of concept commitment with the evidence available at each milestone.')]
 } satisfies Week

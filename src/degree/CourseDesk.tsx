@@ -5,6 +5,7 @@ import {Tag} from '../ui/base'
 import {findCourse,href} from './catalog'
 import {history} from './desk'
 import {resume} from './paper'
+import {recordPath} from './record/path'
 import {Reminder} from './recall/Reminder'
 import {studyProgress} from './StudyRecord'
 
@@ -23,7 +24,7 @@ export default function CourseDesk({reminders}:{reminders:boolean}){
       {studies[0]&&<Link href={studies[0].back} className="link">Return to {studies[0].label} <ArrowRight size={18}/></Link>}
       {paper&&<Link href={resume(paper)}>{paper.finished?'Review':'Resume'} {findCourse(paper.course)?.title} · {paper.form.startsWith('mid')?'Midterm':'Final'} {paper.form.slice(-1).toUpperCase()}</Link>}
       <div className="actions">
-        {course&&<Link href={href(course.id)}>Syllabus</Link>}
+        {course&&<><Link href={href(course.id)}>Syllabus</Link><Link href={recordPath(course.id)}>Course record</Link></>}
         <Link href={studies.length?'/courses#study-record-title':'/courses'}>{studies.length?'Your coursework':'All courses'}</Link>
       </div>
     </div>

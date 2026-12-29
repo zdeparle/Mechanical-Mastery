@@ -14,8 +14,9 @@ jobs:
     # This project uses the free standard runner for a public repository.
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
-    # Keep the full three-engine run together as the published course library grows.
-    timeout-minutes: 40
+    # System packages alone took 28 minutes on a slow Ubuntu mirror.
+    # Keep enough time for the full three-engine run after installation.
+    timeout-minutes: 60
     env:
       CI: true
     steps:
@@ -35,6 +36,20 @@ jobs:
       - name: Verify complete publication on main
         if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
         run: npm run audit:release
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Install browsers and system libraries
+        shell: bash
+        run: |
+          # Allow a slow first transfer. On failure, reuse downloaded packages.
+          for window in 34m 6m; do
+            if timeout --kill-after=30s "$window" ./node_modules/.bin/playwright install --with-deps chromium firefox webkit; then
+              exit 0
+            else
+              status=$?
+            fi
+            if [ "$window" = 6m ]; then
+              exit "$status"
+            fi
+            echo "::warning::Browser setup stopped with status $status. Retrying once."
+          done
       - name: Three-engine guest and local-account journeys
         run: npm run e2e

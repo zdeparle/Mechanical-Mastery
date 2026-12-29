@@ -8,7 +8,7 @@ export default {
   workshop:'12-02',
   sections:[
     {title:'Write what happened before explaining it',steps:[
-        {text:'Start with the required function, configuration and operating state. A stage that missed a commanded stop by 4 mm failed its positioning requirement even if every part stayed intact. A detached fastener is an observation. Why it detached and whether it caused the missed stop are separate questions.'},
+        {text:'Start with the required function, configuration and operating state. A positioning stage must stop within 1 mm of the commanded point. A measured miss of 4.0 ± 0.2 mm exceeds that tolerance even if every part stays intact. A detached fastener is an observation. Why it detached and whether it caused the missed stop are separate questions.'},
         {text:'Use a record with one row per observation. Give the source, time basis, location, uncertainty and any processing applied. Keep original files and raw readings distinct from fitted curves and interpretations. Record changes to the assembly made after the event.'},
         {text:'Preserve the condition of mating surfaces, deposits, nearby debris and orientation. A qualified investigation establishes safe access, custody and a sequence of nondestructive observations before cleaning or sectioning. A destroyed deposit or rubbed fracture face cannot be recovered by a better stress model.'},
         {text:'Define plausible alternatives early. Include an instrument or record error when the evidence permits it. A final failure mechanism, a contributing condition and a correctable process cause can all describe different parts of one event.'},
@@ -20,7 +20,7 @@ export default {
       ]},
     {title:'Convert service records into mechanical opportunities',steps:[
         {text:'Count the relevant physical exposure. One motor revolution, one stress cycle at a shoulder and one full carriage trip need not coincide. Use observed speed and active duration, with separate terms for stops, holds and reversals.',math:String.raw`N_{\rm rev}=\sum_i n_i\Delta t_i`},
-        {text:'Here speed n is in revolutions per unit time and the duration uses the same time unit. Absolute revolutions measure travel even when the signed count returns to zero. A stationary loaded dwell contributes no revolutions but can matter for creep or corrosion.'},
+        {text:'Here speed n is in revolutions per unit time and the duration uses the same time unit. For exposure, split the record at every reversal and use the magnitude of each segment speed in this sum. Taking the absolute value only after summing can still cancel revolutions that loaded the part. A stationary loaded dwell contributes no revolutions but can matter for creep or corrosion.'},
         {text:'Choose a test whose predicted outcomes differ among the leading explanations. An independent force trace before separation may distinguish a primary overload from a post-fracture jam. A peak measured only after the trip cannot establish which came first.'},
       ]},
   ],
@@ -29,7 +29,7 @@ export default {
       steps:[
         {text:'The current event lies between 180 − 16 = 164 ms and 180 − 10 = 170 ms.'},
         {text:'The displacement event lies between 170 − 6 = 164 ms and 170 − 2 = 168 ms.'},
-        {text:'The intervals overlap. Current could rise before or after motion changes. The later alarm stamp does not settle the order.'},
+        {text:'Subtract the corrected times. Current minus displacement can range from 164 − 168 = −4 ms to 170 − 164 = +6 ms. Both event orders fit the records. The later alarm stamp does not settle the order.'},
       ],check:'A constant offset shared by both channels would shift both intervals together and leave the ambiguity unchanged.'},
     {title:'Count stress cycles in a drive record',prompt:'A shaft carries a fixed transverse bending load while turning. It runs at 900 rpm for 20 min forward, rests under load for 10 min and runs at 600 rpm for 15 min in reverse. Estimate complete bending cycles at a surface point during the constant-speed segments.',
       steps:[
@@ -73,7 +73,7 @@ export default {
   assignment:{title:'Reconstruct a disputed jam',brief:'An indexer misses a position during a reversal. A controller logs a current threshold at 3.240 s with 6 to 12 ms detection delay. An independent camera reports visible decoupling at 3.245 s with 9 to 18 ms processing delay. Its clock is 2 to 4 ms ahead of the controller. A disassembled coupling has a fractured pin. Production records show 18 days at 6 operating hours per day, 15 complete index cycles per minute and two load reversals per cycle. The event data and exposure are illustrative.',
     deliverables:['Build an interval timeline on the controller clock. Explain whether observed order proves a cause.','Calculate the number of index cycles and reversals. List two additional records needed to estimate pin stress.','Present competing jam-first and damage-first hypotheses, one predicted observation for each and a way to preserve discriminating evidence.'],
     review:[
-        {text:'The current event is between 3.228 and 3.234 s. The decoupling lies between 3.223 and 3.234 s. Either order is possible. Visible decoupling may lag initiation of a crack by much longer than these intervals.'},
+        {text:'The current event is between 3.228 and 3.234 s. The decoupling lies between 3.223 and 3.234 s. Decoupling minus current threshold can range from −11 to +6 ms. Either order is possible even after correcting both clocks. Visible decoupling may lag initiation of a crack by much longer than these intervals.'},
         {text:'There are 97200 complete index cycles and 194400 reversals. Pin area, actual transmitted force, joint geometry, contact and dynamic amplification are candidates for missing stress information.'},
         {text:'A jam-first scenario predicts a rise in transmitted load before separation. A damage-first scenario allows prior crack growth and a current rise when detached parts obstruct the mechanism. Neither is settled by one threshold alarm.'},
         {text:'Preserve the fracture faces and neighboring parts with orientation records. Seek original synchronized force and position data. Record evidence that could weaken either explanation before assigning a corrective action.'},

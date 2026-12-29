@@ -113,7 +113,7 @@ print(finish['B'], finish['C'], finish['D'])`,
     {
       title: 'Evaluate an acceleration quote',
       prompt:
-        'Two parallel branches take 12 and 11 days and feed the same final milestone. A supplier offers to shorten the 12-day branch by three days for USD 900. Each day of earlier project completion is valued at USD 500. No other constraints apply.',
+        'Two parallel branches take 12 and 11 days and feed the same final milestone. A supplier offers to shorten the 12-day branch by three days for USD 900. Each day of earlier project completion is valued at USD 500. No other constraints apply. How much does the milestone advance, and is the full acceleration offer worthwhile?',
       steps: [
         {
           text: 'The old finish is day 12. The new branch durations are 9 and 11 days, so the new finish is day 11.',
@@ -177,7 +177,7 @@ print(finish['B'], finish['C'], finish['D'])`,
         },
       ],
       prompt:
-        'A three-day activity can begin at day 4. Its immediate successors have late starts of days 10 and 13. Under finish-to-start constraints, find total float.',
+        'A three-day activity has earliest start at day 4. Its immediate successors have late starts of days 10 and 13. Under finish-to-start constraints with zero lag, find total float.',
       hint: 'Choose the earlier successor late start for the activity’s late finish.',
       solution: [
         { text: 'Late finish is min(10, 13) = 10. Late start is 10 − 3 = 7. Total float is 7 − 4 = 3 days.' },
@@ -214,8 +214,8 @@ print(finish['B'], finish['C'], finish['D'])`,
     },
     {
       kind: 'number',
-      label: 'Cost per project day saved in USD',
-      unit: '',
+      label: 'Cost per project day saved',
+      unit: 'USD/day',
       value: 750,
       abs: 0.005,
       slips: [
@@ -246,10 +246,10 @@ print(finish['B'], finish['C'], finish['D'])`,
         text: 'Ignoring the stand, early intervals A through G are 0–2, 2–6, 2–5, 6–9, 5–7, 9–11 and 11–12. Late intervals are 0–2, 2–6, 4–7, 6–9, 7–9, 9–11 and 11–12. Only C and E have float, two days each. D and E overlap from 6 to 7.',
       },
       {
-        text: 'Without changes, D first finishes the project at 14 and E first at 13. Shortening B gives 13 in either order. Shortening C gives 14 with D first and 12 with E first. The best unaccelerated plan costs USD 800 in delay. Shortening B still costs USD 1000 including delay.',
+        text: 'Without acceleration, scheduling D first gives D from 6 to 9 and E from 9 to 11, finishing the project on day 14. E first gives E from 5 to 7 and D from 7 to 10, finishing on day 13. The common three-day tail contains F and G. Shortening B gives 13 in either order. Shortening C gives 14 with D first and 12 with E first. The best unaccelerated plan costs USD 800 in delay. Shortening B still costs USD 1000 including delay.',
       },
       {
-        text: 'Select C acceleration with E first for USD 500. E now uses the stand from 4 to 6 and D from 6 to 9. Record the stand reservation, preserved acceptance tests, cost owner, authorized approval and forecast revision. Keep the original constrained forecast of day 13 alongside the day-12 target.',
+        text: 'Select C acceleration with E first for USD 500. E now uses the stand from 4 to 6 and D from 6 to 9. Propose one day less on C for USD 500 and add the stand reservation E before D. The schedule owner records the old constrained forecast of day 13 and the revised forecast of day 12 against the unchanged day-12 target. Request the project lead’s approval and retain both test records, original pass criteria and joint review signoff.',
       },
     ],
   },

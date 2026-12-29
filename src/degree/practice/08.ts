@@ -45,7 +45,7 @@ export default {
           text: 'The economic service life is the feasible duration with minimum equivalent annual cost under the assumed repeatability. The equipment may remain mechanically usable beyond that age. Mandatory retirement conditions or changes in required capacity restrict feasible ages before comparison.',
         },
         {
-          text: 'Discount and sum the individual marginal costs with V₀ = C. Intermediate market values cancel, leaving exactly PCₙ. Annual cost is therefore a weighted mean of end-year marginal costs. A next marginal cost below the previous annual cost pulls the average down.',
+          text: 'Discount and sum the individual marginal costs with V₀ = C. Intermediate market values cancel, leaving exactly PCₙ. Divide the discounted sum by the sum of the same discount factors. This produces the annual cost as a weighted mean of marginal costs, with weight (1 + i)⁻ᵏ on year k before normalization. A next marginal cost below the previous annual cost pulls the average down.',
         },
         {
           text: 'Predict whether the lowest single marginal cost identifies the best retirement age. Here i is zero and each entry is the cost of one additional year.',
@@ -107,10 +107,10 @@ print([round(x, 2) for x in averages])`,
     {
       title: 'Look beyond a single adverse year',
       prompt:
-        'At zero discounting a replacement has equivalent annual cost USD 4000. A defender’s next two marginal costs are USD 4800 and 2500. Replacement is available immediately or after either year under unchanged repeatable conditions. Find the best of those dates.',
+        'A three-year service contract can be covered by a replacement rental at USD 4000 per year-end, available from any year with no terminal charges. The owned machine’s next two marginal costs are USD 4800 and 2500. At zero discounting the shop can begin renting now or after either of those two years. Find the best of those dates.',
       steps: [
         {
-          text: 'Relative to immediate replacement, a one-year delay costs an additional 4800 − 4000 = USD 800.',
+          text: 'Charging the existing machine’s sale opportunity in its marginal costs gives comparable three-year totals of USD 12000 for immediate rental, USD 12800 after one owned year and USD 11300 after two. A one-year delay costs an additional 4800 − 4000 = USD 800.',
         },
         {
           text: 'Two years give a difference of 800 + 2500 − 4000 = −USD 700. Two-year delay wins among the stated dates.',
@@ -123,8 +123,8 @@ print([round(x, 2) for x in averages])`,
   practice: [
     {
       kind: 'number',
-      label: 'One-year marginal cost in USD',
-      unit: '',
+      label: 'One-year marginal cost',
+      unit: 'USD',
       value: 3200,
       abs: 0.005,
       slips: [
@@ -169,8 +169,8 @@ print([round(x, 2) for x in averages])`,
     },
     {
       kind: 'number',
-      label: 'Two-year annual cost in USD',
-      unit: '',
+      label: 'Two-year annual cost',
+      unit: 'USD/yr',
       value: 4500,
       abs: 0.005,
       slips: [
@@ -220,8 +220,8 @@ print([round(x, 2) for x in averages])`,
     },
     {
       kind: 'number',
-      label: 'Incremental present cost in USD',
-      unit: '',
+      label: 'Incremental present cost',
+      unit: 'USD',
       value: -500,
       abs: 0.005,
       slips: [
@@ -252,7 +252,7 @@ print([round(x, 2) for x in averages])`,
         text: 'New-unit marginal costs are USD 5060, 4304, 3820 and 4900. Cumulative discounted amounts are about USD 4685.19, 8375.17, 11407.61 and 15009.26. Annual costs are about USD 5060.00, 4696.54, 4426.54 and 4531.61. Use the three-year cycle.',
       },
       {
-        text: 'The defender’s next marginal costs are USD 4256 and 4660. The one-year delay costs about USD 157.90 less in present terms than immediate replacement. The two-year delay costs about USD 42.26 more than immediate replacement. Retire after one year under these assumptions.',
+        text: 'The defender’s next marginal costs are USD 4256 and 4660. The one-year delay costs about USD 157.90 less in present terms than immediate replacement. A second owned year adds (4660 − A*)/1.08² ≈ USD 200.16 to the present cost of waiting one year, using the unrounded annual cost of the new assembly for A*. The two-year delay therefore costs about USD 42.26 more than immediate replacement. Retire after one year under these assumptions.',
       },
       {
         text: 'Set the first-year marginal cost equal to the challenger’s annual cost. The operating threshold is about 4426.54 − 1.08·3200 + 2000 = USD 2970.54. A change in required duty, future purchase price or retirement constraints requires an updated comparison.',

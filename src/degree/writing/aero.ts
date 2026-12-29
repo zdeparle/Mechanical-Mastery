@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Wind-on minus wind-off gives 45 N lift, 3 N drag and −3.00 N·m nose-up moment about the leading edge. At 375 Pa references are 75 N and 15 N·m. Coefficients are 0.60, 0.040 and −0.20.',
+      'Moving aft 0.050 m adds 2.25 N·m. Quarter-chord moment is −0.75 N·m. Zero moment occurs 0.0667 m aft of the leading edge.',
+      'A support-only run at speed isolates flow-dependent hardware loading. Check whether the installed wing alters that support flow before applying a correction.',
+    ],
+    excerpt: 'I subtracted the moment of lift again when moving the reference aft.',
+    diagnosis: 'The original negative moment already includes lift acting behind the leading edge. Moving the reference toward that force reduces the arm.',
+    revision: 'Use −3 + 45 × 0.050 = −0.75 N·m. As a sign check, moving all the way to the center of pressure must give zero.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Full Reynolds number 720000 requires 54 m/s for the smaller chord. The tunnel reaches 560000 at 42 m/s. The two actual Mach numbers are about 0.053 and 0.124.',
+      'For the lower coefficient use 25.6/(1070 × 0.081). For the upper use 26.4/(1030 × 0.079). The resulting interval is about 0.2954 to 0.3244.',
+      'Restrict the claim to the tested model conditions and included measurement bounds. A chord of at least 10.8/42 m permits a Reynolds match if blockage and clearance remain acceptable.',
+    ],
+    excerpt: 'The full-size coefficient must lie inside the measured model interval because all input uncertainties are included.',
+    diagnosis: 'The stated bounds concern the lift, pressure and area readings. They contain no allowance for changing Reynolds number or tunnel interaction.',
+    revision: 'Report the interval at the model conditions. Compare a larger model or another speed series to investigate scale sensitivity separately.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'The triangular load has coefficient area 0.60 and centroid at 5/12 chord. Lift per span is 72 N/m, with leading-edge coefficient −0.25 and quarter-chord coefficient −0.10.',
+      'Products at the three taps are 0, 0.30 and 0. Their trapezoids give 0.15 instead of the exact first moment 0.25.',
+      'Check the moment using the centroid arm measured from quarter chord. A new tap at ξ = 0.625 should read 0.60 if the longer linear segment holds.',
+    ],
+    excerpt: 'Trapezoids integrate straight lines exactly, so I used them for both lift and moment.',
+    diagnosis: 'The pressure difference is piecewise linear. Its product with position is piecewise quadratic, even between the same two taps.',
+    revision: 'Integrate each pressure segment with its lever arm or use the triangular centroid. The first moment missed by the product trapezoids is 0.10.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'At fore, side and rear the ideal gauge pressures relative to the stream are +200, −600 and +200 Pa. The measured rear pressure is −120 Pa.',
+      'A 320 Pa reduction over the assumed rear half gives 320a times the cosine integral of two. Extra drag is 32 N/m or coefficient increment 1.60.',
+      'A single rear tap cannot establish a uniform half-cylinder change. Obtain both rear quadrants and an independent force or wake record.',
+    ],
+    excerpt: 'I multiplied the pressure drop by the rear semicircle length to obtain drag per span.',
+    diagnosis: 'Pressure acts along local normals. Only their streamwise projections contribute to the requested component.',
+    revision: 'Integrate the cosine over the rear arc. The effective projected length is 2a = 0.10 m, smaller than the curved arc length.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'The top and bottom sum gives g = −3 m/s. Their difference gives U = 12 m/s. Both remaining probes agree at −3 m/s.',
+      'Counterclockwise-positive circulation is −1.2π m²/s. Predicted lift is +17.28π N/m. At 135° the model gives about −1.770, so the tap reads about 0.030 lower.',
+      'Check neighboring pressure readings, probe angles and a separate force balance. One residual cannot isolate viscous effects from a sensor or angle error.',
+    ],
+    excerpt: 'The circulation is negative, so the predicted lift must also be negative.',
+    diagnosis: 'With flow along +x and counterclockwise circulation positive, negative circulation increases the speed over the top. The lower top pressure gives upward lift.',
+    revision: 'Use −ρUΓ for positive-up lift in this convention. The result is about +54.29 N/m, consistent with the top and bottom probe speeds.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Camber slope becomes 0.06 cos θ. The first coefficient 0.060 gives zero lift at −0.030 rad and quarter-chord moment coefficient −0.015π.',
+      'Predictions in angle order are −0.1405, 0.1885, 0.5175, 0.8465 and 1.5044. Only the last misses the 0.03 tolerance. Six degrees is the highest tested passing station.',
+      'Try 9° with independent incidence and surface-flow observations. A changing slope with local flow reversal would support separation more than a fixed shift would.',
+    ],
+    excerpt: 'Since the model fails at 12°, I marked 12° as the stall angle.',
+    diagnosis: 'The comparison identifies a discrepancy at one tested incidence. It gives no complete lift curve between or beyond those stations.',
+    revision: 'Report the 12° overprediction of about 0.444 separately. Add measurements to locate any maximum and test whether the actual section angle matches the intended setting.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'At 90 N, A gives lift coefficient 0.6667 and aspect ratio 6. B gives 0.5714 and 7. Induced drag is about 3.537 and 3.118 N. Profile drag is 2.025 and 2.835 N.',
+      'Totals 5.562 and 5.953 N favor A. B saves roughly 0.419 N induced but adds 0.810 N profile drag.',
+      'At equal total drag B could tolerate profile coefficient about 0.0155. Check a separate wake or balance comparison at matched lift with uncertainty small enough to resolve the difference.',
+    ],
+    excerpt: 'I picked B because its induced drag is lower at the same lift.',
+    diagnosis: 'The changed planform and profile coefficient both affect profile force. Their combined penalty exceeds the induced saving.',
+    revision: 'Use each wing’s own area in qS times profile coefficient before comparing forces. The modeled difference favors A by about 0.39 N.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Keep the first 0.20 m fixed and split the remainder at transition. The one-face result is 0.54 − 0.30x N for x in meters, spanning 0.33 to 0.45 N.',
+      'Invert the observed 0.410 to 0.430 N band. With shear alone, transition between about 0.367 and 0.433 m explains the record.',
+      'The minimum required extra force is zero. An independent transition location of 0.60 m would instead leave at least 0.050 N unexplained.',
+    ],
+    excerpt: 'I used the midpoint transition of 0.50 m and attributed the 0.030 N discrepancy to edge drag.',
+    diagnosis: 'The midpoint is one permitted location. Earlier transition lengthens the higher-friction portion and can explain that difference without an extra force.',
+    revision: 'At 0.40 m the model gives 0.420 N exactly. Locate transition independently before separating edge effects from skin friction.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Both branches peak at the sampled 12° station. Increasing-branch changes are +0.18, +0.11, −0.03 and −0.20. Only the −0.03 change can switch sign within the bounds.',
+      'A difference of two readings can carry 0.04 total error. The 0.08 and 0.14 branch gaps at 12° and 14° exceed this allowance.',
+      'Approach both stations from either direction with equal dwell and alternate the order across repeats. Bracket runs with reference checks and track actual speed, angle and surface flow.',
+    ],
+    excerpt: 'The lift coefficient fell from 1.17 to 1.14, so the decline from 12° to 14° is established.',
+    diagnosis: 'The two readings can shift in opposite directions by 0.02 each. Their difference is uncertain by up to 0.04.',
+    revision: 'The true 14° minus 12° change could range from −0.07 to +0.01. Keep the peak of sampled central values distinct from a confirmed change of slope.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Momentum deficit contributes 6.192 N/m and static pressure contributes 0.32 N/m. Multiply by 0.60 m for 3.9072 N, inside the balance interval.',
+      'Two additional strips contribute 0.468 N/m despite recovered pressure. Added force is 0.2808 N, putting the revised survey at 4.188 N.',
+      'The disagreement is 0.088 N beyond the upper balance edge. Recheck tare, independent pressure reference, velocity uncertainty and spanwise coverage before assigning a zero error.',
+    ],
+    excerpt: 'The first comparison passed. I excluded the extra strips because pressure had recovered there.',
+    diagnosis: 'Pressure recovery removes only one contribution. A remaining speed deficit still carries momentum loss.',
+    revision: 'Use 1.2 × 19.5 × 0.5 × 0.040 N/m for both new strips together. The revised result shows why survey extent matters.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'For Mach 0.20, 0.35 and 0.50 the pressure ratios are about 1.01004, 1.03100 and 1.06407. Speed biases are +0.50%, +1.54% and +3.15%. Coefficient biases are −0.99%, −3.01% and −6.02%.',
+      'Only the first state stays within both 1% speed and 2% coefficient limits.',
+      'Infer Mach from the absolute pressure ratio, then compute q using static pressure. Verify probe alignment, pressure zero and static reference. Check local temperature if deriving speed from sound speed.',
+    ],
+    excerpt: 'I treated the percentage error in the impact pressure as the percentage error in measured speed.',
+    diagnosis: 'At fixed density speed varies with the square root of pressure. A force coefficient instead divides by pressure.',
+    revision: 'At Mach 0.50 use √1.06407 − 1 for speed and 1/1.06407 − 1 for the coefficient. Their biases have opposite signs.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'For least drag, lift coefficient 0.60 corresponds to 14.91 m/s. The formal least-power coefficient √1.08 corresponds to about 11.33 m/s, beyond the supported range.',
+      'Within the available polar, power falls to about 94.94 W at coefficient 0.90 and 12.17 m/s. The least-drag point takes about 107.33 W.',
+      'Best supported lift-to-drag ratio 0.60/0.036 ≈ 16.67 implies about 166.7 m horizontal per 10 m descent if the same polar applies in steady still-air glide.',
+    ],
+    excerpt: 'The least-power derivative vanishes at 1.039, so I used that coefficient in the report.',
+    diagnosis: 'The fitted polar ends at 0.90. A stationary point outside its measured range cannot establish a usable optimum.',
+    revision: 'Examine power throughout the supported interval and include its endpoints. The upper lift-coefficient edge gives the supported minimum, pending any extension of the polar.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The neutral point is 0.33 chord. At 0.23 the margin is 0.10 and trim 0.45, both acceptable. At 0.28 margin is 0.05 and trim 0.90, both outside requirements.',
+      'Require 0.060 ≤ 0.33 − h ≤ 0.1125 for the combined criteria. This permits h from 0.2175 through 0.2700.',
+      'The interval 0.245 to 0.275 extends 0.005 chord past the aft bound. A reference transfer alone leaves damping and full force balance unverified.',
+    ],
+    excerpt: 'Moving the center forward always improves the margin, so I left the forward limit unrestricted.',
+    diagnosis: 'A larger slope magnitude also lowers the normal force coefficient at zero moment. The trim requirement sets a minimum allowed coefficient.',
+    revision: 'At margin 0.1125 the trim coefficient is exactly 0.40. Any farther forward misses that bound under the fitted relation.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'At smooth 4° the guarded lift and drag coefficients are 0.56 and 0.038. At smooth 6° they are 0.68 and 0.041. Enter separate rough rows for 4° and 6° with no usable results.',
+      'Only smooth 4° is established. Smooth 6° drag spans 0.037 to 0.041. Rough 4° lacks a zero record while rough 6° was never tested.',
+      'Repeat the three open conditions with controlled surface state, bracketed zeros and a return to reference. Check spanwise wake extent and an independent speed reference.',
+    ],
+    excerpt: 'The maximum possible smooth 6° drag coefficient is 0.041, so I recorded a confirmed failure.',
+    diagnosis: 'The permitted interval also includes values below the 0.040 ceiling. Crossing the limit prevents acceptance without proving exceedance.',
+    revision: 'Keep that cell unresolved. With the same 1.17 N central result and exact 30 N reference, a verified drag bound no larger than 0.03 N would demonstrate compliance.',
+  },
+]

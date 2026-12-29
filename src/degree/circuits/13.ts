@@ -27,7 +27,7 @@ export default {
       'A lost guarantee means the result is uncertain. A wrong bit is possible.'),
     ex('Report an interval','A 10-bit converter with a 4.096 V reference uses the lower-edge convention. Its input is 1.235 V. Find the code and the midpoint estimate.',[
       t('Bin width is 4.096/1024 = 4 mV. The ratio 1.235/0.004 is 308.75, so the code is 308.'),
-      t('The interval runs from 1.232 V inclusive to 1.236 V exclusive. At exactly 1.236 V the index becomes 309. Its midpoint is 1.234 V.')],
+      t('The interval runs from 1.232 V inclusive to 1.236 V exclusive. The midpoint for code 308 is 1.234 V. At exactly 1.236 V the converter moves to code 309.')],
       'The actual input differs from the estimate by 1 mV, within half a bin.'),
     ex('Move the sampling clock','A sensor signal contains a 960 Hz sinusoid. Compare sample rates of 1000 and 1200 samples per second without input filtering.',[
       t('With the first clock, 960 Hz lies 40 Hz below 1000 Hz. Its in-band alias is 40 Hz.'),

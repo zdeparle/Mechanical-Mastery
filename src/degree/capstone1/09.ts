@@ -16,7 +16,7 @@ export default {
       t('Take the motor and pulley on one shaft. Let η describe forward power delivery to the translating load, with rotating inertia J on the input side. This idealized motoring model gives the required torque.',String.raw`T_{\mathrm{in}}=\frac{(ma+F)r}{\eta}+J\frac{a}{r}`),
       t('Check torque at the corresponding shaft speed and over the duty cycle. During braking, energy may flow back and resistance may do much of the work. Rebuild the signed balance for that direction before using a drive rating.')),
     s('Time the center of the exposure',
-      t('Let δ be delay from a trigger to opening and τ the integration time. With uniform sensitivity and constant velocity the image centroid corresponds to the midpoint. Issue the trigger upstream of the desired center.',String.raw`x_{\mathrm{trig},i}=(i+\tfrac12)p-v(\delta+\tau/2)`),
+      t('Let δ be delay from a trigger to opening and τ the integration time. With uniform sensitivity and constant velocity the image centroid corresponds to the midpoint. Number lines from i = 0. During the delay and half the exposure the head advances v(δ + τ/2). Subtract that distance from the desired center to locate the trigger.',String.raw`x_{\mathrm{trig},i}=(i+\tfrac12)p-v(\delta+\tau/2)`),
       t('If the first trigger falls before cruise begins, the constant-speed correction is invalid there. Shift the start of cruise upstream or integrate the actual trace. The image travel during exposure is vτ, a different quantity from the midpoint correction.'),
       t('Position triggering addresses nominal spatial spacing. Quantization of the scale, timestamp variation, missing edges and physical slip still affect where the sheet appears in the stored file.'))
   ],
@@ -29,9 +29,9 @@ export default {
       t('Translation requires 5.25 N, or 5.25 × 0.020/0.84 = 0.125 N·m at the input.'),
       t('Shaft acceleration is 12.5 rad/s². The inertial torque adds 0.010 N·m for 0.135 N·m total.')],
       'The shaft inertia was counted once on the input side.'),
-    ex('Test an encoder choice','Trigger edges are on a 10 µm grid from X = 0. Desired opening command is at 35 µm. Find the best possible placement error without interpolation.',[
+    ex('Test an encoder choice','Trigger edges are on a 10 µm grid from X = 0. The desired trigger position is 35 µm, before the shutter opens. Find the best possible placement error without interpolation.',[
       t('The adjacent edges are 30 and 40 µm. Both lie 5 µm away.'),
-      t('At a 100 µm pitch the same fractional phase repeats. A consistent rounding direction gives a fixed offset.')],
+      t('At a 100 µm pitch the same fractional phase repeats. Always choosing the lower edge gives a −5 µm offset and retains 100 µm spacing. Alternating lower and upper edges instead produces 110 and 90 µm intervals.')],
       'A 5 µm phase error is different from a 10 µm pitch error on every row.')
   ],
   practice:[
@@ -48,7 +48,7 @@ export default {
   assignment:assignment('Release a motion schedule for analysis','For the 600 mm field use 50 mm/s cruise, ramps of 0.25 m/s², 0.100 mm pitch and 0.40 ms exposures. Opening delay is 0.20 ms. The scale has 5 µm increments from the field origin. A file check then takes 4 s after parking.',
     ['Give the two endpoint positions, total stroke and automatic pass time.','Specify the first and last trigger coordinates and the count spacing.','Check exposure travel. Identify a consequence of replacing the ramps with a jerk-limited profile.'],[
       t('Start at −5 mm and finish at 605 mm. Stroke is 610 mm. Travel takes 12.4 s and the automatic pass 16.4 s.'),
-      t('The exposure advance is 20 µm. Trigger at 0.030 and 599.930 mm, with 5,999 intervals of 20 counts each. Both endpoints lie on the scale grid.'),
+      t('The exposure advance is 20 µm. Trigger at 0.030 and 599.930 mm, with 5,999 intervals of 20 counts each. The first trigger is count 6 and the last is count 119,986. Opening follows each by 10 µm, so the first and last illuminated intervals are 0.040–0.060 and 599.940–599.960 mm. Both lie in cruise.'),
       t('Exposure travel is 20 µm. Finite jerk changes the area under each ramp for given acceleration limits. Reintegrate to ensure cruise begins early enough and the parking location still fits.')]),
   readings:[reading("MIT · Elements of mechanical design","https://www.ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/pages/lecture-notes/",'Compare the load-side free body with the torque seen by a drive.'),reading("MIT 2.007 · Design and manufacturing notes","https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/lecture-notes/",'Relate motion generation to transmission choices and physical layout.')]
 } satisfies Week

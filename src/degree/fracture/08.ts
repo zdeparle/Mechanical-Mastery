@@ -15,7 +15,7 @@ export default {
     {title:'Condition on the test outcome',steps:[
         {text:'Define D as a particular defect class in a specified population and π as its prevalence. Let p be the probability of a call given this class and f the probability of a call in its absence. Assume these summarize the relevant mix of sizes and inspection conditions.'},
         {text:'For a negative inspection, the numerator is the chance of both a defect and a miss. The denominator sums all ways of obtaining a negative result. A positive call changes both terms.',math:String.raw`P(D\mid -)=\frac{\pi(1-p)}{\pi(1-p)+(1-\pi)(1-f)},\qquad P(D\mid +)=\frac{\pi p}{\pi p+(1-\pi)f}`},
-        {text:'A low prevalence can make false calls a large fraction of all positive indications. That is a reason to plan confirmation. Inspecting only previously suspect parts also changes the prevalence relative to a random fleet sample.'},
+        {text:'If πp equals (1 − π)f, genuine and false calls are equally likely among positive results. At still lower prevalence most calls are false even though p and f have not changed. That is a reason to plan confirmation. Inspecting only previously suspect parts also changes the prevalence relative to a random fleet sample.'},
       ]},
     {title:'Count opportunities before the endpoint',steps:[
         {text:'Take a specified starting size and use a supported growth model to estimate the cycles until a separate terminal condition. Place inspections on a timeline. The first opportunity depends on when the flaw enters the modeled range relative to the schedule. An inspection at the terminal condition may be too late.'},
@@ -34,7 +34,7 @@ export default {
       steps:[
         {text:'For an inaccessible flaw both passes miss with certainty. That branch contributes 0.10.'},
         {text:'For an accessible flaw, both miss with probability 0.05². Weighting by 0.90 adds 0.00225.'},
-        {text:'The combined miss probability is 0.10225, or 10.225%. Using the marginal one-pass miss rate squared would give only 0.145² ≈ 0.0210.'},
+        {text:'The combined miss probability is 0.10225, or 10.225%. A single pass misses 0.10 + 0.90(0.05) = 0.145 of flaws on average. After one miss, the chance of inaccessibility is already 0.10/0.145 ≈ 69%. The second-pass miss rate in that group is much higher than 0.145. Squaring 0.145 would give only 0.0210.'},
       ],check:'Adding more identical passes cannot remove the 10% inaccessible branch. A second procedure with different access could change it.'},
   ],
   practice:[
@@ -70,11 +70,11 @@ export default {
       ],check:'In a hypothetical 2000-part population the expected counts would be 95 genuine calls and 95 false calls.'},
   ],
   assignment:{title:'Stress test an inspection proposal',brief:'A synthetic growth history enters a relevant inspection range immediately after a scheduled check. It reaches a terminal condition 105000 cycles later. Inspections occur every 30000 cycles and an effective intervention takes 18000 cycles after a call. Accessible flaws have independent conditional detection probabilities 0.70, 0.85 and 0.95 at the first three scheduled opportunities. A separate 4% of flaws are inaccessible to this procedure at every opportunity. Treat the growth path as fixed and require completion strictly before the terminal condition.',
-    deliverables:['Place inspection and completion times on a common cycle axis. Identify which detections could support timely action.','Calculate the probability of no timely detection for accessible flaws and for the entire stated flaw population.','Repeat the calculation with an intervention time of 10000 cycles. Compare with a design change that eliminates inaccessible flaws from this inspection population while retaining the original delay.'],
+    deliverables:['Place inspection and completion times on a common cycle axis. Identify which detections could support timely action.','Calculate the probability of no timely detection for accessible flaws and for the entire stated flaw population.','Repeat the calculation with an intervention time of 10000 cycles. Compare with a design change that makes every flaw accessible with the original accessible-flaw detection probabilities. Retain the original delay.'],
     review:[
         {text:'Inspections occur at 30000, 60000 and 90000 cycles. With the original delay, completions occur at 48000, 78000 and 108000 cycles. Only the first two qualify.'},
         {text:'For accessible flaws the chance of missing both useful opportunities is 0.30(0.15) = 0.045. The total probability is 0.04 + 0.96(0.045) = 0.0832.'},
-        {text:'With a 10000-cycle delay all three qualify. The probability becomes 0.04 + 0.96(0.30)(0.15)(0.05) = 0.04216. With full access and the original delay it would be 0.045.'},
+        {text:'With a 10,000-cycle delay, completions at 40,000, 70,000 and 100,000 cycles all qualify. The accessible-flaw miss probability falls to 0.30 × 0.15 × 0.05 = 0.00225. The probability becomes 0.04 + 0.96(0.30)(0.15)(0.05) = 0.04216. With full access and the original delay it would be 0.045. The faster response alone wins by 0.00284 in absolute miss probability. If only 5% of flaws were inaccessible instead of 4%, the faster-response result would rise to about 0.05214 and reverse that comparison.'},
         {text:'These comparisons apply to the specified flaw population and growth path. Uncertain exposure and shared errors could reverse a close ranking. Improving access and response together addresses different causes of missed intervention.'},
       ]},
   readings:[

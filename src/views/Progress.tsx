@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {recentSubject,recordPath} from '../degree/record/path'
 import {TransferOption} from './Transfer'
 import {reviewLabel} from '../core/transfer'
 import {taskName,todayRoute,type Today} from '../core/daily'
@@ -98,14 +99,19 @@ export function Shelf(){
 const rate=(r:{n:number,correct:number})=>r.n?r.correct+' of '+r.n:'No attempts'
 export function Progress({id}:{id:string}){
   const book=useBook()
+  const db=useVault()
   const [filter,set]=useState('all')
   if(id)return <SkillEvidence e={book[id]}/>
+  const course=recentSubject(db)
   const notes=casebook(book)
   const m=summary(book),due=reviewList(book,48),rechecks=recoverySummary(book,notes)
   const touched=Object.values(book).filter(e=>e.last)
   return <div className="page flow">
     <Tag>Progress / Your workshop evidence</Tag>
-    <Link href="/courses#exams" className="link">Course papers and results</Link>
+    <div className="actions">
+      {course&&<Link href={recordPath(course.id)} className="link">{course.title} course record</Link>}
+      <Link href="/courses#exams" className="link">Course papers and results</Link>
+    </div>
     <h1>{!touched.length?'Your first check awaits':m.independent?m.independent+' independent '+(m.independent===1?'skill':'skills'):'In progress'}</h1>
     <div className="split">
       <div className="flow">

@@ -85,7 +85,7 @@ print(round(100*(lo+hi)/2, 3))`,
     {
       title: 'Compare two one-year investments',
       prompt:
-        'Only one optional design can be selected. A requires USD 1000 now and returns USD 1300 in one year. B requires USD 4000 and returns USD 4800 then. Use a 10% project rate, identical risk treatment and sufficient capital.',
+        'Only one optional design can be selected. A requires USD 1000 now and returns USD 1300 in one year. B requires USD 4000 and returns USD 4800 then. Use a 10% project rate, identical risk treatment and sufficient capital. Which design has the larger return, which has the larger present worth and what does the extra outlay earn?',
       steps: [
         {
           text: 'A earns 30% and B earns 20%. Net present worths are about USD 181.82 and USD 363.64 respectively. Both improve on retaining the baseline.',
@@ -167,7 +167,7 @@ print(round(100*(lo+hi)/2, 3))`,
       correct: 1,
       solution: [
         {
-          text: 'With x = 1 + r the equation is 900x² − 1100x + 300 = 0. Its two positive x roots are both below one, so neither gives a positive return.',
+          text: 'With x = 1 + r the equation is 900x² − 1100x + 300 = 0. The discriminant is 1100² − 4(900)(300) = 130000. Thus x = (1100 ± √130000)/1800 gives about 0.411 and 0.811. Both growth factors are positive, but r = x − 1 gives two negative rates.',
         },
       ],
       check:
@@ -175,8 +175,8 @@ print(round(100*(lo+hi)/2, 3))`,
     },
     {
       kind: 'number',
-      label: 'Incremental present worth in USD',
-      unit: '',
+      label: 'Incremental present worth',
+      unit: 'USD',
       value: 200,
       abs: 0.005,
       slips: [
@@ -255,10 +255,10 @@ print(round(100*(lo+hi)/2, 3))`,
     ],
     review: [
       {
-        text: 'The individual returns are about 16.65% for A and 13.90% for B. At 10% their present worths are about USD 952.67 and USD 1040.20. The lower individual return belongs to the larger total value.',
+        text: 'The individual returns are about 16.65% for A and 13.90% for B. At 10% their present worths are about USD 952.67 and USD 1040.20. B earns the lower percentage return on a larger initial amount. At 10% its total present worth exceeds A’s. Test the additional outlay on its own before choosing between them.',
       },
       {
-        text: 'The incremental project spends USD 7000 for three annual receipts of USD 2850. It adds about USD 87.53 at 10%. The crossover is between 10.70% and 10.71%. At 12%, A gives USD 646.59 and B gives USD 491.81, so A wins there.',
+        text: 'The incremental project spends USD 7000 for three annual receipts of USD 2850. It adds about USD 87.53 at 10%. For the extra outlay evaluate −7000 + 2850[(1 + i)⁻¹ + (1 + i)⁻² + (1 + i)⁻³]. It gives about +USD 1.09 at 10.70% and −USD 0.13 at 10.71%. The decreasing worth crosses zero once in that interval. At 12%, A gives USD 646.59 and B gives USD 491.81, so A wins there.',
       },
       {
         text: 'At 10% the extra annual savings needed are 7000/(P/A,10%,3) ≈ USD 2814.80. The assumed USD 2850 exceeds this by just USD 35.20. Check the incremental energy per production cycle and annual duty before claiming a robust advantage for B.',

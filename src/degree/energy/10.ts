@@ -25,11 +25,11 @@ export default {
       t('Equate 8 − 0.50T and 8 + 0.20T. The crossing is at 0°C with 8 kW required.'),
       t('At −5°C load is 10.5 kW while capacity is 7.0 kW. Supplemental heat must supply 3.5 kW.')],
       'The gap grows 0.70 kW per kelvin below the crossing.'),
-    ex('Account for the cold bin','A building requires 15 kW for 80 h. The unit can deliver 9 kW with effective COP 2.25. A resistance heater covers the rest at unity efficiency.',[
+    ex('Account for the cold bin','A building requires 15 kW for 80 h. The unit can deliver 9 kW with effective COP 2.25. A resistance heater covers the rest at unity efficiency. Find the electricity required and the combined heating COP for that bin.',[
       t('Compressor system draw is 9/2.25 = 4 kW. Resistance draw is 6 kW. Electricity use is 800 kWh.'),
       t('Useful heat is 1200 kWh. The combined factor in this bin is 1.50.')],
       'The 400 kWh difference is the net heat obtained from the surroundings on this boundary.'),
-    ex('Check the seasonal arithmetic','One bin delivers 600 kWh at combined COP 3. Another delivers 900 kWh at combined COP 1.5. A separate control load consumes 20 kWh over the season.',[
+    ex('Check the seasonal arithmetic','One bin delivers 600 kWh at combined COP 3. Another delivers 900 kWh at combined COP 1.5. A separate control load consumes 20 kWh over the season and is outside both reported COP values. Calculate seasonal performance for the whole installation.',[
       t('Electricity is 600/3 + 900/1.5 + 20 = 820 kWh.'),
       t('Seasonal delivery divided by electricity is 1500/820 ≈ 1.83.')],
       'The simple mean, 2.25, overstates performance even before considering the controls.')
@@ -38,7 +38,7 @@ export default {
     num('A building has H = 0.60 kW/K and balance temperature 15°C. Determine the steady heating requirement when it is −5°C outside.','Heating load','kW',12,.001,'Use the temperature difference between balance and outdoor conditions.',[
       t('The difference is 20 K. The required rate is 0.60 × 20 = 12 kW.')],
       'The building gains already enter through the balance temperature.',[[6,'Subtracting a negative outdoor temperature increases the difference.']]),
-    num('During 300 h the load is 10 kW. The machine supplies at most 6 kW at COP 3. An ideal resistance heater supplies the remainder. Find total electricity.','Electricity','kWh',1800,.02,'Add the two electrical rates before multiplying by hours.',[
+    num('A building needs 10 kW for 300 h. The heat pump runs at its full 6 kW heating capacity with COP 3. An ideal resistance heater supplies the rest. Find total electricity use.','Electricity','kWh',1800,.02,'Add the two electrical rates before multiplying by hours.',[
       t('The machine draws 2 kW. Resistance draws 4 kW. The total is 6 × 300 = 1800 kWh.')],
       'Useful delivery is 3000 kWh.',[[600,'You included only the heat pump input.'],[1000,'The machine lacks capacity to supply all ten kilowatts.']]),
     decide('A site model predicts seasonal performance below the published rating after both are expressed in the same units. What should be checked first?',[
@@ -53,6 +53,6 @@ export default {
     ['Tabulate heat delivered by each device and total electricity by bin without lockout.','Calculate seasonal performance and peak electrical input.','Find the consequence of lockout for energy and ability to serve the coldest bin.'],
     [t('Heat pump deliveries are 5000, 3200 and 600 kWh. Backup delivers 0, 800 and 900 kWh. Electrical use is 1250, 1866.67 and 1200 kWh respectively.'),
      t('Total heat is 10,500 kWh for 4316.67 kWh input, or about 2.43. Peak modeled draw is 6/2 + 9 = 12 kW, within the ceiling.'),
-     t('With lockout, unconstrained cold-bin input would rise to 15 kW and energy would rise by 300 kWh. The ceiling restricts actual delivery to 13 kW, leaving 200 kWh unmet. Reject the proposed logic for this load profile. A lower meter reading from curtailed service would be a misleading comparison.')]),
+     t('With lockout, unconstrained cold-bin input would rise to 15 kW and energy would rise by 300 kWh. With resistance alone, the ceiling restricts delivery to 13 kW, leaving (15 − 13)100 = 200 kWh unmet. Cold-bin electricity becomes 1300 kWh, compared with 1200 kWh before lockout and 1500 kWh for unrestricted resistance heating. Reject the proposed logic for this load profile. Curtailment saves 200 kWh only against the unrestricted resistance case. It still uses 100 kWh more than the original controller while serving less heat.')]),
   readings:[reading("MIT Unified Engineering · 3.4 Refrigerators and Heat Pumps","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node25.html",'Relate the heating COP to cooling duty and work input.'),reading("ENERGY STAR · Air-source heat pumps","https://www.energystar.gov/products/air_source_heat_pumps",'Identify which heat source and delivery arrangements the equipment uses.'),reading("ENERGY STAR · Heat pump equipment criteria","https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria",'Inspect the definitions and conditions behind equipment performance criteria.')]
 } satisfies Week

@@ -14,7 +14,7 @@ type Proof=(check:(week:number,...pairs:Check[])=>void)=>void
 test('each assignment review covers every deliverable, with a checked model for each week',async()=>{
   const distinct=new Set<string>()
   let criteria=0,assignments=0
-  assert(writing.length>=2)
+  assert.deepEqual(new Set(writing.map(g=>g.course)),new Set(weeks.map(r=>r.course)))
   for(const pub of writing){
     const files=await pub.read()
     const calculations:Proof=(await import('./proof/'+pub.course+'.mjs')).default
@@ -48,6 +48,7 @@ test('each assignment review covers every deliverable, with a checked model for 
     }
   }
   const counts=courseInventory()
+  assert.equal(assignments,weeks.length)
   assert.equal(counts.assignmentGuides,assignments)
   assert.equal(counts.evidencePoints,criteria)
 })

@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'The velocity area gives 0.75 m/s peak and 7.5 m/s² ramps. Force is +72 N then −48 N for forward acceleration and braking. Peak power magnitude is 54 W. B misses accuracy.',
+      'Compare only A and C using 0.50 + 0.35w and 0.90 − 0.30w. Preference switches from C to A at about 0.6154 low-mass weight.',
+      'At 10 kg the requirements become +87 and −63 N. A lacks 2 N forward. Repeat bidirectional settled endpoint measurements against the functional reference with the new payload.',
+    ],
+    excerpt: 'B scored 0.95 at every weighting, so I chose it despite its slightly larger error.',
+    diagnosis: 'The weighted preferences apply after mandatory screens. A 0.100 mm endpoint bound does not satisfy the 0.080 mm requirement.',
+    revision: 'Remove B from the 8 kg comparison. Record the weight at which A and C exchange rank and keep endpoint verification separate after the load change.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'The smallest area permits 5.40 kN. Use 1.05 times command for either worst case. Extension allows 3.6/1.05 kN and retraction 1.5/1.05 kN.',
+      'The common magnitude is at most 1.5/1.05 kN. Retaining 0.30 kN of tension sets the lower directional capacity.',
+      'At variable bias use 1.95 kN for extension and 1.65 for retraction. On a 0.001 kN grid limit commands to 3.285 and 1.285 kN. Verify installed bias, net area and reversal force.',
+    ],
+    excerpt: 'The retract limit is approximately 1.286 kN, so I programmed that value.',
+    diagnosis: 'The exact allowed value was rounded upward. At maximum gain even this small increase violates the specified lower tension.',
+    revision: 'Check 1.65 − 1.05 × 1.286 = 0.2997 kN. Reduce the grid setting to 1.285 kN to retain at least 0.30 kN under the model.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'For seven through nine active turns check rates 16.660, 14.577, 12.958 N/mm. Travel is 9.604, 10.976, 12.348 mm and remaining clearance 12.396, 7.024, 1.652 mm. Peak stress at 160 N is about 216 MPa throughout.',
+      'Only eight turns meet every screen. Reducing free length by 1 mm leaves 6.024 mm clearance at the same load.',
+      'With 58 mm restored and 11 mm travel, forces are about 183.3, 160.35 and 142.53 N. Seven turns now gives the highest shear at about 247.6 MPa.',
+    ],
+    excerpt: 'The three springs shared the same stress before, so the 11 mm stop should leave that comparison unchanged.',
+    diagnosis: 'Equal applied force produced equal wire stress at fixed diameter and index. Equal compression produces different loads through the spring rates.',
+    revision: 'Multiply each rate by 11 mm. The stiffest spring exceeds the corrected shear limit and the softest just retains 3 mm of clearance.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Minimum nominal compression is 4.5 mm. Both peak and clearance allow 6.5 mm, while fatigue restricts the top to 5.1 mm.',
+      'At 4.8 mm nominal, the low and high assemblies cycle through 43–123 N and 53–133 N. Their utilizations are 0.91875 and 0.98125.',
+      'The higher seating demand requires 6.0 mm nominal. At the high assembly solve 10s/200 + (130 + 10s)/320 = 1. Stroke must stay at or below 95/13 mm.',
+    ],
+    excerpt: 'Increasing preload leaves the alternating stress unchanged, so I kept the original stroke.',
+    diagnosis: 'A larger preload raises mean stress. The fatigue model penalizes that change even when the amplitude is fixed.',
+    revision: 'At 6.5 mm actual initial compression and 8 mm stroke, utilization becomes 80/200 + 210/320 = 1.05625. Reduce stroke and recheck clearance.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Bolt and member compliances add to give 112.5 kN/mm. Maximum settlement costs 1.125 kN, requiring 10.125 kN at assembly.',
+      'The wide K range needs at least 19.406 N·m yet permits at most 18.462. The narrower process gives about 17.719 to 20.769 N·m.',
+      'At 19 N·m the retained minimum is 9.732 kN and assembly maximum 13.722 kN. Compare calibrated elongations before and after seating cycles under controlled temperature.',
+    ],
+    excerpt: 'I deducted the settlement loss from the upper force before comparing it with 15 kN.',
+    diagnosis: 'The upper requirement applies during assembly, when settlement may not yet have occurred. The lower one applies later.',
+    revision: 'Use high torque and low K without any settlement deduction for the upper check. Use the opposite corner and the full 1.125 kN drop for retained clamp.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'At minimum preload the remaining compression is 2.6 kN each, giving only 1.30 kN total friction resistance. Contact persists. Maximum bolt stress is 272 MPa and cyclic amplitude 16 MPa.',
+      'Require at least 3 kN remaining compression per bolt. This gives 9.4 kN minimum preload. The peak stress cap permits at most 13.4 kN.',
+      'With 10 kN minimum the predicted slip threshold rises to 1.80 kN. Measure relative tangential motion across the interface during both shear directions and after unloading.',
+    ],
+    excerpt: 'The bolts never lose all compression, so the joint cannot move.',
+    diagnosis: 'Closed contact provides a normal force. Friction capacity can still fall below the applied shear.',
+    revision: 'At 9 kN each multiply total remaining clamp 5.2 kN by 0.25. The resulting resistance is 0.20 kN short of the stated shear.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'For 60 and 30 mm offsets, top horizontal components are +1080 and +540 N with opposite signs below. Right vertical components are −2940 and −2220 N, left −60 and −780 N.',
+      'Sum to (0, −6000) N and moments −360000 and −180000 N·mm. Peak resultants 3.132 and 2.285 kN make only 30 mm feasible.',
+      'Solve (18e)² + (1500 + 24e)² = 2500² for positive e ≈ 37.746 mm. Unequal engagement or plate flexibility would change this distribution.',
+    ],
+    excerpt: 'I checked the vertical force only because the horizontal forces cancel.',
+    diagnosis: 'Horizontal components sum to zero force but contribute to moment and load each corner locally.',
+    revision: 'At 30 mm combine 540 and 2220 N in quadrature for a right corner. Include moments from both directions when reconstructing the total applied wrench.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Support growth exceeds frame growth by 0.110 mm. Adding initial error gives +0.090 to +0.130 mm, of which at most 0.100 mm loads the elastic path.',
+      'For the three series stiffnesses the reactions are 0.185, 0.345, 0.606 kN. Independent load displacements are 0.0648, 0.0348, 0.0198 mm. Only 4 kN/mm relief passes both.',
+      'At 35 K the elastic mismatch reaches 0.144 mm. Reaction demands effective stiffness ≤ 2.50 kN/mm while location needs ≥ 3.00. Relieve spacing growth only if working location is secured separately.',
+    ],
+    excerpt: 'I selected the softest mount to minimize thermal force at 35 K.',
+    diagnosis: 'That option passes the reaction test but exceeds the displacement allowance under the separate working load.',
+    revision: 'Trace the working-force direction. A floating mount along the spacing could preserve transverse location, but a load along the released axis needs another path.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Using two faces at 0.050 m gives 1600 N axial force. Braking lasts 1 s. Of 2000 J initially stored, 1600 J heats the component by 4 K.',
+      'Mean powers at 8, 12 and 20 s intervals are 200, 133.3 and 80 W. Periodic peaks are 77.03, 60.37 and 47.07 °C. The theoretical interval bound is −100 ln(0.90) ≈ 10.54 s.',
+      'Select 12 s among the choices. Compare repeated synchronized bulk and surface readings for radial gradients or a changing cooling rate.',
+    ],
+    excerpt: 'The temperature increases just 4 K per stop, so an 8 s cycle stays well below 65 °C.',
+    diagnosis: 'The starting temperature for each later stop includes residual heat. The heat pulse is short compared with the cooling time.',
+    revision: 'Balance one 4 K pulse against the fraction lost over 8 s. The periodic rise is about 52.03 K, already above the permitted 40 K.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'For ratios 2, 4 and 8 compare accelerating torques 2.56, 1.52, 1.24 N·m, cruise 0.40, 0.20, 0.10 and braking −1.76, −1.12, −1.04. Include zero during rest. Peaks are 50, 100, 200 rad/s and RMS torques 1.566, 0.949, 0.811 N·m.',
+      'Peak motoring powers are 128, 152, 248 W. Return peaks 88, 112, 208 W give triangular energies 11, 14, 26 J.',
+      'Only ratio 4 meets the motor screens. Its returned energy fits 16 J, but 112 W exceeds the 100 W drive cap. No listed complete pairing passes.',
+    ],
+    excerpt: 'I compared 14 J divided by 0.25 s with the 100 W return limit and approved ratio 4.',
+    diagnosis: 'The quotient is average braking power. With constant torque and linearly falling speed the peak occurs at the beginning.',
+    revision: 'Evaluate 1.12 N·m at 100 rad/s. The returning pulse starts at 112 W, twice the braking-interval average.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'For 22, 25 and 28 mm the fatigue utilizations are about 0.867, 0.591, 0.420. Center displacements are 0.20036, 0.12016, 0.07636 mm. Keep enough precision to reject 25 mm.',
+      'At 800 N each bearing predicts about 5859 h. At 1000 N it predicts 3000 h. The higher duty needs at least about 7.114 kN rating per bearing.',
+      'At 28 mm the revised utilization is about 0.519 and deflection 0.09545 mm. Provide one axial locator and a nonlocating support with room for 0.15 mm growth plus assembly variation.',
+    ],
+    excerpt: 'I multiplied the entire fatigue utilization by 1.25 when the gear force rose from 1600 to 2000 N.',
+    diagnosis: 'The bending term increases with gear force, while the supplied torque remains fixed. Scaling the whole sum also changes the steady torsion penalty.',
+    revision: 'Scale only the bending stress. Recombine it with the original torque term and reselect bearings separately because their rating lives have fallen below target.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The cold half-width is 0.120 mm, giving 0.160 to 0.400 mm. With opposing growth extremes the operating range is 0.110 to 0.390 mm. Cold variation may use only ±0.080 mm.',
+      'Remove at least 0.040 mm. No single option removes more than 0.030 mm. A+B and B+C cost three points and reduce variation by 0.055 and 0.045 mm.',
+      'True cold gap must lie from 0.200 to 0.360 mm. Guarded readings must lie from 0.208 to 0.352 mm. Apply dimensional requirements to future replacements separately.',
+    ],
+    excerpt: 'I used the square root of the sum of squared tolerances because the dimensions are independent.',
+    diagnosis: 'Independent bounded deviations can still approach their adverse limits together. Arbitrary replacement requires a bound covering all permitted combinations.',
+    revision: 'Add absolute contributions for the guaranteed stack. A+B leaves a 0.065 mm dimensional half-width and B+C leaves 0.075 mm, so either works.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The left interval +0.038 to +0.054 mm passes. The right −0.064 to −0.048 mm straddles the bound. Compare both directions with a second reference under matched load and temperature.',
+      'Forty successes imply a one-sided lower mission bound near 0.9441. A prespecified all-success demonstration of at least 114 independent missions is needed for 0.98.',
+      'Observed availability is 0.982. Halving both repair durations would give 0.991 for the same event count. The mission and endpoint claims still need separate evidence.',
+    ],
+    excerpt: 'I blamed a constant instrument zero for the difference between approach directions.',
+    diagnosis: 'A fixed common zero shifts both readings equally. Even opposing errors within the given bounds cannot erase the measured separation.',
+    revision: 'Subtract the two readings for 0.102 mm. Allow 0.016 mm combined error and at least 0.086 mm remains. Compare motor and output traces to localize the discrepancy.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Peak speed 0.50 m/s and acceleration 5 m/s² give 62 N span difference and at least 169 N slack-side tension. Ratio 4 alone passes with outbound torques 0.7575, 0.075, −0.6075 and zero N·m, RMS 0.487 N·m at 80 rad/s peak. Compare 3.82 million turns with 8 million per bearing.',
+      'At low preload the friction capacity equals 400 N. Check interface slip and clamp variation. The spring minimum is 36 N. The upper assembly cycles 44 to 64 N and reaches utilization 0.84.',
+      'At 12 kg the difference rises to 72 N. Peak torque 0.820 N·m and RMS 0.531 both fail. Verify constant span sum, endpoint performance and returned energy before a new decision.',
+    ],
+    excerpt: 'The heavier carriage increases belt force by 10 N, so I added 5 N to each bearing reaction.',
+    diagnosis: 'The model changes the span tension difference, which carries torque. The sum of the two parallel pulls stays fixed.',
+    revision: 'At the new maximum the spans carry 236 and 164 N. Their sum still gives 200 N per bearing. Confirm that constant sum independently when testing the revised drive.',
+  },
+]

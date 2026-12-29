@@ -30,13 +30,13 @@ export default {
         {text:'Original-section stress ranges from 90 to 110 MPa. Even the high estimate remains below nominal yield in the uniform full-section model.'},
         {text:'The ligament stress ranges from 9000/36 = 250 MPa to 11000/28 ≈ 393 MPa.'},
         {text:'This interval spans yield. The data allow final ligament yielding but do not establish it from the average stress alone.'},
-      ],check:'At a force of 10 kN the nominal yield boundary occurs at 33.33 mm². A better estimate of the last intact front would be informative.'},
-    {title:'Test an equal-sharing assumption',prompt:'A pin has two potential shear planes each of 50 mm². The transmitted load was 14 kN and material yield strength is 360 MPa. Compare ideal equal sharing with all of the force on one plane.',
+      ],check:'At a force of 10 kN, solve F/Aᵣ = 300 N/mm². The nominal yield boundary is Aᵣ = 10,000/300 ≈ 33.33 mm², within the measured range. A better estimate of the last intact front would be informative.'},
+    {title:'Test an equal-sharing assumption',prompt:'A pin has two potential shear planes each of 50 mm². Model each loaded plane in uniform pure shear. The transmitted load was 14 kN and the material’s uniaxial yield strength is 360 MPa. Compare ideal equal sharing with all of the force on one plane.',
       steps:[
         {text:'Equal sharing gives 7000/50 = 140 MPa shear. The equivalent stress is about 242 MPa.'},
         {text:'A single loaded plane gives 280 MPa shear and about 485 MPa equivalent stress.'},
         {text:'The idealized loading cases fall on opposite sides of the yield screen. Examine hole wear and pin bending for evidence about the actual force path.'},
-      ],check:'Both calculations preserve the 14 kN resultant. Global force balance alone cannot select between the load distributions.'},
+      ],check:'Under uniform pure shear, one plane reaches the nominal yield screen at 50 × 360/√3 ≈ 10.39 kN, or about 74.2% of the load. Both of the trial distributions preserve the 14 kN resultant. Global force balance alone cannot select between the load distributions.'},
   ],
   practice:[
     {kind:'number',label:'Remaining area',unit:'mm²',value:42,abs:0.02,slips:[
@@ -75,7 +75,7 @@ export default {
     review:[
         {text:'The original area is 150 mm² and original nominal stress is about 106.7 to 126.7 MPa. Remaining width lies between 9 and 12 mm, so area lies between 45 and 60 mm².'},
         {text:'The ligament stress spans 16000/60 ≈ 267 to 19000/45 ≈ 422 MPa. At 18 kN the nominal yield boundary occurs at 18000/(350 × 5) ≈ 10.29 mm width.'},
-        {text:'A final ligament can yield within the recorded load range for some plausible areas. The assumed model cannot prove the presence or absence of a spike, and local yielding does not establish a rupture load.'},
+        {text:'For example, a 10 mm ligament at 18 kN gives 18,000/(5 × 10) = 360 MPa, above the nominal yield screen without exceeding the recorded force range. The assumed model cannot prove the presence or absence of a spike, and local yielding does not establish a rupture load.'},
         {text:'Seek synchronized force data with known bandwidth and map the growth front independently. Check for eccentric bending, rubbing, material variation and evidence of progressive damage in comparable parts.'},
       ]},
   readings:[

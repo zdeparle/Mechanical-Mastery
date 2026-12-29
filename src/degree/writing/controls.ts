@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Use measured position x + 0.20 mm in the feedback and include −0.50 N in the plant. Equilibria 7.711, 8.224 and 8.711 mm need 4.356, 4.612 and 4.856 N, all feasible.',
+      'With 4.5 N feedforward the measured error is 0.089 mm and true error about 0.289 mm. Only that design clears the physical requirement, by about 0.011 mm.',
+      'The initial request is 39.7 N against a 5 N cap. Check transients, overshoot and dynamic stability with the limit included.',
+    ],
+    excerpt: 'The sensor reports 8.911 mm against 9 mm, so I have over 0.20 mm of margin.',
+    diagnosis: 'The sensor reads high by 0.20 mm. Its apparent error understates the physical shortfall.',
+    revision: 'Subtract the bias from the measured position before testing the true error. Preserve the much smaller 0.011 mm nominal margin.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'At 0.050 m the holding input is 15 N. Slope 500 N/m gives 2ξ̈ + 10ξ̇ + 500ξ = δu and undamped frequency √250 rad/s.',
+      'At ±5 mm compare +2.655 and −2.355 N with ±2.500 N. At ±2.5 mm compare +1.288125 and −1.213125 N with ±1.250 N.',
+      'The remainder 6000ξ² + 40000ξ³ in SI has magnitude at most 0.038125 N over ±2.5 mm. Reject ±5 mm. A move from zero falls outside this local study.',
+    ],
+    excerpt: 'I divided 15 N by 0.050 m to get a working stiffness of 300 N/m.',
+    diagnosis: 'That secant slope averages behavior from the origin. A perturbation near the loaded equilibrium sees the local derivative.',
+    revision: 'Differentiate the cubic and evaluate at 0.050 m. The tangent stiffness is 500 N/m, predicting a 1.25 N increase over 2.5 mm.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Before cancellation, A has denominator (s − 1)(s + 3) and command transfer 1/(s + 3) after reduction. B gives (s + 1)² with command numerator s + 3.',
+      'At A’s plant input the disturbance path retains numerator s + 2. A unit impulse yields 0.75 exp(t) + 0.25 exp(−3t).',
+      'Only B is internally stable. Its DC gain is 3. A nominal reference scale of one third would correct the static command gain.',
+    ],
+    excerpt: 'The unstable pole disappeared from A’s step response, so I chose the slower-looking stable transfer.',
+    diagnosis: 'Only the reference path lost the growing term. An independent disturbance enters after the controller zero.',
+    revision: 'Retain the original characteristic polynomial and examine another input. The nonzero residue at +1 exposes internal instability.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'For K = 25 and 36 compare damping 0.60 and 0.50, first peaks at 0.7854 and 0.6046 s, overshoots 9.478% and 16.303%, and ramp lags 0.480 and 0.333 mm.',
+      'Ramp tracking needs K ≥ 30. Step overshoot requires 0 < K ≤ 28.759 approximately, including monotone responses through K = 9. There is no overlap.',
+      'Investigate added damping or dynamic compensation. Recalculate ramp gain and step response with any new zeros and inspect noise and actuator demand.',
+    ],
+    excerpt: 'Both trial gains miss a requirement, so no intermediate gain can work.',
+    diagnosis: 'Two failed samples do not establish the result between them. The admissible intervals could overlap elsewhere.',
+    revision: 'Solve 12/K ≤ 0.40 and exp(−3π/√(K − 9)) ≤ 0.12 on their appropriate domains. The bounds conflict even before restricting the candidates.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Ordinary Routh stability gives 0 < K < 48. At 48 factor into (s + 6)(s² + 8) to identify the imaginary pair.',
+      'Replace s by z − 0.5. For the shifted cubic the coefficient test is 0 < K − 2.625 < 4.5 × 2.75, or 2.625 < K < 15.',
+      'Gain 20 passes ordinary stability but misses the requested decay. Frequencies, residues and zeros also shape overshoot.',
+    ],
+    excerpt: 'I included K = 15 because its conjugate poles decay at exactly the specified rate.',
+    diagnosis: 'The requirement uses a strict inequality on the original real parts. A marginal shifted pole lies on the excluded boundary.',
+    revision: 'At K = 15 factor the translated polynomial as (z + 4.5)(z² + 2.75). Its imaginary pair maps to real part −0.5 s⁻¹, so exclude this endpoint.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The positive-gain segments lie between −6 and −3 and between −2 and zero. Two vertical asymptotes at ±90° pass through real intercept −2.5 s⁻¹.',
+      'At −2 + i√8 the denominator equals −16 times the numerator. This gives phase π and magnitude 1/16, hence K = 16.',
+      'Factor the closed-loop denominator as (s + 4)(s² + 4s + 12). The command numerator 16(s + 3) leaves the third pole active.',
+    ],
+    excerpt: 'I used the damping ratio of the assigned pair to report exact step overshoot.',
+    diagnosis: 'The pair sets only two modes. The third pole and command zero still affect how the step excites them.',
+    revision: 'Evaluate the numerator at −4. Its value −16 rules out cancellation. Use the complete command transfer to evaluate overshoot.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'At 1 rad/s the phase is −135°, giving 45° margin. At √3 rad/s the nominal phase reaches −180° and gain margin is 2√2 or 9.031 dB.',
+      'The cubic coefficient test gives 3 × 3 > 1 + K. Critical gain 8 divided by nominal 2√2 confirms the frequency-domain margin.',
+      'The 0.20 s delay adds 11.46° lag and leaves 33.54°. About 0.1745 s is allowed for 35°, while 0.7854 s consumes the entire nominal margin.',
+    ],
+    excerpt: 'Our delay is far below 0.7854 s, so it passes the margin requirement.',
+    diagnosis: 'That time corresponds to using all 45° of phase reserve. The design must retain at least 35°.',
+    revision: 'Spend at most 10° of phase at 1 rad/s. In radians that gives π/18 s of delay, less than the proposed 0.20 s.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'At 4 rad/s multiply plant magnitude 1/20 by lead magnitude 2. Gain 10 gives 73.740° margin but a 0.300 mm ramp error.',
+      'Lag multiplies crossover magnitude by √(16.16/16.01) and adds −4.2785°. Retune to 9.95348 for 69.461° margin and 0.07535 mm tracking error.',
+      'Positive Routh entries about 1, 11.1, 56.089, 91.650 and 31.851 support stability. Check high-frequency effort because controller gain tends to 4K.',
+    ],
+    excerpt: 'The lag gives a factor of four, so I divided the crossover gain by four.',
+    diagnosis: 'The fourfold gain applies near DC. At the specified crossover both lag break frequencies are already well below the test frequency.',
+    revision: 'Use the exact lag magnitude at 4 rad/s to set K. Reserve the factor four for calculating the revised ramp constant.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Across the first four intervals all deliver 5 N. Ordinary requests 6, 9, 12, 15 leave I = 12 N. Conditional requests stay at 6 with I = 0. Tracking requests 6, 8.5, 9.75, 10.375 leave I = 4.6875 N.',
+      'At the first negative and final zero errors requests are respectively 11, −1 and 3.6875 N in algorithm order for both samples. Ordinary delivery remains at 5 N.',
+      'This record compares stored effort at the same errors. Compare recovery on a common plant with matching initial states, reference reversal, load and limits.',
+    ],
+    excerpt: 'All three deliver 5 N during saturation, so they should react identically when the error reverses.',
+    diagnosis: 'The controller states change differently even when the actuator outputs match.',
+    revision: 'Before updating at the first negative error, subtract 1 N from each stored state. Only the conditional controller immediately requests negative force in this replay.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'With position first, A has rows (0, 1) and (−2, −3), B has entries 0 and 0.5 and the reachability determinant is −0.25. Match s² + 7s + 12 with gains 20 and 8 and reference gain 24 in SI.',
+      'The step initially requests 2.4 N. Clipping at 2 N makes the unconstrained pole response inadequate for the whole transient.',
+      'The opposed load gives 24x = 1.80 N and x = 0.075 m. Force 0.90 N is feasible. Recheck limits and stability if adding measured-load compensation or integral action.',
+    ],
+    excerpt: 'I used the 2 N actuator limit in the steady balance because the request clipped at startup.',
+    diagnosis: 'Saturation depends on the current state. Position and velocity feedback change the request throughout the move.',
+    revision: 'At 0.075 m with zero velocity the controller requests 2.4 − 20 × 0.075 = 0.90 N. This balances the spring and opposing load without clipping.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Stack C and CA for the identity. The error polynomial has coefficients 3 + h₁ and 3h₁ + 2 + h₂, giving h₁ = 11 s⁻¹ and h₂ = 13 s⁻².',
+      'Nominal poles are −3, −4, −6 and −8 s⁻¹. For true minus estimated state, positive 1 mm bias adds −0.011 m/s and −0.013 m/s² to the error rates.',
+      'Using 4 N instead of 1 N contributes −1.5 m/s² to the velocity-error derivative. Preserve both force channels, measured and estimated states and an independent reference.',
+    ],
+    excerpt: 'The controller and observer share a model, so the requested force is an adequate observer input during saturation.',
+    diagnosis: 'The simulated observer then receives more input than the cart. Their state difference grows even from identical initial conditions.',
+    revision: 'Drive the estimate with delivered effort when available. Verify the sign using half the delivered-minus-requested force difference for this cart.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Immediate application gives z − 0.25. One late sample gives z² − z + 0.75 with roots 0.5 ± 0.7071i and modulus about 0.8660.',
+      'Immediate positions 0.75, 0.9375, 0.984375 and 0.99609375 mm stay below command. Delayed positions 0, 0.75, 1.50 and 1.6875 mm reach 68.75% overshoot in four updates.',
+      'Require 0 < 15h < 2 for immediate and 0 < 15h < 1 for delayed application. At 0.080 s the product 1.2 passes only the immediate check.',
+    ],
+    excerpt: 'I simulated delay by shifting the immediate position list right one entry.',
+    diagnosis: 'A delayed command depends on an older position. It changes subsequent feedback as well as the first update time.',
+    revision: 'The first two delayed computations both see zero position. Their equal 0.75 mm increments bring the stage to 1.50 mm on update three.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'In frequency order the triples |S|, |T|, |WT| are (0.1, 0.9, 0.09), (1.1180, 1.1180, 1.0062) and (1.1043, 0.1562, 0.3123).',
+      'At 20 rad/s the position ripple 0.00312 mm passes. Command ripple 0.1104 N fails. At 5 rad/s the multiplicative screen exceeds unity.',
+      'Investigate the loop near 5 rad/s and the sensor-to-command path at higher frequencies. Recheck margin after any filter change. Sparse samples cannot locate the global peak.',
+    ],
+    excerpt: 'Since the weighted response exceeds one I concluded this particular machine is unstable.',
+    diagnosis: 'The supplied condition is sufficient for a robust stability guarantee. Failure to meet it does not demonstrate an unstable pole for a particular realization.',
+    revision: 'Report that the guarantee fails at the sampled point. To evaluate a specific machine, obtain its dynamics and examine the resulting closed-loop stability separately.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Verify 0 < hbK < 2 immediately or < 1 with delay. The slow case begins at 0.158 mm after one interval. Tabulate peak position, true late error through sample 25 and delivered late effort through interval 24.',
+      'Gain 15 fails the slow case at 0.02808 mm and 0.48122 mm/s. Gain 20 peaks at 1.11360 mm with delay. Freeze 18 with design maxima 1.09050 mm, 0.01642 mm and 0.36749 mm/s.',
+      'The reserved case gives 1.07393 mm peak, 0.00344 mm late error and 0.15905 mm/s late effort. All pass. Unmodeled drive dynamics or different noise could consume the design margins.',
+    ],
+    excerpt: 'I scored late tracking from the noisy measurements used by the controller.',
+    diagnosis: 'The rule concerns physical position. Noise both influences the command and corrupts the reading, so a measured near-zero error can conceal true displacement.',
+    revision: 'Feed noisy samples to the controller while saving the independent state trajectory. Score |1 − x| on samples 15 through 25, including the final held interval’s result.',
+  },
+]

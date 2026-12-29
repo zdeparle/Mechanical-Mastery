@@ -1,5 +1,6 @@
 import katex from 'katex'
 import type {Entry} from '../src/degree/entry/types'
+import type {Tutorial,Fork} from '../src/degree/tutorial/schema'
 import type {Guide} from '../src/degree/writing/record'
 import {recallSets} from '../src/degree/returns'
 import {entryPath} from '../src/degree/entry/record'
@@ -80,14 +81,45 @@ function Steps({rows}:{rows:Step[]}){
   </div>)}</div>
 }
 
-export function WeekReading({course,unit:w,next,guide}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide}){
+function DecisionReading({question:q}:{question:Fork}){
+  const order=displayed(q)
+  return <div className="stack-tight">
+    <p>{q.prompt}</p>
+    {q.math&&<Formula value={q.math}/>}
+    <ol type="A">{order.map(o=><li key={o.index}>{o.option.text}</li>)}</ol>
+    <details>
+      <summary>Compare answers</summary>
+      <ol type="A">{order.map(o=><li key={o.index}>
+        {o.index===q.correct&&<strong>Correct. </strong>}{o.option.feedback}
+      </li>)}</ol>
+    </details>
+  </div>
+}
+
+function GuidedReading({tutorial:t,example:e}:{tutorial:Tutorial,example:Week['worked'][number]}){
+  return <details>
+    <summary>Try two steps yourself</summary>
+    <p>Choose on paper, then compare the reasoning for each answer.</p>
+    <DecisionReading question={t.start}/>
+    <details>
+      <summary>Read the first steps and try the second decision</summary>
+      <Steps rows={e.steps.slice(0,t.after)}/>
+      <DecisionReading question={t.pause}/>
+      <details><summary>Finish the example</summary><Steps rows={e.steps.slice(t.after)}/><p>{e.check}</p></details>
+    </details>
+  </details>
+}
+
+export function WeekReading({course,unit:w,next,guide,tutorial}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide,tutorial?:Tutorial}){
   return <article className="flow degree static-course">
     <header className="stack">
       <a href={href(course.id)}>{course.title}</a><p className="mini">Term {course.term} / Week {w.id}</p>
       <h1>{w.title}</h1><p className="lead">{w.question}</p>
     </header>
     <nav className="actions" aria-label="In this week">
-      <a href="#examples">Worked examples</a><a href="#problems">Problem set</a>
+      <a href="#examples">Worked examples</a>
+      {tutorial&&<a href={'#guide-'+tutorial.example}>Try example {tutorial.example} step by step</a>}
+      <a href="#problems">Problem set</a>
       <CaseLink course={course.id} week={w.id}/>
       <a href="#assignment">Take-home assignment</a><a href="#readings">Further reading</a>
     </nav>
@@ -101,7 +133,10 @@ export function WeekReading({course,unit:w,next,guide}:{course:Course,unit:Week,
     <section id="examples" className="flow">
       <h2>Worked examples</h2>
       {w.worked.map((e,i)=><section key={e.title} id={'example-'+(i+1)} className="head-rule stack">
-        <p className="mini">Example {i+1}</p><h3>{e.title}</h3><p>{e.prompt}</p>
+        <div className="stack" id={tutorial?.example===i+1?'guide-'+tutorial.example:undefined}>
+          <p className="mini">Example {i+1}</p><h3>{e.title}</h3><p>{e.prompt}</p>
+          {tutorial?.example===i+1&&<GuidedReading tutorial={tutorial} example={e}/>}
+        </div>
         <details><summary>Work through the steps</summary><Steps rows={e.steps}/><p>{e.check}</p></details>
       </section>)}
     </section>

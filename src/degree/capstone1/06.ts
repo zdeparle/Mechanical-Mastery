@@ -29,7 +29,7 @@ export default {
       t('The service advantage is 20. The maintenance disadvantage is 30. The difference is 20w − 30(1 − w) = 50w − 30.'),
       t('The bridge leads above w = 0.60 and ties at 0.60. At w = 0.70 its lead is five points.')],
       'At zero service weight the maintenance winner must lead.'),
-    ex('Remove false certainty','At service weight 0.70 a nominal gap is five points. Each service rating may be wrong by four points independently. Hold maintenance ratings fixed.',[
+    ex('Remove false certainty','At service weight 0.70, B leads A by five points. Each service rating can move independently by up to four points without clipping. Hold maintenance ratings fixed. Can the order reverse?',[
       t('The adverse change to the service difference is eight points. Its weighted effect is 5.6.'),
       t('The lower gap is −0.6. A matched timed comparison could reduce this uncertainty.')],
       'A common additive shift of both service ratings would cancel on an unclipped scale.')
@@ -47,8 +47,8 @@ export default {
   ],
   assignment:assignment('Record a conditional selection','Bridge ratings for service and maintenance are 88 and 60. The revised area camera scores 68 and 80. Service weight lies between 0.55 and 0.75. Each service rating may move independently by ±3 points. Other ratings are fixed. Reader acceptance remains open on both.',
     ['Plot both nominal scores and solve for the tie.','Find the worst supported gap over the full weight and rating ranges.','Choose a provisional concept and name the evidence required to commit to it.'],[
-      t('The nominal gap is 40w − 20. It vanishes at 0.50 and spans +2 to +10 over the stated range.'),
-      t('At adverse service ratings the service advantage shrinks to 14. The lower gap is 34w − 20, minimized at 0.55 with value −1.3. The preference is sensitive near the lower weight.'),
+      t('The nominal scores are 60 + 28w for the bridge and 80 − 12w for the area camera. Both reach 74 points at w = 0.50. Subtracting in that order gives the gap 40w − 20. It vanishes at 0.50 and spans +2 to +10 over the stated range.'),
+      t('At adverse service ratings the service advantage shrinks to 14. The lower gap is 34w − 20, minimized at 0.55 with value −1.3. The adverse ratings tie at w = 20/34 ≈ 0.588. Above that weight the bridge leads even with the full stated rating errors. At w = 0.55 a strict lead requires a service advantage greater than 20(0.45)/0.55 ≈ 16.36 points.'),
       t('Carry the bridge as the reference candidate while retaining the revised area concept. Run a paired service study and a separate reader check. Return to the archive for a trade decision if the measured gap still changes sign.')]),
   readings:[reading("MIT · Product design and development notes","https://live.ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/lecture-notes/",'Examine how concept selection is connected to customer measures.'),reading("NASA · Technical risk management","https://www.nasa.gov/reference/6-4-technical-risk-management/",'Identify the specific uncertainty that could change the choice.')]
 } satisfies Week

@@ -10,7 +10,7 @@ export default {
     s('Recover the reference configuration',
       t('The archive wants a correctly linked, legible image of a 600 × 400 mm flat drawing. Reference D1 moves a line sensor in X over a stationary facsimile at nominally 50 mm/s. A position trigger requests one line per 0.100 mm. Exposure lasts 0.40 ms. Use the supplied fictional records and simulated articles throughout this term.'),
       t('R1 requires full coverage and nominal pitch at most 0.100 mm on both axes. R2 allows 80 µm absolute X error at each independent reference mark. R3 allows 25 µm of travel per exposure. R4 allows 18 s from valid start at rest until both far-end parking and file verification, excluding return.'),
-      t('R5 limits peak sheet rise to 2 K. R6 requires a designated reader to recover twelve specified revision marks. R7 requires 36 accepted images with correct identity in 54 usable minutes including review, return and rework. Air is 20–24 °C. Actual archival use, fabrication and powered trials are outside this case.')),
+      t('R5 limits peak local temperature rise above the initial sheet temperature to 2 K. R6 requires the designated reader to identify all twelve specified revision marks unaided under the agreed viewing procedure. R7 requires at least 36 distinct accepted sheets with correct identity in 54 usable minutes including review, return and rework. Air is 20–24 °C. Actual archival use, fabrication and powered trials are outside this case.')),
     s('Identify what actually ran',
       t('Name the first modeled assembly B1. Record the mount revision, scale identifier and orientation, camera mode, controller version, analysis version, calibration file, specimen and event clock. A bill of materials alone cannot recover a changed coefficient or a moved coordinate origin.'),
       t('Write an expected observable from the definition. With one sample at the center of each equal cell, raw rows and columns follow from the field and pitch.',String.raw`N_x=L_x/p_x,\qquad N_y=L_y/p_y,\qquad B=N_xN_y k`),
@@ -27,7 +27,7 @@ export default {
       'Payload length alone cannot identify which channel mapping was used.'),
     ex('Check a substituted pulley','An encoder gives 10,000 counts per turn. A model assumes 100 mm of travel per turn but the substituted pulley advances 100.2 mm. Ignore slip. Find error after six turns.',[
       t('The controller reports 600 mm. True travel in the model is 601.2 mm.'),
-      t('Reported minus reference is −1.2 mm. The pulse count can be exactly correct while position is wrong.')],
+      t('Reported minus reference is −1.2 mm. The same 60,000 counts are converted at 10.00 and 10.02 µm per count. That 0.02 µm difference accumulates to 1,200 µm even with perfect counting.')],
       'The scale conversion belongs in the controlled record.'),
     ex('Keep two histories','A software revision changes only the reconstruction coordinate for each line. Original trigger and exposure timestamps are retained. Which work can be reused?',[
       t('An independent calculation of physical displacement from unchanged measured position and exposure histories can remain applicable to that run.'),
@@ -47,8 +47,8 @@ export default {
   ],
   assignment:assignment('Open the B1 build record','The approved D1 record lists a 5 µm encoder increment, 20 counts per row, a 0.40 ms exposure and 50 mm/s capture. A supplied B1 log instead lists 4 µm per count and the same count interval. At the same speed and exposure it stops after 6,000 requests. The camera limit remains 530 Hz. Assume center cells, exact increments and no interpolation.',
     ['Prepare an as-designed and as-run comparison with the seven requirements.','Compute actual pitch, covered length, trigger frequency and motion during exposure.','Write a disposition and identify evidence affected by a proposed correction.'],[
-      t('The B1 pitch is 20 × 4 = 80 µm, so 6,000 requested cells span only 480 mm. Finer pitch has come with incomplete coverage. Demand is 50/0.080 = 625 Hz, or 95 Hz over capacity. The requests alone cannot establish which exposures occurred.'),
+      t('D1 requests 6,000 cells at 20 × 5 = 100 µm pitch, covering 600 mm at 500 Hz. B1 uses 20 × 4 = 80 µm pitch. Its 6,000 requested cells span only 480 mm. The center-to-center span is one pitch shorter, 479.920 mm. Finer pitch has come with incomplete coverage. Demand is 50/0.080 = 625 Hz, or 95 Hz over capacity. The requests alone cannot establish which exposures occurred.'),
       t('At the specified exposure motion is still 20 µm. A controller change to 25 counts would restore nominal pitch and 500 Hz. Identify that change under a new revision before relying on it.'),
-      t('Preserve the short-field request log and mark R1 failed for this variant. Recheck coverage, registration, throughput and reader evidence on the corrected setup. Record the configuration used for each remaining physical prediction.')]),
+      t('Preserve the short-field request log and mark R1 failed for this variant. For the corrected setup, verify R1 with both grid axes and the stored row map. Repeat R2 on the independent chart. R3 has a conditional 5 µm prediction margin. Recheck the full stroke and file time for R4, local heat history for R5, unaided reading for R6 and distinct accepted jobs for R7.')]),
   readings:[reading("NASA · Configuration management","https://www.nasa.gov/reference/6-5-configuration-management/",'Identify how to distinguish the approved baseline from a particular test configuration.'),reading("NASA · Product implementation","https://www.nasa.gov/reference/5-1-product-implementation/",'Trace a definition through implementation and inspection.')]
 } satisfies Week

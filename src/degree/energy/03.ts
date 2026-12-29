@@ -25,12 +25,12 @@ export default {
       t('For the lower source use 200(1 − 300/360) = 33.33 kW.'),
       t('For the higher source use 200(1 − 300/600) = 100 kW. The second offers three times the ideal work potential.')],
       'Both sources still transfer the same energy per second.'),
-    ex('Audit an industrial heater','An insulated enclosure receives 12 kW electrical work and supplies 12 kW as heat at 400 K. Ignore every other crossing. Use T₀ = 300 K.',[
+    ex('Audit an industrial heater','A steady electric heater receives 12 kW as work and transfers 12 kW through a 400 K surface. All other surfaces are insulated. At T₀ = 300 K, find exergy destruction and check it independently from entropy generation.',[
       t('Work enters with its full 12 kW of exergy. The useful heat carries out 12(1 − 300/400) = 3 kW of exergy.'),
       t('Destruction is 9 kW. Independently the entropy balance gives 12/400 = 0.030 kW/K generated. Multiply by 300 K to recover 9 kW.')],
       'Complete conversion of input energy into useful heat can coexist with large destruction of work potential.'),
-    ex('Cool a finite liquid stream','A liquid stream with heat capacity rate 2 kW/K cools from 450 to 350 K. Use T₀ = 300 K and the constant-pressure approximation.',[
-      t('Thermal energy removed is 2 × 100 = 200 kW. The entropy decrease is 2 ln(450/350) ≈ 0.50263 kW/K.'),
+    ex('Cool a finite liquid stream','A liquid stream with heat capacity rate 2 kW/K cools from 450 to 350 K. Assume constant pressure and heat capacity, with negligible kinetic and potential energy changes. At T₀ = 300 K, compare the heat released with the maximum recoverable work rate.',[
+      t('Thermal energy removed is 2 × 100 = 200 kW. The entropy carried by the liquid decreases at 2 ln(450/350) ≈ 0.50263 kW/K. Reversible recovery must reject 300(0.50263) ≈ 150.79 kW to the environment to carry that entropy away.'),
       t('The exergy decrease is 200 − 300 × 0.50263 ≈ 49.21 kW.')],
       'Treating all heat as available at 450 K would give 66.67 kW.')
   ],
@@ -53,6 +53,6 @@ export default {
     ['Close the energy balance. Compute total entropy generation and exergy destruction.','Calculate both stream exergy changes and check their sum independently.','Specify a change that could reduce destruction and explain whether increasing area alone could do it with every end state fixed.'],
     [t('Both sides account for 240 kW. Generated entropy is 3 ln(380/460) + 4 ln(360/300) ≈ 0.1561 kW/K. At 300 K this destroys about 46.84 kW.'),
      t('Hot-side exergy release is 240 − 900 ln(460/380) ≈ 68.05 kW. The cold side gains 240 − 1200 ln(360/300) ≈ 21.21 kW. The difference agrees to rounding.'),
-     t('The entropy rates are fixed by the four states and flow rates. Changing area alone with those quantities fixed cannot alter the balance. Revisit the temperature levels, match streams more closely or investigate work recovery with changed boundary interactions.')]),
+     t('The hot stream loses 68.05 kW of work potential, of which the cold stream gains only 21.21 kW. The remaining 46.84 kW is destroyed inside the insulated unit. With no other boundary exchange, the two stream entropy changes fix that destruction. Changing area alone with those quantities fixed cannot alter the balance. Revisit the temperature levels, match streams more closely or investigate work recovery with changed boundary interactions.')]),
   readings:[reading("MIT Unified Engineering · 6.5 Irreversibility, Entropy Changes, and Lost Work","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node48.html",'Connect entropy generation with lost work relative to the environment.'),reading("MIT Unified Engineering · 6.7 Examples of Lost Work in Engineering Processes","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node50.html",'Compare control surfaces when separating exported exergy from destruction.'),reading("MIT Unified Engineering · 5.4 Entropy Changes in an Ideal Gas","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node40.html",'Check the entropy change of a gas when both temperature and pressure vary.')]
 } satisfies Week

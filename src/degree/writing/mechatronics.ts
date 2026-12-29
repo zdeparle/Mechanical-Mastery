@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Three motor turns move 6 mm over 6000 counts with negative sign. Use x = 5.00 − 0.001(c − 12000) mm. The 8.00 mm target corresponds to 9000 counts.',
+      'At 9020 counts the estimate is 7.980 mm. Feedback error is +20 µm and probe-based true error +55 µm. With 15 µm age allowance the independent worst-case bound totals 62 µm.',
+      'This instant meets 65 µm. For a settled claim repeat both approaches at each payload and retain independent carriage errors throughout a defined post-command window.',
+    ],
+    excerpt: 'I added all 42 µm of sensor allowance to the 55 µm probe result and rejected the reading.',
+    diagnosis: 'The exact exercise probe already supplies the true position. The allowance bounds the sensor-based discrepancy when the probe is unavailable.',
+    revision: 'Compare the observed 55 µm directly with 65 µm. Separately combine 20 µm feedback error with the 42 µm bound for an encoder-only assessment.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'A 2 MHz timer requires 1000 ticks, hence register 999. The job bound 170 + 45 + 60 = 275 µs fits inside one period.',
+      'An edge just after sampling can wait nearly 2 ms for the fourth high. Including processing gives 2.275 ms, missing the deadline bound by 75 µs.',
+      'Three samples give 1.775 ms. Four at 0.45 ms give 2.075 ms with register 899. Replay bounce and short pulses at varied phases and recheck interruption bounds.',
+    ],
+    excerpt: 'The four samples span three intervals, so I budgeted 1.5 ms for recognition.',
+    diagnosis: 'That measures time between the first and last high samples. A physical edge can arrive just after a low reading.',
+    revision: 'Allow up to another 0.5 ms before the first high. An edge 0.010 ms after sampling and a worst-case job yield 2.265 ms to report.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Each count spans 0.001 mm. The five short estimates are 0, 0.5, 0, 0.5 and 0 mm/s. Net motion gives 0.20 mm/s over 10 ms.',
+      'Edges 4 ms apart imply 0.25 mm/s over that pitch. The last update expires at 13.1 ms, including equality.',
+      'Distinguish a stale estimate from verified rest. Compare an independent load-side trace and retain counter overflow, illegal transitions and last good edge time.',
+    ],
+    excerpt: 'Without another edge after 7.1 ms I reported exactly zero speed at 13.1 ms.',
+    diagnosis: 'A quiet encoder can mean sub-count motion or loss of signal. The expiry rule concerns the age of the previous estimate.',
+    revision: 'Mark the estimate stale once 6 ms have elapsed. Use a separate motion or signal-health record to classify the quiet interval.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'The high-history residuals are +271 and +37 mV, the low ones −135 and −18 mV. Their magnitude ratios imply about 0.502 and 0.496 µs respectively.',
+      'One bin is 1 mV. With τ = 0.50 µs the measured 2 V step requires 4.147 µs and the full span 4.505 µs. Only the first fits.',
+      'Vary source resistance with matched channel order and target voltage. Track switching, conversion, interrupt and data-transfer times outside acquisition.',
+    ],
+    excerpt: 'I averaged the positive and negative history errors before comparing with half a bin.',
+    diagnosis: 'The preceding channel determines the initial error and its sign. Opposite histories can mask each other in an average.',
+    revision: 'Evaluate the worst step magnitude. At 4.30 µs the 2 V step leaves 0.368 mV while a full-span change leaves about 0.754 mV.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'A start bit, eight data bits and a stop bit give 100 bits per packet. At 250000 baud the 400 µs wire interval consumes 20% of the 2 ms period.',
+      'Successive waits 130, 400, 270 and 250 µs sum to 1050 µs. Reserve another 40 µs clock offset for a displacement bound of 0.1308 mm.',
+      'The nominal budget is 960 µs, requiring at least 90 µs saved. Cutting the 270 µs wait to 150 µs gives 970 µs including offset. Test adverse arrivals.',
+    ],
+    excerpt: 'A line used only 20% of the time cannot cause a deadline problem.',
+    diagnosis: 'Average wire occupancy leaves out the waits before transmission and after receipt. Data age continues to grow during both.',
+    revision: 'Compare acquisition and actuation timestamps. Even the nominal 1050 µs exceeds the 1000 µs age allowance before accounting for clock alignment.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'For A, B and C the current margins are 0, 0 and +1 A. Required voltages 11.2, 20.8 and 21.6 V give margins +8.8, −0.8 and −1.6 V.',
+      'At B the available 4 V after induced voltage supports 3.333 A and about 0.267 N·m. At C the 4.4 V inductive budget allows about 1467 A/s at that instant.',
+      'At A 44.8 W input divides into 19.2 W copper loss and 25.6 W conversion. Compare synchronized terminal voltage, speed, requested and measured current and drive flags.',
+    ],
+    excerpt: 'Point C only needs 3 A, so the drive can follow the requested current ramp.',
+    diagnosis: 'The current magnitude fits but inductance requires voltage proportional to its rate of change.',
+    revision: 'Add 6 V for the requested ramp to 3.6 V resistive and 12 V induced. The resulting 21.6 V exceeds the available voltage.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Mean current is 2 A in both cases. From the on-state slope and duration estimate 0.96 and 0.48 A peak-to-peak ripple.',
+      'Use exponential approaches toward 14 and −6 A. Periodic endpoints are about 1.524 to 2.483 A and 1.761 to 2.241 A. Only 20 kHz stays below 2.35 A.',
+      'Capacitor energy increases by 0.80 J, implying about 31.24 V. Only 0.648 J fits below 30 V. Assess switching losses, dead time and other energy paths separately.',
+    ],
+    excerpt: 'Doubling switching frequency brought the current peak down, so it should also cure the bus overvoltage.',
+    diagnosis: 'The independent brake record fixes total returned energy. Changing ripple does not change that specified deposit.',
+    revision: 'Subtract initial capacitor energy from the 30 V energy. The 0.152 J excess still needs accounting, and the total alone gives no peak power.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'At ratios 2, 4 and 8 speeds are 40, 80, 160 rad/s. Include rotor torque for demands about 0.3373, 0.1747, 0.0993 N·m, currents 3.373, 1.747, 0.993 A and voltages 10.75, 11.49, 17.99 V.',
+      'Ratio 2 exceeds 3 A. Ratio 8 exceeds 15 V. Only 4 clears both screens in this acceleration record.',
+      'Weight squared currents by time for 1.5 A². Mean winding loss is 3 W and mean rise 15 K. Obtain thermal transients or a time constant to check peaks.',
+    ],
+    excerpt: 'I averaged the signed currents first, giving only 0.5 A and 0.5 W loss.',
+    diagnosis: 'Negative current still heats the winding. Averaging current first also removes the effect of variation across the cycle.',
+    revision: 'Compute (2² × 2 + 1² × 1)/6 before multiplying by 2 Ω. The true model margin on mean rise is only 1 K.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The opposing steady pairs give offset 0.02 N·m, viscous coefficient 0.001 N·m·s/rad and sliding term 0.05 N·m. The acceleration pair gives inertia 0.001 kg·m².',
+      'At +40 rad/s the steady contribution is 0.11 N·m. Add 0.030 N·m for acceleration. The reserved residual +0.020 N·m exceeds the allowance.',
+      'Compare synchronized acceleration and current through matched dynamic passages and inspect steady plateaus before and after warming. Preserve the excluded record and original fit.',
+    ],
+    excerpt: 'I increased the fitted sliding torque by 0.020 N·m to make the final record agree.',
+    diagnosis: 'The final point tests the fitted model. A single discrepancy could also reflect timing, changing operating conditions or an acceleration error.',
+    revision: 'Retain the failed prediction of 0.14 N·m. Test timing sensitivity during rapid changes and look for a repeatable steady intercept shift on fresh records.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'After two requests of 2.8 A clipped to 2, the delivered sequence continues 1.6, 1.4, 1.0, 0.4, 0.2 and 0.6 A. Post-update states are 0.4, 0.4, 0.8, 1.0, 1.0, 0.8, 0.6 and 0.6 A.',
+      'Rounding changes the third increment to 0.5 A. The first applied mismatch is the fourth command, 1.5 versus 1.4 A. Rounded state ends at 0.9 A.',
+      'Replay three +0.5 mm samples from zero. Expected requests 0.6, 0.8, 1.0 A distinguish early integration from rounded increments. Log measured current separately.',
+    ],
+    excerpt: 'I flagged the third command as wrong because the integral state first differs there.',
+    diagnosis: 'This implementation computes the command before updating the integral. The changed state cannot affect the already issued request.',
+    revision: 'On sample three both versions use 0.4 A stored beforehand. Compare the resulting states of 0.8 and 0.9 A, then check sample four for the command difference.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Ramps of 0.30 s each cover 0.18 m together. Cruise lasts 0.10 s, giving 0.70 s ideal motion with +1, 0 and −1 A segment requests.',
+      'Each 1 A transition needs at least 10 ms. Recalculate a finite-slew acceleration profile and verify its distance and speed again.',
+      'A 0.65 ms maximum age permits 0.39 mm movement. After reserving delivery delay, hold time must be at most 4/15 ms. On a whole-microsecond grid use at most 266 µs before extra jitter.',
+    ],
+    excerpt: 'I selected a 267 µs hold by rounding the period computed from the error budget.',
+    diagnosis: 'The rounded period crosses an upper bound. At maximum speed even a fraction of a microsecond changes the guarantee.',
+    revision: 'With 150 µs delivery, 267 µs gives 0.2502 mm. At 266 µs the bound falls to 0.2496 mm.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Search ignores an early isolated index. An isolated switch arms the timeout. A later fresh index must beat 5 ms strictly. Timeout or simultaneous first edges give Fault with invalid reference.',
+      'Only A references successfully. B arrives exactly at timeout and C has simultaneous edges. The 80-count travel in A adds 0.160 mm to −1.00 mm for −0.840 mm.',
+      'Nominal coast and braking distances sum to 0.140 mm, 0.020 mm below observation. Compare onset timestamps and velocity slope for added delay versus weaker braking.',
+    ],
+    excerpt: 'I accepted B because its index arrived on the final millisecond of the allowed window.',
+    diagnosis: 'The timeout has priority at equality. Elapsed time runs from the switch, independently of the absolute index timestamp.',
+    revision: 'Subtract the switch time 2 ms from 7 ms. The elapsed 5 ms sends B to Fault. Assign no stationary coordinate to that record.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The first four bounds are 20, 35, 40 and 35 µm. None is strictly exceeded. After the gap each bound is 20 µm and all three valid samples exceed it.',
+      'At 4 ms flag missing data and clear the counter. At 7 ms confirm mismatch. A fresh stationary replay also confirms after three violations of the 15 µm allowance.',
+      'Both shifted sensor zero and real load-side displacement could persist at rest. Compare an independent fixture reading and inject timing and offset changes separately.',
+    ],
+    excerpt: 'I counted the 35 µm residual at 3 ms toward confirmation after the gap.',
+    diagnosis: 'At 3 ms the residual equals the threshold, so it fails the strict violation test. Missing data would also break the sequence.',
+    revision: 'Begin a fresh count at 5 ms. The consecutive 41, 45 and 40 µm residuals supply the required three violations.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Actuation needs 30 N, 2.5 A and 15.2 V. Moving age permits 0.108 mm. Settled endpoint bounds are 15, 25, 29, 23 and 19 µm. The missing-reference trial flags loss yet declares completion.',
+      'Voltage misses by 0.2 V and the completion logic fails. Moving age misses its guarantee by 0.008 mm without proving actual excess. With 8 µm/ms, adjacent settled bounds give 28, 35, 34 and 29 µm, passing inclusively with zero reserve.',
+      'Reduce slew or simultaneous demand, cap moving age at 166 µs on a whole-microsecond grid and inhibit completion on reference loss. Repeat both directions with worst delays, independent readings and injected gaps.',
+    ],
+    excerpt: 'The worst measured bound is 29 µm. Adding one millisecond of travel gives 37 µm, so the settled requirement fails.',
+    diagnosis: 'That loose upper bound cannot establish a violation. Both neighboring samples constrain the same continuous motion from opposite ends.',
+    revision: 'For 2 to 4 ms intersect 25 + 8t and 29 + 8(2 − t), with t in ms from the left. Their minimum peaks at 35 µm after 1.25 ms, exactly at the inclusive limit.',
+  },
+]

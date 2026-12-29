@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Reflect the drum as 3.0 kg and integrate the spring’s squared velocity profile for another 0.50 kg. Effective stiffness is 3200 + 800 × 2² = 6400 N/m. With 9.50 kg expect 4.131 Hz.',
+      'In drum angle the equivalent inertia is 0.095 kg·m² and stiffness 64 N·m/rad. The same frequency follows. With only 6 kg it rises to 5.198 Hz, about 25.8% high.',
+      'Compare drum angle and carriage motion in amplitude and phase at higher frequency. A departure from x = 0.10θ could motivate separate coordinates with cable compliance.',
+    ],
+    excerpt: 'I doubled the lever spring’s contribution because the extension doubles.',
+    diagnosis: 'The spring force doubles and the lever transforms that force again. The energy for a given carriage motion scales with extension squared.',
+    revision: 'Equate half of 800 times (2x)² to the equivalent spring energy. This spring alone contributes 3200 N/m at the carriage.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'For damping ratios 0.60, 1 and 1.25 use a decaying sinusoid, a repeated root and two real roots. With seconds and meters check 0.05e⁻⁶ᵗ sin(8t), 0.4t e⁻¹⁰ᵗ and (0.4/15)(e⁻⁵ᵗ − e⁻²⁰ᵗ).',
+      'First peaks at 0.11591, 0.10000 and 0.09242 s reach 19.954, 14.715 and 12.599 mm. Mechanical energy decreases between turning points.',
+      'At 0.50 s the displacements are −1.884, +1.348 and +2.188 mm. The critical response stays positive and decreasing thereafter. Choose 40 N·s/m.',
+    ],
+    excerpt: 'The largest damper produced the smallest peak, so I selected it for the stop.',
+    diagnosis: 'The late requirement tests a different part of the motion. A slow real root can keep displacement above tolerance after the peak.',
+    revision: 'For 50 N·s/m the term with decay rate 5 s⁻¹ persists. At 0.50 s the remaining displacement already exceeds 1.50 mm.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Subtract the settled 1.500 mm before taking the ratio. Amplitudes 8.000 and 1.2032 mm give decay about 2 s⁻¹, damped frequency 19.90 rad/s and damping ratio 0.100. Decay fixes k/m and c/m.',
+      'Static stiffness 800 N/m sets the scale. Mass about 2 kg and damping about 8 N·s/m predict a 0.100 m/s velocity jump inside the reserved interval.',
+      'Shift both amplitudes by the same baseline correction to obtain decay rates about 1.964 to 2.038 s⁻¹. The tests still permit unobserved higher modes or amplitude dependence.',
+    ],
+    excerpt: 'I took the ratio 9.500/2.7032 since a common zero error should cancel.',
+    diagnosis: 'A shared additive baseline cancels in a difference. It changes a ratio, especially when the later amplitude is small.',
+    revision: 'Divide 8.000 by 1.2032 and take its natural logarithm over 0.94723 s. For sensitivity, vary the single baseline in both terms together.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'At 32, 40 and 48 rad/s, ζ = 0.05 gives 10.169, 37.500, 8.222 mm and 12.53°, 90°, 164.74° lag. At ζ = 0.25 check 6.968, 7.500, 5.040 mm and 48.01°, 90°, 126.25°.',
+      'The actual peaks near 39.900 and 37.417 rad/s reach 37.547 and 7.746 mm. Both exceed 7.60 mm even though the second clears every test point.',
+      'At 32 rad/s mean damper powers are 0.424 and 0.994 W. At 40 rad/s they reverse to 9.0 and 1.8 W as peak velocity becomes force divided by damping.',
+    ],
+    excerpt: 'The 90° phase lag tells me the largest displacement is exactly at 40 rad/s.',
+    diagnosis: 'At constant applied force the damping contribution to dynamic stiffness increases with frequency. Minimum magnitude occurs slightly below the phase crossing.',
+    revision: 'For ζ = 0.25 evaluate 40√(1 − 2ζ²). Refine near 37.417 rad/s and wait for a settled response at each point.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'At ζ = 0.10 the r = 1 absolute and relative motions 2.550 and 2.500 mm both fail. At 0.30 the r = 3 absolute motion 0.1256 mm fails despite travel below 0.55 mm there.',
+      'At r = 1 absolute motion requires ζ ≥ 1/√32, tighter than 1/6 for travel. At r = 3 the absolute limit gives ζ² ≤ 1.56/34.56. The feasible interval is about 0.1768 to 0.2125.',
+      'At 0.20 check absolute peaks 1.346 and 0.09655 mm and relative peaks 1.250 and 0.5563 mm. A ramp includes intermediate speeds and transients.',
+    ],
+    excerpt: 'I subtracted the 0.50 mm base amplitude from 1.346 mm to find available mount travel.',
+    diagnosis: 'Base and instrument peaks can occur at different times. Subtracting magnitudes omits their phase difference.',
+    revision: 'At r = 1 use the relative amplitude ratio 1/(2ζ). With ζ = 0.20 the mount needs 1.250 mm each way.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Response change 10 − 20i µm divided by trial unbalance gives H = 0.5 − i µm/(g·mm). The exact correction is 20 − 40i g·mm, magnitude 44.72 at −63.435°.',
+      'Use the original reading plus H times each 45 g·mm candidate. Residuals are about 3.023 µm at −60° and 10.11 µm at −75°. Only −60° passes.',
+      'Verify other bearings, axes and operating speeds. A single synchronous reading could miss a couple or vibration from another mode.',
+    ],
+    excerpt: 'I added the calculated correction to the trial reading because that was the latest measurement.',
+    diagnosis: 'The trial unbalance has been removed. Its response belongs in the coefficient estimate, then leaves the baseline.',
+    revision: 'Start from 30 + 40i µm. Add the complex effect of the selected correction once and compare the resulting magnitude with 5 µm.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The natural period is 0.15708 s. Pulse durations 0.01571, 0.07854 and 0.15708 s require about 127.32, 25.46 and 12.73 N. An ideal impulse would predict 10 mm in all cases.',
+      'The loaded peaks are 3.04, 6.37 and 3.18 mm. After release the amplitudes are 9.84, 6.37 and 0 mm. Only the full period meets both limits.',
+      'At 8800 N/m the same duration covers √1.1 periods, leaving about 0.442 mm. The residual remains within allowance but exact cancellation disappears.',
+    ],
+    excerpt: 'The short pulse moves the instrument just 3.04 mm before cutoff, so it satisfies the travel rule.',
+    diagnosis: 'At cutoff velocity is still substantial. The free response converts that kinetic energy into additional displacement.',
+    revision: 'Combine cutoff displacement and velocity divided by natural frequency in quadrature. The resulting 9.84 mm exceeds both the travel and residual limits.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'At 20, 60 and 100 Hz force peaks 12.732, 4.244 and 2.546 N give displacements 50.37, 186.64 and 5.03 µm and accelerations 0.795, 26.526 and 1.984 m/s². Combined displacement RMS is 136.74 µm.',
+      'The spacing is 2 Hz. Bin 10 receives 20 Hz. Bin 30 combines true 60 Hz with folded 100 Hz, with phase affecting the observed magnitude.',
+      'A 500 sample/s record with a verified analog passband through 100 Hz and rejection by 250 Hz can separate these lines. Check higher odd orders and record a force reference.',
+    ],
+    excerpt: 'I saw exactly 60 Hz, so the peak must be entirely the third harmonic.',
+    diagnosis: 'A true component at 100 Hz sampled at 160 samples/s is indistinguishable in frequency from 60 Hz in that record.',
+    revision: 'Move the sampling limit above both frequencies and verify the input filter. Recheck which lines track the 20 Hz excitation before attributing the peak.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Use diagonal masses 1 and 2 kg. Stiffness diagonal entries 300 and 400 N/m and off-diagonals −200 give squared frequencies 100 and 400 s⁻². Shapes (1, 1) and (1, −0.5) have zero mass product.',
+      'Modal masses are 3 and 1.5 kg. Initial amplitudes 1 and 2 mm give x₁ = cos(10t) + 2 cos(20t) and x₂ = cos(10t) − cos(20t) in mm. At π/10 s check +1 and −2 mm.',
+      'Direct energy 1.35 mJ equals 0.15 + 1.20 mJ. The coupling spring initially exerts +0.60 N on carriage two.',
+    ],
+    excerpt: 'Since carriage two starts at rest and its own spring is relaxed, I set its motion to zero.',
+    diagnosis: 'The connecting spring is initially deformed. The two modes cancel at the second carriage only at particular times.',
+    revision: 'Divide the initial coupling force by 2 kg. The positive 0.30 m/s² acceleration moves the carriage even with zero initial speed.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Modal masses 3 and 1.5 kg accompany equal 0.030 N generalized forces. At 20 rad/s the complex coordinates are about −0.03330 − 0.00111i and −1.250i mm.',
+      'Combine phasors before taking magnitudes for 1.252 and 0.625 mm physical motion. The weighted average gives 0.0333 mm while the relative channel reaches 1.875 mm.',
+      'A force pair proportional to (1, 2) has zero projection on mode two. A ground damper at the first coordinate adds nonzero cross terms in modal damping.',
+    ],
+    excerpt: 'The weighted average is tiny. The resonance at 20 rad/s must be weak.',
+    diagnosis: 'The second mode has opposite motions in exactly the ratio canceled by the chosen average. The observation hides that response.',
+    revision: 'Project the sensor onto (1, −0.5). Its weighted average is zero, while a difference sensor multiplies the modal amplitude by 1.5.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Undamped coupled frequencies are 8.543 and 11.705 rad/s. At 10 rad/s primary harmonic motion cancels with 20 mm relative stroke. No bounded ideal steady response exists at the two forced poles.',
+      'With 2 N·s/m at 8, 10 and 12 rad/s check primary amplitudes 9.738, 3.922 and 6.742 mm and strokes 15.820, 19.612 and 19.371 mm. These three points pass.',
+      'At 8.584 rad/s primary motion reaches about 19.14 mm. Near 8.646 rad/s stroke reaches 45.80 mm. Reconsider tuning or damping and verify both constraints across the band and during startup.',
+    ],
+    excerpt: 'I checked both ends and the tuning frequency, so I approved the whole operating range.',
+    diagnosis: 'The attachment splits the resonance. A narrow amplified response can lie between the selected frequencies.',
+    revision: 'One counterexample suffices. At 8.584 rad/s the primary exceeds 15 mm even without claiming the precise maximum. Keep the relative travel test separate.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Verify zero shape and slope at the clamp. Integration gives trial stiffness 3EI/L³ ≈ 292.97 N/m and generalized mass (33/140)μL ≈ 0.11314 kg. Bare trial and exact values are 8.099 and 7.982 Hz.',
+      'Tip and half-span predictions are 5.642 and 7.709 Hz. At midspan φ = 0.3125 gives 31.25% displacement sensitivity and only 0.01172 kg added generalized mass.',
+      'The upper bound excludes the tip position. Refine the mode estimate or obtain independent frequency data before accepting half span.',
+    ],
+    excerpt: 'The half-span estimate exceeds 7 Hz, so the frequency requirement is guaranteed.',
+    diagnosis: 'The Rayleigh estimate bounds the first frequency from above for the stated conservative model. The true value may be lower.',
+    revision: 'Reject a location when even its upper bound is too low. For half span a lower bound or an adequately resolved independent result is needed.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Angular frequency is 20 rad/s and all three products ωh are below two. Compare numerical frequencies 20.944, 20.214 and 20.052 rad/s.',
+      'At 0.50 s the exact result is −4.19536 mm. The three numerical values −2.50000, −3.88021 and −4.12258 mm give positive errors 1.69536, 0.31515 and 0.07277 mm. Only the finest passes.',
+      'The finer pair suggests order 2.11. Check maximum error and phase over multiple cycles, then compare a separate release trace for physical damping.',
+    ],
+    excerpt: 'All time steps are stable, so my disagreement with the release must be caused by damping.',
+    diagnosis: 'A stable update can accumulate phase error even when the physical oscillator has no damping.',
+    revision: 'At 0.050 s the numerical frequency exceeds the exact value by nearly 5%. Refine the step against the analytic release before fitting a loss mechanism.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'The common first order crosses at 1200 rpm and opposite second order at 1500 rpm. Average and relative amplitudes there are 2.5330 and 0.33774 mm. Actual peaks 2.5335 and 0.33789 mm lie just below the crossings.',
+      'Ground damping alone leaves 0.2982 mm relative motion. The link alone leaves the common peak unchanged. Together the ratios 0.030 and 0.050 give 1.6894 mm average and 0.20290 mm relative peaks.',
+      'Use both changes. Measure matched support channels with one shaft phase reference on a fine speed grid. Check the actual ramp and ring-down for transients outside the steady prediction.',
+    ],
+    excerpt: 'I compared the opposite modal amplitude directly with the 0.250 mm travel limit.',
+    diagnosis: 'The specification concerns the difference between supports. Their opposite contributions add in that difference.',
+    revision: 'For shape (1, −1) multiply the opposite coordinate by two. At the original coincidence the full relative amplitude is about 0.338 mm, beyond the limit.',
+  },
+]

@@ -53,8 +53,8 @@ export default {
     ),
     num(
       'For the six releases calculate external cost minus full incremental rental cost, including displaced contribution.',
-      'Rental advantage in USD',
-      '',
+      'Rental advantage',
+      'USD',
       -6.5,
       0.005,
       'A positive difference would favor renting. Include setup once and opportunity cost on each booked shift.',
@@ -69,8 +69,8 @@ export default {
     ),
     num(
       'If releases 7 and 8 are confirmed before the route is selected, what is the revised rental advantage for the entire campaign?',
-      'Revised advantage in USD',
-      '',
+      'Revised advantage',
+      'USD',
       17,
       0.005,
       'The two additional releases require four more shifts. The campaign still has one setup.',

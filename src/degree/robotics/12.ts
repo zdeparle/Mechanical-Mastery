@@ -8,9 +8,9 @@ export default {
   workshop:'07-04',
   sections:[
     {title:'Track a physically feasible reference',steps:[
-        {text:'Define joint error e = qᵈ − q with the same winding convention as the planned motion. A velocity-input controller can command the desired rate plus a proportional error correction. Under an ideal velocity source the error follows a first-order decay.',math:String.raw`\dot q_{\rm cmd}=\dot q_d+ke,\qquad \dot e=-ke`},
+        {text:'Define joint error e = qᵈ − q with the same winding convention as the planned motion. A velocity-input controller can command the desired rate plus a proportional error correction. Under an ideal velocity source with k > 0, subtract the commanded rate from the reference rate. The remaining error decays as e(0) exp(−kt). If a stationary target is sampled and the velocity held for Δt instead, each update multiplies the error by 1 − kΔt. Only 0 < kΔt < 2 makes that multiplier smaller than one in magnitude.',math:String.raw`\dot q_{\rm cmd}=\dot q_d+ke,\qquad \dot e=-ke`},
         {text:'A torque-controlled manipulator needs effort to accelerate its inertia and balance velocity and gravity terms. Under an exact model without unmodeled contact, use the inverse dynamics evaluated at the actual state with a corrected acceleration command.',math:String.raw`\tau=M(q)(\ddot q_d+K_d\dot e+K_pe)+h(q,\dot q)+g_q(q)`},
-        {text:'Substitution into the plant leaves a second-order error equation. In one decoupled coordinate choose positive natural frequency ωₙ and damping ratio ζ to set the acceleration feedback gains. These are normalized gains inside the mass multiplication.',math:String.raw`\ddot e+K_d\dot e+K_pe=0,\qquad K_p=\omega_n^2,\qquad K_d=2\zeta\omega_n`},
+        {text:'Cancel the matching velocity and gravity terms and solve through the nonsingular mass matrix. Actual acceleration is the desired acceleration plus the signed correction Kd ė + Kp e. Since ë = q̈ᵈ − q̈, that correction enters the error equation with the opposite sign. In one decoupled coordinate choose positive natural frequency ωₙ and damping ratio ζ to set the acceleration feedback gains. These are normalized gains inside the mass multiplication.',math:String.raw`\ddot e+K_d\dot e+K_pe=0,\qquad K_p=\omega_n^2,\qquad K_d=2\zeta\omega_n`},
         {text:'Sampling, delay, actuator saturation, friction, flexible transmission modes and model error change the ideal response. A more aggressive acceleration command may simply hit a torque limit. Check actual tracking and effort under the same duty.'},
       ]},
     {title:'Distinguish a position error from a contact command',steps:[
@@ -75,7 +75,7 @@ export default {
     review:[
         {text:'Effective rates are 16.667, 28.571 and 50 N/mm. Nominal overlaps are 1.80, 1.05 and 0.60 mm. The respective force ranges are about 23.33 to 36.67, 18.57 to 41.43 and 10 to 50 N.'},
         {text:'Only the softest choice meets the force interval, but it exceeds the nominal overlap limit. None of the three qualifies.'},
-        {text:'The force tolerance permits effective stiffness at most 10/0.40 = 25 N/mm. The nominal overlap limit requires at least 30/1.5 = 20 N/mm. With the stated environment this corresponds to robot stiffness from 25 to about 33.33 N/mm.'},
+        {text:'The force tolerance permits effective stiffness at most 10/0.40 = 25 N/mm. The nominal overlap limit requires at least 30/1.5 = 20 N/mm. Solve 1/kᵣ = 1/k_eff − 1/100 for the robot spring. This gives 25 to about 33.33 N/mm. For example, at 30 N/mm the nominal overlap is 1.30 mm and the force spans about 20.77 to 39.23 N.'},
         {text:'Track tangential motion and evaluate normal force control with explicit approach and release states. Measure force, surface displacement, commanded motion and actuator saturation at a common time base. The static interval gives no bound on transient overshoot.'},
       ]},
   readings:[

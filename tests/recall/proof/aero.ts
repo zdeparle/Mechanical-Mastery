@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:.08/(.20/.12), slip:.08/(.12/.20), pick:2,
+    reason:"With L=D and frontal area half the planform area, the ratio is 0.5. For all positive forces this same multiplying area fraction remains less than one."},
+  {answer:.5/(1-.04), slip:.5/(1+.04), pick:0,
+    reason:"Differentiation of ρ(2q/ρ)/2 with respect to the common ρ gives zero and with respect to q gives one. Two independent copies of the same sensor violate that dependence."},
+  {answer:(.5*1.2*(1/3)**2+.5*.3*(1-1/9))/(1.2/3+.3*2/3), slip:(.5/3+2/3)/2, pick:1,
+    reason:"A positive force F at x₁ and its opposite at x₂ give moment F(x₁−x₂) up to convention, nonzero for unequal stations. Neither proposed single force can reproduce both balances."},
+  {answer:1-(100+16+64+2*10*(-4))/100, slip:1-(1-4/10)**2, pick:2,
+    reason:"The energy identity ‖a+b‖²=‖a‖²+2a·b+‖b‖² requires vector addition before pressure recovery. Opposing nonzero vectors refute magnitude or pressure addition."},
+  {answer:-18/12/1.25, slip:18/15, pick:1,
+    reason:"The vector product of +x flow direction with a negative z circulation vector points along positive y. The positive proportionality of magnitudes gives a factor 0.3/0.6, excluding reversal or growth."},
+  {answer:(Math.PI/180-1/30)*180/Math.PI, slip:29/30, pick:0,
+    reason:"The intercept change is −2π(−2π/180)=π²/45≈0.2193. The equality and reversed sign both contradict the shifted intercept."},
+  {answer:.90*1.2**2/1.8**2, slip:.9*1.2/1.8, pick:2,
+    reason:"For a common geometry and q, Di/L² is constant. A factor two in L therefore gives exactly four in Di, excluding both proposed lower factors."},
+  {answer:integral(x=>.75/Math.sqrt(x),.36,1), slip:1.5*(1-.36), pick:1,
+    reason:"A substitution u=√(x/L) turns shear times dx into a constant times du. Half the contribution occurs from u=0 to u=0.5 or x=0.25L, ruling out either proposed longer or later region."},
+  {answer:(.94-.015)-(.88+.015), slip:.94-.88-.015, pick:0,
+    reason:"A small region losing one unit of lift while the remaining surface gains two gives local deterioration and net increase. This counterexample rules out both a compulsory peak and a ban on local reversal."},
+  {answer:1.2*.10*(10*(14-10)-4), slip:1.2*.1*10*(14-10), pick:1,
+    reason:"Writing speeds as μ±d gives the true mean integrand μ(U−μ)−d². Substitution of μ alone overestimates by d²>0, excluding equality or a decrease."},
+  {answer:1+(3-(-2))/(97-2), slip:3/(-2), pick:2,
+    reason:"A fixed 5 kPa rise gives ratios 1.05 at 100 kPa and 1.0625 at 80 kPa static. Both fit subsonic ideal air yet imply distinct Mach numbers."},
+  {answer:Math.sqrt(Math.sqrt(12**4/3)), slip:Math.sqrt(144/3), pick:0,
+    reason:"At Vd, d(VD)/dV=D>0. The unique positive minimum of AV³+B/V occurs earlier because its second derivative is positive for all positive speeds."},
+  {answer:(1*.030+5*.018)/(.018+.030), slip:4*.018/.048, pick:1,
+    reason:"A positive local difference quotient of nose-up moment about the CG gives an anti-restoring static response. The moment at the reference point remains zero and no rate derivative was observed."},
+  {answer:5.7-(5*.1+3*.5)/8-.4, slip:5.7-(.1+.5)/2-.4, pick:0,
+    reason:"The run is M+S+z(t) and a separate support reading is S+zₛ. Only removing z(t) and the corrected S yields M regardless of both offsets."},
+] satisfies Proof[]

@@ -168,3 +168,11 @@ The clean archive passed 1,589 tests. All 219 Python examples ran. The compiled 
 The clean installation passed 1,606 tests. Python reproduced 274 outputs including the archived examinations. Of 162 selected browser checks, 146 passed, 14 were intentionally limited to other engines and two passed on a focused rerun. All six new build-log links and the corrected temperature-error problem worked at 360 px. The hosted check verified 1,039 responses. Two browsers recovered the separate prerequisite responses, committed forecast, notes, lab calculations, project work and exam submission. The test account was deleted.
 
 [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52537834177) completed the preview checks successfully. Full media publication remains a separate check on the production branch.
+
+### Practice from memory and written self-assessment · 15:03 UTC
+
+[Commit 35c8e64d](https://github.com/zdeparle/Mechanical-Mastery/commit/35c8e64de63bdf3f07c78bada68873bba1b90dd6) reached the protected preview at 15:03:47 UTC as `dpl_5L5coewJ678GoJFdNBGpdg2PSGEt`. Nineteen subjects gained 532 fresh questions. A student could compare first answers and corrections, critique a sample in 294 assignments and check their writing against 903 specific points. Previously issued questions and exam papers remained available.
+
+The working directory and the clean archive each passed 1,625 tests. Python reproduced 219 current and 110 archived outputs. The local browser run passed 166 checks with 14 engine-specific skips. All 532 review questions were checked in a narrow browser before and after submitting, for 1,064 views at 320 pixels. The hosted sweep verified 1,040 responses. In the signed-in test, a second device recovered the first draft, revised work and feedback. The test ended with one submitted exam report and deletion of the temporary account.
+
+[GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52547815644) passed the source checks, build and program checks. The Ubuntu mirror delivered 140 MB of libraries in 28 minutes and nine seconds. The 40-minute job limit canceled the browser suite before it finished. The local and hosted checks above completed independently. Production was unchanged.

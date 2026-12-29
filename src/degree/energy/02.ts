@@ -13,7 +13,7 @@ export default {
       t('For λ ≥ 1 the reaction below balances each element. A negative product oxygen coefficient signals that the chosen products cannot represent the feed.',String.raw`\mathrm{C}_x\mathrm H_y+\lambda a(\mathrm O_2+3.76\mathrm N_2)\longrightarrow x\mathrm{CO}_2+\tfrac{y}{2}\mathrm H_2\mathrm O+(\lambda-1)a\mathrm O_2+3.76\lambda a\mathrm N_2`)),
     s('Read the analyzer on its own basis',
       t('A dry mole fraction excludes water from the denominator. The dry product total per mole of fuel is x + (λ − 1)a + 3.76λa. Include y/2 more moles for the ideal wet basis if the water stays vapor.'),
-      t('For methane, x = 1 and a = 2. Rearranging the dry oxygen fraction gives an estimate of λ under the specified assumptions.',String.raw`y_{\mathrm O_2,d}=\frac{2(\lambda-1)}{9.52\lambda-1},\qquad \lambda=\frac{2-y_{\mathrm O_2,d}}{2-9.52y_{\mathrm O_2,d}}`),
+      t('For methane, x = 1 and a = 2, so the dry total is 1 + 2(λ − 1) + 7.52λ = 9.52λ − 1. Write the measured dry oxygen fraction as y. Multiplying through and collecting λ gives (2 − 9.52y)λ = 2 − y.',String.raw`y_{\mathrm O_2,d}=\frac{2(\lambda-1)}{9.52\lambda-1},\qquad \lambda=\frac{2-y_{\mathrm O_2,d}}{2-9.52y_{\mathrm O_2,d}}`),
       t('A mole balance gives moles of air per mole of fuel. For a mass ratio multiply each species amount by its own molar mass. A dry sample diluted downstream can make the estimate of excess air at the reaction zone too high.')),
     s('Use one convention for water in the products',
       t('The higher heating value (HHV) counts the heat released when product water returns to liquid at the reference state. The lower heating value (LHV) leaves that water as vapor. With all else equal HHV exceeds LHV for a hydrogen-bearing fuel.'),
@@ -24,7 +24,7 @@ export default {
     ex('Check a methane product ledger','Methane receives 20% excess dry air in the complete-reaction model. Find the dry oxygen percentage.',[
       t('Each mole gets 2.4 mol O₂ and 9.024 mol N₂. Products are 1 mol CO₂, 2 mol H₂O, 0.4 mol O₂ and 9.024 mol N₂.'),
       t('The dry total is 10.424 mol. Oxygen is 100 × 0.4/10.424 ≈ 3.84% dry.')],
-      'A wet instrument would report about 3.22%.'),
+      'On a wet basis the two moles of vapor increase the denominator to 12.424 mol. The same 0.4 mol O₂ then gives about 3.22%.'),
     ex('Convert an air requirement to mass','Find the theoretical air mass per mass of methane using molar masses of 16, 32 and 28 g/mol for methane, oxygen and nitrogen.',[
       t('Supplying 2 mol O₂ for one mole of methane also brings in 7.52 mol N₂. Their mass is 2 × 32 + 7.52 × 28 = 274.56 g.'),
       t('Divide by 16 g fuel to get 17.16 kg air per kg fuel.')],
@@ -53,6 +53,6 @@ export default {
     ['Estimate excess air from the analyzer.','Calculate useful heat per kilogram of fuel and efficiencies on both bases.','A second oxygen reading farther downstream is 6.0% dry during the same steady state. Explain one reason to withhold a revised combustion estimate.'],
     [t('Use the fraction 0.0500. The air ratio is 1.95/(2 − 9.52 × 0.0500) ≈ 1.2795, giving about 27.95% excess air.'),
      t('The fuel rate is 0.020 kg/s. Heat delivery is 43 MJ/kg. The lower and higher input rates are 1000 and 1110 kW, giving 86.0% and about 77.48%.'),
-     t('Air entering after the reaction can raise the downstream oxygen fraction. Verify the sampling locations, leakage and analyzer basis before using either measurement to infer the reacting mixture.')]),
+     t('For example, add n moles of model air to one mole of the first dry sample. Then [0.050 + n/4.76]/(1 + n) = 0.060. About 0.0666 mol of dilution air per mole of original dry exhaust can produce the entire change with no change in the reaction. Verify the sampling locations, leakage and analyzer basis before using either measurement to infer the reacting mixture.')]),
   readings:[reading("MIT Unified Engineering · 15.2 Fuel-Air Ratio","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node108.html",'Follow the distinction between the mass and molar bases of the fuel–air ratio.'),reading("MIT Unified Engineering · 15.3 Enthalpy of formation","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node109.html",'Relate heat of reaction to the chosen species reference states.'),reading("US Department of Energy · Fuel terminology","https://www.energy.gov/cmei/fuels/full-text-glossary",'Compare the water conventions in higher and lower heating values.')]
 } satisfies Week

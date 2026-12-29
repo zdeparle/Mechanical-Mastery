@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:2*(.5*.018*(1/.06)**2), slip:.018/(2*.06)**2, pick:2,
+    reason:"At carriage speed 2, both masses have speed 1 for total energy m. Only equivalent mass m/2 gives that energy at speed 2. Opposition cannot make kinetic energy zero."},
+  {answer:Math.hypot(24,7), slip:2*Math.PI/(2*Math.PI/24), pick:0,
+    reason:"Matching imaginary parts with real magnitudes 1 and 2 raises the squared pole magnitude by 3. This positive change holds for every pair b>a>0, ruling out equality and reversal."},
+  {answer:1.5/((30/24)**2-1), slip:1.5/(30/24-1), pick:1,
+    reason:"Scaling all coefficients by λ multiplies the entire homogeneous operator, preserving every free trajectory. Under fixed force the right side cannot scale, so only the static measurement breaks this invariance."},
+  {answer:(.5*2*.02)/(.02**2/2), slip:Math.hypot(3,2)/(50*4e-4), pick:2,
+    reason:"At k=mΩ² the required force is c times velocity for every positive c, precluding opposition to velocity or a fixed equality between spring and damping magnitudes."},
+  {answer:.4*.8-.3*(-.6), slip:.4-.3, pick:0,
+    reason:"The magnitude is 1.4 times the absolute half-angle sine. Without a dynamic model constraining phase it sweeps the full closed interval, so neither endpoint is compulsory."},
+  {answer:Math.hypot(72/40,96/40), slip:72/40+96/40, pick:1,
+    reason:"In coordinates with axial positions ±L/2 and forces ±F in a transverse direction, the net force is zero and the moment magnitude is LF, nonzero for separated planes."},
+  {answer:1000*2*(.6/(2*40))*Math.sin(Math.PI/2), slip:(.6-.6)/2/40*1000, pick:2,
+    reason:"Two equal velocity jumps have residual phasor magnitude proportional to twice the absolute cosine of half the separating angle. Quarter, full and half periods give √2, 2 and 0."},
+  {answer:Math.sqrt(2*(49-integral(t=>(3+6*Math.cos(t))**2,0,2*Math.PI)/(2*Math.PI))), slip:Math.sqrt(2*49-6**2), pick:1,
+    reason:"A phase shift of the third harmonic only rotates its sine and cosine coefficients with their squared sum fixed. No mixed term survives projection onto the distinct fundamental over full periods."},
+  {answer:-(3*2)/(2*1), slip:-(2*1)/1, pick:0,
+    reason:"The modal mass matrix transforms to SᵀDS with D diagonal and S diagonal entries −1 and 3. No off-diagonal term appears, independently of the physical mass distribution."},
+  {answer:1-1/(1+2), slip:1/(1+2), pick:1,
+    reason:"The modal input projection is zero and the observation projection is 2. The input, rather than a node or a spatial average at the output, suppresses forced motion from rest."},
+  {answer:7.5*12/2, slip:7500*.012, pick:2,
+    reason:"At tuning the auxiliary inertia amplitude mΩ²X must balance the direct load. With m doubled and Ω fixed the product is preserved only by halving X."},
+  {answer:Math.hypot(Math.sqrt(.75)*10,.5*30), slip:.75*10+.25*30, pick:1,
+    reason:"A pure 83 Hz first mode passes. A 70 Hz and 100 Hz system with an appropriate positive mixture also gives 83 Hz but fails. Neither categorical conclusion follows."},
+  {answer:(54/360)/(90-30)*1e3, slip:.15/90*1e3, pick:2,
+    reason:"The phase congruence 50τ = 0.1 + n permits 2, 22 and 42 ms among others. An 18 ms delay gives 0.9 of a cycle rather than 0.1."},
+  {answer:integral(t=>120*(.06*Math.sin(t)+.08*Math.cos(t))**2,0,2*Math.PI)/(2*Math.PI), slip:120*(.06**2+.08**2), pick:0,
+    reason:"Mean square of the difference is V²(1−cos Δφ) for common peak velocity V. The three choices give 2V², V² and zero, so the opposed case is largest."},
+] satisfies Proof[]

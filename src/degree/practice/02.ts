@@ -57,7 +57,7 @@ print([round(r, 3) for r in rates])`,
           },
         },
         {
-          text: 'A rate can also change between periods. Multiply the individual growth factors in time order. Averaging quoted percentages arithmetically can miss the cumulative effect, especially when a decline follows an increase.',
+          text: 'When the rate changes, multiply the growth factors for the periods each amount is actually on the books. A payment made after the first rate change misses the earlier growth factor. Averaging quoted percentages arithmetically can miss the cumulative effect, especially when a decline follows an increase.',
         },
       ],
     },
@@ -101,7 +101,7 @@ print([round(r, 3) for r in rates])`,
       steps: [
         { text: 'For the effective quote take √1.1025 − 1 = 0.05, or 5% per half-year.' },
         {
-          text: 'The nominal quote instead gives 10.25%/2 = 5.125% per half-year. Its annual factor is 1.05125² ≈ 1.10513.',
+          text: 'The nominal quote instead gives 10.25%/2 = 5.125% per half-year. Its annual factor is 1.05125² ≈ 1.10513, or about 10.513% effective per year. This exceeds 10.25% effective by about 0.263 percentage points.',
         },
       ],
       check:
@@ -122,8 +122,8 @@ print([round(r, 3) for r in rates])`,
   practice: [
     {
       kind: 'number',
-      label: 'Future equivalent in USD',
-      unit: '',
+      label: 'Future equivalent',
+      unit: 'USD',
       value: 2000 * 1.02 ** 8,
       abs: 0.0055,
       slips: [
@@ -166,8 +166,8 @@ print([round(r, 3) for r in rates])`,
     },
     {
       kind: 'number',
-      label: 'Present equivalent in USD',
-      unit: '',
+      label: 'Present equivalent',
+      unit: 'USD',
       value: 5000 / 1.08 ** 2,
       abs: 0.0055,
       slips: [
@@ -244,7 +244,7 @@ print([round(r, 3) for r in rates])`,
         text: 'The quarterly rate is 1.5% and the effective annual rate about 6.1364%. B costs 3000 + 12100/1.015⁸ ≈ USD 13741.30 today, about USD 758.70 less than A.',
       },
       {
-        text: 'At quarter eight A is equivalent to USD 16334.14 and B to USD 15479.48. The tie balance for B is the deferred equivalent of 14500 − 3000, about USD 12954.66.',
+        text: 'At quarter eight A is equivalent to USD 16334.14 and B to USD 15479.48. Only the USD 11500 difference between the two initial outlays can finance the later payment. Its quarter-eight equivalent is 11500(1.015)⁸ ≈ USD 12954.66. That exceeds the quoted balance by USD 854.66, the same advantage that discounted to USD 758.70.',
       },
       {
         text: 'Over two years the tie factor is 12100/11500. Its square root minus one gives about 2.5755% effective annually. A wins at zero rate because its total is lower. At the stated rate B wins. A financing fee or different delivery terms would need a new ledger.',

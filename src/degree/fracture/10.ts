@@ -9,7 +9,7 @@ export default {
     {title:'Define the clock and endpoint',steps:[
         {text:'Let T be the operating time from entry into a defined state until the first occurrence of a specified failure. This could be time to leakage above a threshold or cycles to a measured crack size. A test that repairs and restarts one machine produces a different type of record.'},
         {text:'For continuous lifetimes the survival function S(t) is the probability that the endpoint has not occurred by t. The hazard h(t) describes the instantaneous failure rate among survivors. Its units are inverse time or inverse exposure.',math:String.raw`S(t)=P(T>t)=1-F(t),\qquad h(t)=\frac{f(t)}{S(t)},\qquad P(T>t+s\mid T>t)=\frac{S(t+s)}{S(t)}`},
-        {text:'A hazard is a rate. Multiplying it by a very short interval approximates a conditional probability when the rate varies little. Over a long interval use a survival ratio or an integrated hazard instead.'},
+        {text:'A hazard is a rate. Multiplying it by a very short interval approximates a conditional probability when the rate varies little. Since f(t) = −S′(t), the hazard is −d ln S/dt wherever S is positive. Integrate over the interval and exponentiate the negative result to obtain conditional survival. Failure probability is its complement.'},
       ]},
     {title:'Keep the survivors in the data',steps:[
         {text:'A right-censored record states only that the endpoint lies beyond the last observed time. A specimen removed on schedule at 400 h contributes 400 h of exposure. A specimen retired because of alarming vibration may be informatively censored. Investigate why it left the test.'},
@@ -19,7 +19,7 @@ export default {
       ]},
     {title:'Test a constant-rate alternative',steps:[
         {text:'For the exponential model S(t) = exp(−λt), the hazard is constant. A failure contributes λ exp(−λtᵢ) to the lifetime likelihood, while a right-censored observation contributes exp(−λtᵢ). Under independent censoring the factors for the censoring mechanism can be separated.'},
-        {text:'With d failures and total observed unit exposure Tₑ, the fitted rate is d/Tₑ. Count exposure from both failed and censored units. If no failures occur the fitted boundary value zero still leaves substantial uncertainty about positive rates.',math:String.raw`L(\lambda)\propto\lambda^d e^{-\lambda T_e},\qquad \widehat\lambda=\frac{d}{\sum_i t_i}`},
+        {text:'With d failures and total observed unit exposure Tₑ, the rate-dependent log likelihood is d ln λ − λTₑ. For d > 0 the derivative d/λ − Tₑ vanishes at λ = d/Tₑ. Its slope is negative there, giving a maximum. Count exposure from both failed and censored units. If no failures occur the fitted boundary value zero still leaves substantial uncertainty about positive rates.',math:String.raw`L(\lambda)\propto\lambda^d e^{-\lambda T_e},\qquad \widehat\lambda=\frac{d}{\sum_i t_i}`},
         {text:'A constant hazard has no age effect on conditional survival. Progressive wear or early defects may make it a poor description. Compare the model with the observed survival pattern and the physical failure mechanism before projecting beyond the test.'},
       ]},
   ],
@@ -43,7 +43,7 @@ print(round(rate, 6), round(exp(-100*rate), 4))`,output:'0.002069 0.8131',explai
   ],
   practice:[
     {kind:'number',label:'Survival after a failure',unit:'%',value:60,abs:0.01,slips:[
-        {value:70,feedback:'This treats a censored record as if it stayed at risk for the later failure.'},
+        {value:70,feedback:'Dividing the three failures by the original ten treats all four censored units as still at risk at 30 h.'},
       ],prompt:'Ten units enter a test. Two fail at 10 h, four are independently censored at 20 h and one fails at 30 h. Find Kaplan–Meier survival just after 30 h.',hint:'Use actual whole-unit events in a risk table.',
       solution:[
         {text:'At 10 h the survival factor is 0.8. The censoring removes four more units before the next failure.'},
@@ -79,7 +79,7 @@ print(round(rate, 6), round(exp(-100*rate), 4))`,output:'0.002069 0.8131',explai
         {text:'The first factor is 7/8. One withdrawal at 200 h leaves six at risk at 300 h. Two fail together, contributing 4/6. The tied withdrawal then leaves three, and the 500 h withdrawal leaves two at 600 h.'},
         {text:'The last failure contributes 1/2. Survival is 0.875, about 0.5833 and about 0.2917 at the three failure times. The estimated median is 600 h.'},
         {text:'Total exposure is 3000 unit-hours, giving λ = 4/3000 per hour and S(600) = exp(−0.8) ≈ 0.4493.'},
-        {text:'Only two units remain at risk immediately before the last failure, so that step is uncertain. A discrepancy with one fitted model does not identify an aging mechanism. Check duty comparability, withdrawal reasons and additional observations.'},
+        {text:'At 600 h the smooth survival exceeds the stepped estimate by about 0.158. Only two units remain at risk immediately before the last failure, so the final step depends heavily on one observation. A discrepancy with one fitted model does not identify an aging mechanism. Check duty comparability, withdrawal reasons and additional observations.'},
       ]},
   readings:[
     {title:'NIST Engineering Statistics Handbook, censoring',url:'https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm',lookFor:'Distinguish scheduled end-of-test censoring from known failure times.'},
