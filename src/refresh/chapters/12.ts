@@ -83,6 +83,6 @@ export default [
     ],
     solution: 'The numerator is 10 × 200 + 30 × 720 = 23 600 K·ppm. The denominator is 10² + 30² = 1000 K². Their ratio is 23.6 ppm/K.',
     verify: 'Observed minus fitted strains are −36 and +12 ppm. Multiplying by the corresponding rises gives equal and opposite terms. A fit to simulated readings still needs an independent physical check.',
-    reference: {label: 'NASA, Standard for Models and Simulations', url: 'https://standards.nasa.gov/standard/nasa/nasa-std-7009'},
+    reference: {label: 'NASA, Standard for Models and Simulations', url: 'https://standards.nasa.gov/standard/NASA/NASA-STD-7009'},
   },
 ] satisfies MathCase[]

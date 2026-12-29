@@ -67,3 +67,9 @@ Run the focused numerical and record suite with `node --import tsx --test tests/
 With a development server available locally, run `MM_TEST_URL=http://127.0.0.1:5274 node --import tsx tests/design/workshop.ts`. Use `MM_BROWSER_CHANNEL=chromium` for Playwright's bundled Chromium. Optional `MM_DESIGN_IDS=02-04,08-04` restricts machines. Optional `MM_DESIGN_AXE=1` adds accessibility checks. The local test uses a fresh temporary profile, blocks external requests, and saves no media. The browser suite also includes the joint review through the project shelf.
 
 The checks verify the classroom models, submitted evidence and browser behavior. They do not certify physical hardware or substitute for a technical review by an instructor.
+
+## Replaying a boundary decision
+
+Fixed settings are part of a chapter brief. For example, changing the friction coefficient by 0.00000001 on the original lighting stand can separate two limits that coincide at the required setting. The required inputs, computed thresholds, margins and replay marker must agree. The [boundary examples](../tests/design/boundary-review.test.ts) include an overspeed command, a stroke just beyond the allowed travel and a catch at the turn itself. A catch on the return must happen strictly after that turn.
+
+The shelf lists the verdict at submission. When a calculation on the saved settings now differs, the [replay](../src/design/replay.tsx) shows the earlier and current verdict for each changed check. It preserves the original answers and decision notes. Current standing depends on the controls and current model. An older record cannot establish feasibility by its saved pass flag alone. The [record tests](../tests/design/records.test.ts) and [import exercise](../tests/browser/design.spec.ts) cover this case.

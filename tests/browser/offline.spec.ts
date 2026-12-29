@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test'
 
 const cases=[
   ['/lesson/07-01/text','article.reading math'],
+  ['/lesson/11-03/text#case','details.worked-case[open] fieldset'],
   ['/reference','article a[href="/reference/06-03"]'],
   ['/watch/07-02?mode=read','textarea'],
   ['/math/01-02','input[type=text]'],

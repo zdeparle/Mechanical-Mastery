@@ -1,5 +1,7 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch03'
 
-import { book, twoApplications, examRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -71,7 +73,7 @@ const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
     'With no push and a smooth floor, only vertical forces remain.',
     'The hand has left and the floor supplies only the normal force. Weight and normal balance. The cart can retain horizontal velocity with zero horizontal acceleration.',
     {purpose:'interpretation'})),
-  exit:({b})=>fbd(
+  exit:practiceRetake(({b})=>fbd(
     `A cart accelerates ${b?'left':'right'} on a level track. A parcel rides on the cart’s horizontal bed without slipping. Only the bed touches the parcel. Select all force arrows on the parcel.`,
     'parcel',
     [['Weight',0,-1,'One interaction would remain even if the cart dropped away. Which body exerts it?'],
@@ -82,7 +84,19 @@ const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
      [['Motor thrust on parcel',b?-1:1,0],'The motor drives the cart. Follow the force through the only surface touching the parcel.','boundary']],
     'In the floor frame the parcel also accelerates. Locate the horizontal contact that can make it follow the cart.',
     'The bed supplies both an upward normal and static friction along the acceleration.',
-    `Weight and the bed normal balance vertically. Static friction points ${b?'left':'right'} to accelerate the parcel with the cart. No relative slip is needed.`),
+    `Weight and the bed normal balance vertically. Static friction points ${b?'left':'right'} to accelerate the parcel with the cart. No relative slip is needed.`),({b})=>{
+    const weight=b?165:216,pull=b?-45:35
+    const normal=weight-2*pull
+    return calc(
+      `A valve body weighing ${weight} N rests on a horizontal scale. Two vertical springs attached symmetrically to the valve body each pull ${b?'down':'up'} with ${Math.abs(pull)} N. The spring anchors stand on a separate frame. All parts are stationary. What is the upward force of the scale on the valve body?`,
+      'N',normal,[
+        [weight,'The scale senses the contact load. Include both spring forces on the body before reading that load.','support'],
+        [weight+2*pull,`Both springs pull ${b?'downward':'upward'} on the body. Check whether the scale has to carry more or less than the weight alone.`,'sign']],
+      'Isolate the valve body. Mark the weight, the two spring pulls and one resultant from the scale.',
+      'Use up as positive. The two spring forces enter the vertical balance with the same sign.',
+      `The springs contribute ${2*pull} N in total. Let R be the scale force. The balance R + (${2*pull}) − ${weight} = 0 gives R = ${normal} N. The positive result is consistent with contact.`,
+      {purpose:'model',label:'Scale force',min:0})
+  }),
   transfer:twoApplications(({b})=>many(
     `A ${b?'lift platform':'weighing platform'} hangs from a single cable with a motor resting on top. Draw one boundary around the platform and motor together. Which actions cross it?`,
     ['Earth pulling on the motor','Earth pulling on the platform','Cable pulling upward on the platform'],
@@ -644,4 +658,4 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
     'The pair starts with zero total horizontal momentum and retains that total through the rebound. Opposite outgoing momenta permit both carts to move.'))
 })
 
-export default {'03-01':diagram,'03-02':second,'03-03':energy,'03-04':impulse} satisfies Chapter
+export default withChecks({'03-01':diagram,'03-02':second,'03-03':energy,'03-04':impulse} satisfies Chapter,checks)

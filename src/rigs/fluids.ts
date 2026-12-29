@@ -1,5 +1,5 @@
 import { darcyFactor, finite, gravity as g, nonnegative, positive, pressure, pumpIntersection, range, transitionGap } from './physics'
-import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, series, source } from './factory'
+import { control, eq, fmt, measurementRig, metric, plot, level, eventGrid, pointSeries, preset, series, source } from './factory'
 import type { Values } from './types'
 
 export { colebrook } from './physics'
@@ -44,7 +44,8 @@ const reservoir=measurementRig({
       metrics:[metric('gauge','Gauge pressure','kPa',z.gauge/1000,4),metric('column','Liquid contribution','kPa',z.column/1000,4),metric('head','Gauge pressure head','m',z.head,4),metric('absolute','Absolute pressure','kPa',z.absolute/1000,4),metric('depth','Tap depth','m',z.depth,4)],
       plots:[plot('Pressure down the tank','Depth','m','Gauge pressure','kPa',[series('Selected cover',0,5,h=>v.cover+v.density*g*h/1000),series('Vented',0,5,h=>v.density*g*h/1000)],z.depth)],
       description:`At ${fmt(z.depth,4)} m below the surface, the liquid adds ${fmt(z.column/1000,4)} kPa. The tap reads ${fmt(z.gauge/1000,4)} kPa gauge and ${fmt(z.absolute/1000,4)} kPa absolute.`,
-      feedback:z.gauge<0?'The room pressure is higher than the tap pressure. Add atmospheric pressure before using an absolute scale.':v.cover?'The gas has shifted every tap reading. Subtract the surface reading before inferring depth.':'With the lid vented, gauge pressure head equals depth. Changing density changes the pressure for that same depth.'
+      feedback:z.depth===0?'At the surface, the liquid contributes no pressure. The tap reads the cover pressure for every liquid density.':
+        z.gauge<0?'The room pressure is higher than the tap pressure. Add atmospheric pressure before using an absolute scale.':v.cover?'The gas has shifted every tap reading. Subtract the surface reading before inferring depth.':'With the lid vented, gauge pressure head equals depth. Changing density changes the pressure for that same depth.'
     }
   }
 })
@@ -112,7 +113,7 @@ const line=measurementRig({
     const z=pipeLeg(v,t),at=(flow:number)=>pipeLeg({...v,flow})
     return {
       metrics:[metric('head','Required head','m',z.head,5),metric('major','Straight-pipe loss','m',z.major,5),metric('minor','Fitting loss','m',z.minor,5),metric('Re','Reynolds number','',z.reynolds,1),...(z.f===null?[]:[metric('f','Darcy factor','',z.f,6)]),metric('power','Hydraulic power','W',z.power,4),metric('speed','Mean speed','m/s',z.V,4)],
-      plots:[plot('Head needed at each flow','Flow','L/min','Head','m',[series('Total',0,24,q=>at(q).head,96),series('Straight pipe',0,24,q=>at(q).major,96),series('Fittings',0,24,q=>at(q).minor,96),pointSeries('Lift',[[0,v.lift],[24,v.lift]])],z.Q*conversion)],
+      plots:[plot('Head needed at each flow','Flow','L/min','Head','m',[series('Total',0,24,q=>at(q).head,96),series('Straight pipe',0,24,q=>at(q).major,96),series('Fittings',0,24,q=>at(q).minor,96),level('Lift',v.lift)],z.Q*conversion)],
       description:`At ${fmt(z.Q*conversion,4)} L/min the pump supplies ${fmt(z.head,5)} m of head. The lift takes ${fmt(v.lift)} m. Pipe and fittings dissipate the remaining ${fmt(z.major+z.minor,5)} m.`,
       feedback:z.f===null?'The stationary water needs no flow power. The head at incipient uphill delivery is just the level difference.':z.transitional?'This flow sits in the uncertain transition range. Compare a smaller laminar case with a larger turbulent case.':z.reynolds<=2300?'Laminar flow makes straight-pipe loss linear in volume flow for this geometry. Compare that with the fitting term.':'A larger bore lowers mean velocity for the same volume flow. It also reduces the length-to-diameter multiplier.',
       warning:z.transitional?'2,300 < Re < 4,000. The factor between the two regimes is illustrative.':undefined
@@ -154,9 +155,18 @@ const network=measurementRig({
   solve:(v,t)=>{
     const z=coolant(v,t),max=Math.sqrt(z.shutoff/z.fall)*conversion
     const at=(bypass:number)=>coolant({...v,bypass},t)
+    // Evaluate both curves independently at the solved operating point.
+    // A rounded grid index can make a real intersection look like a mismatch.
+    const flow=z.flow*conversion
+    const samples=eventGrid(0,max,80,flow,'Operating point')
+    const crossing=plot('Pump and system crossing','Total flow','L/min','Head','m',[
+      samples.trace('Pump',x=>Math.max(0,z.shutoff-z.fall*(x/conversion)**2)),
+      samples.trace('System',x=>z.system*(x/conversion)**2)
+    ],flow)
+    crossing.landmark=samples.landmark
     return {
       metrics:[metric('A','Cooler A','L/min',z.A*conversion,4),metric('B','Cooler B','L/min',z.B*conversion,4),metric('bypass','Bypass flow','L/min',z.diverted*conversion,4),metric('flow','Total flow','L/min',z.flow*conversion,4),metric('head','Pump head','m',z.head,5),metric('power','Input power','W',z.power,4),metric('branch','Branch drop','m',z.splitHead,5),metric('common','Common line drop','m',z.commonHead,5)],
-      plots:[plot('Pump and system crossing','Total flow','L/min','Head','m',[series('Pump',0,max,x=>Math.max(0,z.shutoff-z.fall*(x/conversion)**2),max?80:1),series('System',0,max,x=>z.system*(x/conversion)**2,max?80:1)],z.flow*conversion),
+      plots:[crossing,
         plot('Where the flow goes','Bypass conductance','%','Flow','L/min',[series('A',0,100,b=>at(b).A*conversion),series('B',0,100,b=>at(b).B*conversion),series('Bypass',0,100,b=>at(b).diverted*conversion),series('Pump',0,100,b=>at(b).flow*conversion)],v.bypass)],
       description:`At ${fmt(v.speed*t,3)}% rated speed, pump flow ${fmt(z.flow*conversion,4)} L/min divides into A ${fmt(z.A*conversion,4)}, B ${fmt(z.B*conversion,4)} and bypass ${fmt(z.diverted*conversion,4)} L/min. The shared branch drop is ${fmt(z.splitHead,4)} m.`,
       feedback:!t?'The pump is stopped and there is no static lift. Advance the speed sweep to start circulation.':!v.bypass?'Every liter now passes through a cooler. Open the bypass and watch the branch head as the pump meter climbs.':'The bypass lowers system resistance. Total flow rises along the falling pump curve, and more head goes into the common pipe. Both coolers receive less pressure difference.'

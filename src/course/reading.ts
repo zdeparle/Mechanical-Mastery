@@ -147,7 +147,8 @@ const studies:Record<string,Study>={
   ],'For the same expansion, keeping pressure constant gives the largest area under the pressure path. In the last row work by the gas is negative. With no heat crossing the boundary, that compression raises the gas temperature.'),
   '09-03':study('Two routes from 300 K and 1.20 L to 450 K and 1.80 L',['work','heat','stored'],[
     ['Temperature first, midway',{order:0},.5],['Temperature first, end',{order:0}],['Volume first, end',{order:1}],
-  ],'The first route stores energy before the piston moves. It then expands at the higher temperature and does more work. The difference in total heat exactly covers the difference in work, within displayed rounding.'),
+    ['Volume first, midway',{order:1},.5],
+  ],'Compare the midway readings first. With temperature first, all the heat goes into storage. With volume first, the gas does work at constant temperature. At the end both runs store the same energy. Expanding the hotter gas requires more heat and delivers exactly that much extra work.'),
   '09-04':study('One complete engine cycle between 600 K and 300 K at volume ratio 2',['cycle','heatIn','efficiency','entropy'],[
     ['No recovery',{recovery:0}],['80% recovery',{recovery:80}],['Perfect recovery',{recovery:100}],
   ],'The store returns heat during the next warm-up. That reduces the heat drawn from the hot reservoir without altering the area of the gas loop. Only the ideal perfect-recovery case reaches the reversible limit.'),
@@ -169,11 +170,12 @@ const studies:Record<string,Study>={
   '11-02':study('A 26 W source in 31 °C air, with fin efficiency 0.65 and h in W/(m²·K)',['effective','conductance','rise'],[
     ['650 cm², h = 28',cooler],['No fins, h = 28',{...cooler,fins:0}],['650 cm², h = 21',{...cooler,h:21}],
   ],'Losing the entire fin pack cuts conductance much more than reducing h by a quarter. The warmer base must then build a larger temperature difference to remove the same 26 W.'),
-  '11-03':study('A 45 °C case with 350 cm² exposed to a large black enclosure',['Tw','emit','absorb'],[
+  '11-03':study('A 45 °C case with 350 cm² exposed to a large black enclosure',['Tw','emit','absorb','net'],[
     ['ε = 0.75, walls 92 °C',{surface:45,surroundings:92,area:350,emissivity:.75}],
     ['ε = 0.30, walls 92 °C',{surface:45,surroundings:92,area:350,emissivity:.3}],
     ['ε = 0.30, walls 25 °C',{surface:45,surroundings:25,area:350,emissivity:.3}],
-  ],'Subtract absorbed power from emitted power. With hotter walls the case takes in heat. Lower emissivity scales both one-way rates. Cooling the walls alone changes absorption and reverses the net direction.'),
+    ['ε = 0.30, walls 45 °C',{surface:45,surroundings:45,area:350,emissivity:.3}],
+  ],'Subtract absorbed power from emitted power. The hotter hood gives a negative net outward rate. Lowering emissivity scales both one-way rates. At a fixed finish, cooling the walls changes absorption and can reverse the net direction. Equal temperatures give equal rates, even as the case continues to radiate.'),
   '11-04':study('A 72 °C case cools in 24 °C air with radiation switched off',['T','net','tau'],[
     ['12 W, start',cooldown,0],['12 W, 40 s',cooldown,1/3],['12 W, 80 s',cooldown,2/3],
     ['0 W, 40 s',{...cooldown,power:0},1/3],['0 W, 80 s',{...cooldown,power:0},2/3],['0 W, 120 s',{...cooldown,power:0}],
@@ -183,7 +185,8 @@ const studies:Record<string,Study>={
   ],'The listed widths specify the tongue at 20 °C. Its faster expansion closes the gap on heating. A narrower tongue helps the tightest hot pair, but check the loosest cold pair separately.'),
   '12-02':study('One inspection at 20 °C compared with the full production stack',['lower','upper','min','max'],[
     ['Original bounds',{}],['Finer gauge',{uncertainty:.005}],['Wider drawing tolerances',{frame:.08,strip:.05}],
-  ],'The gauge columns describe a single inspection. Narrowing its error bound leaves all production limits unchanged. The last trial restores the original gauge and allows more variation in the frame and both strips.'),
+    ['Wider tolerances, finer gauge',{frame:.08,strip:.05,uncertainty:.005}],
+  ],'The gauge columns describe one inspection. Compare the two finer gauge trials. The measured interval fits the limits in both. Wider frame and strip tolerances still allow a production gap as small as zero.'),
   '12-03':study('Four full paths around a centered 36.20 mm pocket, with 0.50% width shrinkage',['margin','min','max'],[
     ['39.90 mm CAD, 0.45 mm pitch',{}],['39.90 mm CAD, 0.40 mm pitch',{bead:.4}],['40.20 mm CAD, 0.45 mm pitch',{cad:40.2}],
   ],'A smaller pitch reduces the required wall without changing the outside fit. The wider body provides enough wall but leaves interference in a tight assembly. Both tests have to pass on the same part.'),

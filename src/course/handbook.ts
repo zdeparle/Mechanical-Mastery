@@ -7,7 +7,7 @@ export function article(l:LessonRecord){
   return {
     id:l.id,title:l.title,machine:l.rig.title,objective:l.objective,
     terms:l.guide?.glossary??[],model:l.model,symbols:l.rig.symbols,
-    controls:l.rig.controls.map(c=>c.label),decision:l.decision,
+    controls:l.rig.controls.map(c=>c.label),decision:l.decision,comparison:l.comparison?.title,
   }
 }
 export type Article=ReturnType<typeof article>
@@ -17,7 +17,7 @@ export function parseHandbook(input:unknown):Index{
   if(!Array.isArray(input)||input.length!==skills.length)throw Error('Incomplete handbook')
   const seen=new Set<string>()
   for(const a of input){
-    if(!a||!skillFor(a.id)||seen.has(a.id)||![a.title,a.machine,a.objective,a.model,a.symbols,a.decision].every(s=>typeof s==='string')
+    if(!a||!skillFor(a.id)||seen.has(a.id)||a.comparison!==undefined&&typeof a.comparison!=='string'||![a.title,a.machine,a.objective,a.model,a.symbols,a.decision].every(s=>typeof s==='string')
       ||!Array.isArray(a.terms)||!a.terms.every((r:unknown)=>Array.isArray(r)&&r.length===2&&r.every(v=>typeof v==='string'))
       ||!Array.isArray(a.controls)||!a.controls.every((v:unknown)=>typeof v==='string'))throw Error('This index needs a newer edition.')
     seen.add(a.id)
@@ -97,4 +97,11 @@ export function subjects(query:string,index:Index=[]){
     const exact=layers.findIndex(v=>v===full)
     return {s,weight:Number.isFinite(n)&&exact>=0?exact-10:n}
   }).filter(a=>Number.isFinite(a.weight)).sort((a,b)=>a.weight-b.weight).map(a=>a.s)
+}
+
+/** Include only public titles. Worked steps and choices load with one chapter. */
+export function workedCases(query:string,index:Index=[]){
+  if(!normalizeQuery(query))return []
+  return index.flatMap(({id,comparison})=>comparison&&hits([id,'worked example case',comparison].join(' '),query)
+    ?[{id,title:comparison,href:'/lesson/'+id+'/text#case'}]:[])
 }

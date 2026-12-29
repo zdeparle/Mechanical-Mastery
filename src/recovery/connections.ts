@@ -1,6 +1,7 @@
 import type {Item} from '../bank/types'
 import type {PracticeSlot} from '../bank/blueprint'
 import {practiceRetakeTitle,setupId} from '../bank/scenario'
+import {checkCard} from '../bank/checks'
 
 /** A reserved question may have no exact counterpart in ordinary practice.
  * Each column connects that source to a useful piece of the work, without
@@ -302,13 +303,24 @@ const column={diagnostic:0,test1:1,test2:2,exam:3} as const
 // The ordinary slot has a separate opening question. Its comparison may
 // name equipment or conditions absent from the later setup.
 const retakes:Record<string,[Item['slot'],string]>={
+  '01-03-exit':['test1','A microscope moves in two directions and stops to take a reading. Reconstruct the position at each mark.'],
+  '02-03-apply':['test1','The scanner feeds a strip and then reverses. Compare the readings on two motion counters.'],
+  '03-01-exit':['test2','Springs act on a body resting on a scale. Find the load carried by the supporting surface.'],
+  '04-01-exit':['test2','The cable attaches away from the locating pin. Express its effect at the reporting point.'],
   '06-03-exit':['test2','A thread guide needs a different support. Check whether one cross section meets the full drawing.'],
+  '07-01-exit':['test2','A drive slows through a measured interval. Resolve the acceleration of a mark at one instant.'],
+  '08-03-apply':['test2','A filter seal must hold under a service pull. Test a bolt setting across the full installation range.'],
   '09-01-debug':['test1','The software changes the region of air used for a measurement. Compare the entries in both records.'],
   '09-02-debug':['test2','A bellows compresses a sealed charge. Check each reading as the volume changes.'],
   '09-03-exit':['test2','Follow a mixer through a complete cycle and account for the last transfer across its wall.'],
+  '10-02-mixed':['test1','A filling station and an inventory system record the same stream on different time scales.'],
+  '10-04-apply':['test2','The wash station has a different pair of curves. A single speed must meet both operating limits.'],
+  '11-02-exit':['test2','The sensor housing needs a cooling setting. Check the surface limit and whether a weaker setting would suffice.'],
 }
 export function connection(from:Item,to:Item) {
   if(from.skill!==to.skill||!Object.hasOwn(column,from.slot))return
+  const check=checkCard(to)
+  if(check)return check[1]===from.slot?check[3]:undefined
   if(practiceRetakeTitle(to.skill,to.slot)&&setupId(to).endsWith(':alternate')){
     const pair=retakes[to.id]
     return pair?.[0]===from.slot?pair[1]:undefined
@@ -374,6 +386,7 @@ const pairs:Record<string,[Branch,Branch,string]>={
 const branch=(item:Item)=>item.slot+(setupId(item).endsWith(':alternate')?'*':'')
 export function comparison(from:Item,to:Item) {
   if(from.skill!==to.skill)return
+  if(checkCard(from)||checkCard(to))return
   const pair=pairs[from.skill]
   if(!pair)return
   const [a,b,line]=pair,x=branch(from),y=branch(to)

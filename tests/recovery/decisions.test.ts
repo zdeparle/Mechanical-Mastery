@@ -157,8 +157,10 @@ test('different labels identify a precise shared decision in 12 more baseline ca
   }
   assert.equal(seedZero.size,12)
   assert.equal(position.size,14)
-  assert.equal(comparisons,7200)
-  t.diagnostic('7,200 pairs across all 20 seeds, both forms and each reviewed error position')
+  // The new tethered puck now occupies 16 of the former repeated
+  // sliding-block deliveries. Both sliding directions remain reachable.
+  assert.equal(comparisons,6880)
+  t.diagnostic(comparisons+' pairs across all 20 seeds, both forms and each reviewed error position')
 })
 
 test('the selected choice matters, copied labels fail conservatively, and a harder ratio is a one-way check',async()=>{

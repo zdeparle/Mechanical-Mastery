@@ -12,7 +12,7 @@ export type Context = {
   /** First entry on seed 0. Use the same sequence for all coupled data. */
   pick<T>(...entries: T[]): T
 }
-type Family = (context: Context) => Draft
+export type Family = (context: Context) => Draft
 export type Book = { source: string; assumptions: string; families: Record<Slot, Family> }
 export type Chapter = Record<string, Book>
 

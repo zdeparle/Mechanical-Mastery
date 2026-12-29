@@ -134,6 +134,24 @@ export function inspectSaved(r: Rig, entry: Base): Saved {
   return { ...entry, evaluation, assessment }
 }
 
+/** Keep the submitted verdict legible when a more precise limit or a
+ * corrected model changes the replay. A historical result can never grant
+ * credit in place of the current checks. */
+export function replayChanges(saved: Saved) {
+  const {record, evaluation, assessment} = saved
+  const changes: {check:string, original:boolean, current:boolean}[] = []
+  const compare = (check:string, original:boolean, current:boolean) => {
+    if(original !== current)changes.push({check,original,current})
+  }
+  compare('Design constraints', record.passed, evaluation.a.feasible)
+  if(record.assessment && assessment){
+    compare('Recommendation', record.assessment.comparison, assessment.comparison)
+    compare('Calculation', record.assessment.calculation, assessment.calculation)
+    compare('Proposed test', record.assessment.tested, assessment.tested)
+  }
+  return changes
+}
+
 /** Recompute from the actual controls and answers, without combining three
  * partial checks from incompatible designs. No proficiency events are issued.
  * A historic review can still satisfy a brief without a modern decision. */

@@ -41,6 +41,7 @@ export default [
  explain:[
   'Separate the torque used to accelerate the rotor from the torque needed at the belt. The belt force is m times the head acceleration rα. Acting through the pulley, this force requires mr²α of torque.',
   'The moving head therefore looks like an extra rotational inertia mr². Doubling radius doubles travel per radian and quadruples this inertia.',
+  'Where does the rotor inertia come from? Each piece contributes its mass times its squared distance to the axis. A thin rim of mass M and radius R has inertia MR². In a uniform disk, equal-mass rings span equal increments of r² because area grows as πr², so the average r² is R²/2 and the inertia is MR²/2.',
   'For positive net torque, maximize head acceleration by minimizing the denominator Jᵣ/r + mr. Its slope with radius is −Jᵣ/r² + m. The slope changes from negative to positive at Jᵣ = mr², where the rotor and reflected inertias match.',
   'Changing pulley size in hardware can also change rotor inertia, belt tension and available motor torque. This comparison holds those effects fixed.',
  ],
@@ -73,6 +74,7 @@ export default [
   'Pull the head sideways and release it from rest. The spring pulls back with force proportional to displacement. Inertia carries the head through center. The damper opposes motion and removes energy.',
   'Without damping the angular frequency is √(k/m). For a viscous damping ratio ζ below 1, the ringing frequency is smaller by the factor √(1 − ζ²). Divide radians per second by 2π to obtain cycles per second. At ζ = 1 there are no repeating crests to count.',
   'Measure a full period between peaks on the same side of center. Average several intervals to reduce the effect of reading a peak a sample early. For this mode, the fraction remaining after a period T is exp(−ζωₙT).',
+  'If same-side peaks A and B lie n periods apart, the logarithmic decrement per cycle is ln(A/B)/n. Here that equals ζωₙT. Once m and ωₙ are known, the critical viscous coefficient is 2mωₙ and the actual coefficient is ζ times that value, in N·s/m.',
   'A good match cannot by itself identify both mass and stiffness. Multiplying both by the same factor leaves their ratio fixed. The full release is unchanged if the damping ratio and starting offset also stay fixed.',
  ],
  reason:d('The model matches the first peak and consistently arrives later than the reference. What should you try at fixed mass and damping ratio?','Increase the lateral stiffness.','Increase the release offset.','The period is too long. A stiffer spring raises frequency, while release amplitude alone does not change the period of this linear mode.','Compare the timing error at the fifth crest with the first.'),
@@ -104,6 +106,7 @@ export default [
   'A step moves the spring’s equilibrium. Half a damped period after the first step the head reaches an extreme with zero speed. Put the new equilibrium there and, in the ideal one-mode case, it has no reason to swing again.',
   'The first oscillation loses amplitude while waiting for the second step. Bias the first fraction upward so that its decayed oscillation matches the smaller second step. Keep the fractions adding to one to preserve the requested endpoint.',
   'A sinusoidal drive near resonance can build a large steady response. The delayed copy changes its amplitude according to the drive frequency. At exactly half a drive period, two equal copies of a sine cancel.',
+  'Two nearby frequencies answer different questions. A free release rings at ωₙ√(1 − ζ²). Under a sinusoidal force of fixed amplitude, the unfiltered displacement peaks at ωₙ√(1 − 2ζ²) for ζ below 1/√2. Divide each by 2π for hertz.',
   'A second mode, a changed nozzle mass or a vibration entering through the table can defeat the tuned controller. Check the trade between added delay and vibration in both tests.',
  ],
  reason:d('A split command eliminates the response to a commanded sine. Will it also cancel a shake at the same frequency transmitted directly through the table?','No. That disturbance enters outside the command filter.','Yes. Both vibrations have the same frequency.','The filter can only split a signal that passes through it. A support disturbance needs a different intervention.','Trace the two inputs to the moving head. Which one passes through the controller?'),

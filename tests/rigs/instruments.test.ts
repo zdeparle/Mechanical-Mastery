@@ -39,6 +39,10 @@ function checkResult(r:Rig,v:Values,t:number) {
     let lower=Infinity,upper=-Infinity
     for(const s of chart.series) {
       assert.ok(s.label&&s.points.length>=2)
+      if(chart.comparison)assert(chart.comparison.note)
+      if(chart.comparison?.by!=='trace')assert.equal(s.points.length,chart.series[0].points.length,r.id+' · '+chart.title)
+      if(!chart.comparison)assert(s.points.every(([x],i)=>x===chart.series[0].points[i][0]),r.id+' · '+chart.title+' · '+s.label+' is on a different grid')
+      if(chart.landmark)assert(chart.landmark.label&&s.points[chart.landmark.index])
       for(const [x,y] of s.points){
         assert.ok(Number.isFinite(x)&&Number.isFinite(y),r.id+' '+chart.title)
         lower=Math.min(lower,x)

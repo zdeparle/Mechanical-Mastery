@@ -1,6 +1,6 @@
 {
   "id": "11-03",
-  "version": "eddf996a17955606",
+  "version": "82f36fa92bc7d8c5",
   "title": "The finish that trades heat",
   "chapters": [
     {
@@ -113,7 +113,7 @@
       ],
       "decision": {
         "kind": "design",
-        "prompt": "At a wall temperature of 100 °C, would emissivity 0.30 or 0.90 admit less net radiative heat?",
+        "prompt": "Predict which finish admits less heat from a 100 °C wall. Then set the wall to 100 °C and compare emissivities 0.30 and 0.90.",
         "preset": {
           "emissivity": 0.9,
           "surface": 80,

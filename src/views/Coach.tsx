@@ -15,7 +15,7 @@ export function RepairProbe({attempt}:{attempt:Attempt}){
   return <LoadProbe attempt={attempt} key={attempt.id}/>
 }
 function LoadProbe({attempt}:{attempt:Attempt}){
-  const key=[attempt.id,attempt.item.skill,attempt.item.slot,attempt.grade.pattern??''].join(':')
+  const key=[attempt.id,attempt.item.skill,attempt.item.slot,attempt.item.setup??'',attempt.grade.pattern??''].join(':')
   const {value,error,retry}=useAsync(key,()=>probeFor(attempt))
   if(error)return <div className="stack-tight"><p>The follow-up did not load. Your previous work is still saved.</p>
     <button type="button" className="link" onClick={retry}>Try loading the follow-up again</button></div>

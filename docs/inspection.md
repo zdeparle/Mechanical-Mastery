@@ -90,3 +90,9 @@ For a local server, the optional command `MM_TEST_URL=http://127.0.0.1:5274 node
 The workshop check exercises keyboard predictions, saved comparison retention and replay controls. It checks both sets of readings between 320 and 1,440 CSS pixels. A narrow-screen check caught a long label squeezing the fixed volume ratio in 09-04. Values now keep their width while longer labels wrap. The [browser tests](../tests/browser/inspection.spec.ts) also exercise lazy opening, focus when switching cases, the zero-flow Darcy limit and a change in rail orientation.
 
 To add a case, register its stable lesson ID in the relevant chapter file under `src/inspection`. Select one control, two reachable destinations and a single solver channel. Write the physical setup, an interpretation that survives changes of direction or contact, a concrete limit, and two revised setups whose predictions differ. Declare a missing reading only where the model intentionally omits it. Add an independent equation and a boundary test before including the case in the course audit.
+
+## Equal fatigue indices
+
+Two different tightening conditions can put the same demand on the joint. At 11 N·m and zero nut-factor spread, a pull from 4.5 to 8 kN gives U = 17/58 at both C = 0.20 and C = 0.40. A floating-point subtraction once classified the difference as a fall of about 5.55 × 10⁻¹⁷. The comparison now evaluates the equivalent expression proportional to nine times maximum bolt tension minus seven times minimum tension at both ends of the preload range. It works with exact decimal inputs and a common scale. The displayed stresses and index still come from the shared model.
+
+Over 1,734,425 combinations of grid inputs the separate integer check found 47,868 ties, including 30 that the old comparison misclassified. The [regression cases](../tests/inspection/mount.test.ts) check exact ties and small torque changes in either direction.

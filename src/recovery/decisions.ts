@@ -1,8 +1,10 @@
 import {grade} from '../bank/grade'
+import {close} from '../bank/units'
 import {setupId} from '../bank/scenario'
 import type {Item,Slot} from '../bank/types'
 import type {Attempt} from '../core/study'
 import {assessedStep,sameStep,type Cause} from './steps'
+import {checkPair,checkStep} from './checks'
 
 type Rule=Item['errors'][number]
 type Selector=string|((rule:Rule,item:Item)=>boolean)
@@ -24,6 +26,67 @@ function link(skill:string,cause:Cause,step:string,...members:Role[]) {
     roles.set(key,group)
   }
 }
+
+// A numerical pair can have two errors with one historical tag. Which
+// coordinate differs determines the step. A changed response in both
+// coordinates cannot support a claim about either one in isolation.
+function wrongField(index:number):Selector{
+  return (rule,item)=>{
+    const answer=rule.answer
+    return item.kind==='vector'&&Array.isArray(answer)&&answer.length===item.fields.length&&
+      item.fields.every((f,i)=>Number.isFinite(Number(answer[i]))&&close(Number(answer[i]),item.values[i],f)===(index!==i))
+  }
+}
+function pumpLimit(side:'flow'|'head'):Selector{
+  return (rule,item)=>{
+    if(item.kind!=='design'||item.simulator!=='pump'||!Array.isArray(rule.answer)||rule.answer.length!==1)return false
+    const [lift,qMin,hMax,H=16,a=.04,k=.06]=item.params
+    const q2=(H*(Number(rule.answer[0])/100)**2-lift)/(a+k)
+    const head=lift+k*q2
+    return q2>=0&&(side==='flow'?q2<qMin*qMin&&head<=hMax:q2>=qMin*qMin&&head>hMax)
+  }
+}
+type PracticeBranch='apply*'|'exit*'|'mixed*'|'debug*'
+function chapterCheck(skill:string,source:'test1'|'test2',target:PracticeBranch,decisions:[signal:string,cause:Cause,step:string,selector?:Selector][]){
+  for(const [signal,cause,step,selector] of decisions)
+    link(skill,cause,step,[source,signal,selector],[target,signal,selector])
+}
+chapterCheck('01-03','test1','exit*',[
+  ['origin','change','Initial coordinate of a position trace'],
+  ['position-velocity','change','Position during a stop'],
+])
+chapterCheck('02-03','test1','apply*',[
+  ['path','change','Signs of the individual displacements',wrongField(0)],
+  ['path','change','Total travel through a reversal',wrongField(1)],
+])
+chapterCheck('03-01','test2','exit*',[
+  ['support','balance','Load carried by the supporting surface'],
+  ['sign','direction','Direction of the other vertical loads'],
+])
+chapterCheck('04-01','test2','exit*',[
+  ['equivalence','balance','Equivalent couple at the reporting point'],
+  ['sign','direction','Sense of the replacement couple'],
+])
+chapterCheck('07-01','test2','exit*',[
+  ['axis','motion','Tangential and inward acceleration'],
+  ['dimension','motion','Speed and inward acceleration at a marked point'],
+])
+chapterCheck('08-03','test2','apply*',[
+  ['uncertainty','materials','Seal compression at the lowest preload'],
+  ['constraint','materials','Bolt tension at the highest preload'],
+])
+chapterCheck('10-02','test1','mixed*',[
+  ['time','flow','Time unit in the volume rate',wrongField(0)],
+  ['time','flow','Time unit in the mass rate',wrongField(1)],
+])
+chapterCheck('10-04','test2','apply*',[
+  ['constraint','flow','Minimum flow at the operating point',pumpLimit('flow')],
+  ['constraint','flow','Maximum head at the operating point',pumpLimit('head')],
+])
+chapterCheck('11-02','test2','exit*',[
+  ['coefficient','heat','Convection needed to control the surface temperature'],
+  ['optimization','heat','Lowest whole coefficient that still passes'],
+])
 
 link('02-01','change','Comparing speeds over unequal time intervals',
   ['exit','weighting','From 0 to 3 s'],['exit*','slope'])
@@ -112,11 +175,13 @@ export function authoredRule(a:Attempt) {
 }
 
 export function decisionFor(item:Item,rule?:Rule):Decision {
-  return rule&&member(item,rule)?.decision||assessedStep(item,rule?.pattern)
+  return rule&&(checkStep(item,rule)??member(item,rule)?.decision)||assessedStep(item,rule?.pattern)
 }
 
 function corresponds(source:Item,from:Rule,target:Item,to:Rule){
   if(!from.pattern||!to.pattern||source.skill!==target.skill)return false
+  const reviewed=checkPair(source,from,target,to)
+  if(reviewed!==undefined)return reviewed
   if(roleList(source,from)||roleList(target,to)){
     const a=member(source,from),b=member(target,to)
     return !!a&&!!b&&a.decision===b.decision&&a.demand<=b.demand

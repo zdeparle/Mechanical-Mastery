@@ -8,7 +8,7 @@ type Check = [value:number,question:string]
 const comparisons:Record<string,Check[]>={
   '01-01':[[2240,'That is the distance in millimeters. Try writing the unit after the number. How many meters would a thousand counts cover?']],
   '01-02':[[.45,'That is the distance the package covers north in one second. How long does the diverter run?'],[.45/3.2,'Follow the units. What must you do with seconds to turn meters per second into meters?']],
-  '01-03':[[.2,'The speed is right. Which direction along the chosen axis does west represent?'],[-1.2,'That is the signed change in position. Spread it over the full interval.']],
+  '01-03':[[.2,'The magnitude of the average velocity is right. Which sign does west have on this axis?'],[-1.2,'That is the signed change in position. Spread it over the full interval.']],
   '01-04':[[3.5+.6,'If the gate opened then, would the parcel arrive before or after the required crossing?'],[3.5,'The gate has to open while the target is still on its way. Allow time for the fall.']],
   '02-01':[[.3,'The camera ends at the smaller mark. Which sign belongs on the change in position?'],[.65-1.4,'That is the change in position. How long was this edit?'],[(.65-1.4)/3.75,'The first frame is already 1.25 seconds into the take. Measure time between the two frames.']],
   '02-02':[[.018/2.04,'The clock started long before the shutter opened. Which two timestamps bracket the motion you measured?'],[.018/40,'Keep both readings in the same system. If the distance is in meters, how long is 40 ms in seconds?']],

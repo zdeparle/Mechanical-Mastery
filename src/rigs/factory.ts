@@ -1,4 +1,4 @@
-import { finite, positive, range } from './physics'
+import { finite, positive, range, transitionGap } from './physics'
 import { fixed } from './format'
 import { Plate } from './plate'
 import type { Control, DrawOptions, Metric, Plot, Point, Preset, Rig, Series, Source, Values } from './types'
@@ -23,8 +23,34 @@ export function series(label:string, start:number, end:number, f:(x:number)=>num
     return [x,finite(f(x))]
   })}
 }
-export function plot(title:string,xLabel:string,xUnit:string,yLabel:string,yUnit:string,series:Series[],cursor?:number):Plot {
-  return {title,xLabel,xUnit,yLabel,yUnit,series,cursor}
+/** Insert a solved coordinate into a uniformly sampled sweep. Evaluate
+ * every trace at the actual coordinate, including an event between ticks.
+ * Preserve the endpoints and avoid a duplicate at a coincident grid tick. */
+export function eventGrid(start:number,end:number,n:number,at:number,label:string){
+  if(finite(end)<finite(start)||!Number.isSafeInteger(n)||n<1)throw RangeError('Choose an increasing sweep with at least one interval.')
+  const xs=end===start?[start,end]:Array.from({length:n+1},(_,i)=>i===n?end:start+(end-start)*i/n)
+  let landmark:Plot['landmark']
+  if(end>start&&finite(at)>=start&&at<=end){
+    const index=xs.findIndex(x=>x>=at)
+    if(xs[index]!==at){
+      const near=[index-1,index].find(i=>i>0&&i<n&&transitionGap(xs[i],at)===0)
+      if(near!==undefined)xs[near]=at
+      else xs.splice(index,0,at)
+    }
+    landmark={index:xs.indexOf(at),label}
+  }
+  return {landmark,trace:(name:string,fn:(x:number)=>number)=>pointSeries(name,xs.map((x):Point=>[x,finite(fn(x))]))}
+}
+/** Explicit constant reference, evaluated on the same grid as the data.
+ * Never interpolate a measured trace or assume that equal endpoints imply a
+ * constant quantity. Duplicate abscissas preserve the two sides of a jump. */
+type Level={label:string,level:number}
+export const level=(label:string,value:number):Level=>({label,level:finite(value)})
+export function plot(title:string,xLabel:string,xUnit:string,yLabel:string,yUnit:string,traces:(Series|Level)[],cursor?:number,comparison?:Plot['comparison']):Plot {
+  const domain=traces.find((s):s is Series=>'points' in s)
+  if(!domain)throw new RangeError('A plot needs at least one sampled trace.')
+  const series=traces.map(s=>'level' in s?pointSeries(s.label,domain.points.map(([x]):Point=>[x,s.level])):s)
+  return {title,xLabel,xUnit,yLabel,yUnit,series,cursor,...(comparison?{comparison}:{})}
 }
 export const source = (label:string,url:string):Source=>({label,url})
 export const round = fixed

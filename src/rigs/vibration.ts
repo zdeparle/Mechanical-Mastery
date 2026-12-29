@@ -75,11 +75,17 @@ const spool=measurementRig({
   counterexample:'A radius much larger than the matching radius makes the load term dominate. Linear acceleration then falls nearly in inverse proportion to radius.',
   solve:(v,t)=>{
     const z=rotorDrive(v,t),best=Math.sqrt(v.rotor/v.mass)
+    const low=transitionGap(best,5),high=transitionGap(best,25)
+    const compare=low<0?'The peak lies below the available radii.':
+      high>0?'The peak lies above the available radii.':
+      low===0?'The peak is at the smallest available radius. Compare it with a larger pulley.':
+      high===0?'The peak is at the largest available radius. Compare it with a smaller pulley.':
+      'Compare one radius on each side of that peak.'
     return {
       metrics:[metric('a','Head acceleration','m/s²',z.a,3),metric('alpha','Angular acceleration','rad/s²',z.alpha,3),metric('load','Reflected inertia','kg·mm²',z.load*1e6,3),metric('total','Total inertia','kg·mm²',z.total*1e6,3),metric('speed','Head velocity','m/s',z.speed,4),metric('force','Belt force','N',z.force,3),metric('energy','Kinetic energy','J',z.energy,5)],
       plots:[plot('Radius tradeoff','Pitch radius','mm','Acceleration','m/s²',[series('Toolhead',5,25,r=>rotorDrive({...v,radius:r}).a,80)],v.radius),plot('Torque pulse','Time','ms','Speed','m/s',[pointSeries('Toolhead',[[0,0],[v.duration,rotorDrive(v).speed]])],z.time*1000)],
       description:`The moving mass contributes ${fmt(z.load*1e6,3)} kg·mm² at the shaft. After ${fmt(z.time*1000,3)} ms the head reaches ${fmt(z.speed,4)} m/s at ${fmt(z.a,3)} m/s².`,
-      feedback:!z.alpha?'The opposing torque consumes the entire drive torque. No radius can accelerate the head in this case.':`The two inertias match at ${fmt(best,3)} mm. ${best<5?'The peak lies below the available radii.':best>25?'The peak lies above the available radii.':'Compare one radius on each side of that peak.'}`
+      feedback:!z.alpha?'The opposing torque consumes the entire drive torque. No radius can accelerate the head in this case.':`The two inertias match at ${fmt(best,3)} mm. ${compare}`
     }
   }
 })
@@ -125,7 +131,9 @@ const ringing=measurementRig({
   counterexample:'Scaling both mass and stiffness by 1.25 leaves the same frequency. With the same damping ratio and release offset, the entire displacement trace is indistinguishable.',
   solve:(v,t)=>{
     const q=toolheadResponse(v,t*span),data=releaseTrace(v)
-    const bounds=(s:number)=>series(s===1?'Envelope +':'Envelope −',0,120,ms=>s*v.amplitude*q.omega/q.wd*Math.exp(-q.decay*ms/1000),80)
+    // Each table row compares the release and both bounds at the same instant.
+    const bounds=(s:number)=>pointSeries(s===1?'Envelope +':'Envelope −',
+      data.points.map(([ms]):Point=>[ms,s*v.amplitude*q.omega/q.wd*Math.exp(-q.decay*ms/1000)]))
     return {
       metrics:[metric('frequency','Natural frequency','Hz',q.fn,4),metric('damped','Damped frequency','Hz',q.fd,4),metric('period','Damped period','ms',1000/q.fd,4),metric('offset','Position error','mm',q.x*1000,5),metric('decay','Decay rate','s⁻¹',q.decay,4),...(v.trace?[metric('fit','RMS fit error','mm',data.error,5)]:[])],
       plots:[plot('Release from rest','Time','ms','Offset','mm',[pointSeries('Model',data.points),...(v.trace?[pointSeries('Simulated target',simulated.map(([x,y])=>[x,y]))]:[]),bounds(1),bounds(-1)],120*t)],
@@ -179,7 +187,7 @@ const ghost=measurementRig({
   defaults:{...nominal,frequency:95,force:2,profile:0,delay:5},duration:6,
   presets:[preset('Equal parts',{profile:1}),preset('Compensate decay',{profile:2}),preset('Heavier head',{profile:2,mass:.25,frequency:90})],
   assumptions:'One underdamped mode. Two separate tests share the same command filter. A 0.40 mm equilibrium step excites free vibration. A sinusoidal force tests steady response. The split repeats a fraction of the command after a delay. Its weights sum to one. The original command lasts 80 ms.',
-  sign:'Positive error means beyond the final mark. Residual is an envelope bound after the last step. Settle time bounds the error inside ±0.020 mm. Periodic amplitude is a magnitude. The listed resonance belongs to the unfiltered force response.',
+  sign:'Positive error means beyond the final mark. Residual is an envelope bound after the last step. The settling bound gives a time by which the corner error stays within ±0.020 mm. Periodic amplitude is a magnitude. The listed resonance belongs to the unfiltered force response.',
   limit:'A second mode or drifting resonance spoils exact cancellation. The filter only acts on commanded forces. An external periodic disturbance enters downstream of it.',
   sources:[damping,forced,shaping],
   formula:eq`X=\frac{(F_0/k)|w_1+w_2e^{-i\omega d}|}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad r=\omega/\omega_n`,
@@ -190,7 +198,7 @@ const ghost=measurementRig({
     const q=inputShape(v),drive=q.harmonic(v.frequency),time=.1*t
     const native=inputShape({...v,profile:0})
     return {
-      metrics:[metric('steady','Steady amplitude','mm',drive.amplitude*1e3,5),metric('residual','Residual bound','mm',q.residual*1e3,6),metric('settle','Time within band','ms',q.settle*1e3,3),metric('duration','Command duration','ms',80+q.delay*1e3,3),metric('resonance','Unfiltered peak','Hz',q.resonance,4),metric('damped','Free oscillation','Hz',q.fd,4),metric('natural','Natural frequency','Hz',q.fn,4),metric('error','Corner error','mm',q.error(time)*1e3,5),metric('first','First step','%',100*q.first,3)],
+      metrics:[metric('steady','Steady amplitude','mm',drive.amplitude*1e3,5),metric('residual','Residual bound','mm',q.residual*1e3,6),metric('settle','Within band by','ms',q.settle*1e3,3),metric('duration','Command duration','ms',80+q.delay*1e3,3),metric('resonance','Unfiltered peak','Hz',q.resonance,4),metric('damped','Free oscillation','Hz',q.fd,4),metric('natural','Natural frequency','Hz',q.fn,4),metric('error','Corner error','mm',q.error(time)*1e3,5),metric('first','First step','%',100*q.first,3)],
       plots:[plot('Corner step response','Time','ms','Error','mm',[series('Selected command',0,100,ms=>1000*q.error(ms/1000),400),series('Single command',0,100,ms=>1000*native.error(ms/1000),400)],time*1000),
         plot('Steady periodic test','Drive frequency','Hz','Amplitude','mm',[pointSeries('Filtered drive',amplitudeSweep(v,q)),pointSeries('Unfiltered drive',amplitudeSweep(v,native))],v.frequency),
         plot('Periodic motion after settling','Time','ms','Offset','mm',[series('Steady motion',0,100,ms=>1000*drive.at(ms/1000),400)],time*1000)],

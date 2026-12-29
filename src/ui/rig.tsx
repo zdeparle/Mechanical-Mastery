@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react'
-import {ArrowDown,ArrowRight,Check,ChevronsLeft,ChevronsRight,Maximize2,Pause,Play,RotateCcw} from 'lucide-react'
+import {ArrowDown,ArrowRight,Check,ChevronDown,ChevronsLeft,ChevronsRight,Maximize2,Pause,Play,RotateCcw} from 'lucide-react'
 import type {Rig,Result,Control,Values,Plot} from '../rigs/types'
 import {drawCamera} from '../rigs/camera'
 import {Link,digits,readable} from '../core/route'
@@ -103,30 +103,50 @@ export function Instrument({b,only=false}:{b:Bench,only?:boolean}){
     {large&&<Modal title={r.title} wide close={()=>enlarge(false)}><div className="stack">{picture}<RigPlayback b={b}/><p>{result.description}</p></div></Modal>}
   </div>
 }
-export function TableReadout({plot}:{plot:Plot}){
-  const [cursor,set]=useState(0)
-  const size=Math.max(...plot.series.map(s=>s.points.length))
-  useEffect(()=>{set(0)},[size])
-  const row=Math.min(cursor,size-1)
+export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){
+  const {series,comparison,landmark}=plot
+  const independent=comparison?.by==='trace'
+  const [selection,set]=useState<number[]|'event'>([])
+  const [all,expand]=useState(false)
+  const key=plot.title+'|'+series.map(s=>s.label).join('|')
+  useEffect(()=>{set([])},[key])
+  function index(i:number){
+    const row=selection==='event'?landmark?.index:selection[independent?i:0]
+    return Math.min(row??0,series[i].points.length-1)
+  }
+  function select(i:number,next:number){
+    const rows=selection==='event'?[]:selection.slice()
+    rows[i]=next
+    set(rows)
+  }
   const value=(n:number)=>Math.abs(n)<.00001&&n!==0||Math.abs(n)>1e6?n.toExponential(3):readable(n,6)
   return <div className="stack-tight">
     <h3 className="minor">{plot.title}</h3>
     <p className="caption">{plot.xLabel} {plot.xUnit} · {plot.yLabel} {plot.yUnit}</p>
-    {size>1&&<Slider label="Sample" min={1} max={size} step={1} value={row+1} set={v=>set(v-1)}/>}
+    {comparison&&<p className="caption">{comparison.note}</p>}
+    {series.map((s,i)=>(independent||!i)&&s.points.length>1&&
+      <Slider key={s.label} label={independent?s.label+' sample':'Sample'} min={1} max={s.points.length} step={1} value={index(i)+1} set={v=>select(i,v-1)}/>)}
+    {landmark&&<div className="actions">
+      <button type="button" className="link" aria-pressed={selection==='event'}
+        onClick={()=>set(selection==='event'?[landmark.index]:'event')}>Follow {landmark.label.toLowerCase()}</button>
+      {index(0)===landmark.index&&<small>{landmark.label} · sample {landmark.index+1}</small>}
+    </div>}
     <div className="scroll"><table aria-label={plot.title+' · selected sample'}><thead><tr><th scope="col">Trace</th><th scope="col">{plot.xLabel}</th><th scope="col">{plot.yLabel}</th></tr></thead>
-      <tbody aria-live={plot.series.some(s=>s.sampleLabels)?'polite':undefined} aria-atomic="true">{plot.series.map((s,i)=>{
-        const index=Math.round(row*(s.points.length-1)/Math.max(1,size-1))
-        const pair=s.points[index],label=s.sampleLabels?.[index]
+      <tbody aria-live={playing?'off':'polite'} aria-atomic="true">{series.map((s,i)=>{
+        const at=index(i),pair=s.points[at],label=s.sampleLabels?.[at]
         return <tr key={i}><th scope="row">{s.label}{label&&<small> · {label}</small>}</th><td>{pair?value(pair[0])+' '+plot.xUnit:'—'}</td><td>{pair?value(pair[1])+' '+plot.yUnit:'—'}</td></tr>
       })}</tbody>
     </table></div>
-    <Fold title="All sample values">
-      <p className="caption">Each trace follows its own sample order. A returning curve may visit the same horizontal coordinate twice.</p>
-      {plot.series.map((s,i)=><div key={i} className="scroll table-series" role="region" tabIndex={0} aria-label={s.label}>
-        <table><caption>{s.label}</caption><thead><tr><th>#</th><th>{plot.xLabel} {plot.xUnit}</th><th>{plot.yLabel} {plot.yUnit}</th></tr></thead>
-          <tbody>{s.points.map(([x,y],i)=><tr key={i}><th scope="row">{i+1}{s.sampleLabels?.[i]&&<small> · {s.sampleLabels[i]}</small>}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
-        </table></div>)}
-    </Fold>
+    <details className="fold" onToggle={e=>expand(e.currentTarget.open)}>
+      <summary>All sample values<ChevronDown size={17} aria-hidden="true"/></summary>
+      {all&&<>
+        <p className="caption">Samples follow each trace in order. A returning curve may visit the same horizontal coordinate twice.</p>
+        {series.map((s,i)=><div key={i} className="scroll table-series" role="region" tabIndex={0} aria-label={s.label}>
+          <table><caption>{s.label}</caption><thead><tr><th scope="col">#</th><th scope="col">{plot.xLabel} {plot.xUnit}</th><th scope="col">{plot.yLabel} {plot.yUnit}</th></tr></thead>
+            <tbody>{s.points.map(([x,y],row)=><tr key={row} aria-current={index(i)===row||undefined}><th scope="row">{row+1}{s.sampleLabels?.[row]&&<small> · {s.sampleLabels[row]}</small>}{landmark?.index===row&&<small> · {landmark.label}</small>}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
+          </table></div>)}
+      </>}
+    </details>
   </div>
 }
 export function ModelNote({r,links=true}:{r:Rig,links?:boolean}){

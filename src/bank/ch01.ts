@@ -1,5 +1,7 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch01'
 import { projectileY, radians } from '../rigs/physics'
-import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -364,7 +366,7 @@ const speed=book(physics+'3-1-position-displacement-and-average-velocity',line,{
       `Total distance is ${2*fast} m in 4 s for that choice of scale. The mean is ${1.5*slow} m/s. More of the time was spent at the lower speed.`,
       {min:0,label:'Trip speed',purpose:'interpretation'})
   },
-  exit: ({pick})=>{
+  exit: practiceRetake(({pick})=>{
     const start=pick(3,5,-2,7), final=pick(-1,2,-6,1), t=pick(4,6,5,3), mid=pick(6,8,2,10)
     return calc(
       `A position sensor logs a reversal. Find average velocity over the full ${t} s interval.`,
@@ -376,7 +378,20 @@ const speed=book(physics+'3-1-position-displacement-and-average-velocity',line,{
       'Divide final position minus initial position by the elapsed time.',
       `Average velocity = (${final} − (${start})) / ${t} = ${fmt((final-start)/t)} m/s. The intermediate turn would matter for average speed.`,
       {figure:table(['Time (s)','Position (m)'],[[0,start],[1,mid],[t,final]],'Three track readings.'),label:'Average velocity'})
-  },
+  },({b})=>{
+    const start=b?-8:-3,first=b?6:-4,second=b?-4:5,run=b?3:2,wait=b?1:3,back=b?2:3
+    const stop=start+first*run,end=stop+second*back
+    const trace=[start,stop,stop,end]
+    return sketch(
+      `A microscope stage starts at x = ${start} mm. Its drive holds ${first} mm/s for ${run} s, pauses for ${wait} s, then holds ${second} mm/s for ${back} s. Sketch the position by entering the coordinate at each time mark.`,
+      'Time (s)',[0,run,run+wait,run+wait+back],'Stage position','mm',trace,[
+        [trace.map(x=>x-start),'The changes between readings fit the drive. Check the coordinate already on the display when the clock starts.','origin'],
+        [[start,stop,0,end],'The stage holds still while the lens takes a reading. What physical motion would be needed to put it back at zero?','position-velocity']],
+      'First locate the stage relative to the microscope’s zero mark.',
+      'Multiply each signed velocity by its duration. Carry each ending position into the next interval.',
+      `The first move adds ${first*run} mm to ${start} mm, placing the stage at ${stop} mm. It stays there through the pause. The return adds ${second*back} mm. The four coordinates are ${trace.join(', ')} mm.`,
+      {purpose:'calculation'})
+  }),
   transfer:twoApplications(({pick})=>{
     const pitch=pick(.1,.2,.25,.5), p=pick(160,120,90,60), n=pick(40,45,30,25)
     return calc(
@@ -612,4 +627,4 @@ const falling=book(physics+'3-5-free-fall',gravity,{
     {purpose:'model'}))
 })
 
-export default {'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter
+export default withChecks({'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter,checks)

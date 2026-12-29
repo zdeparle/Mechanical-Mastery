@@ -55,10 +55,10 @@ const episode:Episode={
     },
     {
       title:'Temperature at steady power',
-      description:'The mean convection coefficient times effective area gives 1.20 W/K. A 20 W heat load needs a temperature difference of 16.67 K. The resulting base temperature is 41.67 °C.',
+      description:'Restore 80% fin efficiency. The mean convection coefficient times the 0.060 m² effective area gives 1.20 W/K. A 20 W heat load needs a temperature difference of 16.67 K. The resulting base temperature is 41.67 °C.',
       shots:[machine(0,fins),pair(3,'source','Bare base',bare,'With fins',fins)],
       lines:[
-        'Multiply that area by the convection coefficient.',
+        say('Back at 80% efficiency, multiply 0.060 m² by the convection coefficient.', 'Back at eighty percent efficiency, multiply six hundredths of a square meter by the convection coefficient.'),
         say('Here we use 20 W/(m²·K).', 'Here we use twenty watts per square meter per kelvin.'),
         say('That buys 1.20 W of cooling per kelvin above the air.', 'That buys one point two watts of cooling per kelvin above the air.'),
         say('Divide 20 W by 1.20 W/K. The required rise is nearly 17 K.', 'Divide twenty watts by one point two watts per kelvin. The required rise is nearly seventeen kelvins.'),
@@ -78,13 +78,13 @@ const episode:Episode={
     },
     {
       title:'Test the airflow assumption',
-      description:'The smaller array at h = 30 W/(m²·K) matches the larger array at h = 20. Lowering fin efficiency or blocking airflow changes the comparison. The model has no sound or fan-speed calibration.',
+      description:'At 80% fin efficiency, the smaller array at h = 30 W/(m²·K) matches the larger one at h = 20. Both bases reach 41.67 °C. The final trial returns to the larger array at h = 20 but lowers fin efficiency to 40%. Its base reaches 50 °C.',
       shots:[sweep(0,'h','source',20,30,small),pair(2,'source','Larger array',fins,'Smaller array',fast),trace(4,0,low)],
       lines:[
         say('The smaller array needs 30 W/(m²·K).', 'The smaller array needs thirty watts per square meter per kelvin.'),
         'The two base temperatures agree.',
         'That coefficient describes heat transfer. It doesn’t specify a fan speed.',
-        'Packing fins closer can restrict airflow and change their efficiency.',
+        'Now halve the fin efficiency on the larger array. Check how much warmer the base gets.',
         'What temperature and noise measurements would you make before choosing a fan?',
         'Compare base and inlet temperatures at equal power.',
         'Record sound level from the same microphone position in both tests.',

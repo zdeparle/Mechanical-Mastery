@@ -7,7 +7,7 @@ export const slots = [
 ] as const
 export type Slot = typeof slots[number]
 export type Form = 'A' | 'B'
-export type Setup = 'primary' | 'alternate' | 'prose' | 'data'
+export type Setup = 'primary' | 'alternate' | 'workshop' | 'prose' | 'data'
 export type Answer = string | string[]
 export type Choice = { id: string; label: string }
 export type Difficulty = 1 | 2 | 3

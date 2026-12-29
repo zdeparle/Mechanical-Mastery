@@ -16,6 +16,9 @@ export function keepReading(){
   const focused=document.activeElement?.closest<HTMLDetailsElement>('details[data-reveal]')
   const active=focused&&article.contains(focused)?focused.dataset.reveal:undefined
   const shown=[...article.querySelectorAll<HTMLDetailsElement>('details[data-reveal][open]')]
+  // A fragment can focus a closed summary before the application starts.
+  // That browser action alone is not a request to switch to the reader.
+  if(!shown.length&&focused?.querySelector(':scope > summary:target'))return
   const anchor=active?focused:shown.find(d=>d.getBoundingClientRect().bottom>0)??shown.at(-1)
   if(!anchor?.dataset.reveal)return
   pending={id,opened:new Set(shown.map(d=>d.dataset.reveal!)),active,

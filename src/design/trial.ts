@@ -1,4 +1,5 @@
 import { readable } from '../rigs/format'
+import { transitionGap } from '../rigs/physics'
 import type { Rig, Result, Values } from '../rigs/types'
 
 /** Each comparison uses the settings that the learner actually submitted.
@@ -96,8 +97,8 @@ export function proposal(r: Rig, a: Trial, revised: boolean): Trial {
         // A neighboring reach can change which failure mode governs.
         // The proposed design includes its own limiting-mode prediction.
         const m = trial(r, candidate, revised)
-        const delta = m.read('slide') - m.read('tip')
-        candidate.prediction = Math.abs(delta) < 1e-8 ? 3 : delta < 0 ? 1 : 2
+        const delta = transitionGap(m.read('slide'), m.read('tip'))
+        candidate.prediction = delta === 0 ? 3 : delta < 0 ? 1 : 2
         return candidate
       }
       case '05-04':

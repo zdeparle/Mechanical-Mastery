@@ -1,6 +1,6 @@
 import {overhangDrawing,stageDrawing,trussDrawing,wrenchDrawing} from './stand'
-import { nonnegative, positive, radians, range, reactions, torque } from './physics'
-import { control, eq, fmt, metric, plot, pointSeries, preset, rig, select, series, source } from './factory'
+import { nonnegative, positive, radians, range, reactions, torque, transitionGap } from './physics'
+import { control, eq, fmt, metric, plot, level, eventGrid, pointSeries, preset, rig, select, series, source } from './factory'
 import { accent,copper,dark,ink,iris,light,mint,muted,paper,slate,tau } from './plate'
 import type { Values } from './types'
 
@@ -23,12 +23,13 @@ const wrench=rig({
   derive:'Split the pull into components along and across the handle. The first component passes through O. Only the second turns the socket. Equivalently, move along the line of pull to the point nearest O and use that distance with the full force.',
   counterexample:'A free couple has the same moment wherever it is applied. Moving an isolated force generally changes its moment.',
   solve:({angle,force,length,couple},t)=>{
-    const f=force*t,m=torque(length,f,angle),s=Math.sin(radians(angle)),d=Math.abs(s)*length
+    const f=force*t,m=torque(length,f,angle),M=transitionGap(m,-couple)
+    const s=angle===180?0:Math.sin(radians(angle)),d=Math.abs(s)*length,normal=Math.abs(angle)===90
     return {
-      metrics:[metric('M','Applied moment','N·m',m+couple),metric('arm','Shortest arm','m',d,3),metric('perpendicular','Across handle','N',s*f),metric('parallel','Along handle','N',f*Math.cos(radians(angle))),metric('pull','Pull moment','N·m',m)],
+      metrics:[metric('M','Applied moment','N·m',M),metric('arm','Shortest arm','m',d,3),metric('perpendicular','Across handle','N',s*f),metric('parallel','Along handle','N',normal?0:f*Math.cos(radians(angle))),metric('pull','Pull moment','N·m',m)],
       plots:[plot('Signed moment through a sweep','Pull angle','°','Moment','N·m',[series('Pull',-90,180,a=>torque(length,f,a),54),...(couple?[series('With couple',-90,180,a=>torque(length,f,a)+couple,54)]:[])],angle)],
-      description:`The pull at the right-hand end of a ${fmt(length)} m horizontal handle makes an angle of ${fmt(angle)}°. Its perpendicular component is ${fmt(f*s)} N. The combined moment is ${fmt(m+couple)} N·m.`,
-      feedback:Math.abs(m)<1e-9?'The pull contributes zero moment. Change the pull or turn it away from the handle and watch the shortest arm.':Math.abs(m+couple)<1e-9?'The two turning effects cancel. The force still needs a reaction at the socket.':Math.abs(s)>.9999?'At a right angle the entire pull turns the handle. This is the largest possible pull moment magnitude at this length.':`Use ${fmt(d,3)} m with the full pull, or ${fmt(f*s)} N with the full handle. ${angle>90?'The horizontal force reversed, but the turning direction did not.':'Check the turning direction before adding the couple.'}`
+      description:`The pull at the right-hand end of a ${fmt(length)} m horizontal handle makes an angle of ${fmt(angle)}°. Its perpendicular component is ${fmt(f*s)} N. The combined moment is ${fmt(M)} N·m.`,
+      feedback:m===0?'The pull contributes zero moment. Change the pull or turn it away from the handle and watch the shortest arm.':M===0?'The two turning effects cancel. The force still needs a reaction at the socket.':normal?'At a right angle the entire pull turns the handle. This is the largest possible pull moment magnitude at this length.':`Use ${fmt(d,3)} m with the full pull, or ${fmt(f*s)} N with the full handle. ${angle>90?'The horizontal force reversed, but the turning direction did not.':'Check the turning direction before adding the couple.'}`
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -92,13 +93,19 @@ const feet=rig({
   derive:'Take moments about the pin. Its unknown reaction now has no arm. The roller must balance the load moment, so moving the load past B calls for a roller force greater than the weight. Vertical equilibrium supplies the sign at A.',
   counterexample:'Add another roller under the track and there are three vertical reactions. Two equilibrium equations cannot split them. You also need the support heights and how the track deforms.',
   solve:({position,load,span},t)=>{
-    const x=position*t,{left,right}=reactions(load,span,x)
+    const x=transitionGap(position*t,span)===0?span:position*t
+    const {left,right}=reactions(load,span,x)
+    const roller=eventGrid(0,6,30,span,'Roller position')
+    const pinForce=Math.abs(left)<.005?Math.abs(left).toExponential(3):fmt(Math.abs(left))
     return {
       metrics:[metric('left','Pin A','N',left),metric('right','Roller B','N',right),metric('position','Lamp now','m',x),metric('moment','Lamp about A','N·m',-load*x,1)],
-      plots:[plot('Support loads along the track','Lamp x','m','Reaction','N',[series('Pin A',0,6,u=>reactions(load,span,u).left,30),series('Roller B',0,6,u=>reactions(load,span,u).right,30)],x)],
-      description:`At ${fmt(x)} m, the ${fmt(load)} N lamp requires a ${fmt(Math.abs(left))} N ${left<0?'downward':'upward'} force at the anchored pin and ${fmt(right)} N upward at the roller.`,
-      feedback:left<-.0001?'The lamp would lift the left end. The anchor at A pulls that end down to hold the rail level.':Math.abs(left)<.0001?'The entire load line passes through B. A is unloaded.':'Shift the lamp toward the roller. The longer moment arm about A requires more upward force at B.',
-      warning:left<-.0001?'A downward reaction requires a real anchor at A.':undefined
+      plots:[{...plot('Support loads along the track','Lamp x','m','Reaction','N',[
+        roller.trace('Pin A',u=>reactions(load,span,u).left),
+        roller.trace('Roller B',u=>reactions(load,span,u).right)
+      ],x),landmark:roller.landmark}],
+      description:`The ${fmt(load)} N lamp is at ${fmt(x,7)} m. ${left===0?'The pin is unloaded.':'The pin supplies '+pinForce+' N '+(left<0?'downward':'upward')+'.'} The roller carries ${fmt(right)} N.`,
+      feedback:left<0?'The lamp would lift the left end. The anchor at A pulls that end down to hold the rail level.':left===0?'The entire load line passes through B. A is unloaded.':'Shift the lamp toward the roller. The longer moment arm about A requires more upward force at B.',
+      warning:left<0?'A downward reaction requires a real anchor at A.':undefined
     }
   },
   paint:(p,{position,load,span},t,{baseline})=>{
@@ -144,11 +151,12 @@ const truss=rig({
   counterexample:'A horizontal pair of perfectly axial rafters has no vertical component. The limiting flat triangle is a mechanism, so this relationship diverges.',
   solve:({height,span,load},t)=>{
     const f=load*t,{rafter,chord,angle}=triangle(f,span,height)
+    const excess=transitionGap(-rafter,f)
     return {
       metrics:[metric('rafter','Each rafter','N',rafter,1),metric('chord','Tie','N',chord,1),metric('support','Each foot','N',f/2,1),metric('angle','Rafter angle','°',angle*360/tau,1)],
       plots:[plot('Axial load as the roof rises','Rise','m','Axial force','N',[series('Rafter',.5,2.5,h=>triangle(f,span,h).rafter),series('Tie',.5,2.5,h=>triangle(f,span,h).chord)],height)],
       description:`Each foot pushes up with ${fmt(f/2)} N. Each sloping bar is compressed by ${fmt(-rafter,1)} N and the horizontal tie is pulled by ${fmt(chord,1)} N.`,
-      feedback:f===0?'Start the loading sequence. The unloaded bars have zero force.':-rafter>f?'Each compressed bar now carries more than the entire roof load. Its vertical share is still only half.':'Each foot takes half the vertical load. The bottom tie prevents the inclined members from spreading the feet apart.'
+      feedback:f===0?'Start the loading sequence. The unloaded bars have zero force.':excess===0?'Each rafter is at 30°. Half its compressive force acts vertically, so its magnitude equals the entire roof load.':excess>0?'Each compressed bar now carries more than the entire roof load. Its vertical share is still only half.':'Each foot takes half the vertical load. The bottom tie prevents the inclined members from spreading the feet apart.'
     }
   },
   paint:(p,{height,span,load},t,{baseline})=>{
@@ -186,12 +194,27 @@ export function stage(v:Values,t=1) {
   range(t);range(v.position,0,4);positive(v.height);nonnegative(v.push);nonnegative(v.mu)
   const total=200+nonnegative(v.load)
   const slide=v.mu*total,tip=(400+v.load*(4-v.position))/v.height
-  const first=Math.min(tip,slide),requested=t*v.push,force=Math.min(first,requested)
-  const left=Math.max(0,(400+v.load*(4-v.position)-v.height*force)/4)
-  const mode=Math.abs(slide-tip)<1e-8?2:slide<tip?0:1
-  return {slide,tip,first,force,left,right:total-left,mode,onset:requested>=first-1e-8}
+  const first=Math.min(tip,slide),requested=t*v.push
+  const gap=transitionGap(slide,tip),mode=gap===0?2:gap<0?0:1
+  const onset=transitionGap(requested,first)>=0,force=onset?first:requested
+  const left=onset&&mode!==0?0:Math.max(0,(400+v.load*(4-v.position)-v.height*force)/4)
+  return {slide,tip,first,force,left,right:total-left,mode,onset}
 }
 const outcomes=['Sliding','Left foot lift','Simultaneous onset']
+function stageFeedback(v:Values,r:ReturnType<typeof stage>) {
+  if(!v.prediction&&!r.onset)
+    return 'Predict which comes first. Compare the force needed for sliding with the force that brings the left support reading to zero.'
+  if(r.mode===2)
+    return `Both limits coincide at ${fmt(r.first)} N. The left normal reaches zero just as friction reaches its limit. Move the lamp one step and compare again.`
+  if(v.prediction&&v.prediction-1!==r.mode)
+    return 'Compare the two thresholds. Which contact condition gives way at the smaller push?'
+  if(r.mode===0)
+    return 'Friction runs out while the left foot still carries load. '+(v.position<4?
+      'Move the lamp right to reduce the tipping threshold.':
+      v.height<3?'The lamp is over the right foot. Raise the push point to reduce the lift threshold.':
+      'The lamp is over the right foot. Would more grip change which limit comes first?')
+  return 'The left foot unloads while friction capacity remains. Increase the distance from the lamp to the right foot.'
+}
 const tipping=rig({
   id:'04-04',assembly:true,title:'The edge of the stage',
   question:'Move a spotlight right and push the stand to the right. Will it slide before the left foot lifts?',
@@ -209,11 +232,16 @@ const tipping=rig({
   counterexample:'Increasing grip can stop sliding and leave tipping as the first failure. Moving the lamp toward the right foot shortens its stabilizing arm even though the total weight is unchanged.',
   solve:(v,t)=>{
     const r=stage(v,t),label=outcomes[r.mode]
+    // Balance the moments about the right foot at the slip force.
+    const station=transitionGap(400+4*v.load,v.height*r.slide)/v.load
+    const tie=eventGrid(0,4,20,transitionGap(station,4)===0?4:station,'Equal limits')
     return {
       metrics:[metric('left','Left normal','N',r.left),metric('right','Right normal','N',r.right),metric('force','Push reached','N',r.force),metric('slide','Slip threshold','N',r.slide),metric('tip','Lift threshold','N',r.tip)],
-      plots:[plot('Competing limits','Lamp position','m','Push','N',[pointSeries('Slip',[[0,r.slide],[4,r.slide]]),series('Lift',0,4,x=>stage({...v,position:x}).tip,20),pointSeries('Command',[[0,t*v.push],[4,t*v.push]])],v.position)],
+      plots:[{...plot('Competing limits','Lamp position','m','Push','N',[
+        level('Slip',r.slide),tie.trace('Lift',x=>stage({...v,position:x}).tip),level('Command',t*v.push)
+      ],v.position),landmark:tie.landmark}],
       description:`Lamp at ${fmt(v.position)} m. A rightward push of ${fmt(r.force)} N leaves ${fmt(r.left)} N on the left and ${fmt(r.right)} N on the right. ${label} limits the push to ${fmt(r.first)} N.`,
-      feedback:!v.prediction&&!r.onset?'Predict which comes first. Compare the force needed for sliding with the force that brings the left support reading to zero.':v.prediction&&v.prediction-1!==r.mode?'Look at the smaller threshold. The stand can only stay put while both contact conditions hold.':r.mode===2?'Both limits coincide. Move the lamp one step and compare again.':r.mode===0?'Friction runs out while the left foot still carries load. Move the lamp right to reduce the tipping threshold.':'The left foot unloads while friction capacity remains. Increase the distance from the lamp to the right foot.',
+      feedback:stageFeedback(v,r),
       warning:r.onset?`${label} at ${fmt(r.first)} N. Replay stops here, before any post-limit motion.`:undefined
     }
   },
@@ -251,13 +279,15 @@ const tipping=rig({
     review:'At 3.20 m, slip begins at 320 N and lift at 440 N. With new feet and a higher push, the two thresholds become 440 N and 352 N. The left foot lifts first on the new stage. Both clear 300 N. I would measure static friction on the actual surface.',
     tradeoff:'An extra 50 mm of reach on the first stand lowers the lift threshold to 425 N. Slip still governs. On the taller stand, 3.30 m reach leaves only 17.5 N on the left foot at the specified push. Another 28 N of push lifts that foot.',
     check:(v,twist)=>{
-      if(v.load!==600||v.push!==300||Math.abs(v.mu-(twist?.55:.4))>1e-7||Math.abs(v.height-(twist?2.5:2))>1e-7)
+      if(v.load!==600||v.push!==300||v.mu!==(twist?.55:.4)||v.height!==(twist?2.5:2))
         return {pass:false,reason:`Set the lamp to 600 N, push to 300 N, μ to ${twist?'0.55':'0.40'} and height to ${twist?'2.50':'2.00'} m.`}
-      if(v.position<3.2-1e-8) return {pass:false,reason:'The lamp needs to reach at least 3.20 m from the left.'}
+      if(v.position<3.2) return {pass:false,reason:'The lamp needs to reach at least 3.20 m from the left.'}
       const r=stage(v)
       if(r.onset)return {pass:false,reason:'The stand reaches a limit at this setting. Can you recover some stabilizing moment arm?'}
       if(r.mode+1!==v.prediction)return {pass:false,reason:'The load case holds. Compare the two force thresholds to revise your prediction.'}
-      return {pass:true,reason:`${outcomes[r.mode]} at ${fmt(r.first)} N sets the limit. The command leaves ${fmt(r.first-v.push)} N before onset.`}
+      const reserve=r.first-v.push
+      const amount=reserve<.005?'a positive margin below 0.005':fmt(reserve)
+      return {pass:true,reason:`${outcomes[r.mode]} at ${fmt(r.first)} N sets the limit. The command leaves ${amount} N before onset.`}
     }
   }
 })

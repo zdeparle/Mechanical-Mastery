@@ -8,7 +8,7 @@ import {getLesson} from '../course/book'
 type Inventory={version:string,built:string,counts:Record<string,number>}
 const labels=[
   ['chapters','Chapters',12],['lessons','Written lessons',48],['models','Experiments',48],['challenges','Chapter design reviews',12],
-  ['refreshers','Math refreshers',48],['inspections','Lab predictions',48],
+  ['workedCases','Second worked examples',48],['refreshers','Math refreshers',48],['inspections','Lab predictions',48],
   ['tools','General tools',9],['calculations','Calculator setups',23],['conversions','Unit categories',44],
   ['briefs','Design briefs',24],['targets','Inverse calculations',48],
   ['families','Question families',480],['chapterForms','Chapter test forms',24],['examForms','Cumulative exam forms',2],
@@ -16,6 +16,17 @@ const labels=[
   ['readings','Scene-by-scene readers',48],['projects','Design projects',3],['films','Published narrated films',48]
 ] as const
 const checkpoints=[
+  {
+    title:'When the conditions change',
+    changes:[
+      ['/lesson/01-01/text#case','Set the speed of a sewing line','A fabric feed and a needle run on different clocks. Keep the stitches close enough, then check what changes with a second needle.'],
+      ['/lesson/11-03?step=worked#case','Check a hot window','The cool lining surrounds most of a test piece. How much of the hot window must a shield cover to reverse the net heat flow?'],
+      ['/lesson/12-01/text#case','Inspect a running fit','The fit works cold and at steady temperature. Check what happens if one part warms up more quickly.'],
+      ['/lab/10-04','Follow the operating point','In “Read the data”, follow the crossing. Open the bypass and check which way flow changes in each cooler.'],
+      ['/mistakes','Revisit a missed decision','The coach now distinguishes different setups within a topic. Finish a mixed set to see which questions still need a check.'],
+      ['/progress','Compare two answers','After a successful recheck, see the question you missed alongside the one you solved. Open a skill to find the answers behind your progress.'],
+    ]
+  },
   {
     title:'When one reading is misleading',
     changes:[
@@ -109,7 +120,7 @@ async function inventory():Promise<Inventory>{
     const calculators=await allTools()
     const setups=calculators.flatMap(t=>t.cases)
     return {version:'local',built:'',counts:{tools:calculators.length+1,calculations:setups.length,examples:setups.reduce((n,s)=>n+s.examples.length,0),conversions:quantities.length,chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
-      refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
+      workedCases:lessons.filter(l=>l.comparison).length,refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
       contrasts:Object.values(changes).reduce((n,change)=>n+change.conditions.length,0),
       targets:Object.keys(targets).length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
       stepChecks:skills.reduce((n,s)=>n+stepChecks(s.id).length,0),comparisons:skills.reduce((n,s)=>n+contrastFor(s.id).length,0)/2,

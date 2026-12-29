@@ -88,3 +88,28 @@ These are the specific distinctions or corrections made in the instruments. The 
 | 12-02 | Correct bias before applying measurement uncertainty. Keep an inspected part separate from the drawing stack. | A 0.12 mm reading can imply a true interval of 0.09–0.13 mm. |
 | 12-03 | Count full perimeter paths on each side of the pocket, using the thinnest possible wall. | A passing outside fit can be short by 0.08975 mm per side. |
 | 12-04 | Hold comparison-fixture data fixed. Sweep the production corners separately and flag extrapolation above the fixture range. | A 75 °C prediction needs a new hot-soak check. |
+
+## Comparing readings at the same instant
+
+In **Read the data**, the sample number refers to a common coordinate unless the table explains a different convention. Reference levels are evaluated at every sampled position. A constant 0.50 mm limit beside the rail reading belongs to the same camera position as both orientations. Repeated positions on a jump remain distinct. Sample 41 in the printer release now gives +0.352472 mm against a +0.352543 mm bound at 10 ms. Taking the next envelope sample at 10.5 ms had put the reading above its own bound.
+
+Use **Follow operating point** in `/lab/10-04` to keep the selected row at the solved intersection of the pump and circuit. The two heads are computed independently at that flow. The sweep retains ordinary points on either side. Manual sample selection releases the lock. This action never sets a control or edits the saved run.
+
+| Experiment | Point to follow |
+| --- | --- |
+| 04-02 | Lamp over the roller, where the pin reaction vanishes |
+| 04-04 | Position where sliding and lift would start together, if reachable |
+| 06-03 | Actual camera position in both the moving-load comparison and the stationary shape |
+| 08-03 | Joint separation, when it falls in the displayed load range |
+| 10-04 | Pump and circuit crossing at a nonzero drive speed |
+| 11-03 | Wall temperature, at which net radiation vanishes for both finishes |
+
+The two camera motion examples in 02-01 and 02-02 keep distinct sample controls for the full move and the chosen measurement window. Loading and unloading in 05-02 also use separate controls. Component arrows share an origin and a tip index. The gas comparison follows an equal fraction of each path. The interval display compares lower bounds together and upper bounds together. Each exception is explained alongside the readings.
+
+The [grid tests](../tests/rigs/instruments.test.ts) check matching coordinates and valid event markers across every experiment. The [table tests](../tests/rigs/table.test.ts) independently recover the pump crossing, zero clamp, equal thresholds, camera sag and thermal balance. The [browser tests](../tests/browser/trace-samples.spec.ts) follow those rows by keyboard and compare values between ordinary ticks. Full tables mount on demand. Playback suppresses live announcements until the reader pauses.
+
+## Physical boundaries
+
+- In 04-04 the 600 N lamp at 3.60 m and a 2 m push height give a lift threshold of 320 N. At μ = 0.40 the 800 N normal force also gives a slip threshold of 320 N. The original brief fixes μ. Even a very small change can reverse a prediction. The [onset checks](../tests/rigs/onset.test.ts) test simultaneous and single events, 1,046,115 combinations of stand settings and 1,933 reachable Euler load thresholds.
+- In 05-02 an ideal material with E = 100 GPa reaches its 140 MPa yield point at 0.14% strain. Loading exactly to first yield gives zero permanent extension. The [contact and yield checks](../tests/rigs/contact-and-yield.test.ts) include 461 exact yield cases, 1,353 load positions directly over the roller and force and moment balances.
+- On the engine at 25% of a cycle with 90% heat recovery, the gas has received about 311.792 J. The store supplied about 280.613 J. The remaining 31.179 J came from the hot reservoir. The external meters now distinguish energy supplied so far from the full cycle. The [energy checks](../tests/rigs/record-points.test.ts) test the combined store and gas balance at 33 positions and three recovery settings. They also cover the printer envelope and an exact elastic stress limit.

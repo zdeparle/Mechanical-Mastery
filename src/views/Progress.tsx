@@ -17,14 +17,17 @@ import {ReviewItem,statusText} from '../ui/problem'
 import {RunIndex} from './Lab'
 import {ResultList,InProgress} from './Practice'
 import {setupLabel} from '../bank'
-import {recoverySummary} from '../recovery/cases'
+import {casebook,recoverySummary} from '../recovery/cases'
+import {pairedAnswers,milestones} from '../core/learningChanges'
+import {AnswerHistory,RecentChanges} from './AnswerHistory'
 import {Select,useAsync} from '../ui/controls'
 
 function SkillEvidence({e}:{e:Evidence}){
   const id=e.skill,worked=e.rows.filter(r=>attempted(r)).length
   const help=new Set(e.rows.filter(r=>r.hints||r.reveal).map(r=>r.question))
   const retries=e.rows.filter(r=>attempted(r)&&r.try>1)
-  const confirmed=e.eligible.find(r=>r.at===e.retained&&e.newApplications.includes(r))
+  const {retained:confirmed}=milestones(e)
+  const pairs=pairedAnswers(casebook({[id]:e}))
   const delayed=e.delayed.filter(r=>e.newApplications.includes(r))
   return <div className="page narrow flow problem">
     <Back href="/progress">Progress</Back>
@@ -40,6 +43,7 @@ function SkillEvidence({e}:{e:Evidence}){
       {e.repair&&<p className="inkline">A recent response suggests another check would help. Your earlier evidence still counts.</p>}
     </div>
     <div className="actions"><Action href={(e.repair?'/repair/':e.rows.length?'/review/':'/quiz/')+id}>{e.repair?'Check that step':'Test myself'}</Action><Link href={'/lesson/'+id}>Open lesson</Link><Link href={'/lab/'+id}>Try the lab</Link><Link href={'/practice/fault?case=s'+id}>Diagnose a fault</Link></div>
+    <AnswerHistory e={e} pairs={pairs}/>
     <section className="stack head-rule">
       <h2>Behind the result</h2>
       <p>{worked} graded {worked===1?'response':'responses'}. {e.eligible.length} fresh, correct first {e.eligible.length===1?'attempt':'attempts'} across {e.families.length} problem {e.families.length===1?'family':'families'} without help.</p>
@@ -76,7 +80,7 @@ export function Shelf(){
     {!projects.length&&!designs.length&&!earned.length&&<p>Save your first design to replay it here. Keep a failed run too, so you can see what fixed it.</p>}
     {earned.length>0&&<Link href={'/lab/06-03?run='+earned[0].id}>Night shoot · Replay the shot</Link>}
     {designs.map(({value:d,key,at})=>d&&<Fold key={key} title={d.title+' / '+(d.passed?'Meets brief':'Needs revision')}>
-      <p className="fine">{shortDate(at)} · {d.twist?'Changed requirement':'Original brief'}</p>
+      <p className="fine">{shortDate(at)} · {d.twist?'Changed requirement':'Original brief'} · As submitted</p>
       {d.assessment&&<p>{[d.assessment.comparison,d.assessment.calculation,d.assessment.tested].filter(Boolean).length} of 3 decisions supported by the evidence{d.assessment.supported?' · Used guidance':''}.</p>}
       {d.decision&&<p>{d.decision}</p>}{d.evidence&&<p>{d.evidence}</p>}
       {d.assumption&&<p>{d.assumption}</p>}{d.test&&<p>{d.test}</p>}
@@ -96,7 +100,8 @@ export function Progress({id}:{id:string}){
   const book=useBook()
   const [filter,set]=useState('all')
   if(id)return <SkillEvidence e={book[id]}/>
-  const m=summary(book),due=reviewList(book,48),rechecks=recoverySummary(book)
+  const notes=casebook(book)
+  const m=summary(book),due=reviewList(book,48),rechecks=recoverySummary(book,notes)
   const touched=Object.values(book).filter(e=>e.last)
   return <div className="page flow">
     <Tag>Progress / Your evidence</Tag>
@@ -126,6 +131,7 @@ export function Progress({id}:{id:string}){
           {rechecks.repeated>0&&<p><Link href="/mistakes?view=repeated&resolved=1">Compare {rechecks.repeated} entries with a repeated clue</Link>. A short prerequisite check can help narrow down what happened.</p>}
           <Link href="/mistakes">Mistake notebook</Link>
         </section>
+        <RecentChanges pairs={pairedAnswers(notes)}/>
         <InProgress/><ResultList/>
         <Shelf/><RunIndex/>
       </div>

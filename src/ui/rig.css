@@ -8,6 +8,8 @@
 .rigplay .row input{flex:1}
 .rigplay output{min-width:3.5em;text-align:right}
 .table-series{max-height:20rem;overscroll-behavior:contain;margin-top:.8rem}
+.table-series tr[aria-current=true]>*{font-weight:700;background:var(--wash)}
+.table-series tr[aria-current=true]>th{box-shadow:inset 3px 0 var(--accent)}
 .table-series caption{font-family:var(--mono);text-align:left;padding:.6rem 0}
 table caption{text-align:left}
 .instrument .ledger{gap:.97rem 1.12rem}

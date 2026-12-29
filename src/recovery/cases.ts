@@ -46,6 +46,7 @@ function responseFits(from:Item,to:Item) {
   if (from.kind==='single')return true
   if (from.kind==='number')return to.kind==='number'||to.kind==='vector'
   if (from.kind==='vector')return to.kind==='vector'&&to.fields.length>=from.fields.length
+  if (from.kind==='order')return to.kind==='order'&&to.choices.length>=from.choices.length
   return from.kind===to.kind
 }
 
@@ -186,8 +187,8 @@ export function casebook(book:Book,resolved:ReadonlySet<string>=new Set()):Entry
 
 /** Counts are per graded fresh first miss. One follow-up may speak to
  * multiple earlier misses. This is neither a skill count nor a gain score. */
-export function recoverySummary(book:Book) {
-  const entries=casebook(book).filter(e=>e.fresh)
+export function recoverySummary(book:Book,notebook:readonly Entry[]=casebook(book)) {
+  const entries=notebook.filter(e=>e.fresh)
   return {missed:entries.length,checked:entries.filter(e=>e.status==='checked').length,
     regressed:entries.filter(e=>e.status==='regressed').length,
     repeated:entries.filter(e=>e.repeated).length,certain:entries.filter(e=>e.certain).length}

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Try `/lesson/06-03`, `/tools/beam`, `/tools/converter?unit=mm&to=in`, `/lesson/01-01`, `/lab/04-01`, `/practice`, `/practice/fault?case=s06-03` and `/projects`. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
+Open the URL printed by Vite. Try `/lesson/06-03`, `/lesson/06-03?step=worked#case`, `/lesson/11-03/text#case`, `/tools/beam`, `/tools/converter?unit=mm&to=in`, `/lesson/01-01`, `/lab/04-01`, `/practice`, `/practice/fault?case=s06-03` and `/projects`. Every lesson has a second worked example. In the shelf test, compare two loading patterns with identical support readings. In the vacuum chamber, change how much of the window the part can see. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
 
 ## Verify a change
 

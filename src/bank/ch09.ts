@@ -1,3 +1,5 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch09'
 
 import { ideal, gasConstant } from '../rigs/physics'
 import { carnot, entropyGain, linearWork, stored } from './relations'
@@ -787,4 +789,4 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
   }),
 })
 
-export default {'09-01':states,'09-02':gas,'09-03':balance,'09-04':engine} satisfies Chapter
+export default withChecks({'09-01':states,'09-02':gas,'09-03':balance,'09-04':engine} satisfies Chapter,checks)

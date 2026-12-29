@@ -15,6 +15,7 @@ import {
   noteId,
   pinned,
   readDraft,
+  replayChanges,
   snapshot,
   standing,
   type Draft,
@@ -345,4 +346,24 @@ test('typing reuses the chapter ledger, while review and linked-run revisions re
   assert.equal(latest.score.points, 0)
   assert.deepEqual(latest.rows[0].values, r.defaults)
   assert.equal(read([], []).rows.length, 0)
+})
+
+test('a corrected fixed setting leaves the old stage decision on file beside the new result', async () => {
+  const r = await loadRig('04-04')
+  const e = evaluate(r, {...r.challenge!.answer, position:3.6, mu:.40000001, prediction:2})
+  const d = snapshot(e, {...blank(),basis:e.a.values}, 'stage', 'shaft', r.id, 'Outboard lamp')
+  const replay = (s:Review)=>inspectSaved(r,history(r,[entry(s)],[])[0])
+  const old = {...d,passed:true,assessment:{...d.assessment!,feasible:true,calculation:true}}
+  const text = JSON.stringify(old)
+  const restored = replay(old)
+  assert.deepEqual(replayChanges(replay(d)),[])
+  assert.deepEqual(replayChanges(restored),[
+    {check:'Design constraints',original:true,current:false},
+    {check:'Calculation',original:true,current:false}
+  ])
+  assert.deepEqual(replayChanges({...restored,assessment:undefined}),[
+    {check:'Design constraints',original:true,current:false}
+  ])
+  assert.equal(JSON.stringify(old),text)
+  assert.equal(standing(r,[restored]).original,false)
 })

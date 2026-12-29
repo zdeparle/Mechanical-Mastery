@@ -1,6 +1,6 @@
 {
   "id": "02-04",
-  "version": "a21c05f114f9c4f7",
+  "version": "cb1a1a19f98c2366",
   "title": "A move the motor can follow",
   "chapters": [
     {
@@ -110,7 +110,7 @@
         "That version uses all the available braking acceleration.",
         "To minimize peak speed, share the whole trip as evenly as possible.",
         "Three equal markers would need ⅔ m/s each.",
-        "Try 0.66, 0.67 and 0.67 m/s. The sum still reaches two."
+        "On the sliders, try 0.66, 0.67 and 0.67 m/s. The sum is still two."
       ],
       "figure": {
         "camera": "diagram",
@@ -163,11 +163,11 @@
     },
     {
       "title": "A bound before trial and error",
-      "description": "Even with continuous marker settings the greatest displacement is 1.3125 m. The actual 0.01 m/s dial increments restrict the outer settings to 0.52 m/s, yielding 1.305 m.",
+      "description": "Enter 0.525, 0.70 and 0.525 m/s to reach the greatest displacement of 1.3125 m. Using only the 0.01 m/s slider steps limits the outer markers to 0.52 m/s and the stop to 1.305 m.",
       "lines": [
         "The outer velocities can reach at most 0.525 m/s.",
         "Even with perfect adjustment, that gives just over 1.31 m.",
-        "With the actual dial steps we stop a little shorter.",
+        "Type the outer values to reach that limit. The sliders alone stop a little short.",
         "Ask for a longer take or bring the target closer."
       ],
       "figure": {

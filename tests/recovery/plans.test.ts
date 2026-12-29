@@ -172,7 +172,7 @@ test('the full seed cycle has a readable possible cause for every tagged respons
       seen.add(title);applications.set(id,seen)
     }else titles.add(title)
   }
-  assert.equal(titles.size,244)
+  assert.equal(titles.size,288)
   assert.equal(applications.size,48)
   assert.ok([...applications.values()].every(names=>names.size===2))
   assert.equal(stepFor('unknown-token').cause,'unknown')

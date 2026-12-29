@@ -8,6 +8,8 @@ import katex from 'katex'
 import {chapters,skills,courseVersion} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
 import {guideFor as coachFor,trialReading} from '../src/course/coach'
+import {followUpSeeds} from './seeds'
+import {setupTopics} from '../src/course/coach/setups'
 import {investigation} from '../src/core/fault'
 import {checkStep,stepChecks} from '../src/course/stepFeedback'
 import {targets} from '../src/course/targets'
@@ -35,7 +37,7 @@ function visit(id:string){
   active.delete(id);complete.add(id)
 }
 const counts={...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
-  faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
+  workedCases:0,faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
@@ -54,6 +56,12 @@ for(const s of skills){
   const {rig:r,guide:g}=l
   assert(g,'No guide for '+s.id)
   assert.equal(g.id,s.id)
+  const c=l.comparison
+  assert(c&&c.id===s.id&&c.title&&c.scene&&c.estimate&&c.steps.length>=2&&c.check,'No worked contrast for '+s.id)
+  assert(c.pivot.prompt&&c.pivot.clue&&c.pivot.right!==c.pivot.other&&c.pivot.why)
+  assert(c.source.label&&new URL(c.source.url).protocol==='https:',s.id+' source')
+  if(c.connection)assert(graph.has(c.connection)&&c.connection<c.id,s.id+' earlier lesson')
+  counts.workedCases++
   assert(stepChecks(s.id).length,s.id+' needs calculation feedback')
   for(const [candidate,question] of stepChecks(s.id)){
     const check=checkStep(g,candidate.toString())
@@ -115,6 +123,10 @@ for(const s of skills){
     assert(Math.abs(reading.value-p.trial.expected)<1e-9*Math.max(1,Math.abs(p.trial.expected)),p.id+' coach trial failed')
   }
   assert(slots.every(slot=>coach.probes.some(p=>p.topic===coach.topics[slot])))
+  for(const [key,rule] of Object.entries(setupTopics).filter(([k])=>k.startsWith(s.id+'-'))){
+    assert(coach.probes.some(p=>p.topic===rule.topic),'No coach comparison for '+key)
+    for(const signal of rule.signals??[])assert(coach.probes.some(p=>p.patterns.includes(signal)),'Unknown coach signal '+key+'/'+signal)
+  }
   counts.coached++
   let ambiguous=false
   for(const j of [0,1,2]){
@@ -154,7 +166,7 @@ for(const s of skills){
     }
   }
   for(const slot of slots){
-    for(const form of forms)for(const seed of [0,1,2,31,104729]){
+    for(const form of forms)for(const seed of [0,...followUpSeeds]){
       const item=await getItem(s.id,slot,seed,form)
       assert.equal(item.skill,s.id)
       assert(l.families.includes(item.id))
@@ -184,7 +196,9 @@ counts.families=ids.size
 counts.probes=probes.size
 counts.setups=settings.size
 assert.equal(counts.faults,skills.length)
+assert.equal(counts.workedCases,skills.length)
 assert.equal(counts.coached,skills.length)
+for(const key of Object.keys(setupTopics))assert(settings.has(key),'Missing coach setup '+key)
 for(const s of skills)for(const slot of slots)for(const key of setupIds(s.id,slot))assert(settings.has(key),'Missing setup '+key)
 assert.equal(counts.families,480);assert.equal(counts.challenges,12)
 assert(!similar.size,'Repeated stems between families · '+[...similar].join(', '))

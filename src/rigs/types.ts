@@ -34,6 +34,10 @@ export interface Plot {
   yLabel: string
   yUnit: string
   series: Series[]
+  /** If absent, all traces have one point at the same x for each row. */
+  comparison?: { by: 'trace' | 'step'; note: string }
+  /** A solved event on the shared sample grid. The index starts at zero. */
+  landmark?: { index: number; label: string }
   /** Position on the horizontal axis in xUnit, e.g. the current scrub time. */
   cursor?: number
 }

@@ -1,4 +1,4 @@
-import {ask,guide,trial,via} from '../author'
+import {ask,compare,guide,trial,via} from '../author'
 
 export default [
 guide('10-01',
@@ -38,6 +38,12 @@ guide('10-01',
 guide('10-02',
   'inversion boundary time boundary inversion density time inversion density reference',
   via('01-03','Track how much passes a section during one second. Volume per second and distance per second need different units.'),
+  compare('equal-volume',
+    'Two full tubes discharge equal volumes of water in ten seconds at steady rates. Tube B has three times the clear area of A. During the test, which tube passes a longer column of water?',
+    'A passes a column three times as long.','B passes a column three times as long.',
+    'Displaced volume equals area times the distance traveled at the mean speed. The broader tube needs a shorter column to deliver the same volume.',
+    'Give each branch 6 L/min and use bores of 10 and 20 mm. This time the area ratio is four. Compare the distances at the two mean speeds over one second.',
+    trial({boreA:10,boreB:20},'a',.0001/(Math.PI*.005**2),'m/s')),
   ask('inversion area-scale steady flow-speed',
     'Two round hoses carry equal steady volume flows. Hose B has twice the internal diameter of A. How does the mean speed in B compare?',
     'One quarter as fast','Half as fast',

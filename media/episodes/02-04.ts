@@ -16,6 +16,7 @@ const episode:Episode={
     {set:{...balanced,v1:.66,v2:.67,v3:.67},expect:{stop:2,peak:.67,acceleration:.67}},
     {set:{...balanced,v1:.66,v2:.66,v3:.66},expect:{stop:1.98,peak:.66}},
     {set:{...short,v1:.52,v2:.7,v3:.52},expect:{stop:1.305,acceleration:.69333333}},
+    {set:{...short,v1:.525,v2:.7,v3:.525},expect:{stop:1.3125,acceleration:.7}},
   ],
   scenes:[
     {
@@ -79,7 +80,7 @@ const episode:Episode={
         'That version uses all the available braking acceleration.',
         'To minimize peak speed, share the whole trip as evenly as possible.',
         say('Three equal markers would need ⅔ m/s each.', 'Three equal markers would need two thirds of a meter per second each.'),
-        say('Try 0.66, 0.67 and 0.67 m/s. The sum still reaches two.', 'Try zero point six six, zero point six seven and zero point six seven meters per second. The sum still reaches two.'),
+        say('On the sliders, try 0.66, 0.67 and 0.67 m/s. The sum is still two.', 'On the sliders, try zero point six six, zero point six seven and zero point six seven meters per second. The sum is still two.'),
       ],
     },
     {
@@ -95,12 +96,12 @@ const episode:Episode={
     },
     {
       title:'A bound before trial and error',
-      description:'Even with continuous marker settings the greatest displacement is 1.3125 m. The actual 0.01 m/s dial increments restrict the outer settings to 0.52 m/s, yielding 1.305 m.',
+      description:'Enter 0.525, 0.70 and 0.525 m/s to reach the greatest displacement of 1.3125 m. Using only the 0.01 m/s slider steps limits the outer markers to 0.52 m/s and the stop to 1.305 m.',
       shots:[trace(0,0,short),machine(2,{...short,v1:.52,v2:.7,v3:.52})],
       lines:[
         say('The outer velocities can reach at most 0.525 m/s.', 'The outer velocities can reach at most zero point five two five meters per second.'),
         say('Even with perfect adjustment, that gives just over 1.31 m.', 'Even with perfect adjustment, that gives just over one point three one meters.'),
-        'With the actual dial steps we stop a little shorter.',
+        'Type the outer values to reach that limit. The sliders alone stop a little short.',
         'Ask for a longer take or bring the target closer.',
       ],
     },

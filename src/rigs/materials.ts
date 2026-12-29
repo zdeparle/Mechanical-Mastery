@@ -1,5 +1,5 @@
 import { axial, nonnegative, positive, range, shaft, transitionGap } from './physics'
-import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, series, source } from './factory'
+import { control, eq, fmt, measurementRig, metric, plot, level, pointSeries, preset, series, source } from './factory'
 import type { Point, Values } from './types'
 
 const elasticity=source('OpenStax University Physics I §12.3, stress and strain','https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus')
@@ -42,13 +42,15 @@ const coupon=measurementRig({
  */
 export function tensileCycle(E:number,yieldStress:number,peak:number,t:number) {
   const threshold=positive(yieldStress)/positive(E)
-  const maxStress=Math.min(yieldStress,E*nonnegative(peak))
-  const permanent=Math.max(0,peak-threshold)
+  const pastYield=transitionGap(nonnegative(peak),threshold)
+  const maxStress=pastYield<0?E*peak:yieldStress
+  const permanent=Math.max(0,pastYield)
   const loading=range(t)<=.5
   const strain=loading?2*t*peak:permanent+2*(1-t)*maxStress/E
-  const stress=loading?Math.min(E*strain,yieldStress):2*(1-t)*maxStress
+  const current=transitionGap(strain,threshold)
+  const stress=loading?(current<0?E*strain:yieldStress):2*(1-t)*maxStress
   return {strain,stress,loading,threshold,permanent,maxStress,elastic:stress/E,
-    plastic:loading?Math.max(0,strain-threshold):permanent}
+    plastic:loading?Math.max(0,current):permanent}
 }
 const recovery=measurementRig({
   id:'05-02',title:'The mark that stays behind',
@@ -72,9 +74,9 @@ const recovery=measurementRig({
     if(z.permanent)curve.push([v.peak,v.yield])
     return {
       metrics:[metric('stress','Current stress','MPa',z.stress/1e6,3),metric('strain','Current strain','%',z.strain*100,5),metric('plastic','Plastic strain so far','%',z.plastic*100,5),metric('yield','Yield strain','%',z.threshold*100,5),metric('set','Final extension','mm',z.permanent*v.length,5),metric('peak','Peak stress','MPa',z.maxStress/1e6,3)],
-      plots:[plot('Load and release','Strain','%','Stress','MPa',[pointSeries('Loading',curve),pointSeries('Unloading',[[v.peak,z.maxStress/1e6],[100*z.permanent,0]])],100*z.strain)],
+      plots:[plot('Load and release','Strain','%','Stress','MPa',[pointSeries('Loading',curve,curve.length===3?['Start','First yield','Peak strain']:['Start','Peak strain']),pointSeries('Unloading',[[v.peak,z.maxStress/1e6],[100*z.permanent,0]],['Peak strain','Released'])],100*z.strain,{by:'trace',note:'Loading runs from zero to peak strain. Unloading starts at the peak and ends at zero stress. Choose a point on each path.'})],
       description:`The coupon is ${z.loading?'loading':'unloading'} at ${fmt(z.stress/1e6,3)} MPa. At zero load its gauge will be ${fmt(v.length*(1+z.permanent),5)} mm long.`,
-      feedback:z.permanent<1e-12?'The peak reaches at most the first yield point. All extension is recoverable under the stated loading law.':z.loading&&z.plastic===0?'The coupon is still elastic at this instant. Watch the stress as the commanded strain crosses first yield.':`Only ${fmt(z.maxStress/(v.modulus*1e9)*100,5)}% strain recovers from the peak. The rest remains after unloading.`
+      feedback:z.permanent===0?'The peak reaches at most the first yield point. All extension is recoverable under the stated loading law.':z.loading&&z.plastic===0?'The coupon is still elastic at this instant. Watch the stress as the commanded strain crosses first yield.':`Only ${fmt(z.maxStress/(v.modulus*1e9)*100,5)}% strain recovers from the peak. The rest remains after unloading.`
     }
   }
 })
@@ -156,8 +158,8 @@ const twist=measurementRig({
     const z=driveShaft(v,t),stress=z.stress/1e6,rate=(outer:number)=>driveShaft({...v,outer},t)
     return {
       metrics:[metric('stress','Peak shear','MPa',stress,3),metric('twist','Angular lag','°',z.degrees,4),metric('mass','Shaft mass','kg',z.mass,4),metric('wall','Wall thickness','mm',z.wall*1000,3),metric('inner','Bore','mm',z.inner*1000,3),metric('J','Polar moment','mm⁴',z.J*1e12,2)],
-      plots:[plot('Separate design limits','Outside diameter','mm','Fraction of limit','',[series('Shear',14,32,d=>rate(d).stress/65e6),series('Twist',14,32,d=>rate(d).degrees/2),pointSeries('Limit',[[14,1],[32,1]])],v.outer),plot('Twist along the shaft','Station','m','Angle','°',[pointSeries('Angular lag',[[0,0],[v.length,z.degrees]])])],
-      description:`At ${fmt(v.torque*t)} N·m, peak shear is ${fmt(stress,3)} MPa and angular lag is ${fmt(z.degrees,4)}°. The ${fmt(v.outer)} mm shaft weighs ${fmt(z.mass,4)} kg.`,
+      plots:[plot('Separate design limits','Outside diameter','mm','Fraction of limit','',[series('Shear',14,32,d=>rate(d).stress/65e6),series('Twist',14,32,d=>rate(d).degrees/2),level('Limit',1)],v.outer),plot('Twist along the shaft','Station','m','Angle','°',[pointSeries('Angular lag',[[0,0],[v.length,z.degrees]])])],
+      description:`At ${fmt(v.torque*t)} N·m, peak shear is ${fmt(stress,3)} MPa and angular lag is ${fmt(z.degrees,4)}°. The ${fmt(v.outer)} mm shaft has a mass of ${fmt(z.mass,4)} kg.`,
       feedback:!v.torque||!t?'With no torque the coupling has no angular lag. Advance the load to compare the two limits.':transitionGap(stress,65)>0?'The section is over the shear criterion. Shortening it cannot lower this stress. Increase polar moment or reduce torque.':transitionGap(z.degrees,2)>0?'The shear check passes. The coupling still lags too far. Test a larger diameter at the required shaft length.':'Both elastic criteria pass at this torque. Check the mass before removing more material.',
       warning:transitionGap(stress,65)>0?'Elastic trial above the 65 MPa exercise limit. No failure or permanent deformation is predicted here.':undefined
     }
@@ -171,7 +173,7 @@ const twist=measurementRig({
     review:'A solid 24 mm drive gives 36.84 MPa and 1.759° at 2.823 kg. For the longer drive I keep a 32 mm envelope and bore it to 25.6 mm. That gives 36.86 MPa and 1.815° at 2.484 kg. I would check the wall at the coupling and measure lag under torque before accepting the design.',
     tradeoff:'A 23.5 mm solid shaft weighs 2.707 kg and twists 1.914°. On the longer drive, keeping the 80% bore ratio and trimming the outside to 31.5 mm cuts mass to 2.407 kg. Twist rises to 1.933°, leaving little allowance for further softening.',
     check:(v,twist)=>{
-      if(v.modulus!==80||Math.abs(v.length-(twist?1.1:.8))>1e-9||v.torque!==(twist?140:100))
+      if(v.modulus!==80||v.length!==(twist?1.1:.8)||v.torque!==(twist?140:100))
         return {pass:false,reason:twist?'Set 140 N·m over 1.10 m and restore G to 80 GPa.':'Use 100 N·m, 0.80 m and G = 80 GPa.'}
       if(!twist&&v.outer>26)return {pass:false,reason:'The original housing limits the outside diameter to 26 mm.'}
       const q=driveShaft(v)

@@ -20,6 +20,13 @@ function namedActions(item:Diagram) {
       'Weight (down)','Normal from bed (up)',
       item.stem.includes('accelerates left')?'Static friction from bed (left)':'Static friction from bed (right)',
     ]
+    case 'puck':{
+      const groups=item.stem.match(/(\d+) cm to the (left|right) and (\d+) cm (above|below)/)
+      assert.ok(groups)
+      const [,run,side,rise,sense]=groups
+      const angle=Number((Math.atan2(Number(rise),Number(run))*180/Math.PI).toPrecision(5))
+      return ['Weight (down)','Table reaction (up)','Cord tension ('+angle+'° '+sense+' the '+side+'ward horizontal)']
+    }
     case 'sled':{
       let direction:string
       if(item.figure?.kind==='table') {
@@ -70,6 +77,10 @@ test('readable forces determine one valid diagram despite option shuffling and s
   const cases=new Map<string,Diagram>()
   for(const [skill,slot] of plans) for(const form of ['A','B'] as const) for(let seed=0;seed<20;seed++){
     const item=await getItem(skill,slot,seed,form)
+    if(skill==='03-01'&&slot==='exit'&&item.setup==='alternate'){
+      assert.equal(item.kind,'number')
+      continue
+    }
     assert.ok(item.kind==='fbd')
     cases.set(scenarioId(item),item)
     item.choices.forEach(direction)
@@ -95,7 +106,7 @@ test('readable forces determine one valid diagram despite option shuffling and s
     assert.ok(grade(legacy,answer).correct)
     assert.equal(grade(legacy,answer.slice(1)).status,'partial')
   }
-  assert.equal(cases.size,10)
+  assert.equal(cases.size,12)
   let subsets=0
   for(const diagram of cases.values()){
     let passing=0
@@ -200,7 +211,7 @@ test('unanchored pads cannot sustain tension while a floor anchor can',async()=>
 })
 
 test('guided load sharing, beam cuts and fixed wall moments respect the support models',async()=>{
-  for(const [seed,k1,k2,p] of [[0,8,16,6],[1,12,24,9],[2,20,40,12]]){
+  for(const [seed,k1,k2,p] of [[0,8,16,6],[1,12,24,9],[8,20,40,12]]){
     const item=await getItem('05-03','debug',seed)
     const travel=p/(k1+k2)
     assert.ok(grade(item,[String(travel*k1),String(travel*k2)]).correct)
@@ -208,7 +219,7 @@ test('guided load sharing, beam cuts and fixed wall moments respect the support 
   }
   // Use the left segment for both readings. The worked solution calculates
   // bending moment from the other end, which must give the same result.
-  for(const [seed,L,load] of [[0,6,180],[1,4,240],[2,8,360]]){
+  for(const [seed,L,load] of [[0,6,180],[1,4,240],[8,8,360]]){
     const cut=await getItem('06-01','apply',seed)
     const left=2*load/3, shear=left-load
     const moment=left*L/2-load*(L/2-L/3)

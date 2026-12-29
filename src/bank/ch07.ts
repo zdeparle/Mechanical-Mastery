@@ -1,6 +1,8 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch07'
 
 import { angular } from '../rigs/physics'
-import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -65,7 +67,7 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     'The angular acceleration is nonzero and the marker is away from the axis.',
     'At the first instant, αr changes the speed along the tangent. The radial term ω²r starts at zero and grows as the rotation speeds up.',
     {purpose:'interpretation'})),
-  exit:({pick})=>{
+  exit:practiceRetake(({pick})=>{
     const w=pick(6,12,10), alpha=pick(4,2,3), t=pick(3,4,2)
     const theta=w*t+alpha*t*t/2
     return calc(
@@ -77,7 +79,19 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
       'Multiply the mean of the initial and final angular velocities by the duration.',
       `The rate grows from ${w} to ${w+alpha*t} rad/s. The mean is ${w+alpha*t/2} rad/s, so the pulley turns through ${theta} rad.`,
       {source:physics+'10-2-rotation-with-constant-angular-acceleration',label:'Angle swept'})
-  },
+  },({b})=>{
+    const rpm=b?180:120,dt=b?4:2,mm=b?60:150
+    const omega=rpm*Math.PI/30,alpha=omega/dt,r=mm/1000,tangent=alpha*r,inward=omega**2*r
+    return vector(
+      `A tape drive slows uniformly from ${2*rpm} rpm to ${rpm} rpm in ${dt} s without reversing. A paint mark sits ${mm} mm from the fixed axle. Just before the slowing interval ends, what are the magnitudes of the mark’s tangential and inward accelerations?`,
+      [['Tangential','m/s²',tangent,{min:0}],['Inward','m/s²',inward,{min:0}]],[
+        [[inward,tangent],'The component along the rim changes speed. The one toward the axle bends the path. Check which value belongs in each field.','axis'],
+        [[tangent,r*omega],'The second entry is the speed along the rim in meters per second. A second factor of angular speed converts it to inward acceleration.','dimension']],
+      'The speed changes throughout the interval. Which part of acceleration depends on the speed at the requested instant?',
+      'Convert rpm to rad/s. Find the rate of change of angular velocity over the interval, then evaluate r|α| and rω².',
+      `At the last instant ω = ${rpm} × 2π / 60 = ${fmt(omega)} rad/s in magnitude. The drive loses that same angular speed over ${dt} s, giving |α| = ${fmt(alpha)} rad/s². With r = ${r} m, the magnitudes are r|α| = ${fmt(tangent)} m/s² and rω² = ${fmt(inward)} m/s².`,
+      {source:physics+'10-3-relating-angular-and-translational-quantities'})
+  }),
   transfer:twoApplications(({pick})=>{
     const d=pick(40,60,25), n=pick(800,1200,640), m=pick(300,450,160)
     const x=Math.PI*d*m/n
@@ -644,4 +658,4 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
   }
 })
 
-export default {'07-01':spin,'07-02':rotation,'07-03':natural,'07-04':decay} satisfies Chapter
+export default withChecks({'07-01':spin,'07-02':rotation,'07-03':natural,'07-04':decay} satisfies Chapter,checks)

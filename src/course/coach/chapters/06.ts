@@ -1,4 +1,4 @@
-import {ask,guide,trial,via} from '../author'
+import {ask,compare,guide,trial,via} from '../author'
 
 export default [
 guide('06-01',
@@ -80,6 +80,12 @@ guide('06-03',
     'Set the final position to 0.30 m. Unload before changing orientation. Compare the reactions after reloading in each orientation.',
     trial({position:.3,edge:1},'right',30,'N'),
     via('06-01','Use support forces and a cut at the carriage to separate the applied moment from the response of the section.')),
+  compare('seat',
+    'A probe foot needs 18 mm of flat support across a rail. You have a solid 24 × 12 mm bar and may turn it on edge. Which check can rule out an orientation before you calculate sag?',
+    'The width available under the foot','The cross-sectional area alone',
+    'The foot fits on a 24 mm face. Standing the bar upright leaves only 12 mm under the foot. That position may bend less while failing the mounting requirement.',
+    'Turn the camera rail on edge and read the sag at the center. Its upper face is now 10 mm wide. Consider whether the same probe could sit there without an adapter.',
+    trial({edge:1,position:.5},'sag',.1953125,'mm')),
   ask('fixed-area fixed-width constraint mass-geometry',
     'A solid rectangle doubles its vertical depth while its area must stay fixed. Can its width stay fixed too?',
     'No. Width must halve.','Yes. Only the height matters in bending.',

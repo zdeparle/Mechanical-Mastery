@@ -1,11 +1,13 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch08'
 
 import { axial, joint, gearPair, preloadBounds } from '../rigs/physics'
 import { goodman, stressCycle } from './relations'
-import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const pair='External spur gears with fixed parallel shafts and no tooth skipping. View both shafts from the same side. Counterclockwise is positive. Use speed and torque magnitudes in power calculations.'
-const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,{
+const gearbox=book('https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html',pair,{
   diagnostic:twoApplications(({b})=>one(
     `A wheel with ${b?48:36} teeth turns clockwise and directly drives a pinion with ${b?24:18} teeth. How does the pinion turn?`,
     'Counterclockwise at twice the speed',
@@ -359,7 +361,7 @@ const contact=book(bolted,axialJoint,{
       'The difference between bolt tension and remaining compression must increase by the whole outside pull.',
       `Bolt tension rises by ${C} kN. Releasing ${fmt(1-C)} kN of compression accounts for the remaining increase in separating force.`)
   },
-  apply:({pick})=>{
+  apply:practiceRetake(({pick})=>{
     const P=pick(12,15,10), C=pick(.25,.2,.3), F=pick(8,10,6)
     const {bolt,clamp}=joint(P*1000,C,F*1000)
     return vector(
@@ -372,7 +374,22 @@ const contact=book(bolted,axialJoint,{
       'Start with equal bolt tension and member compression.',
       'Increase tension by CF and reduce compression by (1 − C)F. Stop if compression reaches zero.',
       `The bolt now carries ${P} + ${fmt(C*F)} = ${fmt(bolt/1000)} kN. The faces retain ${P} − ${fmt((1-C)*F)} = ${fmt(clamp/1000)} kN. The difference is ${F} kN, as required.`)
-  },
+  },({b})=>{
+    const load=b?22:7,C=b?.2:.3,variation=.05,required=b?5.5:1.85,maximum=b?32:12.35
+    const low=(required+(1-C)*load)/(1-variation),high=(maximum-C*load)/(1+variation)
+    const first=Math.ceil(low),last=Math.floor(high)
+    const clamp=(setting:number)=>joint(1000*setting*(1-variation),C,load*1000).clamp/1000
+    const tension=(setting:number)=>joint(1000*setting*(1+variation),C,load*1000).bolt/1000
+    return design(
+      `A single tie bolt holds a filter cap against its seal. The service pull is ${load} kN and C = ${C}. Installation can leave the actual preload 5% above or below the setting. Choose a whole-kilonewton setting that keeps at least ${required} kN on the seal and at most ${maximum} kN in the bolt throughout that range.`,
+      'mount',[load,C,variation,required,maximum],[slider('Nominal preload','kN',5,28,1,7)],[first],[
+        [[first-1],`At nominal preload the seal would pass. At the low end only ${fmt(clamp(first-1))} kN remains on it. Include the installation spread.`,'uncertainty'],
+        [[last+1],`The seal stays compressed. At the high end the bolt carries ${fmt(tension(last+1))} kN. Check the tension limit too.`,'constraint']],
+      'Check the seal on a lightly tightened cap and the bolt on a heavily tightened one.',
+      'For setting S the least remaining clamp is 0.95S − (1 − C)F while the joint stays closed. Find the greatest tension from 1.05S + CF.',
+      `The seal needs S ≥ (${required} + ${fmt((1-C)*load)}) / 0.95 = ${fmt(low)} kN. The bolt requires S ≤ (${maximum} − ${fmt(C*load)}) / 1.05 = ${fmt(high)} kN. Any whole setting from ${first} through ${last} kN works. At ${first} kN the lowest clamp is ${fmt(clamp(first))} kN and the greatest tension is ${fmt(tension(first))} kN.`,
+      {purpose:'calculation'})
+  }),
   debug:({pick})=>{
     const P=pick(9,12,15), F=pick(16,20,24), C=.25, estimate=P+C*F
     return calc(
@@ -639,4 +656,4 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
     {assumptions:'Constant force and cross section in a uniform elastic tie. Ignore thermal changes, vibration and load introduction effects.'})),
 })
 
-export default {'08-01':gearbox,'08-02':stretch,'08-03':contact,'08-04':fatigue} satisfies Chapter
+export default withChecks({'08-01':gearbox,'08-02':stretch,'08-03':contact,'08-04':fatigue} satisfies Chapter,checks)

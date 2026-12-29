@@ -1,4 +1,5 @@
-import type { Item, Setup, Slot } from './types'
+import type { Item, Setup, Slot } from './types.js'
+import { checkFor } from './checks/index.js'
 
 // Exposure follows the actual question. A new random seed or a permutation
 // of the same choices cannot make a revealed response independent evidence.
@@ -33,14 +34,29 @@ const chapterTest=(slot:Slot)=>slot==='test1'||slot==='test2'
 // These branches keep the original response on both opening forms. The
 // notebook may look for one before either form has been used in practice.
 const retakes:Record<string,string>={
+  '01-03-exit':'Sketch a microscope stage’s motion',
+  '02-03-apply':'Read the scanner’s two strokes',
+  '03-01-exit':'Find a scale reading under spring loads',
+  '04-01-exit':'Report a cable load at a locating pin',
   '06-03-exit':'Size a crossbar for a thread guide',
+  '07-01-exit':'Follow a mark on a slowing tape drive',
+  '08-03-apply':'Specify the setting for a filter cap',
   '09-01-debug':'Compare two air sampling volumes',
   '09-02-debug':'Complete a bellows calibration record',
   '09-03-exit':'Find the final heat transfer in a mixer cycle',
+  '10-02-mixed':'Complete both oil flow records',
+  '10-04-apply':'Set the speed of a wash pump',
+  '11-02-exit':'Choose cooling for a sensor panel',
 }
 export function practiceRetakeTitle(skill:string,slot:Slot){
   const id=skill+'-'+slot
+  const card=checkFor(id)
+  if(card?.[0]==='alternate')return card[2]
   return Object.hasOwn(retakes,id)?retakes[id]:undefined
+}
+export function hasWorkshop(skill:string,slot:string):boolean{
+  if(!['concept','apply','debug','exit','mixed'].includes(slot))return false
+  return checkFor(skill+'-'+slot)?.[0]==='workshop'
 }
 const hasAlternate=(skill:string,slot:Slot)=>slot==='transfer'||!!practiceRetakeTitle(skill,slot)||Boolean(Object.hasOwn(paired,slot)&&paired[slot]?.includes(skill))
 
@@ -48,6 +64,7 @@ const hasAlternate=(skill:string,slot:Slot)=>slot==='transfer'||!!practiceRetake
 export function setupIds(skill:string,slot:Slot):string[] {
   const base=skill+'-'+slot+':'
   if(chapterTest(slot)) return [base+'prose',base+'data']
+  if(hasWorkshop(skill,slot))return [base+'primary',base+'alternate',base+'workshop']
   return hasAlternate(skill,slot)?[base+'primary',base+'alternate']:[base+'primary']
 }
 
@@ -57,6 +74,7 @@ function setupOf(item:Item):Setup {
     // Legacy design v2 denoted revised constraints on both forms.
     return item.figure?'data':'prose'
   }
+  if(hasWorkshop(item.skill,item.slot)&&(item.setup==='workshop'||!item.setup&&item.version===3))return 'workshop'
   if(!hasAlternate(item.skill,item.slot))return 'primary'
   if(item.setup==='primary'||item.setup==='alternate')return item.setup
   // Only the historical paired application branches used v2 to mark this
@@ -123,6 +141,7 @@ const transfers:Record<string,[string,string]>={
 
 export function setupLabel(item:Item):string {
   const setup=setupOf(item)
+  if(setup==='workshop')return checkFor(item.id)?.[2]??'Workshop'
   if(item.slot==='transfer'&&transfers[item.skill])return transfers[item.skill][setup==='alternate'?1:0]
   if(setup==='data')return item.figure?.kind==='plot'?'Recorded trace':'Data table'
   if(setup==='prose')return 'Written brief'

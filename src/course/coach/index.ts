@@ -1,5 +1,6 @@
 import type {Attempt} from '../../core/study'
 import {skillFor} from '../catalog'
+import {setupRule} from './setups'
 import type {Guide,Probe} from './author'
 
 export type {Guide,Probe,Trial,Foundation} from './author'
@@ -24,7 +25,7 @@ const chapters:Record<string,()=>Promise<{default:Guide[]}>>={
 /** The selector cannot consult the graded answer, solution, error clue, test
  * prompt or answer key. The broad topic can use the item family when no signal fits. */
 export type Signal={
-  item:Pick<Attempt['item'],'skill'>&Partial<Pick<Attempt['item'],'slot'>>
+  item:Pick<Attempt['item'],'skill'>&Partial<Pick<Attempt['item'],'slot'|'setup'>>
   grade:Pick<Attempt['grade'],'status'|'correct'|'pattern'>
 }
 export const eligible=({grade}:Signal)=>!grade.correct&&(grade.status==='incorrect'||grade.status==='partial')
@@ -40,9 +41,10 @@ export async function probeFor(attempt:Signal):Promise<Probe|null>{
   const page=await guideFor(attempt.item.skill)
   if(!page)return null
   const signal=attempt.grade.pattern
-  const target=signal&&page.probes.find(p=>p.patterns.includes(signal))
+  const rule=setupRule(attempt.item)
+  const target=signal&&!rule?.signals?.includes(signal)&&page.probes.find(p=>p.patterns.includes(signal))
   if(target)return target
-  const topic=attempt.item.slot&&page.topics[attempt.item.slot]
+  const topic=rule?.topic??(attempt.item.slot&&page.topics[attempt.item.slot])
   return page.probes.find(p=>p.topic===topic)??page.probes[0]??null
 }
 export type ProbeState={probe:string,choice:''|'a'|'b'|'?',checked:boolean}

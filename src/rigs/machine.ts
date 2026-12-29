@@ -26,7 +26,7 @@ const reduction=measurementRig({
   sources:[gears],
   formula:eq`\omega_o=(-1)^n\omega_i\frac{N_i}{N_o},\qquad |T_o|=T_i\frac{N_o}{N_i}\eta^n`,
   symbols:'N counts teeth and n counts meshes. Angular velocities ω in rad/s include the direction. The displayed torque is a magnitude in N·m. Per-mesh efficiency η is a fraction. Delivered power magnitude |P| = |T| |ω| in W.',
-  derive:'Each mesh pairs equal tangential pitch speeds and reverses direction. Multiply the two ratios in an idler train. Its tooth count cancels. Its extra mesh still consumes power, reducing the delivered torque.',
+  derive:'Each mesh pairs equal tangential pitch speeds and reverses direction. Multiply the two ratios in an idler train. Its tooth count cancels. If each mesh transmits less than 100% of its input power, the extra mesh reduces delivered torque.',
   counterexample:'A three-to-one speed reduction at 96% efficiency supplies 2.88 times the torque. Output power is still only 96% of input.',
   solve:(v,t)=>{
     const z=gearPair(v,t)
@@ -64,7 +64,7 @@ const preload=measurementRig({
       plots:[plot('Torque and tension','Tightening torque','N·m','Preload','kN',curves,T),plot('Stretch at the current torque','Nut factor','', 'Stretch','µm',[series('Bolt',.1,.4,K=>preloadBounds(T,K,0).nominal/k*1e6)],v.factor)],
       description:`At ${fmt(T,3)} N·m the nut factor spans ${fmt(z.Klow,4)} to ${fmt(z.Khigh,4)}. The estimated bolt preload spans ${fmt(z.low/1000,3)} to ${fmt(z.high/1000,3)} kN.`,
       feedback:!T?'Increase tightening torque to see how the spread in friction changes bolt stretch.':!v.scatter?'The interval has collapsed to one estimate. A repeatable wrench setting alone cannot guarantee a repeatable nut factor.':'The bolt with the lower nut factor takes more preload. Check that end for high tensile stress and the other end for low clamp.',
-      warning:z.high/tensileArea>360e6?'The upper elastic trial exceeds the later mount exercise’s 360 MPa criterion even before external loading.':undefined
+      warning:transitionGap(z.high/tensileArea,360e6)>0?'The upper elastic trial exceeds the later mount exercise’s 360 MPa criterion even before external loading.':undefined
     }
   }
 })
@@ -90,7 +90,10 @@ const opening=measurementRig({
     const curve=(key:'bolt'|'clamp')=>nodes.map((x):Point=>[x,joint(v.preload*1000,v.fraction,x*1000)[key]/1000])
     return {
       metrics:[metric('bolt','Bolt tension','kN',q.bolt/1000,4),metric('clamp','Remaining clamp','kN',q.clamp/1000,4),metric('threshold','Separation load','kN',q.threshold/1000,4),metric('load','Applied pull','kN',applied,4),metric('gain','Added tension','kN',q.bolt/1000-v.preload,4)],
-      plots:[plot('Load sharing and separation','Applied pull','kN','Force','kN',[pointSeries('Bolt',curve('bolt')),pointSeries('Clamp',curve('clamp')),pointSeries('Pull',[[0,0],[32,32]])],applied)],
+      plots:[{
+        ...plot('Load sharing and separation','Applied pull','kN','Force','kN',[pointSeries('Bolt',curve('bolt')),pointSeries('Clamp',curve('clamp')),pointSeries('Pull',nodes.map((x):Point=>[x,x]))],applied),
+        landmark:q.threshold<=32000?{index:nodes.indexOf(q.threshold/1000),label:'Separation'}:undefined
+      }],
       description:`At ${fmt(applied,4)} kN pull, bolt tension is ${fmt(q.bolt/1000,4)} kN. Remaining clamp is ${fmt(q.clamp/1000,4)} kN. The joint ${q.separated?'has zero clamp':'is closed'}.`,
       feedback:q.separated?'The faces have run out of compression. Every additional newton now goes into bolt tension.':`The bolt takes ${fmt(100*v.fraction)}% of each extra newton. The other ${fmt(100*(1-v.fraction))}% relieves compression in the members.`,
       warning:q.separated?'Clamp has reached zero. The remaining load calculation uses the bolt alone.':undefined
@@ -123,6 +126,15 @@ export function mountSweep(v:Values) {
   return {loads,weak,strong,worst,states,min,max}
 }
 
+function cycleFeedback(z:ReturnType<typeof mountSweep>,fraction:number) {
+  const peakThreshold=(1-fraction)*z.max
+  if(!z.weak.opens)return `The faces stay together throughout the cycle. The alternating stress is ${fmt(z.weak.amplitude/1e6,3)} MPa. Increasing preload while the faces stay together raises the mean stress.`
+  if(transitionGap(z.loads.low,peakThreshold)===0)return 'At the lowest preload, clamp first reaches zero at peak pull. The load then falls. Both preload limits give the same stress amplitude.'
+  if(transitionGap(z.loads.low,(1-fraction)*z.min)<=0)return 'At the lowest preload, the faces have no compression even at minimum pull. The bolt carries the entire pull throughout the cycle.'
+  if(z.strong.opens)return 'Even the highest preload loses clamp by peak pull. Wherever the faces lose compression, the bolt carries the entire pull.'
+  return 'At the lowest preload, clamp reaches zero before peak pull. From there each additional newton goes into the bolt. At the highest preload the faces stay together.'
+}
+
 const fatigueRig=measurementRig({
   id:'08-04',title:'The bolt that sees every cycle',
   question:'Can more preload keep the mount shut and still make a fatigue check worse?',
@@ -149,8 +161,11 @@ const fatigueRig=measurementRig({
       metrics:[metric('clamp','Minimum clamp','kN',z.weak.remaining/1000,4),metric('peak','Highest peak','MPa',z.strong.peak/1e6,3),metric('index','Worst fatigue index','',z.worst.index,5),metric('amplitude','Amplitude at worst U','MPa',z.worst.amplitude/1e6,3),metric('mean','Mean at worst U','MPa',z.worst.mean/1e6,3),metric('critical','Preload at worst U','kN',z.worst.preload/1e3,4),metric('current','Current external pull','kN',ext(t)/1000,4),metric('weak','Low-end stress now','MPa',stress(z.loads.low,t),3),metric('strong','High-end stress now','MPa',stress(z.loads.high,t),3)],
       plots:[plot('Different tightenings over one cycle','Cycle','%','Tensile stress','MPa',[weak,strong],100*t),plot('Contact over the cycle','Cycle','%','Clamp','kN',[series('Low preload',0,100,x=>c(z.loads.low,x),100),series('High preload',0,100,x=>c(z.loads.high,x),100)],100*t)],
       description:`The preload interval is ${fmt(z.loads.low/1e3,4)} to ${fmt(z.loads.high/1e3,4)} kN. Minimum clamp is ${fmt(z.weak.remaining/1e3,4)} kN. The highest trial stress is ${fmt(z.strong.peak/1e6,3)} MPa and the worst index is ${fmt(z.worst.index,5)}.`,
-      feedback:z.strong.opens?'Even the highest preload loses clamp at the upper pull. Once open, the bolt carries the entire pull at either tightening.':z.weak.opens?'The low-preload joint opens at the upper pull. Compare the steeper part of its stress trace with the joint that stays closed.':`Every tightening stays closed. The alternating stress is ${fmt(z.weak.amplitude/1e6,3)} MPa across the interval. The highest preload also has the highest mean.`,
-      warning:z.weak.opens?'At least one possible tightening loses clamp. The bolt carries the entire pull there.':transitionGap(z.strong.peak,360e6)>0?'The high-preload end exceeds the 360 MPa exercise bound.':undefined
+      feedback:cycleFeedback(z,v.fraction),
+      warning:[
+        z.weak.opens&&'At least one possible tightening loses clamp.',
+        transitionGap(z.strong.peak,360e6)>0&&'The high-preload end exceeds the 360 MPa exercise bound.'
+      ].filter(Boolean).join(' ')||undefined
     }
   },
   challenge:{

@@ -1,7 +1,9 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch11'
 
 import { convection, cooling, radiation, stefanBoltzmann } from '../rigs/physics'
 import { filmR, parallelR, slabR, timeToFraction } from './relations'
-import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const circuits='https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node118.html'
@@ -223,7 +225,7 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       `The effective area is ${base} + ${eta} × ${A} = ${fmt(base+eta*A)} m². Multiply by 20 × 30 for ${fmt(Q)} W. Cooler tips account for the lost area.`,
       {purpose:'interpretation',label:'Corrected heat rate'})
   },
-  exit:({pick})=>{
+  exit:practiceRetake(({pick})=>{
     const Ta=pick(30,25,35), A=pick(.03,.08,.06), P=pick(12,24,30), max=pick(60,45,65)
     const h=P/(A*(max-Ta))
     return calc(
@@ -235,7 +237,20 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       'At the boundary, h = P/[A(Tlimit − Tair)].',
       `The housing has ${max-Ta} K available. It needs h ≥ ${P}/(${A} × ${max-Ta}) ≈ ${fmt(h)} W/(m²·K). Reducing h raises the equilibrium temperature.`,
       {min:0,label:'Minimum coefficient'})
-  },
+  },({b})=>{
+    const load=b?31.5:18,area=b?.07:.075,air=b?32:26,max=b?64:52
+    const limit=load/(area*(max-air)),h=Math.ceil(limit)
+    const wall=(setting:number)=>air+load*filmR(setting,area)
+    return design(
+      `A sensor panel rejects ${load} W through a single exposed face of area ${area} m². Fan settings provide whole values of the average air coefficient h in W/(m²·K). For inlet air at ${air} °C, choose the lowest h that holds the face at or below ${max} °C.`,
+      'film',[load,air,max,area],[slider('Air coefficient','W/(m²·K)',1,20,1,5)],[h],[
+        [[h-1],`The surface would reach ${fmt(wall(h-1))} °C here. The available temperature rise starts at the air temperature.`,'coefficient'],
+        [[h+1],'The face stays cool enough. Can the next lower setting still remove the full heat load?','optimization']],
+      'Find the largest allowed temperature difference between the panel and the air.',
+      'At the limit, hA times the allowed temperature rise must carry the full heat rate. Check both whole settings around that threshold.',
+      `The allowed rise is ${max-air} K. Dividing ${load} W by ${area} m² and ${max-air} K gives h ≥ ${fmt(limit)} W/(m²·K). At ${h-1} the face reaches ${fmt(wall(h-1))} °C. At ${h} it reaches ${fmt(wall(h))} °C, so ${h} W/(m²·K) is the lowest passing setting.`,
+      {purpose:'calculation',assumptions:'Steady state. Uniform face temperature. The air stays at its inlet temperature along the face. Ignore radiation and all other heat paths.'})
+  }),
   transfer:twoApplications(({b,pick})=>{
     const q=pick(80,128,150,100), T=b?15:20, A=b?.8:.5, h=b?10:8
     return calc(
@@ -657,4 +672,4 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
   },
 })
 
-export default {'11-01':conduction,'11-02':air,'11-03':glow,'11-04':transient} satisfies Chapter
+export default withChecks({'11-01':conduction,'11-02':air,'11-03':glow,'11-04':transient} satisfies Chapter,checks)

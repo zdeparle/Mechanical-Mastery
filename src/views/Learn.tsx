@@ -3,7 +3,7 @@ import {ArrowDown,ArrowRight,Search} from 'lucide-react'
 import {useRoute,Link} from '../core/route'
 import {chapters,skills,skillFor,chapterFor,titleFor} from '../course/catalog'
 import {useBook} from '../core/shelf'
-import {subjects} from '../course/handbook'
+import {subjects,workedCases} from '../course/handbook'
 import {mathTitles} from '../refresh/catalog'
 import {mathMatch} from './MathReview'
 import {useHandbook} from '../course/useHandbook'
@@ -22,6 +22,8 @@ export function Learn(){
   const book=useBook()
   const {value:articles}=useHandbook(Boolean(q.trim()))
   const match=new Set(subjects(q,articles).map(s=>s.id))
+  const examples=new Map(workedCases(q,articles).map(c=>[c.id,c]))
+  for(const key of examples.keys())match.add(key)
   const mathHits=new Set(q.trim()?skills.filter(s=>mathMatch(s.id,q)).map(s=>s.id):[])
   const first=skills.find(s=>!ready(book,s.id)&&!gaps(book,s.id).length)
   const shown=chapters.filter(c=>id!=='foundations'||+c.id<=4).map(c=>({...c,lessons:c.lessons.filter(s=>match.has(s.id)||mathHits.has(s.id))})).filter(c=>c.lessons.length)
@@ -52,6 +54,7 @@ export function Learn(){
           <p>{c.build}</p>
           <div>{c.lessons.map(s=><div key={s.id} className="ruled-row">
             <div className="stack-tight"><Link className="course-link" href={'/lesson/'+s.id}><small className="mono">{s.id.replace('-','.')}</small><span>{s.title}</span></Link>
+              {examples.has(s.id)&&<small><Link href={examples.get(s.id)!.href}>Example · {examples.get(s.id)!.title}</Link></small>}
               {mathHits.has(s.id)&&<small><Link href={'/math/'+s.id}>Math · {mathTitles[s.id]}</Link></small>}
               {view==='list'?<small>{!s.prerequisites.length?'No prerequisites':<>Builds on {s.prerequisites.map((p,i)=><span key={p}>{i?', ':''}<Link href={'/lesson/'+p}>{titleFor(p)}</Link></span>)}</>}</small>:<small>{book[s.id].state}{book[s.id].due?' · Review due':''}</small>}
             </div>

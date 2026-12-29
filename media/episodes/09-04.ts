@@ -50,7 +50,7 @@ const episode:Episode={
     },
     {
       title:'A store inside our boundary',
-      description:'The original cycle delivers 57.63 J per cycle at 16.38% efficiency. A regenerator accepts part of the heat released during fixed-volume cooling and returns it during fixed-volume heating.',
+      description:'Without recovery the engine delivers 57.63 J per cycle at 16.38% efficiency. The example then switches to 80% recovery and pauses one quarter of the way through the cycle, just after fixed-volume heating. How much energy has left the store?',
       shots:[trace(0,1,bare),machine(2,recycle,.5,.75),machine(3,recycle,0,.25),diagram(4,recycle,.25,.25)],
       lines:[
         say('About 58 joules of net work gives just over 16% efficiency.', 'About fifty eight joules of net work gives just over sixteen percent efficiency.'),
@@ -58,8 +58,8 @@ const episode:Episode={
         'During cooling, store some of the heat that the gas gives up.',
         'Return it during the next heating step.',
         'This store is called a regenerator. Include it inside the engine boundary.',
-        say('Without recovery, about 294 J leave for the cooler each cycle.', 'Without recovery, about two hundred ninety four joules leave for the cooler each cycle.'),
-        'Subtract that from the external heat input to check our work estimate.',
+        say('At 80% recovery, pause just before expansion.', 'At eighty percent recovery, pause just before expansion.'),
+        'Read the change in the store. A negative value means it has supplied heat to the gas.',
       ],
     },
     {

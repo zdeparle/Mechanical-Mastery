@@ -643,6 +643,7 @@ const tasks:Record<string,Titles>={
 }
 const column={concept:0,apply:1,debug:2,exit:3,mixed:4} as const
 export function taskTitle(item:Item):string {
+  if(setupId(item).endsWith(':workshop'))return setupLabel(item)
   if (item.slot==='transfer'||practiceRetakeTitle(item.skill,item.slot)&&setupId(item).endsWith(':alternate'))return setupLabel(item)
   if (isPracticeSlot(item.slot))return tasks[item.skill]?.[column[item.slot]]??titleFor(item.skill)
   return titleFor(item.skill)

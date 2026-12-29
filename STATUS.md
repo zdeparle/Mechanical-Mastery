@@ -12,9 +12,10 @@ On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` 
 
 Keep publishing tested changes to the protected workshop branch each hour during development. Use the existing free Hobby allowance for private account sync. No paid service is authorized. New illustration, film and audio production is paused. Preserve the local camera proof, the 16 existing drawings and the 32 experiments with numerical readouts. The separate production check still requires 48 published films. None has been published.
 
+- [Worked comparisons](docs/guides.md) pair each lesson with a second problem and one change of conditions. [Answers over time](docs/evidence.md) connects earlier misses, later solutions and the actual responses behind each milestone.
 - [Camera decisions](docs/rail.md) cover the height limit, flanges, a scanning probe and contact with a third support. A unit-load solution is checked against an independent displacement calculation over 5,040 configurations.
 - [Project reviews](docs/portfolio.md) check saved results before replay. The printer experiment separates free decay, a forced response and errors on the top face. [Practice](docs/retrieval.md) checks for previous exposure before offering a fresh problem.
 - [Engineering tools](docs/calculators.md) support former bookmarks and a two-way handoff of the camera setup. [Continuity](docs/continuity.md) covers guest records, accounts and recovery. [Phone timings](docs/performance.md) are local lab measurements.
 - Verify with Node 24, `npm ci`, `npm run check`, `npm run check:media` and `npm run e2e` with the three Playwright browsers installed. Run `npm run audit:source` after staging. Keep `npm run audit:release` as the separate publishing check.
 
-Next, check the explanation beside each changed rig against its current readings. Start with the socket force, return window, contact ties and thermal equilibrium. Cover the remaining gaps in targeted practice without reusing an exposed response or a reserved test item.
+Next, check the challenge verdicts, feedback and instrument readings at exact transition points. Extend direct practice beyond the current 804 of 960 synthetic opening misses. Preserve each original answer and keep reserved test items out of the practice queue.

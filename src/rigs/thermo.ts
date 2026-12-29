@@ -1,5 +1,5 @@
 import { choiceIndex, gasConstant as R, ideal, positive, range, transitionGap } from './physics'
-import { control, eq, fmt, lerp, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import { control, eq, fmt, lerp, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import type { Point, Values } from './types'
 
 const text='https://openstax.org/books/university-physics-volume-2/pages/'
@@ -33,7 +33,7 @@ function pv(samples:GasState[],point:GasState,other?:GasState[]) {
   const pairs=(s:GasState[])=>s.map((z):Point=>[z.V*1000,z.p/1000])
   return plot('Pressure–volume path','Volume','L','Absolute pressure','kPa',[
     pointSeries('Selected path',pairs(samples)),...(other?[pointSeries('Other path',pairs(other))]:[])
-  ],point.V*1000)
+  ],point.V*1000,other?{by:'step',note:'Each row compares the same fraction of two paths. Check the volume on each path before comparing pressures.'}:undefined)
 }
 function account(samples:Account[],time:number) {
   const pairs=(key:'Q'|'W'|'U')=>samples.map((z,i):Point=>[i*100/(samples.length-1),z[key]])
@@ -44,8 +44,8 @@ function account(samples:Account[],time:number) {
 function states<T>(at:(t:number)=>T,n=80){
   return Array.from({length:n+1},(_,i)=>at(i/n))
 }
-function readings(z:Account){
-  return [metric('work','Work by gas','J',z.W,4),metric('heat','Heat into gas','J',z.Q,4),metric('stored','Change in energy','J',z.U,4),
+function readings(z:Account,energy='Change in energy'){
+  return [metric('work','Work by gas','J',z.W,4),metric('heat','Heat into gas','J',z.Q,4),metric('stored',energy,'J',z.U,4),
     metric('pressure','Absolute pressure','kPa',z.p/1e3,4),metric('volume','Volume','L',z.V*1000,5),metric('temperature','Gas temperature','K',z.T,3)]
 }
 
@@ -140,6 +140,21 @@ export function twoLeg(v:Values,t=1):Account {
   const U=N*cv*(T-T0)
   return {V,T,p:ideal(N,T,V),W,U,Q:U+W}
 }
+// A learner can pause exactly at the handoff. The meters show totals since
+// the start, while the fixed condition applies to just one leg.
+function pathFeedback(v:Values,t:number,delta:number) {
+  const volumeLeg=v.ratio===1?'The piston stays put at its starting volume. No energy crosses the boundary during this leg.':
+    'At constant temperature, the heat increment equals the work increment. Stored energy stays fixed.'
+  const thermalLeg=v.temperature===T0?'The temperature setting is unchanged. No energy crosses the boundary during this leg.':
+    'At constant volume there is no piston work. The heat increment equals the change in stored energy.'
+  if(t===1){
+    if(v.temperature===T0&&v.ratio===1)return 'Both settings are unchanged. Neither run exchanges heat or work.'
+    if(v.temperature===T0||v.ratio===1)return 'One leg has zero length, so changing the order leaves the same path.'
+    return `The two stored energy changes agree. The heat difference is ${fmt(delta,4)} J, exactly the difference in work.`
+  }
+  if(t===.5)return 'End of the first leg. '+(v.order?volumeLeg:thermalLeg)
+  return (t<.5)!==Boolean(v.order)?thermalLeg:volumeLeg
+}
 const books=measurementRig({
   id:'09-03',title:'One destination, two heat bills',
   question:'Two runs end at the same pressure, volume and temperature. Did they need the same heat input?',
@@ -162,7 +177,7 @@ const books=measurementRig({
       metrics:[...readings(z),metric('difference','Final work difference','J',delta,4)],
       plots:[pv(samples,z,states(u=>twoLeg(other,u))),account(samples,t)],
       description:`${transfers(z)} Stored energy has changed by ${fmt(z.U,4)} J. The final work difference, selected path minus the other path, is ${fmt(delta,4)} J.`,
-      feedback:t<1?((t<.5)!==Boolean(v.order)?'Volume stays fixed in this leg. Every joule of heat goes into the change of stored energy.':'Temperature stays fixed in this leg. The heat and work increments match.'):Math.abs(delta)<1e-9?'One leg has zero length, so changing the order leaves the same path.':`The two stored energy changes agree. The heat difference is ${fmt(delta,4)} J, exactly the difference in work.`
+      feedback:pathFeedback(v,t,delta)
     }
   }
 })
@@ -200,7 +215,7 @@ const cycle=measurementRig({
   defaults:{hot:600,cold:300,ratio:2,recovery:0},duration:8,
   presets:[preset('Partial recovery',{recovery:80}),preset('Perfect recovery',{recovery:100}),preset('Warmer sink',{cold:350})],
   assumptions:'A sealed 0.050 mol ideal gas begins cold at 1.20 L. Heat capacity at constant volume is 2.5R per mole. Heat at fixed volume, expand isothermally, cool at fixed volume, compress isothermally. A cyclic ideal store recovers the chosen fraction of constant-volume heat. The two reservoirs supply and receive the remainder. No friction or pressure losses.',
-  sign:'Gas heat and work are signed as in the first law. Full-cycle heat in and heat rejected are positive magnitudes for the engine plus store. Entropy generated is per cycle. Reported paths are quasi-static, with no prediction of power.',
+  sign:'Heat into the gas and work by the gas are positive. Reservoir readings are magnitudes. For the combined gas and store, subtract heat rejected and work done from heat received to find the change in energy. Compare readings over the same part of the cycle. Each leg takes a quarter of the replay. The replay does not predict power.',
   limit:'Perfect recovery and reversible isothermal exchange are limiting cases. Real heat exchangers require time and finite temperature differences. This ideal loop cannot establish the output rate of an engine.',
   sources:[engine,carnot,entropy,law],
   formula:eq`W=nR(T_h-T_c)\ln r,\quad \eta=W/Q_h,\quad S_{\rm gen}=Q_c/T_c-Q_h/T_h`,
@@ -210,12 +225,21 @@ const cycle=measurementRig({
   solve:(v,t)=>{
     const state={...v,recovery:v.recovery/100}
     const z=pistonCycle(state,t),samples=states(u=>pistonCycle(state,u),120)
-    const phase=t===1?'Back at the starting state':['Heating at fixed volume','Hot expansion','Cooling at fixed volume','Cold compression'][Math.floor(4*t)]
+    const phase=t===0?'Starting state':t===1?'Back at the starting state':
+      t===.25?'End of heating':t===.5?'End of hot expansion':t===.75?'End of cooling':
+      ['Heating at fixed volume','Hot expansion','Cooling at fixed volume','Cold compression'][Math.floor(4*t)]
     return {
-      metrics:[metric('cycle','Net work per cycle','J',z.work,4),metric('heatIn','Heat from hot side','J',z.heatIn,4),metric('heatOut','Heat to cold side','J',z.heatOut,4),metric('efficiency','Cycle efficiency','%',z.efficiency*100,4),metric('ceiling','Carnot ceiling','%',z.ceiling*100,4),metric('entropy','Entropy generated','J/K',z.generated,6),metric('peak','Peak pressure','kPa',z.peak/1e3,3),...readings(z),metric('store','Store energy change','J',z.store,4)],
-      plots:[pv(samples,z),account(samples,t),plot('Heat recovery and the ceiling','Recovered fraction','%','Efficiency','%',[series('Engine',0,100,x=>pistonCycle({...state,recovery:x/100}).efficiency*100),pointSeries('Carnot',[[0,z.ceiling*100],[100,z.ceiling*100]])],v.recovery)],
-      description:`${phase}. Gas pressure is ${fmt(z.p/1000,3)} kPa at ${fmt(z.V*1000,4)} L. The complete loop supplies ${fmt(z.work,4)} J from ${fmt(z.heatIn,4)} J of external heat with ${fmt(z.generated,6)} J/K entropy generated.`,
-      feedback:v.recovery===100?'The store returns all of the constant-volume heat. With reversible isotherms the engine reaches the Carnot ceiling. The cold reservoir still receives heat.':t===1?`Stored energy returns to its starting value. Subtract ${fmt(z.heatOut,3)} J rejected from ${fmt(z.heatIn,3)} J supplied to recover the cycle work.`:`${phase}. Compare work accumulated so far with the gas energy change. Remember that the store can exchange heat with the gas internally.`
+      metrics:[metric('cycle','Net work per cycle','J',z.work,4),metric('heatIn','Heat from hot side per cycle','J',z.heatIn,4),metric('heatOut','Heat to cold side per cycle','J',z.heatOut,4),metric('efficiency','Cycle efficiency','%',z.efficiency*100,4),metric('ceiling','Carnot ceiling','%',z.ceiling*100,4),metric('entropy','Entropy generated per cycle','J/K',z.generated,6),metric('peak','Peak pressure','kPa',z.peak/1e3,3),
+        ...readings(z,'Gas energy change'),metric('store','Store energy change','J',z.store,4),
+        metric('fromHot','From hot side so far','J',z.fromHot,4),metric('toCold','To cold side so far','J',z.toCold,4)],
+      plots:[pv(samples,z),account(samples,t),plot('Heat recovery and the ceiling','Recovered fraction','%','Efficiency','%',[series('Engine',0,100,x=>pistonCycle({...state,recovery:x/100}).efficiency*100),level('Carnot',z.ceiling*100)],v.recovery)],
+      description:`${phase}. Gas pressure is ${fmt(z.p/1000,3)} kPa at ${fmt(z.V*1000,4)} L. So far the hot side has supplied ${fmt(z.fromHot,4)} J and the cold side has received ${fmt(z.toCold,4)} J.`,
+      feedback:t===1?v.recovery===100?'The store returns all of the constant-volume heat. With reversible isotherms the engine reaches the Carnot ceiling. The cold reservoir still receives heat.':
+        `Stored energy returns to its starting value. Subtract ${fmt(z.heatOut,3)} J rejected from ${fmt(z.heatIn,3)} J supplied to recover the cycle work.`:
+        t<=.25?'The piston stays still throughout heating. Add the gas and store energy changes. Their sum equals the heat supplied by the hot side so far.':
+        t<=.5?'During hot expansion the gas stays at one temperature. Each extra joule from the hot side leaves as piston work.':
+        t<=.75?'During cooling the piston stays still again. Compare the gas and store energy changes at 50% and 75% of the cycle. The combined drop goes to the cold side.':
+        'Cold compression takes work. The cumulative work by the gas falls as the cold side receives heat.'
     }
   },
   challenge:{

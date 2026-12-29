@@ -1,4 +1,4 @@
-import {ask,guide,trial,via} from '../author'
+import {ask,compare,guide,trial,via} from '../author'
 
 export default [
 guide('04-01',
@@ -35,6 +35,12 @@ guide('04-01',
     'The full product in millimeter units is 10,800 N·mm. Divide once by 1,000 because the moment contains one length factor.',
     'Enter 0.24 m and 45 N, set 90° and leave the added couple at zero.',
     trial({length:.24,force:45,angle:90},'M',10.8,'N·m')),
+  compare('opposite-arms',
+    'A horizontal balance bar pivots at its center. Two equal downward forces act at equal distances on opposite sides. Ignoring bar weight, what would a pivot load cell register in static equilibrium?',
+    'Twice either force','Zero, since the moments cancel',
+    'Each downward force turns the bar the opposite way, so their moments cancel. Their vertical components add. For two 20 N pulls the pivot must push up with 40 N.',
+    'Try a 20 N pull straight down on a 0.30 m handle and add a +6 N·m couple. The moment vanishes. Unlike another pull, the couple adds no vertical force.',
+    trial({length:.3,force:20,angle:-90,couple:6},'M',0,'N·m')),
   ask('couple vector-sum equivalence net-force',
     'Two hands exert opposite vertical forces of 30 N on parallel lines 0.25 m apart. The right hand pushes down. Can the part turn even though the forces sum to zero?',
     'Yes. There is a clockwise couple.','No. The force sum cancels every effect.',

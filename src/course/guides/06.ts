@@ -7,8 +7,8 @@ export default [
  investigate:'Set the carriage 0.40 m from the left and its weight to 100 N. At the end of the run, compare Cut shear and Cut moment at 0.39, 0.40 and 0.41 m. Which side does the instrument report at the wheel?',
  explain:[
  'Imagine the hidden half of the track still attached. It must hold the visible piece in equilibrium. A vertical force across the cut is called shear. A couple across it is the bending moment.',
- 'On the left piece, positive shear acts downward at the cut. It balances the upward sum of external forces. Just before the wheel V = +60 N. The instrument includes the wheel at 0.40 m, so it reports the right-hand value, 60 − 100 = −40 N.',
- 'The three moment readings are 23.4, 24.0 and 23.6 N·m. The wheel’s arm starts at zero, so the moment has a corner without a jump. Divide each change by 0.01 m to recover the two shear values. A concentrated couple could make the moment itself jump.'
+ 'On the left piece, positive shear acts downward at the cut. It balances the upward sum of external forces. Take a 100 N wheel at 0.40 m. Just before the wheel V = +60 N. At the wheel the instrument reports the right-hand value, 60 − 100 = −40 N.',
+ 'Cuts at 0.39, 0.40 and 0.41 m give moments of 23.4, 24.0 and 23.6 N·m. The wheel’s arm starts at zero, so the moment has a corner without a jump. Divide each change by 0.01 m to recover the two shear values. A concentrated couple could make the moment itself jump.'
  ],
  reason:d('A cut lies exactly under an ideal point force. Which value needs a side specified?','Shear, because it has two one-sided limits','Moment, because the wheel enters only one of the two force balances','You can approach from either side and get the same moment. The shear differs by the load.','Move the load in or out of the vertical force balance while keeping its arm arbitrarily small.'),
  example:{

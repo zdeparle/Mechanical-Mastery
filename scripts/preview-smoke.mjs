@@ -90,7 +90,11 @@ async function checkArticle(){
       await summary.press('Enter')
       if(await summary.locator('..').getAttribute('open')===null)throw Error('disclosure')
     }
-    console.log('Opened the complete printer lesson and solution without JavaScript')
+    const another=article.locator('details[data-reveal="comparison"]')
+    await another.locator('#case').press('Enter')
+    await another.locator('[data-reveal="comparison-why"] summary').press('Enter')
+    await another.locator('[data-reveal="comparison-why"] p strong').waitFor()
+    console.log('Opened the printer lesson, second case and solution without JavaScript')
   }finally{await context.close()}
 }
 async function capture(p,slug){
@@ -108,7 +112,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
-  const minimum={examples:69,mathFeedback:108,probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:108,probes:265,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -322,6 +326,22 @@ try{
   await learner.locator('summary').filter({hasText:'Separate force test'}).press('Enter')
   await learner.getByRole('region',{name:'Separate force test on the selected head'}).waitFor()
   console.log('Verified the simulated toolhead fit and the separate force test')
+  stage='a second worked case'
+  await learner.goto('/lesson/11-03?step=worked#case')
+  const casePage=learner.locator('main#content .worked-case')
+  await casePage.getByText(/window’s share/).waitFor()
+  await learner.getByRole('navigation',{name:'Lesson chapters'}).waitFor()
+  await casePage.getByRole('radio',{name:'Yes. A hotter window remains in view.',exact:true}).check()
+  await casePage.getByRole('button',{name:'Check reasoning'}).click()
+  await casePage.getByRole('button',{name:'Try again'}).click()
+  await casePage.getByRole('radio',{name:'No. The net direction reverses.',exact:true}).check()
+  await casePage.getByRole('button',{name:'Check reasoning'}).click()
+  await casePage.locator('#case').evaluate(el=>el.scrollIntoView({block:'start'}))
+  await capture(learner,'window')
+  await learner.goto('/lesson/11-03/text#case')
+  await casePage.getByText(/23\.4% hot view/).waitFor()
+  if(!await casePage.getByRole('radio',{name:'No. The net direction reverses.',exact:true}).isChecked())throw Error('correction')
+  console.log('Verified the radiation example, a correction and the return to the written case')
   await learner.context().close()
   accounts.splice(accounts.indexOf(learner),1)
   console.log('Verified a saved fault, a tied diagnosis, the extra measurement and a calculated coach response')
@@ -335,6 +355,11 @@ try{
     stage='temporary registration'
     await identity(a,true)
     stage='private comparison'
+    await a.goto('/lesson/01-01/text#case')
+    const worked=a.locator('main#content .worked-case')
+    await worked.getByRole('radio',{name:'2.75 mm along each row.',exact:true}).check()
+    await worked.getByRole('button',{name:'Check reasoning'}).click()
+    await worked.getByText(/Each row still gets 24/).waitFor()
     await a.goto('/tools/beam')
     await a.getByRole('combobox',{name:'Try an example'}).selectOption({label:'Camera rail'})
     await btn(a,'Keep for comparison').click()
@@ -368,7 +393,11 @@ try{
     const load=b.locator('[data-result="stress"]')
     await load.getByText('9.375',{exact:true}).waitFor()
     await load.getByText('Saved · 37.5 MPa',{exact:true}).waitFor()
-    console.log('Reopened the original and rotated rail settings from a second browser')
+    await b.goto('/lesson/01-01?step=worked#case')
+    const saved=b.locator('main#content .worked-case')
+    await saved.getByText(/Each row still gets 24/).waitFor()
+    if(!await saved.getByRole('radio',{name:'2.75 mm along each row.',exact:true}).isChecked())throw Error('comparison')
+    console.log('Reopened the worked case and both rail settings from a second browser')
     await b.goto(path)
     if(await b.getByLabel('Centroid height').inputValue()!=='19.5')throw Error('different answer')
     await btn(b,'Question 1, unanswered, flagged').waitFor()

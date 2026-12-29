@@ -15,12 +15,12 @@ export function conveyor({reverse,out,back}:Values,t:number) {
   const outbound=positive(out)*(elapsed<0?t:turn),returning=positive(back)*Math.max(elapsed,0)
   return {x:transitionGap(outbound,returning),distance:outbound+returning,v:elapsed<0?out:-back,outbound,returning}
 }
-const station=2.75
+const station=2.75,catchRadius=.1,lastRelease=4
 export function drop(v:Values) {
   const fall=Math.sqrt(2*positive(v.height)/gravity),arrival=nonnegative(v.release)+fall
   const tray=conveyor(v,arrival)
   const miss=tray.x-station
-  return {fall,arrival,tray,miss,caught:Math.abs(miss)<=.1+1e-10,impactSpeed:fall*gravity}
+  return {fall,arrival,tray,miss,caught:transitionGap(Math.abs(miss),catchRadius,station)<=0,impactSpeed:fall*gravity}
 }
 
 function parcel(p:Plate,x:number,y:number,scale=1) {
@@ -225,11 +225,31 @@ const returning=rig({
   }
 })
 
+/** During the return, x decreases. A release in [0,4] can meet the tray
+ * after the turn only if the turn clears the near edge and the last possible
+ * arrival reaches the far edge. Here even the longest fall ends before the
+ * earliest reversal when released at zero. */
+function catchFeedback(v:Values,r:ReturnType<typeof drop>) {
+  const near=transitionGap(v.out*v.reverse,station-catchRadius)
+  if(near<=0) return (near===0?'The tray just touches the window at the turn.':'The tray turns before reaching the window.')+
+    ' A return catch needs more outward travel. Try 1 m/s out for 3 s and 0.5 m/s back.'
+  const last=conveyor(v,lastRelease+r.fall)
+  if(transitionGap(last.x,station+catchRadius)>0)
+    return `Even a ${lastRelease} s release lands before the returning tray reaches 2.85 m. To bring the return forward, try 1 m/s out for 3 s and 0.5 m/s back.`
+  const after=transitionGap(r.arrival,v.reverse)
+  if(after<=0) return (after===0?'Arrival coincides with the turn.':r.caught?'Aligned on the outbound leg.':'The parcel arrives before the turn.')+
+    ' Choose a meeting time after the reversal. Subtract the flight time to set the release.'
+  if(!r.caught) return r.miss>0?
+    'The tray is returning from the right. A later release gives it more time to reach the chute.':
+    'The returning tray has already passed the chute. Release earlier.'
+  return !v.sensor?'Aligned on the return. The selected channel keeps counting forward after reversal. Can it report position?':
+    'Aligned on the return. The signed encoder follows the tray back toward the chute.'
+}
 const catchRig=rig({
   id:'01-04',assembly:true,title:'Catch it on the way back',
   question:'The tray is returning to the chute. When should you release the parcel so they meet?',
   instruction:'Try releasing at 3.50 s and at 3.00 s. Check tray error when the parcel reaches the catch plane. The chute stays at 2.75 m.',
-  controls:[control('release','Gate release','s',0,4,.05),control('height','Drop height','m',.25,2.5,.00125),...route,
+  controls:[control('release','Gate release','s',0,lastRelease,.05),control('height','Drop height','m',.25,2.5,.00125),...route,
     select('sensor','Position channel','Path counter','Signed encoder')],
   defaults:{reverse:3,out:1,back:.5,release:3,height:1.22625,sensor:0},duration:5,
   presets:[preset('Released late',{release:3.5}),preset('Released early',{release:2}),preset('High chute',{height:2,sensor:1})],
@@ -244,11 +264,20 @@ const catchRig=rig({
   solve:(v,t)=>{
     const r=drop(v),s=t*r.arrival,a=conveyor(v,s),flight=Math.max(0,s-v.release)
     const y=t===1?0:Math.max(0,projectileY(v.height,0,flight))
+    // Distinguish a close approach to the center or window edge from exact contact.
+    const margin=transitionGap(Math.abs(r.miss),catchRadius,station)
+    const offset=transitionGap(r.miss,0,station)
+    const nearest=Math.min(Math.abs(margin),Math.abs(offset))
+    const precision=nearest>0&&nearest<.0005?Math.min(6,Math.ceil(-Math.log10(nearest))):3
+    const alignment=offset===0?'centered on the target':Math.abs(offset)<.0000005?
+      'within 0.001 mm of center':fmt(Math.abs(offset),precision)+' m '+(offset<0?'left':'right')+' of the target'
+    const status=r.caught?'Within the ±0.10 m window.':
+      margin<.0000005?'Outside the window by less than 0.001 mm.':'Outside the window.'
     return {
-      metrics:[metric('miss','Tray error at arrival','m',r.miss,3),metric('arrival','Arrival time','s',r.arrival,3),metric('fall','Flight time','s',r.fall,3),metric('speed','Impact speed','m/s',r.impactSpeed,3),metric('x','Tray now','m',a.x,3),metric('reading','Sensor now','m',v.sensor?a.x:a.distance,3),metric('gap','Current drop gap','m',y,3)],
+      metrics:[metric('miss','Tray error at arrival','m',r.miss,precision),metric('arrival','Arrival time','s',r.arrival,3),metric('fall','Flight time','s',r.fall,3),metric('speed','Impact speed','m/s',r.impactSpeed,3),metric('x','Tray now','m',a.x,3),metric('reading','Sensor now','m',v.sensor?a.x:a.distance,3),metric('gap','Current drop gap','m',y,3)],
       plots:[tracks(v,r.arrival,s),plot('Parcel trajectory','Cycle time','s','Gap','m',[series('Height',0,r.arrival,z=>z===r.arrival?0:Math.max(0,projectileY(v.height,0,Math.max(0,z-v.release))),64)],s)],
-      description:`At ${fmt(s)} s the tray is at ${fmt(a.x)} m. The parcel is ${fmt(y)} m above the catch plane. At arrival the tray is ${Math.abs(r.miss)<1e-8?'centered on the target':fmt(Math.abs(r.miss),3)+' m '+(r.miss<0?'left':'right')+' of the target'}. ${r.caught?'Within the ±0.10 m window.':'Outside the window.'}`,
-      feedback:v.out*v.reverse<station-.1?'The tray turns around before entering the catch window. Move the reversal later or raise the outbound speed.':!r.caught?`At arrival the tray is too far ${r.miss>0?'right':'left'}. Find a time when its position lies within 0.10 m of the chute. Subtract the flight time to set the release.`:!v.sensor?'The parcel lines up. The selected channel keeps counting forward after the tray reverses. Can it report position?':r.arrival<=v.reverse?'Aligned on the outbound leg. Can you make another catch after reversal?':`The tray arrives at ${fmt(r.tray.x,3)} m. The signed encoder follows it back under the chute.`,
+      description:`At ${fmt(s,3)} s the tray is at ${fmt(a.x,precision)} m. The parcel is ${fmt(y,3)} m above the catch plane. At arrival the tray is ${alignment}. ${status}`,
+      feedback:catchFeedback(v,r),
       warning:!v.sensor&&a.returning>0?'The position channel is displaying path length.':undefined
     }
   },
@@ -294,10 +323,10 @@ const catchRig=rig({
     review:'The tray crosses 2.75 m again at 3.50 s. A 0.50 s flight calls for release at 3.00 s. With the higher chute, flight takes 0.639 s and release near 2.86 s still works. After reversal the path counter rises as position falls. I would check release delay against the ±0.10 m window.',
     tradeoff:'Opening the gate at 2.95 s puts the returning tray 25 mm to the right of the chute at contact. That leaves room for a late release. With the higher chute, a 2.90 s release puts the tray about 19 mm to the left. A further delay increases that miss.',
     check:(v,twist)=>{
-      if(Math.abs(v.height-(twist?2:1.22625))>1e-8||v.reverse!==3||v.out!==1||v.back!==.5)
+      if(v.height!==(twist?2:1.22625)||v.reverse!==3||v.out!==1||v.back!==.5)
         return {pass:false,reason:`Restore a ${twist?'2.00':'1.22625'} m drop and a reversal at 3 s with speeds 1.00 and 0.50 m/s.`}
       const d=drop(v)
-      if(d.arrival<=v.reverse)return {pass:false,reason:'That is before the return leg. Let the tray travel past the chute.'}
+      if(transitionGap(d.arrival,v.reverse)<=0)return {pass:false,reason:'Arrival must follow the turn. Let the tray start back toward the chute.'}
       if(!d.caught)return {pass:false,reason:d.miss<0?'Late. The tray has already returned past the chute.':'Early. The tray has yet to return to the chute.'}
       if(!v.sensor)return {pass:false,reason:'The alignment passes. Choose a position channel whose reading falls during the return.'}
       return {pass:true,reason:`The centers differ by ${fmt(Math.abs(d.miss),3)} m on the return. The signed encoder agrees with the ruler.`}

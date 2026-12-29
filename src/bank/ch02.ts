@@ -1,5 +1,7 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch02'
 
-import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const calculus='https://openstax.org/books/calculus-volume-1/pages/'
@@ -391,7 +393,7 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
     'Look at the area in two consecutive equal time strips.',
     'Both strips add positive area. The later strip is shorter.',
     'Displacement keeps increasing until velocity reaches zero. A decreasing positive velocity makes the rise progressively flatter.')),
-  apply:({pick})=>{
+  apply:practiceRetake(({pick})=>{
     const v=pick(4,6,8,5), d=pick(3,2,4,5), a=pick(1,2,1,2)
     const s=v*(a+d)
     return calc(
@@ -403,7 +405,19 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
       'The two equal triangles together make one rectangle of peak height and one ramp duration.',
       `Cruise adds ${v*d} m. The ramps together add ${v*a} m, giving ${s} m. All velocities are nonnegative so this is also the signed displacement.`,
       {label:'Travel',min:0,figure:plot('Time (s)','Velocity (m/s)',[[0,0],[a,v],[a+d,v],[2*a+d,0]],'Two straight ramps around a constant-speed segment.')})
-  },
+  },({b})=>{
+    const peak=b?-6:6,reverse=b?10:-8,one=2*peak,two=2.5*reverse
+    const change=one+two,length=Math.abs(one)+Math.abs(two)
+    return vector(
+      'A film scanner moves a strip through two strokes. Between logged samples the velocity changes linearly. Find the signed position change of a mark on the strip and the total distance that mark travels.',
+      [['Position change','mm',change],['Distance traveled','mm',length,{min:0}]],[
+        [[length,length],'Both strokes add to the travel counter. The position sensor also records the direction of each stroke.','path'],
+        [[change,Math.abs(change)],'The travel counter advances during the return stroke. Include the part of the strip that passes the scanner twice.','path']],
+      'Split the log where the strip stops between strokes.',
+      'Each stroke forms a triangle. Decide when to retain the sign of its area and when to use the magnitude.',
+      `The first stroke gives 4 × (${peak}) / 2 = ${one} mm. The second gives 5 × (${reverse}) / 2 = ${two} mm. Their signed sum is ${change} mm. Adding their lengths gives ${length} mm of travel.`,
+      {figure:table(['Time (s)','Velocity (mm/s)'],[[0,0],[1,peak],[4,0],[6,reverse],[9,0]],'Velocity samples from the two scanner strokes.')})
+  }),
   debug:twoApplications(({b})=>one(
     `A logger integrates changing velocity by multiplying every sample by ${b?'0.10':'0.25'} s, even after several frames were dropped. Why can the position drift?`,
     'The rule assigns equal widths to unequal time intervals.',
@@ -636,7 +650,19 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
       `The ${best-1} s option exceeds the ${b?'energy':'speed'} cap. The ${best} s trial sits on both limits and is faster than either remaining feasible choice.`,
       {purpose:'interpretation',...(!b?{figure:table(['Time (s)','Peak (m/s)','Energy (J)'],[[best-1,2.5,11],[best,2,12],[best+1,1.8,10],[best+2,1.6,9]],'Measured settings for the same move.')}:{})})
   },
-  mixed:twoApplications(({b})=>order(
+  mixed:twoApplications(({b,pick})=>pick(false,false,true,false,true)?b?order(
+    'A drive accepts whole tick counts. Its firmware checks travel and speed in ticks and exports a list of passing commands. Only the exported rows include a calibrated tick period. The energy model takes durations in seconds. Order the work to find the least-energy command.',
+    ['Read the available tick counts.','Run the travel and speed checks in ticks.','Export the rows that meet both limits.','Convert each exported count to seconds with its calibrated tick period.','Rank the remaining commands by energy.'],
+    'The calibration comes with the passing rows. The firmware can check the raw counts before you know their duration in seconds.',
+    'Which operations work directly on the integer commands?',
+    'Find the point at which a tick period first becomes available.',
+    'Read the available counts, run the firmware checks and export the feasible commands. Each row now supplies a tick period. Multiply by the count to get a duration in seconds, then compare energy.'):order(
+    'A motion controller offers a list of whole tick counts. The trajectory checker accepts durations in seconds and returns travel and peak speed. The energy model accepts only settings that pass both limits. Order the work to find the least-energy command.',
+    ['Read the allowed tick counts.','Convert the counts to durations using the tick period.','Run the trajectory checker on those durations.','Remove rows that fail either limit.','Compare the energy of the remaining commands.'],
+    'The energy model needs a list of feasible commands. Trace which earlier check creates that list.',
+    'Name the input that each operation needs before it can begin.',
+    'The controller reports ticks. The checker takes seconds. Which operation connects the two?',
+    'Read the allowed counts and multiply each by the tick period. Feed the durations to the checker, remove settings that violate travel or speed, then compare the remaining energy costs.'):order(
     `A controller can only realize a finite set of ${b?'sample intervals':'ramp durations'}. Put the selection procedure in order to find the lowest-energy setting that satisfies both travel and speed rules.`,
     ['List the settings the controller can produce.','Evaluate speed and travel for each listed setting.','Discard rows that violate a limit.','Rank surviving rows by energy.'],
     'Comparing energy before checking travel and speed can favor an unusable command.',
@@ -671,4 +697,4 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
     'The replacement improves both criteria. Any positive weight on each would favor it, although the size of a combined benefit still depends on the weights.'))
 })
 
-export default {'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter
+export default withChecks({'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter,checks)

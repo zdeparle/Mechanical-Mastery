@@ -81,14 +81,14 @@ const episode:Episode={
     },
     {
       title:'The reverse can happen',
-      description:'Widening each strip bound to ±0.03 mm allows gaps down to 0.08 mm. At an indicated 0.20 mm, the inspected gap lies between 0.17 and 0.21 mm. This part can pass while the drawing allows a failure.',
+      description:'Use the original ±0.02 mm gauge bound. With strip bounds of ±0.03 mm, a 0.20 mm reading gives 0.17 to 0.21 mm, even though some assemblies can reach 0.08 mm. The final trial restores ±0.02 mm strips and a new 0.02 mm reading. Its interval, −0.01 to 0.03 mm, misses the whole drawing range of 0.10 to 0.42 mm.',
       shots:[diagram(0,wide,0,1),trace(2,0,inside),trace(4,0,conflict)],
       lines:[
         'Relax the bound on each strip by ten micrometers.',
         'The drawing now allows some gaps below the limit.',
-        'An individual slide can still measure comfortably inside the requirement.',
-        'Keep the two claims separate.',
-        'If the measured range misses the drawing range entirely, investigate both.',
+        'One slide can still measure comfortably inside the requirement.',
+        say('Restore the original strip tolerance and try a reading of 0.02 mm.', 'Restore the original strip tolerance and try a reading of zero point zero two millimeters.'),
+        'The intervals no longer overlap. Recheck the gauge, the datums and the actual part sizes.',
       ],
     },
   ],

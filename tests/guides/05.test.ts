@@ -41,7 +41,10 @@ test('Coupling • integrate torque over annulus and cross-check outside strain'
   near(twist,.045537,.0000005);near(z.stress/75000,12.5*twist/950)
   near(z.stress/12.5*(2*Math.PI/4)*(12.5**4-7.5**4),120000)
   const shorter=await at(4,{...v,length:.7})
-  near(shorter.stress,z.stress);near(shorter.twist,guides[3].finish.answer,.00001)
+  near(shorter.stress,z.stress)
+  near(shorter.twist,z.twist*.70/.95)
+  // The final exercise supplies a rounded starting angle. Scale that stated reading.
+  near(guides[3].finish.answer,Number(z.twist.toFixed(3))*.70/.95)
 })
 
 test('Chapter 05 • completion steps and accepted units',()=>{

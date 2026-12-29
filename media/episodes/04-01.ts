@@ -17,7 +17,7 @@ const wrench:Episode={
     {set:inverse,expect:{M:15,arm:.15,perpendicular:50,parallel:-86.60254}},
     {set:{angle:-30},expect:{M:-15,arm:.15}},
     {set:{angle:0},expect:{M:0,parallel:100,arm:0}},
-    {set:counter,expect:{M:0,pull:15}},
+    {set:counter,expect:{M:0,pull:15,arm:.15,parallel:86.60254,perpendicular:50}},
   ],
   scenes:[
     {
@@ -103,7 +103,7 @@ const wrench:Episode={
         {text:'That pair is a couple.',pause:.64},
         say('A couple of minus 15 N·m cancels our original turning effect.', 'A couple of minus fifteen newton meters cancels our original turning effect.'),
         'The hand still pulls. What force must the socket supply to hold the wrench?',
-        say('The socket still opposes the full 100 N along the line of the hand force.', 'The socket still opposes the full hundred newtons along the line of the hand force.'),
+        say('At O, the socket pushes back with 100 N. The two force lines are 0.15 m apart.', 'At the pivot, the socket pushes back with a hundred newtons. The two force lines are fifteen centimeters apart.'),
         'Moment balance and force balance are separate checks.',
       ],
     }

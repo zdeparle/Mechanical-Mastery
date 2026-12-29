@@ -51,7 +51,7 @@ export const probes: Record<string, [Probe, Probe]> = {
   ],
   '02-04': [
     test(
-      'The encoder reports the right endpoint. What evidence would expose a speed excursion between markers?',
+      'A real drive reaches the correct endpoint. Which check could reveal a speed spike between commands?',
       'a',
       [
         'Log position much faster than the marker rate and estimate speeds over short windows.',
@@ -85,11 +85,11 @@ export const probes: Record<string, [Probe, Probe]> = {
   ],
   '03-04': [
     test(
-      'Two brakes give the same impulse. What measurement distinguishes early braking from a symmetric pulse with the same peak and duration?',
+      'A falling ramp and a symmetric triangle have the same peak force, duration and impulse. Which measurement distinguishes the pulses?',
       'c',
       [
         'Read the load cell’s largest force magnitude for each pulse.',
-        'The stated peaks coincide. Their timing and the accumulated impulse differ.',
+        'The peaks match. The total impulse is also the same, but the ramp delivers more of it early.',
       ],
       [
         'Compare the speed just before contact and just after stopping.',
@@ -126,8 +126,8 @@ export const probes: Record<string, [Probe, Probe]> = {
         'The total supports the same weight up to onset. A single sum hides unloading at one foot.',
       ],
       [
-        'Compare the first lateral slip with the instant the left normal reaches zero.',
-        'Slip with a positive left normal differs from unloading before slip. Coincident thresholds give simultaneous onset in the ideal model.',
+        'At the first limit, compare the push with the available friction and read the left normal.',
+        'At the friction limit, a positive left normal means slip first. A zero normal with friction to spare means lift first. Reaching both limits together means simultaneous onset.',
       ],
       [
         'Measure only the rightward push at the first visible motion.',
@@ -169,7 +169,7 @@ export const probes: Record<string, [Probe, Probe]> = {
       ],
     ),
     test(
-      'A long hollow shaft twists more than expected. Which check could reveal a short, unusually thin section?',
+      'A hollow shaft twists more than expected. Which test locates a thin section and distinguishes it from a uniformly low shear modulus?',
       'c',
       [
         'Weigh the complete shaft and compare with its nominal mass.',

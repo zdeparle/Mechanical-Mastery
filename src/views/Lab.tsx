@@ -120,7 +120,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
           </div>
           {s.baseline&&<div><small>Comparing with {s.baselineTitle} at the same run position</small><p className="caption">{settings(r,s.baseline)}</p></div>}
         </div>
-        {result.plots.length>0&&<section className="stack head-rule"><h2 className="subhead">Read the data</h2>{result.plots.map((p,i)=><TableReadout key={i} plot={p}/>)}</section>}
+        {result.plots.length>0&&<section className="stack head-rule"><h2 className="subhead">Read the data</h2>{result.plots.map((p,i)=><TableReadout playing={b.playback.playing} key={i} plot={p}/>)}</section>}
       </div>
       <aside className="side-form">
         <div className="stack-tight"><h2 className="subhead">Controls</h2><p>{r.instruction}</p></div>

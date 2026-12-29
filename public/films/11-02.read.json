@@ -1,6 +1,6 @@
 {
   "id": "11-02",
-  "version": "a50404651e249293",
+  "version": "26cd2e34aa53d935",
   "title": "A quiet cooling fan",
   "chapters": [
     {
@@ -74,9 +74,9 @@
     },
     {
       "title": "Temperature at steady power",
-      "description": "The mean convection coefficient times effective area gives 1.20 W/K. A 20 W heat load needs a temperature difference of 16.67 K. The resulting base temperature is 41.67 °C.",
+      "description": "Restore 80% fin efficiency. The mean convection coefficient times the 0.060 m² effective area gives 1.20 W/K. A 20 W heat load needs a temperature difference of 16.67 K. The resulting base temperature is 41.67 °C.",
       "lines": [
-        "Multiply that area by the convection coefficient.",
+        "Back at 80% efficiency, multiply 0.060 m² by the convection coefficient.",
         "Here we use 20 W/(m²·K).",
         "That buys 1.20 W of cooling per kelvin above the air.",
         "Divide 20 W by 1.20 W/K. The required rise is nearly 17 K.",
@@ -130,12 +130,12 @@
     },
     {
       "title": "Test the airflow assumption",
-      "description": "The smaller array at h = 30 W/(m²·K) matches the larger array at h = 20. Lowering fin efficiency or blocking airflow changes the comparison. The model has no sound or fan-speed calibration.",
+      "description": "At 80% fin efficiency, the smaller array at h = 30 W/(m²·K) matches the larger one at h = 20. Both bases reach 41.67 °C. The final trial returns to the larger array at h = 20 but lowers fin efficiency to 40%. Its base reaches 50 °C.",
       "lines": [
         "The smaller array needs 30 W/(m²·K).",
         "The two base temperatures agree.",
         "That coefficient describes heat transfer. It doesn’t specify a fan speed.",
-        "Packing fins closer can restrict airflow and change their efficiency.",
+        "Now halve the fin efficiency on the larger array. Check how much warmer the base gets.",
         "What temperature and noise measurements would you make before choosing a fan?",
         "Compare base and inlet temperatures at equal power.",
         "Record sound level from the same microphone position in both tests."

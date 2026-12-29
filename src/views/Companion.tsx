@@ -5,6 +5,7 @@ import {useSaved,vault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import type {LessonRecord} from '../course/book'
 import {publicText} from '../core/publicText'
+import {earlierReading} from '../course/readingHistory'
 import {courseVersion} from '../course/catalog'
 import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
 import {Issue,WithLesson} from '../ui/load'
@@ -109,7 +110,8 @@ function Reader({s,text,video,first,query,watch}:ReaderProps){
   const version='read-'+(text.version??courseVersion)
   const key=positionKey(id,version)
   const [index,select]=useState(()=>{
-    const saved=vault.get<FilmPlace>(key)
+    const previous=earlierReading(id,version)?.previous
+    const saved=vault.get<FilmPlace>(key)??(previous&&!vault.entry(key)?vault.get<FilmPlace>(positionKey(id,previous)):undefined)
     const hint=first??(video&&query.has('t')?chapterIndex(video.film.chapters,Number(query.get('t'))):undefined)
     return bookIndex(hint===undefined?query:new URLSearchParams(),chapters.length,hint??saved?.chapter)
   })

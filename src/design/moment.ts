@@ -1,5 +1,6 @@
 import type { Trial } from './trial'
 import { readable } from '../rigs/format'
+import { transitionGap } from '../rigs/physics'
 
 export type Moment = { at: number; label: string; detail: string }
 function moment(at: number, label: string, detail: string): Moment {
@@ -13,23 +14,29 @@ function moment(at: number, label: string, detail: string): Moment {
 export function inspection(id: string, t: Trial, revised: boolean): Moment {
   const { read, values: v, result } = t
   switch (id) {
-    case '01-04':
+    case '01-04': {
+      const phase = transitionGap(read('arrival'), v.reverse)
       return moment(
         1,
-        'Contact',
-        'Read the tray center against the chute at contact. Compare the panel with the actual tray position after reversal.',
+        'Arrival at tray height',
+        phase < 0
+          ? 'The parcel arrives on the outward run. Even perfect alignment here would miss the return requirement.'
+          : phase === 0
+            ? 'The parcel arrives exactly at the turn. The catch must occur after the tray starts back.'
+            : 'Read the tray center against the chute at arrival. Compare the panel with the signed position after the turn.',
       )
+    }
     case '02-04': {
       const speeds = [0, v.v1, v.v2, v.v3, 0]
       const slopes = speeds.slice(1).map((x, i) => (Math.abs(x - speeds[i]) * 4) / v.duration)
       const steep = slopes.indexOf(Math.max(...slopes))
-      if (read('acceleration') > v.accel + 1e-9)
+      if (transitionGap(read('acceleration'), v.accel) > 0)
         return moment(
           (steep + 0.5) / 4,
           'Steepest ramp',
           'The velocity changes linearly over this interval. Its slope magnitude is the acceleration demand.',
         )
-      if (read('peak') > v.limit + 1e-9)
+      if (read('peak') > v.limit)
         return moment(
           speeds.map(Math.abs).indexOf(Math.max(...speeds.map(Math.abs))) / 4,
           'Fastest marker',
@@ -48,7 +55,7 @@ export function inspection(id: string, t: Trial, revised: boolean): Moment {
           'Brake engagement',
           'The first force is already nonzero. The revised mount requires a pulse that begins and ends at zero.',
         )
-      if (read('stroke') > (revised ? 0.55 : 0.52) + 1e-9)
+      if (transitionGap(read('stroke'), revised ? 0.55 : 0.52) > 0)
         return moment(
           1,
           'Buffer travel',
@@ -62,9 +69,9 @@ export function inspection(id: string, t: Trial, revised: boolean): Moment {
     }
     case '04-04': {
       const first = Math.min(read('slide'), read('tip'))
-      return v.push >= first
+      return transitionGap(v.push, first) >= 0
         ? moment(
-            first / v.push,
+            Math.min(1, first / v.push),
             'First contact limit',
             'This is the last modeled equilibrium. The model cannot give a sliding distance or a fall trajectory.',
           )
@@ -77,7 +84,7 @@ export function inspection(id: string, t: Trial, revised: boolean): Moment {
     case '05-04': {
       const lag = read('twist'),
         stress = read('stress')
-      if (lag > 2 + 1e-9 || stress > 65 + 1e-9) {
+      if (transitionGap(lag, 2) > 0 || transitionGap(stress, 65) > 0) {
         const angleFirst = lag / 2 >= stress / 65
         return moment(
           1 / Math.max(lag / 2, stress / 65),
@@ -93,7 +100,7 @@ export function inspection(id: string, t: Trial, revised: boolean): Moment {
     }
     case '06-04': {
       const threshold = read('critical')
-      if (threshold < v.load * 1.5 - 1e-9)
+      if (transitionGap(threshold, v.load * 1.5) < 0)
         return moment(
           threshold / (v.load * 1.5),
           'Required reserve runs out',

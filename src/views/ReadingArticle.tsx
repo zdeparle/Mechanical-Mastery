@@ -1,6 +1,9 @@
 import type {ReactNode} from 'react'
 import {ChevronDown} from 'lucide-react'
 import type {LessonRecord} from '../course/book'
+import type {Bridge} from '../course/bridges'
+import {titleFor} from '../course/catalog'
+import {Link} from '../core/route'
 import type {Decision,Guide} from '../course/teaching'
 import {readingFor,type ReadingComparison} from '../course/reading'
 import {digits,readable} from '../rigs/format'
@@ -17,6 +20,7 @@ interface ReadingProps {
   samples?:ReactNode
   reason?:ReactNode
   practice?:ReactNode
+  extra?:Extra
   reflection?:ReactNode
   opened?:Set<string>
   onCheck?:()=>void
@@ -45,6 +49,29 @@ function PaperCheck({decision:d,part,opened}:{decision:Decision,part:string,open
       {(!opened||opened.has(part+'-why'))&&<Reveal name={part+'-why'} title="Check your reasoning"><p><strong>{d.right}</strong></p><p>{d.why}</p></Reveal>}
     </div>
   </div>
+}
+export type Extra={input:ReactNode,expanded:boolean,toggle:(show:boolean)=>void}
+
+/** Use the same case, question and source on the machine and in print. */
+export function WorkedCase({study:c,extra,opened,article=false}:{study:Bridge,extra?:Extra,opened?:Set<string>,article?:boolean}){
+  return <details data-reveal="comparison" className="fold worked-case" open={extra?.expanded}
+    onToggle={e=>extra?.toggle(e.currentTarget.open)}>
+    <summary id="case"><span><small>Another case</small><br/>{c.title}</span><ChevronDown size={17} aria-hidden="true"/></summary>
+    <div className="stack">
+      <p>{c.scene}</p>
+      <div className="stack-tight"><h4>Estimate</h4><p>{c.estimate}</p></div>
+      <ol className="derivation">{c.steps.map((line,i)=><li key={i}><span>{line}</span></li>)}</ol>
+      <p className="inkline">{c.check}</p>
+      <h4>Change one condition</h4>
+      {extra?.input}
+      {(!extra||opened)&&<PaperCheck part="comparison" decision={c.pivot} opened={opened}/>}
+      <div className="stack-tight">
+        {c.connection&&<Link href={'/lesson/'+c.connection+'/text#model'}>Review {titleFor(c.connection)}</Link>}
+        {article?<a href="#case-source">Source for this example</a>:
+          <a href={c.source.url} rel="noreferrer">{c.source.label}</a>}
+      </div>
+    </div>
+  </details>
 }
 function PaperPractice({guide:g,opened}:{guide:Guide,opened?:Set<string>}){
   if(opened&&!['hint','solution','setup-clue','setup-why'].some(id=>opened.has(id)))return null
@@ -95,7 +122,7 @@ export function ReadingTable({comparison:c}:{comparison:ReadingComparison}){
     </table>
   </div>
 }
-export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experiment,samples,reason,practice,reflection,opened,onCheck,onWorked}:ReadingProps){
+export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experiment,samples,reason,practice,extra,reflection,opened,onCheck,onWorked}:ReadingProps){
   const {rig:r,guide:g}=l
   const w=g?.example
   const comparison=readingFor(r)
@@ -119,7 +146,7 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
       </Reveal>
     </section>
     <section className="stack">
-      <h3>Explain</h3>
+      <h3 id="model">Explain</h3>
       {g?.explain.map(p=><p key={p}>{p}</p>)}
       {samples}
       <h4>What the model assumes</h4>
@@ -142,6 +169,7 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
         <p className="inkline">{w.result}</p>
         <div className="stack-tight"><h4>Check the result</h4><p>{w.check}</p></div>
       </section>
+      {l.comparison&&<WorkedCase study={l.comparison} extra={extra} opened={opened} article/>}
       <Reveal name="practice" title="Extra practice" onOpen={onWorked}>{practice}{(!practice||opened)&&<PaperPractice guide={g} opened={opened}/>}</Reveal>
       <section className="stack">
         <h3>What changed?</h3>
@@ -158,6 +186,7 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
     <section className="stack">
       <h3>Engineering references</h3>
       <ul>{r.sources.map(a=><li key={a.url}><a rel="noreferrer" href={a.url}>{a.label}</a></li>)}</ul>
+      {l.comparison&&<p id="case-source">Another case · <a rel="noreferrer" href={l.comparison.source.url}>{l.comparison.source.label}</a></p>}
     </section>
   </article>
 }

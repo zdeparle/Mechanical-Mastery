@@ -69,6 +69,23 @@ test('a filtered notebook preserves the original wrench error, a saved angle and
   await button(p,'Reopen').click()
   await expect(firstEntry(p)).not.toContainText('Marked resolved')
   await expect(firstEntry(p)).toContainText('Checked independently')
+
+  await p.goto('/progress')
+  const latest=p.getByRole('region',{name:'Where did I improve?'})
+  const example=latest.locator('a[href="/progress/04-01#evidence-steps"]')
+  await expect(example).toHaveCount(1)
+  await example.press('Enter')
+  const changes=p.getByRole('region',{name:'What changed?'})
+  await expect(changes.locator('h2')).toBeFocused()
+  await changes.locator('summary').first().press('Enter')
+  await expect(changes.getByText('Earlier response',{exact:true})).toBeVisible()
+  await expect(changes.getByText('Independent check',{exact:true})).toBeVisible()
+  await expect(changes).toContainText('Your answer · 30 N m')
+  await expect(changes).toContainText('Your answer · 150')
+  await expect(changes.getByText('Worked answer',{exact:true})).toHaveCount(2)
+  await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  await p.goBack()
+  await expect(example).toBeVisible()
 })
 
 test('two skills share an untimed recheck and a marked guess stays out of the independent results',async({page:p})=>{

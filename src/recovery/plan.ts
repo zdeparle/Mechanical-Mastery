@@ -5,7 +5,7 @@ import {titleFor} from '../course/catalog'
 import type {Form,Item} from '../bank/types'
 import {getItem} from '../bank'
 import type {PracticeSlot} from '../bank/blueprint'
-import {practiceRetakeTitle,setupId,scenarioId} from '../bank/scenario'
+import {hasWorkshop,practiceRetakeTitle,setupId,scenarioId} from '../bank/scenario'
 import {direct,miss,relation,type Entry,type Relation} from './cases'
 import {taskTitle} from './steps'
 import {comparison,connection} from './connections'
@@ -164,11 +164,12 @@ async function choose(entry:Entry,rows:Attempt[],guide:Guide|null,form:Form):Pro
     // absent from both opening forms. Look for that demand even on a
     // learner's first visit, subject to the ordinary exposure checks.
     const retake=practiceRetakeTitle(skill,slot)
-    if(!history.length&&!retake)continue
+    const workshop=hasWorkshop(skill,slot)
+    if(!history.length&&!retake&&!workshop)continue
     const known=new Set(history.map(r=>setupId(r.item)))
     for(let seed=0;seed<20;seed++){
       const item=await getItem(skill,slot,seed,form)
-      if(!known.has(setupId(item))&&!(retake&&item.setup==='alternate'))continue
+      if(!known.has(setupId(item))&&!(retake&&item.setup==='alternate')&&!(workshop&&item.setup==='workshop'))continue
       if(!direct(relation(entry.a,item))||!canPreferRecheck(item,history))continue
       const candidate=evaluate(slot,item,history,{seed,form})
       if(compare(candidate.rank,best.rank)<0)best=candidate

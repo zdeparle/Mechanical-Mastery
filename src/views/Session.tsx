@@ -10,6 +10,7 @@ import {attempted,calendarLabel} from '../core/study'
 import {testClock} from '../core/testTime'
 import {timeEstimate,levelName} from '../core/practice'
 import {mismatch,missed,reportGuide} from '../core/report'
+import {followUps} from '../core/practiceSummary'
 import type {Attempt,Submission} from '../core/study'
 import {answerText} from '../bank'
 import {titleFor,chapterFor} from '../course/catalog'
@@ -194,6 +195,7 @@ function PracticeSummary({s}:{s:Sheet}){
   const rows=s.questions.flatMap(q=>q.first?[q.first]:[])
   const clean=rows.filter(r=>book[r.item.skill].eligible.some(x=>x.id===r.id))
   const result=score(rows)
+  const {repairs,postponed,multiple}=followUps(s,book)
   const back=s.returnTo&&safeRoute(s.returnTo)?s.returnTo:''
   const notebook=s.kind==='repair'&&backToNotebook(back)
   const ids=notebook?new Set(new URLSearchParams(s.origin.split('?')[1]).get('recheck')?.split('~')):undefined
@@ -209,7 +211,11 @@ function PracticeSummary({s}:{s:Sheet}){
   return <div className="page narrow flow problem">
     <Tag>{s.title}</Tag><h1>What changed?</h1>
     <p className="lead">{clean.length} of {s.questions.length} correct on a fresh, unaided first attempt. {result.partial?result.partial+' with partial credit. ':''}{s.questions.some(q=>q.hints||q.reveal)?'You also used the coach. Keep those cases for another try.':''}</p>
-    {s.questions.some((_,i)=>book[id].checkAgain?.question===questionId(s,i))&&<p className="inkline">Your review stays at the same interval. We’ll use a different problem on {calendarLabel(book[id].dueDay!)} so you can try it from memory.</p>}
+    {postponed.map(({skill,day,due})=><p key={skill} className="inkline">
+      {multiple&&<><strong>{titleFor(skill)}</strong> · </>}Your review stays at the same interval. {due?
+        <Link href={'/review/'+skill}>Try the next problem from memory</Link>:
+        <>Try a different problem from memory on {calendarLabel(day)}.</>}
+    </p>)}
     {notebook&&entries.length>0&&<section className="stack-tight head-rule">
       <h2 className="subhead">What this checked</h2>
       {s.questions.map((q,i)=>{
@@ -224,7 +230,7 @@ function PracticeSummary({s}:{s:Sheet}){
         return <p key={i}><strong>{titleFor(q.item.skill)}</strong> · {note}</p>
       })}
     </section>}
-    {['review','repair','transfer'].includes(s.kind)&&(!notebook||s.questions.length===1)&&<TransferOption skill={book[id]}/>}
+    {['review','repair','transfer'].includes(s.kind)&&!multiple&&<TransferOption skill={book[id]}/>}
     {s.brief?.question&&<section className="head-rule stack-tight"><h2 className="subhead">Compare the first two decisions</h2>
       <p>{s.brief.question}</p>
       <p>Read the two solutions below. What would you look for first if you met either machine again?</p></section>}
@@ -235,7 +241,7 @@ function PracticeSummary({s}:{s:Sheet}){
       <p>{book[q.item.skill].state}{book[q.item.skill].dueDay!==undefined?' · Next check '+calendarLabel(book[q.item.skill].dueDay!):''}</p>
     </Fold>)}</div>
     <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Try another version</button>:back?<Action href={back}>{back.startsWith('/today/session?')?'Continue the session':backToLab(back)?'Return to my setup':backToNotebook(back)?'Return to the notebook':'Return to the repair'}</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
-      {book[id].repair&&<Link href={'/repair/'+id}>Check the step I missed</Link>}
+      {repairs.map(skill=><Link key={skill} href={'/repair/'+skill}>{multiple?'Revisit '+titleFor(skill):'Check the step I missed'}</Link>)}
       <Link href="/practice">Choose more practice</Link>
     </div>
     {error&&<p role="alert">{error} <Link href={back}>Open original</Link></p>}

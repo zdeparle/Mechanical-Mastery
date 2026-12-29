@@ -1,5 +1,5 @@
 import { choiceIndex, finite, fitLimits, nonnegative, positive, range } from './physics'
-import { control, count, eq, fmt, lerp, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import { control, count, eq, fmt, lerp, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import type { Point,Values } from './types'
 
 export { fitLimits } from './physics'
@@ -8,7 +8,7 @@ const expansion=source('OpenStax University Physics II, thermal expansion','http
 const stackRef=source('University of Washington, arithmetic tolerance stacks','https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7')
 const metrology=source('NIST/SEMATECH, treatment of measurement bias','https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc58.htm')
 const printing=source('Prusa Research, modeling with 3D printing in mind','https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135')
-const verification=source('NASA, Standard for Models and Simulations','https://standards.nasa.gov/standard/nasa/nasa-std-7009')
+const verification=source('NASA, Standard for Models and Simulations','https://standards.nasa.gov/standard/NASA/NASA-STD-7009')
 
 const mm=1e-3,ppm=1e-6
 const frameAlpha=23*ppm
@@ -25,7 +25,7 @@ const fit=measurementRig({
   controls:[control('width','Printed outside width','mm',39.5,40.1,.01),process,control('slot','Slot width','mm',39.9,40.1,.01),control('slotTol','Slot bound, ±','mm',0,.08,.005),control('temperature','Service temperature','°C',0,80,1)],
   defaults:{width:39.95,tolerance:.08,slot:40,slotTol:.02,temperature:20},
   presets:[preset('Hot carriage',{temperature:60}),preset('More room',{width:39.7,temperature:60}),preset('Interference at every limit',{width:40.1,slot:39.9})],
-  assumptions:'A printed tongue slides between straight parallel machined faces. Sizes vary independently within their limits. Both parts warm freely and uniformly from 20 °C to the service setting. Use illustrative linear expansion rates of 80 µm/(m·K) for the tongue and 23 for the slot.',
+  assumptions:'A printed tongue slides between straight parallel machined faces. Sizes vary independently within their limits. Both parts expand or contract freely and uniformly from 20 °C to the service setting. Use illustrative linear expansion rates of 80 µm/(m·K) for the tongue and 23 for the slot.',
   sign:gapConvention,
   limit:'Form, alignment, moisture, surface texture and thermal gradients can consume the calculated gap. Interference alone does not determine assembly force.',
   sources:[expansion,stackRef],
@@ -38,7 +38,7 @@ const fit=measurementRig({
     const T=lerp(20,v.temperature,t),z=at(T)
     return {
       metrics:[metric('min','Tightest gap','mm',toMM(z.min),5),metric('nominal','Nominal gap','mm',toMM(z.nominal),5),metric('max','Loosest gap','mm',toMM(z.max),5),metric('slot','Nominal opening','mm',toMM(z.opening),5),metric('width','Nominal tongue','mm',toMM(z.width),5),metric('temperature','Current temperature','°C',T,3)],
-      plots:[plot('All allowed pairs','Temperature','°C','Clearance','mm',[series('Tight',0,80,u=>toMM(at(u).min)),series('Nominal',0,80,u=>toMM(at(u).nominal)),series('Loose',0,80,u=>toMM(at(u).max)),pointSeries('Touching',[[0,0],[80,0]])],T)],
+      plots:[plot('All allowed pairs','Temperature','°C','Clearance','mm',[series('Tight',0,80,u=>toMM(at(u).min)),series('Nominal',0,80,u=>toMM(at(u).nominal)),series('Loose',0,80,u=>toMM(at(u).max)),level('Touching',0)],T)],
       description:`At ${fmt(T,3)} °C, the nominal clearance is ${fmt(toMM(z.nominal),5)} mm. Allowed pairs span ${fmt(toMM(z.min),5)} through ${fmt(toMM(z.max),5)} mm.`,
       feedback:z.min>1e-12?'Even the largest tongue clears the smallest slot in this size model. Check whether the loose pair has excessive play.':z.max< -1e-12?'Every allowed pair interferes before deformation. Increase opening width or remove material from the tongue.':Math.abs(z.min)<1e-12?'The tightest pair just touches. There is no remaining room for roughness or alignment error.':'The limits admit a binding pair. A positive nominal gap alone cannot clear the tolerance range.',
       warning:z.min< -1e-12?'The tight pair has geometric interference. No contact stress is calculated.':undefined
@@ -78,10 +78,10 @@ const stack=measurementRig({
   counterexample:'A batch can permit a too-tight assembly even if a particular inspected slide is in tolerance. Conversely, an impossible reading can expose a datum or calibration problem.',
   solve:(v,t)=>{
     const z=toleranceStack(v,t),lo=toMM(z.lower),hi=toMM(z.upper),min=toMM(z.min),max=toMM(z.max)
-    const span=(n:number,label:string,a:number,b:number)=>pointSeries(label,[[a,n],[b,n]])
+    const span=(n:number,label:string,a:number,b:number)=>pointSeries(label,[[a,n],[b,n]],['Lower bound','Upper bound'])
     return {
       metrics:[metric('corrected','Corrected gap','mm',toMM(z.corrected),4),metric('lower','Gauge lower bound','mm',lo,4),metric('upper','Gauge upper bound','mm',hi,4),metric('min','Stack minimum','mm',min,4),metric('max','Stack maximum','mm',max,4),metric('sample','Swept clearance','mm',toMM(z.sample),4)],
-      plots:[plot('Acceptance and evidence','Clearance','mm','Interval row','',[span(3,'3 · Allowed',.1,.45),span(2,'2 · Production',min,max),span(1,'1 · Inspected',lo,hi)],toMM(z.sample))],
+      plots:[plot('Acceptance and evidence','Clearance','mm','Interval row','',[span(3,'3 · Allowed',.1,.45),span(2,'2 · Production',min,max),span(1,'1 · Inspected',lo,hi)],toMM(z.sample),{by:'step',note:'Sample 1 compares lower bounds. Sample 2 compares upper bounds. Each interval spans its own range of clearances.'})],
       description:`Permitted combinations give ${fmt(min,4)} to ${fmt(max,4)} mm. After the bias correction, the inspected gap lies between ${fmt(lo,4)} and ${fmt(hi,4)} mm. ${z.lot==='within'?'All drawing combinations meet the gap requirement.':'The drawing allows an out-of-limit combination.'}`,
       feedback:!z.consistent?'The gauge and stack intervals do not overlap. Check the datum, calibration and individual sizes before accepting this slide.':z.part==='within'?'The inspected interval fits inside both limits. Check the full stack separately before clearing the drawing.':z.part==='outside'?'The full gauge interval is beyond an acceptance limit. Set this slide aside and check its component widths.':'The inspected interval crosses an acceptance line. Reduce measurement uncertainty before making a pass or fail decision.',
       warning:!z.consistent?'The indicated assembly conflicts with the assumed part limits.':undefined
@@ -107,7 +107,7 @@ const fabrication=measurementRig({
   controls:[control('bead','Finished path pitch','mm',.35,.6,.01),count('paths','Required full paths','paths',2,6),control('pocket','Maximum centered pocket','mm',35,37,.05),cad,control('shrink','Width shrinkage','%',0,1,.05),process],
   defaults:{cad:39.9,bead:.45,paths:4,pocket:36.2,shrink:.5,tolerance:.08},
   presets:[preset('Narrower paths',{bead:.4}),preset('Extra perimeter',{paths:5}),preset('Wider CAD body',{cad:40.2})],
-  assumptions:'The CAD width shrinks by the selected fraction, then varies within an absolute print bound. A centered finished pocket has the specified maximum size. Each wall needs the chosen number of full path pitches. The 40.00 ± 0.02 mm opening needs 0.10 to 0.42 mm total clearance. Replay sweeps assumed shrinkage from zero.',
+  assumptions:'Assume the mean printed width equals the CAD width reduced by the selected shrink fraction. A hard width bound limits departures from that mean. A centered finished pocket has the specified maximum size. Each wall needs the chosen number of full path pitches. The 40.00 ± 0.02 mm opening needs 0.10 to 0.42 mm total clearance. Replay sweeps assumed shrinkage from zero.',
   sign:'Wall margin is available wall minus required full-path width. Positive clearance leaves room around the printed body. The pocket and path pitch are finished dimensions.',
   limit:'Actual path spacing depends on overlap, extrusion width and slicer settings. Warping, tool access, pocket position errors and strength across layers need their own checks. Inspect the toolpath and print a coupon.',
   sources:[printing,stackRef],
@@ -122,7 +122,7 @@ const fabrication=measurementRig({
     const sample=(cad:number)=>printBudget({...v,cad},t)
     return {
       metrics:[metric('width','Mean printed width','mm',toMM(z.width),5),metric('wall','Minimum wall','mm',wall,5),metric('required','Required wall','mm',need,4),metric('margin','Wall margin','mm',margin,5),metric('min','Minimum clearance','mm',min,5),metric('max','Maximum clearance','mm',max,5)],
-      plots:[plot('Changing the outside width','CAD width','mm','Margin','mm',[series('Wall paths',39.5,40.4,x=>toMM(sample(x).margin)),series('Tight clearance',39.5,40.4,x=>toMM(sample(x).gap.min)-.1),series('Loose clearance',39.5,40.4,x=>.42-toMM(sample(x).gap.max)),pointSeries('Limit',[[39.5,0],[40.4,0]])],v.cad)],
+      plots:[plot('Changing the outside width','CAD width','mm','Margin','mm',[series('Wall paths',39.5,40.4,x=>toMM(sample(x).margin)),series('Tight clearance',39.5,40.4,x=>toMM(sample(x).gap.min)-.1),series('Loose clearance',39.5,40.4,x=>.42-toMM(sample(x).gap.max)),level('Limit',0)],v.cad)],
       description:`At ${fmt(v.shrink*t,4)}% shrinkage, each worst-case centered wall has ${fmt(wall,5)} mm for ${v.paths} paths needing ${fmt(need,4)} mm. Clearance spans ${fmt(min,5)} to ${fmt(max,5)} mm.`,
       feedback:margin< -1e-9?`The path budget is short by ${fmt(-margin,5)} mm per side. Check a smaller pitch or a smaller pocket before widening the body.`:badGap?'The perimeter paths fit, but an allowed outside width fails the clearance band. Check both limits on the fit plot.':'The path budget and width limits both pass. Check the actual path spacing at a corner before approving the toolpath.'
     }
@@ -195,7 +195,7 @@ const validation=measurementRig({
     return {
       metrics:[metric('error','Largest fixture residual','mm',toMM(q.maxError),6),metric('min','Minimum service gap','mm',min,6),metric('max','Maximum service gap','mm',max,6),metric('now','Tight gap now','mm',toMM(z.current.min),6),metric('wall','Smallest wall at 20 °C','mm',toMM(z.wall),5),metric('temperature','Current temperature','°C',z.current.T,3)],
       plots:[plot('Simulated fixture at four temperatures','Temperature','°C','Gap change','mm',[pointSeries('Model',q.rows.map(r=>[r.T,toMM(r.predicted)])),pointSeries('Simulated',gauge(0)),pointSeries('Upper bound',gauge(.005)),pointSeries('Lower bound',gauge(-.005))]),
-        plot('Different production carriage','Temperature','°C','Clearance','mm',[series('Tight',20,v.hot,T=>toMM(z.at(T).min)),series('Loose',20,v.hot,T=>toMM(z.at(T).max)),pointSeries('Minimum',[[20,.1],[v.hot,.1]]),pointSeries('Maximum',[[20,.42],[v.hot,.42]])],z.current.T)],
+        plot('Different production carriage','Temperature','°C','Clearance','mm',[series('Tight',20,v.hot,T=>toMM(z.at(T).min)),series('Loose',20,v.hot,T=>toMM(z.at(T).max)),level('Minimum',.1),level('Maximum',.42)],z.current.T)],
       description:`The largest discrepancy on the fixed simulated fixture is ${fmt(toMM(q.maxError),6)} mm against a 0.005 mm bound. The proposed production gap spans ${fmt(min,6)} to ${fmt(max,6)} mm from 20 to ${fmt(v.hot)} °C.`,
       feedback:!q.consistent?'The comparison falls outside at least one error bound. Changing the proposed CAD width cannot repair the reference model. Check both coefficients.':min<.1-1e-9?'The reference agrees, but the tight production pair lacks running clearance. Reduce the printed width or tighten its size bound.':max>.42+1e-9?'The loose pair permits too much play. A narrower print tolerance can help without consuming the entire hot clearance.':`The selected coefficient clears the gap limits. The fixture also admits other values, from ${fmt(q.lower/ppm,3)} to ${fmt(q.upper/ppm,3)} µm/(m·K). The ungraded check keeps that entire range plus production variation. Its minimum gap is ${fmt(toMM(z.wide.min),6)} mm. ${z.wide.min<.0001-1e-12?'That wider range can consume the running clearance.':'Check the remaining margin against the next source of error.'}`,
       warning:v.hot>60?'The fixture data stop at 60 °C. The hotter design prediction is an extrapolation.':!q.consistent?'These service predictions use a model that disagrees with the supplied fixture.':undefined

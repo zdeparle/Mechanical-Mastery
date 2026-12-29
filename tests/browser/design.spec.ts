@@ -2,6 +2,7 @@ import {expect,test,type Page} from '@playwright/test'
 import {AxeBuilder} from '@axe-core/playwright'
 import {loadRig} from '../../src/rigs'
 import {evaluate} from '../../src/design/evaluate'
+import {blank,snapshot} from '../../src/design/records'
 
 const press=(p:Page,name:string)=>p.getByRole('button',{name,exact:true}).press('Enter')
 const fit=async(p:Page)=>expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
@@ -80,4 +81,29 @@ test('a saved joint review checks an equivalent unit, a changed requirement and 
   await press(p,'Use these settings for a new trial')
   await expect(torque).toHaveValue('20')
   await expect(p.locator('#design-replay')).toHaveCount(0)
+})
+
+test('a historical pass and the latest stage calculation remain distinguishable after import',async({page:p})=>{
+  const r=await loadRig('04-04')
+  const e=evaluate(r,{...r.challenge!.answer,position:3.6,mu:.40000001,prediction:2})
+  const review=snapshot(e,{...blank(),basis:e.a.values,decision:'Check both contact limits.'},'old-stage','old-run',r.id,'Outboard lamp')
+  const entries=[{key:'design:old-stage',at:Date.UTC(2026,1,10),rev:'saved-revision-2026',
+    value:{...review,passed:true,assessment:{...review.assessment!,feasible:true}}}]
+  await p.setViewportSize({width:360,height:750})
+  await p.goto('/settings')
+  await p.getByLabel('Progress export').setInputFiles({
+    name:'review.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({app:'mechanical-mastery',schema:2,entries})),
+  })
+  await press(p,'Merge work')
+  await expect(p.locator('#data')).toContainText('1 record')
+  await p.goto('/challenge/04-04?design=old-stage#design-replay')
+  const comparison=p.getByRole('table',{name:'Checks that changed'})
+  await expect(comparison.getByRole('cell')).toHaveText(['Pass','Revise'])
+  await expect(comparison).toContainText('Design constraints')
+  await p.locator('summary').filter({hasText:'Submitted reasoning'}).press('Enter')
+  await expect(p.getByText('Check both contact limits.',{exact:true})).toBeVisible()
+  await fit(p)
+  await p.reload()
+  await expect(comparison.getByRole('cell')).toHaveText(['Pass','Revise'])
 })

@@ -10,7 +10,7 @@ import {Action} from '../ui/base'
 import {Equation} from '../ui/math'
 import {Instrument,Inputs,TableReadout,type Bench} from '../ui/rig'
 import {readingStart,restoreReading} from '../core/readingStart'
-import {ReadingArticle} from './ReadingArticle'
+import {ReadingArticle,type Extra} from './ReadingArticle'
 
 interface ReadingStudy {
   lesson:LessonRecord
@@ -19,6 +19,7 @@ interface ReadingStudy {
   firstChoice?:string
   reason:ReactNode
   practice:ReactNode
+  extra?:Extra
   note:string
   lastReading:string
   saveNote:(value:string)=>void
@@ -78,12 +79,12 @@ function Samples({bench:b}:{bench:Bench}){
     <summary>Sample values from your experiment<ChevronDown size={17} aria-hidden="true"/></summary>
     {open&&<div className="stack">
       <p>These samples follow the settings in your experiment. To reproduce a row, open “Try these settings” and choose its trial.</p>
-      {b.result.plots.map(p=><TableReadout plot={p} key={p.title}/>)}
+      {b.result.plots.map(p=><TableReadout playing={b.playback.playing} plot={p} key={p.title}/>)}
     </div>}
   </details>
 }
 
-export function Reading({lesson:l,bench,prediction,firstChoice,reason,practice,note,lastReading,saveNote,saveReading}:ReadingStudy){
+export function Reading({lesson:l,bench,prediction,firstChoice,reason,practice,extra,note,lastReading,saveNote,saveReading}:ReadingStudy){
   const {id,rig:r,guide:g}=l
   const [draft,write]=useSaved('reflection:'+id,note)
   const [start]=useState(()=>readingStart(id))
@@ -92,7 +93,7 @@ export function Reading({lesson:l,bench,prediction,firstChoice,reason,practice,n
     <ReadingArticle lesson={l} opened={start?.opened} equation={<Equation value={r.formula}/>}
       prediction={prediction} firstChoice={firstChoice}
       experiment={<Trials bench={bench} keep={saveReading}/>} samples={<Samples bench={bench}/>}
-      onCheck={()=>see(id,'explained')} reason={reason} practice={practice}
+      onCheck={()=>see(id,'explained')} reason={reason} practice={practice} extra={extra}
       onWorked={()=>see(id,'worked')}
       reflection={g&&<>
         {firstChoice&&<p><b>Your first prediction</b> · {firstChoice}</p>}

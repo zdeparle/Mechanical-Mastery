@@ -1,5 +1,5 @@
 import { at, number, type Case } from './types'
-import { cancels, zero } from './exact'
+import { cancels, sameMountIndex, zero } from './exact'
 
 export const machines: Record<string, Case> = {
   '07-01': {
@@ -190,6 +190,14 @@ export const machines: Record<string, Case> = {
     input: 'fraction',
     metric: 'index',
     targets: [0.15, 0.4],
+    identity: (v, _t, to, before) =>
+      sameMountIndex(v, to)
+        ? {
+            value: before.facts.index,
+            reason:
+              'The larger of the two endpoint indices is exactly equal in both designs. At either preload, the index is proportional to nine times peak bolt tension minus seven times minimum tension.',
+          }
+        : undefined,
     basis: (v) =>
       `Keep the pull cycle at ${number(v.minimum)}–${number(v.maximum)} kN. Recheck the entire preload range for each bolt load fraction. The fatigue index combines stress amplitude and mean stress over a full cycle.`,
     explain: ({ before, after, outcome, from, to }) => {

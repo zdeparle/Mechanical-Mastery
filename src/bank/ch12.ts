@@ -1,3 +1,5 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch12'
 
 import { fitLimits } from '../rigs/physics'
 import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
@@ -726,4 +728,4 @@ const validation=book(verification,'The data describe fictional verification and
     {purpose:'model',source:'https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_solid.07.066.html',assumptions:'Static elastic housing with symmetric material and supports. Two vertical support reactions at equal nonzero offsets balance the pad loads. The pads lie on opposite sides of the symmetry plane. Ignore self-weight.'})),
 })
 
-export default {'12-01':fits,'12-02':dimensions,'12-03':shop,'12-04':validation} satisfies Chapter
+export default withChecks({'12-01':fits,'12-02':dimensions,'12-03':shop,'12-04':validation} satisfies Chapter,checks)

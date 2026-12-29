@@ -1,11 +1,12 @@
 import type { Correction } from './types'
+import type { Values } from '../rigs/types'
 
 /** Treat each control's shortest decimal as entered. Express products as
  * integer × 10^power, then test their sum at a common decimal scale. This
  * proves an identity without a "close enough" band around a transition.
  * Examples: a balance of forces or the first instant of plastic flow.
  * All factors have already passed the rig's finite-input check. */
-export function cancels(...terms: number[][]) {
+function sharedScale(terms: number[][]) {
   const products = terms.map((term) => {
     let coefficient = 1n,
       power = 0
@@ -18,7 +19,32 @@ export function cancels(...terms: number[][]) {
     return { coefficient, power }
   })
   const scale = Math.min(...products.map((p) => p.power))
-  return products.reduce((sum, p) => sum + p.coefficient * 10n ** BigInt(p.power - scale), 0n) === 0n
+  return products.map((p) => p.coefficient * 10n ** BigInt(p.power - scale))
+}
+
+export function cancels(...terms: number[][]) {
+  return sharedScale(terms).reduce((sum, term) => sum + term, 0n) === 0n
+}
+
+/** In 08-04, U is proportional to 9 Fmax − 7 Fmin. As preload rises, this
+ * combination is flat when both loads open the joint, decreases when only
+ * the higher one opens it, then increases when both retain clamp. A maximum
+ * therefore occurs at an endpoint. Compare both ends without division. */
+export function sameMountIndex(v: Values, next: number) {
+  const [unit, torque, spread, low, high, first, second] = sharedScale(
+    [1, v.torque, v.scatter, v.minimum, v.maximum, v.fraction, next].map((x) => [x]),
+  )
+  const a = 100n * unit - spread,
+    b = 100n * unit + spread
+  const max = (x: bigint, y: bigint) => (x > y ? x : y)
+  // Fᵢ = 50 T / (100 ± spread) in kN. All forces below share scale a·b·unit².
+  function index(fraction: bigint, end: bigint) {
+    const preload = 50n * torque * end * unit ** 2n
+    const bolt = (pull: bigint) => max(pull * unit * a * b, preload + fraction * pull * a * b)
+    return 9n * bolt(high) - 7n * bolt(low)
+  }
+  const worst = (fraction: bigint) => max(index(fraction, a), index(fraction, b))
+  return worst(first) === worst(second)
 }
 
 export function zero(reason: string, ...terms: number[][]): Correction | undefined {

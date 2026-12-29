@@ -1,3 +1,5 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch05'
 
 import { axial, shaft } from '../rigs/physics'
 import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
@@ -634,4 +636,4 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
     {purpose:'model',source:'https://huginn.eng.umd.edu/ebooks/ENES220_2018/resources/_pdfs_/Chapter_9_rev_6_5th_ed_11_6_2017-RJB_and_JWD_6.pdf',assumptions:'Elastic circular shaft with two different diameters and a small measured fillet at the shoulder. Only steady torque acts.'}))
 })
 
-export default {'05-01':stress,'05-02':yieldPoint,'05-03':bars,'05-04':twist} satisfies Chapter
+export default withChecks({'05-01':stress,'05-02':yieldPoint,'05-03':bars,'05-04':twist} satisfies Chapter,checks)

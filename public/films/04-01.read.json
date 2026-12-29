@@ -1,6 +1,6 @@
 {
   "id": "04-01",
-  "version": "cc9746fab94f4fa3",
+  "version": "1fa47013afe834b7",
   "title": "Where the pull acts",
   "chapters": [
     {
@@ -143,7 +143,7 @@
         "That pair is a couple.",
         "A couple of minus 15 N·m cancels our original turning effect.",
         "The hand still pulls. What force must the socket supply to hold the wrench?",
-        "The socket still opposes the full 100 N along the line of the hand force.",
+        "At O, the socket pushes back with 100 N. The two force lines are 0.15 m apart.",
         "Moment balance and force balance are separate checks."
       ],
       "figure": {

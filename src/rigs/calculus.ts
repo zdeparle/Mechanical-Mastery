@@ -1,5 +1,5 @@
-import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
-import { finite, positive, range } from './physics'
+import { cap, control, eq, fmt, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { finite, positive, range, transitionGap } from './physics'
 import type { Point, Values } from './types'
 
 const calculus='https://openstax.org/books/calculus-volume-1/pages/'
@@ -53,9 +53,9 @@ export function reach(duration:number,limit:number,accel:number) {
 function plots(q:ReturnType<typeof cameraPath>,time:number,offset=0,limits?:Values){
   const velocity:Point[]=q.knots.map((y,i)=>[q.h*i,y])
   const acceleration:Point[]=q.slopes.flatMap((a,i):Point[]=>[[q.h*i,a],[q.h*(i+1),a]])
-  const bands=(v:number)=>[1,-1].map(s=>pointSeries(s>0?'Upper limit':'Lower limit',[[0,s*v],[q.T,s*v]]))
+  const bands=(v:number)=>[1,-1].map(s=>level(s>0?'Upper limit':'Lower limit',s*v))
   return [
-    plot('Position of the lens','Time','s','Position','m',[series('Position',0,q.T,z=>q.at(z).x+offset,80)],time),
+    plot('Position of the lens','Time','s','Position','m',[series('Position',0,q.T,z=>q.at(z).x+offset,80),...(limits?[level('Stop mark',2)]:[])],time),
     plot('Velocity command','Time','s','Velocity','m/s',[pointSeries('Drive',velocity),...(limits?bands(limits.limit):[])],time),
     plot('Acceleration between commands','Time','s','Acceleration','m/s²',[pointSeries('Ramp slope',acceleration),...(limits?bands(limits.accel):[])],time)
   ]
@@ -82,7 +82,8 @@ const average=measurementRig({
     const start=q.at(a),end=q.at(b),now=q.at(time)
     const avg=(end.x-start.x)/(b-a),speed=(end.distance-start.distance)/(b-a)
     const charts=plots(q,time,v.origin)
-    charts[0].series.push(pointSeries('Endpoint line',[[a,start.x+v.origin],[b,end.x+v.origin]]))
+    charts[0].series.push(pointSeries('Endpoint line',[[a,start.x+v.origin],[b,end.x+v.origin]],['Start of window','End of window']))
+    charts[0].comparison={by:'trace',note:'The position trace covers the whole move. Select the two ends of the measurement window separately.'}
     return {
       metrics:[metric('average','Average velocity','m/s',avg,4),metric('speed','Average speed','m/s',speed,4),metric('first','First mark','m',start.x+v.origin,4),metric('last','Last mark','m',end.x+v.origin,4),metric('width','Elapsed interval','s',b-a,3),metric('current','Current mark','m',now.x+v.origin,4)],
       plots:charts,
@@ -113,7 +114,8 @@ const derivative=measurementRig({
     const z=q.at(time),before=q.at(lo),after=q.at(hi)
     const left=(z.x-before.x)/h,right=(after.x-z.x)/h,corner=Math.abs(z.aLeft-z.aRight)>1e-9
     const charts=plots(q,time)
-    charts[0].series.push(pointSeries('Two frame slopes',[[lo,before.x],[time,z.x],[hi,after.x]]))
+    charts[0].series.push(pointSeries('Two frame slopes',[[lo,before.x],[time,z.x],[hi,after.x]],['Earlier frame','Shutter','Later frame']))
+    charts[0].comparison={by:'trace',note:'The three frame times follow the shutter. The position trace samples the entire move at regular intervals.'}
     return {
       metrics:[metric('local','Local velocity','m/s',z.velocity,5),metric('before','Earlier slope','m/s',left,5),metric('after','Later slope','m/s',right,5),metric('aLeft','Acceleration before','m/s²',z.aLeft,4),metric('aRight','Acceleration after','m/s²',z.aRight,4),metric('time','Shutter time','s',time,4)],
       plots:charts,
@@ -156,15 +158,26 @@ const accumulation=measurementRig({
   }
 })
 
+// A speed correction can add or remove signed area. Compare the stop after
+// bounding the marker magnitudes, without assuming the new ramps are feasible.
+function speedFeedback(q:ReturnType<typeof cameraPath>,limit:number) {
+  const stop=q.h*q.knots.reduce((area,x)=>area+cap(x,-limit,limit),0)
+  const next=transitionGap(Math.abs(stop-2),.01,2)<=0?'That fits the stop band.':
+    stop<2?'Add signed area to get closer to 2 m.':'Remove signed area to get closer to 2 m.'
+  return `Cap only the faster markers at ${fmt(limit,4)} m/s, keeping each sign. The stop would be at ${fmt(stop,4)} m. ${next} Check each ramp for acceleration too.`
+}
+
 export function moveCheck(v:Values) {
   const q=cameraPath(v)
   const capacity=reach(q.T,v.limit,v.accel).maximum
   const error=q.end.x-2
-  const pass=Math.abs(error)<=.01+1e-10&&q.peak<=v.limit+1e-10&&q.acceleration<=v.accel+1e-10
-  const reason=capacity<1.99-1e-10?`The greatest possible travel is ${fmt(capacity,4)} m. Increase the move time or relax a bound.`:
-    q.peak>v.limit+1e-10?`The drive reaches ${fmt(q.peak)} m/s. Lower the largest speed and restore area on a slower part of the move.`:
-    q.acceleration>v.accel+1e-10?`A ramp asks for ${fmt(q.acceleration,3)} m/s². Spread that change across more time or make the adjacent velocities closer.`:
-    !pass?`The stop is ${fmt(Math.abs(error),4)} m ${error<0?'short of':'beyond'} the mark. ${error<0?'Add':'Remove'} signed area under the velocity trace.`:
+  // Peak speed is an entered marker. The ramp and the 2 m subtraction can incur roundoff.
+  const overSpeed=q.peak>v.limit,overRamp=transitionGap(q.acceleration,v.accel)>0
+  const pass=transitionGap(Math.abs(error),.01,2)<=0&&!overSpeed&&!overRamp
+  const reason=transitionGap(capacity,1.99)<0?`The greatest possible travel is ${fmt(capacity,4)} m. Increase the move time or relax a bound.`:
+    overSpeed?speedFeedback(q,v.limit):
+    overRamp?`A ramp exceeds the ${fmt(v.accel,4)} m/s² limit. Spread that change across more time or make the adjacent velocities closer.`:
+    !pass?`The stop lies outside the ±10 mm band, ${error<0?'short of':'beyond'} the mark. ${error<0?'Add':'Remove'} signed area under the velocity trace.`:
     `The stop is at ${fmt(q.end.x,4)} m. Both speed and acceleration stay inside the drive limits.`
   return {q,capacity,error,pass,reason}
 }
@@ -186,13 +199,12 @@ const optimum=measurementRig({
   solve:(v,t)=>{
     const {q,capacity,error,reason}=moveCheck(v),time=t*q.T
     const charts=plots(q,time,0,v)
-    charts[0].series.push(pointSeries('Stop mark',[[0,2],[q.T,2]]))
     return {
       metrics:[metric('stop','Final position','m',q.end.x,4),metric('peak','Peak speed','m/s',q.peak,4),metric('acceleration','Peak acceleration','m/s²',q.acceleration,4),metric('error','Final error','mm',1000*error,2),metric('capacity','Farthest stop','m',capacity,4),metric('current','Current position','m',q.at(time).x,4)],
       plots:[charts[1],charts[0],charts[2]],
       description:`This move ends at ${fmt(q.end.x,4)} m. It asks for ${fmt(q.peak,4)} m/s peak speed and ${fmt(q.acceleration,4)} m/s² peak acceleration. These limits allow up to ${fmt(capacity,4)} m from rest to rest.`,
       feedback:reason,
-      warning:capacity<1.99-1e-10?'No four-interval trace can reach the acceptable band under these settings.':undefined
+      warning:transitionGap(capacity,1.99)<0?'No four-interval trace can reach the acceptable band under these settings.':undefined
     }
   },
   challenge:{
@@ -205,7 +217,7 @@ const optimum=measurementRig({
     tradeoff:'Keep the other markers fixed and lower the first to 0.64 m/s. The move ends exactly 10 mm short, leaving no margin for undershoot. On the shorter take, raising the first marker to 0.72 m/s sends the lens 7 mm past the mark.',
     check:(v,twist)=>{
       const limit=twist?.85:.7
-      if(Math.abs(v.duration-(twist?3.6:4))>1e-8||Math.abs(v.accel-limit)>1e-8||Math.abs(v.limit-limit)>1e-8)
+      if(v.duration!==(twist?3.6:4)||v.accel!==limit||v.limit!==limit)
         return {pass:false,reason:twist?'Use “Shorter take” to restore the 3.6 s setup.':'Set 4.0 s and restore both limits to 0.70.'}
       const {pass,reason}=moveCheck(v)
       return {pass,reason}

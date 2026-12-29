@@ -282,7 +282,7 @@ export function DesignReview({ b }: { b: Bench }) {
                   {d.title} · {rows.length - i}
                 </b>
                 <small>
-                  {shortDate(at)} · {d.passed ? 'Meets the brief' : 'Needs revision'}
+                  {shortDate(at)} · When saved · {d.passed ? 'Meets the brief' : 'Needs revision'}
                 </small>
                 <div className="actions">
                   <Link href={address(d)}>Inspect review</Link>

@@ -9,7 +9,7 @@ import { Select, useTransport } from '../ui/controls'
 import { Checks, Differences } from './decision'
 import { checked, labels } from './evaluate'
 import { station } from './moment'
-import { address, noteId, pinned, questions, same, type Saved } from './records'
+import { address, noteId, pinned, questions, replayChanges, same, type Saved } from './records'
 import { controls, trial } from './trial'
 import { transfer } from './conditions'
 
@@ -169,6 +169,23 @@ function Timeline({ saved, rig, at }: { saved: Saved; rig: Rig; at: number }) {
   )
 }
 
+function ChangedResult({saved}:{saved:Saved}){
+  const changes=replayChanges(saved)
+  if(!changes.length)return null
+  return <div className="stack-tight inkline">
+    <strong>The current calculation gives a different result.</strong>
+    <p>Your saved answers and settings are intact. This replay checks them with the current model.</p>
+    <div className="scroll">
+      <table aria-label="Checks that changed">
+        <thead><tr><th scope="col">Check</th><th scope="col">When saved</th><th scope="col">Now</th></tr></thead>
+        <tbody>{changes.map(c=><tr key={c.check}>
+          <th scope="row">{c.check}</th><td>{c.original?'Pass':'Revise'}</td><td>{c.current?'Pass':'Revise'}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+}
+
 function Summary({ saved, which, rig }: { saved: Saved; which: string; rig: Rig }) {
   const { record: d, evaluation: ev, assessment: s } = saved
   return (
@@ -179,6 +196,7 @@ function Summary({ saved, which, rig }: { saved: Saved; which: string; rig: Rig 
       <small>
         {shortDate(saved.at)} · {ev.a.feasible ? 'Pass' : 'Revise'}
       </small>
+      <ChangedResult saved={saved}/>
       <p>{controls(rig, saved.values)}</p>
       <p>{ev.a.reason}</p>
       {s ? (
@@ -269,6 +287,7 @@ export function Replay({
         <small>
           {shortDate(saved.at)} · {ev.a.feasible ? 'Meets the constraints' : 'Needs revision'}
         </small>
+        <ChangedResult saved={saved}/>
         <p>{d.twist ? rig.challenge!.twist : rig.challenge!.brief}</p>
         {d.twist && (
           <Fold title="Original requirements for this saved review">

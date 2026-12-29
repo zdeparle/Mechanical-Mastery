@@ -1,7 +1,9 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch10'
 
 import { gravity as g, pressure, pumpIntersection } from '../rigs/physics'
 import { boreArea, darcyLoss, head } from './relations'
-import { book, twoApplications, examRetake, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -291,7 +293,7 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
       `Speed rises by a factor of ${factor}. Area falls by the same factor. The required bore is ${D}/√${factor} ≈ ${fmt(result)} mm.`,
       {min:0,label:'Outlet bore',...(b?{figure:table(['Station','Bore (mm)','Speed (m/s)'],[['Inlet',D,v],['Outlet','Unknown',v*factor]],'One full circular line with no branches.')}:{})})
   },
-  mixed:({pick})=>{
+  mixed:practiceRetake(({pick})=>{
     const q=pick(4,3,5), density=pick(1.2,1.3,1.25), factor=pick(2,3,1.5)
     return calc(
       `A gas enters a steady compressor at ${q} L/s and ${density} kg/m³. At the outlet its density is ${fmt(density*factor)} kg/m³. Find outlet volume flow assuming no leak.`,
@@ -302,7 +304,19 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
       'Balance ρ₁Q₁ = ρ₂Q₂.',
       `Outlet density is ${factor} times the inlet value, so ${q}/${factor} ≈ ${fmt(q/factor)} L/s carries the same mass as the inlet stream.`,
       {label:'Outlet volume rate',min:0,assumptions:'Steady gas flow with one inlet and one outlet. Density is uniform across each port but can change between them.'})
-  },
+  },({b})=>{
+    const area=b?160:95,speed=b?1.25:1.6,density=b?920:850
+    const flow=area*1e-6*speed,Lmin=flow*60000,mass=flow*density
+    return vector(
+      `Oil crosses a slot of clear area ${area} mm² at a mean normal speed of ${speed} m/s. Its measured density is ${density} kg/m³. The filling log uses liters per minute and the inventory log uses kilograms per second. Supply the rate for each log.`,
+      [['Volume rate','L/min',Lmin,{min:0}],['Mass rate','kg/s',mass,{min:0}]],[
+        [[flow*1000,mass],'The mass log agrees. The volume reading describes one second of filling. Check the time interval on the first log.','time'],
+        [[Lmin,mass*60],'The filling log agrees. The second value is a mass per minute. Check the time base of the inventory log.','time']],
+      'Find the volume that crosses the slot in one second before choosing units for either log.',
+      'Multiply square meters by meters per second. Use density on the result in m³/s and convert a separate copy to L/min.',
+      `The volume rate is ${area} × 10⁻⁶ × ${speed} = ${fmt(flow)} m³/s. Multiplying by 1,000 L/m³ and 60 s/min gives ${fmt(Lmin)} L/min. Using ${density} kg/m³ with the original flow gives ${fmt(mass)} kg/s.`,
+      {assumptions:'Steady, incompressible oil. The slot is full and the given speed is the area average of the velocity perpendicular to the opening.'})
+  }),
   exam:({pick})=>{
     const inflow=pick(12,18,24), outflow=pick(9,21,15), area=pick(.2,.4,.5)
     const rate=(inflow-outflow)/(60*area)
@@ -521,7 +535,7 @@ const network=book(pumpRef,curveRule,{
     'The outlet of the first becomes the inlet of the second. Add the decreases in mechanical head.',
     'The whole stream crosses each device. The losses accumulate in sequence. Equal flow can coexist with very different head drops.',
     {source:pipeRef})),
-  apply:({pick})=>{
+  apply:practiceRetake(({pick})=>{
     const H=pick(12,17,18), rise=pick(2,3,5), k=pick(.06,.11,.04), a=pick(.04,.04,.06)
     const {flow,head:Hout}=pumpIntersection(H,a,rise,k)
     return vector(
@@ -533,7 +547,23 @@ const network=book(pumpRef,curveRule,{
       'Both curves describe one common hydraulic state.',
       `Set the curves equal and collect their Q² terms. Use Q² = (${H} − ${rise})/(${a} + ${k}).`,
       `The positive root gives ${fmt(flow)} L/min. Substituting in either curve gives ${fmt(Hout)} m. Each curve uses the same flow units.`)
-  },
+  },({b})=>{
+    const lift=b?2.3:1,min=b?8:6,max=b?7.1:3.4
+    const H=b?20:12,a=b?.05:.03,k=b?.07:.05
+    const lower=100*Math.sqrt((lift+(a+k)*min**2)/H)
+    const upper=100*Math.sqrt((lift+(a+k)*(max-lift)/k)/H)
+    const first=Math.ceil(lower),last=Math.floor(upper)
+    const setting=pumpIntersection(H*(first/100)**2,a,lift,k)
+    return design(
+      `A wash station needs at least ${min} L/min through its spray bar. Limit pump head to ${max} m. At speed fraction n the pump delivers H = ${H}n² − ${a}Q². The installed line needs H = ${lift} + ${k}Q². Set the drive to a whole percent that meets both requirements.`,
+      'pump',[lift,min,max,H,a,k],[slider('Drive speed','%',50,100,1,50)],[first],[
+        [[50],'The pressure rise at this speed is modest. Check the rate actually reaching the spray bar.','constraint'],
+        [[100],'The wash rate is sufficient at full speed. Check how much pump head the installed line needs there.','constraint']],
+      'Run the pump at each end of the speed range. Which requirement fails at each end?',
+      'Find Q² at the intersection of the curves. The minimum flow sets a lower speed. Use the line curve to translate the head ceiling into an upper flow.',
+      `Equating heads gives Q² = (${H}n² − ${lift}) / ${fmt(a+k)}. The flow requirement sets a lower speed of ${fmt(lower)}%. The head limit gives Q² ≤ ${fmt((max-lift)/k)}, or speed ≤ ${fmt(upper)}%. Whole settings from ${first} through ${last}% work. At ${first}% the spray bar receives ${fmt(setting.flow)} L/min at ${fmt(setting.head)} m of head.`,
+      {purpose:'calculation'})
+  }),
   debug:({pick})=>{
     const k=pick(.04,.09,.16), H=pick(4,6,10), q=Math.sqrt(H/k)
     return calc(
@@ -654,4 +684,4 @@ const network=book(pumpRef,curveRule,{
     'One branch carries two thirds of its former rate. Its head loss drops to (2/3)² = 4/9 of the old value. All branches share this same header head difference.')),
 })
 
-export default {'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter
+export default withChecks({'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter,checks)

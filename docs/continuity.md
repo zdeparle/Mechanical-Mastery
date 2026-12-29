@@ -18,6 +18,14 @@ Placement reports store an optional unsure flag. A blank answer with low confide
 
 A learner can explicitly save the settings and run position from a coach question. Its lab link opens at the recorded value and offers a return link to the original activity. The replay and the ordinary lab have different workspace keys. Weekly investigations and open samples also have separate records. Only a submitted graded question can add independent evidence.
 
+## Worked answers and changed text
+
+The guided example and print article read the same `worked:<skill>:1` record. It stores one choice and whether it has been checked. It travels through export, import and account sync. Changing the choice never writes an assessment or extends a review interval. The paper version without JavaScript keeps the case, clue and worked reasoning available to read.
+
+The [written edition table](../src/course/readingHistory.ts) lists the exact pairs of older and newer scene readers that share controls, frame positions and section order. Only a checked pair can carry notes forward. On the fifth section of 11-03 the question changed, so the previous answer remains visible beside its original question and the revised question starts blank. Old graded answers keep the question they were submitted against.
+
+Progress reconstructs answer comparisons from saved submissions and graded responses. It adds no derived scores or separate history. Imported records, a late offline answer and a corrected clock all pass through the same evidence rules as new work.
+
 ## Returning to a design review
 
 Each saved project has its own notes and bookmarks, separate from the current draft. A paused comparison keeps both submission identifiers even when two designs use the same settings. If the linked review is unavailable, open the project from the shelf. The broken link leaves the previous resume point intact.

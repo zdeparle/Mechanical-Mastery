@@ -76,7 +76,7 @@ const episode:Episode={
         say('Now imagine the nearby wall is at 100 °C.', 'Now imagine the nearby wall is at a hundred degrees Celsius.'),
         'Before you move that setting, choose a finish to reduce heat entering the case.',
         'Which sign do you expect on the net power reading?',
-      ],decision:ask('design','At a wall temperature of 100 °C, would emissivity 0.30 or 0.90 admit less net radiative heat?',cool,'diagram'),
+      ],decision:ask('design','Predict which finish admits less heat from a 100 °C wall. Then set the wall to 100 °C and compare emissivities 0.30 and 0.90.',cool,'diagram'),
     },
     {
       title:'When the heat flows inward',

@@ -13,8 +13,10 @@ import {contrastFor,practiceOptions} from '../src/bank/blueprint'
 import {stepChecks} from '../src/course/stepFeedback'
 import {readingFor} from '../src/course/reading'
 import {guideFor as coachFor} from '../src/course/coach'
+import {setupTopics} from '../src/course/coach/setups'
 import {investigation} from '../src/core/fault'
-import {getItem,slots} from '../src/bank'
+import {getItem,slots,setupId,setupIds,type Item} from '../src/bank'
+import {followUpSeeds} from './seeds'
 import type {Manuscript} from '../media/types'
 
 function reviewFor(r:Rig){
@@ -58,10 +60,21 @@ export async function edition(id:string){
   const assessment=await Promise.all(slots.map(async slot=>{
     const forms=await Promise.all((['A','B'] as const).map(form=>getItem(id,slot,0,form)))
     assert(forms.every(item=>item.id===id+'-'+slot&&item.skill===id))
-    return {id:forms[0].id,slot,forms}
+    const missing=new Set(setupIds(id,slot))
+    for(const item of forms)missing.delete(setupId(item))
+    const variants:Item[]=[]
+    for(const seed of followUpSeeds){
+      if(!missing.size)break
+      for(const form of ['A','B'] as const){
+        const item=await getItem(id,slot,seed,form)
+        if(missing.delete(setupId(item)))variants.push(item)
+      }
+    }
+    assert.equal(missing.size,0,'No example for '+[...missing].join(', '))
+    return {id:forms[0].id,slot,forms,variants}
   }))
-  const errors=assessment.flatMap(family=>family.forms.flatMap(item=>item.errors.map(error=>({
-    family:family.id,form:item.form,scenario:item.seed,possiblePattern:error.pattern??null,
+  const errors=assessment.flatMap(family=>[...family.forms,...family.variants].flatMap(item=>item.errors.map(error=>({
+    family:family.id,setup:setupId(item),form:item.form,scenario:item.seed,possiblePattern:error.pattern??null,
     response:error.answer,clue:error.clue
   }))))
   const evidence='tests/guides/'+(['01','04','06'].includes(chapter)?'lead':chapter)+'.test.ts'
@@ -72,21 +85,21 @@ export async function edition(id:string){
     ...(id==='06-03'?{extensions:railCases}:{}),
     schema:1,id,course:lesson.version,title:lesson.title,
     objective:lesson.objective,prerequisites:lesson.prerequisites,
-    instruction:lesson.instructions,decision:lesson.decision,guide,stepChecks:stepChecks(id),
+    instruction:lesson.instructions,decision:lesson.decision,guide,comparison:lesson.comparison,stepChecks:stepChecks(id),
     calculator:targets[id],practice:practiceOptions(id),comparisons:contrastFor(id),design:reviewFor(rig),
     model:{assumptions:rig.assumptions,sign:rig.sign,formula:rig.formula,symbols:rig.symbols,
       derivation:rig.derive,limits:rig.limit,counterexample:rig.counterexample,controls:rig.controls,
       states:[{label:'Initial',values:rig.defaults},...rig.presets.map(p=>({label:p.name,values:rig.normalize(p.values)}))]
         .map(s=>({...s,description:rig.solve(s.values).description})),readings},
-    reviewDays:lesson.reviewDays,assessment,errors,coach,faults,
+    reviewDays:lesson.reviewDays,assessment,errors,coach:{...coach,setups:Object.fromEntries(Object.entries(setupTopics).filter(([key])=>key.startsWith(id+'-')))},faults,
     media:{...media,revision:scenes.version,chapters:scenes.chapters},
     provenance:{authors:'Mechanical Mastery, AI-assisted draft',credit:scenes.credit,
       rights:'Original lesson text and exercises. External references retain their own terms.',
-      model:rig.sources,scenes:scenes.sources,guideSource:'src/course/guides/'+chapter+'.ts',
+      model:rig.sources,scenes:scenes.sources,guideSource:'src/course/guides/'+chapter+'.ts',comparisonSource:'src/course/bridges/'+chapter+'.ts',
       questionSource:'src/bank/ch'+chapter+'.ts',scriptSource:'media/episodes/'+id+'.ts',
-      calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',faultSource:'src/course/faults.ts',
+      calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',coachSetupSource:'src/course/coach/setups.ts',faultSource:'src/course/faults.ts',
       designSources:rig.challenge?['src/design/conditions.ts','src/design/priorities.ts','src/design/calculations.ts','src/design/probes.ts','src/design/moment.ts']:[],
-      numericalTests:[evidence,'tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
+      numericalTests:[evidence,chapter<='06'?'tests/bridges/01-06.test.ts':'tests/bridges/07-12.test.ts','tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
     approval:{status:lesson.approval,humanReviewer:null,externalEngineeringApproval:false}
   }
   return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,16)}

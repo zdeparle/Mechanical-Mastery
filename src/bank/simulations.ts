@@ -69,10 +69,11 @@ export function evaluate(name: string, params: number[], controls: number[]) {
       }
     }
     case 'pump': {
-      const [lift,flowMin,headMax]=params
+      // The original chapter drawings used one fixed pair of curves.
+      const [lift,flowMin,headMax,shutoff=16,fall=.04,rise=.06]=params
       const [speed]=controls
       const scale=60000**2
-      const {flow,head}=pumpIntersection(16*(speed/100)**2,.04*scale,lift,.06*scale)
+      const {flow,head}=pumpIntersection(shutoff*(speed/100)**2,fall*scale,lift,rise*scale)
       return {
         meters:[meter('Flow',flow*60000,'L/min'),meter('Head',head,'m')],
         checks:[flow*60000>=flowMin-1e-8,head<=headMax+1e-8],

@@ -2,6 +2,7 @@ import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
 import {access} from 'node:fs/promises'
 import {skills} from '../../src/course/catalog'
+import {setupIds,setupId,grade} from '../../src/bank'
 import {edition} from '../../scripts/edition'
 
 test('every instructor edition joins the guide, lab, signed model conventions, sources, misconceptions, scenes and reserved forms',async()=>{
@@ -13,10 +14,25 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert.equal(e.assessment.length,10)
     assert.equal(e.assessment.filter(row=>row.forms.length===2).length,10)
     assert.equal(new Set(e.errors.map(row=>row.family)).size,10)
+    const samples=new Set<string>()
+    for(const {slot,forms,variants} of e.assessment){
+      const keys=setupIds(id,slot)
+      for(const item of [...forms,...variants]){
+        const key=setupId(item)
+        if(item.seed!==0)assert(!samples.has(key),'Duplicate extra setup '+key)
+        assert(keys.includes(key))
+        assert(grade(item,item.key).correct)
+        assert(e.errors.some(row=>row.setup===key&&row.form===item.form&&row.scenario===item.seed))
+        samples.add(key)
+      }
+      for(const key of keys)assert(samples.has(key),'Missing example for '+key)
+    }
+    for(const key of Object.keys(e.coach.setups))assert(samples.has(key),'Missing coaching example for '+key)
     assert.deepEqual(e.prerequisites,prerequisites)
     assert(e.model.states.every(s=>s.description))
     assert(e.model.sign&&e.model.limits&&e.model.readings.rows.length>=2)
     assert(e.media.chapters.every(c=>c.description&&c.lines.length))
+    assert.equal(e.comparison?.id,id)
     assert.equal(e.coach.skill,id)
     assert(e.coach.probes.every(p=>p.trial.expected!==undefined))
     assert.equal(e.faults.length,3)
@@ -37,7 +53,7 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
       assert(brief.inspection.label&&brief.inspection.detail)
     }
     const p=e.provenance
-    for(const f of [p.guideSource,p.questionSource,p.scriptSource,p.coachSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
+    for(const f of [p.guideSource,p.comparisonSource,p.questionSource,p.scriptSource,p.coachSource,p.coachSetupSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
     assert(!versions.has(e.revision))
     versions.add(e.revision)
   }

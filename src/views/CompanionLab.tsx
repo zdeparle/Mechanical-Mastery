@@ -1,6 +1,8 @@
 import {lazy,Suspense,useState} from 'react'
 import {Check,FlaskConical,RotateCcw,Save} from 'lucide-react'
 import {Link,readable} from '../core/route'
+import {earlierReading} from '../course/readingHistory'
+import {validPayload} from '../core/payload'
 import {original,restricted} from '../core/take'
 import {useSaved,vault} from '../core/vault'
 import {see} from '../core/shelf'
@@ -103,7 +105,7 @@ function GeneralLab({r,figure,storage,capture}:ActionProps){
     </div>
     <div className="actions"><button className="primary" onClick={()=>capture(b.values,b.playback.t)}>Compare with example</button>
       <button className="link" onClick={()=>show(!table)} aria-expanded={table}>{table?'Close data tables':'Inspect data tables'}</button></div>
-    {table&&b.result.plots.map((plot,i)=><TableReadout key={i} plot={plot}/>)}
+    {table&&b.result.plots.map((plot,i)=><TableReadout playing={b.playback.playing} key={i} plot={plot}/>)}
     <Fold title="Model limits"><p>{r.assumptions}</p><p>{r.limit}</p></Fold>
   </div>
 }
@@ -113,7 +115,11 @@ type Props={r:Rig,version:string,index:number,figure:Figure,prompt?:Prompt,onBeg
 export function Workshop({r,version,index,figure,prompt,onBegin}:Props){
   const key=responseKey(r.id,version,index)
   const storage='scene:'+key
-  const [response,record]=useSaved<ResponseRecord>(key,none)
+  const earlier=earlierReading(r.id,version)
+  const priorKey=earlier&&responseKey(r.id,earlier.previous,index)
+  const previous=priorKey?vault.get<ResponseRecord>(priorKey):undefined
+  const priorPrompt=earlier?.prompts?.[index+1]
+  const [response,record]=useSaved<ResponseRecord>(key,previous&&!priorPrompt&&!vault.entry(key)?previous:none)
   const [lab,open]=useState(false)
   const [saved,notify]=useState('')
   const answer=response.answer??''
@@ -121,7 +127,9 @@ export function Workshop({r,version,index,figure,prompt,onBegin}:Props){
   const start=()=>{
     onBegin?.()
     if(!section&&!studio&&!vault.get(storage)){
-      vault.put(storage,{...freshBench(r),values:r.normalize(figure.preset),t:figure.fraction??1,view:figure.camera==='diagram'?'diagram':'machine'})
+      const earlierBench=priorKey&&!vault.entry(storage)?vault.get('scene:'+priorKey):undefined
+      const initial={...freshBench(r),values:r.normalize(figure.preset),t:figure.fraction??1,view:figure.camera==='diagram'?'diagram':'machine'}
+      vault.put(storage,earlierBench&&validPayload('lab:'+r.id,earlierBench)?earlierBench:initial)
     }
     see(r.id,'investigated')
     open(true)
@@ -145,6 +153,11 @@ export function Workshop({r,version,index,figure,prompt,onBegin}:Props){
       <small>Saved as you type. These notes are for reflection and carry no grade.</small>
       {response.original&&response.original!==answer&&<p className="inkline">Your first response was “{response.original}”</p>}
     </>}
+    {previous&&(previous.answer||previous.values)&&<Fold title={priorPrompt?'Earlier question and response':'Previous edition'}>
+      {priorPrompt?<p>{priorPrompt}</p>:<p>This section used the same question and settings in the previous edition.</p>}
+      {previous.answer&&<p>Your earlier response was “{previous.answer}”</p>}
+      {previous.values&&<Measurements r={r} figure={figure} values={previous.values} fraction={previous.fraction??1}/>}
+    </Fold>}
     <div className="actions">
       {prompt&&<button className="secondary" disabled={!answer.trim()} onClick={()=>record(acknowledge(response))}>
         {response.responded&&<Check size={17}/>}{response.responded?'Keep revision':'Keep response'}</button>}

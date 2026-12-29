@@ -1,4 +1,5 @@
 import {validToolDraft} from '../tools/schema.js'
+import {hasWorkshop} from '../bank/scenario.js'
 import {validShop} from '../rail/bracketSchema.js'
 import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
@@ -37,7 +38,9 @@ function item(v:unknown):boolean{
   if(!object(v)||!skill(v.skill)||!text(v.slot)||v.id!==v.skill+'-'+v.slot||!int(v.version,1)||!int(v.seed)||
     !one(v.slot,'concept','apply','debug','exit','mixed','transfer','test1','test2','exam','diagnostic')||
     !optional(v.difficulty,x=>int(x,1,3))||!optional(v.purpose,x=>one(x,'concept','calculation','model','interpretation'))||
-    !optional(v.setup,x=>one(x,'primary','alternate','data','prose'))||!one(v.form,'A','B')||!text(v.stem)||!text(v.assumptions)||!text(v.source)||!texts(v.tools)||!texts(v.hints)||
+    !(v.setup==='workshop'
+      ?v.version===3&&typeof v.skill==='string'&&hasWorkshop(v.skill,v.slot)
+      :optional(v.setup,x=>one(x,'primary','alternate','data','prose')))||!one(v.form,'A','B')||!text(v.stem)||!text(v.assumptions)||!text(v.source)||!texts(v.tools)||!texts(v.hints)||
     !list(v.prerequisites,skill)||!bool(v.application)||!num(v.seconds,0)||!text(v.solution)||!answer(v.key)||
     !optional(v.figure,shape)||!list(v.errors,o=>object(o)&&answer(o.answer)&&text(o.clue)&&optional(o.pattern,text)))return false
   const option=(c:unknown)=>object(c)&&named(c.id)&&text(c.label)
@@ -128,6 +131,9 @@ function validValue(key:string,value:unknown):boolean{
     case 'answer':return v.id===id&&attempt(v)
     case 'tool':return validToolDraft(key,v)
     case 'math':return skill(id)&&key==='math:'+id&&validMath(v)
+    case 'worked':return key==='worked:'+id+':1'&&skill(id)&&pick(v)&&Object.keys(v).length===5&&
+      int(v.tries,0,2)&&(v.tries===0?v.original==='':v.original!=='')&&
+      (v.locked?v.answer!==''&&v.tries!==0:v.tries!==2)&&(v.tries!==1||!v.locked||v.answer===v.original)
     case 'units':return skill(id)&&Object.keys(v).length<=64&&Object.entries(v).every(([k,x])=>/^[io][.][a-z0-9_-]{1,40}$/i.test(k)&&text(x,60))
     case 'target':return skill(id)&&int(v.version,1,1)&&bool(v.custom)&&text(v.control,50)&&text(v.metric,50)&&text(v.target,100)&&text(v.trial,100)&&text(v.estimate,100)
     case 'run':return v.id===id&&skill(v.skill)&&text(v.title)&&settings(v.values)&&optional(v.note,text)&&optional(v.route,route)&&optional(v.failed,text)&&optional(v.time,x=>num(x,0,1))

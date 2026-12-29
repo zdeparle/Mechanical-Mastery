@@ -1,10 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {getItem,grade,slots} from '../../src/bank'
+import {getItem,grade,slots,setupId} from '../../src/bank'
 import type {Grade,Item,Slot} from '../../src/bank'
 import {skills,skillFor} from '../../src/course/catalog'
 import {eligible,guideFor,probeFor,trialReading} from '../../src/course/coach'
 import type {Probe,Signal} from '../../src/course/coach'
+import {setupRule,setupTopics} from '../../src/course/coach/setups'
 import {loadRig} from '../../src/rigs'
 
 const miss=(skill:string,pattern?:string,slot?:Slot):Signal=>({
@@ -42,7 +43,7 @@ test('Each skill has an independent comparison, explanation and experiment for e
         observed.add(tag)
         assert.equal(await probeFor(miss(id,tag)),p)
       }
-      if(!p.patterns.length)assert(Object.values(guide.topics).includes(p.topic),p.id+' is unreachable')
+      if(!p.patterns.length)assert(Object.values(guide.topics).includes(p.topic)||Object.entries(setupTopics).some(([k,v])=>k.startsWith(id+'-')&&v.topic===p.topic),p.id+' is unreachable')
     }
     for(const slot of slots){
       const topic:string=guide.topics[slot]
@@ -68,17 +69,19 @@ test('All family slots, forms and programmed misses lead to a suitable compariso
       misses++
       if(g.status==='partial')partial++
       if(!g.pattern)unlabeled.add(item.id)
-      const token=record(id,item.slot,g.pattern??'unknown')
+      const token=setupId(item)+'/'+(g.pattern??'unknown')
       if(checked.has(token))return
       checked.add(token)
       const p=await probeFor({item,grade:g})
       assert(p,token)
       assert.equal(p.skill,id)
+      const rule=setupRule(item)
       if(g.pattern){
         assert(lookup.has(g.pattern),'Unmapped grade signal '+token)
-        assert.equal(p,lookup.get(g.pattern),token)
+        if(rule?.signals?.includes(g.pattern))assert.equal(p.topic,rule.topic,token)
+        else assert.equal(p,lookup.get(g.pattern),token)
         routes.add(id+'/'+g.pattern)
-      }else assert.equal(p.topic,guide.topics[item.slot])
+      }else assert.equal(p.topic,rule?.topic??guide.topics[item.slot])
     }
     for(const slot of slots){
       for(const form of ['A','B'] as const)for(let seed=0;seed<12;seed++){

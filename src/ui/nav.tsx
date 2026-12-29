@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,ChevronRight,Menu,Search,UserRound,X} from 'lucide-react'
 import {Link,useRoute} from '../core/route'
-import {hits,subjects} from '../course/handbook'
+import {hits,subjects,workedCases} from '../course/handbook'
 import {useHandbook} from '../course/useHandbook'
 import {Modal} from './base'
 import {accounts,useAccount} from '../account/client'
@@ -19,6 +19,7 @@ export function IndexList({close}:{close?:()=>void}){
   const query=term.trim()
   const {value,error:indexError}=useHandbook(!!query)
   const matches=subjects(query,value)
+  const examples=workedCases(query,value)
   const [lookup,showTools]=useState<typeof import('../tools/find')>()
   const [titles,updateTitles]=useState<Record<string,string>>({})
   useEffect(()=>{
@@ -38,7 +39,7 @@ export function IndexList({close}:{close?:()=>void}){
   const termMatch=value?.some(a=>a.terms.some(([t])=>hits(t,query)))
   return <>
     <label className="line-search"><Search size={22}/><input type="search" maxLength={120} aria-label="Find lessons, rigs and tools" data-initial-focus={close?'':undefined} placeholder="Preload, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
-    {query&&<small role="status">{matches.length} {matches.length===1?'lesson':'lessons'}{indexError?' · Searching titles and subjects only':''}</small>}
+    {query&&<small role="status">{matches.length} {matches.length===1?'lesson':'lessons'}{examples.length?' · '+examples.length+' worked '+(examples.length===1?'case':'cases'):''}{indexError?' · Searching titles and subjects only':''}</small>}
     <div className="search-results">
       {query&&termMatch&&<Link href={'/reference/glossary?q='+encodeURIComponent(query)} onClick={close}>Definitions matching “{query}” <ChevronRight size={17}/></Link>}
       {links.map(([path,name])=><Link href={'/'+path} key={path} onClick={close}>{name}<ChevronRight size={17}/></Link>)}
@@ -46,10 +47,13 @@ export function IndexList({close}:{close?:()=>void}){
         <span><small>Calculator</small> {t.name}</span><ChevronRight size={17}/>
       </Link>)}
       {matches.map(s=><div key={s.id}><Link href={'/lesson/'+s.id} onClick={close}><small>{s.id.replace('-','.')}</small> <span>{s.title}</span></Link>{query&&<Link className="mini" href={'/reference/'+s.id} onClick={close} aria-label={'Formula · '+s.title}>Formula</Link>}<Link href={'/lab/'+s.id} onClick={close} aria-label={'Lab · '+s.title}>Lab</Link></div>)}
+      {examples.map(c=><Link href={c.href} key={'case-'+c.id} onClick={close}>
+        <span><small>Example · {c.id.replace('-','.')}</small> {c.title}</span><ChevronRight size={17}/>
+      </Link>)}
       {mathMatches.map(([id,title])=><Link href={'/math/'+id} key={'math-'+id} onClick={close}>
         <span><small>Math · {id.replace('-','.')}</small> {title}</span><ChevronRight size={17}/>
       </Link>)}
-      {!matches.length&&!links.length&&!mathMatches.length&&!matchesForTools.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
+      {!matches.length&&!links.length&&!examples.length&&!mathMatches.length&&!matchesForTools.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
     </div>
   </>
 }

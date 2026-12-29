@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useLayoutEffect,useState} from 'react'
 import {ArrowRight,BookOpen} from 'lucide-react'
 import {Link,useRoute,go,readable} from '../core/route'
 import {vault,useSaved} from '../core/vault'
@@ -17,6 +17,7 @@ import {ConfidenceSelect} from '../ui/controls'
 import {Instrument,ModelNote,TableReadout,useBench,Inputs,ValueInput} from '../ui/rig'
 import {Preparation} from './Learn'
 import {Reading} from './Reading'
+import {WorkedCase,type Extra} from './ReadingArticle'
 import {MathPanel} from './MathReview'
 import './learn.css'
 
@@ -143,7 +144,7 @@ function Reflection({g,s,patch}:{g:Guide,s:StudyPage,patch:(d:Partial<StudyPage>
 }
 function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
   const {id,title,rig:r,guide:g}=l
-  const {query}=useRoute()
+  const {query,hash}=useRoute()
   const key='study:'+id
   const [s,set]=useSaved<StudyPage>(key,start)
   const patch=(d:Partial<StudyPage>)=>set(old=>({...old,...d}))
@@ -155,6 +156,24 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
   const b=useBench(r,surface.key)
   const chapter=chapterFor(id)
   const [showOpen,toggle]=useState(false)
+  const [caseChoice,keepCase]=useSaved<PickState>('worked:'+id+':1',blank)
+  const [expanded,openCase]=useState(hash==='#case')
+  const later=l.comparison
+  const extra:Extra|undefined=later?{
+    expanded,
+    toggle:show=>{
+      openCase(show)
+      if(show){
+        if(b.playback.playing)b.playback.pause()
+        see(id,'worked')
+      }
+    },
+    input:<Pick data={later.pivot} value={caseChoice} set={choice=>{
+      keepCase(choice)
+      if(choice.locked)see(id,'setup')
+    }}/>
+  }:undefined
+  useLayoutEffect(()=>{if(hash==='#case')openCase(true)},[hash])
   useEffect(()=>{
     see(id,'entered')
     if(read)return
@@ -162,7 +181,10 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
     if(step==='worked')see(id,'worked')
     if(step==='explain')see(id,'explained')
   },[step,read,id])
-  useJourney({id,name:title,route:read?'/lesson/'+id+'/text':stepLink(step),minutes:step==='reflect'?2:5,detail:read?'Reading · '+r.title:headings[si]+' · '+r.title})
+  const inCase=later&&expanded&&(read||step==='worked')
+  const page=read?'/lesson/'+id+'/text':stepLink(step)
+  useJourney({id,name:title,route:page+(inCase?'#case':''),minutes:inCase||step==='reflect'?2:5,
+    detail:inCase?later.title:read?'Reading · '+r.title:headings[si]+' · '+r.title})
   const next=(k:Stage,text:string,onClick?:()=>void)=><button className="primary" onClick={()=>{onClick?.();go(stepLink(k))}}>{text}<ArrowRight size={18}/></button>
   const openLab=()=>{
     b.playback.pause()
@@ -184,7 +206,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
     {!read&&g&&<nav aria-label="Lesson chapters" className="sequence">
       {stages.map((k,i)=><Link key={k} href={stepLink(k)} aria-current={step===k?'step':undefined}><span className="mono">{i+1}</span>{headings[i]}</Link>)}
     </nav>}
-    {read||!g?<Reading lesson={l} bench={b} note={s.reflect} lastReading={s.reading}
+    {read||!g?<Reading lesson={l} bench={b} extra={extra} note={s.reflect} lastReading={s.reading}
       saveNote={reflect=>patch({reflect})} saveReading={reading=>patch({reading})}
       firstChoice={g&&s.prediction.original?label(g.prediction,s.prediction.original):undefined}
       prediction={g&&<>
@@ -219,7 +241,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
       </section>
     </div>:step==='explain'?<div className="split">
       <div className="stack"><Instrument b={b} only/>
-        {b.result.plots.map((p,i)=><Fold key={i} title={p.title}><TableReadout plot={p}/></Fold>)}
+        {b.result.plots.map((p,i)=><Fold key={i} title={p.title}><TableReadout playing={b.playback.playing} plot={p}/></Fold>)}
         <ModelNote r={r}/><Link href={surface.workshop}>Return to this setup in the lab</Link></div>
       <section className="stack tutor"><h2>Why it happens</h2>
         {comparison}{g.explain.map(t=><p key={t}>{t}</p>)}
@@ -230,7 +252,9 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
       <h2 className="subhead">Your setup</h2><Instrument b={b} only/>
       <small>These are your last settings. The worked example uses the case described in the question.</small>
       <Fold title="Compare with your setup"><Inputs b={b}/></Fold></div>
-      <div className="stack"><Example guide={g}/>{next('practice','Take the last step')}</div>
+      <div className="stack"><Example guide={g}/>
+        {later&&<WorkedCase study={later} extra={extra}/>}
+        {next('practice','Take the last step')}</div>
     </div>:step==='practice'?<div className="split">
       <div className="stack"><h2>Your turn</h2><p>Try the next case before opening the example.</p>
         <Fold title="Review the example" whenOpened={()=>{patch({finishHint:true});see(id,'worked')}}><Example guide={g}/></Fold></div>
@@ -245,5 +269,5 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
   </div>
 }
 export function Lesson({id,read}:{id:string,read:boolean}){
-  return <WithLesson id={id}>{lesson=><LessonPage lesson={lesson} read={read}/>}</WithLesson>
+  return <WithLesson id={id} withCase>{lesson=><LessonPage lesson={lesson} read={read}/>}</WithLesson>
 }

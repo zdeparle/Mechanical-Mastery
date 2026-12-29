@@ -38,11 +38,13 @@ export function transitionGap(value:number,threshold:number,operandScale=0){
 
 /** Signed out-of-plane moment, angle counterclockwise from the handle in degrees. */
 export function torque(length: number, force: number, angleDegrees: number) {
-  return nonnegative(length) * finite(force) * Math.sin(radians(angleDegrees))
+  const theta = finite(angleDegrees)
+  return nonnegative(length) * finite(force) * (theta % 180 === 0 ? 0 : Math.sin(radians(theta)))
 }
 /** Simply supported member, positive downward load, upward reactions, position from left. */
 export function reactions(load: number, span: number, position: number) {
   const right = finite(load) * finite(position) / positive(span)
+  if (position === span) return { left: 0, right: load }
   return { left: load - right, right }
 }
 export const ix = (b: number, h: number) => positive(b) * positive(h)**3 / 12

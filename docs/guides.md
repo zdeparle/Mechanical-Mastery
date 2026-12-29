@@ -28,3 +28,13 @@ Each entry in `src/course/targets.ts` asks for one unknown setting with the othe
 For example, the flat camera rail reaches the same sag beneath the camera at positions 0.10 m and 0.90 m from the pin. The moving load exchanges the support reactions. Measuring two points on a rail under a stationary camera is a different experiment.
 
 Run `node --import tsx --test tests/guides/targets.test.ts tests/core/calculator.test.ts`. The first suite checks an independently calculated setting against the forward model, enumerates the visible dial steps and retries the readings in the available units. The second checks search behavior, including turning points, discontinuities and the expected solution counts for these cases. A numerical search can miss a narrow or disconnected branch for a custom target.
+
+## Another case
+
+Each lesson has a second worked problem in [the comparison chapters](../src/course/bridges). The guide and the print article use the same edited text, arithmetic, question, clue, explanation and source. The question changes one physical condition after the calculation. At the shelf, for example, a gauge reset changes what the instrument reports. It leaves the first 0.60 mm of bending in place. The new point load moves the shelf another 0.48 mm. The answer depends on whether the question asks about the gauge or the bare shelf.
+
+Open `/lesson/06-03?step=worked#case` for the machine and `/lesson/06-03/text#case` for paper. The machine shows the learner’s own settings with a separate label. A shelf calculation never moves their carriage. Where a previous decision is helpful, the comparison links to its governing model. Search includes titles only. The paper route works with JavaScript disabled.
+
+Write the scene with all the data needed to decide. Include an estimate, two or three worked steps, a check and an explicit source. In the follow-up supply two physically plausible outcomes, one clue and the changed-condition calculation. Review both against the problem bank. Avoid giving away a reserved exam response. For changes that would alter the sense of a saved reply, increment the worked record version and preserve the original prompt and choice.
+
+Run `node --import tsx --test tests/bridges/*.test.ts`. The chapter checks independently recover the printed results and alternate conditions. The reading check confirms the authored fields and deep links. Use `tests/browser/worked-case.spec.ts` with the reading and offline browser suites to check focus during a delayed script load, keyboard choice, clue, return and a saved reply.

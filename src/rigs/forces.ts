@@ -1,4 +1,4 @@
-import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import { control, eq, fmt, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import { choiceIndex, gravity, nonnegative, positive, radians, range, transitionGap } from './physics'
 import type { Point, Values } from './types'
 
@@ -22,7 +22,7 @@ export function sledBoundary(v:Values,loadFraction=1) {
   const cableX=force*Math.cos(a),cableY=force*Math.sin(a)
   const normal=m*gravity-cableY
   if(normal<0)throw new RangeError('The pull lifts the sled. A contact reaction cannot pull it back down.')
-  const acceleration=(cableX-nonnegative(v.drag))/m
+  const acceleration=transitionGap(cableX,nonnegative(v.drag))/m
   const mount=mi*acceleration
   const forces=(v.boundary===0?[
     ['Cable',cableX,cableY],['Floor',-v.drag,normal],['Weight',0,-m*gravity]
@@ -32,7 +32,9 @@ export function sledBoundary(v:Values,loadFraction=1) {
     ['Cable',cableX,cableY],['Floor',-v.drag,normal],['Weight',0,-(m-mi)*gravity],['Instrument',-mount,-mi*gravity]
   ]) as [string,number,number][]
   const bodyMass=[m,mi,m-mi][v.boundary]
-  const sumX=forces.reduce((s,[,x])=>s+x,0),sumY=forces.reduce((s,[,,y])=>s+y,0)
+  // Preserve the scale of the cancelling force components separately on each axis.
+  const sumX=transitionGap(forces.reduce((s,[,x])=>s+x,0),0,Math.max(...forces.map(([,x])=>Math.abs(x))))
+  const sumY=transitionGap(forces.reduce((s,[,,y])=>s+y,0),0,m*gravity)
   return {cableX,cableY,normal,acceleration,mount,bodyMass,forces,sumX,sumY}
 }
 const boundary=measurementRig({
@@ -52,10 +54,10 @@ const boundary=measurementRig({
   counterexample:'A sled still moving to the right can slow down. With the cable slack, the mount must pull the instrument left to keep it on board.',
   solve:(v,t)=>{
     const q=sledBoundary(v,t)
-    const axes=q.forces.map(([name,x,y])=>pointSeries(name,[[0,0],[x,y]]))
+    const axes=q.forces.map(([name,x,y])=>pointSeries(name,[[0,0],[x,y]],['Origin','Force components']))
     return {
       metrics:[metric('sumX','Horizontal sum','N',q.sumX,3),metric('sumY','Vertical sum','N',q.sumY,3),metric('bodyMass','Isolated mass','kg',q.bodyMass),metric('acceleration','Acceleration','m/s²',q.acceleration,4),metric('normal','Floor normal','N',q.normal,3),metric('mount','Mount on instrument, x','N',q.mount,3)],
-      plots:[plot('External forces on this body','Horizontal','N','Vertical','N',axes),plot('Horizontal load at the mount','Cable tension','N','Mount force','N',[series('On instrument',0,60,p=>sledBoundary({...v,pull:p}).mount)],v.pull*t)],
+      plots:[plot('External forces on this body','Horizontal','N','Vertical','N',axes,undefined,{by:'step',note:'Sample 1 places each arrow at the origin. Sample 2 gives its horizontal and vertical force components.'}),plot('Horizontal load at the mount','Cable tension','N','Mount force','N',[series('On instrument',0,60,p=>sledBoundary({...v,pull:p}).mount)],v.pull*t)],
       description:`On the ${fmt(q.bodyMass)} kg body, the external (right, up) components in N are ${q.forces.map(([name,x,y])=>name+' ('+fmt(x,3)+', '+fmt(y,3)+')').join(', ')}. The acceleration is ${fmt(q.acceleration,4)} m/s².`,
       feedback:v.boundary===0?'The mount is inside the boundary. Its equal and opposite forces cancel. Try drawing the boundary around the instrument alone.':v.boundary===1?`The mount supplies the entire horizontal force, ${fmt(q.mount,3)} N. The cable attaches to the sled outside this boundary.`:'The instrument pushes down on the sled. Its horizontal contact component is opposite to the one that the sled applies to the instrument.'
     }
@@ -183,7 +185,7 @@ const impulse=measurementRig({
     const q=stopPulse(v,t),T=v.duration
     return {
       metrics:[metric('peak','Peak magnitude','N',q.peak,3),metric('mean','Mean magnitude','N',q.mean,3),metric('impulse','Impulse so far','N·s',q.J,3),metric('stroke','Required stroke','m',q.stroke,4),metric('velocity','Velocity','m/s',q.velocity,4),metric('force','Force on sled','N',q.force,3),metric('x','Position','m',q.x,4)],
-      plots:[plot('Force history','Time','s','Force','N',[series('Brake',0,T,z=>stopPulse(v,z/T).force,80),pointSeries('Signed mean',[[0,-q.mean],[T,-q.mean]])],t*T),plot('Speed to rest','Time','s','Speed','m/s',[series('Loaded cart',0,T,z=>stopPulse(v,z/T).velocity,80)],t*T)],
+      plots:[plot('Force history','Time','s','Force','N',[series('Brake',0,T,z=>stopPulse(v,z/T).force,80),level('Signed mean',-q.mean)],t*T),plot('Speed to rest','Time','s','Speed','m/s',[series('Loaded cart',0,T,z=>stopPulse(v,z/T).velocity,80)],t*T)],
       description:`The stop calls for ${fmt(q.peak,3)} N peak, ${fmt(q.mean,3)} N mean and ${fmt(q.stroke,4)} m stroke. At ${fmt(t*T,4)} s the cart still moves at ${fmt(q.velocity,4)} m/s.`,
       feedback:v.profile===3?'Early force removes speed sooner. Compare the remaining area under the speed graph with a symmetric triangle.':v.profile===0?'A constant force minimizes peak magnitude at this duration. Applying it instantly may excite a flexible mounting.':`The peak reaches ${fmt(q.peak/q.mean,4)} times the mean. Stretching the stop lowers both forces and uses more track.`
     }
@@ -200,8 +202,8 @@ const impulse=measurementRig({
       if(v.speed!==2||v.mass!==(twist?15:12))return {pass:false,reason:twist?'Use 15 kg and 2 m/s for the revised mount.':'Keep the loaded sled at 12 kg and its approach at 2 m/s.'}
       if(twist&&(pulse(v.profile,0).f!==0||pulse(v.profile,1).f!==0))return {pass:false,reason:'Inspect both ends of the force trace. The revised mount needs zero force at both.'}
       const q=stopPulse(v),limit=twist?90:78,stroke=twist?.55:.52
-      if(q.peak>limit+1e-9)return {pass:false,reason:`Peak force is ${fmt(q.peak,3)} N. Lengthen the pulse or reduce its peak-to-mean ratio.`}
-      if(q.stroke>stroke+1e-9)return {pass:false,reason:`The stop takes ${fmt(q.stroke,4)} m. Shorten it or move more impulse earlier in the stop.`}
+      if(transitionGap(q.peak,limit)>0)return {pass:false,reason:`The peak exceeds ${limit} N. Lengthen the pulse or reduce its peak-to-mean ratio.`}
+      if(transitionGap(q.stroke,stroke)>0)return {pass:false,reason:`The stop needs more than ${stroke} m. Shorten it or move more impulse earlier in the stop.`}
       return {pass:true,reason:`The stop uses ${fmt(q.stroke,4)} m with a peak of ${fmt(q.peak,3)} N. The impulse on the cart is ${fmt(q.J)} N·s.`}
     }
   }

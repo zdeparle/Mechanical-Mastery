@@ -1,0 +1,34 @@
+import {calc,fmt} from '../author'
+import type {Checks} from './attach'
+
+export default {
+  '10-01-apply':({b})=>{
+    const upper=b?30:18,lower=b?39.4176:22.1202,depth=b?800:400
+    const specific=(lower-upper)*1e6/depth,rho=specific/9.81
+    return calc(
+      `Two pressure taps share a tank of stationary liquid. The upper tap reads ${upper} kPa gauge. A second tap ${depth} mm below it reads ${lower} kPa gauge. What density do these readings imply? Use g = 9.81 m/s².`,
+      'kg/m³',rho,[
+        [specific,'Pressure change per meter is a weight per volume. Density is mass per volume. Account for gravity.','weight'],
+        [rho/1000,'A pressure in kilopascals with distance in meters will lose a factor of a thousand. Check both SI conversions.','scale']],
+      'Subtract the pressure readings so the common gauge reference cancels.',
+      'Use Δp = ρgΔh with the larger pressure at the deeper tap. Convert to pascals and meters.',
+      `The pressure rise is ${fmt(1000*(lower-upper),7)} Pa over ${depth/1000} m, giving ${fmt(specific,7)} N/m³. Dividing by 9.81 m/s² gives ${fmt(rho)} kg/m³.`,
+      {label:'Liquid density',min:0,assumptions:'Uniform liquid density over the measured depth. The taps share a gauge reference and are free of trapped gas.'})
+  },
+  '10-03-apply':({b})=>{
+    const rho=b?870:1150,head=b?19:14.5,rate=b?155:86,eta=b?.81:.72
+    const hydraulic=rho*9.81*head*rate/60000,input=hydraulic/eta
+    return calc(
+      `A process pump raises the total head of a liquid by ${head} m while delivering ${rate} L/min. Density is ${rho} kg/m³. The measured efficiency from electric input to liquid power is ${eta*100}%. How much electrical power does the pump draw?`,
+      'W',input,[
+        [hydraulic,'This is the rate of energy supplied to the liquid. Electrical input also has to cover the measured losses.','efficiency'],
+        [hydraulic*eta,'Multiplying by efficiency takes an input to its useful output. Here the known head and flow describe the output.','inversion'],
+        [60*input,'A volume per minute needs a time conversion before it contributes to joules per second.','time'],
+        [1000*input,'A liter occupies one thousandth of a cubic meter. Convert the volume before using density in kilograms per cubic meter.','volume']],
+      'Find the rate of useful work on the liquid. Compare the required input with that result.',
+      'The useful power is ρgQH with Q in m³/s. Divide by the overall efficiency expressed as a fraction.',
+      `The volume rate is ${rate}/60000 = ${fmt(rate/60000)} m³/s. Liquid power is ${fmt(hydraulic)} W. At ${eta*100}% efficiency the input must be ${fmt(hydraulic)}/${eta} ≈ ${fmt(input)} W.`,
+      {label:'Input power',min:0,assumptions:'Steady incompressible flow. Use g = 9.81 m/s². The quoted head is the net mechanical energy rise per unit weight of the liquid.',
+        source:'https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/Pumps_OperatingPoint_Reading.pdf#page=22'})
+  },
+} satisfies Checks

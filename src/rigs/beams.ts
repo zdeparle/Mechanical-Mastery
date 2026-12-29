@@ -2,7 +2,7 @@ import { beam } from '../rail/model'
 import { drawRail } from '../rail/draw'
 import { choiceIndex, euler, ix, nonnegative, positive, range, reactions, transitionGap } from './physics'
 import {
-  cap,control,eq,fmt,lerp,metric,plot,pointSeries,preset,rig,select,series,source
+  cap,control,eq,fmt,lerp,metric,plot,level,eventGrid,pointSeries,preset,rig,select,series,source
 } from './factory'
 import { accent,copper,dark,gold,ink,iris,light,mint,muted,paper,slate } from './plate'
 import type { Point, Values } from './types'
@@ -179,11 +179,14 @@ const rail=rig({
   counterexample:'A concentric square tube with identical walls maps onto itself after a 90° turn. Its bending stiffness stays the same.',
   solve:({edge,position},t)=>{
     const a=position*t,b=edge?10:40,h=edge?40:10
-    const r=beam(b,h,a)
+    const r=beam(b,h,a),lens=eventGrid(0,1,40,a,'Camera position')
     return {
       metrics:[metric('sag','Sag at camera','mm',r.sag,3),metric('stress','Peak bending stress','MPa',r.stress,3),metric('I','Section I','mm⁴',r.I,2),metric('M','Peak moment','N·m',r.M),metric('left','Pin reaction','N',r.left),metric('right','Roller reaction','N',r.right)],
-      plots:[plot('Sag under a moving load','Camera position','m','Sag','mm',[series('Flat',0,1,x=>beam(40,10,x).sag),series('On edge',0,1,x=>beam(10,40,x).sag),pointSeries('Limit',[[0,.5],[1,.5]])],a),
-        plot('Deflection along the rail','Station','m','Sag','mm',[series('Current shape',0,1,r.deflection)],a)],
+      plots:[{...plot('Sag under a moving load','Camera position','m','Sag','mm',[
+        lens.trace('Flat',x=>beam(40,10,x).sag),lens.trace('On edge',x=>beam(10,40,x).sag),level('Limit',.5)
+      ],a),landmark:lens.landmark},
+        {...plot('Deflection along the rail','Station','m','Sag','mm',[lens.trace('Current shape',r.deflection)],a),
+          landmark:lens.landmark&&{...lens.landmark,label:'Load on this span'}}],
       description:`The ${b} by ${h} mm section sags ${fmt(r.sag,4)} mm at the camera, ${fmt(a,3)} m from the pin. The pin and roller carry ${fmt(r.left)} and ${fmt(r.right)} N.`,
       feedback:a===0||a===1?'At the support the ideal point load has zero lever arm. The support carries all 100 N. The shot still needs the camera at 0.50 m.':t<1?'Track camera sag as the carriage approaches its mark.':Math.abs(a-.5)>1e-9?'The camera is off its mark. Repeat the measurement at 0.50 m.':r.sag>.5?'Still outside 0.50 mm. Reversing the two ends preserves the vertical depth.':'The shot passes. Relative to flat, sag is one sixteenth and peak stress one quarter. The reactions are unchanged.'
     }
@@ -218,13 +221,13 @@ const column=rig({
   derive:'A pinned member can bow as one half sine wave. Its curvature scales as π²/L². The destabilizing moment P times offset balances EI times curvature. A free cantilever is one half of the corresponding pinned mode of length 2L.',
   counterexample:'Rotating a 10 by 40 mm mast swaps its weak and strong directions. Without lateral guidance the weak direction is still available.',
   solve:(v,t)=>{
-    const {critical,ratio,b,I,K}=mast(v),f=v.load*t
+    const {critical,ratio,b,I,K}=mast(v),f=v.load*t,onset=transitionGap(f*1000,critical)>=0
     return {
       metrics:[metric('critical','Euler threshold','kN',critical/1000,3),metric('force','Current load','kN',f),metric('ratio','Threshold used','%',100*t*ratio,1),metric('I','Weak-axis I','mm⁴',I*1e12,1),metric('width','Implied width','mm',1000*b),metric('effective','Effective length','m',K*v.length)],
-      plots:[plot('Weak-axis limit at fixed area','Section height','mm','Load','kN',[series('Euler onset',10,40,h=>mast({...v,height:h}).critical/1000,60),pointSeries('Applied',[[10,f],[40,f]])],v.height)],
+      plots:[plot('Weak-axis limit at fixed area','Section height','mm','Load','kN',[series('Euler onset',10,40,h=>mast({...v,height:h}).critical/1000,60),level('Applied',f)],v.height)],
       description:`A ${fmt(v.length)} m mast with ${v.ends?'free top':'two pins'} carries ${fmt(f)} kN. Its ${fmt(1000*b)} by ${fmt(v.height)} mm section first admits a buckling mode at ${fmt(critical/1000,3)} kN.`,
-      feedback:t*ratio>=1?'The ideal straight state has reached its stability limit. A larger second moment in only one direction cannot suppress buckling in the other.':v.ends?'Freeing one end and fixing the other doubles effective length here. The threshold falls to a quarter of the two-pin value.':'The lower of two bending stiffnesses governs. At fixed area, equal side lengths balance those two limits.',
-      warning:t*ratio>=1?'At or past Euler onset. The drawn mode has no computed displacement amplitude.':undefined
+      feedback:onset?'The ideal straight state has reached its stability limit. A larger second moment in only one direction cannot suppress buckling in the other.':v.ends?'Freeing one end and fixing the other doubles effective length here. The threshold falls to a quarter of the two-pin value.':'The lower of two bending stiffnesses governs. At fixed area, equal side lengths balance those two limits.',
+      warning:onset?'At or past Euler onset. The drawn mode has no computed displacement amplitude.':undefined
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -234,7 +237,7 @@ const column=rig({
     const mode=(factor:number):Point[]=>Array.from({length:51},(_,i)=>[x+factor*shape(i/50),bottom-H*i/50])
     if (baseline) p.ghost([[x-73,bottom],[x-73,bottom-230-(baseline.length-1.5)*66]])
     p.path(mode(100),iris,3,undefined,[8,8])
-    const onset=t*ratio>=1
+    const onset=transitionGap(v.load*t*1000,critical)>=0
     p.path(mode(0),slate,3,undefined,[8,6])
     const body=mode(onset?100:0)
     p.path(body,dark,27)
@@ -272,7 +275,7 @@ const column=rig({
     tradeoff:'For a shallower envelope, 17.5 mm height still gives a 5.038 kN threshold. The width grows to 22.86 mm because area is fixed. Without the guide, 19.5 mm height gives 1.564 kN. Losing half a millimeter from the square costs about 5% of its critical load.',
     check:(v,twist)=>{
       const {critical}=mast(v)
-      if(Math.abs(v.length-2)>1e-7||Math.abs(v.load-(twist?1:3))>1e-7||v.ends!==Number(twist))
+      if(v.length!==2||v.load!==(twist?1:3)||v.ends!==Number(twist))
         return {pass:false,reason:twist?'Set 2 m, 1 kN and a fixed base with a free tip.':'Start with both pins, 2 m and 3 kN. Change the section only.'}
       const pass=transitionGap(critical,v.load*1500)>=0
       return {pass,reason:pass?`The weaker direction gives ${fmt(critical/1000,3)} kN. That clears the ${fmt(v.load*1.5)} kN exercise target.`:'Compare both section dimensions. Can you raise the smaller one while holding area fixed?'}

@@ -1,5 +1,7 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch04'
 import { torque, reactions } from '../rigs/physics'
-import { book, twoApplications, examRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const planar = 'Rigid planar parts. Counterclockwise moments and upward forces are positive. Ignore component weight unless stated.'
@@ -62,7 +64,7 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
       `sin θ = M/(rF) ≈ ${fmt(M/(r*F))}. Both ${a}° and ${180-a}° give the same upward component. The controller incorrectly discards the second branch.`,
       {label:'Angle',also:[180-a],min:0,max:180,abs:.05,rel:0,purpose:'interpretation'})
   },
-  exit: ({pick})=>{
+  exit: practiceRetake(({pick})=>{
     const x=pick(.4,.3,.6,.25), y=pick(.2,.15,.1,.2), fx=pick(60,80,100,50), fy=pick(20,60,40,80)
     const M=x*fy-y*fx
     return calc(
@@ -76,7 +78,17 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
       'Use M = xFᵧ − yFₓ, with positive x right and y up.',
       `The upward pull gives +${fmt(x*fy)} N·m. The rightward pull gives −${fmt(y*fx)} N·m. Their sum is ${fmt(M)} N·m, ${M>0?'counterclockwise':'clockwise'}.`,
       {label:'Signed moment'})
-  },
+  },({b})=>{
+    const force=b?115:-84,arm=b?240:350,moment=-arm*force/1000
+    return vector(
+      `A cable pulls ${b?'up':'down'} with ${Math.abs(force)} N at a hole ${arm} mm left of a flange’s locating pin. A load report needs the equivalent vertical force and couple at the pin center. Give both signed values for the applied load.`,
+      [['Vertical force','N',force],['Added couple','N·m',moment]],[
+        [[force,0],'The force through the pin center has no moment about that center. The original cable does. What would carry that turning effect?','equivalence'],
+        [[force,-moment],'The hole lies left of the pin. Imagine the left edge moving in the direction of the cable pull and check the sense of rotation.','sign']],
+      'This is a replacement for the cable load. A support reaction would answer a different question.',
+      'Preserve the vertical force. With x positive to the right, use the signed offset in M = xFᵧ.',
+      `The replacement force is ${force} N. Its line now passes through the pin center. Add a couple of (−${arm/1000}) × (${force}) = ${moment} N·m, ${moment>0?'counterclockwise':'clockwise'}, to preserve the cable’s moment.`)
+  }),
   transfer:twoApplications(({pick})=>{
     const d=pick(.12,.15,.2,.08), W=pick(90,160,120,110), arm=pick(.4,.35,.3,.32)
     const F=W*arm/d
@@ -642,4 +654,4 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
   }
 })
 
-export default {'04-01':lever,'04-02':supports,'04-03':truss,'04-04':feet} satisfies Chapter
+export default withChecks({'04-01':lever,'04-02':supports,'04-03':truss,'04-04':feet} satisfies Chapter,checks)

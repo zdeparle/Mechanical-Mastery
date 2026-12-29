@@ -71,25 +71,25 @@ export function margins(id: string, t: Trial, revised: boolean): Limit[] {
   switch (id) {
     case '01-04':
       return [
-        constraint('Arrival after the turn', '>', v.reverse, m('arrival'), 's', 0),
-        constraint('Center error magnitude', '≤', 100, 1000 * Math.abs(m('miss')), 'mm', 1e-7),
+        constraint('Arrival after the turn', '>', v.reverse, m('arrival'), 's'),
+        constraint('Center error magnitude', '≤', 100, 1000 * Math.abs(m('miss')), 'mm', 8 * Number.EPSILON * 2750),
       ]
     case '02-04':
       return [
-        constraint('Stop error magnitude', '≤', 10, Math.abs(m('error')), 'mm', 1e-7),
-        constraint('Peak speed', '≤', revised ? 0.85 : 0.7, m('peak'), 'm/s', 1e-10),
-        constraint('Peak acceleration', '≤', revised ? 0.85 : 0.7, m('acceleration'), 'm/s²', 1e-10),
+        constraint('Stop error magnitude', '≤', 10, Math.abs(m('error')), 'mm', 8 * Number.EPSILON * 2000),
+        constraint('Peak speed', '≤', revised ? 0.85 : 0.7, m('peak'), 'm/s', 0),
+        constraint('Peak acceleration', '≤', revised ? 0.85 : 0.7, m('acceleration'), 'm/s²'),
       ]
     case '03-04':
       return [
-        constraint('Braking peak', '≤', revised ? 90 : 78, m('peak'), 'N', 1e-9),
-        constraint('Stroke', '≤', revised ? 550 : 520, 1000 * m('stroke'), 'mm', 1e-6),
+        constraint('Braking peak', '≤', revised ? 90 : 78, m('peak'), 'N'),
+        constraint('Stroke', '≤', revised ? 550 : 520, 1000 * m('stroke'), 'mm'),
       ]
     case '04-04':
       return [
-        constraint('Lamp reach', '≥', 3.2, v.position, 'm', 1e-8),
-        constraint('Slip threshold', '>', 300, m('slide'), 'N', 1e-8),
-        constraint('Lift threshold', '>', 300, m('tip'), 'N', 1e-8),
+        constraint('Lamp reach', '≥', 3.2, v.position, 'm', 0),
+        constraint('Slip threshold', '>', 300, m('slide'), 'N'),
+        constraint('Lift threshold', '>', 300, m('tip'), 'N'),
       ]
     case '05-04':
       return [

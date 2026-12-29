@@ -1,6 +1,6 @@
 {
   "id": "08-01",
-  "version": "724bd471d41e497e",
+  "version": "f75c3ae5011a3646",
   "title": "The gear that disappears from the ratio",
   "chapters": [
     {
@@ -123,7 +123,7 @@
         "After two meshes, 92.16% gets through.",
         "That gives about 11.06 N·m.",
         "Compare a direct mesh. That version delivers 11.52 N·m.",
-        "The extra contact costs a little power each second."
+        "At 96% efficiency per mesh, adding the idler increases total loss by about 19 W."
       ],
       "figure": {
         "camera": "machine",
@@ -152,11 +152,11 @@
     },
     {
       "title": "The limits of cancellation",
-      "description": "Exchanging the 18- and 54-tooth gears produces a speed increase with lower torque. A compound train with different gears fixed to one intermediate shaft changes the tooth-count arithmetic.",
+      "description": "With the 54-tooth driver, a direct mesh gives −3,600 rpm and 1.28 N·m. Restore the 18-tooth driver and insert one idler. The final setup gives +400 rpm and 11.06 N·m. What would change if the middle shaft carried two different gears?",
       "lines": [
         "Exchange the driver and output gears. More speed now costs us torque.",
         "One detail matters if you try this with a different train.",
-        "Our idler used the same teeth at both contacts.",
+        "Return to the original driver with its idler. The same gear makes both middle contacts.",
         "What if two different gears shared that middle shaft?",
         "Write both ratios before you cancel anything.",
         "Different tooth counts on the intermediate shaft would leave an extra factor."

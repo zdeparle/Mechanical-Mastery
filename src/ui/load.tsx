@@ -10,7 +10,7 @@ export function Issue({error,retry}:{error?:string,retry:()=>void}){
     <div className="actions"><button className="secondary" onClick={retry}>Try again</button></div>
   </section>:<Loader/>
 }
-export function WithLesson({id,children}:{id:string,children:(v:LessonRecord)=>ReactNode}){
-  const {value,error,retry}=useAsync(id,()=>getLesson(id))
+export function WithLesson({id,children,withCase=false}:{id:string,children:(v:LessonRecord)=>ReactNode,withCase?:boolean}){
+  const {value,error,retry}=useAsync(id+(withCase?'#case':''),()=>getLesson(id,withCase))
   return value?<>{children(value)}</>:<Issue error={error} retry={retry}/>
 }

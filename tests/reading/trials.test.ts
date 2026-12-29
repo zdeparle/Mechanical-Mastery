@@ -118,10 +118,8 @@ test('09 · inventory, path-dependent work, heat and reservoir entropy',async()=
   }
   await check('09-02','temperature work heat',[[300,iso,iso],[600,nR*300,3.5*nR*300],adiabatic(2),adiabatic(.7)])
   const U=nR*2.5*150
-  await check('09-03','work heat stored',[0,450,300].map(T=>{
-    const W=nR*T*log(1.5)
-    return [W,U+W,U]
-  }))
+  const hot=nR*450*log(1.5),cool=nR*300*log(1.5)
+  await check('09-03','work heat stored',[[0,U,U],[hot,U+hot,U],[cool,U+cool,U],[cool,cool,0]])
   await check('09-04','cycle heatIn efficiency entropy',[1,.2,0].map(lost=>{
     const unrecovered=lost*nR*2.5*300,Q=2*iso+unrecovered
     return [iso,Q,100*iso/Q,unrecovered/600]
@@ -149,9 +147,10 @@ test('10 · hydrostatics, continuity, pipe losses and common-loop pressure',asyn
 test('11 · drops, convection, signed radiation and independent analytical decay',async()=>{
   await check('11-01','pad joint source',[[4.2,9.8,53],[2.1,9.8,50.9],[4.2,5.6,48.8]])
   await check('11-02','effective conductance rise',[[622.5,28],[200,28],[622.5,21]].map(([A,h])=>[A,A*h/1e4,26e4/(A*h)]))
-  await check('11-03','Tw emit absorb',[[.75,92],[.3,92],[.3,25]].map(([e,Tw])=>{
+  await check('11-03','Tw emit absorb net',[[.75,92],[.3,92],[.3,25],[.3,45]].map(([e,Tw])=>{
     const p=e*5.670374419e-8*.035,Ts=318.15
-    return [Tw+273.15,p*Ts**4,p*(Tw+273.15)**4]
+    const emit=p*Ts**4,absorb=p*(Tw+273.15)**4
+    return [Tw+273.15,emit,absorb,emit-absorb]
   }))
   await check('11-04','T net tau',[32,24].flatMap(target=>(target===32?[0,1,2]:[1,2,3]).map(n=>{
     const excess=(72-target)*exp(-n)
@@ -161,7 +160,7 @@ test('11 · drops, convection, signed radiation and independent analytical decay
 test('12 · dimensional extreme pairs, uncertainty intervals and separate fixture residuals',async()=>{
   await check('12-01','min nominal max',[[39.95,0],[39.95,40],[39.7,40]].map(([w,dT])=>
     [-1,0,1].map(s=>(40+s*.02)*(1+23e-6*dT)-(w-s*.08)*(1+80e-6*dT))))
-  await check('12-02','lower upper min max',[[.09,.13,.1,.42],[.105,.115,.1,.42],[.09,.13,0,.52]])
+  await check('12-02','lower upper min max',[[.09,.13,.1,.42],[.105,.115,.1,.42],[.09,.13,0,.52],[.105,.115,0,.52]])
   await check('12-03','margin min max',[[39.9,.45],[39.9,.4],[40.2,.45]].map(([w,b])=>{
     const printed=.995*w
     return [(printed-.08-36.2)/2-4*b,40-printed-.1,40-printed+.1]

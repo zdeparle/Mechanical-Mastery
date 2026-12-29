@@ -24,17 +24,17 @@ export const calculations: Record<string, [Formula, Formula]> = {
   '01-04': [
     (b) =>
       problem(
-        'At contact, how far left of the 2.85 m edge is the tray center? Use a negative sign if the center is to its right.',
+        'When the parcel reaches tray height, how far left of the 2.85 m edge is the tray center? Use a negative sign if the center is to its right.',
         100 - 1000 * b.read('miss'),
         'mm',
         0.1,
         'The chute center is 2.75 m from zero. Subtract the signed tray error of ' +
           n(1000 * b.read('miss')) +
-          ' mm from 100 mm. This checks the opposite edge from the late-release risk.',
+          ' mm from 100 mm. A positive margin puts the center to the left of the right edge.',
       ),
     (b) =>
       problem(
-        'At contact, how far right of the 2.65 m edge is the tray center? Use a negative sign if the center is to its left.',
+        'When the parcel reaches tray height, how far right of the 2.65 m edge is the tray center? Use a negative sign if the center is to its left.',
         100 + 1000 * b.read('miss'),
         'mm',
         0.1,

@@ -1,5 +1,5 @@
 import { convection, cooling, finite, nonnegative, positive, radiation, range, transitionGap } from './physics'
-import { control,eq,fmt,lerp,metric,plot,pointSeries,preset,rig,select,series,source } from './factory'
+import { control,eq,fmt,lerp,metric,plot,level,eventGrid,pointSeries,preset,rig,select,series,source } from './factory'
 import { contactDrawing, convectionDrawing, exchangeDrawing, transientDrawing } from './enclosure'
 import type { Point,Values } from './types'
 
@@ -23,7 +23,8 @@ export function contactPad({area,thickness,k,contact}:Values) {
 }
 export function heatLoss(v:Values,T:number) {
   const air=convection(v.h,area(v.fins),T,v.ambient),rays=rad(v,T)
-  return {air,rays,net:nonnegative(v.power)-air-rays}
+  // The supplied power may exactly balance losses despite decimal unit conversions.
+  return {air,rays,net:transitionGap(nonnegative(v.power),air+rays)}
 }
 /** Exact linear step or a step-doubled fourth-order integration of nonlinear radiation.
  * Restrict integration to the lab's 300 s experiment and compare order-four estimates.
@@ -81,11 +82,16 @@ const conduction=rig({
   counterexample:'Even an infinitely conductive pad leaves a rise of heat rate times contact resistance. A parallel metal bridge would break the equal-flow assumption.',
   solve:(v,t)=>{
     const {bulk,total}=contactPad(v),q=v.power*t,T=v.sink+total*q
+    const balance=transitionGap(v.contact,bulk)
     return {
       metrics:[metric('source','Source','°C',T),metric('bulk','Pad resistance','K/W',bulk,4),metric('joint','Joint drop','K',q*v.contact),metric('pad','Pad drop','K',q*bulk),metric('power','Heat flow','W',q)],
       plots:[plot('Temperature along the path','Path station','','Temperature','°C',[pointSeries('0 source · 1 seam · 2 sink',[[0,T],[1,T-q*bulk],[1,v.sink],[2,v.sink]])]),plot('Reseating the interface','Contact resistance','K/W','Source','°C',[series('Source',0,1.5,z=>v.sink+q*(bulk+z))],v.contact)],
       description:`${fmt(q)} W travels from the ${fmt(T)} °C source to a ${fmt(v.sink)} °C sink. The pad takes ${fmt(q*bulk)} K of the drop and the contact takes ${fmt(q*v.contact)} K.`,
-      feedback:!q?'Without heat flow there is no drop across either resistance.':v.contact>bulk?'The larger drop is in the joint. Better bulk conductivity leaves the contact penalty intact.':v.contact===0?'With the interface penalty removed, doubling conductivity halves the entire rise.':'The pad now takes at least half the rise. A thinner layer shortens the conduction path.'
+      feedback:!q?'Without heat flow there is no drop across either resistance.':
+        balance===0?'The pad and joint have equal resistance. The same heat rate crosses each, so each accounts for half the temperature rise.':
+        balance>0?'The larger drop is in the joint. Better bulk conductivity leaves the contact penalty intact.':
+        v.contact===0?'With the interface penalty removed, doubling conductivity halves the entire rise.':
+        'The larger drop is in the pad. A thinner layer shortens the conduction path.'
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -124,8 +130,8 @@ const convectionRig=rig({
 })
 const radiating=rig({
   id:'11-03',assembly:true,title:'The finish that trades heat',
-  question:'A black camera faces a hotter wall. Does a high-emissivity coating still cool it?',
-  instruction:'Change emissivity from 0.90 to 0.30. Read emitted and absorbed power separately. What determines the sign of net outward power?',
+  question:'Does higher emissivity always increase the net heat leaving the case?',
+  instruction:'Start with an 80 °C case facing a 25 °C wall. Lower emissivity from 0.90 to 0.30. Compare emitted and absorbed power. Show all controls to test the hot hood.',
   controls:[finish,control('surface','Case temperature','°C',0,140,1),control('surroundings','Wall temperature','°C',-25,120,1),control('area','Exposed area','cm²',50,500,10)],
   defaults:{emissivity:.9,surface:80,surroundings:25,area:200},
   presets:[preset('Polished surface',{emissivity:.1}),preset('Hot wall',{surroundings:105}),preset('Equilibrium',{surface:25})],
@@ -140,11 +146,15 @@ const radiating=rig({
   solve:(v,t)=>{
     const Ts=lerp(v.surroundings,v.surface,t),A=v.area/1e4,k=Ts+273.15,w=v.surroundings+273.15
     const emit=radiation(v.emissivity,A,k,0),absorb=radiation(v.emissivity,A,w,0),net=radiation(v.emissivity,A,k,w)
+    const balance=eventGrid(-25,140,40,v.surroundings,'Wall temperature')
     return {
       metrics:[metric('net','Net outward','W',net,3),metric('emit','Emitted','W',emit,3),metric('absorb','Absorbed','W',absorb,3),metric('Ts','Case','K',k),metric('Tw','Wall','K',w)],
-      plots:[plot('Thermal radiation exchange','Case temperature','°C','Net heat','W',[series('Current finish',-25,140,z=>radiation(v.emissivity,A,z+273.15,w)),series('Black surface',-25,140,z=>radiation(1,A,z+273.15,w))],Ts)],
+      plots:[{...plot('Thermal radiation exchange','Case temperature','°C','Net heat','W',[
+        balance.trace('Current finish',z=>radiation(v.emissivity,A,z+273.15,w)),
+        balance.trace('Black surface',z=>radiation(1,A,z+273.15,w))
+      ],Ts),landmark:balance.landmark}],
       description:`A case at ${fmt(k)} K inside a ${fmt(w)} K enclosure emits ${fmt(emit)} W and absorbs ${fmt(absorb)} W. Net outward exchange is ${fmt(net)} W.`,
-      feedback:v.emissivity===0?'An ideal perfectly reflecting finish neither absorbs nor emits in this gray model.':Math.abs(net)<1e-9?'Equal temperatures balance the two rates. Both directions still carry radiation.':net<0?'The enclosure is hotter. This finish now delivers heat to the case.':'The case is hotter. A higher emissivity increases the net radiative loss at these fixed temperatures.'
+      feedback:v.emissivity===0?'An ideal perfectly reflecting finish neither absorbs nor emits in this gray model.':transitionGap(k,w)===0?'Equal temperatures balance the two rates. Both directions still carry radiation.':net<0?'The enclosure is hotter. This finish now delivers heat to the case.':'The case is hotter. A higher emissivity increases the net radiative loss at these fixed temperatures.'
     }
   },
   paint:(p,v,t)=>{
@@ -179,7 +189,7 @@ const coolingRig=rig({
       `Stored energy is ${loss.net>0?'increasing':'decreasing'} at ${rate<.005?'less than 0.005':fmt(rate)} W.`
     return {
       metrics:[metric('T','Temperature','°C',temp),metric('time','Elapsed','s',seconds),metric('tau','Convection time','s',tauC),metric('air','Convection out','W',loss.air),metric('radiation','Radiation out','W',loss.rays),metric('net','Stored power','W',loss.net),...(reference?[metric('error','Fit error','K',error,3)]:[])],
-      plots:[plot('Temperature history','Time','s','Case','°C',[pointSeries('Model',estimate),...(reference?[pointSeries('Simulated target',reference)]:[]),pointSeries('Ambient',[[0,v.ambient],[v.duration,v.ambient]])],seconds)],
+      plots:[plot('Temperature history','Time','s','Case','°C',[pointSeries('Model',estimate),...(reference?[pointSeries('Simulated target',reference)]:[]),level('Ambient',v.ambient)],seconds)],
       description:`At ${fmt(seconds)} s the case is at ${fmt(temp)} °C. ${storage}${reference?' The full simulated trace differs by '+fmt(error,3)+' K RMS.':''}`,
       feedback:!v.power&&v.start===v.ambient?'The case stays at air temperature for every h. Start warmer or cooler before fitting the coefficient.':
         reference&&transitionGap(error,.5,Math.max(Math.abs(v.start),Math.abs(v.ambient)))<=0?'The full curve fits within 0.50 K RMS. Check that area and heat capacity were independently known.':

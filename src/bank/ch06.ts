@@ -1,3 +1,5 @@
+import {withChecks} from './checks/attach'
+import checks from './checks/ch06'
 import { beam } from '../rail/model'
 import { euler, ix, reactions } from '../rigs/physics'
 import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
@@ -701,4 +703,4 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
     {purpose:'model',assumptions:'Slender, elastic column with a known initial bow. The applied compressive force acts on the straight line between the two pinned ends. Ignore lateral loads.'}))
 })
 
-export default {'06-01':shear,'06-02':area,'06-03':rail,'06-04':mast} satisfies Chapter
+export default withChecks({'06-01':shear,'06-02':area,'06-03':rail,'06-04':mast} satisfies Chapter,checks)

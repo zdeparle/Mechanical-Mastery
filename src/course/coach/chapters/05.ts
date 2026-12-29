@@ -1,4 +1,4 @@
-import {ask,guide,trial,via} from '../author'
+import {ask,compare,guide,trial,via} from '../author'
 
 export default [
 guide('05-01',
@@ -78,6 +78,12 @@ guide('05-03',
     'The travel up to first contact closes the gap. Only additional motion extends B. With A at 32 kN/mm it takes 3.2 kN to reach contact.',
     'Use 0.10 mm slack. Set total pull to 3.2 kN, then add 0.1 kN and compare Force in B.',
     trial({slack:.1,load:3.2},'B',0,'kN')),
+  compare('load-slope',
+    'An extensometer reads 0.16 mm at 3 kN and 0.24 mm at 5 kN on one straight loading branch. Its zero may have shifted before the run. Which calculation still gives the axial stiffness?',
+    '2 kN divided by 0.08 mm','5 kN divided by 0.24 mm',
+    'The fixed offset cancels in the change between readings. The slope is 25 kN/mm. Drawing a line from the origin to the last reading would assume zero indicated extension at zero force.',
+    'Leave 0.10 mm slack at B. Compare plate travel at 0.8 and 2.4 kN. Both points precede engagement, so the force change divided by the travel change should equal the stiffness of A.',
+    trial({slack:.1,load:2.4},'extension',.075,'mm')),
   ask('area length stiffness strength-stiffness force-stress scale',
     'Double an elastic tie’s active length while keeping material and area fixed. How does the pull needed for the same small extension change?',
     'It halves.','It doubles.',
