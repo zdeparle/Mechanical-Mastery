@@ -10,7 +10,7 @@ export default {
     s('Decide which way the instrument is being calibrated',
       t('A fixture applies reference displacements x in mm. A transducer reports force y in N. Suppose uncertainty in x is negligible relative to scatter in y, the readings are independent and their variances are similar. Fit the expected force as a function of the imposed displacement.'),
       t('Choose the intercept a and slope b that minimize the sum of squared vertical residuals. A positive residual means a measured force above the line. The intercept carries units of N and the slope carries N/mm.',String.raw`r_i=y_i-a-bx_i,\qquad S(a,b)=\sum_i r_i^2`),
-      t('Setting both derivatives of S to zero makes the residuals sum to zero and makes their weighted sum against x vanish. Centering x and y gives a stable route to the coefficients.',String.raw`b=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},\qquad a=\bar y-b\bar x`)),
+      t('At a minimum, ∂S/∂a = −2Σrᵢ and ∂S/∂b = −2Σxᵢrᵢ must both vanish. The first condition puts the line through the mean point. Substitute a = ȳ − bx̄ into the second and subtract x̄Σrᵢ = 0 to obtain a centered product sum. A unique slope requires at least two distinct settings.',String.raw`b=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},\qquad a=\bar y-b\bar x`)),
     s('Fit once, then examine each miss',
       py('These readings are in N at displacements of 0, 1, 2 and 3 mm. Predict the fitted intercept and slope in that order.',
 `from statistics import mean
@@ -52,14 +52,34 @@ print([round(r, 2) for r in residual])`,'[0.2, -0.6, 0.6, -0.2]','They sum to ze
     decide('With the same force reference, readings during loading are consistently higher than those during unloading at every tested reference. Which check is most informative next?',[
       ['Pool both directions and report their mean.','That hides the separation between branches.'],['Repeat cycles and compare paired readings at each reference.','This measures whether the direction effect repeats.'],['Force a zero intercept.','A single intercept cannot describe two repeatable values at the same reference.']],1,'Retain the direction of approach as part of each record.',[t('Repeatability within each direction and the difference between directions are separate questions. Control time and temperature to test for drift as well.')],'One cycle cannot separate hysteresis from time-dependent drift.')
   ],
-  assignment:assignment('Decide whether a straight line is adequate','Reference displacements [0, 1, 2, 3, 4] mm yield forces [2, 4, 5, 8, 11] N. A separate run at [0.5, 2.5, 3.5] mm gives [3.0, 6.6, 9.4] N. The stated criterion is an absolute residual no greater than 0.5 N at each reserved setting.',[
+  assignment:assignment('Decide whether a straight line is adequate','Treat the listed decimal readings as exact for this exercise. Reference displacements [0, 1, 2, 3, 4] mm yield forces [2, 4, 5, 8, 11] N. A separate run at [0.5, 2.5, 3.5] mm gives [3.0, 6.6, 9.4] N. The stated criterion is an absolute residual no greater than 0.5 N at each reserved setting.',[
     'Implement a fit that rejects mismatched inputs, nonfinite readings and zero displacement spread. Return the coefficients with units.',
     'Tabulate signed residuals for the original and reserved runs separately. Compute training and reserved RMSE with the number of observations as denominator.',
     'Report each acceptance decision and identify a useful next experiment before extending the calibration beyond 4 mm.'
   ],[
     t('The means are 2 mm and 6 N. The centered product sum is 22 N·mm, the spread 10 mm², the slope 2.2 N/mm and the intercept 1.6 N.'),
     t('Training residuals are 0.4, 0.2, −1.0, −0.2 and 0.6 N. Their squared sum is 1.60 N² and RMSE is about 0.566 N. Reserved residuals are +0.3, −0.5 and +0.1 N. Their RMSE is about 0.342 N.'),
-    t('Every reserved check passes, with the middle point exactly on the inclusive limit. Preserve sufficient precision at that boundary. The training misses justify repeated settings near 2 mm and additional reference observations at the high end before extrapolation.')
+    t('Every reserved check passes, with the middle point exactly on the inclusive limit. Preserve sufficient precision at that boundary. The training misses justify repeated settings near 2 mm and additional reference observations at the high end before extrapolation.'),
+    py('Here is one way to validate the two columns and fit the training observations. Keep the reserved observations separate until the model has been fixed.',
+`from math import fsum, isfinite
+
+def fit(x_mm, y_n):
+    if len(x_mm) != len(y_n) or len(x_mm) < 2:
+        raise ValueError("Need matching columns")
+    if not all(isfinite(v) for v in [*x_mm, *y_n]):
+        raise ValueError("Nonfinite reading")
+    n = len(x_mm)
+    mx, my = fsum(x_mm)/n, fsum(y_n)/n
+    spread = fsum((x-mx)**2 for x in x_mm)
+    if spread == 0:
+        raise ValueError("Need distinct settings")
+    cross = fsum((x-mx)*(y-my) for x,y in zip(x_mm, y_n))
+    b = cross/spread
+    return my-b*mx, b
+
+a_n, b_n_mm = fit([0,1,2,3,4], [2,4,5,8,11])
+held = [(0.5,3.0), (2.5,6.6), (3.5,9.4)]
+print([round(y-a_n-b_n_mm*x, 3) for x,y in held])`,'[0.3, -0.5, 0.1]','Rounding is for display only. The borderline check can be verified directly with exact tenths of a newton. A prediction of 71 tenths against 66 tenths leaves exactly −5 tenths.')
   ]),
   readings:[fnc('Fitting functions','python/fitting','Distinguish the design matrix, observations and predicted responses.'),library('Averages and measures of spread','statistics','Check which functions treat a sample as a whole population and which adjust a denominator.')]
 } satisfies Week

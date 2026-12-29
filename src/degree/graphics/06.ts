@@ -46,8 +46,8 @@ export default {
     'Find the largest offset that would retain a 1 μm minimum wall gap when warm. Name a geometric assumption that would need checking before predicting actual insertion.'
   ],[
     t('Cold clearances range from 16 to 46 μm. When warm, the limiting pairs give 16.000 × 1.00023 − 15.984 × 1.00060 and 16.016 × 1.00023 − 15.970 × 1.00060 mm, or about 10.090 and 40.102 μm.'),
-    t('With a 6 μm offset, the cold minimum radial gap is 8 − 6 = 2 μm. The warm free gap is about 5.045 − 6 = −0.955 μm. The negative prediction means the rigid free geometries overlap.'),
-    t('Allow at most about 4.045 μm of offset to leave a 1 μm near-side gap in this model. Check relative tilt along the engagement length and actual surface form before treating it as an insertion guarantee.')
+    t('Along the line of centers the two free radial gaps are half the diametral clearance minus and plus the offset. At 6 μm offset the cold limiting pair gives 8 − 6 = 2 μm near and 8 + 6 = 14 μm far. The warm minimum diametral clearance before rounding is 10.0896 μm. At 6 μm offset the free near-side gap becomes 10.0896/2 − 6 = −0.9552 μm. This predicts overlap of the unconstrained geometries. It cannot determine the contact pressure.'),
+    t('The allowable offset is at most 10.0896/2 − 1 = 4.0448 μm. If reporting in 0.001 μm increments, use at most 4.044 μm to guarantee the gap under this model. Check relative tilt along the engagement length and actual surface form before treating it as an insertion guarantee.')
   ]),
   readings:[reading('Mechanical assembly · Limits and fits','https://www.tce.edu/sites/default/files/PDF/Mech-Assembly-Engineering.pdf#page=24','Compare the relative locations of the hole and shaft limit intervals.'),reading('Engineering LibreTexts · Dimensioning and tolerancing','https://eng.libretexts.org/Courses/Western_Technical_College/Inventor_Parametric_Design%3A_Level_1_%28Bahl%29/01%3A_Technical_Drawings/1.01%3A_Understanding_Technical_Drawings/1.1.06%3A_Dimensioning_and_Tolerancing','Check which limits are imposed by the product definition and which dimensions describe assembly behavior.')]
 } satisfies Week

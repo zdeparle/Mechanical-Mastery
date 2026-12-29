@@ -1,6 +1,7 @@
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {ArrowRight,Flag,Check} from 'lucide-react'
 import {Link,go,shortDate,useRoute} from '../core/route'
+import {displayed} from './choices'
 import {studyNumber} from './mark'
 import {useVault} from '../core/vault'
 import {testClock} from '../core/testTime'
@@ -95,7 +96,7 @@ function Timer({p}:{p:Script}){
 function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:Partial<ScriptRow>)=>void,warning:string}){
   const name=useId()
   if(task.kind==='choice')return <fieldset className="choices"><legend>Choose one answer.</legend>
-    {task.options.map((o,i)=><label key={i}>
+    {displayed(task).map(({option:o,index:i})=><label key={i}>
       <input type="radio" name={name} value={i} checked={row.entry===String(i)} onChange={()=>update({entry:String(i)})}/>
       <span>{o.text}</span>
     </label>)}

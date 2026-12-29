@@ -11,14 +11,17 @@ export default {
       t('A function groups a calculation behind a name. Its parameters name the inputs supplied by the caller. A contract adds the facts the type alone cannot express. For example, shaft speed can be signed, but a contract for this motor calculation takes only positive rpm and nonnegative delivered power.'),
       t('Use the shaft’s mechanical output power. If the input is electrical, first account for motor loss. In steady rotation, the torque magnitude follows from power divided by angular speed.',String.raw`T=\frac{P_{\rm shaft}}{2\pi n/60}`),
       py('The body runs when the function is called. Python returns the numerical result to the calling expression, where another calculation can use it.',
-`from math import pi
+`from math import isfinite, pi
+
 def torque_nm(power_w, rpm):
+    if not (isfinite(rpm) and isfinite(power_w)):
+        raise ValueError("A finite speed and power are required")
     if rpm <= 0 or power_w < 0:
         raise ValueError("Outside the motoring model")
     return power_w * 60 / (2*pi*rpm)
 
 torque = torque_nm(750, 900)
-print(round(torque, 2))`,'7.96','The arguments are finite real numbers by contract. At 900 rpm the angular speed is about 94.25 rad/s. Zero speed would require a separate starting-torque model.')),
+print(round(torque, 2))`,'7.96','The caller supplies real numeric inputs. The first guard rejects NaN and infinities before the sign checks. At 900 rpm the angular speed is about 94.25 rad/s. Zero speed would require a separate starting-torque model.')),
     s('Avoid a hidden setting',
       t('A code review finds that the function accepts speed as a parameter yet reads the variable test_rpm from the surrounding script. The first run passes because the names refer to the same number. A second motor exposes the error.'),
       py('The intentionally faulty function below always uses the test stand setting. Trace which names are used in the return statement.',
@@ -61,7 +64,27 @@ print(turns_per_second(1200))`,'10.0','The required conversion would give 20.0. 
   ],[
     t('At the motor shaft the power is 612 W. After reduction it is 563.04 W at 300 rpm. The output torque is 563.04/(10π) = 17.922 N·m approximately.'),
     t('If the 720 W value were shaft output, the gearbox would deliver 662.4 W and about 21.085 N·m. The two interpretations differ by the omitted factor of 0.85.'),
-    t('The measured-input model dissipates 108 W in the motor and 48.96 W in the gearbox. A zero-speed torque request needs a separate model, zero input gives zero steady output and an efficiency above one violates the passive-stage assumption.')
+    t('The measured-input model dissipates 108 W in the motor and 48.96 W in the gearbox. A zero-speed torque request needs a separate model, zero input gives zero steady output and an efficiency above one violates the passive-stage assumption.'),
+    py('Here is one implementation for finite inputs in W and rpm. The reduction ratio means input speed divided by output speed. Test the power balance before trusting the torque.',
+`from math import pi
+
+def delivered(watts, eta):
+    if watts < 0 or not 0 <= eta <= 1:
+        raise ValueError("Check power and efficiency")
+    return watts * eta
+
+def reduced(rpm, ratio):
+    if rpm <= 0 or ratio < 1:
+        raise ValueError("Check speed and reduction ratio")
+    return rpm / ratio
+
+def torque(watts, rpm):
+    if watts < 0 or rpm <= 0:
+        raise ValueError("Check shaft power and speed")
+    return watts / (2*pi*rpm/60)
+
+output = delivered(delivered(720, 0.85), 0.92)
+print(round(torque(output, reduced(1500, 5)), 3))`,'17.922','Change output to delivered(720, 0.92) to test the disputed label. For the original electrical input, output plus both losses must equal 720 W.')
   ]),
   readings:[pythonDoc('Defining functions','controlflow','Compare local parameters with names read from the surrounding scope.'),pythonDoc('Raising and handling exceptions','errors','Trace a ValueError from its source to the calling code.')]
 } satisfies Week

@@ -27,9 +27,16 @@ print(relative, absolute)`,'False True','The first allowance is only 2e−11 N. 
       t('If a measuring system already rounded both radii to the same value, the thickness is lost. Factoring two identical readings cannot restore it. The distinction between poor input resolution and an unstable calculation changes how you fix the problem.'))
   ],
   worked:[
-    ex('The ring that disappears','As a deliberate numerical stress test take R = 10¹⁶ and h = 1 in consistent length units. Compare the direct and factored formulas in binary64.',[
+    ex('The ring that disappears','For a binary64 stress test set R = 1e16 and h = 1.0 in consistent length units. Compare direct and factored ring areas. Then try R = 10**16 and h = 1 in Python.',[
       t('The neighboring representable values at this scale are two units apart. Under round-to-nearest with ties to even, adding one to R rounds back to R. The direct difference of the squares vanishes.'),
-      t('Using h independently gives an area close to 2π × 10¹⁶. The small additive h² term may be lost, yet the leading area survives.')],
+      t('Using h independently gives an area close to 2π × 10¹⁶. The small additive h² term may be lost, yet the leading area survives.'),
+    py('Compare areas divided by π to isolate the arithmetic that happens before any multiplication by a floating constant.',
+`R, h = 1e16, 1.0
+direct = (R+h)**2 - R**2
+factored = h*(2*R+h)
+R, h = 10**16, 1
+integer = (R+h)**2 - R**2
+print(direct, factored, integer)`,'0.0 2e+16 20000000000000001','With integer inputs the direct formula keeps every digit. The floating version of the factored formula keeps the leading term even when the unit contribution is too small to represent.')],
       'An independent thin-ring estimate is circumference times thickness. This is an arithmetic stress test, far outside ordinary drawing tolerances.'),
     ex('Change units without changing a test','A solver permits a residual displacement of 0.0002 m. A second implementation computes displacement in mm. Which tolerance represents the same test?',[
       t('Multiply the absolute tolerance by 1000 for 0.2 mm. A relative tolerance of 0.001 remains 0.001.'),
@@ -53,7 +60,7 @@ print(relative, absolute)`,'False True','The first allowance is only 2e−11 N. 
     'Distinguish an implementation defect from a measurement limitation. Explain how you would choose the absolute tolerance for the regression tests.'
   ],[
     t('The rounded radii coincide. The correct area is π × 0.02 × 40.02, about 2.51453 mm². Even ordinary precision suffices when the inputs are retained.'),
-    t('Multiplying both lengths by ten multiplies area by 100. At R = 0 the area is πh². Reject negative thickness before evaluating either formula.'),
+    t('Multiplying both lengths by ten multiplies area by 100. At R = 0 the area is πh². Require a finite radius at least zero and a finite thickness strictly above zero. Test h = 0 as well as h < 0 before evaluating either formula.'),
     t('Use high-precision reference arithmetic on the original decimal inputs. Set a numerical budget below the decision margin. Report gauge uncertainty separately from the regression tolerance.')
   ]),
   readings:[pythonDoc('Floating-point arithmetic','floatingpoint','Check which displayed decimal strings can represent the same stored float.'),library('isclose and fsum','math','Check the comparison against zero and the behavior of a sum with cancellation.'),fnc('Problems and conditioning','conditioning','Separate sensitivity to input error from error introduced by the algorithm.')]

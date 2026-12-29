@@ -202,3 +202,53 @@ const caseFile='src/degree/investigations.ts'
 if(process.argv.includes('--write'))writeFileSync(caseFile,sampleIndex)
 else assert.equal(readFileSync(caseFile,'utf8'),sampleIndex,'Run npm run courses:index to refresh the investigations.')
 console.log({investigations:cases.length,observations,labTasks:exercises-countBefore,labPrograms:programs-programsBefore,labEquations:equations-mathBefore})
+
+// Extended problems are separate practice. Hash the givens and grading
+// contract. A copy edit in worked feedback should not retire a student's work.
+const extended:string[]=[]
+const caseStart={tasks:exercises,math:equations}
+const caseRoot='src/degree/cases'
+for(const subject of readdirSync(caseRoot,{withFileTypes:true})){
+  if(subject.isDirectory())assert(seen.has(subject.name),'Unknown course for extended problems '+subject.name)
+}
+for(const {id:course} of courses){
+  const dir=caseRoot+'/'+course
+  if(!existsSync(dir))continue
+  const files=readdirSync(dir).filter(f=>f.endsWith('.ts')).sort()
+  assert.deepEqual(files,['07.ts','14.ts'],course+' needs two extended problems')
+  for(const f of files){
+    const path=dir+'/'+f,week=f.slice(0,2)
+    const item:import('../src/degree/cases/types').StudyCase=(await import('../'+path)).default
+    const {title,weeks,setup,main,transfer,rubric}=item
+    assert(title.trim()&&!names.has(title)&&setup.trim(),path)
+    names.add(title)
+    assert(weeks.length>=2&&weeks.length<=4&&weeks.length===new Set(weeks).size,path)
+    assert(weeks.every(w=>/^(0[1-9]|1[0-4])$/.test(w)&&w<=week&&Number(w)<=(weeksCount.get(course)??0)),path)
+    if(week==='14')assert(weeks.some(w=>Number(w)>7),path)
+    assert(rubric.length===3&&new Set(rubric).size===3&&rubric.every(s=>s.trim()),path)
+    let slips=0
+    const groups=[main,transfer].map((s,i)=>{
+      assert(s.brief.trim()&&s.defend.trim()&&s.review.length>=3-i,path)
+      math(s.math)
+      steps(s.review)
+      assert(s.tasks.length>=3-i&&s.tasks.length<=(i?3:5)&&s.tasks.some(q=>q.kind==='choice')&&s.tasks.filter(q=>q.kind==='number').length>=2-i,path)
+      for(const task of s.tasks)if(task.kind==='number'){
+        for(const slip of task.slips??[]){
+          assert(slip.feedback.trim()&&Number.isFinite(slip.value),path)
+          assert.equal(evaluate(task,slip.value+' '+task.unit).note,slip.feedback,path)
+          slips++
+        }
+      }
+      return [s.brief,s.math,s.tasks.map(q=>exercise(q)),s.defend]
+    })
+    assert(slips>=2&&main.defend!==transfer.defend,path)
+    const edition=createHash('sha256').update(text([setup,groups,rubric])).digest('hex').slice(0,12)
+    const fields={course,week,title,edition,main:main.tasks.length,transfer:transfer.tasks.length}
+    extended.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./cases/"+course+'/'+week+"').then(m=>m.default)},")
+  }
+}
+const extIndex="// Generated from extended practice problems.\nimport type {CaseEntry} from './cases/types'\nexport const extended:CaseEntry[]=[\n"+extended.join('\n')+'\n]\n'
+const extPath='src/degree/extended.ts'
+if(process.argv.includes('--write'))writeFileSync(extPath,extIndex)
+else assert.equal(readFileSync(extPath,'utf8'),extIndex,'Run npm run courses:index to refresh extended practice.')
+console.log({extended:extended.length,caseTasks:exercises-caseStart.tasks,caseMath:equations-caseStart.math})

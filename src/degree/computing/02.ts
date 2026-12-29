@@ -34,7 +34,7 @@ print(steps)`,'[4, 5, -2, -6]','The five positions make four steps. Summing them
       t('Use readings[:5] for indices 0 through 4 and readings[4:] for 4 through 9. There are five and six points.'),
       t('These groups contain four and five intervals. Their durations add to the original nine intervals. Duplicating one endpoint is intentional here.')],
       'If you later count distinct samples, subtract the shared one.'),
-    ex('Why 6 m/s is too small','A lidar reports 0, 0.12 and 0.36 m at 0, 0.01 and 0.05 s. Compare the second interval speed with the whole-record speed.',[
+    ex('Why 6 m/s is too small','A lidar reports positions of 0, 0.12 and 0.36 m at 0, 0.01 and 0.05 s. Assume straight-line interpolation between readings. Compare the second interval’s mean speed with that over the full record.',[
       t('The second interval lasts 0.04 s and covers 0.24 m, giving 6 m/s. The first has 12 m/s for only 0.01 s.'),
       t('Use total displacement over total time to get 7.2 m/s. An unweighted mean of 12 and 6 would give both intervals equal duration.')],
       'The overall result belongs closer to the speed that lasted longer.')
@@ -50,11 +50,18 @@ print(steps)`,'[4, 5, -2, -6]','The five positions make four steps. Summing them
     'Build paired slices and calculate the four interval velocities in mm/s.',
     'Report signed displacement, travel, average velocity and mean sampled speed.',
     'Compare the velocity from endpoint subtraction with the arithmetic mean of your four slopes. Explain the difference.',
-    'Describe a motion that could increase the true distance while preserving every count.'
+    'Set aside the interpolation assumption and describe a motion that could increase the true distance while preserving every count.'
   ],[
     t('The displacements are +4, +1.5, −4 and −2 mm over gaps of 0.2, 0.3, 0.1 and 0.4 s. The velocities are +20, +5, −40 and −5 mm/s.'),
     t('Over one second the displacement is −0.5 mm and the sampled travel is 11.5 mm. The corresponding rates are −0.5 and 11.5 mm/s.'),
-    t('The arithmetic mean of the four slopes is −5 mm/s. Weight each velocity by its interval duration to recover the endpoint answer. A short excursion and return between the last two readings adds unobserved travel.')
+    t('The arithmetic mean of the four slopes is −5 mm/s. Weight each velocity by its interval duration to recover the endpoint answer. A short excursion and return between the last two readings adds unobserved travel.'),
+    py('Check the unequal intervals by reconstructing displacement from the slopes. Keep all intermediate values unrounded.',
+`time_s = [0, 0.2, 0.5, 0.6, 1.0]
+counts = [10, 18, 21, 13, 9]
+dt = [b-a for a,b in zip(time_s[:-1], time_s[1:])]
+dx = [0.5*(b-a) for a,b in zip(counts[:-1], counts[1:])]
+v = [x/t for x,t in zip(dx, dt)]
+print([round(u, 2) for u in v], round(sum(u*t for u,t in zip(v, dt)), 2))`,'[20.0, 5.0, -40.0, -5.0] -0.5','The four velocities are in mm/s. Their duration-weighted sum recovers the signed difference of the first and last encoder readings in mm.')
   ]),
   readings:[pythonDoc('Lists and slices','introduction','Draw the boundary between the first k readings and the remaining readings.'),pythonDoc('List comprehensions and paired iteration','datastructures','Trace how the expression inside a comprehension changes with each pair.')]
 } satisfies Week

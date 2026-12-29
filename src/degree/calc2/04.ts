@@ -33,7 +33,7 @@ export default {
           math: String.raw`\frac{P}{D}=Q+\frac{R}{D},\quad \deg R<\deg D\quad(R\ne0)`,
         },
         {
-          text: 'A rational function of that first kind is often called improper. Whether its integral needs one-sided limits is a separate question about the bounds and singularities.',
+          text: 'A rational function whose numerator degree is at least its denominator degree is called improper. An integral is improper for a different reason, such as an infinite endpoint or an unbounded integrand. The polynomial quotient in long division creates neither on a finite interval.',
         },
       ],
     },
@@ -103,7 +103,7 @@ export default {
           math: String.raw`3x^2+x+2=(A+C)x^3+(B+D)x^2+Ax+B`,
         },
         {
-          text: 'The x in the last numerator produces half a logarithm. The constant produces an inverse tangent. The repeated root gives a negative reciprocal.',
+          text: 'The last numerator is −x + 1. Its first term is −1/2 times the derivative of x² + 1, giving a negative half logarithm. The constant gives an inverse tangent, and integrating 2/x² gives −2/x.',
           math: String.raw`\left[\ln x-\frac2x-\tfrac12\ln(x^2+1)+\arctan x\right]_1^2`,
         },
         {
@@ -313,7 +313,7 @@ export default {
     ],
     review: [
       {
-        text: 'Use dt = dx/v and dx = L ds. Write the rational factor as two simple pieces.',
+        text: 'Use dt = dx/v and dx = L ds. Write the two numerators as A and B above 1 − s and 1 + 2s. Clearing factors gives 1 = A(1 + 2s) + B(1 − s). Substituting s = 1 and s = −1/2 into this polynomial identity gives A = 1/3 and B = 2/3.',
         math: String.raw`\frac1{(1-s)(1+2s)}=\frac{1/3}{1-s}+\frac{2/3}{1+2s}`,
       },
       {

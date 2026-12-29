@@ -69,11 +69,11 @@ export default {
           math: String.raw`I_n=\int_0^1 x^n e^x\,dx,\qquad I_0=e-1`,
         },
         {
-          text: 'For a positive integer n the boundary at zero vanishes. At n equal to zero that boundary contributes one. Extending the recurrence through zero without inspecting the integral would lose it.',
+          text: 'Take u = xⁿ and dv = eˣ dx. When n ≥ 1, the product xⁿeˣ contributes e at the top and zero at the bottom. The derivative n xⁿ⁻¹ leaves n times the preceding integral. For n = 0 integrate eˣ directly so its lower endpoint 1 is retained.',
           math: String.raw`I_n=e-nI_{n-1}\quad(n\ge1)`,
         },
         {
-          text: 'An exponential times a sine or cosine can instead bring back the original integral. If its coefficient has changed, collect like terms and solve a linear equation. Keep the limits fixed so the repeated symbols really do denote the same number.',
+          text: 'An exponential times a sine or cosine can instead bring back the original integral. If the two transfers give I = A + cI, subtract cI from both sides. You can recover I = A/(1 − c) when c differs from one. If c = 1 and A = 0, the transfers have only reproduced an identity. Keep the limits fixed so the repeated symbols really do denote the same number.',
         },
       ],
     },
@@ -312,7 +312,7 @@ export default {
         math: String.raw`P=q_0\int_0^L\cos(ax)\,dx=\frac{q_0}{a}\approx76.39\,\mathrm N`,
       },
       {
-        text: 'The moment integral includes an extra x. Transfer its derivative and evaluate both endpoints. The lower endpoint supplies the second term.',
+        text: 'For the moment take u = x and dv = cos(ax) dx. After the product term x sin(ax)/a, the remaining integral is −∫ sin(ax) dx/a, which gives +cos(ax)/a². At the lower limit the cosine is 1. Subtract its contribution before applying the clockwise sign.',
         math: String.raw`M=-q_0\left[\frac{x\sin(ax)}a+\frac{\cos(ax)}{a^2}\right]_0^L`,
       },
       {

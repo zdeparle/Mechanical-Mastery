@@ -66,7 +66,7 @@ export default {
           math: String.raw`5-4x-x^2=9-(x+2)^2`,
         },
         {
-          text: 'Here the correct sine relation uses distance from −2. Dividing that distance by the radius makes the argument of inverse sine dimensionless.',
+          text: 'Use the signed displacement x + 2 from the center. A point left of −2 must give a negative angle on this branch. Dividing by the radius makes the argument of inverse sine dimensionless.',
           math: String.raw`\theta=\arcsin\big((x+2)/3\big)`,
         },
       ],
@@ -111,7 +111,7 @@ export default {
           math: String.raw`I=[\ln(\sec\theta+\tan\theta)]_0^{\pi/4}=\ln(1+\sqrt2)\approx0.881`,
         },
         {
-          text: 'For a variable upper limit b, the logarithm would contain a length divided by a. That denominator comes from evaluating the lower endpoint.',
+          text: 'At a variable upper bound b, tan θ = b/a and sec θ = √(a² + b²)/a. Their sum gives a dimensionless ratio inside the logarithm. The lower endpoint contributes ln 1 = 0.',
           math: String.raw`I(b)=\ln\frac{b+\sqrt{a^2+b^2}}{a}`,
         },
       ],
@@ -307,11 +307,11 @@ export default {
     ],
     review: [
       {
-        text: 'Write a = 100 mm, b = 40 mm. A full slice has height twice the positive root. Symmetry lets you integrate the top-right quarter of the retained area and multiply by four.',
+        text: 'Write a = 100 mm and b = 40 mm. From (x/a)² + (y/b)² = 1, the top and bottom heights are ±b√(1 − (x/a)²). Their difference gives the full slice. The endpoints correspond to angles −arcsin 0.6 and +arcsin 0.6. Symmetry allows integration over the upper right quarter and multiplication by four.',
         math: String.raw`A=4b\int_0^{60}\sqrt{1-(x/a)^2}\,dx`,
       },
       {
-        text: 'Use x = a sin θ, with θ from zero to arcsin 0.6. At the top bound cosine equals 0.8. The enclosing 120 by 80 mm rectangle would have 9600 mm².',
+        text: 'Use x = a sin θ. The radical and dx together give the integral of 4ab cos² θ from zero to arcsin 0.6. Its primitive is 2ab(θ + sin θ cos θ). At the upper bound cosine is 0.8. The enclosing 120 by 80 mm rectangle has area 9600 mm².',
         math: String.raw`A=2ab(\arcsin 0.6+0.6\cdot0.8)\approx8988.01\,\mathrm{mm}^2`,
       },
       {

@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {evaluate} from '../../src/degree/mark'
+import {extended} from '../../src/degree/extended'
 import {investigations} from '../../src/degree/investigations'
 import {weeks} from '../../src/degree/editions'
 import {papers} from '../../src/degree/papers'
@@ -38,6 +39,12 @@ test('investigation calculations and misconceptions survive unit conversions',as
     for(const [i,q] of lab.tasks.entries())inspect(row.course+'/lab-'+row.week+'/'+(i+1),q)
   }
 })
+test('extended practice uses the same units and slip checks in both parts',async()=>{
+  for(const row of extended){
+    const p=await row.read()
+    for(const [i,q] of [...p.main.tasks,...p.transfer.tasks].entries())inspect(row.course+'/case-'+row.week+'/'+(i+1),q)
+  }
+})
 test('exam questions preserve signed values and give consistent feedback in every offered unit',async()=>{
   for(const paper of papers){
     const p=await paper.read()
@@ -46,7 +53,7 @@ test('exam questions preserve signed values and give consistent feedback in ever
 })
 test('symbol meanings respect the requested physical quantity',()=>{
   for(const [text,unit,x] of [
-    ['3600 MJ','MW·h',1],['0.025 kg/kg','g/kg',25],['1.5 MWh','kWh',1500],
+    ['2.8 kN·m²','N·mm²',2.8e9],['1000 kN mm²','N·m²',1],['3600 MJ','MW·h',1],['0.025 kg/kg','g/kg',25],['1.5 MWh','kWh',1500],
     ['1.25e−9 C','nC',1.25],['0.0000125 F','μF',12.5],['1.6e−19 coulomb','coulomb',1.6e-19],
     ['1.6e−19 J','eV',1.6/1.602176634],['32 F','°C',0],['0 C','K',273.15],
     ['2.5 kJ/mol','J/mol',2500],['100 mmol/L','mol/m³',100],['0.025 M/s','mmol/(L·s)',25],
@@ -56,6 +63,6 @@ test('symbol meanings respect the requested physical quantity',()=>{
     const p=parseQuantity(text,unit)
     assert.ok('value'in p&&Math.abs(p.value-x)<=1e-12*Math.max(Number.MIN_VALUE,Math.abs(x)),text)
   }
-  for(const [text,u] of [['5 F','coulomb'],['1 C','farad'],['0 °C','nC'],['1 °F','μF'],['1 mol/kg','mol/L'],['20 W','J'],['9 C','A']])
+  for(const [text,u] of [['5 N·m','N·m²'],['5 N·m²','J'],['5 F','coulomb'],['1 C','farad'],['0 °C','nC'],['1 °F','μF'],['1 mol/kg','mol/L'],['20 W','J'],['9 C','A']])
     assert.ok('error'in parseQuantity(text,u),text)
 })

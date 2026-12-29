@@ -40,9 +40,9 @@ print(result)`,'inspect','If the first branch were removed, NaN would fall throu
       t('The possible interval is 12.016 to 12.024 mm. The lower end can pass and the upper end can fail.'),
       t('Report an unresolved result and seek better evidence. Comparing the nominal reading alone would accept a part that could lie outside the drawing limit.')],
       'A follow-up at the same central reading with any positive symmetric error still overlaps the upper boundary.'),
-    ex('Contact at one point','A gauge shows 12.024 mm with the same error bound. Is failure certain?',[
+    ex('Contact at one point','A gauge reads 12.024 mm with a hard error bound of ±0.004 mm. The permitted band is 11.980 to 12.020 mm inclusive. Is failure certain?',[
       t('The lower possible value is exactly 12.020 mm. That value is permitted under the stated inclusive rule.'),
-      t('The rest of the possible interval is too large. The strict outside test correctly leaves the case unresolved.')],
+      t('The rest of the possible interval is too large. The strict outside test leaves the case unresolved. Now try 12.021 ± 0.001 mm. On a typical Python float, 12.021 - 0.001 evaluates to 12.020000000000001, just outside the limit. Use integer micrometres for these data. Then 12021 − 1 equals 12020 exactly.')],
       'Move the reading to 12.025 mm and every possible diameter exceeds the limit.'),
     ex('Turn a requirement into tests','A controller enables motion if both guards are closed and a service lock is absent. Let left, right and lock be Boolean signals.',[
       t('The expression left and right and not lock evaluates to true only for the two closed guards with the lock absent.'),
@@ -64,6 +64,17 @@ print(result)`,'inspect','If the first branch were removed, NaN would fall throu
   ],[
     t('Check None first. A pass requires a reading in [993, 1007]. A failure requires a reading below 987 or above 1013. Every other integer is unresolved.'),
     t('In the given order the results are invalid, fail, unresolved, unresolved, pass, pass, unresolved, unresolved and fail. At 987 and 1013 one endpoint remains possible.'),
+    py('Use integer micrometres. A missing reading must reach the first branch before any subtraction. Change the test reading to 986, 993 and None to exercise three other outcomes.',
+`d = 987
+if d is None:
+    result = "invalid"
+elif 990 <= d - 3 and d + 3 <= 1010:
+    result = "pass"
+elif d + 3 < 990 or d - 3 > 1010:
+    result = "fail"
+else:
+    result = "unresolved"
+print(result)`,'unresolved','At 987 the largest possible length equals the inclusive lower limit. Making the failure test inclusive would discard that possibility.'),
     t('These intervals neither overlap nor leave gaps. For floating-point input, add explicit checks for NaN and infinities, and decide how a fractional micrometer should enter the measurement policy.')
   ]),
   readings:[pythonDoc('Control flow','controlflow','Trace where an if and elif chain stops.'),library('Finite values and special cases','math','Find isfinite and compare the cases 0, infinity and NaN.')]

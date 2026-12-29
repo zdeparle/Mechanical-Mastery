@@ -6,7 +6,13 @@ Begin with [the project charter](https://mechanical-mastery-git-rebuild-785528-z
 
 ## Keep the design record
 
-For each weekly assignment, record the revision you reviewed, your decision, its assumptions and the evidence that could change it. Use **Your work** for that week's answer. Keep a dated decision log alongside the assignments. Give every rejected idea or failed trial a reference that can survive a change of design. Keep your own design separate from the reference machine if you carry both.
+Use **Log this decision** in an assignment or open [the project notebook](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/senior-design). **Your work** is the same draft in both places. Record the revision, decision, assumptions and the observation that would change your mind. Link the entry to every requirement it affects. Search the weekly log for a rejected idea or failed trial. The eight investigation weeks also bring in the prediction and report from that investigation.
+
+Choose D1, B1, B2, B3 or your alternative in **Configuration**. Open a requirement to enter the controlling observation, its source and the conditions it covers. Read the numerical check, then explain your judgment and identify any missing test. Only the current observation is shown in that row. Keep earlier trials in the weekly log. A supported measurement at one condition cannot establish complete coverage of a wider claim.
+
+Try [the final heating check](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/senior-design?step=28&build=B3&row=R5#evidence) alongside [the defense assignment](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/14#assignment). Use the two-sided uncertainty on the reading and a separate upper allowance for the peak between samples. State what measurement could settle the comparison.
+
+Each configuration keeps a separate matrix and recommendation. Use **Download my notebook** for a text copy of both terms, including the evidence and your defense. **Print blank worksheet** gives you a clean review packet to use with a peer. The written defense is self-assessed.
 
 | Review | What to bring | What the reviewer can challenge |
 | --- | --- | --- |

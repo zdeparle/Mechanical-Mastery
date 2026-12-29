@@ -1,8 +1,14 @@
 import katex from 'katex'
 import {courses,findCourse,terms,href,type Course} from '../src/degree/catalog'
 import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
+import {isDesign,scanner,fromLesson} from '../src/degree/project/brief'
+import {Requirements} from '../src/degree/project/Requirements'
+import {timeline} from '../src/degree/project/log'
+import {caseFor,caseUrl} from '../src/degree/cases/record'
+import type {StudyCase,CaseEntry} from '../src/degree/cases/types'
 import {labUrl,investigationFor} from '../src/degree/labs/record'
 import {Observations,DataDownload} from '../src/degree/labs/Table'
+import {displayed} from '../src/degree/choices'
 import {weeks} from '../src/degree/editions'
 import type {Step,Week} from '../src/degree/types'
 import type {WeekEntry} from '../src/degree/mark'
@@ -15,6 +21,7 @@ export function CatalogReading(){
     <h1>Mechanical engineering coursework</h1>
     <p>Start with <a href={href('calc2','01')}>Calculus II</a> and <a href={href('physics1','01')}>Physics I</a>. Read a derivation,
       work through the examples on paper and use the assignments to test the model.</p>
+    <a href={scanner}>Senior design notebook</a>
     {terms.map((title,i)=><section key={title} className="stack head-rule">
       <p className="mini">Term {i+1}</p><h2>{title}</h2>
       {courses.filter(c=>c.term===i+1).map(c=>{
@@ -30,12 +37,15 @@ export function CatalogReading(){
 
 function CaseLink({course,week}:{course:string,week:string}){
   const item=investigationFor(course,week)
-  return item?<a href={labUrl(item)}>Investigation · {item.title}</a>:null
+  const extra=caseFor(course,week)
+  return <>{item&&<a href={labUrl(item)}>Investigation · {item.title}</a>}
+    {extra&&<a href={caseUrl(extra)}>Extended problem · {extra.title}</a>}</>
 }
 export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
   return <>
     <a href="/courses">All courses</a>
     <p className="mini">Term {c.term}</p><h1>{c.title}</h1><p className="lead">{c.question}</p>
+    {isDesign(c.id)&&<a href={scanner}>Senior design notebook</a>}
     {!!c.prerequisites.length&&<p>Earlier study · {c.prerequisites.map(k=>findCourse(k)!.title).join(' · ')}</p>}
     {rows.map(r=><div key={r.id} className="stack-tight head-rule">
       <small>Week {r.id} · {r.problems.length} problems</small>
@@ -93,7 +103,7 @@ export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:
       {w.practice.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
         <h3>Problem {i+1}</h3><p>{q.prompt}</p>
         {q.math&&<Formula value={q.math}/>}
-        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{q.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>}
+        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
         <details><summary>Hint</summary><p>{q.hint}</p></details>
         <details><summary>Show solution</summary>
           <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
@@ -104,6 +114,10 @@ export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:
     <section id="assignment" className="stack head-rule">
       <p className="mini">Take-home assignment</p><h2>{w.assignment.title}</h2><p>{w.assignment.brief}</p>
       <ol>{w.assignment.deliverables.map(item=><li key={item}>{item}</li>)}</ol>
+      {isDesign(course.id)&&<>
+        <details><summary>Scanner requirements R1–R7</summary><Requirements/></details>
+        <a href={fromLesson(course.id,w.id)}>Senior design notebook</a>
+      </>}
       <details><summary>Review the assignment</summary><Steps rows={w.assignment.review}/></details>
     </section>
     <section id="readings" className="stack head-rule">
@@ -140,7 +154,7 @@ export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Cours
           {lab.tasks.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
             <h3>Problem {i+1}</h3><p>{q.prompt}</p>
             {q.math&&<Formula value={q.math}/>}
-            {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{q.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>}
+            {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
             <details><summary>Hint</summary><p>{q.hint}</p></details>
             <details><summary>Show solution</summary>
               <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
@@ -160,5 +174,77 @@ export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Cours
       </div>
     </details>
     <a href={href(course.id)}>Course syllabus</a>
+  </article>
+}
+
+export function ExtendedReading({course,row,problem:p}:{course:Course,row:CaseEntry,problem:StudyCase}){
+  return <article className="flow degree static-course">
+    <header className="stack">
+      <a href={href(course.id,row.week)}>{course.title} / Week {row.week}</a>
+      <p className="mini">Extended problem / Term {course.term}</p>
+      <h1>{p.title}</h1>
+      <p>Work on paper, noting your assumptions and units. Check each part together. Enable JavaScript for automatic feedback and saved work.</p>
+    </header>
+    {(['main','transfer'] as const).map((part,j)=>{
+      const stage=p[part],code=j?'B':'A'
+      return <section className="flow head-rule" key={part} id={part}>
+        <h2>{j?'B. Changed conditions':'A. Original problem'}</h2>
+        <p>{stage.brief}</p>
+        {stage.math&&<Formula value={stage.math}/>}
+        {!j&&<section id="plan" className="stack-tight"><h3>Before calculating</h3><p>{p.setup}</p></section>}
+        {stage.tasks.map((q,i)=><section className="head-rule stack" id={code+(i+1)} key={i}>
+          <h3>{code}{i+1} · {q.kind==='number'?q.label:'Decision'}</h3>
+          <p>{q.prompt}</p>
+          {q.math&&<Formula value={q.math}/>}
+          {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:
+            <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+          <details><summary>Hint</summary><p>{q.hint}</p></details>
+        </section>)}
+        <section className="stack" id={part+'-argument'}><h3>Defend your reasoning</h3><p>{stage.defend}</p></section>
+        <details><summary>Show solution for part {code}</summary>
+          {stage.tasks.map((q,i)=><div className="stack head-rule" key={i}>
+            <h4>{code}{i+1} · {q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</h4>
+            <Steps rows={q.solution}/><p>{q.check}</p>
+          </div>)}
+          <h4>Compare your reasoning</h4><Steps rows={stage.review}/>
+        </details>
+      </section>
+    })}
+    <section className="stack head-rule" id="rubric">
+      <h2>Review your writing</h2>
+      <details><summary>Show writing checklist</summary><ol>{p.rubric.map(s=><li key={s}>{s}</li>)}</ol></details>
+    </section>
+    <a href={href(course.id)}>Course syllabus</a>
+  </article>
+}
+
+export function DesignReading(){
+  return <article className="flow degree static-course">
+    <header className="stack">
+      <a href="/courses">All courses</a>
+      <p className="mini">Senior design / Terms 7 and 8</p>
+      <h1>The archive scanner</h1>
+      <p className="lead">Follow one drawing from the tray to the reader. Use the questions below as a design journal, or enable JavaScript to keep a private notebook with your coursework.</p>
+    </header>
+    <section className="stack head-rule" id="entry">
+      <h2>Decision log</h2>
+      <p>Record the exact revision, your decision, evidence and assumptions. Identify a new observation that would make you reconsider.</p>
+      {timeline.map(w=><div key={w.step} className="stack-tight head-rule">
+        <small>Term {w.term} / Week {w.week}</small>
+        <h3><a href={w.path+'#assignment'}>{w.title}</a></h3>
+        <p>{w.prompt}</p>
+        {w.lab&&<a href={labUrl(w.lab)}>{w.lab.title}</a>}
+      </div>)}
+    </section>
+    <section className="stack head-rule" id="matrix"><h2>Evidence matrix</h2><Requirements/></section>
+    <section className="stack head-rule" id="evidence">
+      <h2>Check the controlling result</h2>
+      <p>For each requirement, identify a reference, configuration, operating condition and outcome. Compare a complete interval with the limit. Keep the first response for the legibility test. Reconcile accepted sheets with distinct identifiers.</p>
+    </section>
+    <section className="stack head-rule" id="defense">
+      <h2>Defend your decision</h2>
+      <p>State your recommendation, its strongest objection and the evidence that resolves it or limits the claim. Name the next check and the prior results that a revision would reopen.</p>
+      <a href="/courses/capstone2/14#assignment">Final defense assignment</a>
+    </section>
   </article>
 }

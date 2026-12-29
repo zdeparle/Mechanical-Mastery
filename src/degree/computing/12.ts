@@ -58,8 +58,27 @@ print(round(t + h*fraction, 5))`,'0.23125','This removes a delay due to reportin
     'Derive the exact event time. Separate sampling delay from integration error and explain whether the coarsest grid is adequate for a 0.05 s target.'
   ],[
     t('The time constant is 2 s and the exact event is 2 ln 2 ≈ 1.38629 s. Use 120(1 − h/2)ᵏ as an independent check on every Euler row.'),
-    t('The first samples at or below the limit occur at 1.5, 1.5 and 1.375 s. Interpolating between Euler states gives about 1.222, 1.300 and 1.343 s respectively.'),
-    t('The coarsest interpolated estimate misses by about 0.164 s. The delay from rounding the coarse event up to the next row is about 0.278 s. These errors have opposite signs. The last interpolated estimate is within 0.05 s for this benchmark.')
+    t('For the three steps the first samples at or below the limit occur at 1.5, 1.5 and 1.375 s. Those rows belong to three different discrete trajectories. Even the last row can precede the exact 1.38629 s crossing. Interpolating between Euler states gives about 1.222, 1.300 and 1.343 s respectively.'),
+    t('The coarsest interpolated estimate misses by about 0.164 s. The delay from rounding the coarse event up to the next row is about 0.278 s. These errors have opposite signs. The last interpolated estimate is within 0.05 s for this benchmark.'),
+    py('Use the old and new states to detect a crossing. The final step is shortened if it would overrun the observation window. Here the step, horizon and starting speed are finite.',
+`def crossing(h, end, speed=120.0):
+    if h <= 0 or end < 0:
+        raise ValueError("Check the clock")
+    if speed <= 60:
+        return 0.0, 0.0
+    t = 0.0
+    while t < end:
+        dt = min(h, end-t)
+        if t+dt == t:
+            raise ValueError("Clock did not advance")
+        after = speed - dt*speed/2
+        if after <= 60:
+            part = (speed-60)/(speed-after)
+            return t+dt, t+dt*part
+        t, speed = t+dt, after
+    return None
+
+print(crossing(0.5, 0.9), crossing(0.5, 1.5), crossing(0.5, 1.5, 60))`,'None (1.5, 1.2222222222222223) (0.0, 0.0)','An observation ending before the event gives None. Otherwise the tuple holds the first qualifying sample time and the interpolated time. Starting at the threshold is already a qualifying observation.')
   ]),
   readings:[fnc('Euler’s method','euler','Identify the old-state evaluation in the update and inspect a step refinement.'),library('Exponential and logarithmic functions','math','Use exp and log to build independent checks for the drag model.')]
 } satisfies Week

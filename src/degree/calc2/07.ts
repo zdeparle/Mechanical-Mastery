@@ -46,7 +46,7 @@ export default {
           math: String.raw`dF=\Delta p(z)\,w(z)\,dz,\quad F=\int dF`,
         },
         {
-          text: 'To locate the single force that gives the same turning effect, multiply each strip force by its depth measured from the same reference. For nonzero resultant force, divide the first moment by that force.',
+          text: 'To locate the single force that gives the same turning effect, multiply each strip force by its depth measured from the same reference. For nonzero resultant force, divide the depth moment by that force. This locates the depth of the pressure center and suffices for a horizontal hinge. On an asymmetric plate, the lateral position requires another first moment, weighting each force element by its horizontal coordinate.',
           math: String.raw`z_{\rm cp}=\frac{\int z\,dF}{F},\quad M_{\rm hinge}=\int(z-z_h)\,dF`,
         },
         {
@@ -313,7 +313,7 @@ export default {
   assignment: {
     title: 'Find the missing pressure allowance',
     brief:
-      'A closed water tank has a vertical rectangular hatch 0.90 m wide and 1.20 m tall. Its horizontal top hinge lies 0.40 m below the free surface. Air above the water is 8.0 kPa above outside atmospheric pressure. A horizontal latch force at the bottom edge resists opening. Assume still water with ρg = 9810 N/m³, an ideal hinge with no resisting couple and no other opening moments. Compare to a hypothetical 10.0 kN latch limit for this static model.',
+      'A closed water tank has a vertical rectangular hatch 0.90 m wide and 1.20 m tall. Its horizontal top hinge lies 0.40 m below the free surface. Air above the water is 8.0 kPa above outside atmospheric pressure. A horizontal latch force normal to the hatch at the midpoint of the bottom edge resists opening. Assume still water with ρg = 9810 N/m³, an ideal hinge with no resisting couple and no other opening moments. Compare to a hypothetical 10.0 kN latch limit for this static model.',
     deliverables: [
       'Calculate net force, center of pressure depth and opening moment about the hinge. Give a sign convention.',
       'Find the resisting latch force magnitude. Check it against the stated limit and repeat with the surface vented.',
@@ -325,14 +325,14 @@ export default {
         math: String.raw`F=0.90\int_0^{1.20}[8000+9810(0.40+y)]\,dy`,
       },
       {
-        text: 'Net outward force is 19234.8 N. For the moment, insert y under the integral. The result is 12812.256 N·m. Add the hinge depth to the moment-to-force ratio to obtain 1.0661 m below the free surface.',
+        text: 'Net outward force is 19234.8 N. To take moments about the hinge, insert y under the integral. The pressure difference is 11924 + 9810y in pascals. The moment is 0.90[11924(1.20²/2) + 9810(1.20³/3)] = 12812.256 N·m. Add the hinge depth to the moment-to-force ratio to obtain 1.0661 m below the free surface.',
       },
       {
         text: 'Divide moment by the 1.20 m latch arm. Required force is 10.677 kN, beyond the model limit. Vented force on the hatch is 10594.8 N at depth 1.120 m. The vented latch demand is 6.357 kN.',
       },
       {
         text: 'The uniform gas contribution acts at midheight, 0.60 m below the hinge. The water contribution acts 0.72 m below it. Adding gas pressure raises the total force while shortening its effective lever arm. The latch must resist half the uniform gas force in addition to the vented demand. With p₀ in pascals, solve the linear inequality below.',
-        math: String.raw`6356.88+0.54p_0\le10000,\qquad p_0\le6746.52\ \mathrm{Pa}\ \text{(approximately)}`,
+        math: String.raw`6356.88+0.54p_0\le10000,\qquad p_0\le\frac{10000-6356.88}{0.54}\,\mathrm{Pa}\approx6746.52\,\mathrm{Pa}`,
       },
       {
         text: 'The uniform part shifts the resultant toward the geometric center as its magnitude increases. This static calculation excludes transients, strength variability and load factors. A hardware rating would require that additional evidence.',

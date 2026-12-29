@@ -112,3 +112,17 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
   .study-print[data-long] .study-print-entry{margin-top:8pt}
   .study-print[data-long] .study-print-lines i{height:15pt}
 }
+
+.design-requirements>div{border-top:1px solid var(--rule);padding:.75rem 0}
+.design-requirements>div p{margin-top:.2rem}
+@media print{
+  .study-print .design-reference:not(:first-child),.study-print .design-page{break-before:page}
+  .study-print .design-requirements{display:block}
+  .study-print .design-requirements>div{border-top:.5pt solid #888;padding:7pt 0}
+  .study-print .design-requirements>p{padding:0 0 8pt}
+  .study-print .design-reference section p+p{margin-top:6pt}
+  .study-print .design-page h1{margin-top:10pt}
+  .study-print .design-page section{margin-top:8pt;padding-top:6pt}
+  .study-print .design-page section h2{font-size:12pt}
+  .study-print .design-page .study-print-lines i{height:16pt}
+}

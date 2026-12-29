@@ -8,6 +8,9 @@ import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Cours
 import {problemKey,workbookKey,type WeekEntry,type Work} from './mark'
 import {weeks} from './editions'
 import {investigations} from './investigations'
+import {scanner,isDesign,fromLesson} from './project/brief'
+import {extended} from './extended'
+import {caseKey,caseUrl,type StageWork} from './cases/record'
 import {labUrl} from './labs/record'
 import {papers} from './papers'
 import {examLink,resume} from './paper'
@@ -18,6 +21,8 @@ import {readTerm,termUrl} from './term'
 import {TermPlan} from './TermPlan'
 import './course.css'
 
+const Notebook=lazy(()=>import('./project/Notebook'))
+const Extended=lazy(()=>import('./cases/Extended'))
 const Investigation=lazy(()=>import('./labs/Investigation'))
 const Exam=lazy(()=>import('./Exam'))
 function CoursePapers({course}:{course?:string}){
@@ -94,6 +99,32 @@ function CaseList({course}:{course?:string}){
     </Link>)}</div>
   </section>
 }
+function ExtendedList({course}:{course?:string}){
+  const subjects=courses.filter(c=>(!course||course===c.id)&&extended.some(r=>r.course===c.id))
+  const [selected,select]=useState(subjects[0]?.id)
+  const db=useVault()
+  const visible=extended.filter(r=>r.course===(course??selected))
+  if(!visible.length)return null
+  return <section id="extended" className="head-rule stack">
+    <h2>Extended problems</h2>
+    <p>After weeks 7 and 14, tackle a problem that draws on several lessons. Check a complete solution, then find out which parts of your argument survive a change of conditions.</p>
+    {!course&&<div className="paper-choose">
+      <label className="field">Extended problem subject
+        <select value={selected} onChange={e=>select(e.target.value)}>
+          {subjects.map(c=><option key={c.id} value={c.id}>Term {c.term} · {c.title}</option>)}
+        </select>
+      </label>
+      <small role="status">{visible.length} problems in {findCourse(selected)?.title} · {extended.length} across {subjects.length} subjects</small>
+    </div>}
+    <div>{visible.map(r=>{
+      const checks=(['main','transfer'] as const).filter(part=>db.get<StageWork>(caseKey(r,part))?.first)
+      return <Link key={r.course+r.week} className="ruled-row" href={caseUrl(r)}>
+        <span>{r.title}<small>Week {r.week} · {r.main+r.transfer} questions · {checks.length?checks.length+' of 2 parts checked':'Two written arguments'}</small></span>
+        <ArrowRight size={18} aria-hidden/>
+      </Link>
+    })}</div>
+  </section>
+}
 function Outline({course:c}:{course:Course}){
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
   return <article className="page degree flow">
@@ -110,7 +141,9 @@ function Outline({course:c}:{course:Course}){
         <h2>How to study</h2>
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
         <p className="caption">Each week includes readings, worked examples, practice and an assignment. Plan several study sessions.</p>
+        {isDesign(c.id)&&<Link href={fromLesson(c.id,'01')}>Senior design notebook</Link>}
         {investigations.some(r=>r.course===c.id)&&<Link href="#investigations">Data investigations</Link>}
+        {extended.some(r=>r.course===c.id)&&<Link href="#extended">Extended problems</Link>}
         {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
         <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
         <Link href="/math">Review the math</Link>
@@ -130,6 +163,7 @@ function Outline({course:c}:{course:Course}){
       </section>
     </div>
     <CaseList course={c.id}/>
+    <ExtendedList course={c.id}/>
     <CoursePapers course={c.id}/>
   </article>
 }
@@ -162,13 +196,14 @@ function Sequence(){
           <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
       </div>
     })}</section>
-    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href="#investigations">Data investigations</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
+    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
         <Tag>Eight terms</Tag><h2>Course index</h2>
-        <p>Follow {courses.length} subjects over eight terms. Each subject has {weeksInTerm} weekly lessons, four data investigations and a take-home assignment every week.</p>
+        <p>Follow {courses.length} subjects over eight terms. Each subject has {weeksInTerm} weekly lessons, four data investigations, two extended problems and a take-home assignment every week.</p>
         <p>See how the courses come together in <Link href={href('capstone1','01')}>a scanner for engineering drawings</Link>. Develop the design, then <Link href={href('capstone2','01')}>test the assembled system</Link> using simulated records.</p>
+        <Link href={scanner}>Senior design notebook</Link>
         <label className="field">Find a subject<input type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(10)}}/></label>
         {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found · {passages.length} reading {passages.length===1?'match':'matches'}</small>}
         {q&&<button type="button" className="link" onClick={()=>{search('');show(10)}}>Clear search</button>}
@@ -197,6 +232,7 @@ function Sequence(){
       </div>
     </div>
     <CaseList/>
+    <ExtendedList/>
     <CoursePapers/>
   </div>
 }
@@ -209,16 +245,20 @@ function Reader({row}:{row:WeekEntry}){
 }
 export function Courses({id,mode}:{id:string,mode:string}){
   const {query}=useRoute()
+  const notebook=id==='senior-design'&&!mode
   const timetable=!id&&!mode&&query.has('term')
   const {term,week}=readTerm(query)
   const c=findCourse(id)
   const row=weeks.find(w=>w.course===id&&w.id===mode)
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
-  useEffect(()=>{document.title=[timetable?'Term '+term+' · Week '+week:study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,study,c,timetable,term,week])
+  const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
+  useEffect(()=>{document.title=[notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,study,problem,c,timetable,term,week,notebook])
+  if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>
   if(timetable)return <TermPlan term={term} week={week}/>
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
   if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
+  if(problem)return <Suspense fallback={<Loader label="Opening extended problem…"/>}><Extended row={problem}/></Suspense>
   if(study)return <Suspense fallback={<Loader label="Opening investigation…"/>}><Investigation row={study}/></Suspense>
   if(row)return <Reader row={row}/>
   return <section className="page narrow stack"><h1>This week isn’t available</h1><p>Only open weeks can be studied in this edition.</p><Action href="/courses">See open courses</Action></section>

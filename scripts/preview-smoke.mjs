@@ -99,7 +99,9 @@ async function checkArticle(){
     const staticWeek=p.locator('.static-course')
     await staticWeek.locator('.program summary').first().press('Enter')
     if(await staticWeek.locator('.program samp').first().textContent()!=='3.519')throw Error('static program')
-    await staticWeek.locator('#assignment summary').press('Enter')
+    await staticWeek.locator('#assignment > details > summary').press('Enter')
+    await staticWeek.locator('#assignment .program summary').press('Enter')
+    if(await staticWeek.locator('#assignment .program samp').textContent()!=='2.513 2.953 m/s')throw Error('static assignment program')
     await staticWeek.locator('#assignment details p').first().waitFor()
     await p.goto('/courses/calc2/lab-01')
     await staticWeek.locator('summary').filter({hasText:'Open the model'}).press('Enter')
@@ -107,7 +109,10 @@ async function checkArticle(){
     if(await staticWeek.locator('#record tbody tr').count()!==7)throw Error('static observations')
     await staticWeek.locator('#report > details > summary').press('Enter')
     await staticWeek.locator('#report > details p').first().waitFor()
-    console.log('Read the Python week, checked an assignment and opened an investigation without JavaScript')
+    await p.goto('/courses/calc2/case-07')
+    await staticWeek.locator('#transfer > details > summary').press('Enter')
+    await staticWeek.locator('#transfer > details').getByText(/55.5003/).waitFor()
+    console.log('Read the Python week, an assignment, an investigation and a two-part problem without JavaScript')
   }finally{await context.close()}
 }
 async function valve(p,photo=false){
@@ -168,7 +173,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,courseMidterms:64,courseFinals:64,courseExamQuestions:2048,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -252,7 +257,24 @@ try{
   await capture(a,'calculus')
   await a.locator('#idea-1').evaluate(h=>h.scrollIntoView({block:'start'}))
   await capture(a,'derivation')
+  stage='extended problem'
+  await a.goto('/courses/calc2/case-07')
+  await a.locator('#plan textarea').waitFor()
+  await capture(a,'curved-rail')
+  await a.locator('#A1 input').fill('768 g')
+  await a.locator('#A2 input').fill('0.531732 m')
+  await a.locator('#A3 input[value="0"]').check()
+  await btn(a,'Check part A').click()
+  await a.getByText(/That uses the horizontal distance alone/).waitFor()
+  await a.locator('#A1 input').fill('998.125 g')
+  await btn(a,'Recheck part A').click()
+  await a.locator('#main-argument').getByText(/3 of 3 correct on your latest check/).waitFor()
+  await a.locator('#main-argument summary').filter({hasText:/2 of 3 correct without help/}).waitFor()
+  await a.getByRole('link',{name:'Continue to part B'}).click()
+  await capture(a,'tapered-rail')
+  console.log('Verified a first attempt and correction on the curved rail before changing the mass distribution')
   stage='pulse investigation'
+  await a.goto('/courses/calc2/01')
   await a.getByRole('link',{name:'Data investigation',exact:true}).click()
   const prediction=a.getByLabel('Initial prediction')
   await prediction.waitFor()
@@ -644,6 +666,30 @@ try{
     await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
     await a.getByRole('textbox',{name:'Your report',exact:true}).fill(reportNote)
     await btn(a,'Review my reasoning').click()
+    stage='private project notebook'
+    const claimPage='/courses/senior-design?step=28&build=B3&row=R5#evidence'
+    const thermalNote='Check the hidden thermal peak.'
+    await a.goto(claimPage)
+    await a.getByRole('textbox',{name:'Your decision',exact:true}).fill(thermalNote)
+    await a.getByLabel('Observed rise').fill('1.82')
+    await a.getByLabel('Symmetric reading bound').fill('0.11')
+    await a.getByLabel('Extra possible missed peak').fill('0.10')
+    await a.locator('#evidence [data-comparison=overlap]').filter({hasText:'1.71 to 2.03 K'}).waitFor()
+    await a.locator('#evidence .sheet').evaluate(h=>h.scrollIntoView({block:'start'}))
+    await capture(a,'project-thermal')
+    stage='private extended problem'
+    await a.goto('/courses/robotics/case-07')
+    const argument='Velocity transforms by rotation. Relative joint rates must respect both limits.'
+    await a.getByLabel('Your plan (optional)').fill('Rotate first.')
+    await a.locator('#A1 input').fill('0.25 rev')
+    await a.locator('#A2 input').fill('0.3 rad/s')
+    await a.locator('#A3 input').fill('80%')
+    await a.locator('#A4 input[value="1"]').check()
+    await a.getByLabel('Part A argument').fill(argument)
+    await btn(a,'Check part A').click()
+    await a.locator('#main-argument summary').filter({hasText:/4 of 4 correct without help/}).waitFor()
+    await btn(a,'Hint for B1').click()
+    await a.locator('#B1 input').fill('-18 mm/s')
     stage='private course paper'
     await a.goto('/courses/calc2/mid-a')
     await btn(a,'Start Midterm A').click()
@@ -702,6 +748,21 @@ try{
        await b.getByRole('checkbox',{name:'Use row 1',exact:true}).isChecked())throw Error('investigation transfer')
     await b.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
     console.log('Recovered prediction, selected rows, independent calculation, report and review on another device')
+    stage='resumed project notebook'
+    await b.goto(claimPage)
+    await b.locator('#evidence [data-comparison=overlap]').filter({hasText:'1.71 to 2.03 K'}).waitFor()
+    if(await b.getByRole('textbox',{name:'Your decision',exact:true}).inputValue()!==thermalNote||
+       await b.getByLabel('Extra possible missed peak').inputValue()!=='0.10')throw Error('project transfer')
+    console.log('Recovered the senior design decision and the temperature interval on another device')
+    stage='resumed two-part problem'
+    await b.goto('/courses/robotics/case-07')
+    await b.locator('#main-argument summary').filter({hasText:/4 of 4 correct without help/}).waitFor()
+    if(await b.getByLabel('Part A argument').inputValue()!==argument||
+       await b.getByLabel('Your plan (optional)').inputValue()!=='Rotate first.'||
+       await b.locator('#B1 input').inputValue()!=='-18 mm/s'||
+       !await b.locator('#A4 input[value="1"]').isChecked())throw Error('case sync')
+    await b.locator('#B1').getByText('Hint.',{exact:true}).waitFor()
+    console.log('Recovered the first solution, argument, selected decision, hint and revised case in the second browser')
     stage='resumed midterm'
     await b.goto('/courses/calc2#exams')
     await b.getByRole('link',{name:/Resume Calculus II/}).click()

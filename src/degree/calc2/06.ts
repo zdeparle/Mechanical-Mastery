@@ -76,7 +76,7 @@ export default {
           math: String.raw`\ell=\int_a^b\sqrt{1+[y'(x)]^2}\,dx`,
         },
         {
-          text: 'Rotating a short straight chord creates a narrow conical band. Its area is the circumference at the average radius times the chord length. Add bands along a profile that sweeps each surface once.',
+          text: 'Rotating a short straight chord creates a narrow conical band. With both ends on one side of the axis, the band area is π times the sum of the endpoint radii times the chord length. For equal radii this is the familiar cylinder area. Split a crossing chord at the axis and check for overlap before adding areas.',
           math: String.raw`S=\int 2\pi\rho\,ds`,
         },
         {
@@ -143,7 +143,7 @@ export default {
         'In centimeter coordinates, rotate the region −1 ≤ x ≤ 2, 0 ≤ y ≤ 2 + x around the y-axis through one full turn. A volume estimate counts a shell at every x using radius |x|. Does that overstate the material? Quantify the error as a fraction of the true volume.',
       steps: [
         {
-          text: 'A radius r between 0 and 1 occurs at x = r and x = −r. Both strips begin at y = 0. The right strip rises to 2 + r and contains the entire sweep of the shorter left strip. From radius 1 through 2 only the right strip occurs.',
+          text: 'A radius r between 0 and 1 occurs at x = r and x = −r. Both strips begin at y = 0. The right strip rises to 2 + r and contains the entire sweep of the shorter left strip. For 1 < r ≤ 2 only the right strip occurs.',
         },
         {
           text: 'Use the taller strip once at each radius. Its changing circumference supplies one more power of r.',
@@ -314,7 +314,7 @@ export default {
     ],
     review: [
       {
-        text: 'Use x in millimeters. The outer radius is 15 + 15x/80 and the inner radius stays at 10. Integrating the squared outer radius gives its axial mean square of 525 mm².',
+        text: 'Use x in millimeters. The outer radius is 15 + 15x/80 and the inner radius stays at 10. Use u = x/80 with x measured in mm. The outer squared radius becomes 225(1 + 2u + u²) mm². Its axial mean is 225(1 + 1 + 1/3) = 525 mm². Subtract the bore contribution, 100 mm², before multiplying by π and the length.',
         math: String.raw`V=80\pi(525-100)\,\mathrm{mm}^3=34000\pi\,\mathrm{mm}^3`,
       },
       {

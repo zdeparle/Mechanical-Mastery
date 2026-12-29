@@ -69,6 +69,16 @@ Use [the investigation type](../src/degree/labs/types.ts) and place the week in 
 
 Put independent calculations under [tests/investigations](../tests/investigations). Derive the results from the published rows. Rebuild the index with `npm run courses:index`, then run `npm run check` and `npm run check:programs`. Exercise data export, narrow tables, row selection, printing, static reading, offline recovery and private synchronization in the browser.
 
+## Extended problems
+
+After weeks seven and fourteen, use an [extended problem](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#extended) to test a method in two settings. In [Calculus II](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/case-07), decide where to support a curved rail. The next rail has the same shape, a different distribution of mass and a removable tip. In [Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/case-07), a sample moves forward in the laboratory while sliding backward on its platform. Decide which relative motion controls the outcome.
+
+1. Sketch the system and record a plan. Answer all of Part A, including your assumptions and a written defense. Check the answers together.
+2. Try Part B before reading the full solution. An earlier hint or solution counts as help on any part you have yet to check. The record preserves your first check after you revise an answer.
+3. Review the written argument against three criteria and identify what you would change. You can download your work or print a blank worksheet. The written review is self-assessed. The two parts are practice and stay separate from course exams.
+
+Every subject includes both extended problems, two midterm forms and two cumulative final forms. The [project notebook](senior-design.md#keep-the-design-record) also spans both senior design courses.
+
 ## Taking a course paper
 
 After week seven, try a 12-question midterm. After week fourteen, try a 20-question cumulative final. A second form changes the problems. Use an untimed attempt for a break between sittings. On a timed paper the deadline runs while the tab is closed, and an expired attempt submits on the next check. Timing supports self-study. This is a local-first application whose course packages include solutions for offline review, so it cannot provide proctoring.

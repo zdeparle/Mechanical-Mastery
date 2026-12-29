@@ -42,11 +42,11 @@ export default {
     num('An inclined edge appears 24 mm long in the front view. Its endpoints differ in depth by 10 mm. Find the true length.','True length','mm',26,.001,'Depth is perpendicular to the front plane.',[t('The square root of 24² + 10² is 26 mm.')],'No projection of this edge can exceed 26 mm.')
   ],
   assignment:assignment('Reconstruct a stepped camera foot','A 70 × 40 × 10 mm base occupies the positive x, y and z directions from the stated origin. A full-width step occupies 25 ≤ y ≤ 40 mm and rises 12 mm above the base. A 10 mm diameter hole passes vertically through the base at (20, 12) mm. Use third-angle placement. Dimensions describe the ideal geometry.',[
-    'Draw the front, top and right-side views at one consistent scale. Show visible boundaries, hidden bore edges and center lines. Place one small dot on the same upper rear corner in all views.',
+    'Draw the front, top and right-side views at one consistent scale. Show visible boundaries, hidden bore edges and center lines. Mark the upper rear right corner with a dot in all three views. Label its three coordinates so a partner can reconstruct your choice.',
     'Record the overall height and the projected bore limits in the front and right views. Check the minimum plan gap between the bore edge and the step.',
-    'Explain what changes if the pocket is blind to a depth of 6 mm from the upper base surface. Identify which view can stay geometrically identical.'
+    'Replace the through hole with a flat-bottomed blind hole of the same diameter, 6 mm deep from the upper base surface. Explain which hidden lines change. Identify which view can stay geometrically identical.'
   ],[
-    t('The overall height is 22 mm. In plan the step begins 25 mm from the front. The front view shows the base top at 10 mm and the high rear edge at 22 mm. The right view shows the full step profile.'),
+    t('The upper rear right corner is (70, 40, 22) mm. Its projections are (70, 22) in front, (70, 40) in plan and (40, 22) at right. Each pair of views shares one coordinate. In plan the step begins 25 mm from the front. The front view shows the base top at 10 mm and the high rear edge at 22 mm. The right view shows the full step profile.'),
     t('The front hidden limits are x = 15 and 25 mm. The side limits are y = 7 and 17 mm. The minimum gap to the step is 25 − 17 = 8 mm.'),
     t('A flat-bottomed pocket 6 mm deep stops 4 mm above the base underside. The same circle appears in plan. Hidden edges in the other views now stop at the bottom of the recess, and the drawing needs a depth definition.')
   ]),

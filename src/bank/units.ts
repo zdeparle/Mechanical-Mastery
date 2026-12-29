@@ -43,6 +43,7 @@ add('length', [1,'m|meter|meters|metre|metres'],[1e-3,'mm|millimeters|millimetre
 add('area', [1,'m²'],[1e-6,'mm²'],[1e-4,'cm²'],[.0254**2,'in²'])
 add('volume', [1,'m³'],[1e-3,'L|l|liters|litres|dm³'],[1e-6,'mL|ml|cm³|cc'],[1e-9,'mm³'])
 add('volume per time', [1,'m³/s'],[1e-3,'L/s|l/s'],[1e-3/60,'L/min|l/min|LPM'],[1e-6,'mL/s|cm³/s'],[1/3600,'m³/h'])
+add('flexural rigidity',[1,'N·m²'],[1e-6,'N·mm²'],[1000,'kN·m²'],[.001,'kN·mm²'])
 add('second moment of area', [1,'m⁴'],[1e-12,'mm⁴'],[1e-8,'cm⁴'])
 add('time', [1,'s|sec|seconds|second'],[1e-3,'ms'],[1e-6,'μs'],[60,'min|minute|minutes'],[3600,'h|hr|hours'])
 add('angle', [1,'rad|radian|radians'],[.001,'mrad|milliradian|milliradians'],[1e-6,'μrad|microradian|microradians'],[Math.PI/180,'°|deg|degree|degrees'],[2*Math.PI,'rev|turns|turn'])
@@ -249,6 +250,7 @@ const menus:Record<string,string[]> = {
   'area':['mm²','cm²','m²','in²','ft²'],
   'volume':['L','mL','cm³','m³','in³','ft³','US gal'],
   'volume per time':['L/min','L/s','m³/s','m³/h','US gal/min','ft³/min'],
+  'flexural rigidity':['N·m²','N·mm²','kN·m²','kN·mm²'],
   'second moment of area':['mm⁴','cm⁴','m⁴','in⁴','ft⁴'],
   'time':['s','ms','μs','min','h'],
   'angle':['°','rad','rev'],

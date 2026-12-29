@@ -49,7 +49,7 @@ export default {
       {text:'The vertical velocity amplitude is approximately 0.6283 m/s. Squaring and averaging gives the mean transmitted power.',math:String.raw`\bar P=\tfrac12(0.800)(0.00200)^2(100\pi)^2\,\mathrm W\approx0.1579\,\mathrm W`},
     ],check:'Doubling amplitude at fixed frequency and tension would quadruple power and leave the wavelength unchanged within the linear model.'},
     {title:'Compare reflected height and energy',prompt:'A pulse moves from a string into a second string of four times the linear density at equal tension. The ideal knot has negligible mass. Find the reflected and transmitted displacement ratios and their energy shares.',steps:[
-      {text:'The second wave travels half as fast. Since Z = S/c, its impedance is twice the first. Displacement continuity then gives the two ratios.',math:String.raw`r=\frac{1-2}{1+2}=-\tfrac13,\qquad q=1+r=\tfrac23`},
+      {text:'The second wave travels half as fast. Since Z = S/c, its impedance is twice the first. Displacement continuity gives q = 1 + r. Transverse force balance at the massless knot also requires 1 − r = 2q. Use both equations to find the ratios.',math:String.raw`r=\frac{1-2}{1+2}=-\tfrac13,\qquad q=1+r=\tfrac23`},
       {text:'One ninth of the incident energy returns. The transmitted fraction is twice the square of 2/3, or eight ninths. The pulse is shorter in space on the slower string but lasts the same time at a fixed sensor.'},
     ],check:'Squaring only the two height ratios gives 5/9 in total. The missing factor is the impedance of the second medium.'},
     {title:'Which way does energy cross the sensor location?',prompt:'On a uniform line, two small transverse waves travel in opposite directions. At one instant a sensor reads upward material velocity +0.300 m/s and spatial slope +0.00200, with x positive right. Tension is 50.0 N and mass per length is 0.0200 kg/m. Infer both contributions to the vertical velocity and the signed instantaneous power flowing right. Ignore loss and dispersion.',steps:[
@@ -113,10 +113,10 @@ export default {
       'Compare the predicted second arrival with the stated timing interval. Suggest a new timing measurement that could distinguish clock offset from a wrong second-line wave speed.',
     ],
     review:[
-      {text:'The reflected signal covers 6.00 m in 0.120 s, so c₁ = 50.0 m/s, S = 50.0 N and Z₁ = 1.00 kg/s. The signed reflection ratio is −0.250. Solving the knot equations gives Z₂/Z₁ = 5/3, c₂ = 30.0 m/s and μ₂ ≈ 0.05556 kg/m. Displacement height is 3.00 mm.'},
+      {text:'The incident edge travels 3.00 m to the splice before the reflected edge travels 3.00 m back. The round trip takes 0.120 s, giving c₁ = 50.0 m/s. Then S = μ₁c₁² = 50.0 N and Z₁ = μ₁c₁ = 1.00 kg/s. The signed reflection ratio is −0.250. At the splice q = 1 + r = 0.750, giving a transmitted height of 3.00 mm. The force equation gives Z₂/Z₁ = (1 − r)/(1 + r) = 5/3. Under equal tension, c₂/c₁ = Z₁/Z₂. Thus c₂ = 30.0 m/s and μ₂ = S/c₂² ≈ 0.05556 kg/m.'},
       {text:'The derivative has sine amplitude Aπ/D. The integral of the sine squared over this interval is D/2. With A in meters, the incident energy is about 1.5791 mJ.',math:String.raw`E_i=\frac{Z_1 A^2\pi^2}{2D}`},
       {text:'The reflected share is 1/16, about 0.09870 mJ. The transmitted share is 15/16, about 1.48044 mJ. Adding the two positive amounts recovers the incident energy within rounding.'},
-      {text:'The sensor-to-splice time is 0.060 s. Another 0.150 s gives a predicted arrival at 0.210 s, outside 0.212 to 0.214 s. One incompatible measurement does not identify the cause. Use two downstream detectors on a common clock with a known separation. Their time difference measures c₂ independently of the first sensor’s clock.'},
+      {text:'The sensor-to-splice time is 0.060 s. Another 0.150 s gives a predicted arrival at 0.210 s, outside 0.212 to 0.214 s. One incompatible measurement does not identify the cause. Use two downstream detectors on a common clock with a known separation. With detectors 1.50 m apart the inferred speed predicts a delay of 0.0500 s. This difference cancels a common clock offset. Agreement would support the speed estimate. A separate common timing pulse could then test the clock offset directly.'},
     ],
   },
   readings:[

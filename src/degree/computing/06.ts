@@ -31,7 +31,7 @@ print(bad)`,'[2]','Indices 2 and 3 hold the same flow. Index 2 identifies the be
       t('The first example only illustrates bracketing. A complete function also needs an out-of-range policy. For an uncharacterized operating point, return a clear out-of-range result. Silently clamping to the last row would disguise the missing evidence.')),
     s('Use a bound that respects the model',
       t('Inside the interval both weights are nonnegative and sum to one. If each pressure has an unknown bounded error of at most 1 kPa, the weighted combination can also be wrong by as much as 1 kPa. The two readings could move together.'),
-      t('That argument bounds the effect of errors in the endpoint readings. The actual curve may bow away from the line. For a twice differentiable function, the maximum departure on an interval of length h is bounded by M h²/8 if the magnitude of the second derivative never exceeds M. This extra evidence matters.',String.raw`|p(q)-p_{\rm line}(q)|\le \tfrac12 M |q-a||q-b|\le Mh^2/8`))
+      t('That argument assumes the two flow coordinates and the query are exact. If the flow measurement is uncertain, the interpolation weight can change too. Even with exact flows, the actual curve may bow away from the line. For a twice differentiable function, the maximum departure on an interval of length h is bounded by M h²/8 if the magnitude of the second derivative never exceeds M. This extra evidence matters.',String.raw`|p(q)-p_{\rm line}(q)|\le \tfrac12 M |q-a||q-b|\le Mh^2/8`))
   ],
   worked:[
     ex('A cooler map','The reported temperature rise at 1.2 and 2.0 L/min is 29 and 21 K, respectively. Estimate the rise at 1.5 L/min using the line between the readings.',[
@@ -62,7 +62,27 @@ print(bad)`,'[2]','Indices 2 and 3 hold the same flow. Index 2 identifies the be
   ],[
     t('The query is halfway between 5 and 9. The nominal estimate is 63 kPa. Allowing endpoint error gives 62 through 64 kPa for the interpolant. The lower bound falls short.'),
     t('Curvature adds up to 1.2 × 4² / 8 = 2.4 kPa. The resulting conservative interval extends from 59.6 to 66.4 kPa. A reading at 7 L/min avoids that interpolation term.'),
-    t('The test function should return the exact stored values at both endpoints and reject malformed or unbracketed inputs. A direct reading still has its own uncertainty.')
+    t('The test function should return the exact stored values at both endpoints and reject malformed or unbracketed inputs. A direct reading still has its own uncertainty.'),
+    py('Test the entire table before selecting an interval. A duplicate beyond the requested interval should still be reported. Here both columns contain real numbers.',
+`from math import isfinite
+
+def pressure(flow, rise, query):
+    if len(flow) != len(rise) or len(flow) < 2:
+        raise ValueError("Need two matched columns")
+    if not all(isfinite(x) for x in [*flow, *rise, query]):
+        raise ValueError("Nonfinite value")
+    if any(b <= a for a, b in zip(flow, flow[1:])):
+        raise ValueError("Flow must increase")
+    if not flow[0] <= query <= flow[-1]:
+        raise ValueError("No tested interval")
+    for i, (a, b) in enumerate(zip(flow, flow[1:])):
+        if query <= b:
+            u = (query-a) / (b-a)
+            return (1-u)*rise[i] + u*rise[i+1]
+
+x = [2, 5, 9, 12]
+y = [84, 75, 51, 24]
+print([pressure(x, y, q) for q in [2, 7, 12]])`,'[84.0, 63.0, 24.0]','The loop returns the first interval with an upper endpoint at or above the query. Strict ordering and the range check guarantee a lower endpoint. Test a duplicate final row and a request at 13 separately.')
   ]),
   readings:[fnc('Piecewise linear interpolation','pwlin','Compare how the two weights vary between neighboring nodes.'),pythonDoc('Loops, range and break','controlflow','Follow the last legal index that still has a right-hand neighbor.')]
 } satisfies Week

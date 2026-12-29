@@ -56,13 +56,13 @@ print(updates, x, load - k*x)`,'4 3.75 5.0','The residual halves through 80, 40,
       ['The final state and a failed convergence check','The estimate remains useful for diagnosis, with the unmet tolerance attached.'],['The last state labeled balanced','The iteration count supplies no force balance.'],['A residual of zero because the loop exited','A stop condition cannot change the physical residual.']],0,'Compare the computed imbalance with the specified tolerance.',[t('An iteration limit constrains execution. The residual determines whether the returned state satisfies the equation to the stated tolerance.')],'Save the count and residual together.'),
     num('A linear spring calculation alternates exactly between errors of +8 and −8 N. Under a constant update coefficient, find α.','Update coefficient','',2,.00001,'Use the signed residual ratio.',[t('The ratio is −1, so 1 − α = −1 and α = 2.')],'The error magnitude stays constant.')
   ],
-  assignment:assignment('A compliant clamp','A simulated jaw has resisting force F(x) = 30x + 2x² in N with x in mm. The target load is 128 N. Start at x = 0 and update x by adding (128 − F(x))/60 mm, where 60 is a reference stiffness in N/mm.',[
+  assignment:assignment('A compliant clamp','A simulated jaw has resisting force F(x) = 30x + 2x² in N, with x ≥ 0 measured in mm of compression from first contact. The target load is 128 N. Start at x = 0 and update x by adding (128 − F(x))/60 mm, where 60 is a reference stiffness in N/mm.',[
     'Write a loop with a maximum of 20 updates and an absolute force tolerance of 0.1 N.',
     'List each extension and signed imbalance. Report the first acceptable extension and number of updates.',
     'Solve the quadratic for its positive root. Compare the two answers and explain why the negative root cannot describe this jaw.'
   ],[
     t('The positive root is (−30 + √1924)/4 mm. Compression is measured from first contact, so the model applies only to x at or above zero.'),
-    t('Begin at 128 N of imbalance and recompute after each accepted move. Compare the returned value with the positive root and check the final force directly.'),
+    t('After six updates x = 3.46351 mm and the residual is +0.10276 N, just outside the band. A seventh gives 3.46523 mm and +0.02765 N. This is about 0.00063 mm short of the positive root, 3.46586 mm. Test the unrounded residual before formatting it for the report.'),
     py('Use the loop index as a count of updates already applied. The last check must also run when the update budget has just been exhausted.',
 `x = 0.0
 for n in range(21):

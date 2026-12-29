@@ -22,7 +22,7 @@ forces = []
 for row in DictReader(StringIO(data)):
     field = row["force_N"].strip()
     forces.append(float(field) if field else None)
-print(forces)`,'[0.0, 42.0, None, -4.0]','The string containing the digit zero is present, so it converts to zero. The empty field retains a separate marker.'),
+print(forces)`,'[0.0, 42.0, None, -4.0]','The string containing the digit zero is present, so it converts to zero. The empty field retains a separate marker. This trace assumes both columns are present on every row. A short row can give None before strip runs, so check the raw field before calling a string method.'),
       t('Validate the header before starting a study. Keep the raw file and the reason for rejecting each faulty row. A conversion failure should point back to its original line. Record when an instrument uses a special numeric code for a missing reading.')),
     s('Find the interval that changed',
       t('Two channels at the same nominal sampling rate can miss different events. Pairing them by row number can match a force to a position measured well after the load changed. Use time stamps on a shared clock or a measured clock offset.'),
@@ -62,11 +62,11 @@ print(gaps)`,'[(2, 20)]','The pair starting at index 2 runs from 20 to 40 ms. A 
     'Keep all six rows in the parsed record and identify which intervals touch a missing value.',
     'Calculate the impulse from complete adjacent intervals and bounds for the full test.',
     'Compute the analyst’s estimate and decide whether the data alone show that impulse exceeded 0.70 N·s.',
-    'Add a test for a reversed time stamp and another for a blank that a spreadsheet converted to zero.'
+    'Test for a reversed time stamp. Compare the imported force column against the original missing-value markers to detect a blank converted to zero. Explain what can be checked if those markers are unavailable.'
   ],[
     t('The intact intervals contribute 0.10, 0.25 and 0.05 N·s, for a total of 0.40 N·s. The missing sample affects both neighboring intervals.'),
     t('The 20 ms gap can add up to 1.00 N·s. Total impulse lies between 0.40 and 1.40 N·s. A linear bridge adds 0.40 N·s, giving 0.80 N·s.'),
-    t('The claimed threshold is crossed in the proposed model. The bounds admit lower results. A lost missing-value marker can require a return to the raw acquisition file.')
+    t('The straight bridge exceeds 0.70 N·s, but the bounds admit lower results. Reject any adjacent time pair with a nonpositive gap before integration. If the missing value becomes zero, a false pair of triangles gives a total of 0.60 N·s and reverses the apparent decision. Compare the imported row with the original missing marker. A column of numbers alone cannot prove that the zero was once blank.')
   ]),
   readings:[library('CSV readers','csv','Look at how DictReader handles the header and fields that have no value.'),pythonDoc('File objects','inputoutput','Compare reading lines one at a time with loading an entire file.')]
 } satisfies Week

@@ -1,5 +1,8 @@
 import {useEffect,useState,type ReactNode} from 'react'
 import {createPortal,flushSync} from 'react-dom'
+import {displayed} from './choices'
+import {ReferenceSheet} from './project/Requirements'
+import {isDesign} from './project/brief'
 import {Printer} from 'lucide-react'
 import type {Exercise,Week} from './types'
 import type {Course} from './catalog'
@@ -14,7 +17,7 @@ export function PaperProblems({tasks}:{tasks:Exercise[]}){
     <h2>Problem {i+1}</h2>
     <p>{task.prompt}</p>
     {task.math&&<Equation value={task.math}/>}
-    {task.kind==='choice'?<ol type="A">{task.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>:
+    {task.kind==='choice'?<ol type="A">{displayed(task).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>:
       <div className="study-print-entry">{task.label}<span/>{task.unit==='count'?'':task.unit==='coulomb'?'C':task.unit}</div>}
     <div className="study-print-lines" aria-hidden="true"><i/><i/>{task.math&&<i/>}</div>
   </section>)}</>
@@ -35,6 +38,7 @@ function BlankSheet({course,week}:Props){
       <div className="study-print-lines" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</div>
       <p className="study-print-return">Check your work in Mechanical Mastery · /courses/{course.id}/{week.id}</p>
     </section>
+    {isDesign(course.id)&&<ReferenceSheet/>}
   </article>
 }
 

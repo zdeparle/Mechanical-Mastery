@@ -46,9 +46,9 @@ export default {
     'Calculate volume and mass at both thicknesses. Derive the increase in volume independently as an added layer with through holes and a constant pocket floor.',
     'Identify a manufacturing detail missing from the ideal pocket and say how it could affect the comparison.'
   ],[
-    t('The pocket depths are 5 and 9 mm. Through-all holes keep both passages open. Their combined removed area is 32π mm², and neither intersects the pocket.'),
+    t('Start the extrusion at the underside. Locate both axes from the left edge and the width centerline. Set the pocket center at the intersection of the plate diagonals. Cut down from the top to a plane 3 mm above the underside, giving depths of 5 and 9 mm. A section along the long midline should show two open passages and the same floor in both versions. Their combined removed area is 32π mm², and neither intersects the pocket.'),
     t('For thickness t in mm, V = (3200 − 32π)t − 400(t − 3) mm³. At 8 mm the volume is about 22795.75 mm³ and the mass 61.55 g. At 12 mm the volume is about 33593.63 mm³ and the mass 90.70 g. The mass increases by about 29.15 g.'),
-    t('The increase must equal 4(2800 − 32π) ≈ 10797.88 mm³. A rotating end mill usually leaves internal corner radii in plan. With the same bounding pocket dimensions those radii retain some material.')
+    t('For a second check, imagine adding a 4 mm layer to the top. No material is added above the fixed pocket floor or in the holes, so the added volume is 4(3200 − 400 − 32π) ≈ 10797.88 mm³. A rotating end mill usually leaves internal corner radii in plan. With the same bounding pocket dimensions those radii retain some material.')
   ]),
   readings:[reading('Parametric modeling · Sketch-based features','https://pressbooks.pub/solidworks1/chapter/sketch-based-features/','Match an extrusion or revolve to the feature geometry it generates.'),reading('Advanced dimensioning and base feature options','https://pressbooks.pub/modelingsolidworks/chapter/__unknown__-5/','Compare a feature depth with a termination set by reference geometry.')]
 } satisfies Week

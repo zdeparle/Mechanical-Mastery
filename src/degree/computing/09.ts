@@ -17,7 +17,7 @@ balances = [sum(c*r for c, r in zip(row, reaction))
             for row in matrix]
 print(balances)`,'[300, 450]','The first entry is in N. The second is in N·m. Comparing each with its own right-hand side checks order and arithmetic.')),
     s('Use elimination to expose the geometry',
-      t('For vertical supports at coordinates a and b measured from a survey origin, the moment row becomes [a, b]. Subtract a times the force row from the moment row. The remaining coefficient of B is the actual separation b − a.',String.raw`(b-a)B=P(x-a),\qquad A=P-B`),
+      t('Now measure a, b and the load coordinate x from one survey origin. The moment row becomes [a, b] and the applied moment magnitude is P times the distance from that origin to the load line. Subtract a times the force row from the moment row. The remaining coefficient of B is the actual separation b − a.',String.raw`(b-a)B=P(x-a),\qquad A=P-B`),
       py('The load is 1 m beyond the right support. Trace the signs before deciding whether both contacts can remain engaged.',
 `a, b, x = 1.0, 3.0, 4.0
 load = 200.0
@@ -50,13 +50,25 @@ print(left, right)`,'-100.0 300.0','The left support would have to pull down. A 
       ['Equal reactions','That split still cannot balance the moment.'],['Many valid reaction splits','This would require the applied load to act on their common line.'],['No static equilibrium','The unbalanced moment about the common line survives any split.']],2,'Take moments at the reactions.',[t('Both unknown moments vanish. The offset load contributes one nonzero moment with no counteracting couple.')],'Changing the common vertical resultant cannot supply a free couple.'),
     num('A tared two-cell scale has 0.50 m between cells. The right and left readings are 225 and 75 N. Assuming a single point load, find its distance from the left cell.','Location','m',.375,.0001,'Compute total weight before taking the moment ratio.',[t('The unknown weight is 300 N. Equilibrium gives x = 225 × 0.50/300 = 0.375 m.')],'The coordinate is three quarters of the way to the right cell.')
   ],
-  assignment:assignment('Diagnose a weighing platform','A tared, rigid platform is supported from below by two compression-only cells at 0.15 and 0.85 m. A single 500 N load moves from 0.10 m to 0.90 m. Ignore platform weight after taring for this ideal exercise. No hold-down is present.',[
+  assignment:assignment('Diagnose a weighing platform','An ideal rigid platform of negligible weight rests on two compression-only cells at 0.15 and 0.85 m. Consider separate candidate positions for a static 500 N load, from 0.10 m to 0.90 m. No hold-down is present.',[
     'Write a function that returns candidate reactions and both signed residuals. Reject coincident supports.',
     'Evaluate the two endpoints and x = 0.50 m. State where both cells can supply the required reactions.',
     'Quantify the effect of a ±2 mm load-position error and find the interval of nominal positions for which nonnegative reactions are guaranteed.'
   ],[
     t('At x = 0.10 m, the right reaction is −35.714 N and the left is 535.714 N. At the other end the values exchange. At 0.50 m each is 250 N.'),
     t('Both equalities hold algebraically at the endpoints but one cell would need tension. Static two-contact support is feasible on [0.15, 0.85] m, with a zero reaction at either boundary.'),
+    py('Build the signed residuals about the survey origin so the moment check uses both reactions. Here all coordinates are in m and the load is positive downward in N.',
+`def balance(a, b, x, load):
+    if a == b:
+        raise ValueError("Coincident support lines")
+    right = load * (x-a) / (b-a)
+    left = load - right
+    force = left + right - load
+    moment = a*left + b*right - x*load
+    return left, right, force, moment
+
+A, B, F, M = balance(0.15, 0.85, 0.10, 500)
+print(round(A, 3), round(B, 3), abs(F) < 1e-9, abs(M) < 1e-9)`,'535.714 -35.714 True True','The last two values compare residuals with arithmetic tolerances in N and N·m respectively. Both pass even though the second reaction would require a pull.'),
     t('The reaction uncertainty is 500 × 0.002/0.70 = 1.429 N. Shrink the nominal interval to [0.152, 0.848] m to account for that position error. Taring a real scale changes displayed readings, while the actual platform weight still influences contact.')
   ]),
   readings:[fnc('Linear systems','linear-systems','Identify the row equations and the role of variable order.'),fnc('Row pivoting','python/pivoting','Find an example in which changing the row order makes elimination possible.')]

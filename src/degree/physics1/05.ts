@@ -14,7 +14,7 @@ export default {
     {title:'Count work along the motion',steps:[
       {text:'A vertical support can carry a large load while a carriage moves horizontally. The support contributes no work to this horizontal motion. Project a force onto each short displacement before adding its contributions. In a fixed Cartesian frame the projection is expressed by the dot product.',math:String.raw`dW=\mathbf F\cdot d\mathbf r=F_x\,dx+F_y\,dy+F_z\,dz`},
       {text:'In a straight pull of constant force the work is force magnitude times travel times the cosine of the angle between them. A perpendicular force contributes zero and an opposing force contributes negative work. One joule equals one newton meter.'},
-      {text:'If the force varies, specify where the body goes. Substitute a description of the path before integrating. For a time record, differentiate position first. The two integrals below describe the same work.',math:String.raw`W=\int_A^B\mathbf F\cdot d\mathbf r=\int_{t_A}^{t_B}\mathbf F\cdot\mathbf v\,dt`},
+      {text:'If the force varies, specify the path of its application point. A cable attached to one end of a rotating bar moves with that end, which can travel faster than the center of mass. Use that end’s displacement when computing the cable work. For a time record, differentiate position first. The two integrals below describe the same work.',math:String.raw`W=\int_A^B\mathbf F\cdot d\mathbf r=\int_{t_A}^{t_B}\mathbf F\cdot\mathbf v\,dt`},
       {text:'A force measured against time cannot be integrated over time alone to obtain work. The resulting units would be N·s. Velocity supplies the missing displacement rate.'},
     ]},
     {title:'From the equation of motion to kinetic energy',steps:[
@@ -82,7 +82,7 @@ export default {
     {kind:'number',label:'Net energy drawn from the supply',unit:'J',value:460,abs:1,
       prompt:'One drive cycle delivers 480 J of mechanical work to a carriage and subsequently absorbs 350 J while braking it. Motoring efficiency is 80%. The drive returns 40% of the absorbed work to its source. With standby losses neglected, what net energy leaves the source?',
       hint:'Find the positive electrical draw and the returned electrical energy separately.',
-      slips:[{value:130,feedback:'That is the net mechanical work. The conversion losses on the two legs differ.'},{value:162.5,feedback:'Dividing the net mechanical work by one efficiency treats braking as perfectly reversible through the same model.'}],
+      slips:[{value:130,feedback:'That is the net mechanical work. The conversion losses on the two legs differ.'},{value:162.5,feedback:'Using the motoring divisor on braking would return 350/0.80 = 437.5 J, more than the 350 J absorbed. Use the separate return fraction for that leg.'}],
       solution:[
         {text:'To deliver 480 J mechanically requires 480/0.80 = 600 J from the source. Braking returns 0.40 × 350 = 140 J.'},
         {text:'Subtract the return from the draw. The source loses 460 J over the cycle.'},
@@ -99,9 +99,9 @@ export default {
     review:[
       {text:'The normalized time brings in a factor 1/T at each differentiation. Velocity is positive inside the move and zero at both ends.',math:String.raw`v=12u(1-u)\,\mathrm{m/s},\qquad a=4(1-2u)\,\mathrm{m/s^2}`},
       {text:'The motor must overcome resistance as well as provide acceleration. It reverses force at u = 5/8, or 1.875 s.',math:String.raw`F_m=(60-96u)\,\mathrm N,\qquad P_m=12u(1-u)(60-96u)\,\mathrm W`},
-      {text:'Set the derivative of the cubic power to zero. The extrema occur at u = 1/4 and 5/6. The 81 W peak at 0.75 s exceeds the delivery limit. The 33.33 W absorbed at 2.50 s is within range. Both endpoints have zero power.'},
+      {text:'Because u increases with time, the interior peaks occur where dPₘ/du = 144(4u − 1)(6u − 5) W vanishes. The roots are u = 1/4 and 5/6. Check those values alongside u = 0 and 1. The 81 W peak at 0.75 s exceeds the delivery limit. The 33.33 W absorbed at 2.50 s is within range. Both endpoints have zero power.'},
       {text:'The shuttle starts and ends at rest. Its net motor work must cover 12 N through 6 m, or 72 J, averaging 24 W. To split the work, add the kinetic energy at the force switch to the resistance work up to that point.'},
-      {text:'Positive motor work is 96.6797 J, leaving 24.6797 J absorbed in braking. Integrating power in u requires dt = T du. Accounting for conversion on each leg gives about 108.51 J from the source.',math:String.raw`E_{\rm draw}=\left[\frac{96.6797}{0.80}-0.50(24.6797)\right]\mathrm J`},
+      {text:'At u = 5/8 the shuttle is 4.1015625 m from its start and moving at 2.8125 m/s. The drive has supplied 12(4.1015625) J against resistance and (12/2)(2.8125)² J of kinetic energy. Together these give 96.6797 J. Subtracting 72 J leaves 24.6797 J absorbed in braking. Integrating power in u requires dt = T du. Accounting for conversion on each leg gives about 108.51 J from the source.',math:String.raw`E_{\rm draw}=\left[\frac{96.6797}{0.80}-0.50(24.6797)\right]\mathrm J`},
     ],
   },
   readings:[

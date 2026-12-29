@@ -144,3 +144,11 @@ Both the working build and a clean checkout passed 1,397 tests. All 179 Python e
 Both the working build and clean archive passed 1,440 tests and all 207 Python examples ran. The staged scan covered 1,573 paths and the dependency audit found no advisories. Before the final Physics I prompt edits, 99 compiled browser checks passed and 12 were skipped by design. The final local and hosted workflows passed, including offline reading, lab records on a second device, CSV and report export and removal of the temporary account. All 867 hosted resource checks passed.
 
 [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52508906710) passed the preview checks on the submitted commit. The production audit still requires all 48 narrated workshop films.
+
+### Eight terms and senior design · 12:13 UTC
+
+[Commit 3c63ffe8](https://github.com/zdeparle/Mechanical-Mastery/commit/3c63ffe809e673f44b1e2ed2e216266f33186d45) reached the protected preview at 12:13:41 UTC as `dpl_6LpuUyQL7ZXNqPAFqY8Bqmkiwjkw`. All 34 subjects now have 14 weeks, including a two-term senior project. The 476 weekly lessons include 1,302 worked examples, 2,051 practice problems and 1,325 reading entries. Every subject has four investigations. The 136 investigations include 1,018 synthetic observations and 546 questions. Thirty-two subjects have four exam papers each, with 2,048 questions in total.
+
+Both the working build and a clean archive passed 1,509 tests and all 208 Python examples. The staged audit covered 1,688 paths and the dependency check found no advisories. The three-engine compiled sample passed 105 checks with 12 intentional skips. Four blank worksheets were reviewed. Local and hosted browser checks covered assignment drafts, saved investigations, exam submission, offline work and a second browser. The temporary accounts were removed. All 936 hosted responses passed.
+
+[GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52518077414) passed the preview checks. The original site remains on the production domain.

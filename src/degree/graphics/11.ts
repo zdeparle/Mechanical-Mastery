@@ -13,8 +13,8 @@ export default {
       t('Real clearance permits play and sometimes tilt. An ideal mate expresses the intended kinematics. Use independent fits and contact checks to evaluate play or binding.')),
     s('Follow a point through the sweep',
       t('A camera arm pivots at (x₀, y₀). Its tip lies a distance L from the pivot. Measure angle θ counterclockwise from positive x. A point locked to the arm follows a circle.',String.raw`x=x_0+L\cos\theta,\qquad y=y_0+L\sin\theta`),
-      t('Suppose the tip includes a circular pad of radius r. A vertical obstacle has its nearest face at x = b. Where their y ranges overlap, signed clearance is b − x − r. A negative value means overlap of the ideal solids. Evaluate the maximum x over the entire motion.'),
-      t('When a sweep runs from −40° to +40°, x reaches a maximum at 0°. The two end views have the same lower x coordinate. Checking the endpoints alone would miss the closest approach. An obstacle that covers only a short height needs a full distance or intersection check.')),
+      t('Suppose the tip includes a circular pad of radius r. Assume an obstacle fills the region to the right of x = b over the full height of the sweep. Its face spans the pad center at every pose. Signed clearance is b − x − r. A negative value then means overlap of the ideal solids. Evaluate the maximum x over the entire motion.'),
+      t('When a sweep runs from −40° to +40°, x reaches a maximum at 0°. The two end views have the same lower x coordinate. Checking the endpoints alone would miss the closest approach. If the wall ends below the pad center, the nearest point may be its upper corner. With the center 4 mm left and 4 mm above that corner, the distance is √(4² + 4²) ≈ 5.66 mm. A pad of radius 5 mm clears it even though their projections overlap along both axes.')),
     s('Check assembly, operation and removal separately',
       t('A collision-free operating pose can still be impossible to assemble. Draw an approach arrow for each pin and a withdrawal arrow for each service part. Include the space occupied by the tool, retainers, seals and any cable that cannot be unplugged first.'),
       t('A CAD interference check at one pose reports geometry at that pose. A motion study sampled in large angle steps may skip a narrow collision. Seek analytical limiting positions on simple parts and refine the search where a clearance approaches zero.'),
@@ -28,7 +28,7 @@ export default {
     ex('A hidden collision','An 80 mm arm swings from −30° to +30° about the origin. The tip pad has radius 5 mm. A wall spans the entire sweep at x = 82 mm.',[
       t('At each end, the leading edge is at 80 cos 30° + 5 ≈ 74.28 mm. Each end clears the wall by about 7.72 mm.'),
       t('At zero degrees the edge reaches 85 mm, giving −3 mm clearance. The ideal sweep intersects the wall.')],
-      'The first contact from the negative end occurs at −arccos(77/80), about −15.74°.'),
+      'At contact 80 cos θ + 5 = 82. The two roots in the sweep are ±arccos(77/80). Starting at −30°, the arm reaches −15.74° first.'),
     ex('A joint that will still slide','A shaft and its housing are constrained only by a concentric relation between their circular axes. What can still move?',[
       t('The axis relation fixes transverse translations and relative tilt. The shaft can translate along its axis and spin.'),
       t('Add one axial location from a shoulder to remove the slide. A revolute joint remains if spin is unrestricted.')],

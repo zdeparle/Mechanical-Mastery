@@ -32,7 +32,7 @@ export default {
     ]},
     {title:'When equilibrium runs out of equations',steps:[
       {text:'A rigid spreader with three vertical hangers has three unknown tensions. In this loading, the horizontal force equation adds no information. Vertical force and moment balance supply just two independent equations.'},
-      {text:'A rigid spreader remains straight. At equal spacing, the middle attachment’s vertical movement equals the average of the outer movements. For a taut elastic hanger with fixed top end, movement equals the hanger extension. A connector with a clearance g first takes up that gap.',math:String.raw`T=k\max(0,\delta-g),\qquad k=EA/L`},
+      {text:'A rigid spreader remains straight. At equal spacing, the middle attachment’s vertical movement equals the average of the outer movements. Assume a small motion, initially vertical hangers and fixed top anchors. To first order the downward movement of each taut attachment equals its hanger extension. A connector with a clearance g first takes up that gap.',math:String.raw`T=k\max(0,\delta-g),\qquad k=EA/L`},
       {text:'Use geometry to relate the movements, and the force law to relate movement to tension. Solve one assumed set of engaged hangers, then test each clearance. Equilibrium alone could admit a distribution that the actual stiffnesses cannot produce.'},
     ]},
   ],
@@ -112,9 +112,9 @@ export default {
       'If g can range from 0.100 to 0.200 mm, test both constraints over that interval. Keep the 0.100 mm minimum and specify the greatest permissible upper limit for g, rounded down to 0.01 mm.',
     ],
     review:[
-      {text:'The two outer stiffnesses are 5.00 kN/mm each and the center stiffness is 12.0 kN/mm. Symmetry and the matching outer stiffnesses keep the spreader level. For load P in kN and lengths in mm, the outer pair alone supports the load until P = 10g.',math:String.raw`\delta=\begin{cases}P/10&P\leq10g\\(P+12g)/22&P>10g\end{cases}`},
+      {text:'With E in kN/mm², the outer stiffnesses EA/L are 100 × 50/1000 = 5.00 kN/mm each. The center gives 200 × 60/1000 = 12.0 kN/mm. Symmetry and the matching outer stiffnesses keep the spreader level. For load P in kN and lengths in mm, the outer pair alone supports the load until P = 10g.',math:String.raw`\delta=\begin{cases}P/10&P\leq10g\\(P+12g)/22&P>10g\end{cases}`},
       {text:'At P = 10g both drop formulas give δ = g and the center tension is still zero. The force is continuous, while the load needed per additional millimeter rises from 10 to 22 kN/mm. Each outer tension is 5δ kN. Center tension is 12 times the positive part of δ − g in kN. At the nominal gap the drop is 0.22727 mm. The outer tensions are 1.13636 kN each and the middle one is 0.92727 kN. They sum to 3.20 kN within rounding and the outer moments cancel.'},
-      {text:'Nominal stresses are 22.73 MPa in each outer hanger and 15.45 MPa in the center. The smallest gap maximizes center load at 1.20 kN or 20.0 MPa. The largest gap gives the greatest drop, 0.25455 mm, and the largest outer stress, 25.45 MPa. Both limits fail there.'},
+      {text:'Nominal stresses are 22.73 MPa in each outer hanger and 15.45 MPa in the center. At 3.20 kN the center engages for the entire gap range because even the latest engagement occurs at 10(0.200) = 2.00 kN. Drop increases with g, while center extension δ − g = (3.20 − 10g)/22 in mm decreases. The smallest gap therefore maximizes center load at 1.20 kN or 20.0 MPa. The largest gap gives the greatest drop, 0.25455 mm, and the largest outer stress, 25.45 MPa. Both limits fail there.'},
       {text:'The outer stress bound also imposes δ ≤ 0.250 mm. Substituting this into the engaged branch gives g ≤ 0.19167 mm approximately. Specify 0.19 mm as the upper limit. At that gap the model gives 0.24909 mm drop and 24.91 MPa in the outer hangers.'},
     ],
   },

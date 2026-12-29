@@ -57,11 +57,11 @@ export default {
       title: 'Recognize the recurring expansions',
       steps: [
         {
-          text: 'At zero all derivatives of the exponential are one. Derivatives of sine and cosine repeat in a cycle of four. For each fixed real x the factorial dominates the powers, and Taylor remainders for these functions tend to zero.',
+          text: 'At zero all derivatives of the exponential are one. Derivatives of sine and cosine repeat in a cycle of four. On the interval from zero to a fixed x, every sine and cosine derivative has magnitude at most 1. All exponential derivatives are bounded there by exp(|x|). The factor |x|ⁿ/n! tends to zero because its successive ratio |x|/(n + 1) eventually stays below 1/2. The Taylor bound therefore tends to zero for each of these functions.',
           math: String.raw`\begin{aligned}e^x&=\sum_{k=0}^\infty\frac{x^k}{k!}\\ \sin x&=\sum_{k=0}^\infty\frac{(-1)^kx^{2k+1}}{(2k+1)!}\\ \cos x&=\sum_{k=0}^\infty\frac{(-1)^kx^{2k}}{(2k)!}\end{aligned}`,
         },
         {
-          text: 'For a general real exponent α, repeated differentiation gives a falling product. The binomial expansion below holds for |z| below one. A nonnegative integer exponent gives a terminating polynomial valid everywhere.',
+          text: 'For a general real exponent α, repeated differentiation gives a falling product. The binomial expansion below holds for |z| below one. A nonnegative integer exponent gives a terminating polynomial valid everywhere. In the other cases write the coefficients as cₙ. Their recurrence (n + 1)cₙ₊₁ = (α − n)cₙ gives radius one by the ratio test. Let B be this power series. Matching coefficients yields (1 + z)B′ = αB inside the radius, so B(z)/(1 + z)^α has derivative zero. Its value at zero is one. This proves the claimed equality throughout the interval.',
           math: String.raw`(1+z)^\alpha=1+\alpha z+\frac{\alpha(\alpha-1)}{2!}z^2+\frac{\alpha(\alpha-1)(\alpha-2)}{3!}z^3+\cdots`,
         },
         {
@@ -336,11 +336,11 @@ export default {
         text: 'At z = −0.10 the exact speed is about 18.973666 m/s. The quadratic gives 18.975, an error near 0.001334 m/s. The cubic gives 18.97375 at that point.',
       },
       {
-        text: 'For the full interval the maximum fourth-derivative magnitude occurs at the lower endpoint. The speed scale of 20 belongs in the bound.',
+        text: 'Each differentiation lowers the exponent by one. The fourth derivative is −20(15/16)(1 + z)^(−7/2) m/s. Its magnitude is largest at the lower endpoint because the power is negative. Use 1 + z ≥ 0.90 and |z| ≤ 0.10 over the full interval.',
         math: String.raw`|R_3|\le\frac{20(15/16)(0.90)^{-7/2}(0.10)^4}{24}<0.000113\ \mathrm{m/s}`,
       },
       {
-        text: 'The largest first-derivative magnitude is 10/√0.90. Input error can contribute up to about 0.0010541 m/s. Combining the two ceilings and rounding upward gives 0.001168 m/s.',
+        text: 'Insert the exact model speed at the reported input between the polynomial output and the true speed. This separates the polynomial error just bounded from a difference of two exact speeds. By the mean value theorem the latter is at most (10/√0.90) × 0.00010 m/s, about 0.0010541 m/s. Combining the two ceilings and rounding upward gives 0.001168 m/s.',
       },
       {
         text: 'Suppose the report reads zero. The true input could be −0.00010 or +0.00010. Their exact speeds differ by about 0.002 m/s. Every rule using that one report gives a single estimate and must miss at least one possible speed by half the separation or more. Even a 0.001 m/s miss exceeds the requested total tolerance. Additional polynomial terms cannot resolve the input ambiguity.',

@@ -4,6 +4,8 @@ import {useVault} from '../core/vault'
 import {courses,href} from './catalog'
 import {investigations} from './investigations'
 import {labKey,labUrl} from './labs/record'
+import {extended} from './extended'
+import {caseKey,caseUrl,type StageWork} from './cases/record'
 import {weeks} from './editions'
 import {problemKey,workbookKey,type Work} from './mark'
 
@@ -77,15 +79,42 @@ export function StudyRecord({course}:{course?:string}){
         }
       }
     }
-    return back?[{c,tried,first,assignments,labFirst,labTried,reports,at,back,label,revision,reviewName}]:[]
+    let parts=0,independent=0
+    for(const row of extended){
+      if(row.course!==c.id)continue
+      const url=caseUrl(row),name='Week '+row.week+' · Extended problem'
+      const plan=db.entry<string>(caseKey(row,'plan'))
+      if(plan?.value?.trim()&&plan.at>at){
+        at=plan.at
+        back=url+'#plan'
+        label=name+' · Plan'
+      }
+      for(const part of ['main','transfer'] as const){
+        const record=db.entry<StageWork>(caseKey(row,part)),work=record?.value
+        if(!record||!work)continue
+        const target=url+'#'+part,title=name+' '+(part==='main'?'A':'B')
+        if(work.first){
+          parts++
+          if(!work.first.guided&&work.first.correct===row[part])independent++
+          else if(!revision){revision=target;reviewName=title}
+        }
+        if((work.first||work.argument.trim()||work.entries.some(v=>v.trim()))&&record.at>at){
+          at=record.at
+          back=target
+          label=title
+        }
+      }
+    }
+    return back?[{c,tried,first,assignments,labFirst,labTried,reports,parts,independent,at,back,label,revision,reviewName}]:[]
   }).sort((a,b)=>b.at-a.at)
   if(!started.length)return null
   return <section className="stack head-rule" aria-labelledby="study-record-title">
     <h2 id="study-record-title">Your coursework</h2>
-    {started.map(({c,tried,first,assignments,labFirst,labTried,reports,back,label,revision,reviewName})=><div key={c.id} className="stack-tight">
+    {started.map(({c,tried,first,assignments,labFirst,labTried,reports,parts,independent,back,label,revision,reviewName})=><div key={c.id} className="stack-tight">
       {!course&&<h3><Link href={href(c.id)}>{c.title}</Link></h3>}
       <small>{tried} {tried===1?'problem':'problems'} tried · {first} correct on the first try without help · {assignments} {assignments===1?'assignment':'assignments'} started</small>
       {(labTried>0||reports>0)&&<small>Investigations · {labTried} tried · {labFirst} correct on the first try without help · {reports} {reports===1?'report':'reports'} started</small>}
+      {parts>0&&<small>Extended problems · {parts} {parts===1?'part':'parts'} checked · {independent} fully correct on the first try without help</small>}
       <div className="actions"><Link href={back}>Return to {label} <ArrowUpRight size={16}/></Link>
         {revision&&revision!==back&&<Link href={revision}>Revisit {reviewName}</Link>}</div>
     </div>)}

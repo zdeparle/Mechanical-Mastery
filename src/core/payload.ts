@@ -4,6 +4,8 @@ import {validShop} from '../rail/bracketSchema.js'
 import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
 import {validAdjustment,validAssessment,validDecision,validProposalDraft} from '../design/schema.js'
+import {validDesignNote} from '../degree/project/validation.js'
+import {validCase} from '../degree/cases/validation.js'
 import {validProjectRecord} from '../projects/schema.js'
 
 /** The import and sync boundaries share a positive list of record types.
@@ -104,6 +106,8 @@ function validValue(key:string,value:unknown):boolean{
       if(!/^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):/.test(key))return false
       const part=key.split(':')[3]
       if(key.split(':').length!==4)return false
+      if(part.startsWith('design-'))return validDesignNote(key,v)
+      if(part.startsWith('case-'))return validCase(key,v)
       if(part==='notes')return text(v,12000)
       if(part==='review')return bool(v)
       const lab=/^lab-[a-f0-9]{12}-(prediction|opened|analysis|report|review|guided|q[1-5])$/.exec(part)

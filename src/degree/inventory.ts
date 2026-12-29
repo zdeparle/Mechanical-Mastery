@@ -1,5 +1,6 @@
 import {weeks} from './editions'
 import {investigations} from './investigations'
+import {extended} from './extended'
 import {papers} from './papers'
 import {courses,weeksInTerm} from './catalog'
 
@@ -14,6 +15,8 @@ export function courseInventory(){
     courseExamples:weeks.reduce((n,row)=>n+row.examples,0),
     courseInvestigations:investigations.length,investigationSubjects:new Set(investigations.map(r=>r.course)).size,
     investigationTasks:investigations.reduce((n,r)=>n+r.tasks,0),investigationRows:investigations.reduce((n,r)=>n+r.rows,0),
+    extendedCases:extended.length,caseSubjects:new Set(extended.map(r=>r.course)).size,
+    caseTasks:extended.reduce((n,r)=>n+r.main+r.transfer,0),
     courseMidterms:current.filter(r=>r.id.startsWith('mid-')).length,
     courseFinals:current.filter(r=>r.id.startsWith('final-')).length,
     courseExamQuestions:current.reduce((n,r)=>n+r.length,0)

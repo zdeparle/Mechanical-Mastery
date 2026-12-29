@@ -146,14 +146,14 @@ export default {
     {
       title: 'Where must a radial probe stop?',
       prompt:
-        'A probe follows the branch of a conic with focus at the pole, directrix x = 16 mm, eccentricity 1.5 and x < 16 mm. It starts at θ = 0 and sweeps counterclockwise with nonnegative radius. At what angle does it first reach the 60 mm travel limit? A spreadsheet also reports a finite point at θ = π. Is it reachable on this sweep?',
+        'A probe follows the branch of a conic with focus at the pole, directrix x = 16 mm, eccentricity 1.5 and x < 16 mm. It starts at θ = 0 and sweeps counterclockwise with nonnegative radius. The probe is limited to a distance of 60 mm from the pole. At what angle does it first reach that radius? A spreadsheet also reports a finite point at θ = π. Is it reachable on this sweep?',
       steps: [
         {
           text: 'The distance to the directrix on this side is 16 − r cos θ in millimeters. Equate the focus distance to 1.5 times that distance and isolate r.',
           math: String.raw`r=1.5(16-r\cos\theta),\qquad r=\frac{24}{1+1.5\cos\theta}\quad\text{in mm}`,
         },
         {
-          text: 'At zero the radius is 9.60 mm. As θ increases toward π, cosine decreases. The positive denominator shrinks, so the first solution of r = 60 marks the limit.',
+          text: 'At zero the radius is 9.60 mm. As θ increases toward π, cosine decreases. While the denominator stays positive, it shrinks and r increases. The branch can therefore reach r = 60 only once before the denominator vanishes.',
           math: String.raw`\cos\theta=\frac{24/60-1}{1.5}=-0.4,\qquad\theta\approx113.58^\circ`,
         },
         {
@@ -314,7 +314,7 @@ export default {
         math: String.raw`A=\frac12\int_2^{2+\pi}(100u^2-144)\,du\approx1905.86\,\mathrm{mm}^2`,
       },
       {
-        text: 'The radius derivative contributes an additional 100 in the squared arc element. The outer edge length is 10 times the integral of √(1 + u²). A tangent substitution gives the primitive below.',
+        text: 'The outer radius changes at 10 mm per radian. The squared arc element contains both (10u)² and 10², so the length in millimeters is 10 times the integral of √(1 + u²). Substituting u = tan φ gives sec³ φ. In its primitive use tan φ = u and sec φ = √(1 + u²).',
         math: String.raw`F(u)=\frac12\left(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\right)`,
       },
       {

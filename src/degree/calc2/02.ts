@@ -71,7 +71,7 @@ export default {
           math: String.raw`\begin{aligned}2\sin A\sin B&=\cos(A-B)-\cos(A+B)\\2\sin A\cos B&=\sin(A+B)+\sin(A-B)\end{aligned}`,
         },
         {
-          text: 'Over one full turn, A cos(nθ + φ) or A sin(nθ + φ) has mean zero for any nonzero integer n. Its mean square is A²/2. A partial turn or nonuniform speed can invalidate a time-average shortcut.',
+          text: 'Over one full turn, A cos(nθ + φ) or A sin(nθ + φ) has mean zero for any nonzero integer n. Its mean square is A²/2. A partial turn may leave an uncanceled wave. Variable positive speed ω changes how long the shaft spends at each angle. A small angle dθ takes time dθ/ω. Weight each signal value by that time, then divide the accumulated quantity by the full elapsed time.',
         },
         {
           text: 'For uniform angular speed the time mean equals the angle mean. Root mean square, or RMS, first squares the signal, then averages, then takes the nonnegative square root. It retains the original unit.',
@@ -314,7 +314,7 @@ export default {
         text: 'Both waves ride on 8 N·m. Each variable part integrates to zero, giving 16π J of work per turn for either drive. Constant angular speed makes the elapsed time proportional to angle.',
       },
       {
-        text: 'For A the mixed harmonic term averages to zero. In B the two cosine terms are in phase, so their cross term contributes 12 to the mean square. Combine their amplitudes before squaring as a check.',
+        text: 'In each square, the terms mixing 8 with a single wave average to zero. The remaining cross term for A is 24 cos θ sin 2θ = 12(sin 3θ + sin θ), also with zero mean. For B the corresponding term is 24 cos² θ with mean 12. Combining the two cosine amplitudes before squaring gives an independent check.',
         math: String.raw`\begin{aligned}\langle A^2\rangle&=64+(9+16)/2=76.5\\\langle B^2\rangle&=64+49/2=88.5\end{aligned}`,
       },
       {

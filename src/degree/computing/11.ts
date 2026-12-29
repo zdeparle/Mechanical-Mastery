@@ -9,7 +9,7 @@ export default {
   sections:[
     s('Put the estimate on the right clock',
       t('A carriage position changes from 0.12 to 0.20 m in 0.04 s. The quotient 2 m/s is the average velocity over the interval. Assigning it to the left endpoint makes it a forward estimate. Assigning it to the midpoint changes what you are trying to approximate.'),
-      t('At a sampled interior time t with equal spacing h, use the samples on either side. The even powers of h in the two Taylor expansions cancel on subtraction. For smooth motion the leading slope error is proportional to h².',String.raw`v(t)\approx \frac{x(t+h)-x(t-h)}{2h}`),
+      t('At a sampled interior time t with equal spacing h, use the samples on either side. Expand the two positions about t. Their common x(t) and quadratic terms cancel on subtraction. The linear terms add to 2h x′(t). The cubic terms give h³ x‴(t)/3, leaving h² x‴(t)/6 after division by 2h. For quadratic motion that error term vanishes.',String.raw`v(t)\approx \frac{x(t+h)-x(t-h)}{2h}`),
       py('These samples follow x = 3t² with position in m and time in s. Compare two estimates at t = 0.2 s.',
 `position = [0.03, 0.12, 0.27]
 h = 0.1
@@ -35,7 +35,7 @@ print(round(impulse, 3))`,'5.5','The areas are 1.0 and 4.5 N·s. Equal weights o
   worked:[
     ex('Resolve a small reversal','A probe reports positions of 20.01 and 19.99 mm, 0.02 s apart. Each position is uncertain by ±0.02 mm. Does the record establish negative average velocity?',[
       t('The nominal difference is −0.02 mm, giving −1 mm/s. The numerator error can be as large as 0.04 mm.'),
-      t('The possible speed interval is −1 ± 2 mm/s. A small positive velocity remains consistent with the readings.')],
+      t('The signed average velocity can range from −3 to +1 mm/s. A speed, being a magnitude, cannot be negative. A small positive velocity remains consistent with the readings.')],
       'Neither zero velocity nor a particular direction can be ruled out.'),
     ex('Separate two directions of work','Along a positive displacement from 0 to 0.3 m, force starts at +12 N, reaches zero at 0.1 m and ends at −6 N. Assume linear variation on each interval.',[
       t('Integrate with respect to displacement. The first triangle contributes +0.6 J. The second contributes −0.6 J.'),
@@ -53,14 +53,14 @@ print(round(impulse, 3))`,'5.5','The areas are 1.0 and 4.5 N·s. Equal weights o
     decide('Time stamps are 0, 0.1 and 0.5 s. For smooth motion, which location is naturally centered under the secant that uses only the outer samples?',[
       ['0.10 s','That is an interior reading but the outer samples are unequally spaced about it.'],['0.50 s','This would locate a backward estimate at the last point.'],['0.25 s','Each endpoint is 0.25 s away.']],2,'Average the two endpoint times.',[t('The secant is symmetric about (0 + 0.5)/2 = 0.25 s. It gives an interval average and a centered estimate for that time.')],'The exact average need not equal the instantaneous velocity at the midpoint.')
   ],
-  assignment:assignment('Audit a force record with a second sensor','A 4 kg trolley starts at 0.30 m/s. The only horizontal force, in N, is recorded as [0, 12, 8, 0] at [0, 0.1, 0.3, 0.5] s. The encoder reports a final velocity of 1.08 m/s. Assume an exact initial velocity and mass. Bound any constant force offset by 0.4 N and the final encoder error by 0.01 m/s.',[
+  assignment:assignment('Audit a force record with a second sensor','A 4 kg trolley starts at +0.30 m/s along a horizontal rail. The only horizontal force, in N, is recorded as [0, 12, 8, 0] at [0, 0.1, 0.3, 0.5] s. The encoder reports +1.08 m/s at the final time. Treat the times, mass and initial velocity as exact. Neglect all errors other than the two bounds below. Bound any constant force offset by 0.4 N and the final encoder error by 0.01 m/s.',[
     'Write a trapezoid function that rejects repeated times and mismatched list sizes. Check it on an affine force law sampled at the given times.',
     'Integrate the record and predict the final velocity using the impulse balance.',
     'Assume piecewise linear force between samples. Decide whether the stated errors could explain the two readings. State one way to test the interpolation assumption.'
   ],[
     t('For an affine test F = 2 + 4t in SI units, the exact impulse over 0.5 s is 1.5 N·s. For the supplied record the strips are 0.6, 2.0 and 0.8 N·s.'),
     t('The total 3.4 N·s changes the speed by 0.85 m/s. The predicted 1.15 m/s exceeds the reported final velocity by 0.07 m/s.'),
-    t('A constant offset contributes at most 0.4 × 0.5/4 = 0.05 m/s. With the encoder allowance the maximum discrepancy is 0.06 m/s. Investigate an omitted force or sample the force at shorter intervals and compare integrated results.')
+    t('The constant offset contributes at most 0.4 × 0.5/4 = 0.05 m/s. This permits final velocities of 1.10 to 1.20 m/s. The encoder allows 1.07 to 1.09 m/s. The intervals are disjoint by 0.01 m/s. Investigate an omitted force or sample the force at shorter intervals and compare integrated results.')
   ]),
   readings:[fnc('Finite differences','finitediffs','Check where the first-order and centered formulas evaluate the derivative.'),fnc('Numerical integration','python/integration','Reconcile the endpoint weights with a sum of adjacent trapezoids.')]
 } satisfies Week

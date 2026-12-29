@@ -24,11 +24,11 @@ export default {
       {text:'The center can keep moving uniformly while the parts spring apart or stick together. Internal forces cancel in total momentum. Their work need not cancel, because the parts can move through different displacements.'},
     ]},
     {title:'Which collision model closes the equations?',steps:[
-      {text:'In a straight collision with negligible external impulse there is one momentum equation. Two unknown final speeds need one more condition. A latch can impose a common final velocity. An elastic impact preserves total kinetic energy as well as momentum.'},
-      {text:'For two bodies approaching along a line with initial velocities u₁ greater than u₂, the coefficient of restitution e compares relative separation and approach speeds. Write v for final velocities. The relation describes that line of impact.',math:String.raw`v_2-v_1=e(u_1-u_2)`},
+      {text:'In a straight collision with negligible external impulse there is one momentum equation. Two unknown signed final velocities need one more condition. A latch can impose a common final velocity. An elastic impact preserves total kinetic energy as well as momentum.'},
+      {text:'Choose positive along the line from body 1 toward body 2 at contact. With signed initial velocities u₁ > u₂ the gap is closing. The coefficient of restitution e compares relative separation and approach speeds. Write v for final velocities. The relation describes that line of impact.',math:String.raw`v_2-v_1=e(u_1-u_2)`},
       {text:'For an ordinary passive central impact, e lies from zero to one. The elastic case has e = 1. In a perfectly inelastic straight impact the bodies move together. The latter case has the greatest kinetic energy loss compatible with their shared total momentum.'},
       {text:'To see why, split the kinetic energy into center motion and relative motion. Expand the right side using the mass-weighted velocity and collect the two original kinetic energies.',math:String.raw`K=\tfrac12 M V_{\rm cm}^2+\tfrac12\frac{m_1m_2}{M}(v_1-v_2)^2`},
-      {text:'In the plane, write two momentum equations. An elastic condition adds one scalar equation. Without another datum such as a measured direction or a contact normal, two unknown outgoing velocity vectors usually remain undetermined.'},
+      {text:'In the plane, write two momentum equations. An elastic condition adds one scalar equation. Two unknown outgoing velocity vectors usually remain undetermined. For two smooth pucks the contact impulse acts along their common normal. If that normal is known and the pucks are closing, retain each tangential component and solve a one-dimensional elastic collision along the normal.'},
     ]},
     {title:'When mass leaves the carrier',steps:[
       {text:'A cart on a smooth track ejects grains horizontally to the rear at a fixed speed c relative to the cart. Following only the cart and remaining cargo changes which material belongs to the system. Instead follow the whole initial group for one short interval, including the grains that leave.'},
@@ -117,7 +117,7 @@ export default {
       {text:'The force-weighted mean time is the first moment of the force record divided by its impulse. Let A be the peak force, b the time of its peak and T the total duration. The rising segment is At/b and the falling segment is A(T − t)/(T − b). The factor A cancels.',math:String.raw`\bar t=\frac{\int_0^b t^2/b\,dt+\int_b^T t(T-t)/(T-b)\,dt}{T/2}=\frac{b+T}{3}`},
       {text:'The force-weighted time is 11/3 ms. Thus the contact contribution to the integral is −1.300 N·s times 4.3333 ms. The steady pull adds −4.00 N times T²/2. With times converted to seconds, A advances 0.012477 m.'},
       {text:'The external work is −0.04991 J. Initial translational energy is 2.310 J and final translational energy is 0.69489 J. The bumper accounts for 2.310 − 0.04991 − 0.69489 = 1.5652 J removed from translation. These data cannot separate heat from deformation or vibration.'},
-      {text:'Impulse alone would still fix the final velocities and translational energy change. Without the timing of that impulse or a displacement measurement, the external work and the internal energy transfer cannot be separated.'},
+      {text:'If the contact impulse and the 8.00 ms duration remain known, the pull impulse is still −0.032 N·s. Both final velocities and the translational energy change are then fixed. If the duration is also lost, the pull impulse is unknown. Without the timing of that impulse or a displacement measurement, the external work and the internal energy transfer cannot be separated.'},
     ],
   },
   readings:[

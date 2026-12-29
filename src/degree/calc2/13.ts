@@ -26,7 +26,7 @@ export default {
           math: String.raw`f(x)=a_0+\sum_{n=1}^{\infty}a_n(x-c)^n`,
         },
         {
-          text: 'Suppose the series converges at a point a distance d from its center. Its individual terms there must be bounded. At any smaller distance, multiply this bound by a decaying geometric factor.',
+          text: 'Suppose the series converges at a point a positive distance d from its center. Its individual terms there must be bounded. At any smaller distance, multiply this bound by a decaying geometric factor.',
           math: String.raw`|a_n(x-c)^n|\le M\left(\frac{|x-c|}{d}\right)^n,\quad |x-c|<d`,
         },
         {
@@ -146,7 +146,7 @@ export default {
           math: String.raw`a_{k+1}=\frac{a_{k-1}}{k+1},\qquad y=z+\frac{z^3}3+\frac{z^5}{15}+\frac{z^7}{105}+\cdots`,
         },
         {
-          text: 'From a term of odd degree j to its successor, the magnitude ratio is |z|²/(j + 2). This tends to zero for every fixed nonzero z. The series therefore converges everywhere, and differentiation verifies the slope rule. At zero it has the required value.',
+          text: 'From a term of odd degree j to its successor, the magnitude ratio is |z|²/(j + 2). This tends to zero for every fixed nonzero z. The series therefore converges everywhere, and differentiation verifies the slope rule. At zero it has the required value. To check uniqueness, let h be the difference of any two solutions. Then h′ = zh and h(0) = 0. By the product rule h(z) exp(−z²/2) has derivative zero and starts at zero, so the two solutions agree.',
         },
         {
           text: 'At z = 0.5 the first three terms give 0.54375. The first missing term has degree seven. All later ratios are at most 0.25/9. Bound the positive tail geometrically.',
@@ -171,7 +171,7 @@ export default {
         {
           value: 1,
           feedback:
-            'One is the allowed magnitude of the geometric ratio at the boundary. Translate the ratio back to x.',
+            'One is the critical magnitude of the geometric ratio. The ratio must be strictly smaller for convergence. Translate that condition back to x.',
         },
       ],
       hint: 'Write the entire nth term as one quantity raised to n.',
@@ -328,7 +328,7 @@ export default {
         math: String.raw`P_5(z)=1+2z+3z^2+4z^3+5z^4+6z^5`,
       },
       {
-        text: 'At 0.40 the same series and remainder formula remain valid, but the positive degree-five tail exceeds 0.05. The original polynomial no longer meets the tolerance.',
+        text: 'On the doubled interval, 0.40 still lies within the radius. The same positive-tail argument puts the largest error there. Degree five gives an error of about 0.05234, well over 0.001. If the longer range is needed, the same formula gives about 0.002039 at degree nine and 0.0008855 at degree ten. Ten is the first degree to meet the longer-range requirement.',
       },
     ],
   },

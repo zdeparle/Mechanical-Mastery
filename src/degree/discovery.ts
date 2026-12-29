@@ -1,5 +1,7 @@
 import {courses,findCourse,href} from './catalog'
 import {investigations} from './investigations'
+import {extended} from './extended'
+import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {topics} from './topics'
 
@@ -102,6 +104,11 @@ for(const r of investigations){
   const subject=findCourse(r.course)!
   indexed.push({course:r.course,href:labUrl(r),title:r.title,caption:subject.title+' · Week '+r.week+' · Investigation',
     words:[clean(r.title),'investigation data lab',clean(openingTitle(r.course,r.week)),wordsFor(r.course)],order:indexed.length})
+}
+for(const r of extended){
+  const subject=findCourse(r.course)!
+  indexed.push({course:r.course,href:caseUrl(r),title:r.title,caption:subject.title+' · Week '+r.week+' · Extended problem',
+    words:[clean(r.title),'extended problem case study',clean(openingTitle(r.course,r.week)),wordsFor(r.course)],order:indexed.length})
 }
 function openingTitle(course:string,week:string){
   return topics.find(([id,w])=>course===id&&week===w)?.[2]??''

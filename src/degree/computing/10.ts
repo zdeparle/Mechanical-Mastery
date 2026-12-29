@@ -53,7 +53,7 @@ print(a, b)`,'81.25 87.5','The tested speeds are 75, 87.5 and 81.25 rad/s. The f
   ],
   practice:[
     num('The force residual r(x) = 18 − x² is evaluated with x in mm. Starting at [2, 6] mm, make one bisection update and report the midpoint of the new bracket.','New midpoint','mm',5,.001,'First test x = 4 mm.',[t('At 4 the residual is +2. Keep [4, 6], whose midpoint is 5 mm.')],'The new midpoint need not have a smaller absolute residual than the last tested point.',[[4,'That is the trial used to select the new interval.']]),
-    num('A continuous residual starts with opposite signs at 10 and 42 rad/s. Assume there is a unique root. After six halvings, what is the guaranteed upper bound on the error of the new midpoint?','Error bound','rad/s',.25,.0001,'Find the new width, then halve it once more.',[t('The final width is 32/64 = 0.5 rad/s. The midpoint is at most 0.25 rad/s from either end.')],'Any point in the interval satisfies that distance bound.',[[.5,'You found the full width.']]),
+    num('A continuous residual starts with opposite signs at 10 and 42 rad/s. Assume there is a unique root. After six halvings, what is the guaranteed upper bound on the error of the new midpoint?','Error bound','rad/s',.25,.0001,'Find the new width, then halve it once more.',[t('The final width is 32/64 = 0.5 rad/s. The midpoint is at most 0.25 rad/s from either end.')],'The root can lie anywhere in the bracket. Its distance from the midpoint cannot exceed 0.25 rad/s. An endpoint estimate could miss by 0.50 rad/s.',[[.5,'You found the full width.']]),
     decide('A calibration residual is continuous on [0, 8] mm and positive at both ends. What follows from those endpoint values alone?',[
       ['The interval contains no zero.','A pair of crossings can leave the signs unchanged.'],['An interior zero is possible.','A squared distance to 3 mm is one example.'],['There is exactly one zero.','A positive constant is a counterexample.']],1,'Sketch a bowl and a horizontal line with the same two endpoint heights.',[t('Same-sign endpoints neither establish a root nor rule one out. A separate monotonicity argument or extra samples can change the diagnosis.')],'The sign-changing bracket test is sufficient under continuity.'),
     num('A drive supplies 9 − 0.03ω N·m and a brake absorbs 4 + 0.02ω N·m with ω in rad/s. Use the linear laws from 0 to 120 rad/s. Find the speed at zero net torque.','Speed','rad/s',100,.01,'Subtract the whole brake expression.',[t('The net torque is 5 − 0.05ω. Set it equal to zero to obtain 100 rad/s.')],'Both torques are 6 N·m there.')
@@ -64,8 +64,42 @@ print(a, b)`,'81.25 87.5','The tested speeds are 75, 87.5 and 81.25 rad/s. The f
     'Compare the numerical tolerance with the spread due to the uncertain intercept. Explain why these two errors deserve separate entries in the report.'
   ],[
     t('At 0 the residual is positive. At 100 even the largest intercept gives a negative residual. Its derivative is strictly negative across the interval. Thirteen halvings make the midpoint bound 50/8192 ≈ 0.00610 rad/s.'),
-    t('An independent quadratic solution is −20 + √(400 + 1000c) for intercept c in N·m. At 7.8, 8.0 and 8.2 the speeds are about 70.554, 71.652 and 72.736 rad/s.'),
-    t('The roughly 2.18 rad/s physical range dwarfs the numerical interval. To test reversed signs, negate the residual and confirm the same bracket. Treat any nonfinite trial as a failed solve.')
+    t('Thirteen halvings give midpoints 70.55054, 71.64917 and 72.73560 rad/s for intercepts 7.8, 8.0 and 8.2 N·m. For an independent check, solve the quadratic. The positive root −20 + √(400 + 1000c) gives 70.55385, 71.65151 and 72.73618 rad/s respectively. Each lies within 0.00611 rad/s of its midpoint.'),
+    t('The roughly 2.18 rad/s physical range dwarfs the numerical interval. To test reversed signs, negate the residual and confirm the same bracket. Treat any nonfinite trial as a failed solve.'),
+    py('For a continuous residual over finite ordered endpoints, compare signs directly. A nonfinite trial is an error. Only a genuine zero collapses the bracket to one point.',
+`from math import isfinite
+
+def bracket(f, lo, hi, steps):
+    if not (isfinite(lo) and isfinite(hi) and lo < hi):
+        raise ValueError("Check endpoints")
+    a, b = f(lo), f(hi)
+    if not (isfinite(a) and isfinite(b)):
+        raise ValueError("Nonfinite endpoint")
+    if a == 0 or b == 0:
+        x = lo if a == 0 else hi
+        return x, x
+    if (a > 0) == (b > 0):
+        raise ValueError("No sign change")
+    for _ in range(steps):
+        m = lo/2 + hi/2
+        if m == lo or m == hi:
+            break
+        c = f(m)
+        if not isfinite(c):
+            raise ValueError("Nonfinite trial")
+        if c == 0:
+            return m, m
+        if (c > 0) == (a > 0):
+            lo, a = m, c
+        else:
+            hi, b = m, c
+    return lo, hi
+
+def torque(w):
+    return 8 - 0.04*w - 0.001*w*w
+
+a, b = bracket(torque, 0, 100, 13)
+print(round((a+b)/2, 5), round((b-a)/2, 5))`,'71.64917 0.0061','The printed values are midpoint and half-width in rad/s. Try f(x) = x − 2 on [2, 5] and [3, 5] to distinguish an endpoint zero from a broken bracket.')
   ]),
   readings:[fnc('The rootfinding problem','rootproblem','Identify which data define the equation and which quantity is the unknown.'),fnc('Conditioning','conditioning','Relate a small derivative to uncertainty in the location of a zero.')]
 } satisfies Week

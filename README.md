@@ -14,6 +14,8 @@ To work on paper, open a week and select **Print blank worksheet**. To find a wo
 
 Try a [data investigation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#investigations). Predict how a moving camera will affect a measured trajectory, reserve observations to test the prediction and save a report. The [course guide](docs/degree.md#working-with-supplied-data) explains how to fit a line, download the synthetic data or work on paper.
 
+Try a two-part problem after week seven or fourteen. [Balance a curved rail](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/case-07) in Calculus II or [keep a sample on a moving shuttle](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/case-07) in Physics I. Write an argument, check the result, then test your reasoning under new conditions. All 34 subjects also have two midterm and two final forms. The [senior design notebook](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/senior-design) brings 28 weeks of decisions and the evidence for each revision together.
+
 ## Run the workshop
 
 Use Node 24 and npm. A clean installation uses the committed lockfile.

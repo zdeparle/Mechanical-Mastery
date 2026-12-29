@@ -216,7 +216,7 @@ export default {
         {
           value: 2,
           feedback:
-            'Both pieces are positive. The integral on the negative interval contributes additional area.',
+            'Two is the area on the negative interval. Integrate from a positive cutoff to 4 as well, then take that cutoff to zero.',
         },
         {
           value: 4,
@@ -226,7 +226,7 @@ export default {
       hint: 'Set u = −x on the negative interval, then integrate the same positive power law twice.',
       solution: [
         {
-          text: 'On the left use u from 1 toward zero and reverse the bounds. On the right use x approaching zero from above. Each contribution has its own finite limit.',
+          text: 'On the left let u = −x so that reversing the limits cancels the minus sign from dx. The interval from −1 to −a contributes 2(1 − √a). On the right integrate from b to 4 to get 2(2 − √b). Each contribution has its own finite limit.',
           math: String.raw`\lim_{a\downarrow0}2(1-\sqrt a)+\lim_{b\downarrow0}2(2-\sqrt b)=6`,
         },
       ],
@@ -333,14 +333,14 @@ export default {
         text: 'The omitted tail is 20 exp(−T/2) J. Solving the inequality gives a cutoff of at least 16.5881 s. Use T = 17 s, leaving about 0.004069 J unmeasured.',
       },
       {
-        text: 'The maximum absolute fourth derivative occurs at zero and is 10/16 W/s⁴. The panel bound is about 31.512 before rounding.',
+        text: 'Every differentiation of the exponential multiplies by −1/2 per second. The maximum absolute fourth derivative occurs at zero and is 10/16 W/s⁴. With h = 17/n seconds, the Simpson bound K₄(17 s)h⁴/180 now contains five powers of 17. Solving for n gives a lower bound of about 31.512 before rounding.',
         math: String.raw`n\ge\left(\frac{(10/16)\,17^5}{180(0.005)}\right)^{1/4}`,
       },
       {
         text: 'Choose 32 panels and 33 readings with spacing 0.53125 s. The Simpson bound is about 0.004702 J. Together with the tail it gives an error ceiling of about 0.008771 J before rounding.',
       },
       {
-        text: 'The weighted sum is about 19.996479 J. Against the exact 20 J, the observed error is about 0.003521 J. Opposite signs partially cancel here. The guarantee allows either sign.',
+        text: 'At the 33 nodes use Pᵢ = 10 exp(−17i/64) W, i = 0 through 32. Multiply the sum with weights 1, 4, 2, …, 4, 1 by (17/32)/3 seconds to obtain 19.996479 J. The finite-window value is about 19.995931 J, so the quadrature overestimates it by about 0.000548 J. This partially offsets the omitted tail. The error against the full 20 J is about 0.003521 J. The guarantee allows either sign.',
       },
       {
         text: 'If each reading were uncertain by at most δ W, the positive quadrature weights sum to 17 s and could add as much as 17δ J. The two existing bounds consume about 0.00877104 J. The remaining allowance divided by 17 s permits about 72.29 μW of absolute error per sample with this grid.',

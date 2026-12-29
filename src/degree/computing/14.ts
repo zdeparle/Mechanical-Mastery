@@ -55,14 +55,52 @@ print(out_j, in_j, round(100*out_j/in_j, 2))`,'300.0 410.0 73.17','Output areas 
     decide('A repeated drive cycle imports 1000 J and returns 980 J through the electrical port. A small measurement offset could change either total by 15 J. Which reporting choice is defensible?',[
       ['Round the net 20 J down to zero.','The data do not establish exactly zero energy.'],['Report both totals and show the uncertainty of the difference.','The difference can change sign under the stated bounds.'],['Use the net energy as a precise denominator.','An uncertain quantity near zero makes the ratio unstable.']],1,'Take the lowest allowed import and the largest allowed return.',[t('Without correlation information a conservative difference spans −10 to +50 J. Report any assumption of a shared error separately.')],'A positive nominal net value gives no guarantee on its sign here.')
   ],
-  assignment:assignment('Hand off the winding-drive analysis','For a motoring run, the synchronized rows are time [0, 1, 2, 4, 5] s, speed [0, 300, 600, 300, 0] rpm, torque [0, 2, 2, 2, 0] N·m and terminal power [20, 90, 160, 90, 20] W. Treat power as linear between rows. Torque readings may share an unknown constant offset bounded by 0.05 N·m. Take speed, power and time as exact for this exercise. The target is at least 70% over the whole run.',[
+  assignment:assignment('Hand off the winding-drive analysis','For a motoring run, the synchronized rows are time [0, 1, 2, 4, 5] s, speed [0, 300, 600, 300, 0] rpm, torque [0, 2, 2, 2, 0] N·m and terminal power [20, 90, 160, 90, 20] W. Compute possible shaft powers at each row from speed and corrected torque. Treat shaft and terminal power as linear between rows. Torque readings share an unknown constant offset bounded by 0.05 N·m. Take speed, terminal power and time as exact. The target is at least 70% over the whole run.',[
     'Submit a reproducible script with source data, declared units, boundary and signs. Demonstrate a constant-power check and deliberate failures for duplicate times, a missing torque and mismatched channel lengths.',
     'Report shaft power at every row, energies at both ports, the nominal ratio and the difference. Verify one interval by hand.',
     'Find the range of ratios consistent with the torque offset. Decide whether the target is established. Write one sentence explaining what the energy difference can establish about heat.'
   ],[
     t('The shaft power series is [0, 20π, 40π, 20π, 0] W. The interval from 2 to 4 s contributes 60π J. The four output strips sum to 110π ≈ 345.575 J. Input strips sum to 55 + 125 + 250 + 55 = 485 J.'),
-    t('The nominal ratio is about 71.25% and the difference is about 139.43 J. The integrated speed is 55π rad, so the largest energy shift is 0.05 × 55π ≈ 8.64 J.'),
-    t('The ratio ranges from about 69.47% to 73.03%. The lower bound misses the target. The data alone cannot separate heat released during the run from thermal energy retained at the end or other transfers.')
+    t('The nominal ratio is about 71.25%. Subtract the unrounded output to get 485 − 110π = 139.4248… J, or 139.42 J to two decimal places. Trapezoid weights applied to the speed column give 55π rad. Adding a common torque correction δ therefore shifts the integrated output by δ × 55π J when δ is in N·m.'),
+    t('The ratio ranges from about 69.47% to 73.03%. The lower bound misses the target. The data alone cannot separate heat released during the run from thermal energy retained at the end or other transfers.'),
+    py('Use synchronized measurements and reject damaged input before combining columns. Positive shaft output leaves the drive. The correction d is added to every torque in N·m.',
+`from math import isfinite, pi
+
+def energy(t, p):
+    if len(t) < 2 or len(p) != len(t):
+        raise ValueError("Check column lengths")
+    if any(b <= a for a, b in zip(t, t[1:])):
+        raise ValueError("Time must increase")
+    return sum((b-a)*(p[i]+p[i+1])/2
+               for i,(a,b) in enumerate(zip(t, t[1:])))
+
+def study(t, rpm, torque, watts, d):
+    if not len(t) == len(rpm) == len(torque) == len(watts):
+        raise ValueError("Mismatched channels")
+    if any(v is None or not isfinite(v)
+           for v in [*t, *rpm, *torque, *watts, d]):
+        raise ValueError("Missing or invalid sample")
+    shaft = [(u+d)*2*pi*w/60 for u,w in zip(torque, rpm)]
+    supplied = energy(t, watts)
+    if supplied <= 0:
+        raise ValueError("Need positive input")
+    return 100*energy(t, shaft)/supplied
+
+t = [0, 1, 2, 4, 5]
+rpm = [0, 300, 600, 300, 0]
+torque = [0, 2, 2, 2, 0]
+watts = [20, 90, 160, 90, 20]
+assert energy(t, [20]*len(t)) == 100
+for bad in [([0,1,2,2,5], rpm, torque),
+            (t, rpm, [0,2,None,2,0]),
+            (t, rpm[:-1], torque)]:
+    try:
+        study(*bad, watts, 0)
+    except ValueError:
+        continue
+    raise AssertionError("Invalid record accepted")
+print([round(study(t, rpm, torque, watts, d), 2)
+       for d in (-0.05, 0, 0.05)])`,'[69.47, 71.25, 73.03]','The constant-power assertion checks integration. Each damaged record must raise ValueError or the final print is never reached. The three outputs are lower, nominal and upper percentages.')
   ]),
   readings:[pythonDoc('Reading and writing files','inputoutput','Plan a machine-readable record with units, inputs and outputs.'),library('Unit testing','unittest','Identify a suitable equality check and an exception check for the handoff script.')]
 } satisfies Week

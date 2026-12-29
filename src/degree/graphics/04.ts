@@ -43,11 +43,11 @@ export default {
   ],
   assignment:assignment('Rescue the cover clearance','A machined cavity is 50.00 ± 0.06 mm wide. A slider is 47.80 ± 0.05 mm wide. A separate removable strip is 2.00 ± 0.04 mm thick. The assembled gap must be at least 0.10 mm and at most 0.40 mm. Assume parallel faces, no thermal changes and freely combinable part limits.',[
     'Make a section sketch and close a signed loop through the actual bearing surfaces. Report nominal, minimum and maximum gaps.',
-    'Keep all tolerance widths fixed. Find every nominal strip thickness that can meet both requirements. Explain the significance of the width of your answer interval.',
-    'Propose one change that provides 0.02 mm additional margin at both limits. State which additional manufacturing capability would be needed.'
+    'For the nominal adjustment, keep all tolerance widths fixed. Find every nominal strip thickness that can meet both requirements. Explain the significance of the width of your answer interval.',
+    'Now allow one tolerance width to change. Propose a revision that adds 0.02 mm of margin at both limits. State which manufacturing capability would need verification.'
   ],[
     t('Subtract the slider and strip from the available width. The gap is 0.20 ± 0.15 mm, so the range is 0.05 to 0.35 mm. The lower requirement fails.'),
-    t('To fit a 0.30 mm wide gap range inside [0.10, 0.40] mm, the nominal gap must be exactly 0.25 mm. The nominal strip is forced to 50.00 − 47.80 − 0.25 = 1.95 mm. There is no reserve.'),
+    t('With nominal strip thickness t, the two limits require 2.20 − t − 0.15 ≥ 0.10 and 2.20 − t + 0.15 ≤ 0.40. The first requires t ≤ 1.95 mm and the second t ≥ 1.95 mm. This leaves one nominal gap of 0.25 mm. The nominal strip is forced to 50.00 − 47.80 − 0.25 = 1.95 mm. There is no reserve.'),
     t('For instance, hold the strip at 1.95 ± 0.02 mm instead. The resulting gap is [0.12, 0.38] mm. Verify the ability to produce and measure that tighter thickness. A process change may be needed.')
   ]),
   readings:[reading('Iowa State · Limit dimensioning','https://home.engineering.iastate.edu/~jcshahan/Technical%20Graphics/113_1_LimitDim-Basic.pdf#page=4','Read the upper limit, lower limit and full tolerance from two different callout formats.'),reading('Engineering LibreTexts · Dimensioning and tolerancing','https://eng.libretexts.org/Courses/Western_Technical_College/Inventor_Parametric_Design%3A_Level_1_%28Bahl%29/01%3A_Technical_Drawings/1.01%3A_Understanding_Technical_Drawings/1.1.06%3A_Dimensioning_and_Tolerancing','Identify a dimension that controls function and a dimension that could be derived.')]

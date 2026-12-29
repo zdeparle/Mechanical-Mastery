@@ -44,7 +44,7 @@ export default {
       title: 'Put an integral on each side of the remainder',
       steps: [
         {
-          text: 'Suppose f is continuous, positive and decreasing from some index onward and f(n) = aₙ. Compare each unit-width rectangle with the curve beside it. The right rectangle is lower and the left rectangle is higher.',
+          text: 'Suppose f is continuous, positive and decreasing from some index onward and f(n) = aₙ. Compare each unit-width rectangle with the curve beside it. On [n, n + 1] the rectangle of height f(n) lies above the curve, while on [n − 1, n] it lies below. Thus the term f(n) is bounded below by the integral on its right and above by the integral on its left.',
         },
         {
           text: 'After keeping terms through N within that decreasing range, the omitted terms start at N + 1. The two integrals bracket the same sum. Convergence of the integral and the series agree.',
@@ -66,7 +66,7 @@ export default {
           math: String.raw`L_{\rm ratio}=\lim_{n\to\infty}\frac{a_{n+1}}{a_n},\qquad L_{\rm root}=\lim_{n\to\infty}\sqrt[n]{a_n}`,
         },
         {
-          text: 'A limit below one gives an eventual geometric upper bound. A limit above one, including positive infinity, forces failure of the term test. A limit of one leaves both outcomes possible.',
+          text: 'When the limit L is below one, choose q strictly between L and one. For a root test, eventually the nth root is below q, so aₙ ≤ qⁿ. For a ratio test, eventually every new term is at most q times the previous one. Both comparisons give a convergent geometric ceiling. A limit above one, including positive infinity, forces failure of the term test. A limit of one leaves both outcomes possible.',
         },
         {
           text: 'To certify a numerical tail using ratios, establish a specific q below one for every ratio starting at the first omitted term. The limiting ratio alone may be too small for the current index.',
@@ -320,7 +320,7 @@ export default {
         text: 'The lower value is 45/96² = 0.0048828125 micrometers. The bracket midpoint is about 0.00493448 micrometers, with error at most 0.00005167 micrometers after rounding the ceiling upward.',
       },
       {
-        text: 'For p = 2.5 solve 60/N^(3/2) ≤ 0.005. The first certified count is 525. At 524 the bound is about 0.0050021. A change in decay rate matters even though both sums converge.',
+        text: 'For p = 2.5 solve 60/N^(3/2) ≤ 0.005, or N ≥ 12000^(2/3). At 524 modes the bound is about 0.0050021 μm. At 525 it is about 0.00498784 μm, so 525 is the first certified count. The previous bound alone cannot prove that 524 modes would miss the actual tolerance. A change in decay rate matters even though both sums converge.',
       },
       {
         text: 'Each calculation bounds the omission under its assumed infinite model. Deciding which exponent describes an actual structure requires separate evidence about the high modes.',

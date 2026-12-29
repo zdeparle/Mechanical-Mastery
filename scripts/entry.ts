@@ -22,9 +22,13 @@ export async function publicEntry(){
     }
     if(type==='courses'){
       include('src/degree/Courses.tsx')
-      if(id&&mode?.startsWith('lab-')){
+      if(id==='senior-design')include('src/degree/project/Notebook.tsx')
+      else if(id&&mode?.startsWith('lab-')){
         include('src/degree/labs/Investigation.tsx')
         include('src/degree/labs/'+id+'/'+mode.slice(4)+'.ts')
+      }else if(id&&mode?.startsWith('case-')){
+        include('src/degree/cases/Extended.tsx')
+        include('src/degree/cases/'+id+'/'+mode.slice(5)+'.ts')
       }else if(id&&mode){
         include('src/degree/WeekReader.tsx')
         include('src/degree/'+id+'/'+mode+'.ts')

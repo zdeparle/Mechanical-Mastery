@@ -1,7 +1,9 @@
 import {buildOffline} from './offline'
+import {extended} from '../src/degree/extended'
+import {caseUrl} from '../src/degree/cases/record'
 import {investigations} from '../src/degree/investigations'
 import {labUrl} from '../src/degree/labs/record'
-import {CatalogReading,CourseReading,WeekReading,LabReading} from './course-reading'
+import {CatalogReading,CourseReading,WeekReading,LabReading,ExtendedReading,DesignReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
@@ -34,7 +36,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<title>'+escape(title)+' · Mechanical Mastery</title>',
     '<meta name="description" content="'+escape(description)+'">',
     '<meta property="og:title" content="'+escape(title)+' · Mechanical Mastery">',
-    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:lab-)?\d\d$/.test(path)?'article':'website')+'">',
+    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:(?:lab|case)-)?\d\d$/.test(path)?'article':'website')+'">',
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
@@ -114,6 +116,7 @@ for(const s of skills){
     <a href={path}>Try the lesson</a>
   </>)
 }
+await page('/courses/senior-design','Senior design notebook','Follow the archive scanner across two terms, from the project charter to the final defense.',<DesignReading/>)
 await page('/courses','Undergraduate coursework','Start with Calculus II and Physics I. Explore the eight-term engineering sequence.',<CatalogReading/>)
 for(const course of courses){
   const rows=weeks.filter(w=>w.course===course.id)
@@ -130,6 +133,12 @@ for(const row of investigations){
   const course=courses.find(c=>c.id===row.course)!
   await page(labUrl(row),row.title+' · '+course.title,lab.question,
     <LabReading course={course} row={row} lab={lab}/>)
+}
+for(const row of extended){
+  const problem=await row.read()
+  const course=courses.find(c=>c.id===row.course)!
+  await page(caseUrl(row),row.title+' · '+course.title,problem.setup,
+    <ExtendedReading course={course} row={row} problem={problem}/>)
 }
 await page('/404','Page not found','This page is not in this edition.',<><h1>Page not found</h1><a href="/learn">Find a lesson</a></>)
 await writeFile('dist/handbook.json',JSON.stringify(parseHandbook(handbook)))

@@ -20,7 +20,7 @@ export default {
     {title:'Find the event before the range',steps:[
       {text:'Model the flight of a compact object over a short distance with uniform downward gravity, no air resistance and no contact after release. Let g be a positive magnitude. Integrate each component starting at release.',math:String.raw`\begin{aligned}\mathbf a&=(0,-g)\\\mathbf v(t)&=(v_{0x},v_{0y}-gt)\\x(t)&=x_0+v_{0x}t\\y(t)&=y_0+v_{0y}t-\tfrac12 gt^2\end{aligned}`},
       {text:'To reach a horizontal plane at a signed height change Δy, the vertical equation must have a real, nonnegative time in the flight interval. The discriminant measures the square of the vertical speed there.',math:String.raw`t_{\pm}=\frac{v_{0y}\pm\sqrt{v_{0y}^2-2g\Delta y}}{g}`},
-      {text:'Two positive roots correspond to upward and downward passages. At a repeated root the trajectory just grazes the height. A floor or obstacle encountered earlier ends free flight. Only after choosing the event can you place it horizontally.'},
+      {text:'For two distinct positive roots, substituting t₋ into vᵧ = v₀ᵧ − gt gives the positive square root of the discriminant. Substituting t₊ gives its negative. The earlier crossing goes up and the later one comes down. At a repeated root the trajectory just grazes the height. A floor or obstacle encountered earlier ends free flight. Only after choosing the event can you place it horizontally.'},
       {text:'For an upward launch and a return to the original level the later root is twice the time to the apex. Multiplying it by the horizontal component gives the familiar range law. A different landing elevation changes both the time and the best launch angle.',math:String.raw`R=\frac{v_0^2\sin(2\theta)}{g}\quad(\Delta y=0)`},
     ]},
     {title:'An observer on the tray',steps:[
@@ -39,7 +39,7 @@ export default {
       {text:'The vertical motion reaches 4.9 m above release after 1.0 s, so the specified height lies below the apex. Set u equal to time in seconds.',math:String.raw`4.9u^2-9.8u+3.675=4.9(u-0.5)(u-1.5)=0`},
       {text:'The two vertical velocities are +4.9 and −4.9 m/s. Only the second corresponds to entry from above. Horizontal speed stays constant, placing the collector 9.0 m from the nozzle.'},
     ],check:'A collector only 3.0 m away is at the upward crossing. The two offsets average to 6.0 m, directly below the apex.'},
-    {title:'Aim a survey boat across a current',prompt:'A boat can maintain 5.0 m/s relative to water flowing 3.0 m/s downstream. The banks are parallel and 160 m apart. Find the heading to land directly opposite. Would it also give the shortest crossing time?',steps:[
+    {title:'Aim a survey boat across a current',prompt:'Water flows uniformly downstream at 3.0 m/s between straight parallel banks 160 m apart. A boat holds a fixed heading and a speed of 5.0 m/s relative to the water. Find the heading to land directly opposite. Would it also give the shortest crossing time?',steps:[
       {text:'Choose x downstream and y across. To eliminate downstream drift, spend 3.0 m/s of the velocity component upstream. The remaining perpendicular component follows from the fixed speed through the water.',math:String.raw`v_y=\sqrt{5^2-3^2}=4\,\mathrm{m/s}`},
       {text:'Head 36.87° upstream from straight across, since the sine of the angle is 3/5. The crossing takes 40 s. To minimize time with a free landing point, direct the entire 5.0 m/s across. The time falls to 32 s but the boat drifts 96 m downstream.'},
     ],check:'A current as fast as the boat would consume the entire available speed just to cancel drift, leaving no way to reach the opposite point.'},
@@ -97,9 +97,9 @@ export default {
       'The original receiver has d = 2.50 m and b = 0.20 m. At the lower height, identify the worst miss and determine whether changing d alone can restore full coverage.',
     ],
     review:[
-      {text:'Write U for the cart speed in m/s and h for the positive drop in meters. Flight time depends on the vertical launch alone. The package gains horizontally on the receiver at U + 1.50 m/s.',math:String.raw`t=\frac{4.90+\sqrt{4.90^2+19.6h}}{9.80}\,\mathrm s`},
+      {text:'Let U be the cart speed in m/s and h the nonnegative drop in meters. The descending root solves −h = 4.90t − 4.90t² for t in seconds. In the floor frame the package advances (U + 3.00)t and the receiver center reaches d + 1.50t. In receiver coordinates the difference is −d + (U + 1.50)t. Both frames predict a central catch when this difference is zero.',math:String.raw`t=\frac{4.90+\sqrt{4.90^2+19.6h}}{9.80}\,\mathrm s`},
       {text:'With t in seconds, the lead for a central catch lies between 2.30t and 2.70t meters. The relationship is linear in U, so the two extremes set the smallest covering interval. Its midpoint gives d and its half-span gives b.'},
-      {text:'At equal height t = 1 s, d = 2.50 m and b = 0.20 m. Lowering the receiver gives t ≈ 1.09333 s, d ≈ 2.7333 m and b ≈ 0.21867 m. These are nominal model limits. Round an actual covering width outward.'},
+      {text:'At equal height t = 1 s, d = 2.50 m and b = 0.20 m. Lowering the receiver gives t ≈ 1.09333 s, d ≈ 2.7333 m and b ≈ 0.21867 m. These limits use the unrounded midpoint. Rounding d shifts the opening. Increase b by at least the resulting center error. For d = 2.7333 m, the exact midpoint is about 0.0000257 m farther right. Taking b = 0.2187 m then covers both extremes.'},
       {text:'The fastest launch needs a lead of about 2.952 m for a central catch at the lower height. The original forward edge starts only 2.70 m ahead. It misses the forward edge by about 0.252 m. Shifting the original 0.40 m opening cannot cover a span of about 0.437 m.'},
     ],
   },

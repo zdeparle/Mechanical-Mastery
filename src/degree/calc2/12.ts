@@ -41,7 +41,7 @@ export default {
           math: String.raw`S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0`,
         },
         {
-          text: 'The odd partial sums decrease or stay level. Every neighboring odd and even sum differs by just one magnitude tending to zero. The bounds close on one common limit.',
+          text: 'The odd partial sums decrease or stay level because each change is −b₂ₖ₊₂ + b₂ₖ₊₃ ≤ 0. Each even sum lies below the next odd sum, so the even sequence is bounded above by the first term. Odd sums are bounded below by zero. Both sequences converge, and the gap between them tends to zero. They share one limit.',
           math: String.raw`S_{2k}\le S\le S_{2k+1},\qquad S_{2k+1}-S_{2k}=b_{2k+1}`,
         },
         {
@@ -262,7 +262,7 @@ export default {
       hint: 'Identify the operation whose partial sums already appear in the original sequence of partial sums.',
       solution: [
         {
-          text: 'Consecutive pairing selects the original even partial sums. They converge to the full limit. The absolute series is harmonic, so the general rearrangement guarantee is unavailable.',
+          text: 'Consecutive pairing selects the original even partial sums. They converge to the full limit. The absolute series is harmonic, so a general permutation has no such guarantee. Listing every positive term before the first negative term would never reach that negative term at a finite index. It would fail to list the whole series.',
         },
       ],
       check:
@@ -307,7 +307,7 @@ export default {
     ],
     review: [
       {
-        text: 'The magnitude sum telescopes to 40 N. The series is absolutely convergent. Its exact alternating tail after N terms has magnitude at most 40/[(N + 1)(N + 2)] N. Evaluation errors can reinforce one another.',
+        text: 'Each magnitude is 40(1/n − 1/(n + 1)) N. Through index N these add to 40(1 − 1/(N + 1)) N, with limit 40 N. The series is absolutely convergent. The individual magnitudes decrease to zero, so the alternating estimate also applies. Its exact alternating tail after N terms has magnitude at most 40/[(N + 1)(N + 2)] N. Evaluation errors can reinforce one another.',
         math: String.raw`B_N=\frac{40}{(N+1)(N+2)}+0.0001N\quad\text{in newtons}`,
       },
       {
@@ -315,7 +315,7 @@ export default {
         math: String.raw`B_N-B_{N+1}=\frac{80}{(N+1)(N+2)(N+3)}-0.0001`,
       },
       {
-        text: 'The first qualifying count is 43. The 44th exact term is negative. The exact partial sum lies within 0.0043 N of the computed value. Subtract at most 40/(44 × 45) N from the lower endpoint. Rounding outward gives 15.43749 to 15.46630 N.',
+        text: 'The first qualifying count is 43. The 44th exact term is negative. The 43 evaluated terms contribute up to 43 × 0.0001 = 0.0043 N of error in either direction. The exact partial sum lies in [15.4577, 15.4663] N. The negative tail can lower it by at most 40/(44 × 45) N. It cannot raise the upper endpoint. Rounding outward gives 15.43749 to 15.46630 N.',
       },
       {
         text: 'The first qualifying count and the tightest guarantee answer different questions. In Bₙ − Bₙ₊₁ the product (n + 1)(n + 2)(n + 3) crosses 800000 between n = 90 and 91. The bound falls through 91 terms, then rises. Its minimum is about 0.0137751 N. A tighter arithmetic model could change the recommendation.',

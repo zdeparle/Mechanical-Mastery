@@ -24,7 +24,7 @@ export default {
       {text:'At the instant N reaches zero, decide whether the unconstrained acceleration separates the surfaces. A zero reading by itself establishes zero contact force. It does not establish a gap.'},
     ]},
     {title:'A pulley supplies a geometric equation',steps:[
-      {text:'Imagine a single light cable passing under a moving pulley. The two vertical spans lengthen together when the pulley descends. A fixed guide sends the free end horizontally toward a cart. When identifying forces, keep the moving pulley with the body it supports. Both cable spans then cross the chosen system boundary. Call its exposed horizontal length x and the downward position of the moving pulley y.'},
+      {text:'Imagine a single light cable passing under a moving pulley. The two vertical spans lengthen together when the pulley descends. A fixed guide sends the free end horizontally toward a cart. When identifying forces, keep the moving pulley with the body it supports. Both cable spans then cross the chosen system boundary. Fix one cable end overhead. Let x measure the exposed horizontal cable from guide to cart, increasing away from the guide. Let y be the downward position of the moving pulley.'},
       {text:'Ignore stretch and sag. The cable wraps through fixed angles, so the wrapped portions contribute a constant. Differentiate twice to relate accelerations.',math:String.raw`\begin{aligned}x+2y+\ell_0&=L\\\dot x&=-2\dot y\\\ddot x&=-2\ddot y\end{aligned}`},
       {text:'For a taut massless cable and ideal pulleys of negligible inertia, one tension magnitude T runs throughout the cable. Both vertical spans pull on the moving pulley, for a total upward force 2T. The cart feels one T. Equal tension and unequal accelerations follow from different parts of the model.'},
       {text:'A massive pulley can need unequal tensions to change its spin. A slack cable supplies no tension until it draws taut. In either case revisit the assumptions before using these equations.'},
@@ -32,7 +32,7 @@ export default {
   ],
   worked:[
     {title:'Read a scale during braking',prompt:'A 68 kg rider stands on a force scale in an upward-moving lift. Its velocity drops from +2.4 m/s to zero uniformly in 1.5 s. What force does the scale read while braking? Take upward as positive and g = 9.8 m/s².',steps:[
-      {text:'Use the building as the reference frame. The rider shares the lift’s acceleration as long as the feet stay on the scale.',math:String.raw`a_y=\frac{0-2.4}{1.5}\,\mathrm{m/s^2}=-1.6\,\mathrm{m/s^2}`},
+      {text:'Use the building as the reference frame. Model the rider standing still relative to the lift, with no hand support and no change of posture. The rider’s center of mass then shares the lift’s acceleration while the feet remain in contact.',math:String.raw`a_y=\frac{0-2.4}{1.5}\,\mathrm{m/s^2}=-1.6\,\mathrm{m/s^2}`},
       {text:'The rider feels weight downward and a normal force upward. The resulting contact force is positive, so the assumed contact is feasible.',math:String.raw`N-mg=ma_y\quad\Rightarrow\quad N=68(9.8-1.6)\,\mathrm N=557.6\,\mathrm N`},
       {text:'The rider presses down on the scale with this same magnitude. That partner force is what the instrument senses.'},
     ],check:'The scale reads less than the 666.4 N weight while slowing the upward ride. With constant upward velocity the reading returns to the full weight.'},
@@ -98,10 +98,10 @@ export default {
       'Calculate elapsed time and counterweight travel for your choice. Describe how one measured ratio could expose a routing mistake.',
     ],
     review:[
-      {text:'Let M denote cradle mass and m counterweight mass. The variable lengths add to twice the cradle coordinate plus one counterweight coordinate. A downward cradle acceleration a gives the counterweight an upward acceleration 2a.',math:String.raw`Mg-2T=Ma,\qquad T-mg=2ma`},
+      {text:'Let M denote cradle mass and m counterweight mass. With both coordinates positive downward the total cable length is L = 2y + z + L₀. Here y is the cradle coordinate, z the counterweight coordinate and L₀ the constant contribution. Differentiating twice gives z″ = −2y″. For a downward cradle acceleration a the counterweight accelerates upward at 2a, so take its force balance positive upward.',math:String.raw`Mg-2T=Ma,\qquad T-mg=2ma`},
       {text:'Eliminate T. Check the zero at m = M/2, where the cradle’s weight matches the support from two spans.',math:String.raw`a=g\frac{M-2m}{M+4m},\qquad T=m(g+2a)`},
       {text:'For 20, 21, 22 and 23 kg the accelerations in m/s² are 0.6125, 0.4455, 0.2882 and 0.1400. Corresponding tensions in N are 220.50, 224.51, 228.28 and 231.84. The first is too fast and the last exceeds the sensor range.'},
-      {text:'Choose 21 kg. From rest, the descent takes about 1.641 s. The counterweight rises 1.20 m, leaving 0.10 m of travel. Its measured displacement should be twice the cradle displacement in magnitude. A one-to-one ratio suggests a different cable path. The sensor limit describes measurement range only.'},
+      {text:'The 21 and 22 kg choices pass both tests. For the same distance from rest the greater acceleration gives the shorter time. Choose 21 kg. From 0.60 = at²/2, using the unrounded acceleration gives about 1.641 s. The counterweight rises 1.20 m, leaving 0.10 m of travel. Its measured displacement should be twice the cradle displacement in magnitude. A one-to-one ratio suggests a different cable path. The sensor limit describes measurement range only.'},
     ],
   },
   readings:[

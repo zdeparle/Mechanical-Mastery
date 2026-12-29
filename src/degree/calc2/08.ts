@@ -44,7 +44,7 @@ export default {
           text: 'A zero vertical component with a nonzero horizontal one gives a horizontal tangent. Reversing those roles gives a vertical tangent. If both vanish, return to nearby secants or the curve equation.',
         },
         {
-          text: 'To differentiate slope with respect to position, apply the chain rule again. The extra divisor accounts for the rate at which x moves.',
+          text: 'To differentiate slope with respect to position, apply the chain rule again. For example, if x = 2u and y = u² then the slope is u. Its rate of change per unit u is 1, but a unit increase in u advances x by 2, so the second derivative with respect to x is 1/2. Eliminating u gives y = x²/4 as a check.',
           math: String.raw`\frac{d^2y}{dx^2}=\frac{1}{x'}\frac{d}{du}\left(\frac{y'}{x'}\right)=\frac{x'y''-y'x''}{(x')^3}`,
         },
         {
@@ -311,7 +311,7 @@ export default {
   assignment: {
     title: 'Time a quarter-circle transfer',
     brief:
-      'A pickup head follows a counterclockwise arc of radius 0.40 m centered at the origin, starting on the positive x-axis. During a move of duration T, write s = t/T and prescribe θ(t) = (π/2)(3s² − 2s³) for 0 ≤ s ≤ 1. A trial uses T = 2.00 s. The model imposes a peak speed limit of 0.45 m/s.',
+      'A pickup head follows a counterclockwise arc of radius 0.40 m centered at the origin, starting on the positive x-axis. During a move of duration T, write s = t/T and prescribe θ(t) = (π/2)(3s² − 2s³) for 0 ≤ s ≤ 1. The head must start and finish at rest. A trial uses T = 2.00 s. The model imposes a peak speed limit of 0.45 m/s.',
     deliverables: [
       'Write x(t), y(t) and the angular velocity. Verify that the head starts and ends at rest and compute the arc length.',
       'Locate and evaluate peak speed. At that instant compute both acceleration components. Also give the initial one-sided tangential acceleration.',
@@ -324,7 +324,7 @@ export default {
         math: String.raw`\dot\theta=\frac{3\pi}{T}s(1-s),\qquad \ddot\theta=\frac{3\pi}{T^2}(1-2s)`,
       },
       {
-        text: 'The angular rate vanishes at both ends. Its maximum occurs at s = 1/2. Peak speed is 0.40 × 3π/(4T), about 0.4712 m/s for the trial. That exceeds the limit.',
+        text: 'The angular rate vanishes at both ends. The factor s(1 − s) equals 1/4 − (s − 1/2)², so its maximum is 1/4 at s = 1/2. Peak speed is 0.40 × 3π/(4T), about 0.4712 m/s for the trial. That exceeds the limit.',
       },
       {
         text: 'At midmove the tangential acceleration vanishes. The inward acceleration is 0.40(3π/8)² ≈ 0.5552 m/s². Immediately after starting, tangential acceleration is 0.40 × 3π/4 ≈ 0.9425 m/s².',
@@ -333,7 +333,7 @@ export default {
         text: 'Solve for T to get a minimum of 2π/3 s, about 2.0944 s. Doubling T halves the speed and quarters both acceleration components at fixed s.',
       },
       {
-        text: 'A constant angular rate would give 0.3142 m/s over the same two seconds. It misses the rest conditions. The cubic time law meets them but still has nonzero endpoint acceleration within the move.',
+        text: 'A constant angular rate would give 0.3142 m/s over the same two seconds. It misses the rest conditions. The cubic time law meets the rest conditions. Its one-sided tangential accelerations at the ends are equal and opposite. If the head waits motionless before and after the move, the acceleration jumps at each join.',
       },
     ],
   },

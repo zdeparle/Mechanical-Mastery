@@ -47,7 +47,7 @@ export default {
           text: 'The equation alone does not ensure convergence. Starting at 1, an update that changes the sign each step oscillates between 1 and −1, even though zero solves its fixed-point equation.',
         },
         {
-          text: 'One proof route shows that a whole interval maps into itself, then checks monotonicity. Another bounds the distance to a candidate by a shrinking geometric factor. The second route can also provide a stopping count.',
+          text: 'One proof route shows that a whole interval maps into itself, then checks monotonicity. Another bounds the distance to a candidate by a shrinking geometric factor. If the same factor q works at every step, iterating the inequality gives |aₙ − L| ≤ qⁿ|a₀ − L| for n ≥ 1. This tends to zero. To find a stopping count, require this whole upper bound to fit the tolerance.',
           math: String.raw`|a_{n+1}-L|\le q|a_n-L|,\quad 0\le q<1`,
         },
       ],
@@ -305,7 +305,7 @@ export default {
   assignment: {
     title: 'Decide when a correcting stage may stop',
     brief:
-      'A stage starts at the origin. Its first signed move is +6 mm. Each subsequent move is −q times the preceding move, with fixed q = 0.40. The controller may stop only when the distance from the limiting position is at most 0.010 mm and the modeled remaining total travel is at most 0.020 mm.',
+      'A stage moves along a line from the origin, without reversing within an individual move. Its first signed move is +6 mm. Each subsequent move is −q times the preceding move, with fixed q = 0.40. The controller may stop only when the distance from the limiting position is at most 0.010 mm and the modeled remaining total travel is at most 0.020 mm.',
     deliverables: [
       'Find the limiting position and total lifetime travel. Explain why the two denominators differ.',
       'Derive both exact remainder magnitudes after N completed moves. Find the earliest acceptable stop and verify the preceding count fails.',
@@ -320,10 +320,10 @@ export default {
         math: String.raw`|S-S_N|=\frac{6q^N}{1+q},\qquad D-D_N=\frac{6q^N}{1-q}`,
       },
       {
-        text: 'After six moves the two residuals are about 0.01755 and 0.04096 mm. After seven they are 0.00702 and 0.016384 mm. Both decrease with N, so seven is the first pass.',
+        text: 'At q = 0.40 the position condition requires qᴺ ≤ 0.010(1 + q)/6. The travel condition requires qᴺ ≤ 0.020(1 − q)/6 = 0.002, the tighter limit. Division by ln q reverses the inequality, giving N ≥ ln(0.002)/ln(0.40). After six moves the two residuals are about 0.01755 and 0.04096 mm. After seven they are 0.00702 and 0.016384 mm. Both decrease with N, so seven is the first pass.',
       },
       {
-        text: 'For q = 0.45 seven moves leave about 0.01546 and 0.04076 mm. Eight leave about 0.00696 and 0.01834 mm. The limit itself has shifted to 6/1.45 ≈ 4.138 mm. A stopping tolerance controls convergence to each stage’s own limit.',
+        text: 'For q = 0.45 seven moves leave about 0.01546 and 0.04076 mm. Eight leave about 0.00696 and 0.01834 mm. The second limiting position is 6/1.45 ≈ 4.138 mm and the total travel is 6/0.55 ≈ 10.909 mm. The two stopping errors are below 0.010 mm, yet the limits differ by about 0.148 mm. Each tolerance measures approach to its own target.',
       },
     ],
   },

@@ -26,7 +26,7 @@ export default {
     ]},
     {title:'Find an orbit from its two conserved quantities',steps:[
       {text:'Gravity points through the center and exerts zero torque about it. The specific angular momentum magnitude ℓ is the radius times the transverse speed. A short displacement sweeps a triangle of area approximately half the radius times the transverse displacement.',math:String.raw`\ell=rv_\perp,\qquad \frac{dA}{dt}=\frac{\ell}{2}`},
-      {text:'This constant area rate is Kepler’s second law. At closest approach, called periapsis, and farthest approach, called apoapsis, radial speed vanishes. In a noncircular bound orbit the two radii give the same specific energy with v = ℓ/r.',math:String.raw`\varepsilon=\frac{\ell^2}{2r^2}-\frac{\mu}{r}\quad\text{at either turning radius}`},
+      {text:'This constant area rate is Kepler’s second law. At closest approach, called periapsis, and farthest approach, called apoapsis, radial speed vanishes. For a noncircular bound orbit with nonzero angular momentum, both turning radii give the same specific energy with v = ℓ/r. A purely radial fall has no inner turn outside the central body.',math:String.raw`\varepsilon=\frac{\ell^2}{2r^2}-\frac{\mu}{r}\quad\text{at either turning radius}`},
       {text:'Multiply by r². The two roots of this quadratic sum to −μ/ε. For an ellipse the central mass lies at one focus and the sum of the closest and farthest radii is the major axis 2a. These relations give the energy and speed at any radius.',math:String.raw`\varepsilon=-\frac{\mu}{2a},\qquad v^2=\mu\left(\frac{2}{r}-\frac1a\right)`},
       {text:'Kepler’s period law uses a in place of the circular radius. With semiminor axis b, the ellipse has area πab. The turning-radius product gives b² = rₚrₐ = aℓ²/μ. Divide area by the constant area rate.',math:String.raw`T=\frac{2\pi ab}{\ell}=2\pi\sqrt{\frac{a^3}{\mu}}`},
       {text:'A negative energy indicates a bound Kepler trajectory, but an ellipse may intersect the planet. Compare its minimum center distance with the physical radius. These equations assume no thrust, drag or other bodies.'},
@@ -77,7 +77,7 @@ export default {
     {kind:'number',label:'Escape speed',unit:'m/s',value:3000,abs:1,
       prompt:'A small spherical moon has μ = 4.50 × 10¹² m³/s² and radius 1000 km. Find the minimum radial outward launch speed from its airless surface for an unpowered escape. Neglect rotation and other bodies.',
       hint:'Choose potential zero at infinity and set the limiting final speed there to zero.',
-      slips:[{value:Math.sqrt(4.5e6),feedback:'This speed would give a circular orbit just above the surface if directed tangentially. Escape requires zero total energy.'}],
+      slips:[{value:Math.sqrt(4.5e6),feedback:'This speed would give a circular orbit just above the surface if directed tangentially. The minimum escape speed gives zero total energy. Greater speeds leave positive energy.'}],
       solution:[
         {text:'The radius is 1.00 × 10⁶ m. The initial kinetic energy per unit mass must equal μ/R = 4.50 × 10⁶ J/kg.'},
         {text:'Multiply by two before taking the square root.',math:String.raw`v_{\rm esc}=\sqrt{9.00\times10^6}\,\mathrm{m/s}=3000\,\mathrm{m/s}`},
@@ -109,10 +109,10 @@ export default {
     ],
     review:[
       {text:'The local circular speed is 1000 m/s. Even the largest possible launch is slower. With zero radial speed, gravity curves the path inward more sharply than a circle at this radius would require. The initial point is apoapsis.'},
-      {text:'Let rₐ be 2400 km and q the actual speed divided by 1000 m/s. Use energy at apoapsis and the sum of turning radii.',math:String.raw`a=\frac{r_a}{2-q^2},\qquad r_p=r_a\frac{q^2}{2-q^2}`},
+      {text:'Let rₐ be 2400 km and q the actual speed divided by 1000 m/s. With v² = q²μ/rₐ, the initial specific energy is (q²/2 − 1)μ/rₐ. Set it equal to −μ/(2a) to obtain a, then use rₚ = 2a − rₐ.',math:String.raw`a=\frac{r_a}{2-q^2},\qquad r_p=r_a\frac{q^2}{2-q^2}`},
       {text:'At 900 m/s, a ≈ 2016.81 km and rₚ ≈ 1633.61 km. The altitude is 133.61 km. Conservation of angular momentum gives about 1322.22 m/s. Half the elliptical period gives about 5808 s to periapsis.'},
-      {text:'The formal periapsis radius increases with q throughout this positive band. The lowest possible actual speed, 875 m/s, gives 1488.61 km. The probe would hit the 1500 km surface before reaching that mathematical turning point. At 895 m/s the minimum altitude is about 103.42 km. A 900 m/s command therefore fails the worst-case test.'},
-      {text:'Solve for the actual speed that gives rₚ = 1620 km. It is 897.7584 m/s. Add the 5 m/s error allowance and round up to 903 m/s. At the low endpoint of 898 m/s the altitude is about 121.46 km, leaving only 1.46 km. A radial velocity error or a larger local surface radius could reduce that margin.'},
+      {text:'The formal periapsis radius increases throughout this band because its derivative with respect to q is 4rₐq/(2 − q²)² > 0. Thus the slow end of each error interval governs. The lowest possible actual speed, 875 m/s, gives 1488.61 km. The probe would hit the 1500 km surface before reaching that mathematical turning point. At 895 m/s the minimum altitude is about 103.42 km. A 900 m/s command therefore fails the worst-case test.'},
+      {text:'At the required radius rₚ = 1620 km, rearrange the ratio to get q² = 2rₚ/(rₐ + rₚ). Take the positive root. The threshold actual speed is approximately 897.7584 m/s. Add the 5 m/s error allowance and round up to 903 m/s. At the low endpoint of 898 m/s the altitude is about 121.46 km, leaving only 1.46 km. A radial velocity error or a larger local surface radius could reduce that margin.'},
     ],
   },
   readings:[

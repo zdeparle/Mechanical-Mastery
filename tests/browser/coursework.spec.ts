@@ -65,7 +65,7 @@ test('phone practice separates a format check, an independent answer and a corre
   await fit(p)
   await p.locator('main aside').getByRole('link',{name:'Next problem'}).click()
   await expect(p.locator('#problem-3')).toBeFocused()
-  await p.locator('#problem-3 input').first().check()
+  await p.locator('#problem-3 input[type=radio][value="0"]').check()
   await p.locator('#problem-3').getByRole('button',{name:'Check answer',exact:true}).click()
   await expect(p.locator('#problem-3')).toContainText('Try again')
   await fit(p)

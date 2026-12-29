@@ -63,7 +63,15 @@ print(round(stress_mpa, 2))`,'23.87','Squaring the radius gives 36 mm² before m
   ],[
     t('Ten turns per second and a circumference near 0.25 m give a first estimate. At the two radii, the speeds are 2.513 and 2.953 m/s. The upper bound is exceeded.'),
     t('Divide the minimum cable speed by the smaller circumference and the maximum by the larger. Multiply both limits by 60. Rotation must be at least 596.83 rpm and at most 589.21 rpm. The intervals do not overlap.'),
-    t('A changing speed command is one option. Compare a tachometer with independent cable travel over a timed interval to check slip or an incorrect effective radius.')
+    t('A changing speed command is one option. Compare a tachometer with independent cable travel over a timed interval to check slip or an incorrect effective radius.'),
+    py('One script uses a separate name for each speed. Check whether the smaller radius gives the smaller value before tracing the arithmetic.',
+`from math import pi
+rpm = 600
+inner_mm = 40
+outer_mm = 47
+inner_m_s = 2*pi*(inner_mm/1000)*(rpm/60)
+outer_m_s = 2*pi*(outer_mm/1000)*(rpm/60)
+print(round(inner_m_s, 3), round(outer_m_s, 3), "m/s")`,'2.513 2.953 m/s','Both numbers are speeds, one for each winding radius. A radius ratio of 47/40 should also equal the ratio of unrounded speeds.')
   ]),
   readings:[
     pythonDoc('Numbers and first programs','introduction','Find the meanings of /, //, % and **. Predict a quotient and remainder for a cut list.'),

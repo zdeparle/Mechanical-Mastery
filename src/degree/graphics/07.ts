@@ -47,7 +47,7 @@ export default {
     'Describe two changes that would make a physical inspection more informative. Explain why excluding the center would change the conclusion.'
   ],[
     t('A corner plane rises 12 μm across x and 8 μm across y. The predicted fourth height is 20 μm and the center prediction is 10 μm. Residuals are zero at all corners and +18 μm in the middle.'),
-    t('Any plane has a center height equal to the mean of its corner heights. The center residual therefore exceeds the mean corner residual by 18 μm for every tilt. The range must be at least 18 μm. The corner plane attains it, so the 15 μm limit fails in this model.'),
+    t('Any plane has a center height equal to the mean of its corner heights. Subtracting any plane leaves the center residual 18 μm above the mean corner residual. At least one corner residual is at or below that mean. The difference between the center residual and that corner residual is at least 18 μm, bounding the full range from below. The corner plane attains it, so the 15 μm limit fails in this model.'),
     t('With only corners, the sample would appear perfectly planar. Add interior scans in two directions, control support and seating, and check the instrument uncertainty. For a full standard-based decision use perpendicular distances and the governing evaluation method.')
   ]),
   readings:[reading('GD&T Basics · Flatness','https://www.gdandtbasics.com/flatness/','Identify the two bounding planes and what is free to move.'),reading('GD&T Basics · Flatness on a surface and a feature of size','https://www.gdandtbasics.com/flatness-surface-vs-feature-of-size/','Find the distinction between controlling a surface and controlling a derived median plane.')]

@@ -4,10 +4,14 @@ import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
 import {Equation} from '../ui/formula'
+import {displayed} from './choices'
+import {Requirements} from './project/Requirements'
+import {isDesign,fromLesson} from './project/brief'
 import {Worksheet} from './Worksheet'
 import {titleFor} from '../course/catalog'
 import {href,findCourse} from './catalog'
 import {termUrl} from './term'
+import {caseFor,caseUrl} from './cases/record'
 import {investigationFor,labUrl} from './labs/record'
 import {weeks} from './editions'
 import {evaluate,studyNumber,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
@@ -44,7 +48,7 @@ export function Checkpoint({task,slot,index,guided=false}:{task:Exercise,slot:st
           aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
         <small id={id+'-range'}>Tolerance ±{studyNumber(task.abs,6)} {task.unit}{task.rel?' or '+studyNumber(task.rel*100,5)+'%, whichever is larger':''}.{task.unit?' A bare value uses '+task.unit+'.':''}</small>
       </div>:<fieldset className="choices" aria-labelledby={id}>
-        {task.options.map((o,j)=><label key={j}><input type="radio" name={id} value={String(j)}
+        {displayed(task).map(({option:o,index:j})=><label key={j}><input type="radio" name={id} value={String(j)}
           checked={work.entry===String(j)} onChange={()=>edit(String(j))}/><span>{o.text}</span></label>)}
       </fieldset>}
       {warning&&<p role="alert" className="oxide" id={id+'-error'}>{warning}</p>}
@@ -77,8 +81,10 @@ function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
     <Tag>Take-home assignment</Tag>
     <h2>{a.title}</h2><p>{a.brief}</p>
     <ol>{a.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
+    {isDesign(row.course)&&<Fold title="Scanner requirements R1–R7"><Requirements/></Fold>}
     <div className="field"><label htmlFor="assignment-work">Your work</label><textarea id="assignment-work" rows={7} maxLength={12000} value={notes} onChange={e=>save(e.target.value)}/></div>
     <small>Autosaved with your coursework. Compare your reasoning with the review when you’re ready. This assignment is self-assessed.</small>
+    {isDesign(row.course)&&<Link className="link" href={fromLesson(row.course,row.id)}>Log this decision in the project notebook <ArrowRight size={16}/></Link>}
     <button className="link" aria-expanded={seen} onClick={()=>show(!seen)}>{seen?'Hide review':'Review the assignment'}</button>
     {seen&&<div className="sheet stack"><h3>Review your model</h3><Steps rows={a.review}/></div>}
   </section>
@@ -115,6 +121,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
 export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
   const course=findCourse(row.course)!
   const study=investigationFor(row.course,row.id)
+  const extended=caseFor(row.course,row.id)
   const next=weeks.find(r=>r.course===row.course&&Number(r.id)===Number(row.id)+1)
   const other=row.course==='calc2'?'physics1':row.course==='physics1'?'calc2':''
   const parallel=weeks.find(r=>r.course===other&&r.id===row.id)
@@ -124,7 +131,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
       <Tag>Term {course.term} / Week {row.id}</Tag>
       <h1>{u.title}</h1>
       <p className="lead">{u.question}</p>
-      <div className="actions"><Link href="#problems">Go to problems</Link>{study&&<Link href={labUrl(study)}>Data investigation</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
+      <div className="actions"><Link href="#problems">Go to problems</Link>{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
     </div>
     <div className="degree-spread">
       <Sidebar row={row} unit={u}/>
@@ -156,12 +163,17 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
           <p>Analyze {study.rows} synthetic observations and write a short report. You can download the data and a blank worksheet.</p>
         </section>}
         <Assignment row={row} a={u.assignment}/>
+        {extended&&<section className="head-rule stack-tight"><Tag>Extended problem</Tag>
+          <h2><Link href={caseUrl(extended)}>{extended.title}</Link></h2>
+          <p>Develop a model, check your answers together and defend your reasoning when one condition changes.</p>
+        </section>}
         <section id="readings" className="head-rule stack">
           <h2>Further reading</h2>
           {u.readings.map(r=><div className="stack-tight" key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title} <ArrowUpRight size={16}/></a><p>{r.lookFor}</p></div>)}
         </section>
         <div className="head-rule stack">
           {next?<div><Action href={href(row.course,next.id)}>Next week · {next.title}</Action></div>:<Link href={href(row.course)}>Back to the syllabus</Link>}
+          {!next&&row.course==='capstone1'&&<Action href={href('capstone2','01')}>Continue to senior design II</Action>}
           {parallel&&<Link href={href(parallel.course,parallel.id)}>{findCourse(parallel.course)?.title} · Week {parallel.id}</Link>}
           <Link href="/courses">Undergraduate courses</Link>
         </div>

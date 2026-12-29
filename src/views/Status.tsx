@@ -19,6 +19,19 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Extended problems and a senior design notebook',
+    changes:[
+      ['/courses/calc2/case-07','Balance a curved rail','A metre of rail near the steep end takes up less horizontal space. Find the support position, then see what changes when the rail tapers.'],
+      ['/courses/physics1/case-07','Keep a sample on a moving shuttle','The sample speeds up while it slips toward the rear edge. Decide whether it will reach the edge before it stops sliding.'],
+      ['/courses/robotics/case-07','Follow a moving ink mark','A camera tracks a point in a different frame from the arm. Find which joint reaches its speed limit first.'],
+      ['/courses/senior-design','Keep a project notebook','Carry decisions from the first client interview through the final defense. Link each decision to a requirement and keep the evidence for each build separate.'],
+      ['/courses/senior-design?step=28&build=B3&row=R5#evidence','Check a temperature claim','A thermometer samples the sheet between exposures. Account for the peak it may have missed before you accept the final build.'],
+      ['/courses/physics1/14','Place a microphone in a duct','A microphone in the wrong place can miss a resonance. Predict how the pressure nodes move before you repeat the test at 600 Hz.'],
+      ['/courses/computing/14','Audit an energy calculation','Reproduce the energy balance from a pair of power records. Test the calculation on bad inputs before relying on the result. Eleven new Python examples show how to check your code in the first term.'],
+      ['/courses/capstone2#exams','Review the final scanner trials','Both senior design subjects now have two midterm and two final papers. The project defense is a separate written assignment.']
+    ]
+  },
+  {
     title:'Eight terms, from Calculus II to senior design',
     changes:[
       ['/courses?term=1&week=1','Open the first week','Calculate the work done by a press in Calculus II and reconstruct motion in Physics I. A new worked example in every week of these two courses gives you a second setting to test the idea.'],
@@ -89,6 +102,7 @@ const checkpoints=[
       ['/courses/physics1','Study mechanics alongside calculus','Follow a cart, a rolling wheel and a vibrating string. Each week includes an assignment with a worked review.'],
       ['/courses#exams','Take a midterm or a cumulative final','Save your reasoning as you work. After submission, use the score for each week to choose where to return. Try the second form with fresh problems.'],
       ['/courses/computing/01','Predict the first line of output','Convert drum speed to cable speed in Python. Trace the operations, predict the printed line, then open the explanation.'],
+      ['/courses/physics1/14','Place a microphone in a duct','A microphone in the wrong place can miss a resonance. Predict how the pressure nodes move before you repeat the test at 600 Hz.'],
       ['/courses/computing/14','Audit an efficiency claim','Carry a torque offset through an entire drive cycle. Decide whether the data establish the promised efficiency.'],
       ['/courses/statics/04','Draw the support reactions','Decide what each support can supply before you count the equations. Check whether the geometry makes those equations independent.'],
       ['/courses/calc3/05','Follow a changing field','Use the gradient, a tangent plane and the chain rule to distinguish a change at one point from a change along a path.']
@@ -306,6 +320,7 @@ export function Status(){
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
       {!!v.counts.courseInvestigations&&<p><Link href="/courses#investigations">Data investigations</Link> include {v.counts.courseInvestigations} studies across {v.counts.investigationSubjects} subjects. They contain {v.counts.investigationRows} rows of synthetic observations, {v.counts.investigationTasks} analysis problems and one written report per study.</p>}
+      {!!v.counts.extendedCases&&<p><Link href="/courses#extended">Extended problems</Link> cover {v.counts.caseSubjects} subjects. Each of the {v.counts.extendedCases} problems changes the conditions in its second part. There are {v.counts.caseTasks} questions altogether.</p>}
       {!!v.counts.courseMidterms&&<p>{v.counts.fullSequences} subjects have all 14 weeks open. <Link href="/courses#exams">Course assessments</Link> include {v.counts.courseMidterms} midterm forms and {v.counts.courseFinals} final forms with {v.counts.courseExamQuestions} questions in total.</p>}
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
       {!!v.counts.railCases&&<p>Night shoot has {v.counts.railCases} optional experiments. These all belong to lesson 06.03. The shop check covers {v.counts.railCutChecks} combinations of cut size and shot conditions.</p>}
