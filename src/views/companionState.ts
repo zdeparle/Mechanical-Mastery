@@ -17,9 +17,27 @@ export const clamp=(n:number,max:number)=>Math.min(max,Math.max(0,Number.isFinit
 export const chapterIndex=(items:{time:number}[],t:number)=>Math.max(0,items.findLastIndex(ch=>ch.time<=t))
 export const cueIndex=(film:Film,t:number)=>film.cues.findIndex(c=>c.start<=t&&t<c.end)
 export const decisionFor=(film:Film,index:number)=>film.decisions.find(d=>chapterIndex(film.chapters,d.time)===index)
-/** Show the result title only once the learner has reached the comparison. */
+// A later heading can give away the answer before the first prediction.
+// Keep the full heading once reached. Older films with their own titles retain
+// their own labels unless the exact text is part of the same reveal.
+export const futureHeadings:Record<string,[string,string]>={
+  '01-02#2':['A flat trace','The gate reading'],
+  '03-02#5':['Same height, twice the base','The second velocity triangle'],
+  '04-04#5':['The order reverses','Compare the lamp positions'],
+  '05-04#5':['A gain from radius','Check the equal-mass shafts'],
+  '06-03#8':['The 90° Fix','The second take'],
+  '07-02#5':['A tie on either side','The three final speeds'],
+  '08-03#3':['The bolt stretches as the members relax','Two sets of springs'],
+  '09-01#5':['Below the air outside','Inside and outside pressures'],
+  '09-04#5':['Less heat in, the same work out','Trace heat through the store'],
+  '10-01#5':['One extra meter that isn’t there','The level indicator'],
+  '10-04#4':['The square root sets the split','The two branch readings'],
+  '11-03#6':['When the heat flows inward','A hotter enclosure'],
+  '12-01#4':['A negative gap','The tightest assembly'],
+}
 export function indexTitle(id:string,title:string,i:number,place:number){
-  return id==='06-03'&&title==='The 90° Fix'&&i>place?'The second take':title
+  const pair=futureHeadings[id+'#'+(i+1)]
+  return i>place&&pair?.[0]===title?pair[1]:title
 }
 /** The local transcript is part of the same edition as the recording. If an
  * independent reading file is unavailable, its chapter timing still works. */

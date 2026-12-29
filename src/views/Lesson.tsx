@@ -6,6 +6,7 @@ import {beamPath,surfaceFor} from '../core/surfaces'
 import {lens,type Setup,type Take} from '../core/take'
 import type {Confidence} from '../core/study'
 import {calendarLabel} from '../core/study'
+import {suggestedRoute} from '../core/daily'
 import {see,useBook,useJourney} from '../core/shelf'
 import {chapterFor,nextSkill} from '../course/catalog'
 import type {Decision,Guide} from '../course/teaching'
@@ -263,7 +264,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
     {!read&&<MathPanel id={id} onOpen={()=>{if(b.playback.playing)b.playback.pause()}}/>}
     {surface.source==='beam'&&<p className="inkline">The setup came from the beam calculator. <Link href={beamPath} onClick={()=>b.playback.pause()}>Check this frame in the beam calculator</Link></p>}
     {surface.source==='calculator'&&<p className="inkline">These settings are shared with your calculator. <Link href={'/reference/'+id+'#calculator'} onClick={()=>b.playback.pause()}>Return to the calculator</Link></p>}
-    <div className="between head-rule"><div className="actions"><Link href={'/lab/'+id}>Free play</Link><Link href={'/watch/'+id}>Scene by scene</Link><Link href={'/reference/'+id}>Equation & calculator</Link></div>
+    <div className="between head-rule"><div className="actions"><Link href={'/lab/'+id}>Free play</Link><Link href={suggestedRoute(id)}>Plan a short experiment</Link><Link href={'/watch/'+id}>Scene by scene</Link><Link href={'/reference/'+id}>Equation & calculator</Link></div>
     {!read&&<button className="link" onClick={()=>toggle(!showOpen)}>{showOpen?'Hide terms':'Terms in this lesson'}</button>}</div>
     {g&&!read&&showOpen&&<Terms guide={g}/>}
   </div>

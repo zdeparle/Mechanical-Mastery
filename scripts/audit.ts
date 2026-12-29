@@ -1,3 +1,5 @@
+import {weeks as degreeWeeks} from '../src/degree/editions'
+import {courses as subjectsInPlan} from '../src/degree/catalog'
 import {article,parseHandbook,type Index} from '../src/course/handbook'
 import {textEdition} from './text-edition'
 import {checkRailCases} from './rail-cases'
@@ -8,7 +10,8 @@ import katex from 'katex'
 import {chapters,skills,courseVersion} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
 import {guideFor as coachFor,trialReading} from '../src/course/coach'
-import {followUpSeeds} from './seeds'
+import {reviewScenarios,reviewSeeds,laterSeeds} from './seeds'
+import {buildSequence,experiments} from '../src/course/experiments'
 import {setupTopics} from '../src/course/coach/setups'
 import {shortStudy} from '../src/course/shortSession'
 import {investigation,singleChannel} from '../src/core/fault'
@@ -39,13 +42,20 @@ function visit(id:string){
   node.prerequisites.forEach(visit)
   active.delete(id);complete.add(id)
 }
-const counts={...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
+const counts={
+  plannedSubjects:subjectsInPlan.length,openSubjects:new Set(degreeWeeks.map(row=>row.course)).size,
+  weeklyUnits:degreeWeeks.length,courseProblems:degreeWeeks.reduce((n,row)=>n+row.problems.length,0),
+  courseExamples:degreeWeeks.reduce((n,row)=>n+row.examples,0),
+  ...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,scenarios:0,
   workedCases:0,faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,adjustments:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,shortStudies:0,shortPrompts:0,channelChecks:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
 assert.equal(skills.length,48)
 skills.forEach(s=>visit(s.id))
+const distinct=reviewScenarios()
+assert.deepEqual(buildSequence.toSorted(),skills.map(s=>s.id))
+assert.equal(new Set(Object.values(experiments)).size,skills.length)
 const ids=new Set<string>(),settings=new Set<string>(),probes=new Set<string>()
 const stems=new Map<string,string>()
 const similar=new Set<string>(),pairs=new Set<string>()
@@ -65,6 +75,7 @@ for(const s of skills){
   assert(c.source.label&&new URL(c.source.url).protocol==='https:',s.id+' source')
   if(c.connection)assert(graph.has(c.connection)&&c.connection<c.id,s.id+' earlier lesson')
   counts.workedCases++
+  assert(experiments[s.id]?.trim(),s.id+' needs a reason to try the comparison')
   const short=shortStudy(r)
   const [left,right]=short.rows
   assert(left.label!==right.label&&short.study.setup,s.id+' missing a second short trial')
@@ -195,7 +206,7 @@ for(const s of skills){
     }
   }
   for(const slot of slots){
-    for(const form of forms)for(const seed of [0,...followUpSeeds]){
+    for(const seed of [...reviewSeeds,...laterSeeds])for(const form of forms){
       const item=await getItem(s.id,slot,seed,form)
       assert.equal(item.skill,s.id)
       assert(l.families.includes(item.id))
@@ -211,6 +222,7 @@ for(const s of skills){
       const owner=stems.get(text)
       if(owner&&owner!==item.id)similar.add([owner,item.id].sort().join(' vs '))
       stems.set(text,item.id)
+      distinct.check(item)
       counts.instances++
     }
   }
@@ -225,6 +237,7 @@ assert.equal(counts.adjustments,24)
 counts.families=ids.size
 counts.probes=probes.size
 counts.setups=settings.size
+counts.scenarios=distinct.count
 assert.equal(counts.faults,skills.length)
 assert.equal(counts.shortStudies,skills.length)
 assert.equal(counts.shortPrompts,skills.length*2)
@@ -266,7 +279,7 @@ for(const project of ['rover','ghost','cooling']){
   try{await access('src/projects/'+project+'.ts');await access('src/projects/index.tsx');counts.projects++}
   catch{if(strict)throw Error('Missing project '+project)}
 }
-const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked course data, inverse calculations, design checks, assessment coverage and sampled answer keys. Human review is recorded separately.'}
+const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked course data, inverse calculations, design checks, assessment coverage and answer keys across the review window. Human review is recorded separately.'}
 await mkdir('.cache',{recursive:true});await writeFile('.cache/inventory.json',JSON.stringify(report,null,2))
 const {id:readingId}=await textEdition(JSON.stringify(parseHandbook(handbook)),readingPaths)
 await writeFile('.cache/reading-id',readingId)

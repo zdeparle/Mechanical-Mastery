@@ -1,9 +1,9 @@
-import {useState,useRef,useEffect,useLayoutEffect} from 'react'
+import {useState,useRef,useEffect,useLayoutEffect,useMemo} from 'react'
 import {ArrowRight,Flag,Check} from 'lucide-react'
 import {vault,useVault,usePrefs,useReduced} from '../core/vault'
 import {Link,go,readable,safeRoute} from '../core/route'
 import {amend,edit,submit,getReport,openSheet,probe,assist,gradePractice,markExplanation,variant,repairTarget} from '../core/cards'
-import {duplicates,expired,familiarAnswer,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,validate,questionId} from '../core/sheets'
+import {duplicates,expired,familiarAnswer,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,questionId} from '../core/sheets'
 import type {Sheet,Response} from '../core/sheets'
 import {useBook,useJourney,historyRows} from '../core/shelf'
 import {attempted,calendarLabel} from '../core/study'
@@ -13,6 +13,7 @@ import {mismatch,missed,reportGuide} from '../core/report'
 import {followUps} from '../core/practiceSummary'
 import type {Attempt,Submission} from '../core/study'
 import {answerText} from '../bank'
+import {reviewEntry,issueText} from '../core/entryReview'
 import {titleFor,chapterFor} from '../course/catalog'
 import {Action,Back,Fold,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect,stamp} from '../ui/controls'
@@ -45,10 +46,18 @@ function Desk({s}:{s:Sheet}){
   const heading=useRef<HTMLHeadingElement>(null)
   const initial=useRef(true)
   const remaining=secondsLeft(s,time)
+  const [reviewed,markReviewed]=useState<number>()
+  const issues=useMemo(()=>s.review?s.questions.map(reviewEntry):[],[s.questions,s.review])
+  const formatChecks=issues.flatMap((list,j)=>list.length?[j]:[])
+  const fieldIssues=reviewed===i&&!s.review?reviewEntry(q):[]
   useJourney({id:it.skill,route:address(s),name:s.title,detail:labels[s.kind]+' · Question '+(i+1)+(placement?'':' of '+n),minutes:s.deadline?Math.ceil(remaining/60):Math.max(2,(n-i)*2)})
   useLayoutEffect(()=>{
     warn('')
     if(initial.current){initial.current=false;return}
+    if(!s.review&&reviewed===i){
+      const invalid=heading.current?.closest('.answer-body')?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      if(invalid){invalid.focus({preventScroll:true});invalid.scrollIntoView({block:'center'});return}
+    }
     heading.current?.focus({preventScroll:true})
     window.scrollTo(0,0)
   },[i,s.review])
@@ -61,7 +70,11 @@ function Desk({s}:{s:Sheet}){
     return ()=>{clearInterval(t);document.removeEventListener('visibilitychange',tick)}
   },[s.id,s.deadline,s.observed])
   const patch=(d:Partial<Response>)=>{warn('');edit(s,d)}
-  const jump=(index:number)=>amend(s.id,{index,review:false})
+  const jump=(index:number)=>{
+    ask(false)
+    markReviewed(issues[index]?.length?index:undefined)
+    amend(s.id,{index,review:false})
+  }
   const next=async()=>{
     if(placement&&i===n-1){
       wait(true)
@@ -88,9 +101,15 @@ function Desk({s}:{s:Sheet}){
     {s.review?<div className="page narrow stack">
       <h1 ref={heading} tabIndex={-1}>Review your answers</h1>
       <p>{s.questions.filter(hasResponse).length} of {n} answered · {s.questions.filter(k=>k.flag).length} flagged. Choose a question to change it.</p>
+      {formatChecks.length>0&&<div className="inkline stack-tight">
+        <b>{formatChecks.length===1?'One question needs a format check.':formatChecks.length+' questions need a format check.'}</b>
+        <p>Check the marked fields before submitting. The notes cover format and units only.</p>
+        <button className="link" onClick={()=>jump(formatChecks[0])}>Check question {formatChecks[0]+1} <ArrowRight size={16}/></button>
+      </div>}
       {s.questions.map((k,j)=><button className="ruled-row" key={j} onClick={()=>jump(j)}>
         <span className="stack-tight"><span>{j+1}. {k.item.stem}</span>
           <small>{k.unsure?'Unsure':answerText(k.item,k.answer)}{k.flag?' · Flagged':''}</small>
+          {!!issues[j].length&&<small className="oxide">Check format · {issueText(issues[j])}</small>}
         </span><ArrowRight size={18}/>
       </button>)}
       <div className="actions"><button className="primary" onClick={()=>ask(true)}>{placement?'Finish placement':'Submit test'}</button><button className="link" onClick={()=>jump(i)}>Keep working</button></div>
@@ -103,7 +122,7 @@ function Desk({s}:{s:Sheet}){
         </div>
         <EvidenceFigure figure={it.figure} after={!quiet&&q.tries>0}/>
         <div className="stack">
-          {!graded?<><Fields item={it} value={q.answer} set={answer=>patch({answer,unsure:false})}/>
+          {!graded?<><Fields item={it} issues={fieldIssues} value={q.answer} set={answer=>patch({answer,unsure:false})}/>
             {placement&&<label className="row"><input type="checkbox" checked={q.unsure} onChange={e=>patch({unsure:e.target.checked,answer:initialAnswer(it),confidence:''})}/>I’m unsure</label>}
             {!q.unsure&&<ConfidenceSelect value={q.confidence} set={confidence=>patch({confidence})}/>}</>:<p><b>Your answer</b> · {answerText(it,q.answer)}</p>}
           {error&&<p role="alert">{error}</p>}
@@ -145,7 +164,11 @@ function Desk({s}:{s:Sheet}){
     </div>}
     {confirm&&<Modal title={placement?'Finish this check?':'Hand in this test?'} close={()=>ask(false)}>
       <div className="stack">
-        <p>{s.questions.filter(k=>!hasResponse(k)).length} unanswered · {s.questions.filter(k=>k.flag).length} flagged. {s.questions.some(k=>hasResponse(k)&&validate(k).status==='invalid')?'Some entries are incomplete. ':''}After submission you can read solutions and try a new form.</p>
+        <p>{s.questions.filter(k=>!hasResponse(k)).length} unanswered · {s.questions.filter(k=>k.flag).length} flagged. After submission you can read solutions and try a new form.</p>
+        {formatChecks.length>0&&<div className="stack-tight inkline">
+          <p>{formatChecks.length===1?'Question '+(formatChecks[0]+1)+' has an incomplete entry.':'Questions '+formatChecks.map(j=>j+1).join(', ')+' have incomplete entries.'} You can still submit. These entries won’t count as correct.</p>
+          <button type="button" className="link" onClick={()=>jump(formatChecks[0])}>Check question {formatChecks[0]+1} <ArrowRight size={16}/></button>
+        </div>}
         <div className="actions"><button className="primary" onClick={()=>submit(s.id)}>{placement?'Get my starting point':'Submit now'}</button><button className="link" onClick={()=>ask(false)}>Keep reviewing</button></div>
       </div>
     </Modal>}
@@ -240,7 +263,7 @@ function PracticeSummary({s}:{s:Sheet}){
       {q.reasoning&&<p>{q.reasoning}</p>}
       <p>{book[q.item.skill].state}{book[q.item.skill].dueDay!==undefined?' · Next check '+calendarLabel(book[q.item.skill].dueDay!):''}</p>
     </Fold>)}</div>
-    <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Try another version</button>:back?<Action href={back}>{back.startsWith('/today/session?')?'Continue the session':backToLab(back)?'Return to my setup':backToNotebook(back)?'Return to the notebook':'Return to the repair'}</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
+    <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Try another version</button>:back?<Action href={back}>{back.startsWith('/today/session?')?s.origin.startsWith('/quiz/')?'Return to session notes':'Continue the session':backToLab(back)?'Return to my setup':backToNotebook(back)?'Return to the notebook':'Return to the repair'}</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
       {repairs.map(skill=><Link key={skill} href={'/repair/'+skill}>{multiple?'Revisit '+titleFor(skill):'Check the step I missed'}</Link>)}
       <Link href="/practice">Choose more practice</Link>
     </div>

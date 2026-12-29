@@ -1,10 +1,10 @@
 {
   "id": "10-03",
-  "version": "630196b8591c8c46",
+  "version": "643fc469338a624c",
   "title": "Can the pump reach the upper tank?",
   "chapters": [
     {
-      "title": "The upper tank stays empty",
+      "title": "Two meters of lift",
       "description": "A pump connects two large vented tanks through a six-meter pipe. The upper water surface is two meters higher than the lower one. The pipe is already full of water.",
       "lines": [
         "The upper tank sits two meters above the lower one.",

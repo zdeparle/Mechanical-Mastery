@@ -69,8 +69,8 @@ test('every specified assessment miss gets a fresh check and another after the s
       assert.equal(entry.success?.id,history[2].id,label)
     }
   }
-  assert.equal(examples,969)
-  assert.equal(positions,2398)
+  assert.equal(examples,1027)
+  assert.equal(positions,2564)
   assert.equal(deliveries,2*positions)
   t.diagnostic(examples+' protected scenarios, '+positions+' authored misses and '+deliveries+' actual notebook deliveries')
 })

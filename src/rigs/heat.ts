@@ -21,6 +21,11 @@ export function contactPad({area,thickness,k,contact}:Values) {
   const bulk=positive(thickness)/1e3/(positive(k)*positive(area)/1e4)
   return {bulk,total:bulk+nonnegative(contact)}
 }
+/** One body, heat capacity in J/K and convection conductance in W/K. */
+export function enclosureParameters(v:Values) {
+  const conductance=positive(v.h)*area(v.fins)
+  return {capacity:C,conductance,tau:C/conductance}
+}
 export function heatLoss(v:Values,T:number) {
   const air=convection(v.h,area(v.fins),T,v.ambient),rays=rad(v,T)
   // The supplied power may exactly balance losses despite decimal unit conversions.
@@ -46,10 +51,10 @@ function equilibrium(v:Values) {
 export function advanceThermal(v:Values,T:number,seconds:number) {
   nonnegative(seconds)
   if(seconds>300)throw new RangeError('Maximum thermal run is 300 seconds.')
-  const UA=positive(v.h)*area(v.fins)
+  const {conductance:UA,tau}=enclosureParameters(v)
   positive(T+273.15)
   positive(v.ambient+273.15)
-  if(range(v.emissivity)===0)return cooling(T,v.ambient+nonnegative(v.power)/UA,seconds,C/UA)
+  if(range(v.emissivity)===0)return cooling(T,v.ambient+nonnegative(v.power)/UA,seconds,tau)
   const rate=(x:number)=>heatLoss(v,x).net/C
   const step=(x:number,h:number)=>{
     const a=rate(x),b=rate(x+h*a/2),c=rate(x+h*b/2),d=rate(x+h*c)
@@ -80,7 +85,7 @@ function fitError(estimate:Point[],reference:Point[]) {
 }
 
 const conduction=rig({
-  id:'11-01',assembly:true,title:'The cooler with a hot seam',
+  id:'11-01',assembly:true,title:'A thin pad under the heat sink',
   question:'Would twice the conductivity cut the temperature rise in half if the joint is poorly seated?',
   instruction:'Reduce joint resistance from 0.50 K/W to zero. Compare the joint and pad temperature drops. Where does the remaining rise come from?',
   controls:[control('contact','Joint resistance','K/W',0,1.5,.05),control('thickness','Pad thickness','mm',.5,5,.1),control('k','Pad conductivity','W/(m·K)',.5,10,.1),control('area','Contact area','cm²',50,200,5),power,control('sink','Sink base','°C',10,60,1)],
@@ -179,7 +184,7 @@ const radiating=rig({
   }
 })
 
-const coolingRig=rig({
+export const coolingRig=rig({
   id:'11-04',assembly:true,title:'The cooldown fingerprint',
   question:'After one time constant, has the camera lost half its temperature excess, all of it, or something else?',
   instruction:'Run once with h = 20 and once with h = 40 W/(m²·K). At 60 s compare the remaining temperature excess above 20 °C air and the convection time.',
@@ -193,11 +198,11 @@ const coolingRig=rig({
   formula:eq`C\frac{dT}{dt}=P-hA_{\rm eff}(T-T_a)-\varepsilon\sigma A_b(T^4-T_a^4),\quad \tau_c=\frac{C}{h A_{\rm eff}}`,
   symbols:'C in J/K, input P in W, t in s, h in W/(m²·K), Aₑff = Aᵦ + 0.8 A𝒻 in m². Use K for radiation. σ is the Stefan–Boltzmann constant. With no power or radiation, T = Tₐ + (T₀ − Tₐ) exp(−t/τ꜀).',
   derive:'Energy stored changes by net power times a small interval. With only convection, the slope of excess temperature is proportional to its negative value. Each time constant leaves 1/e of the excess. For radiation we integrate the balance and check against smaller time steps.',
-  counterexample:'A zero-power case initially at ambient stays there for every h. A flat trace carries no information about the film coefficient.',
+  counterexample:'An unpowered case at air temperature stays there for every h. A powered case can hold steady above ambient. Its temperature rise and known heat input can reveal the conductance if other heat paths are accounted for.',
   solve:(v,t)=>{
     const seconds=t*v.duration,temp=advanceThermal(v,v.start,seconds),loss=heatLoss(v,temp)
     const estimate=heatTrace(v),reference=v.trace?heatTrace({...v,h:simulatedH}):null
-    const tauC=C/(v.h*area(v.fins)),error=reference?fitError(estimate,reference):0
+    const {tau:tauC}=enclosureParameters(v),error=reference?fitError(estimate,reference):0
     const rate=Math.abs(loss.net)
     const storage=rate===0?'Stored energy is steady at this instant.':
       `Stored energy is ${loss.net>0?'increasing':'decreasing'} at ${rate<.005?'less than 0.005':fmt(rate)} W.`
@@ -211,6 +216,7 @@ const coolingRig=rig({
         reference&&v.start===v.ambient?'Both curves start at the same heating rate, P/C. Compare their later temperatures. A larger h limits the rise.':
         reference&&v.start<v.ambient?'Air initially heats the colder case. A larger h makes the first rise steeper. Compare the first samples with the target.':
         reference?'The warm case initially loses heat to air. A larger h sends more power out and reduces the initial temperature slope.':
+        v.power&&heatLoss(v,v.start).net===0?'The case starts in powered equilibrium. Subtract net radiation from the input power, then divide by the rise above air temperature to recover convection conductance in W/K.':
         v.emissivity?'The radiative term changes with absolute temperature. The convection time alone no longer predicts the whole curve.':
         v.power?'A powered node approaches air temperature plus P divided by hA. It can warm or cool toward that value.':
         `After ${fmt(tauC)} s, about 37% of the original temperature difference remains.`

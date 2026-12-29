@@ -1,3 +1,4 @@
+import {experiments,buildSequence} from '../course/experiments'
 import {familiarOnly} from './transfer'
 import {dayComparison} from './practice'
 import type {PracticeSlot} from '../bank/blueprint'
@@ -41,7 +42,32 @@ export function taskName(step:DailyTask){
     case 'mix':return step.skills.length>1?'Mix two ideas':'Apply the idea'
   }
 }
-function focus(book:Book,goal:Mode,last?:Journey,placement?:Submission){
+/** Only a finished comparison rotates the suggested experiment. Neither
+ * this register nor a learner's choice of topic contributes to the grade. */
+export function comparedTrials(plans:readonly Today[]){
+  const latest=new Map<string,number>()
+  for(const p of plans){
+    const t=p.trial
+    if(t.edition!==2||!t.prediction||!t.opened||!t.interpret||!t.seen.includes(0)||!t.seen.includes(1))continue
+    const id=p.tasks.find(s=>s.kind==='trial'&&s.status==='done')?.skills[0]
+    if(id&&skillFor(id))latest.set(id,Math.max(latest.get(id)??0,p.finished||p.created))
+  }
+  return latest
+}
+export type DayOptions={plans?:readonly Today[],experiment?:string}
+export const suggestedRoute=(id:string)=>'/today#experiment-'+(skillFor(id)?.id??'auto')
+export function selectedTrial(hash:string){
+  return hash.startsWith('#experiment-')?skillFor(hash.slice('#experiment-'.length))?.id:undefined
+}
+export function planForReturn(back:string|null,id:string,get:(key:string)=>Today|undefined){
+  if(!back||!/^\/today\/session\?plan=[a-zA-Z0-9_-]{8,90}$/.test(back))return ''
+  const plan=get(todayKey(back.split('=')[1]))
+  if(!plan?.finished||todayRoute(plan.id)!==back||ongoing(plan)>=0)return ''
+  return plan.tasks.some(s=>s.kind==='trial'&&s.status==='done'&&s.skills[0]===id)?back:''
+}
+function focus(book:Book,goal:Mode,last:Journey|undefined,placement:Submission|undefined,options:DayOptions){
+  const picked=skillFor(options.experiment??'')
+  if(picked)return {id:picked.id,reason:experiments[picked.id]}
   // A saved exam has its own timer and rules. Never open an active test
   // automatically or expose its next item in an untimed session.
   const prior=last&&skillFor(last.id)
@@ -49,25 +75,35 @@ function focus(book:Book,goal:Mode,last?:Journey,placement?:Submission){
   if(work&&!ready(book,prior.id)){
     const prereq=gaps(book,prior.id).find(p=>book[p].repair)
     if(prereq&&goal!=='build')return {id:prereq,reason:'A recent miss here may explain where '+prior.title.toLowerCase()+' got difficult.'}
-    return {id:prior.id,reason:'Test one change on the machine you left open. Your original setup stays in place.'}
+    return {id:prior.id,reason:'Test the idea you left open. Your original setup stays in place.'}
   }
   if(goal==='refresh'&&placement?.kind==='placement'&&last?.route==='/session/'+placement.id){
     const guide=reportGuide(placement.rows,book)
     if(guide.tried.length>guide.excluded.length)return {id:guide.step.id,reason:guide.why}
   }
-  const misses=Object.values(book).filter(e=>e.repair).sort((a,b)=>b.repair!.at-a.repair!.at)
+  const compared=comparedTrials(options.plans??[])
+  const misses=Object.values(book).filter(e=>e.repair&&(!compared.has(e.skill)||e.repair.at>compared.get(e.skill)!))
+    .sort((a,b)=>b.repair!.at-a.repair!.at)
   if(goal==='refresh'&&misses.length)return {id:misses[0].skill,reason:'Try the idea behind a recent miss on a machine before checking it again.'}
-  if(goal==='build'&&!ready(book,'06-03'))return {id:'06-03',reason:'Keep the camera steady with the steel already on set.'}
-  const linked=prior&&skills.find(s=>s.prerequisites.includes(prior.id)&&!ready(book,s.id)&&!gaps(book,s.id).length)
-  if(linked)return {id:linked.id,reason:'Put '+prior.title.toLowerCase()+' to work in the next decision.'}
-  const next=skills.find(s=>!ready(book,s.id)&&!gaps(book,s.id).length)
-  if(next)return {id:next.id,reason:next.prerequisites.length?'You’ve shown the skills this experiment builds on.':'Start with a measurement you can check by hand.'}
-  const least=Object.values(book).toSorted((a,b)=>(a.last??0)-(b.last??0))[0]
-  return {id:least.skill,reason:'Revisit the least recent experiment and check what you remember.'}
+  const order=goal==='build'?buildSequence:skills.map(s=>s.id)
+  const learning=order.filter(id=>!ready(book,id))
+  const choices=learning.length?learning:order
+  const fresh=choices.filter(id=>!compared.has(id))
+  if(!fresh.length){
+    const id=choices.toSorted((a,b)=>compared.get(a)!-compared.get(b)!)[0]
+    return {id,reason:'This is the comparison you haven’t tried in the longest time. Predict the result before you look back.'}
+  }
+  if(goal==='build')return {id:fresh[0],reason:experiments[fresh[0]]}
+  const linked=prior&&fresh.find(id=>skillFor(id)!.prerequisites.includes(prior.id)&&!gaps(book,id).length)
+  if(linked)return {id:linked,reason:'Put '+prior.title.toLowerCase()+' to work in the next decision.'}
+  const next=fresh.find(id=>!gaps(book,id).length)
+  if(!next)return {id:fresh[0],reason:experiments[fresh[0]]}
+  return {id:next,reason:ready(book,next)?'Try a different setup for a skill you’ve used on your own.':
+    skillFor(next)!.prerequisites.length?'You’ve shown the skills this experiment builds on.':'Start with a measurement you can check by hand.'}
 }
-export function dayPlan(book:Book,duration:number,goal:Mode,last?:Journey,reminders=true,placement?:Submission){
+export function dayPlan(book:Book,duration:number,goal:Mode,last?:Journey,reminders=true,placement?:Submission,options:DayOptions={}){
   const minutes=duration===5?5:duration===30?30:15
-  const main=focus(book,goal,last,placement)
+  const main=focus(book,goal,last,placement,options)
   const due=reminders?reviewList(book,minutes===5?1:minutes===15?2:3):[]
   const entries:DailyTask[]=[]
   const add=(kind:DailyTask['kind'],skills:string[],minutes:number,why:string)=>{

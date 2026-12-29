@@ -9,6 +9,7 @@ import {Header,Footer,IndexList} from './ui/nav'
 import {Loader,Tag,Action} from './ui/base'
 import {Home} from './views/Home'
 import {useAccount} from './account/client'
+const Courses=lazy(()=>import('./degree/Courses').then(m=>({default:m.Courses})))
 const Daily=lazy(()=>import('./views/Daily').then(m=>({default:m.Daily})))
 const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
 const RailSurvey=lazy(()=>import('./views/RailSurvey').then(m=>({default:m.RailSurvey})))
@@ -42,13 +43,14 @@ class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   }
   render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
 }
-const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',math:'Math refreshers',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',tools:'Engineering tools',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
+const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',courses:'Undergraduate coursework',learn:'Lessons',math:'Math refreshers',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',tools:'Engineering tools',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
 export function Missing(){
   return <section className="page narrow flow"><Tag>404 / Out of sequence</Tag><h1>That page isn’t in this edition.</h1><p>Check the lesson number or search the index for the machine you were working on.</p><Action href="/index">Open the index</Action><Link href="/today">Return to my desk</Link></section>
 }
 function Page(){
   const {section,id,mode,query,path}=useRoute()
   if(path.split('/').length>4||path.includes('//'))return <Missing/>
+  if(section==='courses')return <Courses id={id} mode={mode}/>
   if(section==='practice'&&id==='fault'&&!mode)return <Fault/>
   if(section==='today'&&id==='session'&&!mode)return <Daily/>
   if(['','today','welcome'].includes(section)&&!id&&!mode)return <Home/>

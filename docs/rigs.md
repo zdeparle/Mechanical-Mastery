@@ -113,3 +113,50 @@ The [grid tests](../tests/rigs/instruments.test.ts) check matching coordinates a
 - In 04-04 the 600 N lamp at 3.60 m and a 2 m push height give a lift threshold of 320 N. At μ = 0.40 the 800 N normal force also gives a slip threshold of 320 N. The original brief fixes μ. Even a very small change can reverse a prediction. The [onset checks](../tests/rigs/onset.test.ts) test simultaneous and single events, 1,046,115 combinations of stand settings and 1,933 reachable Euler load thresholds.
 - In 05-02 an ideal material with E = 100 GPa reaches its 140 MPa yield point at 0.14% strain. Loading exactly to first yield gives zero permanent extension. The [contact and yield checks](../tests/rigs/contact-and-yield.test.ts) include 461 exact yield cases, 1,353 load positions directly over the roller and force and moment balances.
 - On the engine at 25% of a cycle with 90% heat recovery, the gas has received about 311.792 J. The store supplied about 280.613 J. The remaining 31.179 J came from the hot reservoir. The external meters now distinguish energy supplied so far from the full cycle. The [energy checks](../tests/rigs/record-points.test.ts) test the combined store and gas balance at 33 positions and three recovery settings. They also cover the printer envelope and an exact elastic stress limit.
+
+## Two printer releases in 07-03
+
+In the free-release lab at `/lab/07-03`, open **Repeat with a 50 g mass**. The optional exercise first asks which head will ring faster. After a prediction, the bare and loaded columns follow the live controls. Each column compares the trial with the corresponding simulated record for A. The Reference selector still belongs to the original plot. The repeat leaves the controls, baseline, saved runs and grades alone.
+
+Both models start at +0.40 mm with zero velocity. Head A carries 0.20 kg on 80 kN/m. Head B carries 0.25 kg on 100 kN/m. With the same damping ratio ζ = 0.020 they share k/m and c/m, hence the same entire free response. In the second release a rigid 0.050 kg addition moves with each head. Its attachment adds no spring, damper or extra mode. Each assembly retains its own k and dimensional viscous coefficient c = 2ζ√(km). The loaded ratio is ζ√(m/(m + 0.050 kg)). Even at the largest bare setting, the repeat uses the full 0.55 kg total.
+
+| Simulated head | Bare damped frequency | With 50 g | Loaded RMS difference from A |
+| --- | --- | --- | --- |
+| A | 100.6383 Hz | 90.0172 Hz | 0 mm |
+| B | 100.6383 Hz | 91.8728 Hz | 0.093084 mm |
+
+The main mass slider and the changed 07-04 brief preserve ζ. Increasing only A’s mass to 0.25 kg there implies c rises from 5.0596 to 5.6569 N·s/m and gives 90.0136 Hz. The rigid attachment keeps c at 5.0596 N·s/m and reduces ζ to 0.017889. These are different physical tests.
+
+**Reading the samples.** Each RMS comparison covers 481 paired offsets from 0 through 120 ms in steps of 0.25 ms, with a common release time. The position readout uses the continuous solution even between samples. For the optional mass estimate, take the nth later positive local maximum in each of A’s two sampled records. Count the release as crest zero. With elapsed time t in seconds, frequency is n/t, decay rate is α = ln(x₀/xₙ)/t, and squared natural angular frequency is u = (2πn/t)² + α². The same spring gives k = m u₀ = (m + 0.050 kg) u₁, so m = 0.050 kg × u₁/(u₀ − u₁). A nonpositive difference fails the model check. The independently inferred c = 2 × total mass × α should agree for exact readings.
+
+| Cycles | Bare crest | Loaded crest | Inferred bare mass | Inferred stiffness |
+| --- | --- | --- | --- | --- |
+| 1 | 10.00 ms | 11.00 ms | 0.2380 kg | 93.99 kN/m |
+| 4 | 39.75 ms | 44.50 ms | 0.1973 kg | 78.92 kN/m |
+| 8 | 79.50 ms | 88.75 ms | 0.2030 kg | 81.17 kN/m |
+
+These estimates use unrounded sample heights and no interpolation. Picking the first crest makes A appear closer to B. A single sample interval is 25% of the 1.00 ms difference between those two times. A longer window reduces the relative impact of one time step, though the particular rounding can favor four cycles over eight. Exact continuous crests recover 0.20 kg and 80 kN/m. A changed support, another active mode or a flexible attachment would invalidate the inference.
+
+The [independent tests](../tests/rigs/retest.test.ts) integrate the force balance with RK4 across 21,164 sampled offsets. They also recover 1,024 exact cases and distinguish 201 proportional supports from nearby changes. The [Michigan State ME 451 manual, free decay](https://www.egr.msu.edu/classes/me451/me451_labs/Fall_2015/ME451_MANUAL.pdf#page=11) and [known added masses](https://www.egr.msu.edu/classes/me451/me451_labs/Fall_2015/ME451_MANUAL.pdf#page=18) give the experimental basis. These printer cases use simulated teaching data.
+
+## Identify a sealed camera in 11-04
+
+Open **Identify a sealed camera with paired readings** on `/lab/11-04`. The first run uses a 6 W trim heater. Adjust its repeat setting and the two sample times. Decide whether the printed differences identify the enclosure. The second goal is a test that uses less heater power while separating the predicted error bands. The optional exercise changes no grades, saved controls or reference traces.
+
+A single 75 s time constant fits two candidate pairs of heat capacity C and total conductance G. Standard uses 60 J/K and 0.80 W/K. Heavy uses 90 J/K and 1.20 W/K. In the simulated record Heavy starts at 76 °C in 21 °C air. Its 6 W standby electronics plus the 6 W heater give the same 31 °C equilibrium as Standard with 2 W standby. Their baseline temperatures match at every instant. An unpowered case at ambient is another ambiguous record. A flat *powered* case with known power can reveal G through its steady rise when other heat paths are accounted for.
+
+For a given enclosure hold the start, room, airflow and electronics power fixed across two runs. All changed heater power enters a single uniform node. Neglect radiation. Subtract first from repeat so the signed difference d obeys C d′ = ΔP − Gd, with d(0) = 0. At time t, d = (ΔP/G)(1 − exp(−Gt/C)). A shared additive thermometer offset cancels. Each reading also has its own ±0.10 K error allowance including rounding. The worst error in each difference is ±0.20 K. Predictions more than 0.40 K apart at either time have disjoint acceptance bands. Touching bands still overlap.
+
+| Repeat heater | Readings at | Observed differences | Conclusion under these assumptions |
+| --- | --- | --- | --- |
+| 7 W | 5 and 10 s | +0.1 and +0.1 K | Both candidates fit. |
+| 5 W | 120 and 240 s | −0.7 and −0.8 K | Only Heavy fits these readings. The 0.3997 K maximum gap still leaves overlapping bands. |
+| 0 W | 60 and 120 s | −2.7 and −4.0 K | Heavy fits, the bands separate and heater power falls. Standby heat remains. |
+
+**Infer two properties.** Use readings at t and 2t. Orient the two differences with the sign of ΔP to obtain x and y. A finite positive one-node model requires 0 < x < y < 2x. The decay factor r = (y − x)/x gives G = |ΔP|(1 − r)/x and C = −Gt/ln(r). Report two-sided positive ranges only if every allowed pair lies within that physical region.
+
+Keep x inside r when varying the two observations. In the physical region G = |ΔP|(2x − y)/x² increases with x and decreases with y. Capacity is proportional to (1 − r)/(−x ln r). The factor (1 − r)/(−ln r) equals the integral of r raised to u from u = 0 to 1 and increases with r. The smallest x and largest y therefore give the lowest G and highest C. The opposite corner gives the highest G and lowest C. The two ranges are coupled and their separate endpoints cannot be combined freely.
+
+**Challenge the assumptions.** The live comparison adds the same signed power change to the current lab settings. It samples half and all of the elapsed time. At equal starts the ideal initial slope change is ΔP/C, even with radiation. The later difference ceases to be a single exponential when the fourth-power losses differ. An air display error leaves the true temperatures unchanged. Actual air and wall warming changes heat flow. With G = 3 W/K and no radiation, 2 K of real warming cancels a 6 W reduction exactly. Greater conductance reverses the effect. Invalid powers and room temperatures are reported without changing controls.
+
+The [measurement tests](../tests/rigs/calorimetry.test.ts) check all 40 experiments, find physical witnesses for every retained candidate, invert 1,200 independent cases and sample 15,129 paired uncertainty points. [Live tests](../tests/rigs/calorimetry-live.test.ts) include 144 independent integrations. [Keyboard tests](../tests/browser/thermal-test.spec.ts) exercise the disclosure, mobile controls, evidence and bounds. The method builds on [BYU’s lumped-capacitance model](https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf) and [NIST’s explanation of bias](https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc113.htm). The profiles and bounded sensor errors are authored simulations. Physical hardware would require independent validation.

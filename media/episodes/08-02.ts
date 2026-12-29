@@ -6,7 +6,7 @@ const lowerK={...exact,factor:.16}
 const higherK={...exact,factor:.24}
 const longer={...joint,length:80}
 const episode:Episode={
-  id:'08-02',title:'Why the wrench can click at two different loads',poster:[0,.59],
+  id:'08-02',title:'Two bolts at one wrench setting',poster:[0,.59],
   checks:[
     {set:exact,expect:{low:12,nominal:12,high:12,extension:41.37931034}},
     {set:joint,expect:{low:10,high:15,trial:15000/58}},
@@ -62,7 +62,7 @@ const episode:Episode={
       ],decision:ask('calculate','Evaluate 24 N·m / (K × 0.010 m) with K = 0.16 and K = 0.24. Which end gives the greater pull?',exact,'diagram'),
     },
     {
-      title:'A wider interval on one side',
+      title:'Check the ends of the range',
       description:'The low nut factor produces 15 kN. The high factor produces 10 kN. Relative to a nominal 12 kN, those departures are +25% and about −16.7%.',
       shots:[pair(0,'nominal','Lower factor',lowerK,'Higher factor',higherK),trace(3,0,joint)],
       lines:[

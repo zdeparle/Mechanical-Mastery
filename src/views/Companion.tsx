@@ -5,15 +5,16 @@ import {useSaved,vault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import type {LessonRecord} from '../course/book'
 import {publicText} from '../core/publicText'
-import {earlierReading} from '../course/readingHistory'
+import {useReadingPlace} from './companionArchive'
 import {courseVersion} from '../course/catalog'
 import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
 import {Issue,WithLesson} from '../ui/load'
 import {useAsync} from '../ui/controls'
 import {ModelNote} from '../ui/rig'
 import {Player} from './CompanionPlayer'
-import {Workshop} from './CompanionLab'
-import {bookIndex,chapterIndex,indexTitle,order,positionKey,readEdition,readingCue,readingIndex,readingRoute,readManuscript,transcriptOf} from './companionState'
+import {Recall,Workshop} from './CompanionLab'
+import {questionFor} from './companionQuestions'
+import {bookIndex,chapterIndex,indexTitle,order,readEdition,readingCue,readingIndex,readingRoute,readManuscript,transcriptOf} from './companionState'
 import type {FilmPlace,VideoEdition} from './companionState'
 import type {FilmManifest,Manuscript} from '../../media/types'
 import './companion.css'
@@ -92,7 +93,7 @@ function Book({s}:{s:LessonRecord}){
     </section>}
     {reader&&transcript&&<p role="status">The separate reading file couldn’t load. You can use the film transcript here.
       {' '}<button className="link" onClick={text.retry}>Retry reading file</button></p>}
-    {reader?written?<Reader s={s} text={written} video={!failure&&video?video:undefined} query={query} first={current}
+    {reader?written?<Reader written={!transcript} s={s} text={written} video={!failure&&video?video:undefined} query={query} first={current}
       watch={n=>{begin(n);choose('film')}}/>:<Issue error={text.error} retry={text.retry}/>:
       <Player edition={video} query={query} begin={jump} r={s.rig} onRead={showText}
         onFail={i=>showText(i,true)}/>}
@@ -107,15 +108,12 @@ function Book({s}:{s:LessonRecord}){
   </article>
 }
 
-type ReaderProps={s:LessonRecord,text:Manuscript,video?:VideoEdition,first?:number,query:URLSearchParams,watch:(n:number)=>void}
-function Reader({s,text,video,first,query,watch}:ReaderProps){
+type ReaderProps={written:boolean,s:LessonRecord,text:Manuscript,video?:VideoEdition,first?:number,query:URLSearchParams,watch:(n:number)=>void}
+function Reader({written,s,text,video,first,query,watch}:ReaderProps){
   const {id,chapters}=text
   const version='read-'+(text.version??courseVersion)
-  const key=positionKey(id,version)
+  const {key,saved}=useReadingPlace(id,version)
   const {hash,url}=useRoute()
-  const previous=earlierReading(id,version)?.previous
-  const [prior]=useSaved<FilmPlace|null>(previous?positionKey(id,previous):key,null)
-  const [saved]=useSaved<FilmPlace|null>(key,previous&&!vault.entry(key)?prior:null)
   // The latest selection in this reader wins over an old entry query.
   const cue=readingIndex(hash,chapters.length)
   const hint=cue??first??(video&&query.has('t')?chapterIndex(video.film.chapters,Number(query.get('t'))):undefined)
@@ -125,6 +123,7 @@ function Reader({s,text,video,first,query,watch}:ReaderProps){
   const [mark,toggle]=useSaved<{route:string,title:string}|null>('bookmark:scene-'+id+'-'+index,null)
   const top=useRef<HTMLElement>(null)
   const chapter=chapters[index]
+  const priorPrompt=written?chapters[index-1]?.decision:undefined
   const figure=chapter.decision??chapter.figure
   const last=index===chapters.length-1
   const route=readingRoute(id,index)
@@ -159,22 +158,24 @@ function Reader({s,text,video,first,query,watch}:ReaderProps){
         {video&&<button className="subtle" onClick={()=>watch(video.film.chapters[index]?.time??0)}><Clapperboard size={18}/>{video.proof?'Watch local proof':'Watch from here'}</button>}
       </div>
       <h2 id="watch-heading">{chapter.title}</h2>
+      {priorPrompt&&<Recall key={'recall-'+version+'-'+index} r={s.rig} version={version} index={index-1} prompt={priorPrompt} reopen={()=>navigate(index-1)}/>}
       <div className="stack watch-copy">
         {groups.map((p,i)=><p key={index+'-'+i}>{p}</p>)}
       </div>
       <Fold title="What happens in the demonstration" key={'description-'+index}><p>{chapter.description}</p></Fold>
-      {figure&&<Workshop r={s.rig} version={version} index={index} figure={figure} prompt={chapter.decision} key={'prompt-'+index}/>}
+      {figure&&<Workshop written={written} r={s.rig} version={version} index={index} figure={figure} prompt={chapter.decision} key={'prompt-'+index}/>}
       <div className="between watch-next">
         {index>0?<button className="subtle" onClick={()=>navigate(index-1)}><ArrowLeft size={17}/> Previous section</button>:<span/>}
         {last?<Action href={'/lesson/'+id+'/text'}>Work through an example</Action>:<button className="primary" onClick={()=>navigate(index+1)}>
           {chapter.decision?'Continue the explanation':'Next section'} <ArrowRight size={18}/></button>}
       </div>
       <div>
-        <Fold title="Equation, assumptions and limits"><ModelNote r={s.rig} links={false}/></Fold>
+        <Fold key={'model-'+index} title="Equation, assumptions and limits"><ModelNote r={s.rig} links={false}/></Fold>
         <button className="subtle watch-open" aria-expanded={all} onClick={()=>expand(!all)}><BookOpen size={18}/>{all?'Close full text':'Read all sections together'}</button>
         {all&&<div className="stack watch-full">{chapters.map((item,i)=><section className="stack" key={i}>
           <h3>{order(i)} · {item.title}</h3><p>{item.lines.join(' ')}</p>
           <p className="small">{item.description}</p>
+          {written&&item.decision&&questionFor(id,i+1)?.given&&<p className="small">{questionFor(id,i+1).given}</p>}
           {item.decision&&<p className="inkline">{item.decision.prompt}</p>}
           <button className="link" onClick={()=>navigate(i)}>Open section {i+1}</button>
         </section>)}</div>}

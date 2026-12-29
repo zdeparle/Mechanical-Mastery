@@ -1,6 +1,6 @@
 {
   "id": "03-03",
-  "version": "aafccc68aa49c479",
+  "version": "eb5c0b350121a053",
   "title": "How fast the brake takes energy",
   "chapters": [
     {
@@ -65,11 +65,11 @@
       }
     },
     {
-      "title": "Follow a single second",
+      "title": "Halfway through the stop",
       "description": "The brake force stays at 30 N while the sled slows. Its power on the sled starts at −60 W and reaches zero. The positive absorption rate has the same magnitude.",
       "lines": [
         "Power tells us how quickly energy moves.",
-        "Each second of motion covers less ground as the sled slows down.",
+        "As the sled slows, it covers less ground in each tenth of a second.",
         "Multiply force by the instantaneous speed to get the absorption rate.",
         "It starts at 60 watts and falls to zero.",
         "Halfway through the stop by time, how much energy is still in the sled?"
@@ -87,7 +87,7 @@
       }
     },
     {
-      "title": "Half the speed, a quarter of the energy",
+      "title": "Read the remaining energy",
       "description": "At 0.40 s the sled has 6 J left and the brake has absorbed 18 J. The area of the power triangle is 24 J. A constant 30 W would transfer the same total in 0.80 s.",
       "lines": [
         "Halve the speed and its square falls to a quarter.",

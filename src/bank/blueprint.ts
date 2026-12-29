@@ -18,6 +18,31 @@ export function purposeLabel(purpose:Purpose) {
 }
 
 const C='concept', N='calculation', M='model', I='interpretation'
+
+// Each pair is test1, test2 for one lesson. Both forms allow the same time
+// for the first response, including reading the record and entering units.
+// The gear choice requires both a speed and a torque check. The preload,
+// beam, pump and cooling designs include a second trial against a limit.
+// These estimates describe the work. Only a learner-selected clock is binding.
+const chapterWork:Record<string,readonly [number,number,number,number,number,number,number,number]>={
+  '01':[ 75, 90, 90, 90,120, 90, 75, 90],
+  '02':[ 75, 75, 90,105,105,105, 90, 90],
+  '03':[105, 90, 90,120, 90, 90, 90,105],
+  '04':[ 90,105, 90,105, 90, 90, 75,105],
+  '05':[ 90, 90, 90, 75, 90,105,105,105],
+  '06':[ 90,120, 90,105,105,150,105,120],
+  '07':[ 75,105, 90,105, 90,105, 90,105],
+  '08':[ 90,120,120,120, 90,150, 90,135],
+  '09':[ 90, 90, 90,150,105,120, 90,105],
+  '10':[ 90, 90,120,105, 90,120,105,150],
+  '11':[ 90,105, 90,150, 75,120,105,120],
+  '12':[ 90, 90,120, 90,105,105,105,105],
+}
+export function chapterSeconds(skill:string,slot:'test1'|'test2'):number{
+  if(!/^(0[1-9]|1[0-2])-0[1-4]$/.test(skill)||!['test1','test2'].includes(slot))throw RangeError('Unknown chapter task.')
+  return chapterWork[skill.slice(0,2)][2*(Number(skill[4])-1)+(slot==='test2'?1:0)]
+}
+
 type Five<T> = [T,T,T,T,T]
 type PracticeRule = [stretch: PracticeSlot, seconds: Five<number>, purposes: Five<Purpose>, quick?: PracticeSlot]
 

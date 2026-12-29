@@ -59,7 +59,7 @@ export function rotorDrive(v:Values,t=1){
   return {time,load,total,alpha,omega,a,speed:omega*radius,force:m*a,energy:total*omega**2/2}
 }
 const spool=measurementRig({
-  id:'07-02',title:'The pulley that slows the head',
+  id:'07-02',title:'One pulse, three pulleys',
   question:'With the same motor torque, does a larger pulley always accelerate the print head faster?',
   instruction:'Try pulley radii of 5, 10 and 20 mm. Which gives the greatest head acceleration? Compare the reflected inertia at each radius.',
   controls:[radius,mass,control('rotor','Motor and pulley inertia','kg·mm²',5,80,1),control('torque','Drive torque','N·m',.04,.15,.005),control('drag','Opposing torque','N·m',0,.04,.005),control('duration','Torque pulse','ms',5,50,1)],
@@ -108,25 +108,37 @@ export function toolheadResponse(v:Values,time:number) {
 }
 const samples=480,span=.12
 const simulated=Array.from({length:samples+1},(_,i):Point=>[120*i/samples,toolheadResponse(start,span*i/samples).x*1000])
+/** Time in ms, displacement in mm, including release and the last sample. */
+export function releaseSamples(v:Values):Point[]{
+  const q=printMode(v), offset=nonnegative(v.amplitude)
+  return simulated.map(([ms])=>[ms,offset*release(q,ms*.001)])
+}
 export function releaseTrace(v:Values){
-  const q=printMode(v)
-  const points:Point[]=simulated.map(([ms])=>[ms,v.amplitude*release(q,ms*.001)])
+  const points=releaseSamples(v)
   const error=Math.sqrt(points.reduce((s,[,x],i)=>s+(x-simulated[i][1])**2,0)/points.length)
   return {points,error}
 }
-const ringing=measurementRig({
+function releaseFeedback(v:Values,error:number) {
+  if(!v.trace)return !v.damping?'The undamped head repeats the release amplitude. Its natural and observed frequencies coincide.':'At a fixed printing speed, a longer vibration period leaves more distance between echoes. Doubling mass at fixed stiffness and damping ratio stretches this spacing by √2.'
+  if(transitionGap(v.amplitude,start.amplitude))return 'Check the first sample. It fixes the reference release offset at 0.40 mm. An average error across the whole record can hide a mismatch there.'
+  if(transitionGap(v.mass,start.mass))return error<.002
+    ? 'The traces agree within 0.002 mm RMS, yet the simulated reference specifies a different mass of 0.20 kg. At fixed damping ratio the motion can identify k/m without resolving either quantity alone.'
+    : 'The reference test used 0.20 kg. Restore that known mass before fitting stiffness.'
+  return error<.002?'The traces agree within 0.002 mm RMS. Try scaling stiffness and mass together to see what the fit cannot determine.':'Align several peaks before comparing their heights. Wrong stiffness shifts the phase a little more with each cycle.'
+}
+export const ringing=measurementRig({
   id:'07-03',title:'The echo behind the corner',
   question:'Double the toolhead mass. Will the spacing between ripples double too?',
   instruction:'Change toolhead mass from 0.20 to 0.40 kg. Read natural frequency and damped period before and after, then compare the ratios.',
   controls:[mass,stiffness,control('damping','Damping ratio','',0,.25,.005),control('amplitude','Release offset','mm',.1,.8,.01),select('trace','Reference','Hidden','Simulated release')],
   defaults:{...start,trace:0},duration:6,
   presets:[preset('Double mass',{mass:.4}),preset('Fit the trace',{trace:1,stiffness:65,damping:.06}),preset('No damping',{damping:0}),preset('Same ratio',{mass:.25,stiffness:100,trace:1})],
-  assumptions:'One linear mass, spring and viscous damper. The head is released from rest at the selected offset. Lateral vibration is unforced. For print spacing, assume uniform forward printing speed. The fixed simulated reference has a known mass of 0.20 kg and release of 0.40 mm.',
+  assumptions:'One linear mode, released from rest without forcing. The control sets damping ratio ζ. At fixed nonzero ζ, changing mass or stiffness alone changes the viscous coefficient c = 2ζ√(km). Print spacing assumes uniform forward speed. The simulated reference uses a known mass of 0.20 kg and release of 0.40 mm.',
   sign:'Displacement is measured from the equilibrium centerline. A positive displacement points toward the operator. The 120 ms record contains 481 evenly spaced simulated samples.',
   limit:'Matching a single ring-down does not identify mass and stiffness separately. A flexible frame or several vibration modes can produce more than one period.',
   sources:[damping],
   formula:eq`\omega_n=\sqrt{k/m},\quad \omega_d=\omega_n\sqrt{1-\zeta^2},\quad f_d=\omega_d/(2\pi)`,
-  symbols:'Stiffness k in N/m and mass m in kg. Damping ratio ζ is a fraction of critical damping. Angular frequencies are in rad/s. Divide by 2π to get Hz.',
+  symbols:'Stiffness k in N/m, mass m in kg and viscous coefficient c in N·s/m. Damping ratio ζ is a fraction of critical damping. Angular frequencies are in rad/s. Divide by 2π to get Hz.',
   derive:'A restoring spring force −kx opposes displacement. Equating it to mass times acceleration gives the undamped frequency. Viscous damping adds an exponential decay at ζωₙ and reduces the oscillation rate. A zero-velocity release requires both sine and cosine terms.',
   counterexample:'Scaling both mass and stiffness by 1.25 leaves the same frequency. With the same damping ratio and release offset, the entire displacement trace is indistinguishable.',
   solve:(v,t)=>{
@@ -138,7 +150,7 @@ const ringing=measurementRig({
       metrics:[metric('frequency','Natural frequency','Hz',q.fn,4),metric('damped','Damped frequency','Hz',q.fd,4),metric('period','Damped period','ms',1000/q.fd,4),metric('offset','Position error','mm',q.x*1000,5),metric('decay','Decay rate','s⁻¹',q.decay,4),...(v.trace?[metric('fit','RMS fit error','mm',data.error,5)]:[])],
       plots:[plot('Release from rest','Time','ms','Offset','mm',[pointSeries('Model',data.points),...(v.trace?[pointSeries('Simulated target',simulated.map(([x,y])=>[x,y]))]:[]),bounds(1),bounds(-1)],120*t)],
       description:`A ${fmt(v.amplitude)} mm release oscillates every ${fmt(1000/q.fd,4)} ms. At ${fmt(120*t,3)} ms the head is ${fmt(q.x*1000,5)} mm from center on the signed axis.${v.trace?' RMS disagreement is '+fmt(data.error,5)+' mm.':''}`,
-      feedback:v.trace?data.error<.002?'The traces agree within 0.002 mm RMS. Try scaling stiffness and mass together to see what the fit cannot determine.':v.mass!==.2||v.amplitude!==.4?'The reference test used 0.20 kg and a 0.40 mm release. Restore those known inputs before fitting.':'Align several peaks before comparing their heights. Wrong stiffness shifts the phase a little more with each cycle.':!v.damping?'The undamped head repeats the release amplitude. Its natural and observed frequencies coincide.':'At a fixed printing speed, a longer vibration period leaves more distance between echoes. Doubling mass at fixed stiffness and damping ratio stretches this spacing by √2.'
+      feedback:releaseFeedback(v,data.error)
     }
   }
 })

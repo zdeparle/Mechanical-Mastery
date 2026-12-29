@@ -4,6 +4,7 @@ import {isPracticeSlot} from '../bank/blueprint'
 import {chapters,skills,skillFor,titleFor} from '../course/catalog'
 import {getItem,grade,scenarioId,setupId,setupIds} from '../bank'
 import {responseKey,sameResponse} from './exposure'
+import {variationWindow as cycle} from '../bank/types'
 import type {Answer,Item,Slot,Form,Grade} from '../bank/types'
 import {attempted,exposed,reviewChoices,dayAt} from './study'
 import type {Activity,Attempt,Book,Confidence,Submission} from './study'
@@ -128,7 +129,6 @@ export function duplicates(item:Item,history:Attempt[]){
   return history.some(a=>a.item.id===item.id&&(attempted(a)||a.hints||a.reveal)&&scenarioId(a.item)===scenarioId(item))
 }
 const learningSlot=(slot:Slot)=>isPracticeSlot(slot)||slot==='transfer'
-const cycle=20
 
 export function familiarAnswer(item:Item,history:readonly Attempt[]){
   return history.some(row=>exposed(row)&&sameResponse(row.item,item))

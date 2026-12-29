@@ -25,6 +25,8 @@ const settings=(v:unknown)=>object(v)&&Object.keys(v).length<=40&&Object.values(
 const optional=(v:unknown,test:(w:unknown)=>boolean)=>v===undefined||test(v)
 const fields=(v:Dict,names:string[],test:(w:unknown)=>boolean)=>names.every(name=>test(v[name]))
 const times=(v:unknown)=>int(v,0,8e15)
+const coaching=(id:string,v:unknown)=>object(v)&&named(v.probe)&&String(v.probe).startsWith(id+'-')
+  &&one(v.choice,'','a','b','?')&&bool(v.checked)&&(!v.checked||!!v.choice)
 function quantity(v:unknown){
   return object(v)&&text(v.label)&&text(v.unit)&&num(v.abs,0)&&num(v.rel,0)&&optional(v.max,num)&&optional(v.min,num)
 }
@@ -85,6 +87,16 @@ function validValue(key:string,value:unknown):boolean{
   if(type==='project'||type==='portfolio')return validProjectRecord(key,v)
   if(v===null)return !['submit','answer','seen'].includes(type)
   switch(type){
+    case 'coursework':{
+      if(!/^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):/.test(key))return false
+      const part=key.split(':')[3]
+      if(key.split(':').length!==4)return false
+      if(part==='notes')return text(v,12000)
+      if(part==='review')return bool(v)
+      return /^q[1-9]\d?-[0-9a-f]{12}$/.test(part)&&object(v)&&text(v.entry,100)&&text(v.submitted,100)
+        &&int(v.tries,0,100000)&&bool(v.help)&&bool(v.reveal)&&one(v.first,'open','met','miss','guided')
+        &&(v.tries===0?v.first==='open'&&!v.submitted:v.first!=='open'&&!!v.submitted)
+    }
     case 'first-position':return num(v,0,1)
     case 'rail-gap':return num(v,0,100)
     case 'bracket-depth':return num(v,6,24)
@@ -110,8 +122,9 @@ function validValue(key:string,value:unknown):boolean{
       &&fields(v,['recorded','solution','diagnosed','complete'],bool)&&int(v.rounds,0,100000)
       &&text(v.test,40)&&text(v.inspected,40)&&int(v.final,-1,2)&&(!v.complete||v.diagnosed===true)
       &&(v.run===''||named(v.run))
-    case 'coach':return skill(id)&&named(key.slice(12))&&named(v.probe)&&String(v.probe).startsWith(id+'-')
-      &&one(v.choice,'','a','b','?')&&bool(v.checked)&&(!v.checked||!!v.choice)
+    case 'coach':return skill(id)&&named(key.slice(12))&&coaching(id,v)
+      &&optional(v.priorComparisons,rows=>list(rows,row=>object(row)&&coaching(id,row)&&!!row.choice&&row.priorComparisons===undefined)
+        &&new Set([v.probe,...rows.map(row=>(row as Dict).probe)]).size===rows.length+1)
     case 'agenda':return named(id)&&v.id===id&&times(v.created)&&times(v.finished)&&(v.minutes===5||v.minutes===15||v.minutes===30)
       &&one(v.goal,'foundations','refresh','build')&&object(v.trial)&&one(v.trial.prediction,'','a','b','?')
       &&optional(v.trial.edition,x=>x===2)&&(v.trial.edition===2||v.trial.runs===undefined&&v.trial.follow===undefined)

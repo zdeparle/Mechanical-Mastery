@@ -6,7 +6,7 @@ const ideal={...gears,efficiency:1}
 const three={...idler,efficiency:1}
 const faster={...gears,driver:54,driven:18}
 const episode:Episode={
-  id:'08-01',title:'The gear that disappears from the ratio',poster:[0,.54],
+  id:'08-01',title:'A third gear between two shafts',poster:[0,.54],
   checks:[
     {set:gears,expect:{speed:-400,torque:11.52,ratio:3,input:160*Math.PI,loss:6.4*Math.PI}},
     {set:idler,expect:{speed:400,torque:11.0592,efficiency:92.16,power:463.2466863}},
@@ -80,7 +80,7 @@ const episode:Episode={
       ],
     },
     {
-      title:'The limits of cancellation',
+      title:'Changing the middle shaft',
       description:'With the 54-tooth driver, a direct mesh gives −3,600 rpm and 1.28 N·m. Restore the 18-tooth driver and insert one idler. The final setup gives +400 rpm and 11.06 N·m. What would change if the middle shaft carried two different gears?',
       shots:[pair(0,'speed','Reduction',gears,'Speed increase',faster),machine(2,idler),diagram(4,idler,1,1)],
       lines:[

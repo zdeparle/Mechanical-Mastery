@@ -1,7 +1,7 @@
 {
   "id": "12-02",
-  "version": "fa88b4e3d78eeafb",
-  "title": "A drawing and a gauge disagree",
+  "version": "e12d4dce20fada7c",
+  "title": "One reading and a drawing",
   "chapters": [
     {
       "title": "One reading near the limit",
@@ -107,12 +107,12 @@
       }
     },
     {
-      "title": "An interval that straddles the limit",
+      "title": "What the instrument can establish",
       "description": "The corrected estimate is 0.11 mm with a possible range of 0.09 to 0.13 mm. The measurement alone cannot establish compliance. A verified tighter error bound of ±0.01 mm would give 0.10 to 0.12 mm.",
       "lines": [
         "Our corrected estimate is 0.11 mm.",
-        "It could be as low as 0.09.",
-        "The measurement alone leaves the decision open.",
+        "The interval runs from 0.09 to 0.13 mm.",
+        "That range overlaps the drawing limits. The gauge alone leaves the decision open.",
         "A better gauge with half the error bound could resolve this case.",
         "We would need evidence for that smaller bound.",
         "With the smaller bound, the interval becomes 0.10 to 0.12 mm."

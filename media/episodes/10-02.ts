@@ -6,7 +6,7 @@ const same={...hoses,boreA:16}
 const reversed={...hoses,share:80}
 const closed={...hoses,share:0}
 const episode:Episode={
-  id:'10-02',title:'The same bucket fills at two speeds',poster:[0,.55],
+  id:'10-02',title:'Two hoses and two buckets',poster:[0,.55],
   checks:[
     {set:hoses,expect:{mass:.2,A:6,B:6,a:1.989436789,b:.4973591972}},
     {set:matched,expect:{A:2.4,B:9.6,a:.7957747155,b:.7957747155}},
@@ -55,7 +55,7 @@ const episode:Episode={
       ],
     },
     {
-      title:'Equal flow, unequal speed',
+      title:'Redistribute the flow',
       description:'Dividing each flow by the bore area gives about 1.99 m/s in A and 0.497 m/s in B. The ratio of mean speeds is four to one.',
       shots:[diagram(0,hoses,1,1),trace(2,0,hoses),machine(4,hoses,1,1)],
       lines:[
@@ -67,7 +67,7 @@ const episode:Episode={
       ],decision:ask('calculate','Keep 12 L/min total. Find the percentage to send through A so that both mean velocities match.',hoses),
     },
     {
-      title:'One part and four parts',
+      title:'Set the two controllers',
       description:'Of five equal parts, A receives one and B receives four. At a 20% share to A, flows are 2.4 and 9.6 L/min. The two mean velocities are about 0.796 m/s.',
       shots:[machine(0,matched),diagram(2,matched,1,1),trace(3,0,matched)],
       lines:[

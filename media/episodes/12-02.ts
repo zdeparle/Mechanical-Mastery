@@ -6,7 +6,7 @@ const wide={...gauge,strip:.03}
 const inside={...wide,reading:.2}
 const conflict={...gauge,reading:.02}
 const episode:Episode={
-  id:'12-02',title:'A drawing and a gauge disagree',poster:[0,.54],
+  id:'12-02',title:'One reading and a drawing',poster:[0,.54],
   checks:[
     {set:gauge,t:0,expect:{min:.10,max:.42,sample:.10,corrected:.11,lower:.09,upper:.13}},
     {set:better,expect:{lower:.10,upper:.12}},
@@ -67,13 +67,13 @@ const episode:Episode={
       ],decision:ask('calculate','Correct the 0.12 mm reading for a +0.01 mm bias and apply a ±0.02 mm residual error bound.',gauge,'diagram'),
     },
     {
-      title:'An interval that straddles the limit',
+      title:'What the instrument can establish',
       description:'The corrected estimate is 0.11 mm with a possible range of 0.09 to 0.13 mm. The measurement alone cannot establish compliance. A verified tighter error bound of ±0.01 mm would give 0.10 to 0.12 mm.',
       shots:[trace(0,0,gauge),pair(3,'lower','Original gauge',gauge,'Tighter bound',better,'diagram')],
       lines:[
         say('Our corrected estimate is 0.11 mm.', 'Our corrected estimate is zero point one one millimeters.'),
-        say('It could be as low as 0.09.', 'It could be as low as zero point zero nine.'),
-        'The measurement alone leaves the decision open.',
+        say('The interval runs from 0.09 to 0.13 mm.', 'The interval runs from zero point zero nine to zero point one three millimeters.'),
+        'That range overlaps the drawing limits. The gauge alone leaves the decision open.',
         'A better gauge with half the error bound could resolve this case.',
         'We would need evidence for that smaller bound.',
         say('With the smaller bound, the interval becomes 0.10 to 0.12 mm.', 'With the smaller bound, the interval becomes zero point one to zero point one two millimeters.'),

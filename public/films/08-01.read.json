@@ -1,7 +1,7 @@
 {
   "id": "08-01",
-  "version": "f75c3ae5011a3646",
-  "title": "The gear that disappears from the ratio",
+  "version": "74d0ddbb5e27f8aa",
+  "title": "A third gear between two shafts",
   "chapters": [
     {
       "title": "The output turns the wrong way",
@@ -151,7 +151,7 @@
       }
     },
     {
-      "title": "The limits of cancellation",
+      "title": "Changing the middle shaft",
       "description": "With the 54-tooth driver, a direct mesh gives −3,600 rpm and 1.28 N·m. Restore the 18-tooth driver and insert one idler. The final setup gives +400 rpm and 11.06 N·m. What would change if the middle shaft carried two different gears?",
       "lines": [
         "Exchange the driver and output gears. More speed now costs us torque.",

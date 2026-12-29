@@ -52,6 +52,24 @@ function Inspection({b}:{b:Bench}){
   </div>
   return InspectChange?<InspectChange b={b}/>:<p role="status">Opening the comparison…</p>
 }
+function LoadRepeat({b}:{b:Bench}){
+  const {value:Test,error,retry}=useAsync('repeat:'+b.rig.id,async()=>b.rig.id==='07-03'
+    ?(await import('../rigs/retest')).MassRetest
+    :(await import('../rigs/calorimetry')).HeaterTest)
+  if(error)return <div className="stack-tight">
+    <p role="alert">The repeat test could not load. Your setup is unchanged.</p>
+    <button type="button" className="link" onClick={retry}>Retry the repeat test</button>
+  </div>
+  return Test?<Test values={b.values} position={b.playback.t}/>:<p role="status">Opening the repeat test…</p>
+}
+function Repeat({b}:{b:Bench}){
+  const [open,show]=useState(false)
+  const title=b.rig.id==='07-03'?'Repeat with a 50 g mass':'Identify a sealed camera with paired readings'
+  return <Fold title={title} whenOpened={()=>{
+    if(b.playback.playing)b.playback.pause()
+    show(true)
+  }}>{open&&<LoadRepeat b={b}/>}</Fold>
+}
 function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   const {query,hash}=useRoute()
   const [changed]=useSaved('twist:'+r.id,false)
@@ -114,6 +132,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
           }}>
             {inspect&&<Inspection key={surface.key} b={b}/>}
           </Fold>}
+          {!challenge&&(id==='07-03'||id==='11-04')&&<Repeat key={surface.key} b={b}/>}
         </div>
         <div className="stack">
           <p className="inkline">{result.feedback}</p>

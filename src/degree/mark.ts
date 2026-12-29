@@ -1,0 +1,37 @@
+import {parseQuantity,close} from '../bank/units'
+import type {Exercise} from './types'
+
+export type Work={
+  entry:string, tries:number, help:boolean, reveal:boolean, first:'open'|'met'|'miss'|'guided',
+  /** The text last checked. Editing never changes that evidence. */
+  submitted:string
+}
+export const fresh:Work={entry:'',tries:0,help:false,reveal:false,first:'open',submitted:''}
+export type Check={state:'invalid'|'correct'|'miss',note:string}
+
+export function evaluate(task:Exercise,answer:string):Check{
+  if(!answer.trim())return {state:'invalid',note:task.kind==='number'?'Enter a value.':'Choose an answer.'}
+  if(task.kind==='choice'){
+    if(!task.options[Number(answer)]||!/^\d+$/.test(answer))return {state:'invalid',note:'Choose one of the available answers.'}
+    return {state:Number(answer)===task.correct?'correct':'miss',note:task.options[Number(answer)].feedback}
+  }
+  const parsed=parseQuantity(answer,task.unit)
+  if('error' in parsed)return {state:'invalid',note:parsed.error}
+  const tolerance={abs:task.abs,rel:task.rel??0}
+  if(close(parsed.value,task.value,tolerance))return {state:'correct',note:task.check}
+  const slip=task.slips?.find(s=>close(parsed.value,s.value,tolerance))
+  return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}
+}
+
+export function record(work:Work,result:Check):Work{
+  if(result.state==='invalid'||work.entry===work.submitted)return work
+  const first=work.first!=='open'?work.first:work.help||work.reveal?'guided':result.state==='correct'?'met':'miss'
+  return {...work,first,tries:work.tries+1,submitted:work.entry}
+}
+
+export const workbookKey=(course:string,week:string,part:string)=>'coursework:'+course+':'+week+':'+part
+export type WeekEntry={
+  course:string,id:string,title:string,question:string,examples:number,
+  problems:string[],read:()=>Promise<import('./types').Week>
+}
+export const problemKey=(row:WeekEntry,i:number)=>workbookKey(row.course,row.id,'q'+(i+1)+'-'+row.problems[i])

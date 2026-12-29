@@ -4,7 +4,7 @@ import reviews from './checks/reviews06'
 import checks from './checks/ch06'
 import { beam } from '../rail/model'
 import { euler, ix, reactions } from '../rigs/physics'
-import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, laterRecord, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const support = 'Prismatic elastic member on a pin and roller. Small deflections, no self-weight, shear deformation or dynamic effects. Loads act vertically through the section center.'
@@ -350,7 +350,21 @@ const shear=book('https://engineeringstatics.org/Chapter_08.html','Planar static
     'The local relation is dM/dx = V. A constant derivative gives a straight line.',
     'Positive shear increases moment with x. Zero shear preserves the incoming moment. Negative shear decreases it. None of the three readings alone sets the starting height.')),
   exam:({b,pick})=>{
-    const x=pick(1,2,3), P=b?80:60
+    const i=laterRecord(pick,'every')
+    if(i>=3){
+      const x=i===3?(b?1.25:1.5):(b?2.25:2.5),P=b?48:30
+      return one(
+        'There are no applied couples on this segment. Which statement follows from the shear readings?',
+        `The moment has a local minimum at x = ${x} m.`,
+        [[`The moment must be zero at x = ${x} m.`,'Zero shear fixes the slope there. To find a moment value, start from a known moment at another station.','slope'],
+         [`The moment has a local maximum at x = ${x} m.`,'Shear is negative before the crossing. Which way is the moment changing on that side?','sign'],
+         ['The moment jumps where shear crosses zero.','Shear changes continuously through zero here. A concentrated couple would be needed for a jump in the moment.','cut']],
+        'Use the shear sign to predict whether moment rises or falls between each pair of stations.',
+        'The slope of the moment curve equals the shear. Read the sign on each side of the zero.',
+        `Moment falls where V is negative and rises where V is positive. The turn at x = ${x} m is a local minimum. Its value depends on the moment entering this segment.`,
+        {purpose:'interpretation',figure:plot('x (m)','Shear (N)',[[0,-P],[x,0],[3*x,2*P]],'Shear measurements along a rail.')})
+    }
+    const x=[1,2,3][i], P=b?80:60
     return one(
       'There are no applied couples on the plotted segment. Which statement follows from this shear record?',
       `The moment has a local maximum at x = ${x} m.`,
@@ -695,13 +709,13 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
     'The 500 MPa prediction depends on preserving elastic stiffness beyond 240 MPa. Examine compression yielding and an appropriate inelastic stability model before drawing a design conclusion.',
     {purpose:'model',assumptions:'Centered compression at room temperature. Use the stated nominal section properties and yield stress.'}), ()=>one(
     'A slender column has a measured initial bow and a small lateral deflection under every positive compression tried. Which model can represent that response below the ideal Euler load?',
-    'Use the measured bow and include moments from the displaced load line.',
+    'Use the measured bow and update each moment arm from the fixed load line.',
     [['Treat the column as exactly straight and allow only axial shortening.','That geometry removes the initial offset responsible for the bending response.','imperfection'],
      ['Use the measured material yield stress as a lateral force.','Yield stress describes a material limit and cannot replace the missing geometric offset.','dimension'],
      ['Use the ideal critical load as a constant sideways force.','The critical load is an axial threshold for an ideal member. It does not act as a transverse load.','direction']],
     'Look at where the force line lies relative to the center of a bowed section.',
     'Even a small compressive load has a bending arm when the section center is offset. Further displacement changes that arm.',
-    'The initial bow creates an eccentricity. Compression acting through that offset produces bending, and the new deflection changes the moment. An imperfect-column analysis captures this gradual amplification.',
+    'The load acts along the straight line joining the pins. At a section offset by e, an axial force P produces a bending moment of magnitude P e. As the bow grows, the arm changes. Update it on the displaced shape.',
     {purpose:'model',assumptions:'Slender, elastic column with a known initial bow. The applied compressive force acts on the straight line between the two pinned ends. Ignore lateral loads.'}))
 })
 

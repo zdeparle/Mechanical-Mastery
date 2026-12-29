@@ -5,7 +5,7 @@ import checks from './checks/ch10'
 
 import { gravity as g, pressure, pumpIntersection } from '../rigs/physics'
 import { boreArea, darcyLoss, head } from './relations'
-import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, practiceRetake, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -158,7 +158,21 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
       {source:pressureRef,label:'Chamber gauge pressure'})
   },
   exam:({pick})=>{
-    const off=pick(8,12,15)
+    const off=pick(8,12,15,-5,-24)
+    if(off<0){
+      const start=off===-5?1:2
+      const rows=[start,start+1,start+2].map((depth):[number,number]=>[depth,Number(fmt(off+depth*g,6))])
+      return one(
+        'A probe records gauge pressure below the surface in a sealed water tank. Its reference is room air. Which conclusion about the gas over the water agrees with the readings?',
+        `The gas over the water is ${-off} kPa below room pressure.`,[
+          [`The gas over the water is ${-off} kPa above room pressure.`,'A gauge reads zero at room pressure. Keep the sign when moving back up the water column to the surface.','reference'],
+          ['Water density increases steadily with depth.','Equal increases in depth give equal pressure increments. A density increase would make the slope steeper.','slope'],
+          [`The gas pressure is ${rows[2][1]} kPa above room pressure.`,'The deepest reading includes the weight of water above the probe. Account for the column before inferring the gas pressure.','boundary']],
+        'The shallowest reading is already under water. Locate zero depth before reading surface pressure.',
+        'Moving upward by one meter reduces pressure by ρg × 1 m. Work back from any gauge reading.',
+        `The pressure increases by 9.81 kPa per meter. At the surface the gauge would read ${rows[0][1]} − ${start} × 9.81 = ${off} kPa. The gas pressure is ${-off} kPa below room pressure.`,
+        {purpose:'interpretation',figure:plot('Depth below surface (m)','Gauge pressure (kPa)',rows,'Probe readings at three depths in still water.')})
+    }
     return one(
       'A pressure probe descends into a tank of water. The gauge is calibrated against room air and depth starts at the water surface. What does the trace imply about the tank?',
       `The gas over the water is ${off} kPa above room pressure.`,[
@@ -175,7 +189,7 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
 
 const steady='Steady incompressible flow with no unlisted ports or storage. Speeds are cross-sectional means. Water density is 1000 kg/m³. Bore means inside diameter.'
 const passage=book(base+'14-5-fluid-dynamics',steady,{
-  diagnostic:({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `A hose narrows to ${b?'one third':'half'} its original cross-sectional area. The hose stays full. How does the mean speed change?`,
     `It becomes ${b?'three':'two'} times as large.`,[
       [`It falls to ${b?'one third':'half'} of the original.`,'Less cross section leaves less area available to pass the same volume each second.','inversion'],
@@ -183,7 +197,15 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
       [`It becomes ${b?'nine':'four'} times as large.`,'The prompt gives an area ratio. Squaring would be appropriate for a ratio of circular diameters.','area-scale']],
     'Compare the volume entering and leaving a short length of full hose each second.',
     'The two products of area and mean speed must agree.',
-    `The smaller passage carries the same flow through ${b?'a third':'half'} the area, so mean speed increases by a factor of ${b?3:2}.`),
+    `The smaller passage carries the same flow through ${b?'a third':'half'} the area, so mean speed increases by a factor of ${b?3:2}.`),({b})=>one(
+    `A full hose widens from 30 mm² to ${b?90:60} mm² of clear area. How does the mean speed change?`,
+    b?'It falls to one third of the original.':'It falls to half of the original.',[
+      [b?'It triples.':'It doubles.','The wider section carries the same volume each second. How far must the liquid advance there?','inversion'],
+      ['It stays the same because flow is steady.','At one location the speed is steady. The flow passes through a different area downstream.','steady'],
+      [b?'It falls to one ninth.':'It falls to one quarter.','The two readings are areas. Squaring their ratio would treat them as diameters.','area-scale']],
+    'Compare the volumes that pass the narrow section and the wide section in one second.',
+    'At each section the area times the mean speed gives the same volume rate.',
+    `The downstream speed divided by the upstream speed is 30/${b?90:60} = ${b?'1/3':'1/2'}. A wider passage carries the same volume with less forward travel per second.`)),
   concept:twoApplications(({b})=>one(
     `A ${b?'Y-fitting':'header'} sends water through two parallel outlets with different diameters. The inlet rate is known. What further information would settle the split?`,
     'A measured flow in either outlet',

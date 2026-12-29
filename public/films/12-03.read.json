@@ -1,7 +1,7 @@
 {
   "id": "12-03",
-  "version": "6cd564d6db70bf3c",
-  "title": "The missing fourth perimeter",
+  "version": "158d1a54112bf6a3",
+  "title": "A pocket between two printed walls",
   "chapters": [
     {
       "title": "The slider fits the guide",
@@ -77,7 +77,7 @@
       }
     },
     {
-      "title": "A repair that costs too much clearance",
+      "title": "Check the outside fit",
       "description": "About 1.710 mm of wall is available, while four paths need 1.80 mm. A 40.10 mm outside width in the file provides enough wall but leaves a tight gap of only 0.0005 mm.",
       "lines": [
         "We have about 1.71 mm. The paths need 1.80.",

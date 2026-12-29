@@ -97,7 +97,7 @@ export function pipeLeg(v:Values,t=1) {
   return {Q,V,reynolds,f,transitional,major,minor,head,power:rho*g*Q*head}
 }
 const line=measurementRig({
-  id:'10-03',title:'More head than the hill',
+  id:'10-03',title:'The pipe to the rinse tank',
   question:'The upper tank sits 2 m above the lower one. Is 2 m of pump head enough to keep water moving?',
   instruction:'Try 0, 6 and 12 L/min of supply flow. Separate the head spent on straight pipe and fittings from the head needed to climb.',
   controls:[flow,control('bore','Internal diameter','mm',6,25,.5),control('length','Pipe length','m',3,12,.5),control('lift','Tank level difference','m',0,2.5,.1),control('roughness','Wall roughness','µm',0,120,5),control('fittings','Total loss coefficient','',1,12,.5)],
@@ -140,7 +140,7 @@ export function coolant(v:Values,t=1) {
   return {A,B,diverted,flow,head,splitHead,commonHead:common*flow**2,power,residual,system,shutoff,fall}
 }
 const network=measurementRig({
-  id:'10-04',title:'More pump flow, less cooling',
+  id:'10-04',title:'A bypass for two coolers',
   question:'The pump meter rises when the bypass opens. Do the two cooling branches also get more flow?',
   instruction:'Raise bypass conductance from zero to 50%. Compare total flow and each cooler flow at the same pump speed.',
   controls:[control('bypass','Bypass conductance','%',0,100,5),control('speed','Pump speed','% rated',50,110,1),control('lossA','Resistance A','m/(L/min)²',.08,.4,.01),control('lossB','Resistance B','m/(L/min)²',.12,.55,.01)],

@@ -3,7 +3,7 @@ import variations from './checks/variations01'
 import reviews from './checks/reviews01'
 import checks from './checks/ch01'
 import { projectileY, radians } from '../rigs/physics'
-import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -155,7 +155,7 @@ const units=book(physics+'1-3-unit-conversion','Use the stated nominal values an
 
 const plane='Use a fixed floor frame, positive x to the right and positive y up the page. Angles increase counterclockwise from +x unless stated.'
 const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',plane,{
-  diagnostic: ({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `A parcel moves ${b?'down and right':'up and left'} across the camera view. What are the signs of its (x, y) displacement?`,
     b?'(+, −)':'(−, +)',
     [[b?'(−, +)':'(+, −)','These signs point along the return path. Read from the original tail to the head.','reverse'],
@@ -163,7 +163,15 @@ const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',p
      ['(−, −)','One coordinate increases. Trace the arrowhead relative to the tail.','sign']],
     'Compare the arrow’s tail and head on each axis separately.',
     'Right is positive x. Up is positive y.',
-    b?'The rightward component increases x while the downward component decreases y, giving (+, −).':'Travel to the left decreases x while upward travel increases y, giving (−, +).'),
+    b?'The rightward component increases x while the downward component decreases y, giving (+, −).':'Travel to the left decreases x while upward travel increases y, giving (−, +).'),({b})=>one(
+    `A tracker places the center of a parcel ${b?'below and left of':'above and right of'} its starting mark. What are the signs of its (x, y) displacement?`,
+    b?'(−, −)':'(+, +)',
+    [[b?'(+, +)':'(−, −)','These signs would bring the parcel back to its starting mark. Which point is the destination?','reverse'],
+     ['(+, −)',b?'The center moves left. Check the sign of the first component.':'The center moves up. Check the sign of the second component.','sign'],
+     ['(−, +)',b?'The center moves down. Check the sign of the second component.':'The center moves right. Check the sign of the first component.','sign']],
+    'Use the starting mark as an origin and compare the final center with that mark.',
+    'Report the horizontal change first and the vertical change second.',
+    b?'Left is negative x and down is negative y. Both changes are negative, giving (−, −).':'Right is positive x and up is positive y. Both changes are positive, giving (+, +).')),
   concept:twoApplications(({b})=>one(
     `A nonzero vector rotates ${b?'90°':'180°'} in the plane while its tail remains fixed. What must stay the same?`,
     'The magnitude of the vector',
@@ -286,7 +294,25 @@ const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',p
     'The new endpoint is (x, −y). Compare the squared lengths.',
     'Reflection leaves the horizontal coordinate in place. Reversing the sign of y leaves x² + y² unchanged, so length stays fixed too.')),
   exam: examRetake(({b,pick})=>{
-    const x=pick(1,3,2), y=pick(4,7,5), t=b?-1:1
+    const i=laterRecord(pick,'paired')
+    if(i>=3){
+      const rows:[string,number,number][]=i===3
+        ? b?[['A',-6,-4],['B',4,5],['C',7,0]]:[['A',-5,-5],['B',4,4],['C',6,0]]
+        : b?[['A',8,1],['B',-4,-8],['C',6,6]]:[['A',9,1],['B',-7,-7],['C',5,8]]
+      const [winner,horizontal,positive]=i===3?['A','C','B']:['B','A','C']
+      const squares=rows.map(([,x,y])=>x*x+y*y)
+      return one(
+        'An overhead tracker reports offsets from the same starting mark. Which frame shows the greatest straight-line separation from that mark?',
+        'Frame '+winner,
+        [['Frame '+horizontal,'This is the largest horizontal shift. Include the vertical shift before comparing distances.','axis'],
+         ['Frame '+positive,'The two positive components add to the largest signed sum. A negative component also contributes to the length.','sign'],
+         ['All three are equally far.','Check whether the squared lengths agree, including the frame with two negative readings.','magnitude']],
+        'Put the starting mark at the origin. A tracker can move away from it along either negative axis.',
+        'Compare x² + y² for each pair. A larger sum means a longer diagonal.',
+        `The squared distances at A, B and C are ${squares.join(', ')} cm², respectively. Both components at ${winner} are negative. Their squares give the largest sum.`,
+        {purpose:'interpretation',figure:table(['Frame','Δx (cm)','Δy (cm)'],rows,'Three measured offsets.')})
+    }
+    const x=[1,3,2][i], y=[4,7,5][i], t=b?-1:1
     return one(
       `An overhead tracker reports offsets from the same starting mark. Which frame shows the greatest straight-line separation from that mark?`,
       'Frame C',
@@ -298,7 +324,26 @@ const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',p
       `Frame A gives ${y*y} cm². B gives ${x*x+(y-1)**2} cm². C gives ${x*x+y*y} cm², the largest squared distance.`,
       {purpose:'interpretation',figure:table(['Frame','Δx (cm)','Δy (cm)'],[['A',t*y,0],['B',-x,y-1],['C',x,-t*y]],'Three measured offsets.')})
   }, ({pick})=>{
-    const k=pick(1,2,3)
+    const i=laterRecord(pick,'paired')
+    if(i>=3){
+      const rows:[string,number,number][]=i===3
+        ? [['Target',20,16],['A',17,12],['B',19,22],['C',26,15]]
+        : [['Target',16,22],['A',18,15],['B',9,20],['C',11,26]]
+      const [winner,closeX,closeY]=i===3?['A','B','C']:['C','A','B']
+      const [,x,y]=rows[0]
+      const squares=rows.slice(1).map(([,u,v])=>(u-x)**2+(v-y)**2)
+      return one(
+        'A positioning controller reports the target and three actual stops in one coordinate frame. Which stop misses the target by the least straight-line distance?',
+        'Stop '+winner,
+        [['Stop '+closeX,'That stop nearly matches the target x. Measure its miss in y as well.','component'],
+         ['Stop '+closeY,'That stop nearly matches the target y. Check the horizontal miss in the same units.','component'],
+         [closeX+' and '+closeY+' tie for closest.','Those stops miss by equal amounts. Compare the third squared error with either of them.','ranking']],
+        'Use the target coordinates as a new origin before measuring any distance.',
+        'Subtract the target from each stop, component by component. Square each difference and add the two squares.',
+        `The squared misses for A, B and C are ${squares.join(', ')} mm², respectively. The smallest belongs to ${winner}. The other two form a tie farther away.`,
+        {purpose:'interpretation',figure:table(['Record','x (mm)','y (mm)'],rows,'Target and three measured stop coordinates.')})
+    }
+    const k=[1,2,3][i]
     return one(
       'A positioning controller reports the target and three actual stops in one coordinate frame. Which stop misses the target by the least straight-line distance?',
       'Stop B',

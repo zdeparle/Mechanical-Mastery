@@ -100,3 +100,9 @@ A chapter review on the same machine can compare different candidates from one e
 The two versions of each brief use separate `draft-review:` keys. The optional one-control exercise retains its own prediction, the settings held fixed, the typed test and the count last checked. Loading a test on the machine preserves the previous controls and replay position. **Restore my previous setup** returns there. Choosing a second test before restoring keeps the first return point. The guest archive and private account transport use the same validation.
 
 A capstone draft also saves its working position when the learner navigates away during playback. A submitted project and the worked example each have a separate clock. Replacing a draft pauses the departing replay before the next one can use that clock.
+
+## Semester coursework
+
+Each field in a weekly unit uses the same profile and export path as the workshop. A local draft is available to a guest on this device. A signed-in learner can reopen the assignment on a second device after synchronization. The problem key includes the subject, week, problem number and a digest of the question and scoring conditions. The first recorded outcome is retained when a learner revises a response. An edit to feedback alone does not invalidate it.
+
+The assignment text and the state of the optional review are separate records. The review can be closed again. Neither writing a note nor reading the sample solution establishes independent performance.

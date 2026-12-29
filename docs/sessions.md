@@ -28,6 +28,22 @@ A link with `at=reading` opens the working copy at the recorded fraction. Later 
 
 The written demonstration follows the same rule. A link such as `/watch/04-02?chapter=4&mode=read#scene-4` brings the learner back to the question, their first response and any revision. Moving one step updates the scene fragment. The player can restore the new section even when the entry query names an earlier one. When comparing an example with a learner’s run, every reading keeps its own units. A panel displaying 1,800 mm can sit beside one displaying 1.8 m. A quantity available in only one run stays visible, with an explanation for an unavailable entry.
 
+## Choosing the next comparison
+
+The suggested experiment comes from the active profile. A lesson, lab or design left open keeps its place. Refresh follows a recent placement recommendation or a missed idea when one is still worth investigating. Selecting a subject changes the experiment and its follow-up questions. The review queue still reflects the learner’s record.
+
+A five-minute plan can include one recall, a fifteen-minute plan up to two and a thirty-minute plan up to three. A longer plan adds practice. A thirty-minute plan also includes a lesson quiz. A saved plan keeps the steps, order, prompts and subject it started with.
+
+The [workshop sequence](../src/course/experiments.ts) starts with the rail, where a single quarter turn changes the shot. The next comparisons widen the cap of a beam, inspect a cut near a wheel and move a lamp beyond a roller. Foundations follows the course order, giving priority to subjects with demonstrated prerequisites. A learner can [choose a different subject](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/today#experiment-04-02) at any time.
+
+A comparison leaves the rotation only after the learner predicts, sees both readings, interprets the result and finishes that step. A skipped experiment or a plan that still contains the earlier question stays eligible. Once the available comparisons have all been tried, the oldest one comes back. An optional quiz from the notes can collect independent evidence. A comparison on its own changes no score or review date.
+
+## Opening the same step twice
+
+Each answer sheet in a plan carries the originating session and step. Two tabs can load the same questions at once. Where the Web Locks API is available, they take turns linking a sheet to a step. While holding the lock, each tab reads the stored agenda again in case the previous tab’s update is still in transit. Opening a sheet for a different profile or a step that has since been skipped is canceled. When a sheet reached storage just before a tab closed, that same sheet can be linked again with its previous answers.
+
+Local locking applies within one browser profile. With no shared lock, tabs still check the latest available record before writing. Separate devices making offline edits follow the [account conflict rules](continuity.md).
+
 ## Verification
 
 [The independent numerical cases](../tests/core/shortSession.test.ts) check 96 readings, their units, normalized inputs and the single difference in each trial. Forty-three change one control and five compare two instants. The checks include signed acceleration and travel, gauge pressure and a powered cooldown. They also exercise old records, invalid choices and delayed edits.

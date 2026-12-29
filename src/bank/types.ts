@@ -5,6 +5,9 @@ export const slots = [
   'diagnostic', 'concept', 'apply', 'debug', 'exit',
   'transfer', 'test1', 'test2', 'mixed', 'exam',
 ] as const
+/** Every distinct authored input set in a family must occur in this search window.
+ * A family can repeat sooner, and a shuffle can change only its option IDs. */
+export const variationWindow=20
 export type Slot = typeof slots[number]
 export type Form = 'A' | 'B'
 export type Setup = 'primary' | 'alternate' | 'workshop' | 'prose' | 'data'

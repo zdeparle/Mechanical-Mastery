@@ -1,6 +1,7 @@
-import type { Answer, Field, Grade, Item, Readout } from './types'
-import { close, parseQuantity } from './units'
+import type { Answer, Control, Field, Grade, Item, Readout } from './types'
+import { close, quantityParts, unitDetails } from './units'
 import { evaluate } from './simulations'
+import { readQuantity, valueText } from './readings'
 
 function scored(score: number, feedback: string, pattern?: string): Grade {
   return {status:score===1?'correct':score>0?'partial':'incorrect',score,correct:score===1,feedback,pattern}
@@ -18,42 +19,85 @@ function exact(item: Item, answer: Answer) {
     : e.answer===answer)
 }
 
-function entry(texts: string[], fields: Field[]): number[] | Grade {
+function inputs(item: Item): (Field|Control)[] {
+  switch (item.kind) {
+    case 'number': return [item.field]
+    case 'vector': return item.fields
+    case 'sketch': return item.xs.map(()=>item.field)
+    case 'design': return item.controls
+    default: return []
+  }
+}
+
+// A converted slider setting can land a few ulps off a marked value. Use
+// one canonical setting for limits, readouts, feasibility and feedback.
+// A typed fraction in the slider's own whole-number scale is never rounded.
+function controlMark(c: Control, text: string, value: number): number | undefined {
+  const index=Math.round((value-c.min)/c.step)
+  if (!Number.isSafeInteger(index)) return
+  const mark=c.min+index*c.step
+  if (value===mark) return mark
+  const roundoff=32*Number.EPSILON*Math.max(Math.abs(value),Math.abs(mark),c.step)
+  if (Math.abs(mark-value)>Math.min(roundoff,c.step*1e-7)) return
+  if (Number.isSafeInteger(c.min) && Number.isSafeInteger(c.step)) {
+    const entry=quantityParts(text)
+    if ('error' in entry || !entry.suffix || unitDetails(entry.suffix)?.scale===unitDetails(c.unit)?.scale) return
+  }
+  return mark
+}
+
+function readField(item: Item, i: number, field: Field|Control, text: string, several: boolean): number | Grade {
+  const {label,unit,min,max} = field
+  const parsed = readQuantity(item,i,text,unit)
+  if ('error' in parsed) return invalid((several?label+' — ':'')+parsed.error,parsed.pattern)
+  if ((unit==='bolts'||unit==='counts') && !Number.isSafeInteger(parsed.value)) {
+    return invalid(unit==='bolts'
+      ?'Use a whole number of bolts. Check whether that many can hold the required compression.'
+      :'Use a whole number of encoder counts. Check the gear ratio and the fraction of one turn.',
+    'outside-model')
+  }
+  const mark='step' in field ? controlMark(field,text,parsed.value) : parsed.value
+  const value=mark??parsed.value
+  if ((min!==undefined && value<min) || (max!==undefined && value>max)) {
+    const range = min!==undefined && max!==undefined ? 'in ['+min+', '+max+']' : min!==undefined ? 'at least '+min : 'at most '+max
+    return invalid(label+' must be '+range+(unit?' '+unit:'')+' for this setup. Check the sign and reference.', 'outside-model')
+  }
+  if ('step' in field && mark===undefined) {
+    return invalid('Set '+label+' in increments of '+field.step+' '+unit+'.','outside-model')
+  }
+  return value
+}
+
+/** Zero-based fields that need attention before hand-in. Read only the
+ * required inputs. A sealed paper must never consult a key or run a design. */
+export function inspectFields(item: Item, answer: Answer): number[] {
+  const fields=inputs(item)
+  const list=item.kind==='number' ? (typeof answer==='string'?[answer]:[]) : (Array.isArray(answer)?answer:[])
+  const issues:number[]=[]
+  for (const [i,field] of fields.entries()) {
+    const text=list[i]
+    if (list.length>fields.length || typeof text!=='string' || !text.trim()
+      || typeof readField(item,i,field,text,fields.length>1)!=='number') issues.push(i)
+  }
+  return issues
+}
+
+function entry(item: Item, texts: string[]): number[] | Grade {
+  const fields=inputs(item)
   if (texts.length!==fields.length || texts.some(s=>!s.trim())) return invalid('Fill in each quantity before checking.')
   const values: number[] = []
-  for (let i=0;i<fields.length;i++) {
-    const {label,unit,min,max} = fields[i]
-    const parsed = parseQuantity(texts[i],unit)
-    if ('error' in parsed) return invalid((texts.length>1?label+' — ':'')+parsed.error,parsed.pattern)
-    if ((unit==='bolts'||unit==='counts') && !Number.isSafeInteger(parsed.value)) {
-      return invalid(unit==='bolts'
-        ?'Use a whole number of bolts. Check whether that many can hold the required compression.'
-        :'Use a whole number of encoder counts. Check the gear ratio and the fraction of one turn.',
-      'outside-model')
-    }
-    if ((min!==undefined && parsed.value<min) || (max!==undefined && parsed.value>max)) {
-      const range = min!==undefined && max!==undefined ? 'in ['+min+', '+max+']' : min!==undefined ? 'at least '+min : 'at most '+max
-      return invalid(label+' must be '+range+(unit?' '+unit:'')+' for this setup. Check the sign and reference.', 'outside-model')
-    }
-    values.push(parsed.value)
+  for (const [i,field] of fields.entries()) {
+    const value=readField(item,i,field,texts[i],fields.length>1)
+    if (typeof value!=='number') return value
+    values.push(value)
   }
   return values
 }
-type Design = Extract<Item,{kind:'design'}>
-function controlValues(item: Design, answer:string[]) {
-  const values = entry(answer,item.controls.map(c=>({...c,abs:0,rel:0})))
-  if (!Array.isArray(values)) return values
-  for (let i=0;i<values.length;i++) {
-    const c = item.controls[i]
-    const increments = (values[i]-c.min)/c.step
-    if (Math.abs(increments-Math.round(increments))>1e-7) return invalid('Set '+c.label+' in increments of '+c.step+' '+c.unit+'.','outside-model')
-  }
-  return values
-}
+
 /** Readouts only. No pass indicator is returned before an answer is submitted. */
 export function simulate(item: Item, answer: Answer): Readout[] {
   if (item.kind!=='design' || !Array.isArray(answer) || answer.some(v=>typeof v!=='string')) return []
-  const values=controlValues(item,answer)
+  const values=entry(item,answer)
   return Array.isArray(values) ? evaluate(item.simulator,item.params,values).meters : []
 }
 export function grade(item: Item, answer: Answer): Grade {
@@ -63,7 +107,7 @@ export function grade(item: Item, answer: Answer): Grade {
   const wrongFormat = () => invalid('This response does not match the question format.')
   if (item.kind==='number') {
     if (typeof answer!=='string') return wrongFormat()
-    const values=entry([answer],[item.field])
+    const values=entry(item,[answer])
     if (!Array.isArray(values)) return values
     const x=values[0]
     if (item.values.some(y=>close(x,y,item.field))) return success()
@@ -84,7 +128,7 @@ export function grade(item: Item, answer: Answer): Grade {
   if (!Array.isArray(answer)) return wrongFormat()
   const key = item.key as string[]
   if (item.kind==='design') {
-    const values=controlValues(item,answer)
+    const values=entry(item,answer)
     if (!Array.isArray(values)) return values
     const result=evaluate(item.simulator,item.params,values)
     const firstMiss=result.checks.indexOf(false)
@@ -94,7 +138,7 @@ export function grade(item: Item, answer: Answer): Grade {
   }
   if (item.kind==='vector' || item.kind==='sketch') {
     const fields=item.kind==='vector'?item.fields:item.xs.map(()=>item.field)
-    const values=entry(answer,fields)
+    const values=entry(item,answer)
     if (!Array.isArray(values)) return values
     const correct=values.map((x,i)=>close(x,item.values[i],fields[i]))
     if (correct.every(Boolean)) return success()
@@ -126,7 +170,7 @@ export function grade(item: Item, answer: Answer): Grade {
 
 export function answerText(item: Item, answer: Answer): string {
   if (!answer || (Array.isArray(answer) && !answer.some(Boolean))) return 'Unanswered'
-  const quantity=(text: string,unit: string) => text ? (Number.isFinite(Number(text.replace('−','-'))) && unit ? text+' '+unit:text) : '—'
+  const quantity=(text: string,unit: string,i=0) => text ? (Number.isFinite(Number(valueText(item,i,text).replace('−','-'))) && unit ? text+' '+unit:text) : '—'
   if (item.kind==='number') return quantity(String(answer),item.field.unit)
   const list=Array.isArray(answer)?answer:[answer]
   if ('choices' in item) {
@@ -135,6 +179,6 @@ export function answerText(item: Item, answer: Answer): string {
       return item.kind==='match' ? item.left[i]+' → '+label : label
     }).join(item.kind==='order'?' → ':' · ')
   }
-  if (item.kind==='sketch') return item.xs.map((x,i)=>x+' → '+quantity(list[i],item.field.unit)).join(' · ')
-  return (item.kind==='vector'?item.fields:item.controls).map((f,i)=>f.label+' '+quantity(list[i],f.unit)).join(' · ')
+  if (item.kind==='sketch') return item.xs.map((x,i)=>x+' → '+quantity(list[i],item.field.unit,i)).join(' · ')
+  return (item.kind==='vector'?item.fields:item.controls).map((f,i)=>f.label+' '+quantity(list[i],f.unit,i)).join(' · ')
 }

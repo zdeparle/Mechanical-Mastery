@@ -4,15 +4,15 @@ export default [
   {
     id:'02-01',
     objective:'Read a signed average velocity from two frames and identify the motion that those frames leave out.',
-    encounter:'On a dolly shot the lens slides past the actor and backs up to frame the close-up. The editor keeps only the middle two seconds. The rate printed on the original take now describes the wrong stretch of track.',
+    encounter:'A camera rolls toward an actor for four seconds. The editor trims a second from each end of the shot. A caption still gives the average speed for the whole take.',
     prediction:d(
       'Can the shorter cut have a higher average speed even with the motor command untouched?',
       'Yes, the cut can omit the slow start and stop.',
       'No, the drive still follows the same command.',
-      'The average uses only the distance and elapsed time in the selected cut. A different pair of frames can give a different rate.',
+      'On the original command the lens rolls 2 m in 4 s. The middle two seconds account for 1.40 m, so the cut averages 0.70 m/s against 0.50 m/s for the whole take. A reversal would make the two endpoint marks alone insufficient for speed.',
       'Compare the first quarter, when the camera starts from rest, with the middle of the run.'
     ),
-    investigate:'Reset the four-second move. Compare Average speed over Whole move and Middle half. With Middle half selected, write down First mark and Last mark. Set Starting mark to 3 m. Compare the new pair and the average velocity.',
+    investigate:'Reset the experiment. Under Measure over, compare Average speed for Whole move and Middle half. Keep Middle half selected. Write down First mark and Last mark, then move Starting mark to 3 m. Which readings changed?',
     explain:[
       'Open Position of the lens. Each row pairs a time with a location. Put two such points on a position–time graph and join them. This line, called a secant, has the slope of a constant-velocity trip between those frames.',
       'Subtract the earlier position from the later one, keeping both signs. Divide that change by elapsed time. A negative slope means the lens finished farther left than it started.',
@@ -61,7 +61,7 @@ export default [
   {
     id:'02-02',
     objective:'Estimate velocity at one instant and decide whether the acceleration also has a single value there.',
-    encounter:'The shutter opens just as the controller changes from speeding up to braking. The exposure depends on how fast the lens is still moving. The drive torque depends on how that speed is changing.',
+    encounter:'The shutter clicks as the controller switches from one velocity ramp to the next. The photographer cares about motion blur. The drive technician wants to know how much torque the motor needs at that same instant.',
     prediction:d(
       'At the exact switch from one velocity ramp to another, can the lens have a well-defined velocity?',
       'Yes, both ramps can meet at the same velocity.',
@@ -69,7 +69,7 @@ export default [
       'The drive can join two straight velocity segments at a common height while changing their slope. The lens keeps moving through the switch.',
       'Trace the height of the velocity command as you approach the join from each side.'
     ),
-    investigate:'Use a 4 s move with the shutter at 25%. Set velocity at ¼ time to 0.80 m/s and at ½ time to 0.40 m/s. Compare Earlier slope and Later slope. Change Time to each frame from 200 ms to 10 ms. Check both acceleration readings.',
+    investigate:'Set Move time to 4 s and Shutter time to 25%. Put the run slider at 100% to reach that shutter setting. Check that the Shutter time reading is 1 s. Set velocity at ¼ time to 0.80 m/s and at ½ time to 0.40 m/s. Reduce Time to each frame from 200 to 10 ms. Compare Earlier slope and Later slope, then the two accelerations.',
     explain:[
       'For the incoming velocity, compare the lens position just before the click with its position at the click. For the outgoing velocity, use the click and a later frame. Each estimate still covers an interval.',
       'Move the frames closer. When both position slopes approach one value, that value is the instantaneous velocity, written dx/dt. It is the slope of the tangent to the position curve.',

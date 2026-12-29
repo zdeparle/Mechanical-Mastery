@@ -1,7 +1,7 @@
 {
   "id": "03-04",
-  "version": "adf6dcf103d443a6",
-  "title": "A damaging peak in a gentle average",
+  "version": "70631d2978d55915",
+  "title": "What can a force average hide?",
   "chapters": [
     {
       "title": "The report gives one number",
@@ -71,7 +71,7 @@
       }
     },
     {
-      "title": "The pulse breaks the limit",
+      "title": "The force at the peak",
       "description": "With the same base and area a triangle needs twice the height. The brake force on the sled reaches −120 N halfway through the stop. Its mean magnitude is still 60 N.",
       "lines": [
         "At the original height, the triangle would have only half the area.",
@@ -125,13 +125,13 @@
     },
     {
       "title": "What the graph can settle",
-      "description": "Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A distinct ramp with its peak at the start uses only 0.267 m but reaches 120 N.",
+      "description": "Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A ramp with its peak at the start uses only 0.267 m, but begins at 120 N. It fails both the peak and initial-force conditions.",
       "lines": [
         "For a half sine, multiply the mean by half of pi to find the peak.",
         "That gives just over 94 N.",
         "The stop takes forty centimeters. Both limits hold.",
         "Move a triangular peak to the very beginning and the distance shrinks.",
-        "We lose more speed early, so there’s less area under the speed graph.",
+        "Early braking saves track. Starting at peak force breaks the zero-force rule.",
         "A flexible mount could amplify the shock.",
         "I’d measure acceleration at the instrument before relying on this result.",
         "Remember the area argument. Any stop here needs the same momentum change.",

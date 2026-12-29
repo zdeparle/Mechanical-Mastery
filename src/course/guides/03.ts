@@ -12,7 +12,7 @@ export default [
       'The mount has to slow the instrument. Its force on the instrument points left, so the instrument pushes back on the sled to the right.',
       'Pick one receiver for the arrow. The instrument and the sled feel opposite sides of the same interaction.'
     ),
-    investigate:'Load Coasting with drag. Read the first number beside Mount below playback. Switch from Instrument only to Sled without instrument. Find the first number beside Instrument in that list. Which sign changed? Select Loaded sled. What force still slows it?',
+    investigate:'Load Coasting with drag. On Instrument only, read the Mount pair below playback. The pair gives horizontal and vertical forces in N, with right and up positive. Switch to Sled without instrument and find the Instrument pair. Which signs changed? Select Loaded sled. Which force still slows it?',
     explain:[
       'A free-body diagram shows the forces exerted on one chosen body by everything outside it. Name the receiver before drawing the first arrow. A cable force belongs on the body with the hook.',
       'Draw the instrument alone. Earth pulls down and the mount supports it. The horizontal component of the mount force is the only thing changing the instrument’s velocity along the track.',
@@ -122,7 +122,7 @@ export default [
   {
     id:'03-03',
     objective:'Size a constant brake from the energy it must absorb and check its peak power separately.',
-    encounter:'Two brakes can each absorb the energy of a full stop. A new enclosure leaves one of them only half as much travel. The drive technician wants to keep the same power rating.',
+    encounter:'The test shop has room for a brake rail twice as long as the old one. Both brakes can absorb the energy of a full stop. The technician wants to know whether they need the same peak power rating.',
     prediction:d(
       'Keep the sled and incoming speed fixed. If you double the allowed stroke and resize the constant brake to use all of it, what happens to peak absorption power?',
       'Peak power falls to half its old value.',

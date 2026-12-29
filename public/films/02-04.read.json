@@ -1,6 +1,6 @@
 {
   "id": "02-04",
-  "version": "cb1a1a19f98c2366",
+  "version": "7e040da9b24325d0",
   "title": "A move the motor can follow",
   "chapters": [
     {
@@ -100,7 +100,7 @@
       }
     },
     {
-      "title": "Two feasible programs",
+      "title": "Compare the proposed programs",
       "description": "Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration.",
       "lines": [
         "Lower each outer marker by 0.05 m/s.",
@@ -139,7 +139,7 @@
     },
     {
       "title": "A second disappears",
-      "description": "A shorter three-second take leaves just 0.75 s per interval. The outer markers cannot exceed 0.525 m/s even though the speed cap is higher. The central marker can still reach 0.70 m/s.",
+      "description": "The shorter take leaves 0.75 s per interval. Each outer marker lies one ramp away from rest. Check both its allowable slope and the speed ceiling.",
       "lines": [
         "Suppose the director cuts a second from the shot.",
         "Each interval now lasts three quarters of a second.",

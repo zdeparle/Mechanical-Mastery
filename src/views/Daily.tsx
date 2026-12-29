@@ -6,7 +6,7 @@ import {useBook,useJourney,see} from '../core/shelf'
 import {dayLink,ongoing,taskName,todayKey,todayRoute,updateTask,reviseTrial} from '../core/daily'
 import type {Today,DailyTask} from '../core/daily'
 import {recallPlan,quizPlan,type Plan} from '../core/sheets'
-import {openSheet,startSheet} from '../core/cards'
+import {openDaySheet,taskSheet} from '../core/daySheet'
 import {readingFor,type ReadingRow} from '../course/reading'
 import type {LessonRecord} from '../course/book'
 import {titleFor,chapterFor} from '../course/catalog'
@@ -86,7 +86,7 @@ function Task({plan,step}:{plan:Today,step:DailyTask}){
   const book=useBook()
   const [busy,wait]=useState(false),[error,warn]=useState('')
   const i=ongoing(plan)
-  const linked=step.sheet?openSheet(step.sheet):undefined
+  const linked=taskSheet(plan,i)
   useEffect(()=>{
     if(linked?.finished)complete(plan,'done')
   },[linked?.finished,i])
@@ -100,9 +100,8 @@ function Task({plan,step}:{plan:Today,step:DailyTask}){
       brief:{budget:step.minutes,level:0,reason:step.why},
       items:step.skills.map((skill,i)=>({skill,slot:step.slots?.[i]??'mixed'}))}
     try{
-      const sheet=await startSheet({...topic,origin:to+'&step='+i,returnTo:to})
-      amend(plan,latest=>latest.tasks[i].sheet?latest:updateTask(latest,i,{sheet:sheet.id}))
-      if(location.pathname+location.search===to)go('/session/'+sheet.id)
+      const sheet=await openDaySheet(plan,topic)
+      if(sheet&&!sheet.finished&&location.pathname+location.search===to)go('/session/'+sheet.id)
     }catch{warn('The problems couldn’t load. Reconnect to try again, or skip this step.')}
     finally{wait(false)}
   }
@@ -131,7 +130,12 @@ function Recap({plan}:{plan:Today}){
       {plan.trial.note&&<p><b>Your note</b><br/>{plan.trial.note}</p>}
     </section>}</WithLesson>}
     <div>{plan.tasks.map((s,i)=>s.sheet&&<Link key={i} className="ruled-row" href={'/session/'+s.sheet}>{taskName(s)} <ArrowRight size={17}/></Link>)}</div>
-    <div className="actions"><Action href="/today">Back to Today</Action><Link href={'/lesson/'+id}>Open the full lesson</Link><Link href={'/progress/'+id}>See evidence</Link></div>
+    {trial.status==='done'&&!plan.tasks.some(s=>s.kind==='quiz'&&s.sheet)&&<section className="stack-tight head-rule">
+      <h2 className="subhead">Could you do it on your own?</h2>
+      <p>Your prediction and readings stay in these notes. Try four questions to see which decisions you can make without help.</p>
+      <Link className="link" href={'/quiz/'+id+'?back='+encodeURIComponent(todayRoute(plan.id))}>Try an independent check · 8 min <ArrowRight size={17}/></Link>
+    </section>}
+    <div className="actions"><Action href="/today#plan">Back to Today</Action><Link href={'/lesson/'+id}>Open the full lesson</Link><Link href={'/progress/'+id}>See evidence</Link></div>
   </div>
 }
 function Active({plan}:{plan:Today}){
@@ -139,7 +143,7 @@ function Active({plan}:{plan:Today}){
   const h=useRef<HTMLHeadingElement>(null)
   useJourney(dayLink(plan))
   useLayoutEffect(()=>{
-    if(i>=0&&plan.tasks[i].sheet&&openSheet(plan.tasks[i].sheet)?.finished)return
+    if(i>=0&&taskSheet(plan,i)?.finished)return
     window.scrollTo(0,0);h.current?.focus({preventScroll:true})
   },[i])
   if(i<0)return <Recap plan={plan}/>

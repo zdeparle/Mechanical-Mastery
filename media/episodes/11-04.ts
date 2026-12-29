@@ -21,7 +21,7 @@ const episode:Episode={
   scenes:[
     {
       title:'The minute after shutdown',
-      description:'The simulated camera case starts at 80 °C. With the electronics off, it cools toward studio air held at 20 °C. The curve is steepest at shutdown and flattens as it approaches the air temperature.',
+      description:'The simulated camera case cools from 80 °C to about 42 °C in its first minute without power. The air stays at 20 °C and the fan setting stays fixed.',
       shots:[machine(0,first),machine(3,first,1,1)],
       lines:[
         'Power off. Leave the fan running.',

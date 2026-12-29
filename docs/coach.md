@@ -6,7 +6,7 @@ The learner’s choice in this comparison has no point value. A later independen
 
 ## Selection
 
-The 12 chapter manuscripts under `src/course/coach/chapters` contain 358 short comparisons across 48 skills. Each manuscript loads separately. The public selector is `await probeFor(attempt)` from `src/course/coach`. The view is `<RepairProbe attempt={attempt} />` in `src/views/Coach.tsx`.
+The 12 chapter manuscripts under `src/course/coach/chapters` contain 365 short comparisons across 48 skills. Each manuscript loads separately. The public selector is `await probeFor(attempt)` from `src/course/coach`. The view is `<RepairProbe attempt={attempt} />` in `src/views/Coach.tsx`.
 
 1. Only incorrect or partially correct submitted attempts qualify. An invalid value needs entry feedback. An unanswered item supplies no evidence. Session views withhold the comparison during a sealed assessment.
 2. A grade pattern usually chooses a comparison within the skill. A few signals have a more precise meaning on a particular setup. For instance, an offset in a tensile tester calls for the slope between two readings, while an offset in the tie experiment can represent slack. It is a possible explanation to check. The learner sees no assigned misconception or pattern label.
@@ -36,7 +36,7 @@ The shared vault keeps one entry at `coach:<skill>:<attempt.id>` with just the c
 
 The selector consults `src/course/coach/setups.ts` only for explicit setup identifiers. Older attempts without a setup retain their original family comparison. Scope a particular grade signal only if that signal leads to a misleading question in this case. The audit checks the setup exists, every route has its own question and each scoped signal is actually available on the specified problem.
 
-The current edition has 219 setup-specific routes. In 116 of these the meaning of at least one recorded signal depends on the setup. For instance, a learner who picks a zero intercept in the two-reading stiffness problem needs to examine a difference in force and extension. Assuming a zero gap between two ties is a different physical question.
+The current edition has 247 setup-specific routes. In 144 of these the meaning of at least one recorded signal depends on the setup. For instance, a learner who picks a zero intercept in the two-reading stiffness problem needs to examine a difference in force and extension. Assuming a zero gap between two ties is a different physical question.
 
 | Question | First setup | Alternate setup |
 | --- | --- | --- |
@@ -68,3 +68,7 @@ Across 11,520 generated questions, the current suite submits 64,236 synthetic mi
 Run `node --import tsx --test tests/coach/*.test.ts` and `node_modules/.bin/tsc --noEmit` from the repository root. The coach checks sample 480 question families across both forms and 12 seeds each. They exercise authored errors, sign reversals, powers of ten, untagged and partial outcomes, fallback topics, stored replies and all simulated readings. They compare every displayed unit and numerical reference, check the control increments and confirm the trials leave the lab defaults untouched. A restricted-input test rejects any attempt by the selector to read hidden question material. Markup checks cover all disclosure states and choices.
 
 For an end-to-end check, open the 04-01 quiz in a fresh guest session. Move to the signed wrench moment and enter 30 N·m for the 100 N pull on a 0.30 m handle at 30°. Verify that only the new comparison appears. Choose the uncertainty option, reload before checking, then press Enter on the comparison button. Expand the simulated reading and confirm 35 N across the handle for the separate 70 N example. Select **Save this reading and open the lab**. Change the pull and restore the recorded reading. Check that **Return to the question** leads back to the same sheet and that free play still uses its own settings. Open `/repair/04-01`, reset the comparison and make a second choice. Confirm that the mistake notebook resumes that choice and the original graded attempt is unchanged. Start a sealed chapter test and check that no comparison appears before submission.
+
+## Returning to an earlier question
+
+When a more specific comparison becomes available, the learner’s old choice stays attached to the original question. The new comparison starts unanswered. The notebook can show both without treating the second guided question as new evidence. The [history test](../tests/browser/coachHistory.spec.ts) covers restoring earlier records and returning after the update.

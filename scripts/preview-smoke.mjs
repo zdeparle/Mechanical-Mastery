@@ -123,7 +123,9 @@ async function valve(p,photo=false){
   return path
 }
 async function compareRail(p){
-  await p.goto('/today')
+  await p.goto('/today#experiment-06-03')
+  const selector=p.getByRole('combobox',{name:'Choose an experiment'})
+  if(await selector.inputValue()!=='06-03')throw Error('requested experiment')
   await btn(p,'5 minutes').click()
   await btn(p,'Start this session').click()
   await p.getByRole('radio',{name:'No. The sag falls to about 0.78 mm.',exact:true}).check()
@@ -153,7 +155,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:358,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:11,courseExamples:33,courseProblems:48,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -219,6 +221,31 @@ try{
     await capture(a,'short')
   }
   console.log('Verified the camera fix and the returning desk')
+  stage='weekly coursework'
+  await a.goto('/courses')
+  await a.locator('.opening-pair').waitFor()
+  await capture(a,'courses')
+  await a.getByRole('link',{name:'Integration by parts',exact:true}).first().click()
+  await a.locator('#idea-1 math').first().waitFor({state:'attached'})
+  await a.evaluate(()=>window.scrollTo(0,0))
+  await capture(a,'calculus')
+  await a.locator('#idea-1').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'derivation')
+  await a.goto('/courses/physics1/01')
+  await a.locator('#idea-1').waitFor()
+  await capture(a,'physics')
+  const first=a.locator('#problem-1 input').first()
+  await first.fill('−2500 mm/s²')
+  await first.press('Enter')
+  await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+  await a.reload()
+  await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+  await a.goto('/today#experiment-04-02')
+  const subject=a.getByRole('combobox',{name:'Choose an experiment'})
+  if(await subject.inputValue()!=='04-02')throw Error('wrong selection')
+  await subject.evaluate(el=>el.closest('section')?.scrollIntoView({block:'start'}))
+  await capture(a,'planner')
+  console.log('Verified coursework, saved practice, dimensions and the selected experiment')
   stage='fault investigation'
   const learner=await page()
   await learner.goto('/practice/fault?case=s06-03')
@@ -451,6 +478,13 @@ try{
     await btn(a,'Keep this run').click()
     await btn(a,'Finish session').click()
     await a.getByText('A stopping point.').waitFor()
+    await a.getByRole('link',{name:'Back to Today',exact:true}).click()
+    const nextTopic=a.getByRole('combobox',{name:'Choose an experiment'})
+    await nextTopic.locator('option:checked').filter({hasText:'Centroids'}).waitFor({state:'attached'})
+    stage='private coursework'
+    await a.goto('/courses/calc2/01#assignment')
+    await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
+    await btn(a,'Review the assignment').click()
     stage='private design pair'
     const designPath=await valve(a)
     stage='private comparison'
@@ -488,6 +522,11 @@ try{
     await b.getByText(/isn’t on this device/).waitFor()
     stage='second browser'
     await identity(b)
+    stage='resumed coursework'
+    await b.goto('/courses/calc2/01#assignment')
+    await btn(b,'Hide review').waitFor()
+    if(await b.getByRole('textbox',{name:'Your work',exact:true}).inputValue()!=='Check both limits of the integral.')throw Error('assignment transfer')
+    console.log('Verified the assignment and review on a second device')
     stage='resumed short session'
     await b.goto(plan)
     await b.getByText('A stopping point.').waitFor()

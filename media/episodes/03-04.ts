@@ -6,7 +6,7 @@ const halfSine={...triangle,profile:2}
 const early={...triangle,profile:3}
 const stretched={...triangle,duration:.6}
 const episode:Episode={
-  id:'03-04',title:'A damaging peak in a gentle average',poster:[0,.62],
+  id:'03-04',title:'What can a force average hide?',poster:[0,.62],
   checks:[
     {set:steady,expect:{peak:60,mean:60,impulse:-24,stroke:.4}},
     {set:triangle,t:.5,expect:{force:-120,impulse:-12,velocity:1,x:1/3}},
@@ -54,7 +54,7 @@ const episode:Episode={
       ],decision:ask('calculate','Find the peak for a triangular stop of the same 0.40 s duration. Will the sled force stay below 100 N?',steady,'diagram'),
     },
     {
-      title:'The pulse breaks the limit',
+      title:'The force at the peak',
       description:'With the same base and area a triangle needs twice the height. The brake force on the sled reaches −120 N halfway through the stop. Its mean magnitude is still 60 N.',
       shots:[trace(0,0,triangle,true,[0]),machine(2,triangle,.5,.5),pair(3,'peak','Flat force',steady,'Triangle',triangle,'diagram')],
       lines:[
@@ -78,14 +78,14 @@ const episode:Episode={
     },
     {
       title:'What the graph can settle',
-      description:'Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A distinct ramp with its peak at the start uses only 0.267 m but reaches 120 N.',
+      description:'Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A ramp with its peak at the start uses only 0.267 m, but begins at 120 N. It fails both the peak and initial-force conditions.',
       shots:[trace(0,0,halfSine),machine(2,halfSine),pair(3,'stroke','Centered peak',triangle,'Early peak',early),trace(5,1,early,true)],
       lines:[
         'For a half sine, multiply the mean by half of pi to find the peak.',
         say('That gives just over 94 N.', 'That gives just over ninety four newtons.'),
         'The stop takes forty centimeters. Both limits hold.',
         'Move a triangular peak to the very beginning and the distance shrinks.',
-        'We lose more speed early, so there’s less area under the speed graph.',
+        'Early braking saves track. Starting at peak force breaks the zero-force rule.',
         'A flexible mount could amplify the shock.',
         'I’d measure acceleration at the instrument before relying on this result.',
         'Remember the area argument. Any stop here needs the same momentum change.',

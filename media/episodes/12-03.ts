@@ -6,7 +6,7 @@ const fine={...slide,bead:.42}
 const coarse={...slide,bead:.43}
 const cold={...slide,shrink:0}
 const episode:Episode={
-  id:'12-03',title:'The missing fourth perimeter',poster:[1,.51],
+  id:'12-03',title:'A pocket between two printed walls',poster:[1,.51],
   checks:[
     {set:slide,expect:{width:39.7005,wall:1.71025,required:1.8,margin:-.08975,min:.1995,max:.3995}},
     {set:wide,expect:{wall:1.80975,min:.0005,max:.2005}},
@@ -52,7 +52,7 @@ const episode:Episode={
       ],decision:ask('calculate','Compare one wall of a 39.6205 mm body around a 36.20 mm pocket with the pitch required by four paths.',slide),
     },
     {
-      title:'A repair that costs too much clearance',
+      title:'Check the outside fit',
       description:'About 1.710 mm of wall is available, while four paths need 1.80 mm. A 40.10 mm outside width in the file provides enough wall but leaves a tight gap of only 0.0005 mm.',
       shots:[diagram(0,slide,1,1),sweep(2,'cad','margin',39.9,40.1,slide),trace(4,0,wide)],
       lines:[

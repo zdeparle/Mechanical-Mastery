@@ -5,7 +5,7 @@ import checks from './checks/ch12'
 
 import { fitLimits } from '../rigs/physics'
 import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
-import type { Chapter } from './author'
+import type { Chapter, Family } from './author'
 
 const fitsRef='https://www.tce.edu/sites/default/files/PDF/Mech-Assembly-Engineering.pdf#page=24'
 const stackRef='https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7'
@@ -19,19 +19,46 @@ const fitRule='Clearance is the full opening minus the full mating size. A negat
 const microns={rel:0,abs:.05}
 const toHalfMicron={rel:0,abs:.0005}
 
+// The inspection card displays millimeters to three decimal places. Take
+// the difference in the instrument's original whole micrometers so that
+// coincident readings are exactly zero, including at a millimeter boundary.
+export function diameterCard(bore:number,pin:number){
+  if(![bore,pin].every(n=>Number.isSafeInteger(n)&&n>0))throw RangeError('Expected positive whole micrometers.')
+  return {opening:(bore/1000).toFixed(3),pin:(pin/1000).toFixed(3),clearance:bore-pin}
+}
+
+// Keep the original three-record sequence available at every historical
+// seed. Live review always uses the issued snapshot, including its feedback.
+export const clearanceV1:Family=({pick})=>{
+  const bore=pick(20000,25000,30000),x=pick(15,25,35)
+  const reading=diameterCard(bore,bore+x)
+  return calc(
+    `A bore measures ${reading.opening} mm and a pin measures ${reading.pin} mm. Give their signed diametral clearance in micrometers.`,
+    'μm',reading.clearance,[
+      [x,'The pin is larger than the hole. Use the convention opening minus pin.','sign'],
+      [-x/2,'The question asks for the diameter difference. Halving gives the radial interference.','radius'],
+      [-x/1000,'The drawing values use millimeters. One millimeter contains a thousand micrometers.','prefix']],
+    'Compare the outside diameter with the space available in the bore.',
+    'Subtract the pin diameter from the bore diameter, then multiply by 1000.',
+    `The opening is ${x/1000} mm smaller than the pin. The signed diametral clearance is −${x} μm.`,
+    {label:'Clearance',...microns})
+}
+
 const fits=book(fitsRef,fitRule,{
-  diagnostic:({pick})=>{
-    const d=pick(20,25,30), x=pick(15,25,35)
+  diagnostic:context=>{
+    const sample=context.pick(0,0,0,1,2,0)
+    if(!sample)return clearanceV1(context)
+    const {opening,pin,clearance}=sample===1?diameterCard(42031,42000):diameterCard(37020,36973)
     return calc(
-      `A bore measures ${d.toFixed(3)} mm and a pin measures ${(d+x/1000).toFixed(3)} mm. Give their signed diametral clearance in micrometers.`,
-      'μm',-x,[
-        [x,'The pin is larger than the hole. Use the convention opening minus pin.','sign'],
-        [-x/2,'The question asks for the diameter difference. Halving gives the radial interference.','radius'],
-        [-x/1000,'The drawing values use millimeters. One millimeter contains a thousand micrometers.','prefix']],
-      'Compare the outside diameter with the space available in the bore.',
-      'Subtract the pin diameter from the bore diameter, then multiply by 1000.',
-      `The opening is ${x/1000} mm smaller than the pin. The signed diametral clearance is −${x} μm.`,
-      {label:'Clearance',...microns})
+      `A bore measures ${opening} mm and a pin measures ${pin} mm. Give their signed diametral clearance in micrometers.`,
+      'μm',clearance,[
+        [-clearance,'The bore is larger than the pin. Which diameter provides the available space?','sign'],
+        [clearance/2,'That is the radial gap on either side of a centered pin. Report the full difference in diameters.','radius'],
+        [clearance/1000,'The difference on the inspection card is in millimeters. Each millimeter contains one thousand micrometers.','prefix']],
+      'Read the last three decimal places on the two diameters. Watch for a change in the whole millimeters.',
+      'Subtract the pin diameter from the bore diameter. Convert that difference into micrometers.',
+      `The opening exceeds the pin by ${opening} − ${pin} = ${clearance/1000} mm. The signed diametral clearance is +${clearance} μm.`,
+      {label:'Clearance',version:2,setup:'primary',...microns})
   },
   concept:({b})=>match(
     `Sort three proposed ${b?'shaft and bushing':'lug and slot'} pairs by their complete clearance intervals.`,

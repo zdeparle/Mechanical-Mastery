@@ -116,7 +116,7 @@ const episode: Episode = {
     {
       title: 'Stress at the surface',
       duration: stressSeconds, shots: rail,
-      description: 'On a common signed scale the surface stress amplitude falls from 37.5 to 9.375 MPa. Distance to the surface quadruples while the second moment of area increases sixteenfold. At a fixed bending moment the peak stress falls to a quarter.',
+      description: 'On a common signed scale the surface stress magnitude falls from 37.5 to 9.375 MPa. Distance to the surface quadruples while the second moment of area increases sixteenfold. At a fixed bending moment the peak stress falls to a quarter.',
       lines: [
         { text: 'Multiply by the distance from the axis to the surface.', speed: .96, pause: .31 },
         { text: 'Divide by the second moment of area.', speed: .94, pause: .37 },

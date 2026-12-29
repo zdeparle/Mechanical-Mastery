@@ -27,3 +27,9 @@
 .problem .prompt-title{font-size:clamp(1.35rem,2.15vw,2rem);letter-spacing:-.025em;font-weight:585;line-height:1.25;text-wrap:pretty}.prompt-title:focus{outline:none}
 .success-check{color:var(--teal);margin-right:.25rem;animation:checked .26s ease-out}
 @keyframes checked{from{transform:translateY(3px);opacity:.4}to{opacity:1;transform:none}}
+
+.design-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(7rem,32%);align-items:center;gap:1rem}
+.design-entry .slider label{grid-column:1/-1}
+.design-entry input[type=text]{min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.problem :is(input,select)[aria-invalid=true]{border-color:var(--oxide)}
+@media(max-width:500px){.design-entry{grid-template-columns:minmax(0,1fr);gap:.2rem}}

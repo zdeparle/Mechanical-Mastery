@@ -3,8 +3,9 @@ import type {Attempt} from '../core/study'
 import {Link,digits,readable,go,current} from '../core/route'
 import {useSaved} from '../core/vault'
 import {titleFor} from '../course/catalog'
-import {eligible,probeFor,trialReading,alternatives,emptyProbe,resumeProbe} from '../course/coach'
+import {eligible,probeFor,trialReading,alternatives,emptyProbe,guideFor} from '../course/coach'
 import type {Probe,ProbeState} from '../course/coach'
+import {currentComparison,previousComparisons,reviseComparison,type CoachRecord} from '../course/coach/history'
 import {loadRig} from '../rigs'
 import {useAsync} from '../ui/controls'
 import {Fold,Loader,saveRun} from '../ui/base'
@@ -25,8 +26,31 @@ function LoadProbe({attempt}:{attempt:Attempt}){
 }
 function SavedProbe({attemptId,probe:p}:{attemptId:string,probe:Probe}){
   const start=useMemo(()=>emptyProbe(p),[p])
-  const [entry,save]=useSaved('coach:'+p.skill+':'+attemptId,start)
-  return <ProbeQuestion attemptId={attemptId} probe={p} reply={resumeProbe(p,entry)} set={save}/>
+  const [entry,save]=useSaved<CoachRecord>('coach:'+p.skill+':'+attemptId,start)
+  const reply=currentComparison(p,entry)
+  const previous=previousComparisons(p,entry)
+  return <>
+    <ProbeQuestion attemptId={attemptId} probe={p} reply={reply}
+      set={next=>save(latest=>reviseComparison(p,latest,reply,next))}/>
+    {previous.length>0&&<PriorChecks skill={p.skill} rows={previous}/>}
+  </>
+}
+function PriorChecks({skill,rows}:{skill:string,rows:ProbeState[]}){
+  const {value,error,retry}=useAsync(skill,()=>guideFor(skill))
+  return <Fold title="Earlier comparisons on this answer">
+    {error?<div className="stack-tight"><p>Your choices are saved. The earlier questions couldn’t load.</p>
+      <button className="link" onClick={retry}>Try loading the questions again</button></div>
+      :value===undefined?<Loader label="Opening earlier questions…"/>:
+      rows.map(row=>{
+        const p=value?.probes.find(v=>v.id===row.probe)
+        if(!p)return <p key={row.probe}>An earlier comparison is missing from this edition. Your response is still in your export.</p>
+        return <div className="stack-tight head-rule" key={row.probe}>
+          <strong>{p.question}</strong>
+          <p>You chose “{row.choice==='a'?p.right:row.choice==='b'?p.other:'I’m not sure yet'}”</p>
+          {row.checked?<p>{p.explanation}</p>:<small>You left this comparison before checking your choice.</small>}
+        </div>
+      })}
+  </Fold>
 }
 export function ProbeQuestion({attemptId,probe:p,reply:s,set}:{
   attemptId:string,probe:Probe,reply:ProbeState,set:(next:ProbeState)=>void

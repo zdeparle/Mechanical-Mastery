@@ -55,7 +55,7 @@ const episode:Episode={
     },
     {
       title:'The shortcut for signed area',
-      description:'For a straight ramp, average the two endpoint velocities and multiply by elapsed time. The third second contributes +0.20 m and the fourth contributes −0.20 m.',
+      description:'For a straight ramp, average the endpoint velocities and multiply by elapsed time. The final ramp starts at −0.40 m/s and ends at rest one second later.',
       shots:[diagram(0,reversing,.5,.75),machine(3,reversing,.75,.75)],
       lines:[
         'For displacement alone there’s a shortcut.',

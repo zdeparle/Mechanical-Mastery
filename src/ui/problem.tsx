@@ -1,4 +1,6 @@
 import {useId} from 'react'
+import type {EntryIssue} from '../core/entryReview'
+import {inspectFields} from '../bank/grade'
 import {simulate,answerText,parseQuantity} from '../bank'
 import type {Item,Answer,Field,Figure} from '../bank'
 import type {Attempt} from '../core/study'
@@ -35,33 +37,48 @@ export function EvidenceFigure({figure:f,after=false}:{figure?:Figure,after?:boo
     <tbody>{lines.map((row,i)=><tr key={i}>{row.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>
   </table></div></figure>
 }
-function Quantity({field:f,value,set,label}:{field:Field,value:string,set:(s:string)=>void,label?:string}){
+function Quantity({field:f,value,set,label,problem}:{field:Field,value:string,set:(s:string)=>void,label?:string,problem?:string}){
+  const id=useId()
   return <label className="field">{label??f.label}{f.unit?' ('+f.unit+')':''}
-    <input maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={value} onChange={e=>set(e.currentTarget.value)} placeholder={f.unit?'Value or value with unit':'Enter a value'}/>
+    {problem&&<small className="oxide" id={id}>{problem}</small>}
+    <input aria-invalid={problem?true:undefined} aria-describedby={problem?id:undefined} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={value} onChange={e=>set(e.currentTarget.value)} placeholder={f.unit?'Value or value with unit':'Enter a value'}/>
     <small>Tolerance ±{f.abs} {f.unit}{f.rel?' or '+readable(f.rel*100,5)+'%, whichever is larger':''}</small>
   </label>
 }
-export function Fields({item:m,value,set}:{item:Item,value:Answer,set:(a:Answer)=>void}){
+export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:(a:Answer)=>void,issues?:EntryIssue[]}){
+  const issue=(i:number)=>issues.find(r=>r.index===i)?.message
   const group=useId()
   const list=Array.isArray(value)?value:[]
   function update(n:number,i:number,s:string){
     set(Array.from({length:n},(_,j)=>j===i?s:list[j]??''))
   }
-  if(m.kind==='number')return <Quantity field={m.field} value={String(value)} set={set}/>
-  if(m.kind==='vector')return <div className="stack">{m.fields.map((f,i)=><Quantity key={i} field={f} value={list[i]??''} set={s=>update(m.fields.length,i,s)}/>)}</div>
+  if(m.kind==='number')return <Quantity problem={issue(0)} field={m.field} value={String(value)} set={set}/>
+  if(m.kind==='vector')return <div className="stack">{m.fields.map((f,i)=><Quantity key={i} problem={issue(i)} field={f} value={list[i]??''} set={s=>update(m.fields.length,i,s)}/>)}</div>
   if(m.kind==='sketch')return <fieldset className="stack">
     <legend>Sketch by sampling {m.field.label.toLowerCase()} at each position.</legend>
-    {m.xs.map((x,i)=><Quantity key={i} field={m.field} label={m.xLabel+' = '+x+' · '+m.field.label} value={list[i]??''} set={s=>update(m.xs.length,i,s)}/>)}
+    {m.xs.map((x,i)=><Quantity key={i} problem={issue(i)} field={m.field} label={m.xLabel+' = '+x+' · '+m.field.label} value={list[i]??''} set={s=>update(m.xs.length,i,s)}/>)}
   </fieldset>
   if(m.kind==='design'){
     const current=list.length?list:m.controls.map(c=>String(c.initial))
-    const values=simulate(m,current)
+    const invalid=inspectFields(m,current)
+    const values=invalid.length?[]:simulate(m,current)
     return <div className="stack">
       {m.controls.map((c,i)=>{
-        const n=parseQuantity(current[i],c.unit)
+        const n=parseQuantity(current[i]??'',c.unit)
+        const active=!invalid.includes(i)&&'value' in n?n.value:undefined
+        const change=(value:string)=>set(current.map((s,j)=>i===j?value:s))
+        const id=group+'-design-'+i
         return <div className="stack-tight" key={i}>
-          <Slider label={c.label} value={'value' in n?n.value:c.initial} min={c.min} max={c.max} step={c.step} unit={c.unit} edit set={v=>set(current.map((s,j)=>i===j?String(v):s))}/>
-          <small>Range {c.min}–{c.max} {c.unit} in steps of {c.step} {c.unit}</small>
+          <div className="design-entry">
+            <Slider label={c.label} value={active??c.initial} min={c.min} max={c.max} step={c.step} unit={c.unit} hideValue set={v=>change(String(v))}/>
+            <input type="text" aria-label={c.label+' value'} aria-describedby={id} autoCapitalize="off" spellCheck={false} maxLength={100}
+              value={current[i]??''} onFocus={e=>e.target.select()} onChange={e=>change(e.currentTarget.value)}
+              aria-invalid={active===undefined?true:undefined}/>
+          </div>
+          <div id={id} className="stack-tight">
+            <small>{active!==undefined&&<strong>{readable(active,8)} {c.unit} · </strong>}Range {c.min}–{c.max} {c.unit} in steps of {c.step} {c.unit}</small>
+            {active===undefined&&<small className="oxide">{issue(i)??'Check the value and units.'} The slider shows its starting position. Your entry is saved. Edit it or move the slider.</small>}
+          </div>
         </div>
       })}
       <div className="sheet stack-tight">
@@ -76,9 +93,10 @@ export function Fields({item:m,value,set}:{item:Item,value:Answer,set:(a:Answer)
     const labels='left' in m?m.left:m.choices.map((_,i)=>'Step '+(i+1))
     return <fieldset className="stack"><legend>{m.kind==='order'?'Put each step in its place.':'Use each answer once.'}</legend>
       {labels.map((s,i)=><label key={i} className="field">{s}
-        <select value={list[i]??''} onChange={e=>update(labels.length,i,e.target.value)}>
+        <select aria-invalid={issue(i)?true:undefined} aria-describedby={issue(i)?group+i:undefined} value={list[i]??''} onChange={e=>update(labels.length,i,e.target.value)}>
           <option value="">Choose…</option>{m.choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
         </select>
+        {issue(i)&&<small className="oxide" id={group+i}>{issue(i)}</small>}
         {list[i]&&<small>{m.choices.find(c=>c.id===list[i])?.label}</small>}
       </label>)}
     </fieldset>

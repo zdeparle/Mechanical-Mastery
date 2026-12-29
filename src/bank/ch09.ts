@@ -5,7 +5,7 @@ import checks from './checks/ch09'
 
 import { ideal, gasConstant } from '../rigs/physics'
 import { carnot, entropyGain, linearWork, stored } from './relations'
-import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-2/pages/'
@@ -229,7 +229,7 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
     const high=pick(330,320,345)
     if(b) return one(
       'Two calibrated gas probes report the temperatures in opposite ends of a sealed chamber. A technician wants one steady temperature for this entire interval. Which entry is supported?',
-      'Keep both time stamps. The probes agree while the gas warms.',
+      'Keep both time stamps. The probes agree at each sample. Both readings rise.',
       [['Use the average of all four readings as the steady temperature.','A time average can describe a changing record without matching either endpoint.','equilibrium'],
        ['Use the last reading throughout because both probes agree at the end.','A shared final value does not describe the earlier, colder state.','reference'],
        ['Record a persistent difference between the two ends of the chamber.','Compare the two probes within each row before comparing different times.','axis']],
@@ -245,7 +245,7 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
        ['Use the temperature nearest the piston throughout the chamber.','The temperature at a boundary can differ from the temperature of the interior gas.','boundary']],
       'Compare measurements taken at different positions at one instant.',
       'One equilibrium temperature requires the gas to have no internal temperature differences.',
-      'The simultaneous readings reveal a gradient. Record both positions and times. A single equilibrium temperature becomes meaningful once the readings stabilize and agree within uncertainty.',
+      'The simultaneous readings reveal a temperature difference. Record both positions and times. Before assigning one equilibrium temperature, check that the readings stabilize and that other parts of the chamber agree within uncertainty.',
       {purpose:'model'})
   },
   mixed:twoApplications(({b})=>match(
@@ -286,7 +286,20 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
 const gasRule='Ideal gas at uniform equilibrium in each recorded state. Use absolute pressure and temperature. Use R = 8.31446 J/(mol·K). Amount is fixed unless gas enters or leaves.'
 const gas=book(gasRef,gasRule,{
   diagnostic:({pick})=>{
-    const T=pick(20,35,40)
+    const T=pick(20,35,40,60,90)
+    if(T>40){
+      const final=T===60?15:30
+      const startK=T+273.15,endK=final+273.15
+      return one(
+        `A rigid gas bulb cools from ${T} °C to ${final} °C. Which expression gives final absolute pressure divided by initial absolute pressure?`,
+        `${fmt(endK)} / ${fmt(startK)}`,[
+          [`${final} / ${T}`,'The Celsius readings measure offsets from a chosen zero. The gas pressure ratio uses temperatures measured from absolute zero.','absolute'],
+          [`${fmt(startK)} / ${fmt(endK)}`,'Cooling at fixed volume lowers the pressure. Check which pressure belongs in the numerator.','inversion'],
+          [`${T-final} / ${fmt(startK)}`,'This gives the fraction of the initial pressure lost. The question asks for the fraction remaining.','reference']],
+        'Distinguish the final reading from the size of the drop.',
+        'Convert both readings to kelvins. The volume and the amount of gas cancel in the ratio.',
+        `The temperature falls from ${fmt(startK)} K to ${fmt(endK)} K. The pressure ratio is ${fmt(endK)}/${fmt(startK)} ≈ ${fmt(endK/startK)}.`)
+    }
     return one(
       `A rigid gas bulb warms from ${T} °C to ${2*T} °C. Which expression gives final pressure divided by initial pressure?`,
       `${fmt(2*T+273.15)} / ${fmt(T+273.15)}`,[
@@ -461,7 +474,7 @@ const gas=book(gasRef,gasRule,{
 
 const convention='Closed system. Heat Q into the system and work W done by the system are positive. Neglect changes in bulk kinetic and potential energy. Use absolute pressure for boundary work.'
 const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
-  diagnostic:({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `A piston ${b?'moves inward while the gas absorbs heat':'moves outward while the gas loses heat'}. Which signs belong to the gas record?`,
     b?'Q positive, W negative':'Q negative, W positive',[
       [b?'Q negative, W positive':'Q positive, W negative','Follow each transfer from the gas side of the boundary. The surroundings see both signs reversed.','boundary'],
@@ -469,7 +482,15 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
       ['Q negative, W negative',b?'Energy enters thermally during this stroke.':'Expansion means the gas pushes the piston through an outward displacement.','sign']],
     'Draw separate arrows for thermal and mechanical energy transfer.',
     'Heat entering the gas is positive. Pushing the piston outward gives positive work by the gas.',
-    b?'Heat enters, so Q is positive. Compression transfers mechanical energy to the gas, so W is negative.':'Heat leaves, so Q is negative. Expansion transfers mechanical energy to the piston, so W is positive.'),
+    b?'Heat enters, so Q is positive. Compression transfers mechanical energy to the gas, so W is negative.':'Heat leaves, so Q is negative. Expansion transfers mechanical energy to the piston, so W is positive.'),({b})=>one(
+    `A piston moves ${b?'inward as heat leaves the gas':'outward as heat enters the gas'}. Which signs belong to the gas record?`,
+    b?'Q negative, W negative':'Q positive, W positive',[
+      [b?'Q positive, W positive':'Q negative, W negative','Those are the signs seen by the surroundings. Track heat and work at the gas boundary.','boundary'],
+      ['Q negative, W positive',b?'The piston moves into the gas. The surroundings supply the compression work.':'The gas receives heat during this stroke. Which sign marks thermal energy entering?','sign'],
+      ['Q positive, W negative',b?'Heat leaves the gas. Check which body receives that energy.':'During expansion the gas pushes the piston through an outward displacement.','sign']],
+    'Follow the heat flow first. Then look at the change in gas volume.',
+    'Count heat received by the gas as positive. Positive work by the gas instead transfers energy out.',
+    b?'Heat leaves, giving Q < 0. The gas receives work as the volume falls, giving W < 0.':'Heat enters, giving Q > 0. The gas delivers work as the volume rises, giving W > 0.')),
   concept:twoApplications(({b})=>one(
     `A ${b?'compressed-air actuator':'piston demonstrator'} expands against a positive load with insulated walls. There is no shaft or electrical connection. What happens to the internal energy?`,
     'It decreases as the gas does work.',
@@ -765,7 +786,23 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       {label:'Gas entropy change',min:0,assumptions:'Ideal gas inside an isolated cell. The initial and final equilibrium states share one temperature. Neglect the partition’s energy.'})
   },
   exam:examRetake(({pick})=>{
-    const Qin=pick(1000,1200,1500), W=.6*Qin, exhaust=.4*Qin
+    const i=laterRecord(pick,'every')
+    if(i>=3){
+      const [hot,cold,supply,work,rejected]=i===3?[900,300,1350,810,540]:[800,280,1000,600,400]
+      const limit=supply*(1-cold/hot)
+      return one(
+        'An engine supplier reports the transfers for a complete cycle. Which conclusion follows from the readings?',
+        `Energy balances. The work is ${fmt(limit-work)} J below the reversible limit.`,[
+          ['The cycle conserves energy, so it reaches the reversible work limit.','The energy balance is necessary for any cycle. Compare the efficiency with the upper limit set by the two temperatures.','entropy'],
+          [`The cycle creates ${work-rejected} J because work exceeds heat rejection.`,'Compare the heat supplied with the sum of the energy leaving as work and as heat. The two outputs need not agree.','balance'],
+          ['Returning the working fluid to its starting state requires zero net work.','A complete cycle restores the working fluid’s energy. A net heat input can still drive net work out.','cycle']],
+        'Check that the heat supplied accounts for both outputs. Then find the most work this heat input could provide.',
+        'Multiply the supplied heat by 1 − Tcold/Thot. Compare the resulting upper bound with the delivered work.',
+        `The outputs sum to ${work} + ${rejected} = ${supply} J. The work is 60% of the input. The reversible ceiling is ${supply}(1 − ${cold}/${hot}) = ${fmt(limit)} J, leaving a margin of ${fmt(limit-work)} J. The reservoirs gain ${fmt(rejected/cold-supply/hot)} J/K in total. Both laws are consistent with an irreversible cycle. These checks alone cannot establish that a particular machine can deliver ${work} J.`,
+        {purpose:'interpretation',assumptions:'Heat exchange is limited to the two fixed-temperature reservoirs shown. Read the transfers as positive magnitudes per cycle. Work is net output.',
+          figure:table([`Source (${hot} K)`,'Work out',`Sink (${cold} K)`],[[supply+' J supplied',work+' J',rejected+' J rejected']],'Reported transfers in a complete engine cycle.')})
+    }
+    const Qin=[1000,1200,1500][i],W=.6*Qin,exhaust=.4*Qin
     return one(
       'A supplier claims these cycle readings for an engine with only two reservoirs. Which verdict follows from the figures?',
       'The energy balance closes, but total entropy would decrease.',[
@@ -777,7 +814,23 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       `${W} + ${exhaust} = ${Qin} J, so the energy entries agree. The claimed output is 60% of input, above the reversible 50%. Reservoir entropy would change by ${fmt(exhaust/300-Qin/600)} J/K.`,
       {purpose:'interpretation',figure:table(['Source (600 K)','Work out','Sink (300 K)'],[[Qin+' J supplied',W+' J',exhaust+' J rejected']],'Claimed energy transfers in a complete cycle.')})
   }, ({pick})=>{
-    const scale=pick(1,2,3)
+    const i=laterRecord(pick,'every')
+    if(i>=3){
+      const [hot,cold,supply,work,rejected]=i===3?[450,300,600,240,360]:[480,312,1200,480,720]
+      const limit=supply*(1-cold/hot),excess=fmt(work-limit)
+      return one(
+        'An engine test record lists a complete cycle. Which assessment of the net work agrees with the two reservoir temperatures and recorded transfers?',
+        `Energy balances. The work exceeds the reversible limit by ${excess} J.`,
+        [[`The listed outputs leave ${excess} J missing from the energy balance.`,'Sum the work and the rejected heat. A discrepancy from the reversible bound can remain even when all the energy is accounted for.','energy'],
+         ['The recorded transfers balance, so the cycle must be reversible.','Energy conservation cannot establish reversibility. At the reversible limit the two reservoir entropy changes also cancel.','reversibility'],
+         [`Energy balances. The work is ${excess} J below the reversible limit.`,'Check which quantity is larger. The temperature ratio fixes the ceiling, and the work meter reports the claimed output.','limit']],
+        'Make two comparisons. Account for the energy leaving the engine. Then compare its work output with the reversible ceiling.',
+        'For a heat input Q, the upper bound on work is Q(1 − Tcold/Thot). Check the sign of the difference between reported work and that bound.',
+        `The transfers balance because ${work} + ${rejected} = ${supply} J. The reported work is 40% of the heat input. The reversible ceiling is ${supply}(1 − ${cold}/${hot}) = ${fmt(limit)} J. Exceeding it by ${excess} J would reduce total reservoir entropy by ${fmt(supply/hot-rejected/cold)} J/K. No cyclic engine confined to those two reservoirs can supply the reported work from that heat input.`,
+        {purpose:'interpretation',assumptions:'Only the two listed reservoirs exchange heat with the engine. Their temperatures stay fixed. Read the transfers as positive magnitudes per cycle.',
+          figure:table(['Record','Value'],[['Hot reservoir',hot+' K'],['Cold reservoir',cold+' K'],['Heat supplied',supply+' J'],['Heat rejected',rejected+' J'],['Work out',work+' J']],'Reservoir temperatures and cycle energy readings.')})
+    }
+    const scale=[1,2,3][i]
     return one(
       'The table records one cycle of a two-reservoir heat engine. Which conclusion follows from the reported transfers?',
       'The readings fit an irreversible cycle.',
@@ -786,7 +839,7 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
        ['The claimed efficiency exceeds the reversible limit.','The reservoirs permit up to 50% conversion in a reversible engine. Compare this with work divided by heat input.','limit']],
       'Check the first law with all three energy readings, then examine the two temperatures.',
       'The working fluid returns to its initial entropy. Sum the heat gained by each reservoir divided by that reservoir’s temperature.',
-      `The energy balance gives ${600*scale} = ${240*scale} + ${360*scale} J. The reservoirs change by −${scale} and +${fmt(1.2*scale)} J/K. Their positive sum permits an irreversible engine.`,
+      `The energy balance gives ${600*scale} = ${240*scale} + ${360*scale} J. The reservoirs change by −${scale} and +${fmt(1.2*scale)} J/K. Their positive sum agrees with an irreversible cycle. The measured 40% efficiency is below the reversible upper limit of 50%. These two law checks cannot establish the performance of a particular machine.`,
       {purpose:'interpretation',figure:table(['Record','Value'],[['Hot reservoir','600 K'],['Cold reservoir','300 K'],['Heat supplied',600*scale+' J'],['Heat rejected',360*scale+' J'],['Work out',240*scale+' J']],'Reservoir temperatures and cycle energy readings.')})
   }),
 })

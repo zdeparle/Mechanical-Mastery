@@ -53,7 +53,7 @@ export function tensileCycle(E:number,yieldStress:number,peak:number,t:number) {
     plastic:loading?Math.max(0,current):permanent}
 }
 const recovery=measurementRig({
-  id:'05-02',title:'The mark that stays behind',
+  id:'05-02',title:'Two marks after a proof pull',
   question:'The load cell reads zero again. Are the gauge marks back where they started?',
   instruction:'Set maximum strain to 0.08%, then to 0.25%. Replay each pull. At zero stress compare the remaining strain and final gauge length.',
   controls:[control('peak','Maximum strain','%',.01,.8,.005),control('yield','Yield stress','MPa',100,500,5),control('modulus','Young’s modulus','GPa',50,220,5),control('length','Original length','mm',50,300,10)],
@@ -96,7 +96,7 @@ export function tiePair(v:Values,t=1) {
   return {kA,kB,threshold,engaged,excess,delta,a,b}
 }
 const pair=measurementRig({
-  id:'05-03',title:'The tie that takes up slack',
+  id:'05-03',title:'The backup tie and its pin',
   question:'Two rods hold one guided end plate. When does the second rod start to carry load?',
   instruction:'Hold the total pull fixed. Reduce slack at B from 0.05 mm to zero. How much force moves from A to B when the free travel disappears?',
   controls:[control('slack','Slack at B','mm',0,.4,.01),control('load','Total pull','kN',0,10,.1),control('areaA','Area of A','mm²',60,200,5),control('areaB','Area of B','mm²',60,240,5),control('length','Active rod length','mm',300,800,10)],

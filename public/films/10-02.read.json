@@ -1,7 +1,7 @@
 {
   "id": "10-02",
-  "version": "1d594a7351599d65",
-  "title": "The same bucket fills at two speeds",
+  "version": "5d0dbf4a5fbb4cee",
+  "title": "Two hoses and two buckets",
   "chapters": [
     {
       "title": "Two buckets fill together",
@@ -72,7 +72,7 @@
       }
     },
     {
-      "title": "Equal flow, unequal speed",
+      "title": "Redistribute the flow",
       "description": "Dividing each flow by the bore area gives about 1.99 m/s in A and 0.497 m/s in B. The ratio of mean speeds is four to one.",
       "lines": [
         "Water in the small hose moves at nearly 2 m/s on average.",
@@ -95,7 +95,7 @@
       }
     },
     {
-      "title": "One part and four parts",
+      "title": "Set the two controllers",
       "description": "Of five equal parts, A receives one and B receives four. At a 20% share to A, flows are 2.4 and 9.6 L/min. The two mean velocities are about 0.796 m/s.",
       "lines": [
         "Divide the supply into five equal parts.",

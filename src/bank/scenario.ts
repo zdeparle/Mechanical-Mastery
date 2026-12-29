@@ -1,5 +1,6 @@
 import type { Item, Setup, Slot } from './types.js'
 import { checkFor } from './checks/index.js'
+import { previousNote } from './assessmentNotes.js'
 
 // Exposure follows the actual question. A new random seed or a permutation
 // of the same choices cannot make a revealed response independent evidence.
@@ -8,13 +9,33 @@ export function scenarioId(item: Item): string {
   // Earlier records can predate full item snapshots. Avoid inferring an exact
   // duplicate across those versions when there is no text to compare.
   if (!item.stem) return JSON.stringify([item.id,item.version,item.form,item.seed])
-  const labels = 'choices' in item ? item.choices.map(c=>c.label).sort() : []
+  const labels = 'choices' in item ? item.choices.map(c=>earlierLabel(item.id,c.label)).sort() : []
   const givens = item.kind==='design' ? [item.controls,item.params]
     : item.kind==='sketch' ? [item.xLabel,item.xs]
     : item.kind==='match' ? item.left
     : item.kind==='fbd' ? [item.body,item.choices.map(c=>[c.label,c.dx,c.dy]).sort()]
     : []
-  return JSON.stringify([item.id,item.kind,item.stem,item.assumptions,item.figure,labels,givens])
+  const figure=item.id==='04-02-exam'&&item.figure?.alt==='Recorded reaction at three load positions.'
+    ? {...item.figure,alt:'One transducer while the fixture moves slowly.'} : item.figure
+  return JSON.stringify([item.id,item.kind,earlierStem(item),previousNote(item.id,item.assumptions),figure,labels,givens])
+}
+
+// The older mount question gave away the direction of the mass change.
+// Keep only its six frequency records familiar after removing that cue.
+function earlierStem({id,stem,figure}:Item){
+  if(id!=='07-03-exam'||figure?.kind!=='table'||stem!=='A replacement tool is fitted without changing the mount stiffness. Use the frequency record to infer the ratio of new to original effective mass.')return stem
+  const f=Number(figure.rows[0]?.[1]),replacement=Number(figure.rows[1]?.[1])
+  return [30,45,60].includes(f)&&(replacement===f/2||replacement===f*2/3)
+    ? stem.replace('A replacement tool','A heavier tool') : stem
+}
+
+// These wording corrections leave the physical decision unchanged. Restore
+// only those options for exposure. The saved text and answer stay intact.
+function earlierLabel(id:string,text:string){
+  if(id==='04-02-exam')return text.replace(/^Sum of both reactions, peaking at (200|360|480) N$/,'Both supports, $1 N total')
+  if(id==='06-04-exam'&&text==='Use the measured bow and update each moment arm from the fixed load line.')return 'Use the measured bow and include moments from the displaced load line.'
+  if(id==='09-01-test2'&&text==='Keep both time stamps. The probes agree at each sample. Both readings rise.')return 'Keep both time stamps. The probes agree while the gas warms.'
+  return text
 }
 
 // A family identifies a reasoning task. A setup groups deliveries where the

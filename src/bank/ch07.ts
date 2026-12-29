@@ -4,7 +4,7 @@ import reviews from './checks/reviews07'
 import checks from './checks/ch07'
 
 import { angular } from '../rigs/physics'
-import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -185,7 +185,7 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
 
 
 const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Include only the stated torques. The rotation axis is stationary in the floor frame.',{
-  diagnostic:({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `A removable mass moves from radius r to ${b?3:2}r on the same rotor. Treat it as a point. How does its contribution to rotational inertia change?`,
     `It grows by a factor of ${b?9:4}.`,
     [[`It grows by a factor of ${b?3:2}.`,'Radius appears once in a force moment and twice in mass moment of inertia.','distance-power'],
@@ -194,7 +194,16 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
     'Consider the tangential acceleration needed at the new radius and the moment arm of that tangential force.',
     'For one point mass, I = mr².',
     `The radius factor ${b?3:2} enters twice. The inertia contribution grows by ${b?9:4} while the mass itself stays fixed.`,
-    {source:physics+'10-4-moment-of-inertia-and-rotational-kinetic-energy'}),
+    {source:physics+'10-4-moment-of-inertia-and-rotational-kinetic-energy'}),({b})=>one(
+    `A balance mass moves inward from 100 mm to ${b?40:50} mm on a rotor. Treat it as a point. How does its contribution to rotational inertia change?`,
+    b?'It falls to 16% of the original.':'It falls to 25% of the original.',
+    [[b?'It falls to 40% of the original.':'It falls to 50% of the original.','That is the radius ratio. The mass also needs less tangential force at the new radius for the same angular acceleration.','distance-power'],
+     ['It stays constant.','The mass is unchanged, but the distance to the axle affects its contribution to inertia.','radius'],
+     [b?'It rises to 625% of the original.':'It rises to 400% of the original.','That increase would fit a move out toward the rim. Check the new distance from the axle.','inversion']],
+    'Compare the two radii in the same units. The question asks about the small mass alone.',
+    'Divide its new mr² by its original mr². The common mass cancels.',
+    `The new radius is ${b?'40/100 = 0.40':'50/100 = 0.50'} of its old value. Squaring gives ${b?'0.16, or 16%':'0.25, or 25%'} of the original contribution.`,
+    {source:physics+'10-4-moment-of-inertia-and-rotational-kinetic-energy'})),
   concept:twoApplications(({b})=>one(
     `A motor holds a flywheel at ${b?600:900} rpm while the bearing exerts a resisting torque. What does steady speed imply about motor torque?`,
     'It balances the bearing torque in magnitude.',
@@ -319,7 +328,24 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
     'Moving masses outward raises I. Increasing resistance adds directly to the required drive torque. Both demand more torque to maintain the same acceleration.',
     {assumptions:axis+' Positive rotation throughout. Constant prescribed acceleration, rigid rotor and speed-independent resisting torque.'})),
   exam:({b,pick})=>{
-    const ratio=b?3:2, M=pick(1.2,1.8,2.4), a=pick(30,60,90)
+    const i=laterRecord(pick,'every')
+    if(i>=3){
+      const torque=i===3?-2.4:1.8
+      const [alphaA,alphaB]=i===3?(b?[-20,-80]:[-24,-72]):(b?[18,36]:[75,15])
+      const ia=torque/alphaA,ib=torque/alphaB
+      const [larger,smaller]=ia>ib?['A','B']:['B','A']
+      const factor=fmt(Math.max(ia,ib)/Math.min(ia,ib))
+      return one(
+        'Identical net torques act on two spindles. Use their measured responses to compare inertia.',
+        `${larger} has ${factor} times the inertia of ${smaller}.`,
+        [[`${smaller} has ${factor} times the inertia of ${larger}.`,'Compare the sizes of the accelerations. The same net torque changes angular velocity less rapidly on a rotor with greater inertia.','inversion'],
+         ['Their inertias are equal.','At equal inertia, equal net torques would give equal angular accelerations. Read the accelerations in both rows.','net-force']],
+        'Both entries are net torques about the shaft. Their signs specify the direction of angular acceleration.',
+        'Divide each net torque by its own signed angular acceleration. Both inertias must be positive.',
+        `The inertias are ${fmt(ia)} kg·m² for A and ${fmt(ib)} kg·m² for B. Spindle ${larger} has ${factor} times the inertia of ${smaller}. Its angular acceleration has the smaller magnitude.`,
+        {purpose:'interpretation',figure:table(['Rotor','Net torque (N·m)','α (rad/s²)'],[['A',torque,alphaA],['B',torque,alphaB]],'Two independent drive trials.')})
+    }
+    const ratio=b?3:2, M=[1.2,1.8,2.4][i], a=[30,60,90][i]
     return one(
       'Identical net torques act on two spindles. Use their measured responses to compare inertia.',
       `B has ${ratio} times the inertia of A.`,
@@ -479,15 +505,18 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
     'A fixed period requires constant m/k.',
     'Tripling both m and k leaves the ratio unchanged. Reducing the initial displacement changes the amplitude while the period stays set by that ratio.')),
   exam:({b,pick})=>{
-    const f=pick(30,45,60), target=b?f*2/3:f/2, ratio=(f/target)**2
+    const i=laterRecord(pick,'every')
+    const f=[30,45,60,b?36:28,b?50:48][i]
+    const target=i===3?(b?48:56):i===4?(b?40:60):(b?f*2/3:f/2)
+    const ratio=(f/target)**2
     return one(
-      'A heavier tool is fitted without changing the mount stiffness. Use the frequency record to infer the ratio of new to original effective mass.',
+      'A replacement tool is fitted without changing the mount stiffness. Use the frequency record to infer the ratio of new to original effective mass.',
       `${fmt(ratio)} times`,
       [[`${fmt(f/target)} times`,'This is the inverse frequency ratio. Mass enters beneath the square root.','root'],
-       [`${fmt(1/ratio)} times`,'The slower response under unchanged stiffness is consistent with greater effective mass.','inversion']],
+       [`${fmt(1/ratio)} times`,target>f?'The replacement oscillates faster at the same stiffness. Is that consistent with an increase in effective mass?':'The slower response under unchanged stiffness is consistent with greater effective mass.','inversion']],
       'Compare the measured free frequencies. The same stiffness and factor 2π appear in both.',
       'At fixed stiffness, m₂/m₁ = (f₁/f₂)².',
-      `The new assembly rings more slowly. Its inferred effective mass is (${f}/${target})² = ${fmt(ratio)} times the old mass.`,
+      `The new assembly rings ${target>f?'faster':'more slowly'}. Its inferred effective mass is (${f}/${target})² = ${fmt(ratio)} times the old mass.`,
       {purpose:'interpretation',figure:table(['Tool','Free frequency (Hz)'],[['Original',f],['Replacement',target]],'Measurements in the same mode.')})
   },
 })

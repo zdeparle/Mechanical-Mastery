@@ -332,11 +332,11 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
       `${b?'Left':'Right'} support, ${W} N load`,
       [[`${b?'Right':'Left'} support, ${W} N load`,'A support directly below the load carries all of it in this ideal model. Check the initial reading.','reverse'],
        [`${b?'Left':'Right'} support, ${W/2} N load`,'The middle reading shares the load between two supports.','symmetry'],
-       [`Both supports, ${W} N total`,'The sum of the two reactions must be constant when the load magnitude is constant.','equilibrium']],
+       [`Sum of both reactions, peaking at ${W} N`,'The sum would be constant at every position, including the midpoint. Compare that prediction with the changing trace.','equilibrium']],
       'Compare the two endpoint readings.',
       'The reaction nearest the load rises as their separation decreases.',
-      `The ${b?'left':'right'} support reads ${W} N when the load is directly above it and zero at the opposite end. The other reaction complements it to ${W} N.`,
-      {purpose:'interpretation',figure:plot('Load x from left (m)','Vertical reaction (N)',[[0,b?W:0],[L/2,W/2],[L,b?0:W]],'One transducer while the fixture moves slowly.')})
+      `The span is ${L} m. Balance moments about the pin. The right reaction times ${L} m equals the load times x. The right reaction grows as x increases and the left falls. The trace is for the ${b?'left':'right'} support. At the endpoint above it, that support carries all ${W} N.`,
+      {purpose:'interpretation',figure:plot('Load x from left (m)','Vertical reaction (N)',[[0,b?W:0],[L/2,W/2],[L,b?0:W]],'Recorded reaction at three load positions.')})
   }
 })
 

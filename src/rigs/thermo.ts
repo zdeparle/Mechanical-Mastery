@@ -159,7 +159,7 @@ function pathFeedback(v:Values,t:number,delta:number) {
   return (t<.5)!==Boolean(v.order)?thermalLeg:volumeLeg
 }
 const books=measurementRig({
-  id:'09-03',title:'One destination, two heat bills',
+  id:'09-03',title:'Two paths to one piston stop',
   question:'Two runs end at the same pressure, volume and temperature. Did they need the same heat input?',
   instruction:'Try “Temperature first” and then “Volume first”. Compare work by the gas, heat input and change in stored energy at the end of both runs.',
   controls:[select('order','First change','Temperature first','Volume first'),temperature,ratio],

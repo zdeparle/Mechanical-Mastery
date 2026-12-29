@@ -106,6 +106,7 @@ export default [
   'A step moves the spring’s equilibrium. Half a damped period after the first step the head reaches an extreme with zero speed. Put the new equilibrium there and, in the ideal one-mode case, it has no reason to swing again.',
   'The first oscillation loses amplitude while waiting for the second step. Bias the first fraction upward so that its decayed oscillation matches the smaller second step. Keep the fractions adding to one to preserve the requested endpoint.',
   'A sinusoidal drive near resonance can build a large steady response. The delayed copy changes its amplitude according to the drive frequency. At exactly half a drive period, two equal copies of a sine cancel.',
+  'Test the delay separately. On the 0.32 kg head with the same spring and damping, try 1.5 N at 60 Hz and Two equal parts. Change only the delay from 6.63 to 8.33 ms. The steady amplitude falls from about 0.01765 to 0.00004 mm, but the corner bound rises from 0.02086 to 0.14896 mm. Half a drive period is now longer than half a free swing.',
   'Two nearby frequencies answer different questions. A free release rings at ωₙ√(1 − ζ²). Under a sinusoidal force of fixed amplitude, the unfiltered displacement peaks at ωₙ√(1 − 2ζ²) for ζ below 1/√2. Divide each by 2π for hertz.',
   'A second mode, a changed nozzle mass or a vibration entering through the table can defeat the tuned controller. Check the trade between added delay and vibration in both tests.',
  ],

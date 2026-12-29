@@ -71,6 +71,8 @@ Keep work in progress on the preview branch. A successful automated test records
 
 The instructor file keeps both seed-zero examples in `assessment[].forms`. It also includes one item in `variants` for each additional setup reached by the [audit seeds](../scripts/seeds.ts). The 960 opening examples cover 728 distinct setups. This edition adds 193 more examples for 921 setups across the course. They illustrate the same 480 families. Each entry in `errors` names the setup, form and seed, so an editor can inspect the exact question that generated the response. Compare that key with `coach.setups` before reusing a clue across two different machines. A setup missing from the sample stops the content audit. No instructor file is served with the website.
 
+The reviewer also records changed givens for the same setup in `conditions`. Check these when a proposed solution depends on a load position, sign or reference. The two forms, twenty consecutive seeds and two later seeds yield 21,120 checks across 480 families. There are 2,650 distinct scenarios. Answer order alone creates no new scenario. The diagnostic count remains separate from the practice and exam counts.
+
 ## Editing a short session
 
 Start with two numbered rows in [the reading comparison](../src/course/reading.ts). The [short session](../src/course/shortSession.ts) chooses them with zero-based indices in presentation order. The row labels and all displayed quantities come from those original trials. Change one input or the sampling instant, keep the tracked unit fixed and ask a question the comparison can actually answer. Include the boundary conditions in the setup. Give the second question a short heading that leaves the answer open.

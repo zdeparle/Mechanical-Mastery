@@ -72,7 +72,7 @@ const wrench:Episode={
     },
     {
       title:'Pull back toward the socket',
-      description:'The horizontal component flips to the left at 150°. The upward component stays the same. Reflecting across the vertical may preserve a moment even when the pull changes direction.',
+      description:'The hook stays 0.30 m to the right of the socket. The 100 N pull now points up and to the left, 150° counterclockwise from the handle.',
       shots:[diagram(0,grip,1,1),detail(1,'mirror',inverse)],
       lines:[
         'Keep the hook in that hole.',

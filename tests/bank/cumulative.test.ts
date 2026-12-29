@@ -162,10 +162,13 @@ function solve(p:Problem):string|RegExp {
       return stem.includes('shoulder') ? /matching stress concentration factor/ : /torsional stress field for the actual shape/
     case '06-01': {
       const [[a,u],[x,v],[b,w]]=trace(p)
-      assert.ok(a<x&&x<b&&u>0&&w<0)
+      assert.ok(a<x&&x<b&&u*w<0)
       assert.equal(v,0)
       assert.match(stem,/no applied couples/)
-      return exact('The moment has a local maximum at x = '+x+' m.')
+      assert.match(p.assumptions,/Shear varies linearly/)
+      const leftChange=(x-a)*(u+v)/2,rightChange=(b-x)*(v+w)/2
+      assert.ok(leftChange*rightChange<0)
+      return exact('The moment has a local '+(leftChange>0?'maximum':'minimum')+' at x = '+x+' m.')
     }
     case '06-02':
       return stem.includes('pockets') ? /centroid height stays fixed.*second moment decreases/ : /own horizontal centroidal axis/
@@ -181,7 +184,7 @@ function solve(p:Problem):string|RegExp {
       return exact(newStress+' MPa and '+ratio+' of the former sag')
     }
     case '06-04': {
-      if(stem.includes('initial bow'))return /measured bow.*displaced load line/
+      if(stem.includes('initial bow'))return /measured bow.*update each moment arm.*fixed load line/
       const [threshold,yieldStress]=read
       assert.ok(threshold>yieldStress)
       return /yielding and inelastic stability/
@@ -193,9 +196,12 @@ function solve(p:Problem):string|RegExp {
     case '07-02': {
       const [a,b]=table(p).rows
       const inertia=(row:string[])=>Number(row[1])/Number(row[2])
-      const factor=inertia(b)/inertia(a)
+      assert.equal(a[1],b[1])
+      const ia=inertia(a),ib=inertia(b)
+      assert.ok(ia>0&&ib>0&&ia!==ib)
+      const factor=Math.max(ia,ib)/Math.min(ia,ib)
       approx(factor,Math.round(factor))
-      return exact('B has '+Math.round(factor)+' times the inertia of A.')
+      return exact((ia>ib?'A':'B')+' has '+Math.round(factor)+' times the inertia of '+(ia>ib?'B':'A')+'.')
     }
     case '07-03': {
       const [a,b]=table(p).rows
@@ -249,14 +255,28 @@ function solve(p:Problem):string|RegExp {
       const upperBound=1-cold/hot
       assert.equal(entropy<0,W/Qh>upperBound)
       assert.notEqual(entropy,0)
+      if(hot!==600||cold!==300){
+        const margin=cold*entropy
+        approx(margin,upperBound*Qh-W)
+        const amount=Math.round(Math.abs(margin))
+        approx(amount,Math.abs(margin))
+        assert.ok(amount>0)
+        return exact(margin>0?'Energy balances. The work is '+amount+' J below the reversible limit.':
+          'Energy balances. The work exceeds the reversible limit by '+amount+' J.')
+      }
       return entropy<0 ? /balance closes.*entropy would decrease/ : /fit an irreversible cycle/
     }
     case '10-01': {
       const data=trace(p)
-      const surface=data[0][1]
+      const [d0,p0]=data[0],[d1,p1]=data[1]
+      const gradient=(p1-p0)/(d1-d0)
+      approx(gradient,9.81)
+      const surface=p0-gradient*d0
       for(const [depth,pressure] of data)approx(pressure-surface,9.81*depth)
-      assert.ok(surface>0)
-      return exact('The gas over the water is '+surface+' kPa above room pressure.')
+      const magnitude=Math.round(Math.abs(surface))
+      assert.ok(magnitude>0)
+      approx(Math.abs(surface),magnitude)
+      return exact('The gas over the water is '+magnitude+' kPa '+(surface>0?'above':'below')+' room pressure.')
     }
     case '10-02': {
       const [inlet,outlet,area]=read
@@ -324,7 +344,7 @@ function solve(p:Problem):string|RegExp {
   }
 }
 
-test('all 192 cumulative scenarios agree with an independent reading of the printed problem',async t=>{
+test('all 232 cumulative scenarios agree with an independent reading of the printed problem',async t=>{
   const cases=new Set<string>(),seen=new Set<string>()
   let decisions=0,numerical=0
   for(const {id} of skills) {
@@ -355,6 +375,8 @@ test('all 192 cumulative scenarios agree with an independent reading of the prin
     }
   }
   assert.equal(seen.size,48)
-  assert.equal(cases.size,192)
+  assert.equal(cases.size,232)
+  assert.equal(numerical,37)
+  assert.equal(decisions,195)
   t.diagnostic(numerical+' independently computed entries and '+decisions+' decisions from the printed records or model assumptions')
 })

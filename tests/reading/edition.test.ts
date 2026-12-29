@@ -2,7 +2,9 @@ import {test} from 'node:test'
 import {strict as assert} from 'node:assert'
 import {access} from 'node:fs/promises'
 import {skills} from '../../src/course/catalog'
-import {setupIds,setupId,grade} from '../../src/bank'
+import {getItem,scenarioId,setupIds,setupId,variationWindow,grade} from '../../src/bank'
+import {reviewScenarios} from '../../scripts/seeds'
+import {buildSequence,experiments} from '../../src/course/experiments'
 import {edition} from '../../scripts/edition'
 
 test('every instructor edition joins the guide, lab, signed model conventions, sources, misconceptions, scenes and reserved forms',async()=>{
@@ -15,7 +17,7 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert.equal(e.assessment.filter(row=>row.forms.length===2).length,10)
     assert.equal(new Set(e.errors.map(row=>row.family)).size,10)
     const samples=new Set<string>()
-    for(const {slot,forms,variants} of e.assessment){
+    for(const {slot,forms,variants,conditions,scenarios} of e.assessment){
       const keys=setupIds(id,slot)
       for(const item of [...forms,...variants]){
         const key=setupId(item)
@@ -26,6 +28,21 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
         samples.add(key)
       }
       for(const key of keys)assert(samples.has(key),'Missing example for '+key)
+      const represented=new Set([...forms,...variants].map(scenarioId))
+      for(const item of conditions){
+        assert(!represented.has(scenarioId(item)),'Repeated data '+item.id)
+        represented.add(scenarioId(item))
+        assert(keys.includes(setupId(item))&&grade(item,item.key).correct)
+        const errors=e.errors.filter(row=>row.family===item.id&&row.version===item.version&&row.form===item.form&&row.scenario===item.seed)
+        assert.equal(errors.length,item.errors.length)
+        for(const error of errors)assert(!grade(item,error.response).correct,item.id+' incorrect response accepted')
+      }
+      assert.equal(represented.size,scenarios)
+      const expected=new Set<string>()
+      for(let seed=0;seed<variationWindow;seed++)for(const form of ['A','B'] as const){
+        expected.add(scenarioId(await getItem(id,slot,seed,form)))
+      }
+      assert.deepEqual(represented,expected,id+' '+slot+' missing problem data')
     }
     for(const key of Object.keys(e.coach.setups))assert(samples.has(key),'Missing coaching example for '+key)
     assert.deepEqual(e.prerequisites,prerequisites)
@@ -33,6 +50,15 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert(e.model.sign&&e.model.limits&&e.model.readings.rows.length>=2)
     const {edition:revision,study,rows,column}=e.shortSession
     assert.equal(revision,2)
+    assert.equal(e.shortSession.invitation,experiments[id])
+    assert.equal(e.shortSession.workshopOrder,buildSequence.indexOf(id)+1)
+    if(id==='07-03'){
+      const mass=e.addedMass
+      assert(mass&&mass.assumptions.includes('50 g'))
+      assert.equal(mass.units.stiffness,'kN/m')
+      assert.deepEqual(mass.samples.map(v=>v.bare.cycles),[1,4,8])
+      assert(mass.samples[0].mass>.225&&mass.samples[1].mass<.225&&mass.samples[2].mass<.225)
+    }else assert.equal(e.addedMass,undefined)
     assert(study.prompt&&study.follow.why)
     assert.deepEqual(rows,study.pair.map(n=>e.model.readings.rows[n]))
     assert(rows.every(row=>row.readings[column].key===study.track))
@@ -78,7 +104,7 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
       assert(brief.inspection.label&&brief.inspection.detail)
     }
     const p=e.provenance
-    for(const f of [p.guideSource,p.shortSessionSource,p.comparisonSource,p.questionSource,p.scriptSource,p.coachSource,p.coachSetupSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
+    for(const f of [p.guideSource,p.shortSessionSource,p.invitationSource,...p.extraSources,p.comparisonSource,p.questionSource,p.scriptSource,p.coachSource,p.coachSetupSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
     assert(!versions.has(e.revision))
     versions.add(e.revision)
   }
@@ -92,4 +118,22 @@ test('the annotated rail lesson is reproducible and contains both evidence and a
   assert.equal(a.guide.finish.answer,.125)
   assert.deepEqual(a.reviewDays,[1,3,7,14,30])
   await assert.rejects(edition('../06-03'))
+})
+
+test('an option shuffle cannot change the physical answer or hide a previously unseen scenario',async()=>{
+  const check=reviewScenarios()
+  const item=await getItem('01-01','concept',0,'A')
+  assert(item.kind==='single')
+  assert(check.check(item))
+  const a=item.choices.find(v=>v.id===item.key)!
+  const b=item.choices.find(v=>v.id!==item.key)!
+  const shuffled={...item,seed:3,choices:item.choices.map(c=>c===a?{...a,id:b.id}:c===b?{...b,id:a.id}:c),key:b.id}
+  assert(!check.check(shuffled))
+  assert.equal(check.count,1)
+  assert.throws(()=>check.check({...shuffled,key:a.id}),/changed its answer/)
+  assert.throws(()=>check.check({...shuffled,stem:'Unseen conditions',seed:variationWindow}),/outside the review window/)
+  const numeric=await getItem('06-03','apply',0,'A')
+  assert(numeric.kind==='number')
+  check.check(numeric)
+  assert.throws(()=>check.check({...numeric,values:numeric.values.map(n=>n*2)}),/changed its answer/)
 })

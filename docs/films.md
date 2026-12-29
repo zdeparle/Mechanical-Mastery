@@ -8,14 +8,14 @@ The content-first build has 48 manuscripts. Film production is paused. One earli
 
 ## Editorial and engineering review
 
-The written edition currently contains 298 sections, 1,627 lines of narration, 719 planned shots, 105 ungraded questions and 274 numerical checks across 48 lessons. Thirty-nine sections end with a comparison. Each of those experiments offers both original setups and a column for the learner’s own readings. These counts refer to source material. A shot plan does not establish playback or timing.
+The written edition currently contains 298 sections, 1,627 lines of narration, 719 planned shots, 105 ungraded questions and 275 numerical checks across 48 lessons. Thirty-nine sections end with a comparison. Each of those experiments offers both original setups and a column for the learner’s own readings. These counts refer to source material. A shot plan does not establish playback or timing.
 
 I reviewed each manuscript against its study objective, rig conventions and a delayed transfer prompt. The table records representative corrections from that pass. The numerical checks compare stated results with the live model. The separate guide tests include independent calculations. Neither process constitutes outside expert review.
 
 | Chapter | Questions | Checked cases | Corrections to the lesson or experiment |
 | --- | ---: | ---: | --- |
 | 01 | 9 | 23 | Added a delivery sensor independent of roller counts and explained why a zero average velocity still allows guide wear. |
-| 02 | 9 | 25 | Split the ramp at its actual zero crossing. Distinguished the continuous speed bound from the smallest feasible dial setting. |
+| 02 | 9 | 26 | Split the ramp at its actual zero crossing. Distinguished the continuous speed bound from the smallest feasible dial setting. |
 | 03 | 9 | 25 | Specified the bolted instrument mass. The pulse design starts with the failing triangle so the learner chooses a repair. |
 | 04 | 9 | 21 | Checked the overhang about both supports. An additional support needs deformation and contact information. |
 | 05 | 8 | 24 | Supplied both tie moduli and the initial shaft diameter. Kept the effect of guide rotation separate from equal plate travel. |
@@ -28,6 +28,16 @@ I reviewed each manuscript against its study objective, rig conventions and a de
 | 12 | 9 | 21 | Specified separate part tolerances, known gauge bias and residual error. Distinguished simulated checks from held-out trials on real parts. |
 
 The media review still needs actual listening and frame inspection after production resumes. In particular, verify the printer corner under the same light before and after retuning, compare every film handoff at its actual frame, and recheck caption legibility in a narrow browser.
+
+## Following a written experiment
+
+Open `/watch/04-02?chapter=4&mode=read#scene-4`. The lamp can travel 5 m, but the example pauses at 80% of its run. At 4 m the load is directly above the roller. The pin has zero vertical reaction. Choose **Read at end** and compare. At 5 m the pin would have to pull down with 150 N. A loose foot could lift. Matching the replay positions compares both setups at 100% without moving the original pause.
+
+Each comparison uses the unit reported by that run. In 01-01, 1,800 mm and 1.8 m describe the same distance. The panel marked 1,800 m has a calibration error. A missing quantity carries an explanation. Zero flow in 10-03 leaves the Darcy factor undefined.
+
+The written questions in `src/views/companionQuestions.ts` name the settings to vary and supply the givens. The lab repeats them. The 25 shortcuts set only conditions stated in the question. For example, a pulley comparison offers each proposed radius. The learner still chooses among the resulting speeds. In `companionEvidence.ts`, check the actual settings, signs and replay position before interpreting an outcome. In 08-04 the written brief requires at least 0.30 kN of clamp and a fatigue index below 0.50. The separate challenge has different limits.
+
+A draft stays editable. Keeping a response or comparing a run saves the first nonempty answer alongside later revisions. In the next section the reader can reopen that response and the captured readings, then return to the question. The example continues with its published settings. A saved run stores the exact pause separately from the section number. The active `#scene-n` takes precedence over an earlier `chapter` query on reload. Old links without the fragment still work.
 
 ## Editing a written lesson
 
@@ -45,6 +55,8 @@ node_modules/.bin/tsc -p media/tsconfig.json --noEmit
 The first command writes one public `.read.json`. Omit the lesson ID to regenerate all available scripts. The second compares every published text file with the source, including references supplied by the engineering models. It checks the 48 IDs, numerical witnesses, allowed parameter ranges, plot selections, checkpoint order, pronunciation notation, repeated text and caption wrapping. A passing check cannot judge pacing, a confusing explanation or the audibility of a unit.
 
 Manuscript versions depend on the chapter text and lab states. Video versions depend on the encoded asset. Play position and written responses use different keys for different editions. A timestamp is in film seconds. A handoff fraction is the separate simulation position from zero to one. Exploring a chapter uses an isolated copy of the lab, leaving free-play settings intact.
+
+When revising prose, compare the old and new section order, prompts, controls, paired setups and stops. Record compatible editions explicitly in `src/course/readingHistory.ts`. Keep each supported earlier version in order, including versions the reader could have skipped. A changed question starts with a blank response and its own controls. Its previous wording and response remain under **Earlier question and response**. Never map a film timestamp onto a revised written exercise.
 
 Reading, watching and running an experiment record exposure. Each response keeps the learner’s first saved wording alongside later revisions. A response, a bookmark or a saved clip cannot create a graded attempt. The progress export tests exercise each of those record types. A separate test checks that these activities alone cannot confer independent or retained status.
 
@@ -89,7 +101,7 @@ A deployment uses the configured immutable release prefix or `VITE_FILM_BASE_URL
 
 ```sh
 npm run films:verify -- 06-03 --remote "$VITE_FILM_BASE_URL"
-MM_TEST_URL=http://127.0.0.1:5274 node_modules/.bin/playwright test tests/browser/companion.spec.ts
+MM_TEST_URL=http://127.0.0.1:5274 node_modules/.bin/playwright test tests/browser/companion*.spec.ts tests/browser/reading-history.spec.ts
 ```
 
 The browser tests cover reading without a movie, a 24 mm bracket constraint, chapter bookmarks and controls, response persistence, keyboard seeking, continuous viewing, clip boundaries, retry and text fallback. The private proof tests require the local proof. A hosted release additionally needs live browser checks against its final URL. A file hash cannot establish browser playback.

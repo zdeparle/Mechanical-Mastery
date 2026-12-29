@@ -1,0 +1,38 @@
+/** Course content is versioned separately from workshop skill IDs.
+ * Prose is plain text. Display equations contain trusted, authored TeX. */
+export type Step={text:string,math?:string}
+export type Exercise={
+  prompt:string
+  math?:string
+  hint:string
+  solution:Step[]
+  check:string
+} & (
+  | {kind:'number',label:string,unit:string,value:number,abs:number,rel?:number,
+      slips?:{value:number,feedback:string}[]}
+  | {kind:'choice',options:{text:string,feedback:string}[],correct:number}
+)
+export type Week={
+  /** Two digits, relative to course. */
+  id:string
+  title:string
+  question:string
+  goals:string[]
+  needs:string[]
+  /** Optional existing workshop refresher. */
+  workshop?:string
+  sections:{title:string,steps:Step[]}[]
+  worked:{title:string,prompt:string,steps:Step[],check:string}[]
+  /** Distinct practice tasks. A zero-based index identifies the correct option. */
+  practice:Exercise[]
+  /** Original take-home application with assumptions and a checkable handoff. */
+  assignment:{title:string,brief:string,deliverables:string[],review:Step[]}
+  readings:{title:string,url:string,lookFor:string}[]
+}
+export type Assessment={
+  id:string
+  title:string
+  minutes:number
+  description:string
+  questions:{week:string,task:Exercise}[]
+}

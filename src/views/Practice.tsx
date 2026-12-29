@@ -6,6 +6,7 @@ import {useBook} from '../core/shelf'
 import {vault,useVault,useSaved} from '../core/vault'
 import {reviewLabel} from '../core/transfer'
 import {reviewList} from '../core/study'
+import {planForReturn,type Today} from '../core/daily'
 import {timeEstimate,levelName} from '../core/practice'
 import type {Submission} from '../core/study'
 import {startSheet,unfinished,expireAll} from '../core/cards'
@@ -201,7 +202,7 @@ export function Practice(){
   if(section==='repair')return <Repair id={id}/>
   const back=query.get('back')
   const returnTo=safeRoute(back)&&['/lab/'+id,'/challenge/'+id].includes(back.split('?')[0])?back:''
-  if(section==='quiz')return <Start plan={{...quizPlan(id),returnTo}} auto label="Try opening the quiz again"/>
+  if(section==='quiz')return <Start plan={{...quizPlan(id),returnTo:returnTo||planForReturn(back,id,key=>vault.get<Today>(key))}} auto label="Try opening the quiz again"/>
   if(section==='review')return <Start plan={{...recallPlan(id,book),returnTo}} auto label="Try opening the review again"/>
   if(section==='mix')return <Start plan={mixPlan(book,5,(query.get('skills')??'').split('.'))} auto label="Open the set"/>
   return <Hub/>

@@ -1,6 +1,6 @@
 {
   "id": "04-01",
-  "version": "1fa47013afe834b7",
+  "version": "9ee615e99da3813b",
   "title": "Where the pull acts",
   "chapters": [
     {
@@ -93,7 +93,7 @@
     },
     {
       "title": "Pull back toward the socket",
-      "description": "The horizontal component flips to the left at 150°. The upward component stays the same. Reflecting across the vertical may preserve a moment even when the pull changes direction.",
+      "description": "The hook stays 0.30 m to the right of the socket. The 100 N pull now points up and to the left, 150° counterclockwise from the handle.",
       "lines": [
         "Keep the hook in that hole.",
         "Swing the pull over to 150°, measured from the right.",

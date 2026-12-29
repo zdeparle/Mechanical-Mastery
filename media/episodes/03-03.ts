@@ -51,19 +51,19 @@ const episode:Episode={
       ],
     },
     {
-      title:'Follow a single second',
+      title:'Halfway through the stop',
       description:'The brake force stays at 30 N while the sled slows. Its power on the sled starts at −60 W and reaches zero. The positive absorption rate has the same magnitude.',
       shots:[machine(0,stop,0,.4),trace(2,1,stop),diagram(4,stop,.5,.5)],
       lines:[
         'Power tells us how quickly energy moves.',
-        'Each second of motion covers less ground as the sled slows down.',
+        'As the sled slows, it covers less ground in each tenth of a second.',
         'Multiply force by the instantaneous speed to get the absorption rate.',
         say('It starts at 60 watts and falls to zero.', 'It starts at sixty watts and falls to zero.'),
         'Halfway through the stop by time, how much energy is still in the sled?',
       ],decision:ask('calculate','When the speed has fallen to 1 m/s, how much of the original 24 J is still in motion?',stop,'diagram'),
     },
     {
-      title:'Half the speed, a quarter of the energy',
+      title:'Read the remaining energy',
       description:'At 0.40 s the sled has 6 J left and the brake has absorbed 18 J. The area of the power triangle is 24 J. A constant 30 W would transfer the same total in 0.80 s.',
       shots:[diagram(0,stop,.5,.5),trace(2,0,stop),trace(3,1,stop,true)],
       lines:[

@@ -19,7 +19,7 @@ const episode:Episode={
   ],
   scenes:[
     {
-      title:'The gate opens too late',
+      title:'A missed catch',
       description:'The tray reverses and passes under a waiting parcel. The gate opens at that instant. By the time the parcel reaches tray height, the tray center has moved 0.25 m left of the chute.',
       shots:[machine(0,late,0,.875),machine(2,late,.875,1),machine(4,late,1,1)],
       lines:[
@@ -47,7 +47,7 @@ const episode:Episode={
       ],
     },
     {
-      title:'Start the fall in advance',
+      title:'The time between release and arrival',
       description:'For a 1.22625 m gap and g = 9.81 m/s², twice the gap divided by g is 0.25 s². Taking the positive square root gives 0.50 s of flight.',
       shots:[diagram(0,late,.875,.875),diagram(3,late,.875,1)],
       lines:[

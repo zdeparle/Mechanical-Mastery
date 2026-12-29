@@ -1,6 +1,6 @@
 {
   "id": "06-03",
-  "version": "89c5869235787514",
+  "version": "74f31c20475be874",
   "title": "Why does the shot drift?",
   "chapters": [
     {
@@ -172,7 +172,7 @@
     },
     {
       "title": "Stress at the surface",
-      "description": "On a common signed scale the surface stress amplitude falls from 37.5 to 9.375 MPa. Distance to the surface quadruples while the second moment of area increases sixteenfold. At a fixed bending moment the peak stress falls to a quarter.",
+      "description": "On a common signed scale the surface stress magnitude falls from 37.5 to 9.375 MPa. Distance to the surface quadruples while the second moment of area increases sixteenfold. At a fixed bending moment the peak stress falls to a quarter.",
       "lines": [
         "Multiply by the distance from the axis to the surface.",
         "Divide by the second moment of area.",

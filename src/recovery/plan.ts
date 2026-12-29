@@ -2,7 +2,7 @@ import {canPreferRecheck,familiarAnswer,freshItem,type Plan,type RecheckHint} fr
 import {exposed,sortAttempts,uniqueAttempts,type Attempt} from '../core/study'
 import {guideFor,type Guide} from '../course/coach'
 import {titleFor} from '../course/catalog'
-import type {Form,Item} from '../bank/types'
+import {variationWindow,type Form,type Item} from '../bank/types'
 import {getItem} from '../bank'
 import type {PracticeSlot} from '../bank/blueprint'
 import {hasWorkshop,practiceRetakeTitle,setupId,scenarioId} from '../bank/scenario'
@@ -167,7 +167,7 @@ async function choose(entry:Entry,rows:Attempt[],guide:Guide|null,form:Form):Pro
     const workshop=hasWorkshop(skill,slot)
     if(!history.length&&!retake&&!workshop)continue
     const known=new Set(history.map(r=>setupId(r.item)))
-    for(let seed=0;seed<20;seed++){
+    for(let seed=0;seed<variationWindow;seed++){
       const item=await getItem(skill,slot,seed,form)
       if(!known.has(setupId(item))&&!(retake&&item.setup==='alternate')&&!(workshop&&item.setup==='workshop'))continue
       if(!direct(relation(entry.a,item))||!canPreferRecheck(item,history))continue

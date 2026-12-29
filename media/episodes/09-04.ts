@@ -15,7 +15,7 @@ const episode:Episode={
   scenes:[
     {
       title:'At the same mark again',
-      description:'A sealed charge returns to the starting volume, temperature and pressure after four steps. Expansion occurs at a higher pressure than compression. A heat store can exchange energy with the gas twice per cycle.',
+      description:'A sealed charge returns to its initial state after four steps. Two strokes move the piston through the same range of volumes in opposite directions. The other two steps hold it still.',
       shots:[machine(0,bare),diagram(3,bare,1,1)],
       lines:[
         'Watch the piston travel out and back.',

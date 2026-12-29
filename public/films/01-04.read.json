@@ -1,10 +1,10 @@
 {
   "id": "01-04",
-  "version": "0c57f529aefbb802",
+  "version": "fdcc6bdc1364938f",
   "title": "Catch it on the way back",
   "chapters": [
     {
-      "title": "The gate opens too late",
+      "title": "A missed catch",
       "description": "The tray reverses and passes under a waiting parcel. The gate opens at that instant. By the time the parcel reaches tray height, the tray center has moved 0.25 m left of the chute.",
       "lines": [
         "Here comes the tray on its way back.",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "title": "Start the fall in advance",
+      "title": "The time between release and arrival",
       "description": "For a 1.22625 m gap and g = 9.81 m/s², twice the gap divided by g is 0.25 s². Taking the positive square root gives 0.50 s of flight.",
       "lines": [
         "The gap is just over 1.22 m.",

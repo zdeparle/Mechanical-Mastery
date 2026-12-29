@@ -40,7 +40,7 @@ export default [
   prediction:d('During outward travel, which gas should finish colder than it started?','The one expanding reversibly in the insulated cylinder.','The one kept at constant pressure.','The insulated gas does work without receiving replacement heat. Its internal energy falls. At constant pressure, a larger volume requires a higher absolute temperature for the same gas charge.','As the piston lifts a load, what energy supply could replace the work leaving the gas?'),
   investigate:'Set the volume ratio to 2. Compare the final gas temperature and “Work by gas” for all three paths. Choose “Insulated compression” and check the sign of work. In Explain, follow the pressure and volume samples in order.',
   explain:[
-    'For a sealed ideal gas at fixed temperature, pressure varies as one over volume. The gas gives up work during expansion, and heat enters to hold its internal energy steady.',
+    'For a sealed ideal gas at fixed temperature, pressure varies as one over volume. As the piston moves slowly against a load, the gas does work and takes in heat to hold its internal energy steady. A free expansion into a vacuum would do no piston work.',
     'At constant pressure the force on a piston of fixed area stays constant. The pressure–volume area is a rectangle. Expansion also raises the temperature, so heat must supply both work and a rise in stored energy.',
     'Adiabatic means no heat crosses the boundary. For this ideal gas with constant heat capacities, reversible adiabatic motion keeps pVᵞ fixed, with γ = Cₚ/Cᵥ. An insulated release into an empty chamber can violate this relation because it is irreversible.'
   ],
@@ -67,11 +67,12 @@ export default [
 {
   id:'09-03',
   objective:'Reconcile work, heat and stored energy for two paths ending in the same gas state.',
-  encounter:'Two operators start identical sealed charges at the same temperature and volume. One warms the gas before extending the piston. The other extends it first. Both runs end at matching temperatures and volumes, but their heater totals disagree.',
+  encounter:'Two sealed cylinders hold equal amounts of the same gas at the same starting temperature and volume. One operator warms the gas at fixed volume and then expands it at fixed temperature. The other reverses that order. Both logs show the same final temperature and volume.',
   prediction:d('If the gas is ideal, which quantity must agree between the completed runs?','The change in internal energy.','The heat transferred during the run.','The initial temperatures match and so do the final temperatures. With the same amount of ideal gas, that fixes the internal energy change. The piston can still deliver different amounts of work.','Compare the two initial thermometer readings, then the two final ones. Which change follows from those readings?'),
   investigate:'Set the final temperature to 450 K and the volume ratio to 1.50. Choose Temperature first. At 50% and 100%, record Work by gas. Repeat with Volume first. Compare heat, work and change in energy at the two endpoints.',
   explain:[
     'On the vertical part of a pressure–volume path the piston stays still. The gas can exert a large force there while doing zero boundary work.',
+    'During the isothermal expansion the heater still supplies energy. The sealed ideal gas keeps the same temperature and internal energy while delivering work. Here the piston is the only work path, so each joule of work needs one joule of heat.',
     'Changing volume at a higher fixed temperature places the expansion curve higher on the pressure axis. Each small outward step delivers more work to the surroundings.',
     'The first law balances transfers with storage. For two runs with the same stored energy change, every extra joule of work by the gas must be accompanied by one extra joule of heat into it.'
   ],
@@ -84,7 +85,7 @@ export default [
       'Both runs store 0.050 × 2.5 × 8.31446 × (420 − 300) ≈ 124.717 J.',
       'Volume ratio is 1.8. Only the piston stroke contributes work. Integrate p = nRT/V over volume at fixed T to get nRT ln(1.8).',
       'At 420 K the expansion gives 102.630 J. At 300 K it gives 73.307 J.',
-      'Add work to the common energy change. Heating first requires 227.347 J of heat. Heating last requires 198.024 J.'
+      'Add work to the common energy change. Warming at fixed volume first requires 227.347 J of heat in total. Warming last requires 198.024 J in total.'
     ],
     result:'The extra 29.323 J supplied by the first operator leaves as additional piston work. Both runs finish at the same state.',
     check:'Subtract work from heat. Both 227.347 − 102.630 and 198.024 − 73.307 leave 124.717 J. Set both temperatures to 300 K and the paths coincide. Their work difference drops to zero.'

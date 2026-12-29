@@ -17,7 +17,7 @@ const episode:Episode={
   ],
   scenes:[
     {
-      title:'The upper tank stays empty',
+      title:'Two meters of lift',
       description:'A pump connects two large vented tanks through a six-meter pipe. The upper water surface is two meters higher than the lower one. The pipe is already full of water.',
       shots:[machine(0,stopped),diagram(3,stopped,1,1)],
       lines:[

@@ -1,7 +1,7 @@
 {
   "id": "08-02",
-  "version": "55bb848fae0b685d",
-  "title": "Why the wrench can click at two different loads",
+  "version": "6fa14d139f13cae5",
+  "title": "Two bolts at one wrench setting",
   "chapters": [
     {
       "title": "The same wrench setting",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "title": "A wider interval on one side",
+      "title": "Check the ends of the range",
       "description": "The low nut factor produces 15 kN. The high factor produces 10 kN. Relative to a nominal 12 kN, those departures are +25% and about −16.7%.",
       "lines": [
         "The smaller factor gives 15 kN. The larger gives 10.",

@@ -14,7 +14,7 @@ const scatter=control('scatter','Nut factor spread, ±','%',0,30,5)
 const tensileArea=58e-6
 
 const reduction=measurementRig({
-  id:'08-01',title:'An extra gear for direction',
+  id:'08-01',title:'One more gear under the bench',
   question:'The output turns the wrong way. Can an idler reverse it without changing the speed ratio?',
   instruction:'Insert an idler. Read the new output speed with its sign and compare the delivered torque and total efficiency.',
   controls:[select('idler','Gear train','Direct mesh','With idler'),count('driver','Driver teeth','teeth',18,60),count('driven','Output teeth','teeth',18,90),control('efficiency','Efficiency per mesh','',.8,1,.005),control('speed','Input speed','rpm',300,3000,50),control('torque','Input torque','N·m',1,10,.5)],

@@ -4,13 +4,13 @@ import reviews from './checks/reviews05'
 import checks from './checks/ch05'
 
 import { axial, shaft } from '../rigs/physics'
-import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
 const tension='Uniform specimen under centered axial loading. Tension and extension are positive. Unless stated, use engineering stress and strain based on the original cross section and gauge length.'
 const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
-  diagnostic:({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `Two straight tie strips share the same tensile force. Strip B has ${b?'three':'two'} times the original cross-sectional area of A. Which carries greater average stress?`,
     `A, by a factor of ${b?3:2}`,
     [[`B, by a factor of ${b?3:2}`,'A wider load path spreads the same force across more material.','inversion'],
@@ -18,7 +18,15 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
      ['The longer strip always has greater stress.','A longer gauge accumulates more extension. Length alone does not enter force divided by area.','length']],
     'Imagine dividing each face into one-square-millimeter patches.',
     'Average axial stress is F/A. Compare areas in the denominator.',
-    `Strip A has ${b?'one third':'half'} the area and the same force, so its stress is ${b?'three':'two'} times as high.`),
+    `Strip A has ${b?'one third':'half'} the area and the same force, so its stress is ${b?'three':'two'} times as high.`),({b})=>one(
+    `Two rectangular strips of equal thickness carry the same tensile force. A is ${b?18:20} mm wide and B is ${b?12:8} mm wide. Which carries greater average stress?`,
+    `B, by a factor of ${b?1.5:2.5}`,
+    [[`A, by a factor of ${b?1.5:2.5}`,'A is wider. Count how many square millimeters share the force on each strip.','inversion'],
+     ['Both have equal stress.','The forces agree. Does each square millimeter carry the same share on both strips?','force-stress'],
+     ['The longer strip always has greater stress.','Length affects extension under load. The loaded cross section determines the average stress for a given pull.','length']],
+    'Compare the two loaded faces. Thickness is common to both.',
+    'Divide the force by width times thickness. When comparing stresses, the common force and thickness cancel.',
+    `Strip B carries the same force over the smaller area. Its average stress is ${b?'18/12 = 1.5':'20/8 = 2.5'} times that in A.`)),
   concept:twoApplications(({b})=>one(
     `Two gauge marks on a uniformly stretched wire move apart by ${b?'0.20':'0.15'} mm. A second pair spans twice the original length. Which reading should match between pairs?`,
     'Engineering strain',
@@ -296,23 +304,26 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
     'The residual reading is the permanent extension after recovery. Normalizing it by the original gauge length lets different specimens be compared.',
     {purpose:'model'})),
   exam:({b,pick})=>{
-    const actual=pick(30,45,70), initial=100
+    const i=laterRecord(pick,'every')
+    const actual=[30,45,70,b?24:18,b?12:36][i]
+    const initial=[100,100,100,b?47.8:74.9,b?37.95:125.8][i]
+    const recovery=[20,20,20,b?16:9,b?8:14][i]
     return one(
       `A coupon starts at ${initial} mm. Read the load cycle and identify its permanent elongation after full unloading.`,
       `${fmt(actual/100)} mm`,
-      [[`${fmt((actual+20)/100)} mm`,'That is the extension at peak load. Follow the final row back to zero force.','recovery'],
-       ['0.20 mm','This is the change during unloading. Compare the two zero-force lengths instead.','difference'],
+      [[`${fmt((actual+recovery)/100)} mm`,'That is the extension at peak load. Follow the final row back to zero force.','recovery'],
+       [`${(recovery/100).toFixed(2)} mm`,'This is the change during unloading. Compare the two zero-force lengths instead.','difference'],
        ['0 mm','The last gauge reading remains above its original value even after the force returns to zero.','reference']],
       'Compare the first and last measurements under the same zero load.',
       'Permanent elongation is the final unloaded length minus the original length.',
       `The last reading is ${fmt(initial+actual/100)} mm. Subtracting the initial ${initial} mm gives ${fmt(actual/100)} mm permanent extension.`,
-      {purpose:'interpretation',figure:table(['Stage','Load (kN)','Length (mm)'],[['Start',0,initial],['Peak',b?8:6,fmt(initial+(actual+20)/100)],['Unload',0,fmt(initial+actual/100)]],'Three readings over one cycle.')})
+      {purpose:'interpretation',figure:table(['Stage','Load (kN)','Length (mm)'],[['Start',0,initial],['Peak',b?8:6,fmt(initial+(actual+recovery)/100)],['Unload',0,fmt(initial+actual/100)]],'Three readings over one cycle.')})
   }
 })
 
 
 const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain linear elastic bars with uniform sections and centered axial loads. Ignore self-weight, joint compliance and thermal changes unless stated. Positive force extends a bar.',{
-  diagnostic:({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `A tension tie is shortened to ${b?'a third':'half'} its original length while area and material stay fixed. What happens to its axial stiffness?`,
     b?'It triples.':'It doubles.',
     [['It stays the same because the alloy is unchanged.','The alloy sets E. The length determines how much extension accumulates under a fixed force.','strength-stiffness'],
@@ -320,7 +331,15 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
      ['The force must be known first.','The straight-line force-to-extension ratio stays constant in the stated elastic range.','model-scope']],
     'Imagine the original tie divided into equal pieces, each carrying the same tensile load.',
     'Use k = EA/L. Only the denominator changes.',
-    `The shorter member stretches ${b?'one third':'half'} as much per newton. Its stiffness is therefore ${b?'three':'two'} times as large.`),
+    `The shorter member stretches ${b?'one third':'half'} as much per newton. Its stiffness is therefore ${b?'three':'two'} times as large.`),({b})=>one(
+    `An elastic tie of length 60 mm is replaced by one of length ${b?150:90} mm. Material and area stay fixed. What happens to the axial stiffness?`,
+    b?'It falls to two fifths of its old value.':'It falls to two thirds of its old value.',
+    [['It stays the same because the alloy is unchanged.','Material stiffness sets the strain per unit stress. A longer tie accumulates that strain over more length.','strength-stiffness'],
+     [b?'It grows to 2.5 times its old value.':'It grows to 1.5 times its old value.','That factor describes the increase in extension for the same pull. Stiffness is force per unit extension.','inversion'],
+     ['The force must be known first.','The slope of a linear force versus extension relation does not depend on the test force.','model-scope']],
+    'Measure out each tie in 30 mm sections. Compare the extensions under the same pull.',
+    'Under one common force the extensions add. Compare the force per millimeter of extension.',
+    `The longer tie extends ${b?'2.5':'1.5'} times as much under a given pull. Its stiffness is 60/${b?150:90} = ${b?'2/5':'2/3'} of the original.`)),
   concept:twoApplications(({b})=>one(
     `Parallel bars A and B connect the same two rigid plates. Their stiffnesses differ. The plates move apart by ${b?0.3:0.2} mm along the bars without rotating. What must the two bars share?`,
     'Equal extension',

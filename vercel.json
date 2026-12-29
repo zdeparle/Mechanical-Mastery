@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/(lesson|learn|math|tools|today|practice|lab|progress|quiz|review|mix|watch|settings|reference|projects|project|mistakes|notebook|test|exam|placement|session|index|account|challenge|harder|repair|method|build|welcome|about|status)(/.*)?", "destination": "/" }
+    { "source": "/(lesson|learn|courses|math|tools|today|practice|lab|progress|quiz|review|mix|watch|settings|reference|projects|project|mistakes|notebook|test|exam|placement|session|index|account|challenge|harder|repair|method|build|welcome|about|status)(/.*)?", "destination": "/" }
   ],
   "headers": [
     {"source":"/(.*)","headers":[

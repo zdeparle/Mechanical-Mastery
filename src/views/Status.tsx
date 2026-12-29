@@ -19,6 +19,21 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Start with Calculus II and Physics I',
+    changes:[
+      ['/courses','See the eight terms','Find the open coursework and see how each subject fits into the mechanical engineering sequence.'],
+      ['/courses/calc2/01','Integrate the force over a press stroke','Derive integration by parts from the product rule. Test the sign and scale of the work before trusting the arithmetic.'],
+      ['/courses/physics1/01','Find the turn between samples','Work backward from a position record. An assignment asks whether the carriage could have crossed a limit between two readings.'],
+      ['/test/06?form=B','Review an entry before handing in','An unfinished field or a unit conflict now links back to the exact spot in your test. You can type measurements directly beside the sliders.'],
+      ['/lab/11-04','Identify a sealed camera','Compare two warm-up tests. Choose a power change and a reading time that separate two explanations.'],
+      ['/today#plan','Pick the next experiment','Choose any of the 48 subjects, or let Today suggest one you haven’t compared yet. Open your earlier work from the notebook.'],
+      ['/today#experiment-04-02','Move a lamp past a support','Can a roller carry more than the lamp weighs? Compare the two positions and check the direction of the force at the pin.'],
+      ['/lab/07-03','Weigh the head without a scale','Open “Repeat with a 50 g mass”. Two models fit the original vibration. Decide how much of the second run you need to tell them apart.'],
+      ['/watch/08-04?mode=read&chapter=5','Which joint would you accept?','Read the clamp requirement, test the tightening torque and compare the requested margin with the workshop’s usual minimum.'],
+      ['/watch/11-03?mode=read&chapter=5','Turn the radiation test around','Put the case inside a hotter enclosure and check the sign on the heat meter before changing the finish.']
+    ]
+  },
+  {
     title:'What can you tell from two readings?',
     changes:[
       ['/today','Take five minutes','Make a prediction, run two cases and compare the readings. Save each run and reopen either one at the same instant.'],
@@ -212,6 +227,7 @@ export function Status(){
     <section className="stack head-rule" id="inventory">
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
+      {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
       {!!v.counts.railCases&&<p>Night shoot has {v.counts.railCases} optional experiments. These all belong to lesson 06.03. The shop check covers {v.counts.railCutChecks} combinations of cut size and shot conditions.</p>}
       {!!v.counts.examples&&<p>Choose from {v.counts.examples} worked setups in the general calculators. Each lets you replace the inputs and keep a result for comparison.</p>}

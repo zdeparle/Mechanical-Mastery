@@ -13,7 +13,7 @@ export function Logo(){
   </Link>
 }
 export const primary=[['today','Today'],['learn','Lessons'],['lab','Workshop'],['practice','Practice'],['progress','Progress']]
-export const more=[['tools','Engineering tools'],['reference','Equations & calculators'],['reference/glossary','Glossary'],['math','Math refreshers'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
+export const more=[['courses','Undergraduate courses'],['tools','Engineering tools'],['reference','Equations & calculators'],['reference/glossary','Glossary'],['math','Math refreshers'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
 export function IndexList({close}:{close?:()=>void}){
   const [term,set]=useState('')
   const query=term.trim()
@@ -34,7 +34,7 @@ export function IndexList({close}:{close?:()=>void}){
   const tools=[['projects/rover','Save the rover'],['projects/ghost','Fix the ghost print'],['projects/cooling','Keep the camera cool'],
     ['harder/06-03?part=gauge','One gauge, two readings · camera and laser scanner'],['harder/06-03?part=stop','The third support · reactions and compatibility'],
     ['harder/06-03','Under the bracket · solid camera rail'],['harder/06-03?part=flanges','A narrower rail · I-section and flanges'],
-    ['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
+    ['courses/calc2','Calculus II · Integration and series'],['courses/physics1','Physics I · Mechanics and waves'],['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
   const links=primary.concat(more,query?tools:[]).filter(([,label])=>hits(label,query))
   const termMatch=value?.some(a=>a.terms.some(([t])=>hits(t,query)))
   return <>
@@ -85,6 +85,7 @@ export function Header(){
     <a className="skip" href="#content" onClick={()=>document.getElementById('content')?.focus()}>Skip to content</a>
     <Logo/>
     <nav className="main-nav" aria-label="Workshop">
+      <Link href="/courses" aria-current={section==='courses'?'page':undefined}>Courses</Link>
       <Link href="/learn" aria-current={section==='learn'?'page':undefined}>Lessons</Link>
       <Link href="/lab" aria-current={section==='lab'?'page':undefined}>Workshop</Link>
       <button onClick={()=>setSearch(true)} aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search the index (Ctrl or ⌘ + K)">Index</button>

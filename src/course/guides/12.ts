@@ -111,7 +111,7 @@ export default [
   ],
   reason:d('The engineer chooses a coefficient using all four samples and then claims the same four points independently validated it. What additional evidence would help most?','A held-out carriage tested under a specified temperature program.','More decimal places in the fitted residuals.','A fresh trial tests a prediction whose inputs were fixed before seeing the result. Extra digits on the calibration data add no independent information.','Which evidence was unavailable when the coefficient was chosen?'),
   example:{
-    brief:'Test a printed part’s thermal expansion rate of 78 µm/(m·K) against four simulated observations. At 20 °C a 39.74 mm tongue slides in a 40.00 mm slot. The frame’s thermal expansion rate is 23 µm/(m·K). Can a new 39.91 mm CAD part keep at least 0.10 mm clearance at 60 °C?',
+    brief:'Test a printed part’s thermal expansion rate of 78 µm/(m·K) against four simulated observations. At 20 °C a 39.74 mm tongue slides in a 40.00 mm slot. The frame’s thermal expansion rate is 23 µm/(m·K). Does a 39.91 mm CAD width guarantee at least 0.10 mm clearance at 60 °C for every allowed assembly?',
     estimate:'The tongue grows about 55 parts per million per kelvin faster than the frame. Over 40 K and almost 40 mm the gap should shrink by roughly 0.088 mm.',
     model:'Use linear free expansion. Fixture changes at 30, 40, 50 and 60 °C are −0.023, −0.046, −0.069 and −0.091 mm, each with a ±0.005 mm bound. Production uses 0.50% shrinkage, ±0.08 mm print size, ±3 µm/(m·K) expansion rate and a 40.00 ± 0.02 mm slot.',
     steps:[
@@ -119,10 +119,11 @@ export default [
       'For temperature rises of 10, 20, 30 and 40 K, predicted changes are about −0.02180, −0.04359, −0.06539 and −0.08719 mm.',
       'The largest absolute residual is 0.0038112 mm at 60 °C. All four comparisons fit within 0.005 mm.',
       'Invert the fixture calculation. For a rise ΔT in K and gap change g in mm, the tongue coefficient in µm/(m·K) is (40 × 23 − 10⁶g/ΔT)/39.74. Use both ends of each ±0.005 mm interval.',
+      'At nominal dimensions and the proposed rate, the hot gap is 40 × 1.00092 − 39.91 × 0.995 × 1.00312 ≈ 0.20245 mm. Check the tightest pair separately.',
       'For production, the largest tongue at room temperature is 39.91 × 0.995 + 0.08 = 39.79045 mm. Use the fastest allowed rate, 78 + 3 = 81 µm/(m·K).',
       'At 60 °C the tight gap is 39.98 × 1.00092 − 39.79045 × 1.00324 ≈ 0.097411 mm.'
     ],
-    result:'The fixture check passes. The proposed production part misses the 0.10 mm minimum by about 2.59 µm. The two decisions use different evidence.',
+    result:'The fixture check passes and the nominal assembly clears. The tightest allowed assembly falls about 2.59 µm short of the 0.10 mm minimum. The drawing cannot guarantee the gap.',
     check:'The four readings allow about 68.44–93.61, 74.74–87.32, 76.83–85.22 and 77.25–83.54 µm/(m·K) respectively. Their overlap includes 78. At the initial 20 °C alone, every coefficient predicts the same starting gap and none can be ruled out.'
   },
   finish:{prompt:'At a held-out temperature a model predicts a gap change of −0.083 mm. The comparison reading is −0.090 mm with a ±0.005 mm bound. Give the signed residual, prediction minus observation.',unit:'mm',answer:.007,tolerance:.0001,hint:'Subtract the whole negative observation. A positive answer means the model left too much room.',solution:'−0.083 − (−0.090) = +0.007 mm. Its magnitude would exceed a ±0.005 mm bound.'},

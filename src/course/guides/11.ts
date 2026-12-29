@@ -38,7 +38,7 @@ export default [
  objective:'Use a fin efficiency and a mean convection coefficient to estimate case temperature and assess a fan change.',
  encounter:'A dense fin pack adds several hundred square centimeters to a small enclosure. The outer tips are much cooler than the base. A quiet fan setting reduces airflow through the pack.',
  prediction:d('Can we credit every square centimeter of fin as though it were at the base temperature?','That would overstate heat removal when the tips are cooler.','Yes. A uniform convection coefficient gives every patch the same heat loss per unit area.','Even with uniform h, a cooler tip has a smaller temperature difference from the air. At half the base-to-air difference, each square centimeter there removes half as much heat.','Compare the air-to-metal difference at the base with the difference at a tip.'),
- investigate:'Set dissipation to 26 W and ambient air to 31 °C. Use 650 cm² of fins with 0.65 efficiency and h = 28 W/(m²·K). Compare with zero fins, then restore the area and lower h to 21 W/(m²·K). Which change moves the base temperature more?',
+ investigate:'Set dissipation to 26 W and air to 31 °C. Use 650 cm² of fins at 0.65 efficiency and h = 28 W/(m²·K). Advance to 100% for the full 26 W. Compare with zero fins, then restore the area and lower h to 21 W/(m²·K). Which change moves the base temperature more?',
  explain:[
   'For a uniform surface, convection removes hA times the surface-to-air temperature difference. A larger mean coefficient h removes more heat at the same temperature difference.',
   'A fin needs conduction along its length to replace the heat lost to air. Its efficiency is the actual rate divided by the rate the same fin would lose if all of it were at base temperature.',
@@ -69,7 +69,7 @@ export default [
  objective:'Determine the direction and magnitude of net thermal radiation, including a cooler case inside a hotter enclosure.',
  encounter:'A camera case sits under a hot studio hood. Someone proposes a surface finish that emits more thermal radiation. The air is cool, but the hood itself is hot.',
  prediction:d('A gray case sees a hotter black enclosure. Could raising thermal emissivity increase the net radiation entering the case?','Yes. The higher-emissivity finish also absorbs more of the hood’s radiation here.','No. Greater emission lets the case shed more of its own heat.','Both outgoing and incoming terms increase in this gray-surface model. The hotter surroundings give the larger term.','Which surface is at the greater absolute temperature?'),
- investigate:'Set the case to 45 °C and the walls to 92 °C. Use 350 cm² and emissivity 0.75. Compare the emitted, absorbed and net rates. Lower emissivity to 0.30, then lower the walls to 45 °C and 25 °C. Finally try zero emissivity. Which rates vanish?',
+ investigate:'Set the case to 45 °C and the walls to 92 °C. Use 350 cm² and emissivity 0.75. Advance to 100% and check that Case reads 318.15 K, the same 45 °C. Compare the emitted, absorbed and net rates. Lower emissivity to 0.30, then lower the walls to 45 °C and 25 °C. Finally try zero emissivity. Which rates vanish?',
  explain:[
   'A surface above absolute zero emits thermal radiation if its emissivity is positive. Here a much larger black enclosure fills the view. The incoming irradiation is set by wall temperature, even if the nearby air is cooler.',
   'Use absolute temperature in both fourth powers. Subtract the wall temperature to the fourth power from the case temperature to the fourth power. Raising the temperature difference itself to the fourth power would discard the direction of heat flow.',
@@ -98,13 +98,13 @@ export default [
 {
  id:'11-04',
  objective:'Predict a powered cooldown and decide whether a single exponential can explain a temperature record.',
- encounter:'A camera leaves a hot stage and enters a cooler room. Recording stops, but its electronics still draw power. The case cools rapidly and then seems to settle above room temperature.',
+ encounter:'A camera leaves a hot stage for a cool room. Recording stops, but the live monitor still draws power. A technician has penciled in the room temperature as the end of the case’s cooling curve.',
  prediction:d('With positive internal power and cooling only by convection to air at a fixed temperature, can this case settle at room temperature?','No. At room temperature convection would remove none of the continuing heat input.','Yes. A long enough wait erases the initial temperature difference.','The final temperature must let the surface reject the ongoing power. A positive heat rate needs a positive rise above air.','Set the case equal to the air and evaluate the heat loss at that instant.'),
  investigate:'Use 500 cm² fins, h = 25 W/(m²·K), emissivity 0, power 12 W, air 24 °C and initial case 72 °C. With the run at 100%, set Record length to 40, 80 and 120 s in turn. Repeat at zero power. Compare each last reading with the temperature the case approaches.',
  explain:[
   'One temperature represents the whole body. Thermal capacity C tells how many joules raise that temperature by a kelvin. The rate of stored energy change equals power in minus convection and radiation out.',
   'With radiation off, the conductance G = hA is constant. The balance is C dT/dt = P − G(T − Tₐ). Set the derivative to zero to find equilibrium T∞ = Tₐ + P/G.',
-  'Subtract equilibrium first. The remaining difference decays by a factor e⁻¹ every time constant τ = C/G. A plot of the logarithm of a positive excess against time would form a straight line.',
+  'Subtract equilibrium first. Every time constant τ = C/G reduces the difference by a factor of e. Divide by the starting difference before taking the logarithm. A plot of ln[(T − T∞)/(T₀ − T∞)] against time has slope −1/τ. If the case starts at equilibrium there is no decay to fit.',
   'Radiation adds a fourth-power term. Changing airflow or strong internal gradients can also bend that line. Before identifying a coefficient from one sensor, check that a uniform case temperature is plausible.',
  ],
  reason:d('With radiation off, double a case’s thermal capacity. Keep power, conductance and ambient temperature fixed. What changes?','The time constant doubles while equilibrium stays fixed.','Equilibrium doubles while the time constant stays fixed.','Thermal capacity affects how much energy a change of temperature takes. At equilibrium there is no net storage rate.','Set dT/dt to zero. Does C remain in the balance?'),

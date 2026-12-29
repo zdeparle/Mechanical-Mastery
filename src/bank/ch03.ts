@@ -3,7 +3,7 @@ import variations from './checks/variations03'
 import reviews from './checks/reviews03'
 import checks from './checks/ch03'
 
-import { book, twoApplications, examRetake, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, laterRecord, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -160,7 +160,7 @@ const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
         [b?W-F:W+F,'Draw the strap force on the instrument. Its direction determines whether it relieves or increases the tray reaction.','sign']],
       'Isolate the instrument. The tray reports a contact force. Include the strap as a separate action.',
       'Balance the three vertical arrows with zero vertical acceleration.',
-      b?`The strap adds ${F} N downward, so the tray pushes up with ${W} + ${F} = ${W+F} N.`:
+      b?`The instrument presses on the tray with ${W} + ${F} = ${W+F} N. The frame takes the upward pull at the strap anchor. The balance therefore senses the full downward load after the tray weight is removed.`:
         `The strap carries ${F} N of the weight. The tray supplies ${W} − ${F} = ${W-F} N.`,
       {label:'Normal force',min:0,...(b?{figure:table(['Instrument record','Reading'],[['Weight',W+' N down'],['Strap',F+' N down'],['Acceleration','Zero']],'Instrument resting on a horizontal tray.')}:{})})
   },
@@ -483,7 +483,25 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
     'Compare the direction of each displacement with tension.',
     'Tension helps the upward displacement, acts through zero distance during the hold and opposes the downward displacement. The net work during steady motion is zero because gravity also acts.')),
   exam:examRetake(({b,pick})=>{
-    const P=pick(400,800,600), d=b?4:2
+    const i=laterRecord(pick,'paired')
+    if(i>=3){
+      const rows:[string,number,number][]=i===3
+        ? b?[['A',80,4],['B',150,2],['C',40,7]]:[['A',90,3],['B',180,1],['C',48,5]]
+        : b?[['A',40,8],['B',115,3],['C',84,5]]:[['A',45,6],['B',130,2],['C',75,4]]
+      const winner=i===3?'A':'C',longest=i===3?'C':'A'
+      const energies=rows.map(([,p,t])=>p*t)
+      return one(
+        'Which interval transfers the most energy to the drive? Power stays constant within each interval.',
+        'Interval '+winner,
+        [['Interval B','This is the highest power. How many joules does the drive receive before that short command ends?','work-power'],
+         ['Interval '+longest,'This interval lasts longest but has the lowest power. Compare the area under each command.','work-power'],
+         ['All three transfer equal energy.','Pairs of power and duration can compensate exactly. Multiply each pair to check whether they do here.','integration']],
+        'A watt supplies one joule in one second. Count how many seconds each setting lasts.',
+        'Draw one rectangle per row. Its width is duration and its height is power.',
+        `The drive receives ${energies[0]} J in A, ${energies[1]} J in B and ${energies[2]} J in C. Interval ${winner} transfers the most even though B reaches the highest power.`,
+        {purpose:'interpretation',source:physics+'7-4-power',figure:table(['Interval','Power (W)','Duration (s)'],rows,'Piecewise constant input power.')})
+    }
+    const P=[400,800,600][i],d=b?4:2
     return one(
       'Which interval transfers the most energy to the drive? Power stays constant within each interval.',
       'Interval B',
@@ -495,7 +513,25 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
       `The products are ${P} J, ${P*1.5} J and ${P*.8} J. Interval B transfers the most despite its lower peak power.`,
       {purpose:'interpretation',source:physics+'7-4-power',figure:table(['Interval','Power (W)','Duration (s)'],[['A',P,1],['B',P*1.5/d,d],['C',P*.8/(2*d),2*d]],'Piecewise constant input power.')})
   }, ({pick})=>{
-    const n=pick(1,2,3)
+    const i=laterRecord(pick,'paired')
+    if(i>=3){
+      const rows:[string,number,number,number][]=i===4
+        ? [['A',1,5,-35],['B',5,6,70],['C',6,9,35]]
+        : [['A',2,7,-25],['B',7,13,25],['C',13,15,60]]
+      const [winner,peak,other]=i===4?['A','B','C']:['B','C','A']
+      const energies=rows.map(([,start,end,p])=>(end-start)*p)
+      return one(
+        'A servo records signed mechanical power during three consecutive intervals. Which interval changes the load’s mechanical energy by the largest magnitude? Power stays constant in each interval.',
+        'Interval '+winner,
+        [['Interval '+peak,'The highest power lasts for the shortest time. Compare the full energy transfers before ranking.','rate'],
+         ['Interval '+other,'The negative sign marks energy returned by the load. Include that transfer and compare its size with each gain.','sign'],
+         [`Intervals A and ${i===4?'C':'B'} tie.`,'The two powers have equal magnitudes. Measure the duration of each interval from the two time stamps.','duration']],
+        'The time stamps start after zero. Subtract the start from the end in every row.',
+        'Multiply each duration by its signed power. Compare absolute values only after this multiplication.',
+        `The changes are ${energies[0]} J, +${energies[1]} J and +${energies[2]} J. Interval ${winner} has the greatest magnitude. The load ${i===4?'returns energy to the servo':'gains energy from the servo'} during that interval.`,
+        {purpose:'interpretation',assumptions:'Positive mechanical power flows into the load. No other work or losses occur. The load starts with enough kinetic energy to complete the sequence.',figure:table(['Interval','Start (s)','End (s)','Power (W)'],rows,'Power supplied to the load over three named time intervals.')})
+    }
+    const n=[1,2,3][i]
     return one(
       'A servo records signed mechanical power during three consecutive intervals. Which interval changes the load’s mechanical energy by the largest magnitude? Power stays constant in each interval.',
       'Interval C',

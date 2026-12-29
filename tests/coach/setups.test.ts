@@ -61,7 +61,10 @@ test('each authored change to a coach question has a reachable setup and signal'
       const key=setupId(item)
       if(!left.has(key))continue
       const rule=setupTopics[key]
-      assert.notEqual(rule.topic,guide.topics[slot],key+' has a redundant rule')
+      // A scoped signal may repair a misleading generic tag even when
+      // the default comparison for an untagged response already fits.
+      const different=(rule.signals??[]).some(signal=>guide.probes.some(p=>p.patterns.includes(signal)&&p.topic!==rule.topic))
+      assert(rule.topic!==guide.topics[slot]||different,key+' has a redundant rule')
       assert(guide.probes.some(p=>p.topic===rule.topic),key)
       assert.equal(await pick(item),rule.topic,key)
       for(const signal of rule.signals??[]){

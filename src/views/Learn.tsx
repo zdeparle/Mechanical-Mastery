@@ -28,7 +28,11 @@ export function Learn(){
   const first=skills.find(s=>!ready(book,s.id)&&!gaps(book,s.id).length)
   const shown=chapters.filter(c=>id!=='foundations'||+c.id<=4).map(c=>({...c,lessons:c.lessons.filter(s=>match.has(s.id)||mathHits.has(s.id))})).filter(c=>c.lessons.length)
   return <div className="page flow learn">
-    <Tag>Course guide / 48 lessons</Tag><h1>{id==='foundations'?'Foundations':'From motion to machines'}</h1>
+    <Tag>Course guide / 48 workshop lessons</Tag><h1>{id==='foundations'?'Foundations':'From motion to machines'}</h1>
+    <section className="head-rule stack">
+      <h2 className="subhead">Undergraduate coursework</h2>
+      <div className="actions"><Action href="/courses">Explore the eight terms</Action><Link href="/courses/calc2/01">Calculus II</Link><Link href="/courses/physics1/01">Physics I</Link></div>
+    </section>
     <div className="spread">
       <aside className="stack controls-info">
         <h2 className="subhead">Where to begin</h2>

@@ -2,6 +2,10 @@
 
 A hands-on mechanical engineering course. Try [Night shoot on the protected branch preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/lesson/06-03) or run the current branch locally. See [the build log](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) for the current inventory. The workshop edition is under review. The established production site remains on main until release approval.
 
+## Undergraduate coursework
+
+[Start with Calculus II and Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). Each open week includes derivations, worked problems, independent practice, further reading and a take-home assignment. The [curriculum and review guide](docs/degree.md) distinguishes the eight-term plan from the units ready to study.
+
 ## Run the workshop
 
 Use Node 24 and npm. A clean installation uses the committed lockfile.

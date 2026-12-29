@@ -27,6 +27,11 @@ The first preview saves work in this browser. Later builds also support [account
 17. Use a fresh profile on `/today`. Choose five minutes and predict 0.78 mm. Read the flat and upright columns, then open **What happens to bending stress?**. Choose the same-ratio explanation. Confirm 37.500 and 9.375 MPa. Save both readings and finish. Open either saved reading in the notebook, change the setup and reload. Restore the recorded value and return to the question.
 18. Open `/practice/fault?case=s06-03`. Check the simulated sag, inspect the second channel and close the case. Under **What if a channel failed?** keep the drop channel. Ask for no extra reading. Then recover the pin reaction. Switch to the reaction alone and explain whether the other channel would still help.
 
+19. At `/courses`, try **Taylor** in the course index and open Calculus II. Work through integration by parts. Save a note on the distributed load, cross to Physics I and check that your note remains in the original assignment.
+20. At `/courses/physics1/01#problem-1`, try a mass, then correct the answer using acceleration units. An entry problem consumes no attempt. A hint before the first answer changes how that attempt is recorded.
+21. Choose **Repeat with a 50 g mass** in `/lab/07-03`. Compare the inferred mass from one cycle with the result from four. Open `/lab/11-04` and choose **Identify a sealed camera**. Decide whether the power change separates the two explanations within the stated uncertainty.
+22. Start form B at `/test/06?form=B`. Enter a mass for a moment and an unavailable depth in question eight. Review both fields, correct one and reload. The exact entry should survive. The sheet should point to syntax and units without grading any valid answer.
+
 ## What to distinguish
 
 Numerical tests check calculations under stated assumptions. A second calculation is not an independent professional sign-off. Browser tests use simulated viewport sizes. No claim is made about a real device without an observed run. The written scene reader is separate from the movie inventory. Only published, metadata-checked movies count toward the release target.

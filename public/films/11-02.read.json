@@ -1,6 +1,6 @@
 {
   "id": "11-02",
-  "version": "26cd2e34aa53d935",
+  "version": "aabfdbd2e131668f",
   "title": "A quiet cooling fan",
   "chapters": [
     {
@@ -107,7 +107,7 @@
     },
     {
       "title": "A smaller enclosure",
-      "description": "Only 250 cm² of fins fit on a revised case. The fin efficiency is still 80%. The effective area falls to 400 cm², so a higher coefficient would be needed to keep the same temperature.",
+      "description": "Only 250 cm² of fins fit on a revised case. Fin efficiency stays at 80%. The exposed base still covers 200 cm² and the heat load remains 20 W.",
       "lines": [
         "A smaller enclosure has room for half as much fin area.",
         "Keep the same efficiency for this estimate.",

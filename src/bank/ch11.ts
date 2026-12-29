@@ -5,7 +5,7 @@ import checks from './checks/ch11'
 
 import { convection, cooling, radiation, stefanBoltzmann } from '../rigs/physics'
 import { filmR, parallelR, slabR, timeToFraction } from './relations'
-import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const circuits='https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node118.html'
@@ -493,7 +493,27 @@ const glow=book(surfaces,enclosing,{
     'Each fourth power grows by 2⁴. Their difference grows by the same factor of sixteen. With fixed area and emissivity the net radiation rate does too.',
     {purpose:'model'})),
   exam:examRetake(({b,pick})=>{
-    const T=pick(310,320,340), d=b?20:10
+    const i=laterRecord(pick,'paired')
+    if(i>=3){
+      const rows:[string,number,number][]=i===3
+        ? b?[['A',430,410],['B',330,300]]:[['A',400,390],['B',300,280]]
+        : b?[['A',355,310],['B',490,480]]:[['A',330,300],['B',425,410]]
+      const [qa,qb]=rows.map(([,plate,wall])=>plate**4-wall**4)
+      const [gapA,gapB]=rows.map(([,plate,wall])=>plate-wall)
+      const winner=qa>qb?'A':'B',other=qa>qb?'B':'A'
+      const largerGap=qa>qb?gapB>gapA:gapA>gapB
+      return one(
+        'Two identical plates face separate enclosures. Use the thermometer records to compare their net outward radiation.',
+        `Plate ${winner} rejects more.`,
+        [['They reject equal rates.','Both the surface and wall temperatures differ. Check whether the two differences of fourth powers are equal.','temperature-power'],
+         [`Plate ${other} rejects more.`,largerGap?'That plate has the larger temperature gap. Evaluate each fourth power before subtracting.':'That plate has the hotter surface. Its enclosure is also hotter. Account for incoming radiation.','temperature-power'],
+         ['The sign is uncertain.','Both plates are warmer than their own surroundings. Compare each surface with the walls that face it.','sign']],
+        'First check the direction of each exchange. Then compare the net rates, allowing for radiation from each enclosure.',
+        'The factor εσA is the same. Compute the surface temperature to the fourth power minus the wall temperature to the fourth power in each row.',
+        `In units of 10⁹ K⁴, the two fourth-power differences are ${fmt(qa/1e9,4)} for A and ${fmt(qb/1e9,4)} for B. Both are positive. Plate ${winner} rejects ${fmt(Math.max(qa,qb)/Math.min(qa,qb),4)} times as much heat per second.`,
+        {purpose:'interpretation',figure:table(['Plate','Surface (K)','Walls (K)'],rows,'Identical nonzero emissivity and area.')})
+    }
+    const T=[310,320,340][i],d=b?20:10
     return one(
       'Two identical plates face separate enclosures. Use the thermometer records to compare their net outward radiation.',
       'Plate B rejects more.',
@@ -505,7 +525,21 @@ const glow=book(surfaces,enclosing,{
       `Both gaps are ${d} K. The fourth-power curve is steeper at ${T+50} K than at ${T} K, so plate B rejects more at the same temperature difference.`,
       {purpose:'interpretation',figure:table(['Plate','Surface (K)','Walls (K)'],[['A',T+d,T],['B',T+d+50,T+50]],'Identical nonzero emissivity and area.')})
   }, ({pick})=>{
-    const d=pick(20,30,40)
+    const i=laterRecord(pick,'paired')
+    if(i>=3){
+      const [a,c,d]=i===3?[310,455,25]:[260,395,65]
+      return one(
+        'Two plates have equal area and emissivity but face separate black enclosures. Use the readings to compare the magnitudes of net radiation entering the plates.',
+        'Plate B gains more heat.',
+        [['Plate A gains more heat.','The cooler plate faces cooler walls. Compare the two incoming rates after subtracting each plate’s own emission.','magnitude'],
+         ['The heat gains are equal.','Each wall is the same number of kelvins above its plate. Compare the two intervals on a fourth-power curve.','linearization'],
+         ['Both plates lose heat to their walls.','Each wall is hotter than the surface it faces. Which side supplies the larger radiative flux?','sign']],
+        'Find the warmer side in each enclosure. The problem asks about energy entering the plate.',
+        'Compare the wall temperature to the fourth power minus the plate temperature to the fourth power.',
+        `Both walls are ${d} K above their plates. The fourth-power curve rises more between ${c} K and ${c+d} K than between ${a} K and ${a+d} K. Plate B receives the larger net rate.`,
+        {purpose:'interpretation',figure:table(['Test','Plate (K)','Wall (K)'],[['A',a,a+d],['B',c,c+d]],'Absolute plate and enclosure temperatures in two tests.')})
+    }
+    const d=[20,30,40][i]
     return one(
       'Two plates have equal area and emissivity but face separate black enclosures. Use the readings to compare the magnitudes of net radiation entering the plates.',
       'Plate A gains more heat.',
@@ -521,7 +555,7 @@ const glow=book(surfaces,enclosing,{
 
 
 const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM3120_module2_6blectureV.pdf','Use one uniform temperature, constant heat capacity and conductance, fixed ambient and no power after cutoff, except where the model itself is being tested.',{
-  diagnostic:({b})=>one(
+  diagnostic:diagnosticPair(({b})=>one(
     `A camera cools from 80 °C in a ${b?35:20} °C studio. After a long unpowered rest, where does its temperature settle?`,
     `${b?35:20} °C`,
     [['0 °C','Zero Celsius is a reference mark. Cooling stops when the camera and the surrounding air have equal temperatures.','reference'],
@@ -529,7 +563,15 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
      ['Halfway between the two initial temperatures','The room is a reservoir kept at fixed temperature. This is different from mixing two isolated bodies.','boundary']],
     'Look for the temperature at which cooling stops.',
     'The heat rate is proportional to T − Troom.',
-    `At ${b?35:20} °C the difference vanishes. The camera approaches the studio temperature asymptotically.`),
+    `At ${b?35:20} °C the difference vanishes. The camera approaches the studio temperature asymptotically.`),({b})=>one(
+    `An unpowered camera at ${b?8:10} °C enters a dry studio held at ${b?26:22} °C. After a long rest, where does its temperature settle?`,
+    `${b?26:22} °C`,
+    [['0 °C','The camera can reach thermal equilibrium at a temperature above the freezing point of water. Compare it with the air.','reference'],
+     [`${b?8:10} °C`,'The camera starts cooler than the studio. With a path for heat transfer, the initial temperature cannot persist.','steady'],
+     [b?'17 °C':'16 °C','That is the midpoint of the initial temperatures. The studio keeps its temperature throughout the exchange.','boundary']],
+    'At the initial temperature, which way does the heat flow?',
+    'Look for the camera temperature at which the difference from room air vanishes.',
+    `The warmer studio supplies heat while the camera is cooler than ${b?26:22} °C. The rate tends to zero as the camera approaches the studio temperature.`)),
   concept:twoApplications(({b})=>one(
     `A cooldown trace at constant ambient has a steep initial drop and a shallow tail. The ${b?'fan speed':'cooling conductance'} stays fixed. Why does the slope change?`,
     'The remaining temperature difference gets smaller.',

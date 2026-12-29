@@ -136,6 +136,20 @@ export class Vault{
       if(this.accept(row.record,row.pending,row.authoritative)&&this.db)this.persist(row.record,row.pending,row.authoritative,false)
     }
   }
+  /** Read through after acquiring a cross-tab lock. Delivery of the previous
+   * writer’s broadcast can lag behind its completed database transaction. */
+  async refreshDraft(key:string){
+    if(!/^(agenda|sheet):/.test(key)||!validKey(key))throw Error('Invalid draft key.')
+    const scope=this.scope,path=scope+'/'+key
+    const row=this.db?await req<unknown>(this.db.transaction('entries','readonly').objectStore('entries').get(path)):undefined
+    if(this.scope!==scope)return
+    const journal=decodeJournal(storage.get(fallback+path))
+    let changed=false
+    for(const value of [row,journal]){
+      if(storedRow(scope,path,value)&&this.accept(value.record,value.pending))changed=true
+    }
+    if(changed)this.notify()
+  }
   async switchTo(scope:string,forgetPrevious=false){
     if(!/^(guest|[A-Za-z0-9_-]{10,80})$/.test(scope))throw Error('Invalid profile')
     await this.flush()

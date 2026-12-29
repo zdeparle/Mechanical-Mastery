@@ -68,7 +68,7 @@ const episode:Episode={
       ],decision:ask('design','Adjust the two outer markers symmetrically. Stop within 10 mm of the target without exceeding either limit.',ceiling,'diagram'),
     },
     {
-      title:'Two feasible programs',
+      title:'Compare the proposed programs',
       description:'Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration.',
       shots:[diagram(0,balanced),trace(2,2,balanced),pair(3,'acceleration','Balanced',balanced,'Asymmetric',alternate,'diagram'),
         pair(5,'stop','All at 0.66',{...balanced,v1:.66,v2:.66,v3:.66},'Lowest peak',{...balanced,v1:.66,v2:.67,v3:.67},'diagram')],
@@ -85,7 +85,7 @@ const episode:Episode={
     },
     {
       title:'A second disappears',
-      description:'A shorter three-second take leaves just 0.75 s per interval. The outer markers cannot exceed 0.525 m/s even though the speed cap is higher. The central marker can still reach 0.70 m/s.',
+      description:'The shorter take leaves 0.75 s per interval. Each outer marker lies one ramp away from rest. Check both its allowable slope and the speed ceiling.',
       shots:[sweep(0,'duration','capacity',4,3,balanced),diagram(2,short,1,1)],
       lines:[
         'Suppose the director cuts a second from the shot.',

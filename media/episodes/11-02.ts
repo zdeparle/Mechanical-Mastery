@@ -67,7 +67,7 @@ const episode:Episode={
     },
     {
       title:'A smaller enclosure',
-      description:'Only 250 cm² of fins fit on a revised case. The fin efficiency is still 80%. The effective area falls to 400 cm², so a higher coefficient would be needed to keep the same temperature.',
+      description:'Only 250 cm² of fins fit on a revised case. Fin efficiency stays at 80%. The exposed base still covers 200 cm² and the heat load remains 20 W.',
       shots:[machine(0,small),diagram(2,small,1,1)],
       lines:[
         'A smaller enclosure has room for half as much fin area.',

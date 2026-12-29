@@ -16,6 +16,9 @@ export function focusFragment(hash:string){
     const target=document.getElementById(id)
     if(!target||!target.isConnected)return
     finish()
+    // Changing a linked choice in place must not scroll a focused control
+    // away from its context on every arrow key.
+    if(target===document.activeElement)return
     if(!target.hasAttribute('tabindex')&&target.tabIndex<0){
       target.tabIndex=-1
       target.addEventListener('blur',()=>target.removeAttribute('tabindex'),{once:true})

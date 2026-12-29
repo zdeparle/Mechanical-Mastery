@@ -1,5 +1,6 @@
 import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } from './types'
-import { examProfile, isPracticeSlot, practiceProfile } from './blueprint'
+import { chapterSeconds, examProfile, isPracticeSlot, practiceProfile } from './blueprint'
+import { printedNote } from './assessmentNotes'
 
 type Body<T> = T extends Base ? Omit<T, keyof Base> : never
 type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
@@ -42,6 +43,21 @@ export function examRetake(first:Family, next:Family):Family {
   return context=>context.pick(false,true)
     ? {...next(context),version:2,setup:'alternate'}
     : first({...context,b:context.pick(context.b,context.b,!context.b,!context.b)})
+}
+/** Three readings originally repeated every three seeds. A sign or direction
+ * branch doubles the cycle. On paired exams the primary setup only appears
+ * at even seeds and needs twelve to visit all six original records. Preserve
+ * those first cycles, then give each direction a new reading. The sequence
+ * still fits the scheduler's twenty consecutive seeds, from any start. */
+export function laterRecord(pick:Context['pick'],when:'every'|'paired'):number{
+  return when==='paired'
+    ? pick(0,1,2,0,1,2,0,1,2,0,1,2,3,3,3,3,4,4,4,4)
+    : pick(0,1,2,0,1,2,3,3,4,4)
+}
+/** Keep the first two seeds on both diagnostic forms. The same apparatus
+ * and decision can then be tested with the direction of change reversed. */
+export function diagnosticPair(opening:Family,contrast:Family):Family{
+  return context=>context.pick(false,false,true,true)?contrast(context):opening(context)
 }
 export function fmt(n: number, digits=5) {
   if (!Number.isFinite(n)) throw new RangeError('Non-finite answer')
@@ -184,10 +200,13 @@ export function buildItem(chapter: Chapter, skill: string, slot: Slot, seed=0, f
   const profile = slot==='exam' ? examProfile(skill) : isPracticeSlot(slot) ? practiceProfile(skill,slot) : undefined
   const difficulty = profile?.difficulty ?? (slot==='diagnostic' ? 1 : slot==='transfer' || slot==='test2' ? 3 : 2)
   const application = !['concept','diagnostic'].includes(slot)
-  const seconds = profile?.seconds ?? (draft.kind==='design' || draft.kind==='sketch' ? 150 : draft.kind==='number' || draft.kind==='vector' ? 90 : 45)
-  return {
+  const seconds = profile?.seconds ?? (chapterTest ? chapterSeconds(skill,slot)
+    : draft.kind==='design' || draft.kind==='sketch' ? 150 : draft.kind==='number' || draft.kind==='vector' ? 90 : 45)
+  const item:Item = {
     id,skill,slot,version:1,seed,form,source:book.source,assumptions:book.assumptions,tools:['Scratch paper','Scientific calculator'],
     setup:chapterTest?(draft.figure?'data':'prose'):'primary',
     prerequisites,difficulty,purpose:'concept',application,seconds,...draft,
   }
+  item.assumptions=printedNote(id,item.assumptions)
+  return item
 }

@@ -24,7 +24,7 @@ export default [
       'The strain is 0.21 / 175 = 0.0012. Multiplying by 100 gives 0.12%.'
     ],
     result:'At this sample the coupon carries 120 MPa and shows 1,200 microstrain. These two readings describe a point on its tensile record.',
-    check:'Marks 87.5 mm apart would spread by half as much, 0.105 mm. If both marks translate together by the same amount, their separation stays fixed and the measured strain is zero.'
+    check:'Marks initially 87.5 mm apart would spread by half as much, 0.105 mm. Return to the original pair. Now shift the loaded coupon 1 mm to the right as a whole. Both readings increase by 1 mm. Their difference stays at 175.21 mm and the strain remains 0.12%.'
   },
   finish:{prompt:'An axial force of 8.10 kN must produce an engineering stress of 120 MPa in a coupon. What original area is needed?',unit:'mm²',answer:67.5,tolerance:.01,hint:'Each square millimeter must carry 120 N. Count how many patches will carry 8,100 N.',solution:'The required original area is 8,100 N / (120 N/mm²) = 67.50 mm².'},
   setup:d('A neck forms in a tensile sample. A scanner reports a smaller local area while the load cell records the same force. How should the original engineering-stress series continue?','Keep the original area in the denominator.','Replace the original area with the smallest measured area at every frame.','The original area preserves the definition across the record. A force divided by current area answers a separate question about local average stress.','Which area defined the first sample in this series?'),
@@ -66,7 +66,7 @@ export default [
 {
   id:'05-03',
   objective:'Find the load that engages a second tie and calculate the force in each tie after engagement.',
-  encounter:'A backup tie hangs from a pin in a short slot. Both ties connect the same support and guided end plate, yet the backup strain gauge can stay quiet during the first part of the pull.',
+  encounter:'Two ties connect a fixed support to a guided plate. Tie A has a close-fitting pin. The pin on backup tie B can travel along a short slot. A technician zeros both strain gauges before pulling the plate.',
   prediction:d('The plate moves 0.03 mm while the slot has 0.05 mm of free travel. How much of the applied pull does the backup tie carry?','None while the pin is free in its slot.','A share based on its stiffness from the start.','The free travel exceeds the plate motion. The pin has not reached the slot end, so no tension has developed in that tie.','Locate the end of the slot relative to the pin after the 0.03 mm movement.'),
   investigate:'Choose “Below engagement”. Keep 0.05 mm slack and raise the pull through 1.6 kN. Record both tie forces at 1, 2 and 6 kN. Then choose “Tight clevis” and compare the two 6 kN readings.',
   explain:[
@@ -99,7 +99,7 @@ export default [
   objective:'Decide whether a round drive shaft meets separate shear-stress and angular-lag limits.',
   encounter:'A mark on the drive motor reaches its commanded angle. A second mark on the far coupling still trails it under torque. The stress calculation is inside the workshop limit.',
   prediction:d('Compare angular lag and peak shear stress in an elastic shaft. Keep torque, material and cross section fixed. Which of those readings doubles when the shaft length doubles?','Only the lag between the couplings.','Both angular lag and peak shear stress.','Every short piece of shaft twists under the same torque. A longer drive accumulates more angle. A cut still has the same torque and geometry.','Compare a cut 50 mm from the motor on the two shafts. Which load has changed there?'),
-  investigate:'At 100 N·m and G = 80 GPa, compare solid 20 mm shafts 0.40 and 0.80 m long. At 0.80 m, change the outside diameter to 25 mm and the bore to 60% of that. Compare mass, lag and peak shear with the solid 20 mm shaft.',
+  investigate:'Set G = 80 GPa and torque to 100 N·m. At 100% of the torque ramp compare solid 20 mm shafts 0.40 and 0.80 m long. Keep 0.80 m and change the outside diameter to 25 mm with a bore of 60%. Compare mass, lag and peak shear with the long solid shaft.',
   explain:[
     'A twisted section rotates through one angle. A point near the outside sweeps a larger arc than one near the axis. In a circular elastic shaft the shear strain and shear stress increase in direct proportion to radius.',
     'The same outer material also has a longer moment arm about the axis. Both advantages appear in the polar second moment J, which integrates squared radius over area.',

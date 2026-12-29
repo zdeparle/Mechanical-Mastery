@@ -1,0 +1,160 @@
+import {useId,useState} from 'react'
+import {ArrowRight,ArrowUpRight} from 'lucide-react'
+import {Back,Tag,Action,Fold} from '../ui/base'
+import {Link,readable} from '../core/route'
+import {useSaved,useVault,useMedia} from '../core/vault'
+import {Equation} from '../ui/formula'
+import {titleFor} from '../course/catalog'
+import {href,findCourse} from './catalog'
+import {weeks} from './editions'
+import {evaluate,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
+import type {Week,Step,Exercise} from './types'
+
+export function Steps({rows}:{rows:Step[]}){
+  return <div className="steps-reading">{rows.map(({text,math},i)=><div key={i}>
+    <p>{text}</p>
+    {math&&<Equation value={math}/>}
+  </div>)}</div>
+}
+function Checkpoint({task,slot,index}:{task:Exercise,slot:string,index:number}){
+  const [work,save]=useSaved<Work>(slot,fresh)
+  const [warning,alert]=useState('')
+  const id=useId()
+  const result=work.submitted===work.entry&&work.tries?evaluate(task,work.entry):null
+  const edit=(entry:string)=>{alert('');save(w=>({...w,entry}))}
+  const check=()=>{
+    const next=evaluate(task,work.entry)
+    alert(next.state==='invalid'?next.note:'')
+    if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry)))
+  }
+  return <section className="head-rule stack" id={'problem-'+(index+1)}>
+    <h3>Problem {index+1}</h3>
+    <p id={id}>{task.prompt}</p>
+    {task.math&&<Equation value={task.math}/>}
+    <form className="stack" onSubmit={e=>{e.preventDefault();check()}}>
+      {task.kind==='number'?<div className="stack-tight">
+        <label htmlFor={id+'-entry'}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
+        <input id={id+'-entry'} type="text" maxLength={100} spellCheck={false} autoCapitalize="off"
+          value={work.entry} onChange={e=>edit(e.target.value)} aria-invalid={warning?true:undefined}
+          aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
+        <small id={id+'-range'}>Tolerance ±{readable(task.abs,6)} {task.unit}{task.rel?' or '+readable(task.rel*100,5)+'%, whichever is larger':''}.{task.unit?' A bare value uses '+task.unit+'.':''}</small>
+      </div>:<fieldset className="choices" aria-labelledby={id}>
+        {task.options.map((o,j)=><label key={j}><input type="radio" name={id} value={String(j)}
+          checked={work.entry===String(j)} onChange={()=>edit(String(j))}/><span>{o.text}</span></label>)}
+      </fieldset>}
+      {warning&&<p role="alert" className="oxide" id={id+'-error'}>{warning}</p>}
+      <div className="actions">
+        <button className="primary" type="submit">{work.tries?'Check again':'Check answer'}</button>
+        {!work.help&&!work.reveal&&result?.state!=='correct'&&<button className="link" type="button" onClick={()=>save(w=>({...w,help:true}))}>Get a hint</button>}
+        {!work.reveal&&<button className="link" type="button" onClick={()=>save(w=>({...w,reveal:true}))}>Show solution</button>}
+      </div>
+    </form>
+    {work.help&&!work.reveal&&<p className="inkline"><b>Hint. </b>{task.hint}</p>}
+    <div role="status">
+      {result&&<div className="inkline stack-tight">
+        <strong>{result.state==='correct'?'Correct':'Try again'}</strong>
+        <p>{result.note}</p>
+        <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'You used the hint or solution before your first answer.'}</small>
+      </div>}
+    </div>
+    {work.reveal&&<div className="sheet stack">
+      <h4>Worked solution</h4>
+      <Steps rows={task.solution}/>
+      <p className="caption">{task.check}</p>
+    </div>}
+  </section>
+}
+
+function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
+  const [notes,save]=useSaved(workbookKey(row.course,row.id,'notes'),'')
+  const [seen,show]=useSaved(workbookKey(row.course,row.id,'review'),false)
+  return <section id="assignment" className="head-rule stack">
+    <Tag>Take-home assignment</Tag>
+    <h2>{a.title}</h2><p>{a.brief}</p>
+    <ol>{a.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
+    <div className="field"><label htmlFor="assignment-work">Your work</label><textarea id="assignment-work" rows={7} maxLength={12000} value={notes} onChange={e=>save(e.target.value)}/></div>
+    <small>Autosaved with your coursework. Compare your reasoning with the review when you’re ready. This assignment is self-assessed.</small>
+    <button className="link" aria-expanded={seen} onClick={()=>show(!seen)}>{seen?'Hide review':'Review the assignment'}</button>
+    {seen&&<div className="sheet stack"><h3>Review your model</h3><Steps rows={a.review}/></div>}
+  </section>
+}
+
+function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
+  const db=useVault()
+  const answers=row.problems.map((_,i)=>db.get<Work>(problemKey(row,i)))
+  const attempts=answers.filter(w=>w?.tries).length
+  const first=answers.filter(w=>w?.first==='met').length
+  const compact=useMedia('(max-width:840px)')
+  const contents=<>
+    <nav className="stack-tight" aria-label="In this week">
+      <span className="mini">This week</span>
+      {unit.sections.map((s,i)=><Link key={s.title} href={'#idea-'+(i+1)}>{s.title}</Link>)}
+      <Link href="#examples">Worked examples</Link>
+      <Link href="#problems">Problem set</Link>
+      <Link href="#assignment">Take-home assignment</Link>
+      <Link href="#readings">Further reading</Link>
+    </nav>
+    <div className="head-rule stack-tight">
+      <span className="mini">Your practice</span>
+      <b>{attempts} of {answers.length} tried</b>
+      <small>{first} correct on the first try without help</small>
+      {attempts<answers.length&&<Link className="link" href={'#problem-'+(answers.findIndex(w=>!w?.tries)+1)}>Next problem <ArrowRight size={16}/></Link>}
+    </div>
+    {unit.workshop&&<div className="head-rule stack-tight"><span className="mini">In the workshop</span>
+      <Link href={'/lesson/'+unit.workshop}>{titleFor(unit.workshop)}</Link></div>}
+    <Link href="/math">Math refreshers</Link>
+  </>
+  return <aside className="head-rule stack">{compact?<Fold title={'Contents · '+attempts+' of '+answers.length+' problems tried'}>{contents}</Fold>:contents}</aside>
+}
+
+export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
+  const course=findCourse(row.course)!
+  const next=weeks.find(r=>r.course===row.course&&Number(r.id)===Number(row.id)+1)
+  const other=row.course==='calc2'?'physics1':row.course==='physics1'?'calc2':''
+  const parallel=weeks.find(r=>r.course===other&&r.id===row.id)
+  return <article className="page flow degree reader">
+    <div className="stack">
+      <Back href={href(row.course)}>{course.title}</Back>
+      <Tag>Term {course.term} / Week {row.id}</Tag>
+      <h1>{u.title}</h1>
+      <p className="lead">{u.question}</p>
+    </div>
+    <div className="degree-spread">
+      <Sidebar row={row} unit={u}/>
+      <div className="flow">
+        <section className="head-rule stack">
+          <h2>This week’s goals</h2>
+          <ul>{u.goals.map(s=><li key={s}>{s}</li>)}</ul>
+          <Fold title="What should I know first?"><ul>{u.needs.map(s=><li key={s}>{s}</li>)}</ul>
+            <Link href="/learn/foundations">Review foundations</Link></Fold>
+        </section>
+        {u.sections.map(({title,steps},i)=><section key={title} id={'idea-'+(i+1)} className="stack">
+          <h2>{title}</h2><Steps rows={steps}/>
+        </section>)}
+        <section id="examples" className="flow">
+          <h2>Worked examples</h2>
+          {u.worked.map((ex,i)=><section key={ex.title} className="head-rule stack">
+            <Tag>Example {i+1}</Tag>
+            <h3>{ex.title}</h3><p>{ex.prompt}</p>
+            <Fold title="Work through the steps"><Steps rows={ex.steps}/><p className="inkline">{ex.check}</p></Fold>
+          </section>)}
+        </section>
+        <section id="problems" className="flow">
+          <div className="stack"><h2>Problem set</h2>
+            <p>Try each problem on paper. Hints and solutions are always available. The first attempt record distinguishes work done with help.</p></div>
+          {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i}/>)}
+        </section>
+        <Assignment row={row} a={u.assignment}/>
+        <section id="readings" className="head-rule stack">
+          <h2>Further reading</h2>
+          {u.readings.map(r=><div className="stack-tight" key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title} <ArrowUpRight size={16}/></a><p>{r.lookFor}</p></div>)}
+        </section>
+        <div className="head-rule stack">
+          {next?<div><Action href={href(row.course,next.id)}>Next week · {next.title}</Action></div>:<Link href={href(row.course)}>Back to the syllabus</Link>}
+          {parallel&&<Link href={href(parallel.course,parallel.id)}>{findCourse(parallel.course)?.title} · Week {parallel.id}</Link>}
+          <Link href="/courses">Undergraduate courses</Link>
+        </div>
+      </div>
+    </div>
+  </article>
+}

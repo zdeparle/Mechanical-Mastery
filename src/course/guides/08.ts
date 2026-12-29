@@ -196,6 +196,7 @@ export default [
       'Divide bolt tension by tensile area to get nominal axial stress. For this fatigue check, mean stress σₘ is halfway between the two extremes, even when opening changes the waveform. The alternating amplitude σₐ is half the difference between the extremes.',
       'While a joint stays closed, the alternating force depends on C and the outside pull range. Increasing preload shifts both extremes upward together. Once a joint opens partway through a cycle, the top of the force trace follows the steeper open-joint line.',
       'The classroom Goodman check sums two fractions, σₐ/Sₑ and σₘ/Sᵤ. The first compares amplitude with a fatigue strength and the second compares tensile mean with ultimate strength. Increasing the mean can worsen the check even at constant amplitude.',
+      'The chapter challenge limits the index to 0.70. It also requires at least 0.50 kN of clamp and a peak tensile stress no higher than 360 MPa. Check each condition separately.',
       'Across a range of preloads, check both endpoints and the preload values where contact first changes at either extreme of the pull. Between those changes each bolt force is linear in preload, so the sum cannot have a larger isolated maximum inside a segment.'
     ],
     reason:d(
@@ -215,7 +216,7 @@ export default [
         'This low-preload index is 40.95/100 + 200.43/800 ≈ 0.660. At the 10.50 kN transition, the force runs from 11 to 14 kN, giving an index of about 0.528.',
         'At 13.125 kN preload the bolt runs from 13.625 to 16.625 kN. The amplitude is 25.86 MPa and the mean is 260.78 MPa. The index is about 0.585.'
       ],
-      result:'The greatest index, about 0.660, occurs at the lowest preload. The highest peak stress, about 286.64 MPa, occurs at the other end. The low-preload joint loses clamp.',
+      result:'The greatest index, about 0.660, occurs at the lowest preload. The highest peak stress, about 286.64 MPa, occurs at the other end. The index and peak stress stay within the chapter limits, but the low-preload joint loses clamp.',
       check:'At the lowest pull the contact threshold in preload is only 0.75 × 2 = 1.50 kN, outside the installed range. The three checked preloads cover every endpoint and change of slope in the range.'
     },
     finish:{

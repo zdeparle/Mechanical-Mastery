@@ -20,7 +20,9 @@ import {setupTopics} from '../src/course/coach/setups'
 import {investigation,singleChannel} from '../src/core/fault'
 import {firstIssue,recorderGuide} from '../src/course/faults'
 import {getItem,slots,setupId,setupIds,type Item} from '../src/bank'
-import {followUpSeeds} from './seeds'
+import {reviewSeeds,reviewScenarios} from './seeds'
+import {buildSequence,experiments} from '../src/course/experiments'
+import {candidates,sampledEstimate} from '../src/rigs/retest/model'
 import type {Manuscript} from '../media/types'
 
 function reviewFor(r:Rig){
@@ -75,27 +77,37 @@ export async function edition(id:string){
     const forms=await Promise.all((['A','B'] as const).map(form=>getItem(id,slot,0,form)))
     assert(forms.every(item=>item.id===id+'-'+slot&&item.skill===id))
     const missing=new Set(setupIds(id,slot))
-    for(const item of forms)missing.delete(setupId(item))
-    const variants:Item[]=[]
-    for(const seed of followUpSeeds){
-      if(!missing.size)break
-      for(const form of ['A','B'] as const){
-        const item=await getItem(id,slot,seed,form)
-        if(missing.delete(setupId(item)))variants.push(item)
-      }
+    const seen=reviewScenarios()
+    for(const item of forms){
+      seen.check(item)
+      missing.delete(setupId(item))
+    }
+    // Keep the first example of each setup at its earlier address. A new
+    // value in that setup belongs in the conditions list, with its own key.
+    const variants:Item[]=[],conditions:Item[]=[]
+    for(const seed of reviewSeeds.slice(1))for(const form of ['A','B'] as const){
+      const item=await getItem(id,slot,seed,form)
+      if(!seen.check(item))continue
+      if(missing.delete(setupId(item)))variants.push(item)
+      else conditions.push(item)
     }
     assert.equal(missing.size,0,'No example for '+[...missing].join(', '))
-    return {id:forms[0].id,slot,forms,variants}
+    return {id:forms[0].id,slot,forms,variants,conditions,scenarios:seen.count}
   }))
-  const errors=assessment.flatMap(family=>[...family.forms,...family.variants].flatMap(item=>item.errors.map(error=>({
-    family:family.id,setup:setupId(item),form:item.form,scenario:item.seed,possiblePattern:error.pattern??null,
+  const errors=assessment.flatMap(family=>[...family.forms,...family.variants,...family.conditions].flatMap(item=>item.errors.map(error=>({
+    family:family.id,setup:setupId(item),form:item.form,version:item.version,scenario:item.seed,possiblePattern:error.pattern??null,
     response:error.answer,clue:error.clue
   }))))
   const evidence='tests/guides/'+(['01','04','06'].includes(chapter)?'lead':chapter)+'.test.ts'
   const initial=inspectChange(rig)
   const inspection={initial,conditions:cases[id].conditions.map(condition=>({condition,trial:tryCondition(rig,initial,condition)}))}
   const data={
-    math:await loadMath(id),inspection,shortSession:{edition:2,...shortStudy(rig)},
+    math:await loadMath(id),inspection,shortSession:{edition:2,invitation:experiments[id],workshopOrder:buildSequence.indexOf(id)+1,...shortStudy(rig)},
+    ...(id==='07-03'?{addedMass:{
+      assumptions:'One lateral mode released from rest. Attach 50 g rigidly and keep the spring and viscous coefficient unchanged.',
+      units:{time:'ms',mass:'kg',stiffness:'kN/m',dampingCoefficient:'N·s/m',displacement:'mm',frequency:'Hz'},
+      candidates,samples:[1,4,8].map(n=>sampledEstimate(n))
+    }}:{}),
     ...(id==='06-03'?{extensions:railCases}:{}),
     schema:1,id,course:lesson.version,title:lesson.title,
     objective:lesson.objective,prerequisites:lesson.prerequisites,
@@ -111,9 +123,10 @@ export async function edition(id:string){
       rights:'Original lesson text and exercises. External references retain their own terms.',
       model:rig.sources,scenes:scenes.sources,guideSource:'src/course/guides/'+chapter+'.ts',comparisonSource:'src/course/bridges/'+chapter+'.ts',
       questionSource:'src/bank/ch'+chapter+'.ts',scriptSource:'media/episodes/'+id+'.ts',
-      calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',coachSetupSource:'src/course/coach/setups.ts',faultSource:'src/course/faults.ts',shortSessionSource:'src/course/shortSession.ts',
+      calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',coachSetupSource:'src/course/coach/setups.ts',faultSource:'src/course/faults.ts',shortSessionSource:'src/course/shortSession.ts',invitationSource:'src/course/experiments.ts',
+      extraSources:id==='07-03'?['src/rigs/retest/model.ts','src/rigs/retest/index.tsx']:[],
       designSources:rig.challenge?['src/design/adjustment/cases.ts','src/design/adjustment/scan.ts','src/design/trial.ts','src/design/proposals/shift.ts','src/design/proposals/'+(chapter<='06'?'early':'late')+'.ts','src/design/conditions.ts','src/design/priorities.ts','src/design/calculations.ts','src/design/probes.ts','src/design/moment.ts']:[],
-      numericalTests:[evidence,'tests/core/shortSession.test.ts','tests/core/fault-arithmetic.test.ts','tests/core/fault-channel.test.ts',chapter<='06'?'tests/bridges/01-06.test.ts':'tests/bridges/07-12.test.ts','tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts','tests/design/adjustment.test.ts',chapter<='06'?'tests/design/early.test.ts':'tests/design/late.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/fault-arithmetic.test.ts','tests/core/fault-channel.test.ts','tests/core/fault-opening.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
+      numericalTests:[evidence,...(id==='07-03'?['tests/rigs/retest.test.ts']:[]),'tests/core/shortSession.test.ts','tests/core/fault-arithmetic.test.ts','tests/core/fault-channel.test.ts',chapter<='06'?'tests/bridges/01-06.test.ts':'tests/bridges/07-12.test.ts','tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts','tests/design/adjustment.test.ts',chapter<='06'?'tests/design/early.test.ts':'tests/design/late.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/fault-opening.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
     approval:{status:lesson.approval,humanReviewer:null,externalEngineeringApproval:false}
   }
   return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,16)}

@@ -19,7 +19,7 @@ const episode:Episode={
   ],
   scenes:[
     {
-      title:'A line that no longer matches',
+      title:'Two marks on a tensile strip',
       description:'Two witness marks start 100 mm apart. A small pull and release returns the strip to its starting length. The next run stretches it further under displacement control.',
       shots:[machine(0,small),machine(2,strip,0,.5)],
       lines:[

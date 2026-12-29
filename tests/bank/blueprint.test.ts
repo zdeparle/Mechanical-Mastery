@@ -212,9 +212,9 @@ test('both cumulative forms preserve the same workload by purpose and sample com
     }
     assert.equal(used.size,48)
   }
-  assert.equal(evidence.size,192)
+  assert.equal(evidence.size,232)
   assert.deepEqual(representation,{A:new Set([6,7]),B:new Set([5])})
-  t.diagnostic('Two 24-task blueprints, 960 deliveries and 192 scenarios. Each form has 38 estimated minutes before review.')
+  t.diagnostic('Two 24-task blueprints, 960 deliveries and 232 scenarios. Each form has 38 estimated minutes before review.')
 })
 
 test('matched tasks retain the same response demand across chapter representations',async()=>{

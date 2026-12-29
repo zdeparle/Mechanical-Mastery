@@ -53,8 +53,8 @@ const episode:Episode={
       ],
     },
     {
-      title:'A negative reading',
-      description:'The lamp moves to 5 m. Its moment about the pin increases to 3,000 N·m clockwise. The anchor can hold the left end down even though an unanchored foot could lift.',
+      title:'One more meter of travel',
+      description:'The lamp pauses directly over the roller at 4 m. Its next stop is at 5 m, where its moment about the pin will be 3,000 N·m clockwise.',
       shots:[machine(0,over,.6,.8),diagram(2,over,.8,.8)],
       lines:[
         'Move the light back over the roller. All the weight passes through that support.',
@@ -64,7 +64,7 @@ const episode:Episode={
       ],decision:ask('calculate','Calculate both signed vertical reactions for the lamp at 5 m. Take upward as positive.',over,'diagram'),
     },
     {
-      title:'The anchor holds down',
+      title:'What the pin must do',
       description:'At the five-meter mark the roller pushes upward with 750 N. The lamp contributes 600 N downward, leaving a required 150 N downward force from the pin. The reactions sum to the lamp weight.',
       shots:[diagram(0,over,.8,1),machine(2,over,1,1),trace(4,0,over)],
       lines:[
