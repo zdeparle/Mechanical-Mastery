@@ -15,6 +15,14 @@ export default {
       t('In the noninverting connection, put Rg from the minus input to the reference and Rf from output to minus input. The plus input senses the signal. Equate the resistor currents to get a gain about that reference.',String.raw`\frac{v_i-v_{\rm ref}}{R_g}=\frac{v_o-v_i}{R_f},\qquad v_o-v_{\rm ref}=\left(1+\frac{R_f}{R_g}\right)(v_i-v_{\rm ref})`),
       t('In the inverting connection the plus input is at the reference. The source drives the minus node through Rin. Its entire signal current flows into the feedback resistor in the ideal model.',String.raw`v_o-v_{\rm ref}=-\frac{R_f}{R_{\rm in}}(v_i-v_{\rm ref})`),
       t('The inverting circuit draws current through Rin even with an ideal amplifier. Include source resistance there. A noninverting buffer ideally draws no signal current and can isolate a high-resistance sensor from a load.')),
+    {title:'Where does the inverting input go after clipping?',steps:[
+      {text:'In a low-frequency inverting stage the plus input is fixed at 0.80 V. A 1.40 V ideal input drives the minus node through 2 kΩ. Feedback is 4 kΩ. Take negligible input currents, very high positive gain and a hard output range of 0.20 to 3.00 V. Assume both inputs stay within their working range.'},
+      {text:'First try the linear solution. It demands a voltage outside the available swing, making the lower limit a candidate.',
+        math:'v_{o,\\rm trial}=0.80-2(1.40-0.80)=-0.40\\ \\mathrm V'},
+      {text:'Fix the output at 0.20 V and solve for the unknown minus node from its resistor currents. The voltage-equality assumption has been removed.',
+        math:'\\frac{v_--1.40}{2}+\\frac{v_--0.20}{4}=0\\ \\Rightarrow\\ v_-=1.00\\ \\mathrm V'},
+      {text:'The differential input is now −0.20 V. Its sign drives the amplifier toward the lower limit, confirming this branch. A measured minus node near 1.00 V would support the clipping explanation.'}
+    ]},
     s('Translate the data sheet into a measurement error',
       t('For a differential front end let vd = v₊ − v₋ and vcm = (v₊ + v₋)/2. Differential gain Ad amplifies the desired signal. Residual common-mode gain Acm can turn a change shared by both leads into an output error.',String.raw`\Delta v_o=A_d\Delta v_d+A_{cm}\Delta v_{cm},\qquad {\rm CMRR}=\left|\frac{A_d}{A_{cm}}\right|`),
       t('A ratio stated in decibels equals 20 log₁₀(CMRR). Divide a common-mode change by the linear ratio to estimate its input-referred error. Input offset can add another small differential voltage even at zero load.'),

@@ -17,6 +17,14 @@ export default {
         {text:'In this simulation Search waits for a qualified switch edge. Armed accepts a fresh index only on a later sample. A valid latch moves the state to Referenced. An index arriving with the first switch edge is ambiguous at this time resolution, so the model faults.'},
         {text:'Allow only one transition per snapshot. An invalid measurement, timeout or conflicting edge has priority over ordinary progress. A fault clears reference validity in this model. Acknowledging the fault can return to an unreferenced state, with an independent request needed to start again.'},
       ]},
+    {title:'Can a logged sequence prove the index arrived in time?',steps:[
+      {text:'A simulated search logs the arming edge at 1.00 ms and an index at 3.90 ms on separate updates. The rule accepts a later index strictly before 3.00 ms have elapsed from arming. Otherwise timeout wins. No other guards intervene.'},
+      {text:'The logged interval is 2.90 ms, so replay accepts. Each timestamp equals the physical event time plus one shared offset of up to ±0.25 ms and a separate error of up to ±0.06 ms. Subtract timestamps to eliminate the offset.',
+        math:'\\Delta t_{\\rm actual}=2.90-e_i+e_s\\quad(\\mathrm{ms})'},
+      {text:'The order is clear, but the physical deadline is uncertain. For equal individual error bounds b, require the entire interval to precede timeout.',
+        math:'2.78\\le\\Delta t_{\\rm actual}\\le3.02,\\qquad 2.90+2b<3.00\\quad(\\mathrm{ms})'},
+      {text:'Each separate bound would have to be below 0.05 ms. At equality a timeout is still possible. Retain the replay result and mark the physical timing claim unresolved.'}
+    ]},
     {title:'Bound the distance traveled after an event',steps:[
         {text:'The carriage can keep moving after the encoder event. Assign the reference coordinate to the captured count and compute any later displacement relative to that count. For an ideal test case with speed magnitude v held through delay τ followed by constant deceleration magnitude a, post-event travel is the sum of reaction and braking distances.',math:String.raw`d=v\tau+\frac{v^2}{2a}`},
         {text:'If speed, maximum delay and minimum attainable braking magnitude are bounded, this expression gives a travel bound under those assumptions. Add separate allowances for reference uncertainty and mechanical motion outside the sensor coordinate.'},

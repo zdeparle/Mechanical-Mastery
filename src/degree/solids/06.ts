@@ -21,6 +21,16 @@ export default {
       {text:'Use the parallel-axis theorem on each transformed piece. With original areas and centroidal inertias, weight the whole contribution by nᵢ. The transformed stress must then be multiplied by the local modular ratio.',math:String.raw`I_*=\sum_i n_i[I_i+A_i(y_i-y_0)^2],\qquad \sigma_i=-n_i\frac{M(y-y_0)}{I_*}`},
       {text:'Axial strain is continuous at a perfect interface. Axial stress can jump because the two moduli differ. This stress acts on a cross section cutting across the layers. The shear traction along the bond is a separate quantity. Partial slip changes the strain constraint and invalidates the fully bonded stiffness.'},
     ]},
+    {title:'Restore the stresses on both sides of a bond',steps:[
+      {text:'A beam has a lower strip 30 mm wide and 8 mm deep with E = 50 GPa. A centered upper strip 20 mm wide and 4 mm deep has E = 150 GPa. Assume perfect bonding and pure elastic bending with no initial strain or axial load. Take y upward from the bottom.'},
+      {text:'Use the lower material as reference. The upper strip becomes 60 mm wide in the calculation. The transformed areas are both 240 mm², with centroids at 4 and 10 mm. Hence the neutral axis is at 7 mm. Shift both inertias to this axis.',
+        math:'\\begin{aligned}I_*&=\\frac{30(8)^3+60(4)^3}{12}+2(240)(3)^2\\\\&=5920\\,\\mathrm{mm^4}\\end{aligned}'},
+      {text:'Use the reference modulus to get D = 50000(5920) = 296 × 10⁶ N·mm². At +29.6 N·m, dividing 29600 N·mm by D gives κ = 10⁻⁴ mm⁻¹. At the bond, y = 8 mm, both strips shorten by 100 microstrain. Their actual stresses follow from their own moduli.',
+        math:'\\sigma_{\\rm lower}=-5\\,\\mathrm{MPa},\\qquad \\sigma_{\\rm upper}=-15\\,\\mathrm{MPa}'},
+      {text:'At the bottom the stress is +35 MPa, and at the top it is −75 MPa. Check force balance using the real areas. Each linear stress profile has mean equal to its two end values averaged.',
+        math:'\\tfrac12(35-5)(240)+\\tfrac12(-15-75)(80)=0\\,\\mathrm N'},
+      {text:'Multiplying the real upper stress by the fictitious 60 mm width would count its extra stiffness twice.'}
+    ]},
   ],
   worked:[
     {title:'Turn a flat bar on edge',prompt:'A homogeneous rectangle is 40 mm wide by 10 mm deep. A positive 30 N·m moment acts about the horizontal centroidal axis. Find the top stress and the change after the bar is turned so that it is 40 mm deep under the same moment.',steps:[

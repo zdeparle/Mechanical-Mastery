@@ -18,7 +18,15 @@ export default {
     s('Translate a phase shift into a timing claim',
       t('For one sinusoid, a negative phase φ in radians can be represented by a positive lag −φ/ω, with the phase branch stated. That lag is frequency dependent. A general waveform contains several frequencies and may change shape.'),
       t('A finite load across the capacitor reduces the DC gain and changes the time constant. With series R and load RL, the DC gain is RL/(R + RL). Set the ideal source to zero to find the resistance seen by C. Both R and RL now connect the capacitor node to reference. The full gain is the loaded DC gain multiplied by 1/[1 + jω(R ∥ RL)C].'),
-      t('For a sensor, test the smallest acceptable gain in the signal band, the largest permitted gain at a disturbance and the allowed lag. If these inequalities give disjoint intervals for fc, one pole cannot meet the specification.'))
+      t('For a sensor, test the smallest acceptable gain in the signal band, the largest permitted gain at a disturbance and the allowed lag. If these inequalities give disjoint intervals for fc, one pole cannot meet the specification.')),
+    {title:'Can a phase limit decide the corner frequency?',steps:[
+      {text:'A loaded single-pole low-pass has DC gain 0.90. At 30 Hz the absolute voltage gain must be at least 0.86 and phase lag at most 15°. At 1200 Hz require gain at most 0.10. Assume all limits inclusive and use the principal phase.'},
+      {text:'Write the full magnitude as 0.90/√(1 + (f/fc)²). Raising the corner passes more of both tones. Squaring the positive gain limits gives a lower and an upper bound.',
+        math:'\\frac{30}{\\sqrt{(0.90/0.86)^2-1}}\\le f_c\\le\\frac{1200}{\\sqrt{(0.90/0.10)^2-1}}'},
+      {text:'The magnitude range is about 97.24 to 134.16 Hz. The phase test raises the lower endpoint.',
+        math:'\\tan^{-1}(30/f_c)\\le15^\\circ\\ \\Rightarrow\\ f_c\\ge30/\\tan15^\\circ\\approx111.96\\ \\mathrm{Hz}'},
+      {text:'At 120 Hz the signal gain is 0.8731, its phase is −14.04° and the interference gain is 0.08955. This nominal setting clears all three tests.'}
+    ]}
   ],
   worked:[
     ex('Place a corner','Choose C = 0.10 μF and target an unloaded corner of 500 Hz. Find the ideal resistance and the corner using a 3.3 kΩ part.',[

@@ -22,6 +22,15 @@ export default {
         {text:'For a cable with two parallel spans supporting a moving pulley, let y increase downward and let s increase when the motor reels in cable. Inextensibility gives 2y + s = constant. One meter reeled in raises the pulley half a meter.',math:String.raw`2\dot y+\dot s=0,\qquad 2\ddot y+\ddot s=0`},
         {text:'A diagonal span must be written as a distance. Its derivative is a velocity projection and that projection changes as the span turns. A slack cable can only impose an inequality on endpoint distance. A force calculation may be needed to confirm positive tension even after the geometry checks out.'},
       ]},
+    {title:'Can a stationary reel hold the span for another instant?',steps:[
+      {text:'An eye moves on a carriage. From a fixed reel to the eye, the position vector is (0.12, 0.16) m. The carriage velocity is (0.20, −0.15) m/s and acceleration is (0.10, 0.05) m/s² in the same frame. The straight cord starts taut. Count payout as positive.'},
+      {text:'Square the free length D before differentiating. The velocity points across the span, so the reel speed can be zero right now.',
+        math:'D^2=\\mathbf r\\cdot\\mathbf r,\\qquad D\\dot D=\\mathbf r\\cdot\\mathbf v=0'},
+      {text:'Differentiate both products. Even with zero payout speed, the direction of the span is turning.',
+        math:'D\\ddot D=\\mathbf v\\cdot\\mathbf v+\\mathbf r\\cdot\\mathbf a-\\dot D^2'},
+      {text:'The drive must start paying out. A locked reel would force a change in the prescribed carriage motion if the cord stays taut and inextensible.',
+        math:'\\ddot D=\\frac{0.0625+0.0200}{0.20}=0.4125\\ \\mathrm{m/s^2}'}
+    ]},
   ],
   worked:[
     {title:'Drive two perpendicular sliders',prompt:'A 0.50 m rigid link joins perpendicular sliders at x = 0.30 m, y = 0.40 m. The horizontal slider is moving at +0.20 m/s with zero acceleration. Find vertical velocity and acceleration.',

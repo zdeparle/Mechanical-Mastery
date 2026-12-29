@@ -19,6 +19,14 @@ export default {
         {text:'Large angles require greater normal and guide forces for a given axial push. Increasing R can reduce this angle while increasing package size. Check the entire rise and return because the denominator changes with displacement.'},
         {text:'An actual roller cam surface is an offset of the pitch curve. A large roller relative to local radius of curvature can create undercutting. A pressure angle screen alone cannot demonstrate a manufacturable profile.'},
       ]},
+    {title:'Does the largest pressure angle occur at peak speed?',steps:[
+      {text:'Use a centered roller follower with prime radius R = 30 mm. Let a constant-speed cam give a 12 mm rise over π/2 radians with the 3–4–5 polynomial. A proposed pressure-angle limit is 21.8°. At mid-rise the speed peaks and the angle is only 21.70°.'},
+      {text:'Write h = 12 mm and differentiate the angle’s tangent with respect to u. The numerator is proportional to follower speed while the pitch radius grows throughout the rise. Inside the rise f′ is positive, so divide out that factor to keep just the sign of the slope.',
+        math:'\\begin{aligned}f\'&=30u^2(1-u)^2\\\\g(u)&=(R+hf)\\frac{f\'\'}{f\'}-hf\'\\\\\\frac{f\'\'}{f\'}&=\\frac2u-\\frac2{1-u}\\end{aligned}'},
+      {text:'There is exactly one interior maximum. The two terms containing hf″ cancel when differentiating g. The result is negative, and g falls from positive values near zero to a negative value at mid-rise.',
+        math:'g\'=(R+hf)\\left(-\\frac2{u^2}-\\frac2{(1-u)^2}\\right)'},
+      {text:'Bisect between u = 0.460 and 0.462, where g changes sign. At u ≈ 0.46070 the pressure angle reaches 21.94°. Both endpoints give zero. The proposed limit fails before the speed peak.'}
+    ]},
     {title:'Ask whether the cam needs to pull',steps:[
         {text:'Choose the outward lift direction as positive. Let a separate return device exert inward force P(s), including any axial weight component where appropriate. Neglect friction. The cam normal force N has axial projection N cos φ.',math:String.raw`N\cos\phi-P(s)=ma,\qquad N=\frac{ma+P(s)}{\cos\phi}`},
         {text:'In an open cam with a single pushing surface and |φ| below 90°, the numerator must remain nonnegative. At zero force contact is marginal. A negative result means that the assumed surface contact cannot produce the prescribed acceleration. The follower may separate. Recheck the speed, the return force and the motion law before treating any calculated negative force as a real load.'},

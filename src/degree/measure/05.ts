@@ -77,6 +77,14 @@ print(errors)`,
         },
       ],
     },
+    {title:'Can an apparent timing match conceal two errors?',steps:[
+      {text:'Channels A and B receive the same cosine of unit peak. A is ideal. B has a first-order time constant of 1 ms and unit DC gain. B samples π/4000 s later than A, yet both carry A’s timestamp. Assume sinusoidal steady state.'},
+      {text:'B sees a later portion of the signal and a delayed filter response. With positive cosine time convention their phase contributions have opposite signs.',
+        math:'\\phi_{B-A}=\\omega(\\pi/4000)-\\tan^{-1}(0.001\\omega)'},
+      {text:'At 1000 rad/s the 45° advance cancels the 45° lag. At 2000 rad/s the timing advance doubles and the filter lag grows more slowly.',
+        math:'\\phi_{B-A}=90^\\circ-\\tan^{-1}(2)\\approx26.57^\\circ'},
+      {text:'At the higher frequency B has amplitude 1/√5. The mean product over a cycle is 0.5 × (1/√5) cos 26.57° = 0.20 to two decimal places. Two ideal simultaneous channels would give 0.50. Check amplitude and phase at several frequencies before using a product measurement.'}
+    ]},
   ],
   worked: [
     {

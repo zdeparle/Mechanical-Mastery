@@ -22,6 +22,14 @@ export default {
         {text:'A trapezoidal speed profile has step changes in acceleration. An ideal instantaneous current step would require unbounded inductive voltage. Real motion must tolerate tracking error or round the acceleration transitions over a finite interval.',math:String.raw`i_{\rm ff}=\frac{ma+F_{\rm load}}{K_f},\qquad \dot i_{\rm ff}=\frac{m j}{K_f}\quad (F_{\rm load}\ \text{constant})`},
         {text:'Extending a move can reduce speed, acceleration and jerk together. For the same normalized path shape stretched in time by a factor s, each additional time derivative introduces another factor of one over s.'},
       ]},
+    {title:'What distance does a rounded acceleration ramp consume?',steps:[
+      {text:'A 3 kg simulated stage travels 0.20 m from rest to rest. Use a force constant of 10 N/A, no load or friction, a current slew limit of 6 A/s and peak acceleration 2 m/s². Reach 0.40 m/s using linear acceleration ramps up and down with a constant-acceleration plateau between them.'},
+      {text:'Current slew permits jerk of 20 m/s³. At this rate each ramp takes 0.10 s. The two triangles under acceleration together contribute a speed gain of 0.20 m/s.',
+        math:'j=10(6)/3=20\\ \\mathrm{m/s^3},\\qquad t_{\\rm plateau}=(0.40-0.20)/2=0.10\\ \\mathrm s'},
+      {text:'Acceleration is symmetric over 0.30 s. Speeds at mirrored times sum to 0.40 m/s, giving mean speed 0.20 m/s. Mirror the move for braking.',
+        math:'d_{\\rm accel}=0.20(0.30)=0.060\\ \\mathrm m,\\qquad t_{\\rm cruise}=\\frac{0.20-2(0.060)}{0.40}=0.20\\ \\mathrm s'},
+      {text:'Total time is 0.80 s. Simply rounding the corners while retaining the ideal cruise segment would change the distance.'}
+    ]},
   ],
   worked:[
     {title:'Where does cruise disappear?',prompt:'A 0.12 m stroke allows 0.60 m/s and 2 m/s² in each direction. Check a symmetric minimum-time profile under only those limits, then repeat at 0.30 m.',

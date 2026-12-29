@@ -19,7 +19,16 @@ export default {
     s('Resolve the simplest relaxation model',
       t('In the uniaxial Maxwell model a spring of modulus E and a dashpot of viscosity η act in series. Stress is common and strains add. The spring strain rate is the stress rate divided by E. The dashpot strain rate is stress divided by η.',String.raw`\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\sigma}{\eta}`),
       t('Impose a rapid strain step and then fix the total strain. As the dashpot extends, the spring must unload. Set the total strain rate to zero after the step. Rearranging gives dσ/dt = −(E/η)σ. Over a time interval t, the stress ratio is therefore exp(−Et/η). The time constant is η/E.',String.raw`\sigma(t)=\sigma_0e^{-t/\tau},\qquad \tau=\frac{\eta}{E}`),
-      t('Holding a stress step instead leaves an immediate elastic strain σ/E plus a linear creep term σt/η. The simple model relaxes to zero stress and creeps without bound. A nonzero long-time elastic plateau or bounded creep requires a different arrangement.'))
+      t('Holding a stress step instead leaves an immediate elastic strain σ/E plus a linear creep term σt/η. The simple model relaxes to zero stress and creeps without bound. A nonzero long-time elastic plateau or bounded creep requires a different arrangement.')),
+    {title:'A locked test frame can still change the specimen strain',steps:[
+      {text:'A tensile insert and a linear fixture spring carry the same force F in series. Hold the temperature constant. Lock their combined extension at 0.12 mm immediately after a rapid displacement step. The insert is 10 mm long with area 100 mm². Its Maxwell spring has E = 1000 MPa and the dashpot has viscosity 60000 MPa·s. Fixture stiffness is 20000 N/mm.'},
+      {text:'Take the insert and fixture initially relaxed. Before the dashpot moves, the two elastic compliances add to 0.00015 mm/N, giving F₀ = 800 N. During the hold the dashpot extends at LF/(Aη). The two elastic extensions together must shrink at the same rate. Call the fixture stiffness k.',
+        math:'\\left(\\frac L{AE}+\\frac1k\\right)\\dot F+\\frac{LF}{A\\eta}=0'},
+      {text:'The force decays exponentially. The fixture increases the observed time constant from the material value of 60 s to 90 s.',
+        math:'\\tau_{\\rm test}=\\frac\\eta E+\\frac{A\\eta}{kL}'},
+      {text:'After 90 s the force is about 294 N. Fixture travel has fallen from 0.040 to 0.0147 mm. Insert extension has risen from 0.080 to 0.1053 mm even though the recorded total never moved.'},
+      {text:'Measure local extension to test the fixed-strain assumption. A constant fixture stiffness here changes the time constant but still gives one exponential. It cannot explain every departure from that form.'}
+    ]}
   ],
   worked:[
     ex('Measure the stress exponent','At the same temperature the reported steady strain rates are 2.0 × 10⁻⁸ per second at 50 MPa and 3.2 × 10⁻⁷ per second at 100 MPa. Find n.',[

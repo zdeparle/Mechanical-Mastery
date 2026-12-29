@@ -57,6 +57,13 @@ print(round(remaining, 3), round(radians(50)/wc, 5))`,
           },
         },
         {
+          text: 'Use the stable negative feedback example L = √65/[(s + 1)(s + 3)] in normalized time. The closed-loop polynomial s² + 4s + 3 + √65 has strictly stable roots. To locate a gain crossing put z = ω² and square the magnitude condition.',
+          math: String.raw`(1+z)(9+z)=65\quad\Longleftrightarrow\quad(z-4)(z+14)=0`,
+        },
+        {
+          text: 'Only z = 4 is admissible. At ω = 2 the phase is −arctan 2 − arctan(2/3) ≈ −97.13°. The phase margin is about 82.87°. Each lag contributes less than 90° in magnitude at any finite frequency. There is no finite −180° crossover. A delay can still make the system unstable.',
+        },
+        {
           text: 'Inspect every crossover when gain or phase is nonmonotone. Separate gain and phase margins do not describe arbitrary simultaneous changes. Establish nominal closed-loop stability before interpreting these numbers as allowable perturbations.',
         },
       ],

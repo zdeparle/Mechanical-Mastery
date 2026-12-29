@@ -18,7 +18,15 @@ export default {
     s('Integrate the moving energy balance',
       t('A length dx with wetted perimeter P transfers hP(Ts − Tm)dx into the fluid. With constant wall temperature, h and heat-capacity rate C = ṁcp, set g = Tm − Ts. The balance becomes dg/dx = −(hP/C)g. Over a distance C/(hP) the gap falls to 1/e of its original magnitude.',String.raw`C\frac{dT_m}{dx}=hP(T_s-T_m),\qquad \frac{T_{m,o}-T_s}{T_{m,i}-T_s}=\exp\left(-\frac{hPL}{C}\right)`),
       t('At uniform imposed wall flux into the fluid, heat added per unit length is fixed. The bulk temperature now changes linearly. The local wall temperature follows from Ts − Tm = q″s/h.',String.raw`T_{m,o}=T_{m,i}+\frac{q_s'' PL}{\dot m c_p}`),
-      t('The integrated rate is always ṁcp(Tm,o − Tm,i) in this sensible-heat model. Use it to check the sign and compare it with the power supplied across the wall.'))
+      t('The integrated rate is always ṁcp(Tm,o − Tm,i) in this sensible-heat model. Use it to check the sign and compare it with the power supplied across the wall.')),
+    {title:'Where should a tube heater switch to a wall-temperature limit?',steps:[
+      {text:'A liquid enters a 2.50 m heated tube at 25 °C. Heat capacity rate is 100 W/K, heated perimeter 0.10 m and effective h = 1000 W/(m²·K) throughout. Apply 8000 W/m² until the wall reaches 45 °C, then hold the wall there. Assume steady single-phase flow with no other gains or losses.'},
+      {text:'During uniform-flux heating the wall runs 8 K above the bulk. Bulk temperature rises 8 K per meter, so the wall first reaches its limit when the liquid is at 37 °C.',
+        math:'T_m(x)=25+\\frac{8000(0.10)}{100}x,\\qquad x_{\\rm switch}=1.50\\ \\mathrm m'},
+      {text:'Start a new balance from that bulk temperature. The last meter has fixed wall temperature, so the remaining gap decays exponentially.',
+        math:'T_{m,o}=45-(45-37)e^{-1000(0.10)(1)/100}\\approx42.06\\,^\\circ\\mathrm C'},
+      {text:'Continuing the original heat flux would predict a 45 °C bulk outlet and a 53 °C wall. The extra heating would violate the wall limit.'}
+    ]}
   ],
   worked:[
     ex('Weight a traverse','Two equal-area regions of constant density carry fluid at 2 and 6 m/s, with temperatures 70 and 30 °C. Approximate each region by its uniform readings. Find bulk temperature.',[

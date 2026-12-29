@@ -18,6 +18,13 @@ export default {
         {text:'A central through crack in a very wide plate under remote tension has total length 2a and ideal Y = 1. A single edge crack uses its depth a from the edge. For a shallow edge crack in a sufficiently wide plate under uniform tension a frequently used limiting approximation is Y ≈ 1.12.'},
         {text:'If stress is in MPa and a in metres, the result is in MPa·√m. To convert MPa·√mm to MPa·√m, multiply by √0.001. A notch magnification should enter separately only if the chosen crack solution actually calls for a local stress input.'},
       ]},
+    {title:'Can two geometry factors describe the same crack?',steps:[
+      {text:'Consider a synthetic edge-crack calibration at one fixed depth of 4 mm. The original tensile area is 150 mm² and the remaining ligament is 120 mm². An opening load of 12 kN gives 80 MPa on the original section and 100 MPa on the ligament.'},
+      {text:'Suppose the original-area calibration uses Y = 1.45. Changing the stress denominator cannot change the same local intensity. Equate the products of factor and stress to translate the calibration.',
+        math:'\\begin{aligned}Y_{\\rm lig}&=1.45\\frac{80}{100}=1.16\\\\K_I&=1.16(100)\\sqrt{\\pi(0.004)}\\approx13.00\\ \\mathrm{MPa}\\sqrt{\\mathrm m}\\end{aligned}'},
+      {text:'Using 1.45 with ligament stress would overstate intensity by 25%. Applying another notch factor could count geometry twice.'},
+      {text:'This conversion works at the specified depth. During growth the ligament area changes. Even if a particular original-area factor could be held constant, its equivalent ligament-based factor would change.'}
+    ]},
     {title:'Invert the screen with care',steps:[
         {text:'A provisional opening criterion compares K with a suitable critical value Kc at the relevant temperature, thickness, orientation, environment and loading rate. For constant Y and positive tensile stress, solve directly for critical a.',math:String.raw`a_c=\frac1\pi\left(\frac{K_c}{Y\sigma}\right)^2,\qquad \sigma_c=\frac{K_c}{Y\sqrt{\pi a}}`},
         {text:'With a geometry factor that varies appreciably with crack size, solve the original equation for a within the published range of the geometry solution. A constant-Y extrapolation can be badly misleading when the ligament becomes short.'},

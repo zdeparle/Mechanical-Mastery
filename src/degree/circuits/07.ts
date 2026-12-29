@@ -18,7 +18,15 @@ export default {
     s('Choose the observation as carefully as the excitation',
       t('During free oscillation energy trades between the electric field and the magnetic field. With the source set to zero the total stored energy decreases at rate Ri² for a positive resistor. This gives a direct check on a simulated trace.'),
       t('Under fixed-amplitude sinusoidal voltage, series current peaks where the inductive and capacitive reactances cancel, at ωn for constant positive R. The capacitor voltage has another response because its magnitude also depends on frequency.'),
-      t('For capacitor voltage divided by source voltage, the squared denominator is (1 − r²)² + (2ζr)² with r = ω/ωn. Differentiate the squared denominator to obtain 4r(r² + 2ζ² − 1). For 0 < ζ < 1/√2 it has a minimum at positive r = √(1 − 2ζ²). At larger damping the minimum is at zero frequency. At ζ = 0 the ideal undamped circuit driven at resonance has no bounded sinusoidal steady state. A free ring-down is possible even without a distinct capacitor-voltage peak.'))
+      t('For capacitor voltage divided by source voltage, the squared denominator is (1 − r²)² + (2ζr)² with r = ω/ωn. Differentiate the squared denominator to obtain 4r(r² + 2ζ² − 1). For 0 < ζ < 1/√2 it has a minimum at positive r = √(1 − 2ζ²). At larger damping the minimum is at zero frequency. At ζ = 0 the ideal undamped circuit driven at resonance has no bounded sinusoidal steady state. A free ring-down is possible even without a distinct capacitor-voltage peak.')),
+    {title:'Can a second ring-down disprove the model?',steps:[
+      {text:'An unforced series RLC trace has envelope decay rate 1400 per second and damped frequency 4800 rad/s. Adding 64 Ω in series gives a decay rate of 3000 per second and a reported frequency of 4400 rad/s. Treat the fitted quantities as exact. Could only the resistance have changed?'},
+      {text:'Under that hypothesis subtract the decay rates to eliminate the unknown original resistance. Then recover it from the first trace.',
+        math:'3000-1400=\\frac{64}{2L}\\ \\Rightarrow\\ L=20\\ \\mathrm{mH},\\quad R=2L(1400)=56\\ \\Omega'},
+      {text:'For a pole pair −α ± jωd, the squared distance from the origin is 1/(LC). Use the first trace to determine this common quantity.',
+        math:'\\omega_n^2=1400^2+4800^2=5000^2\\ \\mathrm{s^{-2}},\\qquad C=2.00\\ \\mathrm{\\mu F}'},
+      {text:'The second trace should ring at √(5000² − 3000²) = 4000 rad/s. The 4400 rad/s report contradicts the unchanged LC model. Check the second connection and whether both fits follow the same mode.'}
+    ]}
   ],
   worked:[
     ex('Read the three frequencies','A series network has L = 10 mH, C = 1 μF and R = 100 Ω. Find ωn, ζ and ωd. Compare with the capacitor-voltage peak.',[

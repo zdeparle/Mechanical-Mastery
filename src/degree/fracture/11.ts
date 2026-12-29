@@ -21,6 +21,14 @@ export default {
         {text:'A two-point calculation illustrates the slope but cannot establish a population model. Use suitable plotting positions or estimates respecting censoring, inspect residual patterns and compare the implied failure process with material evidence. Fit censored data with an appropriate likelihood when estimating parameters.'},
         {text:'Separate uncertainty in β and η from lifetime scatter at a known pair. Varying one parameter while fixing the other demonstrates sensitivity. It is a confidence calculation only if the parameter set and its coverage come from a justified statistical procedure.'},
       ]},
+    {title:'What does a censored observation contribute to a Weibull fit?',steps:[
+      {text:'Suppose independent first-failure times follow a Weibull model with shape fixed at 2 by a separate calibration. Two units fail after 300 and 400 h. A third is still running at an independently scheduled cutoff of 500 h. All start new. Fit the scale η.'},
+      {text:'Square the observed ages. If Z = T², the survival curve in this transformed time has constant rate 1/η² per squared hour.',
+        math:'P(Z>z)=P(T>\\sqrt z)=\\exp(-z/\\eta^2)'},
+      {text:'The exponential fit divides the number of failures by the total transformed exposure. Only two records contribute failures. All three contribute exposure.',
+        math:'\\widehat\\eta=\\sqrt{\\frac{300^2+400^2+500^2}{2}}=500\\ \\mathrm h'},
+      {text:'Dropping the surviving unit would give about 354 h. Entering a failure at its cutoff would give about 408 h. Neither preserves what the observation says. This shortcut requires a known shape. Three observations alone give little evidence for that assumption.'}
+    ]},
   ],
   worked:[
     {title:'Recover shape from two survival levels',prompt:'An idealized survival curve gives S(500 h) = exp(−0.25) and S(1000 h) = exp(−1). Estimate η and β assuming an exact two-parameter Weibull model.',

@@ -18,7 +18,13 @@ export default {
     s('Know what the material modifier changes',
       t('For a hole, maximum material condition or MMC corresponds to its smallest permitted diameter. With a position control specified at MMC and no datum mobility, an ideal hole larger than that size gains an equal amount of additional diametral tolerance. Size must still pass independently.',String.raw`T_{\rm available}=T_{\rm MMC}+(D_{\rm actual}-D_{\rm MMC})`),
       t('The internal virtual condition for this ideal perpendicular cylindrical hole equals the MMC hole diameter minus the position tolerance at MMC. A larger hole permits more location error while preserving that inner boundary. A position control regardless of feature size has a fixed tolerance throughout the size interval.'),
-      t('Use a governing standard and a measurement method appropriate to actual mating features for release decisions. These calculations assume ideal surfaces, no datum shift and no projected extension beyond the part.'))
+      t('Use a governing standard and a measurement method appropriate to actual mating features for release decisions. These calculations assume ideal surfaces, no datum shift and no projected extension beyond the part.')),
+    {title:'Two holes must fit in the same position',steps:[
+      {text:'A plate slides only along x before clamping. Two straight pins enter circular holes. After accounting for size, the permitted radial offsets are 0.040 and 0.050 mm. There is no y error. At the trial position, the signed offsets of the holes from their pins are +0.080 and −0.020 mm. Can a single translation s align both pairs?'},
+      {text:'A translation increases both signed offsets by s. Write one interval for each fit using the same displacement.',
+        math:'\\begin{aligned}|0.080+s|&\\le0.040\\\\|-0.020+s|&\\le0.050\\end{aligned}'},
+      {text:'The first allows s from −0.120 to −0.040 mm. The second allows −0.030 to +0.070 mm. Their closest ends miss by 0.010 mm. Each pin fits in isolation. A drawing review of the pair must retain the common adjustment and the prohibition on rotation.'}
+    ]}
   ],
   worked:[
     ex('A hole in a circular zone','A parallel axis misses its basic location by +0.03 mm in x and −0.04 mm in y. Check a Ø0.12 mm position tolerance regardless of feature size.',[

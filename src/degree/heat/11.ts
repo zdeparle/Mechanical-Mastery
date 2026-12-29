@@ -11,6 +11,14 @@ export default {
       t('At a fixed pressure a pure fluid can evaporate or condense at essentially constant saturation temperature. Its enthalpy changes because the fractions of liquid and vapor change. Let hfg be the difference between saturated vapor and saturated liquid enthalpies.'),
       t('For equilibrium mixtures entering and leaving at the same pressure, negligible motion and elevation changes and no shaft work, the net heat rate into the fluid follows the change in vapor mass fraction x.',String.raw`h=h_f+xh_{fg},\qquad \dot Q_{\rm in}=\dot m(x_o-x_i)h_{fg}`),
       t('If the feed starts below saturation, add sensible heating to reach saturated liquid. For superheated vapor entering a condenser, account for desuperheating before the latent section. State the saturation pressure when selecting properties.')),
+    {title:'What if the inferred vapor fraction is negative?',steps:[
+      {text:'A steady condenser takes 0.040 kg/s of a saturated mixture at 50 °C with vapor mass fraction 0.75. At that pressure use latent heat 200 kJ/kg and liquid heat capacity 2.0 kJ/(kg·K). Water at 0.25 kg/s warms from 20 to 27 °C with heat capacity 4.0 kJ/(kg·K). Ignore losses, shaft work and mechanical changes.'},
+      {text:'Water gains 7 kW. A latent-only calculation would give an impossible outlet quality. This tests the assumed phase region.',
+        math:'x_o=0.75-\\frac{7}{0.040(200)}=-0.125'},
+      {text:'Complete condensation takes 6 kW. The remaining 1 kW cools the liquid below its saturation temperature at the same pressure.',
+        math:'T_o=50-\\frac{7-6}{0.040(2.0)}=37.5\\,^\\circ\\mathrm C'},
+      {text:'A 37.5 °C liquid outlet is warmer than either water temperature. Clipping the inferred fraction to zero and declaring saturated liquid would leave 1 kW unexplained.'}
+    ]},
     s('Read a boiling curve as a change of mechanism',
       t('In saturated pool boiling, the driving superheat is Tw − Tsat. At low superheat natural convection can dominate. In nucleate boiling, bubbles form at active sites, detach and draw liquid toward the wall. Heat flux can grow steeply with a modest change in wall temperature.'),
       t('At the critical heat flux the high-transfer nucleate branch reaches a maximum. More persistent vapor coverage reduces liquid contact. The transition region can have falling heat flux as superheat increases, followed by film boiling with a largely continuous vapor layer.'),

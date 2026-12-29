@@ -30,7 +30,7 @@ export default {
           math: String.raw`[\mathbf x]_C=C^{-1}B[\mathbf x]_B`,
         },
         {
-          text: 'For a map A with input basis B and output basis C, convert input coefficients to ordinary coordinates using B. Apply A, then resolve the result in C by multiplying by C⁻¹. The complete matrix in those coordinates is C⁻¹AB. If the map acts on one space and both bases are B, the result is B⁻¹AB.',
+          text: 'For a map A with input basis B and output basis C, convert input coefficients to ordinary coordinates using B. Apply A, then resolve the result in C by multiplying by C⁻¹. The complete matrix in those coordinates is C⁻¹AB. For a scalar measurement gᵀx and x = Bc, its weights on the coefficients c are Bᵀg. These numbers give the reading for one unit of each basis command and may differ from the coordinates B⁻¹g of the arrow g. If the map acts on one space and both bases are B, the result is B⁻¹AB.',
         },
         {
           text: 'An oblique basis can make the coefficient list look shorter or longer than the physical vector. To recover the squared length from coefficients c, compute (Bc)ᵀ(Bc) = cᵀ(BᵀB)c in an orthonormal physical frame. The shortcut cᵀc works for every c exactly when the basis columns have unit length and are mutually perpendicular.',
@@ -65,6 +65,13 @@ export default {
         {
           text: 'Column rank equals row rank because either count equals the pivot count. The left nullspace has dimension m − r. Checking b against an entire basis of it is enough to decide exact consistency.',
           math: String.raw`A\mathbf x=\mathbf b\text{ is consistent}\ \Longleftrightarrow\ \mathbf y^T\mathbf b=0\quad\forall\mathbf y\in\operatorname{Null}(A^T)`,
+        },
+        {
+          text: 'For a difference measurement from station i to station j, enter −1 at i and +1 at j. Add readings around a closed walk, reversing the sign of an edge traversed backward. Every pressure then appears once with each sign for each visit. The total must vanish.',
+          math: String.raw`(p_b-p_a)+(p_c-p_b)-(p_c-p_a)=0`,
+        },
+        {
+          text: 'To get independent checks in a connected network, first join every station without closing a loop. Each remaining channel closes a loop with a path in that first set. Its check contains a channel unique to that check. If one channel is in error, only loops using it can fail. Several channels may still explain the same pattern of failures.',
         },
         {
           text: 'A failed check identifies a combination of readings inconsistent with the model. It may leave several individual sensors, calibration settings or model assumptions as possible causes.',

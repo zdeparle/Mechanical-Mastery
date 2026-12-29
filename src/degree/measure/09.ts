@@ -80,6 +80,14 @@ print([round(x, 3) for x in raw], round(raw[1]+emf(20), 3))`,
         },
       ],
     },
+    {title:'Can a second air temperature identify the contact loss?',steps:[
+      {text:'At 20 °C air temperature a contact probe settles at 61.25 °C with 2.50 mW internal power and 62.50 °C with 5.00 mW. At 30 °C air and 2.50 mW it reads 63.25 °C. Assume fixed surface temperature, two constant linear heat paths and negligible disturbance of the surface.'},
+      {text:'Subtract the first two steady balances. Surface and air terms cancel except for the common response to probe temperature. This identifies total conductance.',
+        math:'G_s+G_a=\\frac{5.00-2.50}{62.50-61.25}=2.00\\ \\mathrm{mW/K}'},
+      {text:'Compare the two records at equal power. A 10 K air change produces a 2 K probe change, giving the fraction coupled to air.',
+        math:'\\frac{G_a}{G_s+G_a}=\\frac2{10},\\qquad G_a=0.40,\\quad G_s=1.60\\quad(\\mathrm{mW/K})'},
+      {text:'Use the first record. Air removes 0.40 × 41.25 = 16.50 mW. The surface supplies 14.00 mW, so its temperature is 61.25 + 14.00/1.60 = 70.00 °C. A changed contact during the third run would undermine the inference.'}
+    ]},
   ],
   worked: [
     {

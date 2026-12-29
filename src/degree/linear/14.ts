@@ -15,7 +15,7 @@ export default {
     'Find rank, nullity and the nullspace of a transpose.',
     'Use projections onto unit directions.',
     'Diagonalize a symmetric matrix and classify a quadratic form.',
-    'Apply Newton’s second law to a small translation.',
+    'Differentiate sine and cosine twice with respect to time.',
   ],
   sections: [
     {
@@ -58,6 +58,9 @@ export default {
       title: 'Find free vibrations with a mass matrix',
       steps: [
         {
+          text: 'For a translating mass, net force equals mass times acceleration. In a set of translational coordinates the mass matrix M maps the acceleration vector to the required net forces. For separate carts with one coordinate each, M has each cart’s mass on its diagonal. If the only incremental force is −Kq, then M times acceleration equals −Kq.',
+        },
+        {
           text: 'For an undamped, unforced linearization about equilibrium, let M be symmetric positive definite and K symmetric positive semidefinite. For a positive trial frequency use q(t) = φ cos(ωt). The acceleration is −ω²φ cos(ωt). Substitute in Newton’s equation and match the coefficient of the cosine.',
           math: String.raw`M\ddot q+Kq=0,\qquad K\phi=\omega^2M\phi`,
         },
@@ -69,7 +72,7 @@ export default {
           math: String.raw`M^{-1/2}KM^{-1/2}z=\omega^2z,\qquad \phi=M^{-1/2}z`,
         },
         {
-          text: 'Perpendicular eigenvectors z correspond to mass-orthogonal physical shapes, with φᵢᵀMφⱼ = 0 for distinct frequencies. Scaling any shape changes the modal amplitude required to describe the same motion.',
+          text: 'Perpendicular eigenvectors z correspond to mass-orthogonal physical shapes, with φᵢᵀMφⱼ = 0 for distinct frequencies. Scaling any shape changes the modal amplitude required to describe the same motion. For a release from rest, write the initial displacement as a sum of independent mode shapes. Multiply each positive-frequency term by cos(ωt), keeping its own frequency. A zero-frequency term stays fixed in this release. The sum matches the initial displacement and has zero initial derivative. It satisfies the equation because each term does. A nonzero initial velocity would also need sine or drift terms.',
         },
       ],
     },

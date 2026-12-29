@@ -11,6 +11,14 @@ export default {
       t('A pump curve describes the head a particular machine provides at each flow at a stated speed, impeller geometry and fluid condition. A system curve describes the head that the connected circuit requires. Steady operation needs the same flow and head on both curves.'),
       t('For two large reservoirs, the static requirement combines elevation and surface pressure differences. With fixed loss coefficients, fixed geometry and turbulent flow, the remaining term is approximately quadratic. Take both differences as discharge surface minus supply surface. Here K has units of head divided by the square of the chosen flow unit. It is distinct from a dimensionless fitting coefficient that multiplies velocity head.',String.raw`H_{\rm sys}(Q)=\Delta z+\frac{\Delta p}{\rho g}+KQ^2,\qquad H_p(Q)-H_{\rm sys}(Q)=0`),
       t('An operating point can move when a valve opens or temperature changes. Compare the new point with the pump’s allowable region and efficiency map. A root outside the supplied curve range is an extrapolation. For a fixed impeller obeying the speed affinity laws, a shaft-speed ratio s maps a point (Q,H) to (sQ,s²H). With the same liquid and unchanged efficiency, shaft power at corresponding points scales as s³. The new installed duty still requires a new intersection.')),
+    {title:'Does a 25% speed cut give 25% less installed flow?',steps:[
+      {text:'At rated speed a pump supplies 28 − 0.25q² meters of head for q from 0 to 8 L/s. Its system requires 10 + 0.25q² meters. At full speed the crossing is 6 L/s. Predict delivery at speed ratio s = 0.75, assuming the fixed-impeller affinity relations hold.'},
+      {text:'At any new flow q, look up the old head at q/s. Then scale that head by s². The static lift in the system stays fixed.',
+        math:'H_s(q)=s^2[28-0.25(q/s)^2]=15.75-0.25q^2'},
+      {text:'Equate the revised pump head to the original system demand. The new duty lies inside the scaled map of 0 to 6 L/s.',
+        math:'q=\\sqrt{\\frac{15.75-10}{0.50}}\\approx3.39\\ \\mathrm{L/s}'},
+      {text:'The scaled image of the old point would give 4.50 L/s and too little head for the system. Below a speed ratio of √(10/28) ≈ 0.598 even the shutoff head falls short.'}
+    ]},
     s('Respect the connections',
       t('In a series path each component carries the same volume rate for steady incompressible flow. Sum head changes at that rate. Parallel branches connect the same two nodes, so each path has the same drop in total head between them. Add the branch flows.'),
       t('For two passive parallel branches with positive flow and quadratic losses, solving each branch for flow gives an effective coefficient. This is useful for reducing a network before solving the pump intersection.',String.raw`Q=\sqrt{h/K_1}+\sqrt{h/K_2},\qquad K_{\rm eq}=\left(K_1^{-1/2}+K_2^{-1/2}\right)^{-2}`),

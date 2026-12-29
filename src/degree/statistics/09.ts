@@ -61,6 +61,13 @@ print(d, mean(d), round(stdev(d), 4))`,
           text: 'Check independence, extreme observations and distribution shape. With normal groups and an independently justified common variance, a pooled estimate can instead combine within-group sums of squares. It uses n₁ + n₂ − 2 degrees of freedom.',
         },
         {
+          text: 'For a common-variance model, pool the squared deviations around each group’s own mean. Six observations with sample variance 9 s² and eleven observations with sample variance 4 s² give 45 and 40 s² of within-group variation.',
+          math: String.raw`s_p^2=\frac{(6-1)9+(11-1)4}{6+11-2}=\frac{85}{15}\ \mathrm s^2`,
+        },
+        {
+          text: 'To obtain the standard error of the difference, multiply the pooled variance by (1/6 + 1/11) and take the square root. Pooling all raw values around one grand mean would include variation due to a possible treatment effect.',
+        },
+        {
           text: 'A nonsignificant comparison of variances is weak justification for pooling, especially with small samples. Plan the analysis from the physical design and prior information.',
         },
       ],
@@ -80,7 +87,7 @@ print(d, mean(d), round(stdev(d), 4))`,
           text: 'These normal approximations require adequate event and nonevent counts. For sparse data consider a suitable exact test or a score-based interval. Even with adequate counts a pooled test and an unpooled interval need not agree exactly near a decision boundary.',
         },
         {
-          text: 'For paired binary observations, the two proportions are dependent. Call the counts passing only the first screen and only the second b and c. The difference of observed pass proportions is (b − c)/n. Under independent identically distributed pairs and equal marginal pass rates, either direction of disagreement has probability one half conditional on disagreement. If b + c > 0, compare b with a binomial count in b + c trials. Reusing the independent-group calculation loses the match.',
+          text: 'For paired binary observations, the two proportions are dependent. Call the counts passing only the first screen and only the second b and c. The difference of observed pass proportions is (b − c)/n. Under independent identically distributed pairs and equal marginal pass rates, either direction of disagreement has probability one half conditional on disagreement. If b + c > 0, compare b with a binomial count in b + c trials. Reusing the independent-group calculation loses the match. In a comparison of 50 matched pieces, suppose six pass only the first screen and one passes only the second. The observed rate difference is 5/50 = 0.10. For a prespecified excess in the first direction, the exact conditional probability of at least six such outcomes among the seven disagreements is (7 + 1)/128 = 0.0625 under equal marginal rates. The 43 agreements still contribute to the denominator of the reported rate difference.',
         },
       ],
     },

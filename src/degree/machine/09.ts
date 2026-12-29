@@ -23,6 +23,14 @@ export default {
         {text:'If the interval is Δt, the previous temperature excess decays by a factor q before the next rise. At periodic operation the peak excess just after one stop equals the previous peak times q plus h.',math:String.raw`q=e^{-\Delta t/\tau},\qquad \theta_{j+1}^{+}=q\theta_j^{+}+h,\qquad \theta_\infty^{+}=\frac{h}{1-q}`},
         {text:'Check both peak and average duty. In the long-interval limit the peak approaches one pulse. At short intervals, 1 − exp(−Δt/τ) approaches Δt/τ, so the peak approaches hτ/Δt in relative terms. The same expression gives the exact mean rise in this model. Integrate the cooling curve over one period and divide by Δt to see why. A lumped bulk temperature can miss a much hotter sliding surface.'},
       ]},
+    {title:'What changes if the heating lasts ten seconds?',steps:[
+      {text:'A slipping clutch in a test stand deposits a steady 200 W into one component for 10 s, then none for 30 s. The pattern repeats. Take thermal capacity 100 J/K, conductance to ambient 5 W/K and a single uniform temperature rise θ.'},
+      {text:'The time constant is 20 s. During heating, θ approaches 40 K. During cooling it approaches zero. Let H be the rise at the end of heating in the periodic state. The next heating interval starts at H exp(−30/20).',
+        math:'H=40+(He^{-30/20}-40)e^{-10/20}'},
+      {text:'Solving gives a periodic peak of 18.20 K. An instantaneous deposit of all 2000 J once per 40 s would instead predict 23.13 K.',
+        math:'H=\\frac{40(1-e^{-1/2})}{1-e^{-2}},\\qquad H_{\\rm pulse}=\\frac{20}{1-e^{-2}}'},
+      {text:'Both models give a mean rise of 10 K because mean heat input is 50 W and storage returns to its starting value each period. Agreement on average power cannot validate a peak temperature or resolve a hot spot on the lining.'}
+    ]},
   ],
   worked:[
     {title:'Estimate torque from an annular lining',prompt:'Two active faces carry 1200 N each with μ = 0.30. Inner and outer radii are 30 and 60 mm. Compare the two radius models.',

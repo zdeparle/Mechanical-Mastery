@@ -18,7 +18,15 @@ export default {
     s('Count compressor work in a gas turbine',
       t('For an ideal Brayton cycle, compression and expansion are isentropic. Heat enters and leaves at two constant pressures. With no pressure loss the compressor and turbine have matching pressure ratios rp = p₂/p₁ = p₃/p₄.'),
       t('Put a = rp raised to (k − 1)/k. Then T₂ = aT₁ and T₄ = T₃/a. The specific work available after driving the compressor is the difference of two large quantities.',String.raw`\eta_B=1-\frac{1}{a},\qquad \frac{w_{\rm net}}{c_p}=T_3(1-1/a)-T_1(a-1)`),
-      t('At fixed T₁ and T₃, differentiate the work expression with respect to a. The slope T₃/a² − T₁ vanishes at a = √(T₃/T₁). The second derivative is negative. Positive heat addition and compression require 1 < a < T₃/T₁. Within that interval efficiency increases with a even after net work peaks. As a approaches its upper bound the heat added and net work both approach zero. At that endpoint their ratio is undefined.'))
+      t('At fixed T₁ and T₃, differentiate the work expression with respect to a. The slope T₃/a² − T₁ vanishes at a = √(T₃/T₁). The second derivative is negative. Positive heat addition and compression require 1 < a < T₃/T₁. Within that interval efficiency increases with a even after net work peaks. As a approaches its upper bound the heat added and net work both approach zero. At that endpoint their ratio is undefined.')),
+    {title:'Will the ideal shaft output survive component losses?',steps:[
+      {text:'A simple Brayton plant runs between compressor inlet 300 K and turbine inlet 1000 K. Choose a common pressure ratio giving an isentropic compressor temperature ratio of 2. Use k = 1.4 and cₚ = 1 kJ/(kg·K). Assume adiabatic machines, no pressure losses and negligible changes in speed and height.'},
+      {text:'For the ideal comparison, the pressure ratio is about 11.31. Compression ends at 600 K and expansion at 500 K. Gross output of 500 kJ/kg leaves 200 kJ/kg after compression.',
+        math:'r_p=2^{1.4/0.4}'},
+      {text:'Keep both inlet temperatures and the pressure ratio. With compressor efficiency 0.80 and turbine efficiency 0.90, input rises and output falls.',
+        math:'w_c=300/0.80=375,\\qquad w_t=0.90(500)=450\\quad(\\mathrm{kJ/kg})'},
+      {text:'Only 75 kJ/kg remains for export. Check by heat transfer. The actual outlets are 675 and 550 K, so the heater supplies 325 kJ/kg and the cooler rejects 250 kJ/kg.'}
+    ]}
   ],
   worked:[
     ex('Recover the Otto states','Take T₁ = 300 K, r = 8, k = 1.4 and T₃ = 1800 K. Estimate T₂, T₄ and thermal efficiency.',[

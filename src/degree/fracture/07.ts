@@ -22,6 +22,13 @@ def life(a, b):
     return round(2*(1/sqrt(a)-1/sqrt(b))/c)
 print(life(0.001, 0.002), life(0.002, 0.003))`,output:'332671 147379',explain:'The second millimetre grows faster. The crack starts it at a larger stress intensity range.'}},
       ]},
+    {title:'Which growth exponent gives equal cycles for equal size ratios?',steps:[
+      {text:'Use an illustrative open-crack fit with m = 2, Y = 1.10, tensile stress range 110 MPa and stress ratio 0.10. In the specified regime, da/dN in m/cycle equals 2 × 10⁻¹⁰ times the square of ΔK entered in MPa·√m.'},
+      {text:'For depths from 0.90 to 3.60 mm the intensity range rises from 6.43 to 12.87 MPa·√m. This lies within a stipulated fit from 6 to 13 at that ratio. Peak intensity reaches 14.30 MPa·√m, below a separate exercise cutoff of 15.'},
+      {text:'Squaring the square root of depth gives a rate proportional to depth. Divide by a before integrating.',
+        math:'\\begin{aligned}\\frac{da}{dN}&=Ha,\\quad H=2\\times10^{-10}\\pi(1.10\\times110)^2\\\\N&=\\frac{\\ln(a_f/a_0)}{H}\\end{aligned}'},
+      {text:'Here H ≈ 9.1992 × 10⁻⁶ per cycle. Each doubling takes about 75,349 cycles. The second covers twice the distance at twice the corresponding rates. A log of the ratio also keeps the argument dimensionless.'}
+    ]},
     {title:'Select an endpoint before integrating',steps:[
         {text:'An endpoint may be an inspection threshold, a geometric limit, a limit on nominal section stress, a calibrated maximum growth rate or an intensity criterion. Check which occurs first. Data from an intermediate regime cannot by themselves predict through final rapid fracture.'},
         {text:'Small cracks and growth near threshold can deviate from a long-crack power law. At high peak intensity, growth may accelerate beyond the calibrated curve. A change of stress ratio or an overload may alter later closure and invalidate a simple sequence-independent prediction.'},

@@ -18,7 +18,13 @@ export default {
     s('Include repeated exposure',
       t('Represent each short exposure train at a given spot by a temperature jump j. Between passes let the remaining fraction of that excess be r. Track the peak just after each encounter.',String.raw`\theta^+_{n+1}=r\theta^+_n+j,\qquad \theta^+_{\infty}=\frac{j}{1-r},\quad 0\le r<1`),
       t('From a cold start the first three peaks are j, j(1 + r) and j(1 + r + r²). Summing this geometric progression gives a peak of j(1 − rⁿ)/(1 − r) on pass n. A single pass can satisfy the requirement while repeated retries exceed it. Estimate r from the shortest allowed interval. A different material or a stopped carriage under the light creates a different heat input.'),
-      t('Carry three constraints into the exposure choice. The reader study supplies a lower useful signal, motion limits integration time and heating bounds the dose deposited at a location. Changing optical efficiency can move all three.'))
+      t('Carry three constraints into the exposure choice. The reader study supplies a lower useful signal, motion limits integration time and heating bounds the dose deposited at a location. Changing optical efficiency can move all three.')),
+    {title:'A retry after two different cooling intervals',steps:[
+      {text:'For one patch, use three idealized, instantaneous 1 K heat inputs above an initially uniform sheet temperature. Between the first two encounters half the excess remains. Between the next two, four fifths remains. The patch cools monotonically between encounters.'},
+      {text:'Label each input by its age at the third peak. The first has survived both waiting periods, the second only the shorter one. The third arrives in full.',
+        math:'\\theta_3=(0.5)(0.8)+0.8+1=2.2\\ \\mathrm K'},
+      {text:'Reverse the two waits and the third peak becomes 1.9 K. The second peak in that ordering is 1.8 K. The same total waiting time can give a different highest temperature. This example assumes one cooling law with the longer wait giving the smaller retained fraction. Check every peak for a proposed schedule.'}
+    ]}
   ],
   worked:[
     ex('Account for idle demand','A source draws 45 W during 0.40 ms pulses at 500 Hz and 5 W between them. Find its average input during a 12 s acquisition and total electrical energy.',[

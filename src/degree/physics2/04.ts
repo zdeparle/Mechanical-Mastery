@@ -31,6 +31,9 @@ export default {
           text: 'Use ε₀ ≈ 8.85 × 10⁻¹² F/m. The relative permittivity κ is dimensionless. A moving plate can change the gap, overlap area or fraction filled by a dielectric. The simple expression assumes a uniform gap and full overlap over A.',
         },
         {
+          text: 'If two materials occupy side-by-side patches spanning the full gap, each patch sees the same plate voltage. If instead they form layers stacked across the gap, the individual drops add to the plate voltage. With no free charge on the internal interface and negligible edge effects, each layer has the same εE normal to the plates. The first arrangement acts in parallel, the second in series.',
+        },
+        {
           text: 'Parallel capacitors share the same voltage, so their charges add. Series capacitors with initially neutral isolated intermediate nodes carry equal charge magnitudes while voltages add.',
           math: String.raw`C_{\parallel}=\sum_i C_i,\qquad \frac{1}{C_{\rm series}}=\sum_i\frac{1}{C_i}`,
         },
@@ -42,6 +45,13 @@ export default {
         {
           text: 'Adding a small charge dq at intermediate voltage q/C requires work (q/C)dq. Integrate from zero to Q for fixed geometry. The resulting field energy has three equivalent forms.',
           math: String.raw`U=\frac{Q^2}{2C}=\frac12 QV=\frac12 CV^2`,
+        },
+        {
+          text: 'Consider two fixed capacitors, each with a marked terminal. Join the marked terminals through a resistor and the two unmarked terminals together, with no external source. At equilibrium both voltages equal V, measured from the marked side relative to the other. Conserve signed charge on the connected marked side.',
+          math: String.raw`C_1V_1+C_2V_2=(C_1+C_2)V`,
+        },
+        {
+          text: 'A 9 nF capacitor initially at +4 V sharing with an uncharged 3 nF capacitor gives 36 nC on 12 nF, hence +3 V. The field energy falls from 72 nJ to 54 nJ. The resistor dissipates the missing 18 nJ during the redistribution. Reversing a charged capacitor would change its signed term in the charge balance.',
         },
         {
           text: 'For an isolated charged capacitor, Q stays fixed. Increasing C lowers both the voltage magnitude and the stored energy. The energy released in a lossless change equals the work of electrical attraction on the moving parts. For an ideal voltage source held at fixed V, the same change draws more charge and raises stored energy.',

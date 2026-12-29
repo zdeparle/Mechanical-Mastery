@@ -19,7 +19,13 @@ export default {
     s('Challenge recovery as well as detection',
       t('In a software replay, issue a fault just before the last exposure, immediately after the last exposure and during verification. Delay a completion message from an abandoned attempt until a replacement has started. The visible outcome and saved record should agree.'),
       t('Protect file identity against repeat notifications. A duplicate completion for the same job and attempt should have the same effect as one completion. A repeat write for the same attempt and identical content can return the existing record. A write with a different image under that same identity is a conflict, even if it contains the correct number of rows. A timeout does not establish whether the receiving system actually stored a job.'),
-      t('Keep imaging quality interlocks separate from claims about physical protection. This state model governs simulated file acceptance. No simulated stop flag establishes safe human access to real machinery.'))
+      t('Keep imaging quality interlocks separate from claims about physical protection. This state model governs simulated file acceptance. No simulated stop flag establishes safe human access to real machinery.')),
+    {title:'Rehearse every ordering that the log permits',steps:[
+      {text:'A fictional controller records three events within one coarse clock tick. A row closes, its file is verified and a fault is latched. Verification must follow row closure. There is no reliable order between either event and the fault. Any fault in this tick invalidates the job in this exercise.'},
+      {text:'Call the events C, V and F. The constraint leaves three possible orders. In which one would immediate acceptance on V get ahead of the latch?',
+        math:'FCV,\\qquad CFV,\\qquad CVF'},
+      {text:'In CVF the record can escape before the fault is visible. Hold the result pending until the tick closes and all three sources have reported their status for that tick. That rule needs a defined response to a missing report. Replay each order and a lost report in the model, checking that no invalid file is released.'}
+    ]}
   ],
   worked:[
     ex('Compute a timeout','A missing message is declared stale after 12 ms of age. A monitor then checks every 5 ms and requires two consecutive stale checks. A further 3 ms is allowed for response. Bound delay from the last valid message.',[

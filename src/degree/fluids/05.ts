@@ -15,6 +15,14 @@ export default {
       t('Volume flow Q integrates the velocity component normal to a section. Define U = Q/A as a signed average of normal velocity along the chosen direction. With no reverse flow through the section, its magnitude is the mean normal speed. If some fluid flows backward, those regions subtract from net discharge. If density is uniform across the section, mass flow is ρQ. With density variation, integrate the product ρuₙ.'),
       t('For axisymmetric flow through a circular pipe, each thin annulus has area 2πr dr. The centerline receives little area weight. For example, the region r ≤ R/2 covers only one quarter of the disk. For the profile below, using s = r/R gives U = 2uc∫₀¹(1 − s²)s ds = 2uc(1/2 − 1/4). A parabolic profile illustrates how a single central reading can misrepresent the total.',String.raw`Q=2\pi\int_0^R u(r)r\,dr,\qquad u=u_c(1-r^2/R^2)\ \Longrightarrow\ U=\frac{u_c}{2}`),
       t('Mean speed reproduces the mass flow for uniform density. An integral involving speed squared or cubed generally needs a different correction. Save the original profile for momentum and energy calculations.')),
+    {title:'Can a moving plane pass zero net volume but carry net mass?',steps:[
+      {text:'A circular sampling plane of radius R = 0.10 m moves downstream at 2 m/s. Its positive normal points downstream. At this instant the gas has normal speed 4(1 − z) m/s and density 1 + z kg/m³, where z = (r/R)².'},
+      {text:'The plane overtakes gas near the rim. Use relative normal velocity on each ring. Squared radius gives equal area to equal increments of z.',
+        math:'u_{\\rm rel}=2-4z,\\qquad 2\\pi r\\,dr=\\pi R^2\\,dz'},
+      {text:'Volume crossing in each direction balances. The denser outer gas carries more mass per unit volume, so the mass integral retains a negative residual.',
+        math:'\\begin{aligned}Q_{\\rm rel}&=\\pi R^2\\int_0^1(2-4z)\\,dz=0\\\\\\dot m&=\\pi R^2\\int_0^1(1+z)(2-4z)\\,dz\\\\&=-\\pi R^2/3\\approx-0.01047\\ \\mathrm{kg/s}\\end{aligned}'},
+      {text:'A single density times the net volume flow would miss the entire mass transfer. The negative sign means net crossing opposite the chosen normal.'}
+    ]},
     s('Move from a device balance to a pointwise law',
       t('For a fixed volume, convert the surface flux into an integral of its divergence. If the mass balance holds for every sufficiently small volume in a smooth field, its integrand vanishes.',String.raw`\partial_t\rho+\nabla\cdot(\rho\mathbf{u})=0,\qquad \frac{D\rho}{Dt}+\rho\nabla\cdot\mathbf{u}=0`),
       t('In incompressible motion a parcel keeps its density. For positive density that condition gives zero divergence. Density can still differ between parcels. A uniform, constant-density liquid permits direct cancellation of density in the mass balance.'),

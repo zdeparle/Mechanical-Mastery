@@ -50,6 +50,9 @@ export default {
           text: 'In row echelon form, zero rows sit at the bottom and pivots move strictly right as rows descend. Back-substitute from the last nonzero equation. To reach reduced row echelon form, also make pivots one and clear entries above them.',
         },
         {
+          text: 'If a pivot depends on an unknown calibration value, mark the values making it zero before dividing. For example, suppose elimination leaves h y = 2h. Every nonzero h gives y = 2. At h = 0 the row reads 0 = 0. For h y = 2 instead, h = 0 gives a contradiction. Substitute the exceptional value into the full system and look for another pivot before deciding whether y is free.',
+        },
+        {
           text: 'The reduced form is unique for exact data even when elimination routes differ. For instance, the echelon equations x + 2y + z = 5 and 2y − 4z = 6 first give y − 2z = 3 after division. Subtract twice this new row from the first to get x + 5z = −1. Now z is free, and both leading variables can be read in terms of it. Early rounding can turn a nearly redundant constraint into a misleading pivot or erase a small inconsistency.',
         },
       ],

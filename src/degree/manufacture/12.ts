@@ -22,6 +22,12 @@ export default {
         {text:'Potential capability compares the full specification width with six standard deviations. The centering-sensitive index counts the smaller distance from the mean to either specification in units of three standard deviations.',math:String.raw`C_p=\frac{U-L}{6\sigma},\qquad C_{pk}=\min\left(\frac{U-\mu}{3\sigma},\frac{\mu-L}{3\sigma}\right)`},
         {text:'At the midpoint the indices agree. Moving the mean to a limit drives the second index to zero. A mean outside the interval yields a negative value. A fitted index still needs uncertainty and distribution checks before supporting a forecast of nonconforming production.'},
       ]},
+    {title:'What a symmetric histogram can conceal',steps:[
+      {text:'Two fixtures make equal numbers of parts. Relative to target, the first fixture has mean −6 µm and the second +6 µm. Each has standard deviation 2 µm. Treat these as stable population values within each fixture. The specification is ±12 µm.'},
+      {text:'The pooled mean is zero. To obtain the mean squared deviation from target, add each fixture’s variance to the square of its own mean error and then average the results.',
+        math:'\\sigma_{\\rm pool}^2=\\tfrac12(4+36)+\\tfrac12(4+36)=40\\ (\\mu\\mathrm m)^2'},
+      {text:'The near-side capability index for each fixture is 6 divided by 6, or 1. Pairing the pooled mean with a single fixture’s within-process deviation would falsely give 2. Plot the fixtures separately. Their centers suggest opposite corrections. A common offset would move one farther from target.'}
+    ]},
   ],
   worked:[
     {title:'A signal without a failed part',prompt:'A stable baseline in micrometers of deviation has mean 10 and average four-piece range 8. Use A₂ of 0.729, D₃ of 0 and D₄ of 2.282. A fresh subgroup reads 14, 16, 18 and 20. Individual limits are 0 to 30. Is there a signal?',

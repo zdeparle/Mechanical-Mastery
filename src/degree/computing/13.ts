@@ -10,6 +10,8 @@ export default {
     s('Decide which way the instrument is being calibrated',
       t('A fixture applies reference displacements x in mm. A transducer reports force y in N. Suppose uncertainty in x is negligible relative to scatter in y, the readings are independent and their variances are similar. Fit the expected force as a function of the imposed displacement.'),
       t('Choose the intercept a and slope b that minimize the sum of squared vertical residuals. A positive residual means a measured force above the line. The intercept carries units of N and the slope carries N/mm.',String.raw`r_i=y_i-a-bx_i,\qquad S(a,b)=\sum_i r_i^2`),
+      t('To see why the fit passes through the means, hold a trial slope fixed and form zᵢ = yᵢ − bxᵢ. Choosing the intercept is now a question about one constant. Split each difference into its deviation from the mean plus a common offset. The cross term vanishes because the deviations sum to zero.',String.raw`\sum_i(z_i-a)^2=\sum_i(z_i-\bar z)^2+n(\bar z-a)^2`),
+      t('The last term has its unique minimum at a = z̄. After substituting that mean, the sum of squares is a quadratic in b. Its leading coefficient is the sum of squared deviations of x. When that coefficient is positive the stationary point is a minimum. The derivative calculation below gives the same result by varying one coefficient at a time.'),
       t('At a minimum, ∂S/∂a = −2Σrᵢ and ∂S/∂b = −2Σxᵢrᵢ must both vanish. The first condition puts the line through the mean point. Substitute a = ȳ − bx̄ into the second and subtract x̄Σrᵢ = 0 to obtain a centered product sum. A unique slope requires at least two distinct settings.',String.raw`b=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},\qquad a=\bar y-b\bar x`)),
     s('Fit once, then examine each miss',
       py('These readings are in N at displacements of 0, 1, 2 and 3 mm. Predict the fitted intercept and slope in that order.',
@@ -29,6 +31,7 @@ print([round(r, 2) for r in residual])`,'[0.2, -0.6, 0.6, -0.2]','They sum to ze
       t('Root mean square error on these four fitted observations is √(0.8/4) ≈ 0.447 N. An estimate of the noise standard deviation under the straight-line assumptions instead uses two remaining degrees of freedom, giving √(0.8/2) ≈ 0.632 N. Name the denominator when reporting either number.')),
     s('Reserve a check before fitting',
       t('Keep an independent calibration run separate while choosing the model. A sequence of positive, negative and positive residuals across the range can suggest curvature. A systematic difference between loading and unloading at the same setting suggests path dependence. Plot or tabulate both displacement order and acquisition order.'),
+      t('Suppose three candidate lines were fitted using the same training run. An engineer chooses the line with the smallest maximum miss on a second run. That second run now informs the choice. Keep its record for comparison, freeze the choice and use a new run to check how well the selected line predicts.'),
       t('The prediction target matters. Rearranging a force-on-displacement line may be useful for inverse calibration, but it does not generally give the least-squares fit of displacement on force. If both reference and response are noisy, reconsider the error model.'))
   ],
   worked:[

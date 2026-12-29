@@ -17,6 +17,14 @@ export default {
         {text:'For a unipolar cycle with nearly constant current, estimate each segment’s slope using the mean current in the resistive drop. Multiply the positive slope by on-time to get approximate peak-to-peak ripple.',math:String.raw`\Delta i_{\rm pp}\approx \frac{(V-E-R\bar i)D}{fL}=\frac{VD(1-D)}{fL}`},
         {text:'When ripple is large, propagate each constant-voltage interval exactly. Its equilibrium is the current approached if that state persisted. Let a and b be the decay factors during the on and off intervals. With constant-state equilibrium currents A and B, a cycle starting at i₀ reaches i₁ = ai₀ + (1 − a)A and then i₂ = bi₁ + (1 − b)B. Requiring i₂ = i₀ gives i₀ = [b(1 − a)A + (1 − b)B]/(1 − ab).',math:String.raw`i_{\rm end}=i_\infty+(i_{\rm start}-i_\infty)e^{-R\Delta t/L},\qquad i_\infty=(v-E)/R`},
       ]},
+    {title:'What happens if the return path blocks reverse current?',steps:[
+      {text:'A drive simulation alternates +12 V and zero for equal intervals of (ln 2) ms. Back EMF is +5 V, winding resistance 2 Ω and inductance 2 mH. Each interval halves the distance to its equilibrium current. Compare reversible current with a return path that opens at the first zero during the off interval.'},
+      {text:'With both signs allowed, the equilibria are +3.5 and −2.5 A. The periodic endpoint equations give a negative starting current.',
+        math:'i_1=0.5i_0+1.75,\\quad i_0=0.5i_1-1.25\\ \\Rightarrow\\ (i_0,i_1)=(-0.50,1.50)\\ \\mathrm A'},
+      {text:'With reverse current blocked, try starting from zero. The positive interval now ends at 1.75 A. During recirculation find when current first vanishes.',
+        math:'0=-2.5+4.25e^{-t/(1\\ \\mathrm{ms})}\\ \\Rightarrow\\ t\\approx0.531\\ \\mathrm{ms}'},
+      {text:'The remaining 0.163 ms has zero current, confirming the assumed start. With the path open the motor terminals see the back EMF. Treating the entire off interval as zero voltage would mispredict the peak.'}
+    ]},
     {title:'Ask where braking energy goes',steps:[
         {text:'When motor terminal power is negative, the drive can absorb energy, return it to a source or charge a DC-link capacitor. A source that supplies current need not accept reverse power. An assumed negative motor power alone cannot establish a safe bus voltage.'},
         {text:'As an idealized test, suppose a known returned energy W reaches only a capacitor C initially at V₀. The energy increase predicts its final voltage. Compare this with a stated exercise limit and identify the unmodeled destinations of energy.',math:String.raw`V_f=\sqrt{V_0^2+2W/C}`},

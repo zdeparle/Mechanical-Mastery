@@ -17,6 +17,13 @@ export default {
         {text:'Assume a common target population and independent censoring, possibly after conditioning on relevant operating differences. When recorded times tie, specify the convention. Here failures at a given time are counted before scheduled censoring at that time.'},
         {text:'A survival step continuing to the final observation does not establish survival beyond the window. The median may be unobserved when the estimated curve stays above one half.'},
       ]},
+    {title:'When does a surviving unit enter the risk set?',steps:[
+      {text:'Use operating age, with one defined failure endpoint. Units A and B are followed from new. A fails at 40 h and B is independently withdrawn at 100 h. C enters observation at age 60 h after surviving to entry and fails at age 80 h. Assume independent entry timing apart from required survival.'},
+      {text:'At age 40 only A and B are under observation. C joins later. At 80 h the two at risk are B and C. Use the product-limit estimator with this delayed entry.',
+        math:'\\widehat S(80)=(1-1/2)(1-1/2)=0.25'},
+      {text:'Counting C from age zero would credit it with guaranteed early survival because of how it was selected. The resulting estimate would be one third.'},
+      {text:'A different protocol installing C new on calendar day 60 and recording all its operating ages would include C in the age-40 risk set. Staggered installation and first observing a used survivor have different implications.'}
+    ]},
     {title:'Test a constant-rate alternative',steps:[
         {text:'For the exponential model S(t) = exp(−λt), the hazard is constant. A failure contributes λ exp(−λtᵢ) to the lifetime likelihood, while a right-censored observation contributes exp(−λtᵢ). Under independent censoring the factors for the censoring mechanism can be separated.'},
         {text:'With d failures and total observed unit exposure Tₑ, the rate-dependent log likelihood is d ln λ − λTₑ. For d > 0 the derivative d/λ − Tₑ vanishes at λ = d/Tₑ. Its slope is negative there, giving a maximum. Count exposure from both failed and censored units. If no failures occur the fitted boundary value zero still leaves substantial uncertainty about positive rates.',math:String.raw`L(\lambda)\propto\lambda^d e^{-\lambda T_e},\qquad \widehat\lambda=\frac{d}{\sum_i t_i}`},

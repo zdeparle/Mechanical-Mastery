@@ -18,7 +18,13 @@ export default {
     s('Choose what to learn next',
       t('Uncertain ratings make a band around the score gap. A conservative lower gap combines the lower ratings for B with the upper ratings for A when those extremes can coexist and weights are nonnegative.'),
       t('If the lower gap remains positive over the credible weights, the preference survives those assumptions. Otherwise look for a test that can move the decision. With a linear gap on a closed weight interval the extrema are at the two endpoints.',String.raw`D_{\min}=\min\{D(w_{\mathrm{lo}}),D(w_{\mathrm{hi}})\}`),
-      t('A close ranking can wait for evidence. A failed mandatory row needs a design change. Record the favored option, the runner-up and a specific observation that would reopen selection.'))
+      t('A close ranking can wait for evidence. A failed mandatory row needs a design change. Record the favored option, the runner-up and a specific observation that would reopen selection.')),
+    {title:'Choose without inventing a probability',steps:[
+      {text:'Two concepts have passed the technical screen. Under a quiet schedule, A scores 84 and B scores 76. Under a heavy schedule, A scores 58 and B scores 72. The same value scale applies in both settings. Nobody has a defensible forecast of their frequencies.'},
+      {text:'A client asks to minimize the largest loss relative to the best available choice in each schedule. Subtract each score from the best score in its own column.',
+        math:'r_A=(0,14),\\qquad r_B=(8,0)'},
+      {text:'B limits this regret to eight points. A limits it to fourteen. If the client instead expected quiet service four days out of five and valued the mean, A would win with 78.8 against 75.2. Put the client’s decision rule beside the table. A change in that rule can explain a different recommendation.'}
+    ]}
   ],
   worked:[
     ex('Build a service scale','Give 100 points at 60 s and zero at 100 s, linear between. Compare predicted service times of 70 and 82 s.',[

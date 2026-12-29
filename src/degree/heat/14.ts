@@ -18,7 +18,15 @@ export default {
     s('Reserve a test for the decision',
       t('For a case with heat capacity C, negligible package storage and the same power path, C dTs/dt = −F(Ts). Near equilibrium Te, write the disturbance as θ = Ts − Te. Because F(Te) = 0, the first-order balance is C dθ/dt ≈ −F′(Te)θ. The tangent slope of the loss curve controls this response. It generally differs from the steady secant coefficient times area.',String.raw`\tau_{\rm local}=\frac{C}{A(h+4\varepsilon\sigma T_e^3)}`),
       t('A large power step may need the nonlinear equation integrated over time. A short pulse may heat a package faster than a case sensor can respond. Use a second thermal mass if their separation changes on the time scale of interest.'),
-      t('Declare the upper temperature limit, operating conditions and measurement allowance before opening the test record. Compare the prediction to independent observations and preserve the failures. A margin smaller than the stated uncertainty cannot support a confident pass.'))
+      t('Declare the upper temperature limit, operating conditions and measurement allowance before opening the test record. Compare the prediction to independent observations and preserve the failures. A margin smaller than the stated uncertainty cannot support a confident pass.')),
+    {title:'Could a junction exceed its limit between samples?',steps:[
+      {text:'A large cold plate holds a case at 325 K. Its only package has heat capacity 12 J/K and a 0.50 K/W path to the case. The package starts in equilibrium at 10 W, jumps to 50 W for 6 s and returns to 10 W. Its junction must stay at or below 342 K. A logger samples that junction at 0 and 10 s.'},
+      {text:'The initial junction temperature is 330 K. During the pulse the new equilibrium is 350 K and the package time constant is 6 s. The junction temperature stays continuous.',
+        math:'T_j(t)=350-20e^{-t/6}\\quad(0\\le t\\le6\\ \\mathrm s)'},
+      {text:'The model reaches 342 K at 6 ln(20/8) ≈ 5.50 s and peaks at 342.64 K. Use that peak as the next initial condition.',
+        math:'T_j(10)=330+(342.64-330)e^{-4/6}\\approx336.49\\ \\mathrm K'},
+      {text:'Both recorded samples pass. The calculated peak fails. A synchronized measurement near the end of the pulse would test this prediction directly.'}
+    ]}
   ],
   worked:[
     ex('Separate a local drop from a shared case rise','A case is at 320 K. It dissipates 55 W total, of which 20 W comes through a device with a 0.70 K/W path to the case. Estimate its hot spot.',[

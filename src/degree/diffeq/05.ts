@@ -53,6 +53,15 @@ export default {
         },
       ],
     },
+    {title:'Carry variation of parameters through both integrals',steps:[
+      {text:'For normalized time t ≥ 0, start with y and y′ both zero. The input below contains a reciprocal, so a polynomial times an exponential offers no obvious finite trial.',
+        math:'y\'\'+2y\'+y=\\frac{e^{-t}}{1+t}'},
+      {text:'The repeated root gives y₁ = exp(−t) and y₂ = t exp(−t). In the Wronskian the two terms containing t cancel, leaving W = exp(−2t). Substitute the forcing into the two rate formulas.',
+        math:'u_1\'=-\\frac{t}{1+t},\\qquad u_2\'=\\frac{1}{1+t}'},
+      {text:'Integrate each from zero so the coefficient functions start at zero. The first integrand is −1 + 1/(1 + t).',
+        math:'\\begin{aligned}u_1&=-t+\\ln(1+t),\\qquad u_2=\\ln(1+t)\\\\y&=e^{-t}\\big[(1+t)\\ln(1+t)-t\\big]\\end{aligned}'},
+      {text:'For a direct check call the bracket z. Then z(0) = z′(0) = 0 and z″ = 1/(1 + t). Substituting y = exp(−t)z makes the left side exp(−t)z″, exactly the input. At t = 1 the response is about 0.1421.'}
+    ]},
     {
       title: 'Find what survives after the transient decays',
       steps: [

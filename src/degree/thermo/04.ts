@@ -15,6 +15,14 @@ export default {
       t('A piston of area A moving outward by dx sweeps volume A dx. A uniform boundary pressure pb produces normal force pb A. Their product gives the incremental work by the gas. Use pressure acting at the moving interface.',String.raw`\delta W_b=p_b A\,dx=p_b\,dV,\qquad W_b=\int_{V_1}^{V_2}p_b\,dV`),
       t('For a quasistatic frictionless process the gas passes through near-equilibrium states and the gas pressure can supply the integrand. A fast expansion can have strong gradients. Two endpoint pressures do not determine an arbitrary path.'),
       t('Absolute pressure includes work displacing the atmosphere. If a net actuator force is computed with gauge pressure, it excludes that part. Be clear whether the question asks for total gas work or the part available beyond the atmosphere.')),
+    {title:'Should the logger average pressure over time or travel?',steps:[
+      {text:'For two seconds a piston moves outward. At time t in seconds its speed is 0.30t m/s and the mean absolute pressure on its moving face is 100 + 50t kPa. Area is 0.010 m². The gas receives 0.50 kJ as heat. The piston is the only work connection.'},
+      {text:'Equal time samples sweep different volumes. Multiply pressure by volume rate first. A kilopascal times a cubic meter per second gives a kilowatt.',
+        math:'W_b=\\int_0^2(100+50t)(0.010)(0.30t)\\,dt=1.00\\ \\mathrm{kJ}'},
+      {text:'The piston travels 0.60 m. Using the 150 kPa time average gives only 0.90 kJ because the high-pressure part covers more travel.',
+        math:'\\Delta V=(0.010)(0.60)=0.0060\\ \\mathrm{m^3}'},
+      {text:'The gas loses 0.50 kJ of total energy. To attribute the full change to internal energy, first check changes in bulk motion and elevation.'}
+    ]},
     s('Keep the transfers separate from storage',
       t('Draw one arrow for each crossing. Write its sign under the convention, then sum all work contributions algebraically. An electric heater inside the boundary receives electrical work from external leads. Draw the boundary around the gas alone and energy from the heater surface can instead enter as heat.'),
       t('Over a complete cycle every state property returns to its initial value, giving Qnet = Wnet. For a simple closed piston cycle with only boundary work, the signed enclosed area on a pressure–volume plot gives net work.'),

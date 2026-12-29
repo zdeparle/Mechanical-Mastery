@@ -46,6 +46,13 @@ export default {
           text: 'For a two-level factor coded −1 and +1, the predicted high-minus-low contrast spans two coded units. At fixed z the x contrast is 2(b₁ + b₃z). A single main coefficient cannot describe both settings if b₃ differs from zero.',
         },
         {
+          text: 'For an intercept, x, z and xz at all four combinations of −1 and +1 with equal replication, multiply the two main columns row by row to obtain the interaction column. Every pair of different columns has zero dot product. Each column has squared length n. The normal equations therefore give the coefficient of any column c directly.',
+          math: String.raw`\hat b_c=\frac{\sum_i c_i y_i}{n}`,
+        },
+        {
+          text: 'In order (−,−), (+,−), (−,+), (+,+), take responses 10, 16, 8 and 18 N. The product column is (+,−,−,+). Its coefficient is (10 − 16 − 8 + 18)/4 = 1 N. The fitted intercept is 13 N and the x and z coefficients are 4 and 0 N. These four observations determine the four coefficients exactly, leaving no independent residual degrees of freedom.',
+        },
+        {
           text: 'If one predictor is a linear combination of the others and the intercept, separate coefficients cannot be identified. Strong but imperfect correlation makes the determinant SxxSzz − Sxz² small relative to SxxSzz, amplifying coefficient uncertainty even if predictions near the observed combinations remain precise.',
         },
         {
@@ -71,6 +78,9 @@ print(changes)`,
         {
           text: 'Under independent normal errors with common variance and the reduced model as null, compare the statistic below with an F reference at q and n − p degrees of freedom. Use exactly the same observations in both fits.',
           math: String.raw`F=\frac{(\mathrm{SSE}_{R}-\mathrm{SSE}_{F})/q}{\mathrm{SSE}_{F}/(n-p)}`,
+        },
+        {
+          text: 'Dropping one column orthogonal to all retained columns leaves their fitted coefficients unchanged. Its fitted contribution moves into the residual. Because the original residual is orthogonal to the dropped column, the increase in residual sum of squares is the column’s squared length times its squared coefficient. Unequal replication can destroy this shortcut. Use the two actual fits when orthogonality fails.',
         },
         {
           text: 'Inspect residual patterns, unusual predictor combinations and dependence on run order. A high-leverage point is unusual in the predictor space. Investigate how much its inclusion changes the fit before deciding whether it is influential.',

@@ -23,6 +23,13 @@ export default {
         {text:'A smaller starting flaw or lower growth coefficient can both lengthen the predicted growth interval. A missed indication can leave several of these histories possible. Compare actual inspection capability for each plausible size and orientation before attributing a missed inspection to an individual.'},
         {text:'Close the review with evidence priorities. State which observations can be made on existing records, which require comparison specimens and which recommendations need separate approval. A calculated remaining interval in a teaching case never authorizes continued operation.'},
       ]},
+    {title:'Which crack measurement tests the fitted history?',steps:[
+      {text:'A synthetic coupon has a measured depth of 1.00 mm initially and 4.00 mm after 12,000 cycles. Treat these two readings as exact for fitting. Assume an open crack, constant stress range and geometry factor, and a cubic propagation law valid over the interval.'},
+      {text:'Use a in millimeters and set z equal to its reciprocal square root. Under this law z falls linearly with cycle count. The two readings fix that line without needing the separate growth coefficient.',
+        math:'z(0)=1.00,\\quad z(12000)=0.50,\\quad z(6000)=0.75\\ \\mathrm{mm}^{-1/2}'},
+      {text:'The midpoint prediction is 1/0.75² ≈ 1.778 mm. A separate observation at 6000 cycles gives 2.00 ± 0.04 mm with a bounded error. Even the smallest compatible reading exceeds the prediction.'},
+      {text:'One constant coefficient cannot reconcile all three records under the assumptions. Check load history, crack-front definition and measurement alignment before choosing a new law. Refitting with the middle observation would consume its independence as a test.'}
+    ]},
   ],
   worked:[
     {title:'Evaluate a proposed force spike',prompt:'A nominal section of 80 mm² has a yield strength of 500 MPa. The largest recorded force is 12 kN. A witness proposes an unrecorded 20 kN transient as proof that an intact section yielded uniformly.',

@@ -80,6 +80,14 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
         },
       ],
     },
+    {title:'Why might dropping a favorable result raise the lower endpoint?',steps:[
+      {text:'Five independently randomized matched comparisons yield loss reductions of 2, 3, 3, 4 and 8 W. Assume independent normal differences. Require the lower endpoint of a two-sided 95% interval for mean reduction to exceed 1.50 W. The analysis plan also checks sensitivity to excluding the final block.'},
+      {text:'Use the supplied multipliers 2.776 for five pairs and 3.182 for four. With all pairs the mean is 4 W and the squared deviations sum to 22 W².',
+        math:'L_5=4-2.776\\sqrt{\\frac{22}{4(5)}}\\approx1.089\\ \\mathrm W'},
+      {text:'Without the final pair the mean falls to 3 W and the multiplier rises. The scatter falls enough to dominate both changes.',
+        math:'L_4=3-3.182\\sqrt{\\frac{2}{3(4)}}\\approx1.701\\ \\mathrm W'},
+      {text:'Only the sensitivity calculation clears the margin. Keep the full-data decision. Investigate what made the final block different and plan an independent repeat before making a stronger claim.'}
+    ]},
   ],
   worked: [
     {

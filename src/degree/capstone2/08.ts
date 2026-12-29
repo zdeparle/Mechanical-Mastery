@@ -18,7 +18,13 @@ export default {
     s('Apply the actual requirement',
       t('The pointwise limit is 80 µm on absolute X error. Find the largest guarded magnitude across all required locations and passes. A low root-mean-square error cannot compensate for one excessive edge.',String.raw`M=80\,\mathrm{\mu m}-\max_{i,j}\left(|e_{ij}|+u_{ij}\right)`),
       t('A negative guarded margin means a pass is unproven. To establish a specific failure under the bound, show that even the smallest possible magnitude at a point exceeds the limit. Keep missing locations visible.'),
-      t('Separate interpolation claims from observations. A nine-point chart checks nine locations. A bound on the whole field between marks requires a justified spatial model or additional sampling.'))
+      t('Separate interpolation claims from observations. A nine-point chart checks nine locations. A bound on the whole field between marks requires a justified spatial model or additional sampling.')),
+    {title:'Recover the shape after a shift and a tilt',steps:[
+      {text:'At three equally spaced X positions a repeat run reports signed errors of −18, +14 and +22 µm. Another run gives −3, +24 and +27 µm. A change of seating may add a uniform shift and a term proportional to position.'},
+      {text:'Compare the middle reading with the average of the outer pair. Both a constant and a straight slope cancel from this contrast.',
+        math:'q=e_M-\\tfrac12(e_L+e_R)'},
+      {text:'The first run gives 14 − 2 = 12 µm. The second gives 24 − 12 = 12 µm. The same bow survives the seating change. Other positions could still behave differently. Retain the original signed values when checking the registration limit, since a real translation matters to the archive.'}
+    ]}
   ],
   worked:[
     ex('Find a precise error','At a right edge the three residuals are +87, +89 and +88 µm. The comparison bound is 4 µm per reading.',[

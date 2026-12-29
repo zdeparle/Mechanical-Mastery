@@ -28,6 +28,13 @@ export default {
           text: 'The cross product determines the direction. For a straight wire on the z axis carrying current toward +z, consider a point on the positive x axis. Every element has a positive x separation from wire to point, so dℓ × R points along +y. Reversing current reverses the entire field.',
         },
         {
+          text: 'At the center of a circular arc of radius a in the xy plane in vacuum, each element contributes along the same normal. A small change dφ in angle corresponds to arc length a|dφ|. Count angles in radians, positive counterclockwise as seen from +z. Use positive I along the current and give the swept angle α its sign.',
+          math: String.raw`B_z(0)=\frac{\mu_0 I}{4\pi a}\int_0^\alpha d\phi=\frac{\mu_0 I\alpha}{4\pi a}`,
+        },
+        {
+          text: 'A radial segment that stops short of the center contributes zero there because its tangent and the vector to the center are collinear. Other return paths can contribute. For one complete counterclockwise circle, α = 2π recovers μ₀I/(2a).',
+        },
+        {
           text: 'For a thin circular loop of radius a, collect the field on its axis at distance z from the center. All elements are equally far away. The tangent current element is perpendicular to R, so the cross-product magnitude with R̂ is dℓ. Transverse contributions cancel in pairs. The surviving axial projection contributes a factor a/√(a² + z²).',
         },
         {

@@ -23,6 +23,14 @@ export default {
         {text:'If a clean transition arrives just before sampling, the Nth asserted sample occurs roughly N minus one intervals later. Just after sampling it can take almost N full intervals. A narrow pulse may never qualify.',math:String.raw`(N-1)T_s\le t_{\rm qualify}-t_{\rm edge}\le NT_s`},
         {text:'This bound starts at a clean edge with the run counter at zero, regular samples and no further processing delay. If bounce has already produced consecutive high samples, the qualifier could assert sooner after the last physical edge. Input synchronization, bounce and a delayed task can each add time. Record raw and qualified states separately for diagnosis.'},
       ]},
+    {title:'Can one qualifier reject short pulses and report in time?',steps:[
+      {text:'A simulated input starts low with zero qualifying samples. Each sampling interval lies between 0.47 and 0.53 ms. Reject every isolated high pulse lasting at most 1.25 ms. Report a persistent high within 2.28 ms of its edge, including up to 0.18 ms after the qualifying sample.'},
+      {text:'The shortest span containing N sample instants uses the minimum interval. Assume even an edge at a sample could count as high. To exclude every short pulse, make that span longer than the pulse.',
+        math:'(N-1)(0.47)>1.25\\ \\Rightarrow\\ N\\ge4'},
+      {text:'The longest recognition time includes waiting for the first high sample. At N = 4 the upper delay is 4(0.53) + 0.18 = 2.30 ms. A high starting just after a sample could miss the deadline.',
+        math:'T_{\\max}\\le\\frac{2.28-0.18}{4}=0.525\\ \\mathrm{ms}'},
+      {text:'A tighter maximum interval of 0.525 ms works if the minimum stays at 0.47 ms. Dropping to three samples would let some short pulses through.'}
+    ]},
   ],
   worked:[
     {title:'The register is one count short of the period',prompt:'A 48 MHz peripheral clock is divided by 8. A timer includes zero and its upper register value on every cycle. Find that value for a 500 μs period and test whether it fits a 12-bit register.',

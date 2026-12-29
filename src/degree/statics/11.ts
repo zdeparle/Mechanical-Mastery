@@ -28,6 +28,15 @@ export default {
       {text:'For centered weight and a purely horizontal pull, sliding requires P = μₛW and edge lift requires P = Wb/(2h). The crossover is independent of weight. Raising the handle lowers the tipping force without changing that ideal sliding threshold.'},
       {text:'If roughness is uncertain, test the range of credible coefficients. A rougher floor can increase the sliding threshold enough to make tipping govern. Weight cancels from some comparisons, while the height and footprint remain decisive.'},
     ]},
+    {title:'Which limit is reachable under a downward push?',steps:[
+      {text:'A rigid stand weighing 360 N rests on a level floor with static friction coefficient 0.40. Its centered base is 0.60 m wide in the plane of motion. At a point 0.90 m directly above the base center, increase a force P slowly in the direction (3, −4)/5. The weight acts over the base center.'},
+      {text:'The push increases both the required friction magnitude and the normal reaction. The downward component has no moment about the base center. Measure the normal offset e to the right in meters and use newtons for forces.',
+        math:'\\begin{aligned}N&=360+0.8P,\\qquad f=0.6P\\\\Ne&=0.90(0.6P)\\end{aligned}'},
+      {text:'As P increases from zero, both f/N and e increase. Reaching the friction bound would require 0.6P = 0.40(360 + 0.8P), giving P ≈ 514 N. But at that bound the required offset would already be e = 0.90 f/N = 0.36 m, beyond the 0.30 m edge.'},
+      {text:'Solve for the edge instead. At that load there must still be enough friction for rest.',
+        math:'0.54P=0.30(360+0.8P)\\quad\\Rightarrow\\quad P=360\\,\\mathrm N'},
+      {text:'At 360 N the normal is 648 N. The required friction is 216 N, below the available 259.2 N. The edge is reached first. The rigid model locates this limiting equilibrium without predicting how quickly the stand would fall or slide afterward.'}
+    ]},
   ],
   worked:[
     {title:'Keep a package stationary on an incline',prompt:'A package weighs 400 N on a slope rising 3 units in every 4 horizontal units. A cord pulls directly uphill with tension T. With μₛ = 0.250, find the range of T that permits rest. Treat the package as a particle.',steps:[

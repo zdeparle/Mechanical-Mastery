@@ -81,6 +81,12 @@ print(finish['B'], finish['C'], finish['D'])`,
         },
       ],
     },
+    {title:'An early finish on one branch can hide a late project',steps:[
+      {text:'A review needs both a calculation and a test. The calculation takes either four or ten days, equally likely. The test always takes seven days. Work starts together, with separate staff and no other constraints.'},
+      {text:'In the fast case the review starts at day seven. In the slow case it starts at day ten. Find the controlling branch in each case before weighting the outcomes.',
+        math:'E[\\max(C,7)]=\\tfrac12(7)+\\tfrac12(10)=8.5\\ \\text{days}'},
+      {text:'Replacing both durations with their means gives a seven-day plan. The calculation’s early finish cannot compensate for its late finish because the review still needs the test. If the promise is to be ready by the end of day eight, only half the cases meet it.'}
+    ]},
   ],
   worked: [
     {

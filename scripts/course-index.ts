@@ -5,6 +5,7 @@ import katex from 'katex'
 import {courses,weeksInTerm,weekId,terms,openingWeeks} from '../src/degree/catalog'
 import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
+import {publishedAddresses} from './reading-addresses'
 import {indexDerivations} from './derivation-index'
 import {publicTitle,sequence} from '../src/degree/labs/sequence'
 
@@ -25,6 +26,7 @@ const text=JSON.stringify
 let exercises=0,equations=0,examples=0,readings=0,programs=0
 const records:string[]=[]
 const topics:string[]=[]
+const sectionAddresses=publishedAddresses()
 const publications:string[]=[]
 const issued=new Set<string>()
 const live=new Set<string>()
@@ -104,11 +106,13 @@ for(const course of courses){
     for(const r of row.readings){assert(r.title&&r.lookFor&&new URL(r.url).protocol==='https:');readings++}
     const problems=row.practice.map(q=>exercise(q))
     // Index only the public titles. Omit assessment content, prompts, answers and submissions.
+    sectionAddresses.add(id,row.id,row.sections.map(s=>s.title))
     topics.push('  '+text([id,row.id,row.title,row.question,row.sections.map(s=>s.title),row.worked.map(s=>s.title),a.title])+',')
     const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,problems,former:former[id+'/'+row.id]}
     records.push('  {'+text(fields).slice(1,-1)+',read:()=>import(\'./'+id+'/'+row.id+'\').then(m=>m.default)},')
   }
 }
+sectionAddresses.finish(process.argv.includes('--write'))
 const code="// Built by scripts/course-index.ts from validated weekly lessons.\nimport type {WeekEntry} from './mark'\nexport const weeks:WeekEntry[]=[\n"+records.join('\n')+'\n]\n'
 if(process.argv.includes('--write'))writeFileSync(target,code)
 else assert(readFileSync(target,'utf8')===code,'Course index is stale. Run npm run courses:index.')

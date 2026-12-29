@@ -36,6 +36,13 @@ export default {
           math: String.raw`f'(x)\approx\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}`,
         },
         {
+          text: 'A value at time zero has neighbors at −a and +b with a and b positive. Let L and R be the secants from −a to zero and from zero to b. For quadratic motion their errors at zero are −a times half the acceleration and +b times half the acceleration. Weight each secant by the opposite interval length.',
+          math: String.raw`D(0)=\frac{bL+aR}{a+b}`,
+        },
+        {
+          text: 'For a = 0.2 s, b = 0.1 s, L = 4 m/s and R = 7 m/s, the quadratic fit gives 6 m/s. The outer secant instead gives 5 m/s at the midpoint of the outer times, −0.05 s. Both agree with constant acceleration 20 m/s².',
+        },
+        {
           text: 'Use actual timestamps. Applying equal-spacing weights to jittered data can bias the result even when each value is accurate.',
         },
       ],
@@ -80,6 +87,9 @@ print(coarse, fine, (4*fine - coarse)/3)`,
             explain:
               'For this cubic, the centered derivative is 3 + h². The extrapolation cancels the h² contribution and leaves the exact derivative.',
           },
+        },
+        {
+          text: 'For a first-order estimate the extrapolated value is twice the fine result minus the coarse one. If their separate hard error bounds are 0.12 and 0.08 in the same unit, a valid bound on this contribution is 0.32. Before calling that bound sharp, expand the two estimates back into coefficients on the original readings. A reused reading can have only one error.',
         },
         {
           text: 'An apparently perfect order from a short table can be accidental. Extrapolation combines noisy readings with signed weights. Budget their effect separately before claiming extra measured precision.',

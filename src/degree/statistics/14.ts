@@ -75,10 +75,20 @@ print(effect(a), effect(b), effect(ab))`,
           text: 'Subtract these fitted values from the observations. Residual degrees of freedom are 4r − 1 − 3 − (r − 1) = 3(r − 1). The ordinary interval formulas assume independent normal errors with common variance and additive block effects. Without within-cell replication, block-by-treatment interaction cannot be separated from residual scatter.',
         },
         {
+          text: 'In a two-block study with all four treatments in each block, suppose the fitted additive residuals in seconds are (1, −1, 0, 0) and (−1, 1, 0, 0), in matching treatment order. Each block sum and each treatment sum is zero. The residual sum of squares is 4 s², leaving three residual degrees of freedom.',
+          math: String.raw`MS_{\rm error}=\frac43\ \mathrm s^2,\qquad \widehat{\mathrm{SE}}(\widehat E_{AB})=2\sqrt{\frac{4/3}{8}}=\sqrt{\frac23}\ \mathrm s`,
+        },
+        {
+          text: 'The product-sign column has equal positive and negative counts within each block. An additive block shift therefore cancels in this contrast. For a prespecified interval, use the multiplier for three residual degrees of freedom under the assumed normal model.',
+        },
+        {
           text: 'Two levels identify a linear contrast between endpoints. No pure quadratic term can be distinguished from an intercept when a coded factor takes only ±1. Center runs can compare the common center with the average at the corners. One center setting alone cannot identify separate quadratic effects of A and B. Add settings that vary their squared values independently to separate them.',
         },
         {
           text: 'A fractional factorial deliberately omits combinations. For example, running only C = AB in a three-factor study makes the C and AB columns identical. Their effects are aliased. Plan additional runs before attributing an observed contrast to either one.',
+        },
+        {
+          text: 'An equal-weight treatment contrast describes a balanced comparison. To forecast a particular schedule, return to the cell means and weight them by the intended use frequencies. If usage differs across settings, the resulting comparison includes the change of mix. State whether the decision concerns that joint policy or a change of one factor at a common mix.',
         },
         {
           text: 'Choose a setting using the actual objective and constraints. Specify an acceptance criterion for a fresh confirmation batch in advance. Report uncertainty and unexpected outcomes even when they conflict with the favored configuration.',

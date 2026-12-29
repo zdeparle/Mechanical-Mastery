@@ -31,6 +31,13 @@ export default {
           math: String.raw`PA=LU,\qquad Ly=Pb,\qquad Ux=y`,
         },
         {
+          text: 'In a scaled system let the rows of A be (4, 2, 1), (1, 0.5, 2) and (2, 4, 3). Use load (7, 0, 7). The first pivot gives multipliers ¼ and ½. After elimination the two shorter rows have active entries (0, 7/4) and (3, 5/2). The next pivot exchanges these rows.',
+          math: String.raw`PA=\begin{bmatrix}1&0&0\\1/2&1&0\\1/4&0&1\end{bmatrix}\begin{bmatrix}4&2&1\\0&3&5/2\\0&0&7/4\end{bmatrix}`,
+        },
+        {
+          text: 'The first column of L records the exchanged order. With Pb = (7, 7, 0), forward substitution gives y = (7, 7/2, −7/4). Back substitution gives x = (1, 2, −1). Substitute that vector into the original rows to check the unpermuted load.',
+        },
+        {
           text: 'A dense factorization takes work proportional to n³. Each later triangular solve costs order n². For repeated loads with the same matrix, factor once. Forming the full inverse simply to multiply it by b generally wastes work.',
         },
         {
@@ -63,6 +70,13 @@ print(j, row)`,
           math: String.raw`\frac{\|x-\hat x\|}{\|x\|}\le\kappa(A)\frac{\|r\|}{\|b\|},\qquad \kappa(A)=\|A\|\,\|A^{-1}\|`,
         },
         {
+          text: 'A specific output may be easier to certify. For a scaled solve, let the correction equations be 2e₁ + e₂ = r₁ and e₁ + e₂ = r₂. Suppose the output is e₁ + 2e₂. Subtract the first equation from three times the second to recover that combination directly.',
+          math: String.raw`e_1+2e_2=3r_2-r_1,\qquad |e_1+2e_2|\le 3|r_2|+|r_1|`,
+        },
+        {
+          text: 'With independent residual limits of 0.02 and 0.01, the output can reach 0.05 when the first residual is −0.02 and the second is +0.01. Checking attainability distinguishes a sharp bound from a convenient overestimate.',
+        },
+        {
           text: 'A condition number bounds worst-direction amplification. A large bound is inconclusive for a specific residual. A small bound can certify the chosen numerical tolerance under the stated exact-data assumptions.',
         },
       ],
@@ -71,7 +85,7 @@ print(j, row)`,
       title: 'Get a useful certificate without an inverse',
       steps: [
         {
-          text: 'Suppose each diagonal magnitude exceeds the sum of all other entry magnitudes in that row. Let d be the smallest positive margin.',
+          text: 'Subtract the sum of the off-diagonal magnitudes from each diagonal magnitude. Let d be the smallest of all those margins. The certificate requires d > 0.',
           math: String.raw`d=\min_i\left(|a_{ii}|-\sum_{j\ne i}|a_{ij}|\right)>0`,
         },
         {

@@ -49,6 +49,13 @@ export default {
           text: 'Use pairs related by symmetry to identify the components that cancel. Opposite transverse components can vanish even though each element contributes a nonzero field. Keep the axial projection factor inside the integral if it varies.',
         },
         {
+          text: 'Place a thin rod in vacuum on the negative y axis. Label each point by its positive distance s below the origin, from a to 2a, with a > 0. Let its line density grow as λ₀s/a with λ₀ positive. A slice of length ds contributes an upward field at the origin. Its charge grows with s, but its contribution per unit length falls as 1/s.',
+          math: String.raw`E_y(0)=\int_a^{2a}\frac{k}{s^2}\,\frac{\lambda_0 s}{a}\,ds=\frac{k\lambda_0}{a}\ln 2`,
+        },
+        {
+          text: 'Moving this rod to the positive y axis reverses that field. When looking for a zero along a line, first mark each source’s field direction on each interval between and beyond the sources. Compare magnitudes only where the contributions oppose.',
+        },
+        {
           text: 'Check a distant observation against the total charge. For a localized source with nonzero total charge, the leading distant field is that of a point carrying the total. A neutral pair cancels this leading term.',
         },
       ],
@@ -64,7 +71,7 @@ export default {
           math: String.raw`\mathbf p=q\mathbf d,\qquad \boldsymbol\tau=\mathbf p\times\mathbf E,\qquad U=-\mathbf p\cdot\mathbf E`,
         },
         {
-          text: 'The field has a stable orientation at parallel alignment and an unstable one at antiparallel alignment. A small deflection from parallel produces a restoring torque. Without damping the dipole can oscillate about that orientation. The energy expression chooses zero at perpendicular orientation. In a nonuniform field the two forces can have different magnitudes and directions, so translation is also possible.',
+          text: 'The dipole is stable when parallel to the prescribed field and unstable when antiparallel. A small deflection from parallel produces a restoring torque. Without damping the dipole can oscillate about that orientation. The energy expression chooses zero at perpendicular orientation. In a nonuniform field the two forces can have different magnitudes and directions, so translation is also possible.',
         },
       ],
     },

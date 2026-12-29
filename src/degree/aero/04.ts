@@ -18,7 +18,15 @@ export default {
     s('Integrate pressure after adding velocities',
       t('At the surface the speed is the magnitude of −2U sin θ. Assuming steady incompressible flow, no circulation, no losses and negligible elevation differences, use the same upstream stagnation pressure for every streamline.',String.raw`C_p(a,\theta)=1-4\sin^2\theta`),
       t('At θ and π − θ the pressure is equal while the streamwise components of the surface normal are opposite. The pressure forces cancel in pairs. Symmetry about the horizontal axis cancels lift. With no shear the model predicts zero total force.'),
-      t('A real cylinder develops a viscous boundary layer, a wake and often a large pressure deficit behind the body. The potential solution remains a useful outer-flow comparison. For instance, at the top of the cylinder the uniform stream and doublet each supply speed U to the right. Together they give 4U² in the kinetic term. Summing their separate squared speeds would give only 2U².'))
+      t('A real cylinder develops a viscous boundary layer, a wake and often a large pressure deficit behind the body. The potential solution remains a useful outer-flow comparison. For instance, at the top of the cylinder the uniform stream and doublet each supply speed U to the right. Together they give 4U² in the kinetic term. Summing their separate squared speeds would give only 2U².')),
+    {title:'What force could three perfect cylinder taps miss?',steps:[
+      {text:'For a cylinder of radius 0.080 m in a rightward stream, let θ run counterclockwise from the downstream radius. Take dynamic pressure 250 Pa. Consider a synthetic change only on the rear half, from −π/2 to π/2. The rest of the pressure stays fixed.'},
+      {text:'This pressure change vanishes at the front, top and rear taps. Between them it lowers the pressure on the upper rear arc and raises it on the lower rear arc.',
+        math:'\\Delta C_p=-0.60\\sin\\theta\\cos\\theta\\quad\\text{on the rear half}'},
+      {text:'Pressure acts inward. The downstream force integrand contains sin θ times cos² θ and cancels by symmetry. Its upward counterpart adds on both halves.',
+        math:'\\Delta L\'=0.60(250)(0.080)\\int_{-\\pi/2}^{\\pi/2}\\sin^2\\theta\\cos\\theta\\,d\\theta'},
+      {text:'Substitution of u = sin θ gives 2/3 for the integral. The lift change is 8 N/m despite identical readings. Paired taps on the rear flanks would distinguish these two distributions.'}
+    ]}
   ],
   worked:[
     ex('Recover a stagnation field','Take φ = k(x² − y²)/2 with k = 3 s⁻¹. Find velocity at (0.40, 0.20) m and verify continuity.',[

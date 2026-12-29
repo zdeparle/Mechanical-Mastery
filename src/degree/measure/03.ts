@@ -83,6 +83,14 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
         },
       ],
     },
+    {title:'How many repeats can a shared uncertainty justify?',steps:[
+      {text:'A temperature rise is the difference of two channel means, each from n independent repeats. Use repeat standard deviations of 0.60 and 0.80 K, independent across channels. One shared calibration error with standard uncertainty 0.50 K enters the first channel with coefficient 1 and the second with 0.70. It is independent of the repeats.'},
+      {text:'Subtract the sensitivities before squaring. Only the independent repeat terms shrink with sample count.',
+        math:'u_c^2=\\frac{0.60^2+0.80^2}{n}+(1-0.70)^2(0.50)^2=\\frac1n+0.0225\\quad(\\mathrm{K^2})'},
+      {text:'The planning requirement is expanded uncertainty no greater than 0.50 K at k = 2. Remove the fixed variance first.',
+        math:'\\frac1n\\le(0.50/2)^2-0.0225=0.0400,\\qquad n\\ge25'},
+      {text:'Using 24 repeats per channel gives 0.5066 K. With 25 the limit is met exactly. Even unlimited repeats could only approach 0.30 K, so a tighter target than that would need a better calibration model or reference.'}
+    ]},
   ],
   worked: [
     {

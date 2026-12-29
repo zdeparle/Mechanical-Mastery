@@ -15,6 +15,14 @@ export default {
       t('Capacity is how much heat can be supplied each second. The heating COP is useful heat divided by input over the same period. A COP above one is possible because some energy comes from the outdoor air.'),
       t('Suppose the machine can modulate down to the requested load, uses its stated effective COP and runs ahead of a supplemental heater. Allocate the load before finding electricity use. With electric resistance efficiency ηb and no other losses,',String.raw`Q_i=\min(L_i,C_i),\quad B_i=L_i-Q_i,\qquad P_i=\frac{Q_i}{{\rm COP}_i}+\frac{B_i}{\eta_b}`),
       t('For a lockout set available capacity to zero and omit the compressor term. At low load, cycling, defrost and standby draw can matter. Ask which effects the map already includes. Do not charge for them twice.')),
+    {title:'Can a short defrost interval overload the heating circuit?',steps:[
+      {text:'For one hour a building needs 14 kW of heat continuously. During the first 45 minutes a heat pump meets that load at COP 3. During 15 minutes of defrost it draws 4 kW and removes 2 kW of building heat. Ideal electric resistance backup shares an 18 kW limit with the pump. Assume no thermal storage or other loads.'},
+      {text:'Count heat removed from the room as negative delivery. Backup must replace that removal as well as cover the load. Meeting the full demand during defrost would exceed the electrical ceiling.',
+        math:'P_{\\rm required}=4+[14-(-2)]=20\\ \\mathrm{kW}'},
+      {text:'The backup can draw at most 14 kW, so net delivery during defrost is 12 kW. The room misses 0.50 kWh of requested heat.',
+        math:'E_{\\rm delivered}=14(0.75)+12(0.25)=13.5\\ \\mathrm{kWh}'},
+      {text:'The electrical meter records just 8 kWh over the hour. Its 8 kW average conceals the binding interval. Report unmet heat alongside any performance factor.'}
+    ]},
     s('Keep hours with their temperatures',
       t('Group hours with similar outdoor conditions into bins. For each bin multiply thermal and electrical rates by the hours in that bin. The seasonal performance factor is the ratio of the totals. Add independent auxiliary energy only when it lies outside the performance data.',String.raw`{\rm SPF}=\frac{\sum_i L_i t_i}{\sum_i P_i t_i+E_{\rm aux}}`),
       t('A simple mean of COP values weights a mild afternoon and an entire cold month equally. Even weighting by hours alone misses the larger rate of heat delivery in cold weather.'),

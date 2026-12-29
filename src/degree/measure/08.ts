@@ -81,6 +81,14 @@ print(axial, bending)`,
         },
       ],
     },
+    {title:'Can perpendicular grids still mix bending into torsion?',steps:[
+      {text:'A shaft carries two matched grids at +50° and −40° from its axis. Independent evidence gives axial strain +350 με and circumferential strain −50 με at the same point. The first grid minus the second reads +78.262 με. Take small strain and positive shear extending a +45° grid.'},
+      {text:'Write the strain law at θ and θ − 90°. Subtract. The squared cosine and sine exchange roles, leaving a contribution from the difference in normal strains.',
+        math:'\\Delta\\varepsilon=(\\varepsilon_x-\\varepsilon_y)\\cos 2\\theta+\\gamma_{xy}\\sin 2\\theta'},
+      {text:'At θ = 50° the 400 με normal difference contributes about −69.46 με. Recover shear by removing that term before dividing.',
+        math:'\\gamma_{xy}=\\frac{78.262-400\\cos100^\\circ}{\\sin100^\\circ}\\approx150\\ \\mathrm{\\mu\\varepsilon}'},
+      {text:'Using the raw difference as shear would understate torque by about 47.8% at fixed diameter and modulus. Without information about the normal difference, this pair alone cannot separate both effects.'}
+    ]},
   ],
   worked: [
     {

@@ -23,6 +23,13 @@ export default {
         {text:'One empirical steady-rate model combines a power of stress with a thermally activated term. Here R is the molar gas constant, Q is activation energy per mole and T is absolute temperature. The prefactor A carries units consistent with the chosen stress and time units.',math:String.raw`\dot\varepsilon=A\sigma^n e^{-Q/(RT)}`},
         {text:'At the same temperature a stress ratio enters as its nth power. At fixed stress the natural logarithm of the rate ratio at T₂ and T₁ is (Q/R)(1/T₁ − 1/T₂). For example, Q/R = 12,000 K and a shift from 600 to 630 K give a rate multiplier of exp(0.9524) ≈ 2.59 if the same fitted mechanism applies. Use the calibrated range and mechanism. Materials with different microstructures or phases can follow different laws.'},
       ]},
+    {title:'Can lower stress offset a hotter dwell?',steps:[
+      {text:'An illustrative secondary-creep law has stress exponent 4 and Q/R = 7000 K. Compare a steady tensile dwell at 100 MPa and 600 K with one at 80 MPa and 640 K. Assume the same calibrated mechanism and prefactor across these states.'},
+      {text:'Divide the second rate by the first. The hot exponential is less negative, so the temperature factor must exceed one. Use absolute temperatures.',
+        math:'r=(80/100)^4\\exp\\left[7000\\left(\\frac1{600}-\\frac1{640}\\right)\\right]'},
+      {text:'The stress factor is 0.4096 and the temperature factor is 2.073. Together they give r ≈ 0.849. For equal durations, the cooler, more highly stressed hold produces more creep. At twice the duration the hotter hold would instead contribute about 1.70 times as much strain.'},
+      {text:'As a sensitivity check, solving r = 1 at 80 MPa gives about 650 K. That crossover is an extrapolation unless the calibration extends there. The comparison addresses secondary strain, leaving rupture and transient response unresolved.'}
+    ]},
   ],
   worked:[
     {title:'Predict a uniform loss and test the interpretation',prompt:'A representative sliding test gives k = 2 × 10⁻⁵ for a 300 N contact. Sliding distance is 2000 m, hardness is 2 GPa and apparent worn area is 600 mm². Estimate removed volume and average depth.',

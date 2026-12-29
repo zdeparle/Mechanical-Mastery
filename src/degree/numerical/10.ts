@@ -43,6 +43,13 @@ export default {
           text: 'Heun’s second-order method instead predicts an endpoint with Euler and averages the initial and predicted endpoint rates. Both methods match the second-order Taylor terms for smooth problems.',
         },
         {
+          text: 'For a linear test rate λy, write z = hλ. In Heun’s method the trial endpoint is (1 + z)y. Feeding that back into the second rate and taking the average gives the step multiplier directly.',
+          math: String.raw`y^+=y+\frac{z}{2}[y+(1+z)y]=(1+z+z^2/2)y`,
+        },
+        {
+          text: 'This factor is the output of one step from a unit starting value. Identical steps multiply it repeatedly. Expanding the stage equations this way also shows where the polynomial first departs from the exponential.',
+        },
+        {
           text: 'Classical RK4 starts with the same k₁ and k₂ as explicit midpoint. The first midpoint rate k₂ predicts a second midpoint state and that state gives k₃. The endpoint trial uses k₃. Here each k is a rate. Multiply by h only where converting that rate into a state change.',
           math: String.raw`\begin{aligned}k_3&=f(t+h/2,y+hk_2/2)\\ k_4&=f(t+h,y+hk_3)\\ y^+&=y+\tfrac h6(k_1+2k_2+2k_3+k_4)\end{aligned}`,
         },
@@ -75,6 +82,13 @@ print(trial, k2, y+h*k2)`,
         {
           text: 'Accept the fine state if r ≤ 1. Otherwise restore the original state and time, reduce h and retry. For r positive, raise r to −1/(p + 1) and multiply by a 0.9 safety factor to obtain a step multiplier. Cap changes, including growth when r is zero.',
           math: String.raw`h_{\rm try}=0.9h\,r^{-1/(p+1)}`,
+        },
+        {
+          text: 'Take the dimensionless IVP y′ = t − 2y with y(0) = 1 and h = 0.5. The two RK4 midpoint evaluations share time 0.25 but use different states. The first trial state is 0.5 and the next is 0.8125. The endpoint trial uses 0.3125.',
+          math: String.raw`(k_1,k_2,k_3,k_4)=(-2,-0.75,-1.375,-0.125),\qquad y^+=0.46875`,
+        },
+        {
+          text: 'Substituting the endpoint trial as the accepted state would return 0.3125 and skip the weighted update. A quick independent check comes from the exact solution y = t/2 − 1/4 + 1.25 exp(−2t), which gives about 0.45985 at this step end.',
         },
         {
           text: 'Embedded methods reuse stages between estimates of different order. Confirm the error model before choosing the controller exponent. A small local estimate cannot certify a final event time. Split at known input changes and repeat the full simulation at tighter tolerances.',

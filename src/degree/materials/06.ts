@@ -15,6 +15,14 @@ export default {
       t('Suppose α and β coexist with compositions Cα and Cβ, with Cα less than Cβ. Name the fractions fα and fβ on a mass basis. Total mass and mass of B give two independent equations.',String.raw`f_\alpha+f_\beta=1,\qquad C_0=f_\alpha C_\alpha+f_\beta C_\beta`),
       t('Substitute fα = 1 − fβ in the B balance. The result C₀ − Cα = fβ(Cβ − Cα) gives fβ directly. The numerator measures distance to the opposite endpoint. If the alloy composition approaches Cα, the α fraction approaches one.',String.raw`f_\alpha=\frac{C_\beta-C_0}{C_\beta-C_\alpha},\qquad f_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}`),
       t('On a mole-fraction axis, the same algebra returns fractions of the total moles on that basis. Multiply by the total amount to find moles in each phase. To obtain volume fractions from mass fractions, divide each mass by its phase density and normalize. Do not identify a micrograph area fraction directly with a mass fraction.')),
+    {title:'What does a random section measure?',steps:[
+      {text:'Suppose a prismatic two-phase specimen has constant section area A and thickness H. At depth z a complete parallel cut shows β occupying fraction p(z) of the area. A thin slice thus contains β volume A p(z) dz.'},
+      {text:'Add the slices and divide by the specimen volume. For a depth sampled uniformly, this same integral gives the expected area fraction on one cut.',
+        math:'\\frac{V_\\beta}{V}=\\frac{\\int_0^H A p(z)\\,dz}{AH}=\\frac1H\\int_0^H p(z)\\,dz'},
+      {text:'Take a graded specimen with p(z) = 0.10 + 0.40(z/H)². The β volume fraction is 0.10 + 0.40/3 = 7/30. Averaging just the two end faces would give 0.30 instead.'},
+      {text:'For densities 6 and 4 g/cm³ in β and α respectively, imagine 30 cm³ of material without pores. The masses are 42 and 92 g, so β accounts for 31.3% of the mass but only 23.3% of the volume.'},
+      {text:'One field can differ substantially from the expectation. Record the sampling locations and areas. With varying cross section the volume calculation also needs the area of each slice.'}
+    ]},
     s('Track a packet of liquid across a eutectic',
       t('In a simple eutectic system a liquid at the eutectic composition can transform into two solid phases at one temperature under equilibrium conditions. For an overall composition between the α endpoint at the reaction temperature and the eutectic composition, primary α forms first. The remaining liquid then reaches the eutectic composition. Farther to the α-rich side the last liquid can disappear above the reaction temperature.'),
       t('Immediately above the reaction, find the fractions of primary α and remaining liquid. In an idealized microstructure with no redistribution afterward, that remaining liquid becomes the eutectic constituent. It contains both α and β. Immediately below, use the α–β tie line to recover total fractions of each solid.'),

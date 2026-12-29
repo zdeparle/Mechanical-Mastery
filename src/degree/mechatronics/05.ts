@@ -17,6 +17,14 @@ export default {
         {text:'Two clocks may use different origins. Define δ as receiver time minus source time at the same instant. A positive δ means the receiver clock is ahead. Translate the sample time to the receiver’s clock before subtracting it from the use time.',math:String.raw`a=t_{\rm use,R}-(t_{\rm sample,S}+\delta)`},
         {text:'An offset estimate with a bounded residual adds uncertainty to the computed age. A relative rate error ρ can add at most ρ times the time since synchronization under a constant rate bound. Bound the relative drift of both clocks together.'},
       ]},
+    {title:'How much synchronization time does one age check allow?',steps:[
+      {text:'At synchronization, receiver time minus source time lies between +50 and +70 μs. Its subsequent change is bounded by 50 μs per elapsed source second. The receiver use timestamp minus the uncorrected source acquisition timestamp is 980 μs. Require age at use at most 1000 μs in receiver time.'},
+      {text:'Translate acquisition into receiver time using the offset at acquisition. For a sample captured 2.00 s after synchronization, the offset can have either sign.',
+        math:'50-100\\le\\delta\\le70+100,\\qquad a=980-\\delta\\quad(\\mathrm{\\mu s})'},
+      {text:'The possible ages span 810 to 1030 μs. A receiver running behind at acquisition makes the sample older. For the same raw timestamp gap, constrain the synchronization interval t in seconds.',
+        math:'980-(50-50t)\\le1000\\ \\Rightarrow\\ t\\le1.40\\ \\mathrm s'},
+      {text:'This bound relies on the stated clock model and timestamp gap. A longer queue changes the gap and consumes the same age allowance.'}
+    ]},
     {title:'Decide what to do with old messages',steps:[
         {text:'A queue that preserves every item can be essential for an event history. For absolute stage position a newer valid observation can supersede older ones. If messages carry position increments instead, dropping one changes every future integrated position.'},
         {text:'Use a sequence number to detect missing or reordered messages. A sequence gap alone cannot establish the actual delay. A valid check field can detect some transmission errors while a perfectly received message may already be too old.'},

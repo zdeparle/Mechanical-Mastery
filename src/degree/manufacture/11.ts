@@ -22,6 +22,12 @@ export default {
         {text:'An interval definitely outside the tolerance supports rejection. Partial overlap leaves the result inconclusive under this rule. Improve the measurement, review the reference or segregate the part for another check. The procedure is specified here for the exercise.'},
         {text:'One measured diameter may still miss a tapered or oval bore. Define the sampling direction, axial stations, surface condition and contact method separately from the numerical decision rule.'},
       ]},
+    {title:'The number of seatings matters',steps:[
+      {text:'A simulated inspection has 12 readings available. Each time the part is removed and reseated it picks up an independent offset with standard deviation 6 µm. Repeated gauge readings on that seating have independent 3 µm noise. Take the same number of readings per seating, and assume the two sources are independent and have zero mean.'},
+      {text:'Let n count seatings and r count readings per seating. The sample mean contains n distinct offsets and nr distinct noise terms. Repeating a reading in one seating cannot average away that seating’s offset.',
+        math:'u^2=\\frac{6^2}{n}+\\frac{3^2}{nr},\\qquad nr=12'},
+      {text:'One seating gives 6.06 µm of standard uncertainty to two decimals. Four seatings with three readings each give 3.12 µm. The latter design still leaves repeated readings within each seating, so the two sources of variation can be estimated separately.'}
+    ]},
   ],
   worked:[
     {title:'The height error becomes a location error',prompt:'A 12 μm contaminant raises one end of an otherwise ideal side reference over a 120 mm locator baseline. In that plane a feature lies on the line through both locators, 300 mm from the unchanged pivot. Estimate its shift normal to that line under the small rotation.',

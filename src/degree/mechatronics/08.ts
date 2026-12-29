@@ -17,6 +17,14 @@ export default {
         {text:'For a positive accelerating move with a resisting force F, another method is to charge both load force and translational acceleration through the transmission. Add rotor inertia Jₘ separately because its acceleration occurs upstream of the transmission.',math:String.raw`\tau_m=\frac{(F+ma)r}{\eta}+J_m\frac{a}{r}`},
         {text:'This second method already includes the moving mass. Do not add reflected mass inertia again. Decreasing r reduces the torque associated with load force but raises shaft speed and the rotor acceleration torque for a fixed trajectory.'},
       ]},
+    {title:'Where is the best ratio when shaft speed is limited?',steps:[
+      {text:'At 0.60 m/s and +2.0 m/s² a simulated stage needs 30 N total transmitted thrust including acceleration. Positive efficiency is 0.90, rotor inertia is 0.00015 kg·m² and motor speed must stay at or below 150 rad/s. Which positive travel radius minimizes motor torque under just these constraints?'},
+      {text:'With travel radius r in meters per motor radian, increasing r raises the thrust term but cuts the rotor term. Set the derivative to zero.',
+        math:'\\tau(r)=\\frac{30r}{0.90}+\\frac{0.00030}{r},\\qquad \\tau\'(r)=\\frac{30}{0.90}-\\frac{0.00030}{r^2}'},
+      {text:'At the minimum, r = 0.003 m per radian. That requests 200 rad/s. The speed limit rules it out.',
+        math:'r\\ge0.60/150=0.004\\ \\mathrm{m/rad}'},
+      {text:'Torque increases above 0.003 m per radian. The constrained choice is therefore 0.004 m per radian, requiring about 0.2083 N·m. Check available ratios and voltage at that speed before treating the estimate as feasible.'}
+    ]},
     {title:'Average losses before predicting temperature',steps:[
         {text:'With fixed winding resistance, heating depends on mean squared current. Use magnitudes squared across all intervals, including braking, holding and any idle period. At positive speed a negative current can remove kinetic energy from the load while heating the winding.',math:String.raw`I_{\rm rms}=\sqrt{\frac{\sum i_j^2 t_j}{\sum t_j}},\qquad \bar P_{\rm Cu}=R I_{\rm rms}^2`},
         {text:'For a single thermal node define temperature rise θ above ambient. During constant heat input P, its equilibrium rise is P times thermal resistance Rₜ and the time constant is thermal resistance times capacity. Propagate the end of each interval into the next.',math:String.raw`\theta_{\rm out}=P R_t+(\theta_{\rm in}-P R_t)e^{-\Delta t/\tau}`},

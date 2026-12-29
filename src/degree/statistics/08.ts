@@ -48,6 +48,9 @@ export default {
           text: 'A small p-value does not measure the size of the effect or the probability that the hypothesis is true. Report the estimated shift, its uncertainty and the practical threshold. A failure to reject may reflect limited power.',
         },
         {
+          text: 'To demonstrate equivalence, specify a tolerable mean difference interval (−d, d) before sampling. One approach tests the two null claims separately, that the difference is at most −d and that it is at least d. Require rejection of both at a fixed level α below one half. For the usual symmetric continuous t or normal pivot this is equivalent to putting the central 1 − 2α interval wholly inside (−d, d). A wide interval containing zero can still admit important changes.',
+        },
+        {
           text: 'For a prespecified two-sided test and its matching confidence procedure, rejecting a point null at level α corresponds to excluding the point from the central 1 − α interval, with a consistent boundary convention.',
         },
       ],
@@ -58,6 +61,13 @@ export default {
         {
           text: 'For a known spread, the threshold in physical units for an upper-tail test is c = μ₀ + z₁₋α σ/√n. Under a true mean μ₀ + δ with δ > 0, standardize c using the new mean. Power is the probability that the sample mean exceeds c.',
           math: String.raw`1-\beta(\delta)=\Phi\left(\frac{\delta\sqrt n}{\sigma}-z_{1-\alpha}\right)`,
+        },
+        {
+          text: 'For a reduction, fix a lower-tail rejection threshold in the original units. Suppose the rule flags a mean below 18 s. With independent normal readings and a known standard error of 0.5 s, the threshold sits one standard error above a true mean of 17.5 s.',
+          math: String.raw`P_{17.5}(\bar X<18)=\Phi\!\left(\frac{18-17.5}{0.5}\right)=\Phi(1)\approx0.8413`,
+        },
+        {
+          text: 'At a true mean of 18.5 s the same threshold gives about 0.1587. Moving the process mean changes the probability of crossing the rule. The threshold itself stays fixed.',
         },
         {
           text: 'To reach target power 1 − β, require δ√n/σ − z₁₋α ≥ z₁₋β. When the sum of the two quantiles is positive, isolate √n, square, then round the minimum count up. If target power is no greater than α, this inequality imposes no extra sample-size requirement. The expression assumes known σ, normal independent data, an upper-tail test and a fixed sample size. For unknown spread, a planning estimate of σ requires a sensitivity check.',

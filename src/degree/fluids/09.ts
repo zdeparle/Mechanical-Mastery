@@ -18,7 +18,15 @@ export default {
     s('Plan the scale test',
       t('Geometric similarity fixes shape and corresponding lengths. Kinematic similarity asks for corresponding velocity patterns. Dynamic similarity asks for the relevant force ratios to match. Equal Reynolds number may suffice for the stated submerged-body model if boundary conditions and flow regime are comparable.'),
       t('A gravity wave problem introduces Froude number. When compressibility matters, compare U with the local speed of sound a through Mach number. Free surfaces with strong capillary effects introduce Weber number, where σ is surface tension.',String.raw`Fr=\frac{U}{\sqrt{gL}},\qquad Ma=\frac{U}{a},\qquad We=\frac{\rho U^2L}{\sigma}`),
-      t('In the same liquid and gravity, matching Re requires speed proportional to 1/L. Matching Fr requires speed proportional to √L. A reduced model cannot generally do both. State which effect matters most, measure sensitivity to the other and bound the inference.'))
+      t('In the same liquid and gravity, matching Re requires speed proportional to 1/L. Matching Fr requires speed proportional to √L. A reduced model cannot generally do both. State which effect matters most, measure sensitivity to the other and bound the inference.')),
+    {title:'Will the wake fit the instrument bandwidth?',steps:[
+      {text:'A submerged 0.24 m model component sheds vortices at 5 Hz in a 4 m/s stream of kinematic viscosity 1.0 × 10⁻⁶ m²/s. A smaller, geometrically similar copy spans 0.08 m in a liquid with viscosity 0.8 × 10⁻⁶ m²/s. Assume Reynolds number controls the wake, with no cavitation or free-surface effects.'},
+      {text:'Match Reynolds number first. The smaller scale and new viscosity require 9.6 m/s.',
+        math:'Re=\\frac{4(0.24)}{10^{-6}}=960000,\\qquad U_m=\\frac{Re\\,\\nu_m}{L_m}'},
+      {text:'The travel time L/U is the natural clock. The number of shedding cycles in that time is the dimensionless Strouhal number. At matched conditions it stays fixed.',
+        math:'St=\\frac{fL}{U}=0.30,\\qquad f_m=St\\frac{U_m}{L_m}=36\\ \\mathrm{Hz}'},
+      {text:'A transducer calibrated only through 32 Hz misses the intended test range. Reducing speed alone to fit the instrument would spoil Reynolds similarity.'}
+    ]}
   ],
   worked:[
     ex('Construct the force group','Seek a dimensionless product FρᵃUᵇLᶜ. Determine its powers.',[

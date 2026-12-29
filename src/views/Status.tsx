@@ -19,6 +19,16 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Take a closer look at the mechanics',
+    changes:[
+      ['/courses/calc3/12#idea-4','Which way does a square of fluid turn?','Follow two edges. One rotates counterclockwise while their average rotation is clockwise. Check the rate of change in area separately.'],
+      ['/courses/linear/12#idea-3','What keeps a linkage in equilibrium?','Reduce two displacements to one allowed motion. Carry the applied load into the energy calculation and find the reaction that remains.'],
+      ['/courses/fluids/03#idea-4','Can a gate with zero net pressure force swing open?','Balance the moments of the upper and lower halves about a hinge. The forces cancel and the latch still carries a load.'],
+      ['/courses/practice/11#idea-4','How many trips will a carrier really make?','Account for containers that never return. Replacing actual service with a four-trip promise reverses the comparison.'],
+      ['/courses/capstone2/09#idea-4','Could these two scanner records be the same?','The positions and speeds at the endpoints match. One exposure travels 24 µm, the other 30 µm. Decide where to take a reading.']
+    ]
+  },
+  {
     title:'Derive a formula before choosing numbers',
     changes:[
       ['/courses/calc2/01#derive','How far does the carriage drift?','A carriage moves back and forth. Its velocity dies away as it moves. Integrate one full cycle and check what happens when the damping vanishes.'],

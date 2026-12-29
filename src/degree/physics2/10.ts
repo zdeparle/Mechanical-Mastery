@@ -14,7 +14,7 @@ export default {
   needs: [
     'Track the polarity of induced emf from Faraday’s law.',
     'Use the elementary exponential response of a first-order system.',
-    'Represent a sinusoid with a complex number and use its magnitude and angle.',
+    'Read a sinusoid’s amplitude and phase, and resolve a vector along two perpendicular axes.',
   ],
   sections: [
     {
@@ -55,11 +55,22 @@ export default {
       title: 'Compute the steady sinusoidal response',
       steps: [
         {
+          text: 'Write i for the imaginary unit in a phasor calculation, with i² = −1. A complex number a + ib is a point with horizontal component a and vertical component b. Its length is √(a² + b²). Its angle φ is measured counterclockwise from the positive real axis, keeping the quadrant of both components.',
+          math: String.raw`a+ib=r(\cos\phi+i\sin\phi)=re^{i\phi},\qquad r>0`,
+        },
+        {
+          text: 'Multiplying two such numbers multiplies their lengths and adds their angles, by the sine and cosine addition rules. Division by a nonzero number divides the lengths and subtracts its angle. Taking the real part after a rotation through ωt gives r cos(ωt + φ).',
+        },
+        {
           text: 'A phasor stores amplitude and phase in a complex number. Here the phasor magnitude is the root-mean-square or RMS value. For a voltage phasor Ṽ, recover the waveform as √2 times the real part of Ṽ exp(iωt). The factor √2 follows because the cycle average of cos² is one half. Multiplication by iω represents a derivative, so an inductor has impedance iωL and a capacitor has impedance 1/(iωC).',
         },
         {
           text: 'In series, the current phasor is common. Add complex voltage drops before taking magnitudes.',
           math: String.raw`Z=R+i\left(\omega L-\frac1{\omega C}\right),\qquad \widetilde I=\frac{\widetilde V}{Z}`,
+        },
+        {
+          text: 'Take a 10 V RMS reference at zero phase and Z = 4 + 3i Ω. Multiply the numerator and denominator by the conjugate, which reverses the imaginary component. The denominator becomes 4² + 3². The current has magnitude 2 A and angle −36.87°. Multiplying it back by Z gives 10 + 0i V.',
+          math: String.raw`\widetilde I=\frac{10}{4+3i}=\frac{10(4-3i)}{(4+3i)(4-3i)}=(1.6-1.2i)\ \mathrm A`,
         },
         {
           text: 'When the imaginary part is positive, current lags source voltage. When negative, current leads. At ω₀ the reactances cancel in this series model. For fixed voltage amplitude and constant positive R the current magnitude peaks there.',

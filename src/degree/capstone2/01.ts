@@ -19,7 +19,13 @@ export default {
     s('Trace the effect of a change',
       t('For each approved change, list the interfaces and tests whose conclusions rely on the old value. Exposure affects movement during integration, available signal, temperature and potentially the maximum trigger rate. Preserve the old dataset under its original identifier.'),
       t('When several changes affect overlapping tests, count the union. For two sets of affected tests A and B, subtract the shared tests once.',String.raw`|A\cup B|=|A|+|B|-|A\cap B|`),
-      t('A prior result can sometimes be retained. Give a technical argument that its inputs, measurement chain, relevant interactions and criterion are unchanged. Record who made that judgment and what observation would reopen it.'))
+      t('A prior result can sometimes be retained. Give a technical argument that its inputs, measurement chain, relevant interactions and criterion are unchanged. Record who made that judgment and what observation would reopen it.')),
+    {title:'A full file with the wrong shape',steps:[
+      {text:'A replay stores 24 million samples in a 48 MB file, with two bytes per sample and no header. The writer used 6,000 positions along X and 4,000 along Y. The reader has been configured for 4,000 along X and 6,000 along Y. Both start with the first sample at the same corner, with X changing fastest.'},
+      {text:'Follow sample number 5,999, counting from zero. Divide its number by the row width. The remainder is its column and the quotient rounded down is its row.',
+        math:'5999=0(6000)+5999=1(4000)+1999'},
+      {text:'A sample at the far end of row zero appears well inside row one. Even a byte-for-byte match could leave this error undetected. Put the dimensions, traversal order and coordinate convention in the build record. Try a reserved asymmetric pattern at both edges before trusting the decoder.'}
+    ]}
   ],
   worked:[
     ex('Find an unidentified camera setting','The same 6,000 × 4,000 grid is recorded as 48 MB in one run and 72 MB in another. Use decimal MB and assume no headers or compression.',[

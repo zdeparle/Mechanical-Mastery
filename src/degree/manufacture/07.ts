@@ -23,6 +23,12 @@ export default {
         {text:'Model a local drift in measured diameter as a slope per part. If part one carries the initial value, part j is only j minus one intervals later. Bound the measured trajectory against the permitted interval and include measurement error when supplied.',math:String.raw`d_j=d_1+(j-1)b`},
         {text:'Separately compute the number of entire cuts that fit within predicted tool life. A fractional final cut cannot count as an accepted component. A plan to change tools early may be justified by the cost of losing a nearly complete part.'},
       ]},
+    {title:'A tool can finish a cut but miss the next size',steps:[
+      {text:'A simulated finishing edge sees 1.5 minutes in a rough cut and 0.8 minute in a fine cut per cycle. Separate trials give lives of 30 and 40 cutting minutes at the two settings under the same wear criterion. For this example only, assume the fractions of those lives add linearly. The edge starts fresh.'},
+      {text:'One cycle spends 0.07 of the assumed wear budget. Fourteen complete cycles use 0.98. A fifteenth rough cut alone would take the sum above one.',
+        math:'d=\\frac{1.5}{30}+\\frac{0.8}{40}=0.07'},
+      {text:'A second record shows that the absolute size error after cycle j is 3 + 1.5(j − 1) µm, with an inclusive limit of 20 µm. Cycle 12 ends at 19.5 µm and cycle 13 at 21 µm. The simulated plan therefore credits only 12 parts between changes. The wear rule and the drift rule describe different failure modes.'}
+    ]},
   ],
   worked:[
     {title:'Two trials at the same wear threshold',prompt:'At 90 m/min a tool reaches the criterion in 64 cutting minutes. At 120 m/min it reaches the same criterion in 20.25 minutes. Estimate n and predict life at 108 m/min.',

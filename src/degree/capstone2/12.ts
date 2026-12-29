@@ -18,7 +18,12 @@ export default {
     s('Respect differences between people',
       t('For a comparison of two workflows, use matched batches and counterbalance which method appears first. Within a reviewer compute the time saved on comparable successful outcomes. Keep a separate count of one-sided failures and unfinished tasks. Dropping these cases silently could make a fast but error-prone workflow appear better. A time saved by skipping a required check is a protocol failure.'),
       t('If each reviewer contributes one paired difference, the reviewer-level mean gives each person equal weight. Weighting every mark equally answers a different question when people complete different numbers of marks.',String.raw`\bar d=\frac1r\sum_{j=1}^{r}(T_{j,\mathrm{old}}-T_{j,\mathrm{new}})`),
-      t('Report the spread, order and task mix. One reviewer reading hundreds of marks does not sample hundreds of independent reviewers. State the roles and conditions left unrepresented.'))
+      t('Report the spread, order and task mix. One reviewer reading hundreds of marks does not sample hundreds of independent reviewers. State the roles and conditions left unrepresented.')),
+    {title:'A correct file can still reach the wrong drawing',steps:[
+      {text:'A rehearsal shows 36 different sheets and 36 different accepted filenames. Two links are transposed. A reviewer repairs only the link from sheet A to file A. Sheet B still points to file A. No new exposure was needed.'},
+      {text:'Count direct matches to the reference list. Before the repair 34 associations were correct. After it 35 are correct. The duplicate reference to file A leaves file B unclaimed.'},
+      {text:'The repaired list is still short of 36 correct associations. Complete the second link, repeat the uniqueness and content checks, then verify the time of the last valid acceptance. A correction after the designated block belongs in the recovery record. It cannot add a success to that block.'}
+    ]}
   ],
   worked:[
     ex('Compare two yields','A station starts 36 jobs. Thirty-three pass immediately. Three each need one repeat and then pass. Find first-pass yield and accepted jobs per attempt.',[

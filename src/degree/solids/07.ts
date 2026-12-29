@@ -11,6 +11,14 @@ export default {
       {text:'At a neighboring station the moment has changed. Some force along the cut must balance the change in N′. With dM/dx = V, divide by the short length and take the limit. The result is shear flow q. For example, take V and Q positive. The upper layer is more strongly compressed on the right face of the short slice than on its left. The web must pull the layer to the right along their interface. The upper layer pulls the web to the left.',math:String.raw`|q|=\left|\frac{dN'}{dx}\right|=\frac{|VQ|}{I}`},
       {text:'Here Q uses only the part whose axial force you are tracking. I uses the whole section. Choosing the complementary part reverses the signed first moment and the traction on its face, preserving the magnitude.'},
     ]},
+    {title:'Which way does the web pull the flange?',steps:[
+      {text:'Consider the upper flange of a homogeneous beam. Write N′ for its axial resultant, positive in tension, and Q for its positive first moment. Over 150 mm the positive bending moment drops uniformly from 600 to 300 N·m. Let Q = 16000 mm³ and I = 3.20 × 10⁶ mm⁴.'},
+      {text:'Since N′ = −MQ/I, the flange force changes from −3000 to −1500 N. Compression has eased. Its signed change per length is +10 N/mm. Does that mean the web pushes this piece to the right?'},
+      {text:'On the short piece the left cut contributes −N′ at the left station, while the right cut contributes +N′ at the right station. Together they push 1500 N to the right. With no other axial loading the web must act to the left.',
+        math:'q_{\\rm web\\ on\\ flange}=-\\frac{\\Delta N\'}{\\Delta x}=-10\\,\\mathrm{N/mm}'},
+      {text:'The shear here is V = ΔM/Δx = −2000 N, so VQ/I agrees with the rightward-positive web traction. If a transfer record instead counts an increase in the tensile flange force as positive, its reported rate is +10 N/mm.'},
+      {text:'Label the body and positive arrow before integrating a signed flow. Either description gives the same 1500 N transfer magnitude over this interval.'}
+    ]},
     {title:'Recover stress where the material is',steps:[
       {text:'At a cut through width b the average longitudinal shear stress there is q/b. Moment equilibrium of a small material element gives a complementary shear stress on the transverse face. Within elementary beam theory the two magnitudes agree.',math:String.raw`|\tau|=\frac{|VQ|}{I b}`},
       {text:'For a rectangle of width b and depth h, the strip above height y has area b(h/2 − y). Its centroid lies halfway between y and h/2. Substitution gives a parabola with maximum at the neutral axis.',math:String.raw`Q(y)=\frac b2\left(\frac{h^2}4-y^2\right),\qquad |\tau(y)|=\frac{3|V|}{2bh}\left(1-\frac{4y^2}{h^2}\right)`},

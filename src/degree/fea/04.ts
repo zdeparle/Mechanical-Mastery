@@ -26,6 +26,15 @@ print(round(stress), round(stress * A))`,output:'-42 -2100',explain:'Zero total 
         {text:'Check the values at s = 0, 0.5 and 1. Integrating these functions distributes a uniform load in the ratio 1 to 4 to 1. The midpoint test motion contributes work even when both endpoint motions are zero.'},
         {text:'For constant EA and uniform line load the exact displacement is quadratic. A correctly integrated quadratic element can represent it on a smooth span. Put a node at a material discontinuity or concentrated force so the approximation can accommodate a slope change.'},
       ]},
+    {title:'Can zero thermal nodal forces hide a moving midpoint?',steps:[
+      {text:'A 300 mm uniform bar has EA = 2 MN and α = 10 μm/(m·K). Its left end is fixed and the right end is free. With s = x/L, impose a temperature change of 48s − 24 kelvin throughout each cross section. No mechanical loads act.'},
+      {text:'A linear element uses constant shape derivatives. Its thermal vector therefore depends on the average temperature change. Here that average is zero.',
+        math:'\\mathbf f_T=EA\\alpha\\begin{bmatrix}-1\\\\1\\end{bmatrix}\\int_0^1(48s-24)\\,ds=\\mathbf0'},
+      {text:'The element gives zero displacement everywhere. Evaluating EA times total strain minus EA times thermal strain at the ends would give +480 N and −480 N. But axial equilibrium requires constant force, and the free tip requires zero.'},
+      {text:'Integrate the free strain to recover the exact motion. The midpoint moves left by 0.018 mm while the tip stays put.',
+        math:'u(s)=L\\alpha(24s^2-24s)'},
+      {text:'A correctly integrated quadratic element can reproduce the curve. A check of only tip motion and reaction would never expose this error.'}
+    ]},
   ],
   worked:[
     {title:'Replace a triangular loading',prompt:'A two-node bar of length 180 mm experiences axial line load rising linearly from zero to 6 N/mm. Compute both consistent nodal loads and test the virtual work when the right end moves 0.1 mm and the left remains fixed.',

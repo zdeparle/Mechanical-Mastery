@@ -18,7 +18,15 @@ export default {
     s('Locate the resistance that actually matters',
       t('Suppose A crosses a porous layer of thickness δ, then a moving gas film. With steady dilute transfer, unit partition coefficient, constant area, no generation and the same concentration scale, both layers carry the same flux. Add the concentration drops.',String.raw`N_A=\frac{c_{A,0}-c_{A,\infty}}{\delta/D_{\rm eff}+1/k_m}`),
       t('As the fan increases km, the gas resistance shrinks. If δ/Deff dominates, the fan has little influence. If concentration jumps at a material interface, use the equilibrium partition relation before adding resistances.'),
-      t('A stagnant carrier gas is a different boundary condition from equimolar counterdiffusion. For a steady isothermal binary gas film of thickness L with NB = 0, molar-average motion carries A too. Let y be the mole fraction of A and c the constant total molar concentration. With B stagnant, the total molar flux cu equals NA. Bulk motion therefore contributes cAu = yNA. Subtract it from the total A flux before integrating (1 − y)NA = −cDAB dy/dx.',String.raw`N_A=\frac{cD_{AB}}{L}\ln\!\left(\frac{1-y_{\infty}}{1-y_s}\right)`))
+      t('A stagnant carrier gas is a different boundary condition from equimolar counterdiffusion. For a steady isothermal binary gas film of thickness L with NB = 0, molar-average motion carries A too. Let y be the mole fraction of A and c the constant total molar concentration. With B stagnant, the total molar flux cu equals NA. Bulk motion therefore contributes cAu = yNA. Subtract it from the total A flux before integrating (1 − y)NA = −cDAB dy/dx.',String.raw`N_A=\frac{cD_{AB}}{L}\ln\!\left(\frac{1-y_{\infty}}{1-y_s}\right)`)),
+    {title:'How do you add resistances across a concentration jump?',steps:[
+      {text:'A dilute vapor moves steadily through a 0.10 mm coating and then a gas film. In the coating use diffusivity 1.0 × 10⁻⁶ m²/s and source concentration 0.80 mol/m³. The gas bulk is at 0.10 mol/m³ with coefficient 0.010 m/s. At the interface the coating concentration is twice the gas concentration c. Assume one-dimensional transfer with no reaction.'},
+      {text:'The coating and gas resistances are each 100 s/m on their own concentration scales. They carry the same outward molar flux N. Express the two drops using the gas-side interface concentration.',
+        math:'100N=0.80-2c,\\qquad100N=c-0.10'},
+      {text:'Eliminate c. The partition ratio multiplies the gas resistance when expressing both drops in coating units.',
+        math:'N=\\frac{0.80-2(0.10)}{100+2(100)}=0.0020\\ \\mathrm{mol/(m^2\\,s)}'},
+      {text:'The interface concentrations are 0.30 mol/m³ in the gas and 0.60 mol/m³ in the coating. Doubling the gas coefficient raises flux only to 0.0030 mol/(m²·s) because the coating still resists transfer.'}
+    ]}
   ],
   worked:[
     ex('Track units through a membrane','In an equimolar plane diffusion model the concentration falls from 6 to 2 mol/m³ over 0.50 mm. Use D = 1.5 × 10⁻⁹ m²/s and area 0.20 m². Find the molar rate.',[

@@ -18,7 +18,15 @@ export default {
     s('Find the loss inside the chosen boundary',
       t('At steady state with one inlet and one outlet, the outgoing entropy rate minus the incoming rate equals entropy added by heat plus entropy generated. Work carries energy without a direct entropy transfer.',String.raw`\dot S_{\rm gen}=\dot m(s_2-s_1)-\sum_j\frac{\dot Q_j}{T_{b,j}}`),
       t('For a specified uniform environment at T₀ the exergy destruction rate is T₀ times the entropy generation rate. Exergy measures work potential relative to that environment. The lost opportunity appears even though the energy balance still closes.'),
-      t('Be explicit about the boundary. A throttle can destroy work potential inside the valve, and an exhaust stream can carry remaining work potential out of the plant. Counting the entire outgoing exergy as internal destruction would hide where a redesign might help.'))
+      t('Be explicit about the boundary. A throttle can destroy work potential inside the valve, and an exhaust stream can carry remaining work potential out of the plant. Counting the entire outgoing exergy as internal destruction would hide where a redesign might help.')),
+    {title:'How cold could the exhaust be?',steps:[
+      {text:'An ideal gas passes steadily through an expander from 800 K and 1600 kPa absolute to 100 kPa absolute. Each kilogram rejects 15 kJ through a 300 K boundary. Use constant cₚ = 1.00 and R = 0.25 kJ/(kg·K). There is one stream and no other heat transfer. Could the gas leave at 375 K?'},
+      {text:'Use a one-kilogram basis and absolute temperatures. Heat leaves the gas, so subtracting the signed entropy transfer adds 0.050 kJ/(kg·K) to the stream entropy change.',
+        math:'s_{\\rm gen}=\\ln(T_2/800)-0.25\\ln(100/1600)+0.050'},
+      {text:'Combine the logarithms. The log is increasing, so exponentiating preserves the direction of the bound.',
+        math:'\\ln(T_2/400)\\ge-0.050,\\qquad T_2\\ge400e^{-0.050}\\approx380.49\\ \\mathrm K'},
+      {text:'At 375 K the inferred generation is −0.01454 kJ/(kg·K). Recheck the heat loss, pressure readings and gas model before accepting the exhaust temperature.'}
+    ]}
   ],
   worked:[
     ex('Connect two reservoirs','A hot reservoir at 500 K transfers 120 kJ directly to a 300 K reservoir. Find the entropy changes and the generation for the insulated combination.',[

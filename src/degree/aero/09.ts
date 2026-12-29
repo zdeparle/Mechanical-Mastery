@@ -18,7 +18,15 @@ export default {
     s('Compare a local event with an integrated load',
       t('A separated region can reattach. It can also spread upstream as angle of attack rises. The lift coefficient depends on the full pressure and shear distributions. A small separated patch does not by itself locate the maximum lift of the section.'),
       t('Sweep incidence slowly at stated speed, surface condition and turbulence level. Hold each setting long enough to characterize the mean and variation. A decreasing branch can reveal history dependence. Keep the two directions separate.'),
-      t('State the largest measured lift coefficient and its measurement interval. Discrete samples alone do not determine the maximum between tested angles. An apparent drop smaller than the combined uncertainty cannot establish a decline.'))
+      t('State the largest measured lift coefficient and its measurement interval. Discrete samples alone do not determine the maximum between tested angles. An apparent drop smaller than the combined uncertainty cannot establish a decline.')),
+    {title:'Could slow balance drift mimic a difference between sweeps?',steps:[
+      {text:'At 11° the same model is approached from below, then above, then below again. The lift coefficients at minutes 0, 5 and 10 are 1.04, 1.00 and 1.10. Assume the true value on each approach branch repeats, a common additive drift is linear in time, and each remaining error is bounded by ±0.01 independently.'},
+      {text:'Interpolate the two increasing-angle readings to minute 5. Their average carries exactly the same drift as the decreasing-angle reading there.',
+        math:'\\Delta C_L=\\frac{1.04+1.10}{2}-1.00=0.070'},
+      {text:'The two endpoint errors each enter at half weight. Include the entire middle-reading bound as well.',
+        math:'b_\\Delta=\\tfrac12(0.01)+\\tfrac12(0.01)+0.01=0.020'},
+      {text:'The increasing branch exceeds the decreasing branch by 0.050 to 0.090 under these assumptions. Repeat with the approach order reversed and a zero check between runs. A nonlinear drift or a changed surface could still influence the comparison.'}
+    ]}
   ],
   worked:[
     ex('Find the sign from two taps','Two taps 0.050 m apart read Cp = −1.3 and −0.5 in downstream order. Take q∞ = 200 Pa. Find the mean pressure gradient.',[

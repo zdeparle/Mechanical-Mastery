@@ -18,7 +18,15 @@ export default {
     s('Alternatively, circulate currents around faces',
       t('For a planar circuit drawn without crossing branches, assign clockwise currents to the interior faces. A resistor belonging only to mesh 1 carries I₁ in that reference. In a shared resistor the two clockwise paths traverse opposite directions.'),
       t('With unique resistances R₁, R₂ and common resistance Rm, write the sum of drops in each loop equal to its signed source rise. The current in the common branch in the mesh-1 direction is I₁ − I₂.',String.raw`\begin{bmatrix}R_1+R_m&-R_m\\-R_m&R_2+R_m\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}`),
-      t('A negative mesh variable reverses that contribution in every branch around its face. In a shared branch the physical direction still follows the signed difference. For example, I₁ = −1 A and I₂ = −3 A give +2 A in the first direction. For an ideal current source shared by adjacent meshes use the known current difference and a larger loop omitting the unknown source voltage.'))
+      t('A negative mesh variable reverses that contribution in every branch around its face. In a shared branch the physical direction still follows the signed difference. For example, I₁ = −1 A and I₂ = −3 A give +2 A in the first direction. For an ideal current source shared by adjacent meshes use the known current difference and a larger loop omitting the unknown source voltage.')),
+    {title:'When a mesh has no known voltage drop',steps:[
+      {text:'Two adjacent meshes have clockwise currents I₁ on the left and I₂ on the right. Their common vertical branch is an ideal source driving 1.5 mA downward. The left outer path contains a 6 V clockwise rise and 2 kΩ. The right outer path contains only 4 kΩ.'},
+      {text:'Follow the outer loop to avoid the unknown source voltage. The source fixes a current difference because only the left mesh runs downward through it. Use milliamperes.',
+        math:'2I_1+4I_2=6,\\qquad I_1-I_2=1.5'},
+      {text:'Substituting I₁ = I₂ + 1.5 gives I₂ = 0.50 mA and I₁ = 2.00 mA. Recover the shared voltage by walking just the left loop.',
+        math:'V_{\\rm top}-V_{\\rm bottom}=6-2(2.00)=2.00\\ \\mathrm V'},
+      {text:'The current enters the higher terminal. This current source absorbs 3 mW. The two resistors absorb another 8 and 1 mW, balancing the 12 mW supplied on the left.'}
+    ]}
   ],
   worked:[
     ex('Solve two node voltages','Node a connects to 12 V through 2 kΩ and to node b through 2 kΩ. Node b connects to ground through 4 kΩ. An ideal source injects 1 mA into b from ground. Find both voltages.',[

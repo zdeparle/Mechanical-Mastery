@@ -17,7 +17,13 @@ export default {
       t('A design table can specify a named fit under a declared standard. Use the actual diameter band and governing edition to obtain limits. Here every exercise provides explicit limits so the arithmetic can be checked independently of a particular table.')),
     s('Move both limits to operating temperature',
       t('An unconstrained, uniformly heated ring with a uniform isotropic expansion coefficient expands its bore as well as its outside. With small thermal strain, multiply each reference diameter by one plus its own thermal strain. Use the temperature change of each member.',String.raw`C(T)\simeq D_{h0}(1+\alpha_h\Delta T_h)-D_{s0}(1+\alpha_s\Delta T_s)`),
-      t('During warm-up, a steel shaft can be much hotter than its surrounding housing. A cold clearance that disappears in this model warrants a closer look at temperature measurements and constraints. A press fit also develops elastic pressure. Predicting that pressure takes more than the diameter difference.'))
+      t('During warm-up, a steel shaft can be much hotter than its surrounding housing. A cold clearance that disappears in this model warrants a closer look at temperature measurements and constraints. A press fit also develops elastic pressure. Predicting that pressure takes more than the diameter difference.')),
+    {title:'Can a larger hole lose operating clearance?',steps:[
+      {text:'Two alternatives take the same straight pin. At the operating temperature the largest possible pin diameter is 12.008 mm. Alternative A guarantees a bore diameter of at least 12.040 mm with center offset at most 0.009 mm. Alternative B raises those figures to 12.060 and 0.024 mm. Treat the axes as parallel and allow the worst cases to coincide.'},
+      {text:'Sketch the smaller circle displaced toward the nearest wall. The diameter difference supplies room on both sides. The offset spends room on one side only.',
+        math:'g_{\\min}=\\frac{D_{\\min}-d_{\\max}}2-e_{\\max}'},
+      {text:'A guarantees 0.007 mm at the closest wall. B guarantees only 0.002 mm. The larger bore gains 10 µm of radial room but allows another 15 µm of misalignment. For a 5 µm near-wall requirement, only A has enough guaranteed clearance.'}
+    ]}
   ],
   worked:[
     ex('A guaranteed gap','A hole spans 18.000 to 18.018 mm. A shaft spans 17.971 to 17.982 mm. Find the fit interval.',[

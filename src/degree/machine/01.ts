@@ -19,6 +19,13 @@ export default {
         {text:'For a level carriage with constant resistance R opposing positive motion, a drive must provide ma + R along the direction of travel. Near the end of acceleration the speed is largest while full accelerating force is still acting. Check this state separately from steady travel and braking.'},
         {text:'Count reversals, holds and distance over the intended duty. A rolling guide accumulates travel, a return spring cycles between loads and a clamping joint may see vibration even while motion is stopped. A single number of operating hours can conceal different component exposures.'},
       ]},
+    {title:'Which motion limit sets the shortest stroke time?',steps:[
+      {text:'A level indexer starts and ends at rest. It can accelerate at 3.2 m/s² and brake at 8.0 m/s². The speed limit is 1.20 m/s. Assume instantaneous changes of acceleration and no other restrictions. What is the fastest schedule over 350 mm?'},
+      {text:'At any proposed peak speed v the shortest ramps use the full accelerations. Their times are v/3.2 and v/8.0 in SI units. The two triangular areas give the least distance used in reaching v and stopping.',
+        math:'L_{\\rm ramps}=\\frac{v^2}{2}\\left(\\frac{1}{3.2}+\\frac{1}{8.0}\\right)'},
+      {text:'At the speed limit the ramps need 0.315 m. Cruise over the remaining 0.035 m. The minimum time is 0.375 + 0.035/1.20 + 0.150, about 0.554 s. For any allowed total time T, speed at t cannot exceed the least of 3.2t, 1.20 and 8.0(T − t) in SI units. This profile follows that upper bound throughout.'},
+      {text:'For a 0.1575 m stroke the same speed would require more distance than exists. Set the ramp distance equal to the stroke. The peak drops to 0.849 m/s, with no cruise and still unequal ramp times.'}
+    ]},
     {title:'Screen the hard limits before ranking preferences',steps:[
         {text:'Write one row for each measured or predicted performance quantity and each relevant operating state. A concept missing a mandatory limit is infeasible for the current brief. A concept with no supporting evidence for a mandatory limit remains unresolved. Neither should win by collecting points on unrelated preferences.'},
         {text:'For feasible choices, define the direction and scale of each preference before applying weights. A weighted sum assumes that the chosen scores are comparable and that gains in one preference can compensate for losses in another.',math:String.raw`S_i=\sum_j w_j u_{ij},\qquad w_j\ge0,\quad\sum_j w_j=1`},

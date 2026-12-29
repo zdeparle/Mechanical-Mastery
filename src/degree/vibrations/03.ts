@@ -16,12 +16,14 @@ export default {
     {title:'Find the missing scale',steps:[
         {text:'Divide the free equation by mass. An underdamped, measurable single-mode decay identifies c/m and k/m from frequency and decay rate. In a nonoscillatory record, check that both independent solution terms are observable. One pure exponential supplies just one equation for the two ratios. Multiplying all three coefficients by the same positive factor leaves that entire free-motion equation unchanged.',math:String.raw`\frac{c}{m}=2a,\qquad\frac{k}{m}=\omega_n^2`},
         {text:'A static force increment ΔF producing an equilibrium shift Δx in the same coordinate supplies an independent stiffness k = ΔF/Δx. This assumes the spring slope is valid over the oscillation range and that fixtures do not contribute a separate displacement.'},
+        {text:'A second decay with known added inertia can also supply the scale. A turntable on the same torsion spring has inferred undamped rates of 30 and 10 rad/s before and after adding 0.040 kg·m² at the same axis. Suppose the table remains rigid and its stiffness K is unchanged. Subtract the two inverse squared rates.',math:String.raw`\frac{1}{10^2}-\frac{1}{30^2}=\frac{J+0.040}{K}-\frac{J}{K}=\frac{0.040}{K}`},
+        {text:'This gives K = 4.5 N·m/rad and original inertia J = 0.005 kg·m². Both rates must refer to the same mode. Correct any damped rates for decay before forming the difference.'},
         {text:'Alternatively an ideal short impulse J produces a velocity jump J/m when other force impulses can be neglected. A calibrated impulse and independent velocity measurement set the mass scale. Finite pulse duration, an off-center hit or another active mode can spoil that inference.'},
       ]},
     {title:'Test a prediction that was not used in the fit',steps:[
         {text:'Use the free record and one independent calibration to predict the other. Agreement is stronger evidence than checking a calculated frequency against the very peaks that supplied it. Compare discrepancies against the actual timing, force and displacement uncertainty.'},
         {text:'Dry sliding friction can produce a roughly constant loss of peak amplitude per cycle before sticking. Multiple nearby modes can produce beats. Both can distort the apparent decrement. A trend in the fitted decay rate is evidence to investigate the model before accepting a single constant estimate.'},
-        {text:'For bounded positive peak intervals, the smallest ratio uses the smallest numerator and largest denominator if their errors vary independently. A shared baseline error must instead be represented by one common variable in both amplitudes.'},
+        {text:'For bounded positive peak intervals, the smallest ratio uses the smallest numerator and largest denominator if their errors vary independently. A shared baseline error must instead be represented by one common variable in both amplitudes. For raw peaks of 12 and 5 mm and baseline b between 1 and 2 mm, the ratio (12 − b)/(5 − b) equals 1 + 7/(5 − b). It increases with b, from 11/4 to 10/3. Using 11/3 would require two different baselines.'},
       ]},
   ],
   worked:[

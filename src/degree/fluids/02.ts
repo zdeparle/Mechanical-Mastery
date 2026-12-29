@@ -18,7 +18,15 @@ export default {
     s('Walk the instrument one segment at a time',
       t('Start at a point of known pressure. For each segment add ρg times the distance descended or subtract it for a rise. Change density at an interface and carry the pressure across it, neglecting capillary jumps.'),
       t('For a U-tube with equal-elevation taps in the same line liquid, let h be the height of the right interface above the left. The lower U contains a denser immiscible liquid. Descend from the left tap a distance d to the low interface, rise h through the heavy fluid and rise d − h to the right tap. The two line-fluid contributions sum to +ρline gh. The heavy fluid contributes −ρheavy gh to pR − pL. Rearranging gives the signed difference below.',String.raw`p_L-p_R=(\rho_{\rm heavy}-\rho_{\rm line})gh`),
-      t('The denser liquid is depressed on the higher-pressure side. If tap elevations differ, return to the segment walk. Check for trapped gas or a different fill fluid before assigning a line pressure from a remote gauge.'))
+      t('The denser liquid is depressed on the higher-pressure side. If tap elevations differ, return to the segment walk. Check for trapped gas or a different fill fluid before assigning a line pressure from a remote gauge.')),
+    {title:'Can a lower manometer interface face the lower tap pressure?',steps:[
+      {text:'A differential U-tube connects water taps A on the left and B on the right. The taps are 1.20 and 2.00 m above the floor. The water interfaces with a denser liquid at heights 0.40 and 0.20 m respectively. Both lines are full and static. Use densities 1000 and 1500 kg/m³, g = 9.81 m/s² and negligible capillarity.'},
+      {text:'A to B takes two descents and one rise. The last rise is 1.80 m in water. Start and finish at the tap elevations.',
+        math:'p_B-p_A=9.81[1000(0.80)+1500(0.20)-1000(1.80)]=-6867\\ \\mathrm{Pa}'},
+      {text:'So B has lower pressure even though the right interface is lower. Compare both pressures at A’s elevation by descending 0.80 m from B through water.',
+        math:'(p_B+7848)-p_A=981\\ \\mathrm{Pa}'},
+      {text:'At equal elevations the corrected difference matches the 0.20 m head of the density difference. The interface ordering makes sense once the tap heights agree.'}
+    ]}
   ],
   worked:[
     ex('Recover an absolute suction pressure','A gauge reads −32 kPa in a room at 98 kPa absolute. The liquid vapor pressure is 3 kPa absolute. Find the local difference above vapor pressure.',[

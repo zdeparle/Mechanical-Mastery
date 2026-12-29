@@ -12,6 +12,14 @@ export default {
         {text:'Use dm = ρ dV for a volume density or dm = σ dA for a thin lamina with areal mass density. The unit of I is kg·m². An area second moment in m⁴ cannot replace it without a mass distribution.'},
         {text:'A radius of gyration k gives the radius at which a thin ring of the same mass would have the same axial inertia. It describes a second moment. Static balance about the spin axis instead concerns the first mass moments.',math:String.raw`k=\sqrt{I/m}`},
       ]},
+    {title:'When does a strip need its own inertia?',steps:[
+      {text:'A thin trapezoidal vane lies in the xy plane. For x from 0 to 0.40 m its width b = 0.60 m − x is centered on y = 0. Areal density is 5 kg/m². The drive axis is perpendicular to the vane through the midpoint of the wide end.'},
+      {text:'Points in a strip at x have different distances from the shaft. First integrate across the strip to retain both contributions.',
+        math:'\\int_{-b/2}^{b/2}(x^2+y^2)\\,dy=x^2b+\\frac{b^3}{12}'},
+      {text:'Use SI lengths in the outer integral. A trapezoid area of 0.16 m² gives a separate mass check of 0.80 kg.',
+        math:'I=5\\int_0^{0.40}(x^2b+b^3/12)\\,dx\\approx(0.0320+0.0133)\\ \\mathrm{kg\\,m^2}'},
+      {text:'Collapsing every strip onto its midpoint drops nearly 30% of the inertia. Using that smaller inertia to size the drive torque would leave the vane accelerating too slowly even without friction.'}
+    ]},
     {title:'Shift an axis through the mass center',steps:[
         {text:'Let G be the mass center. For parallel axes through G and O, write each transverse particle position as its offset from G plus the transverse shift d. Expanding the squared distance gives a cross term proportional to the first moment about G. That term is zero.',math:String.raw`I_O=I_G+md^2`},
         {text:'The shift distance is the shortest distance between the axes. If a tabulated inertia is about another off-center axis, first recover the central inertia by subtraction. Adding a second positive shift directly between two arbitrary axes generally fails.'},

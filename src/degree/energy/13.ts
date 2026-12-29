@@ -11,6 +11,14 @@ export default {
       t('At a steady heating station, water flows in at Ts and returns at Tr. If variations in specific heat, pressure effects and motion energies are small, the enthalpy decrease sets the heat delivery. Use the temperatures measured at the customer.',String.raw`\dot Q_u=\dot m c_p(T_s-T_r),\qquad \dot V=\dot m/\rho`),
       t('A small temperature drop calls for more flow at fixed useful load. Before changing a pump, inspect bypasses and terminal exchangers. A bypass can send hot supply water straight into the return without delivering much heat.'),
       t('Heat lost en route raises the required source duty. For a line with roughly uniform surroundings, an overall conductance times a representative water-to-ambient difference gives a first estimate. Sum supply and return losses. State whether any pump heat is recovered.')),
+    {title:'Where did the extra return flow come from?',steps:[
+      {text:'Water enters a terminal at 70 °C and leaves at 45 °C while delivering 300 kW. A bypass sends some 70 °C supply directly into the return, which reaches the plant at 55 °C. Use density 1 kg/L and constant specific heat 4 kJ/(kg·K). Neglect heat loss along the lines and pump heating.'},
+      {text:'The same useful heat appears in two balances. The terminal has a larger temperature drop than the whole loop. Using each drop with its own flow exposes the bypass.',
+        math:'\\dot m_t=\\frac{300}{4(70-45)}=3,\\qquad \\dot m_{\\rm total}=\\frac{300}{4(70-55)}=5\\quad(\\mathrm{kg/s})'},
+      {text:'Mixing 3 kg/s at 45 °C with 2 kg/s at 70 °C returns exactly 55 °C. Suppose pressure demand in kPa is 50 + 2q² at q L/s and wire-to-water efficiency is 0.625.',
+        math:'P_e=\\frac{(50+2q^2)(q/1000)}{0.625}\\quad(\\mathrm{kW})'},
+      {text:'If the terminal keeps its original flow and the pump can slow, closing the bypass lowers modeled input from 0.80 to 0.326 kW. Check minimum equipment flow before crediting the saving.'}
+    ]},
     s('Separate fixed pressure from flow resistance',
       t('For one hydraulic path, approximate dynamic losses by K times volume flow squared over a limited turbulent range. A controller may also maintain a fixed pressure differential at a remote valve. In a fully flooded, constant-density closed loop, elevation gain on one leg cancels the descent on the other.'),
       t('Multiply total pressure rise in Pa by flow in m³/s for hydraulic watts. Divide by combined pump, motor and drive efficiency to obtain electrical input.',String.raw`P_e=\frac{\Delta p\,\dot V}{\eta},\qquad \Delta p=\Delta p_0+K\dot V^2`),

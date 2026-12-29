@@ -18,7 +18,13 @@ export default {
     s('Challenge drift and the combined corner',
       t('If every cold run precedes every warm run, a gradual detector drift can masquerade as heating. Repeat a cold reference after the warm block, reverse the block order in another replicate and vary load within each block. Verify that the thermal state actually returned.'),
       t('For independent permissible error bounds bᵢⱼ, a conservative bound on error in the interaction contrast is their sum. A common additive zero cancels exactly. Direction-dependent drift generally does not.',String.raw`b_I\le b_{11}+b_{10}+b_{01}+b_{00}`),
-      t('Evaluate the combined corner against the registration requirement even if the contrast is unresolved. Deciding performance at a tested condition and identifying a physical interaction are separate tasks.'))
+      t('Evaluate the combined corner against the registration requirement even if the contrast is unresolved. Deciding performance at a tested condition and identifying a physical interaction are separate tasks.')),
+    {title:'A return to the first setting',steps:[
+      {text:'A quick simulated check alternates between two combined conditions A and B. Four equally spaced readings in the order A, B, B, A are 34, 57, 60 and 43 µm. Suppose that the background changes linearly with time, identically for both conditions, and that a switch leaves no residual effect.'},
+      {text:'Both conditions have the same mean observation time. Subtract their averages to cancel the linear change.',
+        math:'\\Delta=\\frac{57+60}{2}-\\frac{34+43}{2}=20\\ \\mathrm{\\mu m}'},
+      {text:'The first two readings alone suggest 23 µm. The A readings show a rise of 9 µm over three intervals, which explains the difference. Curved drift could still mimic an effect. Also, these two combined conditions cannot separate temperature, load and their interaction. Retain the full four-condition experiment.'}
+    ]}
   ],
   worked:[
     ex('Find the missing displacement','Cool-light and cool-heavy residuals are 20 and 35 µm. Warm-light and warm-heavy are 40 and 68 µm. Predict the combined result from an additive model using the first three cells.',[

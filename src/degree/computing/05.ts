@@ -9,6 +9,8 @@ export default {
   sections:[
     s('Give the calculation a boundary',
       t('A function groups a calculation behind a name. Its parameters name the inputs supplied by the caller. A contract adds the facts the type alone cannot express. For example, shaft speed can be signed, but a contract for this motor calculation takes only positive rpm and nonnegative delivered power.'),
+      t('The same power can appear in several forms. An ideal piston of area A moves a distance s against a constant pressure difference Δp. Its required force is Δp A and it pushes out a volume As. Divide the work by elapsed time to obtain the power delivered to the fluid at volume rate Q.',String.raw`W=(\Delta p\,A)s=\Delta p\,\Delta V,\qquad P=\Delta p\,Q`),
+      t('At a pressure rise of 80 kPa, each liter requires 80 J in this ideal model. If a helper expects pascals and cubic meters, convert both inputs before calling it. The input power of a lossy drive must be higher than the useful output.'),
       t('Use the shaft’s mechanical output power. If the input is electrical, first account for motor loss. In steady rotation, the torque magnitude follows from power divided by angular speed.',String.raw`T=\frac{P_{\rm shaft}}{2\pi n/60}`),
       py('The body runs when the function is called. Python returns the numerical result to the calling expression, where another calculation can use it.',
 `from math import isfinite, pi
@@ -30,9 +32,11 @@ def turns_per_second(rpm):
     return test_rpm / 60
 
 print(turns_per_second(1200))`,'10.0','The required conversion would give 20.0. Replace test_rpm inside the function with rpm. A change to a parameter should have the effect described by the contract.'),
+      t('Suppose raw holds the list [6, 8] and a function starts with work = raw. Both names refer to one list. Executing work[0] = 0 leaves the caller with [0, 8]. Repeating the test from [6, 8] with work = raw[:] instead creates a new outer list and leaves the input unchanged. That copy suffices for these numbers. Nested lists would still share their inner rows.'),
       t('Prefer functions that depend only on their declared inputs and leave them unchanged. If a function intentionally updates a list of measurements, say so in its contract and test what happens to the caller’s copy.')),
     s('Test a relationship as well as a number',
       t('One known value can expose a missing unit conversion. A second test can check how the answer changes. For fixed shaft power, doubling shaft speed must halve the torque. A third test should exercise a boundary, such as zero power at positive speed.'),
+      t('A failure test should detect an unexpected normal return. In a test function, put the one call expected to fail inside a try block. Catch ValueError with except ValueError and return from the test on that path. After the block, raise AssertionError if the call returned normally. A different exception should still stop the test, since it may signal another defect.'),
       t('Guard the invalid input explicitly. A zero-speed request cannot determine torque from P = Tω. Returning zero for that case would erase the distinction between an unloaded running motor and a stationary motor sustaining a load.'))
   ],
   worked:[

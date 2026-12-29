@@ -11,6 +11,8 @@ export default {
     s('Count one revolution first',
       t('Paint a mark on a drum and stand beside the cable. One complete turn pays out one circumference if the cable does not slip and its effective winding radius stays fixed. Use the radius at the center of the cable. The bare drum can be smaller.'),
       t('At 960 revolutions per minute the drum turns 16 times each second. A 35 mm winding radius gives a circumference a little over 0.2 m. Multiplying gives a useful target for the computation, about 3.5 m each second.',String.raw`v=2\pi r n,\qquad n=\frac{960}{60}\,\mathrm{s}^{-1}`),
+      t('A fixed setting can work across a range only if it survives the most restrictive limit at each end. Suppose a dispenser delivers between 2 and 3 mL per stroke and must deliver 12 to 21 mL/s. For a steady positive stroke rate f, the smallest stroke sets the minimum rate and the largest sets the maximum.',String.raw`2f\ge12,\qquad 3f\le21 \quad\Longrightarrow\quad 6\le f\le7\quad\text{(strokes per second)}`),
+      t('If the limits cross in the opposite order, the acceptable rates have no overlap. This endpoint test depends on the output changing monotonically with stroke volume at fixed rate.'),
       t('You can use the angular speed in radians per second instead. The factor of two pi then belongs in the conversion to angular speed. Including it again in the speed calculation would send the cable more than six times too fast.')),
     s('Read a program from top to bottom',
       t('A Python script is a sequence of instructions. An assignment evaluates the expression on the right and binds the result to the name on the left. A later line can reuse that name. In these exercises the last line prints one result. You can reason through it here, then copy the example into Python 3 to change the data.'),
@@ -24,13 +26,15 @@ speed = 2 * math.pi * radius_m * turns_s
 print(round(speed, 3))`,'3.519','The final line rounds the speed in m/s to three decimal places. The name speed still holds the unrounded value.'),
       t('Python treats the number 35 as a number. It cannot tell whether you meant a radius in millimeters or a diameter in inches. Put unit conversions near the input and document what each input measures.')),
     s('Choose the arithmetic deliberately',
-      t('Use * for multiplication, / for division, and ** for a power. The operator // rounds a quotient down to an integer value. It answers a question about complete groups. A physical rate usually needs the fractional part.'),
+      t('Use * for multiplication, / for division, and ** for a power. The operator // rounds a quotient down to an integer value. It answers a question about complete groups. A physical rate usually needs the fractional part. For integer counts use % to get the remainder. A tray with 43 screws and five screws per fixture leaves 43 % 5 = 3. The check 5 × 8 + 3 = 43 recovers the stock. For decimal stock lengths, first choose an exact integer unit if a rounded quotient could lose a complete part.'),
       py('A 12 mm pin carries a direct axial load of 2700 N through one solid circular cross section. With lengths in millimeters the average stress comes out in N/mm², numerically equal to MPa.',
 `from math import pi
 diameter_mm = 12
 area_mm2 = pi * (diameter_mm / 2)**2
 stress_mpa = 2700 / area_mm2
 print(round(stress_mpa, 2))`,'23.87','Squaring the radius gives 36 mm² before multiplying by π. Squaring the diameter instead would quadruple the area and divide the calculated stress by four.'),
+      t('Check a tank calculation the same way. A rectangular tank with constant horizontal area 0.24 m² gains 72 L/min with no outflow. One liter is 0.001 m³. Each second adds 0.0012 m³. That volume forms a layer of thickness equal to volume divided by area.',String.raw`A\Delta z=Q\Delta t,\qquad \frac{\Delta z}{\Delta t}=\frac{0.0012}{0.24}=0.005\ \mathrm{m/s}`),
+      t('The same volume calculation gives the mean normal speed through a full flow section. To get mass per second, multiply volume per second by density. At 900 kg/m³ this tank gains 1.08 kg/s. Check the units by canceling the cubic meters.'),
       t('Repeat the calculation with a diameter of 24 mm. The stress must fall to a quarter of its old value at fixed load. This test can expose an incorrect exponent. An independent calculation at one size is still needed to expose a constant factor error.'))
   ],
   worked:[

@@ -19,7 +19,13 @@ export default {
     s('Separate the interview from the inference',
       t('The operator says the carriage feels slow. Translate that statement into competing explanations. Perhaps the return takes too long. Perhaps review cannot begin until file conversion ends. A timestamp at each handoff can distinguish those explanations.'),
       t('For a serial process with moving time M and remaining time B, a speed multiplier r on the moving part gives an upper estimate of improvement if acceleration and rework stay unchanged.',String.raw`t_{\mathrm{new}}=B+M/r,\qquad \Delta t=M(1-1/r)`),
-      t('Ask the custodian which contact is permitted, the reader which marks matter and the operator how a failed attempt is recovered. Record unresolved questions under the name of the role that can answer them. An imagined reply is a hypothesis.'))
+      t('Ask the custodian which contact is permitted, the reader which marks matter and the operator how a failed attempt is recovered. Record unresolved questions under the name of the role that can answer them. An imagined reply is a hypothesis.')),
+    {title:'When a faster head leaves a longer queue',steps:[
+      {text:'In a scheduling exercise, the first file arrives after 40 s. Another arrives every 40 s after that. A separate reader takes 70 s to check each one, in order. There is room to wait and the two jobs never compete for the same person.'},
+      {text:'The second file arrives at 80 s while the reader is busy until 110 s. Its check ends at 180 s. Call the arrival and finish of file i by the names Aᵢ and Fᵢ. Start with the reader free at time zero.',
+        math:'F_i=\\max(A_i,F_{i-1})+70,\\qquad F_0=0'},
+      {text:'The last of 36 checks ends at 2,560 s. Halve the acquisition interval, including the wait for the first file, and the last check ends at 2,540 s. The reader gains only 20 s on the block. At the instant the last file arrives, the number still waiting has grown. Count that queue before proposing a smaller storage area.'}
+    ]}
   ],
   worked:[
     ex('Put a ceiling on the benefit','A batch of 36 sheets currently needs 20 s of constant-speed scanning and 100 s of other serial work per sheet. What can a twofold speed increase save?',[

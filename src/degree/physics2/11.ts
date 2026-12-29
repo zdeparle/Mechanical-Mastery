@@ -31,6 +31,10 @@ export default {
           math: String.raw`\oint_C\mathbf B\cdot d\boldsymbol\ell=\mu_0 I_{\rm cond}+\mu_0\epsilon_0\frac{d}{dt}\int_S\mathbf E\cdot d\mathbf A`,
         },
         {
+          text: 'A contour enclosing part of the gap need not enclose that same fraction of the total displacement current. For a fixed circular disk of radius b and an axisymmetric rate of change, integrate the rate over rings. A uniform rate justifies scaling by disk area alone.',
+          math: String.raw`I_d(b)=\epsilon_0\int_0^b \frac{\partial E_n(s,t)}{\partial t}\,2\pi s\,ds`,
+        },
+        {
           text: 'The displacement term does not require charge carriers crossing the vacuum. Use the sum on one chosen surface. Adding a wire current from one surface to a full gap displacement current from another would count the same process twice.',
         },
       ],
@@ -65,6 +69,13 @@ export default {
         {
           text: 'In vacuum the Poynting vector S is the instantaneous energy flow per unit area. For a sinusoidal plane wave the average intensity I uses the mean of cosine squared.',
           math: String.raw`\mathbf S=\frac{\mathbf E\times\mathbf B}{\mu_0},\qquad I=\frac12\epsilon_0 c E_0^2=\epsilon_0 c E_{\rm rms}^2`,
+        },
+        {
+          text: 'Define the vacuum wave impedance Z₀ by the ratio of electric to magnetic field strengths E/H for a single traveling plane wave. In vacuum H = B/μ₀. Using E = cB for the magnitudes gives a second way to express intensity. Use consistent peak or RMS amplitudes.',
+          math: String.raw`Z_0=\mu_0c=\frac{1}{\epsilon_0 c}\approx377\ \Omega,\qquad I=\frac{E_{\rm rms}^2}{Z_0}=\frac{E_0^2}{2 Z_0}`,
+        },
+        {
+          text: 'A 37.7 V/m RMS plane wave has intensity about 3.77 W/m². A standing wave can have strong local electric fields and zero average energy transport. The traveling-wave conversion would fail there.',
         },
         {
           text: 'For a flat detector of area A, let θ be the angle between its outward facing normal and the direction back toward the source. A uniform beam covering the front delivers power IA cos θ. The projected area is largest for a beam arriving perpendicular to the face. Multiply by the absorbed fraction for absorbed power.',

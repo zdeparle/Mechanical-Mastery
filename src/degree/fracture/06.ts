@@ -17,6 +17,13 @@ export default {
         {text:'Typically both exponents are negative and c is more negative than b. At short life the plastic term can dominate. For positive fitted prefactors and negative exponents, the predicted amplitude decreases strictly with life. Find two permitted lives whose predictions bracket the measured strain. Try their geometric mean to split the interval equally on a log scale. If predicted strain is high, keep the longer-life half. Otherwise keep the shorter-life half.'},
         {text:'When actual mean stress differs from the test, use a supported correction or appropriate data. Do not assume a strain-controlled test has the same mean stress history as a load-controlled part. Cyclic relaxation may change the stress over time.'},
       ]},
+    {title:'Which half of the strain–life interval should you keep?',steps:[
+      {text:'A stabilized, fully reversed coupon loop spans 0.60% total strain. Its amplitude is 0.0030. In a synthetic calibration let m count reversals to a specified indication. Both terms apply between 4000 and 16,000 reversals.',
+        math:'\\varepsilon_a(m)=0.006m^{-0.15}+0.14m^{-0.55}'},
+      {text:'At the low count the fit predicts 0.003191. At the high count it gives 0.002087. Both terms decrease, so one and only one solution lies inside. To halve the interval in log count, take its geometric mean.'},
+      {text:'At 8000 reversals the predicted amplitude is 0.002557, below the target. Keep the shorter-life interval. Its next midpoint is about 5657 reversals and still gives too little strain. At the following midpoint of about 4757 the prediction rises to 0.003014.'},
+      {text:'Continuing gives about 4826 reversals, or 2413 cycles. The two contributions are 0.001681 and 0.001319. Their sum recovers the amplitude. Substituting 2413 into the reversal formula would count only half the intended exposure.'}
+    ]},
     {title:'Reduce the duty record without losing important excursions',steps:[
         {text:'For a simple closed repeating history, keep turning points and identify a nested range fully enclosed by the excursions on either side. Count the closed inner loop once, remove its two turning points and examine the remaining sequence. Keep both range and mean for each cycle.'},
         {text:'General rainflow counting must also handle the ends of a finite record. State the treatment of residual half cycles, the sampling bandwidth and any filtering. Do not discard small cycles solely because their peak is lower than the largest excursion.'},

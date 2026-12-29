@@ -78,6 +78,14 @@ export default {
         },
       ],
     },
+    {title:'When two sensors share part of a direction',steps:[
+      {text:'Two load cells measure the same planar force along unit directions (3, 4)/5 and (−3, 4)/5. They report +22 N and −14 N. Can you simply add the two vectors projected onto those axes?'},
+      {text:'Each sensor sees some of what the other measures because the directions have dot product 7/25. Write both observations as constraints on the same Cartesian components, entered in newtons.',
+        math:'\\begin{aligned}3F_x+4F_y&=110\\\\-3F_x+4F_y&=-70\\end{aligned}'},
+      {text:'Adding gives 8Fᵧ = 40. Subtracting the second equation from the first gives 6Fₓ = 180. The recovered force is (30, 5) N. Project it back onto both axes to recover the two readings.'},
+      {text:'The tempting vector sum gives (21.6, 6.4) N. Its first reading would be only 18.08 N. Adding projections directly works for mutually perpendicular sensing axes spanning the plane.'},
+      {text:'Nearly parallel axes make the recovery sensitive to small errors. If the force were free to point out of the plane, these two readings would leave its perpendicular component unknown.'}
+    ]},
   ],
   worked: [
     {

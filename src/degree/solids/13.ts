@@ -22,6 +22,15 @@ export default {
       {text:'Suppose a matching fully reversed fatigue test gives alternating strength Sₙ for a target cycle count. For tensile mean stress, an illustrative linear Goodman screen connects Sₙ at zero mean to ultimate tensile strength Sᵤ at zero amplitude.',math:String.raw`u=\frac{\sigma_a}{S_N}+\frac{\sigma_m}{S_u}\le1`},
       {text:'A pass is conditional on the chosen fit and data. Surface, size, stress raisers, scatter, environment and load sequence can shift life. A stress–life curve for an initially uncracked specimen cannot establish the remaining life of a known cracked part. That requires crack-growth information.'},
     ]},
+    {title:'What stays fixed when the cyclic load grows?',steps:[
+      {text:'A smooth elastic tie carries a steady tensile preload of 90 MPa. The service part of its stress cycles from −20 to +60 MPa at the current duty. Multiply only that service part by a nonnegative factor λ. At what factor does the first of two screening limits intervene?'},
+      {text:'For this exercise use tensile yield strength 190 MPa, ultimate strength 500 MPa and fully reversed strength 100 MPa at the target life. The two endpoints are 90 − 20λ and 90 + 60λ, in MPa. Hence the alternating part scales directly, while the mean includes the fixed preload.',
+        math:'\\sigma_a=40\\lambda,\\qquad \\sigma_m=90+20\\lambda'},
+      {text:'The illustrative Goodman utilization reaches one at λ ≈ 1.86. Taking the reciprocal of the current utilization would scale the preload as well.',
+        math:'u=\\frac{40\\lambda}{100}+\\frac{90+20\\lambda}{500}=0.18+0.44\\lambda'},
+      {text:'Check the peak independently. It reaches 190 MPa at λ = 100/60 ≈ 1.67, where the minimum remains tensile and u is about 0.913. First yield limits this elastic comparison before the extrapolated fatigue boundary.'},
+      {text:'Neither threshold establishes a service rating. The target-life line assumes matching uncracked material data, and the elastic stress history itself needs review once local yielding starts.'}
+    ]},
   ],
   worked:[
     {title:'Compare first yield in torsion',prompt:'A smooth shaft has nominal pure shear of 130 MPa. The measured tensile yield strength for this exercise is 240 MPa. Compare the two yield predictions.',steps:[

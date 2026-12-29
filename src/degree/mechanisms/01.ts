@@ -25,6 +25,15 @@ export default {
         {text:'Strict inequalities give two mirror assemblies. Equality gives one tangent intersection. With coincident centers and equal radii the circles coincide, which is a different degeneracy. A mechanism can have zero continuous mobility once its input is fixed and still offer two assembly choices.'},
         {text:'To follow a prescribed branch, record the signed area of the defining triangle or the side of a reference line. Watch for zero area, limits of travel and collisions. The joint count alone cannot establish a usable range.'},
       ]},
+    {title:'Could the pin move in the direction its velocity equation allows?',steps:[
+      {text:'Two rigid links of lengths 10 and 8 cm join a common pin to fixed pivots at (0, 0) and (d, 0) cm respectively. Ignore interference between links. Subtract the two squared distances to eliminate y.',
+        math:'x^2+y^2=100,\\quad (x-d)^2+y^2=64,\\quad 2dx=36+d^2'},
+      {text:'For d = 6 cm, the pin can sit at (6, 8) or (6, −8) cm. The sign labels the assembly. Neither position allows continuous travel with the pivots fixed.'},
+      {text:'Now rebuild with d = 2 cm. The only possible point is (10, 0) cm. Yet both first derivatives of the distance constraints give just one restriction, zero horizontal velocity. Why does the vertical component seem free?'},
+      {text:'At this pose a vertical step changes each squared distance only to second order. Differentiate both constraints again and use the known zero horizontal speed.',
+        math:'10\\ddot x+\\dot y^2=0,\\qquad 8\\ddot x+\\dot y^2=0'},
+      {text:'The same horizontal acceleration must satisfy both. Subtraction forces it to vanish and then the vertical speed must vanish too. A single linearized test missed this obstruction.'}
+    ]},
   ],
   worked:[
     {title:'Count a planar positioning stage',prompt:'A horizontal carriage slides on a fixed way. A second carriage slides vertically relative to the first. A link is pinned between ground and the second carriage. Find the generic mobility, ignoring stops and collisions.',

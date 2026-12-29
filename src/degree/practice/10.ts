@@ -78,6 +78,12 @@ print(ratio, net)`,
         },
       ],
     },
+    {title:'Follow a fee to the person who receives it',steps:[
+      {text:'A town extends a tool library’s opening hours. Current users gain time valued at 180 credits per month. New evening users gain 90. The service takes 210 credits of extra labor and supplies. Only current users pay a new fee totaling 220. Hold use fixed and include users and the town in one boundary.'},
+      {text:'Current users are down 40. Evening users gain 90. The operator retains 10 after running the extension. Add the three changes and reconcile them with the resources account.',
+        math:'(180-220)+90+(220-210)=180+90-210=60'},
+      {text:'If current users would leave at this price, both the fee receipts and the time savings need new estimates. Even with fixed use, the aggregate gain of 60 conceals a loss for the group paying for the extension. Report both results.'}
+    ]},
   ],
   worked: [
     {

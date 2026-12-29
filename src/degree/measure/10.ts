@@ -81,6 +81,14 @@ print(average_flow, round(flow_from_average, 3))`,
         },
       ],
     },
+    {title:'Did the meter zero move, or did its scale change?',steps:[
+      {text:'Two steady full-stream collections give 1.00 and 2.00 L/s while the corresponding raw differential readings are 4.50 and 16.50 kPa. Model forward flow as Q = K√(y − b) with positive K and constant pressure offset b. Use exact observations for this model check.'},
+      {text:'Square and rearrange so the raw reading y is linear in squared reference flow. Subtracting the two equations removes b.',
+        math:'y=b+Q^2/K^2,\\qquad \\frac1{K^2}=\\frac{16.50-4.50}{2^2-1^2}=4.00\\ \\frac{\\mathrm{kPa}}{(\\mathrm{L/s})^2}'},
+      {text:'The fitted scale is 0.50 L/s per square root of kPa and the offset is +0.50 kPa. At a held-out collection rate of 1.50 L/s, the model predicts the raw reading.',
+        math:'y_{\\rm predicted}=0.50+4(1.50)^2=9.50\\ \\mathrm{kPa}'},
+      {text:'If the raw channel reads 9.80 kPa instead, its residual is +0.30 kPa. The two-parameter fit misses this point. Verify the no-flow zero and collection timing before assigning the discrepancy to the meter coefficient.'}
+    ]},
   ],
   worked: [
     {

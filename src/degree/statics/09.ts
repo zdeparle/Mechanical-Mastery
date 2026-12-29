@@ -23,6 +23,13 @@ export default {
       {text:'For the right piece the section arrows reverse. Each expression changes sign relative to the retained loads.',math:String.raw`N=F_x,\qquad V=-F_y,\qquad M=C`},
       {text:'In a bent frame, resolve the exposed force along and across the local member axis after taking moments. A two-force member with offset geometry can carry bending at a cut even when its two end forces are opposite and collinear.'},
     ]},
+    {title:'Why a link with just two end forces can bend',steps:[
+      {text:'A light bent link has two end pins at equal height. They pull horizontally outward with 250 N each. At a section 80 mm below their common line, the link runs along the unit tangent t = (0.6, 0.8) toward the right pin. Retain that end. Turn t counterclockwise a quarter turn to get the normal n = (−0.8, 0.6).'},
+      {text:'First balance in fixed axes. The pin pulls right, so the cut force is (−250, 0) N. On this retained piece a tensile cut force points opposite t and a positive shear points along n. Project onto those two arrows.',
+        math:'\\begin{aligned}N&=(-250,0)\\cdot(-0.6,-0.8)=150\\,\\mathrm N\\\\V&=(-250,0)\\cdot(-0.8,0.6)=200\\,\\mathrm N\\end{aligned}'},
+      {text:'The pin force produces a clockwise moment of 250(0.080) = 20 N·m about the cut center. The material at the cut therefore exerts a counterclockwise couple of 20 N·m on this piece. Positive M on the retained right piece points clockwise, so the reported section value is −20 N·m.'},
+      {text:'The two projections recover the full force since 150² + 200² = 250². Moving the pin force line through this section center would remove its moment. Removing the shear requires the tangent to be parallel to the load.'}
+    ]},
     {title:'A station can have two answers',steps:[
       {text:'At the station a, use a⁻ for an approach from smaller x and a⁺ from larger x. A left-hand cut just before a excludes the concentrated action there. A cut just after includes it. Subtract the two balances.'},
       {text:'For a signed concentrated force (Px, Py) on the reference line and a counterclockwise-positive applied couple Cₐ, the right limit minus the left limit is',math:String.raw`\Delta N=-P_x,\qquad\Delta V=P_y,\qquad\Delta M=-C_a`},

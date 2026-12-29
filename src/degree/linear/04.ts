@@ -67,6 +67,13 @@ export default {
           text: 'A fixed coefficient matrix permits repeated solves with these same factors. Recompute the factors if the coefficient matrix changes. Building an explicit inverse is usually unnecessary for solving individual right sides.',
         },
         {
+          text: 'If two runs use the same A, subtract their equations. A change in only channel j gives a right side proportional to the unit column eⱼ. Solve for that single response using the stored factors. Its entry i is the change in recovered input i per unit change in reading j.',
+          math: String.raw`A\Delta x=\Delta b,\qquad \Delta b=h e_j\quad\Longrightarrow\quad\Delta x=h A^{-1}e_j`,
+        },
+        {
+          text: 'Apply the recorded permutation to the change in readings too. The unknown coordinates stay in their original order because the factorization exchanged equations, never input columns.',
+        },
+        {
           text: 'Use the original unpermuted equations to check the residual b − Ax. A tiny residual means the computed solution nearly satisfies the data. Nearly redundant inputs can still make that solution highly sensitive to small measurement changes.',
         },
       ],

@@ -28,11 +28,13 @@ supply = [20, 100, 160, 20]
 out_j = energy(time, shaft)
 in_j = energy(time, supply)
 print(out_j, in_j, round(100*out_j/in_j, 2))`,'300.0 410.0 73.17','Output areas are 40, 200 and 60 J. Input areas are 60, 260 and 90 J. The 73.17% ratio includes the time spent drawing power at little or no shaft output.'),
+      t('Consider two one-second intervals at constant angular velocities +20 and −15 rad/s. If a correction of c N·m applies to every torque reading, it changes the work by c times the signed angular travel. A common +0.2 N·m correction adds 1 J overall.',String.raw`\Delta W=c\sum_j\omega_j\Delta t_j=0.2(20-15)\ \mathrm J=1\ \mathrm J`),
+      t('The same correction cannot switch sign on the return leg. With sampled powers joined by straight lines, apply one trial correction to every row before integrating. Repeat at the other end of the allowed correction range. The numerical work depends linearly on that correction.'),
       t('Use the ratio of delivered energy to supplied energy for this motoring record with positive input. A simple average of instantaneous efficiencies gives every sample equal weight regardless of duration or input energy. A zero input row can make an instantaneous ratio undefined.')),
     s('Leave an audit trail',
       t('Preserve the original rows, channel names, units, polarity and sampling conditions. Keep the conversion step separate from the physical model. Validate equal lengths, finite values and strictly increasing time before pairing records. Reject unexplained resets. Store the processing code version, test results and output precision with the report.'),
       t('The 110 J difference is the net energy left inside the chosen boundary or transferred elsewhere. Equal endpoint speeds remove the change in rotor kinetic energy. Thermal storage, heat flow, elastic energy and other ports may remain. A partial cycle can even produce a ratio above one by releasing stored energy.'),
-      t('If the drive regenerates, mark motoring and return intervals and declare the sign of both channels. Split at any zero crossing before separately integrating import and export. Keep both totals visible when net energy is small.'))
+      t('If the drive regenerates, mark motoring and return intervals and declare the sign of both channels. Split at any zero crossing before separately integrating import and export. Keep both totals visible when net energy is small. For power falling linearly from +6 W to −2 W in 4 s, the zero arrives 3 s into the strip. The first triangle imports 9 J and the second exports 1 J. The net 8 J matches a single signed trapezoid, which alone would conceal the return.'))
   ],
   worked:[
     ex('Two equally long intervals','Over two 1 s intervals a drive takes in 50 then 200 W and delivers 20 then 180 W. All powers are constant within each interval. Compare the two efficiency summaries.',[

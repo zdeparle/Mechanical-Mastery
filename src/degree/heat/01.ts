@@ -15,6 +15,14 @@ export default {
       t('Within an isotropic stationary solid, Fourier’s law relates heat flux to the negative temperature gradient. A positive gradient along x means heat travels toward decreasing x. Thermal conductivity k has units W/(m·K).',String.raw`\mathbf q''=-k\nabla T`),
       t('At a solid-fluid interface an average convection coefficient h relates outward heat rate to the difference between surface temperature and a specified fluid temperature. It depends on the fluid, geometry and motion. A change in air speed can change h.'),
       t('For a uniform gray surface surrounded by a much larger isothermal enclosure, convection and thermal radiation can act in parallel. Use absolute temperatures in the fourth powers and distinguish room air from the radiative surroundings.',String.raw`\dot Q_{\rm out}=hA(T_s-T_\infty)+\varepsilon\sigma A(T_s^4-T_{\rm sur}^4)`)),
+    {title:'Can a case keep warming while it heats the air?',steps:[
+      {text:'A 10 W device has a uniform 0.050 m² case. Air at 300 K removes heat with h = 10 W/(m²·K). The diffuse gray case also faces much larger black surroundings at 340 K. Take emissivity 0.75 and σ = 5.67 × 10⁻⁸ W/(m²·K⁴). Ignore all other paths.'},
+      {text:'Try a case temperature of 320 K. Convection removes 10 W. The warmer surroundings deliver another 6.12 W to the case, so thermal energy is accumulating.',
+        math:'\\dot Q_{\\rm rad,out}=0.75\\sigma(0.050)(320^4-340^4)\\approx-6.12\\ \\mathrm W'},
+      {text:'Define a residual S as input minus both signed outward rates. Evaluate it at two nearby temperatures.',
+        math:'S(327\\ \\mathrm K)\\approx+0.603\\ \\mathrm W,\\qquad S(328\\ \\mathrm K)\\approx-0.196\\ \\mathrm W'},
+      {text:'The steady temperature lies between 327 and 328 K. Each outward term grows with case temperature, so this balance can have only one positive root.'}
+    ]},
     s('Turn the boundary description into an equation',
       t('A prescribed-temperature boundary fixes a surface value. A prescribed-flux boundary fixes the derivative through Fourier’s law. An insulated face has zero normal derivative if conductivity is finite and positive. An exact symmetry plane also has zero normal flux.'),
       t('For a surface with negligible storage and no surface generation, outward conductive flux reaching a convecting boundary must match the heat delivered to the fluid. The normal derivative is taken looking outward from the solid.',String.raw`-k\frac{\partial T}{\partial n}=h(T_s-T_\infty)`),

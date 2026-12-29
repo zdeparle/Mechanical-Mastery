@@ -18,7 +18,13 @@ export default {
     s('Draw the common cause',
       t('Suppose two diagnostic channels each miss a fault with conditional probabilities p and q when their common supply is healthy. Assume conditional independence in that state. With probability c the common cause defeats both. Partition by the common event.',String.raw`P(\mathrm{both\ miss})=c+(1-c)pq`),
       t('A second screen attached to the same frozen data may give two copies of one wrong answer. Independence requires evidence about sensing, computation, communication and shared environmental conditions.'),
-      t('The probabilities here illustrate logic. A severity judgment, exposure model and test evidence are still needed. Multiplying ordinal severity and frequency labels cannot turn them into a physical failure probability.'))
+      t('The probabilities here illustrate logic. A severity judgment, exposure model and test evidence are still needed. Multiplying ordinal severity and frequency labels cannot turn them into a physical failure probability.')),
+    {title:'A sequence number that repeats',steps:[
+      {text:'In a simulated file handoff, a scanner attaches a sequence number from 0 through 15, then starts over. A receiver accepts a delayed file whenever its number matches the current job. The model allows a delayed copy to arrive up to 20 job intervals later, including the endpoint.'},
+      {text:'Job 3 and job 19 share a number. A perfect checksum only shows that the old file arrived intact. It gives no evidence that the drawing belongs to job 19.',
+        math:'19\\bmod 16=3'},
+      {text:'If numbers advance exactly once per job with no restarts, the first repeat must lie more than 20 intervals away. That takes at least 21 distinct values, or five bits for a binary counter. A restart can violate the premise. In the exercise, replay a delayed copy across a restart and require a separate session identity and source association.'}
+    ]}
   ],
   worked:[
     ex('Count the whole delay','At 50 mm/s the illustrative monitor samples every 20 ms. Decision and response take up to 60 ms more. Use 250 mm/s² deceleration after the response and constant speed until then.',[

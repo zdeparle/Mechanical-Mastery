@@ -18,7 +18,13 @@ export default {
     s('Assign the error once',
       t('Use a closed loop from the sheet datum through the guide and encoder to the optical center and back to the registered file. Write signed X contributions on that loop. Define positive X along the scan. For a small counterclockwise rotation θ, a point at transverse coordinate y moves by approximately −yθ along X. In the equation use signed lever arm h = −y. A positive timing error means the exposure midpoint is late.',String.raw`e_x\simeq e_{\mathrm{datum}}+e_{\mathrm{scale}}+h\theta+v\delta t+e_{\mathrm{map}}`),
       t('An 80 µm budget can reserve 20 for datum transfer, 15 for scale, 10 for timing and 20 for structural geometry. The remaining 15 must cover mapping and any design reserve. Verification uncertainty will also consume part of the demonstrated margin.'),
-      t('If an end-to-end calibration has already absorbed repeatable scale error, include its residual after calibration. Charging the original scale error and the full end-to-end residual to the same sum can count the same effect twice.'))
+      t('If an end-to-end calibration has already absorbed repeatable scale error, include its residual after calibration. Charging the original scale error and the full end-to-end residual to the same sum can count the same effect twice.')),
+    {title:'Will the queue be ready for the next pause?',steps:[
+      {text:'In an interface trial, bytes arrive continuously at 4 MB/s. Each second the receiver waits 0.15 s, then serves up to 4.6 MB/s during the remaining 0.85 s. Start with the buffer empty. Use decimal megabytes.'},
+      {text:'The first pause fills 0.60 MB. While the receiver works, the queue drains at just 0.60 MB/s because incoming traffic continues. After one full cycle 0.09 MB remains.',
+        math:'4(1)-4.6(0.85)=0.09\\ \\mathrm{MB}'},
+      {text:'The fifth pause starts with 0.36 MB waiting and ends with 0.96 MB. A 1 MB buffer survives that pause and overflows in the sixth. More memory buys time. To prevent a long-run increase at the quoted duty, the active service rate must reach at least 4/0.85 MB/s, with additional room for departures from the model.'}
+    ]}
   ],
   worked:[
     ex('Translate latency','At 50 mm/s the optical exposure midpoint occurs 0.30 ms after a trigger. What fixed position advance accumulates?',[

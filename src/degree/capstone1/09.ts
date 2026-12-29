@@ -18,7 +18,13 @@ export default {
     s('Time the center of the exposure',
       t('Let δ be delay from a trigger to opening and τ the integration time. With uniform sensitivity and constant velocity the image centroid corresponds to the midpoint. Number lines from i = 0. During the delay and half the exposure the head advances v(δ + τ/2). Subtract that distance from the desired center to locate the trigger.',String.raw`x_{\mathrm{trig},i}=(i+\tfrac12)p-v(\delta+\tau/2)`),
       t('If the first trigger falls before cruise begins, the constant-speed correction is invalid there. Shift the start of cruise upstream or integrate the actual trace. The image travel during exposure is vτ, a different quantity from the midpoint correction.'),
-      t('Position triggering addresses nominal spatial spacing. Quantization of the scale, timestamp variation, missing edges and physical slip still affect where the sheet appears in the stored file.'))
+      t('Position triggering addresses nominal spatial spacing. Quantization of the scale, timestamp variation, missing edges and physical slip still affect where the sheet appears in the stored file.')),
+    {title:'The mean spacing can be right while a line is late',steps:[
+      {text:'An alternative scale reports a count every 6 µm of travel. The requested pitch is 100 µm. For this calculation the first target is exactly on a count and motion is uniform. Ignore exposure timing to isolate the trigger rule.'},
+      {text:'In three pitches the ideal distance is 300 µm, or 50 counts. Always waiting 17 counts moves 306 µm instead. Rounding each absolute target to its nearest count gives a different schedule.',
+        math:'\\operatorname{round}(100i/6)=0,17,33,50\\quad(i=0,1,2,3)'},
+      {text:'The intervals are 102, 96 and 102 µm. The four signed position errors are 0, +2, −2 and 0 µm. There is no cumulative drift over the group, but the 96 µm interval governs the shortest trigger spacing. Check the sensor’s recovery time there and tell the reviewer exactly how the nominal grid is reconstructed.'}
+    ]}
   ],
   worked:[
     ex('Check the first line','With p = 0.100 mm, v = 50 mm/s, δ = 0.10 ms and τ = 0.40 ms, locate the first trigger and the exposure boundaries.',[

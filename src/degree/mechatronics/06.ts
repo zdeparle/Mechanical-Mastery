@@ -22,6 +22,14 @@ export default {
         {text:'On the mechanical side converted power can accelerate the rotor, overcome drag and do work against the external load. At zero speed the motor can exert torque while delivering no mechanical power. Current still heats the winding.'},
         {text:'During braking at positive speed, negative torque removes mechanical energy. Some may become copper loss. Only a negative terminal power product establishes net electrical export at the motor boundary, and the drive determines where that energy can go.'},
       ]},
+    {title:'Can braking draw electrical power?',steps:[
+      {text:'At one simulated instant a motor turns at +60 rad/s with current −1.50 A falling at 2400 A/s, so di/dt is negative. Use passive terminal references, R = 2.0 Ω, L = 3.0 mH and equal motor constants of 0.15 in coherent SI units. Assume a drive that can impose either voltage sign.'},
+      {text:'The torque opposes the motion. Terminal voltage also turns negative because the current is becoming more negative.',
+        math:'v=2(-1.50)+0.003(-2400)+0.15(60)=-1.20\\ \\mathrm V'},
+      {text:'The motor receives 1.80 W electrically and 13.50 W by mechanical conversion. The winding heats and its field energy grows.',
+        math:'vi=Ri^2+Li\\dot i+K_ti\\omega=4.50+10.80-13.50=1.80\\ \\mathrm W'},
+      {text:'At this speed and current, terminal voltage is zero for di/dt = −2000 A/s. A less negative slope would give positive voltage and electrical export. Torque alone cannot identify which way terminal power flows.'}
+    ]},
   ],
   worked:[
     {title:'The current limit gives way to a voltage limit',prompt:'An ideal drive provides up to 24 V and 5 A positive current. A motor has R of 2 Ω and matching SI constants of 0.10. Compare steady positive torque ceilings at 100 and 180 rad/s.',

@@ -16,6 +16,8 @@ export default {
         {text:'For harmonic displacement amplitudes X, Y and Z, let r = Ω/ωₙ. A double derivative contributes −Ω². The relative response and the absolute response follow from the same denominator.',math:String.raw`\frac ZY=\frac{r^2}{1-r^2+i2\zeta r},\qquad \frac XY=1+\frac ZY=\frac{1+i2\zeta r}{1-r^2+i2\zeta r}`},
         {text:'At low r the mass follows the base and relative travel is small. At high r the absolute motion becomes small and the mass motion relative to the support approaches the negative of the base motion.'},
         {text:'Define absolute displacement transmissibility as T = |X/Y|. Subtract the numerator of T² below from its denominator. The damping terms cancel and leave r²(r² − 2). When this is positive, T < 1, giving r > √2 for displacement isolation.',math:String.raw`T^2=\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}`},
+        {text:'Suppose T must be at most 0.5 at r = 2. Both sides are nonnegative and the squared denominator is positive, so squaring and clearing that denominator preserves the inequality.',math:String.raw`\frac{1+16\zeta^2}{9+16\zeta^2}\le\frac14\quad\Longrightarrow\quad 48\zeta^2\le5`},
+        {text:'For ζ = 0.25 the absolute ratio is √(2/10) ≈ 0.447. The relative ratio is 4/√10 ≈ 1.265. A mount with just one base amplitude of available travel in each direction would still fail. For several operating points take the intersection of all the allowed intervals.'},
         {text:'Near resonance greater damping usually reduces the absolute response. Above √2, increasing damping increases T, even though T remains below one. A damper that limits resonant travel can also transmit unwanted high-frequency motion.'},
       ]},
     {title:'Distinguish motion isolation from force isolation',steps:[

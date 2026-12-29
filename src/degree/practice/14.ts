@@ -77,6 +77,12 @@ print(max(eligible))`,
         },
       ],
     },
+    {title:'The discount that disappears at acceptance',steps:[
+      {text:'A team needs 120 accepted test pieces this month. A qualified shop charges 22 credits per accepted piece. A second shop charges 16 per attempt, plus 320 for a required qualification run. It offers at most 150 attempts after qualification. For the comparison assume qualification succeeds and both offers meet the deadline.'},
+      {text:'Equate the total costs. Each rejected attempt consumes one slot and 16 credits. At 145 attempts the two offers tie.',
+        math:'320+16n=22(120)'},
+      {text:'If 120 acceptances take 146 to 150 attempts, the second shop can deliver but costs more. At 151 it cannot deliver this month under the quoted terms. At 144 it saves only 16 credits. Ask for evidence about yield, the capacity commitment and qualification before counting a saving.'}
+    ]},
   ],
   worked: [
     {

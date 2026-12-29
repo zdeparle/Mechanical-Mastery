@@ -14,7 +14,7 @@ export default {
   needs: [
     'Find eigenvectors and normalize them.',
     'Use orthogonal coordinates and the Euclidean norm.',
-    'Relate the work of a linear spring to its stored energy.',
+    'Integrate a linear force law over a displacement.',
   ],
   sections: [
     {
@@ -26,6 +26,10 @@ export default {
         },
         {
           text: 'For a general real square matrix A, the same quadratic expression is obtained from its symmetric part (A + Aᵀ)/2. The skew-symmetric part contributes zero because transposing the scalar reverses that contribution’s sign.',
+        },
+        {
+          text: 'Take a spring relaxed at zero displacement. To extend it slowly to q, match the spring force at each intermediate displacement s with an external force ks. For positive stiffness k the stored energy grows for either sign of q. Its derivative gives the holding force. The spring force points the other way.',
+          math: String.raw`U(q)=\int_0^q ks\,ds=\tfrac12 kq^2,\qquad F_{\rm spring}=-kq`,
         },
         {
           text: 'In a conservative linear elastic model the stored energy is half the stiffness quadratic form. For symmetric K, differentiating the energy gives Kq. The internal restoring force on the displaced system has the opposite sign.',
@@ -65,7 +69,18 @@ export default {
           text: 'All eigenvalues must be positive for positive definiteness. Equivalently, every leading principal determinant must be positive, using the top left k by k block for k from 1 through n. Allowing zeros in just these leading minors does not give a valid semidefinite test.',
         },
         {
-          text: 'For a potential Π = qᵀKq/2 − fᵀq, stationarity gives Kq = f. Positive definite K yields a unique minimum. If homogeneous constraints permit only q = Bz with independent columns of B, substitute this expression into the energy. The result is zᵀ(BᵀKB)z/2. Test BᵀKB for definiteness. For stiffness per unit physical displacement, the squared length in the denominator becomes zᵀ(BᵀB)z.',
+          text: 'With a constant applied load f, total potential is stored energy less the load term, Π(q) = qᵀKq/2 − fᵀq. For unconstrained coordinates and symmetric K, stationarity gives Kq = f. Positive definite K yields a unique minimum. If motion is restricted to q = Bz with independent columns of B, the reduced stiffness is BᵀKB and the reduced load is Bᵀf. Retain both in Π. For the directional stiffness quotient, the squared physical length in the denominator becomes zᵀ(BᵀB)z.',
+        },
+        {
+          text: 'For an affine constraint write q = q₀ + Bz. Choose any feasible q₀ and independent columns of B spanning the permitted changes. Expanding the symmetric form gives a constant, a linear term and a quadratic term. The constant affects the reported potential even though its derivative vanishes.',
+          math: String.raw`\Pi(q_0+Bz)=\Pi(q_0)+z^TB^T(Kq_0-f)+\tfrac12 z^T(B^TKB)z`,
+        },
+        {
+          text: 'For a linkage let q₀ = (1, 0)ᵀ mm and B = (1, 2)ᵀ, so an additional millimeter along the first coordinate moves the second by two. Let f = (5, 7)ᵀ N. Write ζ for the numerical value of z in millimeters. The three coefficients are Π(q₀) = 2 − 5 = −3 N·mm, Bᵀ(Kq₀ − f) = −13 N and BᵀKB = 20 N/mm.',
+          math: String.raw`K=\begin{bmatrix}4&1\\1&3\end{bmatrix}\ \mathrm{N/mm},\qquad \frac{\Pi}{\mathrm{N\,mm}}=-3-13\zeta+10\zeta^2`,
+        },
+        {
+          text: 'The positive reduced stiffness makes the stationary point the unique constrained minimum. From −13 + 20ζ = 0 obtain z = 0.65 mm and q = (1.65, 1.30)ᵀ mm. Directly, stored energy is 10.125 N·mm and the load term is 17.35 N·mm. Their difference is −7.225 N·mm, exactly the reduced value. Here Kq − f = (2.9, −1.45)ᵀ N, so Bᵀ(Kq − f) = 0. A constraint reaction can balance a remaining force normal to the allowed motion.',
         },
         {
           text: 'A zero-energy direction is possible in an unsupported assembly. It can be a rigid motion. For a nonlinear energy with zero quadratic curvature, higher-order terms may decide stability.',

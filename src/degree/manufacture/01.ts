@@ -22,6 +22,12 @@ export default {
         {text:'For a fixed cost F and a cost v per accepted part, the average cost drops as a larger order spreads the fixed charge. Solve for a crossing only if the routes carry the same quality requirements and time horizon.',math:String.raw`\bar c=F/N+v,\qquad N_*=\frac{F_B-F_A}{v_A-v_B}`},
         {text:'Ask whether the order fits a single tool life, batch or shift. A replacement set of dies adds a step in total cost. If a fraction Y of starts is accepted and every start costs c, the variable cost per accepted part is c/Y. At 80% yield, 100 starts cover about 80 deliveries, so a quoted 12 per start becomes 15 per accepted unit before any scrap recovery.'},
       ]},
+    {title:'Why the cheaper route can change twice',steps:[
+      {text:'A teaching cell must deliver 41 finished carriers. One route costs 30 setup credits and 9 per carrier. A second route costs 80 setup credits and 95 per tray of 12. A partly filled tray costs as much as a full tray. Assume all parts pass and surplus parts have no value.'},
+      {text:'Keep N as the delivery count. Only the tray route needs an integer batch count. Rounding the part cost before multiplying would lose the jump at each additional tray.',
+        math:'C_A=30+9N,\\qquad C_B=80+95\\left\\lceil N/12\\right\\rceil'},
+      {text:'At 41 pieces the totals are 399 and 460 credits. At 48 they are 462 and 460. The forty-ninth piece starts another tray, making the totals 471 and 555. A continuous break-even estimate can miss a reversal near a batch boundary.'}
+    ]},
   ],
   worked:[
     {title:'A core shifted toward the bolt row',prompt:'A bore must finish between 50.00 and 50.03 mm. The pilot is 48.4 ± 0.4 mm in diameter. Its maximum center offset is 0.35 mm. Does a 0.30 mm minimum radial cleanup survive?',

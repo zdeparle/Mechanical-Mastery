@@ -13,7 +13,7 @@ export default {
   ],
   needs: [
     'Compute a determinant and a nullspace.',
-    'Solve quadratic equations with real or complex roots.',
+    'Solve a real quadratic equation and identify its discriminant.',
     'Write a physical state in consistent coordinates.',
   ],
   sections: [
@@ -26,6 +26,13 @@ export default {
         },
         {
           text: 'For a sampled process starting in this eigenspace, λ = 1 preserves the state. A negative real multiplier reverses the signs of nonzero components at each step. A zero multiplier sends that whole pattern to zero in one step. An arbitrary initial state can combine several patterns. A nonzero multiple of v qualifies for the same eigenvalue.',
+        },
+        {
+          text: 'With column states, the entries in column j tell where one unit initially in compartment j goes. If each column sums to one, every input keeps its total. This is a left eigenvector statement about the row of ones. A stationary distribution instead solves a right eigenvector equation.',
+          math: String.raw`\mathbf1^TA=\mathbf1^T,\qquad A v=v`,
+        },
+        {
+          text: 'For a nonnegative transfer matrix, test a proposed stationary distribution by checking its signs, its total and the unchanged state equation. In a two-pattern model with one stationary direction, a second multiplier of magnitude below one shrinks its own component on each update. The conserved total then fixes the amount of the surviving pattern.',
         },
         {
           text: 'The zero vector is excluded because it satisfies the equation for every λ. The solution set of (A − λI)v = 0 includes zero and forms a subspace. For an eigenvalue this is its eigenspace.',
@@ -57,6 +64,13 @@ export default {
     {
       title: 'Interpret complex directions in a real model',
       steps: [
+        {
+          text: 'Use i² = −1. For real numbers h and d with h² < 4d, the quadratic formula for λ² − hλ + d = 0 gives two roots with equal real parts and opposite imaginary parts. They are complex conjugates.',
+          math: String.raw`\lambda=\frac h2\pm i\frac{\sqrt{4d-h^2}}2,\qquad |a+ib|^2=(a+ib)(a-ib)=a^2+b^2`,
+        },
+        {
+          text: 'For instance, λ² − 4λ + 13 = 0 gives 2 ± 3i. The product is 13, so each root has magnitude √13. For a two-coordinate real update with a nonreal pair, that product is its determinant. For two real roots the product need not determine their separate magnitudes.',
+        },
         {
           text: 'A real matrix has a characteristic polynomial with real coefficients. If a nonreal eigenvalue λ and eigenvector v solve the equation, conjugating every entry gives another solution (λ̄, v̄).',
         },

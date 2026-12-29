@@ -18,6 +18,15 @@ export default {
         {text:'For an in-line rod with r/l small, expanding the square root produces a second harmonic. The correction to displacement can look small even when its acceleration contribution matters.',math:String.raw`x\simeq l-\frac{r^2}{4l}+r\cos\theta+\frac{r^2}{4l}\cos2\theta`},
         {text:'The second harmonic gives different acceleration magnitudes at the two dead centers. A simple sinusoidal approximation would make them equal.'},
       ]},
+    {title:'Can speeding up the crank reverse the slider acceleration?',steps:[
+      {text:'Keep the assembly with the slider to the right of the crank pin. Take r = 0.020 m, e = 0.030 m and rod length 0.050 m. At θ = π the vertical drop h is −0.030 m and the positive horizontal projection D is 0.040 m.'},
+      {text:'For an offset guide, differentiate the length constraint twice with respect to angle in radians. Retain the square of the first derivative.',
+        math:'\\begin{aligned}D^2+h^2&=l^2\\\\DD\'&=-hh\'\\\\DD\'\'&=-(D\')^2-(h\')^2-hh\'\'\\end{aligned}'},
+      {text:'Here h′ = −0.020 and h″ = 0, giving D′ = −0.015 and D″ = −0.015625 in meter units. Include the crank projection to get x′ = −0.015 and x″ = 0.004375.'},
+      {text:'At 40 rad/s the constant-speed contribution is rightward. Add a positive crank acceleration of 600 rad/s² at the same pose.',
+        math:'a=0.004375(40)^2-0.015(600)=-2.0\\,\\mathrm{m/s^2}'},
+      {text:'The slider is already moving left at 0.60 m/s and now speeds up leftward. This calculation is local. At 3π/2 the rod would be vertical and the division by D would fail.'}
+    ]},
     {title:'Connect axial force, side load and crank torque',steps:[
         {text:'Treat the rod as an ideal two-force member with negligible mass. Let Fₓ be the horizontal force it applies to the slider and P the signed external horizontal force on the slider. Then Fₓ = ma − P. A positive Fₓ corresponds to a compressed rod on the chosen branch.'},
         {text:'The rod force also has vertical component −Fₓh/D. In a horizontal mechanism with no other in-plane transverse loads, the guide reaction is N = Fₓh/D. The larger the rod inclination, the greater the side force for a given horizontal demand.'},

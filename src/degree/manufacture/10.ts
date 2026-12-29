@@ -22,6 +22,12 @@ export default {
         {text:'As a kinematic check, let two rails spaced b apart move longitudinally under a crossbar. Treat the end connections as free to rotate and allow the small transverse adjustment required for the bar to turn. For small differential end motion Δ, the bar rotates by about Δ divided by b. Relative to a reference pivot, a point at radius a moves a distance a times that angle along the tangent to first order. Any shared translation must be added separately for a reading in a fixed frame.',math:String.raw`\theta\approx\Delta/b,\qquad y\approx a\theta`},
         {text:'A real welded frame also bends and redistributes load. A restrained fixture may conceal most of the rotation until unclamping. Compare unloaded records at a common temperature and inspect critical dimensions again after any subsequent stress redistribution.'},
       ]},
+    {title:'A seam average can miss a local change',steps:[
+      {text:'In a simulated joining record the absorbed power is 900 W for the first 4 s and 600 W for the last 8 s. The travel speed is 12 mm/s in the first interval and 4 mm/s in the second. Ignore starts, stops and heat transport for this bookkeeping exercise.'},
+      {text:'The first segment receives 3,600 J along 48 mm. The second receives 4,800 J along 32 mm. Their line energies are 75 and 150 J/mm. Combine them by length, or divide total energy by total distance.',
+        math:'\\bar H=\\frac{3600+4800}{48+32}=105\\ \\mathrm{J/mm}'},
+      {text:'A time-weighted average of the two line energies gives 125 J/mm and overweights the slow segment. A 120 J/mm local ceiling in this exercise would be exceeded on the second segment despite the acceptable overall figure. This calculation alone predicts neither peak temperature nor joint strength.'}
+    ]},
   ],
   worked:[
     {title:'A steady seam in an energy log',prompt:'A simulated process record shows 3.6 kW electrical arc power over 40 s along 240 mm. An estimated 70 percent reaches the joint. Compute arc energy and absorbed energy per length.',

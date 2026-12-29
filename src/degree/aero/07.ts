@@ -18,7 +18,15 @@ export default {
     s('Check the drag comparison in dimensional units',
       t('For classical planar loading, define span efficiency e to account for departures from minimum induced drag. Elliptical loading gives e = 1. A nonuniform downwash field requires a lift-weighted integration over the span.',String.raw`C_{D_i}=\frac{C_L^2}{\pi e AR},\qquad D_i=qS C_{D_i}=\frac{L^2}{\pi e q b^2}`),
       t('The second form exposes the fixed-lift comparison. If q, span, lift and e stay fixed, changing planform area alone does not change predicted induced drag. In practice it can change the required angle, loading distribution and profile drag.'),
-      t('Span efficiency here applies to lift-induced drag only. A parabolic fit to total measured drag can also include lift-dependent profile losses. A fitted total-drag factor need not describe the lift slope or the actual distribution of circulation.'))
+      t('Span efficiency here applies to lift-induced drag only. A parabolic fit to total measured drag can also include lift-dependent profile losses. A fitted total-drag factor need not describe the lift slope or the actual distribution of circulation.')),
+    {title:'Does the drag budget imply an impossible span efficiency?',steps:[
+      {text:'A planar wing gives 100 N lift at dynamic pressure 250 Pa and span 2.0 m. Total tare-corrected drag is 5.00 ± 0.10 N. A separate estimate puts all other drag besides induced drag at 2.30 ± 0.05 N. Take these as independent hard bounds. Treat lift, span and pressure as exact.'},
+      {text:'Subtract the two drag terms with opposing extreme errors. The possible induced contribution runs from 4.90 − 2.35 = 2.55 N to 5.10 − 2.25 = 2.85 N.',
+        math:'D_i\\in[2.55,2.85]\\ \\mathrm N'},
+      {text:'Classical planar lifting-line theory gives its smallest induced drag at elliptical loading. Even that value exceeds the entire inferred range.',
+        math:'D_{i,\\min}=\\frac{100^2}{\\pi(250)(2.0)^2}\\approx3.18\\ \\mathrm N'},
+      {text:'The central readings imply e ≈ 1.18. Check whether the separate loss estimate includes lift-dependent terms already assigned to induced drag. Tunnel wall effects are another possible discrepancy.'}
+    ]}
   ],
   worked:[
     ex('Estimate the slope reduction','A straight, elliptically loaded wing has AR = 6 and a₀ = 2π per radian. The angle above zero lift is 4°. Find CL and the effective angle.',[

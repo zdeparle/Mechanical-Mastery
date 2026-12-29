@@ -80,6 +80,12 @@ print(before, informed, before-informed)`,
         },
       ],
     },
+    {title:'When a useful measurement has no decision value',steps:[
+      {text:'A shop can meet a one-day demand with a small or large line. The small line costs 40 credits in low demand and 90 in high demand. The large line costs 75 in either case. A study gives two equally likely signals. The high-demand probabilities after the signals are 0.2 and 0.6.'},
+      {text:'Before the study the high-demand probability is 0.4. The small line has expected cost 60. For the large line to be cheaper, the conditional probability p must exceed 0.7.',
+        math:'40(1-p)+90p>75\\quad\\Longleftrightarrow\\quad p>0.7'},
+      {text:'Both signals keep the small line. Its conditional costs are 50 and 70, averaging 60 again. The study has zero gross value for this decision. Perfect information would cost the shop only 54 in expected operating expense by switching in high demand. That six-credit saving bounds the value of any study of this demand.'}
+    ]},
   ],
   worked: [
     {

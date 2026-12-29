@@ -22,6 +22,14 @@ export default {
         {text:'The factor t changes the units of the integral from length cubed to length to the fourth. Using line force per unit length instead is equivalent if you divide by the throat thickness once at the end.'},
         {text:'This in-plane elastic group estimate omits local toe and root effects, residual stress, end details and out-of-plane bending. Use only a compatible specified screening criterion. A nominal throat value is insufficient to establish fatigue life or a qualified welding procedure.'},
       ]},
+    {title:'Where does an L-shaped weld carry its largest shear?',steps:[
+      {text:'Two ideal line welds run from the origin to (60, 0) and (0, 60) mm. Each has 3 mm effective throat. Ignore the finite overlap at the corner. The two run midpoints have equal weight, giving a throat centroid at (15, 15) mm.'},
+      {text:'A downward 2700 N force at x = 45 mm transmits −81,000 N·mm about that centroid. Use centroidal coordinates X and Y for the group. The two contributions to the polar integral are equal.',
+        math:'J_w=2(3)\\int_0^{60}[(s-15)^2+15^2]\\,ds=270000\\ \\mathrm{mm^4}'},
+      {text:'Direct shear is −7.5 MPa vertically. Adding the clockwise rotational contribution gives the following transmitted components in MPa with X and Y in millimeters.',
+        math:'\\boldsymbol\\tau=(0.30Y,\\,-7.5-0.30X)'},
+      {text:'At the corner, horizontal tip and vertical tip the magnitudes are 5.41, 21.48 and 13.83 MPa. Why are those three checks sufficient? Each component is linear along each run. The squared magnitude is a convex quadratic, so its maximum occurs at an endpoint. Both outer tips have the same radius, but only one is critical.'}
+    ]},
   ],
   worked:[
     {title:'An offset hanging load',prompt:'Four fasteners occupy (±30, ±40) mm about their centroid. A vertical 4 kN downward force acts at x = +75 mm. Identify the greatest transmitted fastener resultant.',

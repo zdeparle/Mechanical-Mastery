@@ -22,6 +22,14 @@ export default {
         {text:'If calibration, mechanical transmission and reading errors have hard bounds, a conservative combined position bound adds their magnitudes and the age term. Include a separate allowance for following error relative to the measured position.',math:String.raw`|x-r|\le|\hat x-r|+E_{\rm cal}+E_{\rm mech}+E_{\rm read}+v_{\max}\tau`},
         {text:'Specify whether the requirement applies during travel or after settling. A system may satisfy a tight stationary tolerance but exceed it during motion. Use independent carriage readings and synchronized times to discriminate these cases.'},
       ]},
+    {title:'What if the command moves while the reading ages?',steps:[
+      {text:'At acquisition a stage log shows target minus estimate of +8 μm. The actual position is within ±6 μm of the estimate then. For the next millisecond the target moves at +36 mm/s while actual velocity stays between +20 and +40 mm/s. Require absolute tracking error at most 25 μm.'},
+      {text:'Keep the target and carriage at matching times. Let b be actual minus estimated position at acquisition. In 1 ms the target advances 36 μm and the carriage advances between 20 and 40 μm.',
+        math:'e_1=8-b+36-\\Delta x,\\qquad -2\\le e_1\\le30\\quad(\\mathrm{\\mu m})'},
+      {text:'The largest possible lag is too large to guarantee the requirement. Since a millimeter per second equals a micrometer per millisecond, an age of t milliseconds gives',
+        math:'8+6+(36-20)t\\le25\\ \\Rightarrow\\ t\\le0.6875\\ \\mathrm{ms}'},
+      {text:'At that age the opposite corner gives 8 − 6 − 4(0.6875) = −0.75 μm. This check uses the stated velocity bounds throughout the interval.'}
+    ]},
   ],
   worked:[
     {title:'The count goes down as the tray moves right',prompt:'A 5 mm lead screw needs two motor turns per screw turn. An encoder yields 2,000 decoded counts per motor turn. At tray position 10 mm the stored count is 8,400. Motion to the right decreases count. What position does 6,000 indicate?',

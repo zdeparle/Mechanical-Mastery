@@ -22,6 +22,14 @@ export default {
         {text:'Keep only first-order terms in displacement, velocity and acceleration about rest. The squared-speed term vanishes to this order, and the inertia can be evaluated at q₀.',math:String.raw`M(q_0)\ddot\eta+c_{\rm eff}\dot\eta+V''(q_0)\eta=0`},
         {text:'For positive inertia and no damping, a positive second derivative gives angular frequency √(V″/M). A negative value signals local instability. A zero value leaves the linear stiffness test inconclusive. Nonlinear terms and other constraints then matter.'},
       ]},
+    {title:'Will the centering spring hold a carriage on a crest?',steps:[
+      {text:'A 2 kg point carriage stays captured on a frictionless guide. Near the crest the height is y = 0.80 − x²/(2R) in meters, with R = 0.50 m. A horizontal spring mechanism applies −kx with k = 58 N/m. Take g = 10 m/s² and use horizontal travel x as the coordinate.'},
+      {text:'At the crest both the spring force and the slope vanish. A displacement stretches the spring but lowers the mass. Keep both contributions to the potential.',
+        math:'V(x)-V(0)=\\tfrac12 kx^2-\\frac{mg}{2R}x^2'},
+      {text:'The effective stiffness is 58 − 40 = 18 N/m. Vertical speed is −xẋ/R, so the effective mass at the crest is just 2 kg. The extra vertical kinetic energy is higher order for small motions about rest.',
+        math:'K=\\tfrac12m(1+x^2/R^2)\\dot x^2,\\qquad \\omega_n=\\sqrt{18/2}=3\\ \\mathrm{rad/s}'},
+      {text:'A spring softer than 40 N/m lets the carriage roll away from center. At exactly 40 N/m this parabolic model gives no restoring force along the guide.'}
+    ]},
   ],
   worked:[
     {title:'Refer a translating load to a pulley angle',prompt:'A horizontal carriage of mass 6 kg is driven by a no-slip drum of radius 0.10 m with inertia 0.040 kg·m². A horizontal spring of stiffness 500 N/m acts on the carriage. Use drum angle measured from the unloaded equilibrium. Find the undamped natural frequency.',

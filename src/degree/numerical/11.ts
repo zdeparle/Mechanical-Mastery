@@ -30,6 +30,13 @@ export default {
           text: 'At h|λ| = 2 the sign flips and the magnitude never decays. For 1 < h|λ| < 2 the factor is negative with magnitude below one. The numerical solution alternates while decaying, although the real exponential never changes sign. Stability alone cannot justify the computed trajectory.',
         },
         {
+          text: 'For a complex λ = −3 + 4i per second and h = 0.2 s, the forward Euler multiplier is 0.4 + 0.8i. Its magnitude is below one, yet the exact solution decays considerably faster.',
+          math: String.raw`|1+h\lambda|=\sqrt{0.4^2+0.8^2}\approx0.894,\qquad |e^{h\lambda}|=e^{-0.6}\approx0.549`,
+        },
+        {
+          text: 'For a purely imaginary nonzero λ the real part of 1 + hλ stays at one and its imaginary part adds to the squared magnitude. Every positive forward Euler step then amplifies the oscillation.',
+        },
+        {
           text: 'For a diagonalizable constant matrix, test the factors of the individual eigenvalues. Strongly nonorthogonal modes can combine into large transient amplification. A scalar stability check alone does not bound the size of every intermediate state.',
         },
       ],
@@ -66,6 +73,13 @@ print([round(r**3, 6) for r in factors])`,
         {
           text: 'For a linear system y′ = Ay + b(t), backward Euler requires a solve with matrix I − hA. A fixed step and constant A allow reuse of the factorization. Construct the right-hand side from the old state and the new-time forcing.',
           math: String.raw`(I-hA)y_{n+1}=y_n+hb(t_{n+1})`,
+        },
+        {
+          text: 'Consider two dimensionless inventories that exchange material at net rate x − 2y from the first to the second. With initial amounts (6, 0) and a unit step, backward Euler uses the same unknown transfer in both balances.',
+          math: String.raw`2x^+-2y^+=6,\qquad -x^++3y^+=0`,
+        },
+        {
+          text: 'Adding the rows gives x⁺ + y⁺ = 6. Combining this with x⁺ = 3y⁺ gives (4.5, 1.5). The final rate is 1.5, exactly the amount transferred over the unit step. Substituting the initial rate in either balance would change the method.',
         },
         {
           text: 'For nonlinear f, seek a root of the implicit step residual. Newton’s method solves a linearized equation for an increment and adds it to the current trial state w.',

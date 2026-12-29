@@ -47,6 +47,16 @@ export default {
           text: 'The fit A x̂ is the projection of b onto the column space. Its residual is smallest in the Euclidean norm. Adding any nullspace vector preserves that fit and increases input length unless the added vector is zero, since x̂ lies in the row space.',
         },
         {
+          text: 'Consider a map with columns (2, 0, 1)ᵀ and (0, 2, 1)ᵀ. The common third channel couples the columns. The sum and difference directions diagonalize the Gram matrix, with eigenvalues 6 and 4. Normalize these directions before taking singular gains.',
+          math: String.raw`A^TA=\begin{bmatrix}5&1\\1&5\end{bmatrix},\qquad v_{1,2}=\frac1{\sqrt2}(1,\pm1)^T,\qquad \sigma_1=\sqrt6,\quad \sigma_2=2`,
+        },
+        {
+          text: 'Applying A and dividing by each gain gives u₁ = (1, 1, 1)ᵀ/√3 and u₂ = (1, −1, 0)ᵀ/√2. The reading b = (3, 1, 5)ᵀ has components 9/√3 and 2/√2 along these axes. Divide by the gains to get 3/√2 and 1/√2 along the input axes v₁ and v₂. Reconstructing gives x̂ = (2, 1)ᵀ.',
+        },
+        {
+          text: 'The fitted reading is (4, 2, 3)ᵀ. Residual (−1, −1, 2)ᵀ is perpendicular to both original columns. No input change can remove it. The two positive gains establish uniqueness of the fitted input even though its reading misses the observed point.',
+        },
+        {
           text: 'A small positive gain amplifies error during inversion. For full column rank the largest output amplification is σ₁ and the largest inverse amplification on the column space is 1/σᵣ. Their product is the two-norm condition number.',
         },
         {

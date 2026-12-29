@@ -66,6 +66,9 @@ print(round(a, 3), round(b, 3))`,
           },
         },
         {
+          text: 'Suppose the cheaper option has a computed positive margin of 0.6 mm, with 0.8 mm possible error. Its true margin can be negative. A higher price tells you nothing about the next option’s margin. Certify each required constraint first. Then compare costs, including their own uncertainty when present.',
+        },
+        {
           text: 'Multiple local minima, noisy costs or incomplete inner solves can invalidate a comparison. Reduce numerical uncertainty before discarding a region based on a small difference.',
         },
       ],
@@ -83,6 +86,13 @@ print(round(a, 3), round(b, 3))`,
         },
         {
           text: 'The second equation is the Newton system with Hessian H. A positive definite Hessian at an unconstrained stationary point gives a strict local minimum. Test the proposed direction before a line search. If it points out of the feasible region from an active bound, shortening it alone may never give a feasible move. Construct a direction that respects the bound and check how the cost changes along it. Global convexity provides stronger guarantees.',
+        },
+        {
+          text: 'For a dimensionless design with x ≥ 0 and unconstrained y, take J = (x + 1)² + (y − 2)². At (0, 0) the negative gradient is (−2, 4). No positive multiple of that direction alone stays feasible. A trial step of length parameter 0.25 proposes (−0.5, 1).',
+          math: String.raw`\operatorname{proj}(x,y)=(\max(0,x),y),\qquad J(0,1)=2<5=J(0,0)`,
+        },
+        {
+          text: 'Projection keeps the useful change in y. Clipping coordinates independently implements Euclidean projection onto a box. A curved constraint or one coupling several coordinates generally needs another construction.',
         },
         {
           text: 'At a constrained minimum the full gradient need not vanish. Check feasible directions, active limits and nearby discrete options. Recalculate the original engineering outputs independently and compare the cost difference with numerical and input uncertainty.',

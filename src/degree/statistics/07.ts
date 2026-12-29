@@ -39,7 +39,7 @@ export default {
       title: 'Invert a sampling distribution',
       steps: [
         {
-          text: 'Let X₁ through Xₙ be independent observations from a common normal population. With known σ the standardized mean is standard normal. For a central confidence level 1 − α, let z be the standard normal cumulative quantile at 1 − α/2. Rearrange the central probability statement to bound μ.',
+          text: 'Let X₁ through Xₙ be independent observations from a common normal population. With known σ the standardized mean is standard normal. For a central confidence level 1 − α, let z be the standard normal cumulative quantile at 1 − α/2. Rearrange the central probability statement to bound μ. For a planned total interval width W, the permitted margin on each side is W/2. Solve for the sample size before collecting the data and round the count upward. When the critical value depends on sample size, verify the result at that count and its predecessor.',
           math: String.raw`\bar x\pm z\frac{\sigma}{\sqrt n}`,
         },
         {
@@ -47,8 +47,22 @@ export default {
           math: String.raw`\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1},\qquad \bar x\pm t\frac{s}{\sqrt n}`,
         },
         {
+          text: 'If the plan calls for an upper confidence bound on μ, place the full tail probability α on the side where the sample mean falls too low. Symmetry of the t distribution gives the bound below. Use its cumulative quantile at 1 − α.',
+          math: String.raw`\frac{\bar X-\mu}{S/\sqrt n}\ge -t_{1-\alpha,n-1}\quad\Longleftrightarrow\quad\mu\le\bar X+t_{1-\alpha,n-1}\frac{S}{\sqrt n}`,
+        },
+        {
+          text: 'At n = 6, a mean of 42 s and a standard error of 0.8 s, the one-sided 95% upper bound using a critical value of 2.015 is 43.612 s. This is a limit on a process mean under the sampling model. Individual observations can exceed it.',
+        },
+        {
           text: 'For the same independent normal model, (n − 1)S²/σ² has a chi-square distribution. Let qₚ be its cumulative p quantile with n − 1 degrees of freedom. Start with qlow ≤ (n − 1)S²/σ² ≤ qhigh. With positive quantiles, the large quantile goes into the denominator of the lower variance endpoint. The small quantile gives the upper endpoint. This reverses their order and gives an asymmetric confidence interval for the population variance.',
           math: String.raw`\left[\frac{(n-1)s^2}{q_{1-\alpha/2}},\frac{(n-1)s^2}{q_{\alpha/2}}\right]`,
+        },
+        {
+          text: 'For three independent normal readings with sample standard deviation 1 mm, the pivot for variance has two degrees of freedom. Take a central 80% interval. The cumulative quantiles at 0.10 and 0.90 are about 0.21072 and 4.60517. Enter the larger one first in the denominators.',
+          math: String.raw`\sigma^2\text{ interval in mm}^2:\quad [2/4.60517,\ 2/0.21072]\approx[0.4343,\ 9.4913]`,
+        },
+        {
+          text: 'Taking both square roots gives approximately 0.659 to 3.081 mm for σ. Wide limits are unsurprising with only two independent deviations.',
         },
         {
           text: 'A 95% confidence procedure covers the fixed parameter in 95% of repeated samples under the model when coverage is exact. After observation this particular interval either covers it or misses it. A large-sample normal approximation can have different actual coverage.',

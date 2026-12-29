@@ -18,7 +18,16 @@ export default {
     s('Ask what can produce the same sequence',
       t('Sampling a cosine at t = n/fs gives the same values when the frequency changes by any integer multiple of fs. A cosine at fs − f also produces the same zero-phase samples as one at f. For a real tone, fold its frequency into the interval from zero to fs/2.',String.raw`f_{\rm alias}=\min_{k\in\mathbb{Z}}|f-k f_s|`),
       t('For a strictly band-limited low-pass waveform choose fs greater than twice the highest retained frequency. For example, a sine at fs/2 sampled from its rising zero crossing gives sin(πn) = 0 at every integer n. Starting a quarter period later would instead produce alternating extreme values. A physical filter needs space to transition from the useful band to the frequencies that must be suppressed.'),
-      t('An analog antialias filter acts before sampling. Once interference folds onto a real vibration in the same band, an ordinary digital filter cannot separate the two from those samples alone. Repeat the measurement with a different sampling rate and a controlled analog bandwidth to test an alias hypothesis.'))
+      t('An analog antialias filter acts before sampling. Once interference folds onto a real vibration in the same band, an ordinary digital filter cannot separate the two from those samples alone. Repeat the measurement with a different sampling rate and a controlled analog bandwidth to test an alias hypothesis.')),
+    {title:'Do two clocks identify one interference tone?',steps:[
+      {text:'A steady single tone lies between 1300 and 2600 Hz. The same source appears at 110 Hz with 800 samples/s and at 390 Hz with 1050 samples/s. Assume exact clocks and frequencies, with the tone present in both records.'},
+      {text:'For a reported positive line a, list every candidate kfₛ + a and kfₛ − a in the possible source band. At the first clock both the second and third multiples matter.',
+        math:'f=1600\\pm110\\quad\\text{or}\\quad2400\\pm110\\quad(\\mathrm{Hz})'},
+      {text:'The first list is 1490, 1710, 2290 and 2510 Hz. The second contains 1440, 1710 and 2490 Hz. Only 1710 Hz appears twice.'},
+      {text:'Check by predicting an independent recording at 900 samples/s. The nearest multiple is now the second.',
+        math:'|1710-2(900)|=90\\ \\mathrm{Hz}'},
+      {text:'A different line would challenge the single stationary tone assumption. Extending the allowed source band could introduce additional solutions.'}
+    ]}
   ],
   worked:[
     ex('Test a logic pair','A driver guarantees VOH ≥ 2.9 V and VOL ≤ 0.35 V. A receiver needs 2.3 V for high and accepts 0.8 V or below for low. Find both margins.',[

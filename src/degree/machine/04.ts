@@ -17,6 +17,13 @@ export default {
         {text:'With imposed stroke and continuous contact, increasing installation compression raises both endpoint forces by the same amount. The amplitude stays constant while the mean increases. A change to rate, motion or contact status can alter both coordinates.'},
         {text:'Use shear fatigue data appropriate to the material, wire size, surface condition, process, reliability target and required life. A fatigue strength quoted for loading from zero already includes a mean stress. Substituting it as a fully reversed strength changes the fatigue diagram.'},
       ]},
+    {title:'What does a fatigue test from zero actually measure?',steps:[
+      {text:'A spring test gives a limiting cycle from zero to 240 MPa in corrected wire shear. Assume a straight fatigue line, a separately established mean-axis intercept B = 480 MPa and consistent life, surface and reliability conditions. Which number belongs on the alternating axis?'},
+      {text:'Place the test on the line. It has both mean and amplitude equal to 120 MPa. The mean already uses one quarter of the budget.',
+        math:'1=\\frac{120}{A}+\\frac{120}{480}\\quad\\Longrightarrow\\quad A=160\\ \\mathrm{MPa}'},
+      {text:'For a proposed cycle from 64 to 288 MPa the amplitude is only 112 MPa, but the mean has risen to 176 MPa. On the assumed line the utilization is 112/160 + 176/480 ≈ 1.067.'},
+      {text:'Using the reported peak of 240 MPa for A would give 0.833 and reverse the decision. Substituting that intercept back into the original test would put a known limiting cycle inside the line. Without B or a second independent point, one test cannot determine both intercepts.'}
+    ]},
     {title:'Intersect the constraints',steps:[
         {text:'For the exercises, use a supplied straight design line with intercepts A in alternating shear and B in mean shear. These illustrative intercepts are on the same corrected-stress basis as b. The separate peak limit P checks a different failure mode.',math:String.raw`U=\frac{\tau_a}{A}+\frac{\tau_m}{B}\le1,\qquad \tau_m+\tau_a\le P`},
         {text:'With continuous contact and a closing stroke s, the alternating component is bks/2 while the mean is bk(x₀ + s/2). Substituting these into the design line makes the fatigue bound linear in x₀. Solve for a lower bound from seating and upper bounds from clearance, peak stress and fatigue. If they cross, the design needs another change such as wire geometry or motion.'},

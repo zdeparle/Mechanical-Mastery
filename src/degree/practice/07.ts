@@ -78,6 +78,12 @@ print([sum(row) for row in schedules], for_tax)`,
         },
       ],
     },
+    {title:'A deduction used a year later',steps:[
+      {text:'Use a classroom accounting rule. A deduction reduces positive taxable income by its full amount. Any unused deduction carries into the next year with no interest. It produces no immediate refund. The hypothetical tax rate is 25%, with payments at year-end. Income before the deduction is 40 credits in year one and 100 in year two.'},
+      {text:'A deduction of 80 in year one can offset only the first 40 credits then. The remaining 40 offset year-two income. Tax falls from 10 to zero in the first year and from 25 to 15 in the second.'},
+      {text:'The total reduction is 20, split into two payments of 10. At a 10% effective rate the present benefit is about 17.36 credits. Treating the full 20 as available at year one would overstate that value.',
+        math:'P=\\frac{10}{1.10}+\\frac{10}{1.10^2}'}
+    ]},
   ],
   worked: [
     {

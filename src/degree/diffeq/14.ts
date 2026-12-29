@@ -72,6 +72,15 @@ export default {
         },
       ],
     },
+    {title:'Account for energy when a mode starts in motion',steps:[
+      {text:'Write one fixed-end mode as u = q(t) sin(kx), with k = nπ/L for a positive integer n and ω = ck. At release let q = A and q′ = V. The velocity profile is V sin(kx) while the slope is kA cos(kx).'},
+      {text:'The squared sine and squared cosine each integrate to L/2. In the elastic term use Tk² = μω². Keeping both halves of the energy gives',
+        math:'E_n=\\frac{\\mu L}{4}\\left(V^2+\\omega^2 A^2\\right)'},
+      {text:'Take L = 0.80 m, tension 40 N and linear density 0.025 kg/m. For n = 2 the wave speed is 40 m/s and ω = 100π rad/s. At release take A = 0.003 m and V = 0.40π m/s.'},
+      {text:'The speed contribution V/ω is 0.004 m. The modal displacement amplitude is 0.005 m. Using this amplitude at a turning point gives the same energy as the mixed release.',
+        math:'E_2=\\frac{(0.025)(0.80)}4(100\\pi)^2(0.005)^2\\approx0.01234\\,\\mathrm J'},
+      {text:'At the midpoint the second mode has zero displacement at every instant. Its initial slope there is nonzero. For several modes, cross terms disappear from the full-span energy integral by orthogonality even though they can matter locally.'}
+    ]},
   ],
   worked: [
     {

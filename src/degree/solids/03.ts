@@ -23,6 +23,15 @@ export default {
       {text:'For constant E and unequal positive end areas, let A(x) = A₁ + (A₂ − A₁)x/L. Use dx = L dA/(A₂ − A₁) in the compliance integral. Integrating dA/A from A₁ to A₂ gives ln(A₂/A₁).',math:String.raw`\delta=\frac{PL}{E(A_2-A_1)}\ln\frac{A_2}{A_1}`},
       {text:'A circular bar with linearly varying diameter has a quadratic area variation. Write the actual area function before choosing an integral. In the equal-area limit the linear-area formula approaches PL/(EA).'},
     ]},
+    {title:'Can a loaded rod keep its original length?',steps:[
+      {text:'A straight rod of length L = 0.80 m is fixed only at its left end. Along it a rightward pull per unit length decreases linearly from 6000 N/m at the clamp to zero at the tip. A separate 600 N force pushes left at the tip. The rod stays straight and elastic. Let x run rightward from the clamp.'},
+      {text:'Keep the portion to the right of a cut. The remaining distributed pull occupies a triangle of length L − x and height 6000(1 − x/L) N/m. On that piece a tensile cut force points left. Use newtons.',
+        math:'N(x)=2400(1-x/L)^2-600'},
+      {text:'At the clamp the signed internal force is +1800 N. At midspan it vanishes, then becomes compressive. For constant EA = 8.0 MN, integrate before deciding which sign wins. The average of the squared factor is one third.',
+        math:'\\delta_m=\\frac{L}{EA}\\left(\\frac{2400}3-600\\right)=20\\,\\mu\\mathrm m'},
+      {text:'Now cool the whole rod by 2 K while keeping the loads fixed. With α = 12.5 × 10⁻⁶ K⁻¹ the free thermal change is −20 μm. The tip returns to its unloaded position.'},
+      {text:'No stop has acted. Force equilibrium still gives the same tensile and compressive regions. A single reading across the whole rod would miss both.'}
+    ]},
     {title:'Let contact decide when stress begins',steps:[
       {text:'A fixed left end sets the displacement datum. A free right end can expand without compressive load. Add a rigid stop a distance g from that free end. Compare the integrated free expansion δₜ to g before solving for a reaction.'},
       {text:'If free expansion exceeds the gap, contact forces shorten the bar elastically until the total elongation is g. For a series assembly with no other axial loads the compression magnitude P is common to every segment.',math:String.raw`P=\frac{\max(0,\delta_T-g)}{\sum_i L_i/(E_iA_i)}`},

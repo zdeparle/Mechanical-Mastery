@@ -17,6 +17,14 @@ export default {
         {text:'For one simple clamping rule, freeze the integral increment if it would push farther into an active limit. Otherwise apply it. At exact equality this stated rule allows the increment, so a later sample may become limited.',math:String.raw`z_{k+1}=\begin{cases}z_k&(q_k-u_k)\Delta z>0\\z_k+\Delta z&\text{otherwise}\end{cases}`},
         {text:'A downstream drive may impose an additional voltage or thermal limit. A software limiter alone cannot reveal it. Log the delivered current and limiting flags. A tracking anti-windup scheme can instead feed a weighted applied-minus-requested difference into the state update.'},
       ]},
+    {title:'Can the integrator move while the output is limited?',steps:[
+      {text:'A simulated current command starts at +0.60 A. Limits are ±2 A and ±0.30 A per update. Take feedforward 1.40 A, stored contribution 0.30 A, error −0.20 mm, Kₚ = 1 A/mm and KᵢTₛ = 0.25 A/mm.'},
+      {text:'The command reaches a slew limit even though the request fits inside the amplitude range. The error proposes a negative increment.',
+        math:'q=1.40-0.20+0.30=1.50,\\quad u=0.90,\\quad \\Delta z=-0.05\\quad(\\mathrm A)'},
+      {text:'Under clamping, the increment reduces the excess. The stored state becomes 0.25 A. A tracking implementation that adds half of applied minus requested current produces a different state.',
+        math:'z_{\\rm track}^+=0.30-0.05+0.5(0.90-1.50)=-0.05\\ \\mathrm A'},
+      {text:'Hold the same error and feedforward for one more sample. The two requests are 1.45 and 1.15 A. With the new upper limit 1.20 A, the applied currents now differ too. Save the state as well as the output in a replay.'}
+    ]},
     {title:'Test the arithmetic and the handoff',steps:[
         {text:'A manual current command can be nonzero at transfer to automatic mode. For a matching initial request, choose z so the sum of feedforward, proportional term and stored state equals the prior applied current. Check that this state lies within its storage range.'},
         {text:'Test quantized values at both signs, especially near zero. If firmware rounds every small increment to a whole output count, a persistent error may produce no integral action. Accumulate with finer internal resolution and round only at a defined boundary.'},

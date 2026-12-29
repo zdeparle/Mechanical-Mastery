@@ -19,7 +19,13 @@ export default {
     s('Check leverage and precedence',
       t('If two effective fence contacts disagree in the normal direction by e over a separation L, the small angular change is approximately e/L. At a distance a along the fence from the fixed contact, this rotates the coordinate system enough to shift a transverse reading by about ae/L.',String.raw`\theta=\tan^{-1}(e/L),\qquad |\Delta y|\simeq a|e|/L`),
       t('A wide baseline reduces angular sensitivity. This two-point example is a fixture model. Actual datum establishment depends on the feature shape, specified controls, modifiers and governing standard. A least-squares fit to all measured points need not reproduce a physically seated plane.'),
-      t('Write the setup in order. Record what touches first, how seating is maintained and how rocking or contamination will be detected. Changing precedence can change which imperfections dominate the reported location.'))
+      t('Write the setup in order. Record what touches first, how seating is maintained and how rocking or contamination will be detected. Changing precedence can change which imperfections dominate the reported location.')),
+    {title:'Which stop should move?',steps:[
+      {text:'In a top view, two pads define the straight side of an inspection nest at x = 0 and 80 mm. With a rigid bar seated, its line is 12 µm high at the first pad and 4 µm high at the second. You can shim either pad. The critical height is at x = 120 mm, past the second pad.'},
+      {text:'Express the height by two weights. They add to one, so moving both pads equally translates the line by that amount. Here x is in millimetres and the heights are in micrometres.',
+        math:'y(x)=\\left(1-\\frac{x}{80}\\right)y_1+\\frac{x}{80}y_2'},
+      {text:'The weights at 120 mm are −0.5 and 1.5. The current height error is zero. A 2 µm increase at pad one would lower that point by 1 µm. The same shim at pad two would raise it by 3 µm. A shim can make the critical point worse even while improving a pad reading.'}
+    ]}
   ],
   worked:[
     ex('One stop too few','A base is held against three independent bottom pads and two separated pads on a side parallel to x. The clamps press only toward the pads. Which motion remains in the frictionless model?',[

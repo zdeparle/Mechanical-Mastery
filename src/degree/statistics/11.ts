@@ -75,6 +75,13 @@ print(fit([0,1,2], [1,4,7]), fit([2,3,4], [1,4,7]))`,
           math: String.raw`Y_{\rm new}\text{ prediction interval}:\quad \hat y_0\pm ts\sqrt{1+h_0}`,
         },
         {
+          text: 'Suppose a normal calibration fit uses ten observations, with mean input 12 mm, centered input sum of squares 40 mm² and residual standard deviation 0.6 N. At 14 mm the extra leverage term equals the contribution from the mean itself.',
+          math: String.raw`h_0=\frac1{10}+\frac{(14-12)^2}{40}=0.20`,
+        },
+        {
+          text: 'The standard error of the fitted mean is 0.6√0.20 ≈ 0.268 N. For a new independent reading it is 0.6√1.20 ≈ 0.657 N. Multiplying either by the planned t critical value with eight degrees of freedom gives the corresponding margin. Decide which future quantity the requirement describes before choosing a margin.',
+        },
+        {
           text: 'These are pointwise intervals for one specified input under the stated model. The width is smallest at x̄. Increasing sample size can narrow the mean interval while the individual prediction interval retains the physical process spread.',
         },
         {

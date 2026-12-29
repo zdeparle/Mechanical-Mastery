@@ -78,6 +78,13 @@ print([round(x) for x in real])`,
         },
       ],
     },
+    {title:'A volume change and a price change arrive together',steps:[
+      {text:'A workshop’s next two orders will consume 100 and 200 units, paid at successive year-ends. Today a unit costs one credit. For this exercise the unit price follows general inflation of 4% per year. Use a real annual comparison rate of 5%.'},
+      {text:'In today’s purchasing power the two costs are 100 and 200 credits. In then-current credits the orders cost 104 and 216.32. The matching nominal discount rate is 9.2%.',
+        math:'1+i=(1.04)(1.05)=1.092'},
+      {text:'Both ledgers give a present cost of about 276.64 credits. The second order still contains twice as much material after deflation. Removing its volume increase as though it were inflation would change the physical service being priced.',
+        math:'\\frac{104}{1.092}+\\frac{216.32}{1.092^2}=\\frac{100}{1.05}+\\frac{200}{1.05^2}'}
+    ]},
   ],
   worked: [
     {

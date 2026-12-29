@@ -15,6 +15,14 @@ export default {
       t('For steady level motion with thrust along the velocity, lift equals weight W. Substitute CL = W/(qS) and q = ρV²/2. At fixed weight, density, area and model coefficients the two parts of drag move in opposite directions as speed changes.',String.raw`D=AV^2+\frac{B}{V^2},\qquad A=\frac{\rho S C_{D0}}{2},\quad B=\frac{2kW^2}{\rho S}`),
       t('Setting dD/dV = 2AV − 2B/V³ to zero gives equal drag terms. For the mechanical power DV, dP/dV = 3AV² − B/V². At its zero the inverse-square drag term is three times the speed-squared term. Each derivative goes from negative to positive as speed crosses its root.',String.raw`V_D^4=\frac{B}{A},\qquad P=AV^3+\frac{B}{V},\qquad V_P^4=\frac{B}{3A}`),
       t('The corresponding lift coefficients are √(CD0/k) and √(3CD0/k). Minimum power occurs at higher lift coefficient and lower speed. A propulsion system that varies in efficiency with operating point requires another step to infer electrical or fuel demand.')),
+    {title:'What if neither stationary speed was tested?',steps:[
+      {text:'A classroom model has steady level-motion drag D = 0.040V² + 2500/V² in newtons with V in m/s. Test evidence covers 13 to 15 m/s, including both endpoints. Assume the fit holds throughout that interval. Compare drag and mechanical power there.'},
+      {text:'Solve the unrestricted derivative equations first. One root lies above the evidence and the other below it.',
+        math:'V_D=(2500/0.040)^{1/4}\\approx15.81,\\qquad V_P=V_D/3^{1/4}\\approx12.01\\quad(\\mathrm{m/s})'},
+      {text:'For positive speed, multiplying each derivative by a positive power of speed preserves its sign. Drag decreases across the interval while power rises.',
+        math:'V^3 D\'=0.080V^4-5000,\\qquad V^2 P\'=0.120V^4-2500'},
+      {text:'Minimum supported drag is 20.11 N at 15 m/s. Minimum supported power is 280.19 W at 13 m/s. A new measurement beyond the present range is needed to test either unrestricted prediction.'}
+    ]},
     s('Resolve weight on a steady glide',
       t('For a still-air, straight, steady glide descending at angle γ below the horizontal, project weight parallel and perpendicular to the path. The lift-to-drag ratio determines the horizontal distance per unit altitude lost.',String.raw`D=W\sin\gamma,\quad L=W\cos\gamma,\qquad \frac{\Delta x}{-\Delta h}=\cot\gamma=\frac{L}{D}`),
       t('The loss of gravitational potential energy supplies the drag power. Thus vertical sink speed is DV/W. For a shallow glide, approximating L by W connects minimum sink with the minimum-power calculation above.'),

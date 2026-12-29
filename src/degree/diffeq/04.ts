@@ -75,6 +75,14 @@ export default {
         },
       ],
     },
+    {title:'Read decay from alternating extrema',steps:[
+      {text:'A freely decaying mode has consecutive displacement extrema +9 mm and −3 mm, separated by 0.40 s. Assume an underdamped linear system with fixed coefficients. How do these readings determine the exponential decay rate?'},
+      {text:'The response is an exponential times a sinusoid. Its derivative has the same form with a different phase. Successive zeros of the derivative are half a damped period apart. In that time the displacement sinusoid reverses sign, while the exponential shrinks.',
+        math:'\\Delta t=\\frac{\\pi}{\\omega_d},\\qquad x(t+\\Delta t)=-e^{-\\alpha\\Delta t}x(t)'},
+      {text:'Use the ratio of magnitudes. No estimate of the phase at the first peak is needed.',
+        math:'\\alpha=\\frac{\\ln(9/3)}{0.40}=2.747\\,\\mathrm{s^{-1}},\\qquad\\omega_d=\\frac{\\pi}{0.40}=7.854\\,\\mathrm{rad/s}'},
+      {text:'The next extremum should be +1 mm. Comparing the two positive peaks would use twice the elapsed time and a magnitude ratio of nine, giving the same decay rate. A drifting equilibrium or unresolved second mode can spoil the comparison.'}
+    ]},
   ],
   worked: [
     {

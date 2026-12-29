@@ -32,7 +32,7 @@ export default {
           math: String.raw`r=\frac{m v_\perp}{|q|B},\qquad \omega_c=\frac{|q|B}{m}`,
         },
         {
-          text: 'These formulas assume nonrelativistic motion and nonzero field and charge. With both components nonzero the orbit is helical. For motion exactly along the field axis, the magnetic force vanishes and the path stays straight. Opposite charge signs reverse the sense of rotation while preserving the radius at equal mass and perpendicular speed.',
+          text: 'These formulas assume nonrelativistic motion and nonzero field and charge. With both components nonzero the orbit is helical. For motion exactly along the field axis, the magnetic force vanishes and the path stays straight. Opposite charge signs reverse the sense of rotation while preserving the radius at equal mass and perpendicular speed. Divide 2π radians by the angular rate to find the time for one turn. Multiply by the signed velocity along the field to find the axial advance. Adding a velocity parallel to B also leaves the magnetic term unchanged in crossed fields. Zero net force there can constrain a transverse velocity without fixing the total speed.',
         },
       ],
     },
@@ -69,7 +69,7 @@ export default {
           math: String.raw`V_H=V(+y)-V(-y)=-E_yw=-\frac{IB}{nqt}`,
         },
         {
-          text: 'The width cancels at fixed current. Reversing either the current or the field reverses this ideal term. Real Hall instruments can also contain electronic offsets, gain factors, nonlinearities and several carrier species. State the model before inferring material properties.',
+          text: 'The width cancels at fixed current. Reversing either the current or the field reverses this ideal term. Real Hall instruments can also contain electronic offsets, gain factors, nonlinearities and several carrier species. State the model before inferring material properties. In a reversal test, label every contribution by what happens when you reverse just one input. A voltage dropped along a resistive lead changes sign with current just as the Hall term does. To separate the two, ask which term should change sign when the magnetic field alone reverses.',
         },
       ],
     },

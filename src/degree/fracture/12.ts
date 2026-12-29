@@ -25,6 +25,13 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
         {text:'To see why the hazards add, take the negative logarithm of the survival product and differentiate with respect to time. A competing failure can prevent observing another mechanism. The fraction of all tested units that actually fail from a particular cause depends on the other causes also operating. Do not equate a single-mechanism failure distribution with the observed cumulative incidence without examining the competition.'},
         {text:'For a repairable machine, service restoration can improve availability. If an interruption itself fails the mission, recovery afterward does not convert that attempt into a success. State which metric the redesign is intended to improve.'},
       ]},
+    {title:'How often will the first failure be due to wear?',steps:[
+      {text:'In a synthetic first-failure register, independent wear and electrical failure times have constant hazards of 0.002 and 0.004 per hour. Follow each unit for 100 operating hours or until its first failure. Which fraction of the starting population should record wear first within that time?'},
+      {text:'An observed wear failure near time t requires survival of both mechanisms up to t. Multiply that survival by the wear hazard before integrating.',
+        math:'P(\\text{wear first by 100 h})=\\int_0^{100}0.002e^{-0.006t}\\,dt=\\frac{1-e^{-0.6}}3'},
+      {text:'The estimate is 15.04%. Ignoring electrical failures gives 1 − exp(−0.2) ≈ 18.13%, the probability under the wear process alone.'},
+      {text:'Electrical failure first has twice the probability of wear first in this constant-rate example. Their sum plus the 54.88% still functioning gives 100% before rounding. Removing an electrical failure mode could increase recorded wear failures while improving overall survival.'}
+    ]},
   ],
   worked:[
     {title:'Compare two physically similar arrangements',prompt:'Two identical pumps each have independent mission reliability 0.96 at the specified load. A low-flow mission needs one working pump. A high-flow mission needs both. Assume that each stated reliability still applies when its companion stops, with no switchover penalty in the low-flow case.',

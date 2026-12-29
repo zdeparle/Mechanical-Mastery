@@ -17,6 +17,14 @@ export default {
         {text:'An eigenvector has arbitrary scale and sign. A displacement reported for a normalized mode is a relative shape. Physical amplitudes require initial conditions or forcing and a dynamic response model.'},
         {text:'A free planar rigid body has two translations and a rotation at zero frequency. A supported assembly with an unexpected near-zero frequency may have a disconnected piece or an unrestrained mechanism. Inspect the shape, units and constraint model before discarding it.'},
       ]},
+    {title:'How do you solve a mode when the mass matrix couples the nodes?',steps:[
+      {text:'Suppose a supported model has two translations in meters. Its stiffness and mass matrices are symmetric. Both rows of the vibration equation must hold for one nonzero shape.',
+        math:'K=10^4\\begin{bmatrix}6&-1\\\\-1&4\\end{bmatrix}\\ \\mathrm{N/m},\\qquad M=\\begin{bmatrix}2&1\\\\1&3\\end{bmatrix}\\ \\mathrm{kg}'},
+      {text:'Set x equal to ω² divided by 10⁴ s⁻². After removing the stiffness scale the off-diagonal entries become −1 − x. They change with frequency too.',
+        math:'\\begin{aligned}0&=(6-2x)(4-3x)-(-1-x)^2\\\\&=(x-1)(5x-23)\\end{aligned}'},
+      {text:'At x = 1 the first row reads 4φ₁ − 2φ₂ = 0. Setting φ₁ = 1 gives φ₂ = 2. Substitution into the second row gives −2 + 2 = 0. The frequency is 100/(2π) ≈ 15.92 Hz.'},
+      {text:'The other root gives 34.13 Hz and a shape proportional to (7, −4). The shapes have an ordinary dot product of −1, yet multiplying the first shape by M gives (4, 7), perpendicular to the second. This mass-weighted check uses both rows without fixing a physical amplitude.'}
+    ]},
     {title:'Replace inertia by the effect of compression',steps:[
         {text:'For small lateral motion of a straight column, compressive load P decreases the incremental lateral stiffness. With the destabilizing geometric matrix G defined as positive in the load term, a simple conservative model has tangent stiffness K − PG.'},
         {text:'A nonzero lateral perturbation can occur at a singular tangent. The lowest relevant positive load is estimated from a generalized eigenproblem or an admissible trial shape. In a solver that uses a reference load pattern, the reported eigenvalue may instead be a dimensionless multiplier of that pattern.',math:String.raw`K\phi=P G\phi,\qquad P_{\rm trial}=\frac{\phi^TK\phi}{\phi^TG\phi}`},

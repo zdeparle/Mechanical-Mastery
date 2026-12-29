@@ -15,6 +15,14 @@ export default {
       t('A nozzle redirects a drop in specific enthalpy into directed kinetic energy. A diffuser slows a stream to recover static enthalpy and often pressure. For steady adiabatic flow with no shaft and negligible elevation change, their common relation is',String.raw`h_1+\frac{C_1^2}{2}=h_2+\frac{C_2^2}{2}`),
       t('When using speeds in m/s, put enthalpy in J/kg. The quantity on either side is the stagnation enthalpy. It can stay constant even when friction reduces the stagnation pressure.'),
       t('For a proposed outlet state compute the indicated speed squared. A negative result means the specified enthalpy rise requires more kinetic energy than is available under these assumptions. Check the data before taking a square root.')),
+    {title:'Which housing is rejecting the heat?',steps:[
+      {text:'At steady state a compressor package draws 30 kW electrically. Gas flows at 0.40 kg/s, with static enthalpy rising from 300 to 357 kJ/kg and speed from 25 to 125 m/s at equal elevations. The compressor casing rejects 1.2 kW. The motor and compressor lose heat separately. Only the shaft connects them.'},
+      {text:'Surround the package first. Include the increase in jet power. Divide the difference of squared speeds by 2000 to obtain kJ/kg.',
+        math:'\\dot E_{\\rm stream}=0.40\\left[357-300+\\frac{125^2-25^2}{2000}\\right]=25.8\\ \\mathrm{kW}'},
+      {text:'The package must reject 4.2 kW. Subtract the casing loss to identify the motor loss. Then move the boundary to the motor alone.',
+        math:'\\dot Q_{\\rm motor,out}=4.2-1.2=3.0\\ \\mathrm{kW},\\qquad \\eta_m=\\frac{30-3}{30}=0.90'},
+      {text:'Check from the compressor side. The shaft supplies 27 kW, covering 25.8 kW gained by the gas and 1.2 kW lost at the casing.'}
+    ]},
     s('Look downstream of the restriction',
       t('Choose throttle ports far enough from the local jet that changes in bulk kinetic energy are small. For an insulated valve with no work connection and negligible elevation change the steady balance reduces to h₂ ≈ h₁.'),
       t('The lower exit pressure and this enthalpy together determine the outlet state. An ideal gas at fixed composition retains its temperature in this model. A real fluid can cool, warm or flash into a two-phase mixture.'),

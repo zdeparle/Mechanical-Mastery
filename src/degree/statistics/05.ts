@@ -74,8 +74,18 @@ print(y, cov)`,
           text: 'For a difference, one coefficient is negative. Positive correlation reduces the variance of a difference and increases the variance of a sum when the coefficient magnitudes are fixed. A deterministic offset changes the mean only.',
         },
         {
+          text: 'Every fixed linear combination of a jointly normal pair is normal, possibly with zero variance. This is stronger than knowing just the means, variances and correlation. With positive output variance, standardize its threshold using the resulting mean and standard deviation. If the variance vanishes, compare the constant output directly with the threshold.',
+        },
+        {
           text: 'For a smooth nonlinear output Z = g(X,Y), approximate g near the input means with a tangent plane. The slopes gₓ and gᵧ are partial derivatives evaluated there. Use them in the linear variance formula.',
           math: String.raw`Z\approx g(\mu_X,\mu_Y)+g_x(X-\mu_X)+g_y(Y-\mu_Y)`,
+        },
+        {
+          text: 'Choose units for the derivative before propagating an angular error. A constant force of 80 N has projected component 80 cos θ. At 60° the sensitivity to an angle entered in radians is −40√3 N/rad. A standard deviation of 0.01 rad therefore contributes about 0.693 N by itself.',
+          math: String.raw`\frac{d(80\cos\theta)}{d\theta}=-80\sin\theta,\qquad 60^\circ=\frac{\pi}{3}\ \mathrm{rad}`,
+        },
+        {
+          text: 'If the angle is recorded in degrees, first convert its standard deviation to radians or include π/180 in a derivative per degree. Applying both conversions would count the scale factor twice.',
         },
         {
           text: 'This is first-order uncertainty propagation. Strong curvature, large variation, discontinuities or a denominator near zero warrant a distribution-based calculation. Standard deviations describe random dispersion. A guaranteed worst-case bound needs assumptions on the full input range.',

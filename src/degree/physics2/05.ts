@@ -61,13 +61,17 @@ export default {
           math: String.raw`P=VI=I^2R=\frac{V^2}{R},\qquad \frac{dP}{d\mathcal V}=\mathbf J\cdot\mathbf E=\rho |\mathbf J|^2`,
         },
         {
+          text: 'With a fixed resistor, a positive pulse followed by an equal negative pulse can move zero net charge while still heating the resistor. For a linear ramp from −I₀ to +I₀ over time T, use u = t/T. The mean current vanishes by symmetry. The mean of its square is positive.',
+          math: String.raw`W=R\int_0^T I(t)^2\,dt=RI_0^2T\int_0^1(2u-1)^2\,du=\frac{RI_0^2T}{3}`,
+        },
+        {
           text: 'The local expression is power per volume. If area halves at fixed current and fixed resistivity, current density doubles and power per volume quadruples. Power per unit length doubles because each length contains half the original volume.',
         },
         {
           text: 'For a steady thermal path of resistance Rθ in K/W to a fixed bath, a uniform element rises by ΔT = RθP. If R depends on T, solve the power and thermal equations together or state the approximation used.',
         },
         {
-          text: 'At fixed current a positive resistance coefficient raises heating as the temperature rises. At fixed voltage the same coefficient reduces heating. Specify the source behavior before predicting thermal feedback.',
+          text: 'At fixed current a positive resistance coefficient raises heating as the temperature rises. At fixed voltage the same coefficient reduces heating. Specify the source behavior before predicting thermal feedback. For a temperature measurement also name the temperature in the calibration slope. With fixed I, the element’s voltage changes by I times its resistance change. Sensitivity to the bath additionally depends on how closely element temperature follows bath temperature.',
         },
       ],
     },

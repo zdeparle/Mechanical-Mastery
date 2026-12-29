@@ -27,6 +27,15 @@ export default {
       {text:'Separate cables attached to the same ring do not automatically share a tension. Solve for each unless a connection enforces equality. A movable pulley carried by two spans receives their vector sum. If the outgoing spans enclose angle φ, their equal pulls have opposite transverse components about the bisector. The resultant has magnitude 2T cos(φ/2). It reaches 2T only for spans pointing the same way.'},
       {text:'For a network, begin at a joint with enough independent force directions to solve the unknowns. Transfer the shared forces to the next joint and check the whole assembly. Internal ties vanish from the external sum. That cancellation is why an overall balance alone can miss a local mismatch.'},
     ]},
+    {title:'What can a smooth guide actually hold?',steps:[
+      {text:'A compact 120 N slider is captured on a smooth straight rail rising 12 units for every 5 to the right. A vertical spring runs from the slider to an anchor above it. What horizontal actuator force holds it here? Treat the slider as a particle.'},
+      {text:'The linear spring has stiffness 600 N/m and zero tension at 0.23 m. Its current length is 0.38 m. Only the extension contributes to the upward force, leaving a net 30 N downward from spring and weight.',
+        math:'T=(600)(0.38-0.23)=90\\,\\mathrm N'},
+      {text:'The rail permits sliding in the direction (5, 12)/13. With no friction its reaction has zero component along that direction. Project the balance onto the rail with actuator force P positive to the right.',
+        math:'\\frac{5P-12(30)}{13}=0\\quad\\Longrightarrow\\quad P=72\\,\\mathrm N'},
+      {text:'Now close the force balance. The rail exerts (−72, 30) N, perpendicular to (5, 12) as required. The actuator force exceeds the unbalanced vertical load because so little of a horizontal force points up this steep rail.'},
+      {text:'A captured slider can bear on either side of the rail. A block resting against one smooth face can receive a push only. For that model also check which way the calculated reaction points.'}
+    ]},
   ],
   worked:[
     {title:'Balance a ring under side pull',prompt:'One cable leads from a ring toward (−4, 3) and another toward (3, 4), using relative coordinates in meters. A tool pulls the ring 500 N down and a hose pulls it 100 N right. Find the two cable tensions.',steps:[

@@ -18,7 +18,15 @@ export default {
     s('Follow the current into the clamp',
       t('For a stationary, linear coil, finite voltage implies continuous current. For a winding between the positive supply and a low-side switch, put the model diode’s cathode at the supply node and its anode at the switch node. It is reverse biased during energization and can conduct after opening. The switch node then rises above the positive supply. The original current direction through the winding persists as it decays.'),
       t('Let Vc be the positive opposing clamp drop in a source-free loop. The winding resistance R also opposes current. For R > 0 and Vc > 0 the shifted variable i + Vc/R decays exponentially. Thus i(t) = (I₀ + Vc/R)exp(−Rt/L) − Vc/R until its first zero. At that instant switch to the blocking branch to exclude an artificial current reversal.',String.raw`L\frac{di}{dt}=-Ri-V_c,\qquad t_0=\frac{L}{R}\ln\left(1+\frac{RI_0}{V_c}\right)`),
-      t('As R approaches zero the decay time tends to LI₀/Vc. A larger opposing voltage accelerates release but raises the voltage across the open switch in this circuit. Check the peak and where the initial energy ½LI₀² goes. Armature motion and magnetic hysteresis can separate the electrical decay from the mechanical release.'))
+      t('As R approaches zero the decay time tends to LI₀/Vc. A larger opposing voltage accelerates release but raises the voltage across the open switch in this circuit. Check the peak and where the initial energy ½LI₀² goes. Armature motion and magnetic hysteresis can separate the electrical decay from the mechanical release.')),
+    {title:'How much of the field energy reaches the clamp?',steps:[
+      {text:'A simulated source-free loop has a 12 mH inductance, a 3 Ω resistance and a constant 3 V opposing clamp. Initial current is 1 A. The clamp blocks when that current first reaches zero. Ignore motion and other losses.'},
+      {text:'At the first zero the inductor has delivered its initial 6 mJ. To find the clamp share, integrate the loop equation over the entire conducting interval. Let Q be the charge crossing the clamp.',
+        math:'t_0=4\\ln 2\\ \\mathrm{ms}\\approx2.773\\ \\mathrm{ms},\\qquad LI_0=RQ+V_ct_0'},
+      {text:'The resistor drop contributes resistance times charge. Subtract the clamp volt-seconds before dividing by resistance.',
+        math:'Q=\\frac{LI_0-V_ct_0}{R}\\approx1.227\\ \\mathrm{mC},\\qquad E_c=V_cQ\\approx3.682\\ \\mathrm{mJ}'},
+      {text:'The winding dissipates the remaining 2.318 mJ. Assigning the entire 6 mJ to the clamp gives a conservative upper bound for this model.'}
+    ]}
   ],
   worked:[
     ex('Reject an inconsistent branch','A 0.40 V source feeds a diode anode through 200 Ω. Its cathode is grounded. Use a 0.65 V forward drop.',[

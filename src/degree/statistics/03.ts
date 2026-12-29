@@ -62,6 +62,13 @@ export default {
           math: String.raw`P(N=k)=e^{-m}\frac{m^k}{k!},\qquad k=0,1,\ldots`,
         },
         {
+          text: 'Suppose a van carries two units and the visit requires one, three or five units with probabilities 0.6, 0.3 and 0.1. The visit runs short with probability 0.4. Write the number unfilled as the positive part of demand minus stock.',
+          math: String.raw`E[\max(X-2,0)]=0(0.6)+1(0.3)+3(0.1)=0.6`,
+        },
+        {
+          text: 'That average counts unfilled units per visit. The chance of any shortage counts visits. A cost per unit and a fixed charge per interrupted visit therefore multiply different quantities.',
+        },
+        {
           text: 'A Poisson count has no finite upper bound. This can approximate many independent rare-event trials with m = np. It is a poor description if a hard limit on the count matters or events arrive in clusters.',
         },
         {
@@ -81,7 +88,7 @@ print(round(covered, 6), round(1-covered, 6))`,
           },
         },
         {
-          text: 'For independent components in series, mission success requires all components to survive. Multiply survival probabilities. For independent parallel components where any one surviving suffices, multiply failure probabilities first and take the complement. A common supply can invalidate both independence arguments.',
+          text: 'For independent components in series, mission success requires all components to survive. Multiply survival probabilities. For independent parallel components where any one surviving suffices, multiply failure probabilities first and take the complement. A common supply can invalidate both independence arguments. For example, suppose a common operating state is mild on 80% of runs and harsh otherwise. Each of two channels fails with probability 0.05 in mild conditions and 0.25 in harsh conditions, independently within each state. The chance both fail is 0.8 × 0.05² + 0.2 × 0.25² = 0.0145. Squaring the pooled rate 0.09 gives only 0.0081.',
         },
       ],
     },

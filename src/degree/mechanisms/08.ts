@@ -22,6 +22,13 @@ export default {
         {text:'Resolve the axial load W, thread reaction and circumferential effort on the ramp. Neglect collar friction and inertia. Let H act horizontally toward the rising side of the unwrapped ramp. Normal force is N = W cos λ + H sin λ. Raising requires H cos λ = W sin λ + μN. Substitution gives H/W = (tan λ + μ)/(1 − μ tan λ) = tan(λ + φ) when λ + φ is below 90°. For steady lowering define D positive horizontally toward the falling side. Then N = W cos λ − D sin λ, and friction reverses. Balance along the ramp gives D cos λ + W sin λ = μN. Thus D/W = (μ − tan λ)/(1 + μ tan λ). Multiply each effort by the mean radius to obtain torque.',math:String.raw`T_{\rm up}=Wr_m\tan(\lambda+\phi),\qquad T_{\rm down}=Wr_m\tan(\phi-\lambda)`},
         {text:'A positive lowering torque must be supplied to descend. A negative value means a restraining torque is required. A static self-locking check uses the available static friction angle. A running torque uses the sliding coefficient. Neither calculation alone establishes dependable holding under vibration, wear or changing lubrication.'},
       ]},
+    {title:'Can the same screw hold at rest and need braking in motion?',steps:[
+      {text:'A three-start square thread of axial pitch π mm has a mean radius of 7.5 mm. The lead is 3π mm per turn, so the unwrapped ramp has slope 0.20. Neglect the collar and consider a suspended load of 1600 N.'},
+      {text:'At rest with no applied torque, friction must balance the downslope weight component. Its ratio to the normal force is tan λ = 0.20. A static coefficient of 0.23 could sustain that ratio in this model.'},
+      {text:'During steady descent the sliding coefficient is only 0.10. Take external torque helping descent as positive. The drive must now restrain the load.',
+        math:'T_{\\rm down}=1600(0.0075)\\frac{0.10-0.20}{1+0.10(0.20)}=-1.1765\\,\\mathrm{N\\,m}'},
+      {text:'One turn releases about 15.08 J of gravitational energy. Multiplying the torque magnitude by 2π gives 7.39 J absorbed by the drive. Thread friction dissipates the remaining 7.69 J. The static calculation provides no assurance of a stop after motion starts.'}
+    ]},
   ],
   worked:[
     {title:'Bound pretension in a flat belt',prompt:'A pulley of radius 60 mm transmits 12 N·m. The available wrap and friction give a limiting tight-to-slack ratio of 3.0. The tight span may carry at most 380 N. Use the constant-mean model to find the allowable pretension interval.',

@@ -18,7 +18,13 @@ export default {
     s('Make a signed calculation and a bound',
       t('At h = +100 mm, a +60 µrad rotation contributes +6 µm. A −40 µm height change with k = +0.15 contributes −6 µm. The net contribution here is zero, but if only magnitudes are known the pair can require 12 µm. Use the signed sum for a prediction. Use magnitude bounds for unknown combinations that could align.',String.raw`b_{\mathrm{structure}}\le b_x+|h|b_\theta+|k|b_z`),
       t('Treat the right side as a conservative allowance required by the model. The reference budget assigned 20 µm to structure. Shortening the distance between scale and optical point reduces sensitivity without changing beam section.'),
-      t('Check at the field edges as well as the center. Both k and the angular error can vary with position. Identify what the alignment calibration already removed before carrying residual errors into the full system budget.'))
+      t('Check at the field edges as well as the center. Both k and the angular error can vary with position. Identify what the alignment calibration already removed before carrying residual errors into the full system budget.')),
+    {title:'Read a translation through two offsets',steps:[
+      {text:'Two simulated probes sit 100 mm on either side of a carriage centerline. Their X readings relative to the frame are +27 µm and −9 µm. In this small-rotation model, positive yaw adds displacement to the first probe. The carriage between the probes is rigid.'},
+      {text:'Take the mean to remove yaw. Take the difference to remove translation. With h measured from the centerline to either probe, the distance between them is twice h.',
+        math:'u=\\frac{x_++x_-}{2}=9\\ \\mathrm{\\mu m},\\qquad \\theta=\\frac{x_+-x_-}{2h}=180\\ \\mathrm{\\mu rad}'},
+      {text:'A lens 50 mm toward the first probe moves +18 µm in X. You can check this by interpolating three quarters of the way from the second probe to the first. A separate lens mount that flexes would defeat both estimates. Add a direct check at the lens before using the inferred motion as a bound.'}
+    ]}
   ],
   worked:[
     ex('Convert sag into a position contribution','A height change of −40 µm occurs where k = −0.15. Hold other terms at zero. What is the signed X error?',[

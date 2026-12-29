@@ -74,10 +74,21 @@ print(AB, det)`,
           math: String.raw`x_\infty=-(A-BK)^{-1}BNr,\qquad N=\frac{-1}{C(A-BK)^{-1}B}`,
         },
         {
+          text: 'In scaled coordinates take the model shown and measure x₁. The columns B and AB are (0, −1) and (−2, 3), so both directions are reachable. A negative input coefficient changes the gain signs in A − BK.',
+          math: String.raw`A=\begin{bmatrix}-1&2\\0&-3\end{bmatrix},\quad B=\begin{bmatrix}0\\-1\end{bmatrix},\quad A-BK=\begin{bmatrix}-1&2\\k_1&-3+k_2\end{bmatrix}`,
+        },
+        {
+          text: 'For poles −4 and −6, match minus the trace and the determinant to the desired coefficients.',
+          math: String.raw`4-k_2=10,\qquad 3-k_2-2k_1=24`,
+        },
+        {
+          text: 'Thus k₂ = −6 and k₁ = −7.5. At x₁ = r, the first row requires x₂ = r/2. The second row then gives 0 = −7.5r − 9r/2 − Nr, so N = −12. Check the original equilibrium input. It must be −3r/2, exactly what this law commands.',
+        },
+        {
           text: 'For a position output on the spring stage this reduces to N = k + kₓ. With x equal to the target and velocity zero, the requested actuator force then matches the spring’s holding requirement.',
         },
         {
-          text: 'A constant unknown load or a changed spring rate generally leaves a tracking error with a fixed N. One option is to augment the state with the integral of r − y. Recheck reachability and closed-loop poles of the augmented system and handle saturation explicitly.',
+          text: 'A constant unknown load or a changed spring rate generally leaves a tracking error with a fixed N. One option is to augment the state with the integral of r − y. Call that new state z. For regulation about a fixed command, the new bottom row of the unforced augmented matrix is [−C, 0]. The corresponding entry of the input column is zero when the sensor has no direct feedthrough. Recheck reachability and closed-loop poles of the augmented system and handle saturation explicitly.',
         },
         {
           text: 'A fast pole pair can impose a high initial command Nr on a large step. Verify the trajectory with the actual actuator and available state measurements. If the motion hits a limit, the assigned linear modes no longer describe that interval.',

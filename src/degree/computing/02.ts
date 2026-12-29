@@ -20,6 +20,8 @@ print(len(x_mm), change)`,'5 1','The first number counts rows. The second is the
 `x = [18, 22, 27, 25, 19]
 steps = [b - a for a, b in zip(x[:-1], x[1:])]
 print(steps)`,'[4, 5, -2, -6]','The five positions make four steps. Summing them gives the same +1 mm as the endpoint subtraction.'),
+      t('Take nine samples at times 0 through 8 s. The slice x[1:8:3] keeps indices 1, 4 and 7. The step of three changes the clock spacing to 3 s, giving two intervals over 6 s. The stop need not land on a selected index. The expression range(1, 8, 3) supplies these same three indices to a loop.'),
+      t('For adjacent pairs, let i denote the left endpoint and take i from range(len(x) - 1). The largest possible i is then len(x) - 2, which still has a neighbor at i + 1. Write the pair of indices on the first and last visits before trusting an interval calculation.'),
       t('Check that the data arrays have the intended lengths. Plain zip stops at the shorter input. A dropped time stamp in a second channel can silently destroy the physical pairing even if the lengths happen to match.')),
     s('Choose the time of the result',
       t('A secant slope is an average over an interval. Plot it at the midpoint when that convention is useful, and record the convention. Under constant acceleration it equals the instantaneous velocity there. Under arbitrary acceleration the midpoint can have a different velocity.'),

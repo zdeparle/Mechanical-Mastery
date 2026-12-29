@@ -18,7 +18,15 @@ export default {
     s('State what the samples represent',
       t('For taps at panel boundaries, assume a linear load from d₀ to d₁ over panel width h in ξ. Its contribution to normal coefficient is the trapezoid area. Set z = (ξ − ξ₀)/h. The linear load becomes d₀(1 − z) + d₁z. For the first moment multiply by ξ₀ + hz and integrate with dξ = h dz from z = 0 to 1. The two weights on h² are the integrals of z(1 − z) and z², namely 1/6 and 1/3.',String.raw`A=\tfrac{h}{2}(d_0+d_1),\qquad B=\xi_0 A+\frac{h^2}{6}(d_0+2d_1)`),
       t('Sum A for the force and −B + ξr A for the moment. For unequal endpoint loads, the product ξd is quadratic on that panel. Applying a trapezoid to its endpoint values changes the panel moment. Errors on different panels can cancel. If instead the data specify uniform panel loads, put each resultant at its panel midpoint.'),
-      t('Taps are often closer together near a steep pressure variation. Averaging all readings equally would then give that short region too much weight. Compare your integral with an independent balance and repeat the calculation with a refined pressure distribution.'))
+      t('Taps are often closer together near a steep pressure variation. Averaging all readings equally would then give that short region too much weight. Compare your integral with an independent balance and repeat the calculation with a refined pressure distribution.')),
+    {title:'Can the pressure center lie ahead of the leading edge?',steps:[
+      {text:'A thin 0.25 m chord has a uniform lower-minus-upper pressure coefficient of +0.90 over its front 40% and −0.40 over the rest. Take dynamic pressure 400 Pa. Keep only pressure forces normal to the chord and use positive nose-up moment.'},
+      {text:'The signed contributions to the normal coefficient are +0.36 and −0.24, acting at 0.20 and 0.70 chord respectively. Retain both signs when forming their first moment.',
+        math:'c_n=0.12,\\qquad c_{m,\\rm LE}=-[0.36(0.20)-0.24(0.70)]=+0.096'},
+      {text:'To replace that pair by a single upward force, its lever arm must produce the same nose-up moment.',
+        math:'\\frac{x_{\\rm cp}}c=-\\frac{c_{m,\\rm LE}}{c_n}=-0.80'},
+      {text:'An upward 12 N per meter of span acting 0.20 m ahead reproduces the moment. The equivalent line of action can leave the chord when panel loads oppose one another.'}
+    ]}
   ],
   worked:[
     ex('Decode a negative reading','Static pressure at an upper tap is 450 Pa below the reference. Dynamic pressure is 300 Pa. Find Cp and estimate the local outer speed ratio with lossless Bernoulli.',[

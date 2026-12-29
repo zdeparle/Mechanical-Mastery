@@ -15,6 +15,14 @@ export default {
       t('A toughness value is meaningful with its test conditions, loading mode, orientation, thickness and temperature. A valid plane-strain toughness KIC requires sufficient constraint and a suitably small plastic region. A maximum load on a thin coupon alone cannot establish that value.'),
       t('With a compatible critical K and constant Y, the idealized onset relation can be rearranged for a crack size. Treat the result as a model prediction. If the geometry factor depends on size, solve the original equation with that dependence retained.',String.raw`a_c=\frac{1}{\pi}\left(\frac{K_c}{Y\sigma}\right)^2`),
       t('The inverse-square dependence is strong. A 20% increase in stress reduces this modeled critical size to 1/1.2² ≈ 69.4% of the earlier value. Check net-section yielding, constraint and other failure mechanisms separately.')),
+    {title:'How much does a changing geometry factor matter?',steps:[
+      {text:'For a hypothetical edge crack let Y = 1 + a/b over depths 1 to 5 mm, with b = 20 mm. Hold remote tension at 100 MPa. Compare mode-I intensity with a teaching threshold of 13 MPa·√m. Assume linear elasticity with a small nonlinear zone throughout this interval.'},
+      {text:'Both Y and √a increase, so the intensity increases strictly. At the initial 1 mm depth Y = 1.05. Keeping it there would predict a threshold depth of about 4.88 mm. As the crack grows, that calculation understates the driving intensity.'},
+      {text:'Keep a in millimeters for the fit and convert it to meters under the root. Test a depth on each side of the crossing.',
+        math:'K(a)=100(1+a/20)\\sqrt{\\pi a/1000}\\quad\\text{in MPa}\\sqrt{\\mathrm m}'},
+      {text:'At 3.79 mm the result is 12.980 MPa·√m. At 3.80 mm it is 13.002 MPa·√m. The unique crossing lies between them. To tighten the interval, evaluate the midpoint and keep the side that still brackets 13.'},
+      {text:'This comparison tests one assumed geometry law. A real calculation would need the factor for the actual plate, crack and loading along with suitable resistance data.'}
+    ]},
     s('Connect loading to energy',
       t('The energy release rate G is the decrease in total potential energy per increment of projected crack area. This area counts one advancing crack plane even though two surfaces form. At fixed displacement no further load work enters during the extension. At fixed force include the work done as compliance changes. In isotropic linear elasticity with opening mode only it relates to K through an effective modulus.',String.raw`G=\frac{K_I^2}{E'},\qquad E'=\begin{cases}E&\text{plane stress}\\ E/(1-\nu^2)&\text{plane strain}\end{cases}`),
       t('With K in Pa·√m and E in Pa the result has units Pa·m, equivalent to J/m². Crack resistance can include plastic dissipation, deflection or bridging, and can increase as a crack grows.'),

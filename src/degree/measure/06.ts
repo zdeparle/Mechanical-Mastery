@@ -61,6 +61,14 @@ print(fold)`,
         },
       ],
     },
+    {title:'What should be removed before keeping every fourth sample?',steps:[
+      {text:'A recorder keeps 2400 samples/s from a 70 Hz tone plus a 530 Hz interference tone of 120 mV peak. Both pass through an ideal second-order Butterworth low-pass at 160 Hz before sampling. The saved file keeps every fourth sample. Require at least 0.97 signal gain and at most 0.40 mV peak interference.'},
+      {text:'Both tones are distinct at the original rate. The file rate is 600 samples/s, where 530 Hz folds onto 70 Hz. Evaluate the analog gain at the original frequencies.',
+        math:'M(70)\\approx0.9822,\\qquad 120M(530)\\approx10.89\\ \\mathrm{mV}'},
+      {text:'Add a digital filter while the tones are still separate. Suppose it retains at least 0.99 at 70 Hz and at most 0.030 at 530 Hz in steady state.',
+        math:'G_{70}\\ge M(70)(0.99)\\approx0.9723,\\qquad A_{530}\\le120M(530)(0.030)\\approx0.327\\ \\mathrm{mV}'},
+      {text:'The cascaded magnitudes meet both requirements. Filtering only the smaller file would change the wanted line alongside the interference.'}
+    ]},
     {
       title: 'Specify what a converter code means',
       steps: [

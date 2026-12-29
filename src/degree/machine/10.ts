@@ -17,6 +17,13 @@ export default {
         {text:'The first term grows with g while the second shrinks for positive acceleration. Without resistance, the continuous ratio minimizing positive acceleration torque satisfies g² = Jₒ/Jₘ. Equality of referred load and rotor inertias is a consequence of this narrow objective. Speed, drag, available gear sizes and thermal limits can move the choice.'},
         {text:'For transmission loss, separate forward and reverse power flow. On a motoring segment the power entering the transmission exceeds its useful output. On a returning segment the magnitude reaching the motor is smaller than the mechanical input from the load. The rotor term stays on the motor side in either case.'},
       ]},
+    {title:'Which way does power cross the gearbox during braking?',steps:[
+      {text:'An output turning at +30 rad/s has inertia 0.040 kg·m² and drag 0.60 N·m. Its motor rotor has inertia 0.002 kg·m². Use g = 4 and a gearbox of negligible inertia with efficiency 0.80 in either direction. Take positive power from motor toward load.'},
+      {text:'First find the torque Q the gearbox applies to the output. At output acceleration −50 rad/s², Q = 0.040(−50) + 0.60 = −1.40 N·m. The load sends 42 W into the gearbox. Only 33.6 W returns to the motor shaft.'},
+      {text:'The rotor also releases energy. Its inertia term is already on the motor side. Motor torque is in N·m.',
+        math:'T_m=0.002(4)(-50)+\\frac{0.80(-1.40)}4=-0.68'},
+      {text:'At 120 rad/s the motor absorbs 81.6 W mechanically. Now ease the deceleration to −10 rad/s². Q becomes +0.20 N·m. Delivering 6 W to the output needs 7.5 W from the rotor, which releases 9.6 W. The motor still absorbs 2.1 W even though gearbox power has reversed. Electrical recovery needs a separate conversion model.'}
+    ]},
     {title:'Check a cycle at the actual operating speeds',steps:[
         {text:'Take the peak torque requirement against the permitted torque at the simultaneous speed, including time limits on peak current. At constant torque per ampere and approximately constant winding resistance, copper loss scales with torque squared. A time-weighted root mean square gives an initial thermal comparison.',math:String.raw`T_{\rm rms}=\sqrt{\frac{\sum_i T_i^2\Delta t_i}{\sum_i\Delta t_i}}`},
         {text:'Include holding torque even when the shaft is stationary. Negative braking torque still heats the winding. A simple RMS screen assumes comparable cooling and a representative cycle relative to the thermal dynamics. A drive operating near a voltage limit or losing cooling at low speed may need a more detailed map.'},

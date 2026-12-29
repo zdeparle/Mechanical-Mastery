@@ -18,7 +18,15 @@ export default {
     s('Decide which distance the drawing controls',
       t('Two holes can be located by a distance to the first hole followed by a pitch to the second. The second location from the starting face then inherits both variations. Giving each location from the same face controls position relative to that face directly, but their pitch becomes a difference.'),
       t('Locate the pair by pitch when the mating feature depends on pitch. Use a common baseline when distances from a locating face control the fit. For this introductory exercise, treat each coordinate separately. A positional tolerance offers a different way to control the whole pattern.'),
-      t('Avoid turning a calculated closing distance into a third controlling dimension of an already closed chain. If a derived value helps a reader, identify it as reference information according to the drawing convention. Decide acceptance from the controlling requirements.'))
+      t('Avoid turning a calculated closing distance into a third controlling dimension of an already closed chain. If a derived value helps a reader, identify it as reference information according to the drawing convention. Decide acceptance from the controlling requirements.')),
+    {title:'A shared dimension can enter twice',steps:[
+      {text:'A single adjustment t moves two guides symmetrically away from the centerline. Each side also has its own installation error. At zero adjustment the faces are at −20 and +20 mm. Let t vary from −0.05 to +0.05 mm and each signed installation error vary independently from −0.02 to +0.02 mm. Either endpoint may occur.'},
+      {text:'Write both coordinates in one fixed frame. Positive t moves the left face leftward. Use the same symbol each time the single adjustment appears.',
+        math:'\\begin{aligned}x_L&=-20-t+e_L\\\\ x_R&=20+t+e_R\\end{aligned}'},
+      {text:'Subtract the coordinates. The adjustment doubles in the opening. It cancels from the position of the midpoint.',
+        math:'\\begin{aligned}x_R-x_L&=40+2t+e_R-e_L\\\\(x_R+x_L)/2&=(e_R+e_L)/2\\end{aligned}'},
+      {text:'The smallest opening is 39.86 mm, yet the midpoint can shift only 0.02 mm either way. The way a common source moves both surfaces decides whether it cancels, doubles or does something in between.'}
+    ]}
   ],
   worked:[
     ex('A sliding block','Housing width is 40.20 ± 0.06 mm. The block is 38.00 ± 0.05 mm and the pad is 2.00 ± 0.03 mm. Find the gap range.',[

@@ -21,6 +21,13 @@ export default {
       {text:'When A and τ both vanish, every in-plane direction is principal. Otherwise the other principal normal is perpendicular. Maximum in-plane shear magnitude is R on planes 45° from either principal direction. The accompanying normal stress is C.'},
       {text:'In plane stress the out-of-plane principal value is zero. Include that zero before taking half the largest spread among all principal values. When both in-plane values have the same sign, the absolute maximum shear can exceed R.'},
     ]},
+    {title:'Check every angle the installation permits',steps:[
+      {text:'At one point take σₓ = 110 MPa, σᵧ = 30 MPa and τ = +30 MPa. A surface normal can lie anywhere from 45° to 80° counterclockwise from +x. An illustrative limit permits a shear magnitude of 45 MPa. Does checking both ends settle the question?'},
+      {text:'Here C = 70 MPa and A = 40 MPa. At the endpoints the signed shears are −40.0 and about −41.9 MPa. Both magnitudes pass. To look inside, differentiate the two transformation equations with θ in radians.',
+        math:'\\frac{d\\sigma_n}{d\\theta}=2\\tau_{nm},\\qquad \\frac{d\\tau_{nm}}{d\\theta}=-2(\\sigma_n-C)'},
+      {text:'A maximum or minimum of signed shear in the interior requires σₙ = C. The major principal normal has angle ½ atan2(30, 40), or 18.435°. Turn a further 45° to find an interior shear extreme at 63.435°.'},
+      {text:'At that normal the shear is −50 MPa. The allowable interval includes an orientation that fails. For the largest absolute value, compare magnitudes at the endpoints and every stationary point of the signed quantity. Zeros alone cannot hide a larger magnitude.'}
+    ]},
   ],
   worked:[
     {title:'Cut a tie diagonally',prompt:'A thin tie carries 80 MPa tension along x with no other in-plane stress. Resolve the traction on a face whose normal is 30° counterclockwise from x. Use the tangent convention above.',steps:[

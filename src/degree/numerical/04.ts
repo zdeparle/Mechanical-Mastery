@@ -47,6 +47,13 @@ export default {
           math: String.raw`|\hat x-x_*|\le\frac{|f(\hat x)|}{m}`,
         },
         {
+          text: 'A displacement estimate gives a computed mismatch of +0.10 N with possible evaluation error up to 0.15 N. The true mismatch can have either sign. Suppose a separate bracket contains the estimate and a root, and the derivative magnitude stays at least 5 N/mm there. The largest compatible absolute residual still gives a useful position bound.',
+          math: String.raw`|\hat x-x_*|\le\frac{0.10+0.15}{5}\ \mathrm{mm}=0.050\ \mathrm{mm}`,
+        },
+        {
+          text: 'This test can certify the position without deciding which side of the estimate contains the root. A derivative sampled at one point would provide insufficient evidence for the bound.',
+        },
+        {
           text: 'A residual measured in newtons cannot be compared directly with a displacement tolerance in millimeters. The derivative converts between those scales. At a flat or multiple root a useful lower slope bound may be unavailable.',
         },
         {

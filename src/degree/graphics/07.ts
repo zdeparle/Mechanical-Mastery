@@ -18,7 +18,15 @@ export default {
     s('Use information that survives every tilt',
       t('In a one-dimensional height model take three equally spaced samples. Subtract any line mx + b. Its value at the middle equals the average of its end values. The middle residual minus the average end residual is therefore independent of m and b.'),
       t('The absolute value of that difference is a lower bound on the vertical residual range. A line parallel to the end-to-end chord makes both end residuals equal, reaching that bound. This is an exact result for the three-point vertical model.',String.raw`w_{\rm vertical}=\left|z_2-\frac{z_1+z_3}{2}\right|`),
-      t('A feasible enclosure of sampled points leaves unmeasured locations open. Conversely, if no allowed zone contains a reliable subset of true surface points, adding more points cannot rescue it. Include measurement uncertainty and fixture distortion in a real disposition.'))
+      t('A feasible enclosure of sampled points leaves unmeasured locations open. Conversely, if no allowed zone contains a reliable subset of true surface points, adding more points cannot rescue it. Include measurement uncertainty and fixture distortion in a real disposition.')),
+    {title:'Detect twist with four corner readings',steps:[
+      {text:'Measure the four corners of a rectangular face. Use scaled coordinates from zero to one along each edge. Heights at (0,0), (1,0), (0,1) and (1,1) are 4, 14, 1 and 31 µm. Fit a plane and minimize the vertical range of the four residuals. This check uses vertical differences at sampled points.'},
+      {text:'Add one diagonal pair and subtract the other. Any plane gives the same sum on both diagonals, so changing the plane leaves this difference unchanged.',
+        math:'D=4+31-14-1=20\\ \\mu\\mathrm m'},
+      {text:'If all four residuals fit in a band of vertical width w, the difference between the two pair sums cannot exceed 2w. That forces a width of at least 10 µm. Construct a plane to show the bound is attainable.',
+        math:'z_{\\rm plane}=-1+20x+7y\\quad(\\mathrm{\\mu m})'},
+      {text:'Subtracting this plane leaves +5, −5, −5 and +5 µm. The optimum sampled vertical range is exactly 10 µm. A continuous surface could have a high spot between those four measurements. A full flatness evaluation must also use the specified normal separation.'}
+    ]}
   ],
   worked:[
     ex('A tilted plane','Four measured corner heights on a rectangle are 0, 0.03, 0.02 and 0.05 mm at (0, 0), (60, 0), (0, 40) and (60, 40) mm. Are the sample points coplanar?',[

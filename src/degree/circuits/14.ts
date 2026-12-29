@@ -15,6 +15,14 @@ export default {
       t('Write the lowest and highest expected differential voltages, including reversed loading, initial zero and overloads within the stated model range. At positive gain the output must stay between the stricter amplifier or converter limits at both extremes.',String.raw`V_{\min}\le V_0+Gv_{d,\min},\qquad V_0+Gv_{d,\max}\le V_{\max}`),
       t('One ideal bin spans q/|KF| in force. A zero offset introduced before the gain stage is amplified with the signal. Raising gain improves the force represented by one bin while leaving the input-referred effect of that offset unchanged.'),
       t('A moving load has a bandwidth requirement. Check filter attenuation at the highest wanted frequency and at likely interference frequencies. Also specify allowable delay and the sample rate. Two adjacent ideal codes alone cannot establish the smallest repeatable change.')),
+    {title:'Should the zero-load output be at midspan?',steps:[
+      {text:'A sensor can present any differential voltage from −3 to +9 mV including drift. Its slope is 8 μV/N. A linear stage adds adjustable reference V₀ after positive gain G. Its usable output is 0.20 to 2.90 V. A 12-bit converter spans 3.072 V in equal bins. Require at most 0.50 N per bin.'},
+      {text:'Each bin is 0.750 mV. The minimum gain follows from the required force step. The largest gain must fit a 12 mV input interval inside the available 2.70 V.',
+        math:'\\frac{0.000750}{0.50(8\\times10^{-6})}=187.5\\le G\\le\\frac{2.70}{0.012}=225'},
+      {text:'Try G = 220. Solve both endpoint inequalities for the reference in volts.',
+        math:'0.20+220(0.003)\\le V_0\\le2.90-220(0.009)'},
+      {text:'The reference can lie from 0.86 to 0.92 V. Choosing 0.89 V gives outputs 0.23 to 2.87 V and about 0.426 N per bin. A centered reference would clip the larger positive excursion.'}
+    ]},
     s('Close the loop with independent force data',
       t('A two-point calibration can absorb a fixed zero and gain error. Under the linear model, interpolate between two distinct reference loads using their measured output voltages.',String.raw`\widehat F=F_a+(F_b-F_a)\frac{v-v_a}{v_b-v_a},\qquad r=\widehat F-F_{\rm ref}`),
       t('Hold back other reference points. Plot residuals against load and repeat on unloading. Curvature, a direction-dependent loop and a shifting no-load zero have different implications. Report the signed residual beside the acceptance limit.'),

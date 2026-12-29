@@ -31,7 +31,7 @@ export default {
           math: String.raw`A^T(b-A\hat x)=0\quad\Longrightarrow\quad A^TA\hat x=A^Tb`,
         },
         {
-          text: 'The closest fitted vector is unique. Its coefficients are unique when A has full column rank, because then the only input mapped to zero is zero. Repeating a measurement at a single load can reduce noise in the average while leaving gain and offset inseparable.',
+          text: 'The closest fitted vector is unique. If a channel model imposes a known compatibility check nᵀy = 0 and its column space fills that plane, the same fit can be found by projecting the data directly onto the plane. This recovers a consistent prediction before choosing any input coefficients. Its coefficients are unique when A has full column rank, because then the only input mapped to zero is zero. Repeating a measurement at a single load can reduce noise in the average while leaving gain and offset inseparable.',
         },
       ],
     },
@@ -47,6 +47,9 @@ export default {
         },
         {
           text: 'If the final length is positive, divide the remaining v by that length to get qⱼ. A zero length in exact arithmetic signals a dependent column. Stop this full-column-rank procedure before dividing. In floating-point arithmetic a very small remainder warrants a check of scaling and numerical rank. In exact arithmetic, A = QR with Q having orthonormal columns and R upper triangular. An m by n matrix with m ≥ n gives an m by n reduced Q and an n by n R.',
+        },
+        {
+          text: 'If the goal is an orthonormal basis for the span, a zero remainder means the current column adds no direction. Skip that column and test later columns against the retained directions. For example, two copies of a horizontal vector followed by a vertical vector still span the plane. This reduced list does not make the original coefficients unique.',
         },
         {
           text: 'The fitted vector is QQᵀb. Equate it to QRx and multiply by Qᵀ. Solve the triangular system by back substitution.',

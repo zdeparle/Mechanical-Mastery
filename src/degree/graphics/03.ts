@@ -18,7 +18,13 @@ export default {
     s('Read a counterbore as a stack',
       t('A counterbore has a larger cylindrical recess, usually with a flat shoulder, above a smaller hole. A countersink has a conical seating surface. These features can both project as two concentric circles in plan. The shoulder shape in section determines which screw head can seat.'),
       t('Let t be block thickness, d the recess depth from its top surface and h the seated head height above a flat bearing surface. Assume complete contact and no washer. The shoulder leaves t − d of axial material outside the through hole. The head projection relative to the top is positive when the head stands proud.',String.raw`s=t-d,\qquad p=h-d`),
-      t('A manufactured hole can include a tool tip, an edge break and a corner radius. State whether depth means full-diameter depth or depth to a tip, and account for any fillet beneath the head before relying on face contact.'))
+      t('A manufactured hole can include a tool tip, an edge break and a corner radius. State whether depth means full-diameter depth or depth to a tip, and account for any fillet beneath the head before relying on face contact.')),
+    {title:'Read a tapered seat from the center section',steps:[
+      {text:'A 10 mm thick plate has a 6 mm through hole and a concentric conical seat. The drawing calls for a 120° included angle. In the center section, a screw head needs an 8 mm mouth radius. Assume sharp intersections and no edge break.'},
+      {text:'Work on one side of the centerline. The radius changes from 3 to 8 mm. Each wall makes 60° with the axis. The radial change is opposite that angle and the axial depth h is adjacent.',
+        math:'5=h\\tan60^\\circ,\\qquad h=\\frac{5}{\\sqrt3}\\ \\mathrm{mm}'},
+      {text:'The straight wall is about 7.11 mm long. Reconstruct the mouth diameter from the section as a check. A through diameter plus twice the radial change gives 16 mm. Doubling the axial depth would count the same taper twice.'}
+    ]}
   ],
   worked:[
     ex('A head that cannot seat flush','A block is 12 mm thick, the recess is 5.6 mm deep and the flat-bottomed head is 6.0 mm high. Assume full seating without a washer.',[

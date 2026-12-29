@@ -23,6 +23,14 @@ export default {
         {text:'Expand the derivative. The force needed to bring a stream up to the cart velocity appears as a relative-velocity term. Include actual external forces in F without counting the same momentum transfer twice.',math:String.raw`m\dot v=F+q_i(u_i-v)-q_o(u_o-v)`},
         {text:'Material leaving with the cart velocity gives no direct thrust. Material thrown backward relative to the cart supplies forward thrust. A stream entering with zero horizontal speed can slow an unpowered cart while leaving its horizontal momentum unchanged.'},
       ]},
+    {title:'Where will a collecting cart finish?',steps:[
+      {text:'A 6 kg cart starts at 4 m/s. It catches 2 kg/s of loose pellets for 3 s. Every pellet arrives with a forward ground speed of 1 m/s. Assume complete capture, no external horizontal force and no loss of material.'},
+      {text:'Track a fixed collection consisting of the cart and all pellets caught by time t. Each kilogram brings in 1 kg·m/s of horizontal momentum. The speed falls to 2.5 m/s.',
+        math:'(6+2t)v=24+2t,\\qquad v=1+\\frac{18}{6+2t}'},
+      {text:'Integrate this speed in SI. The changing mass makes an average of the two endpoint speeds unreliable for locating the receiving bay.',
+        math:'x(3)-x(0)=3+9\\ln(12/6)\\approx9.24\\ \\mathrm m'},
+      {text:'Check horizontal kinetic energy for that same collection. The cart and incoming pellets start with 48 J and 3 J. Together they finish with 37.5 J. The missing 13.5 J is consistent with inelastic capture.'}
+    ]},
   ],
   worked:[
     {title:'Resolve a smooth oblique impact',prompt:'A 2 kg particle A moves at (5, 2) m/s toward a 3 kg particle B moving at (−1, 1) m/s. At impact the line of centers is +x from A to B. With e = 0.50 and negligible external impulses, find outgoing velocities.',

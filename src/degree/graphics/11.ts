@@ -19,7 +19,13 @@ export default {
     s('Check assembly, operation and removal separately',
       t('A collision-free operating pose can still be impossible to assemble. Draw an approach arrow for each pin and a withdrawal arrow for each service part. Include the space occupied by the tool, retainers, seals and any cable that cannot be unplugged first.'),
       t('A CAD interference check at one pose reports geometry at that pose. A motion study sampled in large angle steps may skip a narrow collision. Seek analytical limiting positions on simple parts and refine the search where a clearance approaches zero.'),
-      t('Keep a short mate list with the intended remaining movement after each relation. Duplicate constraints can hide a conflict until a dimension changes. Test the result after changing the parent size or replacing a component with a permitted alternative.'))
+      t('Keep a short mate list with the intended remaining movement after each relation. Duplicate constraints can hide a conflict until a dimension changes. Test the result after changing the parent size or replacing a component with a permitted alternative.')),
+    {title:'Find the worst angle against a sloping guard',steps:[
+      {text:'The center of a round tool pad moves on a quarter circle of radius 52 mm about the origin, from the positive x axis to the positive y axis. The pad radius is 4 mm. The free side of a straight guard has outward unit normal (5/13, 12/13). Its face lies 55 mm from the origin along that normal. The origin lies on the free side.'},
+      {text:'Project the moving center onto the guard normal. The leading edge projects another 4 mm. The result is largest when the arm points along the normal, a direction inside this sweep.',
+        math:'h(\\theta)=52\\,\\frac{5\\cos\\theta+12\\sin\\theta}{13}+4'},
+      {text:'At the two endpoints h is 24 and 52 mm. Both appear to clear the guard. At the interior alignment it reaches 56 mm, leaving a signed gap of −1 mm. A motion check must include that angle. If the arm’s allowed motion ended earlier, the same alignment might be unreachable.'}
+    ]}
   ],
   worked:[
     ex('A trapped pin','A 32 mm straight pin must enter a close bore along its axis. It has to be fully aligned outside the entrance before moving in. A fixed wall is 29 mm from that entrance. Ignore tools and chamfers.',[

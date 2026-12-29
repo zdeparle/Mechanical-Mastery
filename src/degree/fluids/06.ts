@@ -15,6 +15,14 @@ export default {
       t('For one inlet and one outlet with equal mass rate, the steady plug-flow result is a vector difference. If a wall force W is the only unknown, subtract the known forces from the momentum change.',String.raw`\mathbf W=\dot m(\mathbf V_2-\mathbf V_1)-\sum\mathbf F_{\rm known}`),
       t('Negate the force exerted by the wall on the fluid to find the force exerted by the fluid on the wall. Then account separately for the weight of the metal, its supports and any other hardware loads.'),
       t('For flow normal to the section with uniform density and nonuniform axial speed, replace the momentum term ρAU² by βρAU² where β = ∫u²dA/(AU²). A parabolic profile in a circular tube gives β = 4/3. A mass-flow average alone misses this extra transport.')),
+    {title:'How much of a jet reaches a retreating vane?',steps:[
+      {text:'A horizontal water jet at 10 m/s catches a single vane moving downstream at a constant 4 m/s. The jet area is 400 mm² and density is 1000 kg/m³. In the vane frame the jet splits equally and turns 120° either way without speed loss. Ignore gravity and pressure differences.'},
+      {text:'Move the control boundary with the vane. Each second only 6 m of incoming jet reaches it. Relative outlet speed is also 6 m/s.',
+        math:'\\dot m=1000(400\\times10^{-6})(10-4)=2.4\\ \\mathrm{kg/s}'},
+      {text:'Both branches have relative axial velocity −3 m/s. Add back the vane speed to express the outlet momentum in the ground frame. The transverse components cancel.',
+        math:'u_{\\rm out}=4+6\\cos120^\\circ=1\\ \\mathrm{m/s},\\qquad F_{\\rm jet\\,on\\,vane}=2.4(10-1)=21.6\\ \\mathrm N'},
+      {text:'The vane receives 86.4 W. As a check, the outlet speed squared in the ground frame is 1² + (3√3)² = 28 m²/s². The jet loses that same 86.4 W of kinetic power.'}
+    ]},
     s('Balance angular momentum about the shaft',
       t('Take moments about a fixed axis. A unit mass at radius r with tangential velocity Vθ carries signed axial angular momentum rVθ. An ideal steady rotor calculation uses absolute velocities and neglects other external axial torques.',String.raw`\sum M_z=\dot m(r_2V_{\theta,2}-r_1V_{\theta,1}),\qquad P_{\rm shaft}=M_z\Omega`),
       t('A radial velocity carries mass across the rotor boundary but contributes no moment about the shaft by itself. Compare rVθ at outlet and inlet. Positive swirl at both sections can still give a negative torque on the fluid if rVθ decreases through the rotor. Use the sign of torque times signed angular speed to identify power direction.'),

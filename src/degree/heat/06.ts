@@ -18,7 +18,15 @@ export default {
     s('Step one node forward',
       t('Use a uniform spatial grid with spacing Δx and explicit Euler time stepping. For a one-dimensional interior node define the mesh ratio r. Compute the next time level entirely from the old one.',String.raw`r=\frac{\alpha\Delta t}{(\Delta x)^2},\qquad T_i^{n+1}=rT_{i-1}^{n}+(1-2r)T_i^n+rT_{i+1}^{n}`),
       t('For constant α the usual interior stability condition is r ≤ 1/2. The update then averages previous values with nonnegative weights. A convective surface node, multiple dimensions or a different method can impose another restriction.'),
-      t('If you halve Δx at fixed α, reduce the explicit time step by a factor of four to keep the same r. Compare temperatures at the same physical position and time on both grids. Check energy conservation and agreement with a limiting solution.'))
+      t('If you halve Δx at fixed α, reduce the explicit time step by a factor of four to keep the same r. Compare temperatures at the same physical position and time on both grids. Check energy conservation and agreement with a limiting solution.')),
+    {title:'Can an interior time step fail at the surface?',steps:[
+      {text:'A one-dimensional grid uses 1 mm spacing in a solid with conductivity 5 W/(m·K) and volumetric heat capacity 5 × 10⁶ J/(m³·K). One end is held fixed and the other convects with h = 2500 W/(m²·K). No heat is generated.'},
+      {text:'A square meter of the surface cell contains half a grid interval. Its heat capacity is 2500 J/K. It exchanges heat with the next node through 5000 W/K and with air through 2500 W/K.',
+        math:'2500\\frac{T_s^{n+1}-T_s^n}{\\Delta t}=5000(T_1^n-T_s^n)+2500(T_\\infty-T_s^n)'},
+      {text:'The old surface value has weight 1 − 3Δt for seconds. Keeping it nonnegative limits the step to one third of a second. Interior nodes alone permit 0.50 s.',
+        math:'\\Delta t_{\\rm surface}\\le\\frac{2500}{5000+2500}\\ \\mathrm s'},
+      {text:'At 0.40 s a 90 °C surface with both neighbor and air at 20 °C would jump to 6 °C. That impossible undershoot exposes the missing surface check.'}
+    ]}
   ],
   worked:[
     ex('Scale a cooling time','A wall of half-thickness 10 mm has α = 1.0 × 10⁻⁵ m²/s. When is Fo = 0.50? How does the answer change for twice the half-thickness?',[

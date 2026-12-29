@@ -79,6 +79,14 @@ print(mid, max(gap))`,
         },
       ],
     },
+    {title:'Which midpoint minimizes the worst force error?',steps:[
+      {text:'A transducer reads 20 + 3.8F mV on loading and 30 + 3.2F mV on unloading, with force F from 2 to 15 N. A saved reading is 58 mV. Only the direction is missing. Can one reported force keep the absolute error within 0.65 N either way?'},
+      {text:'Invert each branch at the observed reading. A value midway between the two possible forces makes the worst errors equal.',
+        math:'F_\\uparrow=10.00\\ \\mathrm N,\\quad F_\\downarrow=8.75\\ \\mathrm N,\\quad F_{\\rm report}=9.375\\ \\mathrm N'},
+      {text:'The maximum error is 0.625 N. Try averaging the two voltage laws first. Their midpoint line has a different inverse.',
+        math:'F_{\\rm line}=\\frac{58-25}{3.5}\\approx9.429\\ \\mathrm N'},
+      {text:'That estimate can miss by 0.679 N and fails this rule. Report both candidates and the uncertainty about direction. The 9.375 N estimate limits the error without recovering the actual force.'}
+    ]},
   ],
   worked: [
     {

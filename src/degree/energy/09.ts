@@ -18,7 +18,15 @@ export default {
     s('Put the meters on the drawing',
       t('If the evaporator outlet coincides with state 1, its heat uptake per kilogram is h₁ − h₄. The idealized loop gives a cooling coefficient of performance and a corresponding heat rejection.',String.raw`{\rm COP}_R=\frac{h_1-h_4}{h_2-h_1},\qquad \dot Q_H=\dot m(h_2-h_3)=\dot Q_L+\dot W_c`),
       t('If a warm suction pipe lies between the cold space and compressor, subtract heat picked up there from the credit to the cabinet. Include motor losses, fans and controls when comparing electricity bills.'),
-      t('Subcooling liquid below its condensing temperature reduces h₃ at fixed pressure. With the other states held fixed this increases cooling per kilogram. Creating that subcooling may require another fan or a separate refrigeration stage. Charge it to the same comparison.'))
+      t('Subcooling liquid below its condensing temperature reduces h₃ at fixed pressure. With the other states held fixed this increases cooling per kilogram. Creating that subcooling may require another fan or a separate refrigeration stage. Charge it to the same comparison.')),
+    {title:'Why can the same circulation fan appear in two balances?',steps:[
+      {text:'A cold room needs 50 kW of cooling for product and envelope loads. A 2 kW circulation fan inside releases all of its input there as heat. A steady refrigerant loop removes 180 kJ/kg in the room and needs 45 kJ/kg of shaft work. The 90% efficient motor is outside. Ignore other loads.'},
+      {text:'The coil must remove 52 kW. Match this larger duty before computing electrical input.',
+        math:'\\dot m=52/180\\approx0.2889\\ \\mathrm{kg/s},\\qquad \\dot W_{\\rm shaft}=(52/180)(45)=13\\ \\mathrm{kW}'},
+      {text:'The electrical meter includes the fan too. Use the original useful load to compare two installations serving the same room.',
+        math:'P_{\\rm site}=13/0.90+2\\approx16.44\\ \\mathrm{kW},\\qquad {\\rm COP}_{\\rm useful}=50/P_{\\rm site}\\approx3.04'},
+      {text:'A remote motor draws 2.2 kW for the same circulation. Only its 1.1 kW shaft output heats the room. At unchanged refrigerant states site input falls to 16.39 kW. Check the motor heat path carefully before crediting a 0.05 kW saving.'}
+    ]}
   ],
   worked:[
     ex('Infer discharge from a comparison state','For a synthetic fluid h₁ = 390 and h₂s = 430 kJ/kg. Compressor isentropic efficiency is 0.80. Find the actual discharge enthalpy and the shaft power needed at 0.080 kg/s.',[

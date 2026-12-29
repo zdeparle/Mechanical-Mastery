@@ -18,7 +18,15 @@ export default {
     s('Turn the gradient into a force measurement',
       t('Consider a thin gap h with a fixed lower plate and upper plate moving at U. Assume no slip at the plates, constant viscosity, no streamwise pressure gradient and steady fully developed motion far from edges. Assume laminar flow with no body-force component along the plates. The two faces of a thin layer experience opposite shear tractions. With no streamwise acceleration, those forces cancel for every layer, so the shear stress is uniform.'),
       t('A constant gradient that satisfies both wall velocities gives u = Uy/h. Integrate the shear stress over wetted area A to find the drive force magnitude and the power supplied at constant speed.',String.raw`F=\mu A\frac{U}{h},\qquad \dot W=FU=\frac{\mu A U^2}{h}`),
-      t('The fluid pulls backward on the moving plate. The drive supplies the opposite force. At fixed geometry, doubling speed doubles the model force and quadruples power. A changing gap, viscous heating or a shear-dependent viscosity can bend the measured force curve.'))
+      t('The fluid pulls backward on the moving plate. The drive supplies the opposite force. At fixed geometry, doubling speed doubles the model force and quadruples power. A changing gap, viscous heating or a shear-dependent viscosity can bend the measured force curve.')),
+    {title:'How much torque passes through a layered oil film?',steps:[
+      {text:'Two annular faces span radii 40 to 80 mm. They turn in the same direction at 10 and 30 rad/s. Two Newtonian layers fill the gap. On the slower side use 0.20 mm and 0.08 Pa·s. On the faster side use 0.40 mm and 0.32 Pa·s. Assume steady local shear with no slip, continuous shear stress and negligible pressure gradient, inertia and edge effects.'},
+      {text:'The layers share shear stress. Add their velocity differences to recover the relative wall speed. At the outer edge the stress is about 427 Pa.',
+        math:'20r=\\tau(r)\\left(\\frac{0.00020}{0.08}+\\frac{0.00040}{0.32}\\right)'},
+      {text:'Each ring contributes its traction times its area times its moment arm. The outer rings carry more torque per unit width.',
+        math:'T=\\int_{0.04}^{0.08}\\tau(r)(2\\pi r)\\,r\\,dr\\approx0.322\\ \\mathrm{N\\,m}'},
+      {text:'The fast face supplies 9.65 W and the slow face receives 3.22 W. The film dissipates their difference, about 6.43 W.'}
+    ]}
   ],
   worked:[
     ex('Read a density sample','A vessel has a mass of 210 g empty and 570 g with 400 mL of liquid. At the test temperature, find density and specific weight with g = 9.81 m/s².',[

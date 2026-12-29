@@ -18,7 +18,16 @@ export default {
     s('Make the selection falsifiable',
       t('Write down the load or property value that would overturn the recommendation. A stock size just above the calculated minimum can lose its advantage to a small change in force. A large reserve against stress says little about reserve against motion.'),
       t('Measure separation of the actual mounts and local extension of the tie in the same trial. If the two differ, an added joint compliance may be consuming the motion budget. Use unloading to check whether movement is elastic and repeatable.'),
-      t('A credible recommendation names assumptions, viable alternatives, controlling constraints and unresolved failure modes. Include effects of connections, fatigue, environment, procurement and manufacturing before asking for approval of a physical design.'))
+      t('A credible recommendation names assumptions, viable alternatives, controlling constraints and unresolved failure modes. Include effects of connections, fatigue, environment, procurement and manufacturing before asking for approval of a physical design.')),
+    {title:'How much stock variation can the motion budget absorb?',steps:[
+      {text:'A tensile strip is 450 mm long and 20 mm wide. At 5.0 kN the two joints together add 0.050 mm of travel. Total travel may reach 0.280 mm. Use E = 100 GPa and a nominal stress screen of 120 MPa. Clearance limits the actual thickness to 5.10 mm.'},
+      {text:'Subtract the joint travel before sizing the strip. The minimum areas are about 41.67 mm² for stress and 97.83 mm² for extension. Use the unrounded extension bound to get the minimum actual thickness.',
+        math:'\\frac{5000(450)}{100000(0.280-0.050)(20)}=4.8913\\ldots\\,\\mathrm{mm}'},
+      {text:'For a nominal thickness t with allowed variation ±0.15 mm, the thinnest stock must still carry the load within the motion limit. The thickest stock must still fit.',
+        math:'\\begin{aligned}t-0.15&\\ge4.8913\\ldots\\\\t+0.15&\\le5.10\\end{aligned}'},
+      {text:'These bounds require t at least 5.0413… mm and at most 4.95 mm. No nominal choice works. Making the strip thicker alone cannot fix the specification.'},
+      {text:'With variation reduced to ±0.10 mm, try 5.00 mm nominal. The thickest piece just fits. The thinnest has 98 mm² of area and gives 0.2796 mm total travel. This very small reserve assumes exact width, modulus and joint behavior.'}
+    ]}
   ],
   worked:[
     ex('Find the controlling screen','A 600 mm tie must carry 3 kN with extension at most 0.30 mm. Take E = 100 GPa and a stress screen of 100 MPa. Find minimum area.',[

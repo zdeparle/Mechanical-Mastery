@@ -19,7 +19,13 @@ export default {
     s('Estimate service interruption',
       t('For an observation window of duration H, clip each outage to the observed window. Merge overlapping intervals and sum the durations of the resulting disjoint pieces. If repair and calibration overlap, do not double count the shared period. State whether scheduled work belongs in the agreed definition.',String.raw`A_{\mathrm{observed}}=\frac{H-\left|\bigcup_j I_j\right|}{H}`),
       t('An observed fraction from one shift is descriptive. It does not estimate long-run reliability without a model and representative data. Also distinguish available time from useful output. A station can be running while producing invalid files.'),
-      t('Map a replacement to the affected controls. A new camera can change pitch, response latency, brightness, heat and file encoding. Define a reference check, retest scope, authority and explicit return condition before considering the revised configuration supported.'))
+      t('Map a replacement to the affected controls. A new camera can change pitch, response latency, brightness, heat and file encoding. Define a reference check, retest scope, authority and explicit return condition before considering the revised configuration supported.')),
+    {title:'How long until the queue is current again?',steps:[
+      {text:'A simulated archive generates 50 MB of records per minute at a uniform rate. A copy service is unavailable for 12 min, then resumes at 80 MB/min including new arrivals. Its queue was empty when the outage began. Use decimal units.'},
+      {text:'At restart 600 MB await copying. Only the difference between service and arrival rates is available to work down that backlog.',
+        math:'t_{\\mathrm{clear}}=\\frac{12(50)}{80-50}=20\\ \\mathrm{min}'},
+      {text:'The archive catches up 32 min after the outage started. Check by comparing 32 minutes of generation with 20 minutes of copying. If the restored rate merely equaled the arrival rate, the backlog would persist. A service record should distinguish the time a process restarts from the time its copies are current.'}
+    ]}
   ],
   worked:[
     ex('Count retained work','A separate block has 36 accepted attempts and three rejections, each 48 MB raw plus 2 MB of associated records. Retain two complete copies and a single 100 MB calibration archive. Find decimal storage.',[

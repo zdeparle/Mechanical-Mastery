@@ -15,6 +15,14 @@ export default {
       t('A diffuse view factor Fij is the fraction leaving surface i that reaches j directly. In a closed enclosure every outgoing ray strikes a surface. Reciprocity links the two directions through their areas.',String.raw`\sum_j F_{ij}=1,\qquad A_iF_{ij}=A_jF_{ji}`),
       t('A planar or convex outward face does not see itself. A concave enclosure wall can. Include all walls and apertures in the summation. A large surface can receive every ray from a small object while sending only a small fraction of its own radiation back.'),
       t('In a nonparticipating space, each diffuse patch j with uniform radiosity sends Aj Fji Jj to surface i. Divide by Ai and apply reciprocity to get Fij Jj. Sum these contributions over all emitting surfaces to obtain the irradiation at i. The unknown radiosities of reflective surfaces are coupled because each can reflect the radiation it receives.')),
+    {title:'Can a darker coating change the equilibrium of a shield?',steps:[
+      {text:'One 0.10 m² flat face of a thin isothermal shield sees a black heater at 600 K and black walls at 300 K. Its back and edges are insulated. The 0.040 m² heater sends half its diffuse emission to the shield. Assume a transparent gap, no convection or internal heating and an opaque gray shield with positive emissivity.'},
+      {text:'Reverse the known view factor using areas. The flat face has no self-view. The remainder of its view belongs to the walls.',
+        math:'F_{s,h}=\\frac{0.040(0.50)}{0.10}=0.20,\\qquad F_{s,w}=0.80'},
+      {text:'At equilibrium absorption balances emission. The same emissivity multiplies both terms under the gray model, so it cancels.',
+        math:'T_s=[0.20(600)^4+0.80(300)^4]^{1/4}\\approx424.3\\ \\mathrm K'},
+      {text:'Changing emissivity alone would change the approach rate for a shield with finite heat capacity. A different heater view would change the equilibrium itself.'}
+    ]},
     s('Select the simplest model supported by the geometry',
       t('For a small gray body surrounded by a very large isothermal enclosure at Tsur, irradiation approaches σTsur⁴. Net exchange reduces to εσA(Ts⁴ − Tsur⁴). Convection can act concurrently and uses its own fluid temperature.'),
       t('For two very large parallel, opaque, diffuse gray plates with view factor one, multiple reflections change the denominator. Plate 1 receives G₁ = J₂ and plate 2 receives G₂ = J₁. Both surface equations therefore contain the same net flux q = J₁ − J₂. The three drops from blackbody power at plate 1 to J₁, then J₂, then blackbody power at plate 2 are q(1 − ε₁)/ε₁, q and q(1 − ε₂)/ε₂. Adding the drops gives the net flux below.',String.raw`q''_{1\to2}=\frac{\sigma(T_1^4-T_2^4)}{1/\varepsilon_1+1/\varepsilon_2-1}`),

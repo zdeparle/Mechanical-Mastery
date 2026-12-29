@@ -18,7 +18,15 @@ export default {
     s('Extract only enough steam to heat the feedwater',
       t('In a separate regenerative scheme let y kg of each kilogram entering the turbine go to an insulated open feedwater heater at enthalpy he. The remaining 1 − y reaches the condenser and is pumped to the heater pressure at hc. The mixed outlet at hm returns through a second pump.'),
       t('The mixer has no shaft work. Its enthalpy balance determines y. A physically attainable outlet must lie between the two inlet enthalpies.',String.raw`yh_e+(1-y)h_c=h_m,\qquad y=\frac{h_m-h_c}{h_e-h_c}`),
-      t('Every kilogram expands to the bleed point. Only the remaining fraction earns the low-pressure work and needs the condensate pump. Boiler feed pump work applies to the entire kilogram. Regeneration trades some expansion work for a hotter feed and lower external heat demand.',String.raw`w_t=h_3-h_e+(1-y)(h_e-h_4)`))
+      t('Every kilogram expands to the bleed point. Only the remaining fraction earns the low-pressure work and needs the condensate pump. Boiler feed pump work applies to the entire kilogram. Regeneration trades some expansion work for a hotter feed and lower external heat demand.',String.raw`w_t=h_3-h_e+(1-y)(h_e-h_4)`)),
+    {title:'Can the condenser record verify the turbine extraction?',steps:[
+      {text:'A steady turbine admits 8 kg/s. Enthalpy falls from 3150 to 2750 kJ/kg before extraction, then to 2150 kJ/kg. Gross shaft output is 6.80 MW. Extracted steam returns through an open heater. Condenser discharge is 150 kJ/kg. Use adiabatic shaft devices, no other losses and negligible speed and elevation changes.'},
+      {text:'The first stage supplies 3200 kW. The second earns 600 kJ per kilogram passing through it. Its flow reveals how much was extracted.',
+        math:'\\dot m_{\\rm low}=\\frac{6800-3200}{600}=6\\ \\mathrm{kg/s},\\qquad y=1-6/8=0.25'},
+      {text:'A condenser meter should register 6(2150 − 150) = 12,000 kW. With 5 kJ/kg for pumping condensate and 10 kJ/kg for pumping the full boiler flow, calculate the net shaft output.',
+        math:'\\dot W_{\\rm net}=6800-6(5)-8(10)=6690\\ \\mathrm{kW}'},
+      {text:'The boiler must supply 18.69 MW. Heat recovered in the feedwater heater stays inside the cycle. A different condenser duty would challenge the assumed split or losses.'}
+    ]}
   ],
   worked:[
     ex('Close a simple steam cycle','A teaching table gives actual h₁ = 180, h₂ = 190, h₃ = 3390 and h₄ = 2350 kJ/kg. Calculate net efficiency.',[

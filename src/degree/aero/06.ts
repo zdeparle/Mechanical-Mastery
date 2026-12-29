@@ -18,7 +18,16 @@ export default {
     s('Separate moment from lift',
       t('For nose-up positive moment multiply the pressure jump by −(ξ − 1/4) before integration. Write the weight as ½ cos θ − ¼. The A₀ integrand is proportional to (½ cos θ − ¼)(1 + cos θ), whose integral is zero since the average of cos²θ is ½. In the remaining terms, 2 sin θ cos θ = sin 2θ selects A₂ while the constant part selects A₁.',String.raw`c_{m,c/4}=\frac{\pi}{4}(A_2-A_1),\qquad c_{m,{\rm LE}}=c_{m,c/4}-\tfrac14 c_l`),
       t('The ideal aerodynamic center is the point where moment does not change with angle in this approximation. The center of pressure is the point where the moment itself vanishes. These points generally differ for a cambered section.'),
-      t('Thin airfoil theory gives a useful lift slope and loading trend. It supplies no viscous profile drag or stall angle. A finite wing also changes the effective incidence through its induced velocity. Compare to a section measurement in the attached regime first.'))
+      t('Thin airfoil theory gives a useful lift slope and loading trend. It supplies no viscous profile drag or stall angle. A finite wing also changes the effective incidence through its induced velocity. Compare to a section measurement in the attached regime first.')),
+    {title:'Can matching lift conceal a pitching-moment change?',steps:[
+      {text:'Compare two thin-section camber slopes in the mapped chord coordinate. Assume small angles, two-dimensional attached flow and positive nose-up moment. Both slopes integrate to zero height change over the chord using the weight sin θ/2.',
+        math:'\\begin{aligned}m_a&=0.040\\cos\\theta\\\\m_b&=0.010+0.060\\cos\\theta+0.030\\cos2\\theta\\end{aligned}'},
+      {text:'Read the cosine coefficients by orthogonality. Section b loses 0.010 in A₀, offset exactly by an increase of 0.010 in A₁/2.',
+        math:'A_0+A_1/2=\\alpha+0.020\\quad\\text{for either section}'},
+      {text:'At zero incidence both predict lift coefficient 0.126. The second harmonic contributes to the quarter-chord moment, so a balance measuring that moment could distinguish them.',
+        math:'c_{m,a}=\\frac{\\pi}{4}(0-0.040)\\approx-0.0314,\\qquad c_{m,b}=\\frac{\\pi}{4}(0.030-0.060)\\approx-0.0236'},
+      {text:'At this incidence the second section needs less opposing nose-up torque to hold the same angle about the quarter chord.'}
+    ]}
   ],
   worked:[
     ex('Check the angular unit','For a symmetric section at 3° incidence, find the predicted section lift coefficient and compare it to a calculation that uses degrees directly.',[

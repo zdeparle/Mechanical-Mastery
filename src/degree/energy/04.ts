@@ -18,7 +18,15 @@ export default {
     s('Match a liquid pump to its circuit',
       t('For an incompressible liquid, plot the pump’s head gain and the required head at the same volume flow. At equilibrium the two agree. If the receiver stands above the source at the same pressure, the elevation rise remains part of the required head even at zero flow. A common turbulent approximation adds a term proportional to the square of flow.',String.raw`H_p(Q)=H_{\rm static}+K Q^2,\qquad P_{\rm wire}=\frac{\rho g Q H_p}{\eta_p\eta_m}`),
       t('Read efficiency at that intersection. A higher motor rating alone changes neither the pump curve nor the system curve at fixed speed. Also check inlet pressure margin and permitted operating range.'),
-      t('For geometrically unchanged pumps at corresponding points, similarity predicts flow proportional to speed, head to speed squared and power to speed cubed at approximately constant efficiency. A fixed static lift moves the system intersection away from the corresponding point.'))
+      t('For geometrically unchanged pumps at corresponding points, similarity predicts flow proportional to speed, head to speed squared and power to speed cubed at approximately constant efficiency. A fixed static lift moves the system intersection away from the corresponding point.')),
+    {title:'Can the reduced-speed duty be read from two map points?',steps:[
+      {text:'At rated speed a water pump has measured points at 4 and 8 L/s. Heads are 38 and 32 m and efficiencies are 60% and 75%, respectively. Interpolate linearly only between them. Use speed ratio 0.75 and unchanged efficiency at corresponding points. The circuit needs 12 + 0.20q² meters with q in L/s.'},
+      {text:'Scale each flow by 0.75 and each head by 0.75². The supported segment now runs from (3, 21.375) to (6, 18). The circuit asks for 13.8 and 19.2 m at those flows, bracketing the duty.',
+        math:'H_p=21.375-1.125(q-3)'},
+      {text:'Intersect the line with the circuit. Interpolate efficiency using the position along this new segment.',
+        math:'q\\approx5.653\\ \\mathrm{L/s},\\qquad H\\approx18.39\\ \\mathrm m,\\qquad\\eta\\approx73.26\\%'},
+      {text:'With density 1000 kg/m³ and g = 9.81 m/s², the shaft supplies about 1.39 kW. Applying a cubic speed factor to a previous installed duty would miss the fixed lift.'}
+    ]}
   ],
   worked:[
     ex('Find the work added by a rotor','At inlet U₁ = 80 m/s and Vθ₁ = 20 m/s. At outlet U₂ = 160 m/s and Vθ₂ = 110 m/s. Fluid mass flow is 3 kg/s. Find power into the fluid.',[

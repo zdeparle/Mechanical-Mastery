@@ -24,6 +24,7 @@ for row in DictReader(StringIO(data)):
     field = row["force_N"].strip()
     forces.append(float(field) if field else None)
 print(forces)`,'[0.0, 42.0, None, -4.0]','The string containing the digit zero is present, so it converts to zero. The empty field retains a separate marker. This trace assumes both columns are present on every row. A short row can give None before strip runs, so check the raw field before calling a string method.'),
+      t('A short row, a blank cell and the text nan can all leave you without a usable reading. A missing column value can arrive as None. A present blank becomes an empty string after strip(). The text nan converts successfully to a nonfinite float. Test for a missing field before stripping it, catch ValueError around conversion of nonempty text, then check the converted number with isfinite. Keep the original row number and the reason for each failure.'),
       t('Validate the header before starting a study. Keep the raw file and the reason for rejecting each faulty row. A conversion failure should point back to its original line. Record when an instrument uses a special numeric code for a missing reading.')),
     s('Find the interval that changed',
       t('Two channels at the same nominal sampling rate can miss different events. Pairing them by row number can match a force to a position measured well after the load changed. Use time stamps on a shared clock or a measured clock offset.'),
@@ -35,6 +36,8 @@ print(gaps)`,'[(2, 20)]','The pair starting at index 2 runs from 20 to 40 ms. A 
       t('A repeated or decreasing time stamp calls for a different check. Sorting can conceal a clock reset. Investigate the acquisition record and split runs at verified resets before using differences as durations.')),
     s('Report what the data support',
       t('The area under a force history gives impulse. You can integrate the measured portions under a declared reconstruction rule. A missing interval requires a separate assumption about the force within it. Endpoint values alone cannot rule out a short pulse.'),
+      t('Read forces of −8 N, +4 N, a blank and +6 N at 0, 30, 50 and 90 ms. Only the first pair has two measured ends. With force linear there, the signed area is duration times mean endpoint force.',String.raw`J_{0:30}=0.030\,\frac{-8+4}{2}=-0.060\ \mathrm{N\,s}`),
+      t('Both remaining intervals touch the blank. Their combined missing duration is 60 ms. Dropping just the row and joining the surrounding readings would introduce a new force history.'),
       t('If an independently justified bound holds throughout a gap, multiply the two force limits by the gap duration to bound the missing contribution. Use seconds for an impulse in N·s.',String.raw`F_{\min}\Delta t\le J_{\rm gap}\le F_{\max}\Delta t`),
       t('A straight segment across a gap is a candidate reconstruction. Keep a separate flag that lets another analyst repeat the calculation without that choice.'))
   ],

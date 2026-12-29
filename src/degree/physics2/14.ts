@@ -49,7 +49,7 @@ export default {
           text: 'An extended periodic target requires enough contrast at its image frequency. A point-source criterion supplies a useful scale, while lens aberration, defocus, illumination coherence and pixel integration all affect measured contrast.',
         },
         {
-          text: 'A scale period p images to |m|p for lateral magnification m. With detector pitch s the number of sample intervals per image period is |m|p/s. A pure sinusoidal pattern requires more than two samples per period to avoid the ambiguous limiting case. Sharp edges contain still higher frequencies.',
+          text: 'A scale period p images to |m|p for lateral magnification m. With detector pitch s the number of sample intervals per image period is |m|p/s. A pure sinusoidal pattern requires more than two samples per period to avoid the ambiguous limiting case. Sharp edges contain still higher frequencies. For a sinusoidal pattern at exactly two samples per period, adjacent samples differ in phase by π. For a signal with mean M and modulation A, the samples alternate between M + A cos φ and M − A cos φ. At a start phase of π/2 a strongly modulated image can look flat.',
         },
       ],
     },

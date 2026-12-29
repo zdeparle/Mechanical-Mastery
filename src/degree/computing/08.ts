@@ -23,7 +23,10 @@ relative = isclose(r, 0.0, rel_tol=1e-3)
 absolute = isclose(r, 0.0, rel_tol=0, abs_tol=1e-6)
 print(relative, absolute)`,'False True','The first allowance is only 2e−11 N. The second is 1e−6 N. The numerical budget has to be justified separately from any physical acceptance limit.')),
     s('Preserve the small dimension',
+      t('A specification can name a fixed reference instead of using Python’s symmetric comparison. Compare a reading of 105.2 g to a reference of 100 g with 5% relative tolerance and no absolute allowance. The difference of 5.2 g fails the reference rule and passes the symmetric rule.',String.raw`0.05(100)=5.00\ \mathrm g,\qquad 0.05(105.2)=5.26\ \mathrm g`),
+      t('Write the chosen scale alongside each test case. If a design names one calibrated reference, swapping the two arguments can change which result is allowed.'),
       t('An annulus with outer radius R + h and inner radius R has area π times a small difference of two large squares when h is small. If R and h are known separately, factor before computing. This keeps the thickness in the expression as a multiplier.',String.raw`A=\pi[(R+h)^2-R^2]=\pi h(2R+h)`),
+      t('An accumulator can lose a small correction before the next term arrives. In binary64 the spacing above 2⁵⁴ is 4. Adding 1 there and rounding to nearest returns 2⁵⁴. Subtracting 2⁵⁴ then gives zero. Cancel the two large terms first and the result is 1. Specify the operation order when reproducing a trace. A library summation routine can use a different order.'),
       t('If a measuring system already rounded both radii to the same value, the thickness is lost. Factoring two identical readings cannot restore it. The distinction between poor input resolution and an unstable calculation changes how you fix the problem.'))
   ],
   worked:[

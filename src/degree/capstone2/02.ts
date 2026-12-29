@@ -18,7 +18,13 @@ export default {
     s('Give each item a disposition',
       t('For a maximum permitted difference D, accept automatically when dmax ≤ D. When dmin > D the result establishes a violation under the model. A straddling interval calls for more information. Use a more informative measurement or seek a controlled disposition.'),
       t('A proposed rework returns the design to a defined requirement and needs reinspection. A concession accepts a specific departure under explicit authority and scope. Replacing a component requires checking what changes in the assembly and in the service record.'),
-      t('Matching pairs can reduce variation in an assembled feature. Record pair identifiers and forbid an unexamined swap in the case record. Count this as a change to the service concept if staff had expected interchangeable spares.'))
+      t('Matching pairs can reduce variation in an assembled feature. Record pair identifiers and forbid an unexamined swap in the case record. Count this as a change to the service concept if staff had expected interchangeable spares.')),
+    {title:'A common zero error can cancel in one decision',steps:[
+      {text:'Two received pads read +7 and −3 µm from nominal. Their gauge has one fixed zero error of at most 4 µm over both readings. Residual errors can be as large as 1 µm on each reading, with either sign. In this separate exercise the mismatch limit is 12 µm and each absolute deviation must stay within 10 µm.'},
+      {text:'Subtract the two measurement equations. The same zero error appears with opposite signs. The possible difference ranges from 8 to 12 µm.',
+        math:'(7-z-r_A)-(-3-z-r_B)=10-r_A+r_B'},
+      {text:'The pair meets the mismatch rule on this model. The first pad alone could be 12 µm above nominal, so its individual result remains open. A second gauge setting between readings would also reopen the mismatch decision. Check for a zero reset in the history.'}
+    ]}
   ],
   worked:[
     ex('Separate three outcomes','The permitted pad mismatch is 16 µm. Each reading has a 2 µm residual bound. Compare measured differences of 11, 15 and 22 µm.',[

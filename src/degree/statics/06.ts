@@ -27,6 +27,15 @@ export default {
       {text:'Here z increases upward from the bottom and h locates the free surface. Multiply by z for the moment about a bottom hinge. Dividing the moment about the horizontal bottom hinge by the total force gives the height of the pressure center. For a gate symmetric about a vertical line, the pressure center lies on that line. Otherwise its lateral coordinate also needs a first moment.'},
       {text:'For an inclined plane, pressure still depends on vertical depth. The area element and moment arm may involve distance measured along the plane. Write each distance explicitly before integrating.'},
     ]},
+    {title:'Separate the pressure depth from the hinge arm',steps:[
+      {text:'A flat gate is 1.20 m wide and slopes down from the free surface to a horizontal bottom hinge. It drops 0.60 m vertically per meter along its 1.50 m face. The liquid has specific weight 10 kN/m³. The dry face and free surface share the same atmosphere.'},
+      {text:'Measure s down the face from the waterline. Use meters for s. The vertical depth sets the pressure difference, while a strip of actual face area sets the force.',
+        math:'\\begin{aligned}p(s)&=10(0.60s)=6s\\quad\\mathrm{in\\ kPa}\\\\dF&=(6s)(1.20)\\,ds=7.2s\\,ds\\quad\\mathrm{in\\ kN}\\end{aligned}'},
+      {text:'The pressure acts normal to the face. Its perpendicular arm about the hinge is the remaining distance along that face. Integrate to get the force and the magnitude of its hinge moment.',
+        math:'\\begin{aligned}F&=\\int_0^{1.50}7.2s\\,ds=8.10\\,\\mathrm{kN}\\\\M&=\\int_0^{1.50}(1.50-s)7.2s\\,ds=4.05\\,\\mathrm{kN\\,m}\\end{aligned}'},
+      {text:'The resultant acts M/F = 0.50 m up the face from the hinge, at a vertical depth of 0.60 m. That is deeper than the area centroid at 0.45 m, as the lower strips carry more pressure.'},
+      {text:'If the gate widens toward the hinge, put its local width inside both integrals. The triangular pressure profile alone would then give the wrong location for the force.'}
+    ]},
   ],
   worked:[
     {title:'Locate a cut plate’s centroid',prompt:'A 300 mm wide, 200 mm tall rectangular plate loses a 100 mm wide, 80 mm tall rectangle from the upper-right corner. Take the original lower-left corner as the origin. Find the remaining area centroid.',steps:[

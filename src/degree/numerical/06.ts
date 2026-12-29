@@ -31,6 +31,13 @@ export default {
           text: 'Each row then contributes weight 1/σᵢ² in the squared loss. Correlations require extra information. A shared reference offset does not disappear merely because independent readings were repeated.',
         },
         {
+          text: 'If the loss already supplies weights, take their square roots when scaling the rows. For corrections d that must match 2d ≈ 3 and d ≈ 4, put weight nine on the second squared residual and one on the first. The scaled second equation is 3d ≈ 12.',
+          math: String.raw`S(d)=(3-2d)^2+(12-3d)^2,\qquad 13d=42`,
+        },
+        {
+          text: 'Multiplying the second equation by nine would give it weight 81 in the loss. After any change of scale, check the minimized quantity in the original units.',
+        },
+        {
           text: 'A transformed fit changes the loss. For positive data, least squares on log y penalizes log differences, which approximate relative differences when residuals are small. It need not produce the same model as fitting y directly.',
         },
       ],
@@ -75,6 +82,9 @@ print(gain, sum(y)/len(y))`,
         {
           text: 'Gauss–Newton solves one least-squares problem for the correction. Evaluate the true nonlinear residual at a trial step and damp the correction if the required reduction fails.',
           math: String.raw`\delta\in\arg\min_d\|Jd-r\|_2,\qquad \beta_{\rm next}=\beta+\alpha\delta,\quad 0<\alpha\le1`,
+        },
+        {
+          text: 'Before reusing a correction formula, test what one positive parameter increment does to the recorded residual. If the routine returns the residual itself and its derivative D, the local model is r + Dδ. Minimize its norm. Negating both r and D preserves the proposed move. Negating only one reverses the linear correction.',
         },
         {
           text: 'If J loses rank, different parameter changes may have nearly the same effect. Check the experimental inputs and parameter scales before blaming a failed iteration. A local minimum also need not be the globally best fit.',

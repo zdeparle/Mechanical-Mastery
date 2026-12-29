@@ -18,6 +18,14 @@ export default {
         {text:'Positive Δ means the shaft seat moves farther from the locator than the corresponding housing seat. Include the initial position tolerance when comparing with available travel. When every combination of the stated bounds is possible, subtract the largest housing growth from the smallest shaft growth for the lower movement limit. Reverse those combinations for the upper limit. If the two temperatures are linked, check which pairs can actually occur.'},
         {text:'Exceeding the available travel can turn the floating bearing into a second axial restraint. The formula above then describes the free mismatch that would have to be accommodated elastically. It cannot give the extra force without further stiffness information.'},
       ]},
+    {title:'Can a floating seat run out of travel during warm-up?',steps:[
+      {text:'Let u run from 0 to 1 through warm-up. Over a 400 mm span take the shaft temperature rise as 40u K and the housing rise as 25u² K, each uniform in space. Their expansion coefficients are 12.5 and 25 μm/(m·K), respectively.'},
+      {text:'Measure position positive away from the locator. The initial offset b can be anywhere from +0.005 to +0.015 mm. Free axial travel permits positions from −0.050 to +0.050 mm. Combine the two linked histories in millimeters.',
+        math:'x(u)=b+0.20u-0.25u^2'},
+      {text:'The cold position fits and the final position lies between −0.045 and −0.035 mm. Yet the shaft initially warms faster than the housing. At u = 0.40 their growth rates match, giving the maximum free position.',
+        math:'x\'(u)=0.20-0.50u,\\qquad x(0.40)=b+0.040'},
+      {text:'The largest initial offset would demand +0.055 mm. The upper stop interferes by 5 μm in the free-growth calculation. A contact force would require an axial stiffness model and the actual offset.'}
+    ]},
     {title:'Translate loads into the right bearing checks',steps:[
         {text:'At each bearing combine the two radial reaction components into Fᵣ. Determine axial load magnitude Fₐ from the locating arrangement. Keep signed reactions for the housing free body, but follow the specified catalog convention when entering a magnitude-based equivalent load.',math:String.raw`F_r=\sqrt{R_y^2+R_z^2},\qquad P=XF_r+YF_a`},
         {text:'The dynamic equivalent load P is a hypothetical constant load giving the same basic rating life in a catalog model. Factors X and Y may change above a threshold ratio e and may themselves depend on the bearing and load. A simple vector resultant generally cannot replace this model. If Fᵣ = 0, use separate guidance for axial loading.'},

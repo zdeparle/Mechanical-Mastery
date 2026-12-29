@@ -18,7 +18,13 @@ export default {
     s('Give each interface a job',
       t('Mark every surface that locates the camera, every surface that carries load and every region that must stay empty. Leave space for a driver, a hand, the cable bend and removal of the camera. Separate the space occupied at rest from the volume swept during assembly.'),
       t('If translation d and small rotation θ both move a lens at distance L downward, their first-order effects add. Use radians. A requirement on the plate alone must leave an allowance for the rest of the chain.',String.raw`\Delta y \simeq d+L\theta`),
-      t('At this stage a paper sketch is enough. Give the parts names and mark each assumption with a short note. A 3D model becomes useful once another person can tell where loads enter and where the assembly must fit.'))
+      t('At this stage a paper sketch is enough. Give the parts names and mark each assumption with a short note. A 3D model becomes useful once another person can tell where loads enter and where the assembly must fit.')),
+    {title:'Resolve a retaining force where the strap meets the plate',steps:[
+      {text:'In a side view a pin at O supports a rigid camera plate. The pin can react in either direction and transmits no couple. A 24 N load acts downward 100 mm to the right of O. A strap attaches 60 mm to the left, at the height of O. It pulls down and to the left at 30° below horizontal. Ignore the plate’s weight.'},
+      {text:'Draw the strap force at its actual attachment. Its horizontal component acts along a line through the pin. Only the vertical component produces a turning effect about O. Take counterclockwise moments as positive and use millimetres throughout.',
+        math:'60\\,T\\sin30^\\circ-100(24)=0'},
+      {text:'The strap must supply 40 N downward, so its tension is 80 N. The pin pushes upward with 64 N and to the right with about 69.3 N. A smooth ledge in place of the pin would leave the horizontal force unbalanced. That difference belongs on the interface sketch.'}
+    ]}
   ],
   worked:[
     ex('A moment at the camera foot','The camera weighs 28 N. Its center of mass is 35 mm to the right and 70 mm above the foot reference. Find the weight moment about that reference.',[

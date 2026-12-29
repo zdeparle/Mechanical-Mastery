@@ -81,6 +81,12 @@ print(round(100*(lo+hi)/2, 3))`,
         },
       ],
     },
+    {title:'A return at which the alternatives merely touch',steps:[
+      {text:'Two fixtures pass the same qualification. The upgrade costs an extra 400 credits now, saves 960 at the end of year one and adds 576 to the removal cost at the end of year two. Could an annual comparison rate of 20% make it worthwhile?'},
+      {text:'Write the advantage of the upgrade at the removal date. With x equal to one plus the annual rate, completing the square reveals the sign.',
+        math:'-400x^2+960x-576=-400(x-1.2)^2'},
+      {text:'The upgrade ties the base fixture at 20%. It loses four credits at the end of year two at either 10% or 30%. A search that looks only for a change of sign can miss this root. More importantly, there is no rate at which the upgrade wins on these cash flows.'}
+    ]},
   ],
   worked: [
     {

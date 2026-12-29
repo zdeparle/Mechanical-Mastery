@@ -68,6 +68,15 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
         },
       ],
     },
+    {title:'How do cell means become an interaction estimate?',steps:[
+      {text:'Two parts each have measurements from operators A, B and C. The cell means in μm are (10, 10, 16) and (18, 22, 26). Each mean comes from two independent setups at one micrometer below and above it. Use the balanced random-effects model.'},
+      {text:'Part means are 12 and 22. Operator means are 14, 16 and 21. The grand mean is 17. Subtract the additive prediction in each cell. For part 1 with A the residual is 10 − 12 − 14 + 17 = 1.',
+        math:'I_{\\rm residual}=\\begin{bmatrix}1&-1&0\\\\-1&1&0\\end{bmatrix}\\ \\mathrm{\\mu m}'},
+      {text:'Each contrast represents two observations. The twelve within-cell deviations each contribute one squared micrometer.',
+        math:'MS_I=\\frac{2(4)}{2}=4,\\quad MS_e=\\frac{12}{6}=2,\\quad MS_O=\\frac{4(9+1+16)}{2}=52\\quad(\\mathrm{\\mu m^2})'},
+      {text:'The interaction and operator variances are (4 − 2)/2 = 1 and (52 − 4)/4 = 12 μm². For the same part, averaging four fresh readings by one operator gives measurement variance 12 + 1 + 2/4 = 13.5 μm². Only the repeat term shrinks.'},
+      {text:'Split the four setups equally between two independently chosen operators instead. The operator and interaction contributions now halve too, giving 12/2 + 1/2 + 2/4 = 7 μm².'}
+    ]},
     {
       title: 'Track stability over time',
       steps: [

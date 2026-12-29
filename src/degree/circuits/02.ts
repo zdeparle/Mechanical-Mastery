@@ -18,7 +18,15 @@ export default {
     s('Attach the instrument to the drawing',
       t('A real input can draw current. Model the receiving instrument as RL from the sense node to reference. Its terminals now coincide with those of R₂. The upper resistor carries both lower-branch currents.',String.raw`R_b=\frac{R_2R_L}{R_2+R_L},\qquad V_{\rm loaded}=V_s\frac{R_b}{R_1+R_b}`),
       t('If both divider resistances are scaled down together, the unloaded ratio is unchanged. Loading by a fixed input resistance becomes less important, while supply current and dissipation increase.'),
-      t('An input capacitance also draws current while its voltage changes. A resistance-only model describes the settled result. Check the time allowed for settling separately when a controller samples rapidly.'))
+      t('An input capacitance also draws current while its voltage changes. A resistance-only model describes the settled result. Check the time allowed for settling separately when a controller samples rapidly.')),
+    {title:'How many recorders can share a tap?',steps:[
+      {text:'An ideal 15 V supply feeds a 3 kΩ upper resistor and a 6 kΩ lower resistor to ground. Each recorder adds 180 kΩ from the tap to ground. With exact values and settled readings, how many can run together while keeping the tap at or above 9.50 V?'},
+      {text:'At the limiting voltage compute the current left after the lower resistor takes its share. Use volts and kilohms for milliamperes.',
+        math:'I_{\\rm spare}=\\frac{15-9.50}{3}-\\frac{9.50}{6}=0.250\\ \\mathrm{mA}'},
+      {text:'Each recorder would draw 9.50/180 mA there. More conductance pulls the tap lower, so the whole number of recorders must round down.',
+        math:'n\\le\\frac{0.250}{9.50/180}\\approx4.74'},
+      {text:'Four recorders give 9.574 V and five give 9.474 V. The margin with four is small enough that a real design should also check component tolerances.'}
+    ]}
   ],
   worked:[
     ex('Trace a loaded sensor','A 10 V supply drives R₁ = 2 kΩ and R₂ = 3 kΩ. A 6 kΩ controller input connects across R₂. Find the two output voltages.',[

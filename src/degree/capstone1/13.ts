@@ -19,7 +19,13 @@ export default {
     s('Decide what repetition can establish',
       t('Suppose complete jobs fail independently with the same unknown probability p. Observing zero failures among n jobs has probability (1 − p)ⁿ. Invert this at a one-sided tail probability α to form an exact upper confidence limit after zero failures.',String.raw`p_U=1-\alpha^{1/n},\qquad n\ge\frac{\ln\alpha}{\ln(1-p_*)}\quad\text{for }p_U\le p_*`),
       t('For a target probability p* between zero and one, require (1 − p*)ⁿ ≤ α. Taking logs gives n ln(1 − p*) ≤ ln α. The divisor is negative, so reverse the inequality and round the minimum count upward. This is a repeated-sampling confidence procedure under the model. A collection of identical copied files supplies no independent jobs. A successful small trial can leave a wide bound.'),
-      t('Distinguish deterministic test rows from frequency claims. A known violation of a mandatory pointwise requirement cannot be averaged away by adding many easy cases. A job failure rate addresses a separate question.'))
+      t('Distinguish deterministic test rows from frequency claims. A known violation of a mandatory pointwise requirement cannot be averaged away by adding many easy cases. A job failure rate addresses a separate question.')),
+    {title:'Averages that hide the worst corner',steps:[
+      {text:'A simulated test plan compares two speeds on both sides of the sheet. On the left, signed X error changes from +20 to +70 µm as speed rises. On the right it changes from +80 to +30 µm. For this exercise ignore reading uncertainty.'},
+      {text:'Averaging over side gives +50 µm at either speed. Compare the two speed effects instead. Their difference is a difference of differences.',
+        math:'(70-20)-(30-80)=100\\ \\mathrm{\\mu m}'},
+      {text:'A single speed correction fitted to both sides would miss this interaction. The right-hand point at low speed has no room for a positive error bound. Reserve repeat runs in each combination before estimating repeatability. These four values alone cannot distinguish a stable interaction from a setup error.'}
+    ]}
   ],
   worked:[
     ex('Count complete runs','Use three ambient blocks, two motion settings, two chart placements and three repeats of each full combination. Record nine fiducials per pass.',[

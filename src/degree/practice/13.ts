@@ -82,6 +82,12 @@ print([round(p, 4) for p in lower])`,
         },
       ],
     },
+    {title:'How far can the missing reports move a conclusion?',steps:[
+      {text:'A review registers 50 assemblies before testing. Forty-four records show that the target was met, two record a miss and four have unreadable logs. The review criterion is at least 90% success among these 50 assemblies. It makes no population claim.'},
+      {text:'Bound the observed group by assigning the four unknown results first to misses and then to successes. These are limits on what the records could eventually show.',
+        math:'\\frac{44}{50}\\le f\\le\\frac{48}{50}'},
+      {text:'The range from 88% to 96% crosses the criterion. Retrieving one documented success would establish the required 45 successes. Four confirmed misses would put the group below the threshold. Dividing by 46 answers a different question about readable logs alone. Preserve the missing status until evidence resolves it.'}
+    ]},
   ],
   worked: [
     {

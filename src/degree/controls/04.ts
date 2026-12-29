@@ -56,6 +56,13 @@ print(first, last_bad+1)`,
           math: String.raw`t_p=\frac{\pi}{\omega_d},\qquad M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}`,
         },
         {
+          text: 'For the same model, a fractional overshoot limit M between zero and one puts a lower bound on damping. In the underdamped range take logarithms, move the minus sign and square the two nonnegative sides.',
+          math: String.raw`\frac{\pi\zeta}{\sqrt{1-\zeta^2}}\ge-\ln M\quad\Longrightarrow\quad \zeta\ge\frac{-\ln M}{\sqrt{\pi^2+(\ln M)^2}}`,
+        },
+        {
+          text: 'A limit of exp(−π) therefore requires ζ ≥ 1/√2. Include ζ ≥ 1 as well. Those step responses are monotone because the denominator factors into two stable first-order lags, possibly equal, and the step slope is the convolution of their nonnegative impulse responses.',
+        },
+        {
           text: 'The absolute normalized error is bounded by exp(−ζωₙt)/√(1 − ζ²). To guarantee it stays within a fraction ε of the unit change, wait until this envelope is no larger than ε.',
           math: String.raw`t_{\rm env}=\frac{-\log(\epsilon\sqrt{1-\zeta^2})}{\zeta\omega_n}`,
         },
@@ -78,7 +85,7 @@ print(first, last_bad+1)`,
           text: 'For a ramp of slope v use R = v/s². With a single integrator in L, define Kᵥ = lim sL(s) as s approaches zero. If Kᵥ is finite and nonzero, the ramp error tends to v/Kᵥ under the stability assumptions.',
         },
         {
-          text: 'Loop type counts uncanceled poles of L at zero. Two integrators can provide zero ramp error if the closed loop is stable. More integration also changes the dynamics, so check stability and feasible effort after changing the controller.',
+          text: 'Loop type counts uncanceled poles of L at zero. Two integrators can provide zero ramp error if the closed loop is stable. More integration also changes the dynamics, so check stability and feasible effort after changing the controller. For instance, in a stable unity loop with L = 15/[s(s + 5)] the velocity constant is 3 s⁻¹. A command descending at 6 mm/s gives a steady error of −2 mm. The plant trails the decreasing target and is still 2 mm above it.',
         },
       ],
     },

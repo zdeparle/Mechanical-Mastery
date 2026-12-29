@@ -22,6 +22,15 @@ export default {
         {text:'An ideal revolute bearing can supply forces while an adjacent motor supplies the drive couple. Keep those mechanisms distinct even when they act at the same station. The force on the supporting frame is opposite the support force on the arm.'},
         {text:'For an arm sliding in a guide, a calculated reaction sign can indicate contact on the other wall. For a single surface that cannot pull, a negative required normal force means the assumed constraint must be reexamined.'},
       ]},
+    {title:'Can a moving hinge change the motor torque?',steps:[
+      {text:'A 5 kg plate swings about a driven pin A accelerating at (2, 1.5) m/s². Its center G is (0.20, 0.10) m from A in rightward and upward coordinates. Take clockwise spin 2 rad/s, counterclockwise acceleration 3 rad/s², center inertia 0.08 kg·m² and g = 9.8 m/s². Only weight, pin force and motor couple act.'},
+      {text:'Transport the acceleration to G. Then use force balance to infer the pin force R on the plate.',
+        math:'\\begin{aligned}\\mathbf a_G&=(2,1.5)+(-0.3,0.6)-(0.8,0.4)\\\\&=(0.9,1.7)\\ \\mathrm{m/s^2}\\\\\\mathbf R&=(4.5,57.5)\\ \\mathrm N\\end{aligned}'},
+      {text:'Take counterclockwise moments about G. The upward reaction acts to the left of G, so its moment is clockwise.',
+        math:'C-0.20(57.5)+0.10(4.5)=0.08(3),\\qquad C=11.29\\ \\mathrm{N\\,m}'},
+      {text:'Taking moments about A removes the reaction. The last 0.50 N·m comes from the pin acceleration. Dropping it would understate the motor torque.',
+        math:'C-9.8=0.33(3)+5[0.20(1.5)-0.10(2)]'}
+    ]},
   ],
   worked:[
     {title:'Release a horizontal slender rod',prompt:'A uniform 3 kg rod of length 0.80 m extends to the right from a fixed frictionless end pin. It is released from horizontal rest under gravity. Find its initial angular acceleration and the upward pin reaction. Use g = 9.81 m/s².',

@@ -19,7 +19,13 @@ export default {
     s('Put timestamps on a common basis',
       t('Compare two clocks using shared events near the start and end. An affine relationship can describe a stable rate difference and offset. Use a third event to challenge linearity.',String.raw`t_B=\alpha t_A+\beta,\qquad \alpha=\frac{t_{B2}-t_{B1}}{t_{A2}-t_{A1}}`),
       t('If B holds the exposure stamp and A holds position, first recover β = tB₁ − αtA₁. Then map with tA = (tB − β)/α before interpolating position. Use the clock units in which the fit was made. Bound synchronization residuals in seconds and convert them to position at the highest local speed.'),
-      t('Start with a known event list. Deliberately remove one identity, repeat another and delay a packet in separate simulated trials. Demand a different, traceable observation for each defect. Passing the substitute test does not settle the timing of a real sensor.'))
+      t('Start with a known event list. Deliberately remove one identity, repeat another and delay a packet in separate simulated trials. Demand a different, traceable observation for each defect. Passing the substitute test does not settle the timing of a real sensor.')),
+    {title:'When a clock runs through zero',steps:[
+      {text:'A simulated counter advances once per millisecond and returns to zero after 1,024 counts. A request carries tick 1,018 and its reply tick 7. Both use this one uninterrupted counter. An independent trace limits elapsed time to less than 200 ms. Treat events as aligned to ticks.'},
+      {text:'Walk six ticks to zero and seven more to the reply. The same interval is the smallest nonnegative remainder of the difference.',
+        math:'(7-1018)\\bmod 1024=13'},
+      {text:'Discard the trace and 1,037 ms is also consistent with the two tick labels. A reset would add yet another explanation. Preserve the clock range, reset markers and evidence of the elapsed-time limit with the decoded interval.'}
+    ]}
   ],
   worked:[
     ex('Separate size and identity','A row list reads 0, 1, 2, 2, 4, 5. Expected indices are 0 through 5. Find the defect.',[

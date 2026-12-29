@@ -18,7 +18,14 @@ export default {
     s('Declare the decision rule in advance',
       t('Use this conservative classroom rule for a corrected reading y with an agreed symmetric interval half-width h. Accept when the entire closed interval [y − h, y + h] lies inside the inclusive product limits [L, H]. Reject when the two intervals are disjoint. Otherwise hold for review.'),
       t('A reading can lie within the product limits and still be held. The range of corrected readings that can pass this rule is narrowed at both ends.',String.raw`L+h\le y\le H-h`),
-      t('If h is a hard bound, containment guarantees the modeled quantity lies inside the limits. If h is an expanded uncertainty, this is a decision policy with residual risk. Select the actual rule by agreement with the responsible parties and document the risk.'))
+      t('If h is a hard bound, containment guarantees the modeled quantity lies inside the limits. If h is an expanded uncertainty, this is a decision policy with residual risk. Select the actual rule by agreement with the responsible parties and document the risk.')),
+    {title:'Pair the readings before combining uncertainty',steps:[
+      {text:'An instrument reports two lengths of 46.012 and 20.006 mm. The same unknown additive zero error affects both readings equally. Independent repeatability contributions have standard uncertainties of 3 and 4 µm. The zero has standard uncertainty 6 µm and remains constant during this pair.'},
+      {text:'The reported difference is 26.006 mm. Write its measurement error with the two occurrences of the same zero error b. Subtracting the readings cancels that term exactly.',
+        math:'\\delta D=(b+e_1)-(b+e_2)=e_1-e_2'},
+      {text:'The standard uncertainty in the difference is 5 µm. With four independent pairs and unchanged repeatability it falls to 2.5 µm. The cancellation requires a common additive error. A scale error or a zero that drifts between readings needs its own term.',
+        math:'u_D=\\sqrt{3^2+4^2}\\ \\mu\\mathrm m'}
+    ]}
   ],
   worked:[
     ex('An in-range reading near an edge','The limits are 24.950 to 25.000 mm and the corrected reading is 24.997 mm. Use a decision half-width of 0.006 mm.',[

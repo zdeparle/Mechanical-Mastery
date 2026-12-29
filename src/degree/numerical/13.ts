@@ -23,6 +23,13 @@ export default {
           text: 'Divide a uniform bar into cells of length Δx and cross-sectional area A. Treat each cell as one average temperature Tᵢ. With constant density ρ and specific heat c, the cell heat capacity is C = ρcAΔx in J/K.',
         },
         {
+          text: 'In one dimension a positive temperature gradient drives heat to the left. For positive conductivity k, Fourier’s law gives heat rate −kA times that gradient. Across a uniform segment of length ℓ with no internal source and a linear temperature profile, divide the temperature drop by the thermal resistance.',
+          math: String.raw`Q=\frac{T_{\rm left}-T_{\rm right}}{R},\qquad R=\frac{\ell}{kA}\quad\text{in K/W}`,
+        },
+        {
+          text: 'Two half-cells meeting at an ideal interface carry the same instantaneous conductive rate in the discrete model. Their drops add. Resistances 0.08 and 0.12 K/W in series with a 6 K total drop give 30 W and separate drops of 2.4 and 3.6 K. This also works when the two conductivities differ.',
+        },
+        {
           text: 'Take heat rate positive to the right. At a shared interior face approximate conduction with a conductance G = kA/Δx and the neighboring center temperatures. Use the same face rate with opposite signs in the two balances.',
           math: String.raw`Q_{i+1/2}=G(T_i-T_{i+1}),\quad C\dot T_i=Q_{i-1/2}-Q_{i+1/2}+P_i`,
         },
@@ -59,6 +66,13 @@ export default {
         {
           text: 'Backward Euler uses all new-time fluxes. Rearranging gives a tridiagonal linear system for a uniform one-dimensional bar. The diagonal and adjacent terms below describe an interior equation with no sources.',
           math: String.raw`-rT_{i-1}^++(1+2r)T_i^+-rT_{i+1}^+=T_i`,
+        },
+        {
+          text: 'A single cell with capacity 12 J/K exchanges heat only with a fixed wall through 3 W/K. Subtract the wall temperature to obtain an excess θ. The wall term then disappears from the right side. The decay time is 4 s.',
+          math: String.raw`12\dot\theta=-3\theta,\qquad \theta(4)=e^{-1}\theta(0)`,
+        },
+        {
+          text: 'Over one 4 s step, forward Euler predicts zero excess and backward Euler predicts half the initial excess. The continuous cell model retains about 36.8%. The three results use the same spatial model. Their disagreement isolates the time update.',
         },
         {
           text: 'For standard linear diffusion the implicit method damps every decaying spatial mode for any positive time step. Large steps can still produce inaccurate temperatures and heat rates. Measure response error separately from total energy drift.',

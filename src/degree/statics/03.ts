@@ -28,6 +28,15 @@ export default {
       {text:'Seek the closest point on the force line, so its offset is perpendicular to R. Cross the required balance M = r × R + M∥ on the left with R. The parallel term vanishes. Expanding R × (r × R) gives r(R · R) − R(R · r), and the second term is zero. Division by the squared force magnitude gives the offset below. Every point along a line through this offset parallel to R has the same residual couple.',math:String.raw`\mathbf r_0=\frac{\mathbf R\times\mathbf M_O}{\|\mathbf R\|^2},\qquad \mathbf r_0\times\mathbf R=\mathbf M_O-\mathbf M_\parallel`},
       {text:'The offset has units of length. Reversing the cross-product order flips its sign. Check the proposed replacement by taking its moment back about O.'},
     ]},
+    {title:'Where can the actuator attach?',steps:[
+      {text:'At a fixture origin O the load reduces to R = (40, −20, 40) N and M = (7.6, −0.2, −3.2) N·m. A replacement actuator can deliver the force along its axis and a couple about that axis. Its mounting plate lies in the plane x = 0.14 m.'},
+      {text:'The dot product M · R is 180 N²·m. Divide by the squared force magnitude of 3600 N². This leaves a length of 0.05 m multiplying R. The actuator must supply the resulting couple wherever it attaches.',
+        math:'\\mathbf M_\\parallel=0.05\\,\\mathrm m\\,\\mathbf R=(2,-1,2)\\,\\mathrm{N\\,m}'},
+      {text:'Find the closest point on the force line. Its dot product with R should vanish. From there travel a signed distance s along the unit force direction.',
+        math:'\\begin{aligned}\\mathbf r_0&=\\frac{\\mathbf R\\times\\mathbf M}{3600\\,\\mathrm{N^2}}=(0.02,0.12,0.04)\\,\\mathrm m\\\\\\mathbf r(s)&=\\mathbf r_0+s(2,-1,2)/3\\end{aligned}'},
+      {text:'The x coordinate must grow by 0.12 m, so s = 0.18 m. The mounting point is (0.14, 0.06, 0.16) m. Its force moment about O is (5.6, 0.8, −5.2) N·m. Restoring the couple recovers all three original components.'},
+      {text:'If the line were parallel to the plate, check whether it already lay in the plate. Otherwise no attachment there could reproduce this load using the force and an axial couple.'}
+    ]},
   ],
   worked:[
     {title:'Measure torque on a skew drive shaft',prompt:'A mechanic applies (40, 60, −20) N at (0.200, −0.100, 0.300) m relative to a point on a shaft. The positive shaft direction is (0, 3, 4). Find the signed shaft torque.',steps:[

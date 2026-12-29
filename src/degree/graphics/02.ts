@@ -18,7 +18,13 @@ export default {
     s('Detect a foreshortened edge',
       t('An edge that slopes into the page loses its depth component in a front view. For endpoints separated by Δx, Δy and Δz, the true length is at least as large as every orthographic projection.',String.raw`L_F^2=(\Delta x)^2+(\Delta z)^2,\qquad L^2=L_F^2+(\Delta y)^2`),
       t('To see an inclined planar face in its true shape, choose an auxiliary view looking normal to that face. If a principal view already shows the face edge-on, construct the auxiliary projection perpendicular to its edge trace and transfer the depths from a companion view.'),
-      t('Select the fewest views that fully communicate the shape and the necessary dimensions. A simple turned part may need one view with diameter callouts. A pocket that looks like a through hole from above needs depth information elsewhere.'))
+      t('Select the fewest views that fully communicate the shape and the necessary dimensions. A simple turned part may need one view with diameter callouts. A pocket that looks like a through hole from above needs depth information elsewhere.')),
+    {title:'Locate a tilted opening without guessing its diameter',steps:[
+      {text:'Look squarely at a thin washer with a circular opening. Its image spans 20 mm in both directions at full scale. Tilt it 45° about a horizontal diameter in the image plane. Use orthographic projection, so distance from the viewer does not change scale.'},
+      {text:'The horizontal diameter keeps its full length. Each perpendicular radius now has a component along the viewing direction. Dropping that component leaves a shorter diameter on the page.',
+        math:'D_{\\rm short}=20\\cos45^\\circ=14.14\\ \\mathrm{mm}\\quad\\text{(approximately)}'},
+      {text:'An apparent width of 14.14 mm across the short direction is consistent with a circular 20 mm hole. To check that interpretation on a real drawing, construct an auxiliary view with its viewing direction normal to the washer. A thick plate needs another check because the two rims can hide each other.'}
+    ]}
   ],
   worked:[
     ex('Recover a point','With the stated coordinate system, a marked feature center appears at (32, 18) mm in the front view and (32, 45) mm in plan. Where is it in the right view?',[

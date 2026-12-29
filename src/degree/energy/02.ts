@@ -15,6 +15,14 @@ export default {
       t('A dry mole fraction excludes water from the denominator. The dry product total per mole of fuel is x + (λ − 1)a + 3.76λa. Include y/2 more moles for the ideal wet basis if the water stays vapor.'),
       t('For methane, x = 1 and a = 2, so the dry total is 1 + 2(λ − 1) + 7.52λ = 9.52λ − 1. Write the measured dry oxygen fraction as y. Multiplying through and collecting λ gives (2 − 9.52y)λ = 2 − y.',String.raw`y_{\mathrm O_2,d}=\frac{2(\lambda-1)}{9.52\lambda-1},\qquad \lambda=\frac{2-y_{\mathrm O_2,d}}{2-9.52y_{\mathrm O_2,d}}`),
       t('A mole balance gives moles of air per mole of fuel. For a mass ratio multiply each species amount by its own molar mass. A dry sample diluted downstream can make the estimate of excess air at the reaction zone too high.')),
+    {title:'Can added air explain both analyzer readings?',steps:[
+      {text:'Two stations report dry exhaust mole fractions. Upstream readings are 3% oxygen and 10% carbon dioxide. Downstream they are 6% and 9.3%. Treat the readings as exact for this paper audit. Test the claim that only dry air entered between stations. Approximate that air as 21% oxygen with negligible carbon dioxide.'},
+      {text:'Choose 100 mol of upstream dry gas. Let a be the added moles of dry air. Include those moles in the new denominator before matching oxygen.',
+        math:'\\frac{3+0.21a}{100+a}=0.06,\\qquad a=20\\ \\mathrm{mol}'},
+      {text:'Carbon dioxide then provides an independent tracer. Its original 10 mol must still be present in the expanded dry sample.',
+        math:'y_{\\mathrm{CO_2},d}=\\frac{10}{120}\\approx8.33\\%'},
+      {text:'The predicted fraction misses 9.3%. Simple dilution cannot explain both readings under these assumptions. Check the sample timing and wet versus dry basis before revising the inferred reaction-zone air supply.'}
+    ]},
     s('Use one convention for water in the products',
       t('The higher heating value (HHV) counts the heat released when product water returns to liquid at the reference state. The lower heating value (LHV) leaves that water as vapor. With all else equal HHV exceeds LHV for a hydrogen-bearing fuel.'),
       t('At a common reference temperature, an approximate difference per kilogram of dry fuel is the mass of water formed per kilogram of fuel times the latent heat at that reference. Use the fuel meter on the same dry or as-received basis.',String.raw`\dot E_f=\dot m_f HV,\qquad \eta_{\rm HHV}=\eta_{\rm LHV}\frac{LHV}{HHV}`),

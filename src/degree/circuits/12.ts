@@ -18,7 +18,15 @@ export default {
     s('Design a check that isolates the error',
       t('Two wires in series with a remote quarter-bridge arm add their resistance to that arm. A tare removes a constant shift. Lead resistance can still drift with temperature. A properly wired three-wire arrangement can cancel matched lead changes to first order.'),
       t('For a balanced bridge of four equal arms R, suppressing the ideal excitation makes each midpoint see R/2 to the common rail. A load between the midpoints therefore sees source resistance R. The differential input resistance of the reader attenuates a small signal.',String.raw`v_{\rm read}=v_{\rm open}\frac{R_{\rm in}}{R_{\rm in}+R_{\rm th}}`),
-      t('Record a no-load zero after thermal equilibrium, a known load and a return to zero. A shunt resistor across one arm supplies a repeatable electrical change. That comparison tests the electrical chain. A mechanical reference also checks how the fixture and bond transmit strain.'))
+      t('Record a no-load zero after thermal equilibrium, a known load and a return to zero. A shunt resistor across one arm supplies a repeatable electrical change. That comparison tests the electrical chain. A mechanical reference also checks how the fixture and bond transmit strain.')),
+    {title:'Which shunt mimics a tensile signal?',steps:[
+      {text:'A simulated four-arm 350 Ω bridge has 4.50 V excitation and a high-impedance reader measuring right midpoint minus left. The upper-left gauge has factor 2.00. Reproduce the electrical signal of +1000 με while the gauge is actually unloaded.'},
+      {text:'The real strain would increase the upper-left resistance by a fraction x = 0.002, lowering the left midpoint. A parallel resistor can only reduce resistance, so place it across the lower-left arm instead.',
+        math:'\\frac{V_{\\rm left}}{E}=\\frac{1}{2+x}=\\frac{R_b}{350+R_b},\\qquad R_b=\\frac{350}{1+x}\\ \\Omega'},
+      {text:'Match the required conductance by adding the shunt conductance to that of the original resistor.',
+        math:'\\frac{1}{R_s}=\\frac{1+x}{350}-\\frac1{350}\\ \\Rightarrow\\ R_s=175\\ \\mathrm{k\\Omega}'},
+      {text:'Either model predicts +2.248 mV. Shunting the upper-left arm instead produces −2.248 mV. The electrical comparison cannot establish whether the bond transmits strain correctly.'}
+    ]}
   ],
   worked:[
     ex('Recover a small tensile signal','A nominal 350 Ω gauge in R₁ has G = 2.0 and experiences 500 με in tension. Use an ideal high-impedance reader with right-minus-left polarity. The other three resistors are 350 Ω. Use 5 V excitation. Find the signed differential output.',[

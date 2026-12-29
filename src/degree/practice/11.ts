@@ -80,6 +80,12 @@ print(assigned)`,
         },
       ],
     },
+    {title:'A carrier that may never come back',steps:[
+      {text:'A reusable carrier has a manufacturing burden of 18 kg CO₂e. Each completed trip adds 0.6 kg CO₂e for handling. After each of the first three trips there is an independent 0.8 probability of return for another trip. Retire every carrier after its fourth trip. There are no other burdens in this example.'},
+      {text:'Fleet accounting uses one entry for each trip actually served. Count the probability of reaching each trip and add the four contributions.',
+        math:'E[N]=1+0.8+0.8^2+0.8^3=2.952'},
+      {text:'In a large independent fleet the total burden divided by total trips approaches 18/2.952 + 0.6, or about 6.70 kg CO₂e per trip. A single-use option at 6 kg CO₂e per trip wins here. Assuming four uses for every carrier predicts 5.10 and reverses the conclusion. Averaging individual carrier ratios would overweight short lives for this question.'}
+    ]},
   ],
   worked: [
     {

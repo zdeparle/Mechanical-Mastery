@@ -27,6 +27,13 @@ print(K[1])`,output:'[-40, 100, -60]',explain:'Node 1 receives both diagonal con
         {text:'Solve the reduced system, restore the complete displacement vector and multiply by the original stiffness matrix. Subtract every applied force, including any loads applied directly at constrained nodes. Free residuals should be near zero. Constrained residuals are support reactions in this convention.'},
         {text:'For linear elastic assemblies with prescribed nonzero displacements, the energy balance includes support work. If all loads and support displacements increase proportionally from zero, final stored energy is half the complete dot product of displacement and total holding forces.'},
       ]},
+    {title:'Can a support remove energy as the load increases?',steps:[
+      {text:'A 400 N/mm spring joins two sliders. Both positive directions point right. Starting from zero strain, prescribe +0.30 mm at the left slider and apply +80 N at the right. Increase both inputs proportionally and quasistatically.'},
+      {text:'The right slider must move 0.20 mm farther than the left to develop 80 N of tension. Its displacement is +0.50 mm. The left support exerts −80 N on the assembly even as it moves right.'},
+      {text:'The right force supplies 20 N·mm. The support takes back 12 N·mm. Compare the net with the spring’s stored energy.',
+        math:'\\begin{aligned}W&=\\tfrac12[80(0.50)-80(0.30)]=8\\ \\mathrm{N\\,mm}\\\\U&=\\tfrac12(400)(0.20)^2=8\\ \\mathrm{N\\,mm}\\end{aligned}'},
+      {text:'Try a different loading path. Translate the unloaded spring by +0.30 mm, hold the left slider there, then ramp the right force. The support now does zero work and the right force supplies all 8 N·mm. Individual work contributions depend on the loading path.'}
+    ]},
   ],
   worked:[
     {title:'Find a shared-node displacement',prompt:'Two springs of 40 and 60 N/mm connect three collinear nodes in order. Both ends are fixed and the middle carries +500 N. Find the displacement and the support reactions.',

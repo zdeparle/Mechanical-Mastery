@@ -80,6 +80,12 @@ print(capital)`,
         },
       ],
     },
+    {title:'Recover the terminal credit that would change the choice',steps:[
+      {text:'A two-year test program can rent an instrument for 300 credits at each year-end. Buying costs 560 now and 70 at each year-end for service. The buyer receives an unknown resale credit S after the second service payment. Use an effective annual rate of 10%. Both choices give the same test coverage.'},
+      {text:'At the common end date the rental payments cost 630. The purchase commitment grows to 677.60 before service. The two service payments add 147.',
+        math:'630=560(1.10)^2+70(1.10)+70-S'},
+      {text:'A resale credit of 194.60 makes the alternatives equal. Below that value, renting costs less over this program. Converting both sides to a uniform annual amount cannot change the break-even resale figure.'}
+    ]},
   ],
   worked: [
     {

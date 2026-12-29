@@ -27,6 +27,13 @@ print(dx)`,output:'[-0.25, 0.25, 0.0]',explain:'The last shape depends only on y
         {text:'The exact strain is constant, so a compatible implementation should reproduce that affine field and have vanishing residual at interior nodes within roundoff. Also test a rigid translation and rotation for zero strain. These checks exercise connectivity, interpolation and equilibrium.'},
         {text:'Passing the test is necessary for this formulation but does not establish good accuracy on a coarse bending mesh. Bending needs a strain gradient across the depth. A coarse constant-strain mesh can appear overly stiff, particularly with poor element shapes.'},
       ]},
+    {title:'Why should the forces vanish at a free interior node?',steps:[
+      {text:'Join the interior point C = (2, 2) mm to the corners (0, 0), (8, 0) and (0, 6) mm. Use thickness 2 mm, a common constant stress state and no body loads. Take normal stresses of 60 and 40 MPa in x and y with +10 MPa shear.'},
+      {text:'Order each triangle along its counterclockwise outer edge, then back through C. For directed edge increments Δx and Δy, multiply the interior shape gradient by the triangle area A. The area cancels its denominator.',
+        math:'A\\nabla N_C=\\frac12\\begin{bmatrix}-\\Delta y\\\\\\Delta x\\end{bmatrix},\\qquad \\mathbf f_C=t\\begin{bmatrix}60&10\\\\10&40\\end{bmatrix}A\\nabla N_C'},
+      {text:'For the first edge, A∇N is (0, 4) mm. The internal force contribution is (80, 320) N. The other edges contribute (−440, −380) and (360, 60) N.'},
+      {text:'The sum vanishes because the directed edge increments close. Moving C anywhere strictly inside keeps that cancellation for the same stress. A nonzero residual under an affine patch test warrants checking orientation, connectivity and assembly.'}
+    ]},
   ],
   worked:[
     {title:'Recover a stress without a matrix library',prompt:'Take nodes (0,0), (40,0), (0,20) mm. Their displacement pairs in mm are (0,0), (0.040,0) and (0.010,−0.005). Use plane stress with E = 200 GPa and ν = 0.25. Reconstruct both displacement components and find the three in-plane stresses.',

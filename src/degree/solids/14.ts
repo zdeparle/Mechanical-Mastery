@@ -16,6 +16,15 @@ export default {
       {text:'For each possible bending axis, choose I about that axis and determine the restraint against the associated lateral motion. The axis with smaller I can have better bracing. Compare critical forces directly before declaring the governing mode.',math:String.raw`P_{\rm cr}=\frac{\pi^2EI}{(KL)^2},\quad r_g=\sqrt{\frac IA},\quad \frac{P_{\rm cr}}A=\frac{\pi^2 E}{(KL/r_g)^2}`},
       {text:'The effective slenderness KL divided by the radius of gyration is dimensionless. If the ideal Euler stress exceeds the proportional limit, the elastic model loses its basis before the predicted bifurcation. Local wall buckling, eccentricity, residual stress and frame sway also require separate treatment.'},
     ]},
+    {title:'Can a continuous column reach the pin-ended segment load?',steps:[
+      {text:'A uniform straight column, pinned at its ends, has two ideal lateral guides at the thirds of its span. In the bending plane considered, each guide holds displacement at zero and leaves rotation free. The column is continuous through both guides. Assume elastic behavior and concentric compression.'},
+      {text:'Imagine first adding real hinges at the guides. Each third can then buckle as a separate pin-ended length under the same axial load. Removing the requirement of slope continuity admits more possible motions, so this released system gives a lower bound on the first elastic buckling load.',
+        math:'\\frac{\\pi^2EI}{(L/3)^2}=9\\frac{\\pi^2EI}{L^2}'},
+      {text:'To show the actual column reaches this bound, test one continuous shape. It vanishes at both guides, its slope agrees on either side of each guide and its end moments vanish.',
+        math:'v(x)=a\\sin(3\\pi x/L)'},
+      {text:'The second derivative is −(3π/L)²v. Thus the shape satisfies the column equation everywhere at the bound, without a jump requiring a lateral guide force. For L = 3.00 m and EI = 500 N·m² this ideal mode occurs at about 4.93 kN.'},
+      {text:'Unequal guide spacing can spoil that matching argument. A flexible guide also allows motion. In either case, assigning a pin-ended length to each segment needs fresh justification.'}
+    ]},
     {title:'Introduce a measured initial bow',steps:[
       {text:'Suppose a stress-free pin-ended member already follows v₀ = e sin(πx/L). Its bending moment depends on the change in curvature from that initial shape. The load moment depends on the total position v measured from the chord.',math:String.raw`EI(v''-v_0'')=-Pv`},
       {text:'Substitute v = a sin(πx/L). Each second derivative contributes a factor −(π/L)². Equating the sine coefficients gives Pcr(a − e) = Pa, where Pcr = π²EI/L². Solve for total amplitude a below the first critical load. The additional displacement measured by a gauge zeroed before loading is a − e.',math:String.raw`a=\frac{e}{1-P/P_{\rm cr}},\qquad a-e=\frac{eP}{P_{\rm cr}-P}`},

@@ -23,6 +23,15 @@ export default {
       {text:'On a traction-free surface, take σ_z, τₓz and τᵧz as zero. For a homogeneous isotropic elastic material, invert the two coupled normal strain equations. Enter strains as ratios.',math:String.raw`\sigma_x=\frac{E(\varepsilon_x^m+\nu\varepsilon_y^m)}{1-\nu^2},\quad \sigma_y=\frac{E(\varepsilon_y^m+\nu\varepsilon_x^m)}{1-\nu^2},\quad \tau_{xy}=\frac{E\gamma_{xy}}{2(1+\nu)}`},
       {text:'Under plane stress, thickness strain is usually nonzero. A constrained interior region with zero out-of-plane strain instead requires a plane strain law. A gauge record alone cannot establish which three-dimensional constraint applies.'},
     ]},
+    {title:'One temperature error or three gauge errors?',steps:[
+      {text:'A rectangular 0°, 45°, 90° rosette lies on a free isotropic plate surface. After correction, the same uncertain thermal subtraction can leave an error of up to 20 microstrain on every grid. Each grid also has its own residual error of up to 5 microstrain. Allow either sign and any combination within these bounds. Take E = 120 GPa and ν = 0.25. Use bounds without a probability model.'},
+      {text:'Write the errors as h + u, h + v and h + w in millionths. In the engineering shear, the common term cancels. The extremes of the three remaining terms can align.',
+        math:'\\Delta\\gamma_{xy}=2v-u-w,\\qquad \\lvert\\Delta\\gamma_{xy}\\rvert\\le20'},
+      {text:'Isotropy gives G = 48 GPa. Multiply the shear bound by 10⁻⁶ and G to obtain 0.96 MPa. Counting the thermal subtraction three times as independent errors would inflate that bound.'},
+      {text:'For axial stress the common term survives. Apply the same plane stress law to the errors, with E in MPa.',
+        math:'\\Delta\\sigma_x=\\frac{E\\,10^{-6}}{1-\\nu^2}\\big[(1+\\nu)h+u+\\nu w\\big]'},
+      {text:'The worst absolute error is 4.0 MPa, including 3.2 MPa from h alone. To maximize positive axial error choose h, u and w positive at their bounds. To maximize positive shear error u and w must both be negative. The two positive extremes describe different records.'}
+    ]},
   ],
   worked:[
     {title:'Detect pure shear with the diagonal grid',prompt:'A rectangular rosette at 0°, 45° and 90° reads 0, +350 and 0 microstrain. Ignore thermal and instrument effects. Recover the in-plane principal strains and directions.',steps:[

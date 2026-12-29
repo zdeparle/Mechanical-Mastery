@@ -18,7 +18,16 @@ export default {
     s('Find the mass-flow ceiling',
       t('For a large reservoir feeding a simple converging nozzle, the stagnation pressure p₀ and temperature T₀ set the upstream state. Lower back pressure increases flow until the exit reaches Mach one. Set M = 1 in the temperature relation to get T*/T₀ = 2/(γ + 1). The isentropic ideal-gas relation p*/p₀ = (T*/T₀)^[γ/(γ − 1)] gives the critical pressure ratio. Both pressures must be absolute.',String.raw`\frac{p^*}{p_0}=\left(\frac{2}{\gamma+1}\right)^{\gamma/(\gamma-1)}`),
       t('When back pressure is at or below this value times p₀, the exit of the ideal converging nozzle is sonic. Use the sonic density and sound speed in ρAV to obtain the maximum mass flow for fixed stagnation conditions and throat area.',String.raw`\dot m^*=A^*p_0\sqrt{\frac{\gamma}{RT_0}}\left(\frac{2}{\gamma+1}\right)^{(\gamma+1)/(2(\gamma-1))}`),
-      t('Lowering the downstream pressure further changes the external jet. Increasing throat area or stagnation pressure can raise the ceiling. Real geometry and losses may require a measured discharge coefficient. A converging-diverging passage also requires a separate analysis of its downstream branch and possible shocks.'))
+      t('Lowering the downstream pressure further changes the external jet. Increasing throat area or stagnation pressure can raise the ceiling. Real geometry and losses may require a measured discharge coefficient. A converging-diverging passage also requires a separate analysis of its downstream branch and possible shocks.')),
+    {title:'What flow should the meter show before choking?',steps:[
+      {text:'An ideal converging nozzle has an exit area of 80 mm². Reservoir air is at 500 kPa absolute and 360 K. Back pressure is 400 kPa absolute. Use isentropic flow, γ = 1.4 and R = 287 J/(kg·K).'},
+      {text:'The back-pressure ratio 0.80 exceeds the critical ratio of about 0.528. The exit remains subsonic. Set its static pressure equal to the back pressure and recover its temperature.',
+        math:'T_e=360(0.80)^{(\\gamma-1)/\\gamma}\\approx337.76\\ \\mathrm K'},
+      {text:'Stagnation enthalpy stays constant. Subtract the local static enthalpy to get kinetic energy. Use cₚ = γR/(γ − 1) = 1004.5 J/(kg·K).',
+        math:'V_e=\\sqrt{2c_p(360-T_e)}\\approx211.36\\ \\mathrm{m/s}'},
+      {text:'Use local density and convert the area to square meters. The exit Mach number is about 0.574, consistent with the selected branch.',
+        math:'\\dot m=\\frac{400000}{287T_e}(80\\times10^{-6})V_e\\approx0.06977\\ \\mathrm{kg/s}'}
+    ]}
   ],
   worked:[
     ex('Check density sensitivity','Dry air at 300 K travels at 100 m/s. Take γ = 1.4 and R = 287 J/(kg·K). Find Mach number and stagnation temperature.',[

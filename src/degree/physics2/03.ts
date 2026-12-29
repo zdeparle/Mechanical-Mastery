@@ -62,6 +62,13 @@ export default {
           math: String.raw`\mathbf E=-\nabla V,\qquad E_x=-\frac{\partial V}{\partial x}`,
         },
         {
+          text: 'To check a smooth proposed planar field, compare the two orders of taking one short step along x and one along y. The routes must give the same voltage change. Equivalently, the mixed derivatives of V must agree. On a rectangle this also suffices for a potential to exist.',
+          math: String.raw`\frac{\partial E_x}{\partial y}=\frac{\partial E_y}{\partial x}`,
+        },
+        {
+          text: 'For Eₓ = ky² and Eᵧ = 2kxy, both derivatives give 2ky. Integrating −Eₓ with respect to x gives V = −kxy² + g(y). The second component requires −∂V/∂y = 2kxy, so g′ = 0. A reference voltage fixes the remaining constant. Setting the entire function g to zero at the start could silently discard a y-directed field.',
+        },
+        {
           text: 'Along an equipotential surface the tangential derivative is zero, so any nonzero field is normal to that surface. A large voltage difference across a small normal distance suggests a strong average field.',
         },
         {

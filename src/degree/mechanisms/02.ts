@@ -18,6 +18,15 @@ export default {
         {text:'Let μ be the interior angle between BA and BD. The law of cosines gives μ. When the massless coupler carries only its two end forces, they must act along AB. The perpendicular distance from D to their line of action is c|sin μ|. The transmitted moment magnitude is |F|c|sin μ|. A useful transmission angle is the smaller of μ and 180° − μ.',math:String.raw`\cos\mu=\frac{b^2+c^2-d^2}{2bc},\qquad |F|=\frac{|M_D|}{c|\sin\mu|}`},
         {text:'The worst acute transmission angle occurs at a distance endpoint because the interior angle increases monotonically with d. Choosing a minimum acceptable angle is a design decision based on allowable force and geometry. It does not by itself check interference or dynamic loading.'},
       ]},
+    {title:'What part of the crank turn can carry the load?',steps:[
+      {text:'For a four-bar with g = 100, a = 50 and b = c = 100 mm, the distance AD varies from 50 to 150 mm. The linkage closes throughout one revolution. Could it transmit a 40 N·m resisting moment at D with at most 500 N of coupler force?'},
+      {text:'Use a quasistatic two-force coupler with ideal pins. Convert the rocker radius to meters for the moment check. Both an acute and an obtuse interior angle can give too little leverage.',
+        math:'\\sin\\mu\\ge\\frac{40}{500(0.100)}=0.8,\\qquad \\lvert\\cos\\mu\\rvert\\le0.6'},
+      {text:'Use millimeters for the geometry. The two bounds on the cosine give an interval for the squared diagonal.',
+        math:'\\begin{aligned}8000&\\le d^2\\le32000\\\\ d^2&=12500-10000\\cos\\theta\\end{aligned}'},
+      {text:'The upper bound never governs. The lower one requires cos θ ≤ 0.45. On the turn from 0° to 360° the resisting moment can be present from about 63.26° to 296.74° under this criterion.'},
+      {text:'As a check, θ = 180° requires about 403 N while θ = 0° requires 826 N. Changing the loading schedule could help even with the same geometry.'}
+    ]},
     {title:'Synthesize a pivot from three desired positions',steps:[
         {text:'Suppose a point B must pass through three noncollinear positions while attached to a constant-length rocker DB. The unknown fixed pivot D must be equidistant from those points. Subtract the first squared-distance equation from each of the other two. The quadratic terms in D cancel.',math:String.raw`2(B_i-B_1)\cdot D=|B_i|^2-|B_1|^2,\qquad i=2,3`},
         {text:'Solve the two linear equations, then use any position to recover c. Nearly collinear points can yield a faraway pivot and high sensitivity to manufacturing or measurement error.'},

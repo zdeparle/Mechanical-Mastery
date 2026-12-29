@@ -13,6 +13,14 @@ export default {
         {text:'Solve the two transverse planes separately using signed forces. For a single load F in one transverse direction at distance a from A, ideal reactions opposing it have the following components.',math:String.raw`R_A=-F\frac{L-a}{L},\qquad R_B=-F\frac{a}{L}`},
         {text:'For overhung loads a can lie outside the support interval. One support may reverse its force direction. Combine the signed contributions of all loads before forming each bearing’s radial magnitude.'},
       ]},
+    {title:'Why are the radial reactions unequal under a centered gear?',steps:[
+      {text:'Use right-handed axes with x along a shaft. Bearing A at x = 0 locates it axially and B at x = 0.40 m floats. A gear at midspan receives (400, −600, 800) N at a point 50 mm along +y from the shaft axis. Neglect weight.'},
+      {text:'Move the force to the axis at midspan. Keep its couple, using the offset from that new point. A separate output coupling supplies −40 N·m about x for steady rotation.',
+        math:'\\mathbf M=(0,0.050,0)\\times(400,-600,800)=(40,0,-20)\\ \\mathrm{N\\,m}'},
+      {text:'Only A takes thrust, so its x reaction is −400 N. There is no added y couple, so each bearing takes −400 N in z. Sum moments about A around z to recover the y reactions.',
+        math:'0.40 B_y-0.20(600)-20=0,\\qquad B_y=350\\,\\mathrm N,\\quad A_y=250\\,\\mathrm N'},
+      {text:'Dropping the −20 N·m couple would give 300 N at each support. The missing 50 N shift over the 0.40 m span supplies exactly that moment. Neither ideal bearing resists drive torque.'}
+    ]},
     {title:'Compare stress at the same station',steps:[
         {text:'Construct both bending moment diagrams. At each x combine the two perpendicular bending moments into a resultant. Their individual maxima can occur at different positions. Adding the maxima as if they acted at one cut can invent a load state.',math:String.raw`M_b(x)=\sqrt{M_y(x)^2+M_z(x)^2}`},
         {text:'For a solid circular shaft the extreme fiber can be found by rotating the section coordinates into the resultant bending plane. The torsional shear at the outside radius comes from the internal torque T at that cut. The formulas here cover bending and torsion only. A transverse force can produce additional shear. These are nominal stresses away from shoulders and keyways.',math:String.raw`\sigma_b=\frac{32M_b}{\pi d^3},\qquad \tau=\frac{16T}{\pi d^3}`},

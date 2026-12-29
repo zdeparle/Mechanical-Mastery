@@ -18,7 +18,15 @@ export default {
     s('Average the product rather than the signals',
       t('Two zero-mean sinusoids can have positive average power. Multiplying their time signals produces a constant term and a term oscillating at twice the frequency. The latter averages to zero over a full period. In detail, 2cos A cos B = cos(A − B) + cos(A + B). With both signals at frequency ω, the difference term holds the phase offset and the sum term oscillates at 2ω. The factor of two comes from multiplying two peak values expressed via RMS.'),
       t('For RMS phasors define complex power using the conjugate current. With φ equal to the voltage phase minus the current phase, its real part P is average power and the imaginary part Q is reactive power.',String.raw`S=\tilde V\tilde I^{*}=P+jQ,\qquad P=V_{\rm rms}I_{\rm rms}\cos\phi,\qquad Q=V_{\rm rms}I_{\rm rms}\sin\phi`),
-      t('The magnitude |S| is apparent power in volt-amperes. For sinusoidal voltage and current the power factor is P/|S|. An ideal inductor exchanges field energy each cycle while its average absorbed power is zero. A resistive winding still dissipates I²R.'))
+      t('The magnitude |S| is apparent power in volt-amperes. For sinusoidal voltage and current the power factor is P/|S|. An ideal inductor exchanges field energy each cycle while its average absorbed power is zero. A resistive winding still dissipates I²R.')),
+    {title:'Can a wattmeter distinguish a leading current from a lagging one?',steps:[
+      {text:'An unknown linear load draws 1.00 A RMS and absorbs 9.00 W at 15 V RMS and 1000 rad/s. Take the voltage as the phase reference. In a second simulation an ideal 20 μF capacitor lies across the load. The source maintains the same voltage.'},
+      {text:'The wattmeter identifies the in-phase current. Its perpendicular component has two possible signs.',
+        math:'\\Re I=9/15=0.60\\ \\mathrm A,\\qquad\\Im I=\\pm\\sqrt{1^2-0.60^2}=\\pm0.80\\ \\mathrm A'},
+      {text:'The capacitor adds a leading current. Add phasors before taking the new magnitude.',
+        math:'I_C=j\\omega C V=j0.30\\ \\mathrm A,\\qquad |I+I_C|=\\sqrt{0.60^2+(\\pm0.80+0.30)^2}'},
+      {text:'A second reading of 0.781 A selects the negative sign. The original load current lagged. The leading alternative predicts 1.253 A. In either case the ideal capacitor leaves the average power at 9 W.'}
+    ]}
   ],
   worked:[
     ex('Reconcile peak and RMS readings','A sensor output is 4 cos(200t + π/6) V. Find the RMS voltage, frequency and phase relative to cos(200t).',[

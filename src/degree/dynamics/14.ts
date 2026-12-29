@@ -22,6 +22,15 @@ export default {
         {text:'A negative Tω means the mechanism returns mechanical power to the drive. A controller must be able to accept or dissipate that return. Over a repeated steady cycle the three stored energies come back to their initial values. Net work then equals the integrated damping loss.'},
         {text:'Peak absolute torque concerns instantaneous capacity. The angle average of torque times 2π gives net work per positive revolution. An unweighted time average gives the same mean torque only when speed is constant or the two averages happen to coincide. Root-mean-square torque over time can inform a heating model if current follows torque and resistance stays approximately constant. Angle samples are uniformly spaced in time only at constant speed.',math:String.raw`T_{\rm rms}=\sqrt{\frac1{\mathcal T}\int_0^{\mathcal T} T^2\,dt}`},
       ]},
+    {title:'What does a four-angle torque check miss?',steps:[
+      {text:'A balanced crank drives a frictionless slotted yoke at constant positive speed. From the travel axis, the signed pin force on the yoke is F = 60 cos θ − 80 sin θ in newtons. The crank radius is 0.050 m. There are no other shaft loads.'},
+      {text:'The force amplitude is 100 N. For motor torque, multiply first and reduce the products with the double-angle identities.',
+        math:'T=-0.050F\\sin\\theta=2-2\\cos2\\theta-1.5\\sin2\\theta\\quad(\\mathrm{N\\,m})'},
+      {text:'The two oscillating terms are in quadrature. Their combined amplitude is 2.5 N·m. The true range is −0.5 to 4.5 N·m. Checks every 90° from zero see only 0 and 4 N·m.',
+        math:'A=\\sqrt{2^2+1.5^2}=2.5\\ \\mathrm{N\\,m}'},
+      {text:'Over a turn the oscillation averages to zero. Its square averages to half the squared amplitude. Work is 4π J, while heating at constant resistance and current proportional to torque depends on the mean square.',
+        math:'T_{\\rm rms}=\\sqrt{2^2+2.5^2/2}\\approx2.67\\ \\mathrm{N\\,m}'}
+    ]},
   ],
   worked:[
     {title:'Separate dead-center force from motor torque',prompt:'A 2 kg yoke with no spring or damping runs at constant crank speed 12 rad/s and radius 0.050 m. Find F, T and the horizontal reaction on the balanced crank at θ = 0 and 45°.',

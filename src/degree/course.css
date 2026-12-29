@@ -33,6 +33,26 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .reader .equation .katex{font-size:1.18em}
 .reader .degree-spread>aside{font-size:.95em}
 .reader [id]{scroll-margin-top:1rem}
+.reader .week-contents{gap:.17rem}
+.reader .week-contents>.mini{margin-bottom:.35rem}
+.reader .week-contents a{
+  display:grid;grid-template-columns:1.85rem minmax(0,1fr);align-items:baseline;
+  padding:.23em .2em .23em .54em;border-inline-start:3px solid transparent;
+  line-height:1.36;text-decoration:none;text-wrap:pretty
+}
+.reader .week-contents a::before{
+  content:"";font:500 .76rem/1 var(--mono);color:var(--gray);font-variant-numeric:tabular-nums
+}
+.reader .week-contents a[data-order]::before{content:attr(data-order) / ""}
+.reader .week-contents a[href="#examples"]{margin-top:.7rem}
+.reader .week-contents a.guided-link{color:var(--gray);font-size:.92em}
+.reader .week-contents a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+.reader .week-contents a[aria-current]{border-inline-start-color:currentColor;color:var(--oxide);font-weight:650}
+.reader .week-contents a[aria-current]::before{color:inherit}
+@media(max-width:840px){
+  .reader .degree-spread>aside .week-contents{flex-flow:column nowrap;gap:.21rem}
+  .reader .week-contents a{padding:.45em .12em .45em .5em}
+}
 .reader .sheet{min-width:0}
 .reader input[type=text],.reader textarea{min-width:0;width:100%}
 .reader input[type=text]{max-width:24rem}

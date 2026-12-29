@@ -69,6 +69,16 @@ export default {
         },
       ],
     },
+    {title:'Which forcing can the free mode accommodate?',steps:[
+      {text:'A dimensionless boundary problem has a free homogeneous shape X = cos x. Adding any multiple of this shape leaves both endpoint conditions unchanged. Can a uniform correction b make the specified load compatible?',
+        math:'-y\'\'-y=x+b,\\quad y\'(0)=0,\\quad y(\\pi/2)=0'},
+      {text:'Multiply by X, subtract y times the homogeneous equation and integrate. The boundary expression vanishes at the left because both slopes are zero and at the right because both values are zero.',
+        math:'\\int_0^{\\pi/2}(x+b)\\cos x\\,dx=\\left[yX\'-Xy\'\\right]_0^{\\pi/2}=0'},
+      {text:'The integral of x cos x is π/2 − 1 on this interval. The integral of cos x is one. Compatibility therefore requires b = 1 − π/2.'},
+      {text:'Check existence directly. A particular solution is −x − b. Adding sin x restores zero slope at the left. At the right this combination vanishes precisely for the correction just found.',
+        math:'y=-x-b+\\sin x+C\\cos x'},
+      {text:'If the correction is wrong, no choice of C can repair it. If it is right, every C works. A separate measurement such as the left value would select one solution.'}
+    ]},
   ],
   worked: [
     {

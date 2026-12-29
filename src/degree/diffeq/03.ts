@@ -74,6 +74,15 @@ export default {
         },
       ],
     },
+    {title:'Can a multiplier restore exactness?',steps:[
+      {text:'For M dt + N dy = 0, suppose the partials disagree. Try multiplying both terms by a nonzero function μ of y alone. Differentiating the new coefficients gives an equation for that multiplier.',
+        math:'\\mu\'M+\\mu M_y=\\mu N_t,\\qquad\\frac{\\mu\'}{\\mu}=\\frac{N_t-M_y}{M}'},
+      {text:'Where M is nonzero, this works if the right side depends on y alone, including a constant. Integrate with respect to y and exponentiate. A remaining dependence on t rules out this particular construction.'},
+      {text:'In dimensionless variables take M = 2ty and N = t²(1 + y) + 1 on t > 0, y > 0. The numerator is 2t(1 + y) − 2t = 2ty. The ratio is one, giving μ = exp(y).'},
+      {text:'Integrate the new t coefficient, then match the y coefficient. The resulting conserved function and its two derivatives are',
+        math:'F=e^y(t^2y+1),\\qquad F_t=e^yM,\\quad F_y=e^yN'},
+      {text:'Through (1, 1), select the level F = 2e. Its local slope is −Fₜ/Fᵧ = −2/3, agreeing with the original form. The multiplier stays positive, so that step preserves the curves.'}
+    ]},
   ],
   worked: [
     {

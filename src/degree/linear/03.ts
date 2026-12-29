@@ -44,6 +44,9 @@ export default {
           text: 'A map from n input coordinates to m output coordinates uses an m by n matrix. If the input coordinates have physical units, a column describes output per unit of the corresponding input.',
         },
         {
+          text: 'A calibration may use two independent planar commands u and v instead of unit steps. For a requested direction d, first solve au + bv = d. Then T(d) = aT(u) + bT(v). For an affine instrument, difference each output from the zero-input reading before forming the combination. Add the baseline back once.',
+        },
+        {
           text: 'A map is one-to-one when distinct inputs never give the same output. For a matrix this holds exactly when every column has a pivot, since two inputs agreeing in output differ by a solution of Ax = 0. A map is onto its full coordinate output space when every output is attainable. This holds exactly when every row has a pivot in the coefficient matrix, leaving no possible contradiction for any right side.',
         },
         {
@@ -63,11 +66,15 @@ export default {
           math: String.raw`(BA)_{ij}=\sum_{k=1}^m B_{ik}A_{kj}`,
         },
         {
+          text: 'The transpose Aᵀ takes column j of A as row j. Suppose a display forms a weighted sum of a reading vector y = Ax with weights w. The weight placed on xⱼ is the dot product of w with column j of A. Those input weights are exactly the entries of Aᵀw.',
+          math: String.raw`w^T(Ax)=(A^Tw)^Tx`,
+        },
+        {
           text: 'Composition is associative. Grouping a sequence differently is legitimate, but reversing its order can alter the map even for square matrices. Transposing a product reverses factor order.',
           math: String.raw`(BA)^T=A^T B^T`,
         },
         {
-          text: 'A fixed offset d gives an affine map Ax + d. A second stage By + c transforms the first offset too. The combined output is BAx + Bd + c.',
+          text: 'A fixed offset d gives an affine map Ax + d. A second stage By + c transforms the first offset too. The combined output is BAx + Bd + c. For the linear part, two inputs become indistinguishable if their difference is lost by A or if A sends their difference to a nonzero vector that B sends to zero. To test the second possibility, check what B does on outputs that A can actually produce.',
         },
       ],
     },

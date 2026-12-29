@@ -46,6 +46,13 @@ export default {
           text: 'For a thin lens in air the transmitted real-image side is opposite the incident side. For a mirror a real image forms back on the incident side. A converging element has positive focal length f. A diverging element has negative f.',
         },
         {
+          text: 'For a real object in front of a thin converging lens, trace a ray from its top through the lens center. In the ideal thin-lens model the ray continues straight. At a real image plane a distance dᵢ beyond the lens its signed height is −hₒdᵢ/dₒ. Now launch a parallel ray from the same point. It leaves the lens at height hₒ and crosses the axis at the far focus, so its height at the image plane is hₒ(1 − dᵢ/f). The two heights must agree for a focused image.',
+          math: String.raw`-\frac{d_i}{d_o}=1-\frac{d_i}{f}`,
+        },
+        {
+          text: 'If the outgoing rays diverge, extend their lines backward to the same signed intersection. At dₒ = f they are parallel and no finite image plane exists.',
+        },
+        {
           text: 'Similar triangles for the principal rays give the imaging relation and signed lateral magnification. A negative magnification means the image is inverted along the measured transverse axis.',
           math: String.raw`\frac1f=\frac1{d_o}+\frac1{d_i},\qquad m=\frac{h_i}{h_o}=-\frac{d_i}{d_o}`,
         },

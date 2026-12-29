@@ -15,6 +15,14 @@ export default {
       t('For a quasistatic ideal gas at constant temperature, p = mRT/V. Substituting this hyperbola into the work integral gives a logarithm. A straight chord between the endpoints lies above the curve during expansion.',String.raw`W_b=mRT\ln\frac{V_2}{V_1},\qquad \Delta U=0`),
       t('A more general empirical path has pVⁿ = C with a fixed exponent n. Integrating CV⁻ⁿ gives the endpoint expression below. It requires that both endpoint pairs satisfy the same path law.',String.raw`W_b=\frac{p_2V_2-p_1V_1}{1-n}\qquad(n\ne1)`),
       t('At n = 1 integrate separately to recover the logarithm. For n close to one, write p₂V₂ = p₁V₁ exp[(1 − n) ln(V₂/V₁)]. Since (exp z − 1)/z tends to one, the limiting work is p₁V₁ ln(V₂/V₁). Direct subtraction of nearby values can lose precision. Check that the result approaches the logarithmic limit smoothly.')),
+    {title:'When could a constant-load stroke have changed over?',steps:[
+      {text:'A gas expands quasistatically from 30 to 80 L. Its pressure falls from 350 to 210 kPa absolute. A work meter reports 14.5 kJ delivered. Could a regulator have held the initial pressure for part of the expansion before letting it fall linearly with volume?'},
+      {text:'A straight line over the entire stroke would average 280 kPa. It would give only 14.0 kJ since a kilopascal times a liter is one joule.',
+        math:'W_{\\rm chord}=\\tfrac12(350+210)(80-30)=14{,}000\\ \\mathrm J'},
+      {text:'Let a be the liters swept under constant pressure. The remaining 50 − a liters still average 280 kPa. Solve for the changeover using the two areas.',
+        math:'350a+280(50-a)=14{,}500,\\qquad a=7.14\\ \\mathrm L\\ \\text{approximately}'},
+      {text:'The switch near 37.14 L falls inside the stroke. At 55 L this path predicts about 291.7 kPa. A sensor there could reject this candidate. The measured work alone cannot confirm the regulator history.'}
+    ]},
     s('Separate the thermal condition from the path fit',
       t('Adiabatic means zero heat transfer. For a fixed mass of ideal gas with constant heat capacities, an internally reversible adiabatic process with only pressure work obeys pVᵏ = constant, with k = cp/cv.'),
       t('To obtain the relation, combine mcv dT = −p dV with the ideal equation. Divide by mcvT and integrate. Since R/cv = k − 1, the volume and temperature ratios satisfy',String.raw`\frac{T_2}{T_1}=\left(\frac{V_1}{V_2}\right)^{k-1}`),

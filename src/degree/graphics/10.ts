@@ -18,7 +18,14 @@ export default {
     s('Verify more than the shaded model',
       t('A solid model can rebuild while quietly losing a through passage or moving a pattern. After every key edit, inspect a section, count bodies and compare a few critical dimensions against the brief. Repeat the checks at limiting parameter combinations.'),
       t('Compare the mass reported by the model with a hand estimate using an explicitly assigned density. Treat removals as a union of voids. Where two cuts overlap, subtracting both full volumes removes their intersection twice.',String.raw`V_{\rm final}=V_0-V_1-V_2+V_{1\cap2},\qquad m=\rho V_{\rm final}`),
-      t('Fillets, chamfers and tiny reliefs can be deliberately suppressed for an ideal check. State which geometry the estimate includes. A match in volume cannot detect a hole moved sideways while keeping its size.'))
+      t('Fillets, chamfers and tiny reliefs can be deliberately suppressed for an ideal check. State which geometry the estimate includes. A match in volume cannot detect a hole moved sideways while keeping its size.')),
+    {title:'When the end condition survives but the part fails',steps:[
+      {text:'A blind service pocket must leave a 3 mm floor in plates ranging from 11 to 15 mm thick. A transverse drilled passage has radius 1.5 mm and its axis is 5 mm above the underside. In plan the passage crosses the pocket. The drawing requires at least 0.8 mm of wall between the two voids.'},
+      {text:'Reference the floor from the underside. The pocket removes material above 3 mm. The circular passage extends from 3.5 to 6.5 mm above the same face. The model can rebuild for every plate thickness while the two cuts communicate.'},
+      {text:'For a closed passage below the pocket, the pocket floor must lie at least 7.3 mm above the underside. The 3 mm floor and the specified passage cannot coexist at this location.',
+        math:'f_{\\min}=5+1.5+0.8=7.3\\ \\mathrm{mm}'},
+      {text:'A through-depth edit cannot solve this conflict. Move the passage in plan, change the required floor, or take the conflict back to the design owner. Verify that the revised geometry still meets its other interface requirements.'}
+    ]}
   ],
   worked:[
     ex('A missing shoulder','A cylindrical recess has diameter 12 mm and depth 5 mm, concentric with a diameter 6 mm through hole in a 10 mm plate. How much material is removed?',[

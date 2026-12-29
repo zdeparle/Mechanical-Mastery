@@ -18,7 +18,13 @@ export default {
     s('Use an envelope to bound the wait',
       t('For a confirmed upper envelope A exp(−σt), find a time after which the magnitude stays under a positive limit b. A single zero crossing gives no such guarantee.',String.raw`t_s=\max\left(0,\frac{\ln(A/b)}{\sigma}\right),\quad A>0,\quad \sigma>0`),
       t('For a decay bound maintained over the whole interval, require A exp(−σt) ≤ b. Taking logs gives σt ≥ ln(A/b). If the initial amplitude is uncertain, use the largest supported amplitude and smallest supported decay rate. A sampled maximum may underestimate the continuous envelope. Include phase and measurement bandwidth in the argument.'),
-      t('Insert any settling delay into the actual motion timeline. A longer wait can reduce ringdown yet leave insufficient time for file completion. Confirm whether the disturbance occurs before or after the part of the image that matters.'))
+      t('Insert any settling delay into the actual motion timeline. A longer wait can reduce ringdown yet leave insufficient time for file completion. Confirm whether the disturbance occurs before or after the part of the image that matters.')),
+    {title:'Find the equilibrium that the peak ratios require',steps:[
+      {text:'Three equally spaced, successive positive peaks read 90, 62 and 48 µm on a probe whose zero is unknown. Suppose the signal is a single decaying mode plus a fixed equilibrium c. Each successive excursion above c keeps the same fraction r.'},
+      {text:'Subtract neighbors so the equilibrium drops out. The second drop is half the first. Use that ratio to recover the equilibrium from the first two readings.',
+        math:'r=\\frac{62-48}{90-62}=0.5,\\qquad c=\\frac{62-90r}{1-r}=34\\ \\mathrm{\\mu m}'},
+      {text:'The excursions are 56, 28 and 14 µm. Predict a fourth reading of 41 µm before viewing it. If the two drops were both close to the probe resolution, their ratio would be unreliable. Request a longer trace or a separate equilibrium reading.'}
+    ]}
   ],
   worked:[
     ex('Identify one mode','Two positive peaks two cycles apart are 100 and 50 µm separated by 0.100 s. Estimate damped frequency and decay rate.',[

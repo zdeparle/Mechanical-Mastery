@@ -21,6 +21,8 @@ export default {
     {title:'Compare geometric and actuator limits',steps:[
         {text:'A singular value decomposition describes how J stretches orthogonal unit directions. For a full-row-rank task the smallest singular value gives the smallest principal semiaxis of the velocity ellipsoid produced by a unit ball of joint rates. The ratio of largest to smallest is a condition number.'},
         {text:'Choose scales before mixing metres with radians or prismatic and revolute joints. Geometry alone can obscure different actuator limits. Independent bounds on each joint rate define a box, whose image under J generally differs from a velocity ellipsoid.'},
+        {text:'In a scaled pose suppose J maps two revolute rates to Cartesian velocity in m/s as shown. The columns are perpendicular with equal length √0.08 m/rad. A unit ball of joint rates maps to a disk of radius √0.08 m/s.',math:String.raw`J=\begin{bmatrix}0.2&0.2\\0.2&-0.2\end{bmatrix}`},
+        {text:'Now use independent rate limits of 1 and 2 rad/s. Pure +x motion requires equal rates, so using (1, 1) attains 0.40 m/s. A request of 0.60 m/s would require (1.5, 1.5). Clipping only the first rate gives velocity (0.50, −0.10) m/s and changes the direction. Scaling both by two thirds preserves the line.'},
         {text:'For a square nonsingular map and a desired unit direction d, solve Jr = d. At task speed v ≥ 0 the joint rates are vr. Assuming symmetric rate limits, divide each joint limit by its own |rᵢ| and take the smallest resulting speed. A joint with rᵢ = 0 imposes no restriction here.',math:String.raw`v_{\max}=\min_{i:\,r_i\ne0}\frac{\dot q_{i,\max}}{|r_i|}`},
       ]},
   ],

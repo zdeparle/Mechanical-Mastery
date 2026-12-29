@@ -5,7 +5,7 @@ export default {
   id:'13', title:'Electrochemistry and corrosion',
   question:'A meter records a small steady corrosion current. Can it tell you how deep the worst pit is?',
   goals:['Balance electrons between oxidation and reduction.','Calculate reversible cell voltage from reduction potentials and activities.','Convert a current history to a conditional metal loss and explain its spatial limits.'],
-  needs:['Balanced reactions and Gibbs energy.','Current as charge per time.'],
+  needs:['Balanced reactions and Gibbs energy.','Read the area of a rectangle or trapezoid from a graph.'],
   sections:[
     s('Trace two conducting paths',
       t('Oxidation releases electrons at an anode. Reduction accepts them at a cathode. Electrons can travel through connected metal while ions carry charge through a conducting solution. Both processes can occur on different regions of a single wetted metal surface.'),
@@ -16,9 +16,10 @@ export default {
       t('Here z is the number of moles of electrons per mole of reaction as written and F ≈ 96,485 C/mol. At the current composition use ΔᵣG = −zFE. Substitute this and the standard-state relation into ΔᵣG = ΔᵣG° + RT ln Q, then divide by −zF. The negative sign puts the logarithmic correction below the standard voltage when Q exceeds one.',String.raw`E=E^\circ-\frac{RT}{zF}\ln Q`),
       t('A positive reversible voltage favors the written reaction under the stated conditions. Current under load additionally depends on reaction kinetics, electrical resistance, surface films and transport. A voltage ranking cannot establish a corrosion rate.')),
     s('Integrate the current before inferring damage',
+      t('One ampere is one coulomb per second. Charge passed over an interval is the area under the current record. A constant interval contributes current times duration. For a linear change use the mean of the two end currents times the duration. For instance a linear fall from 9 to 3 mA over 40 s contributes 6 mA × 40 s = 240 mC, or 0.240 C.'),
       t('Take I(t) as the nonnegative anodic current and q as its time integral. Let η be the fraction of this total charge due to dissolution. For the mass calculation use z electrons per metal atom. For example, the divalent reaction above uses z = 2 here even though four electrons transfer in the combined equation. Dividing ηq by zF gives moles of metal.',String.raw`q=\int I(t)\,dt,\qquad m=\frac{\eta M q}{zF}`),
       t('Mass divided by density gives volume. If that loss is uniform over a known area, divide volume by area to estimate mean thickness lost. A localized pit can be substantially deeper. A mass estimate has no information about the distribution without a geometry assumption.'),
-      t('The algebra needs the partial current for dissolution or a justified efficiency. A terminal current of zero can hide simultaneous oxidation and reduction on the same part. A field assessment needs surface observations and relevant environmental data.'))
+      t('The algebra needs the partial current for dissolution or a justified efficiency. If efficiency changes from interval to interval, multiply each interval’s charge by its own efficiency before summing. An elapsed-time average of efficiencies can miscount the charge when the current also changes. A terminal current of zero can hide simultaneous oxidation and reduction on the same part. A field assessment needs surface observations and relevant environmental data.'))
   ],
   worked:[
     ex('Combine tabulated values','A model cell has cathode and anode reduction potentials +0.34 V and −0.76 V under standard conditions. Two electrons transfer per reaction. Use F = 96,485 C/mol. Find the standard cell voltage and molar reaction Gibbs energy for the stated direction.',[

@@ -18,7 +18,15 @@ export default {
     s('Add internal power and a trip temperature',
       t('With constant input power P and the same linear losses, use C dT/dt = P − H(T − T∞). The equilibrium shifts to Teq = T∞ + P/H. Subtract that equilibrium to recover the same homogeneous equation.'),
       t('Before solving for a threshold, check that it lies strictly between the initial and equilibrium values. Otherwise a finite positive crossing may not exist.',String.raw`t_{\rm limit}=-\tau\ln\left(\frac{T_{\rm limit}-T_{\rm eq}}{T_i-T_{\rm eq}}\right)`),
-      t('Two different time constants inferred from early and late data can signal changing convection, radiation, internal gradients or extra thermal masses. A good fit to the first second alone does not validate a long-duration trip estimate.'))
+      t('Two different time constants inferred from early and late data can signal changing convection, radiation, internal gradients or extra thermal masses. A good fit to the first second alone does not validate a long-duration trip estimate.')),
+    {title:'How can one switch event identify two thermal properties?',steps:[
+      {text:'A lumped test block cools in 25 °C air. At 45 °C its slope is −0.20 K/s. Switching on a 60 W heater changes the slope immediately to +0.10 K/s. Assume negligible sensor lag, a well-mixed block and the same linear loss coefficient G on both sides of the switch.'},
+      {text:'The block temperature is continuous. Subtract the two instantaneous balances. The unknown heat loss cancels because it depends only on the unchanged temperature gap.',
+        math:'C[0.10-(-0.20)]=60,\\qquad C=200\\ \\mathrm{J/K}'},
+      {text:'Before switching, the block loses 40 W across a 20 K gap. Thus G = 2 W/K, giving a 100 s time constant. The powered equilibrium is 55 °C.',
+        math:'T(t)=55-10e^{-t/100}\\quad (^\\circ\\mathrm C,\\ t\\ \\mathrm{in\\ s})'},
+      {text:'Reserve a later reading for validation. The predicted crossing of 50 °C is at 100 ln 2 ≈ 69.3 s. A steady mismatch would challenge the assumed heater power or loss model.'}
+    ]}
   ],
   worked:[
     ex('Screen a probe bead','A spherical sensor bead has radius 1.5 mm, conductivity 10 W/(m·K) and h = 500 W/(m²·K). Its whole surface is exposed. Estimate Bi.',[

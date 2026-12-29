@@ -29,6 +29,14 @@ export default {
       {text:'A planar cut gives at most three independent equations. For example, retain the left piece and let two cut members meet on the lower chord at P. The only other load is a support reaction R acting upward a distance d to the left of P. If the third member lies a height h above P and pulls horizontally right with tension T, moment balance gives −Rd − Th = 0. Thus this upper member is in compression when R > 0. Take moments at the intersection of two cut-force lines to remove both. If two members are parallel, a force balance perpendicular to them can isolate the third.'},
       {text:'Three concurrent unknown lines provide no independent moment about their common intersection. A cut through more than three unknowns can still yield one useful force if a projection or moment removes all the others. Choose the cut for the unknown you need.'},
     ]},
+    {title:'Separate two parallel bars in a section cut',steps:[
+      {text:'Cut three bars above the lower portion of a stable pin-jointed truss. On the retained portion the two outer bars pull up at (0, 0) and (2, 0) if in tension. The middle bar pulls along (3, 4)/5 at (0.50, 0). Take tension positive. Call the outer forces L on the left and R on the right, and the diagonal force D. All coordinates are in meters with y upward.'},
+      {text:'The only known loads are 6 kN left at (0, −1) and 8 kN down at (1, −0.50), both at joints. Neither outer bar carries any horizontal load. Solve horizontally first, then add the vertical components. Use kilonewtons.',
+        math:'\\tfrac35D=6\\quad\\Rightarrow\\quad D=10,\\qquad L+R+\\tfrac45D=8'},
+      {text:'The diagonal already carries the required 8 kN upward, leaving L + R = 0. The two outer bars can still form a couple. About the origin the leftward force below it turns clockwise. Take counterclockwise positive.',
+        math:'2R+0.50(8)-1(6)-1(8)=0'},
+      {text:'The right bar is in 5 kN tension and the left in 5 kN compression. Their 10 kN·m couple balances the remaining clockwise moment. If the left bar were a cable, this solution would demand a push it cannot provide.'}
+    ]},
   ],
   worked:[
     {title:'Solve the peak joint first',prompt:'A triangular roof truss has a 6 m base and a peak 4 m above its midpoint. A 10 kN downward force acts at the peak. A pin and a vertical roller support the base ends. Find the two sloping member forces and the horizontal tie force.',steps:[

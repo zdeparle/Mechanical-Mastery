@@ -11,6 +11,15 @@ export default {
       t('A Lagrangian description follows a marked parcel and records its position over time. An Eulerian description gives the velocity at each point and time. An ideal tracer moves with the local fluid velocity, so a velocity field supplies a differential equation for its trajectory.',String.raw`\frac{d\mathbf{x}_p}{dt}=\mathbf{u}(\mathbf{x}_p(t),t)`),
       t('A pathline traces one parcel through time. A streakline joins the parcels that have passed through one injection point. A streamline is everywhere tangent to the instantaneous velocity field. With steady flow the three trace the same geometric curves wherever trajectories are well defined.'),
       t('In two dimensions a streamline satisfies dy/dx = v/u where u is nonzero. Hold time fixed while integrating. At a stagnation point the tangent cannot be obtained by dividing two zero components.')),
+    {title:'Which curve will the dye camera record?',steps:[
+      {text:'A planar test field has u = 1 and v = t − 2x in SI units. From t = 0 a nozzle continuously releases tracers at the origin. Compare three records at x = 1 m. The camera takes a snapshot at t = 2 s.'},
+      {text:'The first tracer has x = t. Along its path v = −t, so its earlier track at x = 1 m passes through y = −0.50 m.',
+        math:'y(t)=\\int_0^t(-s)\\,ds=-t^2/2'},
+      {text:'For a streamline through the nozzle, freeze time at 2 s. Integrating the slope from the nozzle gives y = 1 m at x = 1 m.',
+        math:'\\frac{dy}{dx}=2-2x,\\qquad y=2x-x^2'},
+      {text:'The visible streak at x = 1 m belongs to a later tracer. Its travel time is 1 s, so it left at t = 1 s. Its height in the photograph is 0.50 m.',
+        math:'x=t-1,\\qquad y(2)=\\int_1^2[t-2(t-1)]\\,dt'}
+    ]},
     s('Differentiate along the moving parcel',
       t('A parcel encounters a change because the field evolves at a fixed point and because the parcel moves to a new point. Applying the chain rule to its velocity gives local and convective acceleration.',String.raw`\mathbf{a}=\frac{D\mathbf{u}}{Dt}=\frac{\partial\mathbf{u}}{\partial t}+(\mathbf{u}\cdot\nabla)\mathbf{u}`),
       t('For planar flow the x component contains both u times the x derivative of u and v times the y derivative of u. Keep the coefficient on each directional derivative even if the component being differentiated is the other one.',String.raw`a_x=\partial_t u+u\,\partial_x u+v\,\partial_y u`),

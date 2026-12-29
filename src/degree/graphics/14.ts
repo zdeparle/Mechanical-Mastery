@@ -18,7 +18,15 @@ export default {
     s('Close the review with a decision',
       t('Use a short record for each requirement. State the target, how it was checked, the calculated or observed range and the disposition. Attach a revision to the evidence. A retest after a design change should still be traceable to the earlier finding.'),
       t('For a failed clearance, quantify the minimum geometric change and recheck neighboring constraints. For missing evidence, specify the measurement or analysis needed and who would accept it. Distinguish a proposed change from an approved release.'),
-      t('The final exercise is a paper design review. An inspector could use your package to plan a check. It supplies no certification of load capacity, fastening integrity or safe operation on physical equipment.'))
+      t('The final exercise is a paper design review. An inspector could use your package to plan a check. It supplies no certification of load capacity, fastening integrity or safe operation on physical equipment.')),
+    {title:'Decide what an incomplete sweep proves',steps:[
+      {text:'An inspection record gives clearances of 0.70, 0.46 and 0.58 mm at arm angles 0°, 20° and 40°. The required clearance is at least 0.30 mm everywhere on that interval. Allow up to 0.03 mm of error in either direction per reading. An independent geometry check bounds the magnitude of the clearance slope by 0.016 mm per degree.'},
+      {text:'The nearest reading is at most 10° away. Even the smallest reading can overstate clearance by 0.03 mm, and motion can remove 0.16 mm more between a station and the nearest measurement.',
+        math:'g\\ge 0.46-0.03-10(0.016)=0.27\\ \\mathrm{mm}'},
+      {text:'That quick bound alone cannot certify the sweep. Use both neighbors. On any span the clearance lies above two descending bounds drawn inward from the endpoints. Where they intersect, the larger of the two bounds is smallest.',
+        math:'g_{\\min}\\ \\ge\\ \\frac{g_L+g_R-0.32}{2}-0.03'},
+      {text:'The bounds meet at 17.5° in the first interval and 26.25° in the second. The corresponding clearances are at least 0.39 and 0.33 mm. The intersections lie within their intervals because each endpoint difference is smaller than 0.32 mm. The sharper bound supports this clearance requirement throughout the sweep, with 0.03 mm to spare. Keep the slope evidence with the record.'}
+    ]}
   ],
   worked:[
     ex('A diameter and a position error','The smallest bore is 10.080 mm, the largest fixed pin is 10.000 mm and a fixed Ø0.060 mm position tolerance locates the bore. Ideal cylinders remain parallel. Is a 0.015 mm radial gap guaranteed?',[

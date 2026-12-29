@@ -18,7 +18,15 @@ export default {
     s('Include machines and irreversible losses',
       t('Write the section balance for steady incompressible flow with one inlet and one outlet. Use positive pump head added, turbine head removed and loss head dissipated. Include kinetic correction factors when the profile matters.',String.raw`\frac{p_1}{\rho g}+\alpha_1\frac{U_1^2}{2g}+z_1+h_p=\frac{p_2}{\rho g}+\alpha_2\frac{U_2^2}{2g}+z_2+h_t+h_L`),
       t('The useful hydraulic power of a pump is ρgQhp. With hydraulic-output-to-shaft-input efficiency η, required shaft power is ρgQhp/η. A motor efficiency would enter separately if electrical demand is requested.'),
-      t('Choose stations where terms are known. Two large open reservoirs have nearly zero surface speeds and equal air pressures. A free jet also has atmospheric pressure, but its exit kinetic energy can dominate the balance.'))
+      t('Choose stations where terms are known. Two large open reservoirs have nearly zero surface speeds and equal air pressures. A free jet also has atmospheric pressure, but its exit kinetic energy can dominate the balance.')),
+    {title:'Can a passive diffuser beat a mean-speed estimate?',steps:[
+      {text:'A horizontal diffuser steadily carries oil of density 800 kg/m³. The inlet profile is fully developed laminar flow in a circular tube with mean speed 2 m/s. The outlet is nearly uniform at 1 m/s. Pressure rises by 2.0 kPa. There is no shaft. Take g = 9.81 m/s².'},
+      {text:'For the inlet use the energy factor 2. At the outlet use 1. Multiply the mechanical head balance by specific weight to compare with pressure readings.',
+        math:'\\Delta p_{\\rm available}=\\tfrac12(800)[2(2^2)-1(1^2)]=2800\\ \\mathrm{Pa}'},
+      {text:'After the static pressure recovery the remaining 800 Pa represents dissipation. The positive loss is consistent with passive operation.',
+        math:'h_L=\\frac{2800-2000}{800(9.81)}\\approx0.102\\ \\mathrm m'},
+      {text:'If both stations were treated as uniform, slowing the oil would release just 1200 Pa. That model would falsely suggest the diffuser adds mechanical energy.'}
+    ]}
   ],
   worked:[
     ex('Read the two ports','A Pitot-static instrument in water of density 1000 kg/m³ sees a 4.50 kPa difference. Ignore elevation and losses. Find the local speed.',[

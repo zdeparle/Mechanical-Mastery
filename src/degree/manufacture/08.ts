@@ -22,6 +22,12 @@ export default {
         {text:'An average thickness follows immediately. This thin-sheet calculation uses developed area along the middle surface and neglects curvature corrections through the thickness. Local thickness depends on the order of contact, slip and stretch. A region that touches the mold early may stop stretching while a neighboring wall continues to thin.',math:String.raw`\bar t_f=\frac{A_0t_0}{A_f}`},
         {text:'Marking a grid on a trial sheet links a final patch to its starting area. A measured area expansion of four predicts roughly one quarter of the starting thickness for that patch. Compare the estimate with section measurements near radii and corners.'},
       ]},
+    {title:'Thickness follows a patch of material',steps:[
+      {text:'A hot sheet starts 2.4 mm thick. A 20 mm by 15 mm material patch stretches to 32 mm by 18 mm on one face of the mold. A neighboring patch of the same initial dimensions ends at 24 mm by 20 mm. Each deforms uniformly into a rectangle on a flat region. Assume constant density and follow the same material points.'},
+      {text:'Conserve each patch’s volume separately. The first covers 576 mm² and the second covers 480 mm². They started with 720 mm³ apiece.',
+        math:'t_1=\\frac{720}{576}=1.25\\ \\mathrm{mm},\\qquad t_2=\\frac{720}{480}=1.50\\ \\mathrm{mm}'},
+      {text:'The combined volume divided by combined area gives about 1.36 mm. A 1.30 mm local requirement would appear to pass on that average while the first patch fails. A marked grid on a trial sheet lets the inspection refer back to the original material.'}
+    ]},
   ],
   worked:[
     {title:'Two different pitches in one lid',prompt:'A rectangular lid needs final locator pitches of 100 and 60 mm in two orthogonal directions. Matched coupons measured after conditioning show shrinkages of 1.2 and 0.6 percent measured from the mold. Estimate cavity pitches and test one common scale factor.',

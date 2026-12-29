@@ -18,7 +18,13 @@ export default {
     s('Rebuild the expected queue',
       t('Suppose 70% of incoming sheets are clean and the others are faint. If the trial used half of each, the raw trial mean describes the wrong mix. Weight each class mean by its anticipated share.',String.raw`\bar t_{\mathrm{queue}}=\sum_j w_j\bar t_j,\qquad\sum_j w_j=1`),
       t('Use the share of accepted jobs when each job time already includes its retries. If the class counts refer to attempts, reconstruct the accepted jobs first. The denominator determines what the estimate predicts.'),
-      t('Preserve one consecutive block for a later check against the prediction. Choosing the procedure and reporting its improvement on the same small block can make a weak procedure look unusually good.'))
+      t('Preserve one consecutive block for a later check against the prediction. Choosing the procedure and reporting its improvement on the same small block can make a weak procedure look unusually good.')),
+    {title:'Separate the effect of familiarity',steps:[
+      {text:'A pilot compares two methods on fresh copies of equally difficult sheets. In one group the old method runs first. The new method saves 14 s on average. Another group reverses the order and the new method saves only 2 s. Savings always mean old time minus new time.'},
+      {text:'Suppose the second attempt earns the same practice benefit b in each sequence. If the method alone saves d, practice helps the new method in the first sequence and helps the old one in the second.',
+        math:'d+b=14,\\qquad d-b=2'},
+      {text:'Adding cancels the order term. The model puts the method saving at 8 s and practice at 6 s. A learning effect that depends on which method comes first could produce a different split. Randomize the two orders and record fatigue and prior experience before interpreting this as a method effect.'}
+    ]}
   ],
   worked:[
     ex('Analyze four pairs','Four independent illustrative reductions in review time are 4, 8, 8 and 12 s. Estimate the mean and its standard error.',[

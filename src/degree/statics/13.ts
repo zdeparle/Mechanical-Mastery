@@ -28,6 +28,15 @@ export default {
       {text:'The two-argument arctangent takes the signed vertical component first and horizontal component second to preserve the quadrant. If both arguments vanish, every direction has the same moment. Otherwise the extremes are',math:String.raw`I_{\max,\min}=\frac{I_x+I_y}{2}\pm\sqrt{\left(\frac{I_x-I_y}{2}\right)^2+I_{xy}^2}`},
       {text:'The sum of principal moments equals the original polar moment. Neither principal area moment can be negative. A negative result suggests a unit, offset or subtraction error.'},
     ]},
+    {title:'Which principal axis gives the smaller radius?',steps:[
+      {text:'Suppose a section of area 12 cm² has centroidal moments Iₓ = 40 cm⁴, Iᵧ = 70 cm⁴ and positive product Iₓᵧ = 20 cm⁴. Which axis gives the smaller radius of gyration?'},
+      {text:'The mean moment is 55 cm⁴. The rotating terms give a variation of amplitude 25 cm⁴ because 15² + 20² = 25². Thus the extreme moments are 80 and 30 cm⁴. To find the larger one, the cosine and sine must point along the coefficient pair (−15, −20).',
+        math:'I_{x\'}=55-15\\cos 2\\theta-20\\sin 2\\theta\\quad\\mathrm{in\\ cm^4}'},
+      {text:'The maximizing double angle is about −126.87°, giving θ ≈ −63.43°. The smaller moment lies a quarter turn away, at θ ≈ +26.57°. A one-argument arctangent of 20/15 would skip the quadrant check and could swap the labels.'},
+      {text:'Test the smaller direction directly. Its double angle has cosine 0.6 and sine 0.8, giving 55 − 9 − 16 = 30 cm⁴. A radius of gyration k places the whole area at a distance giving this same moment.',
+        math:'Ak^2=I_{\\min}\\quad\\Longrightarrow\\quad k=\\sqrt{30/12}\\,\\mathrm{cm}\\approx1.58\\,\\mathrm{cm}'},
+      {text:'This radius describes the spread of area about a centroidal axis. Using mass in the denominator would mix an area property with a different kind of inertia.'}
+    ]},
   ],
   worked:[
     {title:'Shift the axis to the bottom of a rectangle',prompt:'A flat section is 20 mm wide and 60 mm deep. Find the second moment about its bottom edge by direct integration and by shifting from the centroid.',steps:[

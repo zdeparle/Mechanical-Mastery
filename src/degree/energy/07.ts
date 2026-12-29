@@ -18,7 +18,14 @@ export default {
     s('Test each constraint in its own location',
       t('Require a minimum evaporator pinch ΔTp and a stack temperature no lower than Tmin. With no firing the two resulting upper bounds on steam rate are',String.raw`\dot m_s\le\min\!\left[\frac{C_g(T_{g,i}-T_{\rm sat}-\Delta T_p)}{h_4-h_2},\frac{C_g(T_{g,i}-T_{\min})}{h_4-h_1}\right]`),
       t('A separate hot-end requirement compares inlet gas and final steam temperatures. Check the economizer cold end against feedwater temperature too. These energy and temperature tests can rule out a demand. They cannot prove the installed area or pressure drop is satisfactory.'),
-      t('When the gas turbine unloads, both gas flow and exhaust temperature can change. A design-point steam fraction should not be carried unchanged into that new condition.'))
+      t('When the gas turbine unloads, both gas flow and exhaust temperature can change. A design-point steam fraction should not be carried unchanged into that new condition.')),
+    {title:'Can reducing steam rate fix a short hot-end approach?',steps:[
+      {text:'In a steady counterflow recovery unit, gas enters at 520 °C with capacity rate 20 kW/K. Steam delivery is 2 kg/s at 500 °C. Heating through evaporation and superheat takes 2400 kJ/kg from saturated liquid at 250 °C. The economizer needs another 600 kJ/kg. Neglect losses. Require 20 K at the evaporator pinch, 160 °C minimum stack and 30 K at the hot end.'},
+      {text:'Walk downstream from the gas inlet. Subtract the two high-temperature duties together, then subtract the economizer duty.',
+        math:'T_{g,e}=520-2(2400)/20=280\\,^\\circ\\mathrm C,\\qquad T_{\\rm stack}=280-2(600)/20=220\\,^\\circ\\mathrm C'},
+      {text:'The evaporator gap is 30 K and the stack clears its limit. At the steam outlet the local gap is only 520 − 500 = 20 K.'},
+      {text:'Reducing steam flow raises the pinch and stack temperatures. With both inlet gas and final steam temperatures fixed it leaves that last 10 K shortfall intact. The hot end alone requires gas entering at 530 °C or above.'}
+    ]}
   ],
   worked:[
     ex('Estimate plant efficiency','A gas cycle converts 36% of the fuel energy to net power. Recovery captures 75% of the remainder. A steam loop converts 30% of that recovered energy to net power. Assume no other fuel input. Find the combined net efficiency and account for the remaining energy.',[

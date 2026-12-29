@@ -18,6 +18,13 @@ export default {
         {text:'The signed force history also identifies the maximum load difference between belt spans. If a tensioning model maintains a constant sum S, the lowest tension follows from the largest difference magnitude. An impossible negative result signals loss of the assumed tensile load path.',math:String.raw`T_{\rm low}=\frac{S-|\Delta T|}{2}`},
         {text:'Distinguish stresses repeated within one build from variation across builds. A probe spring sees one installed compression and a repeated stroke. A bolted mount sees one retained preload and repeated duty loads. Use the sensitive end of each input interval for each individual screen.'},
       ]},
+    {title:'Can extra belt tension cure slip without overloading the shaft?',steps:[
+      {text:'An ideal tensioner holds the total span force S constant while a carriage demands up to 140 N of tension difference in either direction. Both spans pull toward the same side of a centered pulley. Each simple bearing may carry 205 N radially in this exercise. Ignore other loads.'},
+      {text:'A supplied flat-belt model limits the ratio of larger to smaller tension to 2.0. The low span must remain in tension. Express the traction constraint using the largest absolute difference.',
+        math:'\\frac{S+140}{S-140}\\le2,\\qquad S>140\\ \\mathrm N'},
+      {text:'Traction requires at least 420 N total. Equal bearing reactions limit S to 410 N. Raising pretension alone cannot close the gap. At the traction boundary the span forces are 280 and 140 N, giving 210 N per bearing.'},
+      {text:'If a revised wrap can support a verified ratio of 2.2, the required sum drops to 1120/3 N. At S = 390 N the spans carry 265 and 125 N and each bearing carries 195 N. Reversal exchanges the spans. The new wrap must still preserve the assumed pull directions or the bearing calculation changes.'}
+    ]},
     {title:'Write the decision so another engineer can challenge it',steps:[
         {text:'State what passed under the model, what failed and what still needs evidence. A zero predicted reserve is particularly sensitive to rounding, load sharing, friction assumptions and measurement limits. Avoid treating several equalities as an independent reliability calculation.'},
         {text:'Specify a test sequence that spans the relevant states. For a reversal, record motor angle, output displacement and relative motion across any friction joint at common times. At dwell, measure seating force and the actual endpoint location under the working load.'},

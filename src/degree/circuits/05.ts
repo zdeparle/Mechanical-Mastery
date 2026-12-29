@@ -18,7 +18,15 @@ export default {
     s('Draw the circuit twice',
       t('Before a switch changes, use the stated history. For a settled DC circuit treat an ideal capacitor as an open branch and an ideal inductor as a short when finding terminal voltage and branch current. Record those two state variables with their reference signs.'),
       t('Immediately afterward carry those values into the new connections. At that instant represent the capacitor by its known voltage and the inductor by its known current. Solve for the other quantities and the initial slopes before considering the long-time behavior.'),
-      t('An ideal switch that forces unequal ideal capacitor voltages together, or interrupts inductor current with no path, can demand an impulse. Include appropriate resistance, stray capacitance or another physical mechanism before claiming a finite peak.'))
+      t('An ideal switch that forces unequal ideal capacitor voltages together, or interrupts inductor current with no path, can demand an impulse. Include appropriate resistance, stray capacitance or another physical mechanism before claiming a finite peak.')),
+    {title:'What is conserved when the lower plates sit at different voltages?',steps:[
+      {text:'In a circuit model the upper plates of two ideal capacitors connect through a positive resistor and nowhere else. Initially the 3 μF upper node is at 8 V and the 6 μF upper node at 1 V. An ideal supply holds their lower plates at +2 V and ground respectively. Let the circuit settle.'},
+      {text:'The two upper plates together retain their charge. Their final potentials agree, but their capacitor voltages differ. Use microfarads and volts.',
+        math:'3(8-2)+6(1)=3(V-2)+6V,\\qquad V=10/3\\ \\mathrm V'},
+      {text:'The first upper plate falls from 18 to 4 μC. Its lower plate gains 14 μC from the 2 V supply. The supply therefore delivers 28 μJ.',
+        math:'E_{\\rm field,i}=57\\ \\mathrm{\\mu J},\\qquad E_{\\rm field,f}=\\tfrac32(4/3)^2+3(10/3)^2=36\\ \\mathrm{\\mu J}'},
+      {text:'The resistor dissipates 57 + 28 − 36 = 49 μJ. Counting only the decrease in field energy would miss the work of keeping one lower plate above ground.'}
+    ]}
   ],
   worked:[
     ex('Charge a sensor input','A 10 μF ideal capacitor starts at 1 V. A constant 3 mA enters the positive plate for 5 ms. Find the final voltage and increase in stored energy.',[

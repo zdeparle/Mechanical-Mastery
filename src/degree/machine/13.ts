@@ -19,6 +19,13 @@ export default {
         {text:'This confidence procedure concerns repeated sampling under stated assumptions. It cannot assign the probability that a particular installed unit will last forever. An observed failure requires the full binomial calculation or a revised model.'},
         {text:'Repeated cycles on one specimen can provide valuable endurance evidence while sharing its material, assembly and accumulated wear. Counting each cycle as another independently manufactured unit would ignore those shared conditions.'},
       ]},
+    {title:'What if the test plan allows one failure?',steps:[
+      {text:'Suppose a plan will accept at most one mission failure among n independent, representative assemblies. Each attempts one identical mission. Choose n in advance so a process with success probability 0.90 has at most a 5% chance to pass. A smaller success probability makes passing even less likely.'},
+      {text:'At the boundary, all successes have probability 0.90 to the power n. With exactly one failure, any of the n units can be the exception. Add the mutually exclusive events.',
+        math:'P_{\\rm pass}=0.90^n+n(0.10)(0.90)^{n-1}'},
+      {text:'At 45 assemblies this is 0.05237. At 46 it is 0.04800. Adding another trial cannot turn two failures into one, so 46 is the smallest fixed count meeting the condition.'},
+      {text:'This plan treats one failure as an observation requiring investigation. Deleting it and applying the zero-failure formula to the survivors would overstate the evidence. Restarting repeatedly until a set passes would also change the probability being controlled.'}
+    ]},
     {title:'Separate the symptom from the mechanism',steps:[
         {text:'Start a failure review with the observed loss of function and its consequence. Propose competing physical causes, including a measurement artifact. For each, predict a different observation under a controlled change before adjusting the assembly.'},
         {text:'Suppose a stage drifts with temperature and also jumps after reversal. Simultaneous motor and stage readings can reveal motion downstream of the encoder. Holding the load and direction fixed while changing temperature can separate thermal drift from backlash. Keep the original data and configuration record.'},

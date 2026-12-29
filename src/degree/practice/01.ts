@@ -80,6 +80,12 @@ print(total)`,
         },
       ],
     },
+    {title:'Find the hours that actually displace work',steps:[
+      {text:'A calibration order takes 20 bench hours. Six can use idle time. The next ten would displace an order earning 18 credits per hour after its avoidable costs. The last four require an extra shift costing 28 credits per hour. These categories are fixed by the appointment schedule. Consumables cost 90 credits for the calibration order.'},
+      {text:'Compare accepting this order with declining it. The bench lease is unchanged. Count the lost contribution only on the ten displaced hours and the extra shift only on its four hours.',
+        math:'C=90+10(18)+4(28)=382'},
+      {text:'An outside laboratory offers equivalent work at 390 credits. The internal route has an eight-credit advantage in this model. One more displaced hour in place of an idle hour would reverse that ranking. Check the appointment record before relying on the difference.'}
+    ]},
   ],
   worked: [
     {

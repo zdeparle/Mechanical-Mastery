@@ -23,6 +23,14 @@ export default {
         {text:'At a rigid frame joint, connected members share both translations and the same rotation. An internal hinge shares translations but allows relative rotation. Release the appropriate end moment using an independent rotation or a consistent reduction of the element equations.'},
         {text:'A prescribed zero rotation models a restraint. A released end moment allows rotation under load. If the model leaves a free rotation with no attached stiffness, remove the unused degree of freedom or implement a consistent release.'},
       ]},
+    {title:'What load must a released beam end still transmit?',steps:[
+      {text:'A horizontal 4 m beam with constant EI = 4000 kN·m² is clamped on the left and supported on a roller at the right. A uniform 2.4 kN/m acts downward. Both end deflections vanish in the bending element. Only the right slope is free.'},
+      {text:'The right end carries no external support couple. The consistent load still has a positive right moment of 3.2 kN·m. Set the right moment of the stiffness action minus the consistent load to zero.',
+        math:'(4EI/L)\\theta_2-3.2=0,\\qquad\\theta_2=+0.0008\\ \\mathrm{rad}'},
+      {text:'The two consistent vertical forces are −4.8 kN each. Subtract those entries when recovering the support forces.',
+        math:'\\begin{aligned}R_2&=-6EI\\theta_2/L^2+4.8=3.6\\ \\mathrm{kN}\\\\R_1&=+6EI\\theta_2/L^2+4.8=6.0\\ \\mathrm{kN}\\end{aligned}'},
+      {text:'Moment balance requires a +4.8 kN·m left reaction, since 9.6(2) − 3.6(4) = 4.8. Deleting the right load moment before solving would suppress the rotation and send the wrong shear to the roller.'}
+    ]},
   ],
   worked:[
     {title:'Check the tip of a cantilever',prompt:'A uniform cantilever 2 m long has EI = 200000 N·m². A downward tip force of 600 N acts without end moment. Find the nodal motion with one element.',

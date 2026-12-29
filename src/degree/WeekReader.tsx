@@ -1,9 +1,10 @@
-import {lazy,Suspense,useId,useState} from 'react'
+import {lazy,Suspense,useEffect,useId,useRef,useState} from 'react'
 import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
 import {Equation} from '../ui/formula'
+import {readingId} from './reading-id'
 import {Conversion} from './Conversion'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
@@ -145,6 +146,49 @@ function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
   </section>
 }
 
+// Follow the printed order, even if a section has an older number in its URL.
+// Keep reading position out of the history stack and never move keyboard focus.
+function useReadingPosition(row:WeekEntry,compact:boolean){
+  const nav=useRef<HTMLElement>(null)
+  useEffect(()=>{
+    const menu=nav.current
+    if(!menu)return
+    const links=[...menu.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not(.guided-link)')]
+    let frame=0
+    let current:HTMLAnchorElement|undefined
+    const update=()=>{
+      frame=0
+      const line=Math.min(150,window.innerHeight*.24)
+      let next:HTMLAnchorElement|undefined
+      for(const a of links){
+        const section=document.getElementById(a.hash.slice(1))
+        if(!section)continue
+        const bounds=section.getBoundingClientRect()
+        if(bounds.top<=line&&bounds.bottom>0)next=a
+      }
+      if(current===next)return
+      current?.removeAttribute('aria-current')
+      current=next
+      current?.setAttribute('aria-current','location')
+    }
+    const queue=()=>{if(!frame)frame=requestAnimationFrame(update)}
+    const column=menu.closest('aside')?.nextElementSibling
+    const observer=new ResizeObserver(queue)
+    if(column)observer.observe(column)
+    window.addEventListener('scroll',queue,{passive:true})
+    window.addEventListener('resize',queue)
+    queue()
+    return ()=>{
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll',queue)
+      window.removeEventListener('resize',queue)
+      current?.removeAttribute('aria-current')
+    }
+  },[row,compact])
+  return nav
+}
+
 function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   const db=useVault()
   const example=guidedAt(row.course,row.id)
@@ -152,12 +196,13 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   const attempts=answers.filter(w=>w?.tries).length
   const first=answers.filter(w=>w?.first==='met').length
   const compact=useMedia('(max-width:840px)')
+  const menu=useReadingPosition(row,compact)
   const contents=<>
-    <nav className="stack-tight" aria-label="In this week">
+    <nav ref={menu} className="stack-tight week-contents" aria-label="In this week">
       <span className="mini">This week</span>
-      {unit.sections.map((s,i)=><Link key={s.title} href={'#idea-'+(i+1)}>{s.title}</Link>)}
+      {unit.sections.map((s,i)=><Link key={s.title} data-order={String(i+1).padStart(2,'0')} href={'#'+readingId(row.course,row.id,i)}>{s.title}</Link>)}
       <Link href="#examples">Worked examples</Link>
-      {example&&<Link href={'#'+exampleId(example.example)} onClick={event=>{
+      {example&&<Link className="guided-link" href={'#'+exampleId(example.example)} onClick={event=>{
         // Reopening the same fragment does not fire a new hashchange.
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||location.hash!==event.currentTarget.hash)return
         const fold=document.getElementById(exampleId(example.example))?.querySelector('details')
@@ -207,7 +252,7 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
           <Fold title="What should I know first?"><ul>{u.needs.map(s=><li key={s}>{s}</li>)}</ul>
             <Link href="/learn/foundations">Review foundations</Link></Fold>
         </section>
-        {u.sections.map(({title,steps},i)=><section key={title} id={'idea-'+(i+1)} className="stack">
+        {u.sections.map(({title,steps},i)=><section key={title} id={readingId(row.course,row.id,i)} className="stack">
           <h2>{title}</h2><Steps rows={steps}/>
         </section>)}
         <section id="examples" className="flow">

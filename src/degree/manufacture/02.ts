@@ -22,6 +22,14 @@ export default {
         {text:'Define the casting yield as the cleaned casting mass divided by the mass poured into the mold. Gates, runners and feeders lower that yield even if the foundry remelts them. Rejects and finish machining change the shipped mass again.'},
         {text:'If the usable feed fraction is f, only f times the feeder volume can compensate a given volume deficit. If the last junction freezes at time t, compare three independent requirements. The usable liquid must cover the deficit, the feeder must remain liquid through its specified time margin, and a connected route must remain open through t. A large reservoir cannot feed through a frozen neck.'},
       ]},
+    {title:'A long freezing time can hide a short feed path',steps:[
+      {text:'A casting pad requires liquid feed until minute 11. A reservoir remains liquid until minute 15. The connecting neck loses its liquid path at minute 8. Assume those events are sharp and that no other route supplies the pad.'},
+      {text:'Draw three intervals with the same time origin. A reservoir can supply the pad only while both it and the neck still conduct liquid. The path is lost at the earlier cutoff.',
+        math:'t_{\\rm available}=\\min(15,8)=8\\ \\mathrm{min}'},
+      {text:'A trial model for this neck alone gives time proportional to the square of its modulus, with an unchanged coefficient. Reaching minute 11 would require its modulus to increase by a factor of at least 1.173 when rounded upward to three decimals.',
+        math:'\\frac{M_{\\rm new}}{M_{\\rm old}}\\ge\\sqrt{11/8}'},
+      {text:'This is a necessary timing condition in the model. A larger neck might change the actual cooling field. The next trial needs observations at both the pad and the connection.'}
+    ]},
   ],
   worked:[
     {title:'An oversized pad on a plate',prompt:'Two idealized regions share the same B of 8 min per square centimeter and n of 2. The plate has 240 cm³ over 480 cm² of cooling area. The boss has 144 cm³ over 160 cm². Which needs the later feeding?',

@@ -18,7 +18,13 @@ export default {
     s('Match the decision to the evidence',
       t('A critical review can accept a controlled definition for the next stage, accept it with explicit conditions or return it for revision. For each unresolved item name a responsible role, a closure record and the action that remains blocked.'),
       t('The projected scan time and raw payload do not demonstrate reader success. Include a plan to evaluate legibility, sheet temperature, misidentification and repeated work on a separate set of representative cases. Preserve the rejected concept and the trigger for reconsidering it.'),
-      t('Submit a dissent paragraph. Give the strongest technical reason to withhold the decision you recommend and the smallest additional observation that would change your recommendation. Carry that paragraph into the second term.'))
+      t('Submit a dissent paragraph. Give the strongest technical reason to withhold the decision you recommend and the smallest additional observation that would change your recommendation. Carry that paragraph into the second term.')),
+    {title:'Can the command keep the entire tolerance band feasible?',steps:[
+      {text:'A competing definition must stay between 46 and 52 mm/s throughout the active field to satisfy its timing and sampling screens. Achieved speed can differ from its command by up to 4% of the command in either direction. The controller accepts only whole mm/s.'},
+      {text:'Put the slowest possible outcome against the lower limit and the fastest against the upper. The command must lie between about 47.92 and 50.00 mm/s.',
+        math:'0.96c\\ge46,\\qquad 1.04c\\le52'},
+      {text:'Commands 48, 49 and 50 survive. At 49 the modeled range is 47.04 to 50.96 mm/s. The smaller of the two margins is then 1.04 mm/s, larger than for either neighboring command. Attach the achievable-speed evidence and the setting to the same proposed definition. A later change to gearing reopens this check.'}
+    ]}
   ],
   worked:[
     ex('Catch a version mismatch','A timing report uses 50 mm/s and assumes a 0.40 ms exposure. The latest image study requests 0.52 ms at the same speed. Test the 25 µm travel ceiling.',[

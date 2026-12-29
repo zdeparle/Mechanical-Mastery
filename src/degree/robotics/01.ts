@@ -10,6 +10,7 @@ export default {
   sections:[
     {title:'Choose the coordinates the mechanism can change',steps:[
         {text:'A configuration specifies the arrangement of every body in a mechanism. A revolute joint contributes an angle and a prismatic joint contributes a translation. For an open serial chain of independent one-degree joints, the collection q of joint coordinates determines its configuration.'},
+        {text:'A full-turn joint with no turn counter or winding limit may represent the same configuration at angles differing by 360°. For example, from 160° the orientation −130° is only 70° ahead. With hard stops at ±175° that route crosses a stop. Going the other way would take 290° of travel if no other constraint intervenes.'},
         {text:'A free rigid plate in a plane needs two position coordinates and a heading. A spatial rigid body has three translational and three rotational degrees of freedom. The coordinates used to describe a pose can outnumber its independent degrees of freedom. A rotation matrix has nine entries linked by orthogonality and orientation conditions.'},
         {text:'If a mechanism closes a loop or a tool contacts a guide, independent constraints can reduce the available motion. For smooth position constraints Φ(q) = 0 near a regular configuration, count the rank of the constraint derivative rather than the number of equations written.',math:String.raw`m=n-\operatorname{rank}\left(\frac{\partial\Phi}{\partial q}\right)`},
         {text:'This local count assumes constant rank nearby. At a singular configuration, apparently dependent constraint equations require a separate mobility analysis.'},
@@ -22,6 +23,8 @@ export default {
     {title:'Check reach before planning motion',steps:[
         {text:'For an obstacle-free planar arm with two full-turn revolute joints and link lengths a and b, the distance r from the base to the tip varies between the folded and extended limits. Let u and v be the first and second link vectors, both pointing toward the tool. Their included angle is the relative joint angle q₂. Expand r² = (u + v) · (u + v) and let cos q₂ range from −1 to +1.',math:String.raw`r^2=a^2+b^2+2ab\cos q_2,\qquad |a-b|\le r\le a+b`},
         {text:'The reachable position set is an annulus, or a disk for equal lengths. At the inner and outer boundaries the arm is collinear. The position may be reachable while first-order motion in an important direction is lost.'},
+        {text:'A circular trace and a filled disk can lead to different decisions. For a center at distance d from the shoulder and radius R, the farthest point has radius d + R in both cases. The closest points lie along the line of centers, or at the shoulder itself for a disk that covers it.',math:String.raw`r_{\min,\rm trace}=|d-R|,\qquad r_{\min,\rm disk}=\max(0,d-R)`},
+        {text:'With links 0.35 and 0.15 m, the reach band is 0.20 to 0.50 m. Take d = 0.10 m and R = 0.35 m. The full trace stays between 0.25 and 0.45 m. The filled disk contains the unreachable shoulder point. This screen concerns positions only.'},
         {text:'Real joint intervals, cables, tool geometry and obstacles reduce this set. A path must admit a continuous, allowed sequence q(t). Independent endpoint checks cannot establish that sequence or its required rates.'},
       ]},
   ],

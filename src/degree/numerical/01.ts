@@ -28,6 +28,9 @@ export default {
           text: 'When the target can vanish, state an absolute floor tied to the use of the result. A mixed test compares absolute error with an absolute tolerance plus a relative tolerance times an agreed scale.',
         },
         {
+          text: 'Here the two allowances add. For a reference of 20 mm, an absolute allowance of 0.03 mm and a relative allowance of 0.002 give 0.07 mm in total. A difference of 0.05 mm passes. A test using the larger allowance alone permits only 0.04 mm and fails the same comparison. Record which rule governs a reproduction test.',
+        },
+        {
           text: 'The reference can be an analytical solution of the model, a higher-precision calculation or an independent measurement. These answer different questions. Matching the exact algebraic formula verifies a computation but leaves the physical model and data open to challenge.',
         },
         {
@@ -71,6 +74,13 @@ print(a, b)`,
         },
         {
           text: 'A large value signals amplification of relative input errors. A first-order estimate requires a small enough perturbation and can fail near a singularity. For multiple inputs, vary each under a stated uncertainty model or use the gradient.',
+        },
+        {
+          text: 'Consider a dimensionless loss y = 1/x with x between 0.9 and 1.1. The relative condition number at x = 1 is one. A linear estimate there suggests a change of about 10% in either direction. Monotonicity gives an exact interval.',
+          math: String.raw`\frac{10}{11}\le y\le\frac{10}{9},\qquad \max |y-1|=\frac19`,
+        },
+        {
+          text: 'Here the low input produces the larger absolute deviation. For a nonmonotone response also check interior turning points.',
         },
         {
           text: 'Subtracting nearly equal approximate quantities can expose error inherited from both inputs. The subtraction itself can even be exact. If the original data are well resolved, algebraic reformulation may avoid losing the quantity of interest inside a rounded intermediate.',

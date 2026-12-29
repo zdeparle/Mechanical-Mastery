@@ -18,7 +18,13 @@ export default {
     s('Specify the revision before observing it',
       t('A candidate B3 moves the sensitive offset closer to the scale. For a rotation that remains unchanged, the expected residual at the new offset follows from the old result and the offset difference.',String.raw`e_{\mathrm{new}}\simeq e_{\mathrm{old}}+(h_{\mathrm{new}}-h_{\mathrm{old}})\theta`),
       t('This prediction assumes other effects remain fixed and the inferred rotation applies to the residual of interest. Moving hardware can change stiffness, resonance, clearance, routing and heat paths. List these as potential regressions.'),
-      t('Freeze the change, predicted consequence and tests under a new identifier. Use fresh evaluation data on the affected corner and representative unaffected cases. Keep evidence for failure closure distinct from a claim that the entire revised design is qualified.'))
+      t('Freeze the change, predicted consequence and tests under a new identifier. Use fresh evaluation data on the affected corner and representative unaffected cases. Keep evidence for failure closure distinct from a claim that the entire revised design is qualified.')),
+    {title:'Use a reversal to test a proposed cause',steps:[
+      {text:'In a fault investigation a reversible reference bar may contribute a signed offset b. The inspection fixture may contribute a constant error u. Turning the bar over reverses only the bar contribution in this exercise. The two indications are +31 and +7 µm.'},
+      {text:'Add the readings to keep the fixed part and subtract them to keep the reversing part.',
+        math:'u+b=31,\\qquad u-b=7'},
+      {text:'The model attributes 19 µm to the fixture and 12 µm to the bar. Turning the bar back should restore +31 µm. A substantially different third reading challenges the assumed repeatable seating or stable fixture. Keep that contradiction with the proposed change instead of subtracting 12 µm from every record.'}
+    ]}
   ],
   worked:[
     ex('Estimate translation and rotation','Two reference targets at 20 and 120 mm height move +9 and +29 µm. Fit the rigid small-motion model.',[

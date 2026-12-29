@@ -77,6 +77,12 @@ print([round(r, 3) for r in rates])`,
         },
       ],
     },
+    {title:'Use one rate for each interval',steps:[
+      {text:'Two equal-service offers cost 1,050 credits today or 1,120 credits in two years. The exercise specifies 2% effective growth during year one and 6% during year two. There are no intermediate payments.'},
+      {text:'Carry the first offer to the date of the second. Each interval multiplies the balance it receives.',
+        math:'1050(1.02)(1.06)=1135.26'},
+      {text:'The delayed offer costs 15.26 fewer credits at the end of year two. Discounting 1,120 through both factors gives about 1,035.89 today. The two savings differ because their dates differ. The single annual rate that preserves the comparison has growth factor equal to the geometric mean of the two factors.'}
+    ]},
   ],
   worked: [
     {

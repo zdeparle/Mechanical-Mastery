@@ -19,7 +19,13 @@ export default {
     s('Plan for an uncertain boundary',
       t('For a two-sided geometric limit L, record a signed measured error e and a bound b on the remaining measurement error. To demonstrate conformity by the project rule, the entire bounded interval must fit inside the tolerance.',String.raw`|e|+b\le L,\qquad e=x_{\mathrm{reported}}-x_{\mathrm{reference}}`),
       t('An interval wholly beyond one edge demonstrates a failure. An interval crossing the edge leaves a decision open. Keep the rule distinct from a probability statement about the next sheet.'),
-      t('Each row in the verification matrix needs an owner, specimen, input range, data record and pass criterion. A new calibration fitted to the test target can conceal the very error the test should expose.'))
+      t('Each row in the verification matrix needs an owner, specimen, input range, data record and pass criterion. A new calibration fitted to the test target can conceal the very error the test should expose.')),
+    {title:'The difference between an edge and a center',steps:[
+      {text:'A trial export lists 6,000 sample centers along the 600 mm direction. The first is at 0.050 mm and the last at 599.950 mm. Someone divides the distance between those two positions by 6,000 and reports a pitch below 0.100 mm.'},
+      {text:'Count intervals between centers. There is one fewer interval than there are samples. Divide by that count and put a half cell back at each end.',
+        math:'p=\\frac{599.950-0.050}{6000-1}=0.100\\ \\mathrm{mm}'},
+      {text:'The cells tile the required width exactly if their spacing is uniform. With only the two endpoints an interior line could still be duplicated and another left out. Pair this geometry check with a line index and a source identifier for every record. Apply the same test in Y.'}
+    ]}
   ],
   worked:[
     ex('Specify the file grid','Select the fewest equal cells satisfying R1 over 600 × 400 mm with one center sample per cell.',[

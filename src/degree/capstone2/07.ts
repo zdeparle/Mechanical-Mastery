@@ -19,7 +19,13 @@ export default {
     s('Separate a lost run from a failed article',
       t('A failed comparison with a valid record remains a failure. A broken independent reference may invalidate only the affected claim. A lost event in the tested controller can itself be a product defect. Track test infrastructure and article events separately.'),
       t('Predeclare what suspends a block, the last valid control point and how to resume. If a reference drifts out of control, quarantine results since its last trustworthy check until the affected interval is bounded.'),
-      t('Record attempted cases, usable records, accepted outcomes and open cases with distinct counts. For a prescribed matrix of N cells, coverage is the fraction with a conclusive pass or fail.',String.raw`C=\frac{N_{\mathrm{decidable}}}{N_{\mathrm{planned}}}`))
+      t('Record attempted cases, usable records, accepted outcomes and open cases with distinct counts. For a prescribed matrix of N cells, coverage is the fraction with a conclusive pass or fail.',String.raw`C=\frac{N_{\mathrm{decidable}}}{N_{\mathrm{planned}}}`)),
+    {title:'Can the sampling interval conceal a peak?',steps:[
+      {text:'Two adjacent temperature readings are 1.70 K and 1.80 K above the starting sheet temperature. They are 0.40 s apart and exact in this exercise. An independently justified bound limits the magnitude of the rate of change to 1 K/s throughout the interval.'},
+      {text:'At any time t after the first reading, the peak is limited by how fast temperature can rise from the first value and how fast it can fall to the second. Use both limits.',
+        math:'\\theta(t)\\le\\min(1.70+t,\\ 1.80+0.40-t)'},
+      {text:'The two bounds cross at 0.25 s and 1.95 K. A rise and fall at the limiting rates could attain that value. Equal reading bounds of ±0.06 K would raise the possible peak to 2.01 K. Include that difference in the rehearsal before claiming that this interval can resolve the 2 K limit.'}
+    ]}
   ],
   worked:[
     ex('Check a timing instrument','An 18 s upper limit has an expected nominal run of 17.85 s. Each of two independently timed events is bounded by 0.10 s. Can the nominal result demonstrate compliance?',[

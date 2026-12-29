@@ -123,6 +123,8 @@ The review mark belongs to a course and week. Each distinct study-sheet prompt a
 
 A formula problem is identified by course, week and edition. The question text, given equations, symbol definitions, positivity assumptions, target, units and expression determine the edition. The [formula record](../src/degree/algebra/record.ts) stores the first checked expression, whether it was correct and whether help had already been used. A hint and a derivation have separate fixed events. Rechecking updates only the latest check. A change to the input leaves the earlier result attached to the expression originally entered. Private working notes remain editable up to 2,400 characters. The exported study summary omits their contents and all entered expressions. A full progress export includes them.
 
+Weekly section addresses are shared links. The number after `#idea-` identifies a heading within a particular week. Reordering that week never rewrites a student’s notes, answers or course position. The interactive reader and the script-free version both use the [original addresses](../scripts/reading-addresses.json). A change in the highlighted section while scrolling does not save any activity to the profile.
+
 ### Checking storage for long courses
 
 Run `node --import tsx scripts/check-study-size.ts` to build a private, in-memory test set. The command uses the published course indexes and generated text. It makes no network calls, creates no accounts and uses no personal information. It validates an export, uploads batches into a temporary journal, then checks every returned revision through the same paging logic used by the server.

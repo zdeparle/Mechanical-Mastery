@@ -71,6 +71,14 @@ export default {
         },
       ],
     },
+    {title:'A decaying calculation can still cross the target',steps:[
+      {text:'Let x be temperature above a bath, with x′ = −kx and k positive. The exact solution x(0) exp(−kt) keeps its initial sign. Forward Euler instead multiplies the excess by the same factor at every step.',
+        math:'x_{n+1}=(1-kh)x_n'},
+      {text:'Start 12 K above the bath with k = 4 s⁻¹. At h = 0.30 s the multiplier is −0.20. The next two predictions are −2.4 K and +0.48 K. Their magnitudes shrink even though the first step crosses the bath temperature.'},
+      {text:'For positive steps, a multiplier strictly between −1 and 1 makes the error from equilibrium decay. To avoid alternating sides also require a nonnegative multiplier.',
+        math:'\\begin{aligned}\\text{decays in magnitude:}&\\quad 0<kh<2\\\\\\text{decays without reversal:}&\\quad 0<kh\\le1\\end{aligned}'},
+      {text:'At kh = 1 the estimate lands exactly at equilibrium in one step, earlier than the exact model allows. Even a step that passes both tests still needs an accuracy check at the reporting time.'}
+    ]},
   ],
   worked: [
     {

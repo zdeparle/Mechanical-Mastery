@@ -15,6 +15,14 @@ export default {
       t('A vented pressure gauge compares a local pressure with the atmosphere at its reference port. A zero reading means equality with that reference. A vacuum gauge often displays the positive magnitude by which pressure falls below atmosphere.',String.raw`p_{\rm abs}=p_{\rm atm}+p_{\rm gauge}=p_{\rm atm}-p_{\rm vacuum}`),
       t('Gas laws use absolute pressure and an absolute temperature scale. For a frictionless vertical piston in static equilibrium with gas beneath it, the gas supplies an upward force equal to absolute gas pressure times area. It balances atmospheric pressure times that same area plus the piston weight and any downward load. The load per area contributes the pressure difference.'),
       t('For a fluid at rest with uniform density, pressure increases downward by ρg times the depth. A sensor at the bottom of a liquid column may therefore read above the pressure at the free surface. Specify the height and reference of each reading.')),
+    {title:'Did the gas pressure rise when the dial doubled?',steps:[
+      {text:'A test chamber encloses a sealed vessel. Its lower tap lies 0.75 m below the surface of a stationary liquid of density 800 kg/m³. The gas above the liquid has uniform pressure. A differential sensor reads tap pressure minus chamber pressure. Take g = 9.81 m/s².'},
+      {text:'Initially the sensor reads +9 kPa. Chamber pressure is 12 kPa above room air at 101 kPa absolute. Trace the pressure references from the room to the tap, then up through the liquid.',
+        math:'p_{\\rm gas}=101+12+9-\\frac{800(9.81)(0.75)}{1000}=116.114\\ \\mathrm{kPa}'},
+      {text:'Later the sensor reads +18 kPa. The chamber is 5 kPa above room air at 99 kPa absolute. Liquid depth and density are unchanged.',
+        math:'p_{\\rm tap}=99+5+18=122\\ \\mathrm{kPa}'},
+      {text:'Both tap pressures are 122 kPa absolute, so the inferred gas pressures agree. The chamber pressure fell by 9 kPa. The larger dial reading alone gives no evidence that the gas warmed.'}
+    ]},
     s('Ask what doubles when you duplicate the cylinder',
       t('Mass, volume and total internal energy double for two identical cylinders considered together. These extensive quantities scale with the amount. At a common uniform equilibrium state, temperature and pressure remain unchanged. They are intensive.'),
       t('Dividing an extensive quantity by mass gives a specific property. Density and specific volume are reciprocals, so measuring both gives only one independent fact.',String.raw`v=\frac{V}{m}=\frac{1}{\rho},\qquad u=\frac{U}{m}`),

@@ -9,7 +9,7 @@ export default {
   sections:[
     s('Put the estimate on the right clock',
       t('A carriage position changes from 0.12 to 0.20 m in 0.04 s. The quotient 2 m/s is the average velocity over the interval. Assigning it to the left endpoint makes it a forward estimate. Assigning it to the midpoint changes what you are trying to approximate.'),
-      t('At a sampled interior time t with equal spacing h, use the samples on either side. Expand the two positions about t. Their common x(t) and quadratic terms cancel on subtraction. The linear terms add to 2h x′(t). The cubic terms give h³ x‴(t)/3, leaving h² x‴(t)/6 after division by 2h. For quadratic motion that error term vanishes.',String.raw`v(t)\approx \frac{x(t+h)-x(t-h)}{2h}`),
+      t('At a sampled interior time t with equal spacing h, use the samples on either side. For motion with sufficiently many continuous derivatives near t, use the Taylor expansion about t. A term of order k is the kth derivative at t times the signed time step to power k divided by k factorial. Their common x(t) and quadratic terms cancel on subtraction. The linear terms add to 2h x′(t). The cubic terms give h³ x‴(t)/3, leaving h² x‴(t)/6 after division by 2h. For quadratic motion that error term vanishes.',String.raw`v(t)\approx \frac{x(t+h)-x(t-h)}{2h}`),
       py('These samples follow x = 3t² with position in m and time in s. Compare two estimates at t = 0.2 s.',
 `position = [0.03, 0.12, 0.27]
 h = 0.1
@@ -30,6 +30,8 @@ for i in range(len(time)-1):
     dt = time[i+1] - time[i]
     impulse += dt*(force[i]+force[i+1])/2
 print(round(impulse, 3))`,'5.5','The areas are 1.0 and 4.5 N·s. Equal weights on the three readings would give the wrong answer.'),
+      t('For a body of constant mass moving along one axis, the impulse of the net external force is the change in momentum. A 6 kg carriage starts at +0.4 m/s and receives −3 N·s in total. The impulse removes more than the initial +2.4 kg·m/s of momentum, so the carriage reverses.',String.raw`J=m(v_f-v_i),\qquad v_f=0.4+\frac{-3}{6}=-0.1\ \mathrm{m/s}`),
+      t('When comparing that prediction with a speed sensor, check whether its output is signed. Translate a hard impulse error bound into a velocity bound by dividing by the known mass. The two instruments agree within their bounds if their possible final velocity intervals overlap, assuming their errors can vary separately.'),
       t('A fixed force offset contributes the offset times the entire duration. Integrating signed noise may allow some cancellation. A persistent bias accumulates through every strip.'))
   ],
   worked:[

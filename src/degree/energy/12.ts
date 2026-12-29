@@ -18,7 +18,15 @@ export default {
     s('Distinguish peak reduction from energy savings',
       t('In the absence of standing losses a complete round trip delivers ηcηd of the thermal input. Holding for n intervals with identical retention r adds a factor rⁿ. Include the chiller COP separately when comparing meter readings.',String.raw`E_{\rm electric}=\frac{E_{\rm delivered}}{\eta_c r^n\eta_d\,{\rm COP}_{\rm charge}}`),
       t('A tank can reduce the maximum power drawn from the grid even when round-trip losses increase electricity use. Shift enough load to lower the peak without creating a larger peak while charging.'),
-      t('For a repeated day require the final inventory to equal the initial inventory. Otherwise the first day can consume cooling charged outside the accounting period.'))
+      t('For a repeated day require the final inventory to equal the initial inventory. Otherwise the first day can consume cooling charged outside the accounting period.')),
+    {title:'How low can the chiller peak go?',steps:[
+      {text:'Three consecutive one-hour cooling loads are 120, 180 and 150 kW. A store begins with 75 kWh internally and can deliver at most 50 kW at 80% discharge efficiency. It cannot recharge during these hours. Ignore standing losses. Find the smallest constant ceiling K on the chiller’s thermal output that meets all loads.'},
+      {text:'First check the largest single deficit. Even a full store needs K ≥ 180 − 50 = 130 kW. At that ceiling the two larger loads together need 70 kWh beyond the chiller. The store can deliver only 60 kWh.',
+        math:'E_{\\rm available}=0.80(75)=60\\ \\mathrm{kWh}'},
+      {text:'For K between 130 and 150 kW only the last two intervals draw from storage. Set their combined demand equal to the available energy.',
+        math:'(180-K)(1)+(150-K)(1)=60,\\qquad K=135\\ \\mathrm{kW}'},
+      {text:'The store delivers 45 and 15 kW, both within its rate limit, and ends empty. A repeated comparison must include recharging all 75 kWh of inventory.'}
+    ]}
   ],
   worked:[
     ex('Size the useful water mass','A load requires 120 kWh of cooling between 6°C supply and 12°C return. Use cp = 4.18 kJ/(kg K). Only 85% of tank mass participates in the full swing. Find the total water mass.',[

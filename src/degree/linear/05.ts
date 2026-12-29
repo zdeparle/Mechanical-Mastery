@@ -46,6 +46,13 @@ export default {
           text: 'Any two bases of a finite-dimensional space have the same number of vectors, called its dimension. Write the first independent vector as a combination of a spanning list. At least one coefficient is nonzero. Solve for that old vector and replace it by the new one without losing the span. Each later independent vector still needs at least one of the unused old vectors in its expansion, since it is outside the span of those already inserted. The replacements cannot outnumber the original list. Apply that argument in both directions to two bases.',
         },
         {
+          text: 'A real symmetric matrix equals its transpose. Mirrored entries are tied together, so a symmetric 3 by 3 matrix has six independent entries. If the sum of the diagonal entries must vanish, the final diagonal entry is fixed by the other two.',
+          math: String.raw`S=\begin{bmatrix}a&b&c\\b&d&e\\c&e&-a-d\end{bmatrix}`,
+        },
+        {
+          text: 'The five remaining entries are free. Turning each one on separately with value one gives five matrices. They span the allowed set, and each can be identified by inspecting its own free position. This proves the dimension is five.',
+        },
+        {
           text: 'The zero space has dimension zero. Its basis is the empty list. Including a zero vector would introduce a nontrivial dependence coefficient immediately.',
         },
         {

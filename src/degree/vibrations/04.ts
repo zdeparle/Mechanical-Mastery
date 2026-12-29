@@ -14,13 +14,15 @@ export default {
       ]},
     {title:'Normalize the response without losing its phase',steps:[
         {text:'Set r = Ω/ωₙ. Divide the response amplitude by the static deflection F₀/k. Use a quadrant-aware arctangent for the positive displacement lag φ. The steady displacement is |X| cos(Ωt − φ).',math:String.raw`\frac{|X|}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad \phi=\operatorname{atan2}(2\zeta r,1-r^2)`},
+        {text:'A measured force-to-displacement amplitude ratio of 1200 N/m at 20 rad/s gives one magnitude. A displacement lag of 120° also gives the direction of the complex stiffness. Taking displacement as the phase reference gives',math:String.raw`\frac{F}{X}=1200(\cos120^\circ+i\sin120^\circ)=-600+600\sqrt 3\,i\quad\mathrm{N/m}.`},
+        {text:'Thus c = 600√3/20 ≈ 51.96 N·s/m. The real part fixes k − 400m. Separating k and m still needs another independent observation.'},
         {text:'At r = 1 the lag is 90° for positive damping. At high frequency displacement approaches the inertial amplitude F₀/(mΩ²) with nearly 180° lag. In the static limit the amplitude tends to F₀/k.'},
         {text:'For fixed force amplitude, differentiate the squared denominator with respect to r. Its derivative is 4r(r² + 2ζ² − 1). A finite positive-frequency displacement maximum exists for 0 < ζ < 1/√2. For ζ ≥ 1/√2 the largest amplitude is at zero frequency.',math:String.raw`r_{\rm peak}=\sqrt{1-2\zeta^2},\qquad \frac{|X|_{\rm peak}}{F_0/k}=\frac{1}{2\zeta\sqrt{1-\zeta^2}}`},
         {text:'The free underdamped frequency instead scales with √(1 − ζ²). For zero damping at exact resonance there is no bounded harmonic steady solution. A different input, such as rotating unbalance, also changes the numerator and can move the peak.'},
       ]},
     {title:'Check the energy budget',steps:[
         {text:'Velocity leads displacement by 90°. Average the product of the harmonic force and velocity over a cycle. With peak amplitudes F₀ and |X| the result contains a factor one half.',math:String.raw`\overline P=\frac12F_0\Omega |X|\sin\phi=\frac12 c\Omega^2|X|^2`},
-        {text:'The first expression uses input force and measured phase. The second uses viscous dissipation. They agree when the system has reached periodic steady state and the damper accounts for the only loss.'},
+        {text:'The first expression uses input force and measured phase. The second uses viscous dissipation. They agree when the system has reached periodic steady state and the damper accounts for the only loss. The energy lost in one cycle equals this mean power times 2π/Ω. For example, 3 W at 4 Hz gives 0.75 J per cycle. If velocity is already a root mean square value, use c times its square directly. The averaging factor is already included.'},
         {text:'Divide the dynamic stiffness by Ω to write the velocity amplitude as F₀/√[(k/Ω − mΩ)² + c²]. For fixed force amplitude and constant positive damping this peaks at Ω = ωₙ. The spring and inertia then cancel, leaving force in phase with velocity. The peak average power is F₀²/(2c). Farther away, increasing damping can raise the absorbed power even while decreasing displacement. A sweep reporting different frequencies for maximum average power and 90° displacement lag calls for checks of force amplitude, phase calibration, settling and other modes.'},
       ]},
   ],

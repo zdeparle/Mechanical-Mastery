@@ -72,6 +72,15 @@ export default {
         },
       ],
     },
+    {title:'Remove prescribed gradients before separating variables',steps:[
+      {text:'A uniform rod has length 0.20 m, diffusivity 10⁻⁴ m²/s and no side losses or internal source. Both endpoint gradients are measured toward increasing x. Hold the left gradient at 2 K/m and the right at 8 K/m.'},
+      {text:'The mean temperature must rise. Its rate follows from integrating the heat equation and dividing by length. Heat enters through the right faster than it leaves through the left.',
+        math:'\\frac{d\\bar T}{dt}=\\frac{\\alpha}{L}\\big[T_x(L)-T_x(0)\\big]=0.003\\,\\mathrm{K/s}'},
+      {text:'Build a background B with the two slopes. A linear gradient from 2 to 8 has derivative 30 K/m². Integrate in x and include a time term to make B itself obey the heat equation. Use x in meters, t in seconds and B as temperature excess in kelvins.',
+        math:'B=2x+15x^2+0.003t,\\qquad B_t=\\alpha B_{xx}'},
+      {text:'Subtract B from the actual excess. The remainder solves the heat equation with zero slopes at both ends, so its cosine expansion retains a constant mean. Determine that mean from the initial remainder.'},
+      {text:'After 100 s the original mean must have risen by 0.30 K whatever the decaying modes do. Subtracting only the spatial polynomial would leave an extra source in the remainder equation.'}
+    ]},
   ],
   worked: [
     {

@@ -22,6 +22,12 @@ export default {
         {text:'In an ideal extrusion through a die, the homogeneous work estimate uses the logarithm of inlet area over outlet area. Constant throughput makes exit speed rise. Die friction and redundant shear consume additional energy.'},
         {text:'A press can meet total work while falling short at one position. Conversely a high peak force rating gives no assurance about available energy, speed or the behavior of the heated workpiece.'},
       ]},
+    {title:'Recover a force from an energy record',steps:[
+      {text:'A simulated press delivers 220 J while closing 4 mm. The force rises linearly from 20 kN to an unknown peak during the first 3 mm, then declines linearly to 40 kN over the last millimetre. Ignore inertial storage and losses. What peak force must the record contain?'},
+      {text:'Plot force against travel. Each interval is a trapezoid. A kilonewton times a millimetre is one joule, so the numerical area can be compared directly with the energy record.',
+        math:'220=3\\frac{20+P}{2}+1\\frac{P+40}{2}'},
+      {text:'The peak is 85 kN. The mean over the stroke is only 55 kN. Reconstruct the contributions to check the result. The first interval accounts for 157.5 J and the second for 62.5 J. A limit on total energy alone would miss a peak-force violation.'}
+    ]},
   ],
   worked:[
     {title:'A short stroke with a steep force rise',prompt:'A cylindrical billet starts at 30 mm height with area 600 mm². Uniform compression takes it to 20 mm. The fitted flow law is 300 MPa times strain to the power 0.2. Estimate end force and ideal work.',

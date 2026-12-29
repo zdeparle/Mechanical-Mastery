@@ -29,7 +29,7 @@ export default {
           text: 'The span of a list contains all its linear combinations with unrestricted scalar coefficients. It contains zero because all coefficients can be zero. A target belongs to the span exactly when the corresponding system is consistent.',
         },
         {
-          text: 'A nonzero direction spans a line through the origin. Two nonparallel directions in ordinary space span a plane through the origin. In a higher-dimensional sensor model, the same definitions apply even when a drawing would be inconvenient.',
+          text: 'A nonzero direction spans a line through the origin. Two nonparallel directions in ordinary space span a plane through the origin. In a higher-dimensional sensor model, the same definitions apply even when a drawing would be inconvenient. To test polynomial responses, fix the coefficient order first. For example, represent 1 − 3t² by (1, 0, −3) in increasing powers through degree two. A combination vanishes for every t exactly when it cancels all three coefficient entries.',
         },
         {
           text: 'A unilateral actuator can impose an extra restriction such as xⱼ ≥ 0. A target in the mathematical span may still be impossible to produce with those commands. Check feasibility after finding the algebraic solution family.',
@@ -63,6 +63,13 @@ export default {
         },
         {
           text: 'In reduced form, pivot columns have distinct leading ones and zeros everywhere else. Each nonpivot column is a combination of them, with its entries in the pivot rows as coefficients. Row operations are reversible, so these same relations hold among the original columns. Select the original columns at the pivot positions to keep the physical responses.',
+        },
+        {
+          text: 'Suppose row reduction and operating limits leave three commands (1 + 2t, 8 − t, 3 + t) with 0 ≤ t ≤ 3. The sum is 12 + 2t, smallest at t = 0. If one drive saturates before the others, you may instead want to minimize the largest command.',
+          math: String.raw`g(t)=\max\{1+2t,\;8-t,\;3+t\}`,
+        },
+        {
+          text: 'The largest of several straight lines follows one line between successive crossings. Its minimum on a closed interval can be found by checking the endpoints and all crossings inside. Here the second line stays on top until it meets the first at t = 7/3. The third is then below both. Afterward the first rises, giving a minimum peak of 17/3 instead of the peak of 8 at t = 0.',
         },
         {
           text: 'On a real machine, a redundant column may still share load, reduce peak command or give an alternative after a failure. Preserving the span says nothing about those benefits under bounded inputs.',

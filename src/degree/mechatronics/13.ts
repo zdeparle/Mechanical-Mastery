@@ -22,6 +22,14 @@ export default {
         {text:'For an unchanged encoder value, consider both rest and lost feedback. Compare time stamps, command, current, independent load motion and any saturation indicators. A large current with no measured motion could be a hold, an obstruction, static friction or a broken observation path.'},
         {text:'Use controlled simulated fault injections to separate hypotheses. A forced bias, frozen value and frozen timestamp challenge different checks. Confirm that a genuine stationary hold does not generate a motion fault without a commanded motion or other contrary evidence.'},
       ]},
+    {title:'Can direction changes distinguish a clock error from a zero shift?',steps:[
+      {text:'In a simulated constant-speed test the load reading follows the motor reading by an unknown fixed delay d. Model the load-minus-motor residual as one constant bias b plus motion during that delay. Speeds +50 and −50 mm/s give residuals +17 and +5 μm. Assume no mechanical difference between approaches.'},
+      {text:'Use micrometers and milliseconds. Reversing speed reverses the timing term. Taking the mean isolates the fixed bias and subtracting isolates the delay.',
+        math:'r=b+vd,\\qquad b=(17+5)/2=11\\ \\mathrm{\\mu m},\\quad d=(17-5)/100=0.12\\ \\mathrm{ms}'},
+      {text:'Each measured residual has a hard bound of ±1 μm. Predict the residual at +100 mm/s directly from the original pair so their shared influence is counted correctly.',
+        math:'r(100)=1.5r(50)-0.5r(-50)=23\\pm2\\ \\mathrm{\\mu m}'},
+      {text:'A withheld +31 ± 1 μm reading cannot fit. Test speed-dependent timing and directional mechanics separately. The disagreement alone cannot select the cause.'}
+    ]},
   ],
   worked:[
     {title:'An apparent discrepancy due to sample skew',prompt:'A motor estimate of 20.000 mm precedes a load reading of 20.065 mm by 0.40 ms. Absolute speed is bounded by 100 mm/s. Combined sensor and transmission bounds total 30 μm. Does the discrepancy alone violate the healthy model?',

@@ -71,10 +71,17 @@ print(column, changes)`,
           text: 'If an entire row is zero, the row immediately above defines an auxiliary polynomial using its listed powers. Replace the zero row by the coefficients of its derivative and continue. Factor the auxiliary polynomial to inspect roots symmetric about the origin. They need not all lie on the imaginary axis.',
         },
         {
+          text: 'For instance, eliminating the leading coefficient for s⁴ + 5s³ + 5s² − 5s − 6 gives an s² row of (6, −6). The s¹ row vanishes. Its replacement comes from differentiating 6s² − 6 to obtain 12s.',
+          math: String.raw`\begin{array}{c|rrr}s^4&1&5&-6\\s^3&5&-5&0\\s^2&6&-6&0\\s^1&12&0&0\\s^0&-6&&\end{array}`,
+        },
+        {
+          text: 'There is one sign change. The auxiliary polynomial has roots −1 and +1. Factoring the original as (s² − 1)(s + 2)(s + 3) confirms that one mode grows.',
+        },
+        {
           text: 'A zero constant term gives a root at zero. Check such roots directly. For a possible oscillatory crossing, substitute s = iω in the characteristic equation and separate its real and imaginary parts. Confirm all remaining roots and multiplicities.',
         },
         {
-          text: 'To require every pole strictly left of −σ for a positive rate σ, set s = z − σ. The shifted roots are z = s + σ, so ordinary left-half-plane stability of the new polynomial is exactly the stronger requirement.',
+          text: 'To require every pole strictly left of −σ for a positive rate σ, set s = z − σ. The shifted roots are z = s + σ, so ordinary left-half-plane stability of the new polynomial is exactly the stronger requirement. For example, require every root of s³ + 9s² + 30s + K to have real part below −2 in scaled time. Substitution gives z³ + 3z² + 6z + K − 32. Its constant must be positive and less than 3 × 6. This requires 32 < K < 50. At the lower endpoint a real pole meets the specified line. At the upper endpoint a conjugate pair meets it.',
           math: String.raw`\Re s<-\sigma\quad\Longleftrightarrow\quad \Re z<0,\qquad q(z)=p(z-\sigma)`,
         },
       ],

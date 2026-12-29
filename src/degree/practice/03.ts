@@ -74,6 +74,12 @@ print(round(present, 2))`,
         },
       ],
     },
+    {title:'A contract with a free first year',steps:[
+      {text:'A maintenance plan has no payment at purchase or at the end of year one. Three charges of 800 credits follow at the ends of years two, three and four. Use a constant 10% effective annual rate.'},
+      {text:'Stand immediately before the first paid interval, at year one. One ordinary three-payment annuity gives the value there. Move it back a further year to reach the order date.',
+        math:'P_0=\\frac{800}{1.10}\\frac{1-1.10^{-3}}{0.10}'},
+      {text:'The present cost is 1,808.62 credits to two decimals. Check the timing by moving the entire contract to year four. The three payments there sum to 800 times the sum of 1.10², 1.10 and 1. A one-year error in the annuity date will fail this check.'}
+    ]},
   ],
   worked: [
     {

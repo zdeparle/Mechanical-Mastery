@@ -61,6 +61,13 @@ print(trial)`,
           },
         },
         {
+          text: 'A different rule is backtracking. Require an admissible trial and a smaller residual magnitude. For f(x) = x² − 8 on [1, 6], the current x = 1 has f = −7. The Newton correction is +3.5. The full trial lies inside the bracket but makes the mismatch larger.',
+          math: String.raw`f(4.5)=12.25,\qquad f(1+0.5\cdot3.5)=-0.4375`,
+        },
+        {
+          text: 'Retry from the same original point with half the correction. The second trial passes both tests. A production loop also needs a stopping rule for unsuccessful backtracking.',
+        },
+        {
           text: 'Specify both a residual tolerance in the balance units and a location requirement. A small step from aggressive damping or rounding can imitate convergence while leaving a large mismatch. A hard iteration limit and failure state keep those cases visible.',
         },
       ],
@@ -77,6 +84,9 @@ print(trial)`,
         },
         {
           text: 'Scale mixed equations before comparing residual magnitudes. A length mismatch in millimeters and an angle mismatch in radians should be compared against their own tolerances. For a bar of target length L > 0 and computed length d, the residual d² − L² has units of area. Divide by d + L to recover the signed length mismatch d − L.',
+        },
+        {
+          text: 'For a joint at position p and a fixed pivot at a, the gradient of squared distance with respect to joint position is 2(p − a). The Jacobian rows point along the bars. Parallel rows or a vanishing row leave at least one direction of joint motion undetected to first order. This can occur even when a nonlinear distance constraint still limits finite motion.',
         },
         {
           text: 'Enforce assembly constraints explicitly. A zero residual on a reflected joint, a negative physical thickness or a parallel kinematic branch can violate the original engineering problem.',

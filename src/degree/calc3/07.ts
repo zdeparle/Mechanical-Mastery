@@ -71,6 +71,14 @@ export default {
         },
       ],
     },
+    {title:'Where a radial sweep changes its outer edge',steps:[
+      {text:'A scanning head covers a quarter disk of radius 2 m in the first quadrant. A mask removes everything with x greater than 1 m. What first moment of the visible area remains about the y axis? Use numerical coordinates in meters.'},
+      {text:'A ray from the origin first hits either the mask edge or the circle. The mask gives r cos θ = 1. At θ = 0 the mask wins. Near π/2 the circle wins. Find the changeover where both ceilings agree.',
+        math:'\\frac{1}{\\cos\\theta}=2\\quad\\Longrightarrow\\quad\\theta=\\frac{\\pi}{3}'},
+      {text:'The moment arm is x = r cos θ. Include a second factor of r from area and integrate first from zero to the nearer edge.',
+        math:'\\begin{aligned}\\iint_D x\\,dA&=\\tfrac13\\int_0^{\\pi/3}\\sec^2\\theta\\,d\\theta\\\\&\\quad+\\tfrac83\\int_{\\pi/3}^{\\pi/2}\\cos\\theta\\,d\\theta\\\\&=\\frac{8-3\\sqrt3}{3}\\,\\mathrm{m^3}\\end{aligned}'},
+      {text:'Check the same patch with vertical strips. Their height is √(4 − x²) for 0 ≤ x ≤ 1. Integrating x times this height gives about 0.935 m³. One ceiling used for every angle would either restore the masked area or extend beyond the circle.'}
+    ]},
   ],
   worked: [
     {

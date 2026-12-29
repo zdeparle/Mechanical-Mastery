@@ -18,6 +18,8 @@ export default {
     s('Account for saturation',
       t('For an idealized salt MX₂ dissolving into one M²⁺ and two X⁻, the ion product includes the square of the anion activity. Compute the activities after mixing and dilution before deciding whether precipitation is favored.',String.raw`Q_{\rm sp}=a_{\mathrm{M^{2+}}}\,a_{\mathrm{X^-}}^2`),
       t('Above Ksp the solution is supersaturated. Precipitation is thermodynamically favored, but nucleation may take time. Below Ksp a present solid can dissolve. If it disappears, the solution need not reach saturation.'),
+      t('For a supersaturated MX₂ solution at fixed volume, let u and v be the initial free concentrations of M²⁺ and X⁻ after mixing. If x moles of MX₂ precipitate per litre, the solid removes two moles of X⁻ for each mole of M²⁺. Assume ideal dilute behavior and no other reactions. Use the standard concentration c° = 1 mol/L.',String.raw`Q_{\rm sp}(x)=\frac{u-x}{c^\circ}\left(\frac{v-2x}{c^\circ}\right)^2,\qquad 0\le x\le\min(u,v/2)`),
+      t('Each factor decreases until a free ion runs out. For a positive Ksp below the starting product, only one point in this interval can give Qsp = Ksp. A polynomial root outside the interval would require a negative inventory. Convert mmol/L to mol/L before using a numerical standard of one.'),
       t('Acid–base reactions can change how much of a measured total is actually present as the reacting ion. Carbonate and bicarbonate are different species. Predicting a scale deposit from total carbon alone ignores that partition and any complexation with metals.'))
   ],
   worked:[

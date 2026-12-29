@@ -15,6 +15,14 @@ export default {
       t('In a turbine at negligible port speed and height changes, a greater exit enthalpy leaves a smaller drop for the shaft. Define turbine efficiency as actual work delivered divided by the isentropic work available at the same exit pressure.',String.raw`\eta_t=\frac{h_1-h_2}{h_1-h_{2s}},\qquad h_2=h_1-\eta_t(h_1-h_{2s})`),
       t('A nozzle also produces a useful output, here the increase in kinetic energy. With no work connection, negligible heat and height change, the nozzle efficiency is the actual kinetic energy increase divided by the isentropic increase. Retain the inlet speed when it is appreciable.'),
       t('Because kinetic energy depends on speed squared, the ratio of outlet speeds is the square root of the efficiency only if both calculations neglect inlet speed. State whether a quoted efficiency refers to kinetic energy gain or another convention.')),
+    {title:'Which turbine outlet belongs in a moisture check?',steps:[
+      {text:'An adiabatic turbine receives vapor at 2800 kJ/kg and 6.0 kJ/(kg·K). At the outlet pressure a teaching table gives liquid and vapor entropies 1.5 and 6.5 kJ/(kg·K), with enthalpies 500 and 2500 kJ/kg. Isentropic efficiency is 0.85. Neglect speed and height effects. A study requires at least 94% vapor by mass.'},
+      {text:'Use inlet entropy for the reversible comparison state. Its quality selects the reference enthalpy from the same table.',
+        math:'x_{2s}=\\frac{6.0-1.5}{6.5-1.5}=0.90,\\qquad h_{2s}=500+0.90(2000)=2300\\ \\mathrm{kJ/kg}'},
+      {text:'The actual shaft receives only 85% of the ideal enthalpy drop. Invert the outlet enthalpy relation again for the actual quality.',
+        math:'h_2=2800-0.85(2800-2300)=2375\\ \\mathrm{kJ/kg},\\qquad x_2=\\frac{2375-500}{2000}=0.9375'},
+      {text:'The actual exhaust is drier than the reversible reference because more enthalpy stays in the fluid. Even so, 93.75% falls just below the stated threshold.'}
+    ]},
     s('Compare a required input with the least input',
       t('In a steady adiabatic compressor or pump, the enthalpy rise equals or exceeds the isentropic rise. With negligible kinetic and potential energy changes these rises give the corresponding shaft work inputs per kilogram. Divide the minimum by the actual input, keeping both as positive magnitudes.',String.raw`\eta_c=\frac{h_{2s}-h_1}{h_2-h_1},\qquad h_2=h_1+\frac{h_{2s}-h_1}{\eta_c}`),
       t('A motor then supplies the shaft work. If its efficiency is shaft output divided by electrical input, divide the required shaft power by motor efficiency to estimate electrical power. Draw two nested boundaries to keep the losses separate.'),

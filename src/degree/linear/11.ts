@@ -49,6 +49,13 @@ export default {
           text: 'A bound over all time steps can still be large. Nearly aligned eigenvectors can require large modal coefficients of opposite sign to represent a small initial state. Unequal decay rates upset their cancellation. Check the actual time history against short-term limits.',
         },
         {
+          text: 'For a sampled limit, compare consecutive readings. Consider the nonnegative sequence sₖ = (3/4)ᵏ − (1/4)ᵏ. A forward difference gives the sign of each step without locating the maximum of a continuous curve.',
+          math: String.raw`s_{k+1}-s_k=\frac14\left(\frac14\right)^k(3-3^k)`,
+        },
+        {
+          text: 'The difference is positive at k = 0, zero at k = 1 and negative thereafter. Samples 1 and 2 share the peak 1/2. If the measured component changes sign, compare consecutive absolute values or their squares for a magnitude limit.',
+        },
+        {
           text: 'Keep time conventions explicit. In a continuous model x′ = Ax a pure mode evolves as an exponential. Its real part in the exponent must be negative for decay. In a sampled map, the multiplier itself is raised to an integer power.',
         },
       ],
@@ -67,7 +74,7 @@ export default {
           text: 'At λ = 1 the off-diagonal entry grows like k. If 0 < |λ| < 1, the exponential decay eventually dominates that factor k. At λ = 0 the square vanishes directly.',
         },
         {
-          text: 'For a larger block with nonzero λ the same expansion gives powers of λ times polynomial factors in k. A block with λ = 0 vanishes once the power reaches the block size. Every trajectory is bounded exactly when all eigenvalue magnitudes are at most one and every block at unit magnitude has size one.',
+          text: 'For a larger block with nonzero λ the same expansion gives powers of λ times polynomial factors in k. If N³ = 0 but N² is nonzero, any choice of two N factors among k copies of I + N contributes N². There are k(k − 1)/2 such choices. Hence (I + N)ᵏ = I + kN + [k(k − 1)/2]N². A block with λ = 0 vanishes once the power reaches the block size. Every trajectory is bounded exactly when all eigenvalue magnitudes are at most one and every block at unit magnitude has size one.',
         },
       ],
     },

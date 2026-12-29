@@ -24,6 +24,13 @@ export default {
         {text:'Subtract ωC times the torque balance from the power balance. Then TS(ωS − ωC) + TR(ωR − ωC) = 0. Compare this with the speed equation above. When the sun and ring speeds differ, the coefficients of the two relative speeds must be proportional to zS and zR. Recover the carrier torque by equilibrium. The signs refer to applied torques on the train.',math:String.raw`T_S:T_R:T_C=z_S:z_R:-(z_S+z_R)`},
         {text:'An ideal stationary ring transmits a reaction torque at zero power. A moving ring carrying torque becomes a power port. For three moving ports with losses, a single multiplier on the sun power cannot generally determine every output. Specify a loss model and the actual power paths.'},
       ]},
+    {title:'Do equal speeds prove a planetary train is locked?',steps:[
+      {text:'An ideal planetary set has 24 sun teeth and 80 ring teeth. All three ports turn at 16 rad/s. A proposed steady set of external torques on sun, ring and carrier is (9, 4, −13) N·m. Both the sum of torques and the sum of powers vanish. Are those checks independent here?'},
+      {text:'At equal speeds the power sum is just 16 times the torque sum in SI units. For an unlocked, frictionless set with negligible inertial effects, test a second possible small motion. The gear constraint permits the following virtual rotations even if the measured motion is different.',
+        math:'13\\,\\delta\\theta_C=3\\,\\delta\\theta_S+10\\,\\delta\\theta_R,\\qquad (\\delta\\theta_S,\\delta\\theta_R,\\delta\\theta_C)=(13,0,3)\\epsilon'},
+      {text:'Internal ideal contact forces do no net virtual work. The proposed torques give 78ε joules on that motion, so they cannot balance. Requiring zero work instead gives 13Tₛ − 39 = 0, hence (3, 10, −13) N·m.'},
+      {text:'A physical sun-to-ring lock removes the relative motion. It could apply −6 N·m to the sun and +6 N·m to the ring internally, making the original external readings possible.'}
+    ]},
   ],
   worked:[
     {title:'Insert a compound reduction',prompt:'A 20-tooth gear at +1500 rpm drives a 60-tooth gear. On the same intermediate shaft a 16-tooth pinion drives an 80-tooth output gear. Both meshes are external. Input torque is 4 N·m. Use stage efficiencies 0.96 and 0.95.',

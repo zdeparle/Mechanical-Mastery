@@ -22,6 +22,13 @@ export default {
         {text:'If the flaw is present and misses at the individual opportunities are conditionally independent with known detection probabilities pⱼ, multiply their miss probabilities. A common inaccessible region can invalidate that independence.',math:String.raw`P(\text{all miss}\mid\text{flaw path})=\prod_j(1-p_j)`},
         {text:'An opportunity only helps if the result can trigger an effective response before the endpoint. Include turnaround, uncertainty in growth, missed appointments and differences between nominal and actual duty. Calculations here compare assumptions and do not authorize an operating schedule.'},
       ]},
+    {title:'How many inspections can lead to a timely response?',steps:[
+      {text:'In a synthetic record, a flaw enters the detectable range at an unknown point between checks spaced 40,000 cycles apart. Assume the wait W to the first check is uniform over that interval. A response takes 15,000 cycles after a call. It must finish strictly before a modeled endpoint 107,000 cycles after entry.'},
+      {text:'The last useful detection must occur before 92,000 cycles. Checks at W and W + 40,000 always qualify. The third at W + 80,000 qualifies only for W below 12,000 cycles, a 30% chance.'},
+      {text:'For this exercise, suppose every useful check independently misses with probability 0.20 on the fixed growth path. Condition first on the number of opportunities.',
+        math:'P(\\text{no timely call})=0.70(0.20)^2+0.30(0.20)^3=0.0304'},
+      {text:'When the entry phase is unknown and no distribution is justified, the two-check case gives 4% under the same miss model. A mean opportunity count of 2.3 cannot be used as a fractional number of independent inspections.'}
+    ]},
   ],
   worked:[
     {title:'Interpret a fleet of indications',prompt:'Out of an illustrative population of 10000 parts, 2% have the specified defect class. A procedure detects 90% of that class and falsely calls 1% of the other parts. Find the expected fraction of genuine defects among calls and among negatives.',

@@ -72,6 +72,14 @@ export default {
         },
       ],
     },
+    {title:'How a changing field alters a flux reading',steps:[
+      {text:'A fixed horizontal screen has an upward normal. A uniform upward velocity of 0.8 m/s increases at 0.3 m/s². Software reports volume flow through a circular part of the screen. At this instant the selected radius is 0.50 m.'},
+      {text:'For a fixed bounded patch and a field with continuous time derivative, integrate the local time derivative over that same patch. The area and orientation do not change.',
+        math:'\\frac{d\\Phi}{dt}=\\iint_S \\frac{\\partial\\mathbf v}{\\partial t}\\cdot\\mathbf n\\,dS=0.075\\pi\\,\\mathrm{m^3/s^2}'},
+      {text:'Now let the software expand the selected radius at 0.10 m/s. An extra thin ring contributes flow even if the velocity field holds steady. Differentiate the reported quantity itself.',
+        math:'\\begin{aligned}\\Phi&=\\pi R^2v\\\\\\dot\\Phi&=\\pi R^2\\dot v+2\\pi R\\dot Rv\\\\&=(0.075+0.080)\\pi\\,\\mathrm{m^3/s^2}\\end{aligned}'},
+      {text:'Setting the radius rate to zero recovers the fixed-patch result. Both readings use the same physical velocity. The second also changes which points the software includes.'}
+    ]},
   ],
   worked: [
     {

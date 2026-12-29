@@ -22,6 +22,13 @@ export default {
         {text:'Add that length to the plate thickness and any specified approach and exit allowances. For a blind hole, state whether the print locates the full-diameter shoulder or the deepest point.',math:String.raw`h_p=\frac{D/2}{\tan(\beta/2)},\qquad L=L_{\rm approach}+H+h_p+L_{\rm exit}`},
         {text:'Count positioning, tool exchange, probing and any dwell separately. Divide each segment by its own feed. Rapid return through empty space does not remove material and need not take the same time as a cutting stroke.'},
       ]},
+    {title:'Integrate feed through a speed limit',steps:[
+      {text:'In a simulated facing pass, the tool travels radially from 45 mm to the center at 0.15 mm per revolution. The controller requests constant surface speed. The spindle reaches its 1,200 revolutions per minute ceiling at radius 20 mm. Ignore acceleration and approach time.'},
+      {text:'Constant surface speed means that radius times spindle speed is constant. Outside the transition the request is 24,000/r revolutions per minute with r in millimetres. Inside, the spindle stays at the ceiling.'},
+      {text:'Divide each positive travel increment by the local radial feed rate. The outer time is the integral of a linear function of radius. The inner time is distance divided by constant feed.',
+        math:'t=\\int_{20}^{45}\\frac{r\\,dr}{0.15(24000)}+\\frac{20}{0.15(1200)}'},
+      {text:'The outer portion takes about 13.54 s and the inner portion 6.67 s. Total feed time is 20.21 s. Extending the constant-surface-speed formula to zero radius would imply unlimited spindle speed.'}
+    ]},
   ],
   worked:[
     {title:'A continuous turning pass',prompt:'A stock diameter of 60 mm turns down to 56 mm over 90 mm. Use cutting speed 150 m/min at the original diameter, fixed rpm, feed 0.20 mm per revolution and 6 mm extra feed travel. Estimate time and removed volume on the part.',

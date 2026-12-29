@@ -79,8 +79,22 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
           math: String.raw`M_{i-1}+4M_i+M_{i+1}=\frac{6}{h^2}(y_{i+1}-2y_i+y_{i-1})`,
         },
         {
+          text: 'On unequal intervals let a and b be the widths immediately left and right of the knot, and let p and q be the two secant slopes in that order. Integrating the linear curvature profile on each interval gives two candidate tangents at the common knot.',
+          math: String.raw`S_i^{\prime-}=p+\frac a6(M_{i-1}+2M_i),\qquad S_i^{\prime+}=q-\frac b6(2M_i+M_{i+1})`,
+        },
+        {
+          text: 'Equate the tangents. The coefficient on the middle curvature is 2(a + b) after multiplication by six. Equal widths recover the uniform relation above. To evaluate a particular segment, use its own width for h in the next formula.',
+        },
+        {
           text: 'On each interval the second derivative of a cubic is linear. Interpolate the endpoint second derivatives, integrate twice and fix the two constants with the knot values. The result is the straight interpolant P plus a cubic correction that vanishes at both endpoints. Here s is the same local fraction as before.',
           math: String.raw`S=P+\frac{h^2}{6}\left[M_i((1-s)^3-(1-s))+M_{i+1}(s^3-s)\right]`,
+        },
+        {
+          text: 'For a segment parameter 0 ≤ s ≤ 1, consider the scaled response 2 + 0.5s − 0.4s². Its endpoint values are 2 and 2.1. The derivative changes sign at s = 5/8 and the peak there is 2.15625. A midpoint check alone gives 2.15 and misses the peak.',
+          math: String.raw`P^\prime(s)=0.5-0.8s,\qquad P^\prime(1)=-0.3`,
+        },
+        {
+          text: 'On a cubic segment the derivative is at most quadratic. Test the original polynomial at both ends and at every interior stationary point. For monotonicity, also check the derivative sign between its roots.',
         },
         {
           text: 'Smoothness alone does not guarantee monotonicity or bounds. For a monotone calibration where overshoot has consequences, compare a shape-preserving piecewise cubic or a linear table and obtain an independent measurement in the uncertain interval.',

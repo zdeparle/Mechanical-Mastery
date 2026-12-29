@@ -18,7 +18,15 @@ export default {
     s('Treat transition as a measured input',
       t('The onset of turbulent motion depends on upstream disturbances, roughness, pressure history and receptivity. A universal switch at one Reynolds number can hide the uncertainty in a drag budget.'),
       t('For a screening calculation let each regime have a supplied local correlation. Integrate the laminar one up to the measured transition point and the turbulent one beyond it. If F denotes the integral of the local coefficient from the leading edge, it has units of length. To count only the downstream turbulent segment, subtract its integral through the transition station from its integral over the whole face. Then add the upstream laminar piece.',String.raw`D_f=q_\infty b\left[F_{\rm lam}(x_t)+F_{\rm turb}(L)-F_{\rm turb}(x_t)\right]`),
-      t('Here both correlations use x measured from the same leading edge. This approximation omits the finite transition zone and the upstream memory of the downstream layer. A trip also has its own form drag. Vary xt and compare a separate shear or force measurement before assigning a cause.'))
+      t('Here both correlations use x measured from the same leading edge. This approximation omits the finite transition zone and the upstream memory of the downstream layer. A trip also has its own form drag. Vary xt and compare a separate shear or force measurement before assigning a cause.')),
+    {title:'How much of a trip test can wall shear explain?',steps:[
+      {text:'One face of a 1.0 m plate is 0.40 m wide at 250 Pa dynamic pressure. With x in meters, use a local coefficient 0.0016/√x ahead of transition and 0.0045 after it. A trip moves transition from 0.70 to 0.30 m. Take those positions and the two screening laws as exact.'},
+      {text:'Subtract runs before integrating. Only the interval between the two transition locations changes its assigned friction law.',
+        math:'\\Delta D=250(0.40)\\int_{0.30}^{0.70}\\left(0.0045-\\frac{0.0016}{\\sqrt{x}}\\right)\\,dx'},
+      {text:'The predicted increase is about 0.08754 N. A measured increase of 0.120 ± 0.010 N leaves a positive residual even at the lower measurement bound.',
+        math:'\\Delta D_{\\rm other,min}=0.110-0.08754\\approx0.02246\\ \\mathrm N'},
+      {text:'That bound applies under the two stated laws. Trip form drag could contribute, but changes to the downstream profile would also change the modeled shear. A wall-shear traverse can test the latter.'}
+    ]}
   ],
   worked:[
     ex('Recover shear from a velocity profile','An ideal near-wall fit uses u/U = 2η − η² with η = y/δ. For U = 15 m/s, δ = 3 mm and μ = 1.8 × 10⁻⁵ Pa·s, find the wall shear.',[

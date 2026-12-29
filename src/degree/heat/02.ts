@@ -11,6 +11,14 @@ export default {
       t('For a plane wall with constant conductivity, no internal source and insulated edges, steady heat rate is the same through every cross section. Integrate Fourier’s law over thickness L and define thermal resistance as the temperature drop per unit heat rate.',String.raw`R_{\rm wall}=\frac{L}{kA},\qquad R_{\rm conv}=\frac{1}{hA},\qquad \dot Q=\frac{T_{\rm hot}-T_{\rm cold}}{\sum R_i}`),
       t('Series elements carry the same rate. Parallel paths share endpoint temperatures. For parallel paths, add the conductances 1/R and then invert the sum. A metal fastener can conduct a significant fraction of the total through a small area.'),
       t('Adjacent solids can show a temperature jump because microscopic contact is imperfect. If an area-specific contact resistance R″c in m²·K/W is given, divide it by the area used in that specification, usually the nominal mating area, to get K/W. The measured value may already account for incomplete microscopic contact. Check whether the quoted value already includes that area.')),
+    {title:'How large must a thermal bypass be?',steps:[
+      {text:'A module dissipates 30 W. Keep it at or below 90 °C with air at 30 °C. Its isothermal frame loses heat through 0.60 K/W to air. A pad connects the module to the frame through 3.5 K/W. Add a parallel strap 75 mm long with k = 180 W/(m·K) and two contacts of 0.30 K/W each. Assume steady one-dimensional paths.'},
+      {text:'All 30 W pass through the shared frame. The frame reaches 48 °C, leaving a 42 K difference across either parallel path at the limit.',
+        math:'\\dot Q_{\\rm pad}=42/3.5=12\\ \\mathrm W,\\qquad \\dot Q_{\\rm strap}=18\\ \\mathrm W'},
+      {text:'Deduct both contact resistances from the strap allowance before sizing the conducting section. Treat contact resistance as fixed for this estimate.',
+        math:'A_{\\min}=\\frac{0.075}{180(42/18-0.60)}\\approx240.4\\ \\mathrm{mm^2}'},
+      {text:'If only whole square millimeters are available, choose at least 241 mm². More strap area cannot remove the shared frame temperature rise.'}
+    ]},
     s('Integrate instead of choosing an arbitrary radius',
       t('A long cylindrical shell of length L has area 2πrL normal to radial heat flow. The heat rate is constant through the shell at steady state without generation, but the local flux falls as radius grows.',String.raw`\dot Q=-2\pi rL k\frac{dT}{dr},\qquad R_{\rm cyl}=\frac{\ln(r_o/r_i)}{2\pi kL}`),
       t('The logarithm results from integrating dr/r between the two radii while holding rate, k and L fixed. For convection use the actual areas at the inside and outside surfaces. If temperature drop is divided by watts per metre, the resulting resistance has units m·K/W. Divide this value by the modeled length in metres before adding a total resistance in K/W.'),

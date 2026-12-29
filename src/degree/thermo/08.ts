@@ -15,6 +15,14 @@ export default {
       t('In the surface heat exchangers studied here, a wall separates the two streams. Direct-contact exchangers require a different mass balance. Each stream conserves its own mass. An insulated boundary around both sees no external heat transfer. Heat crossing the internal wall leaves one stream and enters the other.'),
       t('At steady state with no shaft, negligible kinetic and potential changes and no heat leaking outside, the positive energy lost by the hot side equals the positive energy gained by the cold side.',String.raw`\dot m_h(h_{h,i}-h_{h,o})=\dot m_c(h_{c,o}-h_{c,i})`),
       t('A first-law match alone does not verify the proposed temperatures. Check local temperature differences at both ends for a passive single-phase exchanger. A counterflow cold outlet can exceed the hot outlet because the two leave at opposite ends.')),
+    {title:'Could both outlet thermometers be right?',steps:[
+      {text:'Two single-phase streams exchange heat steadily through a wall. Their heat capacity rates are 2.0 kW/K hot and 1.5 kW/K cold. The hot fluid cools from 110 to 50 °C. The cold fluid enters at 10 °C. Neglect heat leaks, work and pressure effects. Which piping layout fits?'},
+      {text:'Energy conservation predicts the cold outlet. It comes out warmer than the hot outlet.',
+        math:'\\dot Q=2.0(110-50)=120\\ \\mathrm{kW},\\qquad T_{c,o}=10+\\frac{120}{1.5}=90\\,^\\circ\\mathrm C'},
+      {text:'For parallel flow the two outlets share an end. The temperature difference there would be 50 − 90 = −40 K. A passive exchanger cannot sustain that crossing.'},
+      {text:'For counterflow, pair each outlet with the other stream’s inlet. Both ends keep the hot side warmer. The temperatures pass this check, though the available surface area still matters.',
+        math:'\\Delta T_1=110-90=20\\ \\mathrm K,\\qquad\\Delta T_2=50-10=40\\ \\mathrm K'}
+    ]},
     s('Fill a receiver one kilogram at a time',
       t('Take a rigid fixed-volume tank with one inlet, no exit and no shaft. Integrate the energy balance between settled states. Neglect stream kinetic and potential energy. Take all nonflow work and wall energy storage as negligible. If the inlet enthalpy stays constant throughout filling, the incoming energy is that enthalpy times the added mass. With varying inlet enthalpy use the mass-weighted integral ∫hᵢₙ dmᵢₙ.',String.raw`m_2u_2-m_1u_1=Q+(m_2-m_1)h_{\rm in}`),
       t('Start from a vacuum and insulate the tank. Each admitted kilogram brings its internal energy plus the upstream pressure work. The settled gas therefore has u₂ = hin. Subtract the supply internal energy uᵢₙ from both sides. For a fixed-composition ideal gas with constant heat capacities the left side is cv(T₂ − Tin) and the right side is hin − uin = RTin. Thus T₂ = (1 + R/cv)Tin = (cp/cv)Tin.'),

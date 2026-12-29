@@ -18,7 +18,9 @@ low, high = 50, 100
 mid = (low + high)/2
 print(mid, round(residual(mid), 3))`,'75.0 0.75','Positive torque at 75 rad/s and negative torque at 100 rad/s leave a narrower bracket.')),
     s('Keep the guarantee through every step',
-      t('Test the endpoints for zero first. Otherwise require finite values with opposite signs. Compare the sign at the midpoint with the sign on the left. If they match, replace the left endpoint. If they differ, replace the right endpoint. Stop early on an exact midpoint zero.'),
+      t('For example, use the residual x³ − 6 with dimensionless x on [1, 3]. Its left value is negative. The midpoint 2 gives +2, so retain [1, 2]. The next midpoint 1.5 gives −2.625 and leaves [1.5, 2]. The last value tested is now an endpoint. The center of the returned bracket is 1.75.'),
+      t('Validate each evaluation before its sign test. A nonfinite result is a failed evaluation. In particular, NaN makes both ordinary sign comparisons false. An else block that reports an exact zero after those two comparisons alone could accept a broken calculation.'),
+      t('Test the endpoints for zero first. Otherwise require finite values with opposite signs. Compare the sign at the midpoint with the sign on the left. If they match, replace the left endpoint. If they differ, replace the right endpoint. Stop early on an exact midpoint zero. Compare the signs directly. A product of very small opposite values can round to zero even when both values are representable.'),
       py('This short loop assumes the positive side is on the left. The speed interval halves once per update. Predict its endpoints after three updates.',
 `a, b = 50.0, 100.0
 for step in range(3):

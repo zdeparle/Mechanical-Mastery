@@ -78,6 +78,14 @@ print([round(60/(counts*t), 3) for t in gates])`,
         },
       ],
     },
+    {title:'What if the displacement probe’s reference moves?',steps:[
+      {text:'A 40 Hz probe reports housing displacement relative to its bracket, 60 μm peak. The bracket itself moves 20 μm peak along the same axis and leads that reading by 90°. Assume synchronized sinusoidal records with flat calibrated responses. An inertial accelerometer is attached at the housing point.'},
+      {text:'The probe reports housing minus bracket. Add bracket motion back using the measured phase. Take the probe reading as the real axis.',
+        math:'X_{\\rm housing}=60+j20\\quad(\\mathrm{\\mu m}),\\qquad |X_{\\rm housing}|=\\sqrt{60^2+20^2}\\approx63.25\\ \\mathrm{\\mu m}'},
+      {text:'Differentiate the absolute displacement twice and convert peak to RMS. The minus sign on the acceleration phasor matters for a phase comparison.',
+        math:'A=-\\omega^2X_{\\rm housing},\\qquad a_{\\rm rms}=\\frac{[2\\pi(40)]^2|X_{\\rm housing}|}{\\sqrt2}\\approx2.825\\ \\mathrm{m/s^2}'},
+      {text:'Using just the 60 μm relative signal gives 2.680 m/s². A difference of this size can arise solely from the reference motion, even when both instruments are accurate.'}
+    ]},
   ],
   worked: [
     {

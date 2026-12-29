@@ -32,7 +32,14 @@ export default {
           text: 'Rescaling a alters the coefficient c while leaving p unchanged. If a is a unit direction, c is the signed coordinate of the projected displacement along that direction. A single displacement cannot tell how far a carriage has traveled if it reversed along the way. A negative coefficient places the projection behind the chosen origin.',
         },
         {
-          text: 'For a line through an offset point s, first subtract s from the observed position. Project that displacement and add s back. A travel stop can put the closest feasible point at an endpoint instead.',
+          text: 'A plane nᵀx = d with nonzero normal n can be offset from the origin. From a reading b, move along the normal to p = b − tn. Enforcing the plane equation gives the signed correction coefficient. Multiplying its magnitude by the normal length gives the distance.',
+          math: String.raw`t=\frac{n^Tb-d}{n^Tn},\qquad p=b-tn,\qquad \|b-p\|=\frac{|n^Tb-d|}{\|n\|}`,
+        },
+        {
+          text: 'For the plane x − 2y + 2z = 3 in millimeters and a reading (3, 2, 5) mm, the signed equation error is 6 mm. The normal has length 3. The closest point is (7/3, 10/3, 11/3) mm and the distance is 2 mm. Substituting the point gives 3 mm as required.',
+        },
+        {
+          text: 'For a line through an offset point s, first subtract s from the observed position. Project that displacement and add s back. A travel stop can put the closest feasible point at an endpoint instead. If several equations define the allowed set, first solve them together. With a single free parameter they give a line. Use one particular solution as the offset and the homogeneous direction as the line direction. Correcting one equation at a time can spoil the preceding correction.',
         },
       ],
     },

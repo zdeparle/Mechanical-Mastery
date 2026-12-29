@@ -59,7 +59,7 @@ print(round(abs(S), 4), round(abs(T), 4), round(abs(S+T), 4))`,
           },
         },
         {
-          text: 'For a sinusoidal disturbance at one frequency multiply its peak amplitude by the appropriate transfer magnitude. Contributions at that same frequency add as phasors. If phases are unknown, adding magnitudes gives a conservative bound. Broadband random noise requires spectral information and a bandwidth model.',
+          text: 'For a sinusoidal disturbance at one frequency multiply its peak amplitude by the appropriate transfer magnitude. Contributions at that same frequency add as phasors. If phases are unknown, adding magnitudes gives a conservative bound. The bound is attainable if the two input phases can be chosen independently to cancel their path phase differences. For one shared source, add its complex paths first. With path gains 1 + i and −1 + i the common-source gain is 2i, whose magnitude is 2. Separately alignable unit inputs can produce 2√2. Broadband random noise requires spectral information and a bandwidth model.',
         },
       ],
     },
@@ -76,6 +76,13 @@ print(round(abs(S), 4), round(abs(T), 4), round(abs(S+T), 4))`,
         {
           text: 'A sufficient small-gain condition for robust stability is that the largest magnitude of W T₀ be strictly below one over the complete frequency range. If this screen fails, it does not identify which physical plant will fail. Investigate the uncertainty description and the actual critical case.',
           math: String.raw`\sup_{\omega\in\mathbb R}|W(i\omega)T_0(i\omega)|<1`,
+        },
+        {
+          text: 'Take T₀ = 2/(s + 2) and W = 3s/(s + 4) in an internally stable nominal loop, with time in seconds. The product tends to zero at both low and high frequency. Compare its squared numerator magnitude with the squared denominator magnitude.',
+          math: String.raw`|WT_0|^2=\frac{36\omega^2}{(\omega^2+4)(\omega^2+16)},\qquad (\omega^2+4)(\omega^2+16)-36\omega^2=(\omega^2-8)^2`,
+        },
+        {
+          text: 'The square is nonnegative and vanishes at ω = √8 rad/s. The supremum is exactly one. Every sampled value could lie below one if the grid misses this frequency, but the strict sufficient test still fails. No particular failed machine follows from this calculation.',
         },
         {
           text: 'A sparse frequency table can find a violation but can miss a narrow peak. Use an analytical bound or a justified complete frequency check for a guarantee. Robust stability alone cannot certify tracking, overshoot or actuator limits under uncertainty.',

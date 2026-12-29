@@ -73,6 +73,14 @@ export default {
         },
       ],
     },
+    {title:'Give the same track a different clock',steps:[
+      {text:'A path table gives position r as a function of a dimensionless setting u. A controller supplies u as a function of time. Primes below differentiate the track with respect to u. Dots follow the clock.',
+        math:'\\mathbf v=\\mathbf r\'(u)\\dot u,\\qquad \\mathbf a=\\mathbf r\'\'(u)\\dot u^2+\\mathbf r\'(u)\\ddot u'},
+      {text:'Differentiate both factors of velocity. One term follows the change in the track derivative. The other comes from the controller changing its rate. For a general parameter, the first term can have a component along the track too.'},
+      {text:'Consider r(u) = (2u, 1 − u²) m at u = 1. The setting is decreasing at 0.50 s⁻¹ while its rate increases at 0.20 s⁻². Keep the minus sign on the first derivative until its square appears.',
+        math:'\\begin{aligned}\\mathbf v&=(2,-2)(-0.50)=(-1,1)\\,\\mathrm{m/s}\\\\\\mathbf a&=(0,-2)(0.50)^2+(2,-2)(0.20)\\\\&=(0.4,-0.9)\\,\\mathrm{m/s^2}\\end{aligned}'},
+      {text:'The velocity and acceleration have a negative dot product, so the tool is slowing. If a different command brought it to rest here with the same positive second derivative, its acceleration would still be (0.4, −0.4) m/s² along the track. That calculation requires no division by speed.'}
+    ]},
   ],
   worked: [
     {

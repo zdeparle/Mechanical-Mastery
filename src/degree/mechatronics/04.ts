@@ -22,6 +22,14 @@ export default {
         {text:'An endpoint code repeated under increasing input suggests clipping. A spur that changes apparent frequency when sampling rate changes may be an alias. In a motor drive, synchronized sampling can make switching ripple look like a constant offset.'},
         {text:'Log channel order, capture instant relative to the switching cycle and any validity flags. Change one at a time. Filtering after sampling cannot restore a waveform already lost to clipping or aliasing.'},
       ]},
+    {title:'Can the previous channel reveal an unknown target voltage?',steps:[
+      {text:'A constant channel is sampled after either 3.20 V or 0.20 V. The sampling capacitor begins exactly at that preceding voltage. After 0.80 μs of acquisition the respective indications are 1.700 and 0.950 V. Treat these as exact analog levels. Assume the same single time constant and settled target in both histories.'},
+      {text:'Call the unknown target u and the remaining fraction r. Subtract the two readings at the same time. The common target contribution disappears.',
+        math:'y=(1-r)u+rv_{\\rm old},\\qquad r=\\frac{1.700-0.950}{3.20-0.20}=0.25'},
+      {text:'Recover the target from either history and obtain the time constant independently of any static calibration for that target.',
+        math:'u=\\frac{1.700-0.25(3.20)}{0.75}=1.200\\ \\mathrm V,\\qquad \\tau=\\frac{0.80}{\\ln4}\\approx0.577\\ \\mathrm{\\mu s}'},
+      {text:'At 1.60 μs the residual fraction should be 1/16. The predicted pair is 1.325 and 1.1375 V. Check both before extending the model to a shorter acquisition.'}
+    ]},
   ],
   worked:[
     {title:'Allocate a signed measurement range',prompt:'A simulated stage measures ±4 A with a 0.020 Ω shunt and a 1.65 V offset. Acceptable amplifier output is 0.25 through 3.05 V. Find the highest positive gain under ideal conditions and the shunt loss at 3 A RMS.',

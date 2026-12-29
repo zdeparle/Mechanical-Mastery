@@ -15,6 +15,14 @@ export default {
       t('On r = a the tangential velocity is −2U sin θ + g with g = Γ/(2πa). Pressure relative to freestream follows from Bernoulli. Lift per unit span is positive upward. The outward normal has vertical component sin θ, so inward pressure contributes −p sin θ per unit surface area. Subtracting a uniform freestream pressure leaves the net force unchanged around the closed outline.',String.raw`p-p_\infty=\tfrac12\rho[U^2-(-2U\sin\theta+g)^2],\qquad L'=-a\int_0^{2\pi}(p-p_\infty)\sin\theta\,d\theta`),
       t('Constant terms times sin θ integrate to zero. The term in sin³θ also integrates to zero. The cross term in the pressure is 2ρUg sin θ and integrates against another sine. Since sin²θ = (1 − cos 2θ)/2, its integral over a full turn is π. The leading minus sign comes from the inward pressure force.',String.raw`L'=-2\pi a\rho U g=-\rho U\Gamma,\qquad c_l=-\frac{2\Gamma}{Uc}`),
       t('This is the Kutta–Joukowski relation in our sign convention. Clockwise circulation gives upward lift. Some texts take clockwise as positive and print the opposite sign. In this ideal two-dimensional solution the streamwise pressure force still cancels.')),
+    {title:'Which probe signs survive a circulation traverse?',steps:[
+      {text:'A rectangular contour around a section is 0.60 m wide and 0.40 m tall. Edge-mean horizontal speeds in the rightward direction are 14 m/s along the bottom and 16 m/s along the top. The signed upward readings are −0.30 m/s on the right and +0.20 m/s on the left. Ignore measurement error.'},
+      {text:'Start at the lower left and traverse counterclockwise. The bottom and right edges follow positive coordinate directions. The top and left edges run against them.',
+        math:'\\Gamma=0.60(14)+0.40(-0.30)-0.60(16)-0.40(0.20)=-1.40\\ \\mathrm{m^2/s}'},
+      {text:'Under the ideal attached section model, a rightward 15 m/s stream of density 1.20 kg/m³ then predicts an upward force.',
+        math:'L\'=-1.20(15)(-1.40)=25.2\\ \\mathrm{N/m}'},
+      {text:'Adding one uniform horizontal speed to every probe changes the two horizontal contributions equally and oppositely. Reversing the direction of traversal would reverse the integral’s sign.'}
+    ]},
     s('Select one member of the family',
       t('For a sharp airfoil trailing edge, an arbitrary potential-flow circulation can demand that the fluid turn around the corner with unbounded speed. In the steady attached model the Kutta condition selects the circulation for which the flow leaves smoothly with finite speed.'),
       t('In a thin vortex sheet model the upper and lower tangential velocities meet at the trailing edge, so their jump falls to zero there. A rounded cylinder has no such special corner. Its circulation cannot be selected by simply borrowing a trailing-edge condition.'),

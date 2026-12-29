@@ -18,7 +18,13 @@ export default {
     s('Write the strongest objection yourself',
       t('Choose a skeptical role. A custodian could question an unobserved hot spot. A technician could challenge the ease of reading one carefully selected chart. A service engineer could ask how the result changes after a camera replacement. Answer with records or narrow the claim.'),
       t('For each open item name the unresolved quantity, the procedure that could settle it and the criterion for reopening the review. For a known failure identify a change and the tests that change could invalidate.'),
-      t('Close with a short oral defense. Lead with your decision and scope. Show one calculation a reviewer can redo, the strongest adverse observation and the consequence of a different assumption. A well-supported decision to withhold a release can be the correct engineering outcome.'))
+      t('Close with a short oral defense. Lead with your decision and scope. Show one calculation a reviewer can redo, the strongest adverse observation and the consequence of a different assumption. A well-supported decision to withhold a release can be the correct engineering outcome.')),
+    {title:'Defend the decision at the edge of the evidence',steps:[
+      {text:'A mock defense concerns a separate configuration. All other rows have sufficient evidence. The controlling registration reading is +74 µm with a 5 µm comparison bound. The highest sheet rise reads 1.84 K with a 0.05 K reading bound. A reviewer asks how much additional unobserved heating could be tolerated.'},
+      {text:'The registration upper limit is 79 µm. Keep its 1 µm margin in that row. For heating, solve directly for the unobserved peak allowance h.',
+        math:'1.84+0.05+h\\le2.00\\quad\\Longrightarrow\\quad h\\le0.11\\ \\mathrm K'},
+      {text:'The calculation sets a target for evidence. It cannot establish h. A justified 0.10 K bound would clear the row. A plausible 0.14 K bound would leave it open, since the true peak could still lie below 2 K. Tell the panel which new observation would decide the question and which build it represents.'}
+    ]}
   ],
   worked:[
     ex('Separate an edge result from a campaign','B3 reports +68 ± 5 µm at the previous failed corner. Another required placement has no B3 record. Judge the 80 µm limit.',[

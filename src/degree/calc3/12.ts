@@ -74,6 +74,14 @@ export default {
         },
       ],
     },
+    {title:'How fast does a tiny marked square turn?',steps:[
+      {text:'In a differentiable planar velocity field (P, Q), follow two tiny material lines initially along positive x and positive y. Measure both angular rates counterclockwise. Ignore the translation of their common corner.'},
+      {text:'For a horizontal line, divide the difference in vertical velocity between its ends by its length. As the length tends to zero, the turning rate approaches the partial derivative of Q with respect to x. For the vertical line, a rightward motion of the upper end turns it clockwise. Its turning rate is the negative partial derivative of P with respect to y.'},
+      {text:'The mean is the local rigid rotation rate. The difference describes how quickly the original right angle closes. Meanwhile the two fractional side-length rates add to give the first-order area change.',
+        math:'\\begin{aligned}\\omega&=\\tfrac12(Q_x-P_y)\\\\\\text{closing rate}&=Q_x+P_y\\\\\\frac{\\dot A}{A}&=P_x+Q_y\\end{aligned}'},
+      {text:'Take P = 2x + 6y and Q = 2x − y with positions in meters and velocities in m/s. The lines turn at +2 and −6 rad/s. Their mean is −2 rad/s even though the horizontal line turns counterclockwise. The angle closes at 8 rad/s and area grows at a fractional rate of 1 s⁻¹.'},
+      {text:'For rigid rotation the two line rates coincide. The right angle then stays intact, and the scalar curl is twice their common rate.'}
+    ]},
   ],
   worked: [
     {

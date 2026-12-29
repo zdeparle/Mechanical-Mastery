@@ -16,6 +16,15 @@ export default {
       {text:'Across an intact section with a point force, displacement and rotation remain continuous. The shear jumps and the moment remains continuous. A point couple can jump the moment. A step in EI changes curvature if the moment is continuous and nonzero. At a point of zero moment, both one-sided curvatures vanish for finite positive rigidities.'},
       {text:'For an ideal internal hinge without an imposed hinge couple the transmitted moment vanishes. The two sides meet at a common displacement but may rotate differently. Imposing equal slopes there would accidentally add a restraint.'},
     ]},
+    {title:'Where does a beam with a stiffness step sag most?',steps:[
+      {text:'A 1.50 m beam on level simple supports carries equal and opposite end couples giving a constant +120 N·m bending moment. The left 0.50 m has EI = 40000 N·m². The remaining 1.00 m has EI = 20000 N·m². The joint is rigid. Use upward displacement v and small slopes.'},
+      {text:'Curvature steps from 0.003 to 0.006 m⁻¹. Its accumulated slope change is continuous. Write θ₀ for the unknown left slope. Multiply each change of slope by the remaining distance to find its contribution to v at the right support. Use meters.',
+        math:'\\begin{aligned}0=v(1.50)&=1.50\\theta_0+0.003(0.50)(1.25)\\\\&\\quad+0.006(1.00)(0.50)\\end{aligned}'},
+      {text:'The two lever arms, 1.25 and 0.50 m, run from each interval’s midpoint to the right support. Solving gives θ₀ = −0.00325 rad. At the joint the slope has increased to −0.00175 rad. It cannot have crossed zero on that first interval.'},
+      {text:'The joint height is −0.00325(0.50) + 0.003(0.50)²/2 = −0.00125 m. Carry this height and the joint slope into the second interval. Let u measure meters to the right of the joint.',
+        math:'v=-0.00125-0.00175u+0.003u^2'},
+      {text:'Here v′ vanishes at u = 0.2917 m. The low point is about 1.505 mm below the supports, 0.792 m from the left end. Substituting u = 1 recovers the right support height. The bending moment alone never identifies this location.'}
+    ]},
     {title:'Search for the quantity actually limited',steps:[
       {text:'A local maximum or minimum of smooth displacement occurs where slope vanishes. Include endpoints and nonsmooth junctions in the search. Maximum bending stress involves moment and local section modulus. A different search is needed for stress.'},
       {text:'For a simply supported beam of span L with a downward point load P at x = a, set b = L − a. From equilibrium the left reaction is Pb/L. For constant rigidity D integrate each moment segment with zero support displacements and matching slopes.',math:String.raw`M(x)=\begin{cases}Pbx/L&x\le a\\Pa(L-x)/L&x\ge a\end{cases}`},

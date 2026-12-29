@@ -12,6 +12,13 @@ export default {
         {text:'Let J have physical-coordinate rows and reference-coordinate columns. The gradient as a column transforms by the inverse transpose. The signed determinant measures local area scaling.',math:String.raw`J=\frac{\partial(x,y)}{\partial(\xi,\eta)},\qquad \nabla_{x,y}N_i=J^{-T}\nabla_{\xi,\eta}N_i,\qquad dA=\det J\,d\xi\,d\eta`},
         {text:'Use a positive, one-to-one mapping. A zero determinant prevents gradient recovery and a sign change indicates folding. For a straight-sided bilinear quadrilateral, write the position vector as a + bξ + cη + dξη. The two columns of J are b + dη and c + dξ. Their determinant is affine because the potential ξη term contains the determinant of two identical d columns, which is zero. Checking its four corner values reveals the extreme signs. Also check connectivity and the physical boundary.'},
       ]},
+    {title:'Which inverse transforms the shape gradient?',steps:[
+      {text:'Let x = 4ξ + η and y = 2ξ + 3η in millimeters. For the upper-right reference node use N = (1 + ξ)(1 + η)/4. At the center both reference derivatives are 1/4.'},
+      {text:'A small step in ξ moves the physical point along (4, 2) mm per unit step. A step in η moves along (1, 3) mm. The physical gradient must return the correct directional change along each column of J.',
+        math:'4N_{,x}+2N_{,y}=\\tfrac14,\\qquad N_{,x}+3N_{,y}=\\tfrac14'},
+      {text:'Solve to obtain (0.025, 0.075) per millimeter. These two equations are the rows of J transposed acting on a column gradient.'},
+      {text:'Using the plain inverse on that column would instead give (0.050, 0.050) per millimeter. Testing the ξ step then gives 0.30 instead of 0.25. An area check would still pass because transposition leaves the determinant unchanged.'}
+    ]},
     {title:'Choose enough integration points',steps:[
         {text:'The stiffness integrand includes physical derivatives, the material law, thickness and the determinant. For a rectangle or parallelogram the map is affine and a two-by-two Gauss rule integrates the constant-property bilinear element stiffness exactly. For general distorted quadrilaterals the inverse Jacobian can make the integrand rational.'},
         {text:'On the interval from −1 to 1, a two-point Gauss rule uses positions ±1/√3 with unit weights. The tensor product of two such rules uses four samples and integrates a polynomial through degree three in each separate coordinate.',math:String.raw`\int_{-1}^1\int_{-1}^1 f(\xi,\eta)\,d\xi\,d\eta\ \approx\ \sum_{i=1}^2\sum_{j=1}^2 f(\xi_i,\eta_j)`},

@@ -23,6 +23,14 @@ export default {
         {text:'Radii where E equals the effective potential have zero radial speed. A circular trajectory also requires the first derivative of the effective potential to vanish. A strict local minimum with positive second derivative supports small stable radial oscillations at fixed H.'},
         {text:'Do not apply this conservation form through a powered actuator that prescribes r independently of a time-invariant potential. The angular momentum condition may still hold. The actuator can exchange energy even with zero torque about O.'},
       ]},
+    {title:'Which zero of radial speed sets the guard radius?',steps:[
+      {text:'A 1 kg puck on a level air table feels only a constant 3 N pull toward a fixed eye. It starts 1 m from the eye moving perpendicular to the radius at 2 m/s. Is a circular guard at 1.25 m clear of the motion?'},
+      {text:'Use U = 3r in SI with zero at the eye. Angular momentum about the eye is 2 kg·m²/s and total energy is 5 J. At a turning radius the puck still moves sideways.',
+        math:'5=3x+\\frac{2}{x^2},\\qquad x=\\frac r{1\\ \\mathrm m}'},
+      {text:'The launch radius is already a root. Factor it out and keep the other positive root.',
+        math:'(x-1)(3x^2-2x-2)=0,\\qquad x_2=\\frac{1+\\sqrt7}{3}\\approx1.215'},
+      {text:'At launch the inward pull is 1 N short of the 4 N required for a circle, so the radius increases first. The outer turning point leaves about 35 mm clearance for a point puck.'}
+    ]},
   ],
   worked:[
     {title:'Size the cross-slot force',prompt:'A 0.40 kg slider moves outward at constant 0.25 m/s in a horizontal radial slot turning at +8 rad/s. At r = 0.30 m find the in-plane forces required along and across the slot. Ignore friction.',

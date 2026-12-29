@@ -79,6 +79,14 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
         },
       ],
     },
+    {title:'How precise must the torque measurement become?',steps:[
+      {text:'At a steady pump point with equal inlet and outlet speeds and elevations, estimated efficiency is 0.780. Relative standard uncertainties are 0.90% in flow, 0.80% in pressure rise, 0.20% in speed and 1.50% in torque. Assume independence and first-order propagation. Require efficiency minus twice its standard uncertainty to reach 0.755.'},
+      {text:'The current lower value is about 0.74983. Hold the estimate fixed for planning. Solve the rule for the entire relative standard uncertainty budget.',
+        math:'\\frac{u_\\eta}{\\eta}\\le\\frac{0.780-0.755}{2(0.780)}\\approx0.016026'},
+      {text:'Subtract the three fixed contributions in variance units. A negative remainder would rule out a torque-only improvement.',
+        math:'u_{T,\\rm rel}\\le\\sqrt{(0.025/1.560)^2-0.009^2-0.008^2-0.002^2}\\approx1.0384\\%'},
+      {text:'At 1.00% relative standard uncertainty in torque the predicted lower value is 0.75538. Check that the quoted uncertainty covers the installed load, speed and temperature. A new measurement could change the point estimate too.'}
+    ]},
   ],
   worked: [
     {

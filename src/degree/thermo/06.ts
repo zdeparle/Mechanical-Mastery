@@ -18,7 +18,15 @@ export default {
     s('Keep storage on the left',
       t('Sum heat input, subtract work delivered apart from the pressure work already in h, and add each incoming energy rate before subtracting each outgoing rate. The remainder changes the energy stored inside the boundary.',String.raw`\frac{dE_{\rm cv}}{dt}=\dot Q-\dot W+\sum_{\rm in}\dot m\theta-\sum_{\rm out}\dot m\theta`),
       t('For a receiver, count the mass already inside at its own specific internal energy. Flow work enters the balance at the ports. Include any macroscopic kinetic and potential energy as well. Enthalpy arises in the stream terms. This distinction matters when a receiver fills.'),
-      t('For one inlet and one outlet at steady state, the two mass rates agree. If the working fluid loses enthalpy, the difference can appear as shaft output, heat loss or a faster or higher exiting stream. Check all three before assigning it to useful power.'))
+      t('For one inlet and one outlet at steady state, the two mass rates agree. If the working fluid loses enthalpy, the difference can appear as shaft output, heat loss or a faster or higher exiting stream. Check all three before assigning it to useful power.')),
+    {title:'Can two unknown outlet rates both be positive?',steps:[
+      {text:'A steady device takes in 2 kg/s, delivers 44 kW of shaft power and loses 16 kW of heat. The inlet carries 440 kJ/kg. Outlet streams A and B carry 360 and 460 kJ/kg respectively. Each value includes enthalpy and any kinetic and gravitational terms on one common basis.'},
+      {text:'Find the energy rate left for the outlets. Dividing by total outflow turns this into the average each exiting kilogram must carry.',
+        math:'\\dot E_{\\rm out}=2(440)-44-16=820\\ \\mathrm{kW},\\qquad \\bar\\theta=410\\ \\mathrm{kJ/kg}'},
+      {text:'Start with all flow through B. Each kilogram per second redirected to A reduces the outgoing energy rate by 100 kW.',
+        math:'\\dot m_A=\\frac{2(460)-820}{460-360}=1\\ \\mathrm{kg/s},\\qquad \\dot m_B=1\\ \\mathrm{kg/s}'},
+      {text:'Suppose shaft output rose to 160 kW with all port properties and the heat loss fixed. The required average would fall to 352 kJ/kg, below either outlet value. Rebalancing the flows alone cannot achieve it.'}
+    ]}
   ],
   worked:[
     ex('Evaluate an inlet','Air at a uniform section has density 1.15 kg/m³, area 0.020 m² and normal speed 30 m/s. Find mass flow and kinetic-energy rate.',[

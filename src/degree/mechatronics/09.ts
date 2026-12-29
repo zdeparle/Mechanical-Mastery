@@ -22,6 +22,14 @@ export default {
         {text:'Compare motor-referred travel and independent carriage travel over a slow reversal. Repeat with different loads, then repeat along one direction with the joint already seated. Variation proportional to applied load supports compliance. A residual direction gap can suggest clearance.'},
         {text:'Finite encoder pitch, stiction and mismatched timestamps can imitate an apparent dead zone. Quantify these contributions before treating a single reversal width as a mechanical dimension. Keep a separate history of direction and preload.'},
       ]},
+    {title:'Is the reversal width a fixed clearance?',steps:[
+      {text:'In a slow simulated reversal, compare motor travel at the same output coordinate approached with forces +F and −F. Assume the two flanks are seated. Let g be fixed clearance and c linear travel compliance. Synchronized width readings are 38 μm at 5 N and 58 μm at 15 N. Each reading has a hard bound of ±2 μm.'},
+      {text:'The elastic displacement changes from −cF to +cF. Include the fixed gap once. Use central readings for a trial fit.',
+        math:'w=g+2cF,\\qquad c=\\frac{58-38}{2(15-5)}=1\\ \\mathrm{\\mu m/N},\\qquad g=28\\ \\mathrm{\\mu m}'},
+      {text:'The 10 N prediction is halfway between the two true widths. Propagate their bounds directly.',
+        math:'w(10)\\in[(36+56)/2,(40+60)/2]=[46,50]\\ \\mathrm{\\mu m}'},
+      {text:'A withheld reading of 53 ± 2 μm lies entirely above this range. Check flank seating, friction and timing before interpreting the fitted intercept as a physical gap.'}
+    ]},
   ],
   worked:[
     {title:'Recover a constant load that hides in one direction',prompt:'At steady positive and negative 10 rad/s a motor supplies signed torques of +0.08 and −0.04 N·m. At positive and negative 30 rad/s it supplies +0.12 and −0.08 N·m. Fit the symmetric sliding model.',

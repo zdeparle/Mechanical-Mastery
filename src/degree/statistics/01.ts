@@ -44,6 +44,13 @@ export default {
           text: 'The sample standard deviation s is the nonnegative square root of s² and has the original units. It is zero when all observed values agree. The unbiasedness statement for s² does not automatically extend to s. Describe a fully enumerated finite population using its own variance convention when appropriate.',
         },
         {
+          text: 'A mixed population can spread out even when each group has little scatter. Split each deviation from the overall mean μ into two pieces. One measures distance from the group mean μⱼ. The other is the shift of that group mean from μ. Within a group, the first deviations sum to zero, so the cross term disappears on averaging their squares.',
+          math: String.raw`\mu=\sum_j w_j\mu_j,\qquad \sigma^2=\sum_jw_j\big[\sigma_j^2+(\mu_j-\mu)^2\big]`,
+        },
+        {
+          text: 'Use the population share wⱼ and population variance σⱼ² of each group. Take all six buffer delays in a short record, grouped as (8, 12) and (17, 19, 19, 21) ms. Their group means are 10 and 19 ms, with variances 4 and 2 ms² using group sizes as divisors. The overall mean is 16 ms. The variance is (4 + 36)/3 + 2(2 + 9)/3 = 62/3 ms². Directly averaging the six squared deviations from 16 gives the same result.',
+        },
+        {
           text: 'Sort the values to find the median. For even n, average the middle two. For quartiles here use the medians of the lower and upper halves, excluding the overall median if n is odd. Their difference is the interquartile range. Different software conventions can yield different quartiles.',
         },
         {
@@ -74,6 +81,9 @@ print(sum(x)/len(x), middle)`,
         },
         {
           text: 'A stable reference with a documented value helps estimate bias. Reposition the instrument between repeats if repositioning is part of normal use. Change operators and days deliberately if the intended measurement process includes those changes.',
+        },
+        {
+          text: 'If one gauge always reads second, a difference can reflect the gauge, a change since the first reading or both. For an even number of parts, randomly assign half to each order. Record the actual order and any reset. A balanced count of orders alone cannot remove an effect that carries from one procedure to the next.',
         },
         {
           text: 'A common drift, warm-up or measurement-order effect violates the simple independent-error model. State which sources were varied, which were held fixed and which remain untested.',

@@ -18,7 +18,13 @@ export default {
     s('Carry the correction into the bound',
       t('For small perturbations differentiate the inverse relationship. Both offset and slope uncertainty matter. The slope term increases with distance from the chosen origin.',String.raw`d\hat x=\frac{dy-d\hat a-\hat x\,d\hat b}{\hat b}`),
       t('With known bounds use the sum of absolute contributions as a first-order screen. For a standard uncertainty calculation include covariance, especially between estimated slope and intercept. Near a zero slope the inverse is unstable.'),
-      t('Record when the scale was checked, which version of the correction was loaded and which check standard remained separate. If a check indicates drift, identify the last supported interval and quarantine the affected comparison records.'))
+      t('Record when the scale was checked, which version of the correction was loaded and which check standard remained separate. If a check indicates drift, identify the last supported interval and quarantine the affected comparison records.')),
+    {title:'Check the end of the scale without linearizing',steps:[
+      {text:'An independent mark is at 500.000 mm. The calibration relation is y = a + bx. Indication y lies between 500.090 and 500.100 mm, offset a between 0.010 and 0.020 mm and positive slope b between 1.0001 and 1.0002. Use the full rectangular range of these inputs.'},
+      {text:'Increasing y raises the inverse estimate. Increasing either a or b lowers it here because y − a is positive. Evaluate the two extreme corners.',
+        math:'\\frac{500.090-0.020}{1.0002}\\le x\\le\\frac{500.100-0.010}{1.0001}'},
+      {text:'Relative to the mark, the possible error lies inside −30 to +40 µm after outward rounding. This mark clears an 80 µm limit under the stated bounds. A rectangular enclosure can be conservative when the fitted offset and slope are coupled. Keep the original fit and calibration range available.'}
+    ]}
   ],
   worked:[
     ex('Invert a two-point scale','Reference positions 0 and 500 mm indicate 0.020 and 500.120 mm. Correct an indication of 300.080 mm.',[

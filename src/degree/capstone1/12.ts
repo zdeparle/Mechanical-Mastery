@@ -18,7 +18,13 @@ export default {
     s('Tell the supplier how to demonstrate the limit',
       t('A two-sided specification from l to u and an instrument error bound b leave an inner acceptance interval. If a measured value lies inside it, every possible true value under the bound lies within the original specification.',String.raw`l+b\le x_{\mathrm{meas}}\le u-b`),
       t('At either acceptance edge, one end of the possible true-value interval just touches a specification limit. If 2b = u − l, only the midpoint can be accepted by this rule. If 2b exceeds the width, improve the measurement method or review the specification. A better display resolution alone does not establish a smaller bound. Preserve the raw reading, serial, method, inspection condition and any calibration correction.'),
-      t('A few accepted parts say little about future production. Before estimating capability investigate process stability, sampling across lots, centering and distribution. If parts are selectively matched, identify the pair and explain replacement restrictions.'))
+      t('A few accepted parts say little about future production. Before estimating capability investigate process stability, sampling across lots, centering and distribution. If parts are selectively matched, identify the pair and explain replacement restrictions.')),
+    {title:'Interchangeability and matched sets',steps:[
+      {text:'Two interchangeable pads must differ in installed height by at most 12 µm. A shop proposes 10.000 ± 0.010 mm on each pad. It also promises that both pads on any one pair will be ground together.'},
+      {text:'The most extreme pair permitted by the individual drawings differs by 20 µm. If symmetric component tolerances alone must protect the assembly, allow a half-width t no greater than 6 µm.',
+        math:'(10+t)-(10-t)\\le0.012\\ \\mathrm{mm}'},
+      {text:'A matched pair could meet the difference requirement with wider individual limits. That option needs a relative measurement, a pairing record and a replacement policy that keeps the pair together. A spare chosen from the general bin would break the argument. Check absolute installed height separately.'}
+    ]}
   ],
   worked:[
     ex('Compute a gap interval','A 20.00 ± 0.04 mm opening receives a 12.00 ± 0.02 mm block and a 7.90 ± 0.03 mm spacer. Find all possible clearances in the independent limit model.',[

@@ -22,6 +22,12 @@ export default {
         {text:'Record both angles on the same convention. Near a target, interpolate the released angle against the loaded command. A measured slope different from one means a single fixed compensation may fail across the range.'},
         {text:'When the angle is right and tangent lengths still miss, examine blank length, bend location and the calibrated allowance. Changing command angle to fix a linear measurement also changes the mating face orientation.'},
       ]},
+    {title:'Peaks in two operations can overlap',steps:[
+      {text:'One cutting operation in a simulated die develops a triangular force history. It rises from zero at 0 mm of travel to 40 kN at 2 mm and returns to zero at 4 mm. A second rises from zero at 1 mm to 30 kN at 3 mm and returns to zero at 5 mm. Both are piecewise linear. Add their forces at the same travel.'},
+      {text:'Between consecutive corners the total is a straight line. Its maximum occurs at a corner or across a flat interval. Evaluate the two histories on the union of their travel stations.',
+        math:'\\begin{array}{c|rrrrrr} x\\ (\\mathrm{mm})&0&1&2&3&4&5\\\\ \\hline F_1\\ (\\mathrm{kN})&0&20&40&20&0&0\\\\ F_2\\ (\\mathrm{kN})&0&0&15&30&15&0\\end{array}'},
+      {text:'The combined peak is 55 kN at 2 mm. Adding isolated peaks gives 70 kN, which never occurs. Taking the larger isolated peak gives 40 kN and misses the overlap. The area under the combined history still equals the sum of the two individual areas.'}
+    ]},
   ],
   worked:[
     {title:'Two holes and an outline',prompt:'A compound die simultaneously cuts a 60 by 30 mm rectangular blank and two 10 mm round holes in 1.5 mm sheet. Effective shear strength is 250 MPa. Neglect corner radii and stripping forces. Estimate peak cutting load.',

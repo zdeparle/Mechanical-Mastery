@@ -50,6 +50,13 @@ export default {
           math: String.raw`\delta\dot x=A\,\delta x+B\,\delta u,\quad \delta y=C\,\delta x+D\,\delta u`,
         },
         {
+          text: 'Take the static moment balance of an arm with actuator voltage u and net torque 3u cos θ − 6 sin θ in N·m. At θ = π/4 the holding command is 2 V. With angles in radians, perturb both inputs to this expression and retain the linear terms.',
+          math: String.raw`\delta\tau=\frac{3}{\sqrt 2}\delta u-\frac{12}{\sqrt 2}\delta\theta`,
+        },
+        {
+          text: 'The second term includes the change in the actuator lever arm under its existing load. To keep torque zero locally, increase voltage by 4 V per radian. Differentiating the exact holding law u = 2 tan θ at π/4 gives the same slope.',
+        },
+        {
           text: 'A nonlinear sensor can also have operating-point-dependent sensitivity. At a local maximum its slope may be zero and the linearized output may miss changes that are visible only at second order.',
         },
       ],
@@ -80,7 +87,14 @@ print(for_steps)`,
           text: 'Model reduction is also an approximation. Neglecting armature inductance when L/R is short compared with the relevant command and mechanical time scales removes a state. Setting L i̇ to zero gives i ≈ (V − kₑω)/R. Substitution into the shaft balance adds kₜkₑ/R to the effective viscous coefficient. This approximation cannot reproduce the initial current transient or a high-frequency voltage response.',
         },
         {
-          text: 'Check the physical range. Contact loss, clearance, a change of friction direction or saturation can switch the governing equations. A tangent derived on one branch need not apply across the switch.',
+          text: 'A drum pulls a 5 kg carriage without slip through a radius of 0.040 m. Drag on the carriage is 60 N·s/m. Let its velocity be rω. Its kinetic energy is ½m(rω)² and its drag power loss is c(rω)². With drum inertia 0.012 kg·m² and viscous coefficient 0.024 N·m·s/rad, the torque balance becomes',
+          math: String.raw`(0.012+5r^2)\dot\omega+(0.024+60r^2)\omega=\tau_{\rm in}.`,
+        },
+        {
+          text: 'The effective inertia is 0.020 kg·m² and the drag coefficient is 0.120 N·m·s/rad. A speed perturbation at fixed torque decays with time constant 0.020/0.120 ≈ 0.167 s. Constant loads leave this ratio unchanged.',
+        },
+        {
+          text: 'Check the physical range. Contact loss, clearance, a change of friction direction or saturation can switch the governing equations. A tangent derived on one branch need not apply across the switch. When a law contains an absolute value, choose its sign using the operating point before differentiating. Then verify that the proposed motion stays on that branch.',
         },
       ],
     },

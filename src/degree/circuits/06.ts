@@ -18,7 +18,15 @@ export default {
     s('Write the measurement error in the requested units',
       t('For a nonzero initial step, positive τ and 0 < f < 1, a monotonic single-pole transient reaches a residual fraction f after a finite wait. If the initial error is already inside the band, no settling time is needed. An exact zero residual for a nonzero step would take indefinitely long. Smaller tolerances cost time logarithmically.',String.raw`\frac{|x(t)-x_\infty|}{|x(0^+)-x_\infty|}=e^{-t/\tau}\le f,\qquad t\ge-\tau\ln f`),
       t('For an absolute error requirement, divide the allowed error by the largest possible initial step to find f. If a multiplexer switches between sensors, that largest step depends on the previous channel as well as the next one.'),
-      t('A measured trace with a slow second tail, overshoot or a clipped slope may need another state or a nonlinear model. A time constant fitted at one point cannot validate the full settling interval.'))
+      t('A measured trace with a slow second tail, overshoot or a clipped slope may need another state or a nonlinear model. A time constant fitted at one point cannot validate the full settling interval.')),
+    {title:'Does the first switching cycle predict the later peaks?',steps:[
+      {text:'A simulated capacitor starts discharged. It approaches 8 V for τ ln 2, then 2 V for τ ln 4, repeating forever. Assume the same positive time constant τ in each interval and no switching impulse. Does a 5 V threshold remain untriggered?'},
+      {text:'The first high interval ends at 4 V. In later cycles call the starting voltage x and the high endpoint y. Pass the actual endpoint into the low interval.',
+        math:'y=8+\\tfrac12(x-8),\\qquad x_{\\rm next}=2+\\tfrac14(y-2)'},
+      {text:'In periodic operation the starting value repeats. Substitution gives a fixed point. The coefficient 1/8 shrinks the remaining difference each cycle.',
+        math:'x=2.5+x/8\\ \\Rightarrow\\ x=20/7\\ \\mathrm V,\\qquad y=38/7\\ \\mathrm V'},
+      {text:'The eventual peak is about 5.43 V. Already the first low interval ends at 2.5 V, so the second peak reaches 5.25 V. A check confined to startup would miss the threshold crossing.'}
+    ]}
   ],
   worked:[
     ex('Include both divider legs','A 12 V source connects through 6 kΩ to a node with 3 kΩ and 1 μF in parallel to ground. The capacitor starts discharged. Find the response at 4 ms.',[

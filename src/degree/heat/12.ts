@@ -18,7 +18,15 @@ export default {
     s('Predict outlets from an installed exchanger',
       t('For known inlets, conductance and capacity rates, eliminate the outlet temperatures using conservation. The counterflow result depends on the number of transfer units and the ratio of capacity rates.',String.raw`NTU=\frac{UA}{C_{\min}},\quad C_r=\frac{C_{\min}}{C_{\max}},\quad \varepsilon_{\rm counter}=\frac{1-e^{-NTU(1-C_r)}}{1-C_r e^{-NTU(1-C_r)}}`),
       t('For equal rates, the constant counterflow gap equals the inlet difference minus duty divided by C. Substituting this gap into the rate equation and collecting terms yields the Cr = 1 limit NTU/(1 + NTU). For an isothermal phase change at fixed pressure use the limit Cr → 0 and obtain 1 − exp(−NTU). Check that the phase change can persist over the full area.'),
-      t('In parallel flow the streams tend toward one common outlet temperature. The limit at large area is 1/(1 + Cr). Once effectiveness gives the duty, return to the two balances to recover both outlets.',String.raw`\varepsilon_{\rm parallel}=\frac{1-e^{-NTU(1+C_r)}}{1+C_r}`))
+      t('In parallel flow the streams tend toward one common outlet temperature. The limit at large area is 1/(1 + Cr). Once effectiveness gives the duty, return to the two balances to recover both outlets.',String.raw`\varepsilon_{\rm parallel}=\frac{1-e^{-NTU(1+C_r)}}{1+C_r}`)),
+    {title:'Would reversing the flow still reach the outlet target?',steps:[
+      {text:'A steady counterflow exchanger has hot and cold capacity rates of 3.0 and 1.5 kW/K. Inlets are 130 and 30 °C, respectively. Can it heat the cold stream to at least 100 °C with UA = 3.0 kW/K? Assume constant properties, single phases and no external losses or work.'},
+      {text:'The cold stream controls the 150 kW maximum duty. The capacity ratio is 0.50 and NTU is 2. Use the unequal-rate expression.',
+        math:'\\varepsilon=\\frac{1-e^{-1}}{1-0.50e^{-1}}\\approx0.7746,\\qquad\\dot Q\\approx116.19\\ \\mathrm{kW}'},
+      {text:'The cold outlet reaches 107.46 °C and the hot outlet 91.27 °C. Pair temperatures at matching ends to recover conductance.',
+        math:'\\Delta T_{\\rm lm}=\\frac{61.27-22.54}{\\ln(61.27/22.54)}\\approx38.73\\ \\mathrm K,\\qquad UA\\approx116.19/38.73'},
+      {text:'In parallel flow even infinite area could approach only 100 kW at these inlets. Reaching the target needs 105 kW, so reversing one stream would defeat it.'}
+    ]}
   ],
   worked:[
     ex('Read the two ends','Oil cools from 100 to 40 °C while water warms from 20 to 80 °C. Both capacity rates are 2 kW/K. Can a counterflow device do this?',[

@@ -63,6 +63,9 @@ export default {
           math: String.raw`\det(AB)=\det A\det B,\quad\det(A^T)=\det A,\quad\det(A^{-1})=1/\det A`,
         },
         {
+          text: 'When a composite starts with n coordinates, passes through just r < n numbers and returns to n coordinates, its determinant vanishes. The intermediate map must lose at least one nonzero input direction by rank and nullity. Nothing later in the linear chain can distinguish that direction from zero. The individual rectangular maps have no determinant.',
+        },
+        {
           text: 'Multiplying an n by n matrix by c scales every column by c. Thus the determinant scales by cⁿ. A diagonal or triangular matrix makes this easy to confirm.',
         },
         {

@@ -18,7 +18,15 @@ export default {
     s('Select the appropriate flat-plate result',
       t('Consider a smooth, isothermal plate with a laminar boundary layer from the leading edge, constant properties, negligible buoyancy and near-zero pressure gradient. For these exercises use the following similarity approximations with 0.6 ≤ Pr ≤ 50 and ReL below 500,000. The Reynolds limit is an assumed transition screen.',String.raw`Nu_x=0.332 Re_x^{1/2}Pr^{1/3},\qquad \overline{Nu}_L=0.664 Re_L^{1/2}Pr^{1/3}`),
       t('The local coefficient behaves as x to the power −1/2. For constant width let h(L) be the local value at the trailing edge. At position x the approximation gives h(L)√(L/x). Its integral from 0 to L is 2Lh(L), so the mean coefficient is 2h(L). The ideal singularity at x = 0 is integrable. For a uniform surface temperature use the average with the total exposed area.',String.raw`\dot Q=\bar h_L bL(T_s-T_\infty)`),
-      t('Inlet turbulence, surface steps and transition can invalidate the assumed laminar profile. For a nonuniform surface temperature integrate hₓ[Ts(x) − T∞] over the surface. A uniform-flux boundary also changes the appropriate correlation.'))
+      t('Inlet turbulence, surface steps and transition can invalidate the assumed laminar profile. For a nonuniform surface temperature integrate hₓ[Ts(x) − T∞] over the surface. A uniform-flux boundary also changes the appropriate correlation.')),
+    {title:'Can average readings hide weak cooling at the hot end?',steps:[
+      {text:'A 0.50 m plate is 0.40 m wide. Let s be distance along the plate divided by length. On one exposed face, measured local h = 12(2 − s) W/(m²·K) while the local wall temperature excess over a uniform stream is 10 + 20s kelvins. Treat these fitted profiles as exact.'},
+      {text:'The mean h is 18 W/(m²·K) and mean excess is 20 K. Multiplying the means by area predicts 72 W. Check whether those averages preserve the local heat rates.',
+        math:'\\dot Q=0.20\\int_0^1 12(2-s)(10+20s)\\,ds'},
+      {text:'The hot end has the weakest convection. Multiplying the local values before integrating gives 4 W less than the first estimate.',
+        math:'\\dot Q=2.4\\left(20+15-\\frac{20}{3}\\right)=68\\ \\mathrm W'},
+      {text:'If a second run kept the same h profile but reversed the excess to 30 − 20s, the rate would rise to 76 W. Neither mean would change.'}
+    ]}
   ],
   worked:[
     ex('Read a wall gradient','The fluid temperature gradient at a warm plate is −24,000 K/m. Fluid conductivity is 0.026 W/(m·K) and the surface is 30 K hotter than the stream. Find local h.',[

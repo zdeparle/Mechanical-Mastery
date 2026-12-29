@@ -22,6 +22,14 @@ export default {
         {text:'The transverse angular velocity Ωk is perpendicular to the symmetry axis. For steady spin and this horizontal motion the transverse momentum is constant in the inertial frame. The spin momentum changes direction.',math:String.raw`\mathbf H_G=I_s\omega_s\mathbf e+I_t\Omega\mathbf k,\qquad\mathbf M_G=I_s\omega_s\Omega\,\mathbf k\times\mathbf e`},
         {text:'The torque is perpendicular to the angular velocity in this steady case, so it changes the direction of momentum without increasing kinetic energy. A torque on the rotor appears as an opposite couple on its frame. Tilting, nutation or changing rates requires the full vector derivative.'},
       ]},
+    {title:'Which support loses contact when the turn reverses?',steps:[
+      {text:'An axisymmetric rotor has 4 N·m·s of spin momentum along its horizontal +x shaft. Its center G stays fixed. Two supports at x = −0.10 m and +0.30 m from G push upward along +z. The rotor weighs 120 N. It steers steadily at −2 rad/s about +z.'},
+      {text:'The required moment on the rotor points along −y. The left support A contributes a positive y moment and the right support B a negative one. No other couple acts.',
+        math:'(-2\\mathbf k)\\times(4\\mathbf i)=-8\\mathbf j\\ \\mathrm{N\\,m}'},
+      {text:'Use vertical force balance to close the pair. The unequal lever arms mean that equal reactions would already produce a moment.',
+        math:'A+B=120,\\quad0.10A-0.30B=-8,\\quad A=70\\ \\mathrm N,\\quad B=50\\ \\mathrm N'},
+      {text:'Now steer in the positive direction. With B just unloaded, A alone gives +12 N·m about y. The limiting rate is +3 rad/s. Beyond it B would need to pull down.'}
+    ]},
   ],
   worked:[
     {title:'Multiply by the inertia tensor',prompt:'A rigid body has principal inertias (2, 3, 4) kg·m² and instantaneous body angular velocity components (3, 4, 0) rad/s. Find angular momentum, rotational kinetic energy and torque required for constant body components.',

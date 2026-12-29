@@ -18,7 +18,15 @@ export default {
     s('Use the reversible case as a ceiling',
       t('In a reversible cycle exchanging heat with two reservoirs, the magnitudes satisfy QH/TH = QL/TL. On a reversible isothermal leg the entropy change of the working fluid is the signed heat divided by reservoir temperature. Neither reversible adiabatic leg changes entropy. Since the fluid returns to its initial state, the two isothermal changes must sum to zero. The two reversible adiabatic steps connect their temperatures.'),
       t('Substitute the ratio into the three performance definitions. Use absolute temperatures and TH greater than TL.',String.raw`\eta_{\rm rev}=1-\frac{T_L}{T_H},\quad {\rm COP}_{R,\rm rev}=\frac{T_L}{T_H-T_L},\quad {\rm COP}_{HP,\rm rev}=\frac{T_H}{T_H-T_L}`),
-      t('A smaller temperature lift raises the ideal heat pump COP. Infinite COP as the lift approaches zero is a limiting ratio. Real equipment still needs finite temperature differences, heat exchanger area and power for auxiliaries at useful throughput.'))
+      t('A smaller temperature lift raises the ideal heat pump COP. Infinite COP as the lift approaches zero is a limiting ratio. Real equipment still needs finite temperature differences, heat exchanger area and power for auxiliaries at useful throughput.')),
+    {title:'Where does the shaft power go in a combined plant?',steps:[
+      {text:'A reversible engine takes 30 kW of heat from a 600 K source and rejects heat to a 300 K room. It exports 5 kW of shaft power. The rest drives a reversible heat pump between a 250 K store and the same room. Take all temperatures as fixed. Ignore transmission losses.'},
+      {text:'The engine converts half its input to work. The other half already heats the room. Subtract the exported power before sizing the pump.',
+        math:'\\dot W_e=30(1-300/600)=15\\ \\mathrm{kW},\\qquad \\dot W_p=15-5=10\\ \\mathrm{kW}'},
+      {text:'The heat pump delivers 60 kW, of which 50 kW comes from the store. The room receives 75 kW from the two machines together.',
+        math:'{\\rm COP}_{HP}=\\frac{300}{300-250}=6'},
+      {text:'Draw one boundary around both machines. Incoming heat totals 30 + 50 kW. Outgoing transfers are 75 kW of heat and 5 kW of work. The 10 kW shaft transfer stays inside.'}
+    ]}
   ],
   worked:[
     ex('Disprove a generator claim','A cyclic engine receives 100 kW from a 500 K source, produces 50 kW and rejects 50 kW to a 300 K sink. Check both laws.',[

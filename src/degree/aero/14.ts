@@ -18,7 +18,16 @@ export default {
     s('Keep uncertainty attached to the decision',
       t('For positive drag and area, the largest plausible coefficient combines high force with low dynamic pressure and low area. Require q − bq > 0 and S − bS > 0. This corner gives the exact maximum if all extremes can occur together. With coupled inputs it may still give a conservative upper bound, even when no run can attain that combination.',String.raw`C_{D,\mathrm{hi}}=\frac{D+b_D}{(q-b_q)(S-b_S)}`),
       t('An incidence offset moves a point along a slope. On a locally linear branch bound the extra coefficient error by the slope magnitude times the angle bound. Near stall use neighboring measurements in both directions.'),
-      t('Compare with a wake survey on a compatible control volume. Two estimates sharing a pressure calibration can agree and still share the same bias. Close the argument with a table of tested points, conditional interpolations and open regions.'))
+      t('Compare with a wake survey on a compatible control volume. Two estimates sharing a pressure calibration can agree and still share the same bias. Close the argument with a table of tested points, conditional interpolations and open regions.')),
+    {title:'Where would one more drag reading help most?',steps:[
+      {text:'A sweep at fixed Reynolds number and surface condition must keep CD ≤ 0.0395 from 1° to 5°. Corrected upper bounds are 0.035 at 1° and 0.036 at 5°. Independent evidence limits the magnitude of the drag coefficient slope to 0.003 per degree everywhere in between. Assume exact angles.'},
+      {text:'Either endpoint limits how high the curve could climb. Both bounds apply at once, so keep the lower one at each angle α in degrees.',
+        math:'C_D(\\alpha)\\le\\min\\{0.035+0.003(\\alpha-1),\\ 0.036+0.003(5-\\alpha)\\}'},
+      {text:'The rising and falling bounds cross at about 3.17°. Their common value, 0.0415, leaves compliance unresolved. A reading near that crossing targets the largest gap.'},
+      {text:'A new upper bound of 0.035 at 3° splits the sweep. Repeating the intersection calculation gives the two worst upper bounds.',
+        math:'[1^\\circ,3^\\circ]\\colon\\ 0.038,\\qquad [3^\\circ,5^\\circ]\\colon\\ 0.0385'},
+      {text:'Both clear the ceiling. The result depends on independent support for the slope limit. The three samples alone cannot establish it.'}
+    ]}
   ],
   worked:[
     ex('Recover a small force','Gross streamwise reading is 0.735 N ten minutes into a 40 minute block. Zero rises from 0.100 to 0.160 N. Zero-corrected support drag is 0.140 N. At qS = 20 N, estimate CD.',[

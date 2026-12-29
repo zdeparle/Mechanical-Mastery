@@ -75,6 +75,12 @@ print([round(x, 2) for x in averages])`,
         },
       ],
     },
+    {title:'Reconcile the cost of keeping a machine',steps:[
+      {text:'A test stand could sell for 500 credits now, 430 after one year or 310 after two. Operating it costs 60 at the first year-end and 85 at the second. Use a 10% effective annual rate and treat these amounts as known for the exercise.'},
+      {text:'The opportunity cost of each additional year uses the resale value available at that year’s start. The first year costs 180 at its end. The second costs 248 at its end.',
+        math:'\\begin{aligned}500(1.10)+60-430&=180\\\\430(1.10)+85-310&=248\\end{aligned}'},
+      {text:'Move the first-year amount forward once and add the second. The two-year total is 446 credits at the end of year two. The intermediate resale value cancels. Check by carrying today’s 500 forward twice, adding the operating expenses at the same date, then subtracting the final resale value.'}
+    ]},
   ],
   worked: [
     {

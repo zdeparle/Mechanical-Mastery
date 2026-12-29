@@ -22,6 +22,13 @@ export default {
         {text:'For one assembly with a fixed preload, compute maximum and minimum B at the two cyclic load endpoints. Divide by a specified thread stress area to obtain nominal stresses. If both endpoints are closed, the force amplitude is C times half the applied force range. The mean bolt force is the retained preload plus C times the mean of the two applied endpoints.'},
         {text:'Crossing into separation increases the incremental slope of B from C to unity. Recalculate both endpoints for each credible preload. Mixing the low force from one assembly and the high force from another can invent a fatigue cycle that no single bolt experiences.'},
       ]},
+    {title:'Which preload reduces the bolt force swing?',steps:[
+      {text:'One centered joint cycles from 5 to 15 kN of separating load with C = 0.40. Compare builds by retained preload F in kN. Keep F fixed within each cycle. Neglect prying and alternate load paths, and assume elastic bolt response.'},
+      {text:'Consider nonnegative preload. At the low endpoint the contact reaches zero compression when F = 0.60(5) = 3 kN. The high endpoint requires 9 kN to reach the same boundary. Below 3 kN both endpoints are open. Between 3 and 9 only the high endpoint is open.'},
+      {text:'Use half the difference of the bolt loads within each build. The adjacent branches agree at each boundary. The result below uses kilonewtons.',
+        math:'\\begin{aligned}B_a&=\\tfrac12[\\max(F+6,15)-\\max(F+2,5)]\\\\&=\\begin{cases}5&F\\le3\\\\(13-F)/2&3<F<9\\\\2&F\\ge9\\end{cases}\\end{aligned}'},
+      {text:'At 7 kN preload, bolt tension ranges from 9 to 15 kN. At 10 kN it ranges from 12 to 16 kN. Increasing preload reduced the amplitude but raised the peak. Once contact lasts throughout the cycle, further preload buys no amplitude reduction in this model.'}
+    ]},
   ],
   worked:[
     {title:'Track the opening transition',prompt:'A joint has Fᵢ = 12 kN and C = 0.25. External axial load cycles from 4 to 20 kN. Find the bolt force endpoints and amplitude.',

@@ -17,6 +17,13 @@ export default {
         {text:'Ignore friction and dynamic effects. The mesh force lies on the line of action, at the working pressure angle to the pitch tangent. Its tangential component transmits torque. Its radial component tends to separate the shafts. Ideal spur teeth have no axial component.',math:String.raw`F_t=\frac{|T_1|}{r_{w1}},\qquad F_r=F_t\tan\alpha_w,\qquad F_n=\frac{F_t}{\cos\alpha_w}=\frac{|T_1|}{r_{b1}}`},
         {text:'The final equality provides a useful check. For a given torque and fixed base circle, the normal force is unchanged in this frictionless model even while its components vary. Bearing calculations need both components with their proper directions.'},
       ]},
+    {title:'Can an idler with zero net torque still load its pin?',steps:[
+      {text:'A spur idler of working radius 60 mm receives power from a gear to its left and delivers power to one above. Take right as +x, up as +y and counterclockwise moments as positive. The idler turns clockwise at steady speed. Ignore weight and losses.'},
+      {text:'At the left pitch point an upward 600 N tangential force drives it. At the top pitch point the resisting tangential force must point left. Their moments are −36 and +36 N·m.'},
+      {text:'The two radial forces separate the gears. At a working pressure angle of 20° each has magnitude 600 tan 20° ≈ 218.4 N. The left neighbor pushes the idler right and the upper neighbor pushes it down.',
+        math:'\\mathbf F_{\\rm left}=(218.4,600)\\,\\mathrm N,\\qquad \\mathbf F_{\\rm top}=(-600,-218.4)\\,\\mathrm N'},
+      {text:'Balance the vector sum. The pin exerts approximately (381.6, −381.6) N on the idler, a magnitude of 540 N. The housing receives the opposite force. The shaft moment balance alone would give no warning of this load.'}
+    ]},
     {title:'Count how continuously the teeth share contact',steps:[
         {text:'A tooth enters and leaves contact where the active line of action meets the tip circles. Let rₐ denote tip radius. For a pair whose involutes cover this whole interval without interference, subtract the distance between the two base tangency points from the sum of the two tip tangent lengths.',math:String.raw`\ell_c=\sqrt{r_{a1}^2-r_{b1}^2}+\sqrt{r_{a2}^2-r_{b2}^2}-a\sin\alpha_w`},
         {text:'Divide by the base pitch to get the transverse contact ratio. A value of 1.6 describes an ideal average of 1.6 pairs in contact. During 60% of a tooth period two pairs overlap and during the remaining 40% one pair carries the load.',math:String.raw`\varepsilon_\alpha=\frac{\ell_c}{p_b}`},

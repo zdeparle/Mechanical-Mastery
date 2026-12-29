@@ -24,6 +24,14 @@ export default {
         {text:'Start with a link whose input is known. Compute its pin velocity, then write the vector equation for the next body. A planar equation supplies two scalar conditions. Draw directions or choose signed unknowns before solving.'},
         {text:'If the resulting equations lose rank, check the configuration. Some commands fail at a toggle. Others leave an instantaneous motion undetermined by the velocity equations alone. An apparent infinite speed ratio calls for examining the position and acceleration constraints.'},
       ]},
+    {title:'Which velocity must a slot share with its pin?',steps:[
+      {text:'A pin moves at (0.90, 0.10) m/s in fixed rightward and upward axes. It stays in a straight slot whose unit direction is (0.6, 0.8). The plate carrying the slot can translate only vertically. Find the signed plate speed U.'},
+      {text:'At contact, motion along the slot is free. Motion through its wall is impossible. Subtract the velocity of the plate and take the component along a perpendicular unit vector.',
+        math:'(-0.8,0.6)\\cdot(0.90,0.10-U)=0'},
+      {text:'The plate must descend while the pin rises. Verify that the relative velocity lies along the slot and read the required sliding speed from its multiplier.',
+        math:'U=-1.10\\ \\mathrm{m/s},\\qquad (0.90,1.20)=1.50(0.6,0.8)'},
+      {text:'If a bearing locked the pin to the plate, both components would have to agree. The prescribed horizontal motion would then be impossible.'}
+    ]},
   ],
   worked:[
     {title:'Recover the velocity of a bracket tip',prompt:'A bracket point A has velocity (0.8, −0.3) m/s. A tip B is 0.20 m right and 0.15 m above A. The bracket turns clockwise at 4 rad/s. Find the tip velocity.',

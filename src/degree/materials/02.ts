@@ -15,6 +15,14 @@ export default {
       t('Express the intercepts along the crystal axes in cell units and take reciprocals. For an orientation, multiply by a common denominator and reduce to the smallest integer triple. When a diffraction peak is labeled with specific indices, keep them in the spacing calculation. For example, (200) and (100) are parallel but have different spacings. A parallel axis has an infinite intercept and contributes zero. For a plane through the origin, use a parallel member away from it.'),
       t('A plane intersecting x at a and y at a and parallel to z has indices (110). In cubic axes its normal is the direction [110]. The same shortcut for a plane normal generally fails in noncubic systems.'),
       t('For cubic cells a plane family can be represented by hx + ky + lz = na with coordinates in length units. Increasing the integer n by one changes the right-hand side by a. Divide by the length of the normal coefficient vector for the spacing.',String.raw`d_{hkl}=\frac{a}{\sqrt{h^2+k^2+l^2}}`)),
+    {title:'Which part of a direction lies in the crystal plane?',steps:[
+      {text:'In a cubic crystal, a displacement points along [1, 0, 1]. Find its direction projected into the plane with indices (1, −1, 0). The plane may be translated through the origin for this direction calculation.'},
+      {text:'Use d = (1, 0, 1) and normal n = (1, −1, 0). Both lengths are √2, so the cosine of the angle to the normal is 1/2. The direction makes 60° with the normal and just 30° with the plane.'},
+      {text:'Subtract the perpendicular part. Since n has not yet been normalized, divide by its squared length.',
+        math:'d_{\\parallel}=d-\\frac{d\\cdot n}{n\\cdot n}n=(\\tfrac12,\\tfrac12,1)'},
+      {text:'Clearing fractions gives the projected direction [1, 1, 2]. Dotting with the normal gives zero. The projected length is √3/2 of the original length. Writing the direction as integers preserves its orientation while changing the numerical length.'},
+      {text:'This tests geometry only. A direction lying in the plane still needs a material-specific slip mechanism before treating it as a physical slip direction.'}
+    ]},
     s('Translate the diffraction instrument’s reading',
       t('Parallel rays scattered from adjacent planes have a path difference of 2d sin θ. Constructive interference occurs at an integer multiple of the wavelength. The scattering angle reported by many instruments is 2θ, twice the angle to the planes.',String.raw`n\lambda=2d\sin\theta`),
       t('Use the assigned reflection order and indices. The geometry describes peak positions. A crystal basis can eliminate a geometrically possible peak by cancellation. Do not infer which peaks must appear from spacing alone.'),

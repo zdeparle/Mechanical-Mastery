@@ -11,6 +11,14 @@ export default {
       t('Outside a thin boundary layer, a high-Reynolds-number flow can have weak viscous effects. Inside the layer a stationary wall enforces no slip and sharp gradients sustain shear. Let U be the local outer speed and y the outward normal coordinate.'),
       t('One convention places the layer edge where u reaches 99% of U. Integral thicknesses describe the deficit without relying on a precise edge. In a constant-density two-dimensional flow, displacement thickness measures the missing volume flow per unit width divided by U.',String.raw`\delta^*=\int_0^\infty\left(1-\frac{u}{U}\right)dy,\qquad \theta=\int_0^\infty\frac{u}{U}\left(1-\frac{u}{U}\right)dy`),
       t('Momentum thickness θ weights the speed deficit by the actual local flow. The wall itself has the greatest speed deficit but contributes no momentum flux at zero speed. For a steady two-dimensional boundary layer over an impermeable flat plate with constant U, the momentum deficit per unit width is ρU²θ. Its rate of increase with downstream distance gives the wall drag per unit area, τw = ρU² dθ/dx. A changing U adds pressure-gradient terms.')),
+    {title:'Why does a wake survey weight the deficit by local speed?',steps:[
+      {text:'A steady wake passes a survey plane at the undisturbed static pressure. In one 0.10 m wide strip across a span of 0.80 m, speed is uniformly 12 m/s. Elsewhere it is the upstream 16 m/s. Use density 1.25 kg/m³. Neglect side effects and turbulent stress corrections.'},
+      {text:'Match the same mass flow at both cuts. The strip passes 1.20 kg/s. Upstream this streamtube needed less width because the fluid moved faster.',
+        math:'b_{\\rm up}=\\frac{1.20}{1.25(0.80)(16)}=0.075\\ \\mathrm m'},
+      {text:'The air loses 4 m/s of forward velocity. The resulting drag contribution is 4.8 N. At 16 m/s the corresponding tow power is 76.8 W.',
+        math:'D=\\dot m(U-u)=\\rho u A(U-u)'},
+      {text:'Subtracting squared velocities over the same area would give 11.2 N. That calculation admits more mass than leaves the selected streamtube. For a measured wake, repeat the matched-flow calculation on each strip.'}
+    ]},
     s('Translate a local law to a total load',
       t('Use dynamic pressure q = ρU²/2. The local skin-friction coefficient is τw/q. The laminar zero-pressure-gradient flat-plate solution for a smooth surface gives the following relations away from the leading-edge singularity.',String.raw`Re_x=\frac{Ux}{\nu},\qquad C_{f,x}=\frac{0.664}{\sqrt{Re_x}},\qquad \overline C_{f,L}=\frac{1.328}{\sqrt{Re_L}}`),
       t('Integrating x to the power −1/2 from the leading edge doubles the local coefficient at the trailing edge to give the length average. Multiply the average coefficient by dynamic pressure and the wetted area of the modeled face.'),

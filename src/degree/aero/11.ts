@@ -18,7 +18,15 @@ export default {
     s('Make a quantitative approximation decision',
       t('Expand the pressure ratio about zero Mach number. The binomial expansion gives (pt − p)/p = γM²/2 + γM⁴/8 plus terms of order M⁶. The first term is q/p. Dividing through by it gives the leading difference between impact and dynamic pressures.',String.raw`\frac{p_t-p}{q}=1+\frac{M^2}{4}+O(M^4)`),
       t('If the reduction uses the actual static density but substitutes impact pressure for q, its speed divided by the correct speed is the square root of that ratio. Its leading fractional bias is M²/8. A coefficient using impact pressure instead of q has a different bias.'),
-      t('Set an error budget first. A low-Mach approximation acceptable for a classroom estimate can still exceed a calibration allowance. At very low speed, pressure resolution and zero drift become more important as the signal shrinks.'))
+      t('Set an error budget first. A low-Mach approximation acceptable for a classroom estimate can still exceed a calibration allowance. At very low speed, pressure resolution and zero drift become more important as the signal shrinks.')),
+    {title:'Can one impact-pressure reading require two coefficient corrections?',steps:[
+      {text:'Two ideal subsonic tunnel runs each record 6 kPa of impact pressure. Absolute static pressures are 100 kPa and 60 kPa. Use reversible adiabatic deceleration of air with γ = 1.4. A reduction may substitute impact pressure for dynamic pressure only if the error in a positive force coefficient stays within 2.5%.'},
+      {text:'Reconstruct the two total-to-static ratios before using the isentropic relation. The identical differences correspond to distinct Mach numbers.',
+        math:'\\frac{p_t}{p}=1+\\frac{6}{p},\\quad M=\\sqrt{5[(p_t/p)^{2/7}-1]}\\quad(p\\ \\text{in kPa})'},
+      {text:'The ratios are 1.06 and 1.10. They give Mach numbers 0.2897 and 0.3715. Dynamic pressure q = 0.7pM² is 5.876 and 5.797 kPa respectively.'},
+      {text:'Since pressure is in the denominator, the approximate coefficient is low by 2.07% in the first run and 3.38% in the second. Only the first passes.',
+        math:'\\frac{C_{\\rm approx}}{C_{\\rm true}}-1=\\frac{q}{6\\ \\mathrm{kPa}}-1'}
+    ]}
   ],
   worked:[
     ex('Compare pressure definitions','Take γ = 1.4, M = 0.40 and p = 100 kPa absolute. Estimate both q and the ideal pressure difference.',[

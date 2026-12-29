@@ -22,6 +22,13 @@ export default {
         {text:'If some units return for a second visit, count those visits against station capacity as well as cost. For a fraction r returning exactly once to the same bench, each new arrival consumes 1 + r visits on average. Divide visit capacity by 1 + r before applying eventual pass yield. Draw the return path and say whether failed repairs can return again. First-pass yield and final shipped yield then differ.'},
         {text:'Machine availability and yield describe different losses. If a measured hourly rate already includes downtime, multiplying by availability again will depress the estimate. Audit the denominator of every quoted percentage.'},
       ]},
+    {title:'Follow one order across a shift boundary',steps:[
+      {text:'An inspection cell opens with 18 finished pieces awaiting review. During the first four hours, 30 pieces per hour arrive and 24 per hour can be inspected. During the next four, arrivals fall to 12 per hour while inspection capacity stays at 24. Treat flow as continuous and never inspect a piece before it arrives.'},
+      {text:'During the first interval the queue gains six per hour and reaches 42. During the second it drains at 12 per hour until it empties. That takes 3.5 h. For the last half hour only 12 per hour are available to inspect.'},
+      {text:'Count the inspected pieces by conservation, then by time at each rate.',
+        math:'\\begin{aligned}N_{\\rm out}&=18+4(30)+4(12)=186\\\\&=7.5(24)+0.5(12)\\end{aligned}'},
+      {text:'Multiplying full-shift capacity by eight gives 192. The six missing pieces correspond to unused inspection capacity at the end. Inventory numbers from the start and end of this shift cannot be substituted for a steady time average.'}
+    ]},
   ],
   worked:[
     {title:'Where the good-output constraint moves',prompt:'Stage A processes 100 starts per hour and passes 80 percent. Stage B processes 90 arrivals per hour and passes 95 percent. Rejects leave after each stage. What changes if A’s yield rises to 96 percent?',

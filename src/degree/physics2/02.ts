@@ -47,6 +47,13 @@ export default {
           math: String.raw`4\pi r^2 E_r=Q_{\rm enc}/\epsilon_0,\qquad 2\pi r\ell E_r=\lambda\ell/\epsilon_0`,
         },
         {
+          text: 'For a nonuniform, spherically symmetric charge distribution, build the enclosed charge shell by shell. Use s for a shell radius and reserve r for the observation radius. If the volume density inside a ball of radius R is ρₛ(s/R)², each shell supplies its density times 4πs² ds.',
+          math: String.raw`Q_{\rm enc}(r)=\frac{4\pi\rho_s}{R^2}\int_0^r s^4\,ds=\frac{4\pi\rho_s r^5}{5R^2},\qquad E_r(r)=\frac{\rho_s r^3}{5\epsilon_0R^2}\quad (0<r\le R)`,
+        },
+        {
+          text: 'Check the radial power. Halving r reduces enclosed charge by a factor of 32 and Gaussian area by a factor of four, leaving one eighth of the field. A long cylinder with density depending only on radius uses a different shell volume, 2πsℓ ds for length ℓ.',
+        },
+        {
           text: 'An infinite uniform nonconducting sheet in vacuum has mirror symmetry. A pillbox crossing it receives equal flux through both caps and zero through the side. The magnitude on either side is |σ|/(2ε₀).',
         },
         {
@@ -65,6 +72,9 @@ export default {
         },
         {
           text: 'A closed charge-free cavity in a conductor has a constant-potential boundary. With no charge inside, the unique electrostatic solution there has zero field. A cavity containing a charge has a field, even while the surrounding metal has none.',
+        },
+        {
+          text: 'Ground holds a conductor at a specified electric potential, usually zero, by allowing charge to enter or leave. Potential difference is work per unit positive charge done against the field. In a charge-free exterior, with both the metal and infinity at zero potential and no other imposed field, the unique exterior potential is zero everywhere. The exterior field and outer surface charge then vanish. An external charge would change this boundary problem even with the metal grounded.',
         },
         {
           text: 'A Gaussian surface entirely within the metal and enclosing a cavity has zero flux. The total induced charge on that cavity wall must cancel the enclosed charge. Determine the remaining outer charge using conservation for an isolated conductor or the potential condition for a grounded one.',

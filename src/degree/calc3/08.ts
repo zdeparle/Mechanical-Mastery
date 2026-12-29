@@ -67,6 +67,15 @@ export default {
         },
       ],
     },
+    {title:'Which rays actually reach the material?',steps:[
+      {text:'A solid lies inside a sphere of radius 2 m centered at (0, 0, 2) m and outside a sphere of radius 2 m centered at the origin. Keep the polar axis along positive z and use numerical lengths in meters.'},
+      {text:'The outer condition is x² + y² + (z − 2)² ≤ 4. Insert z = ρ cos φ and x² + y² + z² = ρ². The exclusion already requires ρ ≥ 2, so division by ρ is safe here.',
+        math:'\\rho^2\\le 4\\rho\\cos\\phi\\quad\\Longrightarrow\\quad 2\\le\\rho\\le4\\cos\\phi'},
+      {text:'Both inequalities can hold only where cos φ ≥ 1/2. Beyond π/3 the interval is empty. Reversing the limits there would subtract volume from a different direction.'},
+      {text:'All azimuths remain available. Integrate in ρ and use u = cos φ for the remaining integral.',
+        math:'\\begin{aligned}V&=\\frac{2\\pi}{3}\\int_0^{\\pi/3}(64\\cos^3\\phi-8)\\sin\\phi\\,d\\phi\\\\&=\\frac{2\\pi}{3}\\int_{1/2}^1(64u^3-8)\\,du=\\frac{22\\pi}{3}\\,\\mathrm{m^3}\\end{aligned}'},
+      {text:'Check a boundary ray. At φ = π/3 the only allowed point on that ray lies at ρ = 2 and z = 1. The two spheres meet precisely in the horizontal plane z = 1.'}
+    ]},
   ],
   worked: [
     {

@@ -80,6 +80,14 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
         },
       ],
     },
+    {title:'How can a real tone disappear from its own bin?',steps:[
+      {text:'A 64-sample record consists of two cosines starting at positive peaks. They complete six and seven cycles with peak voltages 2 and 1 V respectively. Their unscaled rectangular DFT coefficients at those positive bins are 64 and 32 V, both real.'},
+      {text:'Write the periodic Hann cosine as two complex exponentials. Multiplication by each exponential shifts the DFT by one bin. Call the original coefficients X and the windowed ones Y.',
+        math:'w_n=\\tfrac12-\\tfrac14 e^{j2\\pi n/N}-\\tfrac14 e^{-j2\\pi n/N},\\qquad Y_k=\\tfrac12 X_k-\\tfrac14(X_{k-1}+X_{k+1})'},
+      {text:'The neighboring terms combine with their phases intact. At bin seven they cancel exactly.',
+        math:'Y_6=32-8=24\\ \\mathrm V,\\qquad Y_7=16-16=0'},
+      {text:'Even dividing by the correct coherent gain cannot recover a line from that zero alone. Under the stated exact coherence, compare the original rectangular bins. For an unknown record, try a longer stationary acquisition.'}
+    ]},
   ],
   worked: [
     {

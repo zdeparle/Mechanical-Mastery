@@ -15,6 +15,14 @@ export default {
       t('If the remaining duty B is split between heat pump output H and boiler output F, impose H + F = B in each interval. Apply the capacity map, the required service temperature and any site power limit. Keep a separate sum of unmet heat when these constraints conflict.'),
       t('On a boundary with grid purchases and fuel input, multiply by duration to convert rates to energy. Treat a boiler efficiency and its fuel quantity on the same heating-value basis.',String.raw`E_{\rm grid}=\sum_i t_i\left(\frac{H_i}{{\rm COP}_i}+P_{{\rm aux},i}\right),\qquad E_{\rm fuel}=\sum_i t_i\frac{F_i}{\eta_{b,i}}`),
       t('For cogeneration, also include prime-mover fuel and net electricity. Credit exports only at the applicable value. A heat recovery credit is limited to the service displaced. For storage, return to chronological intervals and verify the closing state.')),
+    {title:'How much boiler capacity can the store actually replace?',steps:[
+      {text:'For three consecutive hours a site needs 500, 500 and 360 kW of hot water plus 90 kW of steam throughout. A boiler can split its useful output between services. The water-only heat pump has COP 3 and a 450 kW thermal limit. Of the 150 kW grid allowance, auxiliaries use 10 kW. Ignore distribution losses.'},
+      {text:'Normally the heat pump can deliver 420 kW. Peak boiler duty is 80 kW for water plus 90 kW for steam.',
+        math:'\\dot Q_{\\rm HP,max}=\\min[450,3(150-10)]'},
+      {text:'Now lose the heat pump for all three hours. A full store can deliver 200 kWh of hot water at up to 140 kW with no recharge. Boiler capacity B must satisfy both constraints in the first two hours.',
+        math:'B\\ge590-140,\\qquad 2(590-B)\\le200'},
+      {text:'At least 490 kW of boiler capacity is needed. Supply 90 kW of steam and 400 kW of water in each peak hour. The store adds 100 kW twice. The final 450 kW load fits the boiler alone.'}
+    ]},
     s('Prepare a decision another engineer can reverse',
       t('Screen for feasibility first. A design that misses a temperature, an electrical limit or a required outage condition needs a change to the equipment or the service contract before it can enter an equal-service comparison.'),
       t('For two feasible alternatives let Δ denote new minus existing. With fixed annual cost difference ΔK, electricity value ce and fuel value cf, solve for the uncertain price at which the recommendation changes.',String.raw`\Delta C=\Delta K+c_e\Delta E_{\rm grid}+c_f\Delta E_{\rm fuel},\qquad c_e^*=-\frac{\Delta K+c_f\Delta E_{\rm fuel}}{\Delta E_{\rm grid}}`),

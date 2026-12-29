@@ -1,0 +1,46 @@
+import {test,expect} from '@playwright/test'
+
+test('a later insertion keeps earlier section links and follows the page without adding history',async({page})=>{
+  await page.setViewportSize({width:1280,height:800})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  const here='/courses/fluids/03'
+  const nav=page.getByRole('navigation',{name:'In this week'})
+  const current=nav.locator('[aria-current="location"]')
+  await page.goto(here+'#idea-4')
+  await expect(current).toHaveText('Can a gate need a latch when the net pressure force is zero?')
+  await expect(current).toHaveAttribute('data-order','02')
+  const prior=nav.getByRole('link',{name:'Replace the submerged shape by the fluid it displaces',exact:true})
+  await prior.focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/courses\/fluids\/03#idea-2$/)
+  await expect(current).toHaveAttribute('data-order','03')
+  const length=await page.evaluate(()=>history.length)
+  for(const id of ['examples','problems','derive','assignment','idea-1']){
+    await page.locator('#'+id).evaluate(element=>element.scrollIntoView({block:'start',behavior:'instant'}))
+    await expect(current).toHaveAttribute('href','#'+id)
+    expect(await page.evaluate(()=>history.length)).toBe(length)
+    await expect(page).toHaveURL(/#idea-2$/)
+  }
+  await page.goBack()
+  await expect(page).toHaveURL(/#idea-4$/)
+  await expect(current).toHaveAttribute('href','#idea-4')
+})
+
+test('a phone reader can follow an older link using only the contents keyboard controls',async({page})=>{
+  await page.setViewportSize({width:320,height:740})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/courses/fluids/03#idea-1')
+  const aside=page.locator('.reader aside').first()
+  const contents=aside.locator('summary').filter({hasText:'Contents'})
+  await contents.press('Enter')
+  const nav=aside.getByRole('navigation',{name:'In this week'})
+  const link=nav.locator('a[href="#idea-2"]')
+  await link.press('Enter')
+  await expect(link).toHaveAttribute('aria-current','location')
+  await expect(page.locator('#idea-2 h2')).toBeInViewport()
+  await expect(nav.locator('a[aria-current]')).toHaveCount(1)
+  await page.setViewportSize({width:1280,height:800})
+  await expect(aside.locator('nav a[aria-current]')).toHaveCount(1)
+  await page.locator('#idea-4').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
+  await expect(aside.locator('nav a[aria-current]')).toHaveAttribute('href','#idea-4')
+})

@@ -23,6 +23,14 @@ export default {
         {text:'Solve the velocity equations before the acceleration equations. Known angular speeds enter the quadratic centripetal terms. For known geometry the unknown angular accelerations then enter linearly.'},
         {text:'For an independent check, solve the position constraint at times t − h, t and t + h on the same branch. Use a centered second difference. Reduce h to see whether the estimate settles before roundoff dominates.',math:String.raw`a_x(t)\simeq\frac{x(t+h)-2x(t)+x(t-h)}{h^2}`},
       ]},
+    {title:'Can two tracked marks reveal the direction of spin?',steps:[
+      {text:'Two marks A and B on a rigid plate are tracked in one inertial frame. At one instant the offset from A to B is (0.12, 0.16) m. Subtract A’s acceleration from B’s to get (−2.68, −4.24) m/s². Take counterclockwise as positive.'},
+      {text:'Dot the acceleration difference with the offset to remove the tangential term. Take their signed moment to remove the radial term.',
+        math:'\\omega^2=-\\frac{\\mathbf r\\cdot\\Delta\\mathbf a}{r^2}=25\\ \\mathrm{s^{-2}},\\qquad \\alpha=\\frac{(\\mathbf r\\times\\Delta\\mathbf a)_z}{r^2}=-2\\ \\mathrm{rad/s^2}'},
+      {text:'Either spin direction fits. A relative velocity reading would determine the sign. To test one candidate, rotate the offset through 5t − t² radians near t = 0.'},
+      {text:'At h = 0.02 s and 0.01 s the horizontal estimates are −2.67915 and −2.67979 m/s². Halving the step roughly quarters the discrepancy.',
+        math:'x(t)=0.12\\cos(5t-t^2)-0.16\\sin(5t-t^2),\\quad \\Delta a_x\\approx\\frac{x(h)-2x(0)+x(-h)}{h^2}'}
+    ]},
   ],
   worked:[
     {title:'Check the lowest point of a wheel',prompt:'A wheel of radius 0.25 m rolls without slip at steady center speed 2 m/s to the right along a level track. Find the acceleration of the material point at the contact.',

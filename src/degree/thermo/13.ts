@@ -11,6 +11,14 @@ export default {
       t('In a simple Rankine plant, low-pressure liquid at 1 enters the pump and leaves at boiler pressure at 2. Heat addition produces vapor at 3. Expansion through a turbine produces power and state 4. A condenser rejects heat and returns the fluid to 1.'),
       t('Take steady flow, negligible port speeds and elevations, and adiabatic shaft devices. With heat and shaft duties reported as positive magnitudes per kilogram, the pump consumes part of the turbine output.',String.raw`w_{\rm net}=(h_3-h_4)-(h_2-h_1),\quad q_{\rm in}=h_3-h_2,\quad \eta=\frac{w_{\rm net}}{q_{\rm in}}`),
       t('For each kilogram of working fluid the pump must displace approximately its specific volume against the pressure rise. Condensate occupies much less volume per kilogram than vapor at the same low pressure. The ideal pump work vΔp is consequently modest even across a large pressure rise. Condensation enables this pumping step. Increasing expansion can bring the turbine outlet into the wet region, so examine quality alongside performance.')),
+    {title:'How much vapor reaches the last turbine stage?',steps:[
+      {text:'A steady turbine takes vapor at 3400 kJ/kg. It extracts some at 2800 kJ/kg for an open feedwater heater. The rest expands to 2100 kJ/kg, condenses, and reaches the heater at 200 kJ/kg after pumping. The two streams mix there at equal pressure and leave as liquid at 460 kJ/kg. Neglect external heat leaks and changes in speed and elevation.'},
+      {text:'Use one kilogram entering the turbine. If fraction y goes directly to the heater, the condenser sends back 1 − y kilograms. The heater does no shaft work.',
+        math:'2800y+200(1-y)=460,\\qquad y=0.10'},
+      {text:'Every kilogram contributes to the first expansion. Only 0.90 kg continues through the final stage.',
+        math:'w_t=(3400-2800)+0.90(2800-2100)=1230\\ \\mathrm{kJ/kg}'},
+      {text:'Using the full flow twice would add 70 kJ/kg that the shaft never receives. This is gross turbine work. Net plant work still requires pump inputs.'}
+    ]},
     s('Start a cooling cycle at the compressor',
       t('Renumber the refrigerator separately. Vapor at 1 is compressed to 2. The condenser rejects heat and produces high-pressure liquid at 3. A throttle reduces pressure at nearly constant enthalpy to 4. In the evaporator the refrigerant absorbs heat and returns to 1.'),
       t('Compression raises the pressure, so a pure refrigerant operating below its critical pressure can condense at a higher saturation temperature and release heat to a warmer sink. The low-side pressure sets a lower evaporation temperature. Under the same steady-flow simplifications the useful cooling and work input follow from the state table.',String.raw`h_4\simeq h_3,\qquad q_L=h_1-h_4,\qquad {\rm COP}_R=\frac{h_1-h_4}{h_2-h_1}`),

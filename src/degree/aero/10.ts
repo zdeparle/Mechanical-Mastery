@@ -18,7 +18,15 @@ export default {
     s('Integrate the quantity in the law',
       t('If a probe gives representative strip values, form the integrand first, then multiply by each strip width. For point readings, compute the integrand at the stations and use an appropriate quadrature with physical spacing. State how you treated the unmeasured edges.'),
       t('When pressure has recovered, divide through by q∞c to get a section coefficient using the local velocity ratio v = u/U. The integral has dimensions of length before division by chord.',String.raw`c_d=\frac{2}{c}\int v(1-v)\,dy`),
-      t('A traverse ending in nonzero deficit may miss a substantial tail. Move outward until the omitted load is small relative to the comparison uncertainty. Compare repeat traverses at two downstream stations with consistent pressure corrections.'))
+      t('A traverse ending in nonzero deficit may miss a substantial tail. Move outward until the omitted load is small relative to the comparison uncertainty. Compare repeat traverses at two downstream stations with consistent pressure corrections.')),
+    {title:'How much drag does a coarser wake survey invent?',steps:[
+      {text:'A steady two-dimensional wake has fully recovered pressure. At 18 m/s upstream and density 1.25 kg/m³, two strips of widths 20 and 60 mm carry uniform downstream speeds of 10 and 16 m/s respectively. Everywhere else the flow is undisturbed. Neglect turbulent stresses and side effects.'},
+      {text:'A single coarse bin would preserve the volume flow if it used the width-weighted mean. That gives 14.5 m/s. Calculate momentum drag per span both ways.',
+        math:'\\begin{aligned}D\'_{\\rm strips}&=1.25[0.020(10)(8)+0.060(16)(2)]=4.40\\ \\mathrm{N/m}\\\\D\'_{\\rm coarse}&=1.25(0.080)(14.5)(3.5)=5.075\\ \\mathrm{N/m}\\end{aligned}'},
+      {text:'In u(U − u), the linear contribution cancels in the subtraction. The remaining difference is density times total width times the width-weighted speed variance.',
+        math:'D\'_{\\rm coarse}-D\'_{\\rm strips}=\\rho\\sum_i b_i(u_i-\\bar u)^2=0.675\\ \\mathrm{N/m}'},
+      {text:'Refine the traverse where velocity changes rapidly. Matching the mass flux alone did not preserve the squared-velocity contribution.'}
+    ]}
   ],
   worked:[
     ex('Test a uniform deficit','A uniform upstream flow at 20 m/s leaves a streamtube at 16 m/s across 0.10 m height. Take ρ = 1.2 kg/m³ and equal pressures. Find entering height and drag per span.',[

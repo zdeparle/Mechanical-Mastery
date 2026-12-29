@@ -16,6 +16,7 @@ for step in [4, 7, -3, -6]:
     position += step
     peak = max(peak, position)
 print(position, peak)`,'2 11','The first two moves reach 11 mm. The return motion changes position without erasing the peak.'),
+      t('Read position += step here as position = position + step. The right side uses the position from the previous visit. Follow both indented lines on the third visit. The position falls from 11 to 8 mm and the peak stays at 11 mm. The final print sits outside the loop and runs once.'),
       t('At each step the new peak is the larger of the old peak and the new position. An empty sequence leaves both variables well defined. Moving the initialization into the loop would erase the previous state on every step.')),
     s('Use a physical residual',
       t('Consider a spring with stiffness k carrying a positive applied load P. Let extension x be positive with the load. The residual R is the applied load minus the spring force. A positive residual means the extension is too small. Its units are newtons.'),
@@ -33,6 +34,8 @@ for trial in range(12):
 print(updates, x, load - k*x)`,'4 3.75 5.0','The residual halves through 80, 40, 20, 10 and 5 N. There are five checks and four changes. The spring constant here is in N/mm.')),
     s('Recognize a convincing failure',
       t('Substitute the update into the force balance. The residual is multiplied by 1 − α on each full update. A factor between zero and one gives monotone decay. A negative factor causes sign changes. Magnitude greater than one makes the error grow.',String.raw`R_{j+1}=(1-\alpha)R_j`),
+      t('Suppose a test fixture instead requires force 4x + x² in N for compression x in mm, with x ≥ 0. Seek 12 N by adding the imbalance divided by 10 N/mm. From rest the first move is 1.2 mm. Substitution gives 6.24 N of resistance and 5.76 N left to correct. The linear spring multiplier no longer describes every step.',String.raw`R(x+\delta)=R(x)-(4+2x)\delta-\delta^2`),
+      t('Use a separate check on this example. The equation x² + 4x − 12 = 0 factors as (x − 2)(x + 6) = 0. Only 2 mm is a compression in this model. Returning after the first update would leave 0.8 mm of actual compression error.'),
       t('A tiny α makes every move look small even when the load is far from balanced. Test the residual with a tolerance tied to the decision. Stop at a fixed maximum count, recompute the residual from the returned state and report whether the tolerance was met.'))
   ],
   worked:[

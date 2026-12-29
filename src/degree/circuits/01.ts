@@ -15,6 +15,14 @@ export default {
       t('Mark one device terminal positive for the voltage reference. If the positive current arrow enters that terminal, the product vi is the power absorbed by the device. When the arrow instead enters the negative terminal, use −vi for absorbed power.',String.raw`p_{\rm abs}(t)=v(t)i(t),\qquad E_{\rm abs}=\int_{t_1}^{t_2}p_{\rm abs}(t)\,dt`),
       t('Positive absorbed power can raise stored energy, leave through a shaft or become heat. Negative absorbed power means the device is delivering electrical energy at that instant. A motor with suitable drive electronics can change roles during braking.'),
       t('A complete lumped circuit satisfies an instantaneous balance. Sum absorbed powers for every element under consistent references. Energy leaving a source must enter other elements, including any stored field energy or wire resistance explicitly represented.')),
+    {title:'Can a port return energy without returning net charge?',steps:[
+      {text:'A simulated drive port uses the passive sign convention. During 4 ms its voltage rises linearly from 8 to 12 V while current falls linearly from +0.30 to −0.30 A. The current triangles cancel. What would an energy meter record?'},
+      {text:'Set x equal to elapsed time divided by 4 ms. Multiply simultaneous readings before integrating. A positive voltage means that power changes sign with the current, halfway through.',
+        math:'p(x)=(8+4x)(0.30-0.60x)=2.4-3.6x-2.4x^2\\quad(\\mathrm W)'},
+      {text:'The factor converting dx to elapsed time supplies the milliseconds. Evaluating the integral separately on each side of x = 0.5 distinguishes energy drawn from energy returned.',
+        math:'E(a,b)=4[2.4x-1.8x^2-0.8x^3]_a^b\\ \\mathrm{mJ}'},
+      {text:'The port draws 2.6 mJ and returns 3.4 mJ. Its net absorbed energy is −0.8 mJ. Equal amounts of charge crossed in opposite directions, with the return occurring at higher voltage.'}
+    ]},
     s('Choose an element law',
       t('For an ideal resistor with resistance R greater than zero under passive references, v = Ri. Substituting into power gives two useful alternatives. The resistor can dissipate energy with either current direction.',String.raw`p_R=i^2R=\frac{v^2}{R}`),
       t('An ideal voltage source fixes voltage and leaves current to the rest of the network. An ideal current source fixes current and leaves its voltage to the circuit. Actual sources have limits, internal resistance and thermal behavior.'),

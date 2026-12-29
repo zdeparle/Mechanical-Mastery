@@ -56,6 +56,14 @@ export default {
         },
       ],
     },
+    {title:'A wire parameter can stretch the mass scale',steps:[
+      {text:'A uniform wire bends at right angles. From the origin it runs 2 cm along x. From the bend it advances 3 cm along y and 4 cm along z. Its line density is 2 g/cm. Find the mass moment of inertia about the z axis in g·cm².'},
+      {text:'Give each straight piece its own parameter u from 0 to 1. One unit of parameter sweeps different lengths on the two pieces. Multiply each length by the density to get its mass per unit parameter.',
+        math:'\\begin{aligned}\\mathbf r_1&=(2u,0,0)\\,\\mathrm{cm},&dm_1&=4\\,du\\,\\mathrm g\\\\\\mathbf r_2&=(2,3u,4u)\\,\\mathrm{cm},&dm_2&=10\\,du\\,\\mathrm g\\end{aligned}'},
+      {text:'The second piece’s rise in z increases wire length and hence mass. Only x and y enter its squared distance from the spin axis.',
+        math:'\\begin{aligned}I_z&=\\int_0^1 4(2u)^2\\,du+\\int_0^1 10(4+9u^2)\\,du\\\\&=\\frac{16}{3}+70=\\frac{226}{3}\\,\\mathrm{g\\,cm^2}\\end{aligned}'},
+      {text:'Check the two pieces before adding. The second holds 10 g at squared radii from 4 to 13 cm², so its contribution must lie between 40 and 130 g·cm². Giving each piece half of the mass would already contradict their lengths.'}
+    ]},
     {
       title: 'Shift a centroidal axis carefully',
       steps: [

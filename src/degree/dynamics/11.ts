@@ -22,6 +22,14 @@ export default {
         {text:'The striker leaves at u − J/m. The arm contact speed is aω, where Iₒω = aJ. Apply restitution between these two surface velocities. The denominator combines inverse striker mass and the rotational response per unit impulse.',math:String.raw`a\omega-(u-J/m)=eu,\qquad J=\frac{(1+e)u}{1/m+a^2/I_O}`},
         {text:'These formulas assume an effectively fixed hinge, planar rigid motion and negligible configuration change during impact. At higher frequencies, flexural waves and bearing compliance can invalidate the rigid-body impulse estimate.'},
       ]},
+    {title:'Can the contact rebound while the center keeps advancing?',steps:[
+      {text:'A plate slides freely on a smooth table. Its raised lug meets a fixed smooth stop that delivers a leftward impulse of magnitude J. The lug is 0.20 m above the center in plan view. Use mass 5 kg, center inertia 0.20 kg·m² and restitution 0.40. Neglect rotation of the geometry during impact.'},
+      {text:'The center approaches to the right at 2.8 m/s. Counterclockwise spin at 4 rad/s slows the lug. Its normal velocity must change from +2.0 to −0.80 m/s.',
+        math:'v_P=v_G-0.20\\omega'},
+      {text:'The impulse slows the center and increases counterclockwise spin. In SI, both changes reduce the lug speed.',
+        math:'\\begin{aligned}v_G^+&=2.8-J/5,\\quad \\omega^+=4+0.20J/0.20\\\\-0.80&=2.0-(1/5+0.20^2/0.20)J\\end{aligned}'},
+      {text:'The 7 N·s impulse leaves the center moving right at 1.4 m/s and spin at 11 rad/s. The lug separates. Translation plus spin energy drops from 21.2 J to 17.0 J.'}
+    ]},
   ],
   worked:[
     {title:'Recover driving work from a rotating assembly',prompt:'A wheel of mass 8 kg, central inertia 0.16 kg·m² and radius 0.20 m rolls without slip on a fixed level floor. A drive couple speeds the center from 1 to 3 m/s with no loss. Find mechanical drive work.',

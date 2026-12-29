@@ -24,6 +24,13 @@ export default {
         {text:'For hours of actual rotation, average rpm over running intervals. For scheduled hours including rest, include stops in the time denominator and state that this only converts the rolling exposure to a clock. Count absolute revolutions in both directions rather than subtracting reversed motion.'},
         {text:'A shared multiplicative load error scales equivalent load and C required by the same factor. Life scales with the inverse power. If the load ratio changes enough to cross a catalog factor threshold, recompute the equivalent loads for each state before applying this shortcut.'},
       ]},
+    {title:'When does a review marker fall inside a duty block?',steps:[
+      {text:'Use a ball bearing with C = 12 kN. Each four-hour shift starts with one hour at 1000 rpm and 6 kN equivalent load, then two hours at 500 rpm and 3 kN, then an hour stopped. Starting fresh, when does the rolling usage index first reach a review marker of 0.010?'},
+      {text:'Each moving phase contributes 60,000 revolutions. Their basic lives are 8 and 64 million revolutions respectively. One complete shift consumes the following fraction.',
+        math:'D_1=\\frac{60000}{8\\times10^6}+\\frac{60000}{64\\times10^6}=0.0084375'},
+      {text:'The remaining 0.0015625 requires 12,500 revolutions at the higher load. That takes 12.5 minutes. The clock reads 4 h 12.5 min after the start, including the stop.'},
+      {text:'Exchange the two moving phases every shift. The first complete shift still ends at the same index. Next come two hours at lower load, leaving 0.000625, or just 5000 high-load revolutions. The marker now arrives at 6 h 5 min. Neither clock time predicts an individual bearing failure.'}
+    ]},
   ],
   worked:[
     {title:'Compare a load change and a speed change',prompt:'A ball bearing has C = 12 kN and P = 2 kN. It runs at 600 rpm under steady conditions. Find its basic rating life and compare two separate changes, doubling P or doubling speed.',

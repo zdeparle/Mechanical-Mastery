@@ -22,6 +22,15 @@ export default {
         {text:'If rolling requires too much traction, remove the acceleration constraint. During sliding, friction acts opposite relative slip at contact. For a nonzero slip velocity on a stationary floor use the expression below.',math:String.raw`f=-\mu_k N\,\operatorname{sgn}(v+R\omega)`},
         {text:'At the onset of slip, the relative velocity may still be zero. Test a candidate kinetic friction direction and check the resulting relative acceleration. If slip later reaches zero, test the rolling condition again before continuing.'},
       ]},
+    {title:'Which way will a wheel slip from rest?',steps:[
+      {text:'A stationary 5 kg wheel on a level floor receives a 4 N·m counterclockwise couple. Radius is 0.20 m and center inertia is 0.10 kg·m². Use g = 10 m/s², static coefficient 0.20 and kinetic coefficient 0.16. Take friction f positive right and angles positive counterclockwise.'},
+      {text:'Zero slip speed leaves the direction open. First ask what force would keep the contact from starting to slide.',
+        math:'5a=f,\\quad0.10\\alpha=4+0.20f,\\quad a+0.20\\alpha=0'},
+      {text:'Sticking needs 13.33 N left, beyond the 10 N limit. Without friction the bottom of the rim starts to move right. Try kinetic friction of 8 N left.',
+        math:'a=-1.6\\ \\mathrm{m/s^2},\\qquad \\alpha=24\\ \\mathrm{rad/s^2}'},
+      {text:'The rim still starts sliding right relative to the floor. That confirms the assumed friction direction even though the center accelerates left.',
+        math:'\\dot v_{\\rm slip}=a+0.20\\alpha=3.2\\ \\mathrm{m/s^2}'}
+    ]},
   ],
   worked:[
     {title:'Roll down a slope',prompt:'A solid cylinder with I = mR²/2 rolls without slipping down a 15° ramp. Use positive translation downhill and take g = 9.81 m/s². Find acceleration and the minimum static coefficient.',

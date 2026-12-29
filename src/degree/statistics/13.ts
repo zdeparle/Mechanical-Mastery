@@ -77,7 +77,17 @@ print(between, within, between+within)`,
           math: String.raw`E[MS_W]=\sigma_e^2,\quad E[MS_B]=\sigma_e^2+m\sigma_A^2`,
         },
         {
+          text: 'In a balanced study the between-part sum of squares counts each part mean m times. Dividing by g − 1 gives m times the ordinary sample variance of the g independent part means. For comparison, the variance of a single part mean contains just one copy of the part variance.',
+          math: String.raw`MS_B=m\,s_{\bar Y_i}^2,\qquad E[MS_B]=m\left(\sigma_A^2+\frac{\sigma_e^2}{m}\right)`,
+        },
+        {
+          text: 'The equality between the observed mean square and m times the sample variance relies on equal replication. With missing repeats, plugging the average repeat count into this derivation is generally unjustified.',
+        },
+        {
           text: 'For the balanced method-of-moments estimate of part variance, subtract the within mean square from the between mean square and divide by m. A negative estimate is possible in a small study. It signals limited resolution under this estimator. A physical variance cannot be negative. Report the issue and state any constrained estimation procedure.',
+        },
+        {
+          text: 'For example, a between-part mean square of 2 μm² and a within-part mean square of 3 μm² with five repeats give a raw estimate of −0.2 μm². No real standard deviation has that square. Report the mean squares and the limitation. A constrained fit can put this component at zero, which still leaves uncertainty about small positive part variation.',
         },
         {
           text: 'The correlation of two independent-error repeats on the same part equals σ²ₐ/(σ²ₐ + σ²ₑ), the intraclass correlation. A high value means parts vary more than repeats under this protocol. It cannot establish calibration accuracy or performance across untested operators.',

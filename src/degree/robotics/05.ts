@@ -20,7 +20,9 @@ export default {
       ]},
     {title:'Keep a branch through the entire task',steps:[
         {text:'Substitute every candidate back into forward kinematics. Reject those outside actual joint limits or in collision. For a sequence of targets, prefer small continuous changes in the physical joint coordinates, including winding state. A nearest candidate at each isolated point can lead to a dead end later.'},
-        {text:'A branch cannot generally switch elbow sign without passing through a straight or folded configuration. Verify that such a transition is physically allowed and that required rates remain bounded. A different approach segment can be less demanding.'},
+        {text:'A branch cannot generally switch elbow sign without passing through a straight or folded configuration. Verify that such a transition is physically allowed and that required rates remain bounded. A different approach segment can be less demanding. A useful test is continuity of sin q₂. Positive and negative values cannot connect on a continuous path without a zero in between. Adding a full turn to the reported angle does not alter this test.'},
+        {text:'Consider a smooth tip path p(t) and elbow position E(t) on a regular two-link branch. The second link has constant length, so differentiating its squared length gives',math:String.raw`(p-E)\cdot(\dot p-\dot E)=0.`},
+        {text:'At a shoulder turning point the elbow is momentarily still. If the tip continues moving, its tangent must then be perpendicular to the second link. On a horizontal sweep, for instance, inspect candidates with the second link vertical. Check each candidate against the actual path segment and the chosen elbow branch.'},
         {text:'Check extrema along each segment. Monotone Cartesian coordinates do not imply monotone joint angles. Sampled points are useful tests, while a proof of compliance needs a bound on what happens in between.'},
       ]},
   ],

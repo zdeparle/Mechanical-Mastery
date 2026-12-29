@@ -18,7 +18,15 @@ export default {
     s('Build a nodal equation from the heat paths',
       t('Take nodes separated by a distance Δx, with an interior control volume extending halfway to either neighbor. At steady state the two inward conductive rates and the generated power sum to zero. Each neighbor contributes kA times its temperature excess over the node, divided by Δx. The source contributes q‴ A Δx. Dividing through by kA/Δx explains why the source term contains Δx². For constant k and A this gives a simple update.',String.raw`T_i=\frac{T_{i-1}+T_{i+1}}{2}+\frac{\dot q'''(\Delta x)^2}{2k}`),
       t('For a square grid in a uniform two-dimensional plate the interior node averages its four neighbors and adds q‴Δx²/(4k). Near a boundary derive the balance again using the actual cell volume and exposed area.'),
-      t('Inspect the global heat balance and compare a refined grid. A small algebraic residual checks whether the discrete equations were solved. It says less about an omitted heat source or a boundary placed at the wrong location.'))
+      t('Inspect the global heat balance and compare a refined grid. A small algebraic residual checks whether the discrete equations were solved. It says less about an omitted heat source or a boundary placed at the wrong location.')),
+    {title:'Where does the heat in a boundary half-cell go?',steps:[
+      {text:'A 20 mm slab generates 200,000 W/m³ at steady state. Its left face is insulated. Its right face sees air at 20 °C with h = 100 W/(m²·K). Use k = 2 W/(m·K) and nodes at 0, 10 and 20 mm. Analyze one square meter of the wide slab.'},
+      {text:'Each boundary node owns half an interval. Source powers are 1000, 2000 and 1000 W. With no left loss, the first link carries 1000 W rightward and the second carries 3000 W.',
+        math:'G=\\frac{kA}{\\Delta x}=200\\ \\mathrm{W/K}'},
+      {text:'The last half-cell adds another 1000 W before convection. Start at the air and work back through the two links.',
+        math:'\\begin{aligned}T_2&=20+4000/100=60\\,^\\circ\\mathrm C\\\\T_1&=60+3000/200=75\\,^\\circ\\mathrm C\\\\T_0&=75+1000/200=80\\,^\\circ\\mathrm C\\end{aligned}'},
+      {text:'The last temperature difference predicts 3000 W at the link midpoint. Calling it the surface heat rate would omit the last half-cell’s generation.'}
+    ]}
   ],
   worked:[
     ex('Find the buried maximum','A 20 mm thick symmetric plate has k = 5 W/(m·K), uniform generation 1.0 × 10⁶ W/m³ and both faces held at 40 °C. Find center temperature.',[

@@ -15,6 +15,14 @@ export default {
       t('Prescribe θb at the base. At an ideal insulated tip the temperature slope vanishes. This also approximates a tip whose convective area contributes very little. Write the general excess temperature as a sum of cosh and sinh terms with argument m(L − x). At the tip, cosh has zero slope and sinh has slope −m. Insulation therefore removes the sinh term. Setting the remaining coefficient from θ(0) = θb gives the profile.',String.raw`\frac{\theta(x)}{\theta_b}=\frac{\cosh[m(L-x)]}{\cosh(mL)}`),
       t('At x = 0 the derivative is −mθb tanh(mL). Multiply by −kAc to find the heat supplied at the base. Fin efficiency divides the actual rate by the rate if all the exposed fin area were at base temperature.',String.raw`\dot Q_f=mkA_c\theta_b\tanh(mL),\qquad \eta_f=\frac{\dot Q_f}{hPL\theta_b}=\frac{\tanh(mL)}{mL}`),
       t('For mL much smaller than one, tanh(mL) approaches mL and the fin is nearly isothermal. For large mL the heat rate approaches a ceiling. Another centimetre adds little while the material requirement continues to grow.')),
+    {title:'How much does a stronger fan buy on one fin?',steps:[
+      {text:'A straight fin has an insulated tip, length 50 mm, perimeter 44 mm, section 40 mm² and k = 200 W/(m·K). Air is at 25 °C. The base stays at 75 °C and the tip reads 55 °C. Assume steady one-dimensional conduction, uniform h and negligible radiation.'},
+      {text:'The tip retains 30/50 of the base temperature excess. Invert the profile using the positive length. For z ≥ 1, the inverse of cosh is the logarithm below.',
+        math:'\\cosh(mL)=5/3,\\quad mL=\\ln(z+\\sqrt{z^2-1})\\big|_{z=5/3}=\\ln 3'},
+      {text:'Recover the coefficient using SI dimensions. The efficiency is about 0.728 and the fin transfers 7.03 W.',
+        math:'h=\\frac{kA_c}{P}\\left(\\frac{\\ln 3}{L}\\right)^2\\approx87.8\\ \\mathrm{W/(m^2\\,K)}'},
+      {text:'If a new fan doubles h, then mL grows by √2. Efficiency falls to 0.589. Integrating convection through the effective area gives 11.37 W. Doubling the coefficient cannot keep the fin as warm along its length.'}
+    ]},
     s('Compare the entire sink with the bare base',
       t('Fin effectiveness compares its heat transfer with what the same footprint could have rejected as bare base. With the same h, effectiveness is ηf PL/Ac. An efficient but very short fin may add little useful area.'),
       t('For N identical fins on a base of total area Ab, remove each occupied footprint before adding its effective fin area. Assume a uniform base temperature and the same h on all exposed surfaces.',String.raw`\dot Q_{\rm sink}=h\theta_b\left[(A_b-NA_c)+N\eta_f PL\right]`),

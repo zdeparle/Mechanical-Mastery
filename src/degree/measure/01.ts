@@ -61,6 +61,14 @@ print(round(indication, 3), round(indication-zero, 3))`,
         },
       ],
     },
+    {title:'Could a longer reading hide two equal lengths?',steps:[
+      {text:'A comparator reports reference minus part in micrometers. It reads +2 μm at equal lengths and −8 μm in a test. The reference is 50.000 mm at 20 °C and is now at 30 °C. The part is at 35 °C. Use constant linear coefficients of 10 and 20 μm/(m·K) respectively, a stable unit slope and the same defined contact load.'},
+      {text:'Correct the comparator first. A difference of −10 μm means the warm part is longer. Expand the reference to its own test temperature.',
+        math:'L_r=50.000[1+10^{-5}(30-20)]=50.005\\ \\mathrm{mm}'},
+      {text:'Subtract the signed difference to recover the warm part length. Then undo the expansion of that part alone.',
+        math:'L_{p,35}=50.005-(-0.010)=50.015\\ \\mathrm{mm},\\quad L_{p,20}=\\frac{50.015}{1.00030}=50.000\\ \\mathrm{mm}'},
+      {text:'The nominal estimates agree at 20 °C. A conclusion about agreement within a tolerance still needs uncertainties for both temperatures, the reference and the comparison.'}
+    ]},
     {
       title: 'Audit the reference chain',
       steps: [

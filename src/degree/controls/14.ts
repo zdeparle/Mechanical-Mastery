@@ -31,6 +31,13 @@ export default {
           text: 'For n held intervals the delivered commands have indices 0 through n − 1. A late effort bound from interval m excludes the initial move. A rate limit or an energy budget would require additional checks beyond a peak velocity or force.',
         },
         {
+          text: 'For thermal loading in a constant resistance R, a trial of duration T dissipates energy R times the integral of current squared. A constant current with the same heating defines the RMS value. Each held interval contributes its duration times its squared level.',
+          math: String.raw`I_{\rm rms}^2=\frac1T\int_0^T i(t)^2dt,\qquad I_{\rm rms}^2=\frac{\sum_j I_j^2\,\Delta t_j}{\sum_j\Delta t_j}\quad\text{for held levels}`,
+        },
+        {
+          text: 'Use the integral during a ramp. A current rising linearly from 0 to 12 A in 0.30 s and then falling instantly to zero for the remaining 0.70 s gives mean square 12² × 0.30/3 = 14.4 A². The factor one third comes from integrating the squared normalized ramp. The RMS current is about 3.795 A.',
+        },
+        {
           text: 'In a simulated model the true state is available. In a physical acceptance study use an independent measurement channel with known accuracy and timing. Never certify the physical position solely from an intentionally corrupted feedback signal.',
         },
       ],
@@ -63,6 +70,9 @@ print([round(v, 4) for v in x])`,
             explain:
               'The delayed actuator starts with zero. The first two computed commands are both 10 mm/s because the position has not moved at the second sampling instant.',
           },
+        },
+        {
+          text: 'Read the printed positions as samples 0 through 3. The increments of 0, 0.2 and 0.2 mm over 0.020 s imply delivered velocities 0, 10 and 10 mm/s. The request calculated at sample 2 is 8 mm/s. It has been stored for the next interval and has yet to affect this record. Extending the same trial by one update would place the stage at 0.56 mm.',
         },
         {
           text: 'Test the implementation against a hand step, a zero-gain case and a known unsaturated pole before relying on a comparison. Reset every state and delay buffer for each run. An alternating tone represents one repeatable stress case, not a stochastic noise model.',

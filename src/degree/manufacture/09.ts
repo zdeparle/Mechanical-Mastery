@@ -22,6 +22,12 @@ export default {
         {text:'Place only nonoverlapping operations in this sum. A measured bulk build rate might already contain recoating time. In a shared build, the tallest part sets layer count while each additional scanned feature can still increase exposure.'},
         {text:'A fast orientation can place a critical face against supports or aim the largest service stress along a weak direction. Specify finishing access, witness samples and part inspection before choosing the faster build.'},
       ]},
+    {title:'The extra part shares some of the build time',steps:[
+      {text:'A simplified additive build has 240 layers. Recoating takes 5 s per layer whether one part or two share the plate. Exposure takes 3 s per active part per layer, and a single beam visits the parts in sequence. The second part occupies only the first 160 layers. Assume the plate has room and keep the same setup time in both plans.'},
+      {text:'With just the tall part, the machine spends 1,200 s recoating and 720 s exposing material. The short part requires 480 s more exposure but no extra layers in the shared build.',
+        math:'t_{\\rm pair}=240(5)+240(3)+160(3)=2400\\ \\mathrm s'},
+      {text:'Building separately would require 1,920 s plus 1,280 s of layer work. Sharing saves 800 s, exactly the short part’s recoating time. That saving depends on layer count and beam scheduling. It does not imply that both parts receive the same thermal history.'}
+    ]},
   ],
   worked:[
     {title:'Allow for shrinkage in a pressed guide',prompt:'A debound cylindrical guide is at 72 percent relative density. The target is 90 percent after sintering. Assume no further mass change, unchanged solid composition and isotropic shrinkage. Estimate the starting diameter for a 30 mm final outside diameter.',

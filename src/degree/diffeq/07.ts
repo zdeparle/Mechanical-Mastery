@@ -69,6 +69,15 @@ export default {
         },
       ],
     },
+    {title:'Recover an input from a smooth output',steps:[
+      {text:'In normalized time a causal filter starts from rest. Its impulse response is h(t) = t exp(−t) for t ≥ 0. An exact output model gives y(t) = t² exp(−t). What continuous input produces this trace?'},
+      {text:'Multiply the convolution by exp(t) to remove the factor depending only on the observation time. The integration limit still moves.',
+        math:'z(t)=e^t y(t)=\\int_0^t(t-s)e^s f(s)\\,ds'},
+      {text:'Increasing t admits a new sliver at s = t and changes the weight of every earlier contribution. The new endpoint has zero weight in the first derivative. In the second derivative its weight is no longer zero.',
+        math:'z\'(t)=\\int_0^t e^s f(s)\\,ds,\\qquad z\'\'(t)=e^t f(t)'},
+      {text:'Here z = t², so f(t) = 2 exp(−t). Substitution leaves exp(−t) times the integral of 2(t − s) from zero to t, recovering the given output.'},
+      {text:'For a smooth causal kernel with h(0⁺) nonzero, the first derivative already includes h(0⁺)f(t). This inversion used a smooth formula. Differentiating noisy samples twice can magnify very small recording errors.'}
+    ]},
   ],
   worked: [
     {

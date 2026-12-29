@@ -15,6 +15,14 @@ export default {
       t('A Thévenin equivalent uses a source Vth and series resistance Rth. Define positive port current going out to the load. For a linear resistive one-port with a finite voltage intercept the terminal relation is a straight line.',String.raw`V=V_{\rm th}-I R_{\rm th},\qquad R_{\rm th}=\frac{V_a-V_b}{I_b-I_a}`),
       t('The open-circuit intercept is Vth. A Norton equivalent for finite positive Rth uses a current source Vth/Rth in parallel with Rth. The two models have the same terminal behavior and may have quite different internal power distributions.'),
       t('With only independent sources, suppress them and find the resistance looking back into the port. With controlled sources, zero only the independent excitations inside the network. Keep the controls active and apply a test source at the port. The ratio Vtest/Itest gives Rth when Itest enters the positive terminal and is nonzero. Two known finite loads also give the slope if their port currents differ. If both currents are zero, the two readings cannot identify the resistance.')),
+    {title:'Which current changes during a resistance test?',steps:[
+      {text:'A model injects 3 mA into an output node from ground. Two series 2 kΩ resistors run from the output to ground. Their midpoint voltage u controls an additional current from output to ground of 0.50 mA per volt of u. Sensing the midpoint draws no current.'},
+      {text:'Open only the independent current source. At a 2 V test voltage the midpoint sits at 1 V. Both the divider and the controlled sink draw current from the test source.',
+        math:'I_{\\rm test}=2/4+0.50(1)=1.00\\ \\mathrm{mA},\\qquad R_{\\rm th}=2.00\\ \\mathrm{k\\Omega}'},
+      {text:'Restore the 3 mA injection. The same combined conductance draws 3 mA at 6 V open circuit. With an external 4 kΩ load the equivalent predicts',
+        math:'V_L=6\\frac{4}{2+4}=4.00\\ \\mathrm V'},
+      {text:'Check the original network at 4 V. The divider, controlled sink and external load each draw 1 mA. Omitting the controlled contribution would leave a measurable imbalance.'}
+    ]},
     s('Design for the quantity the load needs',
       t('Connecting a positive resistor RL gives voltage Vth RL/(Rth + RL). A voltmeter should leave this ratio close to one, so its input resistance should be much larger than the source resistance.'),
       t('Power delivered to a resistive load is maximized elsewhere. Differentiate with respect to RL at fixed Vth and positive Rth.',String.raw`P_L=\frac{V_{\rm th}^2 R_L}{(R_{\rm th}+R_L)^2},\qquad \frac{dP_L}{dR_L}=\frac{V_{\rm th}^2(R_{\rm th}-R_L)}{(R_{\rm th}+R_L)^3}`),

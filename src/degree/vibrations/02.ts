@@ -20,6 +20,10 @@ export default {
       ]},
     {title:'Choose a metric that answers the design question',steps:[
         {text:'For travel clearance, find the stationary points by solving ẋ = 0 and include the initial value. For a settling requirement, verify that the entire future response stays inside the tolerance. A single sample close to a zero crossing does not guarantee settlement.'},
+        {text:'For example, take x = 10 exp(−2t) sin(6t) in millimeters, with t in seconds. At a turning point the positive exponential factors out of the velocity. Solving for the first peak gives',math:String.raw`6\cos(6t)-2\sin(6t)=0,\qquad t_1=\frac{\arctan 3}{6}\approx0.2082\ \mathrm s.`},
+        {text:'This peak is 6.256 mm. Each later extremum is π/6 seconds farther along and has about 0.351 times the preceding magnitude. To check a limit from a given time onward, compare the magnitude at that time and at the first following extremum. Both sources of a maximum matter.'},
+        {text:'For two distinct negative real roots, solve the velocity equation by isolating one exponential. When both coefficients are nonzero, the ratio must be positive and the resulting time must lie in the interval of interest.',math:String.raw`e^{(s_1-s_2)t}=-\frac{s_2 C_2}{s_1 C_1}`},
+        {text:'There is at most one such time. For the critical solution, differentiating a linear factor times an exponential gives another linear factor times that exponential. In either decaying case include the starting endpoint and the limiting value zero.'},
         {text:'For an underdamped decay with a positive, an exponential envelope gives a sufficient time after which |x| stays below a positive threshold ε. Use zero if the initial envelope already fits.',math:String.raw`t_{\rm bound}=\max\!\left(0,\frac{\ln(\sqrt{A^2+B^2}/\varepsilon)}{a}\right)`},
         {text:'The bound assumes a nonzero initial envelope. The zero initial state stays at equilibrium. For ζ = 0 the envelope is constant and the decay-time formula is inapplicable.'},
       ]},

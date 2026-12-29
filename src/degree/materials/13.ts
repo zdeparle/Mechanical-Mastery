@@ -18,7 +18,14 @@ export default {
     s('Exchange the geometry for an equal-stress model',
       t('Imagine alternating flat layers loaded through their thickness. Each layer transmits the same normal stress. For a total thickness h the two thicknesses are Vf h and Vm h. Adding the layer extensions gives σVf h/Ef + σVm h/Em. Dividing by h gives the mean strain.'),
       t('This series construction averages compliance. For scalar moduli the result is the weighted harmonic mean. The softer phase can dominate the extension.',String.raw`\frac{1}{E_{\rm series}}=\frac{V_f}{E_f}+\frac{V_m}{E_m}`),
-      t('Real circular fibers loaded transversely leave connected paths through the matrix and produce nonuniform stress. Use the series construction as a comparison. An actual transverse prediction may require transverse fiber properties, Poisson coupling, interface behavior and measured coupon data.'))
+      t('Real circular fibers loaded transversely leave connected paths through the matrix and produce nonuniform stress. Use the series construction as a comparison. An actual transverse prediction may require transverse fiber properties, Poisson coupling, interface behavior and measured coupon data.')),
+    {title:'Can two measurements identify a void fraction?',steps:[
+      {text:'Model a coupon as continuous aligned fibers, matrix and straight empty channels extending the full gauge length. All solid regions share the same axial strain. Use gross dimensions for density and modulus. Empty channels carry neither mass nor force. Ignore stress concentrations and transverse effects.'},
+      {text:'Let f and m denote fiber and matrix volume fractions. Their densities are 2 and 1 g/cm³ and their moduli are 50 and 5 GPa. A hypothetical coupon gives 1.34 g/cm³ and 22.70 GPa. Divide each observation into its two contributions in those units.',
+        math:'2f+m=1.34,\\qquad 50f+5m=22.70'},
+      {text:'Subtract five times the first numerical equation from the second to eliminate m. Thus 40f = 16, giving f = 0.40 and m = 0.54. The empty channels occupy the remaining 6% of gross volume.'},
+      {text:'If both solids had the same ratio of modulus to density, the left sides would be proportional. Even consistent data could not separate the fractions. Here they are independent, but the answer still assumes equal strain. An alignment loss could change the measured stiffness without changing density. Inspect sections before attributing a discrepancy to voids.'}
+    ]}
   ],
   worked:[
     ex('Reconstruct the recipe','A void-free coupon contains 60 g of fiber at 2.4 g/cm³ and 40 g of matrix at 1.2 g/cm³. Find fiber volume fraction and composite density.',[

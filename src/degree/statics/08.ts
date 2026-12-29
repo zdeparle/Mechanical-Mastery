@@ -22,6 +22,15 @@ export default {
       {text:'Begin with the whole frame when that eliminates internal forces. Then take moments of one isolated half about the internal hinge. The hinge forces drop out, revealing a relation between the external reactions. A rigid welded joint could transfer an additional unknown moment and invalidate that shortcut.'},
       {text:'If more than two members meet at a pin, the forces of two selected members need not be opposites. Isolate the pin itself and balance every attached force, including any applied load at the pin.'},
     ]},
+    {title:'Recover the force inside a hinged frame',steps:[
+      {text:'Two light rigid arms meet at hinge H = (2, 1) m. Ground pins are at A = (0, 0) on the left and B = (4, 0) m on the right. The left arm receives a counterclockwise couple of 4 kN·m. The right arm carries 6 kN downward at x = 3 m. All pins are ideal.'},
+      {text:'The hinge forces cancel on the complete frame. Take moments about A, then balance the vertical forces. Use kilonewtons for force, with right and up positive.',
+        math:'\\begin{aligned}4B_y+4-3(6)&=0\\\\B_y&=3.5,\\qquad A_y=2.5\\end{aligned}'},
+      {text:'The two horizontal reactions cancel, but their common magnitude is still unknown. Isolate the left arm and take moments about H. The position of A relative to H is (−2, −1) m. The applied couple still acts on this arm.',
+        math:'-2A_y+A_x+4=0\\quad\\Rightarrow\\quad A_x=1\\,\\mathrm{kN}'},
+      {text:'Force balance on the left now requires H to supply (−1, −2.5) kN. The right arm receives the opposite force. With Bₓ = −1 kN, a separate moment check on the right about H gives 2(3.5) − 1 − 6 = 0 in kN·m.'},
+      {text:'Had we drawn the left pin forces along AH, they would contribute no moment about H and could never balance the imposed couple.'}
+    ]},
     {title:'Track the action at the tool',steps:[
       {text:'Machines trade motion for force. Isolate one lever and use the perpendicular moment arms of the input and contact forces about its pivot. For opposing moments with no other load, the force ratio follows directly.',math:String.raw`F_{\rm out}d_{\rm out}=F_{\rm in}d_{\rm in}`},
       {text:'The force drawn on a jaw is the workpiece acting on the jaw. Reverse it to report the force the jaw applies to the workpiece. The pivot reaction follows from the vector sum of the forces on that lever.'},

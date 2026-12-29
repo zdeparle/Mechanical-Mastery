@@ -19,7 +19,13 @@ export default {
     s('Screen the entire field',
       t('A 24 million sample area camera can still miss the required pitch on one axis. Compare the two dimensions separately at the stated magnification and check edge coverage after distortion correction.'),
       t('For adjacent tiles of width W and overlap o, the first covers W and each further tile adds W − o. Solve the resulting inequality and round the count up.',String.raw`W+(n-1)(W-o)\ge L,\qquad 0\le o<W`),
-      t('An overlap permits registration only if it carries usable information. A blank margin may offer no unique match. Distinguish an arithmetic pass from unresolved alignment, focus and reader performance.'))
+      t('An overlap permits registration only if it carries usable information. A blank margin may offer no unique match. Distinguish an arithmetic pass from unresolved alignment, focus and reader performance.')),
+    {title:'Can two short views replace one long bridge?',steps:[
+      {text:'A proposed camera covers 315 mm along X after a border crop, with the full Y field usable. Two images must overlap by at least 24 mm for alignment. In this concept exercise the first view starts at the left edge. The separation of the views can differ from its command by up to 4 mm.'},
+      {text:'For the second image to reach 600 mm even on a short step, command a step of at least 289 mm. For the overlap to survive a long step, command at most 287 mm.',
+        math:'315+(s-4)\\ge600,\\qquad315-(s+4)\\ge24'},
+      {text:'No command satisfies both. With a 3 mm error bound, a single 288 mm setting just works. Before spending effort on the stitching software, ask whether the usable view could grow or the position bound could shrink. Recheck pitch and legibility separately.'}
+    ]}
   ],
   worked:[
     ex('Reject the wrong rectangle','An area sensor gives 8,000 × 3,000 usable samples with the long side along X. It images the full 600 × 400 mm field. Check both nominal pitches.',[

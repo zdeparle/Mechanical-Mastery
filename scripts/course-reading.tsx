@@ -1,4 +1,5 @@
 import katex from 'katex'
+import {readingId} from '../src/degree/reading-id'
 import {deriveAt} from '../src/degree/derivations'
 import type {Application} from '../src/degree/algebra/check'
 import {previewFormula} from '../src/degree/algebra/check'
@@ -138,7 +139,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
       <h2>This week’s goals</h2><ul>{w.goals.map(goal=><li key={goal}>{goal}</li>)}</ul>
       <details><summary>What should I know first?</summary><ul>{w.needs.map(goal=><li key={goal}>{goal}</li>)}</ul></details>
     </section>
-    {w.sections.map((s,i)=><section className="stack" id={'idea-'+(i+1)} key={s.title}>
+    {w.sections.map((s,i)=><section className="stack" id={readingId(course.id,w.id,i)} key={s.title}>
       <h2>{s.title}</h2><Steps rows={s.steps}/>
     </section>)}
     <section id="examples" className="flow">

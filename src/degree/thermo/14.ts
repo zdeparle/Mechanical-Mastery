@@ -18,7 +18,16 @@ export default {
     s('Close the audit twice',
       t('Write the first-law residual as input less net work and all outward heat rates. For a steady cyclic plant without external mass crossings, the residual should vanish within measurement uncertainty. An internal heat recovery loop should cancel between its two component balances.'),
       t('Now account for entropy using positive heat-rate magnitudes and absolute reservoir temperatures. The following expression covers a plant and its heat-transfer interfaces between a hot source, a process reservoir and the ambient sink.',String.raw`\dot S_{\rm gen}=\frac{\dot Q_{\rm process}}{T_p}+\frac{\dot Q_{\rm reject}}{T_0}-\frac{\dot Q_{\rm in}}{T_H}`),
-      t('An apparent negative result challenges the stated model or measurements. A positive result quantifies irreversibility, while the separate service totals expose unused heat. For an annual comparison include operating hours, simultaneous heat demand and any alternative source of process heat.'))
+      t('An apparent negative result challenges the stated model or measurements. A positive result quantifies irreversibility, while the separate service totals expose unused heat. For an annual comparison include operating hours, simultaneous heat demand and any alternative source of process heat.')),
+    {title:'What is the work value of heat delivered over a temperature range?',steps:[
+      {text:'A cyclic plant takes 2000 kW from a 900 K source and exports 600 kW net. Its useful service heats a liquid stream from 320 to 420 K at a constant heat capacity rate of 3 kW/K. It rejects the balance to surroundings at 300 K. Include the thermal interfaces. Neglect pressure effects and mechanical changes in the liquid.'},
+      {text:'The process receives 300 kW. Rejection is 1100 kW. The liquid gains entropy progressively as it warms.',
+        math:'\\Delta\\dot S_{\\rm liq}=\\int_{320}^{420}\\frac{3}{T}\\,dT=3\\ln(420/320)\\approx0.8158\\ \\mathrm{kW/K}'},
+      {text:'Subtract the environmental temperature times that entropy gain from the delivered heat. The stream gains only about 55.26 kW of work potential.',
+        math:'\\dot B_{\\rm destroyed}=2000(1-300/900)-600-55.26\\approx678.07\\ \\mathrm{kW}'},
+      {text:'Check by adding the entropy changes of the liquid and the two reservoirs. Multiplying by 300 K gives the same destruction. Valuing all 300 kW at the outlet temperature would overstate the service.',
+        math:'\\dot S_{\\rm gen}=3\\ln(420/320)+1100/300-2000/900\\approx2.26025\\ \\mathrm{kW/K}'}
+    ]}
   ],
   worked:[
     ex('Remove the internal loop','A cycle receives 8 MW of heat. The generator produces 3.1 MW, auxiliaries use 0.30 MW, the process receives 3.2 MW and an internal regenerator transfers 1.5 MW. Find the remaining heat rejection.',[

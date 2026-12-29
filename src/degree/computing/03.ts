@@ -20,7 +20,7 @@ else:
 print(label)`,'inside','At the upper endpoint the first inequality and the equality at the right are both true.'),
       t('Python visits if and elif branches in order. It stops at the first condition that is true. If two conditions overlap, the order becomes part of the engineering policy. Decide whether a general pass condition could hide a more specific fault.')),
     s('Handle unavailable data explicitly',
-      t('An empty field, an instrument overload and a valid zero reading have different meanings. In Python, 0 and None are both false in a Boolean context. A test such as if not reading therefore loses the distinction between no motion and no data.'),
+      t('An empty field, an instrument overload and a valid zero reading have different meanings. In Python, 0 and None are both false in a Boolean context. A test such as if not reading therefore loses the distinction between no motion and no data. Test reading is None to recognize the missing marker. Python evaluates and from the left and skips the right operand if the left is false. With reading either a real number or None, the condition reading is not None and reading < 0 can safely check for reverse motion. The comparison runs on zero and skips None. An or expression stops at the first true operand.'),
       py('A numeric stream may contain a special floating-point value called NaN. Both ordered comparisons to that value return false. Test validity before testing the interval.',
 `from math import isfinite
 d = float("nan")
@@ -34,6 +34,8 @@ print(result)`,'inspect','If the first branch were removed, NaN would fall throu
       t('A malformed text field should leave a record of which row needs attention. Reject the row or ask for a corrected measurement according to the study protocol. Replacing it with zero changes the physical evidence.')),
     s('Use the whole possible interval',
       t('Suppose the measurement error is bounded by u in either direction. With a reading d, any value in [d − u, d + u] could be the true diameter. For this exercise the decision rule accepts a part only when the whole possible interval is inside the drawing band.',String.raw`L\le d-u\quad\text{and}\quad d+u\le H`),
+      t('Consider two separate strips of indicated widths 24 and 16 mm. The true widths can differ independently by at most 0.3 and 0.1 mm. Butt them together with no overlap or gap. The shortest total uses both low ends, the longest both high ends.',String.raw`W_{\min}=23.7+15.9=39.6\ \mathrm{mm},\qquad W_{\max}=24.3+16.1=40.4\ \mathrm{mm}`),
+      t('Change the rule and the limiting combination can change too. For a positive mass divided by a positive volume, increasing the denominator reduces the result. Sketch one input change at a time. If the inputs share an error, verify that the proposed extreme values can occur together.'),
       t('If d + u falls strictly below L or d − u is strictly above H, every possible value fails. All remaining cases are unresolved. A bound stated as a hard interval has a different interpretation from one standard deviation. A real inspection plan must specify how it handles risk.'))
   ],
   worked:[

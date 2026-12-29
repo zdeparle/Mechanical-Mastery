@@ -18,7 +18,15 @@ export default {
     s('Solve for trim separately',
       t('Eliminate angle on a linear branch. Let Cm0 be the moment coefficient where normal force is zero. A positive static margin gives a negative slope on the moment versus normal force plot.',String.raw`C_m=C_{m0}-(h_n-h)C_N,\qquad C_{N,t}=\frac{C_{m0}}{h_n-h}`),
       t('For a positive moment intercept and positive static margin, an aft shift increases the normal force needed for trim and reduces the restoring tendency. At zero margin division fails. In this linear model a nonzero intercept then gives no trim and a zero intercept gives zero moment throughout the fitted branch. A control adjustment can move the intercept. It may also change the slope and the accessible range.'),
-      t('A negative static slope describes the direction of the initial moment. Dynamic return requires inertia, rate-dependent moments and coupling to the rest of the motion. The static test alone cannot establish whether oscillations decay.'))
+      t('A negative static slope describes the direction of the initial moment. Dynamic return requires inertia, rate-dependent moments and coupling to the rest of the motion. The static test alone cannot establish whether oscillations decay.')),
+    {title:'How far can the trim adjustment drift?',steps:[
+      {text:'On a tunnel model the normal coefficient increases with incidence. For each fixed setting, nose-up moment about the center of gravity follows Cm = a − 0.080 CN on 0.30 ≤ CN ≤ 0.90. An adjustment sets the nominal intercept a₀ with a possible error of ±0.004. Require pitch trim somewhere in 0.48 ≤ CN ≤ 0.68 for every allowed error.'},
+      {text:'At trim, CN = a/0.080 increases with the intercept. The lowest actual intercept must clear the lower bound and the highest must stay within the upper bound.',
+        math:'a_0-0.004\\ge0.080(0.48),\\qquad a_0+0.004\\le0.080(0.68)'},
+      {text:'These two tests leave an interval of nominal settings. Its midpoint gives a useful check.',
+        math:'0.0424\\le a_0\\le0.0504,\\qquad a_0=0.0464\\ \\Rightarrow\\ 0.53\\le C_{N,t}\\le0.63'},
+      {text:'All these roots lie within the fitted branch. The slope remains restoring at every setting. A static balance cannot establish how fast an oscillation decays.'}
+    ]}
   ],
   worked:[
     ex('Find the neutral point from two readings','At h = 0.22 a balance gives Cm = 0.036 at CN = 0.20 and Cm = −0.018 at CN = 0.80. Estimate the neutral point and trim on that linear segment.',[

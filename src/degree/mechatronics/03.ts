@@ -22,6 +22,14 @@ export default {
         {text:'At low steady speed a reciprocal estimate times the interval between edges. It can resolve speed even when many fixed windows contain zero edges. Reject an interval that crosses a reversal and define how long a previous estimate may stay valid without new motion.',math:String.raw`\hat v_{\rm window}=\frac{\Delta c\,\Delta x}{\Delta t},\qquad |\hat v_{\rm edge}|=\frac{\Delta x}{t_i-t_{i-1}}`},
         {text:'An index pulse can mark one shaft revolution. If the load stroke spans many shaft turns, identical index events can occur at several distinct load positions. An additional coarse reference or retained absolute information is necessary to assign a unique turn.'},
       ]},
+    {title:'Can a longer speed window hide a counter wrap?',steps:[
+      {text:'An 8-bit unsigned position register wraps every 256 counts. Each count represents 2 μm. A verified motion bound permits at most 100 counts per 4 ms. Require a fixed-window speed increment of at most 0.30 mm/s. Reads at 0, 4 and 8 ms give 210, 54 and 154.'},
+      {text:'Four milliseconds resolves only 0.50 mm/s. Eight resolves 0.25 mm/s, but that window permits 200 counts. Both signed endpoint increments are possible.',
+        math:'154-210=-56,\\qquad -56+256=200'},
+      {text:'Keep the long estimation window and unwrap the two shorter intervals separately. Each permits fewer than 128 counts, making its increment unique.',
+        math:'54-210+256=100,\\qquad 154-54=100'},
+      {text:'The net change is +200 counts. Dividing 400 μm by 8 ms gives +50 mm/s. Rejecting an invalid intermediate record matters because the endpoints alone also admit −14 mm/s.'}
+    ]},
   ],
   worked:[
     {title:'The register crosses zero',prompt:'A signed travel estimate comes from a 12-bit unsigned register. It reads 4,090 and then 9. A verified speed bound allows at most 100 counts of motion between reads. Position pitch is 2 μm per count. Find the signed motion.',

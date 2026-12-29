@@ -31,6 +31,13 @@ export default {
           math: String.raw`E[X]=\int x f(x)\,dx,\qquad \operatorname{Var}(X)=\int x^2f(x)\,dx-(E[X])^2`,
         },
         {
+          text: 'A spring extension X is uniform between 0 and 2 mm. With stiffness 6 N/mm, the energy in N·mm is 3X² when X is entered in mm. Integrate the energy against the original density.',
+          math: String.raw`E[3X^2]=\frac12\int_0^2 3x^2\,dx=4\ \mathrm{N\,mm}`,
+        },
+        {
+          text: 'The mean extension is 1 mm, which would store only 3 N·mm. Averaging after the nonlinear calculation preserves the contribution of the larger extensions.',
+        },
+        {
           text: 'For Y = g(X) with a strictly increasing map, write P(Y ≤ y) as P(X ≤ g⁻¹(y)) within the transformed support. Differentiate where the inverse is smooth. A flat interval carrying positive probability can put a point mass at one output value, so this change of variables needs care when the map is not one-to-one. The density gains a factor equal to the absolute derivative of the inverse. For a decreasing map the inequality reverses before differentiation.',
         },
       ],
@@ -63,6 +70,13 @@ export default {
         {
           text: 'Since S′(t) = −f(t), the hazard is the negative slope of log S(t). For constant λ > 0 and S(0) = 1, integrating this slope gives S(t) = exp(−λt). Integrating S over positive time then gives mean lifetime 1/λ. The conditional survival over an additional u depends only on u. A two-parameter Weibull model lets the hazard change with age through its positive shape β and time scale η.',
           math: String.raw`S(t)=e^{-(t/\eta)^\beta},\qquad h(t)=\frac{\beta}{\eta}(t/\eta)^{\beta-1}`,
+        },
+        {
+          text: 'To find the age by which a fraction p has failed, use survival 1 − p. Invert the Weibull law with a positive scale, a positive shape and 0 < p < 1.',
+          math: String.raw`e^{-(t_p/\eta)^\beta}=1-p,\qquad t_p=\eta[-\ln(1-p)]^{1/\beta}`,
+        },
+        {
+          text: 'At η = 600 h and β = 3 the age 300 h leaves survival exp(−1/8). It is about the 11.75th failure percentile. Check an inverse calculation by putting the recovered age back into the original survival law.',
         },
         {
           text: 'For positive age the hazard increases when β > 1, is constant at β = 1 and decreases for β < 1. At age η the survival equals exp(−1) for any shape. Comparing shapes at equal η matches that one survival level. It need not match average lifetimes. That age is generally neither the mean nor the median.',

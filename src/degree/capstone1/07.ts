@@ -19,7 +19,13 @@ export default {
     s('Push the assumptions together',
       t('Lower speed hurts pass time and higher speed hurts image travel. Avoid a blanket instruction to test everything at maximum. Identify each limiting direction. Include any relationship that prevents a pair of extremes occurring together.'),
       t('When speed can vary between positive bounds, the time to traverse a measured length is bounded even without a constant-speed trace.',String.raw`\frac{L}{v_{\max}}\le\int_0^L\frac{dx}{v(x)}\le\frac{L}{v_{\min}}`),
-      t('Give each open item an owner, an observable, a deadline in the design sequence and a consequence. “Check the camera” is hard to close. “Imaging lead to show all twelve marks at the shortest planned exposure before sensor selection” can drive a decision.'))
+      t('Give each open item an owner, an observable, a deadline in the design sequence and a consequence. “Check the camera” is hard to close. “Imaging lead to show all twelve marks at the shortest planned exposure before sensor selection” can drive a decision.')),
+    {title:'A shared variation can move two budgets together',steps:[
+      {text:'In a preliminary timing study the processing clock setting z ranges from zero to one. A capture stage takes 13 − z seconds. A serial conversion then takes 4 + 0.8z seconds. Both durations use the same fixed setting for the entire trial.'},
+      {text:'A budget that adds the two separate maxima gives 17.8 s. That pair would need two different settings. Add the expressions at a common z and take the largest feasible total.',
+        math:'T(z)=17-0.2z,\\qquad 16.8\\le T(z)\\le17\\ \\mathrm{s}'},
+      {text:'For these stages the sharper bound recovers 0.8 s. The recovery depends on the coupling. If conversion can switch settings on its own, the separate maxima may occur together. Require a record of the setting through both events before assigning the recovered time elsewhere.'}
+    ]}
   ],
   worked:[
     ex('Read the timing margin','For the reference pass, find automatic time and margin against 18 s.',[

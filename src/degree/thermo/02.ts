@@ -18,7 +18,15 @@ export default {
     s('Keep the interpolation inside the right region',
       t('If a table brackets a single-phase state in temperature at a fixed pressure, estimate a property y from the fraction of the interval traversed. Hold the other coordinate fixed and carry units on each column.',String.raw`y\simeq y_a+\frac{T-T_a}{T_b-T_a}(y_b-y_a)`),
       t('For two off-grid coordinates, interpolate along rows and then between the results only when the selected rectangle lies within the same smooth region. A line joining subcooled liquid to superheated vapor can skip the latent change entirely.'),
-      t('An inferred quality outside zero to one is a diagnostic. Revisit phase, units, table reference and measurement error. If specific volume has an uncertainty Δv and the table values are exact, the corresponding quality uncertainty is Δv/(vg − vf). Near the critical point the denominator shrinks. At the critical point there are no distinct liquid and vapor endpoints to invert.'))
+      t('An inferred quality outside zero to one is a diagnostic. Revisit phase, units, table reference and measurement error. If specific volume has an uncertainty Δv and the table values are exact, the corresponding quality uncertainty is Δv/(vg − vf). Near the critical point the denominator shrinks. At the critical point there are no distinct liquid and vapor endpoints to invert.')),
+    {title:'Does a table lookup settle the outlet temperature limit?',steps:[
+      {text:'A cooler should deliver a liquid at or below 70 °C. At 1.8 MPa the measured outlet enthalpy is 221 ± 1 kJ/kg. A teaching table gives enthalpies at 40 and 80 °C. At 1 MPa they are 160 and 240 kJ/kg. At 3 MPa they are 162 and 241.5 kJ/kg. Treat this single-phase rectangle as bilinear and the stated uncertainty as a bound.'},
+      {text:'Move 40% of the way across the pressure interval at each temperature. The two results now bracket the measurement along one pressure line.',
+        math:'h_{40}=160.8,\\qquad h_{80}=240.6\\quad(\\mathrm{kJ/kg})'},
+      {text:'Invert the temperature interpolation. The central reading suggests a slight exceedance.',
+        math:'T=40+40\\frac{221-160.8}{240.6-160.8}\\approx70.18\\ ^\\circ\\mathrm C'},
+      {text:'At the 70 °C limit the same table gives 220.65 kJ/kg. The possible readings span 220 to 222 kJ/kg. Both outcomes fit, so a tighter measurement is needed.'}
+    ]}
   ],
   worked:[
     ex('Interpret a nearly full sight glass','At 100 kPa use rounded water values Tsat = 99.61 °C, vf = 0.001043 m³/kg and vg = 1.694 m³/kg. A tank contains 1.00 kg at saturation with x = 0.010. What fraction of the volume is vapor?',[

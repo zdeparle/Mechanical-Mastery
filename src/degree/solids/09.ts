@@ -16,6 +16,15 @@ export default {
       {text:'This form of Castigliano’s theorem gives displacement along the trial force. Differentiate before removing a dummy force. To find a rotation use a dummy couple. Retain any axial or torsional contributions when those actions are significant.'},
       {text:'The product M₀m can be negative. A negative result means motion opposite the trial direction, even though stored energy is nonnegative. Put unit forces at A and B in turn, with fixed directions. The two flexibility coefficients for the displacement at B caused by A and the displacement at A caused by B have the same product integral. This reciprocity checks a linear elastic structure with unchanged supports.'},
     ]},
+    {title:'Measure the tip rotation of a bent frame',steps:[
+      {text:'A vertical post 0.40 m high is clamped at its base. A rigid corner joins its top to a horizontal arm extending 0.20 m right. At the tip apply 500 N left and 300 N down. The post and arm have respective flexural rigidities 16000 and 3000 N·m². Find the tip rotation in the small-deflection model.'},
+      {text:'Introduce a counterclockwise trial couple Q at the tip. At each cut take moments of the loads beyond the cut, positive counterclockwise. Use y upward from the base and x rightward from the corner. Use meters for lengths and N·m for moments.',
+        math:'\\begin{aligned}M_p(y)&=500(0.40-y)-300(0.20)+Q\\\\M_a(x)&=-300(0.20-x)+Q\\end{aligned}'},
+      {text:'Both moment derivatives with respect to Q equal one. The trial couple alone gives no axial force. Differentiate the bending energy and set Q to zero. Both moment diagrams are linear, so integrate each as length times mean end moment.',
+        math:'\\begin{aligned}\\theta&=\\frac{0.40(140-60)}{2(16000)}+\\frac{0.20(-60+0)}{2(3000)}\\\\&=0.001-0.002=-0.001\\,\\mathrm{rad}\\end{aligned}'},
+      {text:'The corner turns 1 mrad counterclockwise and the arm turns another 2 mrad clockwise relative to that corner. The tip therefore turns 1 mrad clockwise. A perfectly rigid arm would leave just the positive corner rotation.'},
+      {text:'Adding the magnitudes would lose the cancellation. Each member stores positive energy, yet their contributions to one measured angle can have opposite signs.'}
+    ]},
     {title:'Release a reaction and put back its displacement condition',steps:[
       {text:'Remove one redundant constraint while retaining a stable structure. Measure the released displacement δ₀ at the restraint along the direction that closes the gap. Apply a unit load there in that same direction to obtain the flexibility f. For bending, the flexibility is the integral of m²/EI and has units of length per force.'},
       {text:'Choose an opposing support reaction R positive. A rigid support reached after a gap g requires δ₀ − fR = g. A linear spring contacted after the gap can settle another R/k. Solve the assumed contact state first.',math:String.raw`\delta_0-fR=g+\frac Rk,\qquad R=\frac{\delta_0-g}{f+1/k}`},

@@ -22,6 +22,14 @@ export default {
         {text:'If the requirement is continuous, samples alone can miss a brief excursion. For a constant target and a credible absolute speed bound V between samples separated by at most h, every interior time lies within h over two of a sample when both endpoints are present.',math:String.raw`|x(t)-r|\le\max_k|y_k-r|+E+Vh/2`},
         {text:'A missing endpoint, larger actual sample gap or moving target changes this result. For a moving target bound the speed of tracking error itself. If this global bound exceeds the limit, inspect each interval. Let A and B be bounds on absolute error at its two endpoints separated by time h. At elapsed time s the error magnitude is bounded both by A + Vs and by B + V(h − s). The smaller is at most their average, (A + B + Vh)/2. This sharper bound can settle a case that the global estimate leaves open.'},
       ]},
+    {title:'When do signed endpoints sharpen a continuous error bound?',steps:[
+      {text:'A simulated carriage holds a fixed target. The signed position errors at the ends of a 2 ms interval read +12 and −6 μm, each within ±1 μm. Speed magnitude stays below or equal to 12 μm/ms. Require true absolute error no larger than 17 μm throughout.'},
+      {text:'Using only endpoint magnitudes gives (13 + 7 + 24)/2 = 22 μm. Retain the signs instead. At elapsed time s in milliseconds, both endpoint upper bounds apply.',
+        math:'e(s)\\le\\min\\{13+12s,-5+12(2-s)\\}\\le16\\quad(\\mathrm{\\mu m})'},
+      {text:'The minimum of two numbers cannot exceed their average. For a lower bound use the maximum of the two lower estimates, which is at least their average.',
+        math:'e(s)\\ge\\max\\{11-12s,-7-12(2-s)\\}\\ge-10\\quad(\\mathrm{\\mu m})'},
+      {text:'This interval clears the requirement by at least 1 μm. A path from +13 to +16 in 0.25 ms and then to −5 in 1.75 ms attains the upper bound at the allowed speed.'}
+    ]},
   ],
   worked:[
     {title:'Why the final reading is insufficient',prompt:'A simulated settled-position check requires independent error within ±40 μm at five scheduled instants. The signed errors are 18, 28, 38, 25 and 14 μm. Each observation has a hard error bound of 4 μm. Require the full measurement interval to fit.',

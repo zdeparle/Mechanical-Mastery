@@ -48,6 +48,13 @@ export default {
           text: 'At low frequency this resembles negative velocity feedback. At very high frequency its gain approaches K_d/τ_f rather than growing indefinitely. The remaining gain can still turn small sensor noise into significant actuator motion.',
         },
         {
+          text: 'Suppose a sensor suddenly adds a constant offset b. Treat the filter as initially settled and hold every other signal fixed. The extra derivative request follows by multiplying the measurement transfer by b/s and inverting.',
+          math: String.raw`\Delta v_D(t)=-\frac{K_db}{\tau_f}e^{-t/\tau_f},\qquad t\ge0`,
+        },
+        {
+          text: 'For b = 0.08 mm, K_d = 0.5 N·s/mm and τ_f = 0.010 s, this adds −4 N just after the jump and about −1.47 N one filter time later. A constant offset can produce a brief actuator limit even on this filtered path.',
+        },
+        {
           text: 'Changing which path receives derivative action changes the reference numerator. A controller designed from a denominator alone may give unexpected setpoint behavior. Check the actual implementation, including filter state, units and the sample interval.',
         },
       ],
@@ -60,6 +67,9 @@ export default {
         },
         {
           text: 'One conditional rule freezes the error contribution when the actuator is saturated and Kᵢe would push the request farther outside its range. Permit integration that drives it back. State how equality at a limit is treated in a sampled implementation.',
+        },
+        {
+          text: 'Consider a current request v = 2e + I in volts, error in millimeters and delivery clipped at ±6 V. Freeze only if (v − u)e > 0. For I = −4 V and e = −1 mm the request is exactly −6 V. The rule permits an integral decrement of 0.20 V if hKᵢ = 0.20 V/mm. At the next identical error the new request is −6.20 V and clipping now freezes the integral. A different equality convention would give a different record.',
         },
         {
           text: 'Back-calculation feeds the difference between delivered and requested effort into the integral rate. For positive tracking time Tₜ the difference drives the integral toward actuator consistency. Use the actual downstream actuator if limits occur beyond the controller.',

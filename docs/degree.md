@@ -45,6 +45,12 @@ The link stores only the term and week. Attempts, help and drafts come from the 
 
 Use physical equipment with appropriate supervision. A simulated trial only tests the stated model. An engineering program also needs team experience, supervised fabrication, physical experiments, design critique and assessed communication.
 
+### Finding the same argument again
+
+The contents number sections from the top of the current lesson. As you scroll, a rule and a change in weight mark the current section. Scrolling leaves your browser history alone. Activating a link records the section so Back can take you to the last place you chose.
+
+In [Fluid Mechanics, week three](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/fluids/03#idea-4), the new gate problem comes second, immediately after the pressure integral. Its address ends in `#idea-4`. The buoyancy argument that used to come second keeps its original `#idea-2` address. A link written in a notebook before the edit still takes the reader to buoyancy.
+
 ## Pause within a worked example
 
 Try [the heat pulse](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/01#guide-4) or [the moving carriage](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/01#guide-4). Read the givens, choose the next step and explain it on paper before pressing **Check my reasoning**. Read the comparison, follow the first part of the calculation and make the second decision. **Skip and read** works at either stop. **Work through the steps** always opens the uninterrupted solution. In the reading version, compare answers on paper and open the remaining steps separately.
@@ -132,6 +138,12 @@ Supply separate solutions to the numerical practice in `tests/weekly/<subject>.t
 For narrow-screen verification, build the site and run `npm run preview -- --port 5275 --strictPort`. From a second terminal, run `node --import tsx scripts/check-lessons.ts 5275` to try the guided decisions and assignment reviews. Run `node --import tsx scripts/check-recall.ts 5275` for practice from memory. Either command accepts course IDs after the port. Both use temporary browser profiles. Keep the compiled content and source files on the same revision during a scan.
 
 Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` for the curriculum audit and tests. The audit checks prerequisites, titles, week order, coverage, answer parsing, distractors and strict KaTeX rendering. Review arithmetic independently as well. The index uses a separate key for each problem's givens, choices and answer contract. A changed problem cannot inherit the first attempt from an earlier version. **Work from an earlier edition** shows your previous prompt, checked response and draft. Choice records use their original labels. The prompt archive contains only the public wording. Personal responses stay in the active profile. A numerical field that now specifies a physical unit requires a fresh answer. Private assignments are separate by subject and week. Practice outcomes stay separate from the workshop evidence model.
+
+### Preserving published section links
+
+[The section ledger](../scripts/reading-addresses.json) records heading titles for each course and week in the order they were issued. Insert the new section where it belongs in the argument and run `npm run courses:index`. The editor check catches duplicate or missing headings. For a deliberate rename keep the original position in the ledger and change only the corresponding title. Render links and targets with [readingId](../src/degree/reading-id.ts) using the zero-based position in today’s lesson.
+
+Run `node --import tsx scripts/check-lesson-links.ts 5275` against the local preview to compare the complete interactive reader, the script-free reading pages and the address ledger at a width of 320 pixels. Append subject identifiers after the port for a smaller check. In a reordered week the script also opens an earlier fragment with the keyboard, verifies the heading and checks the current navigation marker. The [reader tests](../tests/browser/reader-position.spec.ts) cover Back, manual scrolling and switching viewport size.
 
 ## Answer units
 

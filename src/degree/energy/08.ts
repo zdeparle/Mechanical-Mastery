@@ -18,7 +18,15 @@ export default {
     s('Price a change to the operating point in energy units',
       t('An extraction turbine may give up electricity to supply higher-pressure steam. Let β be the electrical energy forgone per unit of useful heat delivered and ΔF the change in plant fuel. If a grid replacement covers the power loss, the primary-energy benefit relative to boiler heat is',String.raw`\Delta F_{\rm saved}=\frac{\Delta H}{\eta_b}-\frac{\beta\Delta H}{\eta_{e,\rm ref}}-\Delta F`),
       t('Use the marginal change near the operating point. A nameplate power-to-heat ratio averages the entire device and need not predict this trade.'),
-      t('A positive saving presumes an actual sink for the extra heat. During a shutdown the same extraction would sacrifice electricity for a product the site cannot use.'))
+      t('A positive saving presumes an actual sink for the extra heat. During a shutdown the same extraction would sacrifice electricity for a product the site cannot use.')),
+    {title:'Can lower-temperature steam still displace boiler fuel?',steps:[
+      {text:'A stream of capacity rate 2 kW/K must warm from 20 to 95 °C. A condensing process vapor can supply up to 140 kW at 80 °C. Allow at least 5 K between the vapor and the preheated stream, with enough exchanger area to reach that approach. A boiler supplies the rest at 80% efficiency.'},
+      {text:'At most the preheater can reach 75 °C. Only 110 kW is useful there. Of the full 150 kW demand the boiler still supplies 40 kW.',
+        math:'\\dot Q_{\\rm preheat}=\\min[140,2(80-5-20)]=110\\ \\mathrm{kW}'},
+      {text:'Suppose this extraction costs 36 kW of electricity and 10 kW of extra fuel. Replace the lost electricity from a supply at 40% delivered efficiency. Count all fuel on one basis.',
+        math:'\\dot F_{\\rm saved}=110/0.80-36/0.40-10=37.5\\ \\mathrm{kW}'},
+      {text:'If the vapor temperature falls to 60 °C at the same penalties, preheat delivers only 70 kW. The extraction would then increase fuel use by 12.5 kW.'}
+    ]}
   ],
   worked:[
     ex('Find the hidden boiler load','A recovery plant can deliver 100 kW on each of two 4 h shifts. Process demand is 160 kW on the first and 40 kW on the second. There is no store. Determine useful recovery, required backup heat and unused recovery for the two shifts.',[

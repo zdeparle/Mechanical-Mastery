@@ -24,6 +24,13 @@ export default {
         {text:'If both torque T and axial force Fₐ are transferred by uniform friction traction, both consume the same local friction budget. At each contact point, the tangential traction required by torque is 2T/(πd²L) and the axial traction is Fₐ/(πdL). Compare their resultant with μp. Multiplying the inequality by πdL gives the combined condition below.',math:String.raw`\sqrt{\left(\frac{2T}{d}\right)^2+F_a^2}\le \mu p\pi dL`},
         {text:'This is a gross sliding screen. Local microslip, edge pressures and thermal changes can matter earlier. Low pressure or friction governs slip. High pressure can govern elastic stress and assembly effort. Evaluate opposite ends of the tolerance range for these different demands.'},
       ]},
+    {title:'Will the hub slip before its interference disappears?',steps:[
+      {text:'A 32 mm shaft has 15 μm of radial interference over a 25 mm engagement. The hub’s expansion coefficient exceeds the shaft’s by 12.5 μm/(m·K). Both warm uniformly by the same amount. The initial diametral interference is 30 μm and shrinks by 0.40 μm per kelvin.'},
+      {text:'Use a combined elastic compliance of 1.0 μm of diametral interference per MPa. Hold nominal geometry and friction coefficient 0.125 fixed in the uniform traction model. Transfer 38.4 N·m and 1800 N of axial force.'},
+      {text:'The torque requires a circumferential force of 2400 N. The joint therefore needs 3000 N of combined friction capacity. In millimeters and newtons,',
+        math:'\\begin{aligned}p_{\\rm req}&=\\frac{3000}{0.125\\pi(32)(25)}\\approx9.55\\ \\mathrm{MPa}\\\\\\Delta T_{\\rm lim}&=\\frac{30-9.55}{0.40}\\ \\mathrm K\\approx51.1\\ \\mathrm K\\end{aligned}'},
+      {text:'At 55 K the pressure is still 8 MPa, enough for either load alone. Together they exceed the available 2513 N. Waiting for complete loss of fit at 75 K would miss this earlier limit. Local slip can begin even sooner.'}
+    ]},
   ],
   worked:[
     {title:'Check a key with unusable ends',prompt:'A shaft of diameter 40 mm transmits 120 N·m through one key 10 mm wide with loaded flank height 4 mm. Overall key length is 40 mm but only 32 mm transfers load. Determine nominal shear and bearing stresses.',

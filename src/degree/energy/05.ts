@@ -18,7 +18,15 @@ export default {
     s('Replace the rating with an operating estimate',
       t('At fixed pressure ratio and fixed efficiency, compressor work per kilogram increases with inlet temperature. A machine drawing nearly fixed inlet volume flow at fixed pressure also processes less mass as density falls.'),
       t('For a first estimate use the local map values and close the common-shaft power balance. A real plant must also match corrected flow and speed, turbine swallowing capacity, control limits and accessory demand.',String.raw`P_{\rm feeder}=\eta_g(\dot m w_{\rm net}-P_{\rm mech})-P_{\rm elec}`),
-      t('Specify which parasitic losses occur before the generator. Do not subtract a loss already included by the published net output curve.'))
+      t('Specify which parasitic losses occur before the generator. Do not subtract a loss already included by the published net output curve.')),
+    {title:'What turbine inlet temperature would meet the export contract?',steps:[
+      {text:'A turbine plant must export 480 kW. Gas flow is 4 kg/s. Compressor demand is 350 kJ/kg. The turbine’s actual temperature drop is 0.40 times its absolute inlet temperature. Use cₚ = 1.00 kJ/(kg·K), mechanical accessories of 25 kW, generator efficiency 90% and electrical auxiliaries of 15 kW. The inlet limit is 1200 K.'},
+      {text:'Start at the feeder. Restore electrical auxiliaries before crossing the generator. Restore mechanical demand on the shaft side.',
+        math:'\\dot W_{t-c}=\\frac{480+15}{0.90}+25=575\\ \\mathrm{kW}'},
+      {text:'Each kilogram must leave 143.75 kJ after compression. Add compressor demand to obtain the required turbine drop and then its inlet temperature.',
+        math:'T_3=\\frac{143.75+350}{0.40(1.00)}\\approx1234.4\\ \\mathrm K'},
+      {text:'That exceeds the limit. At 1200 K the model gives 430.5 kW of export. A larger generator alone cannot supply the missing gas-path work.'}
+    ]}
   ],
   worked:[
     ex('Separate ideal and actual states','Use T₁ = 300 K, T₃ = 1200 K, rcᵃ = rtᵃ = 2, ηc = 0.80, ηt = 0.90 and cp = 1.00 kJ/(kg·K). Find specific net work and thermal efficiency.',[

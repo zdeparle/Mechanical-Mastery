@@ -57,6 +57,13 @@ print(jacobi_y, y)`,
           text: 'In exact arithmetic all starting vectors converge to the unique fixed point when the spectral radius of G is less than one. An induced norm bound ‖G‖ ≤ q < 1 suffices. A norm above one leaves the spectral test open.',
         },
         {
+          text: 'A scaled error can grow before it decays. With the matrix below an initial error (0, 1) becomes (3, ½) on the first sweep. Both eigenvalues are ½. The off-diagonal element of the kth power is 3k divided by 2 to the power k − 1.',
+          math: String.raw`G=\begin{bmatrix}1/2&3\\0&1/2\end{bmatrix},\qquad G^k=\begin{bmatrix}2^{-k}&3k\,2^{1-k}\\0&2^{-k}\end{bmatrix}`,
+        },
+        {
+          text: 'Every entry tends to zero even though the infinity norm of G is 3.5. Multiplying the displayed power by G checks the formula at the next sweep.',
+        },
+        {
           text: 'For Jacobi, the infinity norm is the largest ratio of the absolute off-diagonal row sum to the diagonal magnitude. Strict row diagonal dominance gives a bound below one.',
         },
         {
@@ -77,6 +84,9 @@ print(jacobi_y, y)`,
         {
           text: 'With unit Euclidean length, the Rayleigh quotient estimates the signed eigenvalue. The eigenpair residual measures how far the image departs from a scalar multiple of the trial vector.',
           math: String.raw`v_{k+1}=\frac{Av_k}{\|Av_k\|_2},\quad \rho(v)=\frac{v^TAv}{v^Tv},\quad r_v=Av-\rho(v)v`,
+        },
+        {
+          text: 'The quotient works for any nonzero vector. Replacing v by 3v multiplies numerator and denominator by nine, leaving the estimate unchanged. The residual Av − ρv triples. Compare residual norms only at a stated normalization or divide each by the length of its own trial vector.',
         },
         {
           text: 'The leading direction can alternate sign for a negative dominant eigenvalue. Equal largest magnitudes can prevent convergence to a single direction. A starting vector exactly perpendicular to the dominant mode of a symmetric matrix can miss it entirely.',

@@ -15,6 +15,14 @@ export default {
       t('For an isolated, isothermal vertical plate in a large still fluid, take fluid properties at the film temperature. For laminar examples here with 10⁴ ≤ RaL ≤ 10⁹ use this form of the Churchill–Chu average correlation.',String.raw`\overline{Nu}_L=0.68+\frac{0.670\,Ra_L^{1/4}}{[1+(0.492/Pr)^{9/16}]^{4/9}}`),
       t('Obtain average h from Nu times fluid conductivity divided by height. Multiply by area and the signed surface-to-air difference to get the outward heat rate. The coefficient changes with the unknown surface temperature. For a prescribed positive power, choose trial surface temperatures above ambient, update the film properties and check the Rayleigh range at each trial. Bracket a change of sign in predicted loss minus supplied power, including other losses if present.'),
       t('A horizontal surface facing upward may develop rising plumes if hot. A hot surface facing downward tends to trap warm fluid above denser fluid. Narrow enclosures, tilted plates and confined channels have other length scales and correlations.')),
+    {title:'How hot is the panel before the fan starts?',steps:[
+      {text:'One isothermal vertical face 0.30 m high and 0.20 m wide must convect 8 W into still air at 300 K. Neglect radiation and all other paths. Use g = 9.81 m/s², ν = 1.6 × 10⁻⁵ m²/s, Pr = 0.70 and k = 0.027 W/(m·K). Vary only the ideal-gas expansion coefficient with film temperature.'},
+      {text:'Try an excess d in kelvins. Recompute the Rayleigh number, then use the laminar vertical-plate correlation above for the mean Nusselt number.',
+        math:'\\beta=\\frac1{300+d/2},\\quad Ra_L=\\frac{g\\beta dL^3Pr}{\\nu^2},\\quad \\dot Q=\\overline{Nu}_L\\frac{k}{L}Ad'},
+      {text:'At d = 30 and 31 K, the Rayleigh numbers are 6.90 × 10⁷ and 7.12 × 10⁷, both in range. The predicted losses of 7.69 and 8.01 W bracket the steady input.'},
+      {text:'At this initial temperature a fan speed near 0.54 m/s makes buoyancy and inertia comparable. A new steady estimate needs a model for mixed flow and the actual fan direction.',
+        math:'Ri=1\\quad\\Longrightarrow\\quad U=\\sqrt{g\\beta dL}'}
+    ]},
     s('Decide whether an imposed flow dominates',
       t('Use the same length, properties and temperature difference for a first comparison with a forced stream of speed U. The resulting Richardson number compares the buoyant acceleration scale with inertia.',String.raw`Ri=\frac{Gr_L}{Re_L^2}=\frac{g\beta|T_s-T_\infty|L}{U^2}`),
       t('When Ri is much smaller than one, forced flow often dominates. Values near one call for a mixed-convection model. When it is much larger, buoyancy can dominate. These are scale estimates whose interpretation depends on orientation and geometry.'),

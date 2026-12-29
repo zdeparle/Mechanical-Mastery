@@ -18,7 +18,15 @@ export default {
     s('Include the drain in the energy balance',
       t('For a coil receiving dry air at rate ṁa, a fall in humidity ratio sets the condensate rate. Assume steady flow, no fan inside the boundary and condensate leaving as liquid at Td in °C.',String.raw`\dot m_d=\dot m_a(\omega_i-\omega_o),\qquad h_d\simeq 4.18T_d`),
       t('Both the conditioned air and liquid carry energy out. Express heat removed as a positive magnitude. The last term prevents liquid enthalpy from being counted as heat transferred to the coolant.',String.raw`\dot Q_{\rm removed}=\dot m_a(h_i-h_o)-\dot m_d h_d`),
-      t('The correction can be small with this reference. If the reference changes, use it consistently for both vapor and liquid. To see the cancellation, shift the water reference by c kJ/kg. The air-side enthalpy difference then gains (ωᵢ − ωₒ)c per kilogram of dry air. Subtracting the drain term cancels exactly the same contribution. Dropping the drain would make the answer depend on the reference.'))
+      t('The correction can be small with this reference. If the reference changes, use it consistently for both vapor and liquid. To see the cancellation, shift the water reference by c kJ/kg. The air-side enthalpy difference then gains (ωᵢ − ωₒ)c per kilogram of dry air. Subtracting the drain term cancels exactly the same contribution. Dropping the drain would make the answer depend on the reference.')),
+    {title:'Which mass belongs in the coil calculation?',steps:[
+      {text:'Two moist streams enter an insulated mixer at 0.765 and 1.515 kg/s total. Their humidity ratios are 0.020 and 0.010 kg/kg dry air. Their enthalpies are 85 and 50 kJ/kg dry air. No liquid forms during mixing. A steady coil delivers air at humidity ratio 0.008 and enthalpy 36 kJ/kg dry air. Use drain enthalpy 42 kJ/kg liquid on the same reference. Ignore work and external losses.'},
+      {text:'Each kilogram of dry air brings ω kilograms of vapor. Strip off that extra mass before weighting either inlet property.',
+        math:'\\dot m_{a,1}=0.765/1.020=0.75,\\qquad\\dot m_{a,2}=1.515/1.010=1.50\\quad(\\mathrm{kg/s})'},
+      {text:'Use dry-air weights of one third and two thirds. The mixed enthalpy is 61.667 kJ/kg dry air. Water removal follows from a separate species balance.',
+        math:'\\dot m_d=0.75(0.020)+1.50(0.010)-2.25(0.008)=0.012\\ \\mathrm{kg/s}'},
+      {text:'The air enthalpy rate drops by 57.75 kW. The drain carries 0.504 kW away. A coil with only 55 kW available cannot meet the resulting 57.246 kW duty.'}
+    ]}
   ],
   worked:[
     ex('Convert a humidity measurement','At 100 kPa total pressure a sensor reads 60% relative humidity. At the sensor temperature saturation pressure is 3.00 kPa. Find the humidity ratio.',[

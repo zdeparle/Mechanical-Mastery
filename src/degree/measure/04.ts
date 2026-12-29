@@ -48,6 +48,14 @@ print([round(v, 4) for v in tau])`,
         },
       ],
     },
+    {title:'When does a ramp become a settled test point?',steps:[
+      {text:'A pressure channel starts in equilibrium. Its input rises at 6 kPa/s for 1.00 s, then stays fixed. The indication y obeys 0.50 dy/dt + y = p with seconds and kilopascals. How long after the ramp must a reading wait for absolute error at most 0.20 kPa?'},
+      {text:'Track indication error e = y − p. On the ramp, substituting y = e + p turns the changing input into a constant forcing term.',
+        math:'0.50\\dot e+e=-0.50\\dot p=-3.00\\ \\mathrm{kPa},\\qquad e(0)=0'},
+      {text:'The error approaches −3 kPa during the ramp. When the input stops rising, its target error changes to zero. Its actual error remains continuous.',
+        math:'e(1)=-3(1-\\exp(-2))\\approx-2.594\\ \\mathrm{kPa},\\qquad e(1+w)=e(1)\\exp(-w/0.50)'},
+      {text:'Solve 2.594 exp(−w/0.50) ≤ 0.20. The minimum additional wait is about 1.2813 s. Timing a fresh 6 kPa step at the end of the ramp would overstate the error there.'}
+    ]},
     {
       title: 'Choose a band from an error requirement',
       steps: [

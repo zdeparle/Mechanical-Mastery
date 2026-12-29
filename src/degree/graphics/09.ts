@@ -19,7 +19,13 @@ export default {
     s('Change the awkward dimension',
       t('Edit width alone, then height, then hole size. Record the centers, edge gaps and whether the contour stays closed. Try a limit case just before two features touch. A constrained sketch can still produce a physically unusable part.'),
       t('Suppose two holes of radius r share a horizontal axis on a plate of width W. Their pitch p is fixed and the pair stays centered. The nearest side ligament e is half the unused width minus the radius.',String.raw`x_1=\frac{W-p}{2},\quad x_2=\frac{W+p}{2},\quad e=\frac{W-p}{2}-r`),
-      t('Write a permitted parameter range into the model notes. For a required ligament eₘᵢₙ the width must satisfy W ≥ p + 2r + 2eₘᵢₙ. A solver that draws circles outside the plate has satisfied the equations while violating the part requirement.'))
+      t('Write a permitted parameter range into the model notes. For a required ligament eₘᵢₙ the width must satisfy W ≥ p + 2r + 2eₘᵢₙ. A solver that draws circles outside the plate has satisfied the equations while violating the part requirement.')),
+    {title:'A motion that appears in the linear count',steps:[
+      {text:'A slider point is constrained to y = 0. It must also stay exactly 30 mm from a pivot at (0,30) mm. The line just touches the circle. At the contact position, an infinitesimal horizontal motion produces no first-order change of length.'},
+      {text:'Write the exact length constraint and substitute the guide equation before counting real positions.',
+        math:'\\begin{aligned}x^2+(y-30)^2&=30^2\\\\y=0\\quad&\\Longrightarrow\\quad x^2=0\\end{aligned}'},
+      {text:'Only x = 0 works. A 1 mm shift changes the required link length by about 0.0167 mm. The point appears free to move horizontally in a first-order test because the change starts quadratically. In a tangent or folded configuration, examine the exact geometry or perturb the dimensions before relying on a freedom count.'}
+    ]}
   ],
   worked:[
     ex('One circle on a centerline','A free circle receives a diameter of 10 mm and a center-on-line relation to a fixed vertical line. What remains free?',[

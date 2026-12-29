@@ -18,7 +18,15 @@ export default {
     s('Trace the uncertainty to a meter',
       t('Take logarithmic differentials of a positive measured lift coefficient. This identifies both the sign and sensitivity of its response to small measurement changes.',String.raw`\frac{dC_L}{C_L}=\frac{dL}{L}-\frac{d\rho}{\rho}-2\frac{dU}{U}-\frac{dS}{S}`),
       t('For small independent standard uncertainties combine the weighted fractional terms in quadrature. For bounded unknown errors use the sum of absolute first-order contributions, or calculate extrema directly. Shared calibration offsets require a covariance or joint model.'),
-      t('If a pressure probe supplies q directly, reduce the coefficient as L/(qS). Deriving speed from the same q and density and treating speed and density as independent would count some measurement uncertainty twice. Near zero lift, propagate absolute uncertainties.'))
+      t('If a pressure probe supplies q directly, reduce the coefficient as L/(qS). Deriving speed from the same q and density and treating speed and density as independent would count some measurement uncertainty twice. Near zero lift, propagate absolute uncertainties.')),
+    {title:'Can two overlapping coefficient intervals still establish a drag change?',steps:[
+      {text:'Two drag readings on the same model are 3.00 N before a fairing change and 2.93 N afterward. Each force has a separate hard error bound of 0.03 N. True dynamic pressure is identical in both tests at 300 ± 10 Pa. Area is exactly 0.12 m². Allow all combinations within these bounds.'},
+      {text:'Subtract the coefficients before choosing extremes. One pressure appears in the denominator of the entire difference.',
+        math:'\\Delta C_D=C_{D,\\rm before}-C_{D,\\rm after}=\\frac{D_{\\rm before}-D_{\\rm after}}{qS}'},
+      {text:'The smallest force reduction is 2.97 − 2.96 = 0.01 N. The largest is 3.03 − 2.90 = 0.13 N. Both are positive.',
+        math:'\\frac{0.01}{310(0.12)}\\le\\Delta C_D\\le\\frac{0.13}{290(0.12)}'},
+      {text:'The reduction lies between 0.000269 and 0.003736 to the shown precision. Using 310 Pa for one run and 290 Pa for the other could erase that conclusion. Such a pair violates the common-pressure assumption.'}
+    ]}
   ],
   worked:[
     ex('Match the viscous scale','A 0.90 m wing at 12 m/s is modeled with a 0.30 m chord in air with ν = 1.5 × 10⁻⁵ m²/s and a = 340 m/s. Find both Reynolds and Mach numbers with matched Re.',[

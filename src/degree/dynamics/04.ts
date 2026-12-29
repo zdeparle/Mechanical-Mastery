@@ -23,6 +23,15 @@ export default {
         {text:'Use the low-speed force limit at rest. An unrestricted constant-power expression would demand an unbounded starting force. Determine the active regime before integrating.',math:String.raw`F_{\max}(v)=\min(F_0,P_0/v)\quad(v>0)`},
         {text:'Motor input energy, mechanical work at the cart and kinetic energy gain are different records. A comparison with electrical data also needs conversion efficiency and auxiliary loads. A braking force with negative mechanical power may return energy to a source or dissipate it locally.'},
       ]},
+    {title:'How long does a power-limited speed change take?',steps:[
+      {text:'A 12 kg shuttle has at most 180 N of thrust and 360 W of mechanical power at its wheels. Resistance is a constant 60 N. How much time and track does the speed change from 2 to 4 m/s consume at full drive?'},
+      {text:'At 2 m/s the two thrust limits meet. Above it, thrust falls as speed rises. The speed u where the net force vanishes is 6 m/s.',
+        math:'12\\dot v=\\frac{360}{v}-60,\\qquad u=\\frac{360}{60}'},
+      {text:'Separate time from speed. Write the numerator v as u − (u − v) to expose the logarithm. Use SI values throughout.',
+        math:'\\Delta t=\\frac{12}{60}\\int_2^4\\frac{v}{6-v}\\,dv=\\frac{12}{60}(6\\ln 2-2)\\approx0.432\\ \\mathrm s'},
+      {text:'Subtract the kinetic energy gain from the work delivered. The balance pays for drag over about 1.39 m. A target of 6 m/s would require unbounded time in this model.',
+        math:'60\\Delta x=360\\Delta t-\\tfrac12(12)(4^2-2^2)'}
+    ]},
   ],
   worked:[
     {title:'Start against a preloaded spring',prompt:'A 6 kg cart initially at rest is pushed along a frictionless guide by a constant 90 N over 0.30 m. The motion compresses a 400 N/m spring from 0.05 to 0.35 m. Find the final speed and the sign of acceleration at the end.',

@@ -15,6 +15,14 @@ export default {
       t('Suppose each branch consumes h = Ki qi² metres with qi expressed numerically in L/s. Between the same two nodes all parallel branches see the same available head h. Summing their flows and solving for h gives the equivalent resistance.',String.raw`q=\sqrt h\sum_i\frac{1}{\sqrt{K_i}},\qquad h=K_{\rm eq}q^2,\qquad K_{\rm eq}=\left(\sum_i K_i^{-1/2}\right)^{-2}`),
       t('Add the common loss Kc q² once. Every branch path includes that line, yet the common pipe already carries the full total q. Summing the branch head losses as well would count the same node-to-node drop more than once. For a pump curve H₀ − aq² the crossing can be written explicitly. Split the result back into branch flows and compare each with its own limit.',String.raw`q=\sqrt{\frac{H_0}{a+K_c+K_{\rm eq}}},\qquad q_i=q\frac{K_i^{-1/2}}{\sum_j K_j^{-1/2}}`),
       t('If coefficients change with flow, iterate. Guess a total flow, solve the branch split, update each Reynolds number and loss factor, then check the pump residual. Require both mass and head closure independently.')),
+    {title:'Could restricting one branch improve cooling in the other?',steps:[
+      {text:'Two parallel cold plates each add 15.6 kW to water. Allow a bulk rise of 5 K with density 1 kg/L and specific heat 4 kJ/(kg·K). In meters and L/s the pump supplies 10.88 − q², common piping costs q² and each branch loses its coefficient times its own squared flow. Use coefficients 4 for A and 9 for B. Assume steady flow, constant coefficients and negligible heat leakage.'},
+      {text:'Each plate needs 0.78 L/s. Call the common branch head h. Express both branch flows through h and substitute their sum into the pump balance.',
+        math:'q=\\sqrt h(1/2+1/3),\\qquad h=10.88-2q^2'},
+      {text:'The solution gives A about 1.067 L/s and B only 0.711 L/s. The combined rate exceeds the combined requirement, yet B warms by 5.48 K.'},
+      {text:'Add a valve on A that raises its total coefficient to 9. Equal branches now carry equal flow u. The new rate clears the minimum for each plate even though total flow falls.',
+        math:'9u^2=10.88-2(2u)^2,\\qquad u=0.80\\ \\mathrm{L/s}'}
+    ]},
     s('Challenge the most fragile assumption',
       t('A clogged strainer can increase one branch coefficient. The network responds by reducing overall flow and redistributing what remains. A pump gauge may show a higher head during the failure. A single total-flow meter can hide which component is overheating.'),
       t('Test the clean, degraded and high-temperature cases. Check pump input with the efficiency at each duty and compare suction head with the required value and margin. Record when the supplied maps do not cover a needed check.'),

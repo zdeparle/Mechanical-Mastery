@@ -31,6 +31,13 @@ export default {
           text: 'For a uniform field and a flat area Φ = BA cos θ with θ measured from the normal. A change in B, overlap area or orientation can change flux. A stationary loop with a large constant flux can have zero emf.',
         },
         {
+          text: 'When two quantities change, keep both instantaneous rates. For one flat turn in a uniform field, increasing loop area and a weakening field can partly or exactly cancel. Take the angle rate in radians per second.',
+          math: String.raw`\frac{d\Phi}{dt}=(A\dot B+B\dot A)\cos\theta-BA\dot\theta\sin\theta`,
+        },
+        {
+          text: 'In a static nonuniform field, suppose the coil translates along x without turning. Its flux can be tabulated against position. The slope in webers per meter times the signed velocity in meters per second gives the rate in webers per second. Apply the winding count and the induction sign afterward.',
+        },
+        {
           text: 'The sign expresses Lenz’s law. In a closed passive resistive circuit the induced current produces a field opposing the change in linked flux. A decreasing positive flux induces a current tending to sustain it. An open circuit can still show a voltage with negligible current.',
         },
       ],

@@ -71,10 +71,17 @@ print(for_gain)`,
           text: 'Specify initial state, command amplitude, load, sensor uncertainty and actuator bounds. Separate the maximum error during a transient from the error after a required settling time. Define the time window over which each limit must hold.',
         },
         {
-          text: 'A static result can screen whether the required equilibrium is achievable. Check that the calculated actuator effort is allowed. If it is outside the limit, impose the candidate actuator limit, solve the plant again and recompute the controller request. A positive saturated equilibrium is consistent only if the recalculated request is at least the upper limit. Reverse the inequality at the lower limit.',
+          text: 'A static result can screen whether the required equilibrium is achievable. Check that the calculated actuator effort is allowed. If it is outside the limit, impose the candidate actuator limit, solve the plant again and recompute the controller request. A positive saturated equilibrium is consistent only if the recalculated request is at least the upper limit. Reverse the inequality at the lower limit. Reserve requirements reduce the available range further. If a test requires 15% of the positive 40 N capacity to stay unused, the largest positive demand allowed in that test is 34 N, even when the hardware could deliver more.',
         },
         {
           text: 'For a nominal constant command, a feedforward force u_ff = r/P can remove the nominal static error with an exact model. Errors in compliance, external load and sensor bias still matter. An abrupt command may call for far more force initially than at equilibrium.',
+        },
+        {
+          text: 'Suppose the record includes both ends of a test and the largest gap is h. Each instant is at most h/2 from a sample. Let E bound the recorded error magnitude, b bound the measurement error and V bound the magnitude of the true error rate throughout. Integrate that rate from the nearest sample.',
+          math: String.raw`|e_{\rm true}(t)|\le E+b+Vh/2`,
+        },
+        {
+          text: 'For E = 0.08 mm, b = 0.015 mm, h = 0.040 s and V = 2 mm/s, the bound is 0.135 mm. A tighter limit needs stronger evidence. A rate observed only at the samples cannot justify this argument.',
         },
         {
           text: 'Use an independent output reference when evaluating a possibly biased sensor. Record requested and delivered actuator values separately. A bounded actuator can make the feedback equation inaccurate during part of a test even if its final value is feasible.',

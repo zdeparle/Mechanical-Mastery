@@ -74,7 +74,17 @@ print(expected, sum(expected))`,
           math: String.raw`V=\sqrt{\frac{X^2}{n\min(r-1,c-1)}}`,
         },
         {
+          text: 'Classify each of 40 independent pieces per line as marked or clear. The rows are (12, 28) and (18, 22). The common-rate model expects (15, 25) in each row. The two marked cells differ by opposite signs but contribute equally to the statistic.',
+          math: String.raw`X^2=2\!\left(\frac{9}{15}+\frac{9}{25}\right)=1.92,\qquad V=\sqrt{1.92/80}\approx0.155`,
+        },
+        {
+          text: 'The first line has a lower observed rate, 0.30 compared with 0.45. The magnitude V stays the same if the line labels are exchanged. That is why the rates belong in the interpretation.',
+        },
+        {
           text: 'Check expected counts before using a chi-square reference. Having all expected cells at least five is a common conservative screening rule for these exercises. With sparse tables consider an exact conditional test for two-by-two data or a justified simulation under the design.',
+        },
+        {
+          text: 'Under equal independent binomial rates, conditioning on both sample sizes and the total number of events gives a hypergeometric count in the first group. For a prespecified two-sided Fisher test one common convention sums probabilities of all tables no more likely than the observed table under that conditional law. In an asymmetric discrete distribution the two tails can contain different masses. State the convention when comparing software output.',
         },
         {
           text: 'Multiple defects can occur on one item. Counting every defect as an independent item can inflate evidence. Use one classification per independent unit or adopt a model explicitly designed for repeated or clustered counts.',

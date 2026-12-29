@@ -68,6 +68,9 @@ export default {
           text: 'Two calibrated channels proportional to cosine and sine of the same phase give phase modulo a full turn through atan2. With noiseless samples and a known phase change strictly less than π in magnitude per interval, choose the nearest phase difference in each step and accumulate it. For this mirror, the corresponding displacement bound per interval is λ₀/(4n). Noise calls for additional margin. Establish the direction convention from a known motion. Missing samples can still lose cycles.',
         },
         {
+          text: 'For example, two calibrated phase readings might be +170° and −165° on a scale that wraps at ±180°. Their raw difference is −335°. Adding 360° gives a forward step of 25°. That choice is justified only if an independent motion bound rules out advances of half a turn or more in either direction. Across a missing interval the same readings could instead describe a large reverse step.',
+        },
+        {
           text: 'A change in refractive index can shift optical path without mirror motion. Keep the medium and reference arm in the model when interpreting small changes.',
         },
       ],

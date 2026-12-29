@@ -15,6 +15,13 @@ export default {
       t('Pair each average load with the duration it represents. Sort the pairs in descending order of load, then accumulate the hours. A horizontal line at a proposed rating cuts off the hours that need a second source. The area above it is the energy that source must deliver.'),
       t('For a unit free to modulate from zero to capacity K without delay, define the power it can serve as the lesser of demand Li and K. The positive-part operator clips negative shortfalls at zero.',String.raw`E_{\rm served}=\sum_i \min(L_i,K)\,\Delta t_i,\qquad E_{\rm gap}=\sum_i\max(0,L_i-K)\,\Delta t_i`),
       t('Sorting preserves total energy and the largest interval average in the record. Brief peaks inside a metered interval can still be higher. It discards the sequence of starts, the duration of individual runs and the time available to recharge a store. Retain the chronological record whenever these matter.')),
+    {title:'Why does one order of runs need a backup?',steps:[
+      {text:'An ideal 12 kWh store starts empty beside a constant 20 kW generator. A shift has two light runs of 10 kW for one hour each and two heavy runs of 40 kW for half an hour each. No rate limits or storage losses apply. Spill excess production once the store is full.'},
+      {text:'The shift requests 60 kWh and produces 60 kWh. A light run adds 10 kWh. A heavy run needs 10 kWh from storage. Track inventory after each run and record any spill separately.',
+        math:'E_{\\rm next}=\\min\\{12,\\max[0,E+(20-P)\\Delta t]\\}\\quad(\\mathrm{kWh})'},
+      {text:'Group both light runs first. Inventory goes from zero to 10, then 12 kWh. The plant spills 8 kWh. The heavy runs leave 2 and then zero, with 8 kWh unmet on the last run.'},
+      {text:'Alternate light and heavy instead. The store cycles between zero and 10 kWh, serving every run. The sorted load-duration records are identical.'}
+    ]},
     s('Combine part-load points consistently',
       t('If the conversion efficiency in interval i is ηi, supplying Ei requires Ei/ηi input. Weight each running efficiency by its fraction of total input energy. Treat starts and standby with no useful delivery as zero-output contributions and include their input once. For example, a 1 kWh standby input increases the denominator by 1 kWh without increasing delivery.',String.raw`\eta_{\rm period}=\frac{\sum_i E_i}{E_{\rm start}+E_{\rm standby}+\sum_i E_i/\eta_i}`),
       t('Use the same energy units and heating-value basis throughout. When output is zero, specify an idle input directly. A division by an efficiency of zero cannot determine standby loss.'),

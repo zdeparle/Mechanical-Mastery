@@ -18,7 +18,15 @@ export default {
     s('Accumulate growth as the driving range changes',
       t('For a tensile cycle with a fixed geometry factor, neglecting crack closure, the intensity range is YΔσ√(πa). In an intermediate growth regime a fitted Paris law may describe extension per cycle. Match the length, stress and cycle units used to determine C.',String.raw`\frac{da}{dN}=C(\Delta K)^m,\qquad \Delta K=Y\Delta\sigma\sqrt{\pi a}`),
       t('Integrate the inverse rate over crack depth to estimate cycles between measured endpoints. For constant Y and stress range, the integrand is proportional to a raised to −m/2. At m = 2, take the final depth divided by the initial depth. The integral is the natural logarithm of that dimensionless ratio. At m = 3 it gives twice the difference between the initial and final inverse square roots of depth.',String.raw`N=\frac{1}{C(Y\Delta\sigma\sqrt{\pi})^m}\int_{a_i}^{a_f}a^{-m/2}\,da`),
-      t('Check proximity to the assumed fracture limit with K at peak load. Check the growth-fit range at both endpoints. Thresholds, crack closure, short cracks, changing geometry and rapid final growth require other evidence. A classroom life estimate cannot set an inspection interval by itself.'))
+      t('Check proximity to the assumed fracture limit with K at peak load. Check the growth-fit range at both endpoints. Thresholds, crack closure, short cracks, changing geometry and rapid final growth require other evidence. A classroom life estimate cannot set an inspection interval by itself.')),
+    {title:'How far does a growth fit actually reach?',steps:[
+      {text:'A classroom fit uses dimensionless depth u = a/(1 mm) for a crack in cyclic tension. At fixed stress ratio and geometry, let ΔK = 5√u and Kₘₐₓ = 12√u, both in MPa·√m. The growth fit covers ΔK from 4 to 7.5 MPa·√m. A separate peak screen is 24 MPa·√m.'},
+      {text:'How many cycles would take the crack from 1 to 3 mm? At the start both checks pass. Growth increases both measures. The upper fit boundary comes first.',
+        math:'u_{\\rm fit}=(7.5/5)^2=2.25,\\qquad u_{\\rm peak}=(24/12)^2=4'},
+      {text:'For exponent 2.5 the fitted rate is proportional to u raised to 5/4. Suppose the calibrated rate of u at u = 1 is 2 × 10⁻⁵ per cycle. Count cycles only to the first boundary.',
+        math:'\\begin{aligned}N&=\\frac{1}{2\\times10^{-5}}\\int_1^{2.25}u^{-5/4}\\,du\\\\&=200000(1-2.25^{-1/4})\\approx36701\\ \\text{cycles}\\end{aligned}'},
+      {text:'The peak intensity there is 18 MPa·√m. Growth can still occur beyond that depth. The growth data end at 2.25 mm, leaving the requested cycle count to 3 mm unresolved.'}
+    ]}
   ],
   worked:[
     ex('Compare equal peaks','Cycle A spans 20 to 140 MPa. Cycle B spans 80 to 140 MPa. Compare amplitudes and means.',[

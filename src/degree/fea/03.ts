@@ -25,6 +25,14 @@ export default {
         {text:'The displacement line through the two exact endpoint values has slope equal to the average exact strain. For a constant-EA element, each test-function derivative is constant. Its internal work depends on the integral of u′, which is just the difference of the two end displacements. A straight interpolant through the exact nodal values gives that same difference. With exact load integration it therefore satisfies the discrete work equations.'},
         {text:'Compute support reactions from the full nodal balance including the distributed load vector. A stress recovered from the first element alone can differ from the exact support stress. Request the quantity needed by the design and check its own error.'},
       ]},
+    {title:'How can a displacement field fit both ends and fail equilibrium?',steps:[
+      {text:'A uniform bar has L = 250 mm and EA = 3.0 MN. Hold the left end fixed and prescribe d = 0.10 mm at the right, with no line load. Try the curved field below. Any value of a gives the correct end motions.',
+        math:'s=x/L,\\qquad u=d[s+as(1-s)]'},
+      {text:'Differentiate with respect to x. The factor 1/L comes from the normalized coordinate. On changing variables back into the energy integral, dx supplies one factor of L.',
+        math:'U=\\frac{EA d^2}{2L}\\int_0^1[1+a(1-2s)]^2\\,ds=60(1+a^2/3)\\ \\mathrm{N\\,mm}'},
+      {text:'At a = 0.6 the energy is 67.2 N·mm. Test a small increase of a. Its virtual displacement is zero at both supports, so the external virtual work vanishes.'},
+      {text:'Internal virtual work is the energy derivative times that increment. At a = 0.6 the derivative is 24 N·mm per unit of a. Only a = 0 balances every such variation. That gives constant strain and the lower energy of 60 N·mm.'}
+    ]},
   ],
   worked:[
     {title:'Build an element matrix from its derivative row',prompt:'A 150 mm bar element has A = 60 mm² and E = 200000 N/mm². Nodal displacements are 0.020 and 0.050 mm. Find strain, stress and the element holding forces.',

@@ -12,6 +12,15 @@ export default {
         {text:'Under prescribed displacement δ the stored energy is δ²/(2C). At fixed δ, differentiating δ²/(2C) gives −δ²(dC/da)/(2C²). Negating and dividing by B gives the same instantaneous G when P = δ/C. Holding displacement constant also means that the external load does no incremental work. As a crack advances, the load history differs between a fixed-force and a fixed-grip experiment.'},
         {text:'Keep the area convention aligned with the derivative. For example, simultaneous growth at both ends of a central through crack changes projected area by 2B da when a is the half-length.'},
       ]},
+    {title:'How much area did two advancing fronts create?',steps:[
+      {text:'A central through crack in a 12 mm thick linear elastic coupon advances 0.10 mm at each tip under constant 4 kN tension. Across this small interval assume a constant compliance slope of 0.003 (mm/kN) per millimeter of full tip-to-tip length.'},
+      {text:'The full length increases 0.20 mm. Compliance increases by 0.0006 mm/kN, so the grips separate an additional 0.0024 mm. The load does 0.0096 J of work. Half increases stored elastic energy and half is released.'},
+      {text:'Count projected extension area once, including both tips. Divide the released energy by 12(0.20) = 2.4 mm².',
+        math:'G=\\frac{0.0048}{2.4\\times10^{-6}}=2000\\ \\mathrm{J/m^2}'},
+      {text:'As an independent calculation, use half-length a. Then dC/da is 6 × 10⁻⁶ per newton, twice the original slope in SI units. The derivative of area also doubles.',
+        math:'G=\\frac{4000^2(6\\times10^{-6})}{2(2)(0.012)}=2000\\ \\mathrm{J/m^2}'},
+      {text:'The two descriptions agree. Counting the two newly exposed faces a second time would halve the reported value.'}
+    ]},
     {title:'Connect energy and intensity',steps:[
         {text:'For isotropic linear elasticity under mode I, energy release equals the square of intensity divided by an effective modulus. Express K in Pa·√m and modulus in Pa for energy per area in J/m².',math:String.raw`G=\frac{K_I^2}{E'},\qquad E'=E\ \text{in plane stress},\qquad E'=\frac{E}{1-\nu^2}\ \text{in plane strain}`},
         {text:'At the same K, multiply the plane stress G by 1 − ν² to get the plane strain G. With ν = 0.30 the reduction is 9%. This elastic relation alone cannot predict how changing thickness affects a measured critical toughness. Local plastic deformation and constraint can also change fracture resistance.'},

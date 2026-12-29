@@ -21,6 +21,9 @@ export default {
     {title:'Design for a band, a stroke and a transient',steps:[
         {text:'Choosing k = mΩₐ² puts the ideal zero at a selected target. At that target the stroke requirement is |F|/(mΩₐ²). A small added mass therefore can require a large available stroke and high acceleration for the same cancellation force.'},
         {text:'Positive relative damping makes the numerator complex at positive real frequencies, lifting the perfect zero but reducing the unbounded peaks of the undamped model. The amount of damping, tuning and mass ratio must be chosen for a stated response measure.'},
+        {text:'A single frequency shows why stroke needs both phases. Let M = 3 kg, m = 2 kg, K = 400 N/m, k = 100 N/m, c = 5 N·s/m and zero primary damping. Apply F = 5 N at Ω = 10 rad/s. In SI units q = 100 + 50i, so',math:String.raw`D=100(-100+50i)-200(100+50i)=-30000-5000i.`},
+        {text:'Use the same complex denominator for the primary motion and the relative stroke. The numerators differ.',math:String.raw`X=\frac{-500+250i}{D},\qquad Y-X=\frac{1000}{D}\quad(\mathrm m)`},
+        {text:'The primary displacement is about 14.865 − 10.811i mm. The stroke is −32.432 + 5.405i mm. Adding them gives Y. Both masses have peak amplitudes near 18.38 mm, yet the peak travel across the attachment is 32.88 mm. Subtracting the absolute amplitudes would predict zero.'},
         {text:'Check the entire operating band. A coarse set of frequency samples can miss a sharp peak. Also check travel during startup or shutdown with the actual command and initial conditions. A steady harmonic amplitude alone cannot establish transient clearance.'},
       ]},
   ],

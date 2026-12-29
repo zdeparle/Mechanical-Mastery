@@ -71,6 +71,18 @@ export default {
         },
       ],
     },
+    {title:'What comes after the indicial root?',steps:[
+      {text:'For x > 0 consider a dimensionless equation with a regular singular point at zero. The term x²y′ shifts each power up one place, so one trial power cannot usually balance the whole equation.',
+        math:'x^2y\'\'+x(1+x)y\'-\\tfrac19y=0'},
+      {text:'Normalize the first coefficient to one. The unshifted terms contribute a factor (n + r)² − 1/9. At n = 0 this gives r = ±1/3. Follow the larger root.',
+        math:'y=\\sum_{n=0}^\\infty a_n x^{n+r},\\qquad a_0=1,\\quad r=\\tfrac13'},
+      {text:'To reach exponent n + r from x²y′, start with the preceding power. It brings down n − 1 + r. The resulting equation for n ≥ 1 is',
+        math:'\\big[(n+r)^2-\\tfrac19\\big]a_n+(n-1+r)a_{n-1}=0'},
+      {text:'At n = 1 the two factors are 5/3 and 1/3. At n = 2 they are 16/3 and 4/3. Solving in order gives a₁ = −1/5 and a₂ = 1/20.',
+        math:'y=x^{1/3}\\left(1-\\frac{x}{5}+\\frac{x^2}{20}+\\cdots\\right)'},
+      {text:'Call the three-term truncation P. Substitution leaves just one residual term. If a lower power survives, revisit the shift before trusting further coefficients.',
+        math:'x^2P\'\'+x(1+x)P\'-\\tfrac19P=\\tfrac7{60}x^{10/3}'}
+    ]},
   ],
   worked: [
     {

@@ -79,6 +79,13 @@ print(hits, total)`,
           math: String.raw`P(C_i\mid E)=\frac{P(E\mid C_i)P(C_i)}{\sum_jP(E\mid C_j)P(C_j)}`,
         },
         {
+          text: 'Suppose two requests A and B occur independently within each of two service groups. Let w be the first group’s share and aᵢ, bᵢ the two request probabilities within group i. The joint rate is a weighted average of the within-group products. Compare it with multiplying the two separately averaged rates.',
+          math: String.raw`P(A\cap B)-P(A)P(B)=w(1-w)(a_1-a_2)(b_1-b_2)`,
+        },
+        {
+          text: 'For two equally common groups take (a₁, b₁) = (0.10, 0.80) and (a₂, b₂) = (0.50, 0.20). The pooled joint probability is 0.09. The pooled rates 0.30 and 0.50 would give 0.15 under independence. A record of A changes the likely group, which changes the chance of B.',
+        },
+        {
           text: 'A second screen may share a failure mechanism with the first. For two flags, the multiplication rule within the faulty group gives P(first | fault)P(second | first, fault). The second factor equals the ordinary sensitivity of the second test only if knowing the first outcome does not change the chance of a second flag within that group. Multiplying false-positive probabilities requires a separate independence assumption among good parts.',
         },
       ],

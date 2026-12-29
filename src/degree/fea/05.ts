@@ -12,6 +12,13 @@ export default {
         {text:'Only relative displacement projected along that vector changes length to first order. A small transverse motion can change the length at second order, which the linearized model neglects.',math:String.raw`\mathbf d=[u_i,v_i,u_j,v_j]^T,\quad b=[-c,-s,c,s],\qquad \Delta L=b\mathbf d`},
         {text:'Multiplying extension by EA/L gives axial force, positive in tension. The local force appears in the global equations through its components at the two ends. Reversing node order consistently changes the direction vector and the ordering of unknowns, leaving physical extension and tension unchanged.'},
       ]},
+    {title:'When can a small motion give the wrong sign of strain?',steps:[
+      {text:'A horizontal 300 mm truss member has a fixed left end. Prescribe motion of the right end by −0.050 mm along the member and +6.0 mm transverse to it. Its transverse motion is just 2% of the original length. Does the bar shorten?'},
+      {text:'Let a denote the signed axial increment and h the transverse shift. The linear element keeps only a. Squaring the new length shows what this drops.',
+        math:'L_{\\rm new}^2-L^2=2La+a^2+h^2'},
+      {text:'Here the axial term contributes −30 mm² and the transverse square contributes +36 mm². The exact member length increases. Dividing the squared difference by the sum of lengths gives an extension of about +0.0100 mm.'},
+      {text:'The leading omitted term in extension is approximately h²/(2L), or 0.060 mm. Compare that correction with the projected motion when judging the strain. For an applied force instead of prescribed motion, this diagnostic flags a need to solve again with updated geometry.'}
+    ]},
     {title:'Build the element as an outer product',steps:[
         {text:'The energy of one truss element is one half its axial rate times extension squared. Differentiating with respect to nodal displacements gives the holding forces. A second derivative gives the four-by-four stiffness.',math:String.raw`U_e=\tfrac12\frac{EA}{L}(b\mathbf d)^2,\qquad K_e=\frac{EA}{L}b^Tb`},
         {text:'A single bar contributes a matrix of rank one. If its first node is fixed, the other end has a two-by-two stiffness with off-diagonal entries kcs. An oblique member can couple horizontal and vertical motion even when its axial law is linear.'},

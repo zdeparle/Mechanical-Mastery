@@ -18,6 +18,13 @@ export default {
         {text:'For convection along a distributed surface, the contribution to row i, column j is the surface integral of hNᵢNⱼ. The ambient load in row i integrates hNᵢT∞. A shared face can therefore couple neighboring temperatures. An end conductance is appropriate only when the surface temperature is represented by one nodal value. With constant properties and only temperature differences, Celsius and kelvin offsets cancel consistently.'},
         {text:'If all surfaces have prescribed fluxes and the net input including generation is nonzero, steady equilibrium is impossible. Even with balance, temperatures remain undetermined up to a constant unless a temperature reference or a temperature-dependent boundary is provided.'},
       ]},
+    {title:'Do both nodes on a cooling edge lose heat independently?',steps:[
+      {text:'A straight edge of a thin thermal mesh is exposed to air at 20 °C. Its two nodes are at 90 and 30 °C. Take linear interpolation, uniform film coefficient and total film conductance H = 6 W/K, equal to h times the exposed area. Count heat leaving the edge as positive.'},
+      {text:'Use s from zero to one along the edge. For the first equation weight the local loss by 1 − s, for the second by s. The diagonal integral is one third, and the integral of s(1 − s) is one sixth.',
+        math:'{\\bf Q}_{\\rm out}=\\frac{H}{6}\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\begin{bmatrix}90-20\\\\30-20\\end{bmatrix}=\\begin{bmatrix}150\\\\90\\end{bmatrix}\\ \\mathrm W'},
+      {text:'Assigning half the area to each node as a separate film would give 210 and 30 W. Both splits remove 240 W. Only the consistent split gives 90 W when the test field rises linearly from zero to one.'},
+      {text:'For equal nodal temperatures the two choices agree. A uniform-temperature test alone cannot expose the missing coupling.'}
+    ]},
     {title:'Recover heat rates and local extrema',steps:[
         {text:'For a linearly interpolated element, differentiating temperature gives one constant gradient. With uniform internal generation the exact gradient varies linearly. A correct global heat balance can therefore coexist with an inaccurate surface gradient or an interior maximum missed by the nodes.'},
         {text:'Use boundary residuals for integrated heat rates and compare element gradients where the physical quantity is needed. A temperature jump across an imperfect interface requires separate temperatures on its two sides and a thermal contact relation. Sharing one node enforces temperature continuity.'},

@@ -9,6 +9,8 @@ export default {
   sections:[
     s('Keep the old state until the update is complete',
       t('A freely spinning rotor with viscous drag obeys I dω/dt = −bω. The inertia I is positive and b is a positive constant. Divide by I to obtain a rate in rad/s². The time constant τ = I/b tells how long the exact speed takes to drop to 1/e of its starting value.'),
+      t('To check the numerical model, try a positive starting speed multiplied by an exponential. Differentiating the exponential multiplies it by −1/τ, exactly the required fractional decay rate. Set the speed equal to a target L and take the natural logarithm of the ratio.',String.raw`\omega(t)=\omega_0 e^{-t/\tau},\qquad t=\tau\ln(\omega_0/L)\quad (0<L<\omega_0)`),
+      t('For a time constant of 3 s a drop to one quarter takes 3 ln 4 ≈ 4.159 s, regardless of the initial positive speed. A zero limit has no finite crossing in this continuous model.'),
       t('Forward Euler follows the tangent over a short time h and takes the end of that straight segment as the next estimate. For a vector state, compute every component of the rate from the same old state.',String.raw`\omega_{k+1}=\omega_k+h\,f(t_k,\omega_k)=\left(1-\frac h\tau\right)\omega_k`),
       py('With τ = 0.5 s, predict the first three speeds after the initial 100 rad/s. Only the third is printed.',
 `speed = 100.0
@@ -29,6 +31,7 @@ print(round(t + h*fraction, 5))`,'0.23125','This removes a delay due to reportin
       t('A crossing followed by a return within one step can go undetected. Use physical bounds on the rate, denser output or smaller steps when a brief excursion matters.')),
     s('Challenge the step size',
       t('For this decay model, speed magnitudes shrink only if |1 − h/τ| < 1. That requires 0 < h < 2τ. In the upper half of this range each update reverses sign even though the true solution remains positive. Choosing h < τ preserves a positive speed for a positive start.'),
+      t('Suppose three successive halvings of the step produce terminal displacements of 8.0, 8.6 and 8.9 mm at the same time. The reported changes are +0.6 and +0.3 mm. If each further change halves again, the remaining correction is 0.15 + 0.075 + … = 0.30 mm. A finer run should challenge the projected 9.2 mm limit. The first two changes alone cannot establish that pattern.'),
       t('Compare h, h/2 and h/4 at a common physical time. For smooth problems the accumulated forward Euler error typically scales like h once the steps are small enough. Check the event time separately. A decreasing error at one endpoint can conceal a missed earlier crossing.'))
   ],
   worked:[

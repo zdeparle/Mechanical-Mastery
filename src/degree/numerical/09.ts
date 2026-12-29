@@ -47,6 +47,13 @@ export default {
           math: String.raw`I-Q_{h/2}\approx\frac{Q_{h/2}-Q_h}{2^p-1}`,
         },
         {
+          text: 'For f(x) = x⁵ on [−1, 1], symmetric grids can give the exact total zero while individual panels have errors. On [0, 1], one Simpson pair gives 3/16. Two pairs give 43/256. On the negative half the two results reverse signs.',
+          math: String.raw`\frac{43/256-3/16}{15}=-\frac1{768},\qquad \frac{43}{256}-\frac1{768}=\frac16`,
+        },
+        {
+          text: 'The corrected result agrees with the antiderivative on the positive half. If both half-integrals matter, check each against its own allowance. A global test alone could accept two inaccurate answers.',
+        },
+        {
           text: 'An adaptive Simpson routine compares a single pair with two half-width pairs. Reuse endpoints and midpoints. If the estimated error is too large, split the interval and distribute the absolute tolerance between children. Set depth and evaluation limits and report any unmet tolerance.',
         },
         {
@@ -74,6 +81,9 @@ print(round(fine, 7), round((fine-coarse)/15, 7))`,
         {
           text: 'A change of variables maps those nodes to an arbitrary interval. With c its center and d its half-width, the factor d is the Jacobian.',
           math: String.raw`I\approx d\,[f(c-d/\sqrt3)+f(c+d/\sqrt3)]`,
+        },
+        {
+          text: 'If you choose to fit a polynomial through the recorded values, the contribution of one reading follows from integrating its Lagrange basis polynomial over the requested range. The resulting weights carry units of time for a time record. Their sum must equal the record length because interpolation reproduces a constant. Check a ramp as a second test on the actual timestamps.',
         },
         {
           text: 'A recorder cannot recover a value between already sampled timestamps. Any interpolation adds a model. A narrow pulse can fit between neighboring nodes of the finest grid. If that grid includes every coarse node, both rules can report zero despite a positive pulse area. Split at known discontinuities and investigate the sampling bandwidth before accepting a small difference.',

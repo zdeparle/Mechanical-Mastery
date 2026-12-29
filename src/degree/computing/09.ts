@@ -9,6 +9,8 @@ export default {
   sections:[
     s('Name every row and column',
       t('Consider a horizontal member with two vertical reactions A and B. The supports are L meters apart. Ignore member weight. A downward point load P acts x meters from the left support. Take upward forces and counterclockwise moments as positive. There is no horizontal applied force.'),
+      t('A reaction is the force a support exerts on the member. At rest, vertical forces must sum to zero and the turning effects about any point must also sum to zero. A vertical force F at signed horizontal coordinate x contributes moment xF about the origin. A downward force on the left turns the member counterclockwise.',String.raw`(-0.30\ \mathrm m)(-20\ \mathrm N)=+6\ \mathrm{N\,m}`),
+      t('Two opposite vertical forces of 10 N separated horizontally by 0.40 m produce zero net force. Place the upward one on the right. Their moments add to +4 N·m about any origin. Such a pair is called a couple. Include its signed moment once in the moment sum, with no entry in the force sum.'),
       t('First sum vertical forces. Then take moments about A so its lever arm is zero. Each column belongs to one unknown. The upper row has units of force and the lower row has units of moment.',String.raw`\begin{bmatrix}1&1\\0&L\end{bmatrix}\begin{bmatrix}A\\B\end{bmatrix}=\begin{bmatrix}P\\Px\end{bmatrix}`),
       py('Here L is 2 m, the load is 300 N and x is 1.5 m. Multiply one row at a time to recover the two right-hand sides from a proposed reaction vector.',
 `matrix = [[1, 1], [0, 2]]
@@ -17,7 +19,7 @@ balances = [sum(c*r for c, r in zip(row, reaction))
             for row in matrix]
 print(balances)`,'[300, 450]','The first entry is in N. The second is in N·m. Comparing each with its own right-hand side checks order and arithmetic.')),
     s('Use elimination to expose the geometry',
-      t('Now measure a, b and the load coordinate x from one survey origin. The moment row becomes [a, b] and the applied moment magnitude is P times the distance from that origin to the load line. Subtract a times the force row from the moment row. The remaining coefficient of B is the actual separation b − a.',String.raw`(b-a)B=P(x-a),\qquad A=P-B`),
+      t('Now measure a, b and the load coordinate x from one survey origin. The moment row becomes [a, b]. A downward load of magnitude P contributes −Px to the signed sum, so the right side of the moment equation is Px even when x is negative. Subtract a times the force row from the moment row. The remaining coefficient of B is the actual separation b − a.',String.raw`(b-a)B=P(x-a),\qquad A=P-B`),
       py('The load is 1 m beyond the right support. Trace the signs before deciding whether both contacts can remain engaged.',
 `a, b, x = 1.0, 3.0, 4.0
 load = 200.0

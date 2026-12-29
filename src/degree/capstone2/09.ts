@@ -18,7 +18,15 @@ export default {
     s('Count accepted service',
       t('A 54 minute block contains loading, motion, return, file handling, review, idle waiting and retries. Build one wall-clock timeline and count unique accepted sheet identities. Concurrent activity belongs in elapsed time once.'),
       t('An average service time can be calculated over the complete block. It includes work on abandoned cases. If no sheet is accepted, report zero completions and leave time per accepted sheet undefined. Report the ending queue because a partly processed sheet can move time between blocks.',String.raw`\bar T_{\mathrm{service}}=T_{\mathrm{block}}/N_{\mathrm{accepted}}`),
-      t('A fast controller can meet the 18 s requirement while the station misses the 36-sheet target. Conversely, strong throughput cannot erase a violated exposure limit. Report the three outcomes separately.'))
+      t('A fast controller can meet the 18 s requirement while the station misses the 36-sheet target. Conversely, strong throughput cannot erase a violated exposure limit. Report the three outcomes separately.')),
+    {title:'When the shutter opens across a reversal',steps:[
+      {text:'In a simulated exposure the head slows linearly from +60 mm/s to rest over 0.50 ms, then reaches −60 mm/s linearly over another 0.50 ms. Position at the end equals position at the start.'},
+      {text:'Sketch the two velocity triangles. Their signed areas cancel. Their magnitudes add when the requirement counts total travel.',
+        math:'d=2\\left(\\tfrac12\\right)(60)(0.00050)=0.030\\ \\mathrm{mm}'},
+      {text:'The greatest distance from the starting position is 15 µm. The traveled distance is 30 µm, above the 25 µm limit. A pair of endpoint positions would report zero net displacement. All three numbers describe this one trajectory.'},
+      {text:'Now suppose the logger saved only the endpoint velocities and positions. Try a second history. Slow uniformly to rest in 0.40 ms, hold for 0.20 ms, then speed up uniformly in reverse over the final 0.40 ms. The endpoints still match, yet the two triangles now give just 24 µm of travel. The two histories lead to opposite decisions. What measurement would distinguish them?'},
+      {text:'A velocity reading at 0.40 ms would give +12 mm/s in the first history and zero in the second. That single check separates the two proposed models. To certify an arbitrary motion between samples you would still need a justified bound on what the logger could miss.'}
+    ]}
   ],
   worked:[
     ex('Resolve a local surge','Over a 0.50 ms exposure, speed increases linearly from 48 to 56 mm/s. The pass average is 50 mm/s. Evaluate movement.',[

@@ -77,6 +77,17 @@ print(w, round(mag, 3), round(phase, 3))`,
           text: 'Re-evaluate the complete loop at the intended crossover and solve for K again. Check other possible crossings, any unstable or weakly damped modes and implementation constraints. At high frequency the lead network itself tends to 1/α, so examine the controller path from sensor noise to actuator command.',
         },
         {
+          text: 'For a scaled plant 1/(s + 9), use scalar gain 2 and a lead with unit DC gain and breaks at 1.5 and 6. Add a lag with unit high-frequency gain and breaks at 0.15 and 0.6. Express both factors with monic polynomials before testing stability.',
+          math: String.raw`C=2\frac{1+s/1.5}{1+s/6}\frac{s+0.6}{s+0.15}=8\frac{(s+1.5)(s+0.6)}{(s+6)(s+0.15)}`,
+        },
+        {
+          text: 'The controller tends to 8 at both zero and infinite frequency. Treating its leading scalar as 2 after this conversion would change the loop. With unity negative feedback the characteristic polynomial is',
+          math: String.raw`(s+9)(s+6)(s+0.15)+8(s+1.5)(s+0.6)=s^3+23.15s^2+73.05s+15.3.`,
+        },
+        {
+          text: 'The cubic passes the stability test since all coefficients are positive and 23.15 × 73.05 exceeds 15.3. Equal low- and high-frequency controller gains do not imply a constant response in between.',
+        },
+        {
           text: 'Equivalent transfer functions can be written with different scalar normalizations. Compare DC and high-frequency gains before copying a numerical K from one convention into another.',
         },
       ],

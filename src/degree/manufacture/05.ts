@@ -22,6 +22,12 @@ export default {
         {text:'Divide net cutting power by the removal rate Q to estimate specific energy u. With force in N and area in mm² the numerical result is in MPa. A value of 1,000 MPa equals 1 joule per cubic millimeter.',math:String.raw`P_c=Cv,\qquad Q=btv,\qquad u=P_c/Q=C/(bt)`},
         {text:'If an electrical meter includes a constant idle draw, subtract it before using an incremental drive efficiency. State the boundary explicitly. An observed rise in meter power can also come from an auxiliary device or acceleration.'},
       ]},
+    {title:'Recover the force channels from tool-face data',steps:[
+      {text:'In an ideal orthogonal cut, take the rake angle with sine 0.6 and cosine 0.8. A contact model gives tangential force F = 500 N and normal force N = 400 N on the tool face. Use the sign conventions of this lesson to predict the cutting and thrust channels.'},
+      {text:'The two face directions are perpendicular and have unit length. Reverse the rotation by projecting each face contribution onto the measurement axes.',
+        math:'\\begin{aligned}C&=N\\cos\\alpha+F\\sin\\alpha\\\\T&=F\\cos\\alpha-N\\sin\\alpha\\end{aligned}'},
+      {text:'The predicted cutting force is 620 N and the thrust is 160 N. Their squared sum equals 410,000 N², the same as that of the face components. A wrong sign can pass a magnitude check, so rotate the two readings back as a second check. They must recover 500 and 400 N in that order.'}
+    ]},
   ],
   worked:[
     {title:'What changed in a thick chip?',prompt:'A 2 mm wide cut removes a 0.20 mm layer at 2 m/s. Chip thickness is 0.40 mm and rake is 10 degrees. Forces are C of 650 N and T of 260 N. Estimate apparent shear stress.',

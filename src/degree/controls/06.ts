@@ -71,6 +71,13 @@ print(gain(-2+3j), gain(-1+3j))`,
           text: 'After selecting a gain, divide the full characteristic polynomial by the target quadratic or solve it independently. A third mode may decay slowly or become unstable. Use Routh or a full root check when a proposed gain is near a stability boundary.',
         },
         {
+          text: 'Suppose the desired pair is −2 ± 4i for G = (s + 1)/[(s + 2)(s + 4)(s + 5)]. The characteristic polynomial is s³ + 11s² + (38 + K)s + 40 + K. The pair contributes s² + 4s + 20. The fixed s² coefficient forces the remaining pole to be −7.',
+          math: String.raw`(s^2+4s+20)(s+7)=s^3+11s^2+48s+140`,
+        },
+        {
+          text: 'Matching the linear coefficient requires K = 10, while matching the constant requires K = 100. No scalar gain achieves both. This comparison tests phase and magnitude implicitly, without rounding a complex angle.',
+        },
+        {
           text: 'Even a dominant pair gives an exact canonical overshoot formula only for the matching second-order transfer. A nearby zero can strongly alter the response. Check reference and disturbance paths, tracking accuracy and actuator effort before accepting the gain.',
         },
         {

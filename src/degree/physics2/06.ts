@@ -14,7 +14,7 @@ export default {
   needs: [
     'Apply the signed current convention and Ohm’s law.',
     'Recognize parallel and series connections from their shared nodes.',
-    'Solve a constant-coefficient first-order decay equation.',
+    'Differentiate a decaying exponential and solve an exponential equation using a logarithm.',
   ],
   sections: [
     {
@@ -25,6 +25,17 @@ export default {
         },
         {
           text: 'For a resistor between a and b define positive current from a to b. Its current is (Vₐ − Vᵦ)/R. A negative result means the actual flow is opposite the chosen direction. Retain that sign in all other equations.',
+        },
+        {
+          text: 'Consecutive resistors in an unbranched path carry one current, so their voltage drops add. Resistors connected across the same pair of nodes share voltage, so their currents add. Apply the test at both ends before combining two symbols on a drawing.',
+          math: String.raw`R_{\rm series}=R_1+R_2,\qquad \frac{1}{R_{\rm parallel}}=\frac{1}{R_1}+\frac{1}{R_2}`,
+        },
+        {
+          text: 'For two unknown nodes, write one outward-current balance at each. Connect A through separate 2 kΩ resistors to +8 V and ground. Connect B through separate 3 kΩ resistors to +1 V and ground. Join A to B through 1 kΩ. Using node voltages in volts and currents in milliamperes makes the shared branch appear with opposite signs.',
+          math: String.raw`\frac{A-8}{2}+\frac{A}{2}+(A-B)=0,\qquad\frac{B-1}{3}+\frac{B}{3}+(B-A)=0`,
+        },
+        {
+          text: 'The two balances reduce to 2A − B = 4 and 5B − 3A = 1. Substitute B = 2A − 4 into the second to obtain 7A = 21. Thus A is at 3 V and B at 2 V. The joining branch delivers 1 mA to B, which sends 1/3 mA to the 1 V node and 2/3 mA to ground.',
         },
         {
           text: 'Around a closed path in the usual lumped model, include all source rises and element drops. Their signed sum is zero. This assumes any externally induced emf has been accounted for. A loop linking changing magnetic flux requires care.',
@@ -64,6 +75,10 @@ export default {
         {
           text: 'Current through the equivalent resistor charges the capacitor. A constant source and positive R and C give an exponential approach.',
           math: String.raw`C\frac{dv}{dt}=\frac{V_\infty-v}{R},\qquad v(t)=V_\infty+[v(0)-V_\infty]e^{-t/(RC)}`,
+        },
+        {
+          text: 'Check the response directly. Write u = v − V∞ for the difference from the fixed final voltage. Its slope is −u/(RC). The exponential below has that slope and the correct initial value. At a second switch take the voltage just reached as the starting voltage, then find the new target and time constant.',
+          math: String.raw`u(t)=u(0)e^{-t/(RC)},\qquad \frac{du}{dt}=-\frac{u(0)}{RC}e^{-t/(RC)}=-\frac{u(t)}{RC}`,
         },
         {
           text: 'Subtract V∞ from both sides of the voltage solution. Dividing the remaining difference by the initial nonzero difference v(0) − V∞ gives exp(−t/RC). Reaching a fraction δ between zero and one takes RC ln(1/δ). This is convergence to the loaded final voltage.',

@@ -22,6 +22,13 @@ export default {
         {text:'At 95 percent confidence α is 0.05. At that confidence level, 0.05 to the power 1/n equals exp(−2.996/n) to the displayed precision in the exponent. For large n a first-order expansion gives the familiar estimate 3/n. This is a frequentist procedure over repeated samples. A single clean result still permits substantial defect rates when the sample is small.',math:String.raw`(1-p_U)^n=\alpha,\qquad p_U=1-\alpha^{1/n}`},
         {text:'Repeating the measurement on a single part leaves the production sample size unchanged. Clustering by cavity, shared blind spots in an inspection or selective sampling can invalidate the bound for a full lot.'},
       ]},
+    {title:'Two clean pilot results and one confidence claim',steps:[
+      {text:'A teaching exercise calls for separate upper bounds of 3% on two defect probabilities, with at least 95% simultaneous confidence. Both characteristics are observed on every sampled item. Draw independent representative items from one stable process and assume the checks detect every defect. No independence between the two characteristics on one item is assumed.'},
+      {text:'Give each one-sided bound a 2.5% error budget. The probability that at least one interval misses its true rate is no larger than the sum of the two individual error probabilities. This gives a conservative joint procedure.'},
+      {text:'If a characteristic has zero defects in n trials, the exact upper endpoint from its clean sample is one minus 0.025 raised to the power 1/n. Find n large enough for this endpoint to be at most 0.03.',
+        math:'n\\ge\\frac{\\ln(0.025)}{\\ln(0.97)}\\approx121.109'},
+      {text:'The equal allocation requires 122 items with both checks clear. At 121 the upper endpoint is about 3.003%. At 122 it falls to 2.978%. The claim concerns the two individual rates together. A limit on the chance that either defect occurs on a given part is a different requirement.'}
+    ]},
   ],
   worked:[
     {title:'One bore, two decisions',prompt:'The bore must measure 40.000 to 40.030 mm. A corrected reading is 40.026 mm with remaining absolute error bounded by 3 μm. A fresh subgroup of four averages 40.024 mm. Stable historical mean is 40.018 mm and known individual deviation is 3 μm. Apply a whole-interval part rule and a three-standard-error mean chart.',

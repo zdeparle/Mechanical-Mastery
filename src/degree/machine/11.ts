@@ -23,6 +23,13 @@ export default {
         {text:'Check slopes at bearing locations and gear faces as well as displacement. The simple expression omits bearing and housing compliance. A stepped shaft may need integration over its different flexural rigidities.'},
         {text:'Thermal expansion must have a permitted direction of motion. One support can locate a shaft axially while a suitable second arrangement permits axial travel. If both constrain growth, stiffness and temperature can create thrust even when the gear has no axial force.'},
       ]},
+    {title:'Which half of a shaft benefits most from extra diameter?',steps:[
+      {text:'A 400 mm simply supported shaft carries a central 1000 N radial load. Half the total length must be 24 mm in diameter and the rest 30 mm. Compare symmetric layouts with the thinner material either in the central 200 mm or split between the two ends. Take E = 200 GPa. Ignore shear deformation and local shoulder effects.'},
+      {text:'Measure x from the nearer bearing on either half. The bending moment is Px/2. Differentiate bending energy with respect to the central force P to get displacement in its direction.',
+        math:'y=2\\int_0^{200}\\frac{Px}{2EI(x)}\\frac{x}{2}\\,dx'},
+      {text:'Each endmost 100 mm accounts for just one eighth of its half’s integral of x². Reducing diameter multiplies that interval’s flexibility by (30/24)⁴. The uniform 30 mm benchmark gives 0.16767 mm.'},
+      {text:'With the thin part at the center multiply the benchmark by 1/8 + (7/8)(30/24)⁴ to get 0.379 mm. With thin ends, reverse the weights to get 0.198 mm. The two layouts use equal material. Only one passes a 0.25 mm displacement limit, and both still need shoulder stress checks.'}
+    ]},
   ],
   worked:[
     {title:'Recognize a tension sum',prompt:'A pulley at midspan between bearings 300 mm apart carries two approximately parallel belt pulls toward the same side, 900 and 300 N. Its radius is 60 mm. Determine radial reactions, maximum bending moment and transmitted torque.',

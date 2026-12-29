@@ -47,6 +47,13 @@ export default {
           math: String.raw`\tilde x=x-\hat x,\qquad \dot{\tilde x}=(A-HC)\tilde x`,
         },
         {
+          text: 'For a scaled spring stage let ẋ₁ = x₂, ẋ₂ = −x₁ − 4x₂ + u and y = 2x₁. Multiplying the observer column by C = [2, 0] changes the first column of the error matrix. The determinant gives',
+          math: String.raw`A-HC=\begin{bmatrix}-2h_1&1\\-1-2h_2&-4\end{bmatrix},\quad p(s)=s^2+(4+2h_1)s+8h_1+1+2h_2.`,
+        },
+        {
+          text: 'Placing poles at −6 and −10 requires 4 + 2h₁ = 16 and 8h₁ + 1 + 2h₂ = 60. This yields h₁ = 6 and h₂ = 5.5. Even the gain on the position-rate correction contributes to the constant term because the velocity equation contains damping.',
+        },
+        {
           text: 'A position innovation in meters contributes to both estimated position rate and estimated acceleration. The two entries of H then have units s⁻¹ and s⁻². Faster observer poles can increase noise transmission and produce large short transients in the estimates.',
         },
         {
@@ -80,7 +87,7 @@ print(round(p, 3), round(v, 3))`,
           math: String.raw`\dot{\tilde x}=(A-HC)\tilde x+B(u-u_m)-Hn`,
         },
         {
-          text: 'Feed the observer the delivered actuator effort when available or include an appropriate actuator model. For a constant input mismatch and constant sensor offset, set the error derivative to zero. The equilibrium error then solves (A − HC)x̃ = Hn − B(u − uₘ). Stable error poles remove a transient, while these persistent inputs can leave a nonzero bias. Check residuals during saturation, startup and changes in load.',
+          text: 'Feed the observer the delivered actuator effort when available or include an appropriate actuator model. For a constant input mismatch and constant sensor offset, set the error derivative to zero. The equilibrium error then solves (A − HC)x̃ = Hn − B(u − uₘ). Stable error poles remove a transient, while these persistent inputs can leave a nonzero bias. Check residuals during saturation, startup and changes in load. Two input histories can have the same initial mismatch and different long-time effects. A mismatch confined to one interval launches an error that subsequently decays under stable error dynamics. A persistent mismatch acts as a continuous forcing term.',
         },
       ],
     },

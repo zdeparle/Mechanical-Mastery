@@ -78,6 +78,14 @@ export default {
         },
       ],
     },
+    {title:'Follow two constraints at once',steps:[
+      {text:'A calibration point stays on both xy + z = 5 and x² + yz = 7. All three coordinates are dimensionless. It passes through (1, 2, 3) with x increasing at 0.40 s⁻¹. Both equations hold at that point. Which rates of y and z can accompany the motion?'},
+      {text:'Differentiate before inserting the point. Even a coordinate whose value happens to be one can have a nonzero rate.',
+        math:'\\begin{aligned}y\\dot x+x\\dot y+\\dot z&=0\\\\2x\\dot x+z\\dot y+y\\dot z&=0\\end{aligned}'},
+      {text:'Subtract twice the first numerical equation from the second. This leaves the y rate, then the first equation supplies the z rate.',
+        math:'\\begin{aligned}\\dot y+\\dot z&=-0.80\\,\\mathrm{s^{-1}}\\\\3\\dot y+2\\dot z&=-0.80\\,\\mathrm{s^{-1}}\\\\ \\dot y&=0.80\\,\\mathrm{s^{-1}},\\quad\\dot z=-1.60\\,\\mathrm{s^{-1}}\\end{aligned}'},
+      {text:'Check that the velocity is perpendicular to both gradients (2, 1, 1) and (2, 3, 2). If the equations for the two unknown rates became proportional, check consistency first. A prescribed x rate could then be impossible, or it could leave a rate undetermined.'}
+    ]},
   ],
   worked: [
     {

@@ -18,6 +18,13 @@ export default {
         {text:'This model assumes the mapped region had already lost tensile transfer and the remaining section carried predominantly axial load. A one-sided crack shifts the centroid, which can introduce bending. Crack closure, multiple contacts and uncertainty in final front location may change the inferred demand.'},
         {text:'If independent force and area intervals are positive, the lowest average stress uses the smallest force and largest area. Compare the resulting range with a stated material model. Passing a nominal yield screen cannot exclude a crack-driven instability.'},
       ]},
+    {title:'Where does the force act after one edge loses section?',steps:[
+      {text:'A rectangular teaching specimen, 18 mm wide and 5 mm thick, has lost a 6 mm strip along one side. Suppose the remaining rectangle alone transmits 4.8 kN in tension. The load line still passes through the center of the original width.'},
+      {text:'The new centroid is 3 mm farther from the lost edge. Move the force to that centroid and retain a moment of 4800(3) = 14,400 N·mm. For bending across the width, the remaining area is 60 mm² and the section modulus is 5(12²)/6 = 120 mm³.'},
+      {text:'Use a nominal elastic section model for these resultants. Tension is positive.',
+        math:'\\sigma_{\\pm}=\\frac{4800}{60}\\pm\\frac{14400}{120}=80\\pm120\\ \\mathrm{MPa}'},
+      {text:'The side nearer the lost strip reaches +200 MPa and the opposite side −40 MPa. A centered force on the surviving ligament would instead give 80 MPa across it. Grip position and rotation therefore matter. Neither idealization resolves a crack-tip field.'}
+    ]},
     {title:'Match the criterion to the failure mode',steps:[
         {text:'For nominally uniform uniaxial stress, compare absolute stress with an applicable uniaxial yield strength to screen plastic flow. For a ductile isotropic metal under pure shear, the von Mises equivalent stress is √3 times the shear magnitude.',math:String.raw`\sigma_{\rm eq}=\sqrt{\sigma^2+3\tau^2}`},
         {text:'The displayed form applies to combined one-direction normal stress and shear. Multiaxial confinement can substantially influence fracture after yielding. A yield criterion describes onset of plastic flow and does not supply a unique rupture load.'},

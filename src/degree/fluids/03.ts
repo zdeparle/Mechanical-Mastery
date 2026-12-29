@@ -12,6 +12,14 @@ export default {
       t('Integrate pressure over the submerged face. With uniform density the area average of a linear depth field equals the depth of the area centroid. This determines the force magnitude on a plane.',String.raw`F=\int_Ap\,dA=\rho gA\bar y`),
       t('For a vertical face, equate moments about the free-surface axis. The parallel-axis theorem separates the centroid depth from a positive correction involving the horizontal centroidal second moment of area.',String.raw`y_{cp}=\frac{\int_A y^2\,dA}{A\bar y}=\bar y+\frac{I_G}{A\bar y}`),
       t('For this vertical face the center of pressure is deeper than the area centroid. The depth alone need not fix its lateral position. For a face symmetric about a vertical line, matching pressure at mirrored points puts the resultant on that line. On an inclined gate use the distance along the surface for moments and vertical depth for pressure. A constant offset pressure across the two sides adds a separate force through the centroid.')),
+    {title:'Can a gate need a latch when the net pressure force is zero?',steps:[
+      {text:'A gate 0.60 m wide extends 1.20 m from its upper hinge at 30° below horizontal. The hinge runs across the width. The hinge lies 0.50 m below a water surface open to air. Uniform gas pressure on the other side is 8 kPa gauge. Use water specific weight 10 kN/m³. Ignore gate weight and hinge friction.'},
+      {text:'Measure s in meters down the gate. Use the vertical drop for pressure, then use s itself as the moment arm because pressure acts normal to the face.',
+        math:'\\Delta p(s)=10(0.50+0.50s)-8=-3+5s\\quad(\\mathrm{kPa})'},
+      {text:'The signed forces on the two halves cancel. Their moments about the hinge leave a couple tending to push the lower half toward the gas.',
+        math:'F=0,\\qquad M=0.60\\int_0^{1.20}s(-3+5s)\\,ds=0.432\\ \\mathrm{kN\\,m}'},
+      {text:'A latch pushing perpendicular to the gate at its lower edge must supply 0.360 kN toward the water. There is no single center of pressure for this net load. Any zero force would give zero moment, wherever you placed it.'}
+    ]},
     s('Replace the submerged shape by the fluid it displaces',
       t('Imagine a parcel of resting liquid with the shape of the submerged object. Pressure forces from surrounding liquid must balance the weight of this parcel. Replacing it by the object leaves the same resultant pressure force on the wetted shape.'),
       t('In a uniform fluid the buoyant force acts upward through the centroid of the displaced volume B. For a freely floating body it balances the total weight, including payload.',String.raw`F_B=\rho g V_{\rm displaced},\qquad V_{\rm float}=\frac{m_{\rm total}}{\rho}`),

@@ -58,6 +58,13 @@ export default {
       title: 'Look for modes that a single output can miss',
       steps: [
         {
+          text: 'For unity negative feedback suppose each block has a minimal proper realization. Write its reduced transfer as numerator N over denominator D, using subscripts p for the plant and c for the controller. With a well-defined instantaneous connection, the closed-loop characteristic polynomial is proportional to',
+          math: String.raw`D_pD_c+N_pN_c.`,
+        },
+        {
+          text: 'Retain its full degree. A factor that disappears from one reduced input-output path may still govern a response to an initial condition or a disturbance elsewhere. If either block has hidden states, check the full state model.',
+        },
+        {
           text: 'Poles of a reduced scalar transfer are roots of its denominator. Zeros are roots of its numerator. A simple pole p can generate a term proportional to exp(pt). Repeated poles can add powers of time. A right-half-plane pole produces a growing contribution if excited and observed.',
         },
         {
@@ -75,6 +82,13 @@ print(round(display, 4), round(hidden, 4))`,
             explain:
               'The observed component has nearly settled to zero while the unobserved component has increased by a factor above seven. An output trace alone can conceal an internal instability.',
           },
+        },
+        {
+          text: 'For a second example consider a scaled model with ẋ₁ = −3x₁ + 4x₂ + u, ẋ₂ = −2x₂ + d and y = x₁. With zero initial conditions solve the second row first and substitute it into the first.',
+          math: String.raw`Y=\frac{U}{s+3}+\frac{4D}{(s+2)(s+3)}`,
+        },
+        {
+          text: 'A test using u alone cannot excite the mode at −2. A pulse on d can reveal it on the same display. In the preceding program the missing mode was instead invisible at the display even when excited.',
         },
         {
           text: 'A right-half-plane zero can coexist with stable poles. For the inverse step response below, the output initially moves away from its eventual value even though all free modes decay. Canceling a zero with an unstable controller pole can create the hidden-mode problem in another part of the loop.',

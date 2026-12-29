@@ -22,6 +22,14 @@ export default {
         {text:'At a crest with a carriage riding on top of a track, weight points inward and the track pushes outward. With no other normal forces, mg − N = mv²/ρ. A negative answer for N means the assumed surface would have to pull.'},
         {text:'A one-sided track permits contact while N is nonnegative. At a limiting zero, inspect what the motion would require next. A captive slot can transfer contact to the opposite face, with different assumptions about clearance and impact.'},
       ]},
+    {title:'Can a brake be working while the carriage speeds up?',steps:[
+      {text:'A 10 kg carriage descends a smooth trough. Use right and up as positive. The downhill unit tangent is (0.8, −0.6) and the inward normal is (0.6, 0.8). Speed is 4 m/s on a 4 m radius and must increase at 2 m/s². Take g = 9.8 m/s².'},
+      {text:'Project the 98 N weight onto each direction before solving for the tangential drive F and the support N. Gravity helps the descent and pulls away from the center.',
+        math:'W_t=58.8\\ \\mathrm N,\\qquad W_n=-78.4\\ \\mathrm N'},
+      {text:'The track can push inward. The drive must absorb part of the downhill pull to keep the acceleration as small as specified.',
+        math:'\\begin{aligned}F&=10(2)-58.8=-38.8\\ \\mathrm N\\\\N&=10(4^2/4)+78.4=118.4\\ \\mathrm N\\end{aligned}'},
+      {text:'Recombine the three forces in fixed axes. The net is 40 N right and 20 N up. Its upward component turns the descending carriage toward the bottom of the trough.'}
+    ]},
   ],
   worked:[
     {title:'Process a speed profile',prompt:'A 3 kg package travels through a horizontal guide of radius 2 m. Along the path its prescribed speed obeys v² = 4 + 6s in SI units. At s = 2 m find both acceleration components and the horizontal force magnitude.',

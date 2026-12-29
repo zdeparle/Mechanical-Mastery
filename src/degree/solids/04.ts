@@ -22,6 +22,15 @@ export default {
       {text:'A downward force P at x = a requires two scalar balances. Substitute Nᵢ = kᵢ(d + θxᵢ − δ₀ᵢ) in each balance. In the moment equation the coefficient on θ is Σkᵢxᵢ². The arm enters twice, first in the extension and then in the moment.',math:String.raw`\sum_i N_i=P,\qquad\sum_i x_iN_i=Pa`},
       {text:'A perfectly rigid spreader remains straight, but it need not stay level. Enforcing equal extension everywhere would silently add a restraint against rotation. Verify every tension sign if a member is a cable or a rod that can go slack.'},
     ]},
+    {title:'What happens if a hanger goes slack?',steps:[
+      {text:'A light horizontal arm pivots at its center. Vertical rods from fixed anchors above it attach at x = −120 and +240 mm relative to the pivot. Their respective axial stiffnesses are 30 and 12 kN/mm. Both start unstressed and remain linearly elastic. Apply 6.24 kN downward at x = 180 mm. Assume small rotation and rods capable of tension and compression.'},
+      {text:'The pivot fixes d at zero. With clockwise tilt θ positive, a rod at x extends by θx. Its upward force on the arm is kθx. A negative result pushes down. The same signed x enters again in the moment.',
+        math:'[30(120)^2+12(240)^2]\\theta=6.24(180)'},
+      {text:'The tilt is 0.001 rad. Left and right extensions are −0.120 and +0.240 mm. The forces are −3.60 and +2.88 kN. The pivot supplies 6.96 kN upward, more than the applied force because the two rods together push down.'},
+      {text:'Replace just the left rod by an initially straight cable of the same unstretched length and axial stiffness. The left end rises, so the cable slackens. Drop its moment term and solve again.',
+        math:'\\theta=\\frac{6.24(180)}{12(240)^2}=0.001625\\ \\mathrm{rad}'},
+      {text:'The right rod now carries 4.68 kN. The new tilt still shortens the left span, confirming the slack assumption. Simply zeroing one force in the original answer would leave an unbalanced moment.'}
+    ]},
     {title:'Release a redundant reaction',steps:[
       {text:'A second method is to remove one restraint, calculate the free displacement there and restore the reaction as an unknown load. Choose a released structure that stays stable. Let f be the displacement at the released point from a unit force there in the positive direction.'},
       {text:'Linear elasticity and small motion permit addition of the free movement and the movement from the redundant reaction X. Equate the sum to the support’s prescribed movement.',math:String.raw`\delta_{\rm free}+fX=\delta_{\rm support}`},

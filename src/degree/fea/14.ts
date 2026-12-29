@@ -32,6 +32,13 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
         {text:'For an initially unstressed linear elastic model with stationary supports and proportional loading from zero, check strain energy against half the dot product of the consistent applied force vector and displacement vector. Conservative loading alone does not ensure this one-half factor if the response is nonlinear. A distributed pin load may require a work-equivalent displacement, rather than a displacement at an arbitrary point on the bore.',math:String.raw`u_P=\frac{f^Tu}{P},\qquad U=\tfrac12P u_P`},
         {text:'Report the domain of the conclusion. If only one region is adequately modeled, label what has been verified there and identify the missing evidence for the rest of the part.'},
       ]},
+    {title:'Can opposite forces cancel and still contribute to the energy?',steps:[
+      {text:'Use two discrete radial loads as a check on bore-load processing. The upper and lower load points lie at (6, 8) and (6, −8) mm from the center. Applied forces at those points are (3, 4) and (3, −4) kN. They sum to a horizontal 6 kN and create zero moment about the center.'},
+      {text:'For a linear model with stationary supports and proportional loading from zero, suppose the displacement pairs in millimeters are (0.040, 0.015) and (0.040, −0.015). Pair each force with its own motion.',
+        math:'{\\bf f}^T{\\bf u}=2[3(0.040)+4(0.015)]=0.360\\ \\mathrm J'},
+      {text:'This gives stored energy of 0.180 J and a work-equivalent displacement of 0.060 mm. Using only horizontal translations would give 0.120 J. The omitted vertical force pair does positive work because the two points move apart.'},
+      {text:'Replacing a footprint by its resultant preserves work for a rigid translation. For a deforming bore, check the actual load distribution and its matching displacements.'}
+    ]},
   ],
   worked:[
     {title:'Compare three stress references',prompt:'A nominal 12 kN force acts on a lug of width 50 mm, thickness 8 mm and radius 10 mm. Compare net-section stress, projected pressure and cosine pressure amplitude.',

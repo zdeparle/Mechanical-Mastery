@@ -18,7 +18,15 @@ export default {
     s('Add fittings on the correct velocity basis',
       t('A fitting loss coefficient K multiplies a specified velocity head. Some fittings use upstream speed and some use downstream speed. Keep different sections separate until the local speeds are known.',String.raw`h_L=\sum_i f_i\frac{L_i}{D_i}\frac{U_i^2}{2g}+\sum_j K_j\frac{U_{{\rm ref},j}^2}{2g}`),
       t('The traditional name minor losses describes the local nature of fittings. A partly closed valve can cost more head than the entire straight pipe. Closely spaced fittings can interact, weakening the assumption that isolated coefficients add.'),
-      t('At fixed volume flow, U scales as D⁻². With f held nearly constant, the straight-pipe loss scales approximately as D⁻⁵. At fixed flow and viscosity, Re scales with UD and therefore with 1/D. In laminar flow the Darcy factor 64/Re scales with D. This cancels one inverse power, leaving D⁻⁴ as in the capillary law.'))
+      t('At fixed volume flow, U scales as D⁻². With f held nearly constant, the straight-pipe loss scales approximately as D⁻⁵. At fixed flow and viscosity, Re scales with UD and therefore with 1/D. In laminar flow the Darcy factor 64/Re scales with D. This cancels one inverse power, leaving D⁻⁴ as in the capillary law.')),
+    {title:'Which pressure drop belongs to the valve?',steps:[
+      {text:'Water flows steadily upward through a reducer and valve. The outlet tap is 1 m higher than the inlet. Mean speed rises from 2 to 4 m/s and pressure falls by 30 kPa. Use uniform profiles, density 1000 kg/m³ and g = 10 m/s². Known irreversible losses excluding the valve total 6 kPa. No machine acts.'},
+      {text:'First remove the reversible changes. Lifting the water accounts for 10 kPa and accelerating it accounts for 6 kPa. That leaves 14 kPa of total dissipation.',
+        math:'\\rho gh_L=30000-1000(10)(1)-\\tfrac12(1000)(4^2-2^2)'},
+      {text:'Subtract the known losses. The valve dissipates 8 kPa. Its coefficient depends on which dynamic pressure the catalog uses.',
+        math:'K_{\\rm narrow}=\\frac{8000}{8000}=1,\\qquad K_{\\rm wide}=\\frac{8000}{2000}=4'},
+      {text:'Check the physical prediction. Either coefficient times its specified velocity head gives the same 0.80 m of water. Combining the two coefficients would count one valve twice.'}
+    ]}
   ],
   worked:[
     ex('Calculate a small-bore loss','Oil of density 800 kg/m³ and viscosity 0.020 Pa·s flows at 0.40 m/s through a 10 mm bore over 2 m. Assume fully developed motion. Find the friction pressure drop.',[

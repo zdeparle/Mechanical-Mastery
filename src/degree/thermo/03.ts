@@ -18,7 +18,15 @@ export default {
     s('Use a second model for energy',
       t('For an ideal gas, specific internal energy and enthalpy depend only on temperature. The pressure–volume law does not supply their numerical values. Supply heat capacities as constants over a narrow interval, as functions, or through property tables.',String.raw`\Delta u=\int_{T_1}^{T_2}c_v(T)\,dT,\qquad \Delta h=\int_{T_1}^{T_2}c_p(T)\,dT`),
       t('Specific enthalpy is h = u + pv. Substitution of pv = RT and differentiation give cp − cv = R on the same mass basis. These ideal-gas property relations hold between the endpoints even when the actual path changes both pressure and volume.'),
-      t('For a linear heat-capacity model the arithmetic mean of endpoint values gives the exact integral after multiplying by the temperature difference. For a curved relation use integration or a table. Extending a fitted heat capacity beyond its stated interval needs justification.'))
+      t('For a linear heat-capacity model the arithmetic mean of endpoint values gives the exact integral after multiplying by the temperature difference. For a curved relation use integration or a table. Extending a fitted heat capacity beyond its stated interval needs justification.')),
+    {title:'Which temperature is consistent with the energy record?',steps:[
+      {text:'A sealed rigid bottle holds 1.50 kg of ideal gas at 300 K and 180 kPa absolute. Its internal energy rises by 93 kJ. Between 300 and 450 K, use R = 0.28 and cₚ = 0.88 + 0.0004(T − 300) in kJ/(kg·K), with T in kelvin.'},
+      {text:'Divide the energy rise by mass. For internal energy subtract R from cₚ before integrating. Let y be the temperature rise in kelvins.',
+        math:'62=\\int_0^y(0.60+0.0004z)\\,dz=0.60y+0.0002y^2'},
+      {text:'The roots are +100 and −3100. Positive heat capacity makes internal energy strictly increasing on the fitted interval. Only 400 K fits the record.',
+        math:'0.0002(y-100)(y+3100)=0'},
+      {text:'As an independent instrument check, the rigid bottle fixes the gas density. Absolute pressure should scale with kelvin temperature, giving 180 × 400/300 = 240 kPa after settling.'}
+    ]}
   ],
   worked:[
     ex('Switch to a mass basis','A model gas has molar mass 28.0 kg/kmol. Use Ru = 8.314 kJ/(kmol·K). Find R and the pressure of 0.50 kg in 0.25 m³ at 320 K under the ideal model.',[

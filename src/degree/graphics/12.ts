@@ -19,7 +19,13 @@ export default {
     s('Write a finding someone else can close',
       t('Identify the document, revision and zone. Quote the conflicting values and the resulting consequence. Ask for one specific decision and identify which records must follow that decision. Separate a verified conflict from a preference about how to model a feature.'),
       t('For example, mounting plate P7 revision C specifies two holes at 50.00 ± 0.05 mm pitch. The mating drawing specifies 50.30 ± 0.04 mm. The closest pitch difference is 50.26 − 50.05 = 0.21 mm. Whether that matters depends on the available assembly clearance.'),
-      t('When the correction is approved, verify the updated model, published drawing, parts list, inspection program and any affected work instructions. Retain the superseded record with its applicability. Check whether stock can be used, inspected again, reworked or segregated under the approved plan.'))
+      t('When the correction is approved, verify the updated model, published drawing, parts list, inspection program and any affected work instructions. Retain the superseded record with its applicability. Check whether stock can be used, inspected again, reworked or segregated under the approved plan.')),
+    {title:'Does the revision move the part or the coordinate labels?',steps:[
+      {text:'The original machining origin lies on the left face of a bracket. The hole coordinates are 18 and 66 mm. A fixture change moves the machining origin 8 mm to the right with no change in axis direction or scale. The design owner intends to keep both physical holes fixed.'},
+      {text:'A point with old coordinate x now has coordinate x − 8. The revised program should call for 10 and 58 mm. Both files then describe the same 48 mm pitch and the same location from the left face.'},
+      {text:'If the program instead keeps 18 and 66, each hole moves right by 8 mm. A pitch-only inspection still passes. Compare one coordinate to a physical locating face, then record the drawing revision, setup revision and program used for that inspection.',
+        math:'x_{\\rm face}=x_{\\rm program}+8\\ \\mathrm{mm}'}
+    ]}
   ],
   worked:[
     ex('A gap after a revision','A tab is 18.00 ± 0.04 mm wide. A slot changes from 18.15 ± 0.05 mm to 18.10 ± 0.05 mm. What happens to the worst width clearance?',[

@@ -28,6 +28,13 @@ export default {
           math: String.raw`x_{k+1}=e^{-ah}x_k+\frac{b}{a}(1-e^{-ah})u_k`,
         },
         {
+          text: 'For a translating stage with held acceleration u, the input enters velocity immediately. Integrating velocity over the interval also changes position. The state matrix has square zero, so its exponential contains only the identity and the linear term.',
+          math: String.raw`\begin{bmatrix}x_{k+1}\\v_{k+1}\end{bmatrix}=\begin{bmatrix}1&h\\0&1\end{bmatrix}\begin{bmatrix}x_k\\v_k\end{bmatrix}+\begin{bmatrix}h^2/2\\h\end{bmatrix}u_k`,
+        },
+        {
+          text: 'Start at 0.10 m with speed 0.20 m/s and apply −3 m/s² for 0.10 s. The new velocity is −0.10 m/s and the position is 0.105 m. A forward Euler position step would give 0.120 m by holding velocity fixed instead.',
+        },
+        {
           text: 'These formulas describe exact samples for a constant applied input during each interval. A forward Euler approximation would use 1 − ah instead of exp(−ah), a different pole that can become unstable at large h even for a stable continuous mode.',
         },
         {
@@ -57,6 +64,13 @@ export default {
     {
       title: 'Include delay and frequency ambiguity',
       steps: [
+        {
+          text: 'For a scaled model xₖ₊₁ = 0.5xₖ + 2uₖ and delayed negative feedback uₖ = −Kxₖ₋₁ with K ≥ 0, try xₖ = zᵏ. The quadratic and the three strict tests become',
+          math: String.raw`p(z)=z^2-0.5z+2K,\qquad 2K<1,\quad 0.5+2K>0,\quad 1.5+2K>0.`,
+        },
+        {
+          text: 'Only the product test restricts nonnegative K here. At K = 0.5 the complex roots have unit magnitude. The strict range includes K = 0 because this uncontrolled plant already decays.',
+        },
         {
           text: 'A whole-sample delay multiplies a shift-domain signal by z⁻¹ for zero prior history. Equivalently, store the old command as another state. In a feedback loop this can increase the order of the characteristic polynomial.',
         },

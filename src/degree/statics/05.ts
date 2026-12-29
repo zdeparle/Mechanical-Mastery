@@ -27,6 +27,15 @@ export default {
       {text:'A rating on total transverse force applies to the magnitude of the combined components. Two components each below the rating can produce an excessive resultant. Distinguish a radial criterion from a criterion on the full force.',math:String.raw`R_{\rm radial}=\sqrt{R_y^2+R_z^2},\quad R_{\rm total}=\sqrt{R_x^2+R_y^2+R_z^2}`},
       {text:'Use three-dimensional point coordinates when reactions act on different lines. Solving two plane views independently works only if the shared quantities and any moments from out-of-plane offsets remain consistent.'},
     ]},
+    {title:'Does the mount resist every turning direction?',steps:[
+      {text:'A light rigid platform has a ball joint at O and three axial links with spherical ends. Each can push or pull. With O as the origin, the links attach at A = (0, 0.40, 0), B = (0, 0, 0.30) and C = (0.20, 0.10, 0) in meters. Take positive link forces along +z, +x and (0, 3, 4)/5 respectively. The only applied load is a couple (−10, 1, −3) N·m.'},
+      {text:'The ball joint supplies no moment about O. Cross each attachment vector with its link’s positive unit direction. The three vectors below give the moments per unit force, in meters.',
+        math:'\\begin{aligned}\\mathbf m_A&=(0.40,0,0)\\\\\\mathbf m_B&=(0,0.30,0)\\\\\\mathbf m_C&=(0.08,-0.16,0.12)\\end{aligned}'},
+      {text:'Only link C supplies a z moment. Use that equation first, then keep both other contributions from C. With forces in newtons, the three moment balances require',
+        math:'\\begin{aligned}0.12F_C&=3\\\\0.40F_A+0.08F_C&=10\\\\0.30F_B-0.16F_C&=-1\\end{aligned}'},
+      {text:'The forces are 25 N at C, 20 N at A and 10 N at B. Add their force vectors and reverse the sum to obtain the joint reaction (−10, −15, −40) N.'},
+      {text:'Now direct positive link C along +z. Its moment arm vector becomes (0.10, −0.20, 0) m. Three unknown link forces remain, yet none can oppose the applied z moment. As C approaches this orientation from its original direction, the required force grows without bound.'}
+    ]},
   ],
   worked:[
     {title:'Split forces between two bearings',prompt:'A massless horizontal shaft lies along x. A locator A at x = 0 can react all three force components. A floating bearing B at x = 1.00 m reacts only in y and z. Two loads act on the centerline, (−100, −240, −320) N at x = 0.200 m and (0, 150, −100) N at x = 0.800 m. Neither bearing supplies a couple. Find both reactions.',steps:[

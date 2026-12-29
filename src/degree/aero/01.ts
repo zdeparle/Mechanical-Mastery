@@ -11,6 +11,14 @@ export default {
       t('A wind tunnel holds the wing fixed. Air approaches horizontally from the left. Let drag D on the wing point downstream and lift L point upward. The support force on the wing balances its aerodynamic force after accounting for weight. Record the sign convention of the instrument and subtract the no-flow tare at the same orientation.'),
       t('Let the chord run from leading to trailing edge, descending at positive angle α to the horizontal. Define an axial force A positive along this chord and a normal force N positive toward the upper side. In downstream and upward coordinates the chord unit vector is (cos α, −sin α). Rotating it a quarter turn counterclockwise gives the upper normal (sin α, cos α). Multiply those directions by A and N and add their components.',String.raw`D=A\cos\alpha+N\sin\alpha,\qquad L=N\cos\alpha-A\sin\alpha`),
       t('At zero incidence these formulas give D = A and L = N. At small angles the normal projection into drag can be comparable to the entire drag reading. Rounding the angle or dropping that term can give a plausible lift and a poor drag estimate.')),
+    {title:'Why does the drag change when the support sign is corrected?',steps:[
+      {text:'A tunnel balance reports the support force on a model. The chord descends 4° downstream. Read axial force positive aft along the chord and normal force positive toward the upper surface. The two readings are (−0.40, 5.60) N without flow and (1.40, −30.40) N with flow. Assume unchanged weight and negligible support interference.'},
+      {text:'Subtract equilibrium without flow from equilibrium with flow. Weight cancels. The aerodynamic force balances the change in support force.',
+        math:'(A,N)=-[(1.40,-30.40)-(-0.40,5.60)]=(-1.80,36.0)\\ \\mathrm N'},
+      {text:'Rotate to wind axes. Drag is a small difference of two larger terms.',
+        math:'D=-1.80\\cos4^\\circ+36\\sin4^\\circ\\approx0.716\\ \\mathrm N'},
+      {text:'Repeating the reduction at 4.2° gives 0.841 N. Why so sensitive? Differentiating the drag projection with respect to angle in radians gives the lift, about 36 N here. Even a small angle error mixes a large load into drag.'}
+    ]},
     s('Give every coefficient a reference',
       t('Use the undisturbed air density and speed to form dynamic pressure q. Multiplying pressure by a reference area gives a force. Multiplying by a further reference length gives a moment.',String.raw`q_\infty=\frac12\rho U^2,\qquad C_L=\frac{L}{q_\infty S},\quad C_D=\frac{D}{q_\infty S},\quad C_m=\frac{M}{q_\infty S c_{\rm ref}}`),
       t('For a rectangular wing of span b and chord c, use planform S = bc and reference length c. Doubling the area by counting both wetted faces halves each force coefficient for the same measured force. A two-dimensional section uses force per unit span and denominator qc.'),

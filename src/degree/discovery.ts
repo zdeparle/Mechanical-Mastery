@@ -3,6 +3,7 @@ import {investigations} from './investigations'
 import {extended} from './extended'
 import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
+import {readingId} from './reading-id'
 import {topics} from './topics'
 import {deriveAt} from './derivations'
 
@@ -97,7 +98,7 @@ for(const [id,number,title,question,headings,examples,assignment] of topics){
     course:id,href:href(id,number)+fragment,title,caption:slot,words:parts.map(clean),order:indexed.length
   })
   append('',label,title,[title,aliases[id+'/'+number]??'',question,wordsFor(id)])
-  headings.forEach((heading,i)=>append('#idea-'+(i+1),label+' · Reading',heading,[heading,title,wordsFor(id)]))
+  headings.forEach((heading,i)=>append('#'+readingId(id,number,i),label+' · Reading',heading,[heading,title,wordsFor(id)]))
   examples.forEach((example,i)=>append('#example-'+(i+1),label+' · Example',example,[example,title,wordsFor(id)]))
   const formula=deriveAt(id,number)
   if(formula)append('#derive',label+' · Derive a formula',formula.title,[formula.title,'derive a formula symbolic expression',title,wordsFor(id)])

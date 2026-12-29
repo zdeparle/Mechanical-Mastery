@@ -18,6 +18,13 @@ export default {
         {text:'Define datum references at the surfaces that establish the coordinate system for the function and the measurement. A snug round pin can fix two in-plane translations. A second pin in a slot parallel to the pin spacing can restrain yaw while permitting differential expansion along the spacing.'},
         {text:'A sliding stage should retain its intended travel. Count the motions that should be free before adding guides. A second fully constraining rail often requires adjustment, controlled compliance or demonstrably compatible alignment.'},
       ]},
+    {title:'How far can a probe move beyond its locators?',steps:[
+      {text:'A rigid plate rests on a primary plane. Its two lateral locators at x = 0 and 160 mm establish a reference edge. The second allows motion along the edge. In the seated state, signed transverse errors at the locators are a and b. A probe lies beyond them at x = 240 mm.'},
+      {text:'Take positive displacement toward the probe’s +y direction. For small yaw the slope is (b − a)/160 in consistent lengths. Evaluate at the probe before taking magnitudes.',
+        math:'y_p=a+\\frac{240}{160}(b-a)=-0.5a+1.5b'},
+      {text:'Suppose the locator errors are bounded by ±10 and ±15 μm respectively, with all combinations possible. Choosing a = −10 and b = +15 μm realizes +27.5 μm. Reversing both signs gives the opposite extreme.'},
+      {text:'If both locators instead share one +8 μm displacement, yaw vanishes and the probe still shifts +8 μm. Measuring angular change alone could miss the functional error. A probe inside the span would have two nonnegative interpolation weights.'}
+    ]},
     {title:'Price the unwanted constraint in newtons',steps:[
         {text:'Two interfaces can demand incompatible positions along a redundant direction. Once free play is consumed, let the residual mismatch be e. Equal and opposite reactions deform the two load paths until their displacement magnitudes add to e.',math:String.raw`F=\frac{e}{1/k_1+1/k_2}`},
         {text:'A relief spring in series adds compliance in this direction. Check the resulting deflection under the useful working force as well as the reduction in parasitic force. A useful flexure can be compliant along the mismatch and stiff along a different load axis.'},

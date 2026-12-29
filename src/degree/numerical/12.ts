@@ -49,6 +49,13 @@ export default {
           math: String.raw`\frac{3u_n-4u_{n-1}+u_{n-2}}{2h}\approx u'(L)`,
         },
         {
+          text: 'A ghost point is an auxiliary value just beyond a boundary. At the left end let the specified outward derivative be g. The positive coordinate points into the domain, so the required coordinate derivative is −g. Use a centered difference about the boundary node.',
+          math: String.raw`\frac{u_1-u_{-1}}{2h}=-g,\qquad u_{-1}=u_1+2hg`,
+        },
+        {
+          text: 'For nodal temperatures with h = 0.05 m, g = 6 K/m and T₁ = 31 °C, the ghost value is 31.6 °C. Its role is to enforce the derivative. Substitute it into the boundary stencil and eliminate it. It does not represent an extra measurement.',
+        },
+        {
           text: 'For pure Neumann data on −u″ = q, integrate the entire equation. The outward derivatives are −u′(0) and +u′(L). Their sum is u′(L) − u′(0), the integral of u″. It must equal minus the integral of q. Even compatible derivatives leave an arbitrary additive constant. Specify a reference value or mean to fix it.',
         },
       ],
@@ -74,6 +81,9 @@ print([error(h) for h in (.5, .25, .125)])`,
         {
           text: 'Check the linear residual in the discrete equations and compare the same physical quantity on at least three grids. Use coincident points or a controlled interpolation. If the quantity is a peak, search between samples as well. A mesh can reproduce all nodal values and still misplace the peak. For a single dominant error power with nonzero differences the apparent order is',
           math: String.raw`p_{\rm obs}=\log_2\left|\frac{Q_h-Q_{h/2}}{Q_{h/2}-Q_{h/4}}\right|`,
+        },
+        {
+          text: 'For an observed second-order trend, let the change from the middle to the fine grid be +0.012 mm. If one leading term explains both results, a further correction of +0.004 mm reaches the projected limit. That is 4 μm. Test the model with a finer grid or an independent exact solution before treating the estimate as a limit on error.',
         },
         {
           text: 'Watch for changing signs, cancellation, boundary errors and insufficient algebraic solve accuracy. A tiny residual alone says little about the difference between the discrete and continuous solutions. A grid study also cannot establish whether a material law is physically valid.',

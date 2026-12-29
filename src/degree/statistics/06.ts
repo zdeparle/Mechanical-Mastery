@@ -74,10 +74,17 @@ print(mean(means), pvariance(means)/pvariance(x))`,
           math: String.raw`\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}[1+(n-1)\rho]`,
         },
         {
+          text: 'Eight independent runs each contain three readings. Each reading has variance 9 N² and each pair in the same run has correlation 0.5. Within one run the three variance terms and six ordered covariance terms give the variance of its mean.',
+          math: String.raw`\operatorname{Var}(\bar X_{\rm run})=\frac{3(9)+6(4.5)}{3^2}=6\ \mathrm{N}^2`,
+        },
+        {
+          text: 'Now average the eight independent run means. The variance is 6/8 = 0.75 N². Treating all 24 readings as independent would give only 9/24 = 0.375 N². Equal run sizes make the average of run means equal to the average of all readings.',
+        },
+        {
           text: 'A common additive bias survives every average. A random offset shared by the whole run also survives averaging within that run and contributes to run-to-run uncertainty. Distinguish these mechanisms before recommending more samples.',
         },
         {
-          text: 'A nonparametric bootstrap approximates repeated sampling by drawing observed units with replacement, keeping the original sample size, and recomputing the statistic many times. Resample intact independent units such as part records. Resampling isolated repeats would lose their dependence. A bootstrap cannot recover a class of observations excluded by selection.',
+          text: 'A nonparametric bootstrap approximates repeated sampling by drawing observed units with replacement, keeping the original sample size, and recomputing the statistic many times. Resample intact independent units such as part records. Resampling isolated repeats would lose their dependence. A bootstrap cannot recover a class of observations excluded by selection. With four independent parts A through D, one resample could be C, B, C, A. Both copies of C carry every original reading on that part. D happens to receive no weight in this resample. Compute the study statistic using the same rule as in the original analysis, then repeat the draws.',
         },
       ],
     },

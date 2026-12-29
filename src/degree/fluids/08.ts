@@ -15,6 +15,15 @@ export default {
       t('Let x run horizontally along the flow and y from a fixed lower plate to a top plate moving at U. The gap is h. For steady fully developed flow with uniform driving gradient G = −dp/dx, the streamwise equation becomes μu″ = −G.'),
       t('Integrate twice to get u(y) = −Gy²/(2μ) + ay + b. No slip at y = 0 gives b = 0. At y = h, setting u = U gives a = U/h + Gh/(2μ). The result adds a linear wall-driven profile to a pressure-driven parabola.',String.raw`u(y)=U\frac{y}{h}+\frac{G}{2\mu}y(h-y),\qquad \bar u=\frac{U}{2}+\frac{Gh^2}{12\mu}`),
       t('An adverse gradient can produce reverse flow near one wall even while the moving plate carries liquid forward. A zero cross-sectional mean does not imply zero shear or zero local speed.')),
+    {title:'Can a descending film move upward at its surface?',steps:[
+      {text:'A steady Newtonian film drains down a vertical wall. Let x point down and y away from the wall. Air pulls upward with a shear stress of 3 Pa at the free surface y = h. Use h = 0.60 mm, density 900 kg/m³, viscosity 0.090 Pa·s and g = 10 m/s². Assume fully developed laminar motion with no streamwise pressure gradient.'},
+      {text:'Integrate the momentum equation inward from the surface, where the shear is known. The air traction enters with a minus sign.',
+        math:'\\mu u\'\'=-\\rho g,\\qquad \\mu u\'(y)=-3+\\rho g(h-y)'},
+      {text:'Integrate again from the wall, where no slip fixes the velocity. The second zero occurs at y ≈ 0.533 mm. The region between that point and the free surface runs upward.',
+        math:'\\mu u(y)=(\\rho gh-3)y-\\rho gy^2/2'},
+      {text:'Surface speed is −2 mm/s. The mean remains +2 mm/s, so watching surface tracers alone would reverse the inferred drainage direction.',
+        math:'\\bar u=\\frac{\\rho g h^2}{3\\mu}-\\frac{3h}{2\\mu}'}
+    ]},
     s('Change the shape to a circular pipe',
       t('In a horizontal circular pipe the radial viscous term includes a radius factor. For steady axisymmetric fully developed laminar flow, integrate once and require finite velocity at the axis. A term proportional to ln r would violate that requirement.',String.raw`\frac{1}{r}\frac{d}{dr}\left(r\frac{du}{dr}\right)=-\frac{G}{\mu},\qquad u(r)=\frac{G}{4\mu}(R^2-r^2)`),
       t('No slip at R fixes the remaining constant. Integrating the parabola over the disk gives the Hagen–Poiseuille law. The wall shear follows either from μ du/dr or by balancing the pressure force on a pipe-length control volume.',String.raw`Q=\frac{\pi R^4\Delta p}{8\mu L},\qquad |\tau_w|=\frac{R\Delta p}{2L}`),
