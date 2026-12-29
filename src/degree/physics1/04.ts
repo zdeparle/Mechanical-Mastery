@@ -8,7 +8,7 @@ export default {
     'Resolve acceleration on a curved path into inward and tangential contributions.',
     'Solve a first-order drag equation and test its early and late behavior.',
   ],
-  needs:['Forces on one isolated body','Trigonometric derivatives with angles in radians','The derivative of an exponential and the natural logarithm'],
+  needs:['Forces on one isolated body','Trigonometric derivatives with angles in radians','The derivative of an exponential and the natural logarithm','If a positive gap shrinks to half its original size, what is the sign of ln(final gap / initial gap)? It is negative, as a decaying exponential requires.'],
   workshop:'04-04',
   sections:[
     {title:'First ask what sticking would require',steps:[
@@ -26,7 +26,8 @@ export default {
     {title:'When resistance depends on velocity',steps:[
       {text:'Consider a body descending in a still fluid. Take down as positive. Combine weight and constant buoyancy into a positive downward force W. Fit linear drag −bv over a measured low-speed range, with b in N·s/m. This form also reverses correctly if the body moves upward.',math:String.raw`m\frac{dv}{dt}=W-bv`},
       {text:'At terminal speed the acceleration vanishes. Subtract this steady solution and define the remaining velocity difference u. The equation says the rate of change of u is proportional to u with the opposite sign.',math:String.raw`v_\infty=\frac Wb,\quad u=v-v_\infty,\quad \frac{du}{dt}=-\frac bm u`},
-      {text:'A decaying exponential has exactly that derivative. Its prefactor equals the initial difference. The ratio m/b has units of time. After one such interval about 37% of the original gap remains.',math:String.raw`v(t)=v_\infty+(v_0-v_\infty)e^{-t/\tau},\quad \tau=\frac mb`},
+      {text:'For a nonzero initial gap, separate variables. The logarithm acts on a dimensionless ratio. The solution retains the sign of its initial gap. If the sample starts at terminal speed, the gap stays zero.',math:String.raw`\int_{u_0}^{u(t)}\frac{du}{u}=\ln\left|\frac{u(t)}{u_0}\right|=-\frac bm t`},
+      {text:'Exponentiate and restore the steady speed. The ratio m/b has units of time. After one such interval about 37% of the original gap remains.',math:String.raw`v(t)=v_\infty+(v_0-v_\infty)e^{-t/\tau},\quad \tau=\frac mb`},
       {text:'Differentiate this expression and substitute it back into the force balance. A drag law proportional to speed squared would require a different solution. Measuring just the final speed tests a single force balance, so also check the approach to it.'},
     ]},
   ],
@@ -46,6 +47,12 @@ export default {
       {text:'Two time constants have elapsed. The predicted speed is 0.500 times one minus exp(−2), about 0.4323 m/s.'},
       {text:'Integrate the velocity from rest to find the drop. Multiplying the final speed by the entire interval would overstate the distance.',math:String.raw`y=v_\infty\left[t-\tau(1-e^{-t/\tau})\right]\approx0.1419\,\mathrm m`},
     ],check:'Initial acceleration is 2.0 m/s². Constant motion at terminal speed would cover 0.250 m, an upper bound from rest.'},
+    {title:'Which drag law fits the first tenth of a second?',prompt:'A 0.200 kg sample starts at rest in still liquid. Weight minus buoyancy is 2.00 N downward. Both a linear and a quadratic drag model predict a terminal speed of 2.00 m/s. A timer reports that the speed first reaches 1.00 m/s at 0.110 ± 0.003 s. Treat the interval as a hard bound and all other inputs as exact. Which model survives?',steps:[
+      {text:'Choose downward as positive. Write V for terminal speed and W for the effective weight. Both drag forces balance W at V. For the downward run let z = v/V and give the models exponents n = 1 and 2.',math:String.raw`mV\frac{dz}{dt}=W(1-z^n),\qquad \frac{mV}{W}=0.200\,\mathrm s`},
+      {text:'Separate the rate and integrate up to z = 1/2. The linear model leaves a logarithm of the remaining speed fraction.',math:String.raw`t_1=(0.200\,\mathrm s)\int_0^{1/2}\frac{dz}{1-z}=(0.200\,\mathrm s)\ln 2\approx0.13863\,\mathrm s`},
+      {text:'For the quadratic model, split 1/(1 − z²) into half the sum of 1/(1 − z) and 1/(1 + z).',math:String.raw`t_2=(0.100\,\mathrm s)\left[\ln\frac{1+z}{1-z}\right]_0^{1/2}\approx0.10986\,\mathrm s`},
+      {text:'Only the quadratic prediction lies in 0.107 to 0.113 s. A second timing point closer to terminal speed would give another test of the chosen law.'},
+    ],check:'At half speed the quadratic drag is one quarter of W, while the linear drag is one half of W. Less resistance below terminal speed explains the earlier arrival.'},
   ],
   practice:[
     {kind:'choice',prompt:'A block sits on a fixed incline with a rise of 4 m per 10 m of horizontal run. The coefficients are 0.50 static and 0.30 kinetic. How does release from rest compare with an initial downhill slide?',

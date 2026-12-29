@@ -65,3 +65,23 @@ test('returning from a guided answer and an assignment preserves the distinction
   await expect(p.locator('#assignment-work')).toHaveValue('The pump head can rise while branch B loses flow.')
   expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
 })
+
+test('the final design review accepts an equivalent length and carries the decision back to week fourteen',async({page:p})=>{
+  await p.setViewportSize({width:375,height:810})
+  await p.goto('/courses?term=8&week=14')
+  await expect(p.getByRole('heading',{name:'What remains open on the test arm?'})).toBeVisible()
+  const capstone=p.getByRole('region',{name:/Senior design II/})
+  await capstone.getByRole('link',{name:'Try problem 1'}).click()
+  const first=p.locator('#problem-1')
+  await first.locator('input').fill('0.007 mm')
+  await first.getByRole('button',{name:'Check answer',exact:true}).click()
+  await expect(first.getByText('Correct',{exact:true})).toBeVisible()
+  const draft='The corner passes. I still need the independent reader record.'
+  await p.locator('#assignment-work').fill(draft)
+  await p.getByRole('link',{name:'Week 14 timetable'}).click()
+  await p.reload()
+  await expect(capstone).toContainText('1 of 4 tried · 1 correct on the first try without help')
+  await capstone.getByRole('link',{name:'Continue assignment'}).click()
+  await expect(p.locator('#assignment-work')).toHaveValue(draft)
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+})

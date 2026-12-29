@@ -8,7 +8,7 @@ export default {
     'Resolve a force balance in axes that follow the constraint and test whether contact is possible.',
     'Differentiate a cable-length constraint and solve the coupled equations for force and motion.',
   ],
-  needs:['Signed acceleration and the difference between velocity and acceleration','Projection with sine and cosine','Two simultaneous linear equations'],
+  needs:['Signed acceleration and the difference between velocity and acceleration','Projection with sine and cosine','Two simultaneous linear equations','A pull of 50 N points along a direction with 3 units right and 4 up. Normalize that direction before multiplying. The horizontal component should be 30 N.'],
   workshop:'04-02',
   sections:[
     {title:'Choose the body and the observer',steps:[
@@ -24,7 +24,7 @@ export default {
       {text:'At the instant N reaches zero, decide whether the unconstrained acceleration separates the surfaces. A zero reading by itself establishes zero contact force. It does not establish a gap.'},
     ]},
     {title:'A pulley supplies a geometric equation',steps:[
-      {text:'Imagine a single light cable passing under a moving pulley. The two vertical spans lengthen together when the pulley descends. A fixed guide sends the free end horizontally toward a cart. Call its exposed horizontal length x and the downward position of the moving pulley y.'},
+      {text:'Imagine a single light cable passing under a moving pulley. The two vertical spans lengthen together when the pulley descends. A fixed guide sends the free end horizontally toward a cart. When identifying forces, keep the moving pulley with the body it supports. Both cable spans then cross the chosen system boundary. Call its exposed horizontal length x and the downward position of the moving pulley y.'},
       {text:'Ignore stretch and sag. The cable wraps through fixed angles, so the wrapped portions contribute a constant. Differentiate twice to relate accelerations.',math:String.raw`\begin{aligned}x+2y+\ell_0&=L\\\dot x&=-2\dot y\\\ddot x&=-2\ddot y\end{aligned}`},
       {text:'For a taut massless cable and ideal pulleys of negligible inertia, one tension magnitude T runs throughout the cable. Both vertical spans pull on the moving pulley, for a total upward force 2T. The cart feels one T. Equal tension and unequal accelerations follow from different parts of the model.'},
       {text:'A massive pulley can need unequal tensions to change its spin. A slack cable supplies no tension until it draws taut. In either case revisit the assumptions before using these equations.'},
@@ -45,6 +45,12 @@ export default {
       {text:'Here the masses are in kg and forces in N. Substituting the cart equation shows why its mass enters four times in the denominator.',math:String.raw`a=\frac{24g}{24+4(3)}=6.533\,\mathrm{m/s^2}`},
       {text:'The cart accelerates at 13.07 m/s² and the cable tension is 39.2 N. A horizontal acceleration greater than g is possible because the pull comes from a much heavier load.'},
     ],check:'The descending load has 235.2 N of weight and 78.4 N of total upward cable force. Their difference divided by 24 kg reproduces the downward acceleration.'},
+    {title:'Why does only one scale change?',prompt:'A 4.00 kg frame, including a winch and an inner force pad, rests on a bench scale. A 6.00 kg crate sits on the pad. A light vertical cable from the frame pulls the crate up with 18.0 N. Everything is stationary. Find both upward support readings. Then let an external support supply the same cable pull while all 4.00 kg of frame equipment stay on the scale. Use g = 9.80 m/s².',steps:[
+      {text:'Isolate the crate first. Earth pulls down, the cable pulls up and the pad pushes up. The crate’s downward force on the pad belongs on the frame diagram. Take up as positive.',math:String.raw`N+T-mg=0\quad\Longrightarrow\quad N=58.8-18.0=40.8\,\mathrm N`},
+      {text:'On the frame the cable pulls down at the winch. The bench has to carry that reaction, the pad load and the frame weight. It reads 18.0 + 40.8 + 39.2 = 98.0 N.'},
+      {text:'Now include the frame, crate and cable together. The pad and cable interactions cancel internally. This gives the same bench reading in a single equation.',math:String.raw`R-(4.00+6.00)\,\mathrm{kg}\,g=0`},
+      {text:'Moving the cable support outside that system leaves the crate balance unchanged. The cable now supplies 18.0 N from outside. The bench reading drops to 80.0 N while the inner pad still reads 40.8 N.'},
+    ],check:'If the frame winch pulls with 58.8 N, the pad just unloads while the bench still carries the full weight. Increasing the pull further would require checking the loss of contact.'},
   ],
   practice:[
     {kind:'number',label:'Vertical acceleration, upward positive',unit:'m/s²',value:-1.8,abs:0.01,

@@ -14,6 +14,7 @@ export default {
     'Resolve signed force along a direction of motion.',
     'Use slices to express length, area and volume.',
     'Integrate polynomials and interpret a weighted mean.',
+    'A 2 N force acts 0.30 m from a hinge, perpendicular to its arm. If the same moment comes from twice the arm, what force is needed? The product must still be 0.60 N·m.',
   ],
   workshop: '06-02',
   sections: [
@@ -132,6 +133,30 @@ export default {
       ],
       check:
         'The template becomes narrower toward the top. Its mass center should lie below the midheight of 2 cm.',
+    },
+    {
+      title: 'How far should a sampler reach?',
+      prompt:
+        'A 300 mm strip carries a powder deposit with mass per length λ(x) = λ₀(1 − x/L)², where L is the strip length, λ₀ > 0 and x starts at the heavy end. A sampler removes everything from 0 to a. Would stopping at the deposit’s mass center collect 75% of its mass? Find the required reach.',
+      steps: [
+        {
+          text: 'Each strip dx contributes λ(x) dx. Use u = x/L to put every limit on the same scale. The unknown density multiplier appears in both mass and first moment.',
+          math: String.raw`M=\lambda_0L\int_0^1(1-u)^2\,du=\frac{\lambda_0L}3`,
+        },
+        {
+          text: 'Weight each strip by its position to find the balance point. The dimensionless integral is 1/2 − 2/3 + 1/4.',
+          math: String.raw`\bar x=\frac{\lambda_0L^2}{M}\int_0^1u(1-u)^2\,du=\frac L4=75\,\mathrm{mm}`,
+        },
+        {
+          text: 'For collection, count all the mass up to a and divide by the total. This defines a function of the stop position.',
+          math: String.raw`F(a)=\frac1M\int_0^a\lambda(x)\,dx=1-(1-a/L)^3,\quad 0\le a\le L`,
+        },
+        {
+          text: 'At 75 mm the sampler collects 1 − (3/4)³ = 57.8125%. Set the remaining fraction to 1/4. The required reach is L times one minus the cube root of 1/4, about 111.012 mm.',
+        },
+      ],
+      check:
+        'Differentiating F gives λ(a)/M, which is positive inside the strip. The target has one solution. If a speck is chosen in proportion to mass, F(a) is also the probability that its position is at most a.',
     },
   ],
   practice: [
@@ -306,7 +331,7 @@ export default {
         text: 'Divide moment by the 1.20 m latch arm. Required force is 10.677 kN, beyond the model limit. Vented force on the hatch is 10594.8 N at depth 1.120 m. The vented latch demand is 6.357 kN.',
       },
       {
-        text: 'Uniform gas pressure adds force over area 1.08 m² at the midpoint. Its latch demand is half its force. With p₀ in pascals, solve the linear inequality below.',
+        text: 'The uniform gas contribution acts at midheight, 0.60 m below the hinge. The water contribution acts 0.72 m below it. Adding gas pressure raises the total force while shortening its effective lever arm. The latch must resist half the uniform gas force in addition to the vented demand. With p₀ in pascals, solve the linear inequality below.',
         math: String.raw`6356.88+0.54p_0\le10000,\qquad p_0\le6746.52\ \mathrm{Pa}\ \text{(approximately)}`,
       },
       {
@@ -315,6 +340,11 @@ export default {
     ],
   },
   readings: [
+    {
+      title: 'Penn State STAT 414, Lesson 14 · Continuous Random Variables',
+      url: 'https://online.stat.psu.edu/stat414/Lesson14',
+      lookFor: 'Compare a weighted mean with the upper limit needed to accumulate a given fraction.',
+    },
     {
       title: 'OpenStax Calculus Volume 2, §2.5 · Physical Applications',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-5-physical-applications',

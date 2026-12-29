@@ -14,6 +14,7 @@ export default {
     'Read angles in radians and identify a complete period.',
     'Differentiate sine, cosine, tangent and secant.',
     'Change variables in a definite integral and use integration by parts.',
+    'Reduce cos² θ to a constant plus a cosine before integrating. At θ = 0 your expression must give 1 and at π/2 it must give 0.',
   ],
   workshop: '07-04',
   sections: [
@@ -28,7 +29,7 @@ export default {
           text: 'Now u equal to cosine turns the expression into a polynomial times negative du. An odd power of cosine works in the opposite direction. Save cosine, let u equal sine and keep the positive sign.',
         },
         {
-          text: 'An integer power of zero counts as even. If both powers are even, neither substitution removes the square root. Start with half-angle identities from the double-angle formula.',
+          text: 'Assume nonnegative integer exponents. Zero is even. Two zero exponents leave the constant 1. For all other even pairs the simple substitutions leave a square root. Start with half-angle identities from the double-angle formula.',
           math: String.raw`\sin^2 x=\frac{1-\cos 2x}{2},\qquad\cos^2 x=\frac{1+\cos 2x}{2}`,
         },
         {
@@ -70,7 +71,7 @@ export default {
           math: String.raw`\begin{aligned}2\sin A\sin B&=\cos(A-B)-\cos(A+B)\\2\sin A\cos B&=\sin(A+B)+\sin(A-B)\end{aligned}`,
         },
         {
-          text: 'Over one full turn a nonzero integer harmonic of angle averages to zero. Its square averages to one half. A partial turn or nonuniform speed can invalidate a time-average shortcut.',
+          text: 'Over one full turn, A cos(nθ + φ) or A sin(nθ + φ) has mean zero for any nonzero integer n. Its mean square is A²/2. A partial turn or nonuniform speed can invalidate a time-average shortcut.',
         },
         {
           text: 'For uniform angular speed the time mean equals the angle mean. Root mean square, or RMS, first squares the signal, then averages, then takes the nonnegative square root. It retains the original unit.',
@@ -117,7 +118,7 @@ export default {
     {
       title: 'The odd secant left over',
       prompt:
-        'Find an antiderivative of secant cubed between −π/2 and π/2. Neither an even power of secant nor a tangent is supplied.',
+        'Find an antiderivative of secant cubed on the open interval −π/2 < x < π/2. Neither an even power of secant nor a tangent is supplied.',
       steps: [
         {
           text: 'Use the previous week’s product rule in reverse. Call the integral I and choose u equal to secant and dv equal to secant squared times dx.',
@@ -134,6 +135,29 @@ export default {
       ],
       check:
         'At zero the derivative of the first half-term is 1/2 and that of the logarithmic half-term is 1/2. Together they recover sec³ 0 = 1.',
+    },
+    {
+      title: 'Should the vibration monitor flag this revolution?',
+      prompt:
+        'A pickup reads x = 6 cos θ mm over one forward revolution in 1 s. The shaft lingers near the extreme readings. Its measured timing law is dt/dθ = (1 + 0.5 cos 2θ)/(2π) seconds per radian. A monitor flags time RMS above 4.50 mm. Would an average over equally spaced angles give the same decision?',
+      steps: [
+        {
+          text: 'The time per radian is always positive. Integrating it over a full turn gives 1 s because the doubled frequency has zero mean. Weight each squared reading by the time spent there.',
+          math: String.raw`\frac{x_{\rm rms}^2}{\mathrm{mm}^2}=\frac{36}{2\pi}\int_0^{2\pi}\cos^2\theta\,(1+\tfrac12\cos 2\theta)\,d\theta`,
+        },
+        {
+          text: 'Set c = cos 2θ. The square of the pickup signal introduces the same harmonic as the timing law. Keep the product before averaging.',
+          math: String.raw`\frac{1+c}{2}\left(1+\frac c2\right)=\frac12+\frac34c+\frac14c^2`,
+        },
+        {
+          text: 'Over angle, c has mean zero and c² has mean one half. The time mean square is 36(1/2 + 1/8) = 22.5 mm². The RMS is 4.743 mm, so the monitor flags this turn.',
+        },
+        {
+          text: 'Giving every angle equal weight leaves 18 mm² and an RMS of 4.243 mm. That shortcut misses the flag.',
+        },
+      ],
+      check:
+        'At θ = 0 and π the pickup magnitude is greatest and each small angular interval takes three times as long as it does at π/2. The larger time RMS has the expected direction.',
     },
   ],
   practice: [

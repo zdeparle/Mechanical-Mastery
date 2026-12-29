@@ -9,7 +9,7 @@ export default {
     'Use an acceleration history and two initial conditions to predict the closest approach to a limit.',
     'Separate a measured average from an estimate of motion between samples.',
   ],
-  needs:['Subtraction with signed numbers and conversion between mm and m','The power rule for a derivative and a definite integral'],
+  needs:['Subtraction with signed numbers and conversion between mm and m','The power rule for a derivative and a definite integral','A sensor moves from +15 mm to −5 mm in 0.10 s. What is the signed average velocity? Subtract final minus initial first. The result should be −0.20 m/s.'],
   workshop:'02-02',
   sections:[
     {title:'What the encoder knows',steps:[
@@ -45,6 +45,12 @@ export default {
       {text:'The measured increase of 1.2 mm over 0.20 s gives +6.0 mm/s. Opposite errors allow the actual increase to range from 1.0 to 1.4 mm.'},
       {text:'Every allowed average is positive. A brief reversal inside the window would still fit the two readings. For a constant-acceleration model the interval also bounds the instantaneous velocity at 1.00 s.',math:String.raw`5.0\leq \bar v/(\mathrm{mm/s})\leq 7.0`},
     ],check:'The bounds describe measurement error in the window average. The extra claim at the midpoint needs a motion model.'},
+    {title:'Which order keeps the carriage clear?',prompt:'Take right as positive along a fixed rail. A carriage starts at x = 0 with velocity −0.40 m/s. It has one second of +1.20 m/s² acceleration and one second of coasting, in either order. A schedule qualifies if x stays at or above −0.30 m. Compare their final velocities, final positions and closest approaches to the limit.',steps:[
+      {text:'Both schedules add the same positive velocity. The order matters for position because an early change in velocity persists into the next interval.',math:String.raw`v_f=-0.40\,\mathrm{m/s}+(1.20\,\mathrm{m/s^2})(1\,\mathrm s)=+0.80\,\mathrm{m/s}`},
+      {text:'During the accelerating second, measure time τ from its start. Velocity reaches zero after one third of a second. Integrate until that turn, then to the end of the accelerating interval.',math:String.raw`\Delta x(\tau)=(-0.40\,\mathrm{m/s})\tau+(0.60\,\mathrm{m/s^2})\tau^2`},
+      {text:'Accelerate first. The minimum position is −0.0667 m. By one second the carriage has reached +0.20 m. Coasting at +0.80 m/s puts it at +1.00 m. This schedule qualifies.'},
+      {text:'Coast first. The carriage starts the accelerating interval at −0.40 m and reaches −0.4667 m before turning. The final position is −0.20 m. This schedule fails even though its last reading is acceptable.'},
+    ],check:'Shifting the velocity increase earlier by one second adds (1.20 m/s)(1 s) = 1.20 m to the final position. That matches the difference between the two schedules.'},
   ],
   practice:[
     {kind:'number',label:'Signed acceleration',unit:'m/s²',value:-2.5,abs:0.005,
@@ -87,7 +93,7 @@ export default {
   ],
   assignment:{
     title:'Audit the travel limit on a camera dolly',
-    brief:'A virtual camera dolly must stay at or below x = 5.00 m to keep a marker in view. It begins at x = 0.30 m. At times 0, 2, 5, 6 and 8 s the recorded velocities are 0, +2.4, −1.2, −1.2 and 0 m/s respectively. Assume linear velocity between samples and exact times and starting position. For a second pass allow every velocity reading to differ independently from the true value by up to 0.06 m/s, including both endpoints.',
+    brief:'A virtual camera dolly must stay at or below x = 5.00 m to keep a marker in view. It begins at x = 0.30 m. Take increasing x as positive in the fixed laboratory frame. At times 0, 2, 5, 6 and 8 s the recorded velocities are 0, +2.4, −1.2, −1.2 and 0 m/s respectively. Assume linear velocity between samples and exact times and starting position. For a second pass allow every velocity reading to differ independently from the true value by up to 0.06 m/s, including both endpoints.',
     deliverables:[
       'Give acceleration and signed displacement on each segment of the nominal run. Include the position at every sample and at every interior reversal.',
       'Report the peak position and its time, final displacement and total travel. Would checking position only at the sample times catch a violation?',

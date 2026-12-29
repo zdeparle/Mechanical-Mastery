@@ -4,7 +4,7 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 export default {
   title:'Where does the rotor give up energy and get it back?',
   question:'A drive reaches exactly the predicted final speed. Does its energy balance also close over each sector of one indexed move?',
-  predict:'Predict the signs of two successive energy residuals if an unmodeled elastic follower first stores energy from the rotor and then returns it.',
+  predict:'Define the residual as the observed change in rotor kinetic energy minus the net work predicted by the model. A spring missing from the model stores energy in one sector and returns it in the next. Predict the sign of each residual.',
   context:[
       t('The simulated rotor turns positively about a fixed axis. Its only modeled resisting torque has constant magnitude 0.080 N·m. The drive column gives mean applied torque with respect to angle over each sector. Speeds are positive at all boundaries.'),
       t('First identify rotor inertia from the first two sectors, which have no other loads. Then freeze that value. For each later sector compare the observed change of rotational kinetic energy with the modeled angular work.',String.raw`W_j=(\bar\tau_j-0.080)(\theta_b-\theta_a),\quad R_j=\tfrac12 I(\omega_b^2-\omega_a^2)-W_j`),

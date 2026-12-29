@@ -9,7 +9,7 @@ export default {
     'Combine energy with angular momentum to find the turning radii of an orbit.',
     'Test a closest-approach requirement against a bounded speed error.',
   ],
-  needs:['Work from a force integral and a chosen energy zero','Inward acceleration on a circle','Angular momentum about a fixed center'],
+  needs:['Work from a force integral and a chosen energy zero','Inward acceleration on a circle','Angular momentum about a fixed center','A velocity has 3 km/s radially outward and 4 km/s transverse. Use 5 km/s for kinetic energy. Only the transverse component enters angular momentum about the center.'],
   workshop:'06-04',
   sections:[
     {title:'Distance from the center matters',steps:[
@@ -47,6 +47,12 @@ export default {
       {text:'Each body travels on a circle of radius d/2, while the force depends on the full separation d. Both share one angular speed.',math:String.raw`\omega^2\frac{d}{2}=\frac{GM}{d^2}\quad\Rightarrow\quad \omega^2=\frac{2GM}{d^3}`},
       {text:'The actual period is 1/√2 times the fixed-center prediction. In the exact two-body relative orbit the gravitational parameter is G times the sum of the masses.'},
     ],check:'When one mass becomes negligible the parameter approaches GM for the dominant mass and the test-body model returns.'},
+    {title:'Is the recorder really at closest approach?',prompt:'At radius 3200 km a probe measures outward radial speed 600 m/s and transverse speed 1000 m/s in a fixed planet-centered frame. The planet has radius 1800 km and μ = 3.20 × 10¹² m³/s². Assume only spherical gravity. The transverse speed matches local circular speed. Could this be a circular orbit? Find both turning radii and the minimum altitude.',steps:[
+      {text:'The radial speed is nonzero, so the probe is already moving away from its nearest point. Both components carry energy, but only transverse speed contributes to angular momentum about the planet.',math:String.raw`\begin{aligned}\varepsilon&=\tfrac12(v_r^2+v_\perp^2)-\mu/r=-320000\,\mathrm{J/kg}\\ \ell&=rv_\perp=3.20\times10^9\,\mathrm{m^2/s}\end{aligned}`},
+      {text:'Negative energy gives a bound orbit. At either turning point vᵣ = 0. Multiply the energy equation there by the square of the unknown radius R.',math:String.raw`\varepsilon R^2+\mu R-\tfrac12\ell^2=0`},
+      {text:'Use b = R/(1000 km) to keep the coefficients small. Substitution yields two positive roots.',math:String.raw`b^2-10b+16=(b-2)(b-8)=0`},
+      {text:'The radii are 2000 km and 8000 km. Both lie outside the body, and the recorded point lies between them. Minimum altitude is 200 km. Matching one velocity component hid a large change in radius.'},
+    ],check:'The semimajor axis from the two radii is 5000 km. Independently, −μ/(2ε) gives the same length. Reversing the radial velocity would put the probe on its inward leg with unchanged turning radii.'},
   ],
   practice:[
     {kind:'number',label:'Local gravitational acceleration magnitude',unit:'m/s²',value:4,abs:0.01,

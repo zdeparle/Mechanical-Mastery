@@ -142,3 +142,17 @@ test('a copied speed limit keeps the exact endpoint across units and a smaller t
   await expect(box).toHaveValue(printed)
   await fit(p,'belt speed units')
 })
+
+test('a camera speed entered in millimeters per second reaches the drive limit exactly',async({page:p})=>{
+  await p.setViewportSize({width:360,height:780})
+  await p.goto('/reference/02-04#calculator')
+  await typeAnswer(p,'Velocity at ¼ time','0.65 m/s')
+  await typeAnswer(p,'Velocity at ¾ time','0.65 m/s')
+  await typeAnswer(p,'Velocity at ½ time','700 mm/s')
+  await expect(p.getByText(/Both speed and acceleration stay inside the drive limits/).first()).toBeVisible()
+  await typeAnswer(p,'Velocity at ½ time','0.7000000001 m/s')
+  await expect(p.getByText(/unrounded peak exceeds/)).toBeVisible()
+  await typeAnswer(p,'Velocity at ½ time','2.52 km/h')
+  await expect(p.getByText(/Both speed and acceleration stay inside the drive limits/).first()).toBeVisible()
+  await fit(p,'camera speed limit')
+})

@@ -14,6 +14,7 @@ export default {
     'Work with partial sums and the tail of a geometric series.',
     'Evaluate improper integrals of powers and logarithmic substitutions.',
     'Solve inequalities for a positive integer.',
+    'Compare the first four terms of 1/n and 1/n². The second list is smaller. Which list would need a finite total to put an upper bound on both? A ceiling on the larger list would cover the smaller one too.',
   ],
   workshop: '12-03',
   sections: [
@@ -27,7 +28,11 @@ export default {
           text: 'Changing finitely many finite terms changes the sum by a finite amount and preserves convergence behavior. This lets you work on a tail where a sign or monotonicity condition first becomes true.',
         },
         {
-          text: 'For n large, suppose 0 ≤ aₙ ≤ bₙ. A finite sum of the larger terms bounds the smaller partial sums. If the smaller series diverges, the larger one must diverge too.',
+          text: 'Suppose 0 ≤ aₙ ≤ bₙ from index N onward. If the b-series converges, the entire b-tail gives one finite bound for every partial sum of the a-tail. The a-series then converges. Equivalently, divergence of the smaller series forces divergence of the larger.',
+          math: String.raw`\sum_{n=N}^M a_n\le\sum_{n=N}^M b_n\le\sum_{n=N}^\infty b_n<\infty\qquad(M\ge N)`,
+        },
+        {
+          text: 'A separate finite number for each M would be too weak. Take aₙ = bₙ = 1/n. Every finite comparison holds, yet no single ceiling contains all the partial sums.',
         },
         {
           text: 'When a direct inequality is awkward, divide by a known positive comparison sequence. If the quotient approaches a finite, strictly positive number, eventual upper and lower constant multiples force the same convergence behavior.',
@@ -127,6 +132,29 @@ export default {
       ],
       check:
         'Taking the limiting ratio of zero as the current ratio would count only the first omitted term and miss the remaining positive terms.',
+    },
+    {
+      title: 'Does the tail bound ask for an extra term?',
+      prompt:
+        'Successive positive corrections to a length are 8/[n(n + 1)] nm, starting at n = 1. The omitted length may be at most 0.50 nm. Find the first count certified by the integral-test upper bound using this expression, then the first count that actually suffices.',
+      steps: [
+        {
+          text: 'The continuous extension is positive and decreasing for x ≥ 1. For each omitted integer n, the area on [n − 1, n] is at least the height at n times one. Sum those areas.',
+          math: String.raw`R_N\le\int_N^\infty\frac{8\,dx}{x(x+1)}\,\mathrm{nm}=8\ln\!\left(\frac{N+1}N\right)\mathrm{nm}`,
+        },
+        {
+          text: 'Partial fractions give the difference of the logarithms of x and x + 1. Their difference tends to zero. At N = 15 the bound is 0.51631 nm. At 16 it is 0.48500 nm. The decreasing bound first certifies 16.',
+        },
+        {
+          text: 'Now split the discrete terms before sending the last index M to infinity. The adjacent fractions cancel exactly.',
+          math: String.raw`\sum_{n=N+1}^M\left(\frac8n-\frac8{n+1}\right)=\frac8{N+1}-\frac8{M+1}`,
+        },
+        {
+          text: 'The true tail is 8/(N + 1) nm. Fifteen terms leave exactly 0.50 nm, and fourteen leave about 0.53333 nm. The integral estimate cost one extra term.',
+        },
+      ],
+      check:
+        'A bound above the allowance leaves the decision open. Here the exact calculation settled it. If the requirement were strictly less than 0.50 nm, the count would change.',
     },
   ],
   practice: [

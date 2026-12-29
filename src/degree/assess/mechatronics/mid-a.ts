@@ -1,0 +1,196 @@
+import type {Assessment} from '../../types'
+
+export default {
+  id:'mid-a', title:'Mechatronics · Midterm A', minutes:100,
+  description:'Follow a command from the encoder to a driven camera head. Check timing, conversion and the signs of mechanical and electrical power.',
+  questions:[
+    {week:'01',task:{
+      kind:'number',
+      prompt:'A camera head uses a reducer with 15 motor revolutions per output revolution and a decoder delivering 2400 signed counts per motor revolution. At count 18 400 the head reads +23°. Increasing count turns the head in the negative direction. Neglect backlash and wrapping. What signed angle corresponds to count 21 100?',
+      label:'Head angle', unit:'°', value:-4, abs:0.002,
+      slips:[
+        {value:50,feedback:'The count has increased but the stated output coordinate falls with increasing count.'},
+        {value:-27,feedback:'This is the relative motion. Include the angle at the reference count.'},
+      ],
+      hint:'Establish the change in angle per decoded count before using the reference pair.',
+      solution:[
+        {text:'Find the signed scale at the head.',math:String.raw`s=-360^\circ/(15\cdot2400)=-0.010^\circ/\mathrm{count}`},
+        {text:'Apply it only to the count difference.',math:String.raw`\theta=23^\circ+s(21100-18400)=-4^\circ`},
+      ],
+      check:'The shift is 27°, less than one twelfth of an output revolution.',
+    }},
+    {week:'02',task:{
+      kind:'number',
+      prompt:'A simulated timer increments once per 12 peripheral cycles at a 48 MHz peripheral clock. It visits 0 through TOP inclusively and then restarts. What integer TOP gives exactly 2.5 kHz restart events?',
+      label:'TOP value', unit:'', value:1599, abs:0,
+      slips:[
+        {value:1600,feedback:'This is the number of count intervals in one period. The register sequence begins at zero.'},
+        {value:19199,feedback:'That setting treats each peripheral cycle as a timer tick. Apply the clock division first.'},
+      ],
+      hint:'Write the event period in ticks of the divided clock.',
+      solution:[
+        {text:'Convert clock cycles to counter ticks.',math:String.raw`f_t=48\,000\,000/12=4\,000\,000\ \mathrm{Hz}`},
+        {text:'Allow one interval per displayed state.',math:String.raw`\mathrm{TOP}+1=4\,000\,000/2500=1600`},
+      ],
+      check:'The divided tick lasts 0.25 microseconds and 1600 intervals last 400 microseconds.',
+    }},
+    {week:'03',task:{
+      kind:'choice',
+      prompt:'Each adjacent quadrature sample is guaranteed to differ by at most two valid transitions. Positive motion follows 00, 10, 11, 01, 00. A pair of samples jumps from 10 directly to 01. No direction bit or additional timestamps exist. How should that increment be handled?',
+      correct:3,
+      options:[
+        {text:'Record +2 because the transition ends at 01.',feedback:'The same end code is reached by the negative path through 00.'},
+        {text:'Record −2 because both input bits changed.',feedback:'The path through 11 is equally compatible with the two observations.'},
+        {text:'Record zero because the channels disagree.',feedback:'The start and end states differ. Zero would silently discard evidence of motion or input error.'},
+        {text:'Flag an ambiguous increment and retain the two observations.',feedback:'Two valid transitions in either direction give the observed pair.'},
+      ],
+      hint:'List all paths allowed by the bound from the observed start to the observed finish.',
+      solution:[
+        {text:'The positive path is 10 → 11 → 01. The negative path is 10 → 00 → 01.'},
+        {text:'The next position update needs independent direction evidence or a new reference. An unqualified signed count is unsupported.'},
+      ],
+      check:'A bound of one valid transition per sample would turn this pair into a definite violation of the sampling assumptions.',
+    }},
+    {week:'04',task:{
+      kind:'number',
+      prompt:'A multiplexed converter input changes from 2.9 to 0.5 V. Model the sample capacitor as a single RC with total resistance 15 kΩ and capacitance 40 pF. Find the minimum continuous acquisition time to reduce the absolute error to 1.2 mV. Ignore quantization and charge injection.',
+      label:'Acquisition time', unit:'μs', value:.6*Math.log(2000), abs:0.005,
+      slips:[
+        {value:0.6,feedback:'One time constant still leaves about 37% of the original step.'},
+        {value:3,feedback:'Five time constants leave about 16 mV for this step. Use the specified absolute tolerance.'},
+      ],
+      hint:'Find the residual fraction of the original step that the tolerance allows.',
+      solution:[
+        {text:'Compute the time constant and initial error.',math:String.raw`\tau=15\,000(40\cdot10^{-12})=0.6\ \mu\mathrm s,\quad e_0=2.4\ \mathrm V`},
+        {text:'Solve the exponential inequality at equality.',math:String.raw`t=\tau\ln(e_0/e_{\rm lim})=0.6\ln(2.4/0.0012)=4.561\ \mu\mathrm s`},
+      ],
+      check:'A discrete acquisition register would need rounding upward to the next available time.',
+    }},
+    {week:'05',task:{
+      kind:'choice',
+      prompt:'An angle packet carries a transmit timestamp. It is received 2 ms later according to synchronized clocks, but the transmitting task may have queued a measurement for an unknown duration before transmission. Which addition directly makes the age of the physical reading at actuation observable?',
+      correct:1,
+      options:[
+        {text:'A running packet number and a longer queue.',feedback:'Sequence reveals ordering and losses. It does not identify when the sampled angle was captured.'},
+        {text:'A capture timestamp and an actuation timestamp on a common bounded clock basis.',feedback:'These events bracket transport, queue residence and the wait for the applying update.'},
+        {text:'A record of the payload size and the peak wire speed.',feedback:'Wire duration excludes time waiting before serialization and after receipt.'},
+        {text:'A transmit checksum together with the original transmit timestamp.',feedback:'Integrity and departure time do not bound earlier sampling delay.'},
+      ],
+      hint:'Mark the two events whose separation changes the age of the actual reading.',
+      solution:[
+        {text:'Age is defined at use, measured from physical acquisition.',math:String.raw`a=t_{\rm apply}-t_{\rm capture}`},
+        {text:'Transport contributes only one portion. Capture and application timestamps on a common time base let the reviewer include all the waiting intervals.'},
+      ],
+      check:'The remaining uncertainty in clock alignment belongs in the reported age interval.',
+    }},
+    {week:'06',task:{
+      kind:'number',
+      prompt:'At one instant a permanent-magnet DC motor rotates at +100 rad/s and draws +3 A. Current is increasing at 500 A/s. Given R = 1.2 Ω, L = 4 mH and back-emf constant 0.080 V·s/rad, find the required signed terminal voltage under the passive motor convention.',
+      label:'Terminal voltage', unit:'V', value:13.6, abs:0.01,
+      slips:[
+        {value:11.6,feedback:'A steady-current model misses the inductive voltage during the ramp.'},
+        {value:9.6,feedback:'A positive rate of current needs an added positive inductive drop.'},
+      ],
+      hint:'Write one loop balance using the measured current and its rate at the same instant.',
+      solution:[
+        {text:'The three contributions have different origins.',math:String.raw`Ri=3.6\ \mathrm V,\quad k_e\omega=8.0\ \mathrm V,\quad L\dot i=2.0\ \mathrm V`},
+        {text:'Sum the drops for a positive supply voltage.',math:String.raw`v=3.6+8+2=13.6\ \mathrm V`},
+      ],
+      check:'The 40.8 W input splits into 10.8 W of copper loss, 24 W of conversion and 6 W of increasing magnetic energy.',
+    }},
+    {week:'07',task:{
+      kind:'number',
+      prompt:'A bipolar bridge alternates +24 and −24 V at the terminals of a motor with 1.5 Ω winding resistance. Back emf remains +9 V. In periodic steady operation, what percentage of the period should use the positive state to maintain a mean current of +2 A? Neglect switch losses.',
+      label:'Positive duty', unit:'%', value:75, abs:0.02,
+      slips:[
+        {value:50,feedback:'That duty applies zero average voltage in a bipolar bridge. It would give 12 V only with a zero lower state.'},
+        {value:25,feedback:'This is the fraction in the negative state. Check which polarity is requested.'},
+      ],
+      hint:'Average the complete motor equation over one period. The net change in periodic current vanishes.',
+      solution:[
+        {text:'The motor requires a mean terminal voltage of 12 V.',math:String.raw`\bar v=9+1.5(2)=12\ \mathrm V`},
+        {text:'Average the two signed bridge states.',math:String.raw`24D-24(1-D)=12,\qquad D=0.75`},
+      ],
+      check:'A 75% positive interval contributes 18 V and the negative interval subtracts 6 V.',
+    }},
+    {week:'01',task:{
+      kind:'choice',
+      prompt:'A controller log shows agreement between target and motor encoder within one count on a reducer with possible lost motion. The written requirement concerns the actual pointing angle after approaching from either direction. Which test addresses that requirement?',
+      correct:2,
+      options:[
+        {text:'Increase the number of displayed digits in the motor-angle log.',feedback:'More display precision does not observe motion beyond the reducer.'},
+        {text:'Repeat a motor-side calibration while approaching from one side.',feedback:'A one-sided motor check cannot resolve direction-dependent lost motion at the output.'},
+        {text:'Measure the output with an independent angular reference during approaches from both directions.',feedback:'The observation is at the required coordinate and exercises the direction change.'},
+        {text:'Integrate commanded motor velocity and compare it with the motor encoder.',feedback:'Both quantities concern the input side and can agree even when the output has not moved.'},
+      ],
+      hint:'Identify the mechanical interfaces between the feedback point and the acceptance coordinate.',
+      solution:[
+        {text:'An encoder upstream of the reducer measures input rotation. Reversal can absorb input motion before the output responds.'},
+        {text:'Place the independent reference at the head, synchronize its data and compare final angles for opposite approaches to each target.'},
+      ],
+      check:'Report the reference uncertainty alongside any observed directional difference.',
+    }},
+    {week:'03',task:{
+      kind:'number',
+      prompt:'A 12-bit unsigned count register wraps modulo 4096. Consecutive readings 27 and 4071 are 25 ms apart. Fewer than 200 signed counts of net motion are possible in that interval. With 2600 decoded counts per revolution, find the signed mean rotational speed.',
+      label:'Mean speed', unit:'rpm', value:-48, abs:0.05,
+      slips:[
+        {value:48,feedback:'The short path crosses zero toward lower counts. Preserve the signed direction.'},
+        {value:4044*60/(.025*2600),feedback:'The apparent change exceeds the physical bound. Test a one-wrap correction.'},
+      ],
+      hint:'Find the unique difference within the allowed interval before converting to speed.',
+      solution:[
+        {text:'Subtract the modulus once.',math:String.raw`\Delta c=4071-27-4096=-52`},
+        {text:'Convert the fraction of a revolution to revolutions per minute.',math:String.raw`\bar n=(-52/2600)(60/0.025)=-48\ \mathrm{rpm}`},
+      ],
+      check:'The observed motion occupies only 2% of one revolution. The count bound eliminates all other wrap interpretations.',
+    }},
+    {week:'05',task:{
+      kind:'number',
+      prompt:'A one-way link runs at 250 000 bits/s. Each report contains 19 payload bytes and 5 framing bytes. Each byte consumes 10 wire bits. Reports share the link with other traffic and may occupy at most 60% of wire time. What is the smallest recurring report period that meets this limit? Ignore gaps and scheduling jitter.',
+      label:'Minimum period', unit:'ms', value:1.6, abs:0.001,
+      slips:[
+        {value:0.96,feedback:'This is wire duration at continuous use. Reserve the unallocated portion of each period.'},
+        {value:190/.6/250,feedback:'Framing bytes occupy the same wire time as payload.'},
+      ],
+      hint:'Find the duration of a complete report, then express utilization as duration over period.',
+      solution:[
+        {text:'Serialize all transmitted bytes.',math:String.raw`t_w=(19+5)10/250\,000=0.96\ \mathrm{ms}`},
+        {text:'Solve the utilization constraint.',math:String.raw`t_w/T\le0.60\quad\Longrightarrow\quad T\ge1.60\ \mathrm{ms}`},
+      ],
+      check:'At 625 reports per second the stream consumes 150 000 bits/s, exactly its share.',
+    }},
+    {week:'06',task:{
+      kind:'choice',
+      prompt:'A motor at positive speed has a steady current of −2 A, back emf +8 V and terminal voltage +6 V. Use the passive sign convention with current entering the positive terminal. Winding resistance is 1 Ω and mechanical losses are neglected. Which power statement is consistent?',
+      correct:0,
+      options:[
+        {text:'The shaft supplies 16 W, of which 4 W heats the winding and 12 W leaves the terminals.',feedback:'Back emf times current is −16 W and electrical input is −12 W. The positive loss closes the balance.'},
+        {text:'The terminals supply 12 W and the shaft receives 8 W after copper loss.',feedback:'The current leaves the positive terminal. Terminal power enters with a negative sign.'},
+        {text:'The shaft supplies 12 W and the terminals export 16 W.',feedback:'This would require the copper resistance to generate power.'},
+        {text:'The winding stores all 16 W of braking power in its magnetic field.',feedback:'Steady current means constant stored magnetic energy.'},
+      ],
+      hint:'Assign signed power to each electrical quantity before using the word braking.',
+      solution:[
+        {text:'Apply passive terminal and conversion signs.',math:String.raw`vi=-12\ \mathrm W,\quad ei=-16\ \mathrm W,\quad Ri^2=4\ \mathrm W`},
+        {text:'At steady current the −16 W conversion term plus 4 W loss gives −12 W electrical input. Mechanical power flows into the shaft.'},
+      ],
+      check:'Regeneration at the terminals alone gives no evidence that a particular supply can absorb the exported energy.',
+    }},
+    {week:'07',task:{
+      kind:'number',
+      prompt:'A 20 kHz switch applies +30 V for 40% of each cycle and 0 V otherwise. Over one cycle take the sum of resistance drop and back emf as a constant 12 V. With L = 1.5 mH, estimate the steady peak-to-peak current ripple using a piecewise-linear current model.',
+      label:'Peak-to-peak ripple', unit:'A', value:0.24, abs:0.001,
+      slips:[
+        {value:0.12,feedback:'That is half the excursion. The request is for maximum minus minimum current.'},
+        {value:0.4,feedback:'The winding inductance sees the switched voltage less the opposing 12 V.'},
+      ],
+      hint:'Determine the voltage across the inductance and the duration of one rising segment.',
+      solution:[
+        {text:'Compute the active interval and rising slope.',math:String.raw`t_+=0.4/(20\,000)=20\ \mu\mathrm s,\quad \dot i_+=(30-12)/0.0015`},
+        {text:'Apply the slope for that interval.',math:String.raw`\Delta i_{\rm pp}=12\,000(20\cdot10^{-6})=0.24\ \mathrm A`},
+      ],
+      check:'During 30 microseconds at −12 V the predicted fall is also 0.24 A, consistent with periodic operation.',
+    }},
+  ],
+} satisfies Assessment

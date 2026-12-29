@@ -14,6 +14,7 @@ export default {
     'Use the ratio and root tests on absolute values.',
     'Recognize geometric, harmonic and alternating series.',
     'Differentiate and integrate integer powers.',
+    'Differentiate 2 + 3z + 5z² + 7z³. The z² term in the derivative comes from the cubic and has coefficient 21. Track the old power as well as the new one.',
   ],
   workshop: '02-04',
   sections: [
@@ -130,6 +131,30 @@ export default {
       ],
       check:
         'The original geometric series at t = 1 has terms alternating between 1 and −1, so it diverges. Integration preserved radius one while gaining both endpoints.',
+    },
+    {
+      title: 'Build a response from a rule for its slope',
+      prompt:
+        'A dimensionless sensor model gives y(0) = 0 and y′(z) = 1 + z y(z). Derive a power series about zero. Can three nonzero terms recover y(0.5) with absolute error below 0.000080?',
+      steps: [
+        {
+          text: 'Suppose y is a power series. The starting value gives a₀ = 0. Differentiation lowers every positive power by one, while the factor z on the right raises the powers by one.',
+          math: String.raw`\sum_{k=0}^{\infty}(k+1)a_{k+1}z^k=1+\sum_{k=1}^{\infty}a_{k-1}z^k`,
+        },
+        {
+          text: 'Match constants to get a₁ = 1. For k ≥ 1, divide the coefficient on the right by k + 1. Even coefficients trace back to zero.',
+          math: String.raw`a_{k+1}=\frac{a_{k-1}}{k+1},\qquad y=z+\frac{z^3}3+\frac{z^5}{15}+\frac{z^7}{105}+\cdots`,
+        },
+        {
+          text: 'From a term of odd degree j to its successor, the magnitude ratio is |z|²/(j + 2). This tends to zero for every fixed nonzero z. The series therefore converges everywhere, and differentiation verifies the slope rule. At zero it has the required value.',
+        },
+        {
+          text: 'At z = 0.5 the first three terms give 0.54375. The first missing term has degree seven. All later ratios are at most 0.25/9. Bound the positive tail geometrically.',
+          math: String.raw`0<y(0.5)-0.54375\le\frac{(0.5)^7/105}{1-0.25/9}<0.00007654`,
+        },
+      ],
+      check:
+        'The three terms meet the tolerance. As a local check, differentiating them gives 1 + z² + z⁴/3. The first discrepancy with 1 + zy is z⁶/15, supplied by differentiating z⁷/105.',
     },
   ],
   practice: [
@@ -308,6 +333,11 @@ export default {
     ],
   },
   readings: [
+    {
+      title: 'Jiří Lebl, Notes on Diffy Qs 7.1 · Power series',
+      url: 'https://www.jirka.org/diffyqs/html/powerseries_section.html',
+      lookFor: 'Shift the powers in a derivative so coefficients can be matched at the same index.',
+    },
     {
       title: 'OpenStax Calculus Volume 2, §6.1 · Power Series and Functions',
       url: 'https://openstax.org/books/calculus-volume-2/pages/6-1-power-series-and-functions',

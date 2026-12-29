@@ -169,12 +169,14 @@ test('A complete swap of principal axes ties the two mast thresholds off the sli
   assert.ok(Math.abs(b.height - a.height - 0.5) < 1e-12)
 })
 
-test('A real manual overspeed survives a one-tick exchange at the cap', async () => {
+test('A one-tick exchange distinguishes cap roundoff from a genuine overspeed', async () => {
   const r = await loadRig('02-04')
-  for (const v1 of [0.6899999999999998, 0.69, 0.6900000000000001]) {
+  // The first three results are within a couple of floating-point steps
+  // of the cap. The last overshoot is real even though it formats as 0.7.
+  for (const [v1, pass] of [[0.6899999999999998, true], [0.69, true], [0.6900000000000001, true], [0.6900000001, false]] as const) {
     const a = { ...r.challenge!.answer, v1, v2: 0.65, v3: 0.66 }
     const b = early(r, a, false)
     assert.equal(b.v1, v1 + 0.01)
-    assert.equal(r.challenge!.check(b).pass, v1 <= 0.69)
+    assert.equal(r.challenge!.check(b).pass, pass)
   }
 })

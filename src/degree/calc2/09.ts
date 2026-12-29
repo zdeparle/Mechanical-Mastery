@@ -14,6 +14,7 @@ export default {
     'Use radians and inverse trigonometric functions with quadrant information.',
     'Differentiate parametric curves and compute their arc lengths.',
     'Integrate trigonometric products and quadratic radicals.',
+    'A radius points toward (−3, 4). Check its direction using cosine and sine. Their values are −3/5 and +4/5, so an angle in the first quadrant cannot work.',
   ],
   workshop: '04-03',
   sections: [
@@ -141,6 +142,26 @@ export default {
       ],
       check:
         'A circle through this point would have a horizontal tangent if centered at the pole. The spiral’s outward motion supplies the nonzero vertical component.',
+    },
+    {
+      title: 'Where must a radial probe stop?',
+      prompt:
+        'A probe follows the branch of a conic with focus at the pole, directrix x = 16 mm, eccentricity 1.5 and x < 16 mm. It starts at θ = 0 and sweeps counterclockwise with nonnegative radius. At what angle does it first reach the 60 mm travel limit? A spreadsheet also reports a finite point at θ = π. Is it reachable on this sweep?',
+      steps: [
+        {
+          text: 'The distance to the directrix on this side is 16 − r cos θ in millimeters. Equate the focus distance to 1.5 times that distance and isolate r.',
+          math: String.raw`r=1.5(16-r\cos\theta),\qquad r=\frac{24}{1+1.5\cos\theta}\quad\text{in mm}`,
+        },
+        {
+          text: 'At zero the radius is 9.60 mm. As θ increases toward π, cosine decreases. The positive denominator shrinks, so the first solution of r = 60 marks the limit.',
+          math: String.raw`\cos\theta=\frac{24/60-1}{1.5}=-0.4,\qquad\theta\approx113.58^\circ`,
+        },
+        {
+          text: 'The denominator reaches zero near 131.81°. The required radius grows without bound on approach. At π the spreadsheet uses r = −48 mm, which plots at (+48, 0) mm. This point lies on the other side of the directrix.',
+        },
+      ],
+      check:
+        'At the travel limit x = 60(−0.4) = −24 mm. The directrix lies 40 mm away, exactly 60/1.5. An angle alone would miss the change of branch.',
     },
   ],
   practice: [
@@ -297,7 +318,7 @@ export default {
         math: String.raw`F(u)=\frac12\left(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\right)`,
       },
       {
-        text: 'The spiral contributes 10 times the difference F(2 + π) − F(2), about 116.777 mm. The inner arc contributes 12π mm. The two radial edges are 8 mm and 8 + 10π mm.',
+        text: 'Trace the outline back to the start. The area integral already closed each sector along its rays. A tool must actually travel the two radial cuts. The spiral contributes 10 times the difference F(2 + π) − F(2), about 116.777 mm. The inner arc contributes 12π mm. The two radial edges are 8 mm and 8 + 10π mm.',
       },
       {
         text: 'Total travel is about 201.892 mm. The 200 mm allowance falls short by 1.892 mm even before any approach motion.',

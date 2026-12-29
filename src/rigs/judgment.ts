@@ -1,5 +1,5 @@
-import { choiceIndex, finite, fitLimits, nonnegative, positive, range } from './physics'
-import { control, count, eq, fmt, lerp, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { choiceIndex, finite, fitLimits, nonnegative, positive, range, transitionGap } from './physics'
+import { control, count, eq, eventGrid, fmt, lerp, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import type { Point,Values } from './types'
 
 export { fitLimits } from './physics'
@@ -100,6 +100,46 @@ export function printBudget(v:Values,t=1){
   const gap=fitLimits(nominalSlot,slotTol,width,tol,20)
   return {width,wall,required,margin:wall-required,gap}
 }
+
+// Use the existing 1e−9 mm arithmetic allowance consistently. At an exact
+// fit, subtracting two widths can leave a spurious negative table entry.
+const printRoundoff=1e-9
+const printMargin=(mm:number)=>Math.abs(mm)<=printRoundoff?0:mm
+
+/** Intersect the two clearance limits with the path budget in finished
+ * millimeters. Then undo shrinkage to distinguish a missing slider tick
+ * from a set of dimensions that cannot coexist even with continuous input. */
+function printFeedback(v:Values,t:number,need:number,margin:number,badGap:boolean){
+  const tol=v.tolerance,room=toMM(nominalSlot),slot=toMM(slotTol)
+  const lower=room+slot-.42+tol,upper=room-slot-.10-tol
+  const bestWall=(upper-tol-v.pocket)/2
+  const eps=printRoundoff
+  if(lower>upper+eps)
+    return `The two size bounds give a clearance spread of ${fmt(2*(slot+tol),10)} mm. The 0.10–0.42 mm band spans only 0.32 mm. No CAD width can fit it. Reduce the print bound to ±0.14 mm or less, then recheck the walls.`
+  if(need>bestWall+eps)
+    return `At the 0.10 mm clearance limit, the widest permissible body guarantees only ${fmt(bestWall,10)} mm per wall. The paths need ${fmt(need,10)} mm. Changing CAD width alone cannot meet both limits. Try a smaller pocket or pitch.`
+  const factor=1-v.shrink*t/100
+  const low=Math.max(cad.min,Math.max(lower,v.pocket+2*need+tol)/factor)
+  const high=Math.min(cad.max,upper/factor)
+  const first=Math.ceil((low-cad.min-eps)/cad.step)
+  const last=Math.floor((high-cad.min+eps)/cad.step)
+  const status=margin< -eps?`The path budget is short by ${fmt(-margin,10)} mm per side.`:
+    badGap?'The paths fit, but the clearance leaves the 0.10–0.42 mm band.':
+    'The path budget and width limits both pass.'
+  if(first>last){
+    const example=fmt((low+high)/2,10)
+    const slack=high-low<=eps?`Only a ${fmt(upper,10)} mm mean printed width works, with no spare margin.`:'The available interval lies between slider ticks.'
+    const action=margin>=-eps&&!badGap?'Check whether the process can really hold these bounds.':
+      `To test the model, type ${example} mm for CAD outside width at this shrinkage, or tighten the print bound.`
+    return `${status} ${slack} No 0.01 mm slider setting works. ${action}`
+  }
+  const left=fmt(cad.min+first*cad.step),right=fmt(cad.min+last*cad.step)
+  if(high-low<=eps)return status+` Only the ${left} mm slider setting meets both limits. It leaves no spare margin.`
+  if(margin>=-eps&&!badGap)return status+' Check the actual path spacing at a corner before approving the toolpath.'
+  return status+(first===last?` Only the ${left} mm slider setting meets both limits at this shrinkage.`:
+    ` At this shrinkage, the slider settings from ${left} to ${right} mm meet both limits.`)
+}
+
 const fabrication=measurementRig({
   id:'12-03',title:'Room for four perimeter paths',
   question:'The outside width fits the frame. Can the printer still leave four paths beside the electronics pocket?',
@@ -113,22 +153,26 @@ const fabrication=measurementRig({
   sources:[printing,stackRef],
   formula:eq`D=D_{\rm CAD}(1-s),\quad w_{\min}=\frac{D-t_D-P_{\max}}{2},\quad w_{\min}\ge Np`,
   symbols:'D is mean finished width, s shrink fraction, tᴅ width bound, P maximum pocket width, N whole paths and p their effective pitch. Use one length unit throughout.',
-  derive:'Start with the smallest permitted printed body and the largest centered pocket. Divide the leftover width between two walls. Compare one wall with the space consumed by the full paths. Any outside-width change also changes the sliding fit.',
+  derive:'Start with the smallest printed body and the largest centered pocket. Divide the leftover width between two walls. Compare one wall with the full paths. The widest slot and narrowest body set the loose gap. The opposite pair sets the tight gap. Changing CAD width shifts both gaps together. Their spread is twice the sum of the two size bounds.',
   counterexample:'A wider body can clear the path budget at the expense of a binding fit. A smaller path pitch may fix both constraints while increasing print time.',
   solve:(v,t)=>{
     const z=printBudget(v,t),min=toMM(z.gap.min),max=toMM(z.gap.max)
     const wall=toMM(z.wall),need=toMM(z.required),margin=toMM(z.margin)
-    const badGap=min<.1-1e-9||max>.42+1e-9
-    // Adding 1 mm to the printed width costs 1 mm of tight clearance
-    // and buys 0.5 mm per wall. Spend exactly the available fit margin.
-    const bestWall=wall+(min-.1)/2
+    const badGap=printMargin(min-.1)<0||printMargin(.42-max)<0
     const sample=(cad:number)=>printBudget({...v,cad},t)
+    const grid=eventGrid(cad.min,cad.max,Math.round((cad.max-cad.min)/cad.step),v.cad,'Current CAD width')
     return {
       metrics:[metric('width','Mean printed width','mm',toMM(z.width),5),metric('wall','Minimum wall','mm',wall,5),metric('required','Required wall','mm',need,4),metric('margin','Wall margin','mm',margin,5),metric('min','Minimum clearance','mm',min,5),metric('max','Maximum clearance','mm',max,5)],
-      plots:[plot('Changing the outside width','CAD width','mm','Margin','mm',[series('Wall paths',39.5,40.4,x=>toMM(sample(x).margin)),series('Tight clearance',39.5,40.4,x=>toMM(sample(x).gap.min)-.1),series('Loose clearance',39.5,40.4,x=>.42-toMM(sample(x).gap.max)),level('Limit',0)],v.cad)],
+      plots:[{...plot('Changing the outside width','CAD width','mm','Margin','mm',[
+        grid.trace('Wall paths',x=>printMargin(toMM(sample(x).margin))),
+        grid.trace('Tight clearance',x=>printMargin(toMM(sample(x).gap.min)-.1)),
+        grid.trace('Loose clearance',x=>printMargin(.42-toMM(sample(x).gap.max))),
+        level('Limit',0)
+      ],v.cad,Number(fmt(v.cad,6))===v.cad?undefined:{
+        by:'step',note:`The marked row uses the full CAD width of ${v.cad} mm. The table rounds the width to six decimal places.`
+      }),landmark:grid.landmark}],
       description:`At ${fmt(v.shrink*t,4)}% shrinkage, each worst-case centered wall has ${fmt(wall,5)} mm for ${v.paths} paths needing ${fmt(need,4)} mm. Clearance spans ${fmt(min,5)} to ${fmt(max,5)} mm.`,
-      feedback:need>bestWall+1e-9?`At the 0.10 mm clearance limit, the widest permissible body guarantees only ${fmt(bestWall,5)} mm per wall. The paths need ${fmt(need,5)} mm. Changing CAD width alone cannot meet both limits. Try a smaller pocket or pitch.`:
-        margin< -1e-9?`The path budget is short by ${fmt(-margin,5)} mm per side. Check a smaller pitch or a smaller pocket before widening the body.`:badGap?'The perimeter paths fit, but an allowed outside width fails the clearance band. Check both limits on the fit plot.':'The path budget and width limits both pass. Check the actual path spacing at a corner before approving the toolpath.'
+      feedback:printFeedback(v,t,need,margin,badGap)
     }
   }
 })
@@ -211,7 +255,7 @@ const validation=measurementRig({
         min<.1-1e-9?'The reference agrees, but the tight production pair lacks running clearance. Reduce the printed width or tighten its size bound.':
         max>.42+1e-9?'The loose pair permits too much play. A narrower print tolerance can help without consuming the entire hot clearance.':
         `The selected coefficient clears the gap limits. For rates entered to three decimal places, the fixture admits ${fmt(lower,3)} through ${fmt(upper,3)} µm/(m·K). The ungraded check uses the full unrounded interval plus production variation. Its minimum gap is ${fmt(toMM(z.wide.min),6)} mm. ${z.wide.min<.0001-1e-12?'That wider range can consume the running clearance.':'Check the remaining margin against the next source of error.'}`,
-      warning:v.hot>60?'The fixture data stop at 60 °C. The hotter design prediction is an extrapolation.':!q.consistent?'These service predictions use a model that disagrees with the supplied fixture.':undefined
+      warning:transitionGap(v.hot,60,v.hot+273.15)>0?'The fixture data stop at 60 °C. The hotter design prediction is an extrapolation.':!q.consistent?'These service predictions use a model that disagrees with the supplied fixture.':undefined
     }
   },
   challenge:{
@@ -223,7 +267,7 @@ const validation=measurementRig({
     review:'I use separate rates of 23 and 80 µm/(m·K). The largest discrepancy is 0.001224 mm. A CAD width of 39.90 mm gives 0.10421 to 0.39950 mm clearance. At 75 °C I use 39.89 mm and the tighter process for 0.10861 to 0.37945 mm. I would hot-soak an independent tight pair at 75 °C and measure both gap and sliding force.',
     tradeoff:'A narrower 39.89 mm part shifts the original gap range to 0.11419–0.40945 mm. With the improved process, 39.88 mm gives 0.11860–0.38940 mm. Both choices buy hot clearance at the cost of a looser cold fit and thinner walls. If I retain all coefficients consistent with the fixture, the first 39.90 mm design can fall to 0.09857 mm. Using 39.89 mm raises that minimum to 0.10856 mm.',
     check:(v,twist)=>{
-      if(v.hot!==(twist?75:60)||Math.abs(v.tolerance-(twist?.05:.08))>1e-9)
+      if(transitionGap(v.hot,twist?75:60,v.hot+273.15)!==0||Math.abs(v.tolerance-(twist?.05:.08))>1e-9)
         return {pass:false,reason:twist?'Set the hot limit to 75 °C and print bound to ±0.05 mm.':'Keep the hot limit at 60 °C and the print bound at ±0.08 mm.'}
       const z=carriageTrial(v)
       if(!z.evidence.consistent)return {pass:false,reason:'The fixed comparison fixture disagrees with the model. Check its expansion rates before changing the new part.'}

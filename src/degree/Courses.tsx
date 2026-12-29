@@ -109,7 +109,7 @@ function Outline({course:c}:{course:Course}){
       <aside className="head-rule stack">
         <h2>How to study</h2>
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
-        <p className="caption">A week groups several study sessions. Each open week includes readings, examples, practice and an application.</p>
+        <p className="caption">Each week includes readings, worked examples, practice and an assignment. Plan several study sessions.</p>
         {investigations.some(r=>r.course===c.id)&&<Link href="#investigations">Data investigations</Link>}
         {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
         <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
@@ -167,7 +167,8 @@ function Sequence(){
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
         <Tag>Eight terms</Tag><h2>Course index</h2>
-        <p>{weeks.length} weekly {weeks.length===1?'unit is':'units are'} open across {courses.filter(c=>available(c.id)).length} courses. The full plan includes {courses.length} subjects. Planned subjects show where the sequence leads.</p>
+        <p>Follow {courses.length} subjects over eight terms. Each subject has {weeksInTerm} weekly lessons, four data investigations and a take-home assignment every week.</p>
+        <p>See how the courses come together in <Link href={href('capstone1','01')}>a scanner for engineering drawings</Link>. Develop the design, then <Link href={href('capstone2','01')}>test the assembled system</Link> using simulated records.</p>
         <label className="field">Find a subject<input type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(10)}}/></label>
         {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found · {passages.length} reading {passages.length===1?'match':'matches'}</small>}
         {q&&<button type="button" className="link" onClick={()=>{search('');show(10)}}>Clear search</button>}

@@ -45,7 +45,7 @@ add('volume', [1,'m³'],[1e-3,'L|l|liters|litres|dm³'],[1e-6,'mL|ml|cm³|cc'],[
 add('volume per time', [1,'m³/s'],[1e-3,'L/s|l/s'],[1e-3/60,'L/min|l/min|LPM'],[1e-6,'mL/s|cm³/s'],[1/3600,'m³/h'])
 add('second moment of area', [1,'m⁴'],[1e-12,'mm⁴'],[1e-8,'cm⁴'])
 add('time', [1,'s|sec|seconds|second'],[1e-3,'ms'],[1e-6,'μs'],[60,'min|minute|minutes'],[3600,'h|hr|hours'])
-add('angle', [1,'rad|radian|radians'],[Math.PI/180,'°|deg|degree|degrees'],[2*Math.PI,'rev|turns|turn'])
+add('angle', [1,'rad|radian|radians'],[.001,'mrad|milliradian|milliradians'],[1e-6,'μrad|microradian|microradians'],[Math.PI/180,'°|deg|degree|degrees'],[2*Math.PI,'rev|turns|turn'])
 add('angular speed', [1,'rad/s'],[Math.PI/180,'°/s|deg/s'],[2*Math.PI/60,'rpm|RPM|rev/min'],[2*Math.PI,'rev/s|rps'])
 add('angular acceleration', [1,'rad/s²'],[Math.PI/180,'°/s²|deg/s²'],[2*Math.PI,'rev/s²'],[Math.PI/30,'rpm/s|RPM/s|rev/(min·s)'])
 add('viscous coefficient', [1,'N·s/m'],[1e3,'kN·s/m'])
@@ -336,13 +336,26 @@ export function unitDetails(unit:string) {
   return entry ? {key,...entry} : undefined
 }
 
-// Preserve the two scale landmarks across all four thermometers. Subtracting
-// rounded SI offsets can otherwise turn −459.67 °F into a negative kelvin
-// reading, or turn 491.67 °R into a small nonzero Celsius reading.
-function landmarks(unit:Unit) {
-  return unit.scale===1
-    ? unit.offset ? [-273.15,0] : [0,273.15]
-    : unit.offset ? [-459.67,32] : [0,491.67]
+// Apply the scale offsets to the input's round-trip decimal before converting
+// back to a number. A binary offset subtraction alone would give 527.67 °R
+// and 20 °C different readings, enough to reverse a heat-flow explanation.
+function temperatureValue(value:number,from:Unit,to:Unit) {
+  // 0 °F repeats in Celsius and kelvin. Preserve that one round-trip value
+  // in each scale, without treating either neighboring input as zero.
+  if(to.offset && to.scale!==1 && from.scale===1 && value===(from.offset?-160/9:45967/180))return 0
+
+  const [decimal,exponent='0']=String(value).split('e')
+  const dot=decimal.indexOf('.')
+  const power=Number(exponent)-(dot<0?0:decimal.length-dot-1)
+  const places=Math.max(2,-power)
+  const input=BigInt(decimal.replace('.',''))*10n**BigInt(places+power)
+  const hundredth=10n**BigInt(places-2)
+  const offset=(unit:Unit)=>unit.offset?(unit.scale===1?27315n:45967n)*hundredth:0n
+  const degrees=(unit:Unit)=>unit.scale===1?5n:9n
+  const numerator=(input+offset(from))*degrees(to)-offset(to)*degrees(from)
+  // Only division by 9 can repeat. Keep 25 extra decimal places through the
+  // division, even for a one-unit numerator after cancellation.
+  return Number(`${numerator*10n**25n/degrees(from)}e-${places+25}`)
 }
 function scaledValue(value:number,from:Unit,to:Unit):number {
   if(from.offset===to.offset&&from.scale===to.scale)return value
@@ -357,18 +370,7 @@ function scaledValue(value:number,from:Unit,to:Unit):number {
       return Number.isSafeInteger(count)?count/b:value*(a/b)
     }
   }
-  if(from.dimension==='temperature' && to.dimension==='temperature') {
-    const [zero,ice]=landmarks(from),[targetZero,targetIce]=landmarks(to)
-    if(value===zero)return targetZero
-    if(value===ice)return targetIce
-    // Fahrenheit and Rankine share the same size degree.
-    if(from.scale===to.scale)return value-zero+targetZero
-    if(from.offset && to.offset)return from.scale===1 ? value*1.8+32 : (value-32)/1.8
-    if(to.offset && to.scale===1)return (value-ice)/1.8
-    // Use the exact decimal degree ratio for the inverse, rather than
-    // inverting a rounded 5/9 and manufacturing a residue at 0 °F.
-    return (from.scale===1?(value-zero)*1.8:(value-zero)/1.8)+targetZero
-  }
+  if(from.dimension==='temperature'||from.dimension==='temperature difference')return temperatureValue(value,from,to)
   // Applying a direct factor avoids overflow in an unnecessary SI intermediate.
   if(from.offset===to.offset)return value*(from.scale/to.scale)
   return (value*from.scale+from.offset-to.offset)/to.scale

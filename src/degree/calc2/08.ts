@@ -14,6 +14,7 @@ export default {
     'Apply the chain and quotient rules.',
     'Use sine and cosine to describe a full turn.',
     'Distinguish a projected length from a curve length.',
+    'Try the chain rule on x = 4 cos(3t) with t in seconds and x in millimeters. At t = π/6 s the velocity should be −12 mm/s. The inner factor sets its magnitude.',
   ],
   workshop: '07-01',
   sections: [
@@ -25,7 +26,7 @@ export default {
           math: String.raw`\mathbf r(u)=(x(u),y(u)),\qquad a\le u\le b`,
         },
         {
-          text: 'For x = cos u and y = sin u, eliminating u gives the unit circle. Restricting u to zero through π traces only the upper half, starting at the right. Negating y reverses the direction around the full circle.',
+          text: 'For x = cos u and y = sin u, eliminating u gives the unit circle. Restricting u to zero through π traces only the upper half, starting at the right. Negating y on that interval selects the lower half. To reverse the same upper arc, run u from π back to zero.',
         },
         {
           text: 'Elimination can also hide retracing. A path traced twice has twice the traveled length of the same curve traced once. List parameter values at endpoints, reversals and crossings before discarding them.',
@@ -63,7 +64,8 @@ export default {
           math: String.raw`\int y\,dx=\int_a^b y(u)x'(u)\,du`,
         },
         {
-          text: 'For a surface of revolution, the arc differential is still the full speed in parameter space times du. Multiply by the local circumference and check for overlapping sweeps.',
+          text: 'For a surface of revolution, use distance traveled on the physical curve. The norm of dr/du gives distance per unit change of parameter. The arc element stays positive on a moving segment in either direction. Multiply by the local circumference and check for overlapping sweeps.',
+          math: String.raw`ds=\sqrt{(dx/du)^2+(dy/du)^2}\,|du|`,
         },
       ],
     },
@@ -141,6 +143,30 @@ export default {
       ],
       check:
         'The wheel center travels 2πR. The mark starts and ends on the ground with that same net displacement, but follows a longer curved path.',
+    },
+    {
+      title: 'Can a stopped pen still have a tangent?',
+      prompt:
+        'A plotter follows x = 10u mm and y = 5u² mm. The signed time variable s = t/(1 s) runs from −1 to 1. Program A uses u = s³ and program B uses u = s². Both pens stop momentarily at the origin. Which retraces its path? Would a travel counter distinguish the two programs?',
+      steps: [
+        {
+          text: 'At s = 0 both rates vanish, so the ratio of time derivatives gives 0/0. Use a secant from the origin before taking the limit. Both traces have a horizontal tangent.',
+          math: String.raw`\frac{y-0}{x-0}=\frac u2\to0,\qquad \frac{dx}{dt}=(10\,\mathrm{mm})\frac{du}{dt}`,
+        },
+        {
+          text: 'For A, u increases from −1 through 0 to 1. Its rate 3s² per second vanishes without changing sign. For B the rate 2s per second changes sign. The pen moves from u = 1 back to zero and returns over the same arc.',
+        },
+        {
+          text: 'A covers both halves. B covers the right half twice. The length per unit u is even, so the two distances agree.',
+          math: String.raw`\ell=(20\,\mathrm{mm})\int_0^1\sqrt{1+u^2}\,du`,
+        },
+        {
+          text: 'With u = tan θ the integral becomes that of secant cubed from zero to π/4. Evaluate both endpoint terms.',
+          math: String.raw`\ell=10\left(\sqrt2+\ln(1+\sqrt2)\right)\mathrm{mm}\approx22.956\,\mathrm{mm}`,
+        },
+      ],
+      check:
+        'Record net horizontal displacement alongside travel. Program A advances 20 mm and B ends where it started. Neither the travel counter nor the instant of rest distinguishes them alone.',
     },
   ],
   practice: [

@@ -9,7 +9,7 @@ export default {
     'Choose a reference point for an angular impulse balance and test whether angular momentum is conserved.',
     'Track kinetic energy when a moving system changes shape or captures another body.',
   ],
-  needs:['Signed torque about an axis and mass moment of inertia','Impulse, momentum and external interactions','Static and kinetic friction models'],
+  needs:['Signed torque about an axis and mass moment of inertia','Impulse, momentum and external interactions','Static and kinetic friction models','A rightward force acts at the bottom of a disk. Write τ_z = xF_y − yF_x. Negative y makes the torque positive, which means counterclockwise in the x–y plane.'],
   workshop:'07-01',
   sections:[
     {title:'Watch the point that touches the ground',steps:[
@@ -20,7 +20,7 @@ export default {
     ]},
     {title:'Separate translation from spin',steps:[
       {text:'For planar rigid motion, write a force equation for the center of mass and a torque equation about that center. For a round body of mass M define β as the dimensionless inertia ratio.',math:String.raw`\sum F_x=Ma_C,\quad\sum\tau_C=I_C\alpha,\quad\beta=\frac{I_C}{MR^2}`},
-      {text:'Summing the kinetic energies of the particles gives a center translation term and a spin term. Their cross term vanishes because the mass-weighted relative velocities sum to zero. In pure rolling the two terms have a fixed ratio.',math:String.raw`K=\tfrac12 MV^2+\tfrac12 I_C\omega^2=\tfrac12 M(1+\beta)V^2`},
+      {text:'Summing the kinetic energies of the particles gives a center translation term and a spin term. Their cross term vanishes because the mass-weighted relative velocities sum to zero. For rolling without slip on a fixed surface, V² = R²ω² gives the last equality. On a moving surface keep both terms until you impose the correct contact velocity.',math:String.raw`K=\tfrac12 MV^2+\tfrac12 I_C\omega^2=\tfrac12 M(1+\beta)V^2`},
       {text:'On a fixed rigid floor, static friction at the instantaneously stationary contact does zero net work on an ideal rolling body. It can still affect how the kinetic energy divides between translation and rotation. During slip, calculate the contact velocity before deciding the friction direction.'},
     ]},
     {title:'Choose the point before balancing angular momentum',steps:[
@@ -36,11 +36,11 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Find the friction needed on a slope',prompt:'A uniform solid cylinder rolls from rest down a fixed incline of angle θ. Its inertia is MR²/2. Determine its acceleration and the least static friction coefficient for rolling. Check θ = 30° and g = 9.80 m/s².',steps:[
-      {text:'Use downhill as positive and let f be the uphill friction magnitude. Weight acts through the center, so friction must generate the spin. Use magnitudes for spin in the rolling direction here.',math:String.raw`Ma=Mg\sin\theta-f,\qquad fR=I_Ca/R`},
-      {text:'The torque relation gives f = Ma/2. Substitution yields an acceleration of two thirds of g sin θ. The normal reaction is Mg cos θ.',math:String.raw`a=\tfrac23g\sin\theta,\qquad \mu_{s,\min}=\frac{f}{N}=\tfrac13\tan\theta`},
-      {text:'At 30° the acceleration is 3.267 m/s² and the required coefficient is about 0.1925. If the available value falls below it, solve the slipping problem separately.'},
-    ],check:'As the incline becomes level, both the required friction and acceleration fall to zero.'},
+    {title:'Find the friction needed on a slope',prompt:'A thin hoop of inertia MR² rolls from rest down a fixed incline of angle θ above horizontal. Determine its acceleration and the least static coefficient for rolling. Use θ = 22.5° and g = 9.80 m/s². Neglect rolling resistance.',steps:[
+      {text:'Without friction the center would accelerate downhill while the hoop kept zero spin. The bottom would slide downhill, so static friction acts uphill. Take downhill and the rolling sense of rotation as positive here.',math:String.raw`Ma=Mg\sin\theta-f,\qquad fR=I_C\frac aR`},
+      {text:'Write β = I_C/(MR²). The moment balance gives f = βMa. Substitute into translation, then divide the required friction by the normal reaction Mg cos θ.',math:String.raw`a=\frac{g\sin\theta}{1+\beta},\qquad\mu_{s,\min}=\frac{\beta\tan\theta}{1+\beta}`},
+      {text:'With β = 1 the hoop accelerates at 1.87515 m/s² and requires a coefficient of at least 0.207107 to the precision shown. If the available friction falls short, the rolling constraint no longer determines the spin.'},
+    ],check:'The bottom point is instantaneously at rest on this fixed slope. Friction supplies the torque for spin while doing zero net work on the hoop.'},
     {title:'Catch the transition from sliding to rolling',prompt:'A 3.0 kg uniform solid disk of radius 0.200 m slides upright on level ground at +6.00 m/s with zero initial spin. Assume it remains upright. The kinetic friction coefficient is 0.200 and g = 9.80 m/s². Find the time to rolling, the rolling speed and the energy loss.',steps:[
       {text:'Initially the bottom point slides right. Leftward friction slows the center and spins the disk clockwise. Use I = MR²/2.',math:String.raw`V=6-\mu_kgt,\qquad \omega=-2\mu_kgt/R`},
       {text:'Set V + Rω to zero to find the first rolling instant. The slip speed falls three times as quickly as the center speed.',math:String.raw`t_*=\frac{6}{3\mu_k g}\approx1.0204\,\mathrm s`},
@@ -51,6 +51,12 @@ export default {
       {text:'After capture the bar and lump spin together. Add the bar inertia about its end to the point-mass inertia.',math:String.raw`I=(1.50/3+0.250)(0.800)^2\,\mathrm{kg\,m^2}=0.480\,\mathrm{kg\,m^2}`},
       {text:'Dividing angular momentum by the combined inertia gives +1.667 rad/s. The lower tip moves to the right immediately after impact.'},
     ],check:'Kinetic energy falls from 2.00 to about 0.667 J. A sticking impact can dissipate energy while angular momentum about the pivot is conserved.'},
+    {title:'Spin up a disk on a moving belt',prompt:'A 2.00 kg solid disk of radius 0.100 m starts upright at rest on a horizontal belt moving right at a constant 3.00 m/s. Assume it stays upright and free to translate. Ignore other resistance. Take μₖ = 0.250, g = 10.0 m/s² and I = MR²/2. When does sliding end? How much work does the belt drive supply against this contact, and where does it go?',steps:[
+      {text:'Use a fixed floor frame with right and counterclockwise positive. The bottom point initially moves left relative to the belt. Friction of 5.00 N acts rightward on the disk, giving a positive torque.',math:String.raw`a=\frac fM=2.50\,\mathrm{m/s^2},\qquad \alpha=\frac{fR}I=50.0\,\mathrm{rad/s^2}`},
+      {text:'Each material point arriving at the bottom has speed component V + Rω. Sliding ends when that component equals the belt velocity. Use t in seconds.',math:String.raw`V+R\omega=(2.50+5.00)t\,\mathrm{m/s}=3.00\,\mathrm{m/s}\quad\Longrightarrow\quad t=0.400\,\mathrm s`},
+      {text:'The disk now moves at 1.00 m/s and spins at +20.0 rad/s. It has 1.00 J of translation and 2.00 J of spin. With no further drive force required on the disk, it can maintain this motion.'},
+      {text:'The drive opposes the 5.00 N reaction through 1.20 m of belt motion. It supplies 6.00 J. Of this, 3.00 J becomes disk kinetic energy and 3.00 J is dissipated at the sliding interface.'},
+    ],check:'The slip speed falls linearly from 3.00 m/s to zero over 0.400 s. The relative slip distance of 0.600 m times 5.00 N accounts for all 3.00 J dissipated.'},
   ],
   practice:[
     {kind:'number',label:'Center speed',unit:'m/s',value:Math.sqrt(9.8),abs:0.01,
@@ -108,7 +114,7 @@ export default {
     review:[
       {text:'Let f be positive rightward and angular acceleration positive counterclockwise. Use Ma = P + f and Iα = Rf − hP with α = −a/R. The inertia ratio β is 0.400.',math:String.raw`a=\frac{P(1+h/R)}{M(1+\beta)},\quad f=\frac{P(h/R-\beta)}{1+\beta}`},
       {text:'Friction changes direction at h = βR = 0.060 m. For the upper, central and lower routes, rolling would require +1.429, −2.857 and −7.143 N. Only the first two fit the 3.528 N limit. Their accelerations are 3.810 and 2.381 m/s².'},
-      {text:'On the lower route the contact tends to slide right. With f = −2.646 N the center accelerates right at 2.451 m/s² and angular acceleration is +18.63 rad/s². The initial horizontal acceleration a + Rα of the bottom point is positive, confirming that slip direction.'},
+      {text:'On the lower route a frictionless trial would accelerate the center right and spin the spool counterclockwise. Both contributions move the bottom point right relative to the floor. With f = −2.646 N the center accelerates right at 2.451 m/s² and angular acceleration is +18.63 rad/s². The initial horizontal acceleration a + Rα of the bottom point is positive, confirming that slip direction.'},
       {text:'On the upper route the cord speed at the tangent point is V − hω = 1.60V. The pull moves through 1.28 m and does 12.8 J of work. Static friction contributes zero on the fixed floor.',math:String.raw`V=\sqrt{\frac{2(12.8)}{3(1+0.4)}}\,\mathrm{m/s}\approx2.469\,\mathrm{m/s}`},
       {text:'The independent prediction using V² = 2a times the center displacement agrees. The cord moves farther than the center because the spinning hub pays out additional cord.'},
     ],

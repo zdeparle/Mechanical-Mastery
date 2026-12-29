@@ -14,6 +14,7 @@ export default {
     'Calculate higher derivatives and use factorial notation.',
     'Integrate or differentiate a power series inside its radius.',
     'Bound alternating remainders and apply the mean value theorem.',
+    'For p(x) = 2 + 5x³, evaluate p‴(0). You should obtain 30. Dividing by 3! recovers the coefficient 5.',
   ],
   workshop: '08-02',
   sections: [
@@ -149,6 +150,30 @@ export default {
       ],
       check:
         'A direct evaluation at x = 0.5 gives a fourth-order error around 0.000284. A pointwise check supports the interval proof but cannot replace it.',
+    },
+    {
+      title: 'Resolve a small excess stress',
+      prompt:
+        'A fitted material law defines the excess above a linear response as S(z) = 200[exp(z) − 1 − z] MPa, with dimensionless extension 0 ≤ z ≤ 0.06. Can a cubic Maclaurin polynomial keep the error at or below 0.00010 MPa throughout? If it fails, test a quartic. Use exact arithmetic and exp(0.06) < 1.1.',
+      steps: [
+        {
+          text: 'The constant and linear parts cancel. Retaining cubic order leaves just two powers. Every omitted term is nonnegative over the operating range.',
+          math: String.raw`P_3(z)=200\left(\frac{z^2}2+\frac{z^3}6\right)\mathrm{MPa}`,
+        },
+        {
+          text: 'A loose upper bound could leave the decision unresolved. To demonstrate failure, evaluate a lower bound at the largest input. Even the first missing term breaks the allowance.',
+          math: String.raw`S(0.06)-P_3(0.06)\ge200\,\frac{(0.06)^4}{24}\,\mathrm{MPa}=0.000108\,\mathrm{MPa}`,
+        },
+        {
+          text: 'Include the quartic term. The fifth derivative is 200 exp(z) MPa, bounded above by 220 MPa on the entire interval. Apply the Taylor bound with the full distance from zero.',
+          math: String.raw`|S-P_4|\le\frac{220(0.06)^5}{120}\,\mathrm{MPa}=0.0000014256\,\mathrm{MPa}`,
+        },
+        {
+          text: 'The quartic passes. At the far end it predicts 0.367308 MPa. The guarantee concerns the supplied law and exact arithmetic. It cannot validate the fit to material data.',
+        },
+      ],
+      check:
+        'The direct formula gives about 0.36730931 MPa at 0.06, slightly above the quartic. Both the direction and size of the gap agree with the bound.',
     },
   ],
   practice: [
@@ -318,7 +343,7 @@ export default {
         text: 'The largest first-derivative magnitude is 10/√0.90. Input error can contribute up to about 0.0010541 m/s. Combining the two ceilings and rounding upward gives 0.001168 m/s.',
       },
       {
-        text: 'A true z of zero and reported z of 0.00010 differ in exact model speed by about 0.001 m/s. Even exact evaluation at the reported input would miss the proposed total tolerance. Additional polynomial terms alone cannot supply the missing measurement accuracy.',
+        text: 'Suppose the report reads zero. The true input could be −0.00010 or +0.00010. Their exact speeds differ by about 0.002 m/s. Every rule using that one report gives a single estimate and must miss at least one possible speed by half the separation or more. Even a 0.001 m/s miss exceeds the requested total tolerance. Additional polynomial terms cannot resolve the input ambiguity.',
       },
     ],
   },

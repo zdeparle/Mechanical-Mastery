@@ -112,10 +112,19 @@ const line=measurementRig({
   derive:'Use the two free surfaces as endpoints. Both are at room pressure and almost stationary. The pump must supply the elevation change and replace mechanical energy dissipated along the pipe and through fittings. Multiply head by weight flow for hydraulic power.',
   counterexample:'In fully developed laminar flow, Darcy f falls as speed rises. Straight-pipe loss is then proportional to flow, even though the velocity head contains speed squared.',
   solve:(v,t)=>{
-    const z=pipeLeg(v,t),at=(flow:number)=>pipeLeg({...v,flow})
+    const z=pipeLeg(v,t),current=v.flow*t
+    const grid=eventGrid(0,24,96,current,'Current flow')
+    // A table can include an uncertain transition row even when the live
+    // flow is well inside one regime. Mark every use of the interpolated f.
+    const samples=grid.trace('Flow',q=>q).points.map(([q])=>({q,...pipeLeg({...v,flow:q})}))
+    const marks=samples.map(s=>s.transitional?'Transition estimate':'')
+    const trace=(label:string,key:'head'|'major'|'minor')=>
+      pointSeries(label,samples.map(s=>[s.q,s[key]]),key==='minor'?undefined:marks)
     return {
       metrics:[metric('head','Required head','m',z.head,5),metric('major','Straight-pipe loss','m',z.major,5),metric('minor','Fitting loss','m',z.minor,5),metric('Re','Reynolds number','',z.reynolds,1),...(z.f===null?[]:[metric('f','Darcy factor','',z.f,6)]),metric('power','Hydraulic power','W',z.power,4),metric('speed','Mean speed','m/s',z.V,4)],
-      plots:[plot('Head needed at each flow','Flow','L/min','Head','m',[series('Total',0,24,q=>at(q).head,96),series('Straight pipe',0,24,q=>at(q).major,96),series('Fittings',0,24,q=>at(q).minor,96),level('Lift',v.lift)],z.Q*conversion)],
+      plots:[{...plot('Head needed at each flow','Flow','L/min','Head','m',[
+        trace('Total','head'),trace('Straight pipe','major'),trace('Fittings','minor'),level('Lift',v.lift)
+      ],current,{by:'step',note:'Rows marked “Transition estimate” use an interpolated friction factor between Re = 2,300 and 4,000. Check actual losses before sizing a pump.'}),landmark:grid.landmark}],
       description:`At ${fmt(z.Q*conversion,4)} L/min the pump supplies ${fmt(z.head,5)} m of head. The lift takes ${fmt(v.lift)} m. Pipe and fittings dissipate the remaining ${fmt(z.major+z.minor,5)} m.`,
       feedback:z.f===null?'The stationary water needs no flow power. The head at incipient uphill delivery is just the level difference.':z.transitional?'This flow sits in the uncertain transition range. Compare a smaller laminar case with a larger turbulent case.':z.reynolds<=2300?'Laminar flow makes straight-pipe loss linear in volume flow for this geometry. Compare that with the fitting term.':'A larger bore lowers mean velocity for the same volume flow. It also reduces the length-to-diameter multiplier.',
       warning:z.transitional?'2,300 < Re < 4,000. The factor between the two regimes is illustrative.':undefined

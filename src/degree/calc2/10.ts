@@ -14,11 +14,12 @@ export default {
     'Use absolute values, inequalities, and logarithms with bases below one.',
     'Simplify rational expressions and finite sums.',
     'Distinguish displacement from total travel.',
+    'Solve (0.5)ⁿ < 1/8 using integer n ≥ 0. The first pass is n = 4. Equality at three fails, and dividing by ln(0.5) reverses the inequality.',
   ],
   workshop: '11-04',
   sections: [
     {
-      title: 'One reading is different from every later reading',
+      title: 'Which readings must stay inside the tolerance?',
       steps: [
         {
           text: 'A sequence assigns a value to each integer index in its stated range. It approaches L if every positive tolerance admits an index after which all readings stay strictly inside the corresponding band.',
@@ -145,6 +146,30 @@ export default {
       ],
       check:
         'At N = 1 the finite formula gives 1/3, matching the first term. Positive remainders place every partial sum below 3/4.',
+    },
+    {
+      title: 'How long can the heater repeat its cycle?',
+      prompt:
+        'Each short pulse raises a fixture by 6 K. It starts at room temperature. During the gap before the next pulse the excess above room temperature falls to 80% of its previous value. The peak excess may reach 20 K. How many pulses fit? If the retained fraction is exp(−T/τ) with τ = 20 s, find the shortest constant gap T that allows indefinite repetition.',
+      steps: [
+        {
+          text: 'Sample just after each pulse, when the fixture is hottest. Write X₀ = 0 for the cold start. During a gap only the previous excess cools. The next pulse then adds its full rise.',
+          math: String.raw`X_{n+1}=rX_n+6\,\mathrm K,\qquad X_2=(6\,\mathrm K)(1+r)`,
+        },
+        {
+          text: 'Every earlier contribution has survived one additional gap. Sum the finite geometric progression before testing the peak.',
+          math: String.raw`X_n=(6\,\mathrm K)\frac{1-r^n}{1-r},\qquad 0<r<1`,
+        },
+        {
+          text: 'For r = 0.80 the fourth peak is 17.712 K above room temperature. The fifth reaches 20.1696 K. Peaks increase because Xₙ₊₁ − Xₙ = 6rⁿ K, so four pulses fit.',
+        },
+        {
+          text: 'The limit must be at most 20 K. Equality works because every finite peak stays below the limit. Solve for the retained fraction, then for the gap.',
+          math: String.raw`\frac{6}{1-r}\le20\ \Longrightarrow\ r\le0.70\ \Longrightarrow\ T\ge-(20\,\mathrm s)\ln(0.70)\approx7.1335\,\mathrm s`,
+        },
+      ],
+      check:
+        'At the limiting retention, a 20 K excess falls to 14 K before the next 6 K rise. A timer restricted to hundredths of a second would need at least 7.14 s under this model.',
     },
   ],
   practice: [

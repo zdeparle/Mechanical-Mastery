@@ -1,6 +1,6 @@
 import { axial, gearPair, joint, preloadBounds, transitionGap } from './physics'
-import { control, count, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
-import type { Point, Values } from './types'
+import { control, count, eq, eventGrid, fmt, measurementRig, metric, plot, preset, select, series, source } from './factory'
+import type { Values } from './types'
 
 export { gearPair, preloadBounds } from './physics'
 
@@ -20,7 +20,7 @@ const reduction=measurementRig({
   controls:[select('idler','Gear train','Direct mesh','With idler'),count('driver','Driver teeth','teeth',18,60),count('driven','Output teeth','teeth',18,90),control('efficiency','Efficiency per mesh','',.8,1,.005),control('speed','Input speed','rpm',300,3000,50),control('torque','Input torque','N·m',1,10,.5)],
   defaults:{idler:0,driver:18,driven:54,efficiency:.96,speed:1200,torque:4},
   presets:[preset('Idler added',{idler:1}),preset('Lossless pair',{efficiency:1}),preset('Speed increase',{driver:54,driven:18})],
-  assumptions:'Rigid external spur gears of matching pitch. Steady input speed and prescribed torque at each frame. The idler is a single gear on its own axis. Each mesh has the same specified efficiency. Ignore bearings and inertia.',
+  assumptions:'Rigid external spur gears of matching pitch. The shafts can be repositioned. In the idler layout, the driver and output each mesh with the idler and no longer touch each other. Each mesh has the same specified efficiency. Assume steady speed and prescribed torque at each frame. Ignore bearings and inertia.',
   sign:'Input rotation is positive. A negative output speed denotes opposite rotation. Input and delivered torque and power are magnitudes.',
   limit:'A compound pair locked to one intermediate shaft can alter the ratio. Backlash and tooth bending also affect a real reversal.',
   sources:[gears],
@@ -35,7 +35,8 @@ const reduction=measurementRig({
       metrics:[metric('speed','Output speed','rpm',z.out*30/Math.PI,3),metric('torque','Output torque','N·m',z.outputTorque,4),metric('ratio','Reduction ratio','',z.ratio,4),metric('efficiency','Total efficiency','%',z.eta*100,3),metric('power','Delivered power','W',z.outPower,3),metric('loss','Power lost','W',z.loss,3),metric('input','Input power','W',z.inPower,3)],
       plots:[plot('Torque through the train','Input torque','N·m','Output torque','N·m',[trace(0),trace(1)],v.torque*t),plot('Speed and direction','Input speed','rpm','Output speed','rpm',[series('Driven gear',300,3000,rpm=>Math.sign(z.out)*rpm/z.ratio)],v.speed)],
       description:`The ${fmt(v.driver)}-tooth driver turns the ${fmt(v.driven)}-tooth output at ${fmt(z.out*30/Math.PI,3)} rpm through ${v.idler?'two meshes':'one mesh'}. The train loses ${fmt(z.loss,3)} W.`,
-      feedback:v.idler?`The two direction reversals cancel. The train delivers ${fmt(100*z.eta,3)}% of the input power after both meshes.`:'One mesh reverses the output. Add an idler and watch which readings depend on the extra contact.'
+      feedback:!z.inPower?'The gears are turning without torque. Both powers are zero. The efficiency shown is a model setting. Apply torque before comparing powers.':
+        v.idler?`The two direction reversals cancel. The train delivers ${fmt(100*z.eta,3)}% of the input power after both meshes.`:'One mesh reverses the output. Replace it with an idler train and watch which readings depend on the extra contact.'
     }
   }
 })
@@ -86,16 +87,19 @@ const opening=measurementRig({
   counterexample:'A bolt can carry more tension than the applied pull. The compressed faces still push in the same direction as that pull on the isolated half of the joint.',
   solve:(v,t)=>{
     const applied=v.load*t,q=joint(v.preload*1000,v.fraction,applied*1000)
-    const nodes=[0,...(q.threshold>0&&q.threshold<32000?[q.threshold/1000]:[]),32]
-    const curve=(key:'bolt'|'clamp')=>nodes.map((x):Point=>[x,joint(v.preload*1000,v.fraction,x*1000)[key]/1000])
+    const threshold=transitionGap(q.threshold,32000)===0?32:q.threshold/1000
+    const grid=eventGrid(0,32,1,threshold,'Separation')
+    const curve=(name:string,key:'bolt'|'clamp')=>grid.trace(name,x=>joint(v.preload*1000,v.fraction,x*1000)[key]/1000)
     return {
-      metrics:[metric('bolt','Bolt tension','kN',q.bolt/1000,4),metric('clamp','Remaining clamp','kN',q.clamp/1000,4),metric('threshold','Separation load','kN',q.threshold/1000,4),metric('load','Applied pull','kN',applied,4),metric('gain','Added tension','kN',q.bolt/1000-v.preload,4)],
+      metrics:[metric('bolt','Bolt tension','kN',q.bolt/1000,4),metric('clamp','Remaining clamp','kN',q.clamp/1000,4),metric('threshold','Separation load','kN',threshold,4),metric('load','Applied pull','kN',applied,4),metric('gain','Added tension','kN',q.bolt/1000-v.preload,4)],
       plots:[{
-        ...plot('Load sharing and separation','Applied pull','kN','Force','kN',[pointSeries('Bolt',curve('bolt')),pointSeries('Clamp',curve('clamp')),pointSeries('Pull',nodes.map((x):Point=>[x,x]))],applied),
-        landmark:q.threshold<=32000?{index:nodes.indexOf(q.threshold/1000),label:'Separation'}:undefined
+        ...plot('Load sharing and separation','Applied pull','kN','Force','kN',[curve('Bolt','bolt'),curve('Clamp','clamp'),grid.trace('Pull',x=>x)],applied),
+        landmark:grid.landmark
       }],
       description:`At ${fmt(applied,4)} kN pull, bolt tension is ${fmt(q.bolt/1000,4)} kN. Remaining clamp is ${fmt(q.clamp/1000,4)} kN. The joint ${q.separated?'has zero clamp':'is closed'}.`,
-      feedback:q.separated?'The faces have run out of compression. Every additional newton now goes into bolt tension.':`The bolt takes ${fmt(100*v.fraction)}% of each extra newton. The other ${fmt(100*(1-v.fraction))}% relieves compression in the members.`,
+      feedback:q.separated?'The faces have run out of compression. Every additional newton now goes into bolt tension.':
+        threshold>32?'The joint retains clamp even at the 32 kN test limit. In this simulation, reduce the initial preload to observe separation.':
+        `The bolt takes ${fmt(100*v.fraction)}% of each extra newton. The other ${fmt(100*(1-v.fraction))}% relieves compression in the members.`,
       warning:q.separated?'Clamp has reached zero. The remaining load calculation uses the bolt alone.':undefined
     }
   }

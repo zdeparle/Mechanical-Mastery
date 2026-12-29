@@ -1,4 +1,4 @@
-import { convection, cooling, finite, nonnegative, positive, radiation, range, transitionGap } from './physics'
+import { convection, cooling, finite, nonnegative, positive, radiation, range, stefanBoltzmann, transitionGap } from './physics'
 import { control,eq,fmt,lerp,metric,plot,level,eventGrid,pointSeries,preset,rig,select,series,source } from './factory'
 import { contactDrawing, convectionDrawing, exchangeDrawing, transientDrawing } from './enclosure'
 import type { Point,Values } from './types'
@@ -10,7 +10,18 @@ const emissivityRef=source('MIT Unified Engineering, Kirchhoff’s law and real 
 const sinkRef=source('MIT 6.622, thermal modeling and heat sinking','https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec16_hand.pdf')
 const C=60,panelArea=.02
 const area=(fins:number,efficiency=.8)=>panelArea+nonnegative(fins)*range(efficiency)/1e4
-const rad=(v:Values,T:number)=>radiation(v.emissivity,panelArea,T+273.15,v.ambient+273.15)
+// Retain the original Celsius interval near equilibrium. Converting two
+// adjacent values to kelvins first can make even the sign disappear.
+function exchange(emissivity:number,A:number,surface:number,walls:number){
+  const k=surface+273.15,w=walls+273.15,difference=surface-walls
+  const net=radiation(emissivity,A,k,w)
+  if(!emissivity||!difference)return 0
+  if(Math.abs(difference)>Math.sqrt(Number.EPSILON)*Math.max(k,w))return net
+  return emissivity*stefanBoltzmann*A*difference*(k+w)*(k*k+w*w)
+}
+// Older saved settings can differ by conversion roundoff. Apply that
+// allowance only to the brief's fixed settings, never to a heat flux.
+const offSetting=(T:number,target:number)=>transitionGap(T,target,T+273.15)
 const coefficient=control('h','Film coefficient h','W/(m²·K)',5,60,.5)
 const extraArea=control('fins','Total fin area','cm²',0,800,25)
 const air=control('ambient','Ambient','°C',-10,45,1)
@@ -27,9 +38,13 @@ export function enclosureParameters(v:Values) {
   return {capacity:C,conductance,tau:C/conductance}
 }
 export function heatLoss(v:Values,T:number) {
-  const air=convection(v.h,area(v.fins),T,v.ambient),rays=rad(v,T)
-  // The supplied power may exactly balance losses despite decimal unit conversions.
-  return {air,rays,net:transitionGap(nonnegative(v.power),air+rays)}
+  const A=area(v.fins),air=convection(v.h,A,T,v.ambient),rays=exchange(v.emissivity,panelArea,T,v.ambient)
+  const input=nonnegative(v.power),out=air+rays
+  // The closed-form step uses this same equilibrium. Subtracting 20 from
+  // 20.1 can otherwise suggest a cooling trend at a constant temperature.
+  if(input>0&&T>v.ambient&&!v.emissivity&&v.h>0&&T===v.ambient+input/(v.h*A))
+    return {air:input,rays,net:0}
+  return {air,rays,net:transitionGap(input,out)}
 }
 /** For nonnegative input, the steady temperature lies between ambient and
  * the convection-only solution. Outward heat rises strictly across this
@@ -54,7 +69,9 @@ export function advanceThermal(v:Values,T:number,seconds:number) {
   const {conductance:UA,tau}=enclosureParameters(v)
   positive(T+273.15)
   positive(v.ambient+273.15)
-  if(range(v.emissivity)===0)return cooling(T,v.ambient+nonnegative(v.power)/UA,seconds,tau)
+  const e=range(v.emissivity)
+  if(heatLoss(v,T).net===0||seconds===0)return T
+  if(e===0)return cooling(T,v.ambient+v.power/UA,seconds,tau)
   const rate=(x:number)=>heatLoss(v,x).net/C
   const step=(x:number,h:number)=>{
     const a=rate(x),b=rate(x+h*a/2),c=rate(x+h*b/2),d=rate(x+h*c)
@@ -82,6 +99,29 @@ export function heatTrace(v:Values):Point[] {
 const simulatedH=24
 function fitError(estimate:Point[],reference:Point[]) {
   return Math.sqrt(estimate.reduce((s,[,y],i)=>s+(y-reference[i][1])**2,0)/estimate.length)
+}
+
+/** For nonnegative excess, increasing h can only lower the temperature
+ * at each observation time. For an unpowered cold start the ordering is
+ * reversed. In either case the largest RMS error is at a control limit.
+ * A powered cold start can cross ambient, so report tested endpoints only. */
+function fitFeedback(v:Values,reference:Point[],error:number){
+  const fits=(e:number)=>transitionGap(e,.5,Math.max(Math.abs(v.start),Math.abs(v.ambient)))<=0
+  const initial=v.start-v.ambient
+  if(!fits(error)){
+    if(!initial)return 'Both curves start at the same heating rate, P/C. Compare their later temperatures. A larger h limits the rise.'
+    if(initial<0)return 'Air initially heats the colder case. A larger h makes the first rise steeper. Compare the first samples with the target.'
+    return 'The warm case initially loses heat to air. A larger h sends more power out and reduces the initial temperature slope.'
+  }
+  const endFits=(h:number)=>h===v.h||fits(fitError(heatTrace({...v,h}),reference))
+  const {min,max}=coefficient
+  if(endFits(min)&&endFits(max)){
+    const result=v.power&&initial<0?
+      `Both ${min} and ${max} W/(m²·K) fit within 0.50 K RMS. A powered case can cross air temperature, so check intermediate settings separately.`:
+      `Every h from ${min} to ${max} W/(m²·K) fits within 0.50 K RMS. The two limiting curves bracket all the others in this run.`
+    return result+' To distinguish the coefficients, try a 60 s cooldown from 80 °C in 20 °C air with power off.'
+  }
+  return 'The full curve fits within 0.50 K RMS. Check that area and heat capacity were independently known.'
 }
 
 const conduction=rig({
@@ -126,7 +166,7 @@ const convectionRig=rig({
   defaults:{h:20,fins:500,efficiency:.8,power:20,ambient:25},
   presets:[preset('Bare panel',{fins:0}),preset('Double airflow coefficient',{h:40}),preset('Lossy fins',{efficiency:.4})],
   assumptions:'Steady heat leaves a 200 cm² exposed base and added fins only by convection to uniform air. Prescribed mean h and efficiency. Each frame is an independent power setting. The fan illustrates flow, with no speed calibration.',
-  limit:'Packing fins into a narrow gap can choke flow, changing h. Fin efficiency itself generally changes with h, geometry and material.',
+  limit:'Packing fins into a narrow gap can choke flow, changing h. Fin efficiency also depends on h, geometry and material. A hot surface may radiate appreciable heat to the room.',
   sign:'Positive power leaves the module. The temperature difference is surface minus air. Increasing h represents stronger convection.',
   sources:[heatRef,finRef,source('BYU ME 340, fin performance and overall resistance','https://www.et.byu.edu/~vps/ME340/TABLES/3.6.3.pdf')],
   formula:eq`A_{\rm eff}=A_b+\eta A_f,\quad T_s=T_\infty+\frac{P}{h A_{\rm eff}}`,
@@ -135,11 +175,14 @@ const convectionRig=rig({
   counterexample:'An ambient-temperature fin tip contributes nearly no local convection even if you can see a large physical area.',
   solve:(v,t)=>{
     const q=v.power*t,A=area(v.fins,v.efficiency),rise=q/(v.h*A)
+    const black=v.fins?0:radiation(1,panelArea,v.ambient+rise+273.15,v.ambient+273.15)
     return {
       metrics:[metric('source','Base temperature','°C',v.ambient+rise),metric('effective','Effective area','cm²',A*1e4,1),metric('rise','Rise over air','K',rise),metric('fins','Heat through fins','W',q-convection(v.h,panelArea,rise,0)),metric('conductance','Conductance','W/K',v.h*A,3)],
       plots:[plot('A larger exchange surface','Film coefficient','W/(m²·K)','Base','°C',[series('With fins',5,60,h=>v.ambient+q/(h*A)),series('Bare panel',5,60,h=>v.ambient+q/(h*panelArea))],v.h)],
       description:`Effective area is ${fmt(A*1e4)} cm². At ${fmt(v.h)} W per square meter kelvin and ${fmt(q)} W, the base reaches ${fmt(v.ambient+rise)} °C.`,
-      feedback:!q?'With zero input the steady surface reaches air temperature.':!v.fins?'The bare base is the only heat path. Adding surface reduces the required temperature rise.':`The fins add ${fmt(v.efficiency*v.fins)} cm² of equivalent area. The same heat now needs ${fmt(rise)} K of driving difference.`
+      feedback:!q?'With zero input the steady surface reaches air temperature.':
+        black>=q?`This model counts convection alone. At this temperature a black 200 cm² panel facing walls at air temperature would also radiate ${black<.005?black.toExponential(2):fmt(black)} W net, at least the entire input. Check the finish and solve both paths together.`:
+        !v.fins?'The bare base is the only heat path in this model. Adding surface reduces the required temperature rise.':`The fins add ${fmt(v.efficiency*v.fins)} cm² of equivalent area. The same heat now needs ${fmt(rise)} K of driving difference.`
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -163,17 +206,17 @@ const radiating=rig({
   derive:'Subtract two exchanges. The case emits in proportion to its absolute temperature to the fourth power. It absorbs the same fraction of black enclosure radiation at the wall temperature. Equal temperatures cancel exactly.',
   counterexample:'At a colder case, increasing emissivity increases absorbed net power. A coating helps a hot emitter but can hurt a cold receiver.',
   solve:(v,t)=>{
-    const Ts=lerp(v.surroundings,v.surface,t),A=v.area/1e4,k=Ts+273.15,w=v.surroundings+273.15
-    const emit=radiation(v.emissivity,A,k,0),absorb=radiation(v.emissivity,A,w,0),net=radiation(v.emissivity,A,k,w)
+    const Ts=t===1?v.surface:lerp(v.surroundings,v.surface,t),A=v.area/1e4,k=Ts+273.15,w=v.surroundings+273.15
+    const emit=radiation(v.emissivity,A,k,0),absorb=radiation(v.emissivity,A,w,0),net=exchange(v.emissivity,A,Ts,v.surroundings)
     const balance=eventGrid(-25,140,40,v.surroundings,'Wall temperature')
     return {
       metrics:[metric('net','Net outward','W',net,3),metric('emit','Emitted','W',emit,3),metric('absorb','Absorbed','W',absorb,3),metric('Ts','Case','K',k),metric('Tw','Wall','K',w)],
       plots:[{...plot('Thermal radiation exchange','Case temperature','°C','Net heat','W',[
-        balance.trace('Current finish',z=>radiation(v.emissivity,A,z+273.15,w)),
-        balance.trace('Black surface',z=>radiation(1,A,z+273.15,w))
+        balance.trace('Current finish',z=>exchange(v.emissivity,A,z,v.surroundings)),
+        balance.trace('Black surface',z=>exchange(1,A,z,v.surroundings))
       ],Ts),landmark:balance.landmark}],
       description:`A case at ${fmt(k)} K inside a ${fmt(w)} K enclosure emits ${fmt(emit)} W and absorbs ${fmt(absorb)} W. Net outward exchange is ${fmt(net)} W.`,
-      feedback:v.emissivity===0?'An ideal perfectly reflecting finish neither absorbs nor emits in this gray model.':transitionGap(k,w)===0?'Equal temperatures balance the two rates. Both directions still carry radiation.':net<0?'The enclosure is hotter. This finish now delivers heat to the case.':'The case is hotter. A higher emissivity increases the net radiative loss at these fixed temperatures.'
+      feedback:v.emissivity===0?'An ideal perfectly reflecting finish neither absorbs nor emits in this gray model.':Ts===v.surroundings?'Equal temperatures balance the two rates. Both directions still carry radiation.':net<0?'The enclosure is hotter. This finish now delivers heat to the case.':'The case is hotter. A higher emissivity increases the net radiative loss at these fixed temperatures.'
     }
   },
   paint:(p,v,t)=>{
@@ -212,10 +255,7 @@ export const coolingRig=rig({
       plots:[plot('Temperature history','Time','s','Case','°C',[pointSeries('Model',estimate),...(reference?[pointSeries('Simulated target',reference)]:[]),level('Ambient',v.ambient)],seconds)],
       description:`At ${fmt(seconds)} s the case is at ${fmt(temp)} °C. ${storage}${reference?' The full simulated trace differs by '+fmt(error,3)+' K RMS.':''}`,
       feedback:!v.power&&v.start===v.ambient?'The case stays at air temperature for every h. Start warmer or cooler before fitting the coefficient.':
-        reference&&transitionGap(error,.5,Math.max(Math.abs(v.start),Math.abs(v.ambient)))<=0?'The full curve fits within 0.50 K RMS. Check that area and heat capacity were independently known.':
-        reference&&v.start===v.ambient?'Both curves start at the same heating rate, P/C. Compare their later temperatures. A larger h limits the rise.':
-        reference&&v.start<v.ambient?'Air initially heats the colder case. A larger h makes the first rise steeper. Compare the first samples with the target.':
-        reference?'The warm case initially loses heat to air. A larger h sends more power out and reduces the initial temperature slope.':
+        reference?fitFeedback(v,reference,error):
         v.power&&heatLoss(v,v.start).net===0?'The case starts in powered equilibrium. Subtract net radiation from the input power, then divide by the rise above air temperature to recover convection conductance in W/K.':
         v.emissivity?'The radiative term changes with absolute temperature. The convection time alone no longer predicts the whole curve.':
         v.power?'A powered node approaches air temperature plus P divided by hA. It can warm or cool toward that value.':
@@ -238,15 +278,15 @@ export const coolingRig=rig({
     tradeoff:'A coefficient of 23.5 W/(m²·K) also fits the first record, with 0.376 K RMS error. The tolerance admits several estimates. In the studio, using the full 16 W/(m²·K) lowers the 180 s reading to 52.66 °C and leaves no further increase available under the brief.',
     check:(v,twist)=>{
       if(!twist) {
-        if(!v.trace||v.start!==80||v.ambient!==20||v.duration!==60||v.fins!==375||v.emissivity||v.power)
+        if(!v.trace||offSetting(v.start,80)||offSetting(v.ambient,20)||transitionGap(v.duration,60)||transitionGap(v.fins,375)||v.emissivity||v.power)
           return {pass:false,reason:'Choose “Fit the decay” and vary only h.'}
         const error=fitError(heatTrace(v),heatTrace({...v,h:simulatedH}))
         const pass=transitionGap(error,.5,80)<=0
         return {pass,reason:pass?`The 61 samples differ by ${fmt(error,3)} K RMS.`:'Focus on the early slope. Does your model remove too much heat or too little?'}
       }
-      if(v.start!==35||v.ambient!==35||v.duration!==180||v.power!==20)
+      if(offSetting(v.start,35)||offSetting(v.ambient,35)||transitionGap(v.duration,180)||transitionGap(v.power,20))
         return {pass:false,reason:'Restore “Warm studio” with a 35 °C start and air, 20 W input and 180 s duration.'}
-      if(v.h>16||v.fins>500)return {pass:false,reason:'Stay at or below both the airflow coefficient and fin area limits.'}
+      if(transitionGap(v.h,16)>0||transitionGap(v.fins,500)>0)return {pass:false,reason:'Stay at or below both the airflow coefficient and fin area limits.'}
       const T=advanceThermal(v,35,180)
       if(T>54)return {pass:false,reason:'Above the limit. Try the remaining fin allowance or an outer surface that radiates more effectively.'}
       const later=transitionGap(equilibrium(v),54)>0?

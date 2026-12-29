@@ -14,6 +14,7 @@ export default {
     'Evaluate one-sided limits and distinguish a finite limit from unbounded growth.',
     'Integrate powers, exponentials and reciprocal functions.',
     'Use a definite integral to accumulate a rate.',
+    'Find the area under 1/√x from ε to 1 before letting ε fall to zero. Check the sign of the endpoint term. Removing a strip must reduce the area below 2.',
   ],
   workshop: '12-03',
   sections: [
@@ -146,6 +147,30 @@ export default {
       ],
       check:
         'The actual Simpson error is about 0.000107. The bound is conservative, yet it excludes errors larger than about 0.000521 without requiring the exact integral.',
+    },
+    {
+      title: 'When should the energy recorder stop?',
+      prompt:
+        'A model gives a pulse P = 6 exp(−√u)/√u W with u = t/(4 s) and t > 0. A logger refuses a sample at zero. Can the pulse still have finite total energy? Find the first whole second by which at least 99% of that energy has arrived.',
+      steps: [
+        {
+          text: 'Keep a positive lower time and a finite upper time. Put z = √u. The derivative of t supplies the very factor the denominator needs.',
+          math: String.raw`t=(4\,\mathrm s)z^2,\qquad dt=(8\,\mathrm s)z\,dz,\qquad P\,dt=(48\,\mathrm J)e^{-z}\,dz`,
+        },
+        {
+          text: 'The transformed integrand has a finite limit at the origin. Let the lower endpoint tend to zero first, then send the upper endpoint to infinity.',
+          math: String.raw`E(T)=48(1-e^{-\sqrt{T/(4\,\mathrm s)}})\,\mathrm J,\qquad E_\infty=48\,\mathrm J`,
+        },
+        {
+          text: 'Set the missing fraction to at most 0.01. Take logarithms and use the nonnegative square root before squaring.',
+          math: String.raw`e^{-\sqrt{T/(4\,\mathrm s)}}\le0.01\quad\Longrightarrow\quad T\ge (4\,\mathrm s)(\ln100)^2\approx84.8304\,\mathrm s`,
+        },
+        {
+          text: 'Choose 85 s. The missing share falls from about 1.023% at 84 s to 0.995% at 85 s. This screen concerns the omitted tail only.',
+        },
+      ],
+      check:
+        'At 16 s the model delivers about 41.504 J. One can integrate in z or treat the first interval exactly. A finite energy integral gives no finite power rating at t = 0.',
     },
   ],
   practice: [
@@ -318,7 +343,7 @@ export default {
         text: 'The weighted sum is about 19.996479 J. Against the exact 20 J, the observed error is about 0.003521 J. Opposite signs partially cancel here. The guarantee allows either sign.',
       },
       {
-        text: 'If each reading were uncertain by at most δ W, the positive quadrature weights sum to 17 s and could add as much as 17δ J. Reserve that amount before claiming the same tolerance.',
+        text: 'If each reading were uncertain by at most δ W, the positive quadrature weights sum to 17 s and could add as much as 17δ J. The two existing bounds consume about 0.00877104 J. The remaining allowance divided by 17 s permits about 72.29 μW of absolute error per sample with this grid.',
       },
     ],
   },

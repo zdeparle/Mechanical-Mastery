@@ -5,7 +5,7 @@ export default {
   question:
     'A contact model predicts an ever higher pressure near one edge. Can it still predict the total normal force, and how much force is lost if the analysis discards a narrow strip?',
   predict:
-    'Predict the change in peak sampled pressure and in the force assigned to the first strip when its width is divided by four. State whether the two quantities should move in the same direction.',
+    'Pressure varies as the inverse square root of distance from the edge. Sample pressure at the far boundary of the first strip measured from the edge and integrate pressure across the whole strip for its force. If the strip width drops to one quarter, what happens to each quantity? The length along the edge stays fixed.',
   context: [
     t(
       'A patch is 20 mm wide perpendicular to the coordinate s measured inward from its edge. At each station pressure is uniform across that width. Positive pressure acts in compression. Define x = s/(1 mm) so the candidate law uses a dimensionless argument.',

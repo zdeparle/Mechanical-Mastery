@@ -1,4 +1,4 @@
-import { control, eq, fmt, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { control, eq, eventGrid, fmt, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import { choiceIndex, gravity, nonnegative, positive, radians, range, transitionGap } from './physics'
 import type { Point, Values } from './types'
 
@@ -93,12 +93,25 @@ const braking=measurementRig({
   solve:(v,t)=>{
     const time=t*v.record,at=(s:number)=>constantStop(v.mass,v.speed,v.brake,s)
     const q=at(time)
-    const velocity:Point[]=[[0,v.speed],[Math.min(q.stop,v.record),at(v.record).final]]
-    if(transitionGap(v.record,q.stop)>0)velocity.push([v.record,0])
+    // Resolve the moving interval even when braking lasts less than one
+    // ordinary sample. After release a single flat segment completes the record.
+    const gap=transitionGap(v.record,q.stop)
+    const until=gap>0?q.stop:v.record
+    const motion=eventGrid(0,until,60,gap===0?v.record:q.stop,'Brake release')
+    const position=motion.trace('Position',s=>at(s).x)
+    const velocity:Point[]=[[0,v.speed],[until,at(until).final]]
+    if(gap>0){
+      velocity.push([v.record,0])
+      position.points.push([v.record,q.stroke])
+    }
     return {
       metrics:[metric('speed','Velocity','m/s',q.final,4),metric('a','Acceleration','m/s²',q.acceleration,4),metric('x','Position','m',q.x,4),metric('stop','Time to rest','s',q.stop,4),metric('stroke','Stopping stroke','m',q.stroke,4),metric('decel','Braking magnitude','m/s²',q.decel,4)],
-      plots:[plot('Braking and release','Time','s','Velocity','m/s',[pointSeries('Velocity',velocity)],time),plot('Position along the track','Time','s','Position','m',[series('Position',0,v.record,z=>at(z).x,60)],time)],
-      description:`After ${fmt(time)} s the cart is ${fmt(q.x,4)} m down the track and moves at ${fmt(q.final,4)} m/s. At this brake setting it takes ${fmt(q.stop,4)} s to stop.`,
+      plots:[
+        {...plot('Braking and release','Time','s','Velocity','m/s',[pointSeries('Velocity',velocity)],time),
+          landmark:motion.landmark&&{...motion.landmark,index:1}},
+        {...plot('Position along the track','Time','s','Position','m',[position],time),landmark:motion.landmark}
+      ],
+      description:`After ${fmt(time,4)} s the cart is ${fmt(q.x,4)} m down the track and moves at ${fmt(q.final,4)} m/s. At this brake setting it takes ${fmt(q.stop,4)} s to stop.`,
       feedback:q.stopped?'The brake has released. Extending the sloping velocity line past zero would add a force that the controller has already switched off.':transitionGap(v.record,q.stop)<0?'The recording ends before the stop. Extend it to include the rest of the velocity triangle.':`The brake removes ${fmt(q.decel,3)} m/s of speed each second until rest. A heavier load reduces that rate at the same force.`
     }
   }
@@ -202,6 +215,11 @@ const impulse=measurementRig({
       if(v.speed!==2||v.mass!==(twist?15:12))return {pass:false,reason:twist?'Use 15 kg and 2 m/s for the revised mount.':'Keep the loaded sled at 12 kg and its approach at 2 m/s.'}
       if(twist&&(pulse(v.profile,0).f!==0||pulse(v.profile,1).f!==0))return {pass:false,reason:'Inspect both ends of the force trace. The revised mount needs zero force at both.'}
       const q=stopPulse(v),limit=twist?90:78,stroke=twist?.55:.52
+      if(v.profile===1){
+        const first=2*v.mass*v.speed/limit,last=2*stroke/v.speed
+        if(transitionGap(first,last)>0)return {pass:false,reason:
+          `This symmetric triangle needs at least ${2*v.mass*v.speed}/${limit} s (about ${fmt(first,4)} s) to meet the peak limit. The ${stroke} m buffer allows at most ${fmt(last,4)} s. No duration works. ${twist?'Try a lower peak-to-mean ratio while keeping both ends at zero.':'Try a lower peak-to-mean ratio or move more of the impulse earlier.'}`}
+      }
       if(transitionGap(q.peak,limit)>0)return {pass:false,reason:`The peak exceeds ${limit} N. Lengthen the pulse or reduce its peak-to-mean ratio.`}
       if(transitionGap(q.stroke,stroke)>0)return {pass:false,reason:`The stop needs more than ${stroke} m. Shorten it or move more impulse earlier in the stop.`}
       return {pass:true,reason:`The stop uses ${fmt(q.stroke,4)} m with a peak of ${fmt(q.peak,3)} N. The impulse on the cart is ${fmt(q.J)} N·s.`}

@@ -1,5 +1,5 @@
 import { angular, choiceIndex, finite, nonnegative, positive, range, transitionGap } from './physics'
-import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import { control, eq, eventGrid, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
 import type { Point, Values } from './types'
 
 const textbook='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -22,6 +22,26 @@ export function pulley(v:Values,t=1) {
   const angle=time*transitionGap(start,-alpha*time/2),omega=transitionGap(start,-alpha*time)
   return {time,angle,omega,alpha,x:angle*r,velocity:omega*r,tangent:alpha*r,normal:omega**2*r}
 }
+
+/** A signed ramp can turn and reach the starting mark again before the
+ * first regular sample. Speed vanishes at t*, position returns at 2t*. */
+function pulleyRecord(v:Values){
+  const rpm=(s:number)=>transitionGap(v.speed,-v.rate*s)
+  const final=rpm(v.duration)
+  const stop=v.speed>0&&v.rate<0&&final<=0?(final===0?v.duration:-v.speed/v.rate):-1
+  const grid=eventGrid(0,v.duration,40,stop,final===0?'Zero speed at end':'Reversal')
+  const travel=grid.trace('Toolhead',s=>pulley(v,s/v.duration).x*1000)
+  if(grid.landmark&&rpm(v.duration/2)<=0){
+    const home=rpm(v.duration/2)===0?v.duration:2*stop
+    const i=travel.points.findIndex(([s])=>transitionGap(s,home)>=0)
+    const coincident=transitionGap(travel.points[i][0],home)===0
+    travel.points.splice(i,coincident?1:0,[home,0])
+    travel.sampleLabels=travel.points.map((_,j)=>i===j?'Back at start':'')
+  }
+  const shaft=pointSeries('Shaft',travel.points.map(([s]):Point=>[s,rpm(s)]),travel.sampleLabels)
+  return {travel,shaft,landmark:grid.landmark}
+}
+
 const belt=measurementRig({
   id:'07-01',title:'From motor turns to print travel',
   question:'A larger pulley moves more belt per turn. Does it also change how fast the motor turns?',
@@ -38,13 +58,20 @@ const belt=measurementRig({
   derive:'Unwrap a small arc of the pitch circle. The belt advances by the arc length. For a fixed radius, differentiating the arc length gives belt velocity and a second derivative gives tangential acceleration.',
   counterexample:'At constant angular speed the belt can have zero tangential acceleration while a tooth still accelerates inward as its direction changes.',
   solve:(v,t)=>{
-    const z=pulley(v,t)
+    const z=pulley(v,t),{travel,shaft,landmark}=pulleyRecord(v)
     return {
       metrics:[metric('travel','Belt position','mm',z.x*1000,3),metric('omega','Angular velocity','rad/s',z.omega,3),metric('speed','Belt velocity','m/s',z.velocity,4),metric('turns','Net turns','rev',z.angle/tau,4),metric('tangent','Tangential acceleration','m/s²',z.tangent,3),metric('normal','Inward acceleration','m/s²',z.normal,3)],
-      plots:[plot('Belt travel','Time','s','Position','mm',[series('Toolhead',0,v.duration,s=>pulley(v,s/v.duration).x*1000)],z.time),plot('Commanded motor rate','Time','s','Angular velocity','rpm',[pointSeries('Shaft',[[0,v.speed],[v.duration,transitionGap(v.speed,-v.rate*v.duration)]])],z.time)],
+      plots:[
+        {...plot('Belt travel','Time','s','Position','mm',[travel],z.time),landmark},
+        {...plot('Commanded motor rate','Time','s','Angular velocity','rpm',[shaft],z.time),landmark}
+      ],
       description:`At ${fmt(z.time,4)} s the shaft has turned ${fmt(z.angle/tau,4)} revolutions net. The belt is at ${fmt(z.x*1000,3)} mm and travels at ${fmt(z.velocity,4)} m/s.`,
       feedback:z.omega===0?!v.rate?'The shaft is stationary. Choose a starting speed or a nonzero ramp.':'Velocity is zero at this instant. The tangential acceleration still acts, while the inward acceleration vanishes.':
-        z.omega<0?'The motor is running backward now. Its signed angle can still be positive until the return erases the earlier motion.':!v.rate?'Only the direction of a rim point’s velocity changes. The straight belt run has fixed speed.':'The shaft follows the same speed command at either radius. Check the torque needed before choosing the larger pulley.'
+        z.omega<0?!v.speed?'The pulley started at rest and turned backward. Both belt position and velocity are negative.':
+          z.angle===0?'The belt has returned to its starting mark. The motor is already turning backward.':
+          z.angle>0?'The belt is moving left but remains to the right of its starting mark. Find the reversal in both tables.':
+          'The belt has passed its starting mark. Compare the time of reversal with the later return to zero position.':
+        !v.rate?'Only the direction of a rim point’s velocity changes. The straight belt run has fixed speed.':'The shaft follows the same speed command at either radius. Check the torque needed before choosing the larger pulley.'
     }
   }
 })

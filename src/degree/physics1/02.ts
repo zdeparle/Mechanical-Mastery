@@ -8,7 +8,7 @@ export default {
     'Select the physically relevant time when a projectile reaches a prescribed height.',
     'Predict an interception from two frames and explain why both observers agree.',
   ],
-  needs:['Velocity as a derivative and displacement as a signed area','Right triangles, quadrants and the quadratic formula'],
+  needs:['Velocity as a derivative and displacement as a signed area','Right triangles, quadrants and the quadratic formula','Resolve a 4 m/s velocity at 150° counterclockwise from positive x. The x component should be negative and the y component positive. Check that the squared components sum to 16 m²/s².'],
   workshop:'01-02',
   sections:[
     {title:'One clock for two directions',steps:[
@@ -25,7 +25,7 @@ export default {
     ]},
     {title:'An observer on the tray',steps:[
       {text:'Write P for the part, T for the tray and F for the floor. To locate the part from the tray, subtract the two floor positions. Keep the axes parallel and ignore any rotation of the tray.',math:String.raw`\mathbf r_{P/T}=\mathbf r_{P/F}-\mathbf r_{T/F}`},
-      {text:'Differentiation gives the same subtraction for velocity and acceleration. A tray with constant velocity assigns the same acceleration to the part as the floor does. If the tray accelerates, subtract that acceleration too.',math:String.raw`\mathbf v_{P/T}=\mathbf v_{P/F}-\mathbf v_{T/F}`},
+      {text:'Differentiation gives the same subtraction for velocity and acceleration. A tray with constant velocity assigns the same acceleration to the part as the floor does. If the tray accelerates, subtract that acceleration too. An observer moving with it can measure a horizontal acceleration even when the part has no horizontal force.',math:String.raw`\mathbf v_{P/T}=\mathbf v_{P/F}-\mathbf v_{T/F}`},
       {text:'An interception means the relative position vanishes, or lies within an allowed opening, at one common time. A horizontal overlap at one instant and a vertical crossing at another cannot make a catch.'},
     ]},
   ],
@@ -43,6 +43,12 @@ export default {
       {text:'Choose x downstream and y across. To eliminate downstream drift, spend 3.0 m/s of the velocity component upstream. The remaining perpendicular component follows from the fixed speed through the water.',math:String.raw`v_y=\sqrt{5^2-3^2}=4\,\mathrm{m/s}`},
       {text:'Head 36.87° upstream from straight across, since the sine of the angle is 3/5. The crossing takes 40 s. To minimize time with a free landing point, direct the entire 5.0 m/s across. The time falls to 32 s but the boat drifts 96 m downstream.'},
     ],check:'A current as fast as the boat would consume the entire available speed just to cancel drift, leaving no way to reach the opposite point.'},
+    {title:'Can a drop drift backward past its nozzle?',prompt:'A level carriage moves right at 2.00 m/s at release and continues accelerating right at 1.50 m/s². It ejects a drop at (+0.60, +4.90) m/s relative to the nozzle. Use right and up as positive, parallel axes, g = 9.80 m/s² and no drag. When the drop returns to nozzle height, where is it relative to the nozzle? In which direction is it moving in that frame?',steps:[
+      {text:'The carriage has no vertical motion. The drop starts upward and returns through the launch height on descent. Use the later root.',math:String.raw`0=(4.90\,\mathrm{m/s})t-\tfrac12gt^2\quad\Longrightarrow\quad t=1.00\,\mathrm s`},
+      {text:'In the floor frame the drop keeps its launch velocity of 2.60 m/s horizontally. In one second the nozzle moves 2.00 + 0.75 = 2.75 m. The drop is 0.150 m behind it.'},
+      {text:'Subtract the simultaneous carriage velocity. In the moving frame the horizontal component changes sign after 0.40 s, although the drop continues moving right relative to the floor.',math:String.raw`\mathbf v_{\rm drop/nozzle}=(2.60-3.50,\ 4.90-9.80)\,\mathrm{m/s}=(-0.90,-4.90)\,\mathrm{m/s}`},
+      {text:'Both components are negative, so add 180° to the acute angle arctan(4.90/0.90). The direction is 259.59° counterclockwise from positive x.'},
+    ],check:'In nozzle coordinates the drop starts 0.60 m/s to the right and accelerates 1.50 m/s² to the left. Its horizontal change after one second is 0.60 − 0.75 = −0.15 m.'},
   ],
   practice:[
     {kind:'number',label:'Heading from positive x',unit:'°',value:180-Math.atan(3/4)*180/Math.PI,abs:0.1,

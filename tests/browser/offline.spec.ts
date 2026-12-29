@@ -8,6 +8,8 @@ const cases=[
   ['/courses/computing/14','.program button'],
   ['/courses/calc2/lab-01#record','#record table'],
   ['/courses/calc2/mid-a','button.primary'],
+  ['/courses/capstone2/14','#problem-1 input'],
+  ['/courses/capstone1/lab-10#record','#record table'],
   ['/watch/07-02?mode=read','textarea'],
   ['/math/01-02','input[type=text]'],
   ['/lab/06-03','input[aria-label="Final camera position value"]']

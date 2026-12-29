@@ -14,6 +14,7 @@ export default {
     'Use the Pythagorean identities and the ranges of inverse sine and inverse tangent.',
     'Integrate sine and cosine powers and secant cubed.',
     'Check the domain of a real square root.',
+    'Choose an angle whose sine is −3/5 in the principal range of inverse sine. Its cosine must be +4/5. If you got −4/5, check the quadrant you chose.',
   ],
   workshop: '01-02',
   sections: [
@@ -99,7 +100,7 @@ export default {
     {
       title: 'A distance ratio inside a logarithm',
       prompt:
-        'For a positive length a, accumulate the reciprocal distance from a point at offset a to the line segment from x = 0 to x = a. Integrate with respect to x.',
+        'A source sits at (0, a), with a positive. At each (x, 0) on the segment 0 ≤ x ≤ a, weight the strip dx by the reciprocal of its distance from the source. What is the accumulated weight?',
       steps: [
         {
           text: 'The integral has no residual length unit. Substituting x equal to a tan θ changes the upper bound to π/4.',
@@ -133,6 +134,26 @@ export default {
       ],
       check:
         'Differentiating the ratio gives a numerator of x² − (x² − 1), exactly one after putting the terms over the common denominator.',
+    },
+    {
+      title: 'Time a pass between two optical gates',
+      prompt:
+        'A slider moves right. Between x = −40 mm and x = +30 mm its speed is 100√(1 − (x/A)²) mm/s, with A = 50 mm. Would using the central speed throughout predict gate-to-gate time within 0.04 s?',
+      steps: [
+        {
+          text: 'Rightward motion gives positive dx, so each strip takes time dx/v. Set x = A sin θ. Both gate coordinates lie on the branch −π/2 < θ < π/2, where cosine is positive.',
+          math: String.raw`\sqrt{1-(x/A)^2}=|\cos\theta|=\cos\theta,\qquad dx=A\cos\theta\,d\theta`,
+        },
+        {
+          text: 'The cosine cancels. The lower angle is negative, so the elapsed angular interval is the sum of two positive acute angles.',
+          math: String.raw`\Delta t=\frac{50\,\mathrm{mm}}{100\,\mathrm{mm/s}}\left(\arcsin\frac35+\arcsin\frac45\right)`,
+        },
+        {
+          text: 'The two angles are complementary in a 3–4–5 triangle. The transit takes π/4 s, about 0.7854 s. Dividing 70 mm by the central speed gives 0.7000 s, short by 0.0854 s. The shortcut fails.',
+        },
+      ],
+      check:
+        'The speed ranges from 60 to 100 mm/s during this pass. That bounds the time between 0.700 and 1.167 s. Reversing travel would require a negative velocity along the same axis.',
     },
   ],
   practice: [

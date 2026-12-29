@@ -146,6 +146,16 @@ console.log({openPapers:live.size,archivedPapers:issued.size-live.size,examQuest
 
 // Investigations ship separately. The public index contains the title and
 // counts only, and a dynamic import for the case the learner actually opens.
+// These exact revisions only clarify an ungraded prediction or remove a
+// clue from the method. Keep the original evidence ID for the same data,
+// task givens, grading and report. Any further edit has its own fingerprint.
+const compatibleInvestigations=new Map([
+  ['calc2/05/e271b5398cd0','67b07110c89e'],
+  ['calc2/09/1e46e1419b4e','881a692ee7ca'],
+  ['calc2/13/2b643f219ed8','e15e8060708c'],
+  ['physics1/08/f7d06f92c5c2','6f432a469407'],
+  ['physics1/13/6581685e3070','3766f7f92f66']
+])
 const cases:string[]=[],names=new Set<string>()
 let observations=0
 const countBefore=exercises,programsBefore=programs,mathBefore=equations
@@ -181,7 +191,8 @@ for(const {id:course} of courses){
     assert(readings.length&&readings.every(r=>r.title.trim()&&r.lookFor.trim()&&new URL(r.url).protocol==='https:'),path)
     // A new reading URL or feedback edit should not wipe a student's report.
     const content=[question,predict,context,r,questions,report.brief,report.deliverables]
-    const edition=createHash('sha256').update(text(content)).digest('hex').slice(0,12)
+    const signature=createHash('sha256').update(text(content)).digest('hex').slice(0,12)
+    const edition=compatibleInvestigations.get(course+'/'+week+'/'+signature)??signature
     const fields={course,week,title,edition,rows:r.rows.length,tasks:tasks.length}
     cases.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./labs/"+course+'/'+week+"').then(m=>m.default)},")
   }

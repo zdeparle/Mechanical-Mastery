@@ -8,7 +8,7 @@ export default {
     'Distinguish natural frequency, damped free frequency and the frequency of maximum forced displacement.',
     'Estimate stiffness and damping from a decay record and test those estimates against an independent trial.',
   ],
-  needs:['The curvature of potential energy near equilibrium','Differentiating exponentials and trigonometric functions','Energy in a linear spring and torque about a pivot'],
+  needs:['The curvature of potential energy near equilibrium','Differentiating exponentials and trigonometric functions','Energy in a linear spring and torque about a pivot','Differentiate A cos(Ωt − φ) twice. The second derivative must be −Ω² times the original displacement. The sign determines whether spring and inertia can balance.'],
   workshop:'07-03',
   sections:[
     {title:'Start at the equilibrium position',steps:[
@@ -30,9 +30,11 @@ export default {
     ]},
     {title:'Drive the mass with a known force',steps:[
       {text:'Apply F₀ cos Ωt to the mass with a fixed support and positive damping. A transient depends on the initial conditions. After it decays, try a response X cos(Ωt − φ). The spring and inertia act along the displacement component, and viscous resistance enters in quadrature.'},
-      {text:'Match the sine and cosine components and add their squares. The displacement amplitude for this direct force input is',math:String.raw`X=\frac{F_0}{\sqrt{(k-m\Omega^2)^2+(c\Omega)^2}}`},
+      {text:'Set ψ = Ωt − φ. Velocity is −ΩX sin ψ and acceleration is −Ω²X cos ψ. Expand the force as F₀ cos(ψ + φ), then match the coefficients of cos ψ and −sin ψ separately.',math:String.raw`\begin{aligned}(k-m\Omega^2)X&=F_0\cos\phi\\c\Omega X&=F_0\sin\phi\end{aligned}`},
+      {text:'Square both equations and add. The phase drops out because the squared sine and cosine sum to one. This gives the steady displacement amplitude under direct forcing.',math:String.raw`X=\frac{F_0}{\sqrt{(k-m\Omega^2)^2+(c\Omega)^2}}`},
       {text:'For low frequency, X approaches the static deflection F₀/k. At ωₙ the spring and inertia terms cancel and displacement lags the force by a quarter cycle. At large Ω the mass term dominates.'},
-      {text:'For fixed force amplitude minimize the squared denominator with respect to Ω. The nonzero displacement peak exists only for sufficiently light damping. Its frequency differs from the one measured during free decay.',math:String.raw`\Omega_{\rm peak}=\omega_n\sqrt{1-2\zeta^2},\quad 0<\zeta<1/\sqrt2`},
+      {text:'Keep the spring, mass, damping and force amplitude fixed. Write the squared denominator as D and differentiate with respect to drive frequency. The nonzero stationary point must satisfy the bracketed condition.',math:String.raw`\frac{dD}{d\Omega}=2\Omega\,[c^2-2m(k-m\Omega^2)]`},
+      {text:'The bracket increases with positive frequency. When it starts negative, its zero gives the minimum of D and the maximum displacement. This frequency differs from the one measured during free decay.',math:String.raw`\Omega_{\rm peak}=\omega_n\sqrt{1-2\zeta^2},\quad 0<\zeta<1/\sqrt2`},
       {text:'At higher damping the greatest displacement response occurs at zero frequency. If damping vanishes altogether, forcing at the natural frequency causes growth in the ideal model. Changing the support motion instead of applying a force changes the response formula.'},
     ]},
   ],
@@ -50,6 +52,12 @@ export default {
       {text:'The damping ratio is 0.200. The maximum displacement occurs at about 9.592 rad/s, just below the natural angular frequency.',math:String.raw`\Omega_{\rm peak}=\sqrt{100-2(2)^2}\,\mathrm{rad/s}`},
       {text:'The free damped angular frequency is √96 ≈ 9.798 rad/s. It lies between the driven peak and the undamped natural value.'},
     ],check:'The three frequencies approach one another as damping becomes small. The resonant amplitude remains sensitive to the damping.'},
+    {title:'Which spring fits the measured phase lag?',prompt:'A fixed-base linear stage has mass 1.00 kg and viscous damping 3.00 N·s/m. A force of 1.00 cos(10t) N gives 20.0 mm peak displacement after transients decay. Time is in seconds. A positive displacement maximum follows a positive force maximum by 0.250 ± 0.002 s within the same cycle. Treat other data as exact. Can amplitude alone identify the stiffness? Use timing to choose the spring.',steps:[
+      {text:'Use angular frequency Ω = 10 rad/s. The amplitude denominator is 1.00 N divided by 0.0200 m, or 50.0 N/m. The viscous part contributes 30.0 N/m in quadrature.',math:String.raw`|k-m\Omega^2|=\sqrt{(F_0/X)^2-(c\Omega)^2}=40.0\,\mathrm{N/m}`},
+      {text:'The inertia term mΩ² equals 100 N/m. Two positive spring stiffnesses, 60.0 and 140 N/m, have the required separation from 100. Squaring lost the sign.'},
+      {text:'The lag angle φ lies between zero and π for positive damping and this positive drive frequency. Its cosine distinguishes the branches. The measured lag gives 2.48 to 2.52 radians, in quadrant II.',math:String.raw`\cos\phi=\frac{(k-m\Omega^2)X}{F_0},\qquad \sin\phi=\frac{c\Omega X}{F_0}`},
+      {text:'The 60.0 N/m spring gives cosine −0.8 and sine +0.6. Its predicted lag is 2.49809/10 = 0.24981 s. The stiffer spring gives 0.06435 s. Only the softer spring fits.'},
+    ],check:'Both candidates lose the same mean power in the damper, c(ΩX)²/2 = 0.0600 W. A power meter alone would leave the ambiguity unresolved.'},
   ],
   practice:[
     {kind:'number',label:'Period',unit:'s',value:2*Math.PI/15,abs:0.001,

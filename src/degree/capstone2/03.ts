@@ -1,0 +1,54 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'03', title:'Check interfaces before integration',
+  question:'A file has exactly 6,000 rows. How could four exposures be missing?',
+  goals:['Write invariants for a trigger, exposure and storage chain.','Use timestamps and queue balance to locate lost events.','Design interface challenges that distinguish a component fault from a logging fault.'],
+  needs:['Counts, rates and elapsed time.','A specified coordinate convention.'],workshop:'01-03',
+  sections:[
+    s('Assign an identity to each event',
+      t('On corrected configuration B2 the position table requests 6,000 exposures, one per 0.100 mm cell. For each request keep a job identifier, target index and position. The simulated sensor returns its accepted request identifier and the completion time. Store a mapping from those events to output rows.'),
+      t('A successful job requires a one-to-one correspondence between expected positions, completed exposures and stored rows. The index sets and counts must match. If asynchronous storage reorders packets, reconstruct the required order before the geometry check.'),
+      t('A set detects missing identities and a list preserves duplicates. For valid identifiers, the number of repeated entries beyond the first is the list length minus the distinct count.',String.raw`n_{\mathrm{extra}}=n_{\mathrm{rows}}-|\{\mathrm{id}_i\}|`)),
+    s('Check the queue by conservation',
+      t('Take one interval and count offered arrivals A, completed departures D and discarded entries L in consistent units. Let Q refer to occupied entries at interval boundaries. Account for a reset as an explicit loss if it discards work.',String.raw`Q_{k+1}=Q_k+A_k-D_k-L_k`),
+      t('A negative inferred loss is evidence that the counters describe different boundaries or units. A positive residual can indicate lost records or unlogged storage elsewhere. Trace one identifier before assigning the fault to a component.'),
+      t('Counts over a whole pass can hide overflow halfway through it. Inspect the maximum occupied queue over time. State whether an event arriving exactly as a departure occurs can use the freed slot.')),
+    s('Put timestamps on a common basis',
+      t('Compare two clocks using shared events near the start and end. An affine relationship can describe a stable rate difference and offset. Use a third event to challenge linearity.',String.raw`t_B=\alpha t_A+\beta,\qquad \alpha=\frac{t_{B2}-t_{B1}}{t_{A2}-t_{A1}}`),
+      t('Translate the exposure time into the position clock before interpolating. Bound synchronization residuals in seconds and convert them to position at the highest local speed.'),
+      t('Start with a known event list. Deliberately remove one identity, repeat another and delay a packet in separate simulated trials. Demand a different, traceable observation for each defect. Passing the substitute test does not settle the timing of a real sensor.'))
+  ],
+  worked:[
+    ex('Separate size and identity','A row list reads 0, 1, 2, 2, 4, 5. Expected indices are 0 through 5. Find the defect.',[
+      t('Six rows contain only five distinct indices. Index 2 appears twice and 3 is missing.'),
+      t('Check the sensor completion list. If it contains 3 once and 2 once, the defect lies downstream of that recorded boundary or in the recording itself.')],
+      'A file-length check alone would report success.'),
+    ex('Recover a queue loss','An interval begins with 24 entries and ends with 30. There are 90 offered arrivals and 80 departures.',[
+      t('Without losses the queue would end at 34. Rearranging conservation gives L = 24 + 90 − 80 − 30 = 4.'),
+      t('Search the event list for discarded identities and confirm both counts refer to the same interval.')],
+      'An uncounted in-flight buffer could explain the residual.'),
+    ex('Estimate clock drift','Two simultaneous markers appear at A = 0 and 10 s and B = 0.200 and 10.202 s. Find the B reading corresponding to A = 6 s.',[
+      t('The relative rate is 10.002/10 = 1.0002 and the offset is 0.200 s.'),
+      t('The mapped B time is 6.2012 s. Correcting only the offset leaves a 1.2 ms discrepancy at this event.')],
+      'At 50 mm/s that discrepancy corresponds to 60 µm of travel.')
+  ],
+  practice:[
+    num('A stored file has 6,000 rows, each with one valid index from a required set of 6,000. There are 5,996 distinct indices. How many required indices are absent?','Missing indices','',4,0,'Compare the expected set and observed distinct count.',[
+      t('6,000 − 5,996 = 4 required indices absent.')],'There are also four extra copies beyond the first occurrences.'),
+    num('A receiver accumulates data at a net 2 MB/s between t = 0.20 and 0.80 s. Find the increase in decimal MB over that interval.','Backlog growth in MB','',1.2,.0001,'Integrate the net rate over the interval.',[
+      t('The interval lasts 0.60 s, giving 1.2 MB of growth.')],'The initial backlog must be added for total occupancy.'),
+    decide('The sensor log contains every accepted identity once. The file repeats index 20 and omits 21. Which follow-up best localizes the discrepancy?',[
+      ['Compare the accepted list, writer input and final index map on the same job.','This brackets the first inconsistent boundary.'],['Increase exposure time.','Signal level alone cannot explain identity mapping.'],['Discard the logs and use the row count.','The row count concealed the failure.']],0,'Follow index 21 through each recorded boundary.',[
+      t('Keep the same test input and compare independent observations at adjacent interfaces.')],'Check that the logger itself did not drop or relabel a record.'),
+    num('Position triggers are 0.100 mm apart at 50 mm/s. Find the available time between successive requests.','Request interval','ms',2,.0001,'Divide spacing by speed.',[
+      t('0.100/50 = 0.002 s = 2 ms.')],'A downstream stage may have longer latency if its throughput and buffering support overlap.')
+  ],
+  assignment:assignment('Prove that the logger can catch a loss','On one B2 replay, 6,000 valid requests produce 6,000 unique camera completions. The writer starts empty, receives 6,000 entries, records 5,998 departures and ends empty. Every one of the 6,000 stored rows has a valid identity. There are 5,998 distinct identities. Assume a single queue with no hidden stages for the calculation.',
+    ['Close the event balance and distinguish what the counts prove from what they suggest.','Design three injected traces with predicted outcomes.','Specify how the station should treat the job and what evidence survives recovery.'],[
+      t('The queue balance implies two lost entries. The file has two duplicate copies beyond first occurrences and lacks two identities. The counts are compatible with substitution but do not identify which stage created the extra rows.'),
+      t('Replay a missing input, a delayed but complete permutation and a repeated identity. Reject the missing and repeated cases. A permitted reordering should be corrected and verified against the complete position map.'),
+      t('Keep the job unaccepted and preserve the original trace, row map, analysis version and fault indication. A replacement scan receives a new attempt identifier linked to the same sheet.')]),
+  readings:[reading("NASA · Product verification","https://www.nasa.gov/reference/5-3-product-verification/",'Look for methods that test an interface before the whole system is available.'),reading("NASA · Technical planning","https://www.nasa.gov/reference/6-1-technical-planning/",'Identify the records and special test resources a replay needs.')]
+} satisfies Week

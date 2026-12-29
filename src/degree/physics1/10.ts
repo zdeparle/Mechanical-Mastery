@@ -9,7 +9,7 @@ export default {
     'Calculate small axial, shear and volume changes from the appropriate elastic modulus.',
     'Recover a missing force equation from deformation compatibility when a support has clearance.',
   ],
-  needs:['Force components, signed moments and friction limits','The first moment of a distribution','Conversion of square millimeters and megapascals'],
+  needs:['Force components, signed moments and friction limits','The first moment of a distribution','Conversion of square millimeters and megapascals','A downward 10 N force at the end of a 2 m arm angled 60° above horizontal has a horizontal lever arm of 1 m. Check that its moment magnitude is 10 N·m.'],
   workshop:'05-01',
   sections:[
     {title:'What the supports can transmit',steps:[
@@ -51,6 +51,12 @@ export default {
       {text:'The first section extends 0.150 mm. The second extends 0.14286 mm even though its length and stress are both smaller, because it has a smaller modulus.',math:String.raw`\Delta L=\left[\frac{75(400)}{200000}+\frac{50(200)}{70000}\right]\mathrm{mm}`},
       {text:'The total extension is about 0.2929 mm. The common force follows from equilibrium of the unloaded junction. The two lengths change in series.'},
     ],check:'Replacing the second material with the stiffer one would reduce its extension to 0.050 mm without changing either axial force.'},
+    {title:'Where can the test weight sit?',prompt:'A uniform 1.00 m bar weighing 100 N leans up to the right at 60° to a horizontal floor. Its top touches a smooth vertical stop. Its foot rests on the floor with static friction coefficient 0.300. A fixed 80.0 N weight can be placed anywhere along the bar. Treat both contacts as points. How far along the bar from the foot may the weight sit in static equilibrium?',steps:[
+      {text:'The smooth stop pushes left with force H. Floor friction must point right and equal H. The floor supports all 180 N vertically. That leaves at most 54.0 N of horizontal friction.',math:String.raw`0\le H=f\le \mu_s N=0.300(180\,\mathrm N)`},
+      {text:'Take moments about the foot with counterclockwise positive. The stop force uses vertical height. The two weights use horizontal distances. Let s be distance along the bar.',math:String.raw`HL\sin\theta=\left[(100\,\mathrm N)\frac L2+(80\,\mathrm N)s\right]\cos\theta`},
+      {text:'The required H increases linearly with s. Substitute its largest permissible value. Use θ = 60° and L = 1.00 m.',math:String.raw`\frac{s_{\max}}L=\frac{54\tan60^\circ-50}{80}\approx0.54413`},
+      {text:'Any placement from the foot through the exact limiting distance is feasible in this model. At 0.500 m the required friction is 51.96 N. At 0.600 m it reaches 56.58 N, beyond the available force.'},
+    ],check:'At the foot the test weight adds no moment about that point but still increases the normal reaction. Sliding it upward changes the moment while leaving the floor’s friction limit fixed.'},
   ],
   practice:[
     {kind:'number',label:'Upward reaction at the right support',unit:'N',value:430,abs:0.5,
@@ -107,7 +113,7 @@ export default {
     ],
     review:[
       {text:'The two outer stiffnesses are 5.00 kN/mm each and the center stiffness is 12.0 kN/mm. Symmetry and the matching outer stiffnesses keep the spreader level. For load P in kN and lengths in mm, the outer pair alone supports the load until P = 10g.',math:String.raw`\delta=\begin{cases}P/10&P\leq10g\\(P+12g)/22&P>10g\end{cases}`},
-      {text:'Each outer tension is 5δ kN. Center tension is 12 times the positive part of δ − g in kN. At the nominal gap the drop is 0.22727 mm. The outer tensions are 1.13636 kN each and the middle one is 0.92727 kN. They sum to 3.20 kN within rounding and the outer moments cancel.'},
+      {text:'At P = 10g both drop formulas give δ = g and the center tension is still zero. The force is continuous, while the load needed per additional millimeter rises from 10 to 22 kN/mm. Each outer tension is 5δ kN. Center tension is 12 times the positive part of δ − g in kN. At the nominal gap the drop is 0.22727 mm. The outer tensions are 1.13636 kN each and the middle one is 0.92727 kN. They sum to 3.20 kN within rounding and the outer moments cancel.'},
       {text:'Nominal stresses are 22.73 MPa in each outer hanger and 15.45 MPa in the center. The smallest gap maximizes center load at 1.20 kN or 20.0 MPa. The largest gap gives the greatest drop, 0.25455 mm, and the largest outer stress, 25.45 MPa. Both limits fail there.'},
       {text:'The outer stress bound also imposes δ ≤ 0.250 mm. Substituting this into the engaged branch gives g ≤ 0.19167 mm approximately. Specify 0.19 mm as the upper limit. At that gap the model gives 0.24909 mm drop and 24.91 MPa in the outer hangers.'},
     ],

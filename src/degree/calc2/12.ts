@@ -14,6 +14,7 @@ export default {
     'Recognize a p-series and use comparison on positive terms.',
     'Work with even and odd partial sums.',
     'Check whether a positive sequence eventually decreases to zero.',
+    'Start with +1 and alternate signs on 1/n. Which is higher, the fourth or fifth partial sum? Adding the fifth term moves the total up by 1/5.',
   ],
   workshop: '12-02',
   sections: [
@@ -124,6 +125,30 @@ export default {
       ],
       check:
         'A convergent sequence cannot have a divergent subsequence. The sign pattern and zero term limit alone were insufficient.',
+    },
+    {
+      title: 'Two queues feed one summation',
+      prompt:
+        'One program sums 1 − 1/2 + 1/3 − 1/4 + … in the usual order. Another takes the next two positive terms followed by the next negative term and repeats. Each queue retains its own order. The programmer expects equal results because each term appears once. Compare the infinite sums in exact arithmetic.',
+      steps: [
+        {
+          text: 'Let Hₙ be the sum of the first n positive reciprocals. To produce the usual even partial sum, reverse the sign of each even reciprocal. That subtracts twice the even subtotal.',
+          math: String.raw`S_{2m}=H_{2m}-H_m=\frac1m\sum_{j=1}^m\frac1{1+j/m}`,
+        },
+        {
+          text: 'These are right endpoint sums for the integral below. The intervening odd sums differ by a term tending to zero. The absolute series is harmonic, so changing the order deserves scrutiny.',
+          math: String.raw`\lim_{m\to\infty}S_{2m}=\int_1^2\frac{dx}x=\ln2`,
+        },
+        {
+          text: 'After m blocks the second program has taken 2m positive odd reciprocals through 1/(4m − 1) and m negative even reciprocals. Extract the odds from H₄ₘ.',
+          math: String.raw`\begin{aligned}B_{3m}&=H_{4m}-\tfrac12H_{2m}-\tfrac12H_m\\ &=(H_{4m}-H_{2m})+\tfrac12(H_{2m}-H_m)\end{aligned}`,
+        },
+        {
+          text: 'Each parenthesis tends to ln 2. Between complete blocks at most two extra terms appear, both shrinking to zero. The reordered sum is 1.5 ln 2 ≈ 1.039721, above the original 0.693147.',
+        },
+      ],
+      check:
+        'After one block the positive queue has already reached 1/3 while the negative queue has used only −1/2. Grouping consecutive terms in the original order would leave the original partial sums at block boundaries.',
     },
   ],
   practice: [
@@ -293,7 +318,7 @@ export default {
         text: 'The first qualifying count is 43. The 44th exact term is negative. The exact partial sum lies within 0.0043 N of the computed value. Subtract at most 40/(44 × 45) N from the lower endpoint. Rounding outward gives 15.43749 to 15.46630 N.',
       },
       {
-        text: 'The linear error allowance eventually outgrows the decrease in the remainder bound. Additional terms can weaken this guarantee. A tighter arithmetic model could change the recommendation.',
+        text: 'The first qualifying count and the tightest guarantee answer different questions. In Bₙ − Bₙ₊₁ the product (n + 1)(n + 2)(n + 3) crosses 800000 between n = 90 and 91. The bound falls through 91 terms, then rises. Its minimum is about 0.0137751 N. A tighter arithmetic model could change the recommendation.',
       },
     ],
   },

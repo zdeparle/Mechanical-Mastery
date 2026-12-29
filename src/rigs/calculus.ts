@@ -164,15 +164,17 @@ function speedFeedback(q:ReturnType<typeof cameraPath>,limit:number) {
   const stop=q.h*q.knots.reduce((area,x)=>area+cap(x,-limit,limit),0)
   const next=transitionGap(Math.abs(stop-2),.01,2)<=0?'That fits the stop band.':
     stop<2?'Add signed area to get closer to 2 m.':'Remove signed area to get closer to 2 m.'
-  return `Cap only the faster markers at ${fmt(limit,4)} m/s, keeping each sign. The stop would be at ${fmt(stop,4)} m. ${next} Check each ramp for acceleration too.`
+  const margin=fmt(q.peak,4)===fmt(limit,4)?`The unrounded peak exceeds the limit by ${(q.peak-limit).toPrecision(3)} m/s. `:''
+  return `${margin}Cap only the faster markers at ${fmt(limit,4)} m/s, keeping each sign. The stop would be at ${fmt(stop,4)} m. ${next} Check each ramp for acceleration too.`
 }
 
 export function moveCheck(v:Values) {
   const q=cameraPath(v)
   const capacity=reach(q.T,v.limit,v.accel).maximum
   const error=q.end.x-2
-  // Peak speed is an entered marker. The ramp and the 2 m subtraction can incur roundoff.
-  const overSpeed=q.peak>v.limit,overRamp=transitionGap(q.acceleration,v.accel)>0
+  // The marker and its limit can arrive through different unit conversions.
+  // Ignore only arithmetic roundoff, independently of the rounded readout.
+  const overSpeed=transitionGap(q.peak,v.limit)>0,overRamp=transitionGap(q.acceleration,v.accel)>0
   const pass=transitionGap(Math.abs(error),.01,2)<=0&&!overSpeed&&!overRamp
   const reason=transitionGap(capacity,1.99)<0?`The greatest possible travel is ${fmt(capacity,4)} m. Increase the move time or relax a bound.`:
     overSpeed?speedFeedback(q,v.limit):
@@ -217,7 +219,7 @@ const optimum=measurementRig({
     tradeoff:'Keep the other markers fixed and lower the first to 0.64 m/s. The move ends exactly 10 mm short, leaving no margin for undershoot. On the shorter take, raising the first marker to 0.72 m/s sends the lens 7 mm past the mark.',
     check:(v,twist)=>{
       const limit=twist?.85:.7
-      if(v.duration!==(twist?3.6:4)||v.accel!==limit||v.limit!==limit)
+      if(transitionGap(v.duration,twist?3.6:4)!==0||transitionGap(v.accel,limit)!==0||transitionGap(v.limit,limit)!==0)
         return {pass:false,reason:twist?'Use “Shorter take” to restore the 3.6 s setup.':'Set 4.0 s and restore both limits to 0.70.'}
       const {pass,reason}=moveCheck(v)
       return {pass,reason}

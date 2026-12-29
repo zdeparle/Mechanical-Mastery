@@ -14,6 +14,7 @@ export default {
     'Find intersections and classify the order of two functions on an interval.',
     'Differentiate a curve and integrate a power or square root.',
     'Use the Pythagorean theorem and convert squared and cubed lengths.',
+    'Before rotating any region, convert a cube 10 mm on a side to cubic centimeters. Its volume is 1 cm³, so the conversion divides by 1000.',
   ],
   workshop: '05-01',
   sections: [
@@ -135,6 +136,29 @@ export default {
       ],
       check:
         'The endpoint chord measures √21 m, about 4.583 m. The cable is slightly longer at 4.667 m, as a curved path requires.',
+    },
+    {
+      title: 'Which shells describe the same material?',
+      prompt:
+        'In centimeter coordinates, rotate the region −1 ≤ x ≤ 2, 0 ≤ y ≤ 2 + x around the y-axis through one full turn. A volume estimate counts a shell at every x using radius |x|. Does that overstate the material? Quantify the error as a fraction of the true volume.',
+      steps: [
+        {
+          text: 'A radius r between 0 and 1 occurs at x = r and x = −r. Both strips begin at y = 0. The right strip rises to 2 + r and contains the entire sweep of the shorter left strip. From radius 1 through 2 only the right strip occurs.',
+        },
+        {
+          text: 'Use the taller strip once at each radius. Its changing circumference supplies one more power of r.',
+          math: String.raw`V=2\pi\int_0^2r(2+r)\,dr=2\pi\left[r^2+\frac{r^3}3\right]_0^2=\frac{40\pi}3\,\mathrm{cm^3}`,
+        },
+        {
+          text: 'Counting the shorter strip too adds exactly its swept volume. Divide by the volume of the union.',
+          math: String.raw`V_{\rm extra}=2\pi\int_0^1r(2-r)\,dr=\frac{4\pi}3\,\mathrm{cm^3},\qquad\frac{V_{\rm extra}}{V}=0.10`,
+        },
+        {
+          text: 'The estimate runs 10% high. Taking the absolute radius fixes the sign of circumference. It leaves the duplicate sweep in place.',
+        },
+      ],
+      check:
+        'Slice horizontally instead. Below 2 cm the cross sections are disks of radius 2 cm. From 2 to 4 cm their inner radius is y − 2. Removing the resulting cone from the cylinder gives 16π − 8π/3 = 40π/3 cubic centimeters.',
     },
   ],
   practice: [
@@ -294,7 +318,7 @@ export default {
         math: String.raw`V=80\pi(525-100)\,\mathrm{mm}^3=34000\pi\,\mathrm{mm}^3`,
       },
       {
-        text: 'Divide by 1000 to convert to cm³. Mass is about 288.40 g. Squaring the mean radius of 22.5 mm gives 506.25 mm², so the cylindrical estimate is low by 18.75/425, about 4.41%.',
+        text: 'Divide by 1000 to convert to cm³. Mass is about 288.40 g. Squaring the mean radius of 22.5 mm gives 506.25 mm². The missing 18.75 mm² is the mean squared deviation of the radius from 22.5 mm. Expand the square about that mean and the linear term integrates to zero. The resulting mass shortfall is 18.75/425, about 4.41%.',
       },
       {
         text: 'The slant length is about 81.394 mm. Multiply by the circumference at the mean radius for lateral area. This use of the mean is exact because radius enters the area linearly along a straight generator.',

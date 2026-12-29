@@ -9,7 +9,7 @@ export default {
     'Solve one- and two-dimensional collisions and check the physical meaning of the result.',
     'Account for momentum carried across a changing system boundary.',
   ],
-  needs:['Vector addition and signed areas under a time history','Kinetic energy and work','Integration of powers and the natural logarithm'],
+  needs:['Vector addition and signed areas under a time history','Kinetic energy and work','Integration of powers and the natural logarithm','A 2 kg cart moving right at 3 m/s loses 0.5 kg vertically with no horizontal impulse. Where did the missing momentum go? The released mass still carries 1.5 kg·m/s to the right.'],
   workshop:'03-04',
   sections:[
     {title:'An impact is a force history',steps:[
@@ -51,6 +51,12 @@ export default {
       {text:'B moves at (2, −2) m/s, 45° below positive x. Its kinetic energy is 4 J. A carries 5 J, giving 9 J in total, equal to the initial energy.'},
       {text:'The data are consistent with an elastic impact. Momentum balance alone would also permit many outcomes that lose kinetic energy.'},
     ],check:'A gains +2 kg·m/s in the y direction. The other puck must carry precisely the opposite transverse momentum.'},
+    {title:'Separate the effects of unloading and cable drag',prompt:'A hopper rolls right at 3.00 m/s on a level track and releases grains continuously at 1.00 kg/s for 4.00 s. Initial loaded mass is 10.0 kg. A cable pulls left with 2.00 N throughout. Compare vertical discharge with discharge directed backward at 4.00 m/s relative to the hopper. Find both final velocities. Neglect other horizontal forces and any further contact with the grains.',steps:[
+      {text:'Use the ground frame, positive right. Let q be positive mass flow out, c the backward relative speed and F the signed external pull. Follow the vehicle and all grains initially aboard during a short dt. To first order the departing grains have ground velocity v − c.',math:String.raw`mv+F\,dt\simeq(m-q\,dt)(v+dv)+q\,dt(v-c)`},
+      {text:'Expand the products. The outgoing grains carry the translation v, which cancels the same mass term from the vehicle. Divide by dt and take the limit. The remaining mass decreases with time.',math:String.raw`m\frac{dv}{dt}=F+qc,\qquad m=m_0-qt`},
+      {text:'Integrating the reciprocal mass introduces the logarithm of the mass ratio. The multiplier F/q has units of speed.',math:String.raw`v_f-v_0=\left(\frac Fq+c\right)\ln\frac{m_0}{m_0-qT}`},
+      {text:'The final mass is 6.00 kg. With c = 0 the velocity falls to 3 − 2 ln(10/6) = 1.97835 m/s. With c = 4.00 m/s the velocity rises to 3 + 2 ln(10/6) = 4.02165 m/s.'},
+    ],check:'A backward discharge at exactly 2.00 m/s would cancel the cable pull throughout. The speed would stay constant even as momentum left the hopper with the grains.'},
   ],
   practice:[
     {kind:'number',label:'Upward contact impulse',unit:'N·s',value:1.299,abs:0.002,
@@ -108,12 +114,14 @@ export default {
     review:[
       {text:'The contact impulse is 1.300 N·s to B and its negative to A. The pull supplies −0.032 N·s. Cart A leaves at +0.336 m/s and B at +1.3333 m/s. The separation ratio is 0.2933. Total momentum falls from 1.200 to 1.168 kg·m/s.'},
       {text:'Each increment of velocity persists through the remaining interval. Equivalently, integrate velocity by parts to obtain the following identity for a pulse of duration T.',math:String.raw`\Delta x_A=v_{A0}T+\frac{1}{m_A}\int_0^T(T-t)F_{A,\rm net}(t)\,dt`},
-      {text:'For the triangular contact record the force-weighted mean time is (0 + 3 + 8)/3 ms. Thus the contact contribution to the integral is −1.300 N·s times 4.3333 ms. The steady pull adds −4.00 N times T²/2. With times converted to seconds, A advances 0.012477 m.'},
+      {text:'The force-weighted mean time is the first moment of the force record divided by its impulse. Let A be the peak force, b the time of its peak and T the total duration. The rising segment is At/b and the falling segment is A(T − t)/(T − b). The factor A cancels.',math:String.raw`\bar t=\frac{\int_0^b t^2/b\,dt+\int_b^T t(T-t)/(T-b)\,dt}{T/2}=\frac{b+T}{3}`},
+      {text:'The force-weighted time is 11/3 ms. Thus the contact contribution to the integral is −1.300 N·s times 4.3333 ms. The steady pull adds −4.00 N times T²/2. With times converted to seconds, A advances 0.012477 m.'},
       {text:'The external work is −0.04991 J. Initial translational energy is 2.310 J and final translational energy is 0.69489 J. The bumper accounts for 2.310 − 0.04991 − 0.69489 = 1.5652 J removed from translation. These data cannot separate heat from deformation or vibration.'},
       {text:'Impulse alone would still fix the final velocities and translational energy change. Without the timing of that impulse or a displacement measurement, the external work and the internal energy transfer cannot be separated.'},
     ],
   },
   readings:[
+    {title:'OpenStax University Physics I, 9.7 Rocket Propulsion',url:'https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion',lookFor:'Follow the momentum of expelled mass in the observer’s frame before canceling common terms.'},
     {title:'OpenStax University Physics I, 9.2 Impulse and Collisions',url:'https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions',lookFor:'Follow the area under a contact-force record and distinguish the peak from the average.'},
     {title:'OpenStax University Physics I, 9.5 Collisions in Multiple Dimensions',url:'https://openstax.org/books/university-physics-volume-1/pages/9-5-collisions-in-multiple-dimensions',lookFor:'Count independent component equations before choosing the collision model.'},
     {title:'OpenStax University Physics I, 9.6 Center of Mass',url:'https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass',lookFor:'Compare the discrete mass-weighted sum with the integral for a continuous body.'},

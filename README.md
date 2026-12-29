@@ -4,7 +4,7 @@ A hands-on mechanical engineering course. Try [Night shoot on the protected bran
 
 ## Undergraduate coursework
 
-[Start with Calculus II and Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). Each open week includes derivations, worked problems, independent practice, further reading and a take-home assignment. The [curriculum and review guide](docs/degree.md) distinguishes the eight-term plan from the units ready to study.
+[Start with Calculus II and Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). The [eight-term sequence](docs/degree.md) covers 34 subjects with 14 weeks apiece. Each week includes derivations, worked problems, independent practice, further reading and a take-home assignment. Each subject has four investigations using supplied data. In [senior design](docs/senior-design.md), develop a scanner for engineering drawings and decide what the records support after a failed test and a design change.
 
 The [weekly timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) puts the subjects for one week together. A bookmark preserves the term and week. [Term five’s last week](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=5&week=14) connects branch flow, pump tests, gearbox selection and process qualification. Your current profile supplies the next untried problem, assignment status and exam links.
 

@@ -14,6 +14,7 @@ export default {
     'Differentiate a product and a composition.',
     'Integrate exponentials, sine and cosine with a constant scale factor.',
     'Use the fundamental theorem of calculus to evaluate a definite integral.',
+    'On paper, differentiate u exp(−2u). At u = 0 the slope should be 1. A zero there means you differentiated the exponential and lost the term from u.',
   ],
   workshop: '03-04',
   sections: [
@@ -140,6 +141,30 @@ export default {
       ],
       check:
         'Cosine lies between zero and one over this interval. The area must lie between zero and the integral of the exponential alone, about 0.792.',
+    },
+    {
+      title: 'Find the mean arrival time of a heat pulse',
+      prompt:
+        'A heater logs cumulative energy E = 15(2u − u²) J, where u = t/T and T = 6 s. Ignore losses. The controls team wants the mean arrival time of a joule of heat. Should it report the midpoint of the record?',
+      steps: [
+        {
+          text: 'A short interval supplies dE = E′(t) dt joules. Each joule delivered at time t contributes that time to the weighted average. First check the weights. They start positive and fall to zero.',
+          math: String.raw`E'(t)=\frac{30\,\mathrm J}{T}(1-u),\qquad \bar t=\frac{\int_0^T t\,dE}{E(T)-E(0)}`,
+        },
+        {
+          text: 'The counter already measures a primitive of power. Keep its value at the final time in the product term. Integrating by parts avoids taking differences between nearby readings.',
+          math: String.raw`\int_0^T t\,dE=T E(T)-\int_0^T E(t)\,dt`,
+        },
+        {
+          text: 'Replace dt with T du and change the limits to zero and one. The area under cumulative energy carries an extra unit of time.',
+          math: String.raw`\int_0^T E(t)\,dt=15\,\mathrm J\cdot T\!\int_0^1(2u-u^2)\,du=60\,\mathrm{J\,s}`,
+        },
+        {
+          text: 'The boundary product is 90 J·s. Divide the remaining 30 J·s by the 15 J delivered. The mean arrival is 2.00 s, a second earlier than the midpoint.',
+        },
+      ],
+      check:
+        'By the midpoint the counter reads 11.25 J, three quarters of the total. Early delivery deserves more weight. A constant power over the same interval would put the mean at 3.00 s.',
     },
   ],
   practice: [
@@ -274,7 +299,7 @@ export default {
   assignment: {
     title: 'Replace a distributed push with one force',
     brief:
-      'A horizontal test arm of length 0.80 m is held fixed at its left end. A strip presses down along the arm with force per length q(x) = 150 cos(πx/(2L)) N/m, where L is the arm length, x runs rightward from zero and angles are in radians. Ignore arm weight. The fixture team wants one downward point force that reproduces both the total load and its turning effect.',
+      'A horizontal test arm of length 0.80 m is held fixed at its left end. A strip presses down along the arm with force per length q(x) = 150 cos(πx/(2L)) N/m, where L is the arm length, x runs rightward from zero and angles are in radians. Ignore arm weight. The fixture team wants one downward point force that reproduces both the total load and its turning effect. A perpendicular force F acting a distance d from the support produces a moment of magnitude Fd. A uniform line load would act, for this balance, at its midpoint.',
     deliverables: [
       'Predict which half of the arm should contain the point force. Explain using the load distribution.',
       'Find the total downward force and the signed moment of the strip about the left end. Take counterclockwise as positive.',
@@ -300,6 +325,11 @@ export default {
     ],
   },
   readings: [
+    {
+      title: 'OpenStax University Physics Volume 1, 10.6 · Torque',
+      url: 'https://openstax.org/books/university-physics-volume-1/pages/10-6-torque',
+      lookFor: 'Relate a perpendicular force to its moment arm before replacing a distributed load.',
+    },
     {
       title: 'OpenStax Calculus Volume 2, §3.1 · Integration by Parts',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts',

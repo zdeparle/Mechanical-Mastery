@@ -19,6 +19,18 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Eight terms, from Calculus II to senior design',
+    changes:[
+      ['/courses?term=1&week=1','Open the first week','Calculate the work done by a press in Calculus II and reconstruct motion in Physics I. A new worked example in every week of these two courses gives you a second setting to test the idea.'],
+      ['/courses#sequence','Plan a course of study','All 34 subjects have fourteen weeks of lessons and four investigations. Every week on the timetable ends with a question that connects subjects.'],
+      ['/courses/capstone1/01','Design a scanner for an archive','Follow one drawing from the tray to the reader. Decide what counts as a successful scan before you specify a drive, a sensor or an exposure.'],
+      ['/courses/capstone2/lab-08','Check an image at the edges','A repeated scan can put the same mark in the wrong place every time. Use an independent reference to separate scatter from a persistent offset.'],
+      ['/courses/aero/14','Defend a wind tunnel report','Find which wing and surface conditions the evidence supports. Decide what to repeat after a lost zero measurement.'],
+      ['/courses/capstone2/14','Give the final design defense','Review the failed trial alongside the revised machine. Explain which claims the simulated records support and what remains open.'],
+      ['/lesson/02-04','Check a camera speed limit','Try 700 mm/s against the 0.70 m/s limit. The controller distinguishes unit conversion noise from an actual overspeed.']
+    ]
+  },
+  {
     title:'Data investigations and the sixth term',
     changes:[
       ['/courses#investigations','Choose an investigation','Make a prediction, work with a synthetic data set and write a report. Save the observations as a CSV or compare a fitted line with rows you held back.'],

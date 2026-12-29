@@ -9,7 +9,7 @@ export default {
     'Compute energy flux for a sinusoid and total energy for a finite pulse.',
     'Check displacement and force continuity at an ideal junction.',
   ],
-  needs:['Traveling motion relative to a fixed observer','Trigonometric and chain-rule derivatives','Power as force times the corresponding velocity component'],
+  needs:['Traveling motion relative to a fixed observer','Trigonometric and chain-rule derivatives','Power as force times the corresponding velocity component','Take y = A sin(kx − ωt). At x = 0 and t = 0, a positive A gives positive spatial slope and negative vertical velocity when k and ω are positive. Check both derivatives.'],
   workshop:'07-04',
   sections:[
     {title:'Follow a crest, then follow one particle',steps:[
@@ -52,6 +52,12 @@ export default {
       {text:'The second wave travels half as fast. Since Z = S/c, its impedance is twice the first. Displacement continuity then gives the two ratios.',math:String.raw`r=\frac{1-2}{1+2}=-\tfrac13,\qquad q=1+r=\tfrac23`},
       {text:'One ninth of the incident energy returns. The transmitted fraction is twice the square of 2/3, or eight ninths. The pulse is shorter in space on the slower string but lasts the same time at a fixed sensor.'},
     ],check:'Squaring only the two height ratios gives 5/9 in total. The missing factor is the impedance of the second medium.'},
+    {title:'Which way does energy cross the sensor location?',prompt:'On a uniform line, two small transverse waves travel in opposite directions. At one instant a sensor reads upward material velocity +0.300 m/s and spatial slope +0.00200, with x positive right. Tension is 50.0 N and mass per length is 0.0200 kg/m. Infer both contributions to the vertical velocity and the signed instantaneous power flowing right. Ignore loss and dispersion.',steps:[
+      {text:'The wave speed is 50.0 m/s and impedance Z = S/c is 1.00 kg/s. Call the vertical velocities contributed by rightward and leftward waves u and w. Displacements add, so their time derivatives add too.',math:String.raw`u+w=y_t=0.300\,\mathrm{m/s}`},
+      {text:'The two directions relate slope to velocity with opposite signs. The rightward contribution to slope is −u/c and the leftward contribution is w/c.',math:String.raw`-u+w=c\,y_x=0.100\,\mathrm{m/s}`},
+      {text:'Adding the equations gives w = +0.200 m/s. Subtraction gives u = +0.100 m/s. Both contribute upward velocity here even though their patterns move in opposite directions.'},
+      {text:'The signed force–velocity product measures the net flow. More power crosses the cut toward the left at this instant.',math:String.raw`P_{+x}=-S y_x y_t=-0.0300\,\mathrm W`},
+    ],check:'Subtract the directional powers. Z(u² − w²) = 0.0100 − 0.0400 = −0.0300 W. Treating the total material speed as a single rightward wave would even predict the wrong direction.'},
   ],
   practice:[
     {kind:'number',label:'Signed pattern velocity',unit:'m/s',value:30,abs:0.05,
@@ -100,7 +106,7 @@ export default {
   ],
   assignment:{
     title:'Audit the return from a spliced line',
-    brief:'A sensor 3.00 m before an ideal massless splice records a rightward pulse of height 4.00 mm and its first inverted return of height −1.00 mm. Their leading edges are 0.120 s apart. The first string has mass per length 0.0200 kg/m. Both strings carry the same tension. A second sensor 4.50 m beyond the splice reports the transmitted leading edge 0.213 ± 0.001 s after the original incident edge at the first sensor. Assume synchronized clocks, no other returns and negligible damping. Treat all other data as exact. At a fixed point the incident pulse is A[1 − cos(2πt/D)]/2 from 0 to D = 0.0500 s and zero elsewhere.',
+    brief:'A sensor 3.00 m before an ideal massless splice records a rightward pulse of height 4.00 mm and its first inverted return of height −1.00 mm. Their leading edges are 0.120 s apart. The first string has mass per length 0.0200 kg/m. Both strings carry the same tension. A second sensor 4.50 m beyond the splice reports the transmitted leading edge 0.213 ± 0.001 s after the original incident edge at the first sensor. Use synchronized clocks as the initial hypothesis to test. Assume no other returns and negligible damping. Treat all other data as exact. At a fixed point the incident pulse is A[1 − cos(2πt/D)]/2 from 0 to D = 0.0500 s and zero elsewhere.',
     deliverables:[
       'Infer both wave speeds, the common tension and the second linear density from the first sensor alone. Predict transmitted displacement height.',
       'Differentiate the pulse history and integrate power over the passage. Give the incident, reflected and transmitted energies and check their sum.',

@@ -12,7 +12,7 @@ export default {
     ],
   record:{
     title:'Arrival times on two line configurations',
-    method:'Synthetic times use two linear travel laws plus a common trigger offset and a possible late timing deviation at the final station. Treat distances and coating density as exact. Times are printed to 0.1 ms. Fit the first four stations, keeping 4.5 m for validation.',
+    method:'The two synthetic timing records include a shared trigger offset. Use the first four stations to estimate a linear travel law for each line. Treat distances and coating density as exact. Times are printed to 0.1 ms. Reserve the 4.5 m station for independent validation.',
     columns:['Distance (m)', 'Bare (ms)', 'Coated (ms)'],
     rows:[
       [1,24,34],

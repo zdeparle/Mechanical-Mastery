@@ -14,6 +14,7 @@ export default {
     'Divide and factor polynomials and complete a square.',
     'Solve a small linear system by matching coefficients.',
     'Recognize the derivatives of natural logarithm and inverse tangent.',
+    'Factor x² + x − 2. Test both roots in the original polynomial and mark them before canceling factors in a fraction.',
   ],
   workshop: '04-02',
   sections: [
@@ -129,6 +130,30 @@ export default {
       ],
       check:
         'Substituting x = tan θ would instead give the integral of cosine squared from zero to π/4. The two routes agree.',
+    },
+    {
+      title: 'What belongs in the missing calibration row?',
+      prompt:
+        'During a 2 s test a flow model returns Q = 12(u² − 1)/(u² + u − 2) mL/s, where u = t/(1 s). A lookup fails at u = 1. If the true rate extends continuously from this model, what reading belongs there? Calculate the volume delivered and test whether the repair survives a change of numerator to u² − 0.99.',
+      steps: [
+        {
+          text: 'Check the roots before dividing. Only u = 1 lies in the test window. On either side the numerator and denominator share a factor.',
+          math: String.raw`\frac{(u-1)(u+1)}{(u-1)(u+2)}=1-\frac1{u+2}\quad (u\ne 1,\ u\ne -2)`,
+        },
+        {
+          text: 'The common limit gives 8.00 mL/s. With dt = (1 s) du, integration of the repaired rate produces a logarithm of an endpoint ratio.',
+          math: String.raw`V=12\left[2-\ln\frac42\right]\mathrm{mL}\approx15.682\,\mathrm{mL}`,
+        },
+        {
+          text: 'Changing the numerator leaves a nonzero residue at u = 1. The added term contains a reciprocal of u − 1.',
+          math: String.raw`\frac{0.01}{(u-1)(u+2)}=\frac{0.01}{3}\left(\frac1{u-1}-\frac1{u+2}\right)`,
+        },
+        {
+          text: 'The rate now grows without bound with opposite signs on the two sides. No single replacement sample can make this law continuous. Return the revised model for review.',
+        },
+      ],
+      check:
+        'The repaired original rate rises from 6 to 9 mL/s. Its volume lies between 12 and 18 mL. Assigning an arbitrary finite value at one point would leave that integral unchanged, but continuity fixes the reading.',
     },
   ],
   practice: [
@@ -299,7 +324,7 @@ export default {
         text: 'The prefactor is 5 s. The two times are 16.66 s and 28.49 s. The last 9% of full travel before the target takes 11.82 s, about 41.5% of the time to target. Use unrounded times in the subtraction.',
       },
       {
-        text: 'The initial choice misses the deadline. The threshold is L ln(298)/(3 × 25 s), about 0.0341826 m/s. A setting of 0.0342 m/s would suffice in this model. The logarithm grows without bound as s tends to one, so no finite speed scale gives exact arrival.',
+        text: 'Differentiate t(s) to recover L divided by the prescribed speed. The pole at s = 1 remains because the numerator of dt/ds stays positive. The initial choice misses the deadline. The threshold is L ln(298)/(3 × 25 s), about 0.0341826 m/s. A setting of 0.0342 m/s would suffice in this model. The logarithm grows without bound as s tends to one, so no finite speed scale gives exact arrival.',
       },
     ],
   },

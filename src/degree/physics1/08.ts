@@ -8,7 +8,7 @@ export default {
     'Find a signed torque about a fixed axis and calculate mass moment of inertia by integration.',
     'Use angular acceleration and energy balances to distinguish inertial and resisting loads.',
   ],
-  needs:['Circular acceleration and the radian measure of angles','Work as a force integral','Mass density and integration over a line or area'],
+  needs:['Circular acceleration and the radian measure of angles','Work as a force integral','Mass density and integration over a line or area','At 120 rpm a shaft turns twice each second. Convert to radians per second before using a radius. At 50 mm the rim should move at 0.20π m/s.'],
   workshop:'07-02',
   sections:[
     {title:'One angular motion, many linear speeds',steps:[
@@ -48,6 +48,12 @@ export default {
       {text:'The wheel has 36 J of rotational kinetic energy. Use torque integrated over angle to remove this energy.',math:String.raw`36=\int_0^{\theta_s}(2+0.50\theta)\,d\theta=2\theta_s+0.25\theta_s^2`},
       {text:'The positive root is approximately 8.649 rad, or 1.377 revolutions. The torque law was specified only for the motion up to this stop.'},
     ],check:'The brake moment grows from 2.0 to 6.32 N·m. The mean over angle is about 4.16 N·m, consistent with the required 36 J.'},
+    {title:'Will the drum exceed the tension channel?',prompt:'A drum of inertia 0.0300 kg·m² and radius 0.100 m raises a 2.00 kg load on a light, taut cable without slip. A drive supplies 3.60 N·m from rest and a resisting torque of 0.240 N·m acts throughout the upward run. Can a 25.0 N tension channel record the first 0.500 s without exceeding range? Use g = 9.80 m/s².',steps:[
+      {text:'Take winding rotation and upward travel as positive. The load accelerates with the cable. Tension raises the load but exerts an opposing moment on the drum.',math:String.raw`T-mg=ma,\qquad \tau-C-TR=I\alpha,\qquad a=R\alpha`},
+      {text:'Substitute T = m(g + Rα) into the drum equation. Carry the acceleration term to the inertia side.',math:String.raw`(I+mR^2)\alpha=\tau-C-mgR,\qquad\alpha=\frac{1.400\,\mathrm{N\,m}}{0.0500\,\mathrm{kg\,m^2}}=28.0\,\mathrm{rad/s^2}`},
+      {text:'The upward acceleration is 2.80 m/s². Tension is 2.00(9.80 + 2.80) = 25.2 N throughout the interval. The channel exceeds its range even though the static weight of 19.6 N fits.'},
+      {text:'After half a second the shaft has turned 3.50 rad and the load has climbed 0.350 m. The net drive work after bearing loss is (3.60 − 0.240)(3.50) = 11.76 J.'},
+    ],check:'At 14.0 rad/s the drum carries 2.94 J and the load has 1.96 J of kinetic energy. Gravitational energy increased by 6.86 J. Their sum recovers the net drive work.'},
   ],
   practice:[
     {kind:'number',label:'Signed torque about z',unit:'N·m',value:-6.4,abs:0.01,
@@ -95,7 +101,7 @@ export default {
   ],
   assignment:{
     title:'Separate inertia from bearing drag',
-    brief:'A bare fixture rotates in the positive direction. Applied torques of 1.20 and 1.80 N·m produce accelerations of 4.00 and 6.50 rad/s² respectively. Now mount a uniform 4.20 kg annulus with radii 0.100 and 0.300 m concentrically on the shaft. With 1.80 N·m applied, the loaded speed rises from 8 to 28 rad/s in 6.25 s. With the drive disengaged it falls from 28 to 8 rad/s in 25.0 s. Assume constant resisting torque within each configuration over this positive speed band. Mounting the ring may change that torque.',
+    brief:'A bare fixture rotates in the positive direction. Applied torques of 1.20 and 1.80 N·m produce accelerations of 4.00 and 6.50 rad/s² respectively. Now mount a uniform 4.20 kg annulus with radii 0.100 and 0.300 m concentrically on the shaft. With 1.80 N·m applied, the loaded speed rises from 8 to 28 rad/s in 6.25 s. With the applied torque removed it falls from 28 to 8 rad/s in 25.0 s. The same parts keep turning and the loaded resisting torque stays unchanged between powered and coasting runs. Assume constant resisting torque within each configuration over this positive speed band. Mounting the ring may change that torque.',
     deliverables:[
       'Infer the bare inertia and drag from the two powered trials. Predict the loaded acceleration time if drag stayed unchanged.',
       'Determine the loaded inertia and drag without assuming the annulus is uniform. Compare the inferred increase in inertia with the geometric prediction. Explain the value of the coast test.',
@@ -106,7 +112,7 @@ export default {
       {text:'The loaded acceleration and coast slopes are +3.20 and −0.800 rad/s². Subtract the balances again, since both runs remain in positive rotation.',math:String.raw`I_{\rm loaded}=\frac{1.80}{3.20-(-0.800)}=0.450\,\mathrm{kg\,m^2}`},
       {text:'The coast gives C = 0.360 N·m. The added inertia matches the geometric prediction. Using the bare drag in the loaded powered trial alone would instead give 0.4875 kg·m² for the total.'},
       {text:'Mean angular speed on the loaded acceleration run is 18 rad/s, so the shaft turns through 112.5 rad. Drive work is +202.5 J and drag work is −40.5 J. Their sum equals the 162 J kinetic energy increase.'},
-      {text:'Estimate separate slopes in the lower and upper halves of the coast speed band. A systematic difference would challenge constant drag. The inertia calculation also assumes disengaging the drive leaves the same rotating mass and parasitic resistance.'},
+      {text:'Estimate separate slopes in the lower and upper halves of the coast speed band. A systematic difference would challenge constant drag. If a clutch disconnected rotating mass or changed the drag, the two slopes would belong to different systems. Verify which shafts keep turning and repeat a powered run at another torque before combining the data.'},
     ],
   },
   readings:[

@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'04', title:'Potential flow and superposition',
+  question:'Can a model satisfy the wall condition on a cylinder exactly and still predict the wrong drag?',
+  goals:['Recover the velocity field from a potential or a streamfunction.','Build a cylinder solution by superposition and check the boundary conditions.','Identify the physical assumptions responsible for zero pressure drag.'],
+  needs:['Partial derivatives, polar coordinates and line integrals.','Continuity and Bernoulli along a streamline.'],workshop:'10-03',
+  sections:[
+    s('Describe one velocity field two ways',
+      t('In a region with zero vorticity a velocity potential can be defined locally so velocity equals its gradient. In a simply connected region the potential can be chosen single-valued throughout. With constant density and no volume sources continuity requires this potential to be harmonic.',String.raw`u=\phi_x,\qquad v=\phi_y,\qquad \phi_{xx}+\phi_{yy}=0`),
+      t('For a two-dimensional incompressible velocity field choose a streamfunction with u = ψy and v = −ψx. Mixed derivatives cancel in continuity. A curve of constant ψ is tangent to the local flow wherever the speed is nonzero.',String.raw`\frac{d\psi}{ds}=-v\frac{dx}{ds}+u\frac{dy}{ds}=0\quad\text{along a streamline}`),
+      t('The difference of ψ between two streamlines gives signed volume flow per unit span. A stationary impermeable boundary is a streamline. There is no requirement yet that the tangential velocity vanish.')),
+    s('Hide a singularity inside a cylinder',
+      t('A uniform stream of speed U in the positive x direction has potential Ur cos θ. Add a doublet of potential B cos θ/r at the origin. The sum is harmonic away from the origin, which will lie inside the excluded solid.'),
+      t('Measure θ counterclockwise from positive x. Differentiate the potential in the physical radial and tangential directions. The tangential derivative includes 1/r because an angular increment dθ spans a distance r dθ.',String.raw`\phi=(Ur+B/r)\cos\theta,\quad u_r=(U-B/r^2)\cos\theta,\quad u_\theta=-(U+B/r^2)\sin\theta`),
+      t('Require ur = 0 at every point on r = a. This fixes B = Ua². At large radius the doublet contribution to velocity decays as 1/r², leaving the prescribed uniform stream. The solution meets both boundary conditions for the inviscid problem.')),
+    s('Integrate pressure after adding velocities',
+      t('At the surface the speed is the magnitude of −2U sin θ. Assuming steady incompressible flow, no circulation, no losses and negligible elevation differences, use the same upstream stagnation pressure for every streamline.',String.raw`C_p(a,\theta)=1-4\sin^2\theta`),
+      t('At θ and π − θ the pressure is equal while the streamwise components of the surface normal are opposite. The pressure forces cancel in pairs. Symmetry about the horizontal axis cancels lift. With no shear the model predicts zero total force.'),
+      t('A real cylinder develops a viscous boundary layer, a wake and often a large pressure deficit behind the body. The potential solution remains a useful outer-flow comparison. The pressure prediction must be made from the combined velocity because squaring a sum introduces a cross term.'))
+  ],
+  worked:[
+    ex('Recover a stagnation field','Take φ = k(x² − y²)/2 with k = 3 s⁻¹. Find velocity at (0.40, 0.20) m and verify continuity.',[
+      t('Differentiation gives u = kx = 1.20 m/s and v = −ky = −0.60 m/s.'),
+      t('The divergence is k − k = 0. A consistent streamfunction is ψ = kxy plus a constant.')],
+      'At the origin both velocity components vanish. The coordinate axes are streamlines.'),
+    ex('Check the off-surface velocity','A cylinder has radius a = 0.10 m in a 12 m/s stream. Evaluate the velocity at r = 2a and θ = 90°.',[
+      t('The radial term contains cos 90° and vanishes. The tangential component is −12(1 + 1/4) = −15 m/s.'),
+      t('At the top the positive tangential unit vector points left. The actual velocity is 15 m/s to the right.')],
+      'The speed lies between 12 m/s far away and 24 m/s at the surface.'),
+    ex('Estimate a tap pressure','Freestream dynamic pressure is 150 Pa. Find the gauge pressure relative to freestream on the ideal cylinder at θ = 30° and 90°.',[
+      t('At 30°, sin²θ = 1/4 so Cp = 0. The pressure equals freestream static pressure.'),
+      t('At 90°, Cp = −3 and the gauge pressure is −450 Pa.')],
+      'The stagnation point gives +150 Pa. None of these are absolute pressures.')
+  ],
+  practice:[
+    num('A two-dimensional streamfunction is ψ = 2xy, with coordinates in meters and the factor 2 in s⁻¹. Using u = ∂ψ/∂y, find u at x = 2 m and y = 3 m.','Horizontal speed','m/s',4,.001,'Hold x fixed while differentiating with respect to y.',[
+      t('Differentiation yields 2x. At x = 2 m this is 4 m/s.')],
+      'The horizontal speed is constant along this vertical line.',[[6,'That is the magnitude of the other component here.']]),
+    decide('Which condition on the cylinder determines the doublet strength in the inviscid solution?',[
+      ['Zero tangential velocity everywhere.','That would impose no slip, which this solution does not enforce.'],['Zero radial velocity everywhere on the surface.','The wall admits no through-flow.'],['Zero radial velocity everywhere in the fluid.','The upstream uniform stream has a radial component at most locations.']],1,'Use the component normal to the solid boundary.',[
+      t('At r = a require U − B/a² = 0. This gives B = Ua².')],
+      'The tangential velocity remains finite and nonzero over most of the surface.'),
+    num('In the noncirculating cylinder solution, free-stream speed is 12 m/s. Find the magnitude of velocity at the surface point θ = 90°.','Outer speed','m/s',24,.001,'At the wall the normal component vanishes and the tangential component doubles at the top.',[
+      t('The magnitude of −2 × 12 × sin 90° is 24 m/s.')],
+      'This is a slip velocity from the outer inviscid model.',[[0,'The ideal model enforces impermeability, leaving tangential slip.']]),
+    num('At one point the ideal local speed is twice the freestream speed. Assume the same stagnation pressure and density. Find Cp.','Pressure coefficient','',-3,.0001,'Use the square of the speed ratio.',[
+      t('The coefficient is 1 − 2² = −3.')],
+      'A static pressure lower than freestream is consistent with the speed increase.',[[-1,'The kinetic energy term is quadratic.']])
+  ],
+  assignment:assignment('Diagnose an asymmetric pressure record','A cylinder of radius a = 0.050 m has three ideal pressure readings at θ = 180°, 90° and 0° in air with dynamic pressure 200 Pa. The freestream travels toward positive x. In a synthetic test the fore and side readings match theory. The rear reading is Cp = −0.60. For a sensitivity estimate apply a constant difference between measured and ideal Cp of −1.60 throughout the rear half, leaving the front unchanged.',
+    ['Predict the three ideal pressures relative to freestream.','Integrate the change in streamwise pressure force per unit span over the rear arc. Use diameter as the drag reference length.','Explain why the result is a sensitivity estimate and identify the missing measurements.'],
+    [t('The front and rear stagnation points give +200 Pa and the side gives −600 Pa. The measured rear pressure is −120 Pa, a 320 Pa reduction.'),
+     t('The pressure force change per span is 320a times the integral of cos θ from −π/2 to π/2. It equals 32 N/m. Dividing by 200 × 0.10 gives a drag coefficient increment of 1.60.'),
+     t('The assumed pressure change is based on one downstream tap. It jumps at the sides and cannot reproduce the full measured profile. Sample both rear quadrants, resolve the wake and compare against a force balance before using the estimate as drag.')]),
+  readings:[reading("Embry-Riddle · Flow field representations","https://eaglepubs.erau.edu/compsimforaero/chapter/b-2/",'Relate streamlines to a planar incompressible velocity field.'),reading("Embry-Riddle · Potential flow examples","https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/worked-examples-potential-flows/",'Check how elementary flows combine to make an impermeable boundary.'),reading("Virginia Tech AOE 3054 · Flow past a cylinder","https://borgoltz.aoe.vt.edu/aoe3054/manual/expt3/text.html",'Contrast a pressure survey on a real cylinder with a symmetric prediction.')]
+} satisfies Week

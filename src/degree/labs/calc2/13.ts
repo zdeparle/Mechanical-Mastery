@@ -5,7 +5,7 @@ export default {
   question:
     'A displacement pickup combines six small capacitor patches in parallel. Can a quadratic fit derived at zero travel replace the full model over the required approach?',
   predict:
-    'Predict whether the patch with the largest initial capacitance or the smallest initial gap determines where the series fails. Explain whether convergence alone guarantees a useful three-term approximation.',
+    'Each patch adds C/(1 − x/h) to total capacitance. Its initial capacitance C and initial gap h are positive. The same displacement x closes every gap. When you expand about x = 0, which patch limits convergence? Could a convergent series still give a poor three-term estimate?',
   context: [
     t(
       'Use the supplied ideal model. A positive displacement x in mm closes all gaps by the same amount. Patch j has initial gap hⱼ and zero-displacement capacitance Cⱼ. Ignore fringing and any change in surface area. Capacitances add in parallel.',

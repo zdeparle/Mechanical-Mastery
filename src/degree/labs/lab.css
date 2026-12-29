@@ -22,7 +22,7 @@
 .analysis-reading .ledger dd{font:500 clamp(1.1rem,1.8vw,1.42rem)/1.32 var(--mono);overflow-wrap:anywhere}
 .residuals{min-width:0;max-width:100%}
 .residuals summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em;padding:.5em 0}
-.residuals p{margin-bottom:1rem}
+.residuals p{margin:.5rem 0 1rem}
 @media(max-width:540px){
   .degree.lab-reader h1{font-size:clamp(2rem,9.5vw,3.1rem)}
   .lab-reader .analysis-select{grid-template-columns:minmax(0,1fr)}
@@ -39,7 +39,7 @@
   .lab-paper .lab-table tr>:first-child{width:26pt}
   .lab-paper section p+p,.lab-paper section div+div{margin-top:4pt}
   .lab-paper pre{font-size:9pt;white-space:pre-wrap}
-  .lab-paper section:has(.lab-table){break-inside:auto}
+  .lab-paper section:has(.lab-table){break-inside:avoid}
   .lab-paper .lab-table tr{break-inside:avoid}
   .lab-paper section:has(.lab-table) p{break-after:avoid}
   .lab-paper .katex{font-size:11pt}

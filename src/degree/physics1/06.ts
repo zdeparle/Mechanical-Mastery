@@ -8,7 +8,7 @@ export default {
     'Use the slope and curvature of a potential to distinguish equilibrium, stability and a turning point.',
     'Check energy predictions against contact forces and dissipative losses.',
   ],
-  needs:['Net work and kinetic energy','First and second derivatives and the meaning of a local minimum','Normal acceleration on a circular path'],
+  needs:['Net work and kinetic energy','First and second derivatives and the meaning of a local minimum','Normal acceleration on a circular path','At the top of a circular arc, which way is inward? The center is below the particle. A normal force from a surface underneath points outward there.'],
   workshop:'10-04',
   sections:[
     {title:'Keep a ledger for the chosen system',steps:[
@@ -46,6 +46,12 @@ export default {
       {text:'The positive root gives 0.13196 m. At this instant the velocity is zero, so switch from kinetic friction to a test of static balance.'},
       {text:'The compressed spring pushes back with about 39.59 N. Static friction can provide only 4.41 N. The block begins its return, and friction now points toward the spring.'},
     ],check:'Without friction the compression would reach about 0.1414 m. The predicted smaller value agrees with the energy loss.'},
+    {title:'Where does the bead leave the outside of a dome?',prompt:'A bead starts at the top of a fixed smooth spherical dome of radius 2.00 m with horizontal speed 2.00 m/s. It slides on the outside with no attachment. Use g = 10.0 m/s² and neglect drag. A sensor on the surface sits 60° down from the upward vertical in the plane of motion. Will the bead still be touching the dome there?',steps:[
+      {text:'Let θ increase down the dome from the top. While the bead stays on the surface, its vertical drop is R(1 − cos θ). The fixed normal reaction does no work.',math:String.raw`v^2=v_0^2+2gR(1-\cos\theta)`},
+      {text:'Choose inward as positive for the radial balance. Gravity has an inward component. The dome pushes outward, so increasing the required curvature force reduces the reaction available.',math:String.raw`mg\cos\theta-N=\frac{mv^2}R,\qquad\frac Nm=3g\cos\theta-2g-\frac{v_0^2}R`},
+      {text:'Initially N/m = 8.00 m/s². It decreases as the angle grows. Find its first zero and the speed there.',math:String.raw`\cos\theta_*=\frac{2+v_0^2/(gR)}3=\frac{11}{15},\qquad v_*=\sqrt{gR\cos\theta_*}`},
+      {text:'The bead leaves at 42.83° with speed 3.830 m/s. Following the dome farther would require a pull. The surface sensor at 60° lies beyond the contact interval.'},
+    ],check:'Forcing the circular model to 60° gives N/m = −7.00 m/s². After release the bead follows a projectile path. On a track enclosing a bead from the outside, the direction of the available reaction would reverse.'},
   ],
   practice:[
     {kind:'number',label:'Signed force along x',unit:'N',value:6.25,abs:0.02,
@@ -87,7 +93,7 @@ export default {
   ],
   assignment:{
     title:'Find the feasible release height',
-    brief:'A 0.250 kg bead starts from rest at height h above the bottom of a vertical loop. A rough approach removes between 0.120 and 0.160 J before entry. The loop itself is smooth, has radius 0.400 m and supports the bead only by pushing inward. Use g = 9.80 m/s². The contact force anywhere on the loop must lie between 0 and 15.0 N inclusive. Treat this as a point model and ignore air resistance.',
+    brief:'A 0.250 kg bead starts from rest at height h above the bottom of a vertical loop. A rough approach removes between 0.120 and 0.160 J before entry. The loop itself is smooth, has radius 0.400 m and supports the bead only by pushing inward. Use g = 9.80 m/s². The bead must enter at the bottom and complete a full revolution without leaving the surface. The contact force anywhere on the loop must lie between 0 and 15.0 N inclusive. Treat this as a point model and ignore air resistance.',
     deliverables:[
       'Measure angle from the downward radius. Derive speed squared and the normal reaction as functions of angle, h and approach loss. Locate both reaction extremes.',
       'Find every h that satisfies both constraints for every allowed loss. Choose a setting in whole centimeters and give its worst reaction at each extreme.',

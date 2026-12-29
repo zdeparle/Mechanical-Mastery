@@ -268,11 +268,11 @@ const column=rig({
   challenge:{
     title:'A rail becomes a mast',
     brief:'Keep the 400 mm² cross section. Fit a 2.0 m, pin-ended mast under 3.0 kN. The ideal buckling threshold must reach at least 1.5 times the applied force.',
-    twist:'The top guide is removed. Use the fixed-free model at 2.0 m and reduce the service load to 1.0 kN. Keep the same 1.5 ratio.',
+    twist:'Remove the top guide and replace the base pin with a clamp. Use the fixed-free model at 2.0 m and reduce the service load to 1.0 kN. Keep the same 1.5 ratio.',
     answer:{height:18,length:2,load:3,ends:0},
     alternate:{height:20,length:2,load:1,ends:1},
-    review:'At 18 mm height and 22.22 mm width the weak-axis threshold is 5.33 kN, above 4.50 kN. With no top guide, a 20 mm square gives 1.645 kN against the new 1.50 kN requirement. Both directions matter. I would measure end restraint and initial bow before trusting an elastic prediction.',
-    tradeoff:'For a shallower envelope, 17.5 mm height still gives a 5.038 kN threshold. The width grows to 22.86 mm because area is fixed. Without the guide, 19.5 mm height gives 1.564 kN. Losing half a millimeter from the square costs about 5% of its critical load.',
+    review:'At 18 mm height and 22.22 mm width the weak-axis threshold is 5.33 kN, above 4.50 kN. With a clamped base and free tip, a 20 mm square gives 1.645 kN against the new 1.50 kN requirement. Leaving a pin at the base would let the whole mast rotate without bending. I would measure end restraint and initial bow before trusting an elastic prediction.',
+    tradeoff:'For a shallower envelope, 17.5 mm height still gives a 5.038 kN threshold. The width grows to 22.86 mm because area is fixed. With the new clamp and free tip, 19.5 mm height gives 1.564 kN. Losing half a millimeter from the square costs about 5% of its critical load.',
     check:(v,twist)=>{
       const {critical}=mast(v)
       if(v.length!==2||v.load!==(twist?1:3)||v.ends!==Number(twist))

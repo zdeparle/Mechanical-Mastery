@@ -5,7 +5,7 @@ export default {
   question:
     'A supplier models a shaped port with four radius readings. Additional readings are available halfway between them. Can the coarse scan support a minimum open-area requirement?',
   predict:
-    'Predict the sign of the area error when every measured midpoint radius lies above the straight interpolation of radius against angle. Would a single mean radius preserve area?',
+    'All radii are positive. Interpolate radius linearly with angle between consecutive stations. A second scan adds a reading halfway through each interval, always above the coarse interpolation. Predict the sign of refined area minus coarse area. Would the mean radius alone determine the area?',
   context: [
     t(
       'The port is star-shaped about a fixed origin. Each ray from that origin meets the edge once. Measure angle counterclockwise from the positive horizontal axis. The 360° row closes the record by repeating the initial radius.',

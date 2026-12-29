@@ -16,6 +16,10 @@ test('the public index reaches current weeks and specific passages by title and 
     ['Couette','/courses/fluids/08'],['NPSH','/courses/fluids/12'],['spectral leakage','/courses/measure/07'],
     ['LMTD','/courses/heat/12'],['Sherwood','/courses/heat/13'],['EVPI','/courses/practice/09'],
     ['bead slowing down','/courses/physics1/lab-02'],['calculus 2 pulse investigation','/courses/calc2/lab-01'],
+    ['Kutta Joukowski','/courses/aero/05'],['angle of attack','/courses/aero/06'],
+    ['capstone 1','/courses/capstone1'],['capstone 2','/courses/capstone2'],['Abbe','/courses/capstone1/08'],
+    ['PDR','/courses/capstone1/07'],['CDR','/courses/capstone1/14'],['TRR','/courses/capstone2/07'],
+    ['root cause analysis','/courses/capstone2/11'],['trigger rate','/courses/capstone1/04'],
     ['SVD','/courses/linear/13'],['gd&t','/courses/graphics'],['check the hidden screw seat','/courses/graphics/03#assignment']
   ])assert.equal(findStudy(q)[0]?.href,path,q)
   assert.deepEqual(findStudy('   '),[])

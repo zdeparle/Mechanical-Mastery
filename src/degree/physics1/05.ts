@@ -8,7 +8,7 @@ export default {
     'Use net work to predict speed and test whether an endpoint is reachable.',
     'Distinguish force, instantaneous power, work per cycle and energy drawn from a supply.',
   ],
-  needs:['Vector projections and signed displacement','Integrating a polynomial and differentiating a product','Newton’s second law for a particle'],
+  needs:['Vector projections and signed displacement','Integrating a polynomial and differentiating a product','Newton’s second law for a particle','Multiply a signed force of +8 N by a velocity of −0.50 m/s along the same axis. A result of −4 W means that this force is taking energy out of the motion.'],
   workshop:'08-01',
   sections:[
     {title:'Count work along the motion',steps:[
@@ -45,6 +45,12 @@ export default {
       {text:'The vertical component has zero velocity along it. The remaining component delivers positive mechanical power.',math:String.raw`P=150(1.80)\cos30^\circ\,\mathrm W=233.83\,\mathrm W`},
       {text:'Input power is about 292.28 W. Conversion losses account for the difference. With steady translational speed, some other force or forces must remove 233.83 W from that motion.'},
     ],check:'The load gains no kinetic energy. The positive line work balances negative work from the other forces.'},
+    {title:'Can a test draw power while doing zero net work?',prompt:'Take right as positive. A dynamometer keeps a slide moving at −2.00 m/s for 3.00 s. The motor under test exerts F = (−30 + 20t) N with t in seconds. It converts 75% of electrical input into motoring power and returns 50% of absorbed power electrically. Ignoring standby losses, find the net electrical energy drawn by this motor. Can a supply limited to 70 W delivery run the test?',steps:[
+      {text:'Keep the negative velocity. At first the motor pushes left along the motion. It changes from driving to absorbing at 1.50 s, although the slide never reverses.',math:String.raw`P_m=Fv=(60-40t)\,\mathrm W,\qquad 0\le t\le3`},
+      {text:'The positive triangular area under the power trace is (1/2)(1.50 s)(60 W) = 45 J. The negative triangle removes the same amount. Their signed sum is zero.'},
+      {text:'Convert each part separately. Take positive electrical energy as energy leaving the motor supply. The dynamometer has its own energy exchange outside this calculation.',math:String.raw`E_{\rm drawn}=\frac{45\,\mathrm J}{0.75}-0.50(45\,\mathrm J)=37.5\,\mathrm J`},
+      {text:'Mean electrical draw is 12.5 W. The demand at the start is 60/0.75 = 80.0 W. A 70 W supply cannot deliver the prescribed test without another energy source.'},
+    ],check:'Conversion loses 15 J while driving and 22.5 J while absorbing. Those losses add to the electrical draw. Under ideal conversion the net draw would vanish.'},
   ],
   practice:[
     {kind:'number',label:'Exit speed',unit:'m/s',value:Math.sqrt(12),abs:0.01,
@@ -84,7 +90,7 @@ export default {
   ],
   assignment:{
     title:'Select a drive for a shuttle move',
-    brief:'A 12 kg shuttle follows x = L(3u² − 2u³) for 0 ≤ u ≤ 1, where u = t/T, L = 6.0 m and T = 3.0 s. A constant 12 N resistance opposes its forward motion. The motor is the only other horizontal force. Model 80% efficiency while driving and 50% energy return while braking. Ignore holding losses and use one-sided limits at the endpoints. A candidate can deliver 80 W of mechanical power and absorb 40 W.',
+    brief:'A 12 kg shuttle follows x = L(3u² − 2u³) for 0 ≤ u ≤ 1, where u = t/T, L = 6.0 m and T = 3.0 s. A constant 12 N resistance opposes its forward motion. The motor is the only other horizontal force. Model 80% efficiency while driving and 50% energy return while braking. Ignore holding losses and use one-sided limits at the endpoints. A candidate motor can deliver 80 W of mechanical power and absorb 40 W of mechanical power. Treat both as instantaneous limits.',
     deliverables:[
       'Derive velocity, acceleration, motor force and signed mechanical power. Check both endpoint speeds and identify the switch from driving to braking.',
       'Find the peak delivery and absorption powers and their times. Compare with the two ratings and with the signed average mechanical power.',

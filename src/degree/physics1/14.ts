@@ -9,7 +9,7 @@ export default {
     'Separate changes of intensity, beats and Doppler shifts using measured quantities.',
     'Design an observation that distinguishes two models consistent with the same resonance data.',
   ],
-  needs:['Wavelength, frequency and propagation speed','Adding sinusoids and using logarithms','Relative velocity in a specified reference frame'],
+  needs:['Wavelength, frequency and propagation speed','Adding sinusoids and using logarithms','Relative velocity in a specified reference frame','Two equal cosines are in phase at a point. Adding them doubles amplitude there. What happens if one is delayed by half a cycle? The two contributions cancel at that point.'],
   workshop:'07-04',
   sections:[
     {title:'Find the places that never move',steps:[
@@ -50,6 +50,12 @@ export default {
       {text:'A moving source shortens the spacing to (340 − 17)/680 = 0.475 m. The stationary receiver meets the fronts at 340 m/s.',math:String.raw`f_r=680\frac{340}{323}\,\mathrm{Hz}\approx715.79\,\mathrm{Hz}`},
       {text:'A moving receiver instead meets unchanged 0.500 m spacing at 357 m/s. It observes 714.0 Hz. Equal closing speeds can give different shifts because the air supplies the propagation frame.'},
     ],check:'Both readings are higher than 680 Hz. For speeds small compared with c, their leading fractional changes agree.'},
+    {title:'How much sound power comes back?',prompt:'A uniform, lossless duct carries two coherent plane waves at one frequency, a stronger one traveling right and a reflection traveling left. A microphone scan finds a pressure RMS maximum of 3.00 Pa and an adjacent minimum of 1.00 Pa, 0.200 m apart. Use c = 340 m/s and ρ = 1.20 kg/m³. Determine the frequency, reflected power fraction and net intensity toward the right.',steps:[
+      {text:'The forward and reflected phases change in opposite directions as the microphone moves. The relative phase changes by 2kΔx. From a maximum to the adjacent minimum this change is π.',math:String.raw`2k\Delta x=\pi,\qquad \lambda=4\Delta x=0.800\,\mathrm m,\qquad f=c/\lambda=425\,\mathrm{Hz}`},
+      {text:'Let A and B be the individual RMS pressures. At the maximum their pressure signals reinforce. At the minimum they oppose. The stronger forward wave fixes the sign of the difference.',math:String.raw`A+B=3.00\,\mathrm{Pa},\qquad A-B=1.00\,\mathrm{Pa}`},
+      {text:'Solving gives A = 2.00 Pa and B = 1.00 Pa. Both waves see the same impedance. The reflected power fraction is (B/A)² = 0.250.'},
+      {text:'For instantaneous pressure components p₊ and p₋, the particle velocity toward the right is (p₊ − p₋)/(ρc). Multiplying by total pressure p₊ + p₋ cancels the cross terms. Average the product over a cycle.',math:String.raw`I_{+x}=\frac{A^2-B^2}{\rho c}=\frac{4-1}{1.20(340)}\,\mathrm{W/m^2}\approx0.007353\,\mathrm{W/m^2}`},
+    ],check:'Putting the 3.00 Pa maximum directly into the single-wave formula would give three times the net intensity. For equally strong opposing waves, the same calculation could indicate transport even when net intensity is zero.'},
   ],
   practice:[
     {kind:'number',label:'Third allowed frequency',unit:'Hz',value:850,abs:0.5,
@@ -105,13 +111,14 @@ export default {
     ],
     review:[
       {text:'The open–open fundamental is 336/(2 × 1.120) = 150 Hz. Its modes through 800 Hz are 150, 300, 450, 600 and 750 Hz. The shorter mixed-end duct has the same fundamental but supports only 150, 450 and 750 Hz in the band. All three reports fit both possibilities.'},
-      {text:'Sweep near 300 Hz while varying the source location. On the longer open–open duct, the second pressure mode has an antinode 0.280 m from an open end. Its midpoint would give a pressure node. A spatial scan and a repeatable resonant response around 300 Hz favor that duct.'},
+      {text:'Sweep near 300 Hz while varying the source location. On the longer open–open duct, the second pressure mode has an antinode 0.280 m from an open end. A check only at the 0.560 m midpoint of the longer duct could miss the mode entirely because pressure has a node there. Scan near the antinode and look for a repeatable resonance.'},
       {text:'A missing response at one point could reflect a pressure node or weak coupling. Verify sensitivity on a shared mode and repeat near 600 Hz. Check for a resonant peak rather than simply detecting the externally supplied frequency.'},
       {text:'For a moving receiver, the forward wavelength stays 336/450 m while the closing speed with the fronts is 340 m/s. The observed frequency is about 455.36 Hz and the beat rate is about 5.36 Hz.',math:String.raw`f_{\rm beat}=450\left(\frac{340}{336}-1\right)\,\mathrm{Hz}`},
       {text:'Both ducts supply the same stationary 450 Hz component. The beat test therefore checks motion and frequency calibration. Stopping the receiver should remove the beat if the two sources remain accurately matched.'},
     ],
   },
   readings:[
+    {title:'Syracuse University, MAE 600 Acoustics · Surface Reflection and Transmission',url:'https://ecs.syr.edu/faculty/zigunov/teaching/MAE600_Acoustics/files/06%20-%20Surface%20Reflection%20and%20Transmission.pdf',lookFor:'Compare the pressure and particle-velocity signs of an incident plane wave and its reflection.'},
     {title:'OpenStax University Physics I, 16.6 Standing Waves and Resonance',url:'https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance',lookFor:'Follow the fixed-end conditions from displacement nodes to the mode frequencies.'},
     {title:'OpenStax University Physics I, 17.4 Normal Modes of a Standing Sound Wave',url:'https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave',lookFor:'Check the difference between pressure and displacement patterns for each air-column boundary.'},
     {title:'OpenStax University Physics I, 17.6 Beats',url:'https://openstax.org/books/university-physics-volume-1/pages/17-6-beats',lookFor:'Compare the signed envelope period and the observed beat period.'},

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {loadRig} from '../../src/rigs'
-import {measurement} from '../../src/core/measurement'
+import {measurement,readSetting} from '../../src/core/measurement'
 import {unitChoices} from '../../src/bank/units'
 
 test('Changing the native encoder label between m and mm preserves a zero difference',async t=>{
@@ -45,5 +45,27 @@ test('An incompatible, unrelated or missing prior reading is never used as a bas
     const result=measurement(r.id,now,'Δ°F',prior)
     assert.equal(result.before,undefined)
     assert.equal(result.delta,undefined)
+  }
+})
+
+test('camera travel respects a converted speed ceiling without granting a displayed-speed tolerance',async()=>{
+  const rig=await loadRig('02-04')
+  const marker=rig.controls.find(c=>c.key==='v2')!
+  const limit=rig.controls.find(c=>c.key==='limit')!
+  const convert=(c:typeof marker,reading:string)=>{
+    const result=readSetting(c,reading)
+    assert.ok(typeof result.value==='number',reading)
+    return result.value
+  }
+  const speeds=['0.70 m/s','700 mm/s','70 cm/s','2.52 km/h','42 m/min']
+  for(const ceiling of speeds)for(const reading of speeds){
+    const trial={...rig.challenge!.answer,limit:convert(limit,ceiling),v2:convert(marker,reading)}
+    assert.match(rig.solve(trial).feedback,/inside the drive limits/,reading+' vs '+ceiling)
+    assert.equal(rig.challenge!.check(trial).pass,true,reading+' vs '+ceiling)
+  }
+  for(const reading of ['0.7000000001 m/s','700.0000001 mm/s','0.7001 m/s']){
+    const trial={...rig.challenge!.answer,v2:convert(marker,reading)}
+    assert.match(rig.solve(trial).feedback,/faster markers/,reading)
+    assert.equal(rig.challenge!.check(trial).pass,false)
   }
 })

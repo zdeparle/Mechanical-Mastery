@@ -136,3 +136,11 @@ The root build and an isolated install of the same staged tree passed 1,382 test
 Both the working build and a clean checkout passed 1,397 tests. All 179 Python examples ran. The staged scan covered 1,349 paths and the dependency audit found no advisories. In the compiled browser run 87 checks passed and 12 were intentionally skipped. I inspected both pages of all seven new blank worksheets. The local and hosted workflows passed, including alternate units, a saved correction, offline recovery, a second browser, a single scored submission and test account removal. All 710 hosted page and resource requests passed. The public site stays on the previous release while narrated media is incomplete.
 
 [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52499651334) completed all preview checks, including guest and local-account workflows in Chromium, WebKit and Firefox. The release-only media check runs on the production branch.
+
+### First six terms and laboratory reports · 11:16 UTC
+
+[Commit c65fc690](https://github.com/zdeparle/Mechanical-Mastery/commit/c65fc6905e615d7a1fedbe33d7e927757467e70c) reached the protected preview at 11:16:51 UTC as `dpl_CDKHLYLVqKkSqgtLjJ1PTMW2PycR`. Thirty-one subjects have fourteen weeks each. The 434 lessons contain 1,148 worked examples, 1,883 weekly problems and 1,218 reading entries. The first six terms include 100 papers and 1,600 assessment questions. There are 112 investigations with 448 questions and 817 rows of teaching data in 28 subjects.
+
+Both the working build and clean archive passed 1,440 tests and all 207 Python examples ran. The staged scan covered 1,573 paths and the dependency audit found no advisories. Before the final Physics I prompt edits, 99 compiled browser checks passed and 12 were skipped by design. The final local and hosted workflows passed, including offline reading, lab records on a second device, CSV and report export and removal of the temporary account. All 867 hosted resource checks passed.
+
+[GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52508906710) passed the preview checks on the submitted commit. The production audit still requires all 48 narrated workshop films.

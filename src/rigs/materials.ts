@@ -1,5 +1,5 @@
 import { axial, nonnegative, positive, range, shaft, transitionGap } from './physics'
-import { control, eq, fmt, measurementRig, metric, plot, level, pointSeries, preset, series, source } from './factory'
+import { control, eq, eventGrid, fmt, measurementRig, metric, plot, level, pointSeries, preset, series, source } from './factory'
 import type { Point, Values } from './types'
 
 const elasticity=source('OpenStax University Physics I §12.3, stress and strain','https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus')
@@ -112,13 +112,16 @@ const pair=measurementRig({
   counterexample:'Equal lengths and equal areas do not guarantee equal loads. With zero slack, equal loads require equal axial stiffnesses.',
   solve:(v,t)=>{
     const z=tiePair(v,t),current=v.load*t
-    const cuts=[0,...(z.threshold>0&&z.threshold<10000?[z.threshold/1000]:[]),10]
-    const line=(key:'a'|'b')=>cuts.map((x):Point=>[x,tiePair({...v,load:x})[key]/1000])
+    const threshold=transitionGap(z.threshold,10000)===0?10:z.threshold/1000
+    const grid=eventGrid(0,10,1,threshold,'Engagement')
+    const line=(key:'a'|'b')=>grid.trace(key.toUpperCase(),x=>tiePair({...v,load:x})[key]/1000)
     return {
-      metrics:[metric('A','Force in A','kN',z.a/1000,4),metric('B','Force in B','kN',z.b/1000,4),metric('extension','Plate travel','mm',z.delta*1000,5),metric('threshold','Engagement pull','kN',z.threshold/1000,4),metric('kA','Stiffness A','kN/mm',z.kA/1e6,3),metric('kB','Stiffness B','kN/mm',z.kB/1e6,3)],
-      plots:[plot('Load shared by two ties','Total pull','kN','Tie force','kN',[pointSeries('A',line('a')),pointSeries('B',line('b'))],current)],
+      metrics:[metric('A','Force in A','kN',z.a/1000,4),metric('B','Force in B','kN',z.b/1000,4),metric('extension','Plate travel','mm',z.delta*1000,5),metric('threshold','Engagement pull','kN',threshold,4),metric('kA','Stiffness A','kN/mm',z.kA/1e6,3),metric('kB','Stiffness B','kN/mm',z.kB/1e6,3)],
+      plots:[{...plot('Load shared by two ties','Total pull','kN','Tie force','kN',[line('a'),line('b')],current),landmark:grid.landmark}],
       description:`At ${fmt(current,4)} kN total pull the plate moves ${fmt(z.delta*1000,5)} mm. Rod A carries ${fmt(z.a/1000,4)} kN and B carries ${fmt(z.b/1000,4)} kN.`,
       feedback:!current&&!v.slack?'Both ties are just taut at zero force. They share the first increase in pull according to stiffness.':
+        threshold>10?'Even at the 10 kN limit, A stretches less than the slack at B. Reduce the slack to see both ties carry load.':
+        threshold===10?'At 10 kN the pin just reaches the end of the slot. B still carries zero force. Reduce the slack to see load sharing within the available range.':
         z.excess===0?'The pin just reaches the end of the slot. B still carries zero force. Both ties share the next increase in pull.':
         !z.engaged?'The pin still has free travel. Only A can carry force until the slot runs out.':
         v.slack?`Rod B stretches only ${fmt(z.b/z.kB*1000,5)} mm. A has been stretching since the pull began.`:'Both rods extend equally. Their force ratio now equals the stiffness ratio.'
