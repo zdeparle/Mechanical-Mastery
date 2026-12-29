@@ -6,6 +6,20 @@ export default {
   question:'Two temperature records show the same rise. How could one reaction have released twice the heat of the other?',
   goals:['Apply a consistent sign convention to heat and work.','Recover a molar enthalpy from a calorimeter record.','Combine reaction data using the state-function property of enthalpy.'],
   needs:['Reaction extent and limiting reactants.','Multiplying a rate by a time or integrating a changing power.'],workshop:'11-04',
+  onPaper: {
+    after:"Build a reaction from known steps",
+    title:"How much heat reaches the sink when the product boils?",
+    ask:"At constant pressure, converting A at 300 K to liquid B at 300 K releases 65.0 kJ per mole of B. A closed batch starts with A at 300 K and ends with 0.250 mol of B as vapor at 400 K. At this pressure B boils at 350 K with molar vaporization enthalpy 25.0 kJ/mol. Use constant molar heat capacities of 80.0 J/(mol·K) for liquid and 40.0 for vapor. With only expansion work, can a 9.00 kJ heat sink absorb the net release?",
+    steps:[
+      {text:"Use a convenient path between the stated endpoints. First make liquid B at 300 K. This step contributes −65.0 kJ/mol to the change of the contents."},
+      {text:"The product must absorb energy to warm, boil and warm again. Use the capacity for the phase present in each interval.",
+        math:"\\Delta h_B=\\frac{80(50)+40(50)}{1000}+25=31.0\\ \\mathrm{kJ/mol}"},
+      {text:"Combine the steps before multiplying by the batch amount. At constant pressure the net heat entering the contents equals the enthalpy change.",
+        math:"q_p=0.250(-65.0+31.0)=-8.50\\ \\mathrm{kJ}"},
+      {text:"The sink receives 8.50 kJ, leaving 0.50 kJ of spare capacity. A heat removal rate would require timing data."},
+    ],
+    verify:"The original reaction releases 16.25 kJ for this batch. The hot vapor carries 7.75 kJ above the liquid reference. Together that increase and the sink load account for the release.",
+  },
   sections:[
     s('Draw the thermal boundary',
       t('Take a closed system with negligible changes in bulk kinetic and gravitational energy. Count heat entering it and work done on it as positive. The work integral below applies when pressure–volume work is the only work mode. Include other contributions separately if present. Heat and work transfer energy. Internal energy U describes a state. A system can reach the same final state by different combinations of heat and work.',String.raw`\Delta U=q+w_{\rm on},\qquad w_{\rm on}=-\int p_{\rm ext}\,dV`),

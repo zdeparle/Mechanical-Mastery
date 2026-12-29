@@ -16,6 +16,18 @@ export default {
     'Relate force and curvature for circular motion.',
     'Translate between carrier drift, current and potential differences.',
   ],
+  onPaper: {
+    after:"Forces on conductors and moments on coils",
+    title:"Can a closed winding pull a carriage?",
+    ask:"A thin 25-turn rectangular winding lies in the xy plane. Its two sides parallel to y are 45.0 mm long. Current of 0.600 A goes along +y on the left and −y on the right. The imposed field at the winding points along +z and depends only on x, rising from 0.080 T at the left to 0.180 T at the right. Derive the net force. Would adding a uniform +0.050 T along z increase the pull?",
+    steps:[
+      {text:"The two sides parallel to x traverse the same field values in opposite directions. Their forces cancel strip by strip even if the field between the ends varies nonlinearly."},
+      {text:"For the left side, +y crossed with +z points toward +x. On the right the force points toward −x. Sum all turns with length ℓ in meters.",
+        math:"F_x=NI\\ell(B_L-B_R)=25(0.600)(0.0450)(0.080-0.180)\\ \\mathrm N"},
+      {text:"The result is −67.5 mN, toward the weaker field. A common increase adds equal and opposite forces, leaving the same pull. The individual side loads do increase."},
+    ],
+    verify:"Before the increase, the left side contributes +54.0 mN and the right side −121.5 mN. Setting both fields equal recovers the zero resultant of a closed loop in a uniform field.",
+  },
   sections: [
     {
       title: 'A force perpendicular to motion',

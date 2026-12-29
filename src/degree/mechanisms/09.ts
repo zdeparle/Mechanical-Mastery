@@ -46,6 +46,17 @@ export default {
         {text:'The two lag contributions are 40(0.20)/2000 and 25(0.20)/2000 rad. Both have the same sense.'},
         {text:'The total magnitude is 0.00650 rad, about 0.372°. Applying the full 40 N·m across both intervals would overestimate the lag.'},
       ],check:'Applied torque sums to zero. The ideal bearing locations have no effect on this pure torsion balance.'},
+    {
+      title:"A centered gear can tilt without shifting",
+      prompt:"A uniform shaft spans level simple bearings at x = 0 and 0.40 m. Opposing radial loads act in one vertical plane, 300 N downward at 0.10 m and 300 N upward at 0.30 m. A light unloaded gear sits at midspan. Take EI = 1500 N·m² and use small-deflection bending with v positive upward. Find the gear center displacement and the tilt of its axis. What height difference does the tilt alone produce across a rigid 40 mm face measured along x?",
+      steps:[
+        {text:"The loads have zero resultant but a counterclockwise moment of 60 N·m. The reactions are +150 N at the left and −150 N at the right. Antisymmetry about the midpoint gives v(0.20) = 0.",math:"EI\\,v''=M(x)=\\begin{cases}150x&0\\le x\\le0.10\\\\30-150x&0.10\\le x\\le0.20\\end{cases}\\quad(\\mathrm{N\\,m})"},
+        {text:"The left half has a positive triangular moment diagram of height 15 N·m. Its area divided by EI gives the change of slope from the left bearing to the center.",math:"v'(0.20)-v'(0)=\\frac{(0.20)(15)}{2(1500)}=0.00100"},
+        {text:"The triangle is symmetric about x = 0.10 m. The two end slopes on this half are equally spaced about the chord slope, which is zero. The gear tilt is therefore +0.000500 rad."},
+        {text:"The right edge of the face sits about 20 μm above the left. A check on center displacement alone would miss the angular error.",math:"\\Delta v\\approx(40\\ \\mathrm{mm})(0.000500)=0.0200\\ \\mathrm{mm}"},
+      ],
+      check:"Integrating x times the curvature over the left half gives the moment-diagram area times its centroid distance divided by EI. That is 0.10(1.50)/1500 = 0.000100 m. It equals 0.20 times the center slope since both endpoints of this half have zero displacement.",
+    },
   ],
   practice:[
     {kind:'number',label:'Radial bearing force',unit:'N',value:500,abs:0.05,slips:[

@@ -36,6 +36,16 @@ export default {
         {text:'The difference removes the identical zero shift algebraically. Only the two independent terms remain.'},
         {text:'Add their variances to obtain 0.0018 mm². Its square root is about 0.0424 mm.'},
       ],check:'A shift that drifts between readings would leave a residual. A common scale error can also survive differencing when the true positions differ.'},
+    {
+      title:"Which foot could lose its seating margin?",
+      prompt:"A rigid test base rests on two narrow pads 0.300 m apart. Its 1000 N weight acts 0.190 ± 0.010 m to the right of the left pad. A clockwise drive couple M adds no net force. Each pad must keep at least 50 N of compression. Can the full 0 to 90 N·m duty be guaranteed for every allowed center position?",
+      steps:[
+        {text:"A clockwise couple transfers support load to the right. Write equilibrium with counterclockwise moments positive and reactions upward.",math:"R_L+R_R=1000\\ \\mathrm N,\\qquad 0.300R_R=1000x+M"},
+        {text:"The smallest left reaction occurs at the largest x and M. At the nominal center it would be 66.7 N. At the rightmost center it falls below the required margin.",math:"R_{L,\\min}=1000-\\frac{1000(0.200)+90}{0.300}\\approx33.3\\ \\mathrm N"},
+        {text:"Solve for M when the limiting pad carries 50 N. The other pad carries at least 600 N even at zero couple and the leftmost center.",math:"M_{\\max}=0.300(1000-50)-1000(0.200)=85\\ \\mathrm{N\\,m}"},
+      ],
+      check:"Take moments about the right pad. At x = 0.200 m the weight supplies 100 N·m. Retaining 50 N on the left consumes 15 N·m of that amount. Loss of the specified margin comes before lift-off.",
+    },
   ],
   practice:[
     {kind:'number',label:'Variable load multiplier',unit:'',value:2.5,abs:0.002,slips:[

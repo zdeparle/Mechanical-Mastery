@@ -1,0 +1,69 @@
+{
+  "activity": {
+    "course": "physics1",
+    "week": "05",
+    "companion": "05",
+    "title": "A stopping chart from one speed",
+    "origin": "simulation",
+    "rig": "/lab/03-02",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Incoming speed",
+        "unit": "m/s",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.1
+      },
+      {
+        "name": "Straight-line estimate",
+        "unit": "m",
+        "min": 0,
+        "max": 2
+      },
+      {
+        "name": "Stopping stroke",
+        "unit": "m",
+        "min": 0,
+        "max": 3
+      }
+    ],
+    "limit": 0.15,
+    "unit": "m",
+    "size": 3,
+    "decision": "Is a chart proportional to entry speed accurate to within 0.15 m at every speed you try?",
+    "collect": "In the brake simulation, read Stopping stroke at 3 m/s. Call it S. Select three other speeds from 0.5 to 4 m/s. Try to choose a useful range for the chart. Write S × speed / 3 before taking each new reading.",
+    "hold": "Use 12 kg, 36 N and a 2 s record. Read Stopping stroke at the end of the record. Leave the load and opposing force fixed.",
+    "calculate": "Subtract each prediction from its simulated stroke and find the largest absolute difference.",
+    "interpret": "A miss over 0.15 m rules out this chart at that speed. Look for an error sign change across the calibration speed.",
+    "check": "Work by the brake removes ½mv². Dividing by 36 N predicts a stroke of v²/6 meters for v in m/s. Check a speed absent from the table.",
+    "repeat": "Try one fresh speed near 3 m/s and another at an extreme. State the range your evidence supports.",
+    "limitation": "This model assumes a constant braking force up to rest. Simulated agreement gives no stopping guarantee for real equipment."
+  },
+  "example": {
+    "course": "physics1",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1,
+        0.5,
+        0.1667
+      ],
+      [
+        2,
+        1,
+        0.6667
+      ],
+      [
+        4,
+        2,
+        2.6667
+      ]
+    ],
+    "expected": [
+      0.6667
+    ],
+    "outcome": "outside",
+    "note": "The line overpredicts both slower stops and underpredicts the fastest one. The largest miss is 0.6667 m."
+  }
+}

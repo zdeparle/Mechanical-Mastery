@@ -44,6 +44,16 @@ export default {
         {text:'The line above the center creates clockwise angular impulse −0.30 N·m·s. Dividing by central inertia gives ω = −4.0 rad/s.'},
         {text:'The translational kinetic energy is 0.40 J and the rotational kinetic energy is 0.60 J. A point-mass model would miss most of the energy.'},
       ],check:'A parallel impulse shifted to pass through the center would leave the center speed unchanged and remove the spin.'},
+    {
+      title:"Locking counter-rotating disks",
+      prompt:"Two coaxial disks have inertias 0.120 and 0.180 kg·m² about their common fixed axis. Their initial signed angular speeds are +30 and −10 rad/s. A friction clutch with negligible inertia locks the disks together. No external torque acts about the axis, and no energy is stored in the clutch. Find the final speed, the signed angular impulse delivered to each disk and the energy dissipated.",
+      steps:[
+        {text:"Take the two disks together. The clutch torques cancel in the angular momentum balance even while they do work on each disk.",math:"H=0.120(30)+0.180(-10)=1.80\\ \\mathrm{N\\,m\\,s},\\qquad \\omega_f=1.80/(0.120+0.180)=6\\ \\mathrm{rad/s}"},
+        {text:"Now isolate each disk. The second one crosses zero and ends turning in the positive direction. It gains enough angular momentum to reverse.",math:"J_1=0.120(6-30)=-2.88,\\quad J_2=0.180(6+10)=+2.88\\quad(\\mathrm{N\\,m\\,s})"},
+        {text:"Square both initial angular speeds in the energy calculation. The disks start with 63.0 J and end with 5.40 J. The clutch dissipates 57.6 J.",math:"T_i=\\tfrac12[0.120(30)^2+0.180(10)^2],\\qquad T_f=\\tfrac12(0.300)(6)^2"},
+      ],
+      check:"In a frame already rotating at 6 rad/s the two initial relative angular speeds are +24 and −16 rad/s. The relative kinetic energies are 34.56 and 23.04 J. Both vanish on locking. Their sum is the same 57.6 J loss.",
+    },
   ],
   practice:[
     {kind:'number',label:'Kinetic energy',unit:'J',value:25,abs:0.01,slips:[

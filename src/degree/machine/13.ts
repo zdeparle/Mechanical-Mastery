@@ -45,6 +45,17 @@ export default {
         {text:'Holding the event count fixed, the alternative would need 3(1.5 + 0.5 + 0.5) = 7.5 h of downtime.'},
         {text:'The projected availability becomes 492.5/500 = 0.985. The design recovers 7.5 required hours.'},
       ],check:'The projection does not establish a lower failure rate. It assumes that the new access method leaves fault frequency and verification effort unchanged.'},
+    {
+      title:"Does the positioning error follow the encoder?",
+      prompt:"Two indexers A and B can each use either encoder X or Y. A simulated crossover trial gives signed endpoint errors in μm of AX = 42, AY = 37, BX = 18 and BY = 31 at one target and approach direction. Allow ±2 μm per observation, with any combination possible. Could a fixed indexer bias plus a fixed encoder bias explain the readings?",
+      steps:[
+        {text:"Under the proposed model, changing only the encoder must change the error by the same amount on either machine.",math:"e_{ij}=b_i+c_j,\\qquad e_{iX}-e_{iY}=c_X-c_Y"},
+        {text:"Subtract the readings within each indexer. Even the sign of the apparent encoder effect changes.",math:"\\Delta_A=+5\\ \\mathrm{\\mu m},\\qquad \\Delta_B=-13\\ \\mathrm{\\mu m}"},
+        {text:"Subtract once more to remove both proposed fixed effects. Even if all four reading errors reinforce one another, they can account for only 8 μm of the observed 18 μm contrast.",math:"\\Delta_A-\\Delta_B\\in[10,26]\\ \\mathrm{\\mu m}"},
+        {text:"Zero lies outside the possible interval. Repeat with the swap order reversed and a fixed thermal condition to separate time drift from an encoder–mount interaction before replacing a component."},
+      ],
+      check:"Predict BY from the other three readings. The additive model gives 37 + 18 − 42 = 13 μm with a 6 μm bound, far below the 29 to 33 μm interval measured for BY.",
+    },
   ],
   practice:[
     {kind:'choice',correct:2,options:[

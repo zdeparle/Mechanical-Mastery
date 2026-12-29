@@ -45,6 +45,17 @@ work = [step*(a+b)/2 for a,b in zip(force,force[1:])]
 print(work[-1],sum(work))`,output:'250.0 520.0',explain:'Pairing the list with its one-place shift visits each adjacent pair once. Each force average spans a 2 mm travel.'}},
         {text:'The first two intervals account for 105 and 165 J. The last adds 250 J even though it covers only a third of the travel.'},
       ],check:'If all six millimeters had required 150 kN, the total would have reached 900 J. The trapezoidal estimate of 520 J is lower.'},
+    {
+      title:"How much hardening came in with the billet?",
+      prompt:"A dense 20,000 mm³ billet starts this stroke at 25 mm height. At 20 mm the load is 270 kN. Use uniform frictionless compression, constant volume and a flow stress of 180 + 240ε MPa, where ε includes earlier plastic strain. Assume no recovery. Does an ideal 325 kN press cover the stroke down to 18 mm?",
+      steps:[
+        {text:"Divide the measured force by the current area. The stress tells us the accumulated strain, including any work done before the recorded stroke.",math:"\\sigma_{20}=\\frac{270000\\ \\mathrm N}{1000\\ \\mathrm{mm^2}}=270\\ \\mathrm{MPa},\\qquad \\varepsilon_{20}=\\frac{270-180}{240}=0.375"},
+        {text:"Subtract the true compression strain supplied since the billet stood 25 mm high. The incoming material already carried appreciable strain.",math:"\\varepsilon_{\\rm in}=0.375-\\ln(25/20)\\approx0.1519"},
+        {text:"Add just the remaining increment to the measured state. Both stress and area rise as the height falls, so the end governs.",math:"\\sigma_{18}=270+240\\ln(20/18)\\approx295.29\\ \\mathrm{MPa}"},
+        {text:"The predicted load exceeds the press limit before the stroke finishes. Friction or rate dependence would also affect the inferred starting strain.",math:"F_{18}=\\sigma_{18}\\left(\\frac{20000}{18}\\ \\mathrm{mm^2}\\right)\\approx328.10\\ \\mathrm{kN}>325\\ \\mathrm{kN}"},
+      ],
+      check:"Separate the effect of contact area from the effect of hardening. Holding stress at 270 MPa would give only 300 kN at 18 mm. The extra 28.10 kN comes from hardening.",
+    },
   ],
   practice:[
     {kind:'number',label:'Current area',unit:'mm²',value:1200,abs:0.1,slips:[

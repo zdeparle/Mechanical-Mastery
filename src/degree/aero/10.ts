@@ -6,6 +6,20 @@ export default {
   question:'Can a row of velocity probes downstream of a model tell whether its drag balance has a zero offset?',
   goals:['Derive the two-dimensional wake momentum deficit using a matching mass flow.','Include a measured residual static pressure difference where required.','Select a traverse width and quadrature rule and compare with a separate balance.'],
   needs:['Steady control-volume momentum and continuity.','Numerical integration and pressure measurements.'],workshop:'10-02',
+  onPaper: {
+    after:"Match the entering and leaving mass",
+    title:"Can one drag reading identify a wake speed?",
+    ask:"A steady two-dimensional incompressible wake has a uniform downstream speed u over a 0.100 m strip and free-stream conditions elsewhere. Upstream speed is 20.0 m/s, density 1.20 kg/m³, and drag per span 7.68 N/m. Pressure has recovered. Neglect shear on the outer boundary and fluctuations. Find every positive wake speed below the free stream consistent with that drag. Which would agree with a measured upstream streamtube width of 80.0 mm feeding the strip?",
+    steps:[
+      {text:"The momentum deficit contains both the mass rate and the speed loss. Divide the drag per span by density and downstream width.",
+        math:"u(20-u)=\\frac{7.68}{1.20(0.100)}=64\\ \\mathrm{m^2/s^2}"},
+      {text:"The quadratic gives 4.00 and 16.0 m/s. The slower stream supplies less mass but loses more speed per kilogram.",
+        math:"(u-4)(u-16)=0"},
+      {text:"Mass conservation assigns the two speeds different upstream widths. The independent width measurement selects 16.0 m/s.",
+        math:"H_1=0.100u/20=0.0200\\ \\text{or}\\ 0.0800\\ \\mathrm m"},
+    ],
+    verify:"The largest possible deficit for this uniform strip occurs at 10 m/s and gives 12.0 N/m. Below that peak, a smaller or larger speed can produce the same drag.",
+  },
   sections:[
     s('Match the entering and leaving mass',
       t('Consider a steady, incompressible, two-dimensional wake. The upstream flow is uniform at speed U and pressure p∞. Work per meter of span. Choose streamlines bounding a streamtube wide enough to enclose the wake. The downstream profile is u(y), positive in the stream direction.'),

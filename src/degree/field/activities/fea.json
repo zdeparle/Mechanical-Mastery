@@ -1,0 +1,75 @@
+{
+  "activity": {
+    "course": "fea",
+    "week": "04",
+    "companion": "03",
+    "title": "A load that falls between the nodes",
+    "origin": "paper",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Load coordinate",
+        "unit": "mm",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "name": "Snapped tip motion",
+        "unit": "µm",
+        "min": 0,
+        "max": 100,
+        "step": 100
+      },
+      {
+        "name": "Consistent tip motion",
+        "unit": "µm",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "limit": 10,
+    "unit": "µm",
+    "size": 4,
+    "decision": "Can a mesh importer move each axial point load to its nearest node while keeping tip motion within 10 µm of the consistent value?",
+    "collect": "On paper model one 100 mm two-node axial element, fixed at the left and free at the right. Place a +100 N axial load at four whole-millimeter coordinates of your choice. Treat each placement as a separate case. Send an exact midpoint tie to the left.",
+    "hold": "Use EA = 100,000 N, small displacement, a linear interpolation and exact integration. For a snapped load at the fixed end the tip motion is zero. At the free end it is 100 µm.",
+    "calculate": "At coordinate x, the free-node shape value is x/100 with x in mm. Apply that fraction of the load to the free node. Divide by the axial stiffness of 1000 N/mm, then convert to micrometers. Compare with the snapped prediction.",
+    "interpret": "A miss over 10 µm rules out the shortcut for that placement. The total reaction alone cannot distinguish the two load vectors.",
+    "check": "Cut the exact bar just to either side of the force. Only the length x carries tension, so its extension is 100x/100000 mm. The unloaded tail moves rigidly with it.",
+    "repeat": "Try placing the force at 49 and 51 mm. Compare the change in the two computed motions as you cross the snapping boundary.",
+    "limitation": "Agreement at the tip does not recover the jump in internal force within this single linear element."
+  },
+  "example": {
+    "course": "fea",
+    "origin": "synthetic",
+    "rows": [
+      [
+        5,
+        0,
+        5
+      ],
+      [
+        48,
+        0,
+        48
+      ],
+      [
+        52,
+        100,
+        52
+      ],
+      [
+        90,
+        100,
+        90
+      ]
+    ],
+    "expected": [
+      48
+    ],
+    "outcome": "outside",
+    "note": "The two loads straddling midspan differ by only 4 µm in consistent tip motion. Snapping moves the reported tip by 100 µm."
+  }
+}

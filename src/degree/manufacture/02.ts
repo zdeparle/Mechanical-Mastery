@@ -6,6 +6,20 @@ export default {
   goals:['Use the volume-to-cooling-area ratio to compare freezing times.','Trace a feeding path through a thick junction and its neck.','Distinguish shape compensation from mass yield and feeding reserve.'],
   needs:['Surface area and volume','Ratio scaling with a power law','Conservation of mass'],
   workshop:'03-03',
+  onPaper: {
+    after:"Compare cooling modules on a common basis",
+    title:"A raised boss shares one face with a plate",
+    ask:"Which region freezes later in this simplified casting model? A solid 3 cm cube forms a raised boss centered on a 6 cm × 6 cm × 1.5 cm plate. Only the outside surfaces touch the mold. Use one coefficient B in t = B(V/A)², with no heat transfer between regions. Compare freezing times by ratio.",
+    steps:[
+      {text:"First count the surfaces as if the regions were separate. Both appear to have the same modulus. Volumes are in cm³ and areas in cm².",
+        math:"\\frac{27}{54}=\\frac{54}{108}=0.50\\ \\mathrm{cm}"},
+      {text:"The shared square is hidden from the mold on both sides. Remove 9 cm² from each area. The smaller region loses a larger fraction of its cooling surface.",
+        math:"\\begin{aligned}M_b&=27/45=0.60\\ \\mathrm{cm}\\\\M_p&=54/99=\\tfrac{6}{11}\\ \\mathrm{cm}\\end{aligned}"},
+      {text:"The common coefficient cancels. The boss now freezes 21% later than the plate in this model. Thermal coupling could change that estimate.",
+        math:"\\frac{t_b}{t_p}=\\left(\\frac{0.60}{6/11}\\right)^2=1.21"},
+    ],
+    verify:"Walk once around the exterior. The top contributes 36 cm² including the boss top, the bottom 36 and the two sets of vertical faces 36 each. Their 144 cm² equals 45 + 99.",
+  },
   sections:[
     {title:'Filling and feeding solve different problems',steps:[
         {text:'Molten metal enters the cavity through a gating system. Thin passages can freeze before they fill. At the other extreme a broad junction may fill readily and keep a liquid center after its neighbors solidify.'},
@@ -44,6 +58,16 @@ export default {
         {text:'At that efficiency a minimum of 80 cm³ is required. A larger reservoir changes the heat flow and may shift the last freezing location.'},
         {text:'Retest the neck and the available fraction after a change in geometry. Both figures came from the original design.'},
       ],check:'A proposed 80 cm³ holds four times the actual deficit because three quarters remains unavailable for feeding.'},
+    {
+      title:"Can a feeder freeze late enough at fixed volume?",
+      prompt:"A cylindrical feeder has a fixed metal volume of 64π cm³. Only the top and curved wall cool into the mold. Its entire base joins the casting. The hot junction has modulus 1.20 cm. With the same mold constant and exponent 2, can any positive radius and height keep the feeder freezing time at least 1.25 times the junction time?",
+      steps:[
+        {text:"At fixed volume the longest freezing time requires the smallest cooling area. Eliminate height h using the available volume. Use centimeters throughout.",math:"h=64/r^2,\\qquad A=\\pi r^2+2\\pi rh=\\pi(r^2+128/r)"},
+        {text:"A wider feeder trades wall area for top area. Set the area derivative to zero. Both extremes of radius send area to infinity, so the one stationary point is the minimum.",math:"2r-128/r^2=0\\quad\\Rightarrow\\quad r=h=4\\ \\mathrm{cm}"},
+        {text:"The best modulus still misses the required time ratio. Changing proportions alone cannot meet it under this cooling model.",math:"M=\\frac{64\\pi}{48\\pi}=\\frac43\\ \\mathrm{cm},\\qquad \\frac{t_f}{t_j}=\\left(\\frac{4/3}{1.20}\\right)^2\\approx1.235"},
+      ],
+      check:"Work backward. A ratio of 1.25 calls for at least 1.342 cm of modulus, above the best available value. Even a longer freeze would leave the feeding path to check.",
+    },
   ],
   practice:[
     {kind:'number',label:'Freezing time',unit:'min',value:24,abs:0.02,slips:[

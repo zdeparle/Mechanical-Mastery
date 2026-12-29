@@ -6,6 +6,20 @@ export default {
   goals:['Calculate a serial packet’s duration and throughput under explicit framing.','Use synchronized clocks and offset bounds to estimate measurement age.','Compare queue policies when a producer briefly outruns a consumer.'],
   needs:['Bits, bytes and rates','Clock offset and fractional drift','Displacement from speed and elapsed time'],
   workshop:'10-02',
+  onPaper: {
+    after:"Count the bits actually transmitted",
+    title:"How short must the background frames be?",
+    ask:"What is the largest background payload per frame that protects this position deadline? On a 1 Mbit/s line each byte takes 10 bits. Every 1 ms a 12-byte position frame is ready at acquisition. It has priority but cannot interrupt a frame in progress. The controller uses it 60 μs after receipt. Maximum sample age is 350 μs. Background traffic sends 360 payload bytes every 5 ms, with two extra bytes per frame. Assume arbitrary phase, no idle gaps when queued and no other traffic. Check mean capacity too.",
+    steps:[
+      {text:"A position frame takes 120 μs. Whatever remains of the age budget can be spent waiting for one background frame.",
+        math:"t_{\\rm block}\\le350-60-120=170\\ \\mathrm{\\mu s}"},
+      {text:"At 10 μs per byte, a whole blocking frame may contain 17 bytes. Reserve the two overhead bytes. With this limit each position update finishes well before the next one arrives.",
+        math:"B_{\\rm payload}\\le17-2=15\\ \\text{bytes}"},
+      {text:"Fill frames to that limit. In 5 ms there are 24 background frames and five position frames. Their total fits in the 500 available byte times.",
+        math:"U=\\frac{24(17)+5(12)}{500}=0.936"},
+    ],
+    verify:"With 16 payload bytes a background frame occupies 180 μs. A position sample arriving 1 μs after that frame starts reaches use at age 359 μs. Even ample average capacity would not prevent that miss.",
+  },
   sections:[
     {title:'Count the bits actually transmitted',steps:[
         {text:'A universal asynchronous receiver and transmitter, or UART, can send each data byte with one start bit, eight data bits, no parity and one stop bit. This framing is often called 8N1. At one bit per symbol, each byte occupies ten symbol intervals.'},
@@ -46,6 +60,16 @@ valid = [0 <= 10000-t <= 2000 for t in samples]
 print(valid[0], valid[-1])`,output:'False True',explain:'The comparison uses acquisition time. The oldest packet has already expired despite being readable now.'}},
         {text:'The three ages are 3.9, 2.9 and 1.9 ms. Only the most recent packet meets the 2.0 ms rule at this instant. Its remaining allowance to actual use is 0.1 ms.'},
       ],check:'If 0.2 ms elapses before the actual command takes effect, even the newest sample is 2.1 ms old at that later decision point.'},
+    {
+      title:"How old could a message be on an unequal return path?",
+      prompt:"Two clocks run at the same rate. A receiver sends a timing request at 10.000 ms on its clock. The sensor records arrival at 9.850 ms and replies at 10.000 ms on its clock. The receiver sees the reply at 10.550 ms. Each one-way delay can independently range from 0.100 to 0.350 ms. A later sample stamped 12.000 ms by the sensor is buffered until 13.200 ms on the receiver clock. Does the record guarantee an age of at most 0.900 ms at use?",
+      steps:[
+        {text:"Let δ be receiver time minus sensor time at the same instant. Convert both sensor events to the receiver clock. The outbound and return delays are then known functions of δ in ms.",math:"d_1=\\delta-0.150,\\qquad d_2=0.550-\\delta"},
+        {text:"Apply the delay limits separately. The first trip allows 0.250 to 0.500 ms of offset. The second allows 0.200 to 0.450 ms. Keep their intersection."},
+        {text:"The smallest offset gives the oldest sample. The exchange cannot certify freshness for this use.",math:"a=13.200-(12.000+\\delta),\\qquad 0.750\\le a\\le0.950\\ \\mathrm{ms}"},
+      ],
+      check:"At δ = 0.250 ms, the two path delays are 0.100 and 0.300 ms. They fit the observations and yield an expired sample. Assuming equal paths instead gives 0.850 ms of age and hides this possibility.",
+    },
   ],
   practice:[
     {kind:'number',label:'Wire time',unit:'ms',value:0.8,abs:0.001,slips:[

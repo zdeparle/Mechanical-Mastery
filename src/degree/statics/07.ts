@@ -49,6 +49,17 @@ export default {
       {text:'After the new load is added the post must pull the midpoint upward by 2 kN. It is in tension. At the peak it now adds 2 kN to the downward demand.'},
       {text:'The two slopes each carry 12/(2 × 0.8) = 7.50 kN in compression. Each tie segment carries 4.50 kN in tension.'},
     ],check:'The sum of the two vertical reactions increases from 10 to 12 kN. The 2 kN in the post is internal to the whole truss.'},
+    {
+      title:"Can one cable brace handle reversing side load?",
+      prompt:"Four weightless bars with ideal end pins form the perimeter of a rectangle A(0,0), B(4,0), C(4,3), D(0,3) in meters. A is pinned and B rests on a smooth horizontal roller. A taut, unprestressed cable braces AC. Joints C and D each carry 3 kN down. A separate horizontal force P at D can be +3 or −3 kN, positive right. Which load can the original rectangular geometry support?",
+      steps:[
+        {text:"First test the support, using kN and m. Moments about A give the upward roller reaction. Its values are 5.25 and 0.75 kN, so neither case fails at the roller.",math:"4B_y-4(3)-3P=0\\quad\\Rightarrow\\quad B_y=3+0.75P"},
+        {text:"Assume tension positive in every member. At D the horizontal force in DC must balance P. At C the same member acts with the opposite direction, and the cable pulls toward A.",math:"N_{DC}=-P,\\qquad -N_{DC}-\\tfrac45 T_{AC}=0"},
+        {text:"With P = +3 kN, the cable tension is 3.75 kN. The top bar carries 3 kN compression. With P = −3 kN the equations demand −3.75 kN in the cable, which cannot push."},
+        {text:"Once the cable goes slack, the four perimeter bars can sway. A second cable along BD could take tension for the opposite loading direction if its length and connections engage it at the rectangle."},
+      ],
+      check:"In the rightward case the cable pulls down on C by 2.25 kN. The vertical bar BC must then push up with 3 + 2.25 = 5.25 kN, exactly the roller reaction found from the whole truss.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed force in the rising member',unit:'kN',value:-5,abs:0.01,

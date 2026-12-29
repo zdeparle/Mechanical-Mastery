@@ -67,6 +67,16 @@ print(round(v, 3))`,output:'5.333',explain:'Each sample contributes four thirds.
         {text:'At η = 1/√3 the determinant is about 0.730 mm², still positive. At η = 1 it falls to −0.2 mm².'},
         {text:'The mapping collapses along η = 2/2.2 and reverses orientation above that line. Reject this element and repair its geometry.'},
       ],check:'Taking the absolute value of the determinant would conceal the sign change and leave the folded geometry unresolved.'},
+    {
+      title:"How accurate is four-point integration on a tapered panel?",
+      prompt:"A bilinear element maps −1 ≤ ξ,η ≤ 1 to x = 20ξ(1 + η/2) and y = 10η in mm. Prescribe u = 0.020ξ mm and v = 0. Thickness is 2 mm, E = 100 GPa and ν = 0 in plane stress. Compare its strain energy from a two-by-two Gauss rule with the exact integral of this same displacement field. Does the integration error stay within 0.5%?",
+      steps:[
+        {text:"Write a = 1 + η/2, which stays positive. Along a fixed y, ξ changes at rate 1/(20a) per mm of x. At fixed nonzero x, the magnitude of ξ decreases toward larger y. Use this change in ξ to recover the shear term.",math:"\\det J=200a\\ \\mathrm{mm^2},\\qquad\\varepsilon_x=\\frac{0.001}{a},\\qquad\\gamma_{xy}=-\\frac{0.001\\xi}{a}"},
+        {text:"With ν = 0 the shear modulus is E/2. Multiply half of Eεₓ² + Gγₓᵧ² by thickness and the area factor. A reciprocal factor remains.",math:"U=20\\int_{-1}^{1}(1+\\xi^2/2)\\,d\\xi\\int_{-1}^{1}\\frac{d\\eta}{1+\\eta/2}=20\\,\\frac73(2\\ln3)\\approx102.537\\ \\mathrm{N\\,mm}"},
+        {text:"The two-point rule integrates the ξ polynomial exactly. Evaluating the reciprocal at η = ±1/√3 with unit weights gives 24/11. The resulting energy is 101.818 N·mm, about 0.701% low. The integration misses the target."},
+      ],
+      check:"With the taper removed, x = 20ξ and the y derivative of u vanishes. The resulting constant energy density integrates to 80 N·mm even with one center point. Exactness on a rectangle does not settle the tapered case.",
+    },
   ],
   practice:[
     {kind:'number',label:'Jacobian determinant',unit:'mm²',value:15,abs:0.02,slips:[

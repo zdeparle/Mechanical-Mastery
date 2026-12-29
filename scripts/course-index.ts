@@ -7,6 +7,8 @@ import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
 import {checkWordRule} from '../src/degree/unitWords'
 import {publishedAddresses} from './reading-addresses'
+import {indexFieldNotes} from './field-index'
+import {indexTermReviews} from './term-index'
 import {indexConnections} from './connection-index'
 import {indexDerivations} from './derivation-index'
 import {publicTitle,sequence} from '../src/degree/labs/sequence'
@@ -105,11 +107,12 @@ for(const course of courses){
     for(const part of row.sections){assert(part.title&&part.steps.length>=2);steps(part.steps)}
     if(row.onPaper){
       const q=row.onPaper
-      assert(!onPaper.has(id)&&q.ask.trim()&&q.title.trim()&&q.verify.trim(),id+'/'+row.id)
+      const period=id+'/'+[3,7,10,14].findIndex(end=>Number(row.id)<=end)
+      assert(!onPaper.has(period)&&q.ask.trim()&&q.title.trim()&&q.verify.trim(),id+'/'+row.id)
       assert.equal(row.sections.filter(s=>s.title===q.after).length,1,q.after)
       assert(q.steps.length>=2&&q.steps.some(s=>s.math)&&q.steps.every(s=>!s.program),q.title)
       steps(q.steps)
-      onPaper.add(id)
+      onPaper.add(period)
     }
     for(const ex of row.worked){assert(ex.title&&ex.prompt&&ex.check);steps(ex.steps);examples++}
     const a=row.assignment
@@ -124,7 +127,7 @@ for(const course of courses){
     records.push('  {'+text(fields).slice(1,-1)+',read:()=>import(\'./'+id+'/'+row.id+'\').then(m=>m.default)},')
   }
 }
-assert.equal(onPaper.size,courses.length,'Each course should have one paper check')
+assert.equal(onPaper.size,4*courses.length,'Each subject needs a paper check in weeks 1–3, 4–7, 8–10 and 11–14')
 sectionAddresses.finish(process.argv.includes('--write'))
 const code="// Built by scripts/course-index.ts from validated weekly lessons.\nimport type {WeekEntry} from './mark'\nexport const weeks:WeekEntry[]=[\n"+records.join('\n')+'\n]\n'
 if(process.argv.includes('--write'))writeFileSync(target,code)
@@ -536,3 +539,5 @@ refreshSheet('src/degree/reviews.ts',"// Generated from subject study sheets.\ni
 console.log({studySheets:sheets.length,promptsForReview,reviewEquations})
 await indexDerivations(process.argv.includes('--write'))
 await indexConnections(process.argv.includes('--write'),exercise)
+await indexTermReviews(process.argv.includes('--write'),exercise,steps,math)
+await indexFieldNotes(process.argv.includes('--write'))

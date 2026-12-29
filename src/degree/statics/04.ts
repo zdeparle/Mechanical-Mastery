@@ -39,6 +39,16 @@ export default {
       {text:'All three contacts can be nonnegative over an entire interval.',math:String.raw`0\leq R\leq450\,\mathrm N,\qquad R_{\rm mid}=900\,\mathrm N-2R`},
       {text:'Foot stiffnesses and installed heights could select a particular sharing. The idealized bench also lacks any horizontal restraint. A lateral load would expose that separate instability.'},
     ],check:'Equal 300 N reactions and two 450 N end reactions both close the vertical balance. Different installation conditions can lead to different contact sets.'},
+    {
+      title:"Which wall of a slot carries the roller?",
+      prompt:"A light planar bracket pivots at A = (0, 0). A roller at B = (0.30, 0.40) m fits a smooth vertical slot with zero clearance. Model one wall at a time, with no preload. Either wall can exert at most 200 N. A 300 N load acts downward at x = 0.40 m. An actuator pushes upward with adjustable force P at x = 0.50 m. With x right and y up, find the allowed force interval and the wall carrying the roller on each side of the switch. The pin has no force limit.",
+      steps:[
+        {text:"The slot can apply only a horizontal force H. Take H positive rightward. Its lever arm about A is the 0.40 m height, independent of the roller’s x coordinate.",math:"0.50P-0.40(300)-0.40H=0\\quad\\Rightarrow\\quad H=1.25P-300"},
+        {text:"Either sign of H is possible because the two walls face one another. Apply the force limit to its magnitude, in newtons.",math:"-200\\le 1.25P-300\\le200\\quad\\Rightarrow\\quad80\\le P\\le400"},
+        {text:"At 240 N the moment from the actuator exactly cancels the load moment. Below that value the right wall pushes left. Above it the left wall pushes right. With no preload both walls are unloaded at the switch."},
+      ],
+      check:"At P = 80 N the pin force is (200, 220) N. About B its moment is 14 N·m counterclockwise. The two vertical loads give 16 − 30 = −14 N·m, so the moment sum vanishes about this second point.",
+    },
   ],
   practice:[
     {kind:'number',label:'Vertical pin reaction, upward positive',unit:'N',value:-150,abs:0.2,

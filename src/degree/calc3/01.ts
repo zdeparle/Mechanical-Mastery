@@ -17,6 +17,19 @@ export default {
     'Convert between millimeters and meters before calculating work.',
   ],
   workshop: '03-01',
+  onPaper: {
+    after:"When two sensors share part of a direction",
+    title:"Can two probes establish which way a pad slipped?",
+    ask:"Two probes read the same planar displacement along unit directions (1, 0) and (24, 7)/25. Their readings are 2.40 and 2.36 mm. Each displayed value can differ from its true projection by up to 0.05 mm, with every pair of errors possible. Find the full range of the vertical displacement. Would halving both error limits, with the same readings, settle the sign?",
+    steps:[
+      {text:"Write the true projections as a and b. The second probe is nearly horizontal. Most of its reading must be removed to isolate the vertical motion.",
+        math:"a=x,\\quad 25b=24x+7y,\\quad y=(25b-24a)/7"},
+      {text:"The displayed readings alone give +0.20 mm. To make y as small as possible, take b low and a high. Reversing both choices gives the maximum.",
+        math:"|y-0.20|\\le(25+24)(0.05)/7=0.35\\quad\\text{in mm}"},
+      {text:"The pad could have moved anywhere from −0.15 to +0.55 mm vertically. At half the error limit the interval narrows to 0.025 through 0.375 mm. Both ends are positive."},
+    ],
+    verify:"At the lower extreme the displacement (2.45, −0.15) mm projects to 2.45 and 2.31 mm. Both discrepancies are allowed. Replacing the oblique probe with a vertical one would make its own error bound apply directly to y.",
+  },
   sections: [
     {
       title: 'Points locate attachments. Differences describe motion.',

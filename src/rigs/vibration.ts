@@ -1,6 +1,6 @@
 import { angular, choiceIndex, finite, nonnegative, positive, range, transitionGap } from './physics'
 import { control, eq, eventGrid, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
-import type { Point, Values } from './types'
+import type { Plot, Point, Values } from './types'
 
 const textbook='https://openstax.org/books/university-physics-volume-1/pages/'
 const rotation=source('OpenStax University Physics I §10.2, angular acceleration',textbook+'10-2-rotation-with-constant-angular-acceleration')
@@ -169,15 +169,27 @@ export const ringing=measurementRig({
   derive:'A restoring spring force −kx opposes displacement. Equating it to mass times acceleration gives the undamped frequency. Viscous damping adds an exponential decay at ζωₙ and reduces the oscillation rate. A zero-velocity release requires both sine and cosine terms.',
   counterexample:'Scaling both mass and stiffness by 1.25 leaves the same frequency. With the same damping ratio and release offset, the entire displacement trace is indistinguishable.',
   solve:(v,t)=>{
-    const q=toolheadResponse(v,t*span),data=releaseTrace(v)
-    // Each table row compares the release and both bounds at the same instant.
-    const bounds=(s:number)=>pointSeries(s===1?'Envelope +':'Envelope −',
-      data.points.map(([ms]):Point=>[ms,s*v.amplitude*q.omega/q.wd*Math.exp(-q.decay*ms/1000)]))
+    const q=toolheadResponse(v,t*span)
+    // A fit needs every release sample. A frequency reading only needs the mode.
+    const fit=v.trace?releaseTrace(v):undefined
+    let curves:Plot[]|undefined
     return {
-      metrics:[metric('frequency','Natural frequency','Hz',q.fn,4),metric('damped','Damped frequency','Hz',q.fd,4),metric('period','Damped period','ms',1000/q.fd,4),metric('offset','Position error','mm',q.x*1000,5),metric('decay','Decay rate','s⁻¹',q.decay,4),...(v.trace?[metric('fit','RMS fit error','mm',data.error,5)]:[])],
-      plots:[plot('Release from rest','Time','ms','Offset','mm',[pointSeries('Model',data.points),...(v.trace?[pointSeries('Simulated target',simulated.map(([x,y])=>[x,y]))]:[]),bounds(1),bounds(-1)],120*t)],
-      description:`A ${fmt(v.amplitude)} mm release oscillates every ${fmt(1000/q.fd,4)} ms. At ${fmt(120*t,3)} ms the head is ${fmt(q.x*1000,5)} mm from center on the signed axis.${v.trace?' RMS disagreement is '+fmt(data.error,5)+' mm.':''}`,
-      feedback:releaseFeedback(v,data.error)
+      metrics:[metric('frequency','Natural frequency','Hz',q.fn,4),metric('damped','Damped frequency','Hz',q.fd,4),metric('period','Damped period','ms',1000/q.fd,4),metric('offset','Position error','mm',q.x*1000,5),metric('decay','Decay rate','s⁻¹',q.decay,4),...(fit?[metric('fit','RMS fit error','mm',fit.error,5)]:[])],
+      get plots(){
+        if(curves)return curves
+        const points=fit?.points??releaseSamples(v)
+        // Compare the release and both bounds at identical times.
+        const bounds=(s:number)=>pointSeries(s===1?'Envelope +':'Envelope −',
+          points.map(([ms]):Point=>[ms,s*v.amplitude*q.omega/q.wd*Math.exp(-q.decay*ms/1000)]))
+        curves=[plot('Release from rest','Time','ms','Offset','mm',[
+          pointSeries('Model',points),
+          ...(fit?[pointSeries('Simulated target',simulated.map(([x,y])=>[x,y]))]:[]),
+          bounds(1),bounds(-1)
+        ],120*t)]
+        return curves
+      },
+      description:`A ${fmt(v.amplitude)} mm release oscillates every ${fmt(1000/q.fd,4)} ms. At ${fmt(120*t,3)} ms the head is ${fmt(q.x*1000,5)} mm from center on the signed axis.${fit?' RMS disagreement is '+fmt(fit.error,5)+' mm.':''}`,
+      feedback:releaseFeedback(v,fit?.error??0)
     }
   }
 })
@@ -235,12 +247,19 @@ const ghost=measurementRig({
   counterexample:'A pair that cancels a free release can leave a small forced oscillation. The forcing may have a different frequency, and unequal weights cannot cancel two steady sinusoids exactly.',
   solve:(v,t)=>{
     const q=inputShape(v),drive=q.harmonic(v.frequency),time=.1*t
-    const native=inputShape({...v,profile:0})
+    // An inverse search needs the actual readings at each candidate, but it
+    // never opens the three plots. Build them once on the first request for data.
+    let curves:Plot[]|undefined
     return {
       metrics:[metric('steady','Steady amplitude','mm',drive.amplitude*1e3,5),metric('residual','Residual bound','mm',q.residual*1e3,6),metric('settle','Within band by','ms',q.settle*1e3,3),metric('duration','Command duration','ms',80+q.delay*1e3,3),metric('resonance','Unfiltered peak','Hz',q.resonance,4),metric('damped','Free oscillation','Hz',q.fd,4),metric('natural','Natural frequency','Hz',q.fn,4),metric('error','Corner error','mm',q.error(time)*1e3,5),metric('first','First step','%',100*q.first,3)],
-      plots:[plot('Corner step response','Time','ms','Error','mm',[series('Selected command',0,100,ms=>1000*q.error(ms/1000),400),series('Single command',0,100,ms=>1000*native.error(ms/1000),400)],time*1000),
-        plot('Steady periodic test','Drive frequency','Hz','Amplitude','mm',[pointSeries('Filtered drive',amplitudeSweep(v,q)),pointSeries('Unfiltered drive',amplitudeSweep(v,native))],v.frequency),
-        plot('Periodic motion after settling','Time','ms','Offset','mm',[series('Steady motion',0,100,ms=>1000*drive.at(ms/1000),400)],time*1000)],
+      get plots(){
+        if(curves)return curves
+        const native=inputShape({...v,profile:0})
+        curves=[plot('Corner step response','Time','ms','Error','mm',[series('Selected command',0,100,ms=>1000*q.error(ms/1000),400),series('Single command',0,100,ms=>1000*native.error(ms/1000),400)],time*1000),
+          plot('Steady periodic test','Drive frequency','Hz','Amplitude','mm',[pointSeries('Filtered drive',amplitudeSweep(v,q)),pointSeries('Unfiltered drive',amplitudeSweep(v,native))],v.frequency),
+          plot('Periodic motion after settling','Time','ms','Offset','mm',[series('Steady motion',0,100,ms=>1000*drive.at(ms/1000),400)],time*1000)]
+        return curves
+      },
       description:`The corner command adds ${fmt(1000*q.delay,3)} ms and leaves at most ${fmt(1000*q.residual,6)} mm of residual vibration. The separate ${fmt(v.frequency)} Hz force produces ${fmt(drive.amplitude*1000,5)} mm steady amplitude.`,
       feedback:v.profile===0?'Compare the unfiltered peak with the free oscillation frequency. A split command can reduce ringing by cancelling the first oscillation.':
         v.profile===1?'Equal steps ignore the decay before the second step. Compare the residual with a compensated pair at the same delay.':

@@ -6,6 +6,20 @@ export default {
   goals:['Connect pore volume and density to shrinkage in sintering.','Separate repeated layer overhead from scan or deposition time.','Choose orientation-specific evidence for a dimension and a loading direction.'],
   needs:['Mass and bulk density','Cube roots of volume ratios','Rounding a required count upward'],
   workshop:'05-02',
+  onPaper: {
+    after:"Compare routes that start with powder",
+    title:"Can a mass check clear a hidden passage?",
+    ask:"Can weighing a finished part establish that at most 1 g of loose powder remains? Its wall region occupies 40 cm³ including pores but excluding a passage. Dense material is 5 g/cm³. Wall porosity may be anywhere from 0 to 2% by volume. The passage can retain up to 4 g. Treat the 198 g reading and dimensions as exact.",
+    steps:[
+      {text:"A fully dense wall would weigh 200 g. An unknown pore fraction p reduces this mass. Loose powder adds mass to the same reading.",
+        math:"198=200(1-p)+m_{\\rm loose}\\quad\\text{in grams}"},
+      {text:"Rearrange and enforce nonnegative powder mass. At least 1% porosity is needed to explain the weighing. At 2% the wall contributes only 196 g.",
+        math:"m_{\\rm loose}=200p-2,\\qquad 0.01\\le p\\le0.02"},
+      {text:"The supported range is 0 to 2 g. It crosses the limit. With the other assumptions unchanged, an independent upper bound on wall porosity could settle the decision.",
+        math:"200p-2\\le1\\quad\\Longrightarrow\\quad p\\le0.015"},
+    ],
+    verify:"An empty passage with 1% porosity and a 2 g residue with 2% porosity both yield 198 g. Better resolution on this same mass channel cannot separate them.",
+  },
   sections:[
     {title:'Keep solid mass separate from envelope volume',steps:[
         {text:'A compacted powder body contains solid particles and pores. Before sintering the compact is called green. Sintering can form strong bonds between particles and reduce pore volume. A mass balance predicts the resulting volume change only when the solid mass and composition are known.'},
@@ -47,6 +61,16 @@ for height, support in [(60000, 6), (24000, 24)]:
 print(times)`,output:'[7800.0, 6900.0]',explain:'Six hundred fewer layers save 1,800 s. The extra support consumes 900 s of that saving.'}},
         {text:'The upright estimate is 7,800 s. The flat estimate is 6,900 s. The flat layout saves 900 s before differences in downstream work.'},
       ],check:'If the extra support adds more than 15 minutes of nonoverlapping removal time, the total-time ranking reverses.'},
+    {
+      title:"Where did the pore volume go?",
+      prompt:"A rectangular powder compact measures 100 × 50 × 20 mm after binder removal. Sintering raises its relative density from 0.72 to 0.90. The two longer edges then measure 98 and 49 mm. With unchanged mass, constant solid density and a final rectangular shape, can the thickness meet 18.5 ± 0.3 mm?",
+      steps:[
+        {text:"The solid itself occupies the same volume in both states. Each relative density gives the fraction of the outside volume occupied by solid.",math:"0.72(100)(50)(20)=0.90V_f,\\qquad V_f=80000\\ \\mathrm{mm^3}"},
+        {text:"Use the observed footprint to find the remaining dimension. The measured edges leave too little volume for the specified thickness.",math:"h_f=\\frac{80000}{98(49)}\\approx16.66\\ \\mathrm{mm}<18.2\\ \\mathrm{mm}"},
+        {text:"An isotropic estimate would have predicted a passing thickness. It conflicts with both measured edge lengths.",math:"h_{\\mathrm{iso}}=20(0.72/0.90)^{1/3}\\approx18.57\\ \\mathrm{mm}"},
+      ],
+      check:"Try the thinnest acceptable part. At 18.2 mm the measured footprint would require more than 78,000 mm³ of solid to reach 90% density. Only 72,000 mm³ came in. Verify the mass and density assumptions before blaming the tooling.",
+    },
   ],
   practice:[
     {kind:'number',label:'Envelope porosity',unit:'%',value:12.5,abs:0.03,slips:[

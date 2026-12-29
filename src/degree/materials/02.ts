@@ -6,6 +6,19 @@ export default {
   question:'An X-ray peak moves to a smaller angle after processing. Did the spacing between planes increase, and is that enough to establish a tensile stress?',
   goals:['Distinguish a lattice direction from a family of parallel planes.','Compute cubic interplanar spacings and interpret a diffraction angle.','Separate a change in measured spacing from a conclusion about its cause.'],
   needs:['Cubic cells and lattice parameters.','Three-dimensional vectors and trigonometry.'],workshop:'01-02',
+  onPaper: {
+    after:"Translate the diffraction instrument’s reading",
+    title:"How much did the plane spacing change?",
+    ask:"An initially calibrated diffractometer reports a first-order specimen line at 2θ = 60.00° and a stable reference line at 80.00°. After loading the specimen, the same lines read 59.80° and 80.20°. Assume constant wavelength and a single additive zero shift in reported 2θ, common to both lines. Did the specimen spacing increase by more than 0.50%? Would ignoring the reference change the decision?",
+    steps:[
+      {text:"The reference reveals a +0.20° instrument shift. Subtract that shift from the final specimen observation before halving. The corrected angles θ are 30.00° initially and 29.80° under load."},
+      {text:"Divide the two Bragg relations to remove the unknown wavelength. The smaller angle requires larger spacing along the plane normal.",
+        math:"\\frac{d_1-d_0}{d_0}=\\frac{\\sin30.00^\\circ}{\\sin29.80^\\circ}-1\\approx0.006089"},
+      {text:"The spacing increases about 0.609%, above the limit. Ignoring the reference would use half the raw 59.80° and incorrectly put the increase below the limit.",
+        math:"\\frac{\\sin30.00^\\circ}{\\sin29.90^\\circ}-1\\approx0.003034"},
+    ],
+    verify:"The corrected specimen line moved −0.40° on the instrument scale. Restoring the +0.20° drift reproduces the observed −0.20°. A change in the reference spacing itself would invalidate that correction.",
+  },
   sections:[
     s('Describe a repeatable direction',
       t('Draw a cubic unit cell with mutually perpendicular edges of length a. Write endpoints as fractions of the cell edges. Subtract the starting coordinates from the ending coordinates and reduce to the smallest proportional integers. Square brackets denote the direction.'),

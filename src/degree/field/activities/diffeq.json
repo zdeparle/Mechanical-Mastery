@@ -1,0 +1,84 @@
+{
+  "activity": {
+    "course": "diffeq",
+    "week": "03",
+    "companion": "06",
+    "title": "Predict a powered cooldown from a passive one",
+    "origin": "simulation",
+    "rig": "/lab/11-04",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Record length",
+        "unit": "s",
+        "min": 10,
+        "max": 300,
+        "step": 5
+      },
+      {
+        "name": "Passive finish",
+        "unit": "°C",
+        "min": 20,
+        "max": 40
+      },
+      {
+        "name": "Predicted finish",
+        "unit": "°C",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "name": "Powered finish",
+        "unit": "°C",
+        "min": 30,
+        "max": 40
+      }
+    ],
+    "limit": 0.01,
+    "unit": "K",
+    "size": 4,
+    "decision": "Can one passive trace predict the powered temperature within 0.01 K at four elapsed times?",
+    "collect": "In the enclosure model choose four lengths from 10 to 300 s. For each, first set dissipation to zero and copy the final temperature. Predict the powered finish before setting dissipation to 10 W. Read both runs at the end of the same interval.",
+    "hold": "Start every run at 40 °C in 20 °C air. Set h to 20 W/(m²·K), fin area to 375 cm² and emissivity to zero. Keep the reference trace hidden.",
+    "calculate": "Conductance is 1 W/K. The powered equilibrium is 30 °C. Both excess temperatures above their own equilibria decay by the same factor. Predict 30 + (passive finish − 20)/2 in °C. Keep three decimals and compare with the powered reading.",
+    "interpret": "Use the largest absolute difference. The 0.01 K allowance covers rounding of both displayed temperatures. For larger misses, inspect time, start temperature and the assumed conductance.",
+    "check": "At 60 s one time constant has elapsed. The 10 K powered excess should fall to about 10/e K. At zero elapsed time both models must start together.",
+    "repeat": "Reserve one time for a prediction after the other three. In a separate run turn on radiation. Does the same relation still fit?",
+    "limitation": "Adding radiation changes the differential equation. A changing ambient or internal gradient could also break this one-temperature model."
+  },
+  "example": {
+    "course": "diffeq",
+    "origin": "synthetic",
+    "rows": [
+      [
+        30,
+        32.13,
+        36.065,
+        36.07
+      ],
+      [
+        60,
+        27.36,
+        33.68,
+        33.68
+      ],
+      [
+        90,
+        24.46,
+        32.23,
+        32.23
+      ],
+      [
+        120,
+        22.71,
+        31.355,
+        31.35
+      ]
+    ],
+    "expected": [
+      0.005
+    ],
+    "outcome": "within",
+    "note": "The largest absolute difference is 0.005 K. The two end readings near the rounding boundary give errors of opposite sign."
+  }
+}

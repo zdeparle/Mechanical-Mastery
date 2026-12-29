@@ -43,6 +43,17 @@ export default {
       {text:'The bottom sees tension. It permits 84(180000)/35 = 432000 N·mm. The lower value governs, giving +432 N·m.'},
       {text:'For a reversed moment the bottom would see compression and allow only 308.6 N·m in magnitude. The top tensile check would allow more.'},
     ],check:'The larger material limit on the tension side does not compensate fully for its longer lever arm.'},
+    {
+      title:"Can two strain readings distinguish bending from heating?",
+      prompt:"Two longitudinal gauges on the upper and lower faces of a homogeneous beam report total surface strains of −400 and +200 microstrain, respectively. The beam is 30 mm wide and 20 mm deep with E = 70 GPa and expansion coefficient 20 μm/(m·K). Temperature change is uniform but initially unknown. Assume plane sections, small elastic strains, no slip and gauges corrected for their own temperature response. Find the bending moment, positive when it compresses the top. Can you also infer axial force? A later reading confirms a uniform 10 K rise.",
+      steps:[
+        {text:"At height y above the centroid write total strain as a uniform part minus curvature times y. Subtracting the top reading from the bottom eliminates the uniform axial and thermal strains together.",math:"\\kappa=\\frac{600\\times10^{-6}}{20\\ \\mathrm{mm}}=3.00\\times10^{-5}\\ \\mathrm{mm^{-1}}"},
+        {text:"The section moment is 20,000 mm⁴. Uniform thermal strain contributes no bending moment about the centroid.",math:"M=EI\\kappa=70000(20000)(3\\times10^{-5})=42000\\ \\mathrm{N\\,mm}=42\\ \\mathrm{N\\,m}"},
+        {text:"The mean strain is −100 microstrain. The axial force depends on the mechanical part of that mean. Its value cannot be recovered until the thermal change or an equivalent independent constraint is known."},
+        {text:"A 10 K rise supplies +200 microstrain. The mechanical mean is −300 microstrain. Tension positive, the axial load is compressive.",math:"N=70000(600)(-300\\times10^{-6})=-12600\\ \\mathrm N"},
+      ],
+      check:"Removing free expansion gives surface stresses of −42 MPa at the top and zero at the bottom. The triangular stress block has resultant −12.6 kN at 20/6 mm above the center. Its bending effect is +42 N·m.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed top stress',unit:'MPa',value:30,abs:.02,

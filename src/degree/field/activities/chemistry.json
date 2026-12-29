@@ -1,0 +1,64 @@
+{
+  "activity": {
+    "course": "chemistry",
+    "week": "08",
+    "companion": "01",
+    "title": "A dosing chart with two mass conventions",
+    "origin": "paper",
+    "analysis": "rate",
+    "columns": [
+      {
+        "name": "Total solution mass",
+        "unit": "g",
+        "min": 101,
+        "max": 115,
+        "step": 1
+      },
+      {
+        "name": "Solute mass",
+        "unit": "mg",
+        "min": 1000,
+        "max": 15000,
+        "step": 1000
+      }
+    ],
+    "limit": 60,
+    "unit": "mg/g",
+    "size": 4,
+    "decision": "Does every proposed virtual blend stay at or below 60 mg of solute per gram of solution?",
+    "collect": "Work only on paper. Give each of four fictional blends 100 g of pure solvent. Choose a different whole number from 1 through 15 g for the mass of a soluble tracer in each. Include at least one value near 6 g. Record the total mass in grams and the tracer mass in milligrams.",
+    "hold": "Assume complete dissolution and no loss or reaction. Use the same mass basis for each blend. No physical samples are needed.",
+    "calculate": "Divide tracer milligrams by total grams for each row. Compare the largest result with 60 mg/g, equivalent to 6% by mass.",
+    "interpret": "Flag any blend over 60 mg/g. Try 6.2 g separately on paper. A 60 mg per gram of solvent limit would give a different answer.",
+    "check": "With m grams of tracer, solve 1000m ≤ 60(100 + m). The maximum is 6000/940 g. Compare it with the largest whole-gram addition you accepted.",
+    "repeat": "Test an addition on each side of that boundary. Then double both masses on paper and check that the ratio is unchanged.",
+    "limitation": "Mass fraction alone cannot determine molarity without a solution volume or density and the tracer molar mass."
+  },
+  "example": {
+    "course": "chemistry",
+    "origin": "synthetic",
+    "rows": [
+      [
+        102,
+        2000
+      ],
+      [
+        106,
+        6000
+      ],
+      [
+        107,
+        7000
+      ],
+      [
+        110,
+        10000
+      ]
+    ],
+    "expected": [
+      90.9090909090909
+    ],
+    "outcome": "outside",
+    "note": "Six grams in 106 g gives about 56.60 mg/g. Seven in 107 gives about 65.42 mg/g. Their decisions differ even before the largest blend."
+  }
+}

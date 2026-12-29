@@ -39,6 +39,16 @@ print(apply(120, -50, 1), apply(1, 0, 0))`,output:'(650, 320) (0, 1)',explain:'T
         {text:'The first camera point rotates to (−10,20) mm. Subtract it from (400,300) to obtain translation (410,280) mm.'},
         {text:'Apply the transform to the second point to recover (410 − 10,280 + 120) = (400,400) mm.'},
       ],check:'Agreement with both fitted points is a consistency check. Use new points off this line to test the calibration.'},
+    {
+      title:"Find the camera offset from a turn in place",
+      prompt:"A planar wrist turns about the base origin. Its camera axes follow the wrist exactly, but the camera origin has an unknown fixed offset c in wrist coordinates. A stationary mark reads (205,80) mm in camera axes at zero heading and (25,−220) mm at +90° counterclockwise. Find c and the mark’s base coordinates. What reading should a 180° inspection give?",
+      steps:[
+        {text:"Let z denote the reported point. In wrist coordinates the mark is c + z. Rotating this sum to the base must give the same point in both observations.",math:"c+z_0=R_{90}(c+z_{90}),\\qquad R_{90}(x,y)=(-y,x)"},
+        {text:"Collect the offset on the left. The right side is (220,25) minus (205,80) mm.",math:"\\begin{bmatrix}1&1\\\\-1&1\\end{bmatrix}c=\\begin{bmatrix}15\\\\-55\\end{bmatrix}\\ \\mathrm{mm},\\qquad c=(35,-20)\\ \\mathrm{mm}"},
+        {text:"The mark lies at (240,60) mm in the base. At 180° its wrist coordinates become (−240,−60) mm. Subtract the fixed wrist offset to predict a camera reading of (−275,−40) mm."},
+      ],
+      check:"Add c back to the second reading to get (60,−240) mm. A quarter turn recovers (240,60) mm. Without any change in heading, the offset equations would collapse and the stationary mark alone could not locate the camera mount.",
+    },
   ],
   practice:[
     {kind:'number',label:'Base x coordinate',unit:'mm',value:270,abs:0.02,slips:[

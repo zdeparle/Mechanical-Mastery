@@ -6,6 +6,21 @@ export default {
   goals:['Recover damped frequency and decay rate from a measured high point and a later matching high point.','Determine which parameter combinations remain indistinguishable without a calibrated input.','Use a static test and an independent impulse measurement to challenge the inferred model.'],
   needs:['Exponential decay and natural logarithm','Underdamped free response','Impulse and momentum'],
   workshop:'07-03',
+  onPaper: {
+    after:"Use matching points of the motion",
+    title:"Read a decay through a drifting probe zero",
+    ask:"An independent trigger marks consecutive positive turning points of one underdamped viscous mode every 0.20 s. A probe with unit gain records 9.0, 5.2, 3.4 and 2.6 mm at those triggers. Assume exact readings and an unknown additive offset drifting at a constant rate. Recover the amplitude ratio per cycle and decay rate. Predict the next raw reading. Why does the separate trigger matter?",
+    steps:[
+      {text:"Start the cycle index at zero. The physical turning amplitude falls by a constant factor q each cycle. Write the additive error as an intercept b and a change d per cycle.",
+        math:"y_j=b+dj+Aq^j,\\qquad 0<q<1"},
+      {text:"One difference removes the intercept. A second removes the constant change. The two second differences are 2.0 and 1.0 mm, giving q = 0.50.",
+        math:"y_{j+2}-2y_{j+1}+y_j=A(1-q)^2q^j"},
+      {text:"The initial second difference is A/4, giving A = 8 mm. The initial reading then gives b = 1 mm, and the next gives d = 0.20 mm per cycle. The decay constant is about 3.47 per second.",
+        math:"a=-\\ln(q)/T_d=\\ln(2)/(0.20\\ \\mathrm s)"},
+      {text:"At cycle 4 the physical peak is 0.50 mm and the drifting offset is 1.80 mm. The predicted reading is 2.30 mm. A trigger based on the raw probe’s own maxima could shift the sample times because drift adds to its measured velocity."},
+    ],
+    verify:"Using 2.30 mm for the fifth reading gives another second difference of 0.50 mm, half the preceding one. With measured noise, second differences can be poorly resolved. More cycles would let you test the assumed drift law.",
+  },
   sections:[
     {title:'Use matching points of the motion',steps:[
         {text:'Measure displacement from the final equilibrium. Choose two positive maxima or two negative minima separated by N complete cycles of the same mode. Use their absolute amplitudes A₁ and A₂ and the elapsed time Δt. Consecutive extrema of opposite sign are only half a cycle apart.'},
@@ -39,6 +54,16 @@ export default {
         {text:'The measured incremental stiffness is 4/0.005 = 800 N/m. Only B matches this second test.'},
         {text:'Under an ideal 0.20 N·s impulse, B predicts a velocity jump of 0.10 m/s. Candidate A would give 0.1333 m/s.'},
       ],check:'The force measurement adds independent scale information. A longer noise-free trace of the original free motion would leave the same ambiguity.'},
+    {
+      title:"Can an added dashpot explain both decay records?",
+      prompt:"A guided platform has a single linear mode. Its fitted poles are (−2 ± i√96) s⁻¹. A second test adds a known 6.00 N·s/m of viscous damping in parallel and yields (−3.50 ± 9.10i) s⁻¹. Assume exact ideal records, unchanged mass and no other damping change. Can stiffness also be unchanged? Infer what stiffness each record implies.",
+      steps:[
+        {text:"For poles −a ± ib, the linear and constant coefficients of the monic characteristic polynomial identify c/m and k/m.",math:"(s+a)^2+b^2=s^2+\\frac{c}{m}s+\\frac{k}{m}"},
+        {text:"The change in decay rate supplies a dimensional scale. Because the mass stays fixed, the known damping increment determines it.",math:"m=\\frac{\\Delta c}{2(a_2-a_1)}=\\frac{6.00}{2(3.50-2)}=2.00\\ \\mathrm{kg}"},
+        {text:"The first test implies 2(4 + 96) = 200 N/m. The second gives 2(3.50² + 9.10²) = 190.12 N/m. A pure damping addition cannot explain both records under the assumptions."},
+      ],
+      check:"Keeping the first stiffness would predict a damped angular frequency of √(100 − 3.50²) ≈ 9.37 rad/s in the second test. On a real platform, inspect the attachment compliance and fit uncertainty before attributing a stiffness change to a component.",
+    },
   ],
   practice:[
     {kind:'number',unitWords:'v1',label:'Damped cyclic frequency',unit:'Hz',value:8,abs:0.005,slips:[

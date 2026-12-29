@@ -38,6 +38,17 @@ export default {
         {text:'The peak equivalent stress is √(120² + 3 × 35²) = 134.44 MPa, giving nᵧ ≈ 2.38.'},
         {text:'The fatigue utilization is 102/150 + √3(35)/500 = 0.8012. Its proportional load multiplier is about 1.25.'},
       ],check:'The smaller multiplier belongs to the target-life check. The yield margin alone would give a different impression of the allowable load increase.'},
+    {
+      title:"Which stress grows when the service load increases?",
+      prompt:"A shoulder on a rotating shaft carries fully reversed nominal bending of amplitude 35 MPa under the reference service load. A separate assembly operation leaves 60 MPa of local tensile mean stress at the critical fiber. It stays fixed as the bending load changes. Use elastic concentration Kₜ = 2.20 and notch sensitivity 0.60, with target-life strength 120 MPa, ultimate strength 400 MPa and yield strength 300 MPa. Ignore shear. Find the largest service-load multiplier satisfying a Goodman fatigue screen and a local elastic first-yield screen.",
+      steps:[
+        {text:"Call the service multiplier λ. The bending amplitude scales with it. The assembly stress is already local and stays at 60 MPa. Apply the fatigue notch factor only to the alternating bending term.",math:"K_f=1+0.60(2.20-1)=1.72,\\qquad \\sigma_{a,f}=1.72(35)\\lambda=60.2\\lambda\\quad(\\mathrm{MPa})"},
+        {text:"The mean stress occupies a fixed fraction of the fatigue diagram. Solve for the amplitude that fits the remaining fraction.",math:"\\frac{60.2\\lambda}{120}+\\frac{60}{400}\\le1\\quad\\Rightarrow\\quad\\lambda\\le\\frac{102}{60.2}\\approx1.694"},
+        {text:"For the local elastic peak use the full geometric concentration. The tensile peak has the larger absolute magnitude because the mean is positive.",math:"60+2.20(35)\\lambda\\le300\\quad\\Rightarrow\\quad\\lambda\\le240/77\\approx3.117"},
+        {text:"The target-life screen governs at about 1.694 times the reference service load. Taking the reciprocal of the initial fatigue sum would give about 1.535, which would also scale the assembly stress."},
+      ],
+      check:"At the fatigue boundary the adjusted amplitude is 102 MPa. Its fraction 102/120 plus 60/400 is exactly one. The elastic tensile peak is then about 190.5 MPa, still below yield.",
+    },
   ],
   practice:[
     {kind:'number',label:'Bending amplitude',unit:'MPa',value:85,abs:0.02,slips:[

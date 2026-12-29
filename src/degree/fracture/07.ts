@@ -6,6 +6,20 @@ export default {
   goals:['Separate maximum intensity from its cyclic range.','Integrate a Paris-type law over a specified crack interval with matched units.','Test growth predictions against calibration bounds and uncertainty in starting size.'],
   needs:['Stress intensity and load ratio','Power-law integration','Cycles and reversals'],
   workshop:'02-04',
+  onPaper: {
+    after:"Invert rate to count cycles",
+    title:"A short high-range block",
+    ask:"A simulated crack takes 88,000 low-range cycles to grow between two fixed depths. How many cycles would repeating three low cycles and one high cycle take? At any given depth the high intensity range is twice the low range. Use da/dN = C(ΔK)³ with the same C, a common stress ratio, an open crack, no history effects and continuous growth within each block. Both duties remain inside calibration and below other limits.",
+    steps:[
+      {text:"Let f(a) be the positive low-range growth rate at depth a. Count progress in equivalent low cycles instead of adding crack increments measured at different depths.",
+        math:"\\begin{aligned}L(a)&=\\int_{a_0}^{a}\\frac{d\\alpha}{f(\\alpha)}\\\\\\frac{dL}{dN}&=\\frac{da/dN}{f(a)}\\end{aligned}"},
+      {text:"A low cycle advances this count by one. A high cycle advances it by eight at every depth. Each four-cycle block therefore contributes eleven equivalent low cycles.",
+        math:"\\frac{C(2\\Delta K)^3}{C(\\Delta K)^3}=8"},
+      {text:"The endpoint lands exactly at a block boundary. There is no fractional final block to resolve.",
+        math:"88000/11=8000\\ \\text{blocks},\\qquad N=32000\\ \\text{cycles}"},
+    ],
+    verify:"The history contains 24,000 low cycles and 8000 high cycles, worth 24,000 + 64,000 = 88,000 low cycles. Averaging the intensity ranges first would give 88,000/1.25³ = 45,056 cycles and miss the cubic weighting.",
+  },
   sections:[
     {title:'Start at the observed defect',steps:[
         {text:'A propagation calculation begins with an existing crack length a₀. The growth variable might be depth from a surface, half-length of a central crack or another calibrated dimension. Keep the same convention when interpreting measurements and the geometry factor.'},
@@ -48,6 +62,16 @@ print(life(0.001, 0.002), life(0.002, 0.003))`,output:'332671 147379',explain:'T
         {text:'Substitute 0.002 and 0.006 m into the integrated expression to obtain about 139821 cycles.'},
         {text:'Dividing 0.004 m by the initial rate alone gives roughly 331000 cycles. That estimate ignores the increase in driving force as the crack advances.'},
       ],check:'Using the higher final rate throughout would give about 63700 cycles. The integrated estimate lies between these two constant-rate bounds.'},
+    {
+      title:"When does a constant-range test lose control?",
+      prompt:"A simulation aims to hold the opening intensity range at 14 MPa·√m as an edge crack grows from 3 to 9 mm. Take Y = 1.15 and an open crack at a fixed positive stress ratio. The available tensile stress range is 80 to 160 MPa. At the target, use da/dN = 10⁻¹¹(ΔK)³ in m/cycle with ΔK in MPa·√m. Assume continuous growth within calibration and no competing limit. How long can the target be held?",
+      steps:[
+        {text:"As the crack grows, the stress range must decrease. At the initial depth it is about 125.40 MPa, inside the available interval.",math:"\\Delta\\sigma(a)=\\frac{14}{1.15\\sqrt{\\pi a}}\\qquad (a\\ \\mathrm{in\\ m})"},
+        {text:"The lower command limit is reached before 9 mm. Invert the intensity relation at 80 MPa and retain the unrounded depth.",math:"a_*=\\frac{1}{\\pi}\\left(\\frac{14}{1.15(80)}\\right)^2\\ \\mathrm m\\approx7.371\\ \\mathrm{mm}"},
+        {text:"While control holds, growth proceeds at a constant 2.744 × 10⁻⁸ m per cycle. The model reaches the lower command limit at about 159,296 cycles.",math:"N_*=\\frac{a_*-0.003}{10^{-11}(14)^3}"},
+      ],
+      check:"At 9 mm, holding the target would require 72.40 MPa. At 80 MPa the intensity range would rise. If the same growth law still applied, the constant-rate extrapolation would overstate the remaining interval.",
+    },
   ],
   practice:[
     {kind:'number',label:'Growth per cycle',unit:'μm/cycle',value:0.08,abs:0.0002,slips:[

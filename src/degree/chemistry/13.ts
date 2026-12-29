@@ -6,6 +6,20 @@ export default {
   question:'A meter records a small steady corrosion current. Can it tell you how deep the worst pit is?',
   goals:['Balance electrons between oxidation and reduction.','Calculate reversible cell voltage from reduction potentials and activities.','Convert a current history to a conditional metal loss and explain its spatial limits.'],
   needs:['Balanced reactions and Gibbs energy.','Read the area of a rectangle or trapezoid from a graph.'],
+  onPaper: {
+    after:"Use one convention for electrode data",
+    title:"Can dilution reverse the cell polarity?",
+    ask:"A reversible test cell pairs M²⁺/M at −0.200 V and X³⁺/X at −0.170 V, both standard reduction potentials. Write the forward direction with M oxidizing. The solids are pure, the M²⁺ activity is 1 and the X³⁺ activity is 0.0100. Take RT/F = 0.0257 V. Which way is favored? Find the X³⁺ activity at which the voltage changes sign, with all else fixed.",
+    steps:[
+      {text:"Three M atoms supply the six electrons consumed by two X ions. Subtract the two reduction potentials once, giving +0.030 V for the standard cell.",
+        math:"3\\mathrm M+2\\mathrm X^{3+}\\to3\\mathrm M^{2+}+2\\mathrm X"},
+      {text:"The coefficient of X³⁺ becomes its exponent in the denominator. With x its activity, Q = 1/x². Use six electrons for the whole reaction.",
+        math:"E=0.030+\\frac{0.0257}{3}\\ln x"},
+      {text:"At x = 0.0100 the voltage is about −9.45 mV. The reverse direction is favored. Setting E to zero gives the crossover.",
+        math:"x_* = \\exp[-3(0.030)/0.0257]\\approx0.0301"},
+    ],
+    verify:"Above the crossover the written direction is favored. At x = 1 the logarithm vanishes and the voltage returns to +30 mV. Predicting current under load also requires kinetic and resistance data.",
+  },
   sections:[
     s('Trace two conducting paths',
       t('Oxidation releases electrons at an anode. Reduction accepts them at a cathode. Electrons can travel through connected metal while ions carry charge through a conducting solution. Both processes can occur on different regions of a single wetted metal surface.'),

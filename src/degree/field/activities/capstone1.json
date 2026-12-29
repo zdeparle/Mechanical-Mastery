@@ -1,0 +1,86 @@
+{
+  "activity": {
+    "course": "capstone1",
+    "week": "13",
+    "companion": "13",
+    "title": "Does the verification log detect reused trials?",
+    "origin": "paper",
+    "analysis": "screen",
+    "columns": [
+      {
+        "name": "Reported checks",
+        "unit": "trials",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "Also used to tune",
+        "unit": "trials",
+        "min": 0,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "Independent count too low",
+        "unit": "0 or 1",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      {
+        "name": "Raw count too low",
+        "unit": "0 or 1",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    ],
+    "limit": 0,
+    "unit": "disagreements",
+    "size": 4,
+    "decision": "Can a review gate that only counts reported checks identify every plan with fewer than two held-out trials?",
+    "collect": "Give six fictional trials the letters A through F. For each of four candidate plans, write the trials used for tuning and a separate set of one or more trials reported as checks. Let some plans reuse trials. Include a plan with enough independent checks and one without.",
+    "hold": "Each letter denotes one trial. List each letter at most once per set. For this bookkeeping test a reported trial qualifies only if its letter never appeared in tuning.",
+    "calculate": "Count reported letters and the overlap with tuning. Mark truth 1 if fewer than two remain after subtracting the overlap. Mark the gate call 1 when the unadjusted count is below two. Use 0 otherwise.",
+    "interpret": "A missed shortfall is enough to revise the gate. Separate missed shortfalls from false alarms. If you tested just one class, add the other before supporting the rule.",
+    "check": "Cross out all tuning letters directly in the list of checks. A count-only shortfall can never occur when the remaining independent count is sufficient.",
+    "repeat": "Keep the reported count fixed but move one check into tuning. Predict when the raw gate first disagrees with the revised truth.",
+    "limitation": "Separate identifiers alone cannot guarantee independence. Shared calibration or a common untested condition can still bias all trials."
+  },
+  "example": {
+    "course": "capstone1",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        1,
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      1
+    ],
+    "outcome": "outside",
+    "note": "The third plan reports three trials, but only one survives the overlap check. The raw count misses that shortfall."
+  }
+}

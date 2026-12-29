@@ -6,6 +6,21 @@ export default {
   goals:['Reduce an offset load to a force and a signed couple.','Superpose direct and rotational shear vectors in an ideal fastener group.','Extend the elastic distribution to a weld throat and check force and moment closure.'],
   needs:['Planar moments about a point','Vector components and length','Centroids and integration'],
   workshop:'04-01',
+  onPaper: {
+    after:"Model the small rotation",
+    title:"Three bearing pins with unequal stiffness",
+    ask:"Can one pin carry more shear than the total applied load? A rigid plate has engaged pins at x = 0, 40 and 80 mm on one horizontal line. Treat them as linear springs in either direction with in-plane stiffnesses k, k and 2k. Apply 880 N downward at x = 90 mm. Ignore friction. Report vertical forces transmitted to the support, positive upward.",
+    steps:[
+      {text:"Let w be each stiffness divided by k. Locate the center where a pure small rotation gives zero net force. Direct load divides in proportion to w.",
+        math:"\\bar x=\\frac{0+40+2(80)}{4}=50\\ \\mathrm{mm}"},
+      {text:"Take moments about this center. Weight each squared lever arm by its relative stiffness.",
+        math:"\\begin{aligned}M&=-880(90-50)=-35200\\ \\mathrm{N\\,mm}\\\\J_w&=50^2+10^2+2(30^2)=4400\\ \\mathrm{mm^2}\\end{aligned}"},
+      {text:"Add direct shear to the force from rotation. The rotation term scales with w times the signed arm. Its coefficient M/Jw is −35200/4400 = −8 N/mm, adding downward force on the right. Use x in mm.",
+        math:"\\begin{aligned}f_y&=w[-220-8(x-50)]\\ \\mathrm N\\\\(f_1,f_2,f_3)&=(180,-140,-920)\\ \\mathrm N\\end{aligned}"},
+      {text:"The third pin transmits 920 N downward. The first transmits 180 N upward, which allows one magnitude to exceed the net force."},
+    ],
+    verify:"About the first pin, 40(−140) + 80(−920) = −79,200 N·mm, the same as 90(−880). The three forces sum to −880 N. Loss of bearing engagement would change the stiffness model.",
+  },
   sections:[
     {title:'Choose a model for the interface',steps:[
         {text:'Consider a rigid plate carrying a force in its own plane. With frictional restraint neglected, suppose every identical fastener is engaged in bearing and has the same linear in-plane stiffness. A small translation of the plate gives each fastener the same displacement and direct shear.'},
@@ -44,6 +59,16 @@ export default {
         {text:'The polar integral is 4(100³/12) ≈ 333333 mm⁴. The rotational x component at the upper end is +7.5 MPa and at the lower end −7.5 MPa.'},
         {text:'The totals are +12.5 and −2.5 MPa. The upper end governs the magnitude. Local shear near the lower end reverses direction.'},
       ],check:'The average of the two endpoint values is 5 MPa, recovering the original force for a linear stress distribution.'},
+    {
+      title:"Can one shear reading locate the pull?",
+      prompt:"Three identical engaged pins on a rigid plate lie at (30, 0), (−15, 30) and (−15, −30) mm. A single pull, with no added couple, transmits a net (+1200, −600) N to the support. The pin at x = 30 transmits +100 N vertically. Use linear isotropic shear stiffness, no friction and counterclockwise positive. Does the reading locate a unique attachment point?",
+      steps:[
+        {text:"The pin coordinates average to zero. Subtract the common direct share to isolate the vertical contribution of rotation at the right pin.",math:"F_{y,\\rm rot}=100-(-600/3)=300\\ \\mathrm N"},
+        {text:"Each rotational component is proportional to its perpendicular lever arm. Recover the moment using the sum of squared radii.",math:"J_g=3150\\ \\mathrm{mm^2},\\qquad M=\\frac{300J_g}{30}=31500\\ \\mathrm{N\\,mm}"},
+        {text:"For a single pull with no free couple, all possible attachment coordinates in millimeters lie on one line. Both (0, −26.25) and (20, −36.25) satisfy it.",math:"xF_y-yF_x=M\\quad\\Rightarrow\\quad y=-26.25-0.5x"},
+      ],
+      check:"The two example points differ by (20, −10) mm, parallel to the transmitted force. Sliding the pull along this direction leaves every pin force unchanged in the rigid model.",
+    },
   ],
   practice:[
     {kind:'number',label:'Applied moment',unit:'N·m',value:-84,abs:0.05,slips:[

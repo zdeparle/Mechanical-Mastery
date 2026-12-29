@@ -37,6 +37,16 @@ export default {
         {text:'The left contact provides 10 N upward and the right 30 N upward. The right contact sets the higher friction demand.'},
         {text:'Each jaw needs at least 30/0.50 = 60 N normal force under the model. Without the couple only 40 N per jaw would be needed.'},
       ],check:'At 60 N the right contact is exactly at its friction limit. There is no allowance for lower friction or an increase of the applied moment.'},
+    {
+      title:"Lateral force can exhaust a gripper’s squeeze budget",
+      prompt:"Two point pads touch a plate at (−30,0) and (+30,0) mm about its center. The left normal pushes right and the right normal pushes left in an x-right, y-up frame. Each vertical friction magnitude is limited to half its own normal force. The two normals may sum to at most 120 N. Can the pads exert (+20,+40) N and +0.600 N·m counterclockwise about the center? Repeat with the horizontal force reversed. Ignore other limits.",
+      steps:[
+        {text:"The normals have zero moment about the center. Upward friction at the right contact produces positive moment. Solve for the signed vertical components in newtons.",math:"f_L+f_R=40,\\qquad0.030(f_R-f_L)=0.600\\quad\\Rightarrow\\quad (f_L,f_R)=(10,30)"},
+        {text:"Friction therefore requires at least 20 N of left normal force and 60 N on the right. To push right overall, the left pad must exceed the right by 20 N.",math:"N_L-N_R=20,\\qquad N_L+N_R=2N_R+20\\ge140\\ \\mathrm N"},
+        {text:"That exceeds the budget. Reversing the horizontal force leaves the moment equation unchanged. The pair 40 N left and 60 N right now works, with 100 N total."},
+      ],
+      check:"With reversed force, increasing both normals by 10 N preserves horizontal balance and uses the full budget. Vertical capacities become 25 and 35 N. This adds friction margin while leaving the applied wrench unchanged.",
+    },
   ],
   practice:[
     {kind:'number',label:'Moment about base',unit:'N·m',value:-9,abs:0.01,slips:[

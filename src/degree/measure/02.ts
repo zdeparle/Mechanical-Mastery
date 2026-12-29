@@ -15,6 +15,19 @@ export default {
     'Calculate a least-squares slope and intercept from paired data.',
     'Identify the reference quantity, instrument response and signed indication error.',
   ],
+  onPaper: {
+    after:"Keep the direction and order of each observation",
+    title:"Can a perfect pressure ramp hide a drifting zero?",
+    ask:"A gauge records 200, 305 and 410 mV at 0, 1 and 2 min as reference pressure rises from 0 to 5 to 10 kPa. At 3 min it returns to zero pressure and reads 215 mV. Assume an affine response with constant sensitivity, linear zero drift and no hysteresis or noise. Why can the ramp alone miss the drift? Find the pressure for a 320 mV reading at 4 min.",
+    steps:[
+      {text:"Let y = a + bp + dt with p in kPa and t in minutes. During the ramp, p = rt with r = 5 kPa/min. A perfect straight line identifies a combined slope, leaving infinitely many sensitivity and drift pairs.",
+        math:"y=200+(b+d/r)p,\\qquad b+d/r=21\\ \\mathrm{mV/kPa}"},
+      {text:"The return to zero breaks the link between time and pressure. The change of 15 mV in 3 min sets d = +5 mV/min. Subtract that contribution from the ramp to obtain b = 20 mV/kPa."},
+      {text:"The calibration zero at 4 min is now 220 mV. Remove that offset, then divide by the sensitivity.",
+        math:"p=\\frac{320-220}{20}=5.00\\ \\mathrm{kPa}"},
+    ],
+    verify:"The same 5.00 kPa gave 305 mV at 1 min. Three more minutes of drift add the missing 15 mV. The uncorrected ramp would suggest about 5.71 kPa despite fitting every rising point.",
+  },
   sections: [
     {
       title: 'Choose the calibration direction',

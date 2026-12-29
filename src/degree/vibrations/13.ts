@@ -39,6 +39,16 @@ export default {
         {text:'Multiplying by 360° per cycle gives 18° of lag. The observed discrepancy is consistent with the independently measured delay.'},
         {text:'At 50 Hz the same time offset would produce 36° of lag. A constant time delay gives a phase proportional to frequency.'},
       ],check:'Agreement at one line alone does not prove that the mechanical model is correct. A second frequency and synchronized reference can test the explanation.'},
+    {
+      title:"A stiffness fit that depends on the time step",
+      prompt:"An undamped 0.500 kg oscillator has measured angular frequency 100 rad/s. An analyst adjusts stiffness until central differences with h = 0.0100 s reproduce exactly that phase advance. Recover the fitted stiffness. Will it still match when the step is halved? Assume the same physical coordinate and a single mode on the principal numerical branch.",
+      steps:[
+        {text:"For a harmonic sample sequence, the sum of the two adjacent values is 2 cos(100h) times the current one. Substitute into the central difference for acceleration and solve for stiffness.",math:"k_{\\rm fit}=\\frac{2m}{h^2}[1-\\cos(100h)]\\approx4596.98\\ \\mathrm{N/m}"},
+        {text:"The measured physical frequency and known mass imply k = mω² = 5000 N/m for the stated physical model. The fit has softened the spring to compensate for a numerical phase lead."},
+        {text:"Keep the fitted stiffness and use the central-difference frequency at h′ = 0.00500 s. The new result is about 96.83 rad/s, below the measured frequency.",math:"\\omega_{\\rm num}=\\frac{2}{h'}\\arcsin\\left(\\frac{h'}{2}\\sqrt{\\frac{k_{\\rm fit}}{m}}\\right)"},
+      ],
+      check:"As h′ approaches zero the same fit converges to √(4596.98/0.500) ≈ 95.89 rad/s. Refinement removes the phase lead but preserves the erroneous stiffness. A separate static load supplies a check with no integration step.",
+    },
   ],
   practice:[
     {kind:'number',label:'Upper step boundary',unit:'s',value:0.005,abs:0.00001,slips:[

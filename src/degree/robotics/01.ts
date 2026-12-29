@@ -41,6 +41,16 @@ export default {
         {text:'For a rotationally symmetric task without a heading requirement, two conditions leave one free wrist coordinate.'},
         {text:'The keyed task adds a third condition. A desired heading outside wrist travel cannot be recovered by moving the translations while holding the center fixed.'},
       ],check:'If the part center were offset from the wrist, changing the heading would move the center. A different task map would be required even with the same joints.'},
+    {
+      title:"One scan fixture for a family of arms",
+      prompt:"Every planar scanner has two freely rotating links. The first length lies in 445–455 mm and the second in 253–267 mm, independently. A straight radial scan goes from 204 to 682 mm from the shoulder. One common fixture shift adds the same distance to both radii. Can every arm keep a 10 mm radial margin from both reach boundaries? If necessary, shorten the scan at its outer end before shifting it.",
+      steps:[
+        {text:"For each arm the reachable radii run from the length difference to the sum. Find the largest inner boundary and the smallest outer boundary over all builds.",math:"r_{\\rm inner,max}=455-253=202\\ \\mathrm{mm},\\qquad r_{\\rm outer,min}=445+253=698\\ \\mathrm{mm}"},
+        {text:"Reserving both margins leaves the common interval 212 to 688 mm. The inner endpoint requires a shift of at least 8 mm. The outer endpoint allows at most 6 mm."},
+        {text:"The 478 mm scan cannot fit in 476 mm of common range. Shorten it by 2 mm and shift it outward by 8 mm. The resulting endpoints meet both limits exactly."},
+      ],
+      check:"The arm with lengths 455 and 253 mm sets the inner limit. A different arm, 445 and 253 mm, sets the outer limit. Each can trace the original length with its own shift. The common setting creates the conflict.",
+    },
   ],
   practice:[
     {kind:'number',label:'Inner reachable radius',unit:'mm',value:120,abs:0.05,slips:[

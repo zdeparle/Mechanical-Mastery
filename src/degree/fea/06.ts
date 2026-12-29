@@ -45,6 +45,17 @@ export default {
         {text:'With d = 0 the support vector equals the negative of the consistent loads. Each support exerts +3 kN and the left and right moments are +1.5 and −1.5 kN·m.'},
         {text:'The one-element interpolated displacement is identically zero. A physical loaded beam still bends between the fixed ends. Use more elements or an enriched field to predict that displacement.'},
       ],check:'The vertical reactions equal the total downward load and the support couples cancel each other globally. Correct reactions can coexist with a poor interior field.'},
+    {
+      title:"The axial load applied above a beam node",
+      prompt:"A horizontal cantilever is fixed at its left end. Length is 0.800 m, EA = 20.0 MN and EI = 6000 N·m². A rigid attachment rises 0.120 m above the free node. A horizontal force of 300 N acts to the right at the top of this attachment. With small rotations and one Euler–Bernoulli frame element, find the rightward displacement at the load point. What would a force at the bare node predict?",
+      steps:[
+        {text:"Move the load to the beam axis. Preserve the 300 N force and add a clockwise end moment. With counterclockwise rotation positive, the moment is −36.0 N·m."},
+        {text:"Constant axial force produces uniform axial strain. Constant end moment produces uniform curvature. Both fields fit the frame element exactly.",math:"u=\\frac{PL}{EA}=0.0120\\ \\mathrm{mm},\\qquad \\theta=\\frac{ML}{EI}=-0.00480\\ \\mathrm{rad}"},
+        {text:"Clockwise rotation carries the top of the attachment to the right. Add that rigid motion to the beam-axis extension.",math:"u_{\\rm load}=u-e\\theta=0.0120-120(-0.00480)=0.588\\ \\mathrm{mm}"},
+        {text:"Applying only the centered force would predict 0.0120 mm, just one forty-ninth of the required load-point response."},
+      ],
+      check:"The strain energy is 0.0018 J in extension plus 0.0864 J in bending. Half of 300 N times the actual load-point displacement gives 0.0882 J, the same total.",
+    },
   ],
   practice:[
     {kind:'number',label:'Right consistent end moment',unit:'N·m',value:120,abs:0.05,slips:[

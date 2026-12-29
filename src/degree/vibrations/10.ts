@@ -6,6 +6,22 @@ export default {
   goals:['Project a physical forcing pattern into modal coordinates.','Reconstruct a specified sensor output from complex modal responses.','Test whether a classical damping approximation permits independent single-mode calculations.'],
   needs:['Mass orthogonality','Complex harmonic amplitudes','Matrix products and transposes'],
   workshop:'04-02',
+  onPaper: {
+    after:"Check how damping enters",
+    title:"Select two dampers without coupling the modes",
+    ask:"Two slides with masses 2 and 3 kg move along parallel axes positive to the right. Their undamped shapes are (1, 1) and (3, −2), at 12 and 30 rad/s respectively. Slide 1 has a 4 N·s/m viscous damper to ground. Choose a damper b from slide 2 to ground and a damper d between slides. Both must be passive. Make the modal equations independent and give mode 2 a damping ratio of 0.075. What ratio does mode 1 acquire? Assume linear viscous elements with no other damping.",
+    steps:[
+      {text:"Write the two physical velocities in terms of modal rates u and v. The cross-link sees only their difference, so it cannot cancel coupling created by the ground dampers.",
+        math:"\\dot x_1=u+3v,\\qquad\\dot x_2=u-2v,\\qquad\\dot x_1-\\dot x_2=5v"},
+      {text:"Add the three dissipated powers. Independent modes require the coefficient of uv to vanish. It equals 24 − 4b, so choose b = 6 N·s/m.",
+        math:"P=4(u+3v)^2+b(u-2v)^2+25dv^2"},
+      {text:"The second modal mass is 2(3²) + 3(2²) = 30 kg. The two ground dampers contribute 60 N·s/m to this mode. Match the target using the link.",
+        math:"60+25d=2(30)(30)(0.075)=135\\quad\\Rightarrow\\quad d=3\\ \\mathrm{N\\,s/m}"},
+      {text:"In the first mode both slides move together. Only the ground dampers act, with total coefficient 10 N·s/m on a modal mass of 5 kg.",
+        math:"\\zeta_1=\\frac{10}{2(5)(12)}=\\frac1{12}\\approx0.0833"},
+    ],
+    verify:"With u = v = 1 m/s, the slide velocities are +4 and −1 m/s. The dampers dissipate 64 + 6 + 75 = 145 W. The decoupled prediction is 10 + 135 = 145 W as well.",
+  },
   sections:[
     {title:'Map a physical load into a modal force',steps:[
         {text:'Let the physical displacement be the sum of the undamped shapes φⱼ times their modal coordinates qⱼ. Premultiply the forced matrix equation by each shape transpose. Mass and stiffness decouple for a mass-orthogonal set. The force in each resulting equation is an ordinary virtual-work projection.',math:String.raw`Q_j(t)=\boldsymbol\phi_j^{\mathsf T}\mathbf F(t),\qquad M_j=\boldsymbol\phi_j^{\mathsf T}\mathbf M\boldsymbol\phi_j`},
@@ -39,6 +55,16 @@ export default {
         {text:'Subtract to get b = 0.40/300 = 0.001333 s. Then a = 0.6667 s⁻¹.'},
         {text:'At 100 rad/s the model predicts ζ = (0.6667 + 0.001333 × 10000)/200 ≈ 0.070. The fit has not been measured there.'},
       ],check:'The same coefficients make the damping matrix diagonal in a mass-orthogonal mode basis. A new localized damping element need not preserve that property.'},
+    {
+      title:"A quiet driving point with both modes active",
+      prompt:"Two identical 1.00 kg slides have shapes (1, 1) and (1, −1) at 20 and 40 rad/s, respectively. Only slide one receives a harmonic force of 1.00 N peak. Use the undamped harmonic particular solution away from the poles. Is there a frequency between them where slide one is still? Determine the signed motion at slide two relative to the force phase.",
+      steps:[
+        {text:"Both modal forces have amplitude 1 N, and each mode has mass 2 kg under these normalizations. The forced coordinate has unit participation in each displayed shape.",math:"q_1=\\frac{1}{2(400-\\Omega^2)},\\qquad q_2=\\frac{1}{2(1600-\\Omega^2)}"},
+        {text:"The first displacement is the sum. Between the poles, the two denominators have opposite signs. Setting the sum to zero locates the cancellation.",math:"(1600-\\Omega^2)+(400-\\Omega^2)=0,\\qquad\\Omega=\\sqrt{1000}\\approx31.62\\ \\mathrm{rad/s}"},
+        {text:"At that frequency q₁ = −1/1200 m and q₂ = +1/1200 m. Slide two takes their difference, so its signed amplitude is −1.667 mm, opposite in phase to the force."},
+      ],
+      check:"The implied stiffness matrix has diagonal 1000 N/m and coupling entries −600 N/m. At the cancellation, the first equation reduces to −600X₂ = 1 N and the second leaves X₁ = 0. A single sensor on slide one would miss the motion of slide two.",
+    },
   ],
   practice:[
     {kind:'number',label:'Second modal force',unit:'N',value:-2,abs:0.002,slips:[

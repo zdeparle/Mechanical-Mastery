@@ -15,6 +15,21 @@ export default {
     'Integrate a polynomial and relate force to momentum.',
     'Use Taylor remainders and interpret an observed convergence order.',
   ],
+  onPaper: {
+    after:"Choose nodes or accept the available samples",
+    title:"Why two radial measurements miss a heat load",
+    ask:"The heat flux leaving one face of a circular heater of radius R = 0.10 m is q = 10,000(1 − u)³ W/m², with u = r/R. Treat the profile as exact and axisymmetric. Apply one two-node Gauss–Legendre rule in u to the total heat rate. Compare it with exact integration. A colleague expects exact agreement because the flux is cubic. Which polynomial actually controls the error?",
+    steps:[
+      {text:"A ring of radius r and width dr covers area 2πr dr. Carry this factor into the integrand before choosing a quadrature rule.",
+        math:"\\dot Q=200\\pi\\ \\mathrm W\\int_0^1 u(1-u)^3\\,du"},
+      {text:"Mapping the two Gaussian nodes to the unit interval gives equal weights of one half. At either node u(1 − u) equals 1/6. The mean of the two remaining factors (1 − u)² is 1/3.",
+        math:"u_\\pm=\\frac{1\\pm1/\\sqrt3}{2},\\qquad \\widehat Q_{\\rm rate}=\\frac{200\\pi}{18}\\ \\mathrm W\\approx34.91\\ \\mathrm W"},
+      {text:"The radial area factor raises the degree to four. Integrate the full polynomial to find the actual load.",
+        math:"\\int_0^1(u-3u^2+3u^3-u^4)\\,du=\\tfrac1{20},\\quad\\dot Q=10\\pi\\ \\mathrm W\\approx31.42\\ \\mathrm W"},
+      {text:"The estimate is high by about 11.1%. Exactness through degree three applies to the complete integrand including its area weight."},
+    ],
+    verify:"The rule gives 7/36 for the integral of u⁴, short of 1/5 by 1/180. The fourth-power coefficient here is −1, so the complete estimate exceeds the exact value by 200π/180 W, about 3.49 W.",
+  },
   sections: [
     {
       title: 'Turn a record into an integral',

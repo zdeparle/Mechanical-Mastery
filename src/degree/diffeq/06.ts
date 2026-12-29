@@ -16,6 +16,21 @@ export default {
     'Use partial fractions and complete a square.',
     'Separate a forced response from the correction for initial data.',
   ],
+  onPaper: {
+    after:"Give a delayed command its own clock",
+    title:"Stop a lens carriage with a second force step",
+    ask:"A 5 kg lens carriage rests at x = 0 on an ideal linear spring of stiffness 2000 N/m. Ignore damping and friction. At time zero the motor applies a positive constant force F. At time a > 0 it adds a positive force G and then holds both. Use a transformed step response to choose F, G and the earliest switch time that leave the carriage exactly at rest at +6 mm from the switch onward. The forces contain no impulses.",
+    steps:[
+      {text:"The final force must balance the spring at the target. The natural angular frequency fixes the clock.",
+        math:"F+G=2000(0.006)\\ \\mathrm N=12\\ \\mathrm N,\\quad\\omega=\\sqrt{2000/5}=20\\ \\mathrm{rad/s}"},
+      {text:"With zero initial data, factor the transformed input out of the response. Inverting the parenthesis gives one minus a cosine.",
+        math:"X(s)=\\frac{F+Ge^{-as}}{2000}\\left(\\frac1s-\\frac{s}{s^2+400}\\right)"},
+      {text:"Just before the second step only the first response contributes. Velocity is continuous, so the switch has to occur at a zero of the sine. Its first positive zero is a = π/20 s, about 0.157 s.",
+        math:"x(a)=\\frac F{2000}(1-\\cos20a),\\qquad \\dot x(a)=\\frac F{100}\\sin20a"},
+      {text:"At that instant the carriage has traveled twice the first static deflection. Requiring 6 mm gives F = 6 N and G = 6 N. The second step establishes equilibrium at the turning point."},
+    ],
+    verify:"For t ≥ a the two cosine terms cancel because their arguments differ by π. The remaining displacement is 12/2000 m. The first force has done 0.036 J of work, exactly the energy in the spring at rest.",
+  },
   sections: [
     {
       title: 'Replace differentiation with an algebraic relation',

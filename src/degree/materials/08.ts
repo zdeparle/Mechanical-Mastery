@@ -6,6 +6,20 @@ export default {
   question:'Near the end of a tensile test the force falls. Does the material in the neck have to be getting weaker?',
   goals:['Separate machine displacement from specimen extension.','Compare engineering and true stress and strain before necking.','Estimate offset yield and residual strain under elastic unloading.'],
   needs:['Nominal axial stress and strain.','Logarithms and the slope of a line.'],workshop:'05-02',
+  onPaper: {
+    after:"Change the reference configuration",
+    title:"Can two stress measures give the same work?",
+    ask:"An ideal specimen stretches uniformly at constant engineering stress 150 MPa from engineering strain 0 to 0.200. Its starting gauge volume is 1.00 cm³. Assume constant volume and ignore loading before this interval. Calculate the work first from force and extension, then by integrating true stress against logarithmic strain. Why would a rectangle at the final true stress give a different answer?",
+    steps:[
+      {text:"The original area fixes the force. The extension is 0.200 times the starting length, so the two unknown dimensions appear only as their product.",
+        math:"W=s A_0(0.200 L_0)=150\\times10^6(10^{-6})(0.200)=30.0\\ \\mathrm J"},
+      {text:"Use e for engineering strain. Conservation of volume makes true stress increase, while the logarithmic increment per unit e decreases.",
+        math:"\\sigma=s(1+e),\\qquad d\\varepsilon=\\frac{de}{1+e}"},
+      {text:"Those factors cancel at each instant. The volume multiplying the true work density stays constant.",
+        math:"W=V_0\\int\\sigma\\,d\\varepsilon=V_0\\int_0^{0.200}s\\,de=30.0\\ \\mathrm J"},
+    ],
+    verify:"The final true stress is 180 MPa. Applying it over the entire logarithmic interval ln(1.2) gives 32.8 J, an overestimate because the specimen reached that stress only at the end.",
+  },
   sections:[
     s('Decide which length was measured',
       t('Let the initial gauge length and cross-sectional area be L₀ and A₀. The testing machine measures force F. An extensometer measures a length change between two specified marks. Engineering strain and stress use the original dimensions throughout the test.',String.raw`e=\frac{L-L_0}{L_0},\qquad s=\frac{F}{A_0}`),

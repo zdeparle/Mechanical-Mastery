@@ -48,6 +48,16 @@ for ms in range(0, 16, 5):
 print(samples)`,output:'[0.0, 0.417, 0.833, 1.0]',explain:'The clamp keeps the last command at the exact endpoint. It cannot make the 15 ms update arrive at 12 ms.'}},
         {text:'At 12 ms the held reference still reads about 0.833 mm. The last 0.167 mm of command appears at 15 ms, three milliseconds after the desired time.'},
       ],check:'An exact final position at an eventual update does not establish that the controller delivered it at the required time.'},
+    {
+      title:"Can a conservative hold bound reject a usable reference?",
+      prompt:"A simulated 40 mm move lasts T = 0.200 s. Its reference is x = 40(3u² − 2u³) mm with u = t/T. A sampler holds the current value for 40 ms between updates, including one update at the exact start and one at the end. There is no transmission delay. Must this held reference stay within 11.90 mm of the continuous one? Consider only the command error.",
+      steps:[
+        {text:"The reference is increasing. Its peak speed occurs at u = 0.5. A bound based on that speed alone exceeds the allowance.",math:"v=\\frac{240}{T}u(1-u)\\ \\mathrm{mm/s},\\qquad v_{\\max}\\Delta t=300(0.040)=12.00\\ \\mathrm{mm}"},
+        {text:"The held value catches up at each update. The largest error approached within a sample interval is the position increment across it. The symmetric speed curve rises to the midpoint and then falls, so the central interval captures the most travel."},
+        {text:"Across u = 0.4 to 0.6, the reference advances from 14.08 mm to 25.92 mm. This reference meets the hold requirement with 0.06 mm to spare.",math:"x(0.6T)-x(0.4T)=25.92-14.08=11.84\\ \\mathrm{mm}"},
+      ],
+      check:"The five increments in mm are 4.16, 9.92, 11.84, 9.92 and 4.16. They sum to 40 mm. The 12 mm bound would require traveling at peak speed for the whole central interval.",
+    },
   ],
   practice:[
     {kind:'number',label:'Peak speed',unit:'m/s',value:0.4,abs:0.002,slips:[

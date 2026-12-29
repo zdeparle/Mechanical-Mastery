@@ -4,13 +4,14 @@ import {weeks} from '../editions'
 import {problemKey,workbookKey,type WeekEntry} from '../mark'
 import {pairedProblems} from '../connections/pairs'
 import {connectionProgress} from '../connections/record'
-import {practiceEntry} from '../first'
+import {practiceEntry,practiceTime} from '../first'
 import {previous} from '../previous'
 import {writing} from '../assignments'
 import {copyKey,guideKey,assignments,summary,type Copy,type Reflection} from '../writing/record'
 import {entryKey,type Response} from '../entry/record'
 import {readiness} from '../readiness'
 import {investigationFor,labKey,labUrl} from '../labs/record'
+import {sequence,type Forecast} from '../labs/sequence'
 import {caseFor,caseKey,caseProgress,caseUrl,copyUrl,changed,type StageWork} from '../cases/record'
 import {exampleId,exampleProgress,guidedAt} from '../tutorial/record'
 import {byWeek} from '../recall/queue'
@@ -32,7 +33,8 @@ function counts(db:Book,keys:string[],path:string,former?:Record<number,string[]
     const w=entry?.value
     const prior=previous(db,key,former?.[i+1])
     return {number:i+1,path:path+'#problem-'+(i+1),older:prior.length,
-      at:w?.tries&&entry?entry.at:-1,
+      at:practiceTime(db,key,entry),
+      touchedAt:entry&&w&&(w.tries||w.help||w.reveal||w.entry.trim())?entry.at:-1,
       outcome:w?.first??'open',
       editing:!!w&&w.entry!==w.submitted,
       tried:!!w?.tries,usedHelp:!!(w?.help||w?.reveal),
@@ -73,17 +75,25 @@ function investigation(db:Book,unit:WeekEntry){
   const questions=counts(db,Array.from({length:row.tasks},(_,i)=>labKey(row,`q${i+1}`)),path,row.former)
   const report=!!db.get<string>(labKey(row,'report'))?.trim()
   const prediction=!!db.get<string>(labKey(row,'prediction'))?.trim()
-  const released=([1,2] as const).slice(0,row.trials).flatMap(n=>{
-    const e=db.get<{text:string}>(labKey(row,`release${n}`))
-    return e?[e]:[]
-  })
-  const pending=([1,2] as const).slice(0,row.trials).flatMap(n=>{
-    const draft=db.entry<string>(labKey(row,`forecast${n}`))
-    if(!draft?.value?.trim()||db.get(labKey(row,`release${n}`)))return []
-    return [{at:draft.at,path:path+'#forecast'}]
-  }).sort((a,b)=>b.at-a.at)[0]
-  return {title:row.title,path,questions,report,prediction,released:released.length,trials:row.trials,pending,
-    forecasts:released.filter(r=>r.text.trim()).length}
+  // Match LabReader's order even if the second release synchronizes first.
+  // The full-table reader showed everything without saving any trial releases.
+  const earlier=!!db.get<boolean>(labKey(row,'opened'))
+  const first=db.entry<Forecast>(labKey(row,'release1'))
+  const second=db.entry<Forecast>(labKey(row,'release2'))
+  const seen=earlier?row.trials:first?.value?second?.value?2:1:0
+  const remaining=sequence(row).slice(seen)
+  const reserved=remaining.flatMap(trial=>trial.defer)
+  const predictionDraft=prediction&&!earlier&&!db.get(labKey(row,'staged'))&&!first?.value
+  const draft=remaining.length?db.entry<string>(labKey(row,seen?'forecast2':'forecast1')):undefined
+  const pending=draft?.value?.trim()?{at:draft.at,path:path+'#forecast'}:undefined
+  const releases=[first,second].slice(0,row.trials).flatMap(e=>e?.value?[e]:[])
+  const at=Math.max(-1,...questions.items.map(i=>i.touchedAt),pending?.at??-1,...releases.map(e=>e.at),
+    ...(['prediction','report'] as const).map(k=>{
+      const e=db.entry<string>(labKey(row,k))
+      return e?.value?.trim()?e.at:-1
+    }))
+  return {title:row.title,path,at,questions,report,prediction,predictionDraft,reserved,hasTrial:remaining.length>0,
+    released:releases.length,trials:row.trials,pending,forecasts:releases.filter(e=>e.value?.text.trim()).length}
 }
 
 function extended(db:Book,unit:WeekEntry){
@@ -123,7 +133,8 @@ export function detailsFor(db:Book,row:WeekEntry,today:number){
   const topic=byWeek.get(row)
   const memory=topic?trail(db,topic).map(r=>({
     part:r.variant,answered:!!r.answer,skipped:!!r.answer?.value.skipped,helped:!!r.answer?.value.helped,
-    early:early(r),path:r.opened?roundPath(r):undefined,due:r.due,opened:!!r.opened,
+    early:early(r),path:r.opened?roundPath(r,row.course):undefined,due:r.due,opened:!!r.opened,
+    at:r.answer?.at??r.opened?.at??-1,
     ready:!r.answer&&(!!r.opened||r.due<=today)
   })):[]
   const revisit=!!(links.some(link=>link.first<link.checked)||formula?.revisit||set.missed+set.guided+set.revealed+report.revisit||

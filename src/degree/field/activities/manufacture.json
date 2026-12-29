@@ -1,0 +1,59 @@
+{
+  "activity": {
+    "course": "manufacture",
+    "week": "13",
+    "companion": "12",
+    "title": "Can the checking desk absorb rewritten labels?",
+    "origin": "observed",
+    "analysis": "rate",
+    "columns": [
+      {
+        "name": "Labels requested",
+        "unit": "labels",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "name": "First copies plus rewrites",
+        "unit": "attempts",
+        "min": 6,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "limit": 1.2,
+    "unit": "attempts/label",
+    "size": 3,
+    "decision": "Is a checking allowance of 1.2 attempts per label sufficient for each small batch?",
+    "collect": "Write six neutral, five-symbol codes using only circles and crosses. Copy each once in order. Compare each copy with its original position by position. Count one new attempt for each label needing any correction. Record three batches with fresh codes.",
+    "hold": "Every batch has six requested labels. Use the same code length, checking rule and writing method. Model one verified rewrite per faulty label, even when several symbols differ.",
+    "calculate": "For each batch, divide six plus its number of faulty first copies by six. Compare the largest attempt rate with 1.2.",
+    "interpret": "If a batch exceeds the allowance, identify whether the extra burden came from many labels or many errors on one label. Only distinct faulty labels add a visit here.",
+    "check": "With six labels the budget covers at most seven whole attempts. Count good first copies and add the rewritten labels to recover six finished labels.",
+    "repeat": "Use a second group of three batches with a gap after the second symbol. Compare the worst and total attempts for the two layouts.",
+    "limitation": "You observe first-copy mismatches. The single successful rewrite is a planning assumption. These small batches cannot establish an industrial defect rate."
+  },
+  "example": {
+    "course": "manufacture",
+    "origin": "synthetic",
+    "rows": [
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "expected": [
+      1.3333333333333333
+    ],
+    "outcome": "outside",
+    "note": "The second batch requires eight attempts for six labels. Pooling the batches gives 21/18, which hides that local excess."
+  }
+}

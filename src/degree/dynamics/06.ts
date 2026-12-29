@@ -46,6 +46,16 @@ export default {
         {text:'At A, a positive angular velocity would carry the point left. The actual speed gives ω = −0.60/0.30 = −2 rad/s.'},
         {text:'At B the same angular velocity gives vᵧ = −2(0.40) = −0.80 m/s.'},
       ],check:'The vector from A to B is (0.40, −0.30). The velocity difference (−0.60, −0.80) is perpendicular to it.'},
+    {
+      title:"Can two parallel steering wheels roll around this turn?",
+      prompt:"A small cart rolls on a level floor. In a fixed frame that points x forward and y left at this instant, the two rear wheel centers lie at (0, ±0.30) m. The left center moves straight ahead at 1.20 m/s and the right at 1.80 m/s. The front wheel centers lie at (0.80, ±0.30) m. All centers are fixed in the chassis. Assume ideal thin wheels with no sideways slip. Find both forward steering angles measured left from x. Can one common angle work?",
+      steps:[
+        {text:"Take counterclockwise yaw as positive. Across the rear axle the forward velocity varies as V − ωy. The axle midpoint has no lateral velocity because both ends have none.",math:"V-0.30\\omega=1.20,\\quad V+0.30\\omega=1.80,\\quad V=1.50\\ \\mathrm{m/s},\\quad\\omega=1.00\\ \\mathrm{rad/s}"},
+        {text:"The front centers sit 0.80 m ahead of their rear partners. Their forward velocities are unchanged. Yaw adds the same leftward velocity to each.",math:"\\mathbf v_L=(1.20,0.80)\\ \\mathrm{m/s},\\qquad\\mathbf v_R=(1.80,0.80)\\ \\mathrm{m/s}"},
+        {text:"Each wheel must point along its own center velocity. The inner wheel needs the greater angle. A common angle would introduce lateral scrub.",math:"\\delta_L=\\tan^{-1}(0.80/1.20)\\approx33.69^\\circ,\\qquad \\delta_R=\\tan^{-1}(0.80/1.80)\\approx23.96^\\circ"},
+      ],
+      check:"The instantaneous center lies on the rear axle line, 1.50 m left of its midpoint. The radius vectors to the front centers are (0.80, −1.20) and (0.80, −1.80) m. Each has zero dot product with its calculated velocity.",
+    },
   ],
   practice:[
     {kind:'number',label:'Horizontal velocity',unit:'m/s',value:0.3,abs:0.002,slips:[

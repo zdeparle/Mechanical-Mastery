@@ -36,6 +36,16 @@ export default {
         {text:'The lower force is 26.6/(0.24 × 10) ≈ 11.08 kN. The upper force is 29.4/(0.16 × 10) ≈ 18.38 kN.'},
         {text:'The stated torque process can miss either side. Even with exact torque, the lower clamp requires at least 28.8 N·m while the upper limit permits at most 28.8 N·m.'},
       ],check:'Any nonzero torque uncertainty breaks that exact intersection unless the nut factor range narrows or the design window changes.'},
+    {
+      title:"Can a settled joint regain too much preload?",
+      prompt:"A bolt initially clamps a stack at 11 kN. Before service the stack settles by 0.012 mm. Both then warm uniformly by 100 K over a common 50 mm grip. Expansion coefficients are 23 μm/(m·K) for the stack and 12 μm/(m·K) for the bolt. Stiffnesses are 420 and 180 kN/mm respectively. With no external force, linear elasticity and retained contact, does bolt tension stay below 16 kN?",
+      steps:[
+        {text:"The stack wants to lengthen more than the bolt. The excess free expansion stretches the bolt and compresses the stack relative to its hot free length.",math:"\\Delta L=(23-12)10^{-6}(50)(100)=0.055\\ \\mathrm{mm}"},
+        {text:"A common force change causes both elastic displacements. Add their compliances. Settlement consumes part of the differential expansion.",math:"k_{\\rm eq}=(1/420+1/180)^{-1}=126\\ \\mathrm{kN/mm}"},
+        {text:"Settlement reduces tension to 9.488 kN. Warming then adds 6.930 kN, taking the joint slightly above the limit.",math:"F_{\\rm hot}=11+126(0.055-0.012)=16.418\\ \\mathrm{kN}"},
+      ],
+      check:"The allowable 5 kN increase can absorb only 0.03968 mm elastically. Including settlement, the joint reaches its limit after about 94 K of warming.",
+    },
   ],
   practice:[
     {kind:'number',label:'Bolt stiffness',unit:'kN/mm',value:250,abs:0.1,slips:[

@@ -16,6 +16,19 @@ export default {
     'Discount signed cash flows and convert a level series to present worth.',
     'Solve a quadratic or narrow a continuous root using a sign-changing interval.',
   ],
+  onPaper: {
+    after:"Price the extra commitment",
+    title:"Two retrofits claim the same saving",
+    ask:"Which set maximizes present worth under a USD 2100 spending limit today? For each optional fan retrofit take its cost now and saving one year later, both in USD. Baffle (1200, 1716), seal (900, 1265), drive (1500, 2145). If both baffle and seal are used, USD 264 of the year-end savings was counted twice. Projects are indivisible. All provide the required flow. Use 10% effective annually and no other cash flows.",
+    steps:[
+      {text:"Discount each saving and subtract its cost. Compare with making no change, worth zero. The budget rules out pairing the drive with either other project.",
+        math:"\\begin{aligned}W_b&=1716/1.10-1200=360\\\\W_s&=1265/1.10-900=250\\\\W_d&=2145/1.10-1500=450\\end{aligned}"},
+      {text:"The remaining pair fits exactly. Remove one copy of the shared saving at its actual date. The drive alone wins by USD 80.",
+        math:"W_{bs}=360+250-\\frac{264}{1.10}=370\\ \\mathrm{USD}"},
+      {text:"Find the overlap that would change the decision. Before correction the pair leads the drive by USD 160 today, equivalent to USD 176 at year-end. An overlap below that favors the pair."},
+    ],
+    verify:"At year-end the pair saves 1716 + 1265 − 264 = USD 2717. Its extra USD 600 up front requires USD 660 then. The additional saving over the drive is only USD 572, leaving USD 88 short, or USD 80 today.",
+  },
   sections: [
     {
       title: 'Understand the root before searching for it',

@@ -17,6 +17,21 @@ export default {
     'Reduce cos² θ to a constant plus a cosine before integrating. At θ = 0 your expression must give 1 and at π/2 it must give 0.',
   ],
   workshop: '07-04',
+  onPaper: {
+    after:"Which oscillations survive an average?",
+    title:"Energy the drive cannot return",
+    ask:"An ideal motor and a separate brake keep a drum turning forward at constant speed from θ = 0 to 2π. The required signed torque is 4 + 8 cos θ in N·m over one turn, with θ in radians. The motor supplies all positive torque. The brake absorbs all negative work as heat. Integrate torque over angle to find the energy drawn from the source and the heat in the brake per turn. Can a 28 J supply budget cover one turn?",
+    steps:[
+      {text:"Locate the changes of sign before integrating. The brake acts on the middle third of the turn.",
+        math:"\\cos\\theta=-\\tfrac12,\\qquad 2\\pi/3<\\theta<4\\pi/3\\ \\text{during braking}"},
+      {text:"Integrate over the braking interval and reverse the sign to report heat as a positive quantity.",
+        math:"Q=-[4\\theta+8\\sin\\theta]_{2\\pi/3}^{4\\pi/3}=8\\sqrt3-8\\pi/3\\approx5.48\\ \\mathrm J"},
+      {text:"The cosine cancels in the signed work over the full turn. The source must pay for that work and the energy that ends in the brake.",
+        math:"W_{\\rm net}=8\\pi\\ \\mathrm J,\\qquad W_{\\rm source}=8\\pi\\ \\mathrm J+Q\\approx30.61\\ \\mathrm J"},
+      {text:"The source falls about 2.61 J short. Using the mean torque alone would have predicted a demand of only 25.13 J."},
+    ],
+    verify:"The two powered arcs contribute equally by reflection. Integrating from zero to 2π/3 and doubling gives 16π/3 + 8√3 joules. With the ripple amplitude reduced to 4 N·m the brake would never absorb energy.",
+  },
   sections: [
     {
       title: 'Reserve one differential',

@@ -6,6 +6,21 @@ export default {
   question:'A motor can deliver less torque as it speeds up. At what speed will it stop accelerating against a fan?',
   goals:['Translate a balance into a signed residual with a physical unit.','Retain a sign-changing interval and calculate a bound on the error in speed.','Recognize an endpoint solution, a discontinuity and a root that touches zero without crossing.'],
   needs:['A continuous function and the intermediate value property','Python loops and functions'],workshop:'10-04',
+  onPaper: {
+    after:"Keep the guarantee through every step",
+    title:"Find the first valve command that delivers enough",
+    ask:"A dosing valve accepts integer commands n from 0 to 32. In this exact model the delivered volume in hundredths of a milliliter is n² + 25n. Find the smallest command delivering at least 5.00 mL. Trace a search using the Python midpoint (lo + hi) // 2. How should the program handle equality and avoid getting stuck near the answer?",
+    steps:[
+      {text:"Use 500 in the model’s integer units. First test the endpoints. Here zero is below the target and 32 meets it. Preserve a failing lo and a passing hi. Each forward step increases the volume.",
+        math:"V(n+1)-V(n)=2n+26>0"},
+      {text:"For each midpoint with output at least 500 move hi down to it, including on equality. Otherwise move lo up. The first two trials give 656 and 264.",
+        math:"[0,32]\\ \\to\\ [0,16]\\ \\to\\ [8,16]"},
+      {text:"The next three trials are 12, 14 and 13. Their outputs are 444, 546 and 494. The final pair brackets the change in the decision.",
+        math:"[8,16]\\ \\to\\ [12,16]\\ \\to\\ [12,14]\\ \\to\\ [13,14]"},
+      {text:"Stop when hi − lo equals one and return hi = 14. Trying another midpoint would return lo again. An endless search for exact equality cannot find a command delivering exactly 500."},
+    ],
+    verify:"Commands 13 and 14 deliver 4.94 and 5.46 mL. Monotonicity rules out any earlier passing command. With the target lowered to 4.94 mL the same rule must return 13.",
+  },
   sections:[
     s('Write the difference you want to drive to zero',
       t('Take positive rotation in the direction of the motor. In a simple model the motor supplies 6 − 0.04ω N·m and a fan demands 0.0004ω² N·m. Here ω is entered in rad/s and the coefficients carry the needed units. Use these fits only between 0 and 150 rad/s.'),

@@ -40,6 +40,17 @@ export default {
       {text:'The diagonal requires 500 N and already supplies 300 N horizontally. The solution H = −150 N would require the horizontal cable to push. This arrangement is infeasible.'},
       {text:'A leftward horizontal cable with 150 N tension would supply the missing component. A suitable compression member on the right could also exert that leftward force.'},
     ],check:'The requested force projects to 150(0.6) + 400(0.8) = 410 N along the diagonal. The proposed replacement cable pulls left, contributing −150(0.6) = −90 N along that same line. Adding this to 500 N explains the 410 N projection.'},
+    {
+      title:"Two pulls that meet only in plan",
+      prompt:"A rigid casting has a cable from A = (0, 0, 0) to B = (4, 4, 2) and a second from C = (0, 4, 1) to D = (4, 0, 3), in meters. The cables pull the casting at A and C with tensions 900 and 450 N. Find the total force. In a plan view both cables cross at (2, 2). Can the analyst slide the two forces along their own lines to a common point there?",
+      steps:[
+        {text:"Each cable spans 6 m. Start each difference at the casting and divide by that length before applying the tension.",math:"\\mathbf F_A=(600,600,300)\\ \\mathrm N,\\quad \\mathbf F_C=(300,-300,150)\\ \\mathrm N"},
+        {text:"Adding components gives the force that must be balanced. The pull in y is smaller because the two cables pull against one another in that direction.",math:"\\mathbf R=(900,300,450)\\ \\mathrm N,\\qquad |\\mathbf R|=1050\\ \\mathrm N"},
+        {text:"Both cables reach x = 2 m halfway along their lengths. The first passes through (2, 2, 1) m and the second through (2, 2, 2) m. Sliding each force along its own line still leaves their application points 1 m apart at the crossing."},
+        {text:"Keep the two locations when checking turning effects. The total force alone has lost the depth information."},
+      ],
+      check:"A side view along y gives parallel traces z = x/2 and z = 1 + x/2. Even extending the cables indefinitely cannot produce the common point seen from above.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed y component',unit:'N',value:-480,abs:0.2,

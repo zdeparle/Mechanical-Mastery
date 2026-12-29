@@ -6,6 +6,21 @@ export default {
   question:'A polished cover and a matte cover run at the same temperature. Why might a thermal camera report very different readings?',
   goals:['Separate thermal emission, reflection and net radiation.','Use view-factor reciprocity and enclosure summation correctly.','Estimate exchange between diffuse gray surfaces and identify when a simpler model applies.'],
   needs:['Absolute temperature and energy rates per unit area.','Series resistance models and a surface energy balance.'],workshop:'11-03',
+  onPaper: {
+    after:"Use geometry before solving temperatures",
+    title:"Does the enclosure behave like a large black room?",
+    ask:"A hot sphere of area 0.100 m² sits inside a concentric spherical wall of area 0.400 m². Both are isothermal opaque diffuse gray surfaces. Their blackbody emissive powers are 1200 and 400 W/m² and emissivities 0.80 and 0.25, respectively. Only radiation crosses the vacuum gap. Does the sphere shed at least 50 W? Compare with treating the wall as a very large black enclosure at the same wall temperature.",
+    steps:[
+      {text:"Every ray leaving the sphere reaches the wall. Reciprocity gives the fraction of wall radiation reaching the sphere. The rest returns to the wall.",
+        math:"F_{12}=1,\\qquad F_{21}=0.100/0.400=0.25,\\qquad F_{22}=0.75"},
+      {text:"Let J₁ and J₂ be the two radiosities in W/m². The sphere receives J₂. The wall receives a weighted combination of the two radiosities, including its own.",
+        math:"J_1=960+0.20J_2,\\qquad J_2=100+0.75(0.25J_1+0.75J_2)"},
+      {text:"Substitute the first equation into the second to obtain J₂ = 700 W/m² and J₁ = 1100 W/m². The sphere misses the requirement.",
+        math:"Q_1=0.100(1100-700)=40.0\\ \\mathrm W"},
+      {text:"A black enclosure would send only 400 W/m² back. The simpler estimate gives 0.100 × 0.80 × (1200 − 400) = 64.0 W and would predict a pass."},
+    ],
+    verify:"The enclosure wall in this model receives 0.25 × 1100 + 0.75 × 700 = 800 W/m² and sends out 700 W/m². Its net gain over 0.400 m² is 40.0 W, equal to the sphere’s loss.",
+  },
   sections:[
     s('Distinguish the energy arriving from the energy leaving',
       t('Irradiation G is the incoming radiant power per unit area. Radiosity J is all power leaving the surface per unit area. For an opaque surface this includes thermal emission and reflection. An ideal black surface absorbs all incoming radiation and emits at the blackbody rate.'),

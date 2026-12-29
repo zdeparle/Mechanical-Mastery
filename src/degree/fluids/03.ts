@@ -6,6 +6,19 @@ export default {
   question:'Why does a gate that carries the right total load still overload its latch, and why can a floating platform tip even when it displaces enough water?',
   goals:['Integrate a pressure distribution to find its resultant and line of action.','Find buoyancy from displaced fluid and identify the center of buoyancy.','Assess initial floating stability about a stated heel axis.'],
   needs:['First and second moments of area.','Moment equilibrium and liquid pressure versus depth.'],workshop:'10-01',
+  onPaper: {
+    after:"Replace the submerged shape by the fluid it displaces",
+    title:"A float hidden below the surface",
+    ask:"A vertical cylindrical float of area 0.0100 m², height 0.300 m and mass 2.70 kg sits across the interface between deep layers of oil and water. Densities are 800 and 1000 kg/m³. Its top stays below the free surface. A frictionless guide keeps it upright. Neglect surface tension and motion of the interface far away. How far does the equilibrium position shift after a 0.100 kg mass is added inside it? Use g = 9.81 m/s².",
+    steps:[
+      {text:"Let d be the length below the oil–water interface. Both layers support the body. Divide the vertical balance by g and add the two displaced masses.",
+        math:"m=A[\\rho_o(H-d)+\\rho_w d]=2.40+2.00d"},
+      {text:"Here m is in kilograms and d in meters. The initial 2.70 kg needs 0.150 m of water immersion. At 2.80 kg the required length is 0.200 m, a 50 mm descent."},
+      {text:"Each downward increment exchanges oil displacement for water displacement. The density difference sets the increase in upward force per meter of descent.",
+        math:"\\frac{dF_B}{dd}=gA(\\rho_w-\\rho_o)=19.62\\ \\mathrm{N/m}"},
+    ],
+    verify:"A 50 mm descent adds 0.981 N of buoyant force, equal to the added weight. If the densities matched, moving a fully submerged cylinder across the interface would produce no change in buoyancy.",
+  },
   sections:[
     s('Replace a distributed pressure by force and moment',
       t('A flat gate holds liquid on one side and the same atmospheric pressure acts above the free surface and on the dry side. Taking gauge pressure leaves p = ρgy at vertical depth y. At rest every force element is normal to the gate.'),

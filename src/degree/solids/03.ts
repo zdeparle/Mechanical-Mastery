@@ -10,6 +10,20 @@ export default {
   ],
   needs:['Internal axial force and uniaxial stress','The integral of a reciprocal linear function','Elastic strain and the sign of compression'],
   workshop:'12-04',
+  onPaper: {
+    after:"What changes along the bar?",
+    title:"Shape a hanging tie for uniform tensile stress",
+    ask:"A vertical tie 100 m long carries a 1.00 kN point load at the bottom and its own weight. Can varying its area maintain 10 MPa axial tension everywhere? Derive the profile, top area and elastic extension. Use density 2000 kg/m³, g = 10 m/s² and E = 20 GPa. Assume small strain, slow taper, uniform temperature and a one-dimensional axial stress model away from attachments.",
+    steps:[
+      {text:"Measure s upward from the load. Each additional slice adds its own weight to the internal tension N. Use the original area at that slice.",
+        math:"\\frac{dN}{ds}=\\rho gA(s),\\qquad N(0)=1000\\ \\mathrm N"},
+      {text:"Enforce a constant tensile stress σ. Since N = σA, the area grows in proportion to itself. The bottom area is 100 mm².",
+        math:"\\frac{A'}A=\\frac{\\rho g}{\\sigma}=0.002\\ \\mathrm{m^{-1}},\\quad A(s)=\\frac{N(0)}{\\sigma}\\exp(\\rho gs/\\sigma)"},
+      {text:"The top area is 100 exp(0.2) ≈ 122.1 mm². Although force and area both change, their ratio keeps the elastic strain uniform.",
+        math:"\\delta=\\int_0^L\\frac{N}{EA}\\,ds=\\frac{\\sigma L}E=0.050\\ \\mathrm m"},
+    ],
+    verify:"Integrating ρgA over the tie gives about 221.4 N. The top section therefore carries about 1221.4 N, consistent with 10 N/mm² times its unrounded area. With negligible density the exponential tends to one.",
+  },
   sections:[
     {title:'Start with a short piece',steps:[
       {text:'Let x follow the original axis of a straight, centered member. On a short segment dx the axial displacement changes by ε dx. For a small strain, a linear elastic material and a prescribed temperature change, split that strain into mechanical and free thermal parts.',math:String.raw`\frac{du}{dx}=\frac{N(x)}{E(x)A(x)}+\alpha(x)\Delta T(x)`},
@@ -47,6 +61,17 @@ export default {
       {text:'The area is linear in x. Use newtons and millimeters so E = 200000 N/mm². The area ratio is two.',math:String.raw`\delta=\frac{10000(500)}{200000(100-50)}\ln2\ \mathrm{mm}\approx0.34657\,\mathrm{mm}`},
       {text:'Replacing the section by its arithmetic mean area of 75 mm² would give 0.33333 mm. The thinner region contributes disproportionately to compliance.'},
     ],check:'Uniform sections at the two endpoint areas would stretch 0.500 and 0.250 mm respectively. The tapered result lies between them.'},
+    {
+      title:"A folded reference that cancels uniform heating",
+      prompt:"Rod A runs 800 mm right from a fixed base to a rigid crosshead. Rod B runs 400 mm back toward the left from that crosshead to a probe. The parallel rods have axial rigidities EA of 20 MN and 10 MN, and expansion coefficients of 12 and 24 μm/(m·K), respectively. Ideal guides prevent rotation and buckling without axial reactions. Both rods start stress-free. Find the probe’s displacement, positive right, after both warm by 30 K and a 2.00 kN force pulls the probe right. What if B warms by only 25 K?",
+      steps:[
+        {text:"Reference the probe to the fixed base. Lengthening A moves the probe right. Lengthening B moves it left. Subtract the two signed length changes.",math:"x=L_A-L_B,\\qquad\\Delta x=\\Delta L_A-\\Delta L_B"},
+        {text:"At 30 K both rods expand by 0.288 mm if unloaded. Those thermal changes cancel at the probe. The crosshead itself still moves.",math:"800(12\\times10^{-6})(30)=400(24\\times10^{-6})(30)"},
+        {text:"Isolate the probe. B must push left, so B is in compression. It pushes the crosshead right and A takes tension. Their mechanical effects add at the probe.",math:"\\Delta x_m=\\frac{2000(800)}{20\\times10^6}-\\frac{-2000(400)}{10\\times10^6}=0.160\\ \\mathrm{mm}"},
+        {text:"With equal warming the answer is +0.160 mm. At 25 K the return rod expands thermally by only 0.240 mm. The uncompensated 0.048 mm shifts the loaded probe to +0.208 mm."},
+      ],
+      check:"In the second trial the crosshead moves +0.368 mm. Rod B grows by 0.240 − 0.080 = 0.160 mm in total. Subtracting that growth from the crosshead motion recovers +0.208 mm.",
+    },
   ],
   practice:[
     {kind:'number',label:'Free length change',unit:'mm',value:0.432,abs:0.0001,

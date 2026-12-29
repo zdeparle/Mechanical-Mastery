@@ -39,6 +39,17 @@ export default {
         {text:'A cosine sampled at either 170 or 70 Hz with zero initial phase produces exactly the same sequence. The DFT interval is 1200/240 = 5 s and its spacing 0.20 Hz.'},
         {text:'The apparent peak falls exactly on bin 350. Longer acquisition at this same rate could sharpen the apparent line without resolving its origin.'},
       ],check:'Changing the sampling rate while controlling the analog passband can expose an alias that appears stable in the first record.'},
+    {
+      title:"Equal spectral magnitudes, different contact risk",
+      prompt:"Two candidate probe motions are x = sin θ + 0.5 sin 3θ and x = sin θ − 0.5 sin 3θ, with x in mm and θ advancing uniformly through full cycles. A report retains only harmonic magnitudes and RMS displacement. Can that report distinguish which motion stays within ±1.20 mm? Find both peaks without using a sampled maximum.",
+      steps:[
+        {text:"The harmonic magnitudes agree. Orthogonality over a whole cycle removes the cross term, so both RMS values are √[(1² + 0.5²)/2] ≈ 0.791 mm."},
+        {text:"Use u = sin θ and sin 3θ = 3u − 4u³. For the plus sign, maximize the odd polynomial on −1 ≤ u ≤ 1. Its derivative vanishes at the two interior candidates below.",math:"x_+=2.5u-2u^3,\\qquad u=\\pm\\sqrt{5/12}"},
+        {text:"The endpoint magnitude is 0.500 mm. The interior magnitude is larger at about 1.076 mm, still within the travel allowance."},
+        {text:"For the minus sign the terms reinforce at θ = π/2, giving 1.50 mm. This attains the sum of their individual peak magnitudes and exceeds the limit."},
+      ],
+      check:"A direct check at θ = π/2 gives 0.50 mm for the plus sign and 1.50 mm for the minus sign. Time alignment of the harmonics must be preserved to assess contact.",
+    },
   ],
   practice:[
     {kind:'number',unitWords:'v1',label:'Third-order frequency',unit:'Hz',value:90,abs:0.01,slips:[

@@ -10,6 +10,22 @@ export default {
   ],
   needs:['Velocity as a derivative and displacement as a signed area','Right triangles, quadrants and the quadratic formula','Resolve a 4 m/s velocity at 150° counterclockwise from positive x. The x component should be negative and the y component positive. Check that the squared components sum to 16 m²/s².'],
   workshop:'01-02',
+  onPaper: {
+    after:"Find the event before the range",
+    title:"Clear a height constraint with the slowest water jet",
+    ask:"A steady jet leaves a nozzle at the origin and must pass through (4, 2) m. At x = 2 m the jet center must be at least 2.50 m high. Model a fluid particle in free flight with g = 10 m/s², no drag and positive horizontal speed. Find the least launch speed and its direction. Show whether aiming for the endpoint alone meets the height requirement.",
+    steps:[
+      {text:"Let u be the horizontal launch speed and p the ratio of vertical to horizontal launch speed. Eliminate time with t = x/u. Use meters and seconds throughout.",
+        math:"y=px-5x^2/u^2,\\qquad 2=4p-80/u^2\\quad\\Rightarrow\\quad u^2=40/(2p-1)"},
+      {text:"The endpoint requires p > 1/2. Substituting at x = 2 gives a simple height constraint.",
+        math:"y(2)=2p-20/u^2=p+1/2\\ge2.50\\quad\\Rightarrow\\quad p\\ge2"},
+      {text:"Minimize the square of the launch speed. Its derivative changes from negative to positive at p = (1 + √5)/2. That unconstrained optimum reaches only about 2.12 m at the middle.",
+        math:"v_0^2=\\frac{40(1+p^2)}{2p-1},\\qquad\\frac{d(v_0^2)}{dp}=\\frac{80(p^2-p-1)}{(2p-1)^2}"},
+      {text:"The speed increases over the entire allowed range. Choose p = 2, giving a launch angle about 63.4° above horizontal and a speed about 8.16 m/s.",
+        math:"v_{\\min}=\\sqrt{200/3}\\ \\mathrm{m/s}"},
+    ],
+    verify:"The resulting path in meters is y = 2x − 3x²/8. It gives 2.50 m at x = 2 and 2 m at x = 4. Its slope at the target is −1, so the jet arrives on the descending branch.",
+  },
   sections:[
     {title:'One clock for two directions',steps:[
       {text:'Describe a small part by a point at its center of mass. Fix a horizontal x axis to the floor, point y upward, and mark the origin. The unit vectors i and j point along these axes. A vector keeps track of the two signed projections together.',math:String.raw`\mathbf r=x\,\hat{\mathbf i}+y\,\hat{\mathbf j}`},

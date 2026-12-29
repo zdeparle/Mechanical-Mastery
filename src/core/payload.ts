@@ -11,6 +11,8 @@ import {fixedPractice} from '../degree/first-validation.js'
 import {fixedDraft,validWriting} from '../degree/writing/validation.js'
 import {fixedRecall,validRecall} from '../degree/recall/validation.js'
 import {fixedCheck,validCheck} from '../degree/entry/validation.js'
+import {validFieldNote} from '../degree/field/validation.js'
+import {validTermReview} from '../degree/termReview/validation.js'
 import {validCase} from '../degree/cases/validation.js'
 import {validProjectRecord} from '../projects/schema.js'
 
@@ -92,6 +94,8 @@ function pick(v:unknown){
 function validValue(key:string,value:unknown):boolean{
   const [type,id]=key.split(':')
   const v=value
+  if(type==='fieldnote')return validFieldNote(key,v)
+  if(type==='termreview')return validTermReview(key,v)
   if(type==='project'||type==='portfolio')return validProjectRecord(key,v)
   if(type==='coursepaper'||type==='coursegrade'){
     if(!id||key!==type+':'+id||!/^[a-zA-Z0-9_-]{8,90}$/.test(id))return false
@@ -136,6 +140,7 @@ function validValue(key:string,value:unknown):boolean{
       }
       return (!!lab||/^link-[0-9a-f]{12}-q[12]$/.test(part)||/^q[1-9]\d?-[0-9a-f]{12}$/.test(part))&&object(v)&&text(v.entry,100)&&text(v.submitted,100)
         &&int(v.tries,0,100000)&&bool(v.help)&&bool(v.reveal)&&one(v.first,'open','met','miss','guided')
+        &&(v.checkedAt===undefined||(v.tries>0&&times(v.checkedAt)))
         &&(v.tries===0?v.first==='open'&&!v.submitted:v.first!=='open'&&!!v.submitted)
     }
     case 'first-position':return num(v,0,1)

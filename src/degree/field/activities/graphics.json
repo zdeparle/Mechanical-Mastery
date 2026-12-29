@@ -1,0 +1,61 @@
+{
+  "activity": {
+    "course": "graphics",
+    "week": "04",
+    "companion": "08",
+    "title": "A width call from existing rulings",
+    "origin": "observed",
+    "analysis": "bound",
+    "columns": [
+      {
+        "name": "Bracket midpoint",
+        "unit": "line intervals",
+        "min": 0,
+        "max": 200,
+        "step": 0.5
+      },
+      {
+        "name": "Half-width",
+        "unit": "line intervals",
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5
+      }
+    ],
+    "limit": 12.5,
+    "unit": "line intervals",
+    "size": 3,
+    "decision": "Could three paper inserts meet a drawing limit of 12½ scale divisions on width?",
+    "collect": "Use three different blank paper edges as stand-ins, with an existing ruled page or scale. Align one end with a mark. Bracket the other by two whole-number marks and count divisions from the start. Record their midpoint and half their difference for each edge.",
+    "hold": "Keep the same scale and align each edge perpendicular to the rulings. If the end meets a mark exactly, use its two neighbors. Widen doubtful brackets to include plausible alignments.",
+    "calculate": "Subtract and add each half-width. Compare the largest recorded span with the limit using its lower and upper bounds.",
+    "interpret": "All upper endpoints at or below 12½ support the call for these edges. Any lower endpoint above 12½ contradicts it. Otherwise the comparison stays open.",
+    "check": "Count the spaces in reverse from the opposite end. If the two brackets for the same edge disagree, check the starting line and the alignment.",
+    "repeat": "Realign the widest edge and repeat the reading. If you can use a finer scale, convert its reading to the original unit on paper and compare the two intervals.",
+    "limitation": "The bracket depends on correctly identifying both ends. Uneven lines or a slant can spoil it. Use the synthetic set if no ruled surface is available."
+  },
+  "example": {
+    "course": "graphics",
+    "origin": "synthetic",
+    "rows": [
+      [
+        12.5,
+        0.5
+      ],
+      [
+        12.5,
+        0.5
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "expected": [
+      12,
+      13
+    ],
+    "outcome": "open",
+    "note": "The widest edge could span 12.3 intervals or 12.8. These readings cannot settle the 12½ limit."
+  }
+}

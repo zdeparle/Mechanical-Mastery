@@ -7,6 +7,19 @@ export default {
   question:'A gauge reads 24.997 mm against an upper limit of 25.000 mm. Is that enough evidence to accept this part?',
   goals:['Define the measured quantity, setup and sampling locations before choosing an instrument.','Distinguish resolution, observed variation, a hard bound and expanded uncertainty.','Use an explicit interval decision rule and explain the limits of the decision.'],
   needs:['Tolerances and reference features','Arithmetic mean and interval endpoints'],workshop:'12-02',
+  onPaper: {
+    after:"Describe the measurement before the gauge",
+    title:"Two opposing probes on a lobed collar",
+    ask:"Can opposite radial readings establish that a collar fits a concentric ring of radius 10.020 mm? In one section the fixed-axis profile is r(θ) = 10.000 + 0.030 cos(3θ) mm. A pair of point probes reports only the sum of radii on opposite rays through this axis. Assume exact geometry, fixed centers and no compliance.",
+    steps:[
+      {text:"The opposite ray is half a turn away. Its phase in the three-lobe term advances by three half-turns, reversing the deviation.",
+        math:"\\cos(3\\theta+3\\pi)=-\\cos(3\\theta)"},
+      {text:"The two probe readings always add to the same span. Changing the angle cannot recover a component that the instrument cancels.",
+        math:"r(\\theta)+r(\\theta+\\pi)=20.000\\ \\mathrm{mm}"},
+      {text:"The ring limits radius at every angle. At θ = 0 the collar reaches 10.030 mm, exceeding that limit by 0.010 mm. Retain individual radial readings against the fixed axis."},
+    ],
+    verify:"At 60° the radius is only 9.970 mm. The excess at one location and the clearance opposite it explain the constant span. Parallel tangent jaws would measure a different quantity.",
+  },
   sections:[
     s('Describe the measurement before the gauge',
       t('“Check the shaft” leaves several choices open. A two-point diameter at one station is a different quantity from a maximum mating envelope over the whole length. Name the cross section, direction, contact geometry, temperature and reference frame. State whether the requirement covers one reading or the entire feature.'),

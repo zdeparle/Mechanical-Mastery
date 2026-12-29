@@ -10,6 +10,22 @@ export default {
   ],
   needs:['Static friction angles and two-force balances','Trigonometric addition formulas','Natural logarithms and integration of 1/x'],
   workshop:'09-02',
+  onPaper: {
+    after:"Unwrap a square thread",
+    title:"Can a thrust collar change the direction of the holding torque?",
+    ask:"A square-thread lifting screw supports 2000 N. The mean thread radius is 10 mm, the tangent of the lead angle is 0.14 and the thread friction coefficient is 0.10. A flat thrust collar carries the full axial load with uniform pressure from radius 10 to 20 mm. Its static friction coefficient is 0.030. At impending rotation assume sliding begins over the whole collar. Find the required applied torque for impending descent, positive in the lowering direction, and the collar coefficient that makes this torque zero.",
+    steps:[
+      {text:"The lead angle exceeds the thread friction angle. Treating the thread alone, the negative result would require a braking torque.",
+        math:"T_{\\rm thread}=2000(0.010)\\frac{0.10-0.14}{1+0.10(0.14)}\\ \\mathrm{N\\,m}\\approx-0.789\\ \\mathrm{N\\,m}"},
+      {text:"An annulus of radius r carries normal force proportional to its area 2πr dr. Friction acts with another factor r for its moment. Divide the two integrals to obtain the effective radius.",
+        math:"r_e=\\frac{\\int_a^b r^2\\,dr}{\\int_a^b r\\,dr}=\\frac{2(b^3-a^3)}{3(b^2-a^2)}\\approx15.56\\ \\mathrm{mm}"},
+      {text:"Collar friction opposes the impending descent, so add its magnitude to the signed drive torque. The collar contributes about 0.933 N·m. The model now requires an active lowering torque.",
+        math:"T_{\\rm down}=T_{\\rm thread}+\\mu_c W r_e\\approx+0.144\\ \\mathrm{N\\,m}"},
+      {text:"Set the sum to zero. The transition occurs at a collar coefficient of about 0.0254.",
+        math:"\\mu_{c,*}=-T_{\\rm thread}/(W r_e)"},
+    ],
+    verify:"Uniform pressure puts more load on the outer radial half, so the effective radius should lie between 15 and 20 mm. With zero collar friction the signed requirement returns to −0.789 N·m.",
+  },
   sections:[
     {title:'Follow the relative motion at each interface',steps:[
       {text:'A wedge moves horizontally beneath a block constrained by a smooth vertical guide. Its top slopes downward to the right at angle α. Moving the wedge right raises the block. Let W be the block weight and w the wedge weight.'},
@@ -40,6 +56,17 @@ export default {
       {text:'A half wrap is π radians. The largest supported ratio in this direction is exp(0.25π) ≈ 2.1933.'},
       {text:'The actual ratio is 2.00, within the bound. The limiting load with this holding force is about 175.46 N. The 160 N case requires a minimum coefficient of ln 2/π ≈ 0.2206.'},
     ],check:'Using equality throughout would predict a 175.46 N load even when the actual applied tension is 160 N. Static friction adjusts below its limit.'},
+    {
+      title:"A tension gauge between two posts",
+      prompt:"A weightless flexible line wraps 180° around fixed post A, then 90° around fixed post B. Their static friction coefficients are 0.20 and 0.30. The free ends carry 100 N before A and 240 N beyond B. Straight portions have no distributed load. Find the possible tension range in the straight span between the posts. A gauge there reports 140 N. Can both wraps be stationary under the stated model?",
+      steps:[
+        {text:"A stationary wrap imposes a bound on the larger tension divided by the smaller. Write both senses of that bound for the unknown middle tension T, using radians."},
+        {text:"Post A admits this interval, with forces in newtons.",math:"100e^{-0.20\\pi}\\le T\\le100e^{0.20\\pi}"},
+        {text:"At B the known end tension is 240 N. The smaller wrap angle changes the exponent. The same T must satisfy both posts.",math:"240e^{-0.15\\pi}\\le T\\le240e^{0.15\\pi}"},
+        {text:"The intersection runs from about 149.81 to 187.45 N. A reading of 140 N is inconsistent with static contact at B. The end loads alone could be supported with a different middle tension."},
+      ],
+      check:"At 160 N the two actual ratios are 1.60 and 1.50, below the respective limits of about 1.8745 and 1.6020. Saturating both wraps simultaneously would give an overall ratio near 3.003, larger than the actual 2.40.",
+    },
   ],
   practice:[
     {kind:'number',label:'Rightward lifting force',unit:'N',value:120,abs:0.1,

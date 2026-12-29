@@ -6,6 +6,21 @@ export default {
   goals:['Distinguish a finite notch amplification from crack-tip stress intensity.','Use the correct crack dimension, reference stress and geometry factor.','Invert a mode I screen for critical flaw size and test its sensitivity.'],
   needs:['Stress and force per unit area','Square roots and inverse relations','Geometry of central and edge defects'],
   workshop:'05-01',
+  onPaper: {
+    after:"Invert the screen with care",
+    title:"An edge factor that grows with depth",
+    ask:"At what crack depth does a simulated coupon reach 20 MPa·√m in mode I? Use gross tensile stress 140 MPa, edge depth a and the fictional calibration Y = 1.10 + a/(20 mm) for 1 to 6 mm inclusive. Assume small-scale yielding and no earlier competing limit. Bracket the crossing within 0.01 mm. What would freezing the factor at the 2 mm reading change?",
+    steps:[
+      {text:"Keep the ratio in the factor dimensionless and convert the depth under the square root to meters. Write d for the numerical value of a in mm.",
+        math:"K(d)=140(1.10+d/20)\\sqrt{\\pi d/1000}\\quad\\text{in MPa}\\sqrt{\\mathrm m}"},
+      {text:"Both positive factors increase throughout the calibration. The endpoint values are about 9.02 and 26.91 MPa·√m, so exactly one crossing lies inside."},
+      {text:"Keep halving the interval toward the crossing, then evaluate the adjacent hundredths directly. Retain enough digits to distinguish the upper value from the threshold.",
+        math:"K(3.87)\\approx19.9676,\\qquad K(3.88)\\approx20.0011"},
+      {text:"The crossing lies between 3.87 and 3.88 mm. Freezing Y at 1.20 would postpone it by about 0.63 mm.",
+        math:"d_{\\rm fixed}=\\frac{1000}{\\pi}\\left(\\frac{20}{140(1.20)}\\right)^2\\approx4.51"},
+    ],
+    verify:"Put 4.51 mm back into the original calibration. It gives about 22.09 MPa·√m, already above the screen. This calculation locates a model threshold only.",
+  },
   sections:[
     {title:'Name the defect and the loading mode',steps:[
         {text:'A smooth notch has a finite root radius. In linear elasticity a concentration factor Kₜ relates a specified local stress to a specified nominal stress. For an ellipse in a large plate, elongating the opening across the tensile load can make that concentration very large as the tip radius shrinks.'},
@@ -44,6 +59,16 @@ export default {
         {text:'At 4 mm depth the intensity is about 18.83 MPa·√m, below the criterion.'},
         {text:'At 4 mm the flaw has reached about 29% of the critical depth but about 54% of the critical intensity. The latter fraction equals the square root of the former for this constant Y. A linear extrapolation in depth would give an incorrect remaining size interval.'},
       ],check:'This describes an instantaneous fracture screen. The cycle count to reach the boundary requires a growth law and loading history.'},
+    {
+      title:"Do membrane and bending loads share a crack factor?",
+      prompt:"A synthetic edge-crack calibration uses one 5.00 mm flaw and linear elastic mode I loading. It gives Y = 1.10 for gross uniform tension and Y = 0.82 for gross outer-fiber bending stress at the flawed edge. Tension stays at 90 MPa while bending changes from −60 to +60 MPa. The crack stays open. Does the predicted peak reach an illustrative criterion of 19 MPa·√m?",
+      steps:[
+        {text:"The two stress distributions load the crack differently. Add the signed opening intensities for the same tip and depth.",math:"K=(1.10\\sigma_t+0.82\\sigma_b)\\sqrt{\\pi a},\\qquad a=0.005\\ \\mathrm m"},
+        {text:"Reverse the bending contribution while keeping the tensile term. Both endpoints remain positive. The peak falls slightly below the chosen criterion.",math:"K_{\\min}\\approx6.24,\\qquad K_{\\max}\\approx18.57\\quad(\\mathrm{MPa}\\sqrt{\\mathrm m})"},
+        {text:"Using the tension factor for all 150 MPa would predict a crossing. That shortcut treats a through-depth gradient as uniform stress.",math:"1.10(150)\\sqrt{\\pi(0.005)}\\approx20.68\\ \\mathrm{MPa}\\sqrt{\\mathrm m}"},
+      ],
+      check:"Average the two endpoints. The bending terms cancel, leaving 12.41 MPa·√m from tension alone. Neither a positive opening intensity nor a peak below the chosen limit rules out growth over many cycles.",
+    },
   ],
   practice:[
     {kind:'number',label:'Opening intensity',unit:'MPa·√m',value:17.47463,abs:0.01,slips:[

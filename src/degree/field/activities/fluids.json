@@ -1,0 +1,84 @@
+{
+  "activity": {
+    "course": "fluids",
+    "week": "05",
+    "companion": "06",
+    "title": "Can a single branch report the whole flow?",
+    "origin": "simulation",
+    "rig": "/lab/10-02",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Share to A",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "name": "Flow A",
+        "unit": "L/min",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "name": "Estimate from A",
+        "unit": "L/min",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "name": "A plus B",
+        "unit": "L/min",
+        "min": 0,
+        "max": 12
+      }
+    ],
+    "limit": 0.6,
+    "unit": "L/min",
+    "size": 4,
+    "decision": "Will doubling the flow in hose A report the total to within 0.6 L/min at each controller setting?",
+    "collect": "In the two-hose simulation set four different shares to A, including 50% and at least one change on either side. Record Flow A and double it as your estimate before adding Flow A and Flow B for a separate total.",
+    "hold": "Set supply flow to 12 L/min, hose A to 8 mm and hose B to 16 mm. Pause at 100% Run position. The two displayed branch flows should add to 12 L/min.",
+    "calculate": "Subtract the doubled reading from the branch sum. Find the largest absolute miss. The measured variable is volume per time in both branches.",
+    "interpret": "If any miss exceeds 0.6 L/min, restrict the shortcut to a narrower split range or retain the second reading. Explain why equal branch speeds would give a different test.",
+    "check": "For a fraction f sent to A, the signed miss is 12(1 − 2f) L/min. The limit permits 47.5% through 52.5%. Identify which whole-percent controls lie inside.",
+    "repeat": "Test adjacent settings at a boundary of the allowed range. Repeat one split with the bores interchanged and predict whether the velocities and the total respond alike.",
+    "limitation": "Flow controllers impose the split. Passive branches sharing a pressure drop would require a loss model before the division was known."
+  },
+  "example": {
+    "course": "fluids",
+    "origin": "synthetic",
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        12
+      ],
+      [
+        30,
+        3.6,
+        7.2,
+        12
+      ],
+      [
+        50,
+        6,
+        12,
+        12
+      ],
+      [
+        80,
+        9.6,
+        19.2,
+        12
+      ]
+    ],
+    "expected": [
+      12
+    ],
+    "outcome": "outside",
+    "note": "When A closes the estimate falls to zero. The other branch still carries the full 12 L/min. At 80% the shortcut overreports by 7.2 L/min."
+  }
+}

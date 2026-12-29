@@ -46,6 +46,16 @@ print(row)`,output:'[360, -480]',explain:'The two direction cosines have opposit
         {text:'The pin moves vertically by −360/720 = −0.50 mm, with zero horizontal displacement.'},
         {text:'Each bar shortens 0.30 mm and carries 300 N compression. Check the separate buckling requirement before choosing a real member.'},
       ],check:'Each bar pushes upward on the free node with component 300(0.6) = 180 N. Their sum balances the load.'},
+    {
+      title:"Which of three ties actually carries tension?",
+      prompt:"A free pin is connected to three fixed anchors by straight ties. Unit directions from anchors toward the pin are (1,0), (0,1) and (0.6,0.8). Each tie has stiffness 1000 N/mm in extension and carries no compression. With zero preload and a (+30,+120) N force on the pin, find the small displacement and identify the slack tie. Use the initial directions throughout.",
+      steps:[
+        {text:"First assume every tie carries tension. Add the direction outer products times their stiffnesses. Solving the tentative system gives a negative x displacement.",math:"1000\\begin{bmatrix}1.36&0.48\\\\0.48&1.64\\end{bmatrix}u=\\begin{bmatrix}30\\\\120\\end{bmatrix},\\qquad u=(-0.0042,0.0744)\\ \\mathrm{mm}"},
+        {text:"The horizontal tie would have to push. Remove its stiffness and balance forces with the two remaining directions. The diagonal must supply 30 N horizontally, so its tension is 50 N. Its vertical contribution leaves 80 N for the vertical tie."},
+        {text:"Convert tension to extension along each active axis, then solve for the pin coordinates.",math:"u_y=0.0800,\\qquad0.6u_x+0.8u_y=0.0500\\quad\\Rightarrow\\quad u_x\\approx-0.02333\\quad(\\mathrm{mm})"},
+      ],
+      check:"The horizontal projection remains negative after the second solve, and both retained tensions are positive. Their stiffness directions are independent. The two active ties store 4.45 N·mm, equal to half of the applied force dotted with the displacement.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed extension',unit:'mm',value:-0.08,abs:0.0005,slips:[

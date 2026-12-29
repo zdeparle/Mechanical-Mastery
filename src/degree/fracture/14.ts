@@ -46,6 +46,17 @@ export default {
 large = 0.8 * (1 - 0.90)
 print(round(small / (small + large), 3))`,output:'0.636',explain:'The miss is likelier for the smaller defect, but the initial evidence now gives the larger defect four times the weight.'}},
       ],check:'The numerical preference depends on the two-history assumption and the assigned prior weights. An omitted no-defect history or different access conditions would change it.'},
+    {
+      title:"Does the unload record fit the final crack map?",
+      prompt:"A simulated link’s last elastic unload removed 3.00 kN. Crosshead recovery was 0.225 ± 0.003 mm. Frame compliance lay between 0.012 and 0.014 mm/kN. For this link an independent calibration gives specimen compliance 0.045 + 0.0009a² in mm/kN for edge depth a from 0 to 6 mm. The crack remained open and stationary during unloading. A later fracture map places the last progressive front at 5.0 to 5.2 mm. Treat the bounds as independent. Could both records describe the same front?",
+      steps:[
+        {text:"Divide the recovery interval by the force change to get total compliance. The frame and link share load, so their displacement contributions add.",math:"C_{\\rm total}\\in[0.074,0.076]\\ \\mathrm{mm/kN}"},
+        {text:"Subtract the largest frame compliance at the low end and the smallest at the high end. Invert the increasing calibration on its positive branch.",math:"C_{\\rm link}\\in[0.060,0.064],\\qquad a=\\sqrt{\\frac{C_{\\rm link}-0.045}{0.0009}}\\ \\mathrm{mm}"},
+        {text:"The unload implies roughly 4.082 to 4.595 mm. Even the shallowest mapped front lies beyond it. If both records are valid for the same depth definition, the crack advanced after the unload.",math:"\\Delta a_{\\min}=5.0-\\sqrt{\\frac{0.064-0.045}{0.0009}}\\approx0.405\\ \\mathrm{mm}"},
+        {text:"The difference constrains growth between the records. It cannot distinguish one large excursion from many small cycles. A slipping grip would undermine the elastic compliance inference."},
+      ],
+      check:"Try the mapped lower limit directly. Even with the stiffest frame, a 5.0 mm front would give 0.2385 mm recovery. The recorded upper bound is only 0.228 mm.",
+    },
   ],
   practice:[
     {kind:'number',label:'Remaining-section demand',unit:'MPa',value:250,abs:0.1,slips:[

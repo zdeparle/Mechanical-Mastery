@@ -60,6 +60,17 @@ export default {
       {text:'The average flow over the interval is 40 N/mm. Multiply by 80 mm to find a net transfer of 3200 N.'},
       {text:'Equal sharing gives 1600 N per connector. Using 52 N/mm over the entire interval would instead give an upper estimate of 2080 N each.'},
     ],check:'Dividing the peak flow by the row count still has units of N/mm. A tributary length is necessary to find force.'},
+    {
+      title:"How much of a round bar exceeds the shear screen?",
+      prompt:"A solid circular beam has radius R = 20 mm and carries vertical shear 6π kN. Use the elementary horizontal-strip estimate VQ/(Ib) for the mean vertical shear stress across each chord. An illustrative screen flags strip averages above 18 MPa. Derive the profile and identify the flagged heights y measured from the centroid. Ignore concentrated-load regions.",
+      steps:[
+        {text:"Take the first moment of the area above the cut. At height z the chord width is twice the half-width of the circle.",math:"Q(y)=\\int_y^R 2z\\sqrt{R^2-z^2}\\,dz=\\tfrac23(R^2-y^2)^{3/2}"},
+        {text:"Divide by the local width before setting y near the boundary. Both Q and b approach zero there. Use the area moment about a diameter.",math:"b=2\\sqrt{R^2-y^2},\\quad I=\\pi R^4/4,\\quad \\tau(y)=\\frac{4V}{3\\pi R^2}\\left(1-\\frac{y^2}{R^2}\\right)"},
+        {text:"The area average is 15 MPa. The center strip reaches 20 MPa. Solving 20(1 − y²/400) > 18 gives |y| < √40 mm, about 6.325 mm on either side of the center."},
+        {text:"The profile estimates a width average. The variation of shear traction along any one chord would require a more detailed stress solution."},
+      ],
+      check:"Integrating the profile over the disk gives 20(A − I/R²) in newtons. For disk area A, I/R² = A/4 and the result is 15A = 6000π N, exactly the applied shear.",
+    },
   ],
   practice:[
     {kind:'number',prompt:'An isolated flange has area 480 mm². Its centroid is 35 mm above the neutral axis. The full section has I = 2.10 × 10⁶ mm⁴. Find the interface flow magnitude at V = −7500 N.',label:'Shear flow',unit:'N/mm',value:60,abs:.03,

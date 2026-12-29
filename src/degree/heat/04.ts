@@ -6,6 +6,21 @@ export default {
   question:'A long aluminum fin looks like extra cooling area. How much of that area operates near the base temperature?',
   goals:['Derive the one-dimensional fin equation from a slice balance.','Compute the heat rate and efficiency of a straight fin with an insulated tip.','Account for displaced base area and compare two fin designs.'],
   needs:['Series thermal resistances and convection.','Constant-coefficient second-order equations and hyperbolic functions.'],workshop:'11-02',
+  onPaper: {
+    after:"Compare the entire sink with the bare base",
+    title:"Can more fin length make up for a poor joint?",
+    ask:"A plate stays 36.0 K above air. Its only cooling path is a joint with resistance 2.00 K/W followed by a straight fin with an insulated tip. For this steady one-dimensional fin take m = 20.0 m⁻¹ and conductivity times cross-sectional area equal to 0.0200 W·m/K. Can any finite length remove at least 8.00 W? For a 50.0 mm fin, what joint resistance would meet that requirement?",
+    steps:[
+      {text:"The fin responds to the temperature of its own root. If the joint carries heat at rate Q, its temperature drop is QR. The fin sees only the remaining rise. Write G for fin conductance in W/K and L in meters.",
+        math:"G=0.400\\tanh(20L),\\qquad Q=G(36-QR)"},
+      {text:"Isolate Q. Even an infinitely long fin only approaches 0.400 W/K. For every finite length and the present joint, the heat rate stays strictly below the requirement.",
+        math:"Q=\\frac{36}{R+1/G}<\\frac{36}{2.00+2.50}=8.00\\ \\mathrm W"},
+      {text:"At 50.0 mm the fin alone gives about 0.30464 W/K. Requiring the whole thermal resistance to be at most 4.50 K/W sets the upper boundary for the joint.",
+        math:"R\\le\\frac{36}{8}-\\frac{1}{0.400\\tanh(1)}\\approx1.2174\\ \\mathrm{K/W}"},
+      {text:"A 1.20 K/W joint meets the target. With the original 2.00 K/W joint the same fin would remove only about 6.81 W."},
+    ],
+    verify:"At exactly 8.00 W with the original joint, 16 K is lost across the joint. That would leave just 20 K at the root, calling for the full limiting conductance of 0.400 W/K.",
+  },
   sections:[
     s('Balance a differential strip',
       t('A straight fin carries heat from its base at x = 0 toward a tip at x = L. Its sides release heat to a fluid at T∞. Let Ac be the cross section normal to conduction and P the perimeter exposed to convection. Assume uniform k, h and geometry with negligible lateral temperature variation.'),

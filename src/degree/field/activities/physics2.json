@@ -1,0 +1,70 @@
+{
+  "activity": {
+    "course": "physics2",
+    "week": "04",
+    "companion": "06",
+    "title": "A sensor with side-by-side dielectric patches",
+    "origin": "paper",
+    "analysis": "budget",
+    "columns": [
+      {
+        "name": "Relative permittivity",
+        "unit": "ratio",
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "name": "Patch area",
+        "unit": "cm²",
+        "min": 1,
+        "max": 4,
+        "step": 1
+      },
+      {
+        "name": "Capacitance per area",
+        "unit": "pF/cm²",
+        "min": 1.77,
+        "max": 5.31,
+        "step": 1.77
+      }
+    ],
+    "limit": 22,
+    "unit": "pF",
+    "size": 3,
+    "decision": "Can your three-region plate model stay within a 22 pF readout budget?",
+    "collect": "Sketch three neighboring rectangular regions between common plates. Assign each a whole area from 1 to 4 cm² and a relative permittivity of 1, 2 or 3. Let each material fill the gap over its own area. Use the model on paper only.",
+    "hold": "Keep the common separation at 0.50 mm and use ε₀ = 8.85 pF/m. Assume uniform fields in the three regions and ignore edge fields.",
+    "calculate": "Each square centimeter contributes 8.85 × 0.0001/0.00050 = 1.77 pF times the relative permittivity. Multiply by the patch areas and add. All three patches have the same voltage.",
+    "interpret": "A total over 22 pF exceeds this model budget. Identify which square centimeter would save most capacitance if its material changed to air.",
+    "check": "Divide the result by 1.77 times the total area in cm². The inferred effective relative permittivity must lie between the smallest and largest values used.",
+    "repeat": "Use a separate sketch with one 3 cm² patch and one 1 cm² patch of different materials. Move 1 cm² from the larger to the smaller. Keep the third patch unchanged and predict the change in capacitance.",
+    "limitation": "Layers stacked through the thickness would share charge in series. Side-by-side addition would then be inappropriate."
+  },
+  "example": {
+    "course": "physics2",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1,
+        2,
+        1.77
+      ],
+      [
+        2,
+        3,
+        3.54
+      ],
+      [
+        3,
+        1,
+        5.31
+      ]
+    ],
+    "expected": [
+      19.47
+    ],
+    "outcome": "within",
+    "note": "The three contributions total 19.47 pF. Moving one square centimeter from air to the highest-permittivity region adds 3.54 pF and crosses the budget."
+  }
+}

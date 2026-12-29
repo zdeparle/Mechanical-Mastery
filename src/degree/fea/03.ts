@@ -47,6 +47,17 @@ export default {
         {text:'The element force from its strain is 100 N. The left support reaction includes the applied left nodal load, giving −100 − 100 = −200 N.'},
         {text:'Exact section force is 2(100 − x) N, varying from 200 to zero. Integrating N/EA over the bar gives the same 0.100 mm end motion.'},
       ],check:'The constant element force is the average exact force. Mistaking it for the support force would halve the required reaction.'},
+    {
+      title:"A correct free-end displacement with the wrong load-point motion",
+      prompt:"An axial tie of length 400 mm and constant EA = 1.20 MN is fixed at x = 0 and free at the right end. A collar at x = 100 mm applies +1200 N along the tie. Model the entire tie with one linear element and a work-equivalent nodal load. Compare its right-end displacement and stored energy with the exact axial solution. Where would one extra node matter most?",
+      steps:[
+        {text:"At the collar the displacement interpolates with weights 0.75 and 0.25. Matching virtual work puts 900 N at the fixed end and 300 N at the free end."},
+        {text:"The one-element stiffness is 3000 N/mm. The right end moves 0.100 mm, but interpolation places the collar at one quarter of that motion.",math:"u_h(100)=0.0250\\ \\mathrm{mm},\\qquad U_h=\\tfrac12(1200)(0.0250)=15.0\\ \\mathrm{N\\,mm}"},
+        {text:"In the actual tie only the first 100 mm carries axial force. The rest translates without stretching. The collar and free end both move 0.100 mm.",math:"U=\\frac{1200^2(100)}{2(1200000)}=60.0\\ \\mathrm{N\\,mm}"},
+        {text:"Put a node at the collar. Two linear segments can represent the exact slope change and the corresponding jump in internal force."},
+      ],
+      check:"In the coarse model the fixed row gives reaction −300 − 900 = −1200 N. Equilibrium and even the remote displacement agree with the exact solution while the energy is four times too small.",
+    },
   ],
   practice:[
     reported({kind:'number',label:'Element strain',unit:'με',value:250,abs:0.2,slips:[

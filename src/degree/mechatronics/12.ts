@@ -52,6 +52,16 @@ export default {
 print(replay([(1,0),(0,1)]), replay([(1,1),(0,0)]))`,output:'Referenced Fault',explain:'The second branch is exclusive of the first. A newly armed state cannot process another event from the very same snapshot.'}},
         {text:'In the second record the next snapshot contains no new edges. The supervisor stays in Fault. An edge record alone cannot tell us whether the two input levels have returned low. Clearing input levels does not supply the missing order or grant a new origin.'},
       ],check:'A hardware event record with independently resolved timestamps could distinguish events that are inseparable at this sampling resolution.'},
+    {
+      title:"Can a later index pulse impersonate the first?",
+      prompt:"A simulated search arms at a switch edge, then advances at exactly 100 mm/s. The first index lies 4.70 to 5.30 mm ahead of the switch, inclusive. Later marks repeat every 8.00 mm. If the first pulse drops out, the next must never establish home. With instantaneous event timing and acceptance strictly before timeout, which timeout values accept every valid first pulse and reject every second pulse?",
+      steps:[
+        {text:"Measure elapsed time from arming. At 0.100 mm per ms, the first mark arrives from 47 to 53 ms. Equality belongs to the timeout transition, so 53 ms itself would reject a valid first mark."},
+        {text:"The next mark adds exactly one pitch of travel. Its earliest arrival combines that pitch with the shortest first-mark distance.",math:"t_{2,\\min}=\\frac{4.70+8.00}{0.100}=127\\ \\mathrm{ms}"},
+        {text:"The timeout may equal that earliest second arrival. A setting of 80 ms lies comfortably inside the feasible interval.",math:"53\\ \\mathrm{ms}<T_{\\rm out}\\le127\\ \\mathrm{ms}"},
+      ],
+      check:"A 130 ms timeout could accept a second mark at 127 ms and shift the reference by 8.00 mm. A slower search or delayed timestamps would change the arrival windows and require a fresh calculation.",
+    },
   ],
   practice:[
     {kind:'number',label:'Coordinate at rest',unit:'mm',value:1.7,abs:0.001,slips:[

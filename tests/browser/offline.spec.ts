@@ -5,6 +5,8 @@ const cases=[
   ['/lesson/11-03/text#case','details.worked-case[open] fieldset'],
   ['/reference','article a[href="/reference/06-03"]'],
   ['/courses/physics1/01','#problem-1 input'],
+  ['/courses/term-1/design','#A1 input'],
+  ['/courses/calc2/field-notes','#grid-a-0-0'],
   ['/courses/computing/14','.program button'],
   ['/courses/calc2/lab-01#record','#record table'],
   ['/courses/calc2/mid-a','button.primary'],

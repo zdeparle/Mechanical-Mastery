@@ -40,6 +40,16 @@ export default {
       {text:'For the larger principal stress, cos 2θ₁ = A/R = −0.6 and sin 2θ₁ = τ/R = +0.8. The doubled angle is in the second quadrant at 126.87°. The physical normal for +70 MPa is at 63.435°. The perpendicular normal at 153.435° carries −30 MPa.'},
       {text:'Substitution gives σₙ = 20 + 18 + 32 = 70 MPa and τₙₘ = 24 − 24 = 0. Using a single inverse tangent could have selected the smaller principal stress.'},
     ],check:'Including the out-of-plane zero leaves the largest spread unchanged because zero lies between −30 and +70 MPa.'},
+    {
+      title:"A traction report that cannot come from one stress tensor",
+      prompt:"An ideal plane-stress calculation gives traction (60, 20) MPa on the +x face and (50, 36) MPa on a face with unit normal (0.6, 0.8). Both vectors use the same global x,y basis at the same point. There are no body couples. Test consistency. If only the x component on the inclined face is suspect, repair it and find the signed shear there with the tangent rotated 90° counterclockwise from the normal.",
+      steps:[
+        {text:"The first measurement gives the first column of the stress matrix. Moment balance fixes the off-diagonal entry of the other column as well.",math:"\\boldsymbol\\sigma=\\begin{bmatrix}60&20\\\\20&s\\end{bmatrix}\\ \\mathrm{MPa}"},
+        {text:"The x traction on the inclined face is already determined. Changing s cannot make the reported 50 MPa correct. Use the trusted y reading to recover s.",math:"t_x=60(0.6)+20(0.8)=52,\\qquad 36=20(0.6)+0.8s\\quad\\Rightarrow\\quad s=30"},
+        {text:"Project the corrected traction onto the normal and tangent. The tangent points left and up, so the larger x component contributes negatively to the signed shear.",math:"\\sigma_n=0.6(52)+0.8(36)=60,\\quad \\tau_{nt}=-0.8(52)+0.6(36)=-20\\quad(\\mathrm{MPa})"},
+      ],
+      check:"For a symmetric stress tensor the x component on the inclined face equals the traction on the x face dotted with the inclined normal. That test also gives 52 MPa. The repaired components preserve the squared length, 52² + 36² = 60² + 20².",
+    },
   ],
   practice:[
     {kind:'number',label:'Normal stress',unit:'MPa',value:25,abs:.02,prompt:'A flat bar carries only σₓ = +100 MPa. A bonded seam runs at 30° to the x axis. Find the normal stress opening the seam.',

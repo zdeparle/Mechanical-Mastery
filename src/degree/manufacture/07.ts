@@ -45,6 +45,16 @@ export default {
 print(eligible[-1])`,output:'7',explain:'The range includes nine possible parts by wear. The dimensional condition removes parts eight and nine.'}},
         {text:'The seventh part measures 19.998 mm. The eighth reaches 20.001 mm. Diameter limits the run even though the tool has cutting life left.'},
       ],check:'Merely dividing the clearance by the slope counts elapsed intervals. The first part already exists before the first increment.'},
+    {
+      title:"How many parts can share one edge across two speeds?",
+      prompt:"Each pump sleeve uses one tool edge for 45 s at 100 m/min and then 30 s at 150 m/min. Life to a fixed wear limit is 36 cutting minutes at 100 m/min. Use Taylor exponent n = 1/3. For this estimate assume the fractions of life spent at each speed add, regardless of order. No edge changes are allowed within a part. How many complete sleeves fit the wear budget?",
+      steps:[
+        {text:"The Taylor relation gives different time budgets for the two parts of the cycle. A minute at the higher speed consumes more of the edge.",math:"T_{150}=36(100/150)^3=\\frac{32}{3}\\ \\mathrm{min}"},
+        {text:"Charge each segment against its own budget. The shorter high-speed segment contributes the greater share of wear.",math:"d=\\frac{0.75}{36}+\\frac{0.50}{32/3}=\\frac1{48}+\\frac3{64}=\\frac{13}{192}"},
+        {text:"Take whole completed sleeves. Fourteen fit, and a fifteenth would cross the wear limit. A speed change that alters the wear mechanism could defeat the additive model.",math:"14d\\approx0.948,\\qquad 15d\\approx1.016"},
+      ],
+      check:"Express the cycle entirely as time at 100 m/min. The 30 s segment costs 101.25 equivalent seconds, making 146.25 s per sleeve against 2160 s available.",
+    },
   ],
   practice:[
     {kind:'number',label:'Predicted life',unit:'min',value:16.384,abs:0.01,slips:[

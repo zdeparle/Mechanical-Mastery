@@ -40,6 +40,16 @@ export default {
       {text:'The lug carries the full load through 16 × 12 mm². Each cheek carries half through 16 × 5 mm².',math:String.raw`p_{\rm lug}=104.17\,\mathrm{MPa},\qquad p_{\rm cheek}=125.0\,\mathrm{MPa}`},
       {text:'The thinner cheeks have higher bearing demand despite carrying less force individually. Their combined thickness is less than the lug thickness.'},
     ],check:'The pin shear estimate omits bending from separation of load paths. A large gap between cheeks would make that omission more important.'},
+    {
+      title:"What a centered pull hides at the grip",
+      prompt:"A test strip is 30 mm wide and 4 mm thick. Across a cut close to the grip the only traction is normal tension, uniform through thickness and varying across the width as σ(y) = C[1 + (y/15)²], with y in mm from the center. The resultant is 12 kN. Does the field stay below a local limit of 125 MPa? Could a force and moment balance alone establish that?",
+      steps:[
+        {text:"The average over the full section is 100 MPa. To fit the actual field, integrate over strips of area 4 dy. The squared term has mean 1/3 across the full width.",math:"12000=4C\\int_{-15}^{15}\\left(1+\\frac{y^2}{225}\\right)dy=160C"},
+        {text:"The stress is lowest at the center and highest at the two edges. The edge value exceeds the specified local limit.",math:"C=75\\ \\mathrm{MPa},\\qquad \\sigma(\\pm15)=150\\ \\mathrm{MPa}"},
+        {text:"Equal strips at +y and −y produce opposite moments of equal magnitude. The through-thickness symmetry cancels the other bending moment. A uniform 100 MPa field has the same force and moments and would pass the limit. Distinguishing the two requires local information."},
+      ],
+      check:"Each half of the strip carries 6 kN by symmetry. The constant stress term contributes 9 kN over the whole width and the quadratic part adds the missing 3 kN.",
+    },
   ],
   practice:[
     {kind:'number',label:'Average tensile stress',unit:'MPa',value:80,abs:0.1,

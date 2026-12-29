@@ -1,0 +1,74 @@
+{
+  "activity": {
+    "course": "machine",
+    "week": "06",
+    "companion": "06",
+    "title": "Does changing the load split preserve clamp force?",
+    "origin": "simulation",
+    "rig": "/lab/08-03",
+    "analysis": "gain",
+    "columns": [
+      {
+        "name": "External pull",
+        "unit": "kN",
+        "min": 0,
+        "max": 32,
+        "step": 0.5
+      },
+      {
+        "name": "A clamp at C = 0.20",
+        "unit": "kN",
+        "min": 0,
+        "max": 12
+      },
+      {
+        "name": "B clamp at C = 0.40",
+        "unit": "kN",
+        "min": 0,
+        "max": 12
+      }
+    ],
+    "limit": 1,
+    "unit": "kN",
+    "size": 4,
+    "decision": "Does increasing bolt load fraction from 0.20 to 0.40 add at least 1 kN of remaining clamp at every load you test?",
+    "collect": "Choose four external pulls from 0 to 32 kN in the simulated joint. Which value of C reaches separation first? At each pull record Remaining clamp for the two bolt load fractions at the end of the ramp.",
+    "hold": "Keep initial preload at 12 kN. Compare the same concentric pull in each pair. Treat the two fractions as model parameters.",
+    "calculate": "Take B minus A. Use the smallest paired gain to check the claim. A zero reading for clamp means the interface cannot provide compressive reaction in that state.",
+    "interpret": "If the minimum is below 1 kN, locate the load interval where a benefit remains. Inspect bolt tension too, since more retained clamp can accompany a larger tensile load.",
+    "check": "Separation occurs at 12/(1 − C) kN, giving 15 and 20 kN. Past both thresholds the clamp gain must vanish. Before either threshold it equals 0.20 times the pull.",
+    "repeat": "Add trials just below and just above 15 kN. Identify the pull giving the largest clamp difference using the slopes on each side.",
+    "limitation": "This ideal concentric spring model omits prying and local opening. The comparison does not qualify a physical fastener or prescribe an assembly setting."
+  },
+  "example": {
+    "course": "machine",
+    "origin": "synthetic",
+    "rows": [
+      [
+        4,
+        8.8,
+        9.6
+      ],
+      [
+        8,
+        5.6,
+        7.2
+      ],
+      [
+        16,
+        0,
+        2.4
+      ],
+      [
+        22,
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      0
+    ],
+    "outcome": "outside",
+    "note": "The 22 kN pair has no clamp left. At 16 kN the gain is 2.4 kN, already below its 3 kN peak at the first separation."
+  }
+}

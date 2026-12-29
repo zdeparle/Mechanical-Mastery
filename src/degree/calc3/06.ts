@@ -17,6 +17,20 @@ export default {
     'Use a one-variable derivative to check an interval, including its endpoints.',
   ],
   workshop: '02-04',
+  onPaper: {
+    after:"Ask where a competing move is allowed",
+    title:"Align one fixture to two inspection heads",
+    ask:"A fixture can be set anywhere in 0 ≤ x ≤ 3 and −1 ≤ y ≤ 1, with coordinates in mm. Two inspection heads have dimensionless blur penalties x² + y² and 4[(x − 3)² + y²] for these numerical coordinates. Minimize the larger penalty. Prove global optimality and explain why setting the gradient of each penalty to zero separately misses the answer.",
+    steps:[
+      {text:"Any feasible point with nonzero y can move to the centerline at the same x. Both penalties strictly decrease. This rules out the upper and lower edges as well as every other point off the centerline."},
+      {text:"On the centerline the first penalty increases and the second decreases. The larger one decreases up to their crossing and increases after it. Both distances are nonnegative, so take positive square roots.",
+        math:"x^2=4(3-x)^2\\quad\\Longrightarrow\\quad x=2(3-x)=2"},
+      {text:"At (2, 0) the peak penalty is 4. A small move left makes the second head worse, and a move right makes the first worse. The controlling head switches at a corner in the objective.",
+        math:"f_{\\rm peak}'(2^-)=-8,\\qquad f_{\\rm peak}'(2^+)=4"},
+      {text:"Each head alone prefers its own center. Those two settings yield peak penalties of 36 and 9, respectively."},
+    ],
+    verify:"A peak penalty below 4 would require distances strictly below 2 mm and 1 mm from centers 3 mm apart. The triangle inequality rules this out, even if the fixture could leave its box.",
+  },
   sections: [
     {
       title: 'Ask where a competing move is allowed',

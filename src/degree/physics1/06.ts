@@ -10,6 +10,22 @@ export default {
   ],
   needs:['Net work and kinetic energy','First and second derivatives and the meaning of a local minimum','Normal acceleration on a circular path','At the top of a circular arc, which way is inward? The center is below the particle. A normal force from a surface underneath points outward there.'],
   workshop:'10-04',
+  onPaper: {
+    after:"What the slope says about force",
+    title:"When one spring gives two resting positions",
+    ask:"A slider moves without friction on a horizontal line. A pin-ended ideal spring connects it to an anchor a distance h > 0 directly above x = 0. The spring can extend and compress axially without buckling. Its natural length is L = 0.50 m and its stiffness is 120 N/m. Derive the horizontal force. As h passes from 0.40 to 0.60 m, how do the equilibria and their stability change? Resolve the case h = L.",
+    steps:[
+      {text:"The guide carries the vertical reaction. Only the spring energy changes with x. Differentiate its actual length as well as its extension.",
+        math:"\\ell=\\sqrt{x^2+h^2},\\quad U=\\tfrac12 k(\\ell-L)^2,\\quad F_x=-k(\\ell-L)x/\\ell"},
+      {text:"The center is always an equilibrium. When h < L there are two additional positions with zero spring extension. At h = 0.40 m they are x = ±0.30 m. Each is a strict minimum of the energy.",
+        math:"x_\\pm=\\pm\\sqrt{L^2-h^2}"},
+      {text:"At the center the energy curvature switches sign. It is −30 N/m at 0.40 m and +20 N/m at 0.60 m. The center changes from unstable to stable as the two off-center positions merge with it.",
+        math:"U''(0)=k(1-L/h)"},
+      {text:"At h = L the curvature vanishes. Rationalize the length change. Any nonzero displacement raises the energy above zero, proving stability even though the linear restoring stiffness is zero.",
+        math:"U(x)=\\frac{kx^4}{2(\\sqrt{x^2+L^2}+L)^2}"},
+    ],
+    verify:"At h = 0.40 m the center stores 0.60 J while the two side minima store zero. At h = 0.60 m the spring is stretched everywhere, so its horizontal component always points back toward the center for nonzero x.",
+  },
   sections:[
     {title:'Keep a ledger for the chosen system',steps:[
       {text:'A raised mass and Earth store gravitational potential energy together. A compressed spring stores elastic energy. For a conservative interaction the work between two points is independent of path. Define the change in potential energy as the negative of that work.',math:String.raw`U_B-U_A=-\int_A^B\mathbf F_c\cdot d\mathbf r`},

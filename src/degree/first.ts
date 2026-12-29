@@ -39,6 +39,13 @@ export function practiceEntry(db:Book,key:string):Entry<Work>|undefined{
   }
   return {...row,at:Math.max(row.at,receipt.at),value:{...current,...answer,tries:1}}
 }
+export function practiceTime(db:Book,key:string,row=practiceEntry(db,key)){
+  const work=row?.value
+  if(!row||!work?.tries)return -1
+  if(work.checkedAt!==undefined)return Math.min(row.at,work.checkedAt)
+  const first=work.tries===1?db.entry<FirstAnswer>(firstKey(key)):undefined
+  return first?.value?.submitted===work.submitted?Math.min(row.at,first.at):row.at
+}
 export function practiceWork(db:Book,key:string){
   return practiceEntry(db,key)?.value??undefined
 }

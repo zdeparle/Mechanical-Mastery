@@ -13,6 +13,7 @@ export const groups={
   lab:'Investigations',
   project:'Extended problems',
   linked:'Across courses',
+  recall:'Memory practice',
   formula:'Formula problems'
 }
 export type Group=keyof typeof groups
@@ -21,6 +22,7 @@ export function groupFor(row:WeeklyRecord,key:Group){
     case 'all':return true
     case 'unfinished':return row.set.tried<row.set.total
     case 'linked':return row.links.length>0
+    case 'recall':return row.memory.length>0
     case 'formula':return !!row.formula
     case 'first':return !!(row.links.some(q=>q.first<q.checked)||row.formula?.submitted&&row.formula.revisit||row.set.missed+row.set.guided||row.lab&&(row.lab.questions.missed+row.lab.questions.guided)||row.pair&&row.pair.first<row.pair.checked)
     case 'edit':return row.links.some(q=>q.editing)||!!(row.formula?.submitted&&row.formula.editing)||row.set.items.some(q=>q.editing)||!!row.lab?.questions.items.some(q=>q.editing)
@@ -31,6 +33,34 @@ export function groupFor(row:WeeklyRecord,key:Group){
 }
 export const quantity=(n:number,singular:string,plural=singular+'s')=>n+' '+(n===1?singular:plural)
 export const paperName=(form:string)=>(form.startsWith('mid')?'Midterm ':'Final ')+form.slice(-1).toUpperCase()
+/** Return to the section that actually accepts the next piece of work.
+ * Keep an investigation's initial prediction distinct from a held-out trial. */
+export function labDraft(row:WeeklyRecord){
+  const lab=row.lab
+  if(!lab||lab.at<0)return
+  if(lab.predictionDraft)return {at:lab.at,action:'Continue your prediction',path:lab.path+'#prediction',
+    reason:lab.title+' · Finish your prediction before opening the observations.'}
+  const edit=lab.questions.items.filter(i=>i.editing&&!lab.reserved.includes(i.number))
+    .sort((a,b)=>b.touchedAt-a.touchedAt)[0]
+  if(lab.pending&&(!edit||lab.pending.at>edit.touchedAt))return {...lab.pending,action:'Continue the forecast',
+    reason:lab.title+' · Check your prediction before revealing the next measurements.'}
+  if(edit)return {at:edit.touchedAt,action:'Open week '+row.row.id+' investigation, problem '+edit.number,
+    path:edit.path,reason:'Your investigation has an unchecked change. Revisit the data and check your answer.'}
+}
+export function labStep(row:WeeklyRecord){
+  const lab=row.lab
+  if(!lab||lab.at<0)return
+  const draft=labDraft(row)
+  if(draft)return draft
+  const available=lab.questions.items.filter(i=>!i.tried&&!lab.reserved.includes(i.number))
+  const unanswered=available.find(i=>i.opened)??available[0]
+  const start={at:lab.at,action:'Continue the week '+row.row.id+' investigation'}
+  if(unanswered)return {...start,path:unanswered.path,reason:lab.title+' · Problem '+unanswered.number+' is still unchecked.'}
+  if(lab.hasTrial)return {...start,path:lab.path+'#forecast',
+    reason:lab.title+' · Predict the result, then open the next trial to check your reasoning.'}
+  if(!lab.report)return {...start,path:lab.path+'#report',
+    reason:lab.title+' · Compare the observations with your prediction in the report.'}
+}
 export function nextStep(book:CourseRecord){
   const paper=book.active[0]
   if(paper)return {action:'Resume '+paperName(paper.form),path:resume(paper),
@@ -38,10 +68,12 @@ export function nextStep(book:CourseRecord){
   if(book.ready)return {action:'Practice from memory',path:reviewPath(book.c.id),
     reason:quantity(book.ready,'question')+(book.ready===1?' is':' are')+' ready for this subject. Try one before reopening the lesson.'}
   for(const row of book.rows){
-    for(const group of [row.set,row.lab?.questions]){
-      const edit=group?.items.find(q=>q.editing)
-      if(edit)return {action:'Open week '+row.row.id+(group===row.set?'':' investigation')+', problem '+edit.number,
-        path:edit.path,reason:'You have an unchecked change. Compare it with the question before submitting it.'}
+    const edit=row.set.items.find(q=>q.editing)
+    if(edit)return {action:'Open week '+row.row.id+', problem '+edit.number,
+      path:edit.path,reason:'You have an unchecked change. Compare it with the question before submitting it.'}
+    if(row.lab?.questions.items.some(q=>q.editing)){
+      const draft=labDraft(row)
+      if(draft)return draft
     }
   }
   const link=book.connected.filter(q=>q.editing).sort((a,b)=>b.at-a.at)[0]
@@ -67,7 +99,7 @@ export function nextStep(book:CourseRecord){
       reason:openPair.row.title+' · Try the other question about this machine, then compare your models.'}
   }
   const inProgress=book.rows.flatMap(r=>[
-    ...(r.lab?.pending?[{...r.lab.pending,action:'Continue the forecast',reason:r.lab.title+' · Check your prediction before revealing the next measurements.'}]:[]),
+    ...(r.lab?[labStep(r)].filter((e):e is NonNullable<typeof e>=>!!e):[]),
     ...(r.pair?.pending?[{...r.pair.pending,action:'Continue the two-part problem',reason:r.pair.title+' · Reopen the case where you left it.'}]:[])
   ]).sort((a,b)=>b.at-a.at)[0]
   const latest=book.rows.filter(r=>r.set.tried>0).sort((a,b)=>b.set.at-a.set.at||b.row.id.localeCompare(a.row.id))[0]
@@ -119,9 +151,8 @@ export function problemLabel(item:WeeklyRecord['set']['items'][number]){
     item.outcome==='miss'?'Incorrect without help':item.usedHelp?'Help opened':item.editing?'Draft':'Untried'
   return label+(item.tried&&item.editing?' · Unchecked edit':'')
 }
-export function description(record:CourseRecord){
+export function description(record:CourseRecord,next=nextStep(record)){
   const {c,set,rows,checks}=record
-  const next=nextStep(record)
   const lines=[
     'Mechanical Mastery · Term '+c.term,c.title,'',
     'Weekly problems · '+set.tried+' of '+set.total+' checked',
@@ -131,7 +162,7 @@ export function description(record:CourseRecord){
     'Writing · '+record.written+' assignments started, '+record.revised+' changed after review, '+record.flagged+' points flagged.',
     'Recall · '+record.returned+' answered, '+record.skipped+' skipped, '+record.ready+' ready.',
     'Prerequisites · '+checks.filter(r=>r.tried).length+' of '+checks.length+' answered, '+checks.filter(r=>r.skipped).length+' skipped.',
-    entryPath(c.id),'','Next · '+next.action,next.path,next.reason,'',
+    entryPath(c.id),'','Next · '+next.action,next.path.includes('?paper=')?href(c.id)+'#exams':next.path,next.reason,'',
     'Count each problem once. A correction leaves the original outcome intact. Written work is self-assessed.'
   ]
   for(const r of rows){

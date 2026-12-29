@@ -43,6 +43,17 @@ export default {
       {text:'Solving the equality gives a critical half-length of 0.00884 m, or about 17.68 mm total length.'},
       {text:'Doubling the applied stress would reduce the predicted critical length to one quarter if the geometry and elastic assumptions remained valid.'},
     ],check:'The current crack length is smaller than the calculated critical length. No growth rate or inspection interval follows from that comparison.'},
+    {
+      title:"Can a smaller return load be worse for a tie?",
+      prompt:"A smooth uncracked tie cycles in tension to a fixed peak of 210 MPa. Its adjustable lower stress is nominally b, with possible values from b − 15 to b + 15 MPa. Keep all actual lower stresses between zero and the peak. Use a nominal yield limit of 260 MPa and an illustrative Goodman screen with fully reversed strength 90 MPa at the target life and ultimate strength 450 MPa. Find the lowest b that passes both screens for every permitted error. Would 100 MPa suffice?",
+      steps:[
+        {text:"Call the actual lower stress s. Holding the peak fixed makes a smaller s reduce the mean while increasing the amplitude by exactly the same amount.",math:"\\sigma_m=(210+s)/2,\\qquad \\sigma_a=(210-s)/2"},
+        {text:"Insert both terms in the target-life relation. The smaller strength in the amplitude denominator gives that increase more weight than the fall in mean.",math:"U=\\frac{210-s}{180}+\\frac{210+s}{900}=1.4-\\frac{s}{225}\\le1"},
+        {text:"The lower stress must be at least 90 MPa. Its smallest possible value is b − 15, so the least permissible nominal setting is 105 MPa. Its actual range is 90 to 120 MPa. The fixed peak stays below the yield limit."},
+        {text:"At b = 100 MPa, a lower stress of 85 MPa is possible. It gives U ≈ 1.022. This nominal setting fails the model even though the peak stress never changes."},
+      ],
+      check:"At the limiting cycle of 90 to 210 MPa the amplitude is 60 MPa and the mean is 150 MPa. The fractions 60/90 and 150/450 add to one. This target-life screen supplies no crack-growth prediction.",
+    },
   ],
   practice:[
     {kind:'number',label:'Von Mises stress',unit:'MPa',value:120,abs:.02,prompt:'A plane stress state has σₓ = 120 MPa, σᵧ = 60 MPa and τₓᵧ = 20√3 MPa. Compute the von Mises equivalent stress.',

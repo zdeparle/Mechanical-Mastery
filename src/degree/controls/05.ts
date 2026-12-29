@@ -16,6 +16,22 @@ export default {
     'Form a characteristic polynomial from a feedback connection.',
     'Factor low-degree polynomials and distinguish complex roots by their real parts.',
   ],
+  onPaper: {
+    after:"Handle special rows and stricter decay requirements",
+    title:"A stability window with two oscillatory edges",
+    ask:"Which positive settings a give strict stability for the normalized characteristic polynomial s⁴ + 4s³ + 6s² + as + 8? A drive is specified at a = 12 with an inclusive variation of ±4. Decide whether that entire range qualifies. Assume the polynomial includes every mode.",
+    steps:[
+      {text:"Form the Routh array, initially assuming nonzero pivots. The coefficient a affects two successive first-column tests.",
+        math:"\\begin{array}{c|ccc}s^4&1&6&8\\\\s^3&4&a&0\\\\s^2&b&8&0\\\\s^1&(ab-32)/b&0&0\\\\s^0&8&0&0\\end{array}"},
+      {text:"The first entry of the third row is b = (24 − a)/4. Require b positive before multiplying the next condition by it.",
+        math:"ab>32\\quad\\Longrightarrow\\quad a(24-a)>128"},
+      {text:"The quadratic must be negative, which selects the interval between its roots. There b is positive.",
+        math:"(a-8)(a-16)<0\\quad\\Longrightarrow\\quad 8<a<16"},
+      {text:"At a = 24 the isolated zero pivot needs a separate check. Replacing b by a small positive ε makes the next entry 24 − 32/ε negative. No extra stable setting appears."},
+      {text:"Every interior setting of the proposed range qualifies. At 8 and 16 the entire s row vanishes. The factors below reveal the undamped motion at each limit."},
+    ],
+    verify:"At a = 8 the polynomial factors as (s² + 2)(s + 2)². At a = 16 it is (s² + 4)(s² + 4s + 2). Undamped pairs appear at different frequencies on the two edges.",
+  },
   sections: [
     {
       title: 'Specify which stability question matters',

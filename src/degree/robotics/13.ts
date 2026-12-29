@@ -43,6 +43,17 @@ print(round(dx, 2), round(dy, 2))`,output:'-2.5 49.92',explain:'Lateral displace
         {text:'The midpoint lateral displacement is about 2.005(1 − cos 0.020)/0.020 = 0.02005 m.'},
         {text:'A tool centered 0.60 m forward adds 0.60 sin 0.020 ≈ 0.0120 m of lateral shift. Combined lateral error is about 32.05 mm.'},
       ],check:'With a pure translation and no yaw drift both the base and tool would share the same lateral error. The difference here is a direct orientation effect.'},
+    {
+      title:"The slowest a camera can move during a turn",
+      prompt:"A differential-drive base turns counterclockwise at 0.800 rad/s with no slip. Track width is 0.400 m. Each wheel’s signed ground speed is limited to ±0.420 m/s. A camera is fixed 0.150 m forward and 0.350 m left of the axle midpoint. Choose midpoint forward speed to minimize the camera’s instantaneous ground speed. Can the camera stay at or below 0.121 m/s? Also check yaw rate 0.750 rad/s.",
+      steps:[
+        {text:"Take +x forward and +y left. The camera’s rotation about the midpoint gives a backward component and a leftward component. Only the former can be canceled by forward travel.",math:"v_C=(v-0.350\\omega,\\ 0.150\\omega)"},
+        {text:"With ω = 0.800, ideal cancellation needs v = 0.280 m/s. The right wheel would travel at 0.440 m/s. Intersect the two wheel limits to get the actual range.",math:"|v\\pm0.200\\omega|\\le0.420\\quad\\Rightarrow\\quad-0.260\\le v\\le0.260\\ \\mathrm{m/s}"},
+        {text:"Choose the closest feasible speed, 0.260 m/s. The camera velocity is (−0.020,0.120) m/s. Its magnitude is about 0.12166 m/s, just above the limit."},
+        {text:"At 0.750 rad/s, v = 0.2625 m/s cancels the backward component. The wheel speeds are 0.4125 and 0.1125 m/s. Camera speed falls to 0.1125 m/s."},
+      ],
+      check:"At the first optimum the midpoint turns about a point 0.325 m to its left. The camera’s distance to this point is √(0.150² + 0.025²) m. Multiplying by yaw rate recovers the same minimum speed.",
+    },
   ],
   practice:[
     {kind:'number',label:'Yaw rate',unit:'rad/s',value:0.5,abs:0.001,slips:[

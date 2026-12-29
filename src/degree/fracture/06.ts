@@ -44,6 +44,16 @@ export default {
         {text:'Removing the inner pair leaves −100 to +100 and back. The outer cycle has amplitude 100 MPa and zero mean.'},
         {text:'Damage per block is 1/20000 + 1/500000 = 0.000052. The reference index reaches one at about 19231 equivalent blocks.'},
       ],check:'The inner range is 40 MPa. Treating that range as an amplitude would require a different and potentially much shorter life datum.'},
+    {
+      title:"Which displacement belongs to the strain loop?",
+      prompt:"A fully reversed coupon test gives a stabilized crosshead travel range of 0.108 mm and a force range of 6.00 kN, with coincident extrema. Fixture compliance is 0.004 mm/kN in series with a uniform 12 mm gauge length of area 12 mm² and E = 200 GPa. Ignore other motion. Estimate cycles to initiation if the fitted plastic strain amplitude equals 0.18 divided by the square root of twice the cycle count.",
+      steps:[
+        {text:"Subtract elastic fixture travel from the full displacement range. Divide the remaining range by twice the gauge length to get total strain amplitude.",math:"\\varepsilon_a=\\frac{0.108-0.004(6)}{2(12)}=0.00350"},
+        {text:"Remove the specimen’s own elastic strain amplitude as a separate term. Force amplitude is half the recorded range.",math:"\\varepsilon_{a,e}=\\frac{3000/12}{200000}=0.00125,\\qquad \\varepsilon_{a,p}=0.00225"},
+        {text:"The fitted strain uses reversals. Solve for twice the cycle count before reporting cycles.",math:"2N=\\left(\\frac{0.18}{0.00225}\\right)^2=6400,\\qquad N=3200\\ \\mathrm{cycles}"},
+      ],
+      check:"Rebuild the measured range. Fixture motion contributes 0.024 mm, specimen elasticity 0.030 mm and plastic strain 0.054 mm. Assigning fixture motion to the coupon would cut the inferred life to about 1534 cycles.",
+    },
   ],
   practice:[
     {kind:'number',label:'Plastic strain amplitude',unit:'%',value:0.3,abs:0.001,slips:[

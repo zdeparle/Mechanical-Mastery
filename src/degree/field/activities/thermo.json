@@ -1,0 +1,84 @@
+{
+  "activity": {
+    "course": "thermo",
+    "week": "09",
+    "companion": "05",
+    "title": "Can the external heat meters close the cycle?",
+    "origin": "simulation",
+    "rig": "/lab/09-04",
+    "analysis": "balance",
+    "columns": [
+      {
+        "name": "Heat recovered",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      {
+        "name": "Heat from hot side",
+        "unit": "J",
+        "min": 0,
+        "max": 500
+      },
+      {
+        "name": "Heat to cold side",
+        "unit": "J",
+        "min": 0,
+        "max": 500
+      },
+      {
+        "name": "Net work",
+        "unit": "J",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "limit": 0.001,
+    "unit": "J",
+    "size": 4,
+    "decision": "Do the two external heat totals alone account for the simulated cycle work to within 0.001 J?",
+    "collect": "Choose four heat recovery settings in the closed-cycle simulation, including 0% and 100%. Record the three readings labeled per cycle. Keep the four decimal places shown. Use heat rejected and work delivered as positive amounts.",
+    "hold": "Use reservoirs at 600 K and 300 K with a volume ratio of 2. The gas and the internal store return to their original states every cycle.",
+    "calculate": "Subtract heat rejected and net work from heat supplied. Find the largest absolute remainder. A cycle total and an in-progress reading cover different intervals.",
+    "interpret": "Small remainders support leaving recovered heat inside the system boundary. If a row misses the limit, first inspect signs, transcription and which readings cover a full cycle.",
+    "check": "The net work should also equal 0.050 × 8.31446 × (600 − 300) × ln 2 J, about 86.45 J. Changing recovery alters the external heat requirement without changing that area in the pressure-volume plane.",
+    "repeat": "Pick a fifth recovery setting independently. Predict whether work, heat input or both will change, then check the reading.",
+    "limitation": "This closed ledger does not establish power output. No cycle time or heat-transfer rate has been measured."
+  },
+  "example": {
+    "course": "thermo",
+    "origin": "synthetic",
+    "rows": [
+      [
+        0,
+        484.6867,
+        398.2395,
+        86.4472
+      ],
+      [
+        25,
+        406.7387,
+        320.2915,
+        86.4472
+      ],
+      [
+        75,
+        250.8425,
+        164.3953,
+        86.4472
+      ],
+      [
+        100,
+        172.8944,
+        86.4472,
+        86.4472
+      ]
+    ],
+    "expected": [
+      0
+    ],
+    "outcome": "within",
+    "note": "The three displayed totals close at every selected recovery. Heat required from the hot side falls while net work stays fixed."
+  }
+}

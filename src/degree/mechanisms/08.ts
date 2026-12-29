@@ -60,6 +60,17 @@ export default {
         {text:'At full preload the predicted drive torque is limited to 4.375 N·m. The shortfall is 0.625 N·m.'},
         {text:'The required preload at impending slip would be 400 N. A different material or radius could also alter the required force.'},
       ],check:'At fixed torque a larger wheel reduces tangential demand but increases peripheral speed at a given rpm.'},
+    {
+      title:"A fine adjustment with two sliding threads",
+      prompt:"One shaft is fixed axially and carries two square-thread sections of the same hand. Nuts A on the right and B on the left cannot rotate. Positive shaft rotation moves both right, by 6 mm per turn for A and 5 mm for B. A constant 1000 N tension between the nuts pulls them together. Both mean thread radii are 10 mm and the sliding friction coefficient is 0.10. Neglect collar losses and inertia. Find the positive driving torque at steady speed and the efficiency for increasing the separation.",
+      steps:[
+        {text:"The useful extension is only 1 mm per turn. Nut A moves against the pull, while B moves with it. Use the raising relation at A and the lowering relation at B, both signed in the actual drive direction.",math:"\\tan\\lambda_A=6/(20\\pi),\\quad\\tan\\lambda_B=5/(20\\pi),\\quad\\phi=\\tan^{-1}(0.10)"},
+        {text:"The pull on B assists its translation, but its lead angle is smaller than the friction angle. The shaft still supplies positive torque at B. Each load times its mean radius is 10 N·m.",math:"T_A=10\\tan(\\phi+\\lambda_A)\\approx1.974\\ \\mathrm{N\\,m},\\qquad T_B=10\\tan(\\phi-\\lambda_B)\\approx0.203\\ \\mathrm{N\\,m}"},
+        {text:"Sum the unrounded torques. The input is about 2.176 N·m and the shaft supplies about 13.67 J per turn. Only 1.00 J goes into separating the nuts against tension.",math:"\\eta=\\frac{1000(0.006-0.005)}{2\\pi(T_A+T_B)}\\approx0.0731"},
+        {text:"The efficiency is about 7.31%. The fine motion comes from the difference of the leads. Friction acts over the sliding motion at both interfaces."},
+      ],
+      check:"Set friction to zero. The torque at B becomes negative and the two torques sum to 1000(0.006 − 0.005)/(2π) N·m. One turn then costs exactly 1 J, matching the useful work.",
+    },
   ],
   practice:[
     {kind:'number',label:'Tension difference',unit:'N',value:150,abs:0.1,slips:[

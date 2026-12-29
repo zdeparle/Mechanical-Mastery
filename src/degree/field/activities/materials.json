@@ -1,0 +1,64 @@
+{
+  "activity": {
+    "course": "materials",
+    "week": "06",
+    "companion": "03",
+    "title": "How representative is one row of a phase map?",
+    "origin": "paper",
+    "analysis": "spread",
+    "columns": [
+      {
+        "name": "Dark cells",
+        "unit": "cells",
+        "min": 0,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "Dark fraction",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "step": 12.5
+      }
+    ],
+    "limit": 25,
+    "unit": "percentage points",
+    "size": 4,
+    "decision": "Do the four row percentages stay within 25 percentage points of one another?",
+    "collect": "Draw a fictional phase map with four rows and eight equal square cells per row. Fill 12 cells in any pattern. Leave all other cells blank. Count the filled cells separately in each row.",
+    "hold": "A filled square represents one pure phase across that whole cell. Treat all squares as equal in area. Do not use partial shading.",
+    "calculate": "Turn each row count into 100 × count / 8 percent. Compare the largest percentage with the smallest by subtraction. The difference is in percentage points.",
+    "interpret": "A spread above 25 points rejects a single-row method for this map. Even a small spread cannot establish a phase mass fraction.",
+    "check": "Count by column and pool all 32 cells. The overall dark fraction must be 12/32, or 37.5%. With equal row lengths the four row percentages should average to that value.",
+    "repeat": "Move the same 12 dark cells into a more clustered pattern on a second map. Predict which statistic should stay fixed.",
+    "limitation": "These are drawings of one section. Inferring bulk phase amounts would require representative sections, and a mass conversion also needs phase densities."
+  },
+  "example": {
+    "course": "materials",
+    "origin": "synthetic",
+    "rows": [
+      [
+        2,
+        25
+      ],
+      [
+        4,
+        50
+      ],
+      [
+        5,
+        62.5
+      ],
+      [
+        1,
+        12.5
+      ]
+    ],
+    "expected": [
+      50
+    ],
+    "outcome": "outside",
+    "note": "The row spread is 50 percentage points even though the pooled area share is exactly 37.5%."
+  }
+}

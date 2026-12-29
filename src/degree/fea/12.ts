@@ -44,6 +44,17 @@ export default {
         {text:'Their ratio gives a predicted critical force of 12EI/L². For equal slopes (1,1) the elastic rows return 6EI/L times the shape and the geometric rows return 3L/30 times it. The resulting 60EI/L² exceeds the opposite-slope value, so the latter is the first mode in this two-coordinate model.'},
         {text:'The exact pinned benchmark is π²EI/L², so this single-element estimate is about 21.6% high.'},
       ],check:'A single cubic with opposite end slopes cannot reproduce the exact sinusoidal mode. Refine before using the result in a strength review.'},
+    {
+      title:"The lowest vibration mode changes before buckling",
+      prompt:"A simplified compressed frame has two uncoupled lateral coordinates with unit masses of 1 kg. Their tangent stiffnesses in N/m are 10000 − 0.500P and 22500 − 2.00P, with P the compressive load in newtons. Assume linear dependence up to the first loss of positive stiffness. Which coordinate gives the lowest frequency at 0 and 10.0 kN? Estimate the ideal critical load. Could following only the original lowest mode miss it?",
+      steps:[
+        {text:"The squared angular frequencies equal the stiffnesses divided by their masses. At zero load the first coordinate has the lower frequency, 100/(2π) ≈ 15.92 Hz."},
+        {text:"The second stiffness falls four times as fast. Solving for equal stiffness identifies the crossing, while both remain positive.",math:"10000-0.500P=22500-2P\\quad\\Rightarrow\\quad P\\approx8.333\\ \\mathrm{kN}"},
+        {text:"At 10.0 kN the two stiffnesses are 5000 and 2500 N/m. The first frequency is about 11.25 Hz and the second is about 7.96 Hz. The lower branch now corresponds to the second coordinate."},
+        {text:"The first coordinate would lose stiffness at 20.0 kN in isolation. The second reaches zero at 11.25 kN, which governs this model."},
+      ],
+      check:"At 11.25 kN the first stiffness still equals 4375 N/m. Following that coordinate alone would miss the critical load. At the exact crossing, any linear combination of the two coordinates is also a mode.",
+    },
   ],
   practice:[
     {kind:'number',label:'Consistent free mass',unit:'kg',value:4,abs:0.005,slips:[

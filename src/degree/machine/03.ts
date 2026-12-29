@@ -6,6 +6,20 @@ export default {
   goals:['Derive spring rate from torsion of the wire.','Distinguish active turns, mean coil diameter and wire diameter.','Evaluate corrected shear stress under a force limit and a travel limit.'],
   needs:['Torsion of a solid circular shaft','Elastic strain energy','Powers and ratios'],
   workshop:'05-04',
+  onPaper: {
+    after:"Distinguish force control from imposed compression",
+    title:"A thicker spring in a flexible frame",
+    ask:"Does thicker wire raise nominal shear when the actuator moves 4 mm? The actuator compresses a coil and a flexible frame in series. Each has stiffness 16 N/mm and starts unloaded. Increase wire diameter by a factor of 1.5 at fixed mean diameter, active turns and material. Use linear springs with no turn contact. Compare torsional shear alone, ignoring direct shear and curvature.",
+    steps:[
+      {text:"The frame and coil carry one force, but they share the stroke. Add their deflections. Initially each takes 2 mm and the force is 32 N.",
+        math:"4=\\frac{F}{k_c}+\\frac{F}{16}\\quad\\text{in mm}"},
+      {text:"The fourth-power rate change stiffens the coil. The frame now takes most of the motion.",
+        math:"\\begin{aligned}k_c'&=16(1.5)^4=81\\ \\mathrm{N/mm}\\\\F'&=\\frac{4(16)(81)}{16+81}\\approx53.44\\ \\mathrm N\\end{aligned}"},
+      {text:"At fixed mean diameter nominal shear scales with force divided by wire diameter cubed. The force rises, but the nominal shear falls to about half its former value.",
+        math:"\\frac{\\tau'}{\\tau}=\\frac{F'}{32(1.5)^3}=\\frac{48}{97}\\approx0.495"},
+    ],
+    verify:"A rigid frame would put all 4 mm into the coil. Then force would rise by 1.5⁴ and nominal shear by 1.5. Specifying the actuator stroke alone does not prescribe the spring travel.",
+  },
   sections:[
     {title:'A compression spring stores energy in twisted wire',steps:[
         {text:'For a round-wire, close-coiled helix, let d be the wire diameter, D the mean coil diameter and N the number of active turns. The mean circle passes through the center of the wire. Its diameter is the unloaded outside diameter minus d. The spring index C equals D/d.'},
@@ -36,6 +50,16 @@ export default {
         {text:'The nominal torsional stress is 16(2000)/(π × 4³) ≈ 159.2 MPa. The Wahl factor is 31/28 + 0.615/8 ≈ 1.184.'},
         {text:'The corrected estimate is 188.4 MPa. It exceeds the specified limit even though the straight torsion estimate is lower.'},
       ],check:'The applied force is unchanged by adding the correction. The difference describes a local stress distribution that the simple rate model cannot resolve.'},
+    {
+      title:"When does the nested spring take load?",
+      prompt:"A guided platen compresses an outer spring from first contact. A shorter inner spring has 3.00 mm initial clearance. Both use G = 80 GPa. Outer wire diameter, mean coil diameter and active turns are 3 mm, 24 mm and 6. Inner values are 2 mm, 16 mm and 5. The springs do not rub or bind. At a quasistatic 75 N, what travel and force split result?",
+      steps:[
+        {text:"Use mean diameters and 80,000 N/mm². The individual rates apply only while each spring is in contact.",math:"k=\\frac{Gd^4}{8D^3 n},\\qquad k_o\\approx9.766,\\quad k_i\\approx7.813\\quad(\\mathrm{N/mm})"},
+        {text:"At first contact with the inner spring the outer spring already carries 29.30 N. The requested load lies beyond this transition.",math:"F_o=k_o x,\\qquad F_i=k_i\\max(0,x-3)"},
+        {text:"Both springs share subsequent travel. Use the unrounded rates to recover the two compressions and their forces.",math:"x=\\frac{75+3k_i}{k_o+k_i}=5.60\\ \\mathrm{mm},\\qquad F_o\\approx54.69\\ \\mathrm N,\\quad F_i\\approx20.31\\ \\mathrm N"},
+      ],
+      check:"Starting from engagement, an extra 2.60 mm at the sum of the rates takes the load from 29.30 to 75 N. Treating both springs as active from the start would underpredict the travel.",
+    },
   ],
   practice:[
     {kind:'number',label:'Axial rate',unit:'N/mm',value:3.75,abs:0.005,slips:[

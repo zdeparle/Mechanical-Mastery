@@ -5,6 +5,19 @@ export default {
   question:'A second actuator greatly improves the component calculation. Why might it barely change the probability of completing the mission?',
   goals:['Translate a mission definition into series, parallel and voting conditions.','Condition on a shared failure event without counting it twice.','Distinguish competing causes of first failure from availability after repair.'],
   needs:['Products of independent probabilities','Complement and conditional probability','Survival functions and hazard'],
+  onPaper: {
+    after:"Condition on the shared cause once",
+    title:"A spare that starts only on demand",
+    ask:"Can a spare logger raise recording reliability to 90% for a 100 h mission? Each logger has an independent exponential operating life with hazard 0.005 per hour. The spare cannot fail in storage. When the primary fails, transfer succeeds instantly with independent probability 0.95. A failed transfer ends the record. Assume no repairs. What transfer probability would meet the target?",
+    steps:[
+      {text:"The primary may survive the whole mission. Otherwise it must survive to time t, fail in a short interval dt and hand over to a spare that then survives only the remaining time."},
+      {text:"Let c be transfer success, T mission time and λ operating hazard. The exponential terms combine to the same factor at every possible transfer time.",
+        math:"\\begin{aligned}R&=e^{-\\lambda T}+\\int_0^T\\lambda e^{-\\lambda t}c\\,e^{-\\lambda(T-t)}\\,dt\\\\&=e^{-\\lambda T}(1+c\\lambda T)\\end{aligned}"},
+      {text:"At c = 0.95 the mission success probability is about 89.46%. Invert the requirement before rounding the transfer specification.",
+        math:"c\\ge\\frac{0.90e^{0.5}-1}{0.5}\\approx0.96770"},
+    ],
+    verify:"With no transfer the result reduces to 60.65% primary survival. Perfect transfer raises it to only 90.98%. Counting two independent loggers both exposed for 100 h would describe a different arrangement.",
+  },
   sections:[
     {title:'Define success at the system output',steps:[
         {text:'State the required function, duty duration and treatment of repairs. Two electric drives may be physically installed in parallel while both are required to meet a torque demand. In that mission each is essential. The reliability diagram describes functional logic.'},
@@ -46,6 +59,16 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
         {text:'The total failure probability is 0.01 + 0.99(0.0004) = 0.010396. Reliability is 0.989604.'},
         {text:'Even perfect channels would be limited to reliability 0.99 by this shared cooling requirement.'},
       ],check:'The unconditional failure probability of a single channel is 0.01 + 0.99(0.02) = 0.0298. Squaring this marginal would hide the common cause.'},
+    {
+      title:"What is the value of a transfer link?",
+      prompt:"Two recording paths normally run A then B, and C then D. For a recording to survive, one complete path must work. A and C each work with probability 0.95, B and D with 0.90. A bidirectional link between the two midpoints works with probability 0.80 and permits either working input to feed either working output. All five states are independent and a failed link leaves both original paths intact. Can the system reach 98.5% mission reliability?",
+      steps:[
+        {text:"If the link fails, the intact paths are independent of each other. Calculate the complement of losing both paths.",math:"R_0=1-(1-0.95\\cdot0.90)^2=0.978975"},
+        {text:"If the link works, any surviving input and any surviving output suffice. Group the two sides of the network separately.",math:"R_1=(1-0.05^2)(1-0.10^2)=0.987525"},
+        {text:"Weight the two mutually exclusive link states. The fitted model clears the target by less than one tenth of a percentage point.",math:"R=0.20R_0+0.80R_1=0.985815\\approx98.58\\%"},
+      ],
+      check:"The link rescues exactly two crossed configurations. Either only A and D work among the four components, or only C and B work. Their combined contribution with the link working is 0.00684, the gain over the original paths.",
+    },
   ],
   practice:[
     {kind:'number',label:'Mission reliability',unit:'%',value:94.05,abs:0.005,slips:[

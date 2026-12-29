@@ -17,7 +17,7 @@ assert(wanted.length&&selection.every(c=>wanted.some(([id])=>id===c)))
 const addresses:Record<string,string[]>=JSON.parse(readFileSync('scripts/reading-addresses.json','utf8'))
 const browser=await chromium.launch()
 const issues:string[]=[]
-let count=0,links=0,shifted=0,paperChecks=0
+let count=0,links=0,shifted=0,paperChecks=0,examples=0
 try{
   const open=(javaScriptEnabled:boolean)=>browser.newPage({
     baseURL:'http://127.0.0.1:'+port,viewport:{width:320,height:740},serviceWorkers:'block',
@@ -25,7 +25,7 @@ try{
   })
   // Keep the browser history and math layout cache bounded on long runs.
   let interactive:Page|undefined,staticPage:Page|undefined
-  for(const [course,week,,,titles,,,onPaper] of wanted){
+  for(const [course,week,,,titles,worked,,onPaper] of wanted){
     if(!interactive||!staticPage||count%42===0){
       await interactive?.close()
       await staticPage?.close()
@@ -47,7 +47,9 @@ try{
     async function check(p:Page){
       await p.goto(url,{waitUntil:'domcontentloaded'})
       const live=p===interactive
-      if(live)await p.locator('nav[aria-label="In this week"]').waitFor({state:'attached'})
+      // The static page also has this navigation. Wait for the live reader
+      // before sending a keystroke or the server-rendered disclosure can be replaced.
+      if(live)await p.locator('article.reader nav[aria-label="In this week"]').waitFor({state:'attached'})
       await p.locator('section#'+target+' h2').waitFor()
       await p.evaluate(()=>document.fonts.ready.then(()=>true))
       if(live)await p.locator('nav[aria-label="In this week"] a[href$="#'+target+'"]').waitFor({state:'attached'})
@@ -64,6 +66,19 @@ try{
         assert(await prompt.locator('.equation math').count()>0,url)
         if(live)paperChecks++
       }
+      // The title index, the two readers and the disclosure contents must agree.
+      // Open native disclosures in place so all displayed math participates in layout.
+      const exampleDetails=p.locator('#examples section[id^="example-"] > details')
+      const sample=await exampleDetails.evaluateAll(groups=>groups.map(node=>{
+        const s=node.parentElement!
+        const fold=node as HTMLDetailsElement
+        const closed=!fold.open
+        fold.open=true
+        return [s.id,s.querySelector('h3')?.textContent,closed,
+          !!fold.querySelector('p')&&fold.querySelector('summary')?.textContent==='Work through the steps']
+      }))
+      assert.deepEqual(sample,worked.map((t,i)=>['example-'+(i+1),t,true,true]),url+' examples')
+      await p.evaluate(()=>document.fonts.ready.then(()=>true))
       const data=await p.evaluate(()=>{
         const entries=Array.from(document.querySelectorAll('section[id^="idea-"]'))
         const readings=entries.map(s=>[s.id,s.querySelector('h2')?.textContent])
@@ -72,7 +87,8 @@ try{
           .map(a=>[(a as HTMLAnchorElement).hash.slice(1),a.textContent])
         const findings=[]
         if(document.documentElement.scrollWidth>innerWidth+1)findings.push('page '+document.documentElement.scrollWidth)
-        for(const s of entries){
+        const samples=Array.from(document.querySelectorAll('#examples section[id^="example-"]'))
+        for(const s of [...entries,...samples]){
           if(s.querySelector('.katex-error'))findings.push(s.id+' invalid expression')
           for(const node of s.querySelectorAll('p,h2,h3,summary,.equation,pre')){
             const rect=node.getBoundingClientRect()
@@ -84,6 +100,7 @@ try{
         }
         return {readings,menu,findings}
       })
+      await exampleDetails.evaluateAll(nodes=>nodes.forEach(n=>{(n as HTMLDetailsElement).open=false}))
       if(!data.readings.length)console.log(url,'page stopped',issues.slice(-3),(await p.locator('body').innerText()).slice(0,120))
       assert.deepEqual(data.readings,positions,url+' '+(live?'interactive':'static'))
       if(live){
@@ -96,8 +113,10 @@ try{
       }
       for(const s of data.findings)issues.push(url+' '+(live?'interactive':'static')+' '+s)
     }
-    await check(interactive)
-    await check(staticPage)
+    try{
+      await check(interactive)
+      await check(staticPage)
+    }catch(cause){throw new Error('Reader check failed for '+url,{cause})}
     for(const [id,title] of positions)assert.equal(addresses[key][Number(id.slice(5))-1],title,key)
     if(moved>=0){
       const original='idea-'+(moved+1)
@@ -109,9 +128,10 @@ try{
       assert.equal(await interactive.locator('#'+original+' h2').textContent(),addresses[key][moved])
     }
     count++
+    examples+=worked.length
     links+=positions.length
     if(week==='14')console.log(course,count,'weeks',links,'links',shifted,'reordered',issues.length,'issues')
   }
 }finally{await browser.close()}
-console.log({count,links,shifted,paperChecks,issues:issues.length})
+console.log({count,links,shifted,paperChecks,examples,issues:issues.length})
 if(issues.length){console.log(issues.join('\n'));process.exitCode=1}

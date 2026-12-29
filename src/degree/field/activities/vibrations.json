@@ -1,0 +1,74 @@
+{
+  "activity": {
+    "course": "vibrations",
+    "week": "04",
+    "companion": "10",
+    "title": "A displacement scale for a sinusoidal force",
+    "origin": "simulation",
+    "rig": "/lab/07-04",
+    "analysis": "rate",
+    "columns": [
+      {
+        "name": "Drive frequency",
+        "unit": "Hz",
+        "min": 20,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "name": "Harmonic force",
+        "unit": "N",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "name": "Steady amplitude",
+        "unit": "mm",
+        "min": 0,
+        "max": 2
+      }
+    ],
+    "limit": 0.03,
+    "unit": "mm/N",
+    "size": 4,
+    "decision": "Could a force indicator that allows 0.030 mm of motion per newton cover all four test frequencies?",
+    "collect": "In the corner model choose four periodic drive frequencies from 20 to 200 Hz. Record Steady amplitude at each. Use only the periodic-force experiment. The step response has a separate residual reading.",
+    "hold": "Select Single command. Set mass 0.20 kg, stiffness 80 kN/m, damping ratio 0.020 and harmonic force 2 N. No command splitting is active.",
+    "calculate": "Divide each peak steady displacement by 2 N. Compare the largest compliance with 0.030 mm/N.",
+    "interpret": "A value above the limit identifies an unsuitable test frequency for this indicator. Small readings at four points leave the intervals in between unverified.",
+    "check": "Static compliance is 1/80 = 0.0125 mm/N. At the natural frequency the model magnifies this by 1/(2 × 0.020). Compare that prediction with a new run near 101 Hz.",
+    "repeat": "Use two fresh frequencies one hertz apart around the largest reading. At one frequency halve the force separately and compare the ratio.",
+    "limitation": "The one-mode calculation excludes additional resonances. Applying a command filter is a different forcing experiment."
+  },
+  "example": {
+    "course": "vibrations",
+    "origin": "synthetic",
+    "rows": [
+      [
+        40,
+        2,
+        0.02968
+      ],
+      [
+        60,
+        2,
+        0.03875
+      ],
+      [
+        80,
+        2,
+        0.06762
+      ],
+      [
+        95,
+        2,
+        0.21625
+      ]
+    ],
+    "expected": [
+      0.108125
+    ],
+    "outcome": "outside",
+    "note": "The 95 Hz case gives 0.108125 mm/N. The static compliance alone would have suggested ample range."
+  }
+}

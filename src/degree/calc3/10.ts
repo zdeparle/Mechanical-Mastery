@@ -17,6 +17,22 @@ export default {
     'Use a weighted mean and convert squared lengths.',
   ],
   workshop: '07-02',
+  onPaper: {
+    after:"Shift a centroidal axis carefully",
+    title:"Swing a rectangular panel about a diagonal",
+    ask:"A thin, uniform 2.5 kg panel spans 0.60 m in x and 0.80 m in y, starting at the origin. A massless shaft runs in the plane from the origin to the opposite corner. Integrate the panel’s mass moment of inertia about the shaft. A second design shifts that line parallel to itself by 20 mm perpendicular to the panel. Find the change in inertia.",
+    steps:[
+      {text:"The diagonal is 1 m long. A unit vector in the plane normal to it gives a signed distance. Squaring removes the choice of side.",
+        math:"\\mathbf u=(0.6,0.8),\\quad\\mathbf n=(-0.8,0.6),\\quad d=-0.8x+0.6y"},
+      {text:"Label positions by fractions of the two edge lengths. Each small rectangle carries the same fraction of the total mass as its fraction of panel area.",
+        math:"x=0.60u,\\quad y=0.80v,\\quad d=0.48(v-u)\\ \\mathrm m,\\quad dm=2.5\\,du\\,dv\\ \\mathrm{kg}"},
+      {text:"Integrate the square on the unit square. The two square terms each give one third. The mixed term contributes minus one half.",
+        math:"I=2.5(0.48)^2\\left(\\tfrac13+\\tfrac13-\\tfrac12\\right)=0.096\\ \\mathrm{kg\\,m^2}"},
+      {text:"The original diagonal passes through the center of mass. Convert the shift to meters before adding the parallel-axis term.",
+        math:"\\Delta I=2.5(0.020)^2=0.001\\ \\mathrm{kg\\,m^2}"},
+    ],
+    verify:"For the raised shaft, a panel point has squared distance d² + (0.020 m)² by a right triangle. Integrating this directly gives 0.097 kg·m². A shift along the diagonal itself would leave the line unchanged.",
+  },
   sections: [
     {
       title: 'Select the measure that carries the mass',

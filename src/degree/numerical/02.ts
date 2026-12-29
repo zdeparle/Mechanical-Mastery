@@ -16,6 +16,20 @@ export default {
     'Recognize an invertible matrix and solve with a known LU factorization.',
     'Distinguish an absolute error from a relative error.',
   ],
+  onPaper: {
+    after:"Get a useful certificate without an inverse",
+    title:"Rescale two coupled displacements to bound their errors",
+    ask:"A flexure model uses an exact stiffness matrix K with rows (2, −3) and (−3, 6) in N/mm. For a trial solution each component of the residual r = b − Kx̂ can independently range from −0.012 to +0.012 N. The ordinary row-margin test fails. Scale the unknown errors by positive factors so both row margins become equal and positive. Prove sharp upper bounds for both displacement errors. Is each within 0.030 mm?",
+    steps:[
+      {text:"The first row has margin 2 − 3 = −1. Let e = x − x̂ and write e₁ = pz₁ and e₂ = qz₂ with dimensionless p and q. This scales the columns, leaving the residual in newtons."},
+      {text:"Equate the two margins. Choosing p = 9 and q = 5 gives both rows a margin of 3 N/mm.",
+        math:"2p-3q=6q-3p,\\qquad K\\operatorname{diag}(9,5)=\\begin{bmatrix}18&-15\\\\-27&30\\end{bmatrix}"},
+      {text:"Apply the certificate to z, then undo the scaling. Only the second coordinate is assured to meet the 0.030 mm limit.",
+        math:"\\|\\mathbf z\\|_\\infty\\le0.012/3=0.004\\ \\mathrm{mm},\\quad |e_1|\\le0.036\\ \\mathrm{mm},\\quad |e_2|\\le0.020\\ \\mathrm{mm}"},
+      {text:"Both bounds can occur together. Set both z components to +0.004 mm. Each row then leaves exactly +0.012 N of residual."},
+    ],
+    verify:"Solving the original two error equations by elimination gives 3e₁ = 6r₁ + 3r₂ and 3e₂ = 3r₁ + 2r₂ in the stated units. The positive coefficients confirm that two positive extreme residuals maximize both signed errors.",
+  },
   sections: [
     {
       title: 'Preserve information during elimination',

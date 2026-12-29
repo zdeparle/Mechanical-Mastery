@@ -6,6 +6,20 @@ export default {
   goals:['Compute point velocities from angular velocity and a reference velocity.','Express a fixed screw axis and distinguish spatial from body twist coordinates.','Construct a finite rotation about an offset axis and verify its fixed points.'],
   needs:['Cross products in a right-handed frame','Rotation matrices and homogeneous transforms','Velocity of two points on a rigid body'],
   workshop:'07-01',
+  onPaper: {
+    after:"Normalize a screw axis",
+    title:"Which probe sees the missing rotation?",
+    ask:"Can two markers identify the instantaneous twist of a rigid gripper? In one right-handed frame the markers are A at the origin and B at (0.40, 0, 0) m. Their velocities are (0.10, 0, 0) and (0.10, 0.20, −0.40) m/s. Determine what remains unknown. Then add a reading of −0.60 m/s along z at C = (0, 0.30, 0) m and find the signed screw pitch.",
+    steps:[
+      {text:"A supplies the constant term of the spatial twist. Subtract its velocity from the reading at B. Rotation about the line AB contributes nothing to this difference.",
+        math:"\\begin{aligned}\\omega\\times p_B&=(0,0.40\\omega_z,-0.40\\omega_y)\\\\\\omega&=(w,1,0.50)\\ \\mathrm{rad/s}\\end{aligned}"},
+      {text:"C lies off the marker line. Its z velocity fixes the missing component.",
+        math:"v_{Cz}=0.30w=-0.60\\quad\\Rightarrow\\quad w=-2\\ \\mathrm{rad/s}"},
+      {text:"Project the velocity at A along the angular velocity and divide by the angular speed. A negative pitch means advance opposite the positive rotation axis.",
+        math:"h=\\frac{\\omega\\cdot v_A}{\\omega\\cdot\\omega}=\\frac{-0.20}{5.25}\\approx-0.0381\\ \\mathrm{m/rad}"},
+    ],
+    verify:"Using B instead gives the same numerator, −0.20 + 0.20 − 0.20 = −0.20. A third marker anywhere on AB would still miss the rotation about that line.",
+  },
   sections:[
     {title:'Describe an entire instantaneous velocity field',steps:[
         {text:'If point A has velocity vₐ and the body angular velocity is ω, every material point P has a velocity obtained by adding the rotational contribution about A. Express all coordinates and velocities in one frame.',math:String.raw`v_P=v_A+\omega\times(p_P-p_A)=\omega\times p_P+v_s`},
@@ -39,6 +53,16 @@ export default {
         {text:'Relative to the hinge, the point starts at (0.2,0.1,0) m. Rotation sends this vector to (−0.1,0.2,0) m.'},
         {text:'Adding q back gives (0.2,0.2,0) m. Equivalently the homogeneous translation is (0.3,−0.3,0) m.'},
       ],check:'The offset transformation maps q back to itself. A rotation about the space origin alone would fail that test.'},
+    {
+      title:"Locate a helical guide from one measured transform",
+      prompt:"One stroke maps every point p in a tool from its initial to its final base coordinates by p′ = R p + (150,50,−3) mm. R is a +90° rotation about the z direction. The motion follows one fixed screw through exactly this angle with no extra turns. Recover the screw axis and signed advance per radian. Find the translation term after two identical strokes.",
+      steps:[
+        {text:"A point on the axis can advance along z but has no transverse motion. Take the axis point q with z = 0. Matching its two transverse coordinates gives a nonsingular pair of equations.",math:"q_x+q_y=150,\\qquad -q_x+q_y=50\\quad(\\mathrm{mm})"},
+        {text:"The axis is parallel to +z through (50,100,0) mm. The negative axial translation belongs to a positive rotation, so the signed pitch is negative.",math:"h=\\frac{-3}{\\pi/2}=-\\frac6\\pi\\approx-1.910\\ \\mathrm{mm/rad}"},
+        {text:"The first translation t rotates during the second stroke. The composed translation is R t + t = (−50,150,−3) + (150,50,−3) = (100,200,−6) mm."},
+      ],
+      check:"A half-turn around the recovered axis sends the base origin to twice the transverse axis offset, with 6 mm of descent. Four strokes cancel all transverse translation and leave a signed axial advance of −12 mm.",
+    },
   ],
   practice:[
     {kind:'number',label:'Spatial linear y component',unit:'m/s',value:-0.8,abs:0.002,slips:[

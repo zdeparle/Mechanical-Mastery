@@ -1,0 +1,69 @@
+{
+  "activity": {
+    "course": "dynamics",
+    "week": "08",
+    "companion": "09",
+    "title": "A pulley change that can reverse its advantage",
+    "origin": "simulation",
+    "rig": "/lab/07-02",
+    "analysis": "gain",
+    "columns": [
+      {
+        "name": "Rotor inertia",
+        "unit": "kg·mm²",
+        "min": 5,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "name": "A at 8 mm",
+        "unit": "m/s²",
+        "min": 0,
+        "max": 60
+      },
+      {
+        "name": "B at 16 mm",
+        "unit": "m/s²",
+        "min": 0,
+        "max": 60
+      }
+    ],
+    "limit": 0,
+    "unit": "m/s²",
+    "size": 3,
+    "decision": "Does doubling the pitch radius avoid any loss in head acceleration across your rotor choices?",
+    "collect": "In the pulley simulation choose three different rotor inertias from 5 to 80 kg·mm². At each inertia record Head acceleration first at an 8 mm radius and then at 16 mm.",
+    "hold": "Use a 0.25 kg toolhead, 0.080 N·m drive, 0.020 N·m opposing torque and 20 ms pulse. Keep the rotor inertia fixed within each pair.",
+    "calculate": "Take B minus A for each rotor. The smallest difference tells you whether any tested rotor lost acceleration.",
+    "interpret": "A negative difference rules out a universal advantage. Trace it to the competition between the larger radius multiplying angular acceleration and the added reflected inertia.",
+    "check": "For radius r, acceleration scales as r/(J + mr²). Equal acceleration at two radii requires J = m r₁r₂, or 0.25 × 8 × 16 = 32 kg·mm² here.",
+    "repeat": "Try 32 kg·mm² as a fresh check or use values one unit either side. Reverse the order of the two radii.",
+    "limitation": "The simulation treats pitch radius and rotor inertia as independently adjustable. A real change of pulley can alter both."
+  },
+  "example": {
+    "course": "dynamics",
+    "origin": "synthetic",
+    "rows": [
+      [
+        16,
+        15,
+        12
+      ],
+      [
+        32,
+        10,
+        10
+      ],
+      [
+        64,
+        6,
+        7.5
+      ]
+    ],
+    "expected": [
+      -3
+    ],
+    "outcome": "outside",
+    "note": "The larger pulley loses 3 m/s² at the smallest inertia and gains 1.5 m/s² at the largest. The middle pair is a tie."
+  }
+}

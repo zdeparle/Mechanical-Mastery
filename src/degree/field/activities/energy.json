@@ -1,0 +1,86 @@
+{
+  "activity": {
+    "course": "energy",
+    "week": "01",
+    "companion": "10",
+    "title": "A display whose load depends on the digits",
+    "origin": "paper",
+    "analysis": "budget",
+    "columns": [
+      {
+        "name": "Digit",
+        "unit": "digit",
+        "min": 0,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "Dwell",
+        "unit": "s",
+        "min": 5,
+        "max": 30,
+        "step": 5
+      },
+      {
+        "name": "Lit segments",
+        "unit": "segments",
+        "min": 2,
+        "max": 7,
+        "step": 1
+      },
+      {
+        "name": "Energy per lit segment",
+        "unit": "J",
+        "min": 0.1,
+        "max": 0.6,
+        "step": 0.1
+      }
+    ],
+    "limit": 5,
+    "unit": "J",
+    "size": 4,
+    "decision": "Can a one-digit status display stay within a 5 J segment-energy allowance over your message?",
+    "collect": "Sketch a four-digit sequence on paper, displaying one digit at a time. Choose each dwell from 5 to 30 s in steps of 5 s. Use a seven-segment style. For digits 0 through 9 the active counts are 6, 2, 5, 5, 4, 5, 6, 3, 7, 6.",
+    "hold": "Assume each active segment draws a steady 0.020 W, dark segments draw zero, and transitions are immediate. Exclude the controller from this allowance.",
+    "calculate": "For each digit record the active count and 0.020 times its dwell in seconds as joules per lit segment. Multiply and add the four contributions.",
+    "interpret": "If the total exceeds 5 J, identify which dwell could give the largest reduction per second removed. State what service condition you might lose by shortening it.",
+    "check": "Tally the total seconds each of the seven segments is on. Multiply their combined segment-seconds by 0.020 W. The energy should be independent of digit order when dwell travels with each digit.",
+    "repeat": "If the largest and smallest segment counts differ, give those digits unequal dwell times and then exchange the dwell times. Does equal total display time imply equal energy?",
+    "limitation": "This is a modeled load profile. Multiplexing, brightness regulation and standby loads would change actual consumption."
+  },
+  "example": {
+    "course": "energy",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1,
+        10,
+        2,
+        0.2
+      ],
+      [
+        8,
+        15,
+        7,
+        0.3
+      ],
+      [
+        6,
+        10,
+        6,
+        0.2
+      ],
+      [
+        0,
+        10,
+        6,
+        0.2
+      ]
+    ],
+    "expected": [
+      4.9
+    ],
+    "outcome": "within",
+    "note": "The four digits use 245 segment-seconds, or 4.9 J. The 8 contributes 2.1 J during its longer dwell."
+  }
+}

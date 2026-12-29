@@ -47,6 +47,17 @@ export default {
       {text:'Use the tab side. A force along positive x at positive y has clockwise moment. Moving it to the axis requires a clockwise couple.',math:String.raw`C=-0.060(400)\,\mathrm{N\,m}=-24.0\,\mathrm{N\,m}`},
       {text:'The right piece has external Fx = 400 N, Fy = 0 and C = −24 N·m. Thus N = +400 N, V = 0 and M = −24 N·m.'},
     ],check:'Moving the actual force down to the axis would preserve tension and remove bending. It would be a different loading.'},
+    {
+      title:"Can section readings locate a hidden attachment?",
+      prompt:"A horizontal boom has two instrumented cuts 1.50 m apart, A on the left and B on the right. For a retained left piece define positive N rightward, V downward and M counterclockwise. The triples (N, V, M) are (0.50, 4.0, 1.0) at A and (1.50, −2.0, 0.40) at B, using kN and kN·m. Between the cuts the only load is one force applied on the boom axis. Recover its components and station. Would the station remain identifiable if the attachment also applied an unknown couple?",
+      steps:[
+        {text:"Isolate the piece between the cuts. At A this is the right piece, so reverse all three cut actions. At B use the given convention directly."},
+        {text:"Write the hidden force as (X, Y), positive right and up. The end forces alone add to (+1, +6) kN.",math:"X=N_A-N_B=-1.00\\ \\mathrm{kN},\\qquad Y=V_B-V_A=-6.00\\ \\mathrm{kN}"},
+        {text:"Measure s from A to the right in meters. The axial force has no moment about A. The upward force at B contributes a positive moment.",math:"-1.00+0.40+1.50(2.00)-6s=0\\quad\\Rightarrow\\quad s=0.400\\ \\mathrm m"},
+        {text:"An extra counterclockwise couple C would add C to that balance. A load at 0.800 m accompanied by +2.40 kN·m would give the same readings. The two cuts still resolve the force, but the station now needs another observation."},
+      ],
+      check:"For the force alone, moments about B in kN·m add to −1.00 + 0.40 − 1.50(4) + 1.10(6) = 0. Both stations measured from the two cuts add to 1.50 m.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed shear',unit:'kN',value:-1.4,abs:0.01,

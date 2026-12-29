@@ -42,6 +42,17 @@ print(round(p, 2), round(limit, 3))`,output:'1.0 0.31',explain:'Each successive 
         {text:'At a fixed offset the increments instead fall from 1.0 to 0.2 MPa. At the offset the change ratio is 1.0/0.2 = 5. The estimated remaining increase is 0.2/(5 − 1) = 0.05 MPa, suggesting a limit near 50.25 MPa if the trend persists.'},
         {text:'The point force is a candidate singular idealization. Recover the resultant and obtain the actual force distribution or a defensible contact model before assessing local strength.'},
       ],check:'The offset trend is evidence about that particular location. It does not establish the admissibility of the actual loaded surface.'},
+    {
+      title:"Should the stress jump at a bonded seam be smoothed?",
+      prompt:"A plane-stress mesh joins two isotropic sheets along a straight bond. Its unit normal is (0.6,0.8) and tangent is (−0.8,0.6). On the two sides the unaveraged triples (σₓ,σᵧ,τₓᵧ) in MPa are A = (100,50,0) and B = (151.2,78.8,−38.4). Both have ν = 0.25, with E of 65 and 145 GPa respectively. Check traction and tangential strain compatibility. Does either side exceed a 140 MPa tangential normal-stress ceiling?",
+      steps:[
+        {text:"Use the same normal n on both sides when comparing traction. Multiplying each symmetric stress matrix by n gives the same vector. The opposing physical faces therefore balance.",math:"\\sigma_A n=\\sigma_B n=(60,40)\\ \\mathrm{MPa},\\qquad \\sigma_{nn}=n^{\\mathsf T}\\sigma n=68\\ \\mathrm{MPa}"},
+        {text:"The normal stress along the tangent t can differ. Project each tensor onto t, or subtract the common normal stress from its trace.",math:"\\sigma_{tt,A}=150-68=82\\ \\mathrm{MPa},\\qquad \\sigma_{tt,B}=230-68=162\\ \\mathrm{MPa}"},
+        {text:"The seam must stretch equally on both sides. In plane stress the two stress states and different elastic moduli give the same tangential strain. The jump is compatible with the bond.",math:"\\varepsilon_{tt}=\\frac{\\sigma_{tt}-\\nu\\sigma_{nn}}{E},\\qquad\\frac{82-17}{65000}=\\frac{162-17}{145000}=0.00100"},
+        {text:"Side B exceeds the specified ceiling. Equal averaging would display 122 MPa, concealing that local result. Preserve each material’s value in the review."},
+      ],
+      check:"The stress difference is 80 times the outer product of the tangent with itself, in MPa. Multiplying that difference by the normal gives zero because the two directions are orthogonal.",
+    },
   ],
   practice:[
     {kind:'number',label:'Observed order',unit:'',value:1.5849625,abs:0.002,slips:[

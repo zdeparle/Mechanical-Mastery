@@ -48,6 +48,17 @@ print(dx)`,output:'[-0.25, 0.25, 0.0]',explain:'The last shape depends only on y
         {text:'The relevant modulus entry is 120000/(1 − 0.20²) = 125000 MPa. Element volume is 2(40 × 20/2) = 800 mm³.'},
         {text:'The diagonal coefficient is 800(125000)(1/40)² = 62500 N/mm.'},
       ],check:'For a 0.01 mm test displacement the energy is 0.5(62500)(0.01²) = 3.125 N·mm. A free rigid motion of all nodes together would store no energy.'},
+    {
+      title:"A triangle invents shear during bending",
+      prompt:"In a small-strain patch with x and y in mm, prescribe the smooth field u = −κxy and v = κx²/2 with κ = 0.000100 mm⁻¹. One linear triangle has vertices (0,0), (20,0), (20,10) mm. Apply the exact field at those vertices. For shear modulus 60 GPa, compare the triangle’s shear stress with the exact value. What happens if all triangle coordinates are halved in the same field?",
+      steps:[
+        {text:"Differentiate the smooth displacements. The two contributions to engineering shear cancel at every point. The axial strain varies with depth.",math:"\\gamma_{xy}=-\\kappa x+\\kappa x=0,\\qquad\\varepsilon_x=-\\kappa y"},
+        {text:"The vertex displacements in mm are (0,0), (0,0.0200) and (−0.0200,0.0200). The triangle interpolates one plane through each component’s three values.",math:"u_h=-0.00200y,\\qquad v_h=0.00100x"},
+        {text:"Engineering shear becomes −0.00100. Multiplying by 60,000 MPa gives a spurious −60.0 MPa. The interpolated axial strain also vanishes across this triangle, missing the bending gradient."},
+        {text:"Halving the coordinates quarters each quadratic nodal value. Dividing the smaller differences by half the distance halves the gradients. The spurious shear stress becomes −30.0 MPa."},
+      ],
+      check:"For the original triangle the top node lies 10 mm above the second. Their horizontal displacements differ by −0.0200 mm, fixing the interpolated vertical gradient at −0.00200. An affine patch test can pass while this curved field still demands refinement.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed double area',unit:'mm²',value:32,abs:0.01,slips:[

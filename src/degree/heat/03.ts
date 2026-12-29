@@ -6,6 +6,20 @@ export default {
   question:'The two faces of an electrical heater are held at acceptable temperatures. How hot can the material become between them?',
   goals:['Derive the conduction equation from energy conservation.','Locate an interior maximum when energy is generated throughout a slab.','Build and test an energy-conserving finite-difference equation for a steady node.'],
   needs:['Fourier’s law, a local energy balance and boundary conditions.','Second derivatives and centered finite differences.'],workshop:'11-01',
+  onPaper: {
+    after:"Use symmetry to locate the hottest plane",
+    title:"Which conductivity belongs in the center temperature?",
+    ask:"A symmetric slab has half-thickness 10.0 mm and steady uniform generation of 1.56 MW/m³. Both faces stay at 40 °C. The conductivity is k = k₀(1 + βθ), with θ the local rise above the faces in kelvins, k₀ = 2.00 W/(m·K) and β = 0.0200 K⁻¹. Does the one-dimensional model keep the center at or below 75 °C? Compare with using the face conductivity everywhere.",
+    steps:[
+      {text:"Let x run outward from the center. The heat flux through x equals the generation between 0 and x per unit area. This balance holds even though conductivity varies.",
+        math:"-k(\\theta)\\frac{d\\theta}{dx}=\\dot q'''x"},
+      {text:"Separate the variables and integrate from center to face. Conductivity stays inside the temperature integral.",
+        math:"\\int_0^{\\theta_c}(1+\\beta\\theta)\\,d\\theta=\\frac{\\dot q'''L^2}{2k_0}=39.0\\ \\mathrm K"},
+      {text:"The positive root gives a 30 K rise and a center at 70 °C. The specified model passes. Using the face value throughout predicts 79 °C and would reject the slab.",
+        math:"\\theta_c+\\tfrac12\\beta\\theta_c^2=39.0\\ \\mathrm K"},
+    ],
+    verify:"Conductivity rises from 2.00 to 3.20 W/(m·K). The average over that temperature interval is 2.60 W/(m·K). Multiplying by 30 K gives the same integral as 2.00 times 39 K.",
+  },
   sections:[
     s('Keep the generated heat in the balance',
       t('Consider a fixed slice of solid with constant cross section A. Subtract conductive heat leaving at x + dx from that entering at x, add heat generated within A dx and equate the result to the rate of sensible energy storage. Substitute Fourier’s law and divide by volume.',String.raw`\rho c\,\partial_t T=\partial_x(k\,\partial_x T)+\dot q'''`),

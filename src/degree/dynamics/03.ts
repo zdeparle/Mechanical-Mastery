@@ -6,6 +6,21 @@ export default {
   goals:['Differentiate polar unit vectors and distinguish angular speed from transverse speed.','Compute the radial and transverse reactions needed for a prescribed motion.','Use angular momentum and effective potential to analyze motion with no applied moment about the pole.'],
   needs:['Chain rule and vector derivatives','Moments about a fixed point','Work by a position-dependent force'],
   workshop:'07-01',
+  onPaper: {
+    after:"Check the transverse force by angular momentum",
+    title:"When does the paid-out cord go slack?",
+    ask:"A 0.50 kg puck moves on a smooth horizontal table. A light, inextensible cord runs through a fixed eye at the origin to a reel. From t = 0 the available length above the table is L = 0.50 + 0.50t² m, with t in seconds. Initially the cord is taut, radial speed is zero and angular speed is +4 rad/s. The cord can only pull. Find the first loss of tension and prove whether the subsequent free path fits within the paid-out length.",
+    steps:[
+      {text:"The tension has no moment about the eye. Keep angular momentum per unit mass constant, even though the moving reel can exchange energy.",
+        math:"h=r^2\\dot\\theta=(0.50)^2(4)=1\\ \\mathrm{m^2/s}"},
+      {text:"While taut, r = L and the radial coordinate accelerates outward at 1 m/s². Resolve the net radial force with outward positive.",
+        math:"-T=m(\\ddot r-h^2/r^3)\\quad\\Rightarrow\\quad T=0.50(1/r^3-1)\\ \\mathrm N"},
+      {text:"With r in meters the tension starts at 3.5 N and reaches zero at r = 1 m, t = 1 s. Continuing the taut calculation would require compression. At release the radial and transverse speeds are each 1 m/s."},
+      {text:"Freeze Cartesian axes along those release directions. In the next τ seconds the free puck reaches (1 + τ, τ) m. Compare squared distances in square meters.",
+        math:"\\big[L(1+\\tau)\\big]^2-\\big[(1+\\tau)^2+\\tau^2\\big]=\\tau^3+\\tfrac14\\tau^4>0\\quad(\\tau>0)"},
+    ],
+    verify:"At t = 2 s the available cord measures 2.5 m and the free puck is √5 m from the eye. Its velocity remains (1, 1) m/s in the frozen frame. The cross product gives angular momentum per unit mass of 2(1) − 1(1) = 1 m²/s.",
+  },
   sections:[
     {title:'Differentiate the directions as well as the components',steps:[
         {text:'Choose a fixed pole O in an inertial plane. Let r be distance from O and θ increase counterclockwise in radians. The radial unit vector points outward. The transverse vector points 90° counterclockwise from it. Their Cartesian forms give the derivatives below.',math:String.raw`\mathbf e_r=(\cos\theta,\sin\theta),\quad \dot{\mathbf e}_r=\dot\theta\,\mathbf e_\theta,\qquad\dot{\mathbf e}_\theta=-\dot\theta\,\mathbf e_r`},
@@ -45,6 +60,17 @@ export default {
         {text:'Using |H| = mr times transverse speed gives the circular speed √(μ/r) for either direction of revolution. At the circular radius the second derivative of effective potential reduces to mμ/r³, which is positive.'},
         {text:'A small radial displacement at unchanged angular momentum encounters a restoring tendency. This conclusion uses the specified central field alone.'},
       ],check:'Directly balancing the inward force with mv²/r gives the same circular speed.'},
+    {
+      title:"What a ranging head sees during a straight pass",
+      prompt:"A slider coasts with constant velocity on a level straight rail. A stationary optical head tracks it in polar coordinates in the rail plane. At one instant the range is 5 m, the range rate is −3 m/s and the bearing increases at 0.80 rad/s. Find the instantaneous range acceleration and angular acceleration. When and how close will the slider pass the head if the rail continues?",
+      steps:[
+        {text:"The transverse velocity is +4 m/s. Although the slider has zero vector acceleration, the radial and transverse directions turn. Equate both acceleration components to zero.",math:"\\ddot r-r\\dot\\theta^2=0,\\qquad r\\ddot\\theta+2\\dot r\\dot\\theta=0"},
+        {text:"The range is still decreasing. Its positive acceleration means the approach rate is shrinking. The bearing rate increases as the range falls.",math:"\\ddot r=3.20\\ \\mathrm{m/s^2},\\qquad\\ddot\\theta=-2(-3)(0.80)/5=0.96\\ \\mathrm{rad/s^2}"},
+        {text:"Freeze the current radial and transverse directions as Cartesian axes. With t measured from this reading the slider follows (5 − 3t, 4t) in meters. Minimize the squared distance.",math:"r^2=(5-3t)^2+16t^2=25(t-0.60)^2+16"},
+        {text:"Closest approach occurs 0.60 s later at a range of 4.00 m. Extrapolating with the initial range acceleration as a constant would miss that time."},
+      ],
+      check:"The angular momentum per unit mass about the head stays at r² times the bearing rate, initially 20 m²/s. At closest approach the full speed of 5 m/s is transverse. Dividing 20 by 5 recovers the 4 m clearance.",
+    },
   ],
   practice:[
     {kind:'number',label:'Radial acceleration',unit:'m/s²',value:-15,abs:0.01,slips:[

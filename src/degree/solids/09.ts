@@ -42,6 +42,17 @@ export default {
       {text:'The product integral gives δ₀ = wL⁴/(8EI). Integrating the squared trial diagram gives flexibility f = L³/(3EI).'},
       {text:'Set δ₀ − fR = 0. The required upward force is 3wL/8, leaving 5wL/8 vertical reaction at the clamp.'},
     ],check:'The common factor 1/EI cancels when settlement is zero. Multiplying every section stiffness by the same factor also leaves the prop force unchanged. Moving stiffness from one part of the beam to another can change the ratio of the two integrals.'},
+    {
+      title:"Does the opposite end of a crossarm rise?",
+      prompt:"A light cantilever runs 0.50 m along +x to the center of a rigid crossarm. At y = +0.30 m the crossarm receives a 100 N downward force. Find the signed downward movement of a probe at y = −0.20 m on that same arm. The beam has EI = 20,000 N·m² for vertical bending and GJ = 10,000 N·m². Include bending and twist, with small elastic motions and no shear deformation.",
+      steps:[
+        {text:"Place a dummy downward force Q at the probe. The two forces bend the beam in the same direction. Their torques oppose. Use a consistent torque sign and put P = 100 N.",math:"M(x)=(P+Q)(L-x),\\qquad T=0.30P-0.20Q"},
+        {text:"Integrate the squared bending and twisting diagrams separately. The sign chosen for the bending diagram drops out of its energy.",math:"U=\\frac{(P+Q)^2 L^3}{6EI}+\\frac{(0.30P-0.20Q)^2 L}{2GJ}"},
+        {text:"Differentiate with respect to Q before setting Q to zero. The torsional cross term survives even though the dummy force vanishes.",math:"w=\\left.\\frac{\\partial U}{\\partial Q}\\right|_{Q=0}=\\frac{PL^3}{3EI}-\\frac{0.20(0.30P)L}{GJ}"},
+        {text:"The beam end moves down 0.2083 mm. Rotation lifts the probe by 0.3000 mm relative to that end. Its signed downward movement is about −0.0917 mm, so it rises."},
+      ],
+      check:"Reverse the experiment with 100 N downward at the probe. The beam end still drops 0.2083 mm. A 20 N·m torque now rotates the arm by 0.001 rad, lifting the original load point by 0.300 mm relative to the beam. This recovers the same cross-displacement.",
+    },
   ],
   practice:[
     {kind:'number',label:'Stored energy',unit:'J',value:1.8,abs:.002,prompt:'A linear elastic tie extends 1.20 mm as its force increases slowly from zero to 3.00 kN. Find stored energy with no losses.',

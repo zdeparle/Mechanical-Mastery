@@ -12,9 +12,9 @@ type Props={course:Course,week:Week}
 
 // Build the printable document from public prompts. Never copy the live form,
 // which may contain notes, selected answers, grading and revealed solutions.
-export function PaperProblems({tasks}:{tasks:(Exercise|undefined)[]}){
+export function PaperProblems({tasks,prefix}:{tasks:(Exercise|undefined)[],prefix?:string}){
   return <>{tasks.map((task,i)=>task&&<section key={i}>
-    <h2>Problem {i+1}</h2>
+    <h2>{prefix?prefix+(i+1)+' · '+(task.kind==='number'?task.label:'Decision'):'Problem '+(i+1)}</h2>
     <p>{task.prompt}</p>
     {task.math&&<Equation value={task.math}/>}
     {task.kind==='choice'?<ol type="A">{displayed(task).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>:

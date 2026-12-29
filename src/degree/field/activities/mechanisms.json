@@ -1,0 +1,69 @@
+{
+  "activity": {
+    "course": "mechanisms",
+    "week": "06",
+    "companion": "06",
+    "title": "The power cost of a direction change",
+    "origin": "simulation",
+    "rig": "/lab/08-01",
+    "analysis": "gain",
+    "columns": [
+      {
+        "name": "Input speed",
+        "unit": "rpm",
+        "min": 300,
+        "max": 3000,
+        "step": 50
+      },
+      {
+        "name": "A with idler",
+        "unit": "W",
+        "min": 0,
+        "max": 1300
+      },
+      {
+        "name": "B direct mesh",
+        "unit": "W",
+        "min": 0,
+        "max": 1300
+      }
+    ],
+    "limit": 15,
+    "unit": "W",
+    "size": 3,
+    "decision": "For a drive that can accept either rotation direction, does direct mesh save at least 15 W of lost power at every tested speed?",
+    "collect": "Choose three input speeds on the gear simulation. At each speed record Delivered power first with the idler and then with direct mesh. Check the sign of Output speed separately.",
+    "hold": "Use 18 driver teeth, 54 output teeth, 4 N·m input torque and 0.90 efficiency per mesh. Pause at 100% Run position in both layouts so the full input torque acts.",
+    "calculate": "Subtract delivered power A from B. This equals the reduction in loss because the same input drives both. Compare the smallest saving with 15 W.",
+    "interpret": "If every saving clears the target, direct mesh meets this power objective for the selected speeds. Reject that recommendation if the driven shaft must turn with the driver.",
+    "check": "An extra mesh changes overall efficiency from 0.90 to 0.81. Multiply 0.09 by 4 × 2π × rpm/60 to check the power difference independently.",
+    "repeat": "Try 350 and 400 rpm as a new pair of conditions. Locate the first selectable speed meeting 15 W.",
+    "limitation": "The model neglects bearing drag and assumes constant mesh efficiency. Shaft placement and permissible output direction can decide the layout first."
+  },
+  "example": {
+    "course": "mechanisms",
+    "origin": "synthetic",
+    "rows": [
+      [
+        500,
+        169.646,
+        188.496
+      ],
+      [
+        1000,
+        339.292,
+        376.991
+      ],
+      [
+        2000,
+        678.584,
+        753.982
+      ]
+    ],
+    "expected": [
+      18.85
+    ],
+    "outcome": "within",
+    "note": "The smallest modeled saving is 18.850 W at 500 rpm. The direct arrangement reverses the output, so the direction constraint still matters."
+  }
+}

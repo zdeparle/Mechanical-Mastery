@@ -7,6 +7,19 @@ export default {
   question:'The fitted scale is accurate at both ends of a rail. Why does a target halfway along still miss its reference?',
   goals:['Fit a linear indication model and invert it in the correct direction.','Use independent standards to detect curvature and drift.','Report the uncertainty ingredients of a corrected coordinate.'],
   needs:['Least squares and residuals.','A distinction between calibration and evaluation observations.'],workshop:'12-04',
+  onPaper: {
+    after:"Carry the correction into the bound",
+    title:"Calibration lines through one fixed point",
+    ask:"Does the independent scanner mark at 350.000 mm clear an 80 μm absolute error limit? Every admissible calibration y = a + bx passes exactly through (300.000, 300.030) mm. The dimensionless slope lies between 0.9998 and 1.0002. Indication y for this mark lies from 350.091 to 350.099 mm. Treat all slope and indication combinations as possible. Use the entire corrected interval.",
+    steps:[
+      {text:"Moving the slope also moves the intercept. Write the corrected estimate relative to the common point, keeping all lengths in mm.",
+        math:"a=300.030-300b,\\qquad \\hat x=300+\\frac{y-300.030}{b}"},
+      {text:"The numerator is positive, so the smallest position uses the lowest indication and highest slope. Convert the signed residual to μm after subtracting the exact reference.",
+        math:"\\begin{aligned}e_{\\min}&=1000\\left(\\frac{50.061}{1.0002}-50\\right)\\\\e_{\\max}&=1000\\left(\\frac{50.069}{0.9998}-50\\right)\\end{aligned}"},
+      {text:"Rounding the endpoints outward gives +50.98 to +79.02 μm. The full interval clears the limit at this mark."},
+    ],
+    verify:"Pairing the smallest intercept, −0.030 mm, with the smallest slope predicts about +199 μm error at the high indication. That line would indicate 299.910 mm at the fixed point, so it was never admissible.",
+  },
   sections:[
     s('Choose the direction of the fit',
       t('For the B2 reference system a chart supplies object position x in millimetres. An image estimator reports y on its internal scale. Treat reference uncertainty as small compared with variation in y for this introductory fit. Model indication as y = a + bx + ε.'),

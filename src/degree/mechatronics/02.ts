@@ -50,6 +50,16 @@ for t, level in enumerate([0, 1, 0, 1, 1, 1, 1]):
         break`,output:'5',explain:'The reset at sample two discards the isolated high. Index five corresponds to 5 ms because sampling began at zero.'}},
         {text:'The count reaches three at 5 ms. That is two sampling intervals after the first high of the final run.'},
       ],check:'The physical transition could have happened between samples. Its exact time is absent from this trace.'},
+    {
+      title:"How many interrupts can delay one latch?",
+      prompt:"A timer requests a simulated latch update at time zero. Interrupts are masked for the first 19 μs, then the update needs 65 μs of processor time. A higher-priority handler takes 12 μs per release at times 0, 50, 100 μs and so on. Its releases queue while masked and preempt the update immediately when possible. Ignore all other costs. Does the latch complete within 115 μs?",
+      steps:[
+        {text:"Without preemption the completion time would be 84 μs. That window already contains two higher-priority releases, including the queued one at time zero."},
+        {text:"Count every release strictly before the candidate finish. Adding the interference can extend the window far enough to admit another release.",math:"R_{j+1}=84+12\\left\\lceil R_j/50\\right\\rceil\\quad(\\mathrm{\\mu s}),\\qquad84\\to108\\to120\\to120"},
+        {text:"The release at 100 μs falls inside the extended window. All three handlers run before the latch finishes at 120 μs, missing the deadline by 5 μs."},
+      ],
+      check:"Trace the processor directly. The latch runs from 31 to 50 μs and from 62 to 100 μs, a total of 57 μs. Its remaining 8 μs start at 112 μs. Even a lightly loaded processor can miss a short deadline.",
+    },
   ],
   practice:[
     discrete({kind:'number',label:'Upper timer register',unit:'',value:999,abs:0.01,slips:[

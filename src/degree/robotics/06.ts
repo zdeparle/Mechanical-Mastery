@@ -44,6 +44,17 @@ h = 0.001
 q = pi/2
 print(round((x(q+h)-x(q-h))/(2*h), 5))`,output:'-0.3',explain:'A positive elbow rotation near 90° decreases the x coordinate. The local derivative has magnitude 0.30 m per radian.'}},
       ],check:'The centered derivative should approach the analytical value as h decreases until subtractive roundoff starts to dominate.'},
+    {
+      title:"A velocity that fits for only an instant",
+      prompt:"A planar arm starts fully extended along +x with lengths 0.400 and 0.300 m. A path calls for tip velocity (0,0.140) m/s at that instant. Could it continue straight upward at fixed x with smooth, finite joint rates and accelerations? Find the least inward acceleration compatible with the initial velocity. Both angles are relative revolute coordinates.",
+      steps:[
+        {text:"At full extension the tip can move transversely. Let u be shoulder rate and w be the absolute rate of the second link, the sum of the two joint rates.",math:"v_y=0.400u+0.300w=0.140"},
+        {text:"Differentiate the two cosine terms of the x coordinate twice. At this pose the angular acceleration terms multiply zero. Each moving link contributes an inward radial term.",math:"-a_x=0.400u^2+0.300w^2"},
+        {text:"For a fixed weighted average rate, the weighted mean square is smallest when both rates equal that average. Thus u = w = 0.200 rad/s gives the least inward acceleration.",math:"-a_x\\ge\\frac{(0.140)^2}{0.700}=0.0280\\ \\mathrm{m/s^2}"},
+        {text:"A straight vertical continuation requires zero horizontal acceleration. The instantaneous velocity equation accepts the request, but the second derivative rules out the path."},
+      ],
+      check:"Holding the elbow straight and rotating the shoulder at 0.200 rad/s gives exactly the limiting centripetal acceleration. Any upward point at x = 0.700 m also lies outside the reach circle.",
+    },
   ],
   practice:[
     {kind:'number',label:'Jacobian determinant',unit:'m²/rad²',value:0.06,abs:0.00005,slips:[

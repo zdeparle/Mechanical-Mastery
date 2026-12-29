@@ -44,6 +44,16 @@ export default {
         {text:'The acquisition lasts five time constants. The 3 V initial difference leaves a positive residual of about 20.21 mV, roughly 25 bins.'},
         {text:'Solving for the half-bin criterion gives about 3.57 μs. At 3.60 μs this 3.0 V step leaves 3 exp(−9) V, about 370 μV. For the same time a 3.3 V step would leave about 407 μV.'},
       ],check:'A full 3.3 V step would require about 3.604 μs. The 3.60 μs test passes the smaller step but misses the full-span bound.'},
+    {
+      title:"Can two converter readings certify a narrow current band?",
+      prompt:"An ideal 10-bit converter spans 0 to 2.048 V with code k for voltages from k bin widths up to, but excluding, the next boundary. A steady current I in amperes produces 0.500 I volts plus an adjustable offset. Fully settled readings are 571 at 1.024 V offset and 572 at 1.025 V offset. With exact offsets and gain, can you establish 238 mA ≤ I < 240 mA?",
+      steps:[
+        {text:"Each voltage bin is 2 mV wide. Divide the voltage left after subtracting the first offset by the gain, keeping the open upper endpoint.",math:"1.142\\le1.024+0.500I<1.144\\quad\\Rightarrow\\quad236\\le I_{\\rm mA}<240"},
+        {text:"Raising the offset by half a bin moves the current boundaries by 2 mA. Translate the new code back into the same current coordinate.",math:"1.144\\le1.025+0.500I<1.146\\quad\\Rightarrow\\quad238\\le I_{\\rm mA}<242"},
+        {text:"The same current must satisfy both inequalities. Their intersection is exactly the required band, even though neither reading suffices alone."},
+      ],
+      check:"At 238 mA the second channel lands exactly on code 572. At 240 mA the first channel would also read 572, ruling that endpoint out. Offset drift or a changing current would require a wider model.",
+    },
   ],
   practice:[
     {kind:'number',label:'Shunt current',unit:'A',value:-1.5,abs:0.002,slips:[

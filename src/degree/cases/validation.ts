@@ -16,7 +16,9 @@ export function validCase(key:string,v:unknown){
   if(part==='plan')return note(v,2400)
   if(part==='rubric')return shape(v,'opened checked reflection')&&typeof v.opened==='boolean'&&flags(v.checked,3)
     &&note(v.reflection,4000)&&(v.opened||(!v.checked.some(Boolean)&&v.reflection===''))
-  const n=Number(part.at(-1))
+  return validStage(Number(part.at(-1)),v)
+}
+export function validStage(n:number,v:unknown){
   if(!shape(v,'entries argument hints viewed tries first last')||!inputs(v.entries,n)||!note(v.argument,5000)
     ||!flags(v.hints,n)||typeof v.viewed!=='boolean'||!count(v.tries,100000))return false
   if(!v.tries)return v.first===null&&inputs(v.last,0)

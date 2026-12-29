@@ -43,6 +43,16 @@ export default {
         {text:'The cycle lasts 1.0 s. RMS torque is √1.15 ≈ 1.072 N·m.'},
         {text:'A continuous equivalent limit of 1.05 N·m would be exceeded under the stated approximation.'},
       ],check:'Dropping the hold term while retaining the cycle duration produces 1.00 N·m and reverses the decision. Mechanical output power during hold is zero.'},
+    {
+      title:"Can a coast test separate drag from inertia?",
+      prompt:"A motor drives a table through an ideal reduction of 5 motor turns per table turn. At the same positive speed, +0.75 N·m produces +90 rad/s² at the motor and zero motor torque gives −35 rad/s². Assume constant resisting torque at positive speed, negligible transmission inertia and motor inertia 0.0012 kg·m². Infer the table inertia and the mechanical power the drive must absorb at 80 rad/s for a commanded −60 rad/s².",
+      steps:[
+        {text:"Write the two shaft balances at matched speed. Subtracting cancels the unknown drag torque. The difference in acceleration identifies the total inertia at the motor.",math:"J_{\\rm eq}=\\frac{0.75}{90-(-35)}=0.0060\\ \\mathrm{kg\\,m^2}"},
+        {text:"Remove the rotor before reflecting the remainder back to the table. The coast test gives the resistance magnitude at the motor shaft.",math:"J_t=5^2(0.0060-0.0012)=0.120\\ \\mathrm{kg\\,m^2},\\qquad T_r=35J_{\\rm eq}=0.210\\ \\mathrm{N\\,m}"},
+        {text:"Drag already supplies part of the deceleration. The motor must supply the remainder as negative torque, absorbing 12 W mechanically at the specified speed.",math:"T_m=J_{\\rm eq}(-60)+T_r=-0.150\\ \\mathrm{N\\,m},\\qquad P_m=T_m\\omega=-12\\ \\mathrm W"},
+      ],
+      check:"For a constant deceleration from 80 rad/s to rest, stored energy falls by 19.2 J. Drag removes 11.2 J over the stop and the drive absorbs 8.0 J. The energy returned electrically also depends on conversion losses.",
+    },
   ],
   practice:[
     {kind:'number',label:'Referred inertia',unit:'kg·m²',value:0.00016,abs:5e-7,slips:[

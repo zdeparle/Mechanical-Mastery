@@ -17,6 +17,20 @@ export default {
     'A radius points toward (−3, 4). Check its direction using cosine and sine. Their values are −3/5 and +4/5, so an angle in the first quadrant cannot work.',
   ],
   workshop: '04-03',
+  onPaper: {
+    after:"Differentiate both moving coordinates",
+    title:"A constant feed along a spiral groove",
+    ask:"A tool follows r = 12 exp(3θ/4) mm from θ = 0 until r reaches 36 mm. It moves toward increasing θ at 8 mm/s along the groove. Ignore the entry and exit transients. Derive the required radial and angular speeds and find the travel time. Could both axes run at constant speed?",
+    steps:[
+      {text:"Use radians. A short step has a radial part dr and a perpendicular part r dθ. Their ratio stays fixed because the derivative of the exponential is proportional to its value.",
+        math:"\\frac{dr}{d\\theta}=\\frac34 r,\\qquad \\frac{ds}{d\\theta}=\\sqrt{r^2+(3r/4)^2}=\\frac54r"},
+      {text:"Set the speed v along the groove to 8 mm/s. The radial slide runs uniformly. The rotary axis must slow down as r grows.",
+        math:"\\dot\\theta=\\frac{4v}{5r},\\qquad \\dot r=\\frac{3v}{5}=4.8\\ \\mathrm{mm/s}"},
+      {text:"The angular speed drops from about 0.533 to 0.178 rad/s. The constant radial speed gives the elapsed time directly.",
+        math:"t=\\frac{(36-12)\\ \\mathrm{mm}}{4.8\\ \\mathrm{mm/s}}=5\\ \\mathrm s"},
+    ],
+    verify:"The rotary contribution rθ̇ is 6.4 mm/s throughout. Its square plus 4.8² gives 8² in squared speed units. Integrating ds = (5/3) dr independently gives 40 mm of groove.",
+  },
   sections: [
     {
       title: 'One location can have several angle labels',

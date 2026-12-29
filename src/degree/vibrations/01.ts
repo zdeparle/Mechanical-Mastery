@@ -40,6 +40,16 @@ export default {
         {text:'The natural angular frequency is √(54/0.36) = 12.25 rad/s.'},
         {text:'Using the mass displacement as coordinate instead gives effective mass 0.36/0.30² = 4 kg and stiffness 54/0.30² = 600 N/m.'},
       ],check:'Both ratios give the same 150 s⁻². The frequency is a physical property of this linearized motion.'},
+    {
+      title:"When a payload removes the restoring torque",
+      prompt:"A 0.500 kg inspection head sits 0.160 m above a frictionless horizontal pivot on a massless arm. A torsion spring is relaxed with the arm upright and supplies 1.00 N·m per radian of rotation. Treat the head as a point mass and take g = 9.81 m/s². Find the small-motion frequency. Will the upright equilibrium remain restoring if a 0.150 kg attachment rides at the same point?",
+      steps:[
+        {text:"Measure angle θ from upright. A small tilt lowers the head, so gravity assists the tilt while the spring opposes it. The moment of inertia about the pivot is mr².",math:"mr^2\\ddot\\theta=mgr\\sin\\theta-k_\\theta\\theta"},
+        {text:"Move the linearized moments to the left. The effective angular stiffness is 0.2152 N·m/rad and the original inertia is 0.0128 kg·m².",math:"f=\\frac{1}{2\\pi}\\sqrt{\\frac{k_\\theta-mgr}{mr^2}}\\approx0.653\\ \\mathrm{Hz}"},
+        {text:"The linear restoring term vanishes at a total mass of about 0.637 kg. At 0.650 kg the stiffness becomes −0.02024 N·m/rad. The upright position still balances exactly, but a small displacement grows."},
+      ],
+      check:"Tilting the arm changes its potential by ½kθ² + mgr(cos θ − 1), with k the torsional stiffness. The quadratic coefficient changes sign at the same mass. At exact cancellation the higher-order terms matter.",
+    },
   ],
   practice:[
     {kind:'number',label:'Tangent stiffness',unit:'N/m',value:1600,abs:1,slips:[

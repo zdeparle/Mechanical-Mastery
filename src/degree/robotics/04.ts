@@ -43,6 +43,17 @@ print(round(x, 2), round(y, 2))`,output:'346.41 450.0',explain:'The second link 
         {text:'The second home screw is pure translation along +x. Its exponential adds 0.15 m to the home radius before the first rotation acts.'},
         {text:'The tool reaches (0,0.40,0) m. Its axes have rotated +90° about z.'},
       ],check:'Adding the 0.15 m directly to space x after rotation would describe a fixed-space slide and a different machine.'},
+    {
+      title:"Does the tilted sight line hit the inspection band?",
+      prompt:"A simulated inspection arm yaws +90° about base z, carrying a pitch joint whose home center is (200,0,100) mm. Pitch is −30° about local y. At zero pitch the sight origin sits (300,0,80) mm from that joint and looks along local +x. Frames align at home. Use right-handed rotations. At the plane y = 600 mm, does the sight line land within z = 420 ± 3 mm?",
+      steps:[
+        {text:"Work in the yawed frame first. A negative pitch about y tips +x upward and gives the 80 mm offset a negative x component. Keep the pitch center fixed within this frame.",math:"x'=200+300\\cos30^\\circ-80\\sin30^\\circ,\\qquad z'=100+300\\sin30^\\circ+80\\cos30^\\circ"},
+        {text:"Yaw sends this x coordinate into base +y. The sight starts near (0,419.808,319.282) mm. Rotate its direction without adding a translation. The base direction is (0, cos 30°, sin 30°)."},
+        {text:"Advance along the ray until it reaches the inspection plane. Keep unrounded coordinates for the comparison.",math:"z_{\\rm hit}=z'+(600-x')\\tan30^\\circ\\approx423.316\\ \\mathrm{mm}"},
+        {text:"The line lands about 0.316 mm above the upper boundary. Rounding the height to whole millimeters before testing would hide the miss."},
+      ],
+      check:"The pitch-to-plane vector in the yawed frame is (400,0,z − 100) mm. Its projection onto the pitched local z direction must equal 80 mm. Substituting the hit gives −400 sin 30° + (z − 100) cos 30° = 80 mm.",
+    },
   ],
   practice:[
     {kind:'number',label:'Tool heading',unit:'°',value:15,abs:0.01,slips:[

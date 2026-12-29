@@ -46,6 +46,16 @@ export default {
       {text:'With x in meters, integrate the intensity 1 + 2x and its first moment.',math:String.raw`W=\int_0^3(1+2x)\,dx=12\,\mathrm{kN},\quad Q=\int_0^3x(1+2x)\,dx=22.5\,\mathrm{kN\,m}`},
       {text:'Divide Q by W to obtain 1.875 m. Alternatively split the load into a 3 kN rectangle at 1.50 m and a 9 kN triangle at 2.00 m.'},
     ],check:'Their moment sum is 4.50 + 18.0 = 22.5 kN·m. The resultant lies between the component locations, closer to the larger triangular part.'},
+    {
+      title:"A pressure resultant above the panel",
+      prompt:"A vertical panel 1.00 m wide forms part of the common wall of two separate tanks. It extends from z = 0 to z = 1.00 m. To its left, liquid of specific weight 10.0 kN/m³ has its free surface at z = 1.18 m. On the right, liquid of specific weight 13.0 kN/m³ reaches z = 1.00 m. Both surfaces see the same air pressure. Locate the horizontal resultant of the static pressures. Could a single horizontal jack acting directly on the panel reproduce it?",
+      steps:[
+        {text:"Use rightward positive. At the bottom the denser liquid pushes harder. At the top only the left liquid contributes. Subtract pressures at the same elevation, with z in meters.",math:"p(z)=10(1.18-z)-13(1-z)=-1.20+3z\\quad(\\mathrm{kPa})"},
+        {text:"Each strip has area 1.00 m times dz. Use signed pressure for both its force and its first moment about the lower edge. Count a rightward push above that edge as positive moment.",math:"F=\\int_0^1 p\\,dz=0.300\\ \\mathrm{kN},\\qquad M=\\int_0^1 zp\\,dz=0.400\\ \\mathrm{kN\\,m}"},
+        {text:"The resultant acts through the panel’s width midpoint at z = M/F = 4/3 m, above the panel. A jack applying 0.300 kN even at the top would supply only 0.300 kN·m. It would need an additional 0.100 kN·m couple in the same sense."},
+      ],
+      check:"Separate the diagram at z = 0.40 m. The lower triangle gives 0.24 kN left at z = 0.40/3 m. The upper triangle gives 0.54 kN right at z = 0.80 m. Their difference is only 0.30 kN, while their signed moments sum to 0.40 kN·m.",
+    },
   ],
   practice:[
     {kind:'number',label:'Centroid coordinate from the left',unit:'mm',value:85,abs:0.1,

@@ -16,6 +16,22 @@ export default {
     'Solve a small tridiagonal system.',
     'Distinguish an interpolating model from a least-squares fit.',
   ],
+  onPaper: {
+    after:"Specify how a spline ends",
+    title:"A speed limit between three lift commands",
+    ask:"A lift must pass through heights 0, 2 and 8 mm at times 0, 0.5 and 1 s. Fit a cubic on each interval, matching position, velocity and acceleration at the join. Start and end at rest. Derive the joining speed, find the greatest speed anywhere along the two cubics and decide whether a 15 mm/s limit holds. Use only this interpolation model.",
+    steps:[
+      {text:"On each half-second interval use a local fraction u from zero to one. Call the common slope with respect to u at the join m. The physical speed in mm/s is twice the local slope."},
+      {text:"Use the two heights and two slopes on each interval to set the cubic coefficients. Both expressions give heights in mm.",
+        math:"\\begin{aligned}L(u)&=(6-m)u^2+(m-4)u^3\\\\R(u)&=2+mu+(18-2m)u^2+(m-12)u^3\\end{aligned}"},
+      {text:"The intervals have equal duration, so matching second derivatives in u also matches physical accelerations. The joining speed is 12 mm/s.",
+        math:"L''(1)=-12+4m=36-4m=R''(0)\\quad\\Longrightarrow\\quad m=6"},
+      {text:"The first speed rises to 12. The second is a concave quadratic with its maximum at u = 1/3. Both speeds stay nonnegative.",
+        math:"v_L=12u^2,\\qquad v_R=12+24u-36u^2\\quad\\text{in mm/s}"},
+      {text:"At t = 2/3 s the speed reaches 16 mm/s. Checking only the command times would miss the 1 mm/s excess."},
+    ],
+    verify:"Integrate each speed over its own half second. The increments are 2 mm and 6 mm and the speeds agree at the join. A single cubic clamped at both ends of the entire move would pass through 4 mm at midtime, violating the middle command.",
+  },
   sections: [
     {
       title: 'Choose the interval before computing the value',

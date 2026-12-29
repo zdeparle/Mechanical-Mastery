@@ -16,6 +16,20 @@ export default {
     'Perform back substitution in an upper triangular system.',
     'Keep known inputs separate from uncertain measurements.',
   ],
+  onPaper: {
+    after:"Know what the check establishes",
+    title:"Reconcile two belt pulls with a noisier total",
+    ask:"Two parallel belt pulls x and y are read as 3 N and 4 N. A third instrument reads their sum as 10 N. The three independent readings have error scales 1, 1 and 2 N. Fit x and y by minimizing the sum of squared residuals divided individually by their squared error scales. Does an ordinary unweighted fit give the same answer? Explain which residuals should be orthogonal to which columns.",
+    steps:[
+      {text:"Divide both sides of each measurement equation by its own error scale. Using numerical forces in newtons, only the last row changes.",
+        math:"B=\\begin{bmatrix}1&0\\\\0&1\\\\1/2&1/2\\end{bmatrix},\\quad \\mathbf d=\\begin{bmatrix}3\\\\4\\\\5\\end{bmatrix}"},
+      {text:"The scaled residual is perpendicular to both columns of B. The two equations say that each single-pull correction is one quarter of the remaining discrepancy in the total.",
+        math:"x-3=y-4=\\frac{10-x-y}{4}"},
+      {text:"Writing both corrections as c gives 4c = 3 − 2c. The fit is x = 3.5 N and y = 4.5 N. The scaled residual is (−0.5, −0.5, 1), with squared length 1.5."},
+      {text:"Equal weighting gives c = 3 − 2c, hence pulls of 4 N and 5 N. That estimate scores 2.25 under the specified criterion."},
+    ],
+    verify:"The raw residual (−0.5, −0.5, 2) N fails the unweighted orthogonality test. Scaling the last residual and the last matrix row each by one half restores a zero dot product for each column.",
+  },
   sections: [
     {
       title: 'Decide which discrepancy to minimize',

@@ -1,0 +1,92 @@
+{
+  "activity": {
+    "course": "fracture",
+    "week": "08",
+    "companion": "03",
+    "title": "An inspection every fourth cell",
+    "origin": "paper",
+    "analysis": "screen",
+    "columns": [
+      {
+        "name": "First marked cell",
+        "unit": "cell",
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "name": "Last marked cell",
+        "unit": "cell",
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "name": "Priority interval",
+        "unit": "0 or 1",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      {
+        "name": "Inspection call",
+        "unit": "0 or 1",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    ],
+    "limit": 0,
+    "unit": "disagreements",
+    "size": 5,
+    "decision": "Does an inspection at every fourth position flag exactly the marked regions that deserve priority in this exercise?",
+    "collect": "Draw five paper rows, each numbered 1 to 16. In every row mark one contiguous run of your choice. Include both short and long runs. A run spanning at least three cells is a priority case. Record its first and last cell inclusively.",
+    "hold": "The model reads cells 4, 8, 12 and 16 only. It calls a row if any inspected cell is marked. Use the same inspection positions across all rows.",
+    "calculate": "Mark truth 1 when last − first + 1 is at least three. Mark call 1 if a sampled position lies in the run. Otherwise use 0. Count missed priority regions and calls on smaller regions separately.",
+    "interpret": "Any disagreement rules out this pitch and call rule as an exact priority classifier. A call on a shorter run may still justify review. Explain why a miss has a different consequence.",
+    "check": "Three neighboring cells can lie entirely between two visits. A run of four must contain a multiple of four. Verify both claims by shifting one run cell by cell.",
+    "repeat": "Add a second paper pass at positions 2, 6, 10 and 14. Use a call from either pass. Compare misses and extra calls with the original results.",
+    "limitation": "This assumes perfect detection at inspected cells. It cannot estimate probability of detection, growth rate or acceptable flaw size for any component."
+  },
+  "example": {
+    "course": "fracture",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1,
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        4,
+        0,
+        1
+      ],
+      [
+        5,
+        8,
+        1,
+        1
+      ],
+      [
+        9,
+        10,
+        0,
+        0
+      ],
+      [
+        12,
+        15,
+        1,
+        1
+      ]
+    ],
+    "expected": [
+      2
+    ],
+    "outcome": "outside",
+    "note": "The first row misses a three-cell target. The second correctly sees a mark, but it falls below the specified priority length."
+  }
+}

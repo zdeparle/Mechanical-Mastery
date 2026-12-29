@@ -10,6 +10,21 @@ export default {
   ],
   needs:['Cross products and moments about an oriented line','Planar support models','Unit vectors and vector magnitudes'],
   workshop:'01-02',
+  onPaper: {
+    after:"Count a direction only once",
+    title:"How high can a side load act on a locating fixture?",
+    ask:"All coordinates are in meters. A rigid part sits on frictionless pads pushing along +z at (0,0,0), (0.6,0,0) and (0,0.4,0). Side stops push along +y at (0,0,0.05) and (0.6,0,0.05), and along +x at (0,0.2,0.1). Each contact can only push. Weight 600 N acts down through x = 0.2, y = 0.1. A force (−100,−150,0) N acts at (0.3,0.2,h). For 0.10 ≤ h ≤ 0.60, find the greatest height allowing static balance. Check all six contacts.",
+    steps:[
+      {text:"Call the floor reactions A, B, C in the listed order. Horizontal force balance gives 100 N at the x stop and a total of 150 N at the two y stops. Balance the z moment about the origin to obtain the second y reaction E.",
+        math:"0.6E-0.2(100)+0.3(-150)-0.2(-100)=0\\quad\\Rightarrow\\quad E=75\\ \\mathrm N"},
+      {text:"The other y stop also carries 75 N. For the x moment, C opposes the weight moment. Include both the applied side load and the y stops at their own heights.",
+        math:"0.4C-60+150h-0.05(150)=0\\quad\\Rightarrow\\quad C=(67.5-150h)/0.4"},
+      {text:"Requiring C ≥ 0 limits h to 0.45 m. Check the y moment and the remaining vertical force balance at this height, with forces in newtons.",
+        math:"B=\\frac{120+0.1(100)-100h}{0.6}=\\frac{425}{3},\\qquad A=600-B-C=\\frac{1375}{3}"},
+      {text:"At 0.45 m both A and B are positive and C has just unloaded. All side reactions remain positive. A greater height would require the third pad to hold the part down."},
+    ],
+    verify:"About the floor line through A and B, the y forces supply a couple of 150(0.45 − 0.05) = 60 N·m, exactly balancing the weight moment without help from C. The x forces have no moment about that line.",
+  },
   sections:[
     {title:'Model the freedoms of an actual connection',steps:[
       {text:'A rigid body in space can translate in three directions and rotate about three independent axes. A ball-and-socket joint fixes one point while permitting rotation. Its ideal reaction has three force components and no couple. A clamp can also transmit three moment components.'},
@@ -48,6 +63,17 @@ export default {
       {text:'The cable pulls 400 N toward negative y and 300 N upward. About y through A, the tool and cable moments are +0.6(600) and −1.2(300) N·m. They cancel, leaving Bz = 0. About z the balance is 1.2Bᵧ − 1.2(400) = 0 with forces in N, giving Bᵧ = +400 N.'},
       {text:'The locator carries the remaining 300 N upward. The floating bearing carries a nonzero transverse force even though its vertical reaction vanishes.'},
     ],check:'The 300 N cable lift acts at twice the load’s y offset. Equal hinge moments are obtained from unequal vertical forces.'},
+    {
+      title:"Move the thrust line to balance two radial loads",
+      prompt:"A light indexing column has bearings at A = (0, 0, 0) and B = (0, 0, 0.40) m. Both provide radial forces, A also takes thrust, and a brake supplies only a z couple. A single load (−120, 0, −600) N acts at (e, 0.050, 0.30) m in right-handed axes. Choose e from 0 to 0.060 m to minimize the larger radial bearing force. What couple must the brake supply?",
+      steps:[
+        {text:"Take moments about A. Sliding the load in x changes the y moment of the thrust. Its x moment and the twisting moment stay fixed.",math:"\\mathbf M_{A,F}=(-30,\\,600e-36,\\,6)\\ \\mathrm{N\\,m}"},
+        {text:"The brake applies −6 N·m about z. Bearing B adds (−0.40Bᵧ, 0.40Bₓ, 0) in N·m. Use moments to get B, then force balance to get A. Use newtons and meters.",math:"B_y=-75,\\quad B_x=90-1500e,\\qquad A_y=75,\\quad A_x=120-B_x"},
+        {text:"Both radial loads have the same absolute y component. Their x components sum to 120 N, so at least one has magnitude 60 N or more. Make them both +60 N to achieve that lower bound."},
+        {text:"Select e = 20 mm. Each bearing then takes about 96.05 N radially. The additional 600 N thrust on A is outside the stated objective.",math:"R_A=R_B=\\sqrt{60^2+75^2}\\ \\mathrm N"},
+      ],
+      check:"Canceling the y moment instead would put e at 60 mm. That would remove the x reaction at B but raise the radial load at A to about 141.5 N.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed x moment',unit:'N·m',value:-86,abs:0.05,

@@ -10,6 +10,11 @@ import {tutorials} from '../src/degree/tutorials'
 import {reviews} from '../src/degree/reviews'
 import {deriveAt} from '../src/degree/derivations'
 import {sheetPath} from '../src/degree/review/plan'
+import {termReviews} from '../src/degree/termReview'
+import {reviewUrl} from '../src/degree/termReview/record'
+import {TermReading,FieldReading} from './course-reading'
+import {fieldNotes} from '../src/degree/field'
+import {fieldUrl} from '../src/degree/field/progress'
 import {pairedProblems} from '../src/degree/connections/pairs'
 import {casePath} from '../src/degree/connections/record'
 import {PairReading,SheetReading,CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
@@ -45,7 +50,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<title>'+escape(title)+' · Mechanical Mastery</title>',
     '<meta name="description" content="'+escape(description)+'">',
     '<meta property="og:title" content="'+escape(title)+' · Mechanical Mastery">',
-    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:(?:(?:lab|case)-)?\d\d|from-[a-z0-9-]+)$/.test(path)?'article':'website')+'">',
+    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:(?:(?:lab|case)-)?\d\d|from-[a-z0-9-]+|field-notes)$/.test(path)?'article':'website')+'">',
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
@@ -147,6 +152,14 @@ for(const course of courses){
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
       <WeekReading course={course} unit={unit} problem={await deriveAt(course.id,row.id)?.read()} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
   }
+}
+for(const row of fieldNotes){
+  const sheet=await row.read()
+  await page(fieldUrl(row.course),row.title+' · Field notes',sheet.activity.decision,<FieldReading sheet={sheet}/>)
+}
+for(const row of termReviews){
+  const p=await row.read()
+  await page(reviewUrl(row.term),p.title+' · Term '+row.term+' design review',p.lead,<TermReading p={p}/>)
 }
 for(const row of pairedProblems){
   const pair=await row.read()

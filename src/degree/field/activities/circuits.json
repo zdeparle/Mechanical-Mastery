@@ -1,0 +1,83 @@
+{
+  "activity": {
+    "course": "circuits",
+    "week": "11",
+    "companion": "03",
+    "title": "When does the summing node leave zero?",
+    "origin": "paper",
+    "analysis": "balance",
+    "columns": [
+      {
+        "name": "Source",
+        "unit": "V",
+        "min": 0,
+        "max": 4,
+        "step": 0.1
+      },
+      {
+        "name": "Source branch",
+        "unit": "µA",
+        "min": 0,
+        "max": 400
+      },
+      {
+        "name": "Reference branch",
+        "unit": "µA",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "name": "Feedback branch",
+        "unit": "µA",
+        "min": -50,
+        "max": 200
+      }
+    ],
+    "limit": 0,
+    "unit": "µA",
+    "size": 4,
+    "decision": "Can the virtual-zero assumption satisfy current balance for every source setting on your list?",
+    "collect": "Model an inverting summer on paper. Its noninverting input is at zero. Choose four settings from 0 to 4 V in 0.1 V increments for the first source. The second source is −0.5 V. Each input and the feedback path has 10 kΩ.",
+    "hold": "Assume zero amplifier input current and an ideal amplifier except for its ±2 V output limits. Test the candidate inverting-node voltage of zero. No circuit is needed.",
+    "calculate": "Use numerical voltages. For first source v, clip the output 0.5 − v to [−2, 2], calling the result u. At the trial node, 100v µA enters and 50 µA leaves toward the reference. Feedback carries −100u µA outward. Subtract the two outgoing currents from the incoming current.",
+    "interpret": "Any nonzero remainder contradicts the zero-node assumption for that row. The remainder is a test of a proposed voltage, not actual charge accumulating in a steady node.",
+    "check": "For a clipped output of −2 V the three equal resistors give a node voltage (v − 0.5 − 2)/3 in volts. Check its sign against the direction of saturation.",
+    "repeat": "On paper, try source settings 0.1 V either side of 2.5 V. Recompute the branch currents using the actual node voltage on the clipped side.",
+    "limitation": "These are ideal static equations. Input bias, gain limits and settling can introduce additional errors."
+  },
+  "example": {
+    "course": "circuits",
+    "origin": "synthetic",
+    "rows": [
+      [
+        0,
+        0,
+        50,
+        -50
+      ],
+      [
+        1,
+        100,
+        50,
+        50
+      ],
+      [
+        2.5,
+        250,
+        50,
+        200
+      ],
+      [
+        3,
+        300,
+        50,
+        200
+      ]
+    ],
+    "expected": [
+      50
+    ],
+    "outcome": "outside",
+    "note": "At 3 V the assumed node misses balance by 50 µA. Letting the node rise to 1/6 V restores the three-branch balance."
+  }
+}

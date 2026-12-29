@@ -5,6 +5,19 @@ export default {
   question:'A path passes every sampled collision check. Could the elbow or payload still strike an obstacle between samples?',
   goals:['Translate geometric clearance into a constraint on configuration space.','Apply an edge validity test with an explicit motion bound.','Compare graph search, sampling and optimization under a common validity rule.'],
   needs:['Joint configurations and angle wrapping','Distance to a segment','Path lengths and basic inequalities'],
+  onPaper: {
+    after:"Move the obstacle into configuration space",
+    title:"A rotating tray beside a shelf",
+    ask:"Can a rectangular tray rotate through a quarter turn beside a shelf? The tray is 120 by 50 mm, centered at the origin with its long side initially along x. Its center stays fixed as it turns counterclockwise from 0° to 90°. The shelf begins at x = 68 mm and spans all y. Require at least 4 mm separation in this plane. Ignore all other geometry and uncertainty.",
+    steps:[
+      {text:"The largest x at the endpoints is 60 mm and 25 mm respectively. In between, the corner initially at (60, −25) mm reaches farthest toward the shelf. Both terms add.",
+        math:"x_{\\max}(\\theta)=60\\cos\\theta+25\\sin\\theta"},
+      {text:"No point can project beyond its radius. The selected corner attains its full radius when its rotated y coordinate vanishes.",
+        math:"\\begin{aligned}60\\sin\\theta-25\\cos\\theta&=0\\\\\\theta&=\\arctan(25/60)\\approx22.62^\\circ\\\\x_{\\max}&=\\sqrt{60^2+25^2}=65\\ \\mathrm{mm}\\end{aligned}"},
+      {text:"The minimum gap is 68 − 65 = 3 mm. The tray avoids contact yet misses the specified separation by 1 mm."},
+    ],
+    verify:"At that angle the cosine and sine are 12/13 and 5/13. Substitution gives 65 mm again. Moving the center 1 mm away from the shelf before the turn would yield exactly the required gap in this model.",
+  },
   sections:[
     {title:'Move the obstacle into configuration space',steps:[
         {text:'At configuration q, robot links, the carried object and any fixtures occupy regions in the workspace. Configurations producing intersection form an obstacle set in configuration space. A valid path must avoid that set, joint limits and prohibited self-contact over its full motion.'},
@@ -40,6 +53,17 @@ print([round(g, 1) for g in gaps])`,output:'[63.4, -5.0, 82.8]',explain:'Both en
         {text:'Total travel is bounded by 14.4 mm. A point anywhere on the modeled robot therefore stays at least 25 − 14.4 = 10.6 mm from the fixed obstacles.'},
         {text:'The 8 mm requirement passes under the stated geometry and monotone joint interpolation.'},
       ],check:'With only 20 mm initial clearance the same sufficient bound would give 5.6 mm. That case would require finer checking rather than an automatic collision label.'},
+    {
+      title:"Two carriers cross the same point at different times",
+      prompt:"In a planar simulation disk A travels from (−0.60,0) to (+0.60,0) m. Disk B travels from (0,−0.60) to (0,+0.60) m. Both move at 0.500 m/s along their segments and wait at their endpoints otherwise. A starts at time zero and B starts d seconds later, with 0 ≤ d ≤ 1. Their radii are 80 and 50 mm. Find the smallest delay giving at least 20 mm of surface clearance at all times.",
+      steps:[
+        {text:"The required center distance is 0.150 m. Any waiting disk stays at least 0.600 m from the other path. During the common moving interval, measure t from the start of A.",math:"D^2(t)=0.500^2\\big[(t-1.2)^2+(t-1.2-d)^2\\big]"},
+        {text:"The quadratic reaches its minimum midway between the two crossing times, at t = 1.2 + d/2. That lies between d and 2.4 s for all permitted delays."},
+        {text:"At closest approach each disk lies 0.250d m from the crossing. Combine the offsets at right angles.",math:"D_{\\min}=0.500d/\\sqrt2,\\qquad d\\ge0.300\\sqrt2\\ \\mathrm s"},
+        {text:"The boundary is approximately 0.42426 s. With whole-millisecond settings the first acceptable delay is 425 ms."},
+      ],
+      check:"A delay of 0.300 s gives exactly 0.150 m separation when A crosses the origin. The actual minimum is about 0.1061 m, so testing only the two crossing instants would even miss overlap.",
+    },
   ],
   practice:[
     {kind:'number',label:'Inflated obstacle radius',unit:'mm',value:52,abs:0,context:'length limit',slips:[

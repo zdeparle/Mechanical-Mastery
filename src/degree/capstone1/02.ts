@@ -7,6 +7,19 @@ export default {
   question:'A scanner writes 24 million samples. Can it tell revision B from revision E?',
   goals:['Specify conditions, a measurable response and a decision rule.','Distinguish coverage and sampling pitch from legibility and geometry.','Link each technical limit to an owner and a way to test it.'],
   needs:['Resolution of a uniformly spaced grid.','Signed differences and absolute error.'],workshop:'12-04',
+  onPaper: {
+    after:"Define what a pixel represents",
+    title:"A fine stroke between two cells",
+    ask:"Can a 0.100 mm pitch always detect a 0.060 mm wide black stroke? Model a stationary interior stroke parallel to a cell boundary on a white chart. Use equal cells across 600 mm. Each cell averages exactly over its width. The detector needs at least 40% black in one cell. Find the coarsest pitch from 0.060 to 0.100 mm that works at every alignment, ignoring blur and noise.",
+    steps:[
+      {text:"At the proposed pitch, a stroke inside one cell gives 60% black there. Split it equally across a boundary and neither neighboring cell reaches the threshold.",
+        math:"0.030/0.100=0.30"},
+      {text:"Over the stated pitch range the stroke covers positive lengths in at most two cells. The larger share is at least 0.030 mm. Equal splitting attains this lower bound, so it determines the guarantee.",
+        math:"\\frac{0.030}{p}\\ge0.40\\quad\\Rightarrow\\quad p\\le0.075\\ \\mathrm{mm}"},
+      {text:"At the limiting pitch the 600 mm scan direction needs 8000 equal cells. This is a test of the ideal detector. A person still has to distinguish the actual revision marks under the viewing rule."},
+    ],
+    verify:"At 0.080 mm pitch a boundary split gives only 37.5% in each cell. At 0.075 mm pitch the two equal shares reach exactly 40%, so the inclusive threshold matters.",
+  },
   sections:[
     s('Give each promise its own test',
       t('The charter calls for 36 accepted sheets in 54 usable minutes. The team assigns 18 s to one automatic pass, timed from valid start at rest to parking at the far end with the file verified. Both events must occur. Return belongs to the station clock. Record the 18 s as an allocation that still needs a rationale.'),

@@ -63,6 +63,16 @@ good = new*(0.85 + 0.10*0.80)
 print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the expected number of visits per new unit from the probability that the unit eventually passes.'}},
         {text:'The bench handles about 109.1 new units per hour. Only about 101.5 of these ultimately pass per hour.'},
       ],check:'The difference between visits and new units is the retest load of about 10.9 per hour. Retests recover good parts while consuming bench time.'},
+    {
+      title:"Where does the inspection queue build up?",
+      prompt:"Over a steady period an inspection area contains 16 unique parts on average. Each hour 72 parts leave accepted and 8 leave rejected. Every part exits once. Accepted parts spend an average of 10 min inside. If a new review procedure halves only the rejected parts’ mean residence time, can mean inventory fall to 14.5 parts or less at unchanged rates?",
+      steps:[
+        {text:"Group the parts by their eventual disposition, including their time before classification. Apply Little’s law to the accepted stream in hours.",math:"L_a=(72\\ \\mathrm{h^{-1}})(10/60\\ \\mathrm h)=12"},
+        {text:"The four remaining places in the mean inventory belong to parts that will ultimately be rejected. Infer their full residence time.",math:"W_r=\\frac{16-12}{8}\\ \\mathrm h=30\\ \\mathrm{min}"},
+        {text:"At a mean of 15 min for that group, inventory drops below the target. Shipment rate stays at the given 72 per hour.",math:"L_{\\rm new}=12+8(15/60)=14"},
+      ],
+      check:"The original exit-weighted mean is 0.9 × 10 + 0.1 × 30 = 12 min. It agrees with 16 parts divided by 80 exits per hour. Counting only good exits would inflate the mean.",
+    },
   ],
   practice:[
     {kind:'number',label:'Good part rate',unit:'parts/h',value:54,abs:0.01,slips:[

@@ -17,6 +17,21 @@ export default {
     'Identify the difference between a signed command and a nonnegative command.',
   ],
   workshop: '03-01',
+  onPaper: {
+    after:"Remove a column for a reason",
+    title:"A trim motor that adds no direction",
+    ask:"Each signed step of two indexing motors moves a stage by (2, 1) or (1, 2) μm, respectively. A trim motor adds (1, 1) μm per signed step. Assume exact superposition, unlimited travel and whole steps only. Does the trim motor change the real span? Does it change which integer positions are reachable from zero? Start with (4, 4) μm and then settle the question for the entire integer grid.",
+    steps:[
+      {text:"Call the first two step vectors a and b. They are nonparallel and span the plane. The trim step c lies in that same plane and can be written using fractional weights.",
+        math:"\\mathbf c=(\\mathbf a+\\mathbf b)/3"},
+      {text:"With just the first two motors, adding the two coordinates of a requested move exposes an integer restriction. All positions are measured in micrometers.",
+        math:"(x,y)=m\\mathbf a+n\\mathbf b\\quad\\Longrightarrow\\quad x+y=3(m+n)"},
+      {text:"At (4, 4) the sum is 8, which fails that test. One step from each of the three motors reaches the target exactly."},
+      {text:"Each main motor followed by a reverse trim step produces a unit grid step. Signed repetitions reach every integer point.",
+        math:"\\mathbf a-\\mathbf c=(1,0),\\qquad\\mathbf b-\\mathbf c=(0,1)"},
+    ],
+    verify:"Without the trim motor the sum test is also sufficient for any integer target. Solving gives m = x − (x + y)/3 and n = y − (x + y)/3. Both are whole numbers exactly when three divides the sum.",
+  },
   sections: [
     {
       title: 'Read a matrix by columns',

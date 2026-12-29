@@ -65,6 +65,17 @@ export default {
         {text:'The thrust is −2(−4) = +8 N. After resistance the net term driving acceleration is 5 N, giving +0.08333 m/s².'},
         {text:'The momentum derivative is 5 + 3(−2) = −1 N. It agrees with external force minus outgoing momentum flux, −3 − 2(−1) = −1 N.'},
       ],check:'Momentum of this open system can decrease while the remaining cart accelerates. Its mass is also falling.'},
+    {
+      title:"A steady load with a changing momentum stream",
+      prompt:"A level sorting cart travels right at 3 m/s. Each second it picks up 4 kg of stationary pellets and discharges 4 kg backward at 5 m/s relative to the cart. Flow is steady and the inventory on board stays constant. A linear rail motor acts directly on the translating cart body. Neglect drag, rolling losses and any horizontal contact with the pellets beyond the intake and exit. Find the signed horizontal force the rail drive must exert on the cart and the power it delivers to the cart. Use the ground frame for power.",
+      steps:[
+        {text:"Mass flow rates are measured across the moving cart boundary. Use ground velocities for the momentum each kilogram carries. The discharged pellets move left even in the ground frame.",math:"v_{\\rm in}=0,\\qquad v_{\\rm out}=3-5=-2\\ \\mathrm{m/s}"},
+        {text:"Momentum stored inside the moving boundary is steady. The linear motor supplies the sole external horizontal force on the cart and the pellets inside it. Its force equals outward minus inward momentum flux.",math:"F_{\\rm rail}=4(-2)-4(0)=-8\\ \\mathrm N"},
+        {text:"The cart sends pellets left and receives a rightward reaction. A leftward rail force holds its speed. The rail drive delivers −24 W to the translating cart, so the drive is braking."},
+        {text:"Constant mass and speed alone cannot establish a zero drive force. Nor does braking show that the complete sorter returns energy. The ejection mechanism also requires an energy budget."},
+      ],
+      check:"In the steadily translating cart frame the incoming and outgoing speeds along x are −3 and −5 m/s. Their difference is still −2 m/s. Each second the net impulse from the pellet stream is 8 N·s to the right, balancing the brake.",
+    },
   ],
   practice:[
     {kind:'number',label:'Impulse magnitude',unit:'N·s',value:4.5,abs:0.005,slips:[

@@ -11,6 +11,22 @@ export default {
   ],
   needs:['Traveling motion relative to a fixed observer','Trigonometric and chain-rule derivatives','Power as force times the corresponding velocity component','Take y = A sin(kx − ωt). At x = 0 and t = 0, a positive A gives positive spatial slope and negative vertical velocity when k and ω are positive. Check both derivatives.'],
   workshop:'07-04',
+  onPaper: {
+    after:"What happens at a splice?",
+    title:"End a test string without a returning pulse",
+    ask:"A taut string ends on the right at a massless ring sliding on a smooth vertical guide. A dashpot exerts vertical force −bv on the ring, with b ≥ 0 and v its vertical velocity. The guide carries the horizontal pull. Tension is 100 N and line density is 0.010 kg/m. In the small-slope lossless string model, derive the reflected-to-incident displacement ratio for a pulse arriving from the left. Choose b for no return. What fraction of incident energy becomes heat at b = 3 kg/s?",
+    steps:[
+      {text:"The wave speed is 100 m/s and the string impedance is 1 kg/s. At the ring, the incident and returning velocity contributions add. Their slopes have opposite signs for equal velocity.",
+        math:"v=v_i+v_r,\\qquad y_x=(-v_i+v_r)/c,\\qquad Z=S/c"},
+      {text:"The string pulls the ring toward the left, with vertical component −S times the slope. A massless ring balances that force against the dashpot at each instant.",
+        math:"Z(v_i-v_r)=b(v_i+v_r)"},
+      {text:"The returning velocity is a constant multiple of the incoming one. Integrating from the undisturbed state gives the same ratio for displacement. Matching b to 1 kg/s absorbs the whole pulse.",
+        math:"v_r=r v_i,\\qquad r=(Z-b)/(Z+b)"},
+      {text:"At 3 kg/s the reflected pulse is inverted with half the height. Both waves occupy the same string, so one quarter of the incident energy returns and three quarters becomes heat.",
+        math:"r=-\\tfrac12,\\qquad E_{\\rm heat}/E_i=1-r^2=\\tfrac34"},
+    ],
+    verify:"The damper dissipates b(vᵢ + vᵣ)². Dividing by the incident power Z vᵢ² wherever it is nonzero gives 4bZ/(b + Z)². This goes to zero both for a free end and for the rigid limit.",
+  },
   sections:[
     {title:'Follow a crest, then follow one particle',steps:[
       {text:'Label a material point on a stretched string by its undisturbed horizontal coordinate x. A graph of y against x at one time gives the shape. Fix x instead and y records the motion of one point. In a small transverse wave the material moves mainly up and down while the pattern travels along the string.'},

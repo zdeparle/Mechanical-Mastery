@@ -6,6 +6,21 @@ export default {
   question:'How can the electronics distinguish a few tenths of an ohm of strain response from an ordinary change in wire resistance?',
   goals:['Compute the signed differential voltage of a bridge.','Convert small resistance changes to strain and estimate linearization error.','Identify lead, thermal and loading effects using controlled comparisons.'],
   needs:['Loaded voltage dividers and differential gain.','Normal strain as elongation divided by the original gauge length.'],
+  onPaper: {
+    after:"Design a check that isolates the error",
+    title:"Can a balanced bridge still lose span?",
+    ask:"Two voltage dividers share an ideal 4.00 V supply and ground. All four arms start at 100 Ω. The upper left sensing arm then rises to 102 Ω. A reader connects a pure 1.00 kΩ resistance between the midpoints and reports right minus left. Find its reading and decide whether loading reduces this signal by at most 5% of its open-circuit value. What minimum input resistance would meet that condition?",
+    steps:[
+      {text:"With the reader removed, only the left midpoint shifts. Its lower resistance stays at 100 Ω. The output becomes positive.",
+        math:"V_{\\rm oc}=4\\left(\\frac12-\\frac{100}{202}\\right)\\mathrm V\\approx19.802\\ \\mathrm{mV}"},
+      {text:"Short the ideal supply to find the output resistance. Each pair of arms becomes parallel. The path between midpoints runs through those two equivalents in series.",
+        math:"R_s=\\frac{100^2}{200}+\\frac{102(100)}{202}\\approx100.495\\ \\Omega"},
+      {text:"The reader forms a divider with this resistance. Its reading is about 18.0 mV, a 9.13% shortfall using unrounded values. Require the reader to retain at least 95% of the open signal.",
+        math:"\\frac{R_{\\rm in}}{R_s+R_{\\rm in}}\\ge0.95\\ \\Longrightarrow\\ R_{\\rm in}\\ge19R_s"},
+      {text:"The threshold is about 1.91 kΩ. A reader with 2.00 kΩ input resistance would pass."},
+    ],
+    verify:"When all arms equal 100 Ω both midpoints sit at 2.00 V and no current flows through the reader. A zero test alone cannot reveal the lost span.",
+  },
   sections:[
     s('Draw two dividers with the same endpoints',
       t('Apply a positive excitation E from the top rail to the bottom rail. R₁ sits over R₂ on the left and R₃ over R₄ on the right. Label the output right midpoint minus left midpoint. For a high-impedance reader, each side is an independent divider.',String.raw`\frac{v_d}{E}=\frac{R_4}{R_3+R_4}-\frac{R_2}{R_1+R_2}`),

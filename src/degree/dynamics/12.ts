@@ -6,6 +6,21 @@ export default {
   goals:['Compute angular momentum from principal inertias and angular velocity components.','Use a rotating derivative to derive the spatial moment equations.','Predict a gyroscopic couple and resolve it into a signed pair of support loads.'],
   needs:['Three-dimensional cross products','Mass moments of inertia','Transport theorem in rotating coordinates'],
   workshop:'07-01',
+  onPaper: {
+    after:"Take the derivative in the correct frame",
+    title:"Which spin axis amplifies a small wobble?",
+    ask:"A free rigid instrument has principal mass moments (3, 4, 5) kg·m² in right-handed order. No external moment acts about its center. Start with a steady +12 rad/s spin about axis 2. Use Euler’s equations to find how an infinitesimal disturbance in the other two body rates evolves. Repeat the stability test for spin at the same rate about axis 3. State where the small-disturbance calculation stops being predictive.",
+    steps:[
+      {text:"Write u = ω₁, w = ω₃ for the two small rates in the first experiment. The change in ω₂ is driven by their product, so keep ω₂ at 12 to first order. Set the two transverse moments to zero.",
+        math:"3\\dot u=-12w,\\qquad 5\\dot w=-12u"},
+      {text:"Differentiate the first equation and substitute the second. The positive coefficient admits a growing exponential. A generic disturbance includes that component, which grows by a factor of e in about 0.323 s.",
+        math:"\\ddot u=9.6u,\\qquad \\lambda_\\pm=\\pm\\sqrt{9.6}\\ \\mathrm{s^{-1}}"},
+      {text:"Now hold ω₃ at 12 to first order and let v = ω₂ be small. The inertia differences change one sign. Eliminate v again.",
+        math:"3\\dot u=-12v,\\qquad 4\\dot v=24u\\quad\\Rightarrow\\quad\\ddot u=-24u"},
+      {text:"About axis 3 the linearized disturbance oscillates at about 4.90 rad/s. The middle-axis result predicts initial instability. Once a transverse rate becomes comparable to the spin, the dropped products matter."},
+    ],
+    verify:"Torque-free motion conserves rotational energy. With positive principal inertias the exact angular speed stays bounded, so extending the growing exponential indefinitely would contradict the original equations.",
+  },
   sections:[
     {title:'Replace one inertia with a linear map',steps:[
         {text:'For a rigid body, the velocity of a particle relative to the mass center G is ω × r, with r measured from G. The particle contributes r × (ω × r) times its mass to angular momentum about G. Use r × (ω × r) = (r·r)ω − (r·ω)r. The expression is linear in ω. Integrating its coefficients over the body gives the inertia tensor, with 1 denoting the identity matrix.',math:String.raw`\mathbf H_G=\mathbf I_G\boldsymbol\omega,\qquad \mathbf I_G=\int\left[(\mathbf r\cdot\mathbf r)\mathbf 1-\mathbf r\mathbf r^{\mathsf T}\right]dm`},
@@ -44,6 +59,17 @@ export default {
         {text:'The required gyroscopic moment is 0.40(15.08) = 6.032 N·m. Since k × i = j it acts along +y.'},
         {text:'The support experiences the opposite moment along −y. Reversing either spin or turn alone reverses that direction.'},
       ],check:'If the axis remained fixed in the inertial frame while the wheel spun steadily, this particular moment would vanish.'},
+    {
+      title:"When steering reverses the predicted torque",
+      prompt:"An axisymmetric rotor has its center of mass fixed. Its axial inertia is 0.060 kg·m² and its transverse inertia is 0.100 kg·m². A carrier turns steadily at Ω = +10 rad/s about fixed vertical z. The symmetry axis e is fixed in the carrier and currently equals (0.8, 0, 0.6) in right-handed fixed axes. The rotor spins about e at +3 rad/s relative to the carrier. Find the net torque on the rotor about its center. Would retaining just the relative spin momentum give the correct direction?",
+      steps:[
+        {text:"First include the carrier rotation. It adds 6 rad/s along the symmetry axis as well as an angular velocity perpendicular to that axis. Write k for the upward unit vector.",math:"\\boldsymbol\\omega=10\\mathbf k+3\\mathbf e,\\qquad\\omega_\\parallel=\\boldsymbol\\omega\\cdot\\mathbf e=9\\ \\mathrm{rad/s}"},
+        {text:"Apply the transverse inertia to the entire angular velocity vector, then correct the component along e. The component along fixed z in this decomposition is constant.",math:"\\mathbf H=0.100\\boldsymbol\\omega+(0.060-0.100)(9)\\mathbf e=1.00\\mathbf k-0.060\\mathbf e\\quad(\\mathrm{kg\\,m^2/s})"},
+        {text:"Only e changes direction. The cross product of k with e points along +y, but its coefficient in the momentum is negative.",math:"\\mathbf M=-0.060(10)\\mathbf k\\times\\mathbf e=(0,-0.480,0)\\ \\mathrm{N\\,m}"},
+        {text:"Relative spin alone would give +0.180 times e in angular momentum and +1.44 N·m along y. Here the transverse inertia and rapid steering reverse the required torque."},
+      ],
+      check:"The axial momentum is 0.060(9) = 0.540 kg·m²/s. Projecting the full momentum onto e gives 1.00(0.6) − 0.060 = 0.540 as required. The torque is perpendicular to the absolute angular velocity, consistent with constant kinetic energy.",
+    },
   ],
   practice:[
     {kind:'number',label:'Rotational energy',unit:'J',value:26,abs:0.01,slips:[

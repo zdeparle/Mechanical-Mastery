@@ -13,6 +13,14 @@ import {sheetPath} from '../src/degree/review/plan'
 import {recallSets} from '../src/degree/returns'
 import {entryPath} from '../src/degree/entry/record'
 import {casePath} from '../src/degree/connections/record'
+import {fieldNotes} from '../src/degree/field'
+import type {ActivitySheet} from '../src/degree/field/analysis'
+import {fieldUrl,sources} from '../src/degree/field/progress'
+import {target} from '../src/degree/field/record'
+import {Conditions,Grid,Sample,Setup,defensePrompt,predictionPrompt,followPrompt} from '../src/degree/field/Content'
+import {termReviews} from '../src/degree/termReview'
+import type {DesignReview,Round} from '../src/degree/termReview/design'
+import {reviewUrl} from '../src/degree/termReview/record'
 import {pairedProblems} from '../src/degree/connections/pairs'
 import type {Pair} from '../src/degree/connections/types'
 import {courses,findCourse,terms,href,openingWeeks,type Course} from '../src/degree/catalog'
@@ -43,6 +51,7 @@ export function CatalogReading(){
     <a href="/courses/recall">Practice from memory</a>
     {terms.map((title,i)=><section key={title} className="stack head-rule">
       <p className="mini">Term {i+1}</p><h2>{title}</h2>
+      <a href={reviewUrl(i+1)}>Design review · {termReviews[i].title}</a>
       {courses.filter(c=>c.term===i+1).map(c=>{
         const count=weeks.filter(w=>w.course===c.id).length
         return <div key={c.id} className="stack-tight">
@@ -54,10 +63,49 @@ export function CatalogReading(){
   </>
 }
 
+export function FieldReading({sheet}:{sheet:ActivitySheet}){
+  const {activity:a}=sheet
+  const c=findCourse(a.course)!
+  return <article className="flow degree static-course field-notes">
+    <header className="stack">
+      <a href={href(c.id)}>{c.title}</a>
+      <p className="mini">Field notes / {sources[a.origin]} / Week {a.week}</p>
+      <h1>{a.title}</h1><p className="lead">{a.decision}</p>
+    </header>
+    <section className="head-rule stack" id="prediction">
+      <h2>Plan the test</h2><p><b>{target(a)}</b></p>
+      <Setup a={a} rig={a.rig&&<a href={a.rig}>Open simulation</a>}/>
+      <p>{predictionPrompt}</p>
+      <p>Write your prediction and readings on paper. Keep any numbers anonymous. The synthetic example lets you study the method without running the simulation or making observations.</p>
+    </section>
+    <section id="set-a" className="head-rule stack">
+      <h2>Record your readings</h2>
+      <p>Use these ranges and units for each of the {a.size} rows. A blank means a missing reading.</p>
+      <Conditions a={a}/><Grid a={a} caption="Set A"/>
+      <div id="set-b"><Grid a={a} caption="Set B · Optional repeat with the same conditions"/></div>
+      <p>{a.interpret}</p>
+    </section>
+    <section id="argument" className="head-rule stack">
+      <h2>Defend the decision</h2><p>{a.check}</p><p>{defensePrompt}</p><p>{a.limitation}</p>
+    </section>
+    <section id="challenge" className="head-rule stack">
+      <h2>Change one condition</h2><p>{a.repeat}</p><p>{followPrompt}</p>
+    </section>
+    <section id="example" className="head-rule stack"><h2>Check your method</h2><Sample sheet={sheet}/></section>
+    <a href={href(c.id,a.week)}>Week {a.week} lesson</a>
+    <a href={labUrl({course:c.id,week:a.companion})}>Week {a.companion} investigation</a>
+  </article>
+}
+function FieldPath({course,week,companion}:{course:string,week?:string,companion?:string}){
+  const r=fieldNotes.find(r=>r.course===course)
+  if(!r||(week&&week!==r.week)||(companion&&companion!==r.companion))return null
+  return <a href={fieldUrl(course)}>Field notes · {r.title}</a>
+}
 function CaseLink({course,week}:{course:string,week:string}){
   const item=investigationFor(course,week)
   const extra=caseFor(course,week)
   return <>{item&&<a href={labUrl(item)}>Investigation · {item.title}</a>}
+    <FieldPath course={course} week={week}/>
     {extra&&<a href={caseUrl(extra)}>Extended problem · {extra.title}</a>}</>
 }
 export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
@@ -66,6 +114,7 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
     <p className="mini">Term {c.term}</p><h1>{c.title}</h1><p className="lead">{c.question}</p>
     <a href={entryPath(c.id)}>Check prerequisites</a>
     {reviews.some(r=>r.course===c.id)&&<a href={sheetPath(c.id)}>Study sheet</a>}
+    <a href={reviewUrl(c.term)}>Term {c.term} design review · {termReviews[c.term-1].title}</a>
     {isDesign(c.id)&&<a href={scanner}>Senior design notebook</a>}
     {!!c.prerequisites.length&&<p>Earlier study · {c.prerequisites.map(k=>findCourse(k)!.title).join(' · ')}</p>}
     {rows.map(r=><div key={r.id} className="stack-tight head-rule">
@@ -317,6 +366,7 @@ export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Cours
       <a href={href(row.course,row.week)}>{course.title} / Week {row.week}</a>
       <p className="mini">Investigation · {row.rows} synthetic observations</p>
       <h1>{lab.title}</h1><p className="lead">{lab.question}</p>
+      <FieldPath course={row.course} companion={row.week}/>
     </header>
     <section className="stack head-rule" id="prediction"><h2>Before you look</h2><p>{lab.predict}</p></section>
     <details>
@@ -372,6 +422,54 @@ export function ExtendedReading({course,row,problem:p}:{course:Course,row:CaseEn
       <details><summary>Show writing checklist</summary><ol>{p.rubric.map(s=><li key={s}>{s}</li>)}</ol></details>
     </section>
     <a href={href(course.id)}>Course syllabus</a>
+  </article>
+}
+
+function RoundReading({s,letter}:{s:Round,letter:'A'|'B'}){
+  return <section id={letter==='A'?'main':'transfer'} className="stack head-rule">
+    <h2>{letter==='A'?'A. First recommendation':'B. Changed conditions'}</h2>
+    <p>{s.brief}</p>{s.math&&<Formula value={s.math}/>}
+    {s.tasks.map((q,i)=><section id={letter+(i+1)} key={i} className="stack-tight head-rule">
+      <h3>{letter}{i+1} · {q.kind==='number'?q.label:'Decision'}</h3>
+      <p>{q.prompt}</p>{q.math&&<Formula value={q.math}/>}
+      {q.kind==='number'?<p>{q.label} ({q.unit}) · {answerGuide(q)}</p>:
+        <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+      <details><summary>Hint for {letter}{i+1}</summary><p>{q.hint}</p></details>
+    </section>)}
+    <h3>Defend your reasoning</h3><p>{s.defend}</p>
+    <details><summary>Check part {letter}</summary>
+      {s.tasks.map((q,i)=><div className="head-rule stack-tight" key={i}>
+        <h4>{letter}{i+1} · {q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</h4>
+        <Steps rows={q.solution}/><p>{q.check}</p>
+      </div>)}
+      <h4>Compare your reasoning</h4><Steps rows={s.review}/>
+    </details>
+  </section>
+}
+
+export function TermReading({p}:{p:DesignReview}){
+  return <article className="degree stack static-course">
+    <a href="/courses">All courses</a><p className="mini">Term {p.term} / Design review</p>
+    <h1>{p.title}</h1><p className="lead">{p.lead}</p>
+    <h2 id="conditions">Operating conditions</h2>
+    {p.givens.map(g=><p key={g}>{g}</p>)}
+    {p.model&&<Formula value={p.model}/>}
+    <RoundReading s={p.first} letter="A"/>
+    <p>Write your recommendation on paper before you read the change.</p>
+    <details className="stack"><summary>Read part B</summary>
+      <RoundReading s={p.revision} letter="B"/>
+      <details><summary>Review both recommendations</summary>
+        <ul>{p.rubric.map(question=><li key={question}>{question}</li>)}</ul>
+        <h2>One more change</h2><p>{p.extension}</p>
+        <details><summary>Check your reasoning</summary><Steps rows={p.extensionNotes}/></details>
+      </details>
+    </details>
+    <h2>Methods in this review</h2>
+    {p.subjects.map(s=><div key={s.course}>
+      <a href={href(s.course,s.week)}>{findCourse(s.course)!.title} · Week {s.week}</a>
+      <p>{s.method}</p>
+    </div>)}
+    <p>Enable JavaScript for saved recommendations, automatic checks and blank worksheets.</p>
   </article>
 }
 

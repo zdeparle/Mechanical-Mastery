@@ -1,0 +1,74 @@
+{
+  "activity": {
+    "course": "solids",
+    "week": "04",
+    "companion": "05",
+    "title": "Can one compliance describe a slotted connection?",
+    "origin": "simulation",
+    "rig": "/lab/05-03",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Total pull",
+        "unit": "kN",
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      },
+      {
+        "name": "Both active from zero",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.2
+      },
+      {
+        "name": "Plate travel",
+        "unit": "mm",
+        "min": 0,
+        "max": 0.23
+      }
+    ],
+    "limit": 0.02,
+    "unit": "mm",
+    "size": 4,
+    "decision": "Can a chart treating both ties as engaged from zero load predict each plate travel within 0.020 mm?",
+    "collect": "In the tie simulation choose four different pulls from 0 to 10 kN. Predict whether engagement will occur in your range. For each pull P predict P/54.4 mm with P in kN. Keep five decimals, then read Plate travel at the end of loading.",
+    "hold": "Use 0.10 mm slack, areas A = 80 mm² and B = 160 mm², and length 500 mm. The plate remains parallel on its guide.",
+    "calculate": "Subtract chart travel from simulated travel. Both active ties have a combined stiffness of 54.4 kN/mm. The chart omits the free travel before B takes any force.",
+    "interpret": "A miss over 0.020 mm rejects the chart on this set. Above engagement, check whether the offset persists even though the incremental stiffness is correct.",
+    "check": "At 3.2 kN, tie A has stretched 0.10 mm and the pin just reaches the end of the slot in B. Tie B still carries zero force there. For a larger pull P in kN, add (P − 3.2)/54.4 mm to 0.10 mm.",
+    "repeat": "Put a fresh pair of readings just below and above 3.2 kN. Repeat with zero slack and predict the sign of the change.",
+    "limitation": "The guide prevents rotation. A plate free to turn may extend the two ties by different amounts."
+  },
+  "example": {
+    "course": "solids",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1.6,
+        0.02941,
+        0.05
+      ],
+      [
+        3.2,
+        0.05882,
+        0.1
+      ],
+      [
+        4.8,
+        0.08824,
+        0.12941
+      ],
+      [
+        8,
+        0.14706,
+        0.18824
+      ]
+    ],
+    "expected": [
+      0.04118
+    ],
+    "outcome": "outside",
+    "note": "After the slot closes, the travel error is about 0.04118 mm at both high pulls. Matching slopes can hide a wrong intercept."
+  }
+}

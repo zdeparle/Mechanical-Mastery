@@ -17,6 +17,22 @@ export default {
     'Multiply and transpose matrices.',
     'Recognize a dot product as a weighted sum of matching components.',
   ],
+  onPaper: {
+    after:"Two spaces on the input side",
+    title:"A pallet with only paired weighings",
+    ask:"Four loads sit at x = 0, 0.1, 0.2 and 0.3 m on a pallet of negligible mass. Exact weighings of neighboring pairs give m₁ + m₂ = 12 kg, m₂ + m₃ = 14 kg and m₃ + m₄ = 15 kg. The masses are nonnegative. Use the row space and nullspace to decide whether total mass and center of mass are determined. Bound every possible center position.",
+    steps:[
+      {text:"The first and last rows add to the all-ones weight vector, so the total is observable. The middle channel is unnecessary for this particular quantity.",
+        math:"M=12+15=27\\ \\mathrm{kg}"},
+      {text:"A change in the first mass forces equal and opposite changes in its neighbors down the line. Dot this invisible direction with the position weights. Its nonzero result rules out a unique first moment.",
+        math:"\\mathbf n=(1,-1,1,-1),\\qquad \\mathbf x\\cdot\\mathbf n=-0.2\\ \\mathrm m"},
+      {text:"Write the first mass as t in kg and propagate through all three readings. The nonnegativity bounds leave an entire interval.",
+        math:"\\mathbf m=(t,12-t,2+t,13-t)\\ \\mathrm{kg},\\quad 0\\le t\\le12"},
+      {text:"The first moment falls steadily as t increases. The smallest center position occurs at t = 12. The range is about 0.115 to 0.204 m.",
+        math:"\\bar x=\\frac{5.5-0.2t}{27}\\ \\mathrm m,\\quad \\frac{3.1}{27}\\le\\frac{\\bar x}{\\mathrm m}\\le\\frac{5.5}{27}"},
+    ],
+    verify:"Both (0, 12, 2, 13) and (12, 0, 14, 1) kg give exactly the three reported readings. Weighing loads 1 and 3 together would resolve the ambiguity because their sum changes by twice the change in t.",
+  },
   sections: [
     {
       title: 'A coordinate list depends on the chosen basis',

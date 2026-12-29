@@ -47,6 +47,17 @@ export default {
       {text:'Call the common length change d in mm. The sum of their signed axial forces is zero.',math:String.raw`40(d-0.600)+60(d-0.200)=0`},
       {text:'Solving gives d = 0.360 mm. The first bar, restrained from expanding fully, carries −9.60 kN. The second is stretched beyond its free length and carries +9.60 kN.'},
     ],check:'The common extension lies between the two free expansions and closer to that of the stiffer bar. The parallelism restraint may carry a moment if the force lines are separated.'},
+    {
+      title:"Identify when a backup support touches",
+      prompt:"A rigid platen translates vertically without rotation. Its guides carry no vertical force. Stack A touches it at zero load and has compression stiffness 60 kN/mm. Stack B has unknown positive stiffness and an initial gap g. Each stack has a linear law while compressed and cannot pull. A static test gives downward movements of 0.10, 0.20 and 0.30 mm under 6, 14 and 30 kN, respectively. Take the readings as exact. Recover g and the stiffness of B. How much of a 22 kN load will B carry?",
+      steps:[
+        {text:"At displacement u in mm, A carries 60u kN. Subtract that contribution from each measured force to isolate B without assuming when it touches.",math:"P_B=P-60u:\\qquad 0,\\ 2,\\ 12\\quad(\\mathrm{kN})"},
+        {text:"The last two observations both have positive reaction. Only their movement increments can be compared directly to infer the stiffness of B.",math:"k_B=\\frac{12-2}{0.30-0.20}=100\\ \\mathrm{kN/mm},\\qquad g=0.20-\\frac{2}{100}=0.180\\ \\mathrm{mm}"},
+        {text:"First contact occurs at 60(0.180) = 10.8 kN. At 22 kN both stacks are active, but B compresses by u − g while A compresses by u."},
+        {text:"Force balance gives 0.250 mm of travel. Stack A carries 15 kN and B carries 7 kN.",math:"22=60u+100(u-0.180)"},
+      ],
+      check:"The inferred gap exceeds the first displacement, consistent with zero force in B. The 22 kN trial is halfway between the two fully engaged loads. Its force in B is likewise halfway between 2 and 12 kN.",
+    },
   ],
   practice:[
     {kind:'number',label:'Force in the stiffer branch',unit:'kN',value:12,abs:.01,

@@ -42,6 +42,16 @@ export default {
         {text:'Doubling overlap halves average shear to 2 MPa but leaves the external couple at 12 N·m.'},
         {text:'Halving the line separation halves the couple to 6 N·m and leaves average shear unchanged at the original overlap. These changes address different failure mechanisms.'},
       ],check:'A strength claim would require local stress and durability evidence. The same mean shear can coexist with very different edge peel.'},
+    {
+      title:"Which adhesive pad sees the larger shear?",
+      prompt:"Two rigid plates transfer 3.00 kN of in-plane shear through two bonded pads in parallel. Guides prevent rotation and carry no force along the load direction. Each pad has area 250 mm² and shear modulus 750 MPa. Bond thicknesses are 0.20 and 0.40 mm. Use uniform linear shear in each pad. Does each meet a trial limit of 7 MPa average shear?",
+      steps:[
+        {text:"Both pads experience the same relative sliding displacement δ. The thinner pad develops twice the shear strain at that displacement.",math:"F_i=A G\\frac{\\delta}{t_i},\\qquad F_1/F_2=t_2/t_1=2"},
+        {text:"The total force fixes the two shares. An equal split would require different displacements across the rigid plates.",math:"F_1+F_2=3000\\ \\mathrm N\\quad\\Rightarrow\\quad F_1=2000\\ \\mathrm N,\\quad F_2=1000\\ \\mathrm N"},
+        {text:"The group average is 6 MPa, but the thinner pad exceeds the local limit. This simplified screen excludes peel and edge stresses.",math:"\\bar\\tau_1=8\\ \\mathrm{MPa},\\qquad \\bar\\tau_2=4\\ \\mathrm{MPa}"},
+      ],
+      check:"Recover the slip separately from each pad. Both give τt/G = 0.00213 mm. The equal-force guess would give the thicker pad twice the slip.",
+    },
   ],
   practice:[
     {kind:'number',label:'Mean lap shear',unit:'MPa',value:6,abs:0.01,slips:[

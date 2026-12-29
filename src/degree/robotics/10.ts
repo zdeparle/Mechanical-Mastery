@@ -63,6 +63,17 @@ print(round(v, 5), round(a, 4))`,output:'1.40625 2.7063',explain:'Speed scales i
         {text:'The second gives −3 ≤ −s̈ + 1 ≤ 3. Reversing signs when dividing yields −2 ≤ s̈ ≤ 4.'},
         {text:'The intersection is −2 through +2. The two ends are controlled by different joints.'},
       ],check:'Substituting +2 gives torques (8,−1) N·m. Substituting −2 gives (0,3) N·m, checking both boundaries.'},
+    {
+      title:"Can the arm still stop at its waypoint?",
+      prompt:"A simulated rotary arm is moving at +0.800 rad/s with 0.250 rad of positive travel left to a required stop. Inertia is 0.800 kg·m². A cable applies a constant +0.600 N·m and the actuator can supply any torque from −1.40 to +1.40 N·m. With instantaneous torque changes and no other loads, can the arm stop without passing the waypoint? Find the greatest admissible approach speed here.",
+      steps:[
+        {text:"Take torques positive in the direction of approach. At maximum braking the cable still assists the motion. The net torque is −0.800 N·m and the angular acceleration is −1.00 rad/s²."},
+        {text:"For an approach without reversal, full braking gives the smallest stopping angle. Compare it with the remaining path.",math:"\\Delta q_{\\rm stop}=\\frac{\\omega^2}{2|\\alpha_{\\min}|}=\\frac{0.800^2}{2}=0.320\\ \\mathrm{rad}"},
+        {text:"The current state is already 0.070 rad short of braking room. Work backward from zero terminal speed to get the local upper speed boundary.",math:"\\omega_{\\rm entry}\\le\\sqrt{2(1.00)(0.250)}=\\sqrt{0.500}\\ \\mathrm{rad/s}"},
+        {text:"This boundary is about 0.7071 rad/s. The path timing must reduce speed before the stated approach point. At rest a holding torque of −0.600 N·m is available."},
+      ],
+      check:"Initial kinetic energy is 0.256 J. Even maximum braking can remove only 0.200 J net before the waypoint. The missing 0.056 J explains why a feasible holding torque alone cannot establish a feasible arrival.",
+    },
   ],
   practice:[
     {kind:'number',label:'Peak angular speed',unit:'rad/s',value:0.9375,abs:0.0005,slips:[

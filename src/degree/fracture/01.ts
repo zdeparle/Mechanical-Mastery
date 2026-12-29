@@ -37,6 +37,16 @@ export default {
         {text:'The forward segment contributes 900(20) = 18000 cycles and the reverse segment 600(15) = 9000 cycles.'},
         {text:'Total exposure in these segments is 27000 cycles. The hold contributes time under load and no new full rotation.'},
       ],check:'The signed revolution count is only 9000. Counting that value would remove physically experienced cycles. Acceleration and reversal transients require separate records.'},
+    {
+      title:"Can a flat log exclude a repeated load pulse?",
+      prompt:"A simulated fatigue fixture repeats every 20 ms. A proposed fault produces a 2 ms rectangular overload during each cycle at one fixed, unknown phase. A recorder samples instantaneously every 10 ms, always starting at cycle phase zero, and shows no overload. Test this explanation against the log. Would 20 samples taken 7 ms apart settle the question for a repeat run? Assume exact timing, full sensor bandwidth and the same fault.",
+      steps:[
+        {text:"Reduce each sampling time modulo the 20 ms period. At 10 ms intervals the recorder visits just two phases. A pulse from 3 ms up to 5 ms could be missed indefinitely.",math:"t_k\\bmod 20\\in\\{0,10\\}\\ \\mathrm{ms}"},
+        {text:"Change the interval to 7 ms. A phase repeats only when 7k is a multiple of 20. Because 7 and 20 have no common divisor greater than one, the first 20 samples reach all integer phases.",math:"0,\\ 7,\\ 14,\\ 1,\\ 8,\\ 15,\\ 2,\\ \\ldots\\quad(\\mathrm{ms})"},
+        {text:"The largest remaining gap is 1 ms. A 2 ms pulse with fixed phase must be sampled, even if its edges fall between integer times. A second flat record would contradict that particular persistent fault."},
+      ],
+      check:"Try the missed pulse directly. Counting the first sample as 1, sample 12 at 77 ms is still outside the pulse at phase 17 ms. The next at 84 ms lands at phase 4 ms, inside the pulse. An isolated past event need not repeat.",
+    },
   ],
   practice:[
     {kind:'number',label:'Earliest possible event',unit:'ms',value:227,abs:0.05,slips:[

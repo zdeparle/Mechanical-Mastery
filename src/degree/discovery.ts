@@ -5,6 +5,10 @@ import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {readingId} from './reading-id'
 import {topics} from './topics'
+import {fieldNotes} from './field'
+import {fieldUrl,sources} from './field/progress'
+import {termReviews} from './termReview'
+import {reviewUrl} from './termReview/record'
 import {pairedProblems} from './connections/pairs'
 import {casePath} from './connections/record'
 import {deriveAt} from './derivations'
@@ -116,6 +120,15 @@ for(const r of extended){
   const subject=findCourse(r.course)!
   indexed.push({course:r.course,href:caseUrl(r),title:r.title,caption:subject.title+' · Week '+r.week+' · Extended problem',
     words:[clean(r.title),'extended problem case study',clean(openingTitle(r.course,r.week)),wordsFor(r.course)],order:indexed.length})
+}
+for(const r of fieldNotes){
+  const subject=findCourse(r.course)!
+  indexed.push({course:r.course,href:fieldUrl(r.course),title:r.title,caption:subject.title+' · Week '+r.week+' · Field notes',
+    words:[clean(r.title),'field notes readings '+clean(sources[r.origin]),clean(openingTitle(r.course,r.week)),wordsFor(r.course)],order:indexed.length})
+}
+for(const r of termReviews){
+  indexed.push({course:r.subjects[0].course,href:reviewUrl(r.term),title:r.title,caption:'Term '+r.term+' · Design review',
+    words:[clean(r.title),'term '+r.term+' design review',...r.subjects.map(s=>clean(s.method)+' '+wordsFor(s.course))],order:indexed.length})
 }
 for(const r of pairedProblems){
   const a=findCourse(r.from)!,b=findCourse(r.to)!

@@ -50,6 +50,16 @@ for _ in range(300):
 print(round(low,4), round(high,4))`,output:'1.85 2.15',explain:'Each half-cycle shrinks the distance to its own equilibrium by the same factor. Initial current differences decay over repeated cycles.'}},
         {text:'The cycle converges to about 1.850 and 2.150 A. The approximation is close because each interval is short compared with the 500 μs electrical time constant.'},
       ],check:'The peak exceeds the average by about 0.15 A. A ceiling expressed as peak current must be checked against that upper endpoint.'},
+    {
+      title:"A stationary winding that heats at zero mean current",
+      prompt:"A locked motor has zero induced voltage, 2.00 Ω winding resistance and 2.00 mH inductance. An ideal bridge alternates +10.0 and −10.0 V for equal intervals, each lasting τ ln 2 with τ = L/R. Current can flow in either direction. In the periodic state, find the peak current and mean copper loss. Would the mean current reveal the heating?",
+      steps:[
+        {text:"Half a cycle later both voltage and current reverse sign by symmetry. During the positive interval current starts at −A and moves halfway to the 5 A equilibrium.",math:"A=5+\\tfrac12(-A-5)\\quad\\Rightarrow\\quad A=5/3\\ \\mathrm A"},
+        {text:"The signed average over a full period is zero. For power, voltage and current change sign together, so the two half cycles contribute equally. Integrate current over the positive-voltage interval.",math:"\\bar i_+=\\frac{\\int_0^{\\tau\\ln 2}(5-\\tfrac{20}{3}e^{-t/\\tau})\\,dt}{\\tau\\ln 2}=5-\\frac{10}{3\\ln 2}\\approx0.1910\\ \\mathrm A"},
+        {text:"Mean input power is 10 V times this half-cycle average. Stored magnetic energy repeats and the shaft is stationary, so all 1.910 W becomes copper loss."},
+      ],
+      check:"The implied RMS current is √(1.910/2) ≈ 0.977 A, between zero and the 1.667 A peak. Squaring the signed mean would miss the loss entirely.",
+    },
   ],
   practice:[
     {kind:'number',label:'Average terminal voltage',unit:'V',value:-4.8,abs:0.01,slips:[

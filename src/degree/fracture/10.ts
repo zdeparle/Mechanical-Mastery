@@ -67,6 +67,16 @@ failed = [True, False, True, True, False]
 rate = sum(failed) / sum(hours)
 print(round(rate, 6), round(exp(-100*rate), 4))`,output:'0.002069 0.8131',explain:'The two censored specimens increase the denominator. The 100-hour conditional probability uses the complete fitted rate.'}},
       ],check:'Under a constant hazard the same 100 h conditional survival applies at any starting age. This consequence is a testable model assumption.'},
+    {
+      title:"How much of a 50-hour mission can the seals deliver?",
+      prompt:"Six synthetic seals enter a study at age zero. Two fail at 10 and 30 h. Other observations end without failure at 20, 40, 60 and 60 h. Assume independent censoring. For a nonrepairable seal, estimate expected operating hours during the first 50 h, counting an intact seal for 50 h at most. Does the point estimate reach 40 h?",
+      steps:[
+        {text:"Track the risk set. Five seals survive the first failure. One leaves observation at 20 h, so four are still at risk at the second failure.",math:"\\hat S(10)=5/6,\\qquad \\hat S(30)=(5/6)(3/4)=5/8"},
+        {text:"Every small hour interval contributes its length times the chance of reaching it. Integrate the estimated survival steps up to 50 h. The censor at 40 h does not lower the curve.",math:"\\widehat{E[\\min(T,50)]}=10+20(5/6)+20(5/8)\\approx39.17\\ \\mathrm h"},
+        {text:"The point estimate falls short. The calculation credits the observed survivors without inventing a failure time for any censored seal. It gives no estimate of service beyond the chosen horizon."},
+      ],
+      check:"Allocate probability by the drops in survival. Failure at 10 h carries 1/6, failure at 30 h carries 5/24, and 5/8 reaches the cap. Their weighted hours give the same result.",
+    },
   ],
   practice:[
     {kind:'number',label:'Survival after a failure',unit:'%',value:60,abs:0.01,slips:[

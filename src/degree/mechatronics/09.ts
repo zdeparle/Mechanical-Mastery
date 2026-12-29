@@ -44,6 +44,17 @@ export default {
         {text:'Subtract the acceleration torque of 0.15 N·m from the first measured torque. The remaining resistance demand is 0.15 N·m.'},
         {text:'During deceleration, the resistance exceeds the motor torque. The rotor slows even while the motor still produces positive torque.'},
       ],check:'The second passage gives 0.06 minus negative 0.09, or 0.15 N·m of resistance again.'},
+    {
+      title:"Recover inertia without a calibrated torque signal",
+      prompt:"A test spindle coasts at zero motor torque. At the same positive speed its angular acceleration is −30 rad/s² bare and −18 rad/s² with a disk of inertia 0.00400 kg·m². Assume rigid coupling and the same unknown drag torque at that speed. Infer the bare inertia and drag magnitude. A third run with 0.0120 kg·m² added to the bare spindle gives −9 rad/s². Do the exact records agree?",
+      steps:[
+        {text:"Use the positive magnitudes of the decelerations. If drag D is unchanged, each total inertia times its deceleration must give the same torque.",math:"D=30J=18(J+0.00400)"},
+        {text:"The known change in inertia sets the scale. Solving gives J = 0.00600 kg·m² and D = 0.180 N·m. Either record by itself would fix only a torque-to-inertia ratio."},
+        {text:"Predict the third acceleration before using its reading.",math:"\\alpha_3=-\\frac{0.180}{0.00600+0.0120}=-10\\ \\mathrm{rad/s^2}"},
+        {text:"The observed −9 rad/s² implies 0.162 N·m on the same fitted inertia. The shared model fails. Check disk inertia, speed matching and load-dependent bearing drag before attributing the discrepancy to one cause."},
+      ],
+      check:"With three times the bare inertia, equal drag must produce one third the bare deceleration. That ratio confirms the prediction without using the fitted torque.",
+    },
   ],
   practice:[
     {kind:'number',label:'Constant torque term',unit:'N·m',value:0.03,abs:0.0005,slips:[

@@ -7,6 +7,18 @@ export default {
   question:'A file has exactly 6,000 rows. How could four exposures be missing?',
   goals:['Write invariants for a trigger, exposure and storage chain.','Use timestamps and queue balance to locate lost events.','Design interface challenges that distinguish a component fault from a logging fault.'],
   needs:['Counts, rates and elapsed time.','A specified coordinate convention.'],workshop:'01-03',
+  onPaper: {
+    after:"Check the queue by conservation",
+    title:"A writer waiting for row one",
+    ask:"How many waiting slots keep this simulated scan in order? An eight-row replay delivers completed row IDs 0, 4, 2, 3, 1, 7, 6, 5. The writer must commit IDs from 0 through 7 in sequence. The next expected row can go straight to the file. Other arrivals wait. After every arrival commit the longest available consecutive prefix before the next arrival. Compare a second design that stores every arrival in a slot before it can commit.",
+    steps:[
+      {text:"Start empty. Row 0 goes through. Rows 4, 2 and 3 have to wait because row 1 is missing. Row 1 then unlocks all four rows in order."},
+      {text:"Track the number waiting after each complete service step. With direct passage the incoming expected row never occupies a slot.",
+        math:"\\begin{array}{c|rrrrrrrr}\\text{arrival}&0&4&2&3&1&7&6&5\\\\\\text{waiting}&0&1&2&3&0&1&2&0\\end{array}"},
+      {text:"Three waiting slots suffice with direct passage. Storing first requires a fourth slot when row 1 arrives. The final queue is empty in both successful replays."},
+    ],
+    verify:"After four arrivals only row 0 is committed. Four minus one confirms the three waiting entries. A three-slot writer that stores first would block row 1, the very row needed to free those slots.",
+  },
   sections:[
     s('Assign an identity to each event',
       t('On corrected configuration B2 the position table requests 6,000 exposures, one per 0.100 mm cell. For each request keep a job identifier, target index and position. The simulated sensor returns its accepted request identifier and the completion time. Store a mapping from those events to output rows.'),

@@ -6,6 +6,21 @@ export default {
   question:'An insulated valve conserves enthalpy. Why does installing it upstream of a turbine reduce the work the plant could deliver?',
   goals:['Separate entropy carried with heat and mass from entropy generated inside a boundary.','Evaluate an ideal-gas entropy change between two measured states.','Relate lost work to a specified environment.'],
   needs:['Natural logarithms, absolute temperatures and ideal-gas properties.','Control-volume balances and reversible cycles.'],workshop:'09-04',
+  onPaper: {
+    after:"Use a reversible route to evaluate a property change",
+    title:"How much work can an engine extract between two finite blocks?",
+    ask:"Two rigid blocks start at 450 K and 288 K. Each has constant heat capacity 5.00 kJ/K. A cyclic engine may exchange heat only with these blocks, which finish at the same temperature. Shaft work is the only transfer across the outer boundary. Find the largest possible work output. Compare the final temperature with direct contact. For a block use dS = C dT/T.",
+    steps:[
+      {text:"The engine returns to its initial state. At common final temperature T, the combined entropy change of the blocks must be nonnegative. Integrate using absolute temperatures.",
+        math:"C\\ln(T/450)+C\\ln(T/288)\\ge0"},
+      {text:"A lower final temperature leaves less energy stored and more work outside. The reversible limit has zero generation, so it gives the lowest possible T.",
+        math:"T_{\\min}=\\sqrt{450(288)}=360\\ \\mathrm K"},
+      {text:"The hot block gives up 450 kJ while the cool block gains 360 kJ. The engine can deliver at most 90 kJ.",
+        math:"W_{\\max}=5[(450-360)-(360-288)]=90\\ \\mathrm{kJ}"},
+      {text:"Direct contact produces no work. Equal heat capacities then give the arithmetic mean, 369 K."},
+    ],
+    verify:"Direct contact stores 9 K more in each block than the reversible endpoint. Those two increments account for 2 × 5 × 9 = 90 kJ. If the starting temperatures coincide, the two means coincide and no work is available.",
+  },
   sections:[
     s('Account for the direction of a process',
       t('Energy conservation permits heat to flow either way between two objects. Direction follows from the entropy balance. For a closed system, sum heat transfers divided by the absolute temperatures where they cross the boundary. Include a generation term for irreversibility inside.',String.raw`\Delta S=\sum_j\int\frac{\delta Q_j}{T_{b,j}}+S_{\rm gen},\qquad S_{\rm gen}\geq0`),

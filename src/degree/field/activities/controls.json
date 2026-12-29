@@ -1,0 +1,73 @@
+{
+  "activity": {
+    "course": "controls",
+    "week": "12",
+    "companion": "13",
+    "title": "Does the sampled loop settle after rounding?",
+    "origin": "paper",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Starting error",
+        "unit": "ticks",
+        "min": -1,
+        "max": 1,
+        "step": 0.1
+      },
+      {
+        "name": "Ideal after two updates",
+        "unit": "ticks",
+        "min": -0.04,
+        "max": 0.04
+      },
+      {
+        "name": "Quantized after two updates",
+        "unit": "ticks",
+        "min": -1,
+        "max": 1
+      }
+    ],
+    "limit": 0.2,
+    "unit": "ticks",
+    "size": 4,
+    "decision": "Can the unrounded two-update forecast predict the sampled error to within 0.20 tick in every trial?",
+    "collect": "Choose four distinct starting errors from −1.0 to +1.0 ticks in tenths. On paper, compute a command of 1.2 times the current error, round it to the nearest whole tick, then subtract it from that error. Repeat once using the new error.",
+    "hold": "Reset between trials. Use zero disturbance and immediate updates. The true error may be fractional even though the command must be an integer. Round any exact tie away from zero.",
+    "calculate": "Without rounding, each update multiplies error by −0.2. Forecast 0.04 times each starting error. Compare with the quantized result after two updates using the largest absolute miss.",
+    "interpret": "If the forecast fails, inspect one more update. Distinguish a constant residual from an alternating one before describing the behavior.",
+    "check": "For a half-tick start, a command of +1 leaves −0.5 tick. The next command is −1. The exact return to the start proves a two-step cycle under these rules.",
+    "repeat": "Try both signs of 0.4 tick. Predict whether the command will alternate or stay at zero.",
+    "limitation": "The discreteness belongs to the command. Quantizing the measured state or adding delay changes the update law and may change the cycle."
+  },
+  "example": {
+    "course": "controls",
+    "origin": "synthetic",
+    "rows": [
+      [
+        0.2,
+        0.008,
+        0.2
+      ],
+      [
+        0.4,
+        0.016,
+        0.4
+      ],
+      [
+        0.5,
+        0.02,
+        0.5
+      ],
+      [
+        0.8,
+        0.032,
+        -0.2
+      ]
+    ],
+    "expected": [
+      0.48
+    ],
+    "outcome": "outside",
+    "note": "The half-tick start misses by 0.48 tick. Two smaller starts remain fixed because their rounded commands are zero."
+  }
+}

@@ -47,6 +47,17 @@ export default {
         {text:'The rod pulls upward at the slider. The guide must exert −400(30/146.97) = −81.65 N in the transverse direction.'},
         {text:'The angle derivative at 90° is −0.030 m/rad. The required drive torque is (−400)(−0.030) = +12.0 N·m.'},
       ],check:'Increasing rod length reduces the transverse reaction here while leaving the 90° velocity ratio unchanged.'},
+    {
+      title:"Two horizontal rod positions with opposite motor power",
+      prompt:"In a horizontal plane a crank pin at (r cos θ, r sin θ) drives an 8 kg slider on y = 30 mm. Take r = 50 mm, rod length l = 200 mm and the branch with the slider to the right of the pin. Counterclockwise crank speed is constant at 20 rad/s. A steady external force on the slider acts along +x with magnitude 80 N. Use ideal joints and massless links. Find the motor torque at both positions where the rod is parallel to x. Does a zero side load imply the same power demand?",
+      steps:[
+        {text:"The signed vertical separation d vanishes twice, at sin θ = 0.60 and cos θ = ±0.80. At both positions the rod force lies along x and the guide carries no side load.",math:"d=0.030-r\\sin\\theta,\\qquad x=r\\cos\\theta+\\sqrt{l^2-d^2}\\quad(\\mathrm m)"},
+        {text:"At d = 0 the square root has zero first derivative but a nonzero second derivative. Differentiate before setting d to zero. Both slider velocities are −0.60 m/s.",math:"\\dot x=-r\\omega\\sin\\theta,\\qquad\\ddot x=-r\\omega^2\\cos\\theta-\\frac{(r\\omega\\cos\\theta)^2}{l}\\quad(d=0)"},
+        {text:"In order of positive then negative cosine the accelerations are −19.2 and +12.8 m/s². From 8ẍ = F + 80, the signed rod forces on the slider are −233.6 and +22.4 N."},
+        {text:"The motor balances the power transmitted through the ideal links. At the first pose it supplies power and at the second it absorbs power.",math:"T_m=F\\dot x/\\omega,\\qquad T_{m,1}=+7.008\\ \\mathrm{N\\,m},\\quad T_{m,2}=-0.672\\ \\mathrm{N\\,m}"},
+      ],
+      check:"In either pose the rod force acts along y = 0.030 m. The reaction on the crank pin is −F along x, giving a moment +0.030F. The motor must supply its negative, which recovers both torques.",
+    },
   ],
   practice:[
     {kind:'number',label:'Stroke',unit:'mm',value:64,abs:0.01,slips:[

@@ -2,6 +2,9 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import katex from 'katex'
 import {verifyReferences,expected} from './benchmarks'
+import {verify as verifyDesign,visible as design} from './design'
+import {verify as verifyEnergy,visible as energy} from './energy'
+import {verify as verifyMath,visible as math} from './math'
 import {courses,href} from '../../src/degree/catalog'
 import {weeks} from '../../src/degree/editions'
 import {findStudy} from '../../src/degree/discovery'
@@ -49,10 +52,22 @@ test('paper calculations agree with 173 independent reference values',()=>{
   assert.deepEqual(Object.keys(visible).sort(),Object.keys(expected).sort())
 })
 
-test('every subject links its paper check to the lesson and keeps the answer out of search',async()=>{
+test('the other three problems per course have independent numerical derivations',()=>{
+  verifyDesign()
+  verifyEnergy()
+  verifyMath()
+  assert.deepEqual([design,energy,math].map(v=>Object.keys(v).length),[33,33,36])
+})
+
+test('every subject links its four paper checks to distinct periods and keeps answers out of search',async()=>{
+  const markers={...visible,...design,...energy,...math}
   const chosen=weeks.filter(r=>r.onPaper)
-  assert.equal(chosen.length,courses.length)
-  assert.deepEqual(chosen.map(r=>r.course).sort(),courses.map(c=>c.id).sort())
+  assert.equal(chosen.length,courses.length*4)
+  assert.deepEqual(Object.keys(markers).sort(),chosen.map(r=>r.course+'/'+r.id).sort())
+  for(const course of courses){
+    const rows=chosen.filter(r=>r.course===course.id)
+    assert.deepEqual(rows.map(r=>[3,7,10,14].findIndex(n=>Number(r.id)<=n)),[0,1,2,3],course.id)
+  }
   let count=0,equations=0
   for(const row of chosen){
     const id=row.course+'/'+row.id,unit=await row.read(),q=unit.onPaper
@@ -60,7 +75,8 @@ test('every subject links its paper check to the lesson and keeps the answer out
     assert.equal(unit.sections.filter(r=>r.title===q.after).length,1,id)
     assert.equal(findStudy(q.title)[0]?.href,href(row.course,row.id)+'#on-paper',q.title)
     const solution=[...q.steps.flatMap(s=>[s.text,s.math]),q.verify].join(' ')
-    for(const part of visible[id]){
+    assert(markers[id].length>=2,id)
+    for(const part of markers[id]){
       assert(solution.includes(part),id+' missing '+part)
       count++
     }
@@ -72,6 +88,6 @@ test('every subject links its paper check to the lesson and keeps the answer out
     }
     assert(!findStudy(q.verify).some(t=>t.href===href(row.course,row.id)+'#on-paper'),id)
   }
-  assert.equal(count,124)
-  assert.equal(equations,70)
+  assert.equal(count,Object.values(markers).flat().length)
+  assert(equations>=70+102)
 })

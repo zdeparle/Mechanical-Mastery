@@ -12,6 +12,7 @@ import {Equation} from '../../ui/formula'
 import {Checkpoint,Steps} from '../WeekReader'
 import {PrintBlank,PaperProblems} from '../Worksheet'
 import {Observations,TableTools} from './Table'
+import {FieldLink} from '../field/Launch'
 import {labKey,labUrl} from './record'
 import {viewAt, type Trial,type Forecast} from './sequence'
 import type {Investigation,InvestigationEntry} from './types'
@@ -264,6 +265,7 @@ function LabReader({row,lab}:Props){
         </>}
         <nav className="stack-tight head-rule" aria-label="Course links">
           <Link href={href(row.course,row.week)}>{topic.title}</Link>
+          <FieldLink course={row.course} companion={row.week} compact/>
           {next&&<Link href={labUrl(next)}>Next investigation · {next.title}</Link>}
           <Link href={termUrl(c.term,Number(row.week))}>Week {row.week} timetable</Link>
           <Link href={href(c.id)}>{c.title} syllabus</Link>

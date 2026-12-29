@@ -12,7 +12,19 @@ The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculu
 
 All 34 subjects have 14 weekly lessons. Calculus II and Physics I have four worked examples every week. The [28-week senior design project](docs/senior-design.md) follows one scanner from interviews through a release decision. The [data investigations](src/degree/investigations.ts) include four per subject. Their 1,018 synthetic observations support 546 problems and 136 written reports. [Independent calculations](tests/investigations) use the published data. Fifteen Python programs in investigations bring the total to 219 checked outputs.
 
-Each course has one [paper calculation](docs/degree.md#try-it-on-paper) tied to a particular lesson. The 34 problems contain 91 teaching steps and 70 equations. The local browser walk opened each calculation at a width of 320 pixels with scripting enabled and disabled. The course record now prioritizes running timers, scopes review to the chosen subject and recognizes unfinished forecasts, plans and later starting weeks.
+Each course has four [paper calculations](docs/degree.md#try-it-on-paper) spread across the term. The 136 problems contain 443 worked steps and 341 equations. All 136 blank and worked printouts across A4 and Letter passed the browser checks, totalling 408 pages. The mobile walk opened each disclosure with scripting enabled and disabled.
+
+The [study plan](docs/degree.md#choosing-the-next-problem) uses the selected destination, recent checks, active timers, unfinished work and earlier results. A navigation audit followed 812 investigation checkpoints. All 546 question routes, 130 forecasts and 136 reports were reachable at the intended stage. Returning to an unfinished prediction leaves it editable.
+
+Each [end-of-term design review](docs/degree.md#end-of-term-design-reviews) connects every subject that term. The eight reviews include 41 calculations, 18 decisions, a revision after a change in conditions and eight further problems. The reader keeps first responses and later edits separate. The two-part print check verified 32 A4 and Letter worksheets.
+
+The [field notes](docs/degree.md#field-notes) add seven observation exercises, sixteen paper models and eleven simulations. All 34 use separate synthetic examples. Tests recompute 128 rows and check 749 control settings on the linked machines. Browser checks entered 358 editable cells, opened 34 examples in the script-free reader and produced 68 blank two-page worksheets. First comparisons, corrections and an incomplete second set survived a local cross-device check.
+
+The additional [worked examples](tests/examples) cover all fourteen weeks of eleven engineering subjects. These 154 examples add 538 steps and 389 display equations. The checks use the actual lesson text and independent calculations. Earlier examples keep their original numbers. No weekly question or grade changed as part of that addition.
+
+A course link that received keyboard focus in the initial reading stays usable as the interactive page arrives. A [controlled loading test](tests/browser/start-link.spec.ts) reproduced the lost focus in WebKit before the correction. All nine tests passed afterward in Chromium, WebKit and Firefox, including Enter during loading and a deliberate move to the header.
+
+The [vibration calculators](src/rigs/vibration.ts) prepare response plots only when a view uses them. A local comparison across 300 cases matched the previous outputs, including all plotted points. The [regression tests](tests/rigs/response-plots.test.ts) exercise repeated access and successive settings.
 
 The [written-unit rules](src/degree/unitWords.ts) apply to 39 exam questions and 45 study questions. Earlier submissions retain their own accepted inputs, including an earlier mechatronics and robotics case. The [edition tests](tests/assessment/wordUnits.test.ts) distinguish a written unit from a mistyped symbol. A separate [study audit](tests/weekly/limits.test.ts) covers drawing limits, rounding and whole counts.
 
@@ -32,7 +44,7 @@ The choice review examined 748 multiple-choice questions across 136 current exam
 
 An earlier first-term review made 185 changes across 56 weekly lessons. These include the drag experiment’s applied load, the pressure node in the acoustics assignment, the center of pressure on a hinged gate, the geometry of a section cut and failure tests for a Python energy balance. That pass left the grade keys and earlier responses unchanged.
 
-Across 34 open subjects, 476 weekly units contain 1,302 worked examples, 2,051 practice problems, 1,325 reading entries and 476 take-home assignments. Each week has a blank printable problem set. The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups subjects by term and week. Its 112 additional questions connect subjects in the eight terms. Search includes sections, examples, assignments and terms such as Cpk, Routh–Hurwitz, Couette flow and NPSH. Static readers include derivations, solutions and assignment reviews.
+Across 34 open subjects, 476 weekly units contain 1,456 worked examples, 2,051 practice problems, 1,325 reading entries and 476 take-home assignments. Each week has a blank printable problem set. The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups subjects by term and week. Its 112 additional questions connect subjects in the eight terms. Search includes sections, examples, assignments and terms such as Cpk, Routh–Hurwitz, Couette flow and NPSH. Static readers include derivations, solutions and assignment reviews.
 
 The [exam review](tests/assessment/rotations.json) replaces 126 questions in 32 subjects. These include 65 calculations and 61 choices. Another 89 questions received corrections to their wording, calculations, units or marking precision. The changes span 102 of 136 papers. Students resume an earlier edition with their original responses. The [release check](scripts/check-exam-upgrade.ts) starts a computing midterm on an earlier build, reopens it offline, switches to the next build and checks both versions.
 
@@ -46,7 +58,7 @@ The [study sheets](docs/degree.md#studying-for-a-midterm-or-final) include 476 u
 
 The [exact-answer checks](tests/weekly/exact.test.ts) cover 164 questions. These include the first sufficient sample size, the number of physical components, a discrete event time and six storage calculations. A separate test computes each key in its native unit. The revised checker keeps the original submission and prevents common unit mismatches on 12 further questions about pH and fictional costs.
 
-The editorial review covered all 476 lessons, including the numerical reasoning, sign conventions and units in 1,302 worked examples. One correction separates a 63.435° principal direction from the 126.87° doubled angle. Another associates the midpoint of a quantizer bin with code 308 even though the right endpoint belongs to code 309.
+An earlier editorial review covered all 476 lessons, including the numerical reasoning, sign conventions and units in 1,302 worked examples. One correction separates a 63.435° principal direction from the 126.87° doubled angle. Another associates the midpoint of a quantizer bin with code 308 even though the right endpoint belongs to code 309.
 
 A computing follow-up now grades charge in coulombs. It accepts 4 A·s and rejects 277.15 K. [Earlier responses](src/degree/recall/archive/earlier.json) remain available without a new mark. See [the coverage test](tests/recall/charge.test.ts).
 

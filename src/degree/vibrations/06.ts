@@ -6,6 +6,21 @@ export default {
   goals:['Derive the force proportional to speed squared from a rotating mass offset.','Predict vibration amplitude under rotating unbalance and distinguish it from direct constant-force excitation.','Use complex trial-response data to estimate a correction in one balancing plane.'],
   needs:['Harmonic response of a mass and spring','Complex multiplication and phase','Mass moments about a shaft axis'],
   workshop:'07-01',
+  onPaper: {
+    after:"Use an influence coefficient instead of guessing a phase",
+    title:"One correction plane and two disagreeing probes",
+    ask:"In a simulated steady rotor test the baseline synchronous displacements at two probes are −4 + 4i and −2 − 2i μm. Their measured linear influence coefficients are 1 and 2i μm per g·mm in the same phase convention. With all trial masses removed, a single complex correction C in g·mm is available at any angle and magnitude. Can it cancel both readings? Find the correction minimizing the sum of squared residual amplitudes.",
+    steps:[
+      {text:"Set each probe’s predicted reading to zero separately. Each demands a different correction, so no exact common solution exists.",
+        math:"C_1=4-4i,\\qquad C_2=(2+2i)/(2i)=1-i"},
+      {text:"Rewrite each residual as the influence coefficient times the difference from its preferred correction. Probe 2 gives four times the squared response for a given correction error.",
+        math:"J=|C-C_1|^2+4|C-C_2|^2"},
+      {text:"Minimize in real and imaginary coordinates separately. Each is an ordinary weighted mean because the real and imaginary squares add.",
+        math:"5C=C_1+4C_2,\\qquad C=(1.6-1.6i)\\ \\mathrm{g\\,mm}"},
+      {text:"The predicted residuals are −2.4 + 2.4i and 1.2 + 1.2i μm. Their squared amplitudes sum to 14.4 μm². The best single-plane compromise leaves motion at both probes."},
+    ],
+    verify:"Canceling only probe 2 leaves a squared sum of 18 μm² and canceling only probe 1 leaves 72 μm². A change ΔC from the optimum raises the sum by 5|ΔC|² in the stated units, confirming the minimum in every direction.",
+  },
   sections:[
     {title:'Express eccentricity as a rotating first moment',steps:[
         {text:'A mass mₑ whose center is offset a distance e from the spin axis requires inward force mₑeΩ² at steady angular speed Ω. The rotating reaction on its support has the same magnitude. A single fixed measurement direction sees one sinusoidal component per revolution.'},
@@ -41,6 +56,17 @@ export default {
         {text:'The force resultant vanishes. The two planes are separated along the shaft, perpendicular to the radial forces, so the couple magnitude is 5(0.30) = 1.50 N·m.'},
         {text:'A single additional offset in one plane would introduce net force as well as changing the couple.'},
       ],check:'Static centering alone would miss this loading because the two first moments cancel when projected onto one plane.'},
+    {
+      title:"Divide a correction between two available angles",
+      prompt:"In a single-plane rotor model the required correction is 60.0 g·mm at +20° from a phase mark. Available positions lie at 0° and +60°, both at radius 30.0 mm. Simulate nonnegative, continuously adjustable masses. What pair gives the desired vector? If a single mass supplying 60.0 g·mm is instead placed at 0°, would the residual force amplitude stay within 1.50 N at 300 rad/s?",
+      steps:[
+        {text:"Match the transverse component first. Only the mass at 60° contributes to it. All angles share the same positive sense.",math:"m_{60}=\\frac{60\\sin20^\\circ}{30\\sin60^\\circ}\\approx0.790\\ \\mathrm g"},
+        {text:"The mass at zero supplies the remaining horizontal component. Keep unrounded values when combining the components.",math:"m_0=\\frac{60\\cos20^\\circ}{30}-m_{60}\\cos60^\\circ\\approx1.484\\ \\mathrm g"},
+        {text:"A single 2.00 g mass at 0° supplies the right magnitude but misses the angle. The difference between equal vectors 20° apart is a chord of length 2U sin 10°.",math:"F_{\\rm res}=120\\sin10^\\circ(10^{-6})(300)^2\\ \\mathrm N\\approx1.88\\ \\mathrm N"},
+        {text:"The one-position alternative exceeds the allowance. The factor 10⁻⁶ converts g·mm to kg·m."},
+      ],
+      check:"The two masses sum to about 2.274 g. Their directions differ, so the magnitude of the vector sum is smaller than the sum of their individual magnitudes. As the requested angle tends to zero, the 60° contribution disappears.",
+    },
   ],
   practice:[
     {kind:'number',label:'Unbalance force amplitude',unit:'N',value:8,abs:0.01,slips:[

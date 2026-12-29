@@ -15,6 +15,19 @@ export default {
     'Count samples using combinations and calculate complements.',
     'Sum a geometric series and distinguish conditional from unconditional probabilities.',
   ],
+  onPaper: {
+    after:"Model events over a specified exposure",
+    title:"Was the busy part of the shift chosen in advance?",
+    ask:"A feeder logs five interruptions over six hours. Four occur in the first of three fixed two-hour blocks. Under a homogeneous Poisson process of positive rate, condition on the five interruptions. Derive the chance of at least four in block one. How does it change if the engineer inspected all three blocks and reported the busiest?",
+    steps:[
+      {text:"Write m for the expected count in two hours and K for the first count. Independent counts in the first block and the remaining four hours have means m and 2m. Divide their joint probability by the probability of five overall.",
+        math:"P(K=k\\mid N=5)=\\frac{e^{-3m}m^k(2m)^{5-k}}{k!(5-k)!}\\frac{5!}{e^{-3m}(3m)^5}"},
+      {text:"The unknown rate cancels. This leaves a binomial count with five trials and probability 1/3. For one preselected block, include both four and five.",
+        math:"P(K\\ge4\\mid N=5)=5(1/3)^4(2/3)+(1/3)^5=11/243"},
+      {text:"Two blocks cannot each contain four of the five interruptions. Add the three disjoint probabilities. The chance rises from about 4.53% for one named block to 13.58% for the busiest."},
+    ],
+    verify:"The conditional mean is 5/3 interruptions per block. Summing over three blocks recovers the known total. Sliding a two-hour window continuously would create a different search with overlapping candidates.",
+  },
   sections: [
     {
       title: 'Translate outcomes into a count',

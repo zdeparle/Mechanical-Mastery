@@ -6,6 +6,21 @@ export default {
   goals:['Check a parallel key for nominal shear and flank bearing stress.','Compute a friction-fit torque bound from pressure, usable contact length and friction.','Distinguish axial retention, concentric location and angular compliance in a shaft connection.'],
   needs:['Torque as a force times radius','Nominal shear and bearing stress','Dimensional tolerances and lower bounds'],
   workshop:'12-02',
+  onPaper: {
+    after:"Check two areas of a parallel key",
+    title:"A second key with clearance",
+    ask:"A centered hub transmits positive torque through two keys on a 40 mm shaft. The bore carries no torque. At their common 20 mm radius let u be the relative tangential advance in mm. The first key engages at u = 0 with stiffness 24 kN/mm. The second engages after 0.050 mm with stiffness 16 kN/mm. Use linear forces after engagement, no preload and no other compliance. Each key has width 6 mm, effective bearing height 2.5 mm and loaded length 20 mm. With nominal limits of 35 MPa in shear and 60 MPa in bearing, what torque first reaches a limit? Would equal sharing give the same decision at 100 N·m?",
+    steps:[
+      {text:"The shear area is 120 mm² and the bearing area is 50 mm². Multiplying by the separate limits gives each key’s force bounds.",
+        math:"F_{\\rm shear}=4.2\\ \\mathrm{kN},\\qquad F_{\\rm bearing}=3.0\\ \\mathrm{kN}"},
+      {text:"The first key already carries 1.2 kN when the second touches. Afterward it is also stiffer. For positive advance it always carries more force.",
+        math:"F_1=24u,\\qquad F_2=16\\max(0,u-0.050)\\quad\\text{in kN}"},
+      {text:"Key 1 reaches its bearing limit at u = 0.125 mm. Key 2 then carries 1.2 kN. A kilonewton times a millimeter is a newton-meter.",
+        math:"T_{\\rm first}=(3.0+1.2)(20)=84\\ \\mathrm{N\\,m}"},
+      {text:"At 100 N·m the required tangential sum is 5 kN. Equal sharing would predict 2.5 kN per key, below the limit. The elastic model gives u = 0.145 mm and 3.48 kN on the first key, exceeding the bearing limit."},
+    ],
+    verify:"The second key at that trial torque carries 1.52 kN. Adding it to 3.48 kN recovers the required 5 kN. Equal stiffness and zero clearance would recover equal sharing in this model.",
+  },
   sections:[
     {title:'Assign a function to each feature',steps:[
         {text:'A hub needs a way to transmit torque, locate its axis and stay in the intended axial position. A sliding parallel key can carry circumferential load while permitting axial movement. A shoulder may locate one face. A retaining feature may be needed in the opposite direction. The bore fit determines how the hub centers.'},
@@ -45,6 +60,17 @@ export default {
         {text:'Load the opposite flank to another 0.0100 rad in the reverse direction. The total travel magnitude is 0.0200 rad plus 0.30°, about 1.446°.'},
         {text:'The free play alone would describe a reversal at vanishing torque. The specified end torques add two elastic contributions.'},
       ],check:'As coupling stiffness tends to infinity, the predicted reversal travel approaches the full clearance.'},
+    {
+      title:"Local slip before the hub reaches its torque bound",
+      prompt:"A cylindrical hub grips a 40 mm shaft over length L = 25 mm. At axial location x the pressure is p = 40 − 20x/L MPa, uniform around the circumference. Take μ = 0.10 with no axial force. A preliminary sticking model assumes uniform circumferential shear traction along the fit. At 150 N·m, can that traction field hold everywhere? Compare the torque at first local saturation in this model with the upper bound if every patch reaches its friction limit.",
+      steps:[
+        {text:"Use N and mm. The area is 1000π mm² and the moment arm is 20 mm everywhere. Uniform shear would require about 2.387 MPa.",math:"A=\\pi dL,\\qquad q=\\frac{150000}{20A}\\approx2.387\\ \\mathrm{N/mm^2}"},
+        {text:"Compare q with the local limit. The low-pressure end can carry only 2 MPa. Uniform traction first reaches this limit at about 125.7 N·m.",math:"T_{\\rm first}=20(1000\\pi)(2)\\ \\mathrm{N\\,mm},\\qquad q_{\\rm lim}(x)=4-2x/L\\quad(\\mathrm{MPa})"},
+        {text:"At 150 N·m the proposed field exceeds the local limit for x/L above about 0.806. This identifies where the uniform model fails. Predicting the slip region after redistribution would also require interface compliance."},
+        {text:"The mean pressure is 30 MPa. If every patch reached its local limit, the mean shear would be 3 MPa. That gives an upper bound of about 188.5 N·m, above the applied torque.",math:"T_{\\rm bound}=20(1000\\pi)(3)\\ \\mathrm{N\\,mm}"},
+      ],
+      check:"A trial shear field proportional to pressure would need q/p ≈ 2.387/30 = 0.0796 everywhere. That is below μ, so the applied torque is compatible with at least one admissible traction distribution. This equilibrium check leaves the actual elastic distribution open.",
+    },
   ],
   practice:[
     {kind:'number',label:'Key force',unit:'N',value:8000,abs:0.5,slips:[

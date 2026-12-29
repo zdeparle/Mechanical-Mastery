@@ -6,6 +6,19 @@ export default {
   question:'The designer halves the radius of a small oil channel. Why might the pressure required at the same volume flow rise sixteenfold?',
   goals:['Reduce a momentum equation using physical assumptions.','Apply wall and symmetry conditions to obtain a velocity profile.','Connect wall stress, volumetric flow and pressure drop in a developed laminar pipe.'],
   needs:['Second-order ordinary differential equations with boundary conditions.','Material acceleration and Newtonian viscous stress.'],workshop:'10-03',
+  onPaper: {
+    after:"Change the shape to a circular pipe",
+    title:"Where inside the tube is the power dissipated?",
+    ask:"In a straight circular tube of radius R, a Newtonian liquid has steady fully developed laminar speed u = U[1 − (r/R)²], with center speed U. The local viscous dissipation per unit volume is μ(du/dr)². Inside the central half-radius, what fraction of the flow and what fraction of the viscous power occur? Treat viscosity as constant and compare equal axial lengths.",
+    steps:[
+      {text:"A thin annulus has area 2πr dr. Use s = r/R. Integrating speed over all annuli to fractional radius a gives a flow fraction after normalizing by the full disk.",
+        math:"\\frac{Q(a)}{Q(1)}=\\frac{\\int_0^a(1-s^2)s\\,ds}{\\int_0^1(1-s^2)s\\,ds}=2a^2-a^4"},
+      {text:"The velocity gradient is proportional to r. Squaring it and multiplying by the annulus volume gives an integrand proportional to r³.",
+        math:"\\frac{P(a)}{P(1)}=\\frac{\\int_0^a s^3\\,ds}{\\int_0^1s^3\\,ds}=a^4"},
+      {text:"Set a = 1/2. The core transports 7/16 of the flow but accounts for just 1/16 of the dissipation. High speed at the center coexists with zero shear there."},
+    ],
+    verify:"The outer annulus accounts for the remaining 15/16 of the viscous power. Both cumulative fractions must start at zero and end at one, even though they rise at very different rates.",
+  },
   sections:[
     s('Identify the terms before canceling any',
       t('For an incompressible Newtonian liquid of constant density and viscosity, a pressure gradient, viscous forces and gravity together determine the local acceleration. The momentum equation is coupled to zero velocity divergence.',String.raw`\rho\left(\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u\right)=-\nabla p+\mu\nabla^2\mathbf u+\rho\mathbf g,\qquad \nabla\cdot\mathbf u=0`),

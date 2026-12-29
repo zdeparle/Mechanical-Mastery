@@ -7,6 +7,20 @@ export default {
   question:'A logger lost one sample during a braking test. Can you still report the impulse?',
   goals:['Parse a small delimited file while preserving row order, units and missing values.','Join samples by acquisition time and detect an interval that the data cannot resolve.','Report a bounded quantity when a unique reconstruction is unavailable.'],
   needs:['Lists, loops and functions','Linear interpolation between samples'],workshop:'03-04',
+  onPaper: {
+    after:"Report what the data support",
+    title:"Bound a metering run with three missing rows",
+    ask:"A meter reports volume flow in L/s at times 0, 1, 2, 3 and 4 s. Only the first and last readings survive, 3 and 5 L/s respectively. Flow stays nonnegative and changes by at most 2 L/s in each one-second step. Assume a straight segment between each pair of scheduled readings, including the missing ones. Find the sharp bounds on delivered volume. Can the log establish delivery of at least 15 L?",
+    steps:[
+      {text:"Retain every scheduled time. At index i a candidate has to be reachable from the first reading and still able to reach the last. Intersect the two ranges, with flows in L/s.",
+        math:"3-2i\\le q_i\\le3+2i,\\quad 5-2(4-i)\\le q_i\\le5+2(4-i)"},
+      {text:"Take the larger lower bound including zero and the smaller upper bound at each index. The lower sequence in L/s is [3, 1, 1, 3, 5] and the upper is [3, 5, 7, 7, 5]. Both sequences obey every consecutive change limit."},
+      {text:"Each internal flow has a positive weight of one second in the four trapezoids. Both extremes are therefore attainable, giving 9 L through 23 L.",
+        math:"V=\\left(\\frac{q_0+q_4}{2}+q_1+q_2+q_3\\right)(1\\ \\mathrm s)"},
+      {text:"The 15 L target is undecided. A single line drawn directly between the surviving readings gives 16 L, just one possible reconstruction."},
+    ],
+    verify:"Reverse the lower sequence in time and replace every rate q by 8 − q in L/s. This yields the upper sequence. Their volumes must therefore add to 8 × 4 = 32 L, which agrees with 9 + 23.",
+  },
   sections:[
     s('A file contains text first',
       t('A comma-separated record comes from an instrument with its own conventions. Read the file header and the operating notes together. In this exercise the first field is elapsed time in milliseconds. The second is force in newtons. A blank force means missing data. Negative force is allowed.'),

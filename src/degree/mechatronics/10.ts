@@ -72,6 +72,17 @@ for e in [3, 1, -1]:
 print(trace)`,output:'[(2, 0), (1, 0.5), (-0.5, 0.0)]',explain:'Each pair holds the command computed from the old state and the state carried into the next sample.'}},
         {text:'On the second sample the request is 1 A, allowing a 0.5 A state increase. On the third the previous state offsets half of the negative proportional term, then returns to zero.'},
       ],check:'Updating the state first on the second sample would send 1.5 A instead. The trace detects the difference even though both implementations use the same gains.'},
+    {
+      title:"Which limiter belongs in the integrator update?",
+      prompt:"Replay a current controller with stored contribution z initially 0.50 A. Use numerical values in mm for error e and in A for currents, with gains on e in A/mm. Form request q = e + z. Software clips q at ±3 A. A downstream drive clips again at ±1.20 A for the first three samples, then removes its extra limit. Update z only after issuing current, using z⁺ = z + 0.40e + 0.50(u − q). For errors 1, 1, 1, 0 mm, compare the fourth currents when u tracks software output or delivered current.",
+      steps:[
+        {text:"Both runs start by requesting 1.50 A. The drive delivers 1.20 A. Software sees no clipping at its own limit, so tracking its output alone leaves the correction term at zero."},
+        {text:"With local feedback, the successive stored contributions are 0.90, 1.30 and 1.70 A. The third request is 2.30 A, still below the software ceiling."},
+        {text:"Using delivered current instead gives a recurrence while the error is 1 mm and the lower ceiling binds.",math:"z^+=z+0.40+0.50(1.20-1-z)=0.50z+0.50"},
+        {text:"The resulting states are 0.75, 0.875 and 0.9375 A. At zero error on sample four, the delivered currents are 1.70 and 0.9375 A. Identical early current traces can conceal different internal histories."},
+      ],
+      check:"While the same error and limit persist, the second recurrence halves the distance to 1 A at every step. Starting 0.50 A below that value gives a remaining gap of 0.0625 A after three updates.",
+    },
   ],
   practice:[
     {kind:'number',unitWords:'v1',label:'Integral increment',unit:'mA',value:12,abs:0.01,slips:[

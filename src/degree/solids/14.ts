@@ -42,6 +42,17 @@ export default {
       {text:'A gauge zeroed before loading sees only 1.20 mm of additional movement. The axial load still acts at an arm of 2.00 mm from the actual section centroid.'},
       {text:'The moment magnitude is 9 kN times 2 mm, or 18 N·m.'},
     ],check:'At zero load the gauge returns zero while the initial geometry still contains a 0.80 mm bow.'},
+    {
+      title:"The column bow a center gauge misses",
+      prompt:"A slender uniform pin-ended column of length L has first Euler load 10 kN. In its unloaded state the lateral bow in one plane is 0.60 sin(πx/L) + 1.00 sin(2πx/L) mm. An axial load of 5 kN acts along the pin line. Can a gauge at midspan confirm that the loaded column stays within 1.80 mm of that line everywhere? Use small-deflection elastic theory and total displacement relative to the pin line.",
+      steps:[
+        {text:"The differential equation is linear in the lateral displacement. A sine with n half-waves contributes a factor −(nπ/L)² on differentiation twice. Project each term separately.",math:"EI(v''-v_0'')=-Pv,\\qquad n^2P_1(a_n-e_n)=Pa_n"},
+        {text:"The first and second critical loads in this plane are 10 and 40 kN. Each initial amplitude therefore has its own amplification.",math:"a_1=\\frac{0.60}{1-5/10}=1.20\\ \\mathrm{mm},\\qquad a_2=\\frac{1.00}{1-5/40}=\\frac87\\ \\mathrm{mm}"},
+        {text:"The second sine vanishes at midspan, so the gauge reads just 1.20 mm. At quarter span the contributions have the same sign. One violating station is enough to reject the full-length clearance claim."},
+        {text:"The quarter-span displacement is about 1.991 mm. Finding the exact peak is unnecessary for this decision.",math:"v(L/4)=1.20/\\sqrt2+8/7\\quad(\\mathrm{mm})"},
+      ],
+      check:"At three-quarter span the second term changes sign and the first does not. The predicted offset is about −0.294 mm. Averaging the two quarter readings isolates the first-mode contribution of about 0.849 mm.",
+    },
   ],
   practice:[
     {kind:'number',prompt:'A pin-ended column has E = 200 GPa, I = 8000 mm⁴ and length 2.0 m. Find the ideal first Euler load for this axis.',label:'Critical load',unit:'kN',value:3.947842,abs:.005,

@@ -6,6 +6,20 @@ export default {
   question:'Two sensors show the same open-circuit voltage. Which one can drive the input of a data logger without losing the signal?',
   goals:['Use superposition with independent and controlled sources.','Identify a linear one-port from two operating points.','Distinguish maximum power transfer from accurate voltage measurement.'],
   needs:['Node voltages and loaded dividers.','Slopes and derivatives of rational functions.'],workshop:'02-04',
+  onPaper: {
+    after:"Design for the quantity the load needs",
+    title:"Which voltage can sustain the converter?",
+    ask:"A DC port has an open-circuit voltage of 12.0 V and a Thévenin resistance of 4.00 Ω. A converter draws constant input power while its terminal voltage is at least 8.00 V. Below that voltage it shuts off. Find the steady operating voltage for a 5.00 W demand and the greatest power consistent with the voltage floor. Ignore startup and stability.",
+    steps:[
+      {text:"Let V be the loaded port voltage. The series resistor carries the full converter current, so the available load power is a parabola in V.",
+        math:"P(V)=V\\frac{12-V}{4}"},
+      {text:"Setting P to 5 W admits two intersections. At 2.00 V the converter would be off. Only 10.0 V with 0.500 A is consistent.",
+        math:"V^2-12V+20=(V-2)(V-10)=0"},
+      {text:"Over the allowed range from 8.00 to 12.0 V, power falls as voltage rises. At the lower endpoint 1.00 A flows, so the highest steady demand is 8.00 W.",
+        math:"\\frac{dP}{dV}=\\frac{12-2V}{4}<0\\quad(8\\le V\\le 12)"},
+    ],
+    verify:"The unconstrained port maximum is 9.00 W at 6.00 V. A resistive load could reach that point. This converter would have shut off before getting there.",
+  },
   sections:[
     s('Use one independent excitation at a time',
       t('A linear circuit maps applied source values to voltages and currents through a linear system. Hold component values and initial conditions fixed, using zero initial stored energy for the basic superposition calculation. Compute one signed response per independent source and sum.'),

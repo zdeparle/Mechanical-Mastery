@@ -1,0 +1,80 @@
+{
+  "activity": {
+    "course": "computing",
+    "week": "03",
+    "companion": "02",
+    "title": "Does the rounded timer reject the same jobs?",
+    "origin": "paper",
+    "analysis": "screen",
+    "columns": [
+      {
+        "name": "Elapsed",
+        "unit": "ms",
+        "min": 200,
+        "max": 450,
+        "step": 1
+      },
+      {
+        "name": "Late at full precision",
+        "unit": "0 or 1",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      },
+      {
+        "name": "Late after rounding",
+        "unit": "0 or 1",
+        "min": 0,
+        "max": 1,
+        "step": 1
+      }
+    ],
+    "limit": 0,
+    "unit": "disagreements",
+    "size": 5,
+    "decision": "Can an elapsed-time check use a display rounded to 100 ms without changing any of your decisions?",
+    "collect": "Write five whole-millisecond durations from 200 to 450. Include 300, a value from 301 to 349, and a value over 350. Flag a duration only if it exceeds 300 ms. Mark 1 for late or 0 for on time.",
+    "hold": "For the second call, round to the nearest 100 ms with exact halves upward, then apply the same strict limit.",
+    "calculate": "Compare each rounded call with the full-precision call. Count missed late jobs and false late calls separately, then add them.",
+    "interpret": "A rounded display misses every late job from 301 through 349 ms. If your set shows no misses, check the required durations and both flags. Can rounding ever invent a late job under this rule?",
+    "check": "List the integers that round to 300. They run from 250 through 349 ms. Check which of those integers cross the original limit.",
+    "repeat": "Compare 349 ms and 350 ms in a separate calculation. Explain why one extra millisecond changes the displayed call.",
+    "limitation": "This tests information lost at display precision. Uncertain timestamps or a different tie rule would need another test."
+  },
+  "example": {
+    "course": "computing",
+    "origin": "synthetic",
+    "rows": [
+      [
+        249,
+        0,
+        0
+      ],
+      [
+        300,
+        0,
+        0
+      ],
+      [
+        307,
+        1,
+        0
+      ],
+      [
+        349,
+        1,
+        0
+      ],
+      [
+        430,
+        1,
+        1
+      ]
+    ],
+    "expected": [
+      2
+    ],
+    "outcome": "outside",
+    "note": "Both discrepancies are missed late jobs. A display that says 300 ms cannot distinguish 300 from 307 ms."
+  }
+}

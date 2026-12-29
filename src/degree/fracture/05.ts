@@ -39,6 +39,16 @@ b = log(0.5) / log(100)
 ratio = 1.1**(1/b)
 print(round(ratio, 3))`,output:'0.531',explain:'A 10% amplitude increase reduces the estimated life to a little over half. The negative inverse slope controls this amplification.'}},
       ],check:'The geometric midpoint stress √(400 × 200) ≈ 282.84 MPa corresponds to 100000 cycles. A lower stress of 250 MPa should predict more cycles.'},
+    {
+      title:"How far can the entire tension cycle scale?",
+      prompt:"A notched test strip runs at a fixed minimum-to-maximum nominal stress ratio of 0.20. At the chosen initiation life, a smooth fully reversed reference has amplitude 210 MPa. For this exercise multiply nominal amplitude by Kf = 1.50 and nominal mean by Kt = 1.80. Use a linear Goodman screen with ultimate strength 630 MPa. What nominal maximum lies on the line? Check the elastic peak against 450 MPa yield.",
+      steps:[
+        {text:"Call the unknown maximum x in MPa. As x changes, holding the stress ratio fixed makes the mean change with the amplitude.",math:"\\sigma_a=(x-0.20x)/2=0.40x,\\qquad \\sigma_m=(x+0.20x)/2=0.60x"},
+        {text:"Apply the two specified factors to their respective terms. Both contributions use the same load scale.",math:"\\frac{0.60x}{210}+\\frac{1.08x}{630}=1\\quad\\Rightarrow\\quad x=218.75\\ \\mathrm{MPa}"},
+        {text:"For the local elastic peak use the geometric factor on the full maximum. The fatigue amplitude factor is an empirical correction for initiation.",math:"\\sigma_{\\max,\\mathrm{local}}=1.80(218.75)=393.75\\ \\mathrm{MPa}<450\\ \\mathrm{MPa}"},
+      ],
+      check:"The corrected alternating term uses 131.25 MPa. The mean term uses 236.25 MPa. They occupy 62.5% and 37.5% of the two intercepts. A fixed preload would change the scaling.",
+    },
   ],
   practice:[
     {kind:'number',label:'Stress amplitude',unit:'MPa',value:165,abs:0.05,slips:[

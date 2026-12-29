@@ -45,6 +45,17 @@ export default {
         {text:'Gravity exerts −39.24(0.030) = −1.177 N·m about the shaft. Angular acceleration is zero, so the drive supplies +1.177 N·m.'},
         {text:'A quarter turn later the weight passes through the shaft axis and this torque contribution vanishes. The eccentric center still needs radial acceleration.'},
       ],check:'The constant angular speed removes the inertial torque about the shaft. It does not eliminate bearing force or the torque needed to oppose gravity.'},
+    {
+      title:"When a lift shoe falls away from a tray",
+      prompt:"A rigid tray starts level and at rest on two smooth lift shoes. The contacts lie 0.30 m either side of its mass center G at the same height as G. The tray has mass 12 kg and central inertia 0.36 kg·m² for rotation in this vertical plane. The shoes begin moving with accelerations −20 m/s² on the left and +4 m/s² on the right. Take upward as positive and g = 9.80 m/s². Which shoe carries load immediately after startup? Find the angular acceleration. The shoes can push only.",
+      steps:[
+        {text:"First keep both contacts. With zero initial angular speed the contact accelerations are the center acceleration plus or minus 0.30α. Counterclockwise α raises the right point.",math:"a_G=(-20+4)/2=-8\\ \\mathrm{m/s^2},\\qquad\\alpha=(4+20)/0.60=40\\ \\mathrm{rad/s^2}"},
+        {text:"Let L and R be the upward shoe forces in newtons. The two-contact equations would require L = −13.2 N. That solution violates the contact law.",math:"L+R=12(9.80-8)=21.6,\\qquad 0.30(R-L)=0.36(40)"},
+        {text:"Release the left shoe and retain the right constraint. Substitute translation and rotation into the acceleration of the right point.",math:"4=a_G+0.30\\alpha=\\frac{R}{12}-9.80+\\frac{0.30^2 R}{0.36}"},
+        {text:"The right shoe carries 41.4 N. The tray center accelerates at −6.35 m/s² and the tray turns with +34.5 rad/s² angular acceleration."},
+      ],
+      check:"The tray point over the released shoe accelerates at −6.35 − 0.30(34.5) = −16.7 m/s². The shoe falls faster. Their gap starts opening at a relative acceleration of +3.3 m/s², consistent with zero contact force.",
+    },
   ],
   practice:[
     {kind:'number',label:'Angular acceleration',unit:'rad/s²',value:6,abs:0.005,slips:[

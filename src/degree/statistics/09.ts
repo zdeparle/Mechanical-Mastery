@@ -15,6 +15,19 @@ export default {
     'Interpret a t statistic, confidence interval and significance level.',
     'Calculate the variance of a difference and retain the physical sign convention.',
   ],
+  onPaper: {
+    after:"Define the difference and preserve the match",
+    title:"Could a coin flip account for the higher pull force?",
+    ask:"In each of six matched pairs of joints, one joint receives a new finish and the other the old finish. Independent fair coins assign the new finish within each pair. Recorded pull-force differences, new minus old in N, are 1, 2, 2, 2, 3 and −1. Assuming no effect on any joint and no interaction between joints, compute the exact chance of a sum at least as large. The upward direction was specified in advance. Would the evidence meet a 5% one-sided rule?",
+    steps:[
+      {text:"If the finishes change no joint’s outcome, swapping labels within a pair reverses its difference and preserves its magnitude. The six coin tosses give 64 equally likely sign patterns.",
+        math:"2^6=64,\\qquad S_{\\rm obs}=9\\ \\mathrm N"},
+      {text:"Start with all signs positive, a sum of 11 N. Assigning a negative sign to a magnitude x lowers the sum by 2x. To stay at or above 9 N the negative magnitudes can total at most 1 N.",
+        math:"11-2\\sum_{i:\\,d_i<0}|d_i|\\ge9"},
+      {text:"One pattern has all positive signs. Either of the two 1 N pairs could be the only negative. These three patterns give 3/64, exactly 4.6875%, meeting the one-sided rule."},
+    ],
+    verify:"By symmetry an equally extreme decrease has the same probability. A prespecified two-sided test using absolute sums would give 6/64, exactly 9.375%. Specify the direction before testing to keep the intended false alarm rate.",
+  },
   sections: [
     {
       title: 'Define the difference and preserve the match',

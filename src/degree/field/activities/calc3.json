@@ -1,0 +1,68 @@
+{
+  "activity": {
+    "course": "calc3",
+    "week": "10",
+    "companion": "09",
+    "title": "Which side carries the centroid?",
+    "origin": "paper",
+    "analysis": "budget",
+    "columns": [
+      {
+        "name": "Filled cells",
+        "unit": "cells",
+        "min": 0,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "name": "Column center",
+        "unit": "grid steps",
+        "min": -2,
+        "max": 2,
+        "step": 1
+      }
+    ],
+    "limit": 0,
+    "unit": "cell·steps",
+    "size": 5,
+    "decision": "Is the centroid of your uniform patch on or to the left of the line x = 0?",
+    "collect": "Sketch five columns of five identical square cells. Shade your own pattern with at least one cell on each side. Count filled cells in every column, including empty columns. Enter center coordinates −2, −1, 0, 1 and 2 in that order.",
+    "hold": "Each filled square represents one equal area at uniform density. Positive x points right. Leave all cells either fully blank or fully shaded.",
+    "calculate": "Multiply each cell count by its signed column coordinate. Sum the first moments. Division by the positive total count would give the centroid coordinate.",
+    "interpret": "A nonpositive sum places the centroid on or left of the centerline. For a positive sum, estimate how many one-column shifts left it takes to reach the line.",
+    "check": "Pair equally distant columns. Count the excess cells on the right over the left, giving the outer pair double weight. The center column contributes zero.",
+    "repeat": "Move a filled cell vertically within one column. Then move one horizontally. Predict which move changes the first moment.",
+    "limitation": "The count represents equal-area patches. If print thickness varies, the center of mass can differ from this area centroid."
+  },
+  "example": {
+    "course": "calc3",
+    "origin": "synthetic",
+    "rows": [
+      [
+        2,
+        -2
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "expected": [
+      1
+    ],
+    "outcome": "outside",
+    "note": "The right side leads by one cell-step. Moving a cell one column left into an empty square would center the patch."
+  }
+}

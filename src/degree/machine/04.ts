@@ -43,6 +43,17 @@ export default {
         {text:'Solid clearance gives x₀ + 8 ≤ 56 − 36 − 3 = 17 mm. This permits 9 mm initial compression, so peak force is the tighter upper limit.'},
         {text:'Converting x₀ = 5 to 7 mm into seat separation gives 49 to 51 mm. Smaller gaps mean greater preload.'},
       ],check:'At 49 mm the closed gap is 41 mm, leaving 5 mm before solid. This exceeds the required 3 mm even at the tightest accepted setting.'},
+    {
+      title:"Will one shim cover both ends of life?",
+      prompt:"A spring starts 3 mm compressed and closes another 4 mm each stroke. Its initial free-to-solid travel is 12 mm. Permanent set eventually shortens the free length by 2 mm without changing rate (15 N/mm) or solid height. A shim adds its thickness s to installed compression. Choose among 0, 1.25 and 2 mm. Require 30 N minimum, 3 mm reserve and U ≤ 1 throughout life. Use 1.4 MPa/N and fatigue intercepts 120 MPa alternating and 210 MPa mean.",
+      steps:[
+        {text:"The aged spring supplies the smallest open force. The unshimmed setting fails this check.",math:"F_{\\min}=15(3+s-2)\\ge30\\quad\\Rightarrow\\quad s\\ge1\\ \\mathrm{mm}"},
+        {text:"At full closure the distance between the seats stays the same as the spring ages. Permanent set reduces available travel and used compression equally.",math:"c=12-(3+s+4)=5-s\\ge3\\quad\\Rightarrow\\quad s\\le2\\ \\mathrm{mm}"},
+        {text:"The fresh spring has the greatest mean stress. The displacement amplitude stays at 2 mm. With s in millimeters, the fatigue screen sets the tighter upper bound.",math:"U=\\frac{42}{120}+\\frac{21(5+s)}{210}=0.85+0.10s\\le1"},
+        {text:"Only the 1.25 mm shim lies between 1 and 1.50 mm. It gives 33.75 N at aged opening, 3.75 mm reserve and a fresh utilization of 0.975."},
+      ],
+      check:"Check full closure after set. The remaining free-to-solid travel is 10 mm and the spring uses 6.25 mm, again leaving 3.75 mm. A change of rate during aging would require a new force calculation.",
+    },
   ],
   practice:[
     {kind:'number',label:'Mean shear',unit:'MPa',value:180,abs:0.05,slips:[

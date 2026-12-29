@@ -45,6 +45,16 @@ export default {
         {text:'Along y, add the origin term, angular acceleration term and Coriolis term. The sum is −2 − 2(0.40) + 2(3)(0.50) = +0.20 m/s².'},
         {text:'The small positive transverse result comes from cancellation of larger contributions. Omitting the relative-velocity term would reverse its sign.'},
       ],check:'Holding the tool fixed at that instant with zero relative derivatives would remove 0.20 m/s² in x and 3.0 m/s² in y.'},
+    {
+      title:"A circular guide that turns under its slider",
+      prompt:"A level table rotates steadily at 4 rad/s counterclockwise about a fixed point O. A circular channel of radius 0.20 m has its center C fixed on the table 0.30 m from O. A slider circulates clockwise in the channel at a steady 0.80 m/s relative to the table. At this instant C is on the +x axis and the slider is 0.20 m in +y from C. Find the absolute acceleration. Show where the relative normal acceleration enters.",
+      steps:[
+        {text:"Use rotating axes based at O and aligned now with the fixed axes. Relative to the table the slider moves right. Its constant relative speed still requires acceleration toward C.",math:"\\mathbf r=(0.30,0.20)\\ \\mathrm m,\\quad \\mathbf v_r=(0.80,0)\\ \\mathrm{m/s},\\quad \\mathbf a_r=(0,-3.20)\\ \\mathrm{m/s^2}"},
+        {text:"The table contributes a centripetal term about O. The velocity relative to the table gives a Coriolis term pointing along +y. Both expressions below are in m/s².",math:"-\\omega^2\\mathbf r=(-4.80,-3.20),\\qquad 2\\boldsymbol\\omega\\times\\mathbf v_r=(0,6.40)"},
+        {text:"There is no angular acceleration or origin acceleration. The three y contributions cancel exactly. Dropping the channel curvature term would leave a spurious +y component.",math:"\\mathbf a=(-4.80,-3.20)+(0,6.40)+(0,-3.20)=(-4.80,0)\\ \\mathrm{m/s^2}"},
+      ],
+      check:"The angular speed around C relative to the table is −0.80/0.20 = −4 rad/s. In fixed axes the vector from C to the slider keeps the same orientation and length. The slider therefore has the acceleration of C alone, 4²(0.30) = 4.80 m/s² toward O.",
+    },
   ],
   practice:[
     {kind:'number',label:'Horizontal acceleration',unit:'m/s²',value:-6.4,abs:0.005,slips:[

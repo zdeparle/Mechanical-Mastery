@@ -7,6 +7,8 @@ export type Work={
   entry:string, tries:number, help:boolean, reveal:boolean, first:'open'|'met'|'miss'|'guided',
   /** The text last checked. Editing never changes that evidence. */
   submitted:string
+  /** Checking time stays fixed when only the draft, hint or disclosure changes. */
+  checkedAt?:number
 }
 export const fresh:Work={entry:'',tries:0,help:false,reveal:false,first:'open',submitted:''}
 export type Check={state:'invalid'|'correct'|'miss',note:string}

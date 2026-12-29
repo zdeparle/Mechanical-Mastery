@@ -1,0 +1,16 @@
+.term-design .model-terms p+p{margin-top:.5rem}
+.term-design .model-terms{font-variant-numeric:tabular-nums}
+.term-design .case-entry{max-inline-size:100%}
+.term-design :is(.case-plan,.case-item,.case-brief,.model-terms) {min-width:0;overflow-wrap:anywhere}
+.term-design :is(.case-item,.case-plan) h3{line-height:1.2}
+.term-design header .lead{max-width:64ch}
+.term-design .case-plan h3{font-size:clamp(1.4rem,3vw,1.9rem)}
+.term-design #conditions .model-terms{max-width:72ch}
+.term-design .case-entry:empty{display:none}
+@media print{
+  .term-paper .study-print-line{margin-bottom:11pt}
+  .term-paper .model-terms{margin-top:6pt}
+  .term-paper .model-terms p+p{margin-top:4pt}
+  .term-paper .case-brief+h2{margin-top:6pt}
+  .term-paper section{margin-top:10pt;padding-top:7pt}
+}

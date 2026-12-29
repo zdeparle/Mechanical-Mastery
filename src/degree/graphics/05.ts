@@ -7,6 +7,20 @@ export default {
   question:'The inspector gets two different hole locations on the same bracket. Could both readings be correct in their own coordinate systems?',
   goals:['Distinguish a physical datum feature from an ideal datum and its simulator.','Track the six rigid-body motions removed by an ideal three-plane setup.','Predict how an angular error at the locating edge propagates to a distant feature.'],
   needs:['Axes and rotations in three dimensions','Small-angle displacement and orthographic views'],workshop:'04-02',
+  onPaper: {
+    after:"Count the independent constraints",
+    title:"Where can the seating force act?",
+    ask:"Can all three pads carry compression in static equilibrium? A rigid plate rests on frictionless seats A(0, 0), B(60, 0) and C(0, 40), in millimeters. A single downward 100 N seating force acts at (45, 20) mm. Ignore plate weight. Each seat can only push up. If the force moves along y = 20 mm, find the x range for three positive reactions.",
+    steps:[
+      {text:"Take moments about each coordinate axis. A pad on that axis has no lever arm. With upward reactions positive, B alone balances the load about y and C alone about x.",
+        math:"\\begin{aligned}60R_B&=100(45)\\\\40R_C&=100(20)\\end{aligned}"},
+      {text:"Together those two reactions exceed the seating force. A would need to pull down. The assumed three-contact state is impossible.",
+        math:"\\begin{aligned}R_B&=75\\ \\mathrm N,\\quad R_C=50\\ \\mathrm N\\\\R_A&=100-75-50=-25\\ \\mathrm N\\end{aligned}"},
+      {text:"Keep y fixed. C still carries half the load, leaving 50 N for A and B together. Require each share to be strictly positive.",
+        math:"0<\\frac{100x}{60}<50\\quad\\Longrightarrow\\quad 0<x<30\\ \\mathrm{mm}"},
+    ],
+    verify:"At x = 15 mm the reactions are 25, 25 and 50 N. Their weighted position is (15, 20) mm. At either endpoint one pad unloads, so counting three constraints alone cannot guarantee seating.",
+  },
   sections:[
     s('Start where the part sits',
       t('Set a plate on a table. Its real underside has small peaks, hollows and perhaps a burr. The underside selected to establish a reference is the datum feature. A physical surface plate can act as a simulator. The exact plane established for measurement is a datum. The distinction matters when the manufactured face is imperfect.'),

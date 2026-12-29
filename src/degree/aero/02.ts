@@ -6,6 +6,19 @@ export default {
   question:'A one-third-scale model fits the tunnel. Will the tunnel reproduce the flow around the full-size wing?',
   goals:['Nondimensionalize a momentum balance to identify the role of Reynolds number.','Test whether a model can match multiple similarity conditions at once.','Estimate how an error in speed affects a measured coefficient.'],
   needs:['Dynamic viscosity, kinematic viscosity and the material derivative.','First-order uncertainty propagation and dimensionless coefficients.'],workshop:'10-02',
+  onPaper: {
+    after:"Check the constraints before booking the tunnel",
+    title:"Can a pitching model keep the right clock?",
+    ask:"A wing of chord 1.20 m pitches at 3.00 Hz in a 12.0 m/s flow. A quarter-scale model must match Reynolds number, Mach number and the cycles per chord transit fc/U. Assume the tunnel can change gas density while preserving dynamic viscosity and sound speed. Its pitch drive is limited to 10.0 Hz. Determine the required density ratio and frequency. Would slowing the flow to suit the drive preserve all three matches?",
+    steps:[
+      {text:"Matching Mach at fixed sound speed sets the model speed to 12.0 m/s. With equal dynamic viscosities, the shorter chord needs a density increase.",
+        math:"\\frac{\\rho_m}{\\rho_p}=\\frac{U_pc_p}{U_mc_m}=4"},
+      {text:"The original flow takes 0.100 s to move one chord, so the motion advances 0.300 cycle. The smaller model has only 0.0250 s for that advance.",
+        math:"f_m=\\frac{0.300}{0.0250}=12.0\\ \\mathrm{Hz}"},
+      {text:"The drive is too slow. To recover the timing ratio at 10.0 Hz would require 10.0 m/s, which reduces the Mach number to 5/6 of its target. Density adjustment cannot restore it."},
+    ],
+    verify:"At the Mach-matched speed, the fastest drive advances only 0.250 cycle per chord. Even a perfect Reynolds match would leave the unsteady forcing on a different time scale.",
+  },
   sections:[
     s('Scale the terms that compete',
       t('Choose reference length c and speed U for two geometrically similar flows. Scale time by c/U and pressure variations by ρU². For a Newtonian fluid of constant density and viscosity without a body force, divide the momentum equation by ρU²/c. Stars denote dimensionless variables.',String.raw`\frac{\partial\mathbf u^*}{\partial t^*}+(\mathbf u^*\cdot\nabla^*)\mathbf u^*=-\nabla^*p^*+\frac{1}{Re_c}\nabla^{*2}\mathbf u^*`),

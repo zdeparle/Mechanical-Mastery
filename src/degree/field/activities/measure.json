@@ -1,0 +1,75 @@
+{
+  "activity": {
+    "course": "measure",
+    "week": "12",
+    "companion": "12",
+    "title": "Move the zero and read the same span",
+    "origin": "observed",
+    "analysis": "spread",
+    "columns": [
+      {
+        "name": "Left tick",
+        "unit": "divisions",
+        "min": 0,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "name": "Right tick",
+        "unit": "divisions",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "name": "Span",
+        "unit": "divisions",
+        "min": 4,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "limit": 1,
+    "unit": "divisions",
+    "size": 4,
+    "decision": "Do four placements of a short printed line agree within one division when you avoid using the end of the scale?",
+    "collect": "Use a short horizontal line on a blank or generic printed sheet and a scale already at hand. The equally spaced line ends on a ruled page also work. At each placement record the nearest tick at both ends and the difference. Give the first tick index zero.",
+    "hold": "Use one line spanning 4 to 100 divisions. Number the scale ticks from left to right, starting at zero. Change the starting offset on each placement. Keep the line parallel to the scale and resolve an exact half toward the higher index.",
+    "calculate": "Subtract the left tick from the right tick in each placement. Compare the largest span with the smallest.",
+    "interpret": "A range over one division calls for a check of alignment or counting. A narrow range supports repeatability at this resolution. It cannot establish an accurate scale factor.",
+    "check": "For a fixed span between k and k + 1 divisions, ideal rounded endpoint subtraction gives only k or k + 1. A constant shift in every printed tick number cancels.",
+    "repeat": "Cover the previous readings. Reverse the scale and renumber from the new left side before taking a fresh set.",
+    "limitation": "Both readings share one scale. Unequal spacing, expansion or a distorted original can bias the result. If no suitable scale is available, use the synthetic set."
+  },
+  "example": {
+    "course": "measure",
+    "origin": "synthetic",
+    "rows": [
+      [
+        3,
+        20,
+        17
+      ],
+      [
+        6,
+        24,
+        18
+      ],
+      [
+        12,
+        29,
+        17
+      ],
+      [
+        9,
+        27,
+        18
+      ]
+    ],
+    "expected": [
+      1
+    ],
+    "outcome": "within",
+    "note": "The spans range from 17 to 18 divisions. A constant scale error could remain invisible through all four placements."
+  }
+}

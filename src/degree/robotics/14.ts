@@ -40,6 +40,16 @@ export default {
     return 2*0.4**2*alpha + 2*0.3*0.4*1.5**2
 print(round(elbow(-2), 2), round(elbow(2), 2))`,output:'-0.1 1.18',explain:'The acceleration term reverses, and the velocity term retains its positive sign.'}},
       ],check:'The sum of magnitudes, 1.18 N·m, bounds both cases and is exact for only the positive acceleration in this pair.'},
+    {
+      title:"A torque bound that rejects a feasible transfer",
+      prompt:"A horizontal two-link arm has lengths 0.300 and 0.200 m and point masses of 1.00 kg at the elbow and 2.00 kg at the tip. Hold the elbow at +90° and command shoulder angle θ = 1 − cos(2t) rad for 0 ≤ t ≤ π/2 s. Torque magnitude limits are 1.50 and 0.550 N·m respectively. Ignore link masses, friction, rotors and other loads. Can both joints track this transfer under the torque limits?",
+      steps:[
+        {text:"The shoulder inertia is 0.350 kg·m². Its peak acceleration is 4 rad/s², so the shoulder needs at most 1.40 N·m. At a right-angle elbow the holding torque has both acceleration and speed terms.",math:"\\tau_2=m_2b^2\\ddot\\theta+m_2ab\\dot\\theta^2=0.320\\cos(2t)+0.480\\sin^2(2t)\\quad(\\mathrm{N\\,m})"},
+        {text:"Adding the separate peak magnitudes gives 0.800 N·m. That estimate loses the timing of the two peaks. Set u = cos(2t), which sweeps from +1 to −1.",math:"\\tau_2=0.480+0.320u-0.480u^2"},
+        {text:"The quadratic peaks at u = 1/3 with about 0.5333 N·m. The endpoint torques are +0.320 and −0.320 N·m. The largest magnitude fits the elbow limit, so both torque checks pass."},
+      ],
+      check:"At maximum shoulder speed the elbow torque is 0.480 N·m. At maximum acceleration the speed is zero. Testing only those events would underestimate the true peak, while adding their separate magnitudes would overestimate it.",
+    },
   ],
   practice:[
     {kind:'number',label:'Constant endpoint radius',unit:'m',value:0.65,abs:0.001,slips:[

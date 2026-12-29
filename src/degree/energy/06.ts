@@ -6,6 +6,19 @@ export default {
   question:'Why would a designer deliberately take steam out of a turbine before it can finish producing work?',
   goals:['Close a Rankine cycle using state enthalpies and pump inputs.','Track mass fractions through an open feedwater heater.','Compare reheat, heat recovery and moisture limits on the same basis.'],
   needs:['Saturated states, steam quality and isentropic efficiency.','Steady mixing and flow work.'],workshop:'09-03',
+  onPaper: {
+    after:"Reheat between expansion stages",
+    title:"Which exhaust states meet both reheat targets?",
+    ask:"Per kilogram of boiler flow a simple steam cycle takes in 3000 kJ and delivers 1000 kJ net. Turbine exhaust enthalpy is 2200 kJ/kg. A proposed reheat stage adds 300 kJ/kg without changing the pump, main boiler or condenser pressure. Saturated liquid leaves the condenser. At that pressure the saturated liquid and vapor enthalpies are 200 and 2600 kJ/kg. What interval of wet exhaust enthalpies meets quality at least 0.90 without lowering efficiency? Ignore other heat transfers.",
+    steps:[
+      {text:"More enthalpy at the same exhaust pressure raises quality. The moisture limit gives the lower boundary for the new exhaust enthalpy h.",
+        math:"h\\ge200+0.90(2600-200)=2360\\ \\mathrm{kJ/kg}"},
+      {text:"The original net efficiency is 1/3. At the new heat input of 3300 kJ/kg, net work must reach at least 1100 kJ/kg. This caps the heat the condenser may reject.",
+        math:"q_{\\rm out}=h-200\\le3300-1100=2200\\ \\mathrm{kJ/kg}"},
+      {text:"The allowed interval is 2360 to 2400 kJ/kg inclusive. A drier exhaust beyond the upper boundary would leave too much of the added heat for the condenser."},
+    ],
+    verify:"At 2380 kJ/kg the condenser rejects 2180 kJ/kg. Net output is 1120 kJ/kg, efficiency is about 33.94% and quality is about 0.908. The interval screens reported states. It cannot prove a particular turbine reaches them.",
+  },
   sections:[
     s('Number states before reading properties',
       t('Follow a simple steam loop from condenser liquid outlet 1 through pump exit 2, boiler exit 3 and turbine exhaust 4. Use one kilogram of boiler flow. Neglect heat exchange from the rotating equipment, kinetic energy and height differences. All h values must use one property reference.'),

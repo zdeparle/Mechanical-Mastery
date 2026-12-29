@@ -1,0 +1,69 @@
+{
+  "activity": {
+    "course": "heat",
+    "week": "04",
+    "companion": "02",
+    "title": "Do the fins carry at least 60% of the heat?",
+    "origin": "simulation",
+    "rig": "/lab/11-02",
+    "analysis": "rate",
+    "columns": [
+      {
+        "name": "Fin area",
+        "unit": "cm²",
+        "min": 0,
+        "max": 800,
+        "step": 25
+      },
+      {
+        "name": "Total heat",
+        "unit": "W",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "name": "Via exposed base",
+        "unit": "W",
+        "min": 0,
+        "max": 20
+      }
+    ],
+    "limit": 0.4,
+    "unit": "W/W",
+    "size": 3,
+    "decision": "Is the exposed base responsible for at most 40% of heat removal at every selected fin area?",
+    "collect": "In the fan model select three different total fin areas from 0 to 800 cm². At the end of each power ramp, subtract Heat through fins from the 20 W total to get the base contribution.",
+    "hold": "Set h to 20 W/(m²·K), fin efficiency to 0.80, power to 20 W and ambient to 25 °C. The exposed base stays at 200 cm².",
+    "calculate": "Divide each exposed-base heat rate by total heat rate. Compare the largest fraction with 0.40.",
+    "interpret": "Any fraction over 0.40 rules out assigning at least 60% to the fins throughout this set. Identify the first area for which the allocation is credible.",
+    "check": "At a common temperature rise the convection split follows effective area. Using areas in cm² gives 200/(200 + 0.80A). Solve for the area at the 40% boundary.",
+    "repeat": "Take one new reading at 375 cm² and another one step below. Check whether rounding could change either decision.",
+    "limitation": "A real design can trade fin efficiency and air flow against added area. This simulation holds both efficiency and the film coefficient fixed."
+  },
+  "example": {
+    "course": "heat",
+    "origin": "synthetic",
+    "rows": [
+      [
+        250,
+        20,
+        10
+      ],
+      [
+        500,
+        20,
+        6.67
+      ],
+      [
+        750,
+        20,
+        5
+      ]
+    ],
+    "expected": [
+      0.5
+    ],
+    "outcome": "outside",
+    "note": "At 250 cm² the exposed base carries half the heat. At 500 cm² it still carries about a third."
+  }
+}

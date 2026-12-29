@@ -46,6 +46,16 @@ export default {
         {text:'The scores are 0.40 + 0.50w and 0.85 − 0.25w. Equating them gives 0.75w = 0.45, hence w = 0.60.'},
         {text:'A wins above 0.60 and B below it. At the tie either needs another decision principle or a justified refinement of the scores.'},
       ],check:'Checking w = 0 and 1 recovers the rankings within each single preference.'},
+    {
+      title:"Can the clamp keep the promised rate?",
+      prompt:"A bidirectional clamp holds +160 N for 0.40 s, −80 N for 0.60 s and +30 N for 1.00 s per part. A controller may add a zero-force rest. Force is proportional to current. Screen against 170 N peak magnitude and 75 N root-mean-square over repeated cycles. Demand is 26 parts/min. Can any rest duration meet all three conditions?",
+      steps:[
+        {text:"The peak magnitude passes. For a heating screen proportional to current squared, reversing the force still contributes positive demand.",math:"\\int F^2\\,dt=160^2(0.40)+80^2(0.60)+30^2(1.00)=14980\\ \\mathrm{N^2\\,s}"},
+        {text:"Rest increases cycle time without adding to this integral. The original cycle gives 86.54 N RMS. Solve for the shortest cycle at the continuous rating.",math:"T_{\\min}=\\frac{14980}{75^2}\\ \\mathrm s\\approx2.6631\\ \\mathrm s"},
+        {text:"The rest requirement is about 0.6631 s. A controller set in whole milliseconds would need 664 ms. Even at that boundary the clamp averages only 22.53 parts/min. Changing rest alone cannot close the gap.",math:"T_{\\max}=60/26\\approx2.3077\\ \\mathrm s<T_{\\min}"},
+      ],
+      check:"At the demanded rate the force budget is 75² × 60/26, about 12,981 N²·s per part, less than the 14,980 required. Transient motor temperatures would need a separate model.",
+    },
   ],
   practice:[
     {kind:'number',label:'Cruise speed',unit:'m/s',value:0.6,abs:0.002,slips:[

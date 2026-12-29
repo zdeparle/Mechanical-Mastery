@@ -44,6 +44,17 @@ export default {
       {text:'The larger stress is 70000(500 + 25) × 10⁻⁶/0.9375 = 39.2 MPa. The smaller is 70000(100 + 125) × 10⁻⁶/0.9375 = 16.8 MPa.'},
       {text:'The implied mechanical thickness strain is −ν(σ₁ + σ₂)/E = −200 microstrain. No thickness stress is needed.'},
     ],check:'The measured strain ratio is five, but the stress ratio is about 2.33. Poisson coupling matters even on principal axes.'},
+    {
+      title:"Read a three-direction delta rosette",
+      prompt:"A compact rosette has grids at 0°, 60° and 120° counterclockwise from x. The total readings are +500, +200 and −100 microstrain in that order. Independent thermometry gives a uniform free expansion of +200 microstrain along every in-plane direction. Assume a uniform small strain field over the grids and no other offsets. Find the greatest mechanical normal strain and its direction. What would a fourth grid at 90° read before thermal correction?",
+      steps:[
+        {text:"Use the double angle. Write the total reading as a mean m plus a cosine and sine. The three double angles are spaced evenly around a full circle, so their sine and cosine terms sum to zero.",math:"e(\\theta)=m+D\\cos2\\theta+G\\sin2\\theta,\\qquad m=(500+200-100)/3=200"},
+        {text:"The x reading gives D = 300. Subtract the 120° reading from the 60° reading. Their cosine terms cancel. Here G is half the engineering shear strain.",math:"300=\\sqrt3 G,\\quad G=100\\sqrt3,\\quad \\gamma_{xy}=200\\sqrt3\\quad(\\mu\\varepsilon)"},
+        {text:"Thermal correction removes the entire mean and leaves D and G unchanged. The largest mechanical extension is about 346.4 microstrain.",math:"e_{\\max,m}=\\sqrt{D^2+G^2}=200\\sqrt3,\\qquad 2\\theta_{\\max}=\\operatorname{atan2}(G,D)=30^\\circ"},
+        {text:"The maximum lies at 15° from x. A 90° grid would read m − D = −100 microstrain before correction. Its equality with the 120° reading follows from this particular strain direction."},
+      ],
+      check:"The mechanical principal strains are equal and opposite. Reconstruct the 0° grid from the principal values. Adding 200 to 200√3 cos 30° gives the original 500 microstrain.",
+    },
   ],
   practice:[
     reported({kind:'number',label:'Engineering shear',unit:'με',value:-360,abs:.1,prompt:'A uniform rectangular rosette at 0°, +45° and 90° reports 300, 20 and 100 microstrain. Report signed engineering shear in millionths.',

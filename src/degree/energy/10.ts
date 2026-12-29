@@ -6,6 +6,19 @@ export default {
   question:'Two houses use the same heat pump. Why might one draw twice as much electricity for each unit of heat delivered?',
   goals:['Find the crossing of a building load line and a capacity map.','Calculate supplemental heat and seasonal electricity from temperature bins.','Separate a standardized equipment rating from a site prediction.'],
   needs:['Heating and cooling coefficients of performance.','Interpolation and integration of power over time.'],workshop:'09-03',
+  onPaper: {
+    after:"Read two values at each operating point",
+    title:"Can the backup heater log agree with both meters?",
+    ask:"In one weather bin a site delivers 900 kWh of useful heat. Its electrical meter records 420 kWh, including 20 kWh of controls whose heat stays outside. An ideal resistance heater and a heat pump supply all the heat. The pump’s effective heating COP for the bin lies from 2.80 through 3.20. Can the heater log be right if it reports only 100 kWh? Assume no change in stored energy.",
+    steps:[
+      {text:"The two heating devices receive 400 kWh in total. If B kWh goes to resistance heat, the pump receives 400 − B. Call the effective COP c.",
+        math:"B+c(400-B)=900"},
+      {text:"Isolate the resistance contribution. With measured totals fixed, a better pump leaves room for more resistance input at the same useful delivery.",
+        math:"B=400-\\frac{500}{c-1}"},
+      {text:"The endpoint estimates rise from 122.22 to 172.73 kWh. A 100 kWh entry is below the possible range. Investigate the meter boundaries or the COP estimate."},
+    ],
+    verify:"Taking the log literally leaves 300 kWh of pump electricity to supply 800 kWh of heat. That implies COP 2.67, below even the lower bound of 2.80.",
+  },
   sections:[
     s('Start with the building',
       t('Estimate a steady heating requirement from the conductance H in kW/K and a balance temperature Tb. At that outdoor temperature internal and solar gains just cover steady losses. Below it the heating system supplies the deficit.',String.raw`L(T)=\max\{0,H(T_b-T)\}`),

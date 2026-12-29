@@ -65,6 +65,16 @@ export default {
         {text:'Invert the cube law to obtain C ≥ 1.2(900)^(1/3) ≈ 11.59 kN.'},
         {text:'A 12 kN candidate gives (12/1.2)³ = 1000 million revolutions. Dividing 10⁹ by 90000 revolutions per hour gives about 11111 h.'},
       ],check:'Doubling speed at the same load would halve the hours for a fixed revolution rating. Verify the bearing speed limit separately.'},
+    {
+      title:"Where does the shaft see its largest bending moment?",
+      prompt:"A shaft has ideal simple supports 400 mm apart. One wheel applies 900 N vertically downward at x = 100 mm from the left support. Another applies 1200 N horizontally at x = 300 mm. Both loads act through the shaft axis. Ignore weight and any other loads. A screen limits resultant bending to 100 N·m. Which section governs?",
+      steps:[
+        {text:"Solve in each plane. Reaction magnitudes opposing the vertical load are 675 N left and 225 N right. The horizontal pair is 300 N left and 900 N right.",math:"R_{Rv}=900(100/400),\\qquad R_{Rh}=1200(300/400)"},
+        {text:"Combine perpendicular moment components at the same cut. Use the left bearing for the first wheel and the right bearing for the second.",math:"M_{100}=0.1\\sqrt{675^2+300^2}\\approx73.87\\ \\mathrm{N\\,m}"},
+        {text:"Between consecutive loads the moment vector varies linearly. Its magnitude cannot exceed the larger endpoint magnitude. The supports carry zero moment, leaving the second wheel as the governing section.",math:"M_{300}=0.1\\sqrt{225^2+900^2}\\approx92.77\\ \\mathrm{N\\,m}"},
+      ],
+      check:"At x = 300 mm the left segment gives 675(0.3) − 900(0.2) = 22.5 N·m in the vertical load plane. Combining the two separate maxima would give 112.5 N·m and falsely fail this screen.",
+    },
   ],
   practice:[
     {kind:'number',label:'Radial bearing load',unit:'N',value:500,abs:0.2,slips:[

@@ -6,6 +6,20 @@ export default {
   question:'Why does a 600 mm image need more than 600 mm of travel, and where should the first exposure occur?',
   goals:['Fit acceleration ramps outside the field of interest.','Refer translating inertia and resistance to a drive torque.','Locate the optical midpoint of each exposure in the position record.'],
   needs:['Work and power in translation and rotation.','Constant acceleration and sampled position.'],workshop:'02-04',
+  onPaper: {
+    after:"Time the center of the exposure",
+    title:"The brighter half of an exposure",
+    ask:"Where should the first trigger occur for a target center at X = 50 μm? The head travels at +60 mm/s throughout. Exposure opens 0.15 ms after the trigger and lasts 0.40 ms. The light level is constant in each half and three times as high in the second half. Use a linear detector and the light-weighted mean position. Also check the 25 μm travel limit.",
+    steps:[
+      {text:"Measure time from opening. Each half contributes at its own midpoint. Equal durations make the light contributions proportional to the two levels.",
+        math:"\\bar t=\\frac{1(0.10)+3(0.30)}{1+3}=0.25\\ \\mathrm{ms}"},
+      {text:"Add the opening delay. The head moves 60 μm per ms, so it must start the timing sequence 24 μm before the target.",
+        math:"X_{\\rm trig}=50-60(0.15+0.25)=26\\ \\mathrm{\\mu m}"},
+      {text:"Exposure travel spans both halves regardless of brightness. It reaches 24 μm and passes. Its equality to the trigger advance here is a coincidence.",
+        math:"60(0.40)=24\\ \\mathrm{\\mu m}"},
+    ],
+    verify:"The exposure runs from 35 to 59 μm. Weighting the two half centers gives (41 + 3 × 53)/4 = 50 μm. Using the unweighted midpoint to schedule the trigger would place the image 3 μm too far forward.",
+  },
   sections:[
     s('Reserve distance to reach cruise',
       t('Use a symmetric trapezoidal speed history. Begin at rest before X = 0. Reach cruise exactly at the field edge, traverse 600 mm at constant speed, then decelerate to rest beyond the last edge. Let a denote the positive magnitude of either ramp acceleration.'),

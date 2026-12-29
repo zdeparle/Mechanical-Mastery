@@ -1,0 +1,74 @@
+{
+  "activity": {
+    "course": "calc2",
+    "week": "06",
+    "companion": "05",
+    "title": "Allowance for a routed stripe",
+    "origin": "paper",
+    "analysis": "budget",
+    "columns": [
+      {
+        "name": "Vertical change",
+        "unit": "grid steps",
+        "min": -3,
+        "max": 3,
+        "step": 3
+      },
+      {
+        "name": "Horizontal run",
+        "unit": "grid steps",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "name": "Length per run",
+        "unit": "ratio",
+        "min": 1,
+        "max": 1.25,
+        "step": 0.25
+      }
+    ],
+    "limit": 19,
+    "unit": "grid steps",
+    "size": 4,
+    "decision": "Will 19 grid steps of strip cover the route you draw?",
+    "collect": "Draw four connected straight segments on paper. Each goes four equal steps to the right and changes height by −3, 0 or +3 steps. Choose the turns yourself. Record each rise, run and length divided by run.",
+    "hold": "Use the same scale on both axes. Count the strip along its centerline with sharp corners and no overlap.",
+    "calculate": "A straight segment with slope m contributes run × √(1 + m²). Enter 1 for a level run or 1.25 for either inclined run. Add all four lengths.",
+    "interpret": "A total at most 19 fits the allowance. If it exceeds 19, identify which turn you could flatten and what endpoint would change.",
+    "check": "Count the inclined segments. Each adds one step to the horizontal total of 16. An upward leg and a downward leg both add length.",
+    "repeat": "Change any level segment to an incline, or flatten an incline. Predict the new endpoint and total length. Check both against your drawing.",
+    "limitation": "A strip with a specified bend radius needs a different corner model. This exercise covers a polyline only."
+  },
+  "example": {
+    "course": "calc2",
+    "origin": "synthetic",
+    "rows": [
+      [
+        3,
+        4,
+        1.25
+      ],
+      [
+        0,
+        4,
+        1
+      ],
+      [
+        -3,
+        4,
+        1.25
+      ],
+      [
+        3,
+        4,
+        1.25
+      ]
+    ],
+    "expected": [
+      19
+    ],
+    "outcome": "within",
+    "note": "The route uses all 19 grid steps. Reversing the sign of a rise changes the endpoint but leaves this total unchanged."
+  }
+}

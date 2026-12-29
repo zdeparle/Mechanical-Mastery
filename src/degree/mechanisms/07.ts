@@ -38,6 +38,16 @@ export default {
         {text:'The half-width is √[4(60)(12)/(π × 110000)] = 0.0913 mm. Full strip width is about 0.183 mm.'},
         {text:'The peak pressure is 2(60)/(π × 0.0913) ≈ 418 MPa. It exceeds the mean pressure across the strip as expected.'},
       ],check:'The contact half-width is small compared with the two curvature radii, consistent with the local geometric approximation.'},
+    {
+      title:"The lighter-loaded tooth can have higher contact pressure",
+      prompt:"Two tooth pairs A and B share a total normal force of 1800 N at a single mesh pose. Model their normal compliances as unilateral linear springs with stiffnesses 100 and 200 N/μm. Pair A touches at zero approach, while B begins to carry force after 6 μm. Both contacts span 20 mm. Their effective curvature radii are 10 and 4 mm respectively, and E* = 100,000 MPa for both. Using the elastic line-contact approximation, which pair exceeds an illustrative 550 MPa pressure limit? Apply no extra load factors.",
+      steps:[
+        {text:"If A alone carried 1800 N, its approach would be 18 μm. That would close the gap at B, so both must contribute. With approach d in μm, balance normal forces.",math:"100d+200(d-6)=1800\\qquad\\Rightarrow\\qquad d=10\\ \\mathrm{\\mu m}"},
+        {text:"A carries 1000 N and B carries 800 N. Divide each by its face width to obtain line load w. The pressure law depends on that load relative to curvature radius.",math:"w_A=50\\ \\mathrm{N/mm},\\quad w_B=40\\ \\mathrm{N/mm},\\qquad p_0=\\sqrt{\\frac{E^*w}{\\pi R^*}}"},
+        {text:"Pair A reaches about 399 MPa, below the limit. Pair B reaches about 564 MPa and exceeds it. The smaller effective radius on B narrows its load-bearing patch enough to outweigh its smaller load."},
+      ],
+      check:"The pressure ratio B to A is √[(40/4)/(50/10)] = √2. Using that ratio with the result for A recovers the result for B. Their computed compressions differ by exactly the 6 μm gap.",
+    },
   ],
   practice:[
     {kind:'number',label:'Nominal bending stress',unit:'MPa',value:100,abs:0.05,slips:[

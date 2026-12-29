@@ -43,6 +43,16 @@ export default {
         {text:'To reduce the upper limit to 1 percent or less after zero defects, solve for the smallest integer n for which 0.99 to the power n is at most 0.05.'},
         {text:'The real-valued threshold is about 298.073. Round up to 299 independent parts. Define the plan before collecting them.'},
       ],check:'The chance of a clean sample at a true 1 percent defect rate is still about 54.7 percent for 60 parts. A clean pilot alone is weak evidence for that target.'},
+    {
+      title:"Can a quiet detector support the release claim?",
+      prompt:"A virtual carrier pilot tests 150 independent pieces and flags none. The test detects 80% of true blemishes and never flags a good piece. Assume fixed sensitivity, a constant defect probability p and an independent test outcome for each piece. Release on this criterion requires a one-sided 95% upper bound on p of at most 2.00%. Does the pilot qualify?",
+      steps:[
+        {text:"A flag needs both a blemish and successful detection. Apply the zero-count model to the flag probability.",math:"P(\\text{flag})=0.80p,\\qquad P(0\\ \\text{flags})=(1-0.80p)^{150}"},
+        {text:"Find the defect rate where a clean pilot has probability 0.05. The observed data fail to establish the required bound.",math:"p_U=\\frac{1-0.05^{1/150}}{0.80}\\approx0.02472=2.472\\%"},
+        {text:"Ignoring missed defects would give a tempting 1.977%. That number limits flags. If the detection rate were unknown, a quiet detector could also reflect very low sensitivity.",math:"0.80p_U\\approx0.01977"},
+      ],
+      check:"At the proposed 2.00% boundary the chance of no flags is about 8.90%, still above 5%. The pilot cannot yet exclude that boundary using this rule.",
+    },
   ],
   practice:[
     {kind:'number',label:'Stock margin',unit:'mm',value:0.02,abs:0.001,slips:[

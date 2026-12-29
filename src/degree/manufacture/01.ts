@@ -42,6 +42,16 @@ export default {
         {text:'For 200, totals are 3,480 and 4,080. For 400, they are 6,680 and 6,080. The preferred route changes.'},
         {text:'A second order is valuable only if the drawing and fixture remain compatible. If the second order is uncertain, quote both cases separately.'},
       ],check:'Each move of 100 units on either side of the crossing changes the advantage by 600 credits.'},
+    {
+      title:"Can a new target save the plated slide?",
+      prompt:"A slide must measure 14.990 to 15.030 mm across its two working faces after plating. Each face gains 0.009 to 0.015 mm. Milling holds a chosen bare width x to ±0.016 mm. All extremes may coincide. Can moving x guarantee the fit? A second route holds ±0.012 mm.",
+      steps:[
+        {text:"Build the finished width from both faces. The smallest slide combines the narrowest cut with two thin deposits. The largest combines the opposite extremes.",math:"w_{\\min}=x-0.016+0.018,\\qquad w_{\\max}=x+0.016+0.030"},
+        {text:"Impose both drawing limits on the same target in millimeters. The first route would need x to belong to an empty interval.",math:"x\\ge14.988,\\qquad x\\le14.984"},
+        {text:"Repeat the bounds for the tighter route. A bare target of 14.986 mm centers the allowable interval and leaves 0.002 mm at either finished limit.",math:"14.984\\le x\\le14.988,\\qquad 14.992\\le w\\le15.028"},
+      ],
+      check:"Compare total spreads. The drawing allows 40 μm. The first route needs 32 + 12 = 44 μm regardless of its center. The second uses 36 μm.",
+    },
   ],
   practice:[
     {kind:'number',label:'Least radial stock',unit:'mm',value:0.48,abs:0.001,slips:[

@@ -42,6 +42,16 @@ export default {
         {text:'The thicker section needs about 18 s. Both regions cool concurrently, so the slower region sets this estimate. Add 7 s to get 25 s.'},
         {text:'A hollowed junction could shorten the cooling interval, subject to structural checks, material flow and ejection behavior.'},
       ],check:'Adding both local cooling times would charge two independent intervals to a single shared clock.'},
+    {
+      title:"A locator pitch can pass while its direction fails",
+      prompt:"Two pins in a flat mold differ by 80.00 mm along the flow and 60.00 mm across it. After conditioning, lengths contract uniformly by 1.80% along flow and 0.50% across flow, each relative to its mold dimension. Assume no shear or warpage. The molded hole pair needs a pitch of 99.00 ± 0.50 mm and a direction of 36.87° ± 0.20° from the flow axis. Does it fit?",
+      steps:[
+        {text:"Resolve shrinkage on the axes for which it was measured. The two coordinates keep different fractions of their original lengths.",math:"x=80(0.982)=78.56\\ \\mathrm{mm},\\qquad y=60(0.995)=59.70\\ \\mathrm{mm}"},
+        {text:"Reassemble the diagonal. Its length falls within the 98.50 to 99.50 mm band.",math:"p=\\sqrt{x^2+y^2}\\approx98.67\\ \\mathrm{mm}"},
+        {text:"The larger contraction along flow steepens the diagonal. The maximum permitted angle is 37.07°, so a pitch-only inspection would miss the error.",math:"\\theta=\\tan^{-1}(59.70/78.56)\\approx37.23^\\circ"},
+      ],
+      check:"Project the conditioned vector normal to the original 3–4–5 direction. Its transverse offset is 0.624 mm. Dividing by pitch gives about 0.00632 rad of rotation, nearly twice the allowance.",
+    },
   ],
   practice:[
     {kind:'number',label:'Cavity length',unit:'mm',value:80,abs:0.002,slips:[

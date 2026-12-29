@@ -6,6 +6,20 @@ export default {
   goals:['Solve position closure on a specified four-bar branch.','Use geometric synthesis to find a fixed pivot from three precision positions.','Screen a full crank revolution for closure and force transmission.'],
   needs:['Circle intersections','Law of cosines','Moments of a two-force link'],
   workshop:'04-03',
+  onPaper: {
+    after:"Screen a full turn and the available lever arm",
+    title:"Can a four-bar connect two valid poses?",
+    ask:"A planar four-bar has ground pins O = (0, 0) and D = (70, 0) mm. The crank OA is 10 mm, coupler AB and rocker DB are each 50 mm. A drawing calls for B = (40, 40) mm when the crank points right and B = (30, −30) mm after a counterclockwise half-turn. With rigid links and ideal pins, can a continuous motion join the specified poses? Ignore interference. Find where B actually finishes if assembled as specified at the start.",
+    steps:[
+      {text:"The crank pin starts at (10, 0) and ends at (−10, 0) mm. Each requested B position is 50 mm from both A and D, so the two snapshots separately pass the length checks.",
+        math:"30^2+40^2=40^2+30^2=50^2"},
+      {text:"Track the signed side of B relative to the directed line from A to D. At either endpoint AD points right. The initial B is on its left side and the requested final B on its right.",
+        math:"[(D-A)\\times(B-A)]_z:\\quad +2400\\ \\to\\ -2400\\ \\mathrm{mm^2}"},
+      {text:"A continuous sign change requires collinearity somewhere. The diagonal ranges from 60 to 80 mm, strictly inside the two tangency limits 0 and 100 mm. The circles always have two distinct intersections."},
+      {text:"The mechanism stays on the starting branch. After the half-turn B must be at (30, 30) mm. Changing crank direction or adding another complete revolution cannot reach the specified branch."},
+    ],
+    verify:"At the widest separation the triangle still has altitude √(50² − 40²) = 30 mm. This is the smallest altitude on the turn. The actual and requested endpoints remain 60 mm apart.",
+  },
   sections:[
     {title:'Close the vector loop on a named branch',steps:[
         {text:'Put ground pivots O and D at (0, 0) and (g, 0). Let OA have length a at input angle θ, AB length b at angle β and DB length c at angle φ. Measure all angles from +x. Walking from O to B by the two available paths gives two equations.',math:String.raw`\begin{aligned}a\cos\theta+b\cos\beta&=g+c\cos\phi\\a\sin\theta+b\sin\beta&=c\sin\phi\end{aligned}`},
@@ -46,6 +60,17 @@ export default {
         {text:'The second and third points have midpoint (5, 75) mm. Their perpendicular bisector has slope −3 and equation y = −3x + 90.'},
         {text:'Intersection gives D = (20, 30) mm. Distance from D to each point is 50 mm.'},
       ],check:'The third offset is (−30, 40) mm, giving an independent 3–4–5 check of the recovered radius.'},
+    {
+      title:"Design a rocker for unequal stroke times",
+      prompt:"A planar four-bar has ground pivots O = (0, 0) and D = (90, 0) mm. A crank OA of length r drives a longer coupler AB of length l. The rocker DB should reverse at B = (120, 40) and B = (60, 40) mm. Use ideal pins and ignore interference. Determine r and l, check that a full turn connects both targets on a single branch, and find the ratio of the longer stroke time to the shorter at constant counterclockwise crank speed.",
+      steps:[
+        {text:"Both targets lie 50 mm from D. At a rocker reversal B pauses, so the moving pin A must move perpendicular to both OA and AB. These links must be collinear. The far target puts the two lengths in series and the near one folds them back.",math:"l+r=\\sqrt{120^2+40^2},\\qquad l-r=\\sqrt{60^2+40^2}\\quad(\\mathrm{mm})"},
+        {text:"Half the sum and difference give l ≈ 99.30 mm and r ≈ 27.19 mm. Throughout a turn AD stays strictly between the difference and the sum of the two closing lengths. All distances below are in mm.",math:"49.30\\approx l-50 < 90-r\\approx62.81,\\qquad 90+r\\approx117.19 < l+50\\approx149.30"},
+        {text:"Check the assembly branch as well. A lies on the ray OB toward B at the far target and opposite B at the near target. In both cases B lies to the left of directed line AD. The two circle intersections never merge, so following this branch reaches both targets."},
+        {text:"The crank points along OB at the far reversal and 180° away from OB at the near reversal. The two strokes take about 195.26° and 164.74° of crank travel. Their time ratio is about 1.185.",math:"\\theta_f=\\tan^{-1}(40/120),\\qquad\\theta_n=180^\\circ+\\tan^{-1}(40/60)"},
+      ],
+      check:"Using the unrounded lengths, A is approximately (25.79, 8.60) mm at the far limit and (−22.62, −15.08) mm at the near limit. Subtracting from the respective B coordinates gives the same coupler length of about 99.30 mm in each pose.",
+    },
   ],
   practice:[
     {kind:'number',label:'Maximum center distance',unit:'mm',value:145,abs:0.01,slips:[

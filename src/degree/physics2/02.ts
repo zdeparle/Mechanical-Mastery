@@ -16,6 +16,20 @@ export default {
     'Compute areas of spheres and cylinders.',
     'Distinguish a conductor in electrostatic equilibrium from an insulator carrying fixed charge.',
   ],
+  onPaper: {
+    after:"Choose a surface the charge distribution justifies",
+    title:"Does the greatest field occur at the surface?",
+    ask:"Model a charged insulating sleeve as infinitely long. Its total volume charge density is ρ₀(a/r)² between radii a and 4a, with a = 10.0 mm and ρ₀ = 8.85 μC/m³. There is no other charge or imposed field. Take ε₀ = 8.85 × 10⁻¹² C²/(N·m²). Would checking only the outer surface miss any location above 3500 N/C? Locate the maximum.",
+    steps:[
+      {text:"A coaxial cylinder inside the wall encloses charge from a out to r. Each thin shell has volume 2πs ds per unit length. The missing inner material fixes the lower limit.",
+        math:"\\lambda(r)=2\\pi\\rho_0a^2\\int_a^r\\frac{ds}{s}=2\\pi\\rho_0a^2\\ln(r/a)"},
+      {text:"The radial field points outward. Divide the enclosed charge per length by the Gaussian circumference and ε₀, then write x = r/a.",
+        math:"E(r)=\\frac{\\rho_0a}{\\epsilon_0}\\frac{\\ln x}{x}=(10^4\\ \\mathrm{N/C})\\frac{\\ln x}{x}"},
+      {text:"The field increases only until the derivative changes sign at x = e. The peak is about 3679 N/C at 27.2 mm, above the limit.",
+        math:"\\frac{d}{dx}\\frac{\\ln x}{x}=\\frac{1-\\ln x}{x^2}"},
+    ],
+    verify:"At the outer surface the field is only about 3466 N/C. A surface-only comparison would miss the internal peak. In the empty bore the enclosed charge vanishes and symmetry gives zero field.",
+  },
   sections: [
     {
       title: 'Flux counts the normal component',

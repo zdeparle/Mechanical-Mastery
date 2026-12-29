@@ -135,6 +135,20 @@ A formula problem is identified by course, week and edition. The question text, 
 
 Weekly section addresses are shared links. The number after `#idea-` identifies a heading within a particular week. Reordering that week never rewrites a student’s notes, answers or course position. The interactive reader and the script-free version both use the [original addresses](../scripts/reading-addresses.json). A change in the highlighted section while scrolling does not save any activity to the profile.
 
+### Course plans and investigation links
+
+The [study plan](../src/degree/advising/choose.ts) reads the current profile. It creates no attempt, never opens a lab stage and ignores unsubmitted exam answers. The link may name a week. The text download contains advice and public study paths without the student's response text or private exam run identifiers. The underlying record uses the original edition and check time when available. A prediction draft stays editable until the student opens the observations. Earlier readers could expose a full investigation in one action. On return, navigation honors that earlier access without inventing a forecast or a score.
+
+### Private field notes
+
+A [field record](../src/degree/field/progress.ts) includes the subject, edition and grid dimensions. Predictions, conclusions and follow-up notes use separate keys. Each set has its own editable grid, first comparison and latest comparison. An incomplete or invalid number can remain in a draft. The reader compares a complete table using the original method and saves the prediction that was current at that check. Editing a cell hides the result until the table matches a checked copy or the student compares it again.
+
+The first comparison follows the same immutable merge rule as other first submissions. The [transport validator](../src/degree/field/validation.ts) accepts bounded strings and grids. It accepts neither an uploaded outcome nor a substituted grade. The reader recomputes the result from the numbers. A changed method needs a new edition and the original content kept beside it. Both the private export and the signed-in record can contain student notes. The blank printout and the synthetic example are built entirely from course content.
+
+### End-of-term decisions
+
+The [review record](../src/degree/termReview/record.ts) separates the first and revised conditions. Working answers and arguments can change after a check. The original entries and recommendation are kept independently, along with evidence that a hint or solution was used. A first check or a deliberate solution reveal opens the change in conditions. A second such action opens the comparison, writing checklist and extension. A later edit cannot remove earlier help, and none of this material becomes a course exam mark.
+
 ### An exam that crosses a release
 
 A saved attempt has its own ID, course, form and edition. The [paper lookup](../src/degree/paper.ts) checks all four together with the duration and number of questions. A missing edition or a mismatched link leaves the saved work alone. The student can reconnect to check for an update. Only a new start can choose the current form. The issued paper archive contains course content. Personal answers remain in the learner’s profile.

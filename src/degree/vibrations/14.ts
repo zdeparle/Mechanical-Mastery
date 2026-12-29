@@ -39,6 +39,16 @@ export default {
         {text:'The ratio increment is 80/[2(8)(2π × 40)] = 0.01989. A mode initially at 0.02 would reach about 0.0399 in this uncoupled model.'},
         {text:'The common mode has no relative velocity across the element. Its direct damping increment is zero.'},
       ],check:'Multiplying the physical damping coefficient by the velocity ratio only once would miss the squared contribution to dissipated power.'},
+    {
+      title:"Can timing alone explain an apparent rocking mode?",
+      prompt:"At 1500 rpm a symmetric machine shows a second-order line near its opposite-motion mode. Both probes read 0.800 mm peak. Their difference signal has amplitude 0.1255 mm. A timing test between probes finds a 0.500 ms lag in one channel. Could pure common motion explain the difference to the displayed precision? What relative delay would first create a 0.100 mm difference under that hypothesis?",
+      steps:[
+        {text:"Second order means two cycles per revolution. With identical sinusoidal displacements, a channel delay changes only the relative phase.",math:"f=2(1500)/60=50\\ \\mathrm{Hz},\\quad\\Delta\\phi=2\\pi(50)(0.000500)=0.05\\pi"},
+        {text:"Subtract the complex amplitudes. The difference has the length of a chord between two equal phasors. Use the full probe difference, before dividing by two to obtain a modal coordinate.",math:"|X_1-X_2|=2(0.800)|\\sin(\\Delta\\phi/2)|\\approx0.1255\\ \\mathrm{mm}"},
+        {text:"The delay can explain the whole apparent difference. Solve on the first increasing branch for the smallest positive delay reaching 0.100 mm.",math:"\\tau_*=\\frac{\\arcsin(0.100/1.600)}{\\pi(50)}\\approx0.398\\ \\mathrm{ms}"},
+      ],
+      check:"At zero delay common motion cancels in subtraction. Reprocess synchronized records before attributing the line to rocking. A residual difference could then motivate tests of gain mismatch or actual opposite motion.",
+    },
   ],
   practice:[
     {kind:'number',label:'Crossing speed',unit:'rpm',value:1440,abs:0.2,slips:[

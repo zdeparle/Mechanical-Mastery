@@ -39,6 +39,17 @@ export default {
         {text:'The step velocity is 0.004(30)sin(30t) m/s. At release it is +0.120 m/s.'},
         {text:'The free solution must contain both contributions. Its amplitude is √[4² + (120/30)²] = 5.657 mm with lengths in millimeters.'},
       ],check:'The largest excursion occurs after the force ends. Looking only at the state of maximum applied force could miss it.'},
+    {
+      title:"The error in replacing a shaped force by an impulse",
+      prompt:"A 10.0 kg package on a 4000 N/m linear support starts at rest at equilibrium. Its applied force is 20 sin(20t) N from t = 0 to π/20 s, then zero. Ignore damping. Estimate the residual vibration amplitude using an equal-area instantaneous impulse, then calculate it from the actual pulse. Would both estimates give the same decision for an 8.50 mm residual limit?",
+      steps:[
+        {text:"The forcing half-wave lasts half a natural period because the oscillator has ω = 20 rad/s. Its area is 2.00 N·s. An ideal impulse would leave amplitude J/(mω) = 10.0 mm."},
+        {text:"For the actual force, let D = π/ω. Each increment of force contributes through the impulse response at its own age. At release, sin[ω(D − τ)] equals sin(ωτ).",math:"x(D)=\\frac{20}{m\\omega}\\int_0^D\\sin^2(\\omega\\tau)\\,d\\tau=\\frac{20D}{2m\\omega}"},
+        {text:"The velocity integral is proportional to the integral of sin(ωτ) cos(ωτ) over a half-cycle, which vanishes. Release therefore occurs at a turning point.",math:"A=|x(D)|=\\frac{\\pi(20)}{2(4000)}\\ \\mathrm m\\approx7.85\\ \\mathrm{mm}"},
+        {text:"The resolved pulse meets the residual requirement. The instantaneous approximation would reject it because it assigns the whole impulse to one phase."},
+      ],
+      check:"The exact motion during loading is 20[sin(ωt) − ωt cos(ωt)]/(2k). It starts with zero velocity and its derivative vanishes again at D, confirming the release state.",
+    },
   ],
   practice:[
     {kind:'number',label:'Velocity immediately after impact',unit:'m/s',value:0.3,abs:0.001,slips:[

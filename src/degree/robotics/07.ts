@@ -5,6 +5,20 @@ export default {
   question:'A numerical inverse solver stops taking useful steps even though the target error is large. Is the target unreachable?',
   goals:['Build a local joint update from the task residual.','Use a damped solution near a weak direction and quantify its tracking cost.','Exploit a null space without losing sight of joint limits or finite-step error.'],
   needs:['Jacobian columns and rank','Least squares and matrix inverse','Linear approximation of a nonlinear map'],
+  onPaper: {
+    after:"Use redundant coordinates deliberately",
+    title:"A tangent step on a circular track",
+    ask:"Can two orthogonal slides hold a probe 101.0 ± 0.5 mm from a datum throughout a move? Start at (101, 0) mm and raise y to 20 mm. Try a single step in the initial null direction. Then correct the endpoint to the nearest point with that y and radius exactly 101 mm. Does straight interpolation to the corrected endpoint suffice? Use exact geometry.",
+    steps:[
+      {text:"The task is radius. At the start its derivative with respect to x is one and with respect to y is zero. A pure y step has zero predicted radial change but moves the probe too far out.",
+        math:"r(101,20)=\\sqrt{101^2+20^2}\\approx102.96\\ \\mathrm{mm}"},
+      {text:"Keeping y = 20 mm leaves two possible x coordinates. Choose the near branch, a 2 mm inward correction.",
+        math:"x=\\sqrt{101^2-20^2}=99\\ \\mathrm{mm}"},
+      {text:"The straight chord passes through (100, 10) mm. Compare squared radii before rounding. Even the corrected endpoints allow a small inward violation.",
+        math:"100^2+10^2=10100<100.5^2=10100.25\\quad(\\mathrm{mm^2})"},
+    ],
+    verify:"A circular command x = √(101² − y²) for 0 ≤ y ≤ 20 mm keeps x² + y² fixed. Its initial derivative dx/dy is zero. Its changing slope then preserves the radius.",
+  },
   sections:[
     {title:'Solve a local problem, then check the actual pose',steps:[
         {text:'For a point target xᵈ and current configuration q, compute error e = xᵈ − f(q). The first-order approximation suggests a joint increment whose predicted task effect is e.',math:String.raw`f(q+\Delta q)\approx f(q)+J(q)\Delta q,\qquad J(q)\Delta q\approx e`},
@@ -43,6 +57,17 @@ export default {
         first = print_value
 print(first, print_value)`,output:'(10, 20) (10, 100)',explain:'Both steps achieve a 10 mm task change. Their squared joint distances are 20 and 100 square millimetres.'}},
       ],check:'Both satisfy the required 10 mm output. The second step is longer, but it avoids moving a potentially travel-limited slide.'},
+    {
+      title:"When the least-squares fit misses an achievable tolerance",
+      prompt:"One actuator turns a fixture by d radians and advances a marker by 200d mm. The desired advance is 2.20 ± 0.80 mm and the desired turn is 5.50 ± 2.00 mrad. With exact linear kinematics, a solver minimizes the sum of squared errors divided by their respective squared tolerances. Does its solution satisfy both specifications? Is any feasible setting available?",
+      steps:[
+        {text:"Express the turn command as x in milliradians. The advance is 0.200x mm, so its target in the common coordinate is 11 ± 4 mrad.",math:"C(x)=\\left(\\frac{x-11}{4}\\right)^2+\\left(\\frac{x-5.5}{2}\\right)^2"},
+        {text:"The positive quadratic has a unique minimum. Differentiate and set the slope to zero.",math:"(x-11)+4(x-5.5)=0\\quad\\Rightarrow\\quad x=6.60\\ \\mathrm{mrad}"},
+        {text:"That command gives an advance of 1.32 mm. Its signed error is −0.88 mm, outside the allowed band. A lower total cost need not satisfy a separate limit on each error."},
+        {text:"The first bound allows 7 to 15 mrad. The second allows 3.5 to 7.5 mrad. Their overlap, 7 to 7.5 mrad, gives the entire feasible interval."},
+      ],
+      check:"At 7.20 mrad the advance is 1.44 mm. The two errors are −0.76 mm and +1.70 mrad, both acceptable. Use the limits as constraints if each must hold separately.",
+    },
   ],
   practice:[
     {kind:'number',label:'Linearized joint increment',unit:'rad',value:0.03,abs:0.00005,slips:[

@@ -45,6 +45,16 @@ export default {
         {text:'The resulting 1.59 mm is more than half of the available ligament.'},
         {text:'This estimate challenges the assumption of a small nonlinear region. A linear elastic intensity alone is weak evidence for predicting final separation in this geometry.'},
       ],check:'The first-yield calculation uses a simplified stress component. Its value is useful for questioning scale separation, even though actual plastic flow redistributes stress.'},
+    {
+      title:"Which side of the resistance curve does the crack enter?",
+      prompt:"In a linear elastic model a single 12 mm crack front carries 6 kN at an equilibrium point. Let x denote additional crack length in millimeters, from 0 to 0.10. The measured compliance in mm/kN is C = 0.010 + 0.0016x + 0.0002x². Assume resistance R = 2400 + 400x in J/m². Compare the driving force after 0.10 mm of hypothetical growth under fixed load and fixed grip displacement.",
+      steps:[
+        {text:"Differentiate the compliance fit first. One (mm/kN) per mm equals 0.001 per newton. At zero extension the two controls start at the same release rate and resistance.",math:"C'=(1.6+0.4x)10^{-6}\\ \\mathrm{N^{-1}},\\qquad G_0=\\frac{6000^2(1.6\\times10^{-6})}{2(0.012)}=2400\\ \\mathrm{J/m^2}"},
+        {text:"At fixed load the increasing compliance slope raises the energy release rate faster than resistance. A positive driving excess remains at the trial extension.",math:"G_P=2460\\ \\mathrm{J/m^2},\\qquad R=2440\\ \\mathrm{J/m^2}"},
+        {text:"At fixed grip displacement the specimen unloads as compliance grows. Scale the first result by the squared load ratio. Resistance now exceeds the available energy per area.",math:"G_\\delta=2460\\left(\\frac{0.010}{0.010162}\\right)^2\\approx2382\\ \\mathrm{J/m^2}"},
+      ],
+      check:"The grip displacement starts at 0.060 mm. Dividing by the final compliance gives about 5.90 kN. That small unloading reverses the comparison. Equality at the starting point alone does not decide the response to growth.",
+    },
   ],
   practice:[
     {kind:'number',label:'Energy release rate',unit:'J/m²',value:2000,abs:0.3,slips:[

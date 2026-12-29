@@ -15,6 +15,20 @@ export default {
     'Calculate a sample mean, standard deviation and standard error.',
     'Use normal probabilities and differentiate a logarithmic function.',
   ],
+  onPaper: {
+    after:"Handle a low event count",
+    title:"What can fifty quiet screens rule out?",
+    ask:"Inspect 50 independent castings once each for pores, with a common unknown fraction p affected. A screen detects 80% of affected castings, never flags sound ones and acts independently across parts. Treat its sensitivity as known. No screens flag. Derive the exact one-sided 95% upper confidence bound on p by inverting the probability of zero flags. How many independent parts would a fixed plan need for zero flags to give a bound at most 5%?",
+    steps:[
+      {text:"A flag requires both a pore and detection. A quiet result can come from a sound casting or a missed pore. Multiply the quiet probabilities across n parts.",
+        math:"P_p(X=0)=(1-0.80p)^n"},
+      {text:"A larger affected fraction makes this result less likely. At the upper boundary, the lower tail containing just zero observations has probability 0.05.",
+        math:"p_U=\\frac{1-0.05^{1/50}}{0.80}\\approx0.07269"},
+      {text:"The upper bound is about 7.27%. To plan for a 5% bound, evaluate zero flags at p = 0.05 and require that probability to be at most 0.05. Dividing by the negative logarithm reverses the inequality.",
+        math:"0.96^n\\le0.05\\quad\\Longrightarrow\\quad n\\ge\\frac{\\ln(0.05)}{\\ln(0.96)}\\approx73.39"},
+    ],
+    verify:"Use 74 independent castings. The zero-flag probability at the target falls from about 0.05079 for 73 parts to 0.04876 for 74. At 40% detection the same calculation would require 149 parts.",
+  },
   sections: [
     {
       title: 'Choose an estimator and a loss',

@@ -37,6 +37,16 @@ export default {
         {text:'All ten favorable signs add one more pattern. The one-sided probability is 11/1024 ≈ 0.01074.'},
         {text:'These data would be unusual under the stated null. Quantify the strain reductions and check the original mechanism and requirement separately.'},
       ],check:'If either direction would have been treated as noteworthy after seeing the data, the prespecified one-sided interpretation would no longer match the procedure.'},
+    {
+      title:"When can a better alarm lose more missions?",
+      prompt:"A simulated sorter jams on 0.50% of runs. Each jam would end the run. An alarm detects 96% of jams and recovery then succeeds 80% of the time. Among runs without a jam, 0.40% trigger a false shutdown. Every false shutdown loses the run. Assume no other losses or changes in the jam rate. Does the alarm reduce overall mission loss?",
+      steps:[
+        {text:"Work in expected counts per 100,000 runs. Of 500 jammed runs, the alarm detects 480 and recovery saves 384. This leaves 116 lost to jams.",math:"L_{\\rm jam}=500(1-0.96\\cdot0.80)=116"},
+        {text:"The false-shutdown fraction applies to the much larger group of unaffected runs. These losses outweigh the recoveries.",math:"L_{\\rm false}=99500(0.004)=398,\\qquad L_{\\rm total}=514"},
+        {text:"Loss rises from 0.500% to 0.514%, an increase of 0.014 percentage points. To improve the result at unchanged detection and recovery, the false-shutdown fraction must fall below the break-even value.",math:"f_*=\\frac{384}{99500}\\approx0.38593\\%"},
+      ],
+      check:"With no false shutdowns, loss would fall to 0.116%. A trial restricted to deliberately jammed runs can estimate recovery but cannot test the false-shutdown term.",
+    },
   ],
   practice:[
     {kind:'choice',correct:1,options:[

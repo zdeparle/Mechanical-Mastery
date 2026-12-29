@@ -42,6 +42,16 @@ export default {
         {text:'The neutral layer sits about 0.820 mm above the inside radius. Divide this distance by 2.00 mm to obtain K of about 0.410.'},
         {text:'Use more samples to assess variability. A radius or tangent-location error will appear as a change of K in this inverse calculation.'},
       ],check:'The inferred layer lies within the sheet and the recovered arc plus straight legs returns 80.00 mm.'},
+    {
+      title:"Will the louver tip stay over its stop?",
+      prompt:"A formed louver has a straight flap 36.00 ± 0.15 mm long from tangency to tip. After springback it stands 90° ± 0.90° from the base. Tangency may shift horizontally by ±0.10 mm. The tip must land within ±0.50 mm of its nominal vertical line. Ignoring twist, what angular tolerance can the design afford if all extremes can coincide?",
+      steps:[
+        {text:"The nominal flap stands upright. A departure δ from vertical creates a horizontal projection. Its magnitude is largest for the longest flap.",math:"x=u+L\\sin\\delta,\\qquad |u|\\le0.10\\ \\mathrm{mm}"},
+        {text:"Take the tangency shift and the tip motion in the same direction. The current angular variation can carry the tip beyond the stop.",math:"|x|_{\\max}=0.10+36.15\\sin(0.90^\\circ)\\approx0.668\\ \\mathrm{mm}"},
+        {text:"Reserve the tangency allowance first. Only 0.40 mm remains for rotation. At hundredth-degree resolution, specify at most ±0.63° for this model.",math:"|\\delta|\\le\\arcsin(0.40/36.15)\\approx0.634^\\circ"},
+      ],
+      check:"Use the small-angle estimate in radians. A change of 0.011 rad moves the tip about 0.398 mm, consistent with the remaining allowance.",
+    },
   ],
   practice:[
     {kind:'number',label:'Die diameter',unit:'mm',value:12.18,abs:0.002,slips:[

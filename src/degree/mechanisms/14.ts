@@ -36,6 +36,17 @@ export default {
         {text:'Bearing life relative to target falls to 1.40/1.15³ ≈ 0.921. The design no longer meets the bearing target.'},
         {text:'Retaining geometry, the required factor on the present dynamic rating is 1.15 divided by the cube root of 1.40, about 1.028.'},
       ],check:'The original bearing reserve looked substantial in hours. Its equivalent reserve in load was only about 11.9%.'},
+    {
+      title:"A reversing reducer with a constant belt pull",
+      prompt:"An ideal spur reducer delivers 60 N·m in each direction at a speed magnitude of 500 rpm. Each direction accounts for half the running revolutions. Its output shaft lies along x with simple radial bearings at 0 and 0.30 m. A gear at midspan has pitch radius 60 mm and pressure angle 20°. Tangential force reverses along y while separation always acts along +z. At x = 0.36 m an output pulley of radius 0.10 m has parallel belt spans pulling along +y. Their tensions swap on reversal and sum to 1000 N. Neglect weight and other loads. Choose the smaller common ball-bearing rating, 9 or 10 kN, that gives each bearing at least 10,000 running hours of basic rating life. Use cubic revolution-weighted usage.",
+      steps:[
+        {text:"The gear needs 1 kN tangential force and about 0.364 kN separation. The pulley needs a 600 N tension difference, so the two belt tensions are 800 and 200 N. Their sum loads the shaft in the same direction on both runs.",math:"|F_t|=60/0.060=1000\\ \\mathrm N,\\qquad F_r=1000\\tan20^\\circ\\ \\mathrm N"},
+        {text:"Let A and B be the left and right bearings. The overhung pulley alone gives y reactions of +0.20 and −1.20 kN. Each centered gear component is shared equally. Take s = ±1 for the sign of the gear force along y. The reactions below are in kN.",math:"A_y=0.20-0.50s,\\quad B_y=-1.20-0.50s,\\quad A_z=B_z=-\\tfrac12\\tan20^\\circ"},
+        {text:"Combining perpendicular components gives A loads of about 0.351 and 0.723 kN. B sees 1.710 and 0.723 kN. With the same rating at each station B governs."},
+        {text:"Average cubes over the equal revolutions. The target spans 300 million revolutions. The required rating at B is about 9.31 kN, so select 10 kN for both under this life model.",math:"P_B=\\sqrt[3]{(P_{B+}^3+P_{B-}^3)/2}\\approx1.390\\ \\mathrm{kN},\\qquad C_{\\min}=P_B\\sqrt[3]{300}"},
+      ],
+      check:"Using the two unrounded B loads, 9 kN gives about 9040 h and 10 kN gives about 12,401 h. Averaging the two B force magnitudes before cubing would predict about 13,500 h even for 9 kN, changing the decision.",
+    },
   ],
   practice:[
     {kind:'number',label:'Output torque magnitude',unit:'N·m',value:96,abs:0.02,slips:[

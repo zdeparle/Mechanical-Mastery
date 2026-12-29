@@ -44,6 +44,17 @@ export default {
         {text:'Now add the new offset contribution. The new inertia is 0.24 + 4(0.20²) = 0.40 kg·m².'},
         {text:'Both axes can lie on either side of the center. The distance between pivots alone is insufficient for this calculation.'},
       ],check:'The new axis is closer to the center, so the inertia must decrease. The result remains above the central value.'},
+    {
+      title:"How much rotor mass must sit near the rim?",
+      prompt:"A sealed 5.00 kg rotor fits within radius 0.30 m of its fixed spin axis. The supplier claims at most 1.00 kg lies strictly outside radius 0.20 m. A measured net torque of 6.50 N·m produces 25.0 rad/s² about this axis. Treat the data as exact and the rotor as rigid. Exclude all drive inertia from the measurements. Can the claim hold? Find a lower bound on the mass outside 0.20 m.",
+      steps:[
+        {text:"The measured response gives the mass moment of inertia about the same axis used for the radius limits.",math:"I=\\tau/\\alpha=0.260\\ \\mathrm{kg\\,m^2}"},
+        {text:"Let m be the outer mass in kilograms. Give every element its largest permitted radius in each of the two regions. This bounds the integral of radius squared over mass without assuming uniform density.",math:"I\\le(5-m)(0.20)^2+m(0.30)^2=0.200+0.050m\\quad(\\mathrm{kg\\,m^2})"},
+        {text:"With 1 kg outside, even that upper bound is only 0.250 kg·m². Matching the measured inertia requires at least 1.20 kg outside, so the claim fails.",math:"m\\ge(0.260-0.200)/0.050=1.20\\ \\mathrm{kg}"},
+        {text:"Equality would put both portions on ideal rings at their respective outer edges. Moving mass inward from either edge reduces the inertia at that same mass split."},
+      ],
+      check:"Put 3.80 kg at 0.20 m and 1.20 kg at 0.30 m. Their inertia contributions are 0.152 and 0.108 kg·m². Together they require exactly 6.50 N·m to produce the stated acceleration.",
+    },
   ],
   practice:[
     {kind:'number',label:'End-axis inertia',unit:'kg·m²',value:0.24,abs:0.001,slips:[

@@ -10,6 +10,20 @@ export default {
   ],
   needs:['Unit directions from endpoint coordinates','Simultaneous linear equations','Free-body diagrams and tension-only contacts'],
   workshop:'04-02',
+  onPaper: {
+    after:"What can a smooth guide actually hold?",
+    title:"Which face of a locating groove unloads first?",
+    ask:"In a vertical plane a smooth circular roller weighing 180 N sits in a V groove. The left and right faces push along the inward unit normals (3, 4)/5 and (−4, 3)/5. Take x right and y up. A signed horizontal force P acts through the roller center. Find all P allowing static balance with nonnegative reactions. If either direction of P is possible, what symmetric force range fits inside those limits?",
+    steps:[
+      {text:"Both normals pass through the center. All four forces are concurrent, so the force balance suffices. Name the left and right normal magnitudes L and R in newtons.",
+        math:"3L-4R=-5P,\\qquad4L+3R=900"},
+      {text:"The two unit normals happen to be perpendicular. Project the required support force (−P, 180) onto each one to isolate both reactions.",
+        math:"L=144-0.6P,\\qquad R=108+0.8P"},
+      {text:"At P = −135 N the right face unloads. At +240 N the left face unloads. Both contacts can push strictly inside the interval. At either endpoint one contact carries the whole reaction."},
+      {text:"For a symmetric command the smaller magnitude governs. Every force in the range −135 to +135 N admits equilibrium. A larger negative command would require a pull from the right face."},
+    ],
+    verify:"At +240 N the remaining normal is 300 N along (−4, 3)/5. Its components are (−240, 180) N. At zero side force the reactions are unequal, as expected for faces at different slopes.",
+  },
   sections:[
     {title:'Shrink a joint only when its size is irrelevant',steps:[
       {text:'At a compact ring, the lines of the applied cable tensions can be idealized as passing through a common point. Isolate the ring and replace every removed cable by a force pulling along that cable. Include the ring’s own weight if it matters. All moments about the joint vanish automatically.'},
@@ -48,6 +62,17 @@ export default {
       {text:'The other two cables must provide 660 N vertically and 120 N in the negative x direction.',math:String.raw`0.8(A+B)=660,\qquad 0.6(A-B)=120`},
       {text:'The sum is 825 N and the difference is 200 N. The tensions are A = 512.5 N and B = 312.5 N.'},
     ],check:'All three anchors have positive z direction. Reversing the entire external load would require negative tension in every cable.'},
+    {
+      title:"Where a sliding eye settles between unequal anchors",
+      prompt:"A continuous 10 m cord passes through a small smooth eye carrying a 640 N vertical load. Its ends are fixed at (0, 0) and (6, 2) m, with y up. Treat the cord as weightless and inextensible and the eye as a particle below both anchors. Determine its equilibrium coordinates and the cord tension. Can it hang directly below the midpoint of the anchors?",
+      steps:[
+        {text:"Both straight spans have the same tension. With no horizontal load on the eye, their horizontal direction cosines have equal magnitude and opposite signs. Both spans rise, so they also have the same upward direction cosine."},
+        {text:"The horizontal projections span 6 m in total. Divide by the total length to find the common cosine. The two vertical force components carry the entire weight.",math:"\\cos\\theta=6/10,\\qquad\\sin\\theta=0.8,\\qquad T=640/(2\\sin\\theta)=400\\ \\mathrm N"},
+        {text:"Let a and b be the left and right span lengths. The higher right anchor requires 2 m more vertical rise.",math:"a+b=10,\\qquad 0.8(b-a)=2\\quad\\Rightarrow\\quad a=3.75,\\ b=6.25\\quad(\\mathrm m)"},
+        {text:"From the left anchor move 0.6a right and 0.8a down. The eye settles at (2.25, −3.00) m, 0.75 m left of the midpoint in plan."},
+      ],
+      check:"From the eye to the higher anchor the vector is (3.75, 5.00) m. Multiplying its unit vector by 400 N gives (240, 320) N. The left span supplies (−240, 320) N, closing both force balances.",
+    },
   ],
   practice:[
     {kind:'number',label:'Tension in one sling',unit:'N',value:300/Math.sin(20*Math.PI/180),abs:0.5,

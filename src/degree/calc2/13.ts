@@ -17,6 +17,21 @@ export default {
     'Differentiate 2 + 3z + 5z² + 7z³. The z² term in the derivative comes from the cubic and has coefficient 21. Track the old power as well as the new one.',
   ],
   workshop: '02-04',
+  onPaper: {
+    after:"Build new functions on the interior",
+    title:"How much resistance does a taper add?",
+    ask:"A conducting strip has constant resistivity. At normalized position u from −1 to 1 its cross-sectional area is A₀(1 + zu), with |z| ≤ 0.4. Assume one-dimensional conduction, so the series resistance in ohms is 6 times the integral of 1/(1 + zu) over this interval. Derive the expansion through z⁴. Does its absolute error stay below 0.01 Ω throughout the range?",
+    steps:[
+      {text:"Use the geometric series with ratio −zu. Its magnitude is bounded by 0.4 across the strip, so a single shrinking geometric tail controls the whole integral.",
+        math:"\\frac1{1+zu}=\\sum_{j=0}^{\\infty}(-zu)^j"},
+      {text:"Opposite positions cancel the odd powers. Reversing the strip has no effect on its resistance. The even powers all contribute positively.",
+        math:"R=12\\sum_{k=0}^{\\infty}\\frac{z^{2k}}{2k+1}\\ \\mathrm\\Omega,\\qquad R_4=12\\left(1+\\frac{z^2}{3}+\\frac{z^4}{5}\\right)\\mathrm\\Omega"},
+      {text:"The first missing denominator is 7. Replace every later denominator by 7 as well to obtain a geometric upper bound.",
+        math:"0\\le R-R_4\\le\\frac{12(0.4)^6}{7(1-0.4^2)}\\ \\mathrm\\Omega<0.00836\\ \\mathrm\\Omega"},
+      {text:"The quartic meets the 0.01 Ω requirement. The quartic always underestimates the exact resistance for a nonzero taper."},
+    ],
+    verify:"Integrate directly at z = 0.4. The result is 15 ln(7/3) Ω, about 12.70947 Ω. The polynomial gives 12.70144 Ω. At zero taper both give the uniform value of 12 Ω.",
+  },
   sections: [
     {
       title: 'The variable determines a family of series',

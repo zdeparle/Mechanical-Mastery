@@ -33,6 +33,17 @@ export default {
       {text:'The disk turns +0.0200 rad. The left shaft applies −80 N·m to the disk and the right shaft applies −120 N·m.'},
       {text:'Along the full left-to-right path the twists are +0.0200 and −0.0200 rad. Their sum gives zero relative rotation of the fixed walls.'},
     ],check:'The stiffer shaft carries more torque. Releasing it would more than double the disk rotation.'},
+    {
+      title:"The largest twist is inside the shaft",
+      prompt:"A 1.00 m solid circular shaft, 24 mm in diameter, is clamped at x = 0. A test sleeve applies a uniform +120 N·m of torque per meter along the shaft. An end brake applies −40 N·m at x = 1 m. Define positive rotation by the right-hand rule about increasing x. Use static elastic torsion with G = 80 GPa. Every section must stay within 9 mrad of the clamp, with nominal surface shear at most 32 MPa. Is an angle reading at the free end sufficient?",
+      steps:[
+        {text:"At a cut the torque driving the remaining right segment is the distributed contribution to its right plus the brake torque. Use this signed total in the twist law, with x in meters.",math:"T(x)=120(1-x)-40=80-120x\\quad(\\mathrm{N\\,m})"},
+        {text:"The largest absolute torque is 80 N·m at the clamp. The shear screen passes.",math:"J=\\pi(0.024)^4/32,\\qquad \\tau_{\\max}=80(0.012)/J\\approx29.47\\ \\mathrm{MPa}"},
+        {text:"Integrate from the fixed end. The rate of change of angle vanishes where the two right-side torques cancel, at x = 2/3 m.",math:"\\phi(x)=\\frac{80x-60x^2}{GJ},\\qquad GJ\\approx2605.76\\ \\mathrm{N\\,m^2}"},
+        {text:"The free end rotates about 7.68 mrad, but the interior peak is about 10.23 mrad. The last third of the shaft twists back toward the clamp orientation. The full angle requirement fails."},
+      ],
+      check:"The positive triangle under the torque diagram has area 80/3 N·m². The negative triangle contributes −20/3 N·m². Their sum is only 20 N·m², explaining why the peak twist exceeds the end reading by a factor of 4/3.",
+    },
   ],
   practice:[
     {kind:'number',prompt:'A 20 mm solid circular shaft carries 80 N·m in pure torsion. Find the magnitude of the nominal surface shear.',label:'Surface shear',unit:'MPa',value:50.92958,abs:.05,

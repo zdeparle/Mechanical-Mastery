@@ -44,6 +44,16 @@ export default {
         {text:'Weight is 117.72 N, leaving 31.32 N of upward track force. At zero reaction, v = √(gρ) = 7.004 m/s.'},
         {text:'A command of 8 m/s would call for a negative upward force. The trolley would need a different restraint to follow that curve there.'},
       ],check:'At zero speed the contact formula gives the full weight. Increasing speed reduces the reaction for this orientation.'},
+    {
+      title:"A guide force that changes sides",
+      prompt:"An 8 kg carrier follows a level S bend at constant speed 4 m/s. Along the direction of travel, arc coordinate s runs from −2 to +2 m. The signed curvature is (0.025 m⁻²)s, positive for a left turn. The guide supplies the entire horizontal force, normal to the path. Can one smooth wall on the right maintain contact throughout? For an ideal two-sided guide, find the peak force magnitude and how fast the signed normal force changes as the carrier passes s = 0.",
+      steps:[
+        {text:"Define the positive normal to point left throughout. It stays well defined at the straight instant. With constant speed the only horizontal acceleration is the rate at which the velocity turns.",math:"a_L=v\\dot\\theta=v^2\\frac{d\\theta}{ds}=v^2\\kappa(s)"},
+        {text:"Insert the signed curvature, with s in meters. A right wall pushes left. It cannot supply the entry force of −6.4 N. At the exit it can supply +6.4 N. The peak magnitude is 6.4 N.",math:"F_L=8(4)^2(0.025)s=3.2s\\quad(\\mathrm N)"},
+        {text:"The signed force passes through zero while s continues to increase. The rate follows from the spatial gradient times the path speed.",math:"\\dot F_L=(3.2\\ \\mathrm{N/m})(4\\ \\mathrm{m/s})=12.8\\ \\mathrm{N/s}"},
+      ],
+      check:"Integrating signed curvature over this symmetric interval gives zero heading change. The entry and exit velocities coincide. Any wall that could only turn the path left throughout would contradict the required reversal of curvature.",
+    },
   ],
   practice:[
     {kind:'number',label:'Normal acceleration',unit:'m/s²',value:4.5,abs:0.002,slips:[

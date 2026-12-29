@@ -1,0 +1,75 @@
+{
+  "activity": {
+    "course": "linear",
+    "week": "01",
+    "companion": "03",
+    "title": "A redundant check on a spacing log",
+    "origin": "observed",
+    "analysis": "balance",
+    "columns": [
+      {
+        "name": "Whole span",
+        "unit": "intervals",
+        "min": 2,
+        "max": 200,
+        "step": 1
+      },
+      {
+        "name": "First part",
+        "unit": "intervals",
+        "min": 1,
+        "max": 199,
+        "step": 1
+      },
+      {
+        "name": "Second part",
+        "unit": "intervals",
+        "min": 1,
+        "max": 199,
+        "step": 1
+      }
+    ],
+    "limit": 0,
+    "unit": "intervals",
+    "size": 4,
+    "decision": "Can the three entries in each row represent one consistent set of positions?",
+    "collect": "Pick three ordered marks on an existing ruled page or scale. Count the full span in intervals first. Separately count the two parts split by the middle mark. Use four different triples, keeping only the counts.",
+    "hold": "Use a single straight run of marks. Count spaces between marks. Do not calculate one entry from the other two.",
+    "calculate": "Let p, q and r be mark indices. The row for r − p is the sum of the rows for q − p and r − q. Subtract both part counts from the whole.",
+    "interpret": "Any nonzero remainder identifies an inconsistent triple. A zero remainder still leaves the common origin unknown. The third equation adds a check but no independent coordinate.",
+    "check": "Set the first index to 10 and reconstruct the other two from the parts. Then add 7 to all three and see which differences change.",
+    "repeat": "Recount the same marks in reverse order, swapping the two part labels. A repeated discrepancy merits a new count of the full span.",
+    "limitation": "The method tests counting consistency. Stretched or uneven ruling can pass every equation."
+  },
+  "example": {
+    "course": "linear",
+    "origin": "synthetic",
+    "rows": [
+      [
+        12,
+        5,
+        7
+      ],
+      [
+        15,
+        8,
+        7
+      ],
+      [
+        11,
+        4,
+        8
+      ],
+      [
+        14,
+        9,
+        5
+      ]
+    ],
+    "expected": [
+      1
+    ],
+    "outcome": "outside",
+    "note": "The third triple has remainder −1. One part may include the shared endpoint as an extra interval. The counts alone cannot locate the mistake."
+  }
+}

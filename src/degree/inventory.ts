@@ -1,4 +1,6 @@
 import {reviews} from './reviews'
+import {fieldNotes} from './field'
+import {termReviews} from './termReview'
 import {pairedProblems} from './connections/pairs'
 import {derivations} from './derivations'
 import {tutorials} from './tutorials'
@@ -19,6 +21,10 @@ export function courseInventory(){
   return {
     plannedSubjects:courses.length,openSubjects:open.filter(Boolean).length,fullSequences:open.filter(n=>n===weeksInTerm).length,
     weeklyUnits:weeks.length,courseProblems:weeks.reduce((n,row)=>n+row.problems.length,0),
+    fieldNotes:fieldNotes.length,fieldRows:fieldNotes.reduce((n,r)=>n+r.size,0),
+    observedNotes:fieldNotes.filter(r=>r.origin==='observed').length,simulationNotes:fieldNotes.filter(r=>r.origin==='simulation').length,
+    paperNotes:fieldNotes.filter(r=>r.origin==='paper').length,
+    termReviews:termReviews.length,termDesignQuestions:termReviews.reduce((n,r)=>n+r.first+r.revision,0),
     courseConnections:pairedProblems.length,pairedQuestions:pairedProblems.length*2,
     formulaProblems:derivations.length,formulaSubjects:new Set(derivations.map(r=>r.course)).size,
     studySheets:reviews.length,studyPrompts:reviews.reduce((n,r)=>n+r.size,0),

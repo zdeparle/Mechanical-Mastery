@@ -16,6 +16,20 @@ export default {
     'Manipulate signed reciprocal equations.',
     'Relate frequency, wave speed and wavelength.',
   ],
+  onPaper: {
+    after:"Track a ray through an interface",
+    title:"How far does a window move a spot on the detector?",
+    ask:"A ray travels in air of index 1.00. A parallel-faced glass window of index 1.50 and normal thickness 6.00 mm replaces part of its path. The detector plane is parallel to the window, downstream in air. The incidence angle θ from the normal satisfies sin θ = 0.600. Ignore internal reflections. Does the hit point move by at most 1.70 mm on the detector? Compare that shift with the shortest distance between the two outgoing ray paths.",
+    steps:[
+      {text:"Apply refraction at the first face. The angle in glass is smaller. At the second face the indices swap, so the emerging ray recovers its original direction.",
+        math:"\\sin\\theta_g=\\frac{0.600}{1.50}=0.400,\\quad \\tan\\theta_g=\\frac{0.400}{\\sqrt{1-0.400^2}}"},
+      {text:"Across thickness t the original ray advanced laterally by t tan θ. The window reduces that advance. The rays remain parallel beyond it, so the detector sees the full difference.",
+        math:"\\Delta x=t(\\tan\\theta-\\tan\\theta_g)\\approx6.00(0.750-0.43644)\\ \\mathrm{mm}"},
+      {text:"The hit moves about 1.88 mm toward the incident normal, exceeding the limit. Projecting the separation onto a line perpendicular to the ray gives a different result.",
+        math:"d_\\perp=\\Delta x\\cos\\theta\\approx1.51\\ \\mathrm{mm}"},
+    ],
+    verify:"At normal incidence or with equal indices, both shifts vanish. A larger downstream air gap adds the same lateral travel to each path, so it cannot repair the registration error.",
+  },
   sections: [
     {
       title: 'Track a ray through an interface',

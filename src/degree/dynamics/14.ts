@@ -45,6 +45,17 @@ export default {
         {text:'The pin force is 4(−0.80) + 15(−0.40) = −9.20 N. Motor torque is 0.030(10) − 0.080(−9.20) = 1.036 N·m.'},
         {text:'Motor power is 5.18 W. Rotor energy rises at 1.50 W, yoke energy at 1.28 W and the damper removes 2.40 W.'},
       ],check:'The three rates add to the input. Dropping the rotor inertia would miss the first contribution.'},
+    {
+      title:"Two cranks can cancel torque or shaking force",
+      prompt:"Two balanced cranks at separate stations on one rigid shaft drive identical 2 kg yokes along parallel x guides. Each pin slides in a frictionless slot perpendicular to x, imposing x = r cos θ with r = 0.050 m. The shaft turns steadily at +20 rad/s. The second crank leads the first by a fixed angle δ. Ignore gravity, losses and other loads. Compare δ = 90° and 180° for the peak absolute drive torque and the peak absolute sum of x forces exerted by the bearings on the shaft. Exclude bearing couples from the force comparison.",
+      steps:[
+        {text:"For one crank the pin supplies the entire accelerating force to the yoke. The yoke pushes back on the shaft. Since the rotating assembly is balanced, the summed bearing reaction on it equals the force delivered to the yoke.",math:"F(\\theta)=-mr\\omega^2\\cos\\theta=-40\\cos\\theta\\quad(\\mathrm N)"},
+        {text:"The motor contribution follows by power balance. Multiply the force by the derivative of displacement with respect to angle. The torque repeats twice per revolution.",math:"T(\\theta)=F(\\theta)(-r\\sin\\theta)=\\sin(2\\theta)\\quad(\\mathrm{N\\,m})"},
+        {text:"At a quarter-turn separation the torques cancel at every instant. The x forces are a quarter cycle apart. Their resultant has peak magnitude 40√2 N, about 56.6 N.",math:"T_\\Sigma=\\sin2\\theta+\\sin(2\\theta+\\pi)=0,\\qquad F_\\Sigma=-40(\\cos\\theta-\\sin\\theta)"},
+        {text:"At half a turn the force terms cancel and the torque terms reinforce. The total torque is 2 sin(2θ) N·m, peaking at 2 N·m in magnitude. Zero net x force can still leave a couple because the cranks occupy separate shaft stations."},
+      ],
+      check:"At 90° separation the squared yoke speeds sum to (rω)² because sin² θ + cos² θ = 1. Their kinetic energy stays at 1 J, consistent with zero net input power. At 180° the two yokes stop and reach full speed together.",
+    },
   ],
   practice:[
     {kind:'number',label:'Pin force on yoke',unit:'N',value:12,abs:0.02,slips:[

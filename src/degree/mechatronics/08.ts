@@ -49,6 +49,16 @@ for _ in range(80):
 print(round(hot,2), round(cool,2))`,output:'22.11 16.38',explain:'The cycle converges because each five-second period reduces the effect of a previous temperature error by a factor of about 0.607.'}},
         {text:'At the repeated peak H, the preceding minimum is H exp(−0.3). Substituting into the heating step gives H = 48[1 − exp(−0.2)]/[1 − exp(−0.5)] ≈ 22.11 K. The minimum is about 16.38 K. A 21 K rise limit would be missed by a mean-only screen.'},
       ],check:'At the end of a cycle the cool endpoint becomes the next starting rise. Resetting it to zero each cycle would erase accumulated heat.'},
+    {
+      title:"How much descending load power reaches the motor?",
+      prompt:"In a simulation an 8.00 kg load descends at 0.400 m/s and accelerates downward at 0.500 m/s². Its cable pays out 0.0100 m per positive motor radian. A massless transmission passes 75% of the incoming cable power to the shaft during descent. The rotor inertia is 0.00200 kg·m². With g = 9.81 m/s² and no other losses, find the signed electromagnetic torque and mechanical power it supplies to the rotor.",
+      steps:[
+        {text:"Downward motion is positive. Gravity accelerates the load against the upward cable tension. The cable takes less than the full weight.",math:"T=m(g-a)=74.48\\ \\mathrm N,\\qquad P_{\\rm cable}=Tv=29.792\\ \\mathrm W"},
+        {text:"Power flows from cable to rotor. Multiply by the reverse efficiency. At 40 rad/s, the transmitted 22.344 W supplies 0.5586 N·m of positive torque."},
+        {text:"The rotor accelerates at 50 rad/s², so it retains only 0.100 N·m of net torque. The electromagnetic interaction absorbs the balance.",math:"\\tau_e=J\\alpha-0.5586=-0.4586\\ \\mathrm{N\\,m},\\qquad P_e=\\tau_e\\omega=-18.344\\ \\mathrm W"},
+      ],
+      check:"Gravity supplies 31.392 W. Kinetic energy increases at 1.600 W in the load and 4.000 W in the rotor. Transmission loss is 7.448 W. That leaves 18.344 W absorbed mechanically. Electrical recovery would require a separate loss model.",
+    },
   ],
   practice:[
     {kind:'number',label:'Motor speed',unit:'rad/s',value:120,abs:0.1,slips:[

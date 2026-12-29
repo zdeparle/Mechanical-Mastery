@@ -15,6 +15,21 @@ export default {
     'Multiply matrices, determine rank and find the characteristic polynomial of a two-by-two matrix.',
     'Derive a mass–damper–spring balance and relate pole positions to decay.',
   ],
+  onPaper: {
+    after:"Supply the correct equilibrium effort",
+    title:"Can the integrating stage reach its target?",
+    ask:"A stage satisfies dx/dt = −2x + u + d with x in mm, time in seconds and u, d in mm/s. Set dz/dt = r − x and u = −kx + gz. Choose gains for poles −3 and −5 s⁻¹. Can a command r = 0.40 mm be held against d = −0.30 mm/s if the actuator is limited to ±1.00 mm/s?",
+    steps:[
+      {text:"For pole placement set r and d to zero and assume no clipping. The negative x in the integral row produces a positive constant term.",
+        math:"\\begin{aligned}P(s)&=\\det\\begin{bmatrix}s+2+k&-g\\\\1&s\\end{bmatrix}\\\\&=s^2+(2+k)s+g\\end{aligned}"},
+      {text:"Match coefficients to (s + 3)(s + 5). The integral state has units of mm·s.",
+        math:"k=6\\ \\mathrm{s^{-1}},\\qquad g=15\\ \\mathrm{s^{-2}}"},
+      {text:"A constant integral state requires x = r. The original plant then sets the required command, independently of either feedback gain.",
+        math:"u_{\\rm hold}=2(0.40)-(-0.30)=1.10\\ \\mathrm{mm/s}"},
+      {text:"The actuator falls short. Integral action can maintain a nonzero command at zero error only if the required command is available."},
+    ],
+    verify:"At the positive limit the largest steady position is (1.00 − 0.30)/2 = 0.35 mm. The remaining 0.05 mm error keeps increasing z under the stated law, so the nominal poles do not describe that interval.",
+  },
   sections: [
     {
       title: 'Identify the directions available to the actuator',

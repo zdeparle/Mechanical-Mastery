@@ -40,6 +40,16 @@ export default {
         {text:'The second pair has equivalent stiffness 30(60)/(30 + 60) = 20 N/mm. Contact force is 30 N.'},
         {text:'A 0.5 mm error increasing overlap would add 20 N in the first case and 10 N in the second.'},
       ],check:'At the softer setting the robot deflects 1.0 mm and the surface 0.5 mm under 30 N. Their sum recovers the imposed overlap.'},
+    {
+      title:"Can a normal load move a tool sideways?",
+      prompt:"A planar polishing head has independent robot stiffnesses of 20 N/mm in x and 80 N/mm in y. A frictionless flat surface has normal stiffness 100 N/mm. The inward unit normal is (0.6,0.8) and the tangent is (−0.8,0.6). The unloaded command penetrates the undeformed plane by 0.720 mm along the normal. At static equilibrium, find the contact force magnitude and test a 0.300 mm limit on tangential deviation from the command.",
+      steps:[
+        {text:"The surface reaction on the head is −F times the inward normal. Divide its components by the respective robot stiffnesses to get actual position minus commanded position in mm.",math:"\\Delta p=(-0.6F/20,-0.8F/80)"},
+        {text:"The robot retreats along the normal while the surface compresses. The two displacements must consume the original overlap.",math:"0.720=F\\left(\\frac{0.6^2}{20}+\\frac{0.8^2}{80}+\\frac{1}{100}\\right)=0.036F"},
+        {text:"The force is 20.0 N and the tool shift is (−0.600,−0.200) mm. Its projection on the tangent is +0.360 mm, outside the limit. Different axis compliances turn even a purely normal force into a sideways error."},
+      ],
+      check:"The normal retreat is 0.520 mm and the surface compression is 0.200 mm. They close the overlap. If both robot stiffnesses were equal, the tool shift would be parallel to the reaction and the tangent error would vanish.",
+    },
   ],
   practice:[
     reported({kind:'number',unitWords:'v1',label:'Normalized derivative gain',unit:'s⁻¹',value:18,abs:0.01,slips:[

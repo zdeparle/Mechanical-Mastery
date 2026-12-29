@@ -44,6 +44,17 @@ export default {
         {text:'The fixed material length gives 3y + x = constant. Differentiate once to find carriage velocity −0.30 m/s.'},
         {text:'A second derivative gives 3ÿ − 0.60 = 0. The acceleration is +0.20 m/s², downward.'},
       ],check:'A negative velocity and positive acceleration imply that the carriage is moving upward and slowing down. The result relies on all three spans staying parallel.'},
+    {
+      title:"Two changing lengths and a horizontal guide",
+      prompt:"Two telescoping struts join fixed pins at (0, 0) and (1.20, 0) m to a common pin at (0.60, 0.80) m. All pins move or lie in one plane. Near this instant the left strut extends steadily at 0.30 m/s and the right retracts steadily at 0.30 m/s. Determine the velocity and acceleration of the common pin. Can a horizontal guide through that pin enforce these commands for a short interval?",
+      steps:[
+        {text:"Take the current instant as t = 0. Each initial length is 1 m. For t in seconds the two squared distances in square meters give independent constraints.",math:"x^2+y^2=(1+0.30t)^2,\\qquad(x-1.20)^2+y^2=(1-0.30t)^2"},
+        {text:"Subtract the equations first. The quadratic time terms cancel. The pin therefore advances horizontally at 0.50 m/s with no horizontal acceleration.",math:"2.40x-1.44=1.20t,\\qquad x=0.60+0.50t"},
+        {text:"Substitute back. The vertical velocity vanishes at t = 0, yet a nonzero second derivative remains. Use the positive branch because the pin is above the fixed pins.",math:"y^2=0.64-0.16t^2,\\quad 2y\\dot y=-0.32t,\\quad 2(\\dot y^2+y\\ddot y)=-0.32"},
+        {text:"The pin velocity is (0.50, 0) m/s and its acceleration is (0, −0.20) m/s². The guide would require zero vertical acceleration. The guided motion matches both length commands in velocity at that instant, but cannot maintain them."},
+      ],
+      check:"Hold the pin at y = 0.80 m while x advances at the calculated rate. Each required squared length then contains 0.25t², while the drives prescribe 0.09t². The discrepancy starts at second order, which explains why a velocity test misses it.",
+    },
   ],
   practice:[
     {kind:'number',label:'Downward velocity',unit:'m/s',value:-0.4,abs:0.001,slips:[

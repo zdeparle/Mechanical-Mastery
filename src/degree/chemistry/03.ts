@@ -7,6 +7,20 @@ export default {
   question:'Two molecules both contain strongly polar bonds. Why might just one of them turn to align with an electric field?',
   goals:['Count valence electrons and test a Lewis structure by formal charge.','Infer molecular shape from electron domains.','Sum bond dipoles as vectors and distinguish a molecular dipole from an induced one.'],
   needs:['Electron configurations.','Components of a vector and angles in degrees.'],workshop:'01-02',
+  onPaper: {
+    after:"Add the arrows",
+    title:"Do equal pairs cancel in a tetrahedral molecule?",
+    ask:"Four physical bond dipoles point outward along the directions of a regular tetrahedron. Two A bonds have magnitude 1.60 each and two B bonds have magnitude 1.00 each, all in the same dipole unit. The cosine of any angle between distinct bonds is −1/3. In this model, does the molecule have a permanent dipole? Find its magnitude and its angle to either A bond. Ignore other contributions.",
+    steps:[
+      {text:"Imagine reducing each A bond to 1.00. Four equal vectors from the center toward the corners sum to zero. Only the excess 0.60 along each A direction remains. Call the unit vectors along those directions a and b.",
+        math:"\\boldsymbol p=0.60(\\boldsymbol a+\\boldsymbol b)"},
+      {text:"The two excess vectors meet at an obtuse angle. They do not oppose one another along a straight line. Use their dot product to compute the squared magnitude.",
+        math:"|\\boldsymbol p|^2=0.60^2[2+2(-1/3)]=0.48"},
+      {text:"The permanent dipole has magnitude about 0.693 and points along the bisector toward the A pair. Its angle to either A bond is half the angle between the two.",
+        math:"\\phi=\\tfrac12\\cos^{-1}(-1/3)\\approx54.74^\\circ"},
+    ],
+    verify:"Each excess contributes 0.60 cos φ along the bisector and the transverse parts cancel. Swapping the two bond magnitudes reverses the net direction while preserving its length.",
+  },
   sections:[
     s('Place the electrons',
       t('When two atoms approach each other, attractive interactions compete with repulsion. A minimum in potential energy identifies a stable separation for a bound pair. Ionic models emphasize charged species in a lattice. A covalent picture emphasizes electron pairs shared by neighboring atoms. Many bonds have features of both.'),

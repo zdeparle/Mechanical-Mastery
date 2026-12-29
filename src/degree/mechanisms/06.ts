@@ -7,6 +7,21 @@ export default {
   goals:['Combine signed stage ratios and distinguish a compound shaft from a simple idler.','Use carrier-relative velocities to solve a planetary train with one or two prescribed inputs.','Reconcile steady external torques with signed power at every port.'],
   needs:['Pitch velocity of a gear mesh','Angular velocities measured about parallel axes','Torque, power and efficiency'],
   workshop:'08-01',
+  onPaper: {
+    after:"Label external torques on the gearset",
+    title:"Follow power through a driven ring and a lossy carrier",
+    ask:"An unlocked planetary transmission has 24 sun teeth and 96 internal ring teeth. The sun runs at +120 rad/s with +6 N·m applied to it. A speed-controlled machine holds the ring at −20 rad/s. A separate housing drag applies 1 N·m against the carrier’s motion. A load at the carrier absorbs the remaining output. Assume steady speeds, ideal meshes and no other losses. Derive the ring torque and the useful load torque, then account for every watt. Use torques applied to the train and one positive sense.",
+    steps:[
+      {text:"The tooth constraint fixes the carrier speed. Since it is positive, the drag contributes −1 N·m at that port.",
+        math:"\\omega_C=\\frac{24(120)+96(-20)}{24+96}=8\\ \\mathrm{rad/s}"},
+      {text:"Apply the ideal torque ratio to the gearset itself. Its carrier torque includes both the useful load and the housing drag.",
+        math:"T_R=6(96/24)=24\\ \\mathrm{N\\,m},\\qquad T_C=-6-24=-30\\ \\mathrm{N\\,m}"},
+      {text:"The load applies −29 N·m to the carrier. The ring machine applies positive torque at negative speed, so it absorbs 480 W. The load absorbs 232 W and the housing dissipates 8 W.",
+        math:"P_{\\rm sum}=720-480-232-8=0\\ \\mathrm W"},
+      {text:"The carrier load receives only about 32.2% of the sun input. Most of the remaining power goes through the other shaft, even though the meshes are ideal."},
+    ],
+    verify:"Subtract the carrier speed from both gear speeds. The relative power sum is 6(112) + 24(−28) = 0 W. Omitting the drag from the absolute power ledger would leave an unexplained 8 W.",
+  },
   sections:[
     {title:'Reduce a fixed-axis train one mesh at a time',steps:[
         {text:'Use one positive rotation direction viewed from the same end of all parallel shafts. External meshes reverse direction. An internal ring and its mating pinion rotate in the same sense when their axes are fixed. Both laws follow from the common velocity at the pitch point.',math:String.raw`\frac{\omega_{\rm driven}}{\omega_{\rm driver}}=\begin{cases}-z_{\rm driver}/z_{\rm driven}&\text{external}\\+z_{\rm driver}/z_{\rm driven}&\text{internal}\end{cases}`},
@@ -45,6 +60,17 @@ export default {
         {text:'Power balance gives the carrier load torque on the train as −20 N·m. The motor input of 5 N·m is smaller because the sun turns four times as fast.'},
         {text:'Torque equilibrium requires the ring restraint to apply +15 N·m to the train. The train applies the opposite torque to its mount.'},
       ],check:'The ring supports three times the sun motor torque while supplying no power at zero speed.'},
+    {
+      title:"A planet that orbits without turning in the room",
+      prompt:"A simple planetary train has a 24-tooth sun and a 60-tooth internal ring, with one standard planet of the same module. All axes are parallel and positive rotation is the same viewed from one end. The sun runs at +1400 rpm. An inspection camera fixed in the room must see a painted line on the planet face keep its orientation as the center orbits. Find the required carrier and ring speeds. Does the planet bearing on the carrier then have zero relative speed?",
+      steps:[
+        {text:"A painted line fixed in the room direction requires zero absolute planet spin. The planet center is still free to orbit. The common center distance sets its tooth count.",math:"Z_p=(60-24)/2=18,\\qquad n_p=0"},
+        {text:"Subtract carrier speed C in rpm at the external mesh. The planet then spins at −C relative to the carrier. The opposite signs in this frame give the first speed equation.",math:"24(1400-C)=-18(0-C)\\qquad\\Rightarrow\\qquad C=800\\ \\mathrm{rpm}"},
+        {text:"The internal mesh keeps the same relative sense. Solve for ring speed R. The ring runs forward, slower than the carrier.",math:"60(R-800)=18(0-800)\\qquad\\Rightarrow\\qquad R=560\\ \\mathrm{rpm}"},
+        {text:"The planet rotates at −800 rpm relative to a pin fixed in the carrier. The camera condition leaves the bearing in motion."},
+      ],
+      check:"A body with zero absolute spin translates instantaneously. Both planet pitch points must share the velocity of the planet center. After removing the common radius and rpm conversion factors, the speeds are 24(1400) = (24 + 18)(800) = 60(560).",
+    },
   ],
   practice:[
     {kind:'number',label:'Output speed',unit:'rpm',value:600,abs:0.2,slips:[

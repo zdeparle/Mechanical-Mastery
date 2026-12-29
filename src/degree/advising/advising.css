@@ -1,0 +1,32 @@
+.advising{max-width:1270px}
+.advising .aim{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:1.2rem}
+.aim .field,.aim select,.advice-columns>*,.advice-columns .stack,.advice-columns .stack-tight{min-width:0}
+.aim select{width:100%;overflow:hidden;text-overflow:ellipsis}
+.aim .secondary{justify-self:start;min-height:3rem}
+.advice-columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(2rem,6vw,7rem);align-items:start}
+.advice-columns p{max-width:58ch;text-wrap:pretty}
+.advice-columns :is(h2,h3,li,a,small,.mini,button,strong){overflow-wrap:anywhere}
+.advice-action>.mini{color:var(--oxide);line-height:1.5}
+.advice-action h2{font-size:clamp(2.25rem,4.4vw,4.15rem);text-wrap:balance;max-width:23ch}
+.earlier-result+.earlier-result,.prior-method+.prior-method{border-top:1px solid var(--rule);padding-block-start:1.3rem}
+.prior-method{padding-bottom:1.4rem}
+.prior-method .actions{line-height:1.5;font-size:.94rem;gap:.4rem .7rem}
+.prior-method h3 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+.prior-method small{color:var(--gray)}
+.degree .prior-list{padding:1rem 0;list-style:none}
+.degree .prior-list li{display:grid;align-items:baseline;grid-template-columns:4.6rem minmax(0,1fr);gap:.8rem}
+.degree .sample-list{list-style:none;counter-reset:method;padding:0}
+.degree .sample-list li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.4rem;padding-block:1rem;border-top:1px solid var(--rule)}
+.sample-list li::before{counter-increment:method;content:counter(method,decimal-leading-zero) / "";font:500 .78rem/1.7 var(--mono);color:var(--gray)}
+.sample-list .sample-lesson{font-size:.94rem;text-wrap:pretty}
+.sample-list small{margin-block:.1rem}
+@media(max-width:870px){
+  .advising .aim{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem 1rem}
+  .advice-columns{grid-template-columns:minmax(0,1fr)}
+  .advice-columns .flow{gap:2rem}
+}
+@media(max-width:560px){
+  .advising .aim{grid-template-columns:minmax(0,1fr)}
+  .prior-method .actions svg{display:none}
+  .advice-action h2{font-size:2rem}
+}

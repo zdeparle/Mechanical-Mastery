@@ -6,6 +6,19 @@ export default {
   goals:['Obtain the torque radius from a stated contact pressure distribution.','Balance impulse and energy through braking or clutch engagement.','Predict the long-run peak temperature of a periodically heated lump.'],
   needs:['Rotational impulse and kinetic energy','Integration of an annular strip','Exponential decay and geometric series'],
   workshop:'11-04',
+  onPaper: {
+    after:"Find the energy that actually becomes heat",
+    title:"A clutch with one speed held fixed",
+    ask:"How much energy becomes heat during synchronization? An ideal drive holds its shaft at +60 rad/s. A clutch applies +4 N·m to a rotor of inertia 0.12 kg·m² initially at −20 rad/s. Take constant sliding torque until the speeds match. Ignore other torques on the rotor.",
+    steps:[
+      {text:"The rotor must first stop and then speed up in the positive direction. Angular impulse gives the full elapsed time.",
+        math:"t=\\frac{0.12[60-(-20)]}{4}=2.4\\ \\mathrm s"},
+      {text:"Heat production uses relative angular speed. It starts at 80 rad/s and falls linearly to zero. Integrate that triangle for the sliding angle.",
+        math:"\\begin{aligned}\\theta_{\\rm slip}&=\\tfrac12(80)(2.4)=96\\ \\mathrm{rad}\\\\Q&=4(96)=384\\ \\mathrm J\\end{aligned}"},
+      {text:"The drive supplies external torque while holding its speed. Conservation of angular momentum for two isolated rotors would therefore use the wrong boundary."},
+    ],
+    verify:"The drive supplies 4 × 60 × 2.4 = 576 J. Rotor kinetic energy rises by ½ × 0.12 × (60² − 20²) = 192 J. The other 384 J is exactly the sliding loss.",
+  },
   sections:[
     {title:'Separate normal load from friction moment',steps:[
         {text:'For a flat annular interface, define the pressure p(r) on a narrow ring between radii a and b. Its normal force is p times the ring area. A sliding coefficient μ turns that force into a tangential force. Multiplying by r gives torque.',math:String.raw`dW=2\pi rp(r)\,dr,\qquad T=n\mu W R_e,\qquad R_e=\frac{\int_a^b r\,dW}{\int_a^b dW}`},
@@ -45,6 +58,16 @@ export default {
         {text:'Initial kinetic energy is 1000 + 60 = 1060 J. Final kinetic energy is 0.5(0.50)(28²) = 196 J.'},
         {text:'The clutch dissipates 864 J. Opposite initial directions increase the relative speed.'},
       ],check:'Using the reduced inertia 0.12 kg·m² gives 0.5(0.12)(120²) = 864 J directly.'},
+    {
+      title:"Which stop sets the temperature peak?",
+      prompt:"A brake repeats two short stops. A deposits 600 J in a rotor of heat capacity 150 J/K. B deposits 300 J. The rotor retains 90% of its excess temperature from A to just before B, then 50% from B to just before the next A. Model the rotor as one lump with no other heat input. Does the periodic peak stay within 10 K of ambient?",
+      steps:[
+        {text:"Each pulse produces an immediate temperature jump. The larger jump is 4 K at A, and the smaller is 2 K at B. Carry forward only the excess above ambient.",math:"\\theta_B=0.90\\theta_A+2\\ \\mathrm K"},
+        {text:"At a repeating state, the next A peak must equal the current A peak. Apply the greater cooling loss on the return from B.",math:"\\theta_A=0.50\\theta_B+4\\ \\mathrm K=0.45\\theta_A+5\\ \\mathrm K"},
+        {text:"The smaller stop arrives before most of the earlier heat escapes. Its peak crosses the limit even though A remains below it.",math:"\\theta_A\\approx9.09\\ \\mathrm K,\\qquad \\theta_B\\approx10.18\\ \\mathrm K"},
+      ],
+      check:"At steady repetition, loss between pulses must balance 900 J per pair. The modeled loss is 150(0.10θA + 0.50θB) J with both rises in kelvin. Using the unrounded peaks recovers 900 J.",
+    },
   ],
   practice:[
     {kind:'number',label:'Axial force',unit:'N',value:1000,abs:0.5,slips:[

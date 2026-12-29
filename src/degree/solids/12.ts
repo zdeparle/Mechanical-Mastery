@@ -5,6 +5,22 @@ export default {
   question:'Which loads act on the same tiny patch of a pressurized tube that also carries a torque?',
   goals:['Assemble one local stress tensor from section forces, bending and torsion.','Derive the hoop and axial membrane stresses of a thin closed cylinder and the stress in a sphere.','Distinguish pressure thrust carried by a wall from thrust routed through external ties.'],
   needs:['Axial, bending and torsional stress','Traction on a plane and principal stresses','Pressure as force per area'],workshop:'10-01',
+  onPaper: {
+    after:"Cut through the pressure boundary in two directions",
+    title:"A warm cylinder between fixed end restraints",
+    ask:"An ideal thin cylinder has mean radius 75 mm, wall thickness 1.5 mm and closed ends. A rigid frame holds the ends at their original separation and permits radial expansion. From an unstressed state the wall warms uniformly by 10 K and gauge pressure rises to 0.60 MPa. Use isotropic plane stress, E = 200 GPa, ν = 0.30 and α = 12 × 10⁻⁶ per kelvin. Neglect local bending, instability and changes of geometry. Find the signed axial wall stress and the frame force on each cap. At this pressure, what temperature rise gives zero axial stress?",
+    steps:[
+      {text:"The frame acts only axially. A longitudinal cut gives the hoop membrane stress. Axial force can also pass through the frame, so the unknown axial stress must satisfy the displacement constraint.",
+        math:"\\sigma_\\theta=pr/t=30\\ \\mathrm{MPa}"},
+      {text:"The axial strain combines the direct stretch, Poisson contraction and free thermal strain. With tension positive, zero total axial strain requires compression here.",
+        math:"0=\\frac{\\sigma_x-\\nu\\sigma_\\theta}{E}+\\alpha\\Delta T,\\quad \\sigma_x=9-24=-15\\ \\mathrm{MPa}"},
+      {text:"On the right end cap both the fluid and the compressed wall push outward. Use N and mm. The frame pushes each cap inward with about 21.2 kN.",
+        math:"R=p\\pi r^2-\\sigma_x(2\\pi rt)=6750\\pi\\ \\mathrm N"},
+      {text:"At the same pressure a 3.75 K rise would offset the Poisson contraction exactly. The wall would then carry no axial stress and the frame would carry just the pressure thrust.",
+        math:"\\Delta T_*=\\nu\\sigma_\\theta/(E\\alpha)"},
+    ],
+    verify:"At 10 K the three axial strain contributions are −75, −45 and +120 microstrain. They sum to zero. A frame reaction equal only to the pressure thrust would leave a net expansion of 75 microstrain.",
+  },
   sections:[
     {title:'Keep one point and one set of axes',steps:[
       {text:'Cut a member at a station and reduce all external loads on one side to force and moment at the centroid. Write down the coordinates of the material point of interest. A maximum transverse shear near a neutral axis and a maximum bending stress on an outer face generally belong to different points.'},
@@ -34,6 +50,17 @@ export default {
       {text:'The axial pressure thrust is approximately 0.60π(80)² = 12064 N. Each tie carries about 3016 N in tension.'},
       {text:'Under the specified support model the axial wall stress due to thrust is zero. A wall carrying all thrust itself would instead carry about 12 MPa axially.'},
     ],check:'Adding the four tie forces recovers the projected pressure thrust. Adding a full closed-end wall stress as well would count that thrust twice.'},
+    {
+      title:"Which helical seam sees less opening?",
+      prompt:"A thin closed tube of mean radius 160 mm and wall thickness 4 mm carries gauge pressure 2.00 MPa and torque 3072π N·m. All pressure thrust passes through the wall. Choose axial x and circumferential θ so this torque gives positive shear. Two seam directions have in-surface unit normals (0.8, +0.6) and (0.8, −0.6) in that basis. Test nominal tensile opening up to 55 MPa and absolute seam shear up to 18 MPa. What if the torque reverses? Use an undisturbed membrane field away from the ends.",
+      steps:[
+        {text:"Use N and mm. The pressure gives 80 MPa hoop tension and half that axially. The torque must be converted to N·mm.",math:"\\tau_{x\\theta}=\\frac{3072000\\pi}{2\\pi(160)^2(4)}=15\\ \\mathrm{MPa}"},
+        {text:"For a unit normal (c, s) use tangent (−s, c). The two seam choices change the signs of the cs terms. Use MPa throughout.",math:"\\sigma_n=40c^2+80s^2+30cs,\\qquad \\tau_{nt}=15(c^2-s^2)+40cs"},
+        {text:"The positive-s normal gives 68.8 MPa opening and +23.4 MPa shear, exceeding both screens. The negative-s normal gives 40.0 MPa opening and −15.0 MPa shear, inside both limits."},
+        {text:"Reversing torque swaps the openings and swaps the shear magnitudes. Neither of these two orientations passes both torque directions. The comparison covers only the stated nominal traction screens."},
+      ],
+      check:"The traction on the passing face is (23, −36) MPa by direct matrix multiplication. Its squared magnitude is 1825 MPa², equal to 40² + 15².",
+    },
   ],
   practice:[
     {kind:'number',label:'Hoop stress',unit:'MPa',value:32,abs:.02,prompt:'A thin cylinder has mean diameter 240 mm and thickness 3 mm. Inside and outside absolute pressures are 0.90 and 0.10 MPa. Find nominal hoop stress using the differential pressure.',

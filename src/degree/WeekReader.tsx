@@ -21,6 +21,7 @@ import {reviews} from './reviews'
 import {sheetPath} from './review/plan'
 import {recordPath} from './record/path'
 import {caseFor,caseUrl} from './cases/record'
+import {FieldLink} from './field/Launch'
 import {investigationFor,labUrl} from './labs/record'
 import {weeks} from './editions'
 import {evaluate,answerGuide,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
@@ -30,7 +31,7 @@ import {OnPaper} from './OnPaper'
 import {previous} from './previous'
 import {copyKey} from './writing/record'
 import {WeeklyReminder} from './recall/Reminder'
-import {firstKey,practiceWork,saveFirst,singleAnswer,type FirstAnswer} from './first'
+import {firstKey,practiceTime,practiceWork,saveFirst,singleAnswer,type FirstAnswer} from './first'
 import {rememberStart} from './recall/queue'
 import type {Application} from './algebra/check'
 import {deriveAt} from './derivations'
@@ -57,7 +58,11 @@ export function Checkpoint({task,slot,index,guided=false,former,heading}:{task:E
     const next=update(current)
     if(next===current)return
     if(current.tries===1)saveFirst(db,slot,current)
-    if(!db.put(slot,next))return
+    // Timestamp the check itself. Opening a hint or editing the answer
+    // afterward is a different event, even on a previously graded problem.
+    const checkedAt=next.tries>current.tries?Math.max(Date.now(),(db.entry(slot)?.at??0)+1):
+      current.tries?practiceTime(db,slot):undefined
+    if(!db.put(slot,checkedAt===undefined?next:{...next,checkedAt}))return
     if(current.tries===0&&next.tries===1)saveFirst(db,slot,next)
     rememberStart(db,slot)
   }
@@ -288,6 +293,7 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
           <h2><Link href={labUrl(study)}>{study.title}</Link></h2>
           <p>Analyze {study.rows} synthetic observations and write a short report. You can download the data and a blank worksheet.</p>
         </section>}
+        <FieldLink course={row.course} week={row.id}/>
         <Assignment row={row} a={u.assignment}/>
         {extended&&<section className="head-rule stack-tight"><Tag>Extended problem</Tag>
           <h2><Link href={caseUrl(extended)}>{extended.title}</Link></h2>

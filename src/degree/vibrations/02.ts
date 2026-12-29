@@ -41,6 +41,17 @@ export default {
         {text:'They give C₁ = 11.25 mm and C₂ = −1.25 mm. At 1 s the fast term has almost disappeared and x ≈ 1.523 mm.'},
         {text:'The late motion follows the slower decay rate of 2 s⁻¹ even though the other component decays nine times faster.'},
       ],check:'The coefficients have opposite signs, allowing zero initial velocity while preserving a positive displacement.'},
+    {
+      title:"A return mechanism that hides a slow decay",
+      prompt:"An overdamped plunger has free-motion roots −2 and −8 s⁻¹. At release it is 10.0 mm above its target. Positive velocity points away from the target. Choose a release velocity that excites only the fast decay. If the actual velocity is 4.0 mm/s more positive, will the error still be within ±0.080 mm after one second?",
+      steps:[
+        {text:"Write distances in mm and time in s. Initial position fixes the sum of two coefficients. Initial velocity weights them differently.",math:"x=Ae^{-2t}+Be^{-8t},\\qquad A+B=10,\\quad -2A-8B=v_0"},
+        {text:"Suppress the slower term by taking A = 0. This requires −80 mm/s at release and leaves only 10 exp(−8) ≈ 0.00335 mm at one second."},
+        {text:"The actual velocity is −76 mm/s. It leaves a small positive slow component. By one second that term dominates.",math:"A=\\frac{4}{6},\\quad B=\\frac{28}{3},\\qquad x(1)\\approx0.09335\\ \\mathrm{mm}"},
+        {text:"The perturbed release misses the one-second requirement. A fast return on a carefully adjusted trial can conceal sensitivity to release speed."},
+      ],
+      check:"Both perturbed coefficients are positive. The displacement must fall monotonically toward zero, so a later overshoot cannot explain the miss. The slow term alone still contributes about 0.0902 mm at one second.",
+    },
   ],
   practice:[
     {kind:'number',label:'Damping ratio',unit:'',value:0.2,abs:0.001,slips:[

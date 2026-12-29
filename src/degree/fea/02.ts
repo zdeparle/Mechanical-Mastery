@@ -48,6 +48,16 @@ print(K[1])`,output:'[-40, 100, -60]',explain:'Node 1 receives both diagonal con
         {text:'The right spring has zero extension. Its holding force at the right node is zero.'},
         {text:'Subtract the applied +5 N at that support to obtain R₃ = −5 N. The left reaction is −40 N.'},
       ],check:'The two applied forces total +45 N, balanced by −45 N reactions. A constrained node can have a reaction even if its attached spring carries no load.'},
+    {
+      title:"A rigid lever between two spring nodes",
+      prompt:"Two horizontal spring nodes A and B are grounded independently by 40 and 30 N/mm springs. A massless pivoted lever moves B twice as far as A in the opposite direction. Use small motions with both coordinates positive right. Apply +32 N at A and −16 N at B. Find both motions and the forces exerted by the lever on the nodes. Assume ideal joints and no preload.",
+      steps:[
+        {text:"Use u at A as the free coordinate. A compatible virtual motion of one unit at A moves B by minus two. Apply that same weighting to the loads and to each row of the spring equations.",math:"T=\\begin{bmatrix}1\\\\-2\\end{bmatrix},\\qquad T^{\\mathsf T}KT=40+4(30)=160\\ \\mathrm{N/mm}"},
+        {text:"The reduced force is 32 + 32 = 64 N. Solve 160u = 64 to get +0.400 mm at A and −0.800 mm at B. The lever ratio enters the stiffness twice and the external work once."},
+        {text:"Recover the forces needed beyond the prescribed loads at each original node.",math:"R_A=40(0.400)-32=-16\\ \\mathrm N,\\qquad R_B=30(-0.800)-(-16)=-8\\ \\mathrm N"},
+      ],
+      check:"The lever force at A equals twice the force at B, so the pair does no work on a compatible motion. Both can point left because the fixed pivot also transmits force. The springs store 12.8 N·mm under the final displacement.",
+    },
   ],
   practice:[
     {kind:'number',label:'Central diagonal',unit:'N/mm',value:125,abs:0.05,slips:[

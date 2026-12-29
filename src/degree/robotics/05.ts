@@ -39,6 +39,17 @@ export default {
         {text:'The positive elbow branch gives q₃ = 90 − 0 − 90 = 0°.'},
         {text:'The negative branch gives q₃ ≈ 90 − 73.74 + 90 = 106.26°, outside the wrist limit.'},
       ],check:'With the positive branch the two vertical spans sum to 0.40 m. The horizontal shoulder link alone supplies x = 0.40 m.'},
+    {
+      title:"Passing through a folded pose without resetting a joint",
+      prompt:"A planar arm has two 300 mm links. Its point tip must trace the x-axis from −300 to +300 mm through the shoulder at the origin. Require the elbow point to stay strictly above that axis. The shoulder has full travel and the relative elbow angle is measured continuously from straight, positive counterclockwise. Compare physical elbow ranges 110° to 250° and −180° to +180°. Ignore link thickness and collisions.",
+      steps:[
+        {text:"Equal distances from the shoulder and tip put the elbow on their perpendicular bisector for x ≠ 0. Select the upper intersection. Continuity fixes the limiting elbow position at x = 0.",math:"E=\\left(\\frac{x}{2},\\sqrt{300^2-\\frac{x^2}{4}}\\right)\\ \\mathrm{mm}"},
+        {text:"The shoulder angle θ falls from 120° through 90° to 60°. The vector from elbow to tip reflects the first link across the x-axis, so its absolute heading is −θ modulo a full turn."},
+        {text:"Subtract the shoulder heading and unwrap continuously. This representation of the relative angle stays inside the first range.",math:"q_2=360^\\circ-2\\theta,\\qquad120^\\circ\\to180^\\circ\\to240^\\circ"},
+        {text:"The second range admits each pose separately. Its initial angle must be +120° and its final angle −120°. Switching readings from +180° to −180° would require crossing a physical stop."},
+      ],
+      check:"At x = 0 every perfectly folded shoulder heading puts the tip at the origin. Even a pause there cannot change the relative angle continuously from +180° to −180° while keeping the tip at the origin.",
+    },
   ],
   practice:[
     {kind:'number',label:'Positive elbow angle',unit:'°',value:60,abs:0.02,slips:[

@@ -7,6 +7,20 @@ export default {
   question:'The scanner reproduces every target used to calibrate it. Which evidence could still reveal an error near a corner?',
   goals:['Select verification methods for each requirement.','Separate fitting, integration checks and independent evaluation.','Design a test matrix and quantify a zero-failure result under explicit assumptions.'],
   needs:['Binomial probability and logarithms.','Bounded measurement error and the R1–R7 matrix.'],workshop:'12-04',
+  onPaper: {
+    after:"Decide what repetition can establish",
+    title:"One hundred runs split between two settings",
+    ask:"Does this simulated scanner trial control the risk of an all-clear decision? The plan calls for 90 jobs at setting A and 10 at B. All jobs are independent. Each setting has its own constant failure probability. Declare success only after zero failures overall. If either setting has failure probability at least 10%, the chance of declaring success must be at most 5%. With A fixed at 90 jobs, what minimum number should be planned at B?",
+    steps:[
+      {text:"Multiply the two no-failure probabilities. Pooling all 100 jobs under one rate would assume equal risks without evidence.",
+        math:"P_0=(1-p_A)^{90}(1-p_B)^{10}"},
+      {text:"Each factor falls as its risk rises. The largest chance of missing a problem occurs with 10% risk at the less tested setting and zero at the other. The initial plan allows an all-clear probability near 35%.",
+        math:"P_{0,\\max}=0.90^{10}\\approx0.3487"},
+      {text:"Setting A already has enough independent jobs. Require the same bound when B alone is at the threshold. Dividing by the negative logarithm reverses the inequality.",
+        math:"n_B\\ge\\frac{\\ln(0.05)}{\\ln(0.90)}\\approx28.43"},
+    ],
+    verify:"Plan 29 B jobs, 19 more than proposed. With B at 10% risk, 28 jobs allow about 5.23% all-clear probability and 29 allow 4.71% when A never fails. The rule applies to the joint decision only. Any failure prevents a joint pass.",
+  },
   sections:[
     s('Give each question the right evidence',
       t('Turn each requirement into a claim with a method. Inspect the raw row count and field convention for nominal pitch. Compare independent fiducials with reported coordinates for actual registration. Use synchronized position and exposure histories to bound image motion.'),

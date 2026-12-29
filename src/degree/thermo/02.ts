@@ -6,6 +6,19 @@ export default {
   question:'A sight glass shows almost nothing but vapor. How could most of the water still be liquid by mass?',
   goals:['Select a property table using pressure, temperature and phase.','Infer vapor quality from a specific property and distinguish it from a volume fraction.','Interpolate within a single phase and reject inconsistent data.'],
   needs:['Specific volume and absolute pressure.','Linear interpolation and weighted averages.'],workshop:'09-01',
+  onPaper: {
+    after:"Use a mass fraction to combine properties",
+    title:"Does a warmer vessel always contain more vapor?",
+    ask:"A rigid 2.60 L vessel holds 2.00 kg of a fictional pure fluid. At the initial saturated state its liquid and vapor specific volumes are 1.00 and 101.00 L/kg. At a warmer saturated state they are 1.20 and 41.20 L/kg. Both phases remain in equilibrium and the vessel is sealed. Which state contains more vapor by mass? Find the fixed specific volume that would give equal qualities at these two temperatures.",
+    steps:[
+      {text:"The total specific volume stays at 1.30 L/kg. It lies between the two endpoints in each row. Use the distances from the liquid endpoints.",
+        math:"x_1=\\frac{1.30-1.00}{101-1.00}=0.0030,\\qquad x_2=\\frac{1.30-1.20}{41.20-1.20}=0.0025"},
+      {text:"Vapor mass falls from 6.0 g to 5.0 g. The expanding liquid leaves less volume for vapor. The change in vapor density does not fully compensate."},
+      {text:"Set the two qualities equal, keeping the same specific volume v in both rows. Above the crossing the second quality increases faster with v.",
+        math:"\\frac{v-1.00}{100}=\\frac{v-1.20}{40}\\quad\\Rightarrow\\quad v=\\tfrac43\\ \\mathrm{L/kg}"},
+    ],
+    verify:"At the warmer state, 1.995 kg of liquid occupies 2.394 L and 0.005 kg of vapor occupies 0.206 L. Together they fill the same 2.60 L.",
+  },
   sections:[
     s('Locate the state before reading an entry',
       t('Imagine heating liquid water at fixed pressure below the critical pressure and above the triple-point pressure. The temperature rises to saturation. Once boiling starts, energy can convert liquid into vapor without a temperature rise. After the last liquid disappears, continued heating raises the vapor temperature.'),

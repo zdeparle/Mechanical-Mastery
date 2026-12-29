@@ -1,20 +1,22 @@
 import {useState} from 'react'
 import {ArrowUpRight,ChevronDown,Download} from 'lucide-react'
 import {Link,go} from '../../core/route'
-import {useVault} from '../../core/vault'
+import {FieldLink} from '../field/Launch'
+import {TermLaunch} from '../termReview/Launch'
+import {useAdvice} from '../advising/useAdvice'
+import {planPath} from '../advising/path'
+import type {Action as Advice,Finding} from '../advising/findings'
 import {Action,Back,Fold,Tag} from '../../ui/base'
 import {courses,href,terms,type Course} from '../catalog'
 import {entryPath} from '../entry/record'
-import {history} from '../desk'
 import {editionNote,resume} from '../paper'
 import {papers} from '../papers'
 import {reviews} from '../reviews'
 import {sheetPath} from '../review/plan'
 import {reviewPath} from '../recall/record'
-import {useToday} from '../recall/Reminder'
 import {termUrl} from '../term'
-import {courseRecord,recordPath,courseAt,type CourseRecord,type WeeklyRecord,type QuestionTallies} from './track'
-import {description,nextStep,groups,groupFor,assignmentLabel,problemLabel,quantity,paperName,type Group} from './plan'
+import {recordPath,courseAt,type CourseRecord,type WeeklyRecord,type QuestionTallies} from './track'
+import {description,groups,groupFor,assignmentLabel,problemLabel,quantity,paperName,type Group} from './plan'
 import './record.css'
 
 function SelectCourse({c}:{c:Course}){
@@ -40,10 +42,10 @@ function SelectCourse({c}:{c:Course}){
   </form>
 }
 
-function StudyActions({record:r}:{record:CourseRecord}){
+function StudyActions({record:r,next,loading}:{record:CourseRecord,next:Advice,loading:boolean}){
   const {c,checks}=r
   function download(){
-    const url=URL.createObjectURL(new Blob([description(r)],{type:'text/plain;charset=utf-8'}))
+    const url=URL.createObjectURL(new Blob([description(r,next)],{type:'text/plain;charset=utf-8'}))
     const link=document.createElement('a')
     link.download='study-record-'+c.id+'.txt'
     link.href=url
@@ -96,7 +98,7 @@ function StudyActions({record:r}:{record:CourseRecord}){
       <Link href={href(c.id)+'#exams'}>All papers and results</Link>
     </section>
     <section className="head-rule stack-tight">
-      <button type="button" className="link" onClick={download}><Download size={17}/>Download study record</button>
+      <button type="button" className="link" disabled={loading} onClick={download}><Download size={17}/>Download study record</button>
       <small>The text file includes all weeks and your progress. Your written answers and personal notes stay out of this file.</small>
     </section>
   </aside>
@@ -114,7 +116,7 @@ function Questions({set}:{set:QuestionTallies}){
   </ol>
 }
 
-function Week({week:w}:{week:WeeklyRecord}){
+function Week({week:w,signals}:{week:WeeklyRecord,signals:Finding[]}){
   const {row,report,lab,pair,set}=w
   return <details className="record-row">
     <summary>
@@ -141,6 +143,19 @@ function Week({week:w}:{week:WeeklyRecord}){
         </div>}
         <Link href={termUrl(courses.find(c=>c.id===row.course)!.term,Number(row.id))}>See this week across subjects</Link>
       </div>
+      {(signals.length>0||w.memory.length>0)&&<div className="stack-tight">
+        <h4>Review</h4>
+        {signals.map(item=><div className="stack-tight" key={item.path}>
+          <strong>{item.label}</strong>
+          <p>{item.reason}</p>
+          <Link href={item.path}>{item.action}</Link>
+        </div>)}
+        {w.memory.map(m=>{
+          const note=m.skipped?'Skipped':m.answered?m.helped?'Answered with help':'Answered':m.opened?'In progress':m.ready?'Ready':'Scheduled'
+          const label=(m.part==='a'?'First return':'Second return')+' · '+note+(m.early?' · Opened early':'')
+          return m.path?<Link href={m.path} key={m.part}>{label}</Link>:<Link key={m.part} href={reviewPath(row.course)}>{label}</Link>
+        })}
+      </div>}
       <div className="stack-tight">
         <h4>Problem set</h4>
         <small>Results describe your first check. Follow a problem link to review a correction.</small>
@@ -176,7 +191,7 @@ function Week({week:w}:{week:WeeklyRecord}){
   </details>
 }
 
-function WeeklyList({record:r}:{record:CourseRecord}){
+function WeeklyList({record:r,signals}:{record:CourseRecord,signals:Finding[]}){
   const [group,set]=useState<Group>('all')
   const visible=r.rows.filter(w=>groupFor(w,group))
   return <section className="head-rule stack" aria-labelledby="weekly-title">
@@ -192,7 +207,7 @@ function WeeklyList({record:r}:{record:CourseRecord}){
       <div className="record-legend" aria-hidden="true">
         <span>Week</span><span>Lesson</span><span>Checked</span><span>Written work</span>
       </div>
-      {visible.map(w=><Week key={w.row.id} week={w}/>)}
+      {visible.map(w=><Week key={w.row.id} week={w} signals={signals.filter(s=>s.week===w.row.id)}/>)}
     </div>:<div className="stack-tight">
       <p>No weeks match this selection.</p>
       <button className="link" onClick={()=>set('all')}>Show all weeks</button>
@@ -201,9 +216,8 @@ function WeeklyList({record:r}:{record:CourseRecord}){
 }
 
 export default function Record({course:c}:{course:Course}){
-  const db=useVault(),today=useToday()
-  const r=courseRecord(db,c,history(c.id),today)
-  const next=nextStep(r)
+  const {book:r,selection,loading}=useAdvice(c)
+  const next=selection.primary
   const [changing,change]=useState(false)
   return <article className="page degree flow study-record">
     <header className="stack">
@@ -226,14 +240,20 @@ export default function Record({course:c}:{course:Course}){
     <div className="degree-spread">
       <section className="head-rule stack-tight record-next">
         <h2>Up next</h2>
+        {loading?<p role="status">Checking saved work…</p>:<>
+        {selection.signal&&<strong>{selection.signal.label}</strong>}
         <p>{next.reason}</p>
         <Action href={next.path}>{next.action}</Action>
+        </>}
+        <Link href={planPath(c.id)}>See study plan</Link>
         <a className="link more-evidence" href="#record-detail">First attempts and exam papers</a>
       </section>
-      <WeeklyList key={c.id} record={r}/>
-      <StudyActions record={r}/>
+      <WeeklyList key={c.id} record={r} signals={selection.all}/>
+      <StudyActions record={r} next={next} loading={loading}/>
     </div>
+    <div className="head-rule"><TermLaunch term={c.term} compact/></div>
     <nav className="actions head-rule" aria-label="Other study options">
+      <FieldLink course={c.id} compact/>
       <Link href="/courses">All courses</Link>
       <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
       <Link href={reviewPath(c.id)}>Practice from memory</Link>

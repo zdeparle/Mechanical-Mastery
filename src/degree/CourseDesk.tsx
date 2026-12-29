@@ -7,6 +7,8 @@ import {history} from './desk'
 import {resume} from './paper'
 import {recordPath} from './record/path'
 import {Reminder} from './recall/Reminder'
+import {termReviews} from './termReview'
+import {history as termHistory} from './termReview/record'
 import {studyProgress} from './StudyRecord'
 
 /** Workshop visits and university coursework use separate evidence. A
@@ -14,6 +16,7 @@ import {studyProgress} from './StudyRecord'
 export default function CourseDesk({reminders}:{reminders:boolean}){
   const db=useVault()
   const studies=studyProgress(db)
+  const design=termReviews.map(row=>termHistory(db,row).recent).filter(r=>r.at>=0).sort((a,b)=>b.at-a.at)[0]
   const {active,finished}=history()
   const paper=active[0]??finished[0]
   const course=studies[0]?.c??(paper&&findCourse(paper.course))
@@ -21,6 +24,7 @@ export default function CourseDesk({reminders}:{reminders:boolean}){
     <div className="stack">
       <Tag>Undergraduate coursework</Tag>
       <h2 id="desk-courses">{course?.title??'Continue studying'}</h2>
+      {design&&<Link href={design.returnTo}>Term {design.row.term} design review · {design.row.title}</Link>}
       {studies[0]&&<Link href={studies[0].back} className="link">Return to {studies[0].label} <ArrowRight size={18}/></Link>}
       {paper&&<Link href={resume(paper)}>{paper.finished?'Review':'Resume'} {findCourse(paper.course)?.title} · {paper.form.startsWith('mid')?'Midterm':'Final'} {paper.form.slice(-1).toUpperCase()}</Link>}
       <div className="actions">

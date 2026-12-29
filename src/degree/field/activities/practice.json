@@ -1,0 +1,64 @@
+{
+  "activity": {
+    "course": "practice",
+    "week": "01",
+    "companion": "01",
+    "title": "Would an index pay for its setup?",
+    "origin": "observed",
+    "analysis": "gain",
+    "columns": [
+      {
+        "name": "A indexed route",
+        "unit": "actions",
+        "min": 5,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "B full search",
+        "unit": "actions",
+        "min": 1,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "limit": 2,
+    "unit": "actions",
+    "size": 4,
+    "decision": "Would a short index save at least two lookups per request after charging each request its share of preparation?",
+    "collect": "Write a row of 12 distinct, shuffled letters on paper. Divide it into three successive groups of four. Make a tiny key mapping each letter to its group. Choose four different letters as lookup requests and count route A once and route B once per request.",
+    "hold": "A uses three setup actions per request (12 divided by four), one key lookup and a left-to-right search of the group. B searches from the left end of the full row. Count the matching letter in both.",
+    "calculate": "Record the two action counts per request. Subtract the indexed count A from the full count B and compare the smallest saving with two actions.",
+    "interpret": "If even one request misses the target, the indexed route fails this per-request condition. Compare total work separately before deciding whether to keep an index for a batch.",
+    "check": "With zero-based group number g, the full route skips through 4g labels before entering the right group. The saving must be 4g − 4 after setup and lookup costs.",
+    "repeat": "Allocate the setup work over eight requests on paper. Does this change which groups meet the two-action target? How many requests would first make a middle-group lookup pass?",
+    "limitation": "The action weights are an explicit classroom cost model. Finding a key, making an entry and reading one letter may take different times."
+  },
+  "example": {
+    "course": "practice",
+    "origin": "synthetic",
+    "rows": [
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        8,
+        12
+      ]
+    ],
+    "expected": [
+      -4
+    ],
+    "outcome": "outside",
+    "note": "The index adds four actions on the first request. It saves four on each of the last two. Total work improves by four actions, yet the individual requirement fails."
+  }
+}

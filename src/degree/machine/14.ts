@@ -44,6 +44,16 @@ export default {
         {text:'The friction limits are 0.440 and 0.374 kN. The lower coefficient causes failure of the no-slip screen.'},
         {text:'The threshold coefficient is 0.40/2.20 ≈ 0.182. An assumed value of 0.20 needs evidence under representative surface conditions.'},
       ],check:'The bolt tension and contact status are unchanged in the model. A new friction estimate alone changes the positioning assessment.'},
+    {
+      title:"Which pulley clears the speed and torque limits together?",
+      prompt:"An inspection carriage of 9 kg accelerates at 4 m/s² against 6 N resistance up to 0.60 m/s. A direct-drive drum and rotor have combined inertia 0.004 kg·m² for every candidate radius. Assume no slip and neglect other losses. Available radii are 20, 24 and 28 mm. The drive supplies up to 1.70 N·m through 26 rad/s. Which radius clears this acceleration phase?",
+      steps:[
+        {text:"Keep the translation fixed. The required belt force is 42 N. A smaller drum reduces the torque from that force while increasing angular acceleration.",math:"T=(ma+F_r)r+\\frac{Ja}{r}=42r+\\frac{0.016}{r}\\quad(r\\ \\mathrm{in\\ m})"},
+        {text:"At the final speed the drum radius must reach 23.08 mm to the precision shown. The 20 mm choice needs 30 rad/s, outside the drive range.",math:"r\\ge\\frac{0.60}{26}\\ \\mathrm m"},
+        {text:"Evaluate both remaining radii in meters. The larger drum asks for more torque than the drive supplies. The 24 mm choice reaches only 25 rad/s and passes both checks.",math:"T_{24}\\approx1.675\\ \\mathrm{N\\,m},\\qquad T_{28}\\approx1.747\\ \\mathrm{N\\,m}"},
+      ],
+      check:"The minimum torque occurs when the two terms balance, at r ≈ 19.52 mm. That appealing optimum misses the speed requirement. Braking and thermal duty remain separate checks.",
+    },
   ],
   practice:[
     {kind:'number',label:'Lower span tension',unit:'N',value:155,abs:0.1,slips:[

@@ -6,6 +6,21 @@ export default {
   question:'Extra cable drag and a warm frame each pass in isolation. Why does the far edge slip out of registration when they occur together?',
   goals:['Design a two-factor challenge with a repeated reference.','Estimate conditional effects and a difference of differences.','Separate evidence of interaction from a claim about its physical cause.'],
   needs:['Differences of sample means.','Linear thermal expansion and force-dependent compliance.'],workshop:'05-03',
+  onPaper: {
+    after:"Measure the departure from addition",
+    title:"Can the middle of the range be worse?",
+    ask:"Can five passing scanner readings conceal a violation between them? Scale temperature a and cable load b from 0 to 1. Signed errors at (0,0), (0,1), (1,0), (1,1) are 32, 40, 52, 72 μm. At (0.5,1) the error is 80 μm. Use exact simulated values. Fit the bilinear corner model plus a term c·a(1 − a) common to every load. Test the 80 μm absolute limit over the square under that model.",
+    steps:[
+      {text:"The extra term vanishes at both temperature endpoints. The change in load effect is (72 − 52) − (40 − 32) = 12 μm, which fixes the interaction.",
+        math:"e=32+20a+8b+12ab+c\\,a(1-a)\\quad\\text{in micrometers}"},
+      {text:"At the midpoint temperature and full load the corner model gives 56 μm. The missing 24 μm determines the curvature coefficient.",
+        math:"56+c/4=80\\quad\\Rightarrow\\quad c=96"},
+      {text:"All errors are positive and the load slope is 8 + 12a, so full load governs. Complete the square along that edge.",
+        math:"\\begin{aligned}e(a,1)&=40+128a-96a^2\\\\&=\\frac{248}{3}-96\\left(a-\\frac23\\right)^2\\end{aligned}"},
+      {text:"The model predicts a peak of about 82.67 μm at a = 2/3. The five readings fit the model exactly. Reserve another condition near this peak to challenge it."},
+    ],
+    verify:"At a = 3/4 and full load the two endpoint errors interpolate to 64 μm. Curvature adds 18 μm, giving 82 μm even away from the predicted maximum. This is a model prediction awaiting a test.",
+  },
   sections:[
     s('Name the possible coupling',
       t('A warmer guide may move the scale relative to the sheet. A cable force can rotate the head. If temperature also changes preload, the same cable force may produce a different shift in the warmer state. Use signed error at a fixed fiducial as the response.'),

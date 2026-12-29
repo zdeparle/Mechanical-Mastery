@@ -53,6 +53,17 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
         {text:'Dividing by 10 kN gives 0.0510 mm. The final energy is half the dot product, 0.255 J.'},
         {text:'Using only the central displacement gives 0.250 J and using the largest gives 0.300 J.'},
       ],check:'The work-equivalent motion lies between the three displacements for these parallel positive forces. For a model with changing contact, incremental work needs its own evaluation.'},
+    {
+      title:"A pin load can balance over the wrong arc",
+      prompt:"A simulated lug has an 8.00 mm thickness and a bore radius of 10.0 mm. A radial pressure acts outward on the bore over angles −β to +β measured from +x. It equals p₀ cos θ there and vanishes elsewhere. The x resultant must be 10.0 kN. A model review limits the prescribed peak to 90 MPa. Compare β = 90° and 45°. How wide must the half-angle be within this range?",
+      steps:[
+        {text:"The transverse components cancel. Each patch of area tr dθ contributes its radial force times cos θ along x. Both the pressure profile and the projection supply a cosine.",math:"P=trp_0\\int_{-\\beta}^{\\beta}\\cos^2\\theta\\,d\\theta=trp_0(\\beta+\\sin\\beta\\cos\\beta)"},
+        {text:"Use radians in the integral. At 90° the peak is about 79.58 MPa. At 45° it rises to 97.25 MPa, above the limit. Both profiles give zero moment about the bore center."},
+        {text:"The denominator increases with half-angle because its angular factor has derivative 2 cos² β. Solve the boundary equation and keep the larger angles.",math:"\\beta+\\sin\\beta\\cos\\beta=\\frac{10000}{8(10)(90)}\\quad\\Rightarrow\\quad\\beta_*\\approx51.7124^\\circ"},
+        {text:"A whole-degree choice of 52° gives 89.75 MPa. This checks only the prescribed footprint. The actual contact arc and the local material stress would require independent evidence."},
+      ],
+      check:"The projected pressure P/(2rt) equals 62.5 MPa in both cases. That average cannot establish the peak, even with exact force and moment balance.",
+    },
   ],
   practice:[
     {kind:'number',label:'Net-section mean stress',unit:'MPa',value:40,abs:0.02,slips:[

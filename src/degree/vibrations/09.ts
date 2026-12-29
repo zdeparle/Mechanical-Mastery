@@ -40,6 +40,16 @@ export default {
         {text:'The shape (1, 1) has eigenvalue zero. The opposite shape (1, −1) has eigenvalue 100 s⁻², or angular frequency 10 rad/s.'},
         {text:'Equal launch velocities excite only the rigid mode. Both carriages continue at 0.30 m/s, keeping the spring relaxed.'},
       ],check:'A numerical solver returning zero frequency here has identified a physical freedom. Adding an artificial support would change the posed problem.'},
+    {
+      title:"Reconstruct the three springs from two modes",
+      prompt:"Two slides of 1.00 and 2.00 kg move along a common axis, each grounded by a separate spring and linked by a third. A test gives undamped frequencies 9 and 18 rad/s. The lower mode moves the slides in the ratio (1, 2). Assuming no other stiffness, are positive spring constants consistent with the test? Recover them using the appropriate orthogonality relation for unequal masses.",
+      steps:[
+        {text:"Normalize the second mode to (1, b). Orthogonality uses the mass matrix. The heavier second slide contributes a factor of two as well as its first-mode displacement of two.",math:"1(1)(1)+2(2)b=0\\quad\\Rightarrow\\quad b=-1/4"},
+        {text:"Write the first row of Kφ = ω²Mφ for each shape. The connector stiffness c multiplies the first displacement minus the second. Use N/m for all stiffnesses.",math:"k_1-c=81,\\qquad k_1+1.25c=324"},
+        {text:"Subtract the equations to obtain c = 108 N/m and k₁ = 189 N/m. The second row of the lower mode then determines the final ground spring.",math:"2k_2+108(2-1)=81(2)(2)\\quad\\Rightarrow\\quad k_2=108\\ \\mathrm{N/m}"},
+      ],
+      check:"All three stiffnesses are positive. The unused second row for the higher mode gives −108 + 216(−1/4) = −162, matching 324 × 2 × (−1/4). An ordinary perpendicular mode would fail that check.",
+    },
   ],
   practice:[
     {kind:'number',label:'Off-diagonal stiffness',unit:'N/m',value:-350,abs:0.1,slips:[

@@ -48,6 +48,17 @@ export default {
       {text:'The wall reaction is horizontal. Take moments about the foot. The weight acts at the midpoint, 1.50 m horizontally from the foot. A wall force of magnitude H acts 4.00 m above it.',math:String.raw`4H=240(1.50)\quad\Rightarrow\quad H=90\,\mathrm N`},
       {text:'Floor friction must equal 90 N toward the wall. With no vertical wall reaction the floor also carries 240 N upward. Their ratio is 0.375.'},
     ],check:'A rough wall could supply a vertical component and change the force split. The smooth-wall assumption makes this result determinate.'},
+    {
+      title:"Two sliding surfaces coupled by a cord",
+      prompt:"A 150 N block rests on a 350 N sled on level ground. A light cord from the block runs horizontally right, around a smooth fixed pulley and horizontally back to the sled. A horizontal pull P acts left on the sled. Use static coefficients 0.30 between block and sled and 0.20 under the sled. Assume both bodies stay flat, with tipping excluded. What is the largest P consistent with rest? At P = 120 N is the cord tension fixed?",
+      steps:[
+        {text:"Let T be the common tension. On the upper block a leftward friction force T balances the rightward cord. The floor supports both weights. Let F be the rightward component of floor friction.",math:"0\\le T\\le0.30(150)=45\\ \\mathrm N,\\qquad |F|\\le0.20(500)=100\\ \\mathrm N"},
+        {text:"The block exerts friction to the right on the sled. The lower cord end also pulls it right. These two actions have the same magnitude.",math:"P=2T+F\\quad\\Rightarrow\\quad P_{\\max}=2(45)+100=190\\ \\mathrm N"},
+        {text:"A leftward sled motion would pull the block right, so both limiting friction directions are compatible. At 120 N the interface forces may be below their limits. Intersect the allowed intervals.",math:"|120-2T|\\le100,\\qquad 0\\le T\\le45\\quad\\Rightarrow\\quad10\\le T\\le45\\quad(\\mathrm N)"},
+        {text:"Equilibrium and the static friction bounds leave many possible tensions. A load measurement or information about how the cord and contacts deform could select one."},
+      ],
+      check:"Treat block and sled as one system. Both external cord pulls remain while the internal friction pair cancels. At 120 N the two admissible splits (T, F) = (10, 100) and (45, 30) N both balance the pull.",
+    },
   ],
   practice:[
     {kind:'number',label:'Signed friction, right positive',unit:'N',value:45,abs:0.1,

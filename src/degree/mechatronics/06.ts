@@ -44,6 +44,16 @@ export default {
         {text:'Electrical input is therefore negative 12 W. Torque is negative 0.16 N·m and converted mechanical power is negative 16 W.'},
         {text:'The shaft supplies 16 W to electromagnetic conversion. Copper heat consumes 4 W and 12 W leaves electrically. Storage and mechanical drag are excluded in this comparison.'},
       ],check:'The signed balance closes because positive 4 W plus negative 16 W equals negative 12 W.'},
+    {
+      title:"Two motor speeds for the same shaft power",
+      prompt:"A simulated motor runs at a fixed positive 24 V with 2.00 Ω resistance and matching SI torque and voltage constants of 0.100. An ideal load absorbs exactly 64.0 W at any positive steady speed. Neglect friction and iron loss. Reject operating points above 5.00 A without modeling current regulation. Find all positive steady speeds and decide which meet the current condition.",
+      steps:[
+        {text:"Let E be the induced voltage. At constant current the remaining voltage falls across the resistance. With matched constants, the shaft power is E times current.",math:"I=\\frac{24-E}{2},\\qquad P_{\\rm shaft}=EI=64\\ \\mathrm W"},
+        {text:"The power first rises with induced voltage and then falls as the available current shrinks. The specified demand cuts this curve twice.",math:"E^2-24E+128=(E-8)(E-16)=0"},
+        {text:"At 80 rad/s the motor draws 8 A. At 160 rad/s it draws 4 A. Only the faster point meets the current condition. This equilibrium calculation does not establish startup or stability."},
+      ],
+      check:"At the faster point, 96 W enters the motor and 32 W heats the winding. At the slower one, 192 W enters and 128 W heats the winding. Both leave 64 W for the load.",
+    },
   ],
   practice:[
     {kind:'number',label:'Steady armature current',unit:'A',value:3,abs:0.005,slips:[

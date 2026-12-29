@@ -16,6 +16,21 @@ export default {
     'Use power series for the exponential, sine and cosine.',
     'Evaluate a convolution for a causal response.',
   ],
+  onPaper: {
+    after:"Propagate the free state with a matrix exponential",
+    title:"Does the order of two short flows matter?",
+    ask:"A tracer begins at r₀ = (1, 1) mm in a planar mixer. During stroke A the velocity is (2y, 0) mm/s for 0.50 s. During B it is (0, −3x) mm/s for 1/3 s. Use the instantaneous numerical coordinates in mm and assume no other motion. Find both possible endpoints. Could the constant time-averaged velocity field over the same total time reproduce either endpoint?",
+    steps:[
+      {text:"Each stroke holds one coordinate fixed. Each velocity matrix squares to zero, so its exponential stops after the linear term. Multiply by the duration before adding the identity.",
+        math:"P_A=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix},\\qquad P_B=\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}"},
+      {text:"Apply the first stroke on the right. A raises x to 2 before B uses it. Starting with B instead makes y zero before A acts.",
+        math:"P_BP_A\\mathbf r_0=\\begin{bmatrix}2\\\\-1\\end{bmatrix}\\mathrm{mm},\\qquad P_AP_B\\mathbf r_0=\\begin{bmatrix}1\\\\0\\end{bmatrix}\\mathrm{mm}"},
+      {text:"For the averaged field, its matrix times the full duration is the sum of the two duration-weighted generators. Its square is minus the identity.",
+        math:"D=\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix},\\qquad e^D=I\\cos1+D\\sin1"},
+      {text:"That motion is a clockwise rotation by one radian. It preserves the initial radius √2 mm. The actual endpoints have radii √5 mm and 1 mm, so the average misses both."},
+    ],
+    verify:"Each stroke preserves area because the moving coordinate gains a multiple of the fixed one. Both ordered products have determinant one. Area preservation alone places no requirement on the distance of a particular tracer from the origin.",
+  },
   sections: [
     {
       title: 'Choose enough state variables',

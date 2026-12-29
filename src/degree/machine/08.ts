@@ -44,6 +44,16 @@ export default {
         {text:'With relief, compliance grows to 0.150 mm/kN. Reaction falls to 0.20 kN.'},
         {text:'The added element now absorbs 0.20/10 = 0.020 mm. The two original interfaces deform by a combined 0.010 mm.'},
       ],check:'The total deformation still accommodates 0.030 mm. A load acting through that same compliant path would also produce more displacement.'},
+    {
+      title:"How much motion disappears on reversal?",
+      prompt:"A guide tongue can move across a total 0.040 mm gap before switching contact faces. Each face has a transverse stiffness of 2000 N/mm after engagement. Under a quasistatic reversal from +40 to −40 N, the probe may move at most 0.065 mm. Neglect friction and all other compliance. Can a new zero setting meet the requirement?",
+      steps:[
+        {text:"Choose the gap midpoint as zero. At each force extreme the tongue moves through half the free gap, then deflects one face.",math:"x_+=0.020+40/2000=0.040\\ \\mathrm{mm},\\qquad x_-=-0.040\\ \\mathrm{mm}"},
+        {text:"Changing zero shifts both readings equally. Their separation remains 0.080 mm, beyond the requirement.",math:"\\Delta x=g+\\frac{2F}{k}"},
+        {text:"If the gap stays fixed, only 0.025 mm remains for the two elastic displacements combined. Solve for the minimum engaged stiffness on each side.",math:"k_{\\min}=\\frac{2(40)}{0.065-0.040}=3200\\ \\mathrm{N/mm}"},
+      ],
+      check:"At infinite stiffness the reversal still costs 0.040 mm. At the original stiffness, meeting 0.065 mm would instead require a gap no larger than 0.025 mm.",
+    },
   ],
   practice:[
     {kind:'number',unitWords:'v1',label:'Smallest signed clearance',unit:'μm',value:-6,abs:0.05,slips:[

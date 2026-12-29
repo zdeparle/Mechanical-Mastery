@@ -6,6 +6,19 @@ export default {
   goals:['Select dimensionality and degrees of freedom from the physical question.','Establish a signed equilibrium and stiffness benchmark before discretization.','Separate numerical verification from agreement with physical data.'],
   needs:['Axial stress and elastic extension','Equilibrium of forces and moments','Consistent unit systems'],
   workshop:'05-01',
+  onPaper: {
+    after:"Set a quantitative reference",
+    title:"Swap the load and the probe",
+    ask:"Could both runs come from the same linear elastic mesh? At bracket ports A and B, positive force and probe travel share a direction at each port. A +150 N load at A alone gives −0.12 mm at B. A +100 N load at B alone gives −0.06 mm at A. Treat results as exact. Assume small motion, fixed supports, an unchanged mesh and no initial stress.",
+    steps:[
+      {text:"Imagine applying both loads slowly, first A and then B. Compare with the reverse order. The final elastic energy is the same. Each load’s work on its own displacement is also unchanged."},
+      {text:"The load applied first stays constant while the second moves its point of application. Its extra work has no factor of one half. Let u(A,B) be travel at A due to load B alone.",
+        math:"\\begin{aligned}P_Au(A,B)&=P_Bu(B,A)\\\\(150\\ \\mathrm N)u(A,B)&=100(-0.12)\\ \\mathrm{N\\,mm}\\end{aligned}"},
+      {text:"The second run should give −0.08 mm. The reported cross terms disagree in N·mm. Check the probe coordinates, load directions and restraints used in each run.",
+        math:"150(-0.06)=-9\\ne-12=100(-0.12)"},
+    ],
+    verify:"Scale each test to +300 N. Reciprocity would give the same displacement at the other port. Instead the two predictions are −0.24 and −0.18 mm. A gap that closes in only one test would invalidate this comparison.",
+  },
   sections:[
     {title:'Define the output before building the mesh',steps:[
         {text:'Finite element analysis replaces a continuous field by a finite collection of unknowns. A structural displacement formulation usually solves for nodal translations and sometimes rotations. Interpolation inside small regions called elements gives displacements between nodes. Differentiating that field gives strains, which a material law turns into stresses.'},
@@ -37,6 +50,16 @@ export default {
         {text:'At a modeled thickness of 1 mm with unchanged total force, the area falls to 20 mm². Extension rises to 0.160 mm.'},
         {text:'Inspect both the thickness and whether the load was entered as a total force or an edge traction. At a fixed traction of 2800/80 = 35 MPa, the 1 mm model instead receives only 700 N. Its strain stays the same and the predicted extension returns to 0.040 mm.'},
       ],check:'A factor of four points to a testable hypothesis. Confirm it by inspecting the integrated force and section area rather than changing the modulus to fit the result.'},
+    {
+      title:"What the average of two strain readings can hide",
+      prompt:"An elastic strip of rectangular area 120 mm² and depth 10.0 mm carries 4800 N in tension. Young’s modulus is 200 GPa. Over the same 80 mm gauge length, opposite faces extend by 20.8 and 11.2 μm. Assume uniform axial force and bending moment, plane sections and exact readings. Does a centered axial model capture the mean extension and the largest face stress? Estimate the magnitude of load eccentricity consistent with both readings.",
+      steps:[
+        {text:"Divide the two extensions by gauge length. The face strains are 260 and 140 microstrain. Their average agrees with the axial prediction.",math:"\\varepsilon_0=\\frac{4800}{200000(120)}=0.000200,\\qquad \\Delta L_0=16.0\\ \\mathrm{\\mu m}"},
+        {text:"The strain difference is evidence of curvature. Multiply the strains by E to recover 52 and 28 MPa at the faces. A centered bar would report 40 MPa everywhere."},
+        {text:"The bending contribution at either face has magnitude 12 MPa. For a rectangle, section modulus is area times depth divided by six. Equate the implied moment to force times eccentricity.",math:"|M|=12\\frac{120(10)}{6}=2400\\ \\mathrm{N\\,mm},\\qquad |e|=0.500\\ \\mathrm{mm}"},
+      ],
+      check:"The curvature magnitude from the gauges is 0.000120/10 = 0.000012 mm⁻¹. With I = 1000 mm⁴, the product EI times curvature recovers 2400 N·mm. A bending coordinate is necessary to represent the face difference.",
+    },
   ],
   practice:[
     {kind:'number',label:'Expected extension',unit:'mm',value:0.15,abs:0.0005,slips:[

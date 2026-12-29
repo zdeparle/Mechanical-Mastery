@@ -44,6 +44,17 @@ export default {
         {text:'With two equal elements the conductance of each is 4 W/K. The central node receives 40 W from the two consistent generation vectors.'},
         {text:'The center equation gives 8(Tₘ − 30) = 40, so Tₘ = 35 °C. For comparison, integrate −kT″ = s with equal end temperatures. The rise is sx(L − x)/(2k), peaking at sL²/(8k) = 5 K halfway along the strip. The second mesh recovers the peak but still uses a constant gradient on each half.'},
       ],check:'Energy balance alone could not distinguish the two meshes. The one-element field would miss a temperature limit at 33 °C.'},
+    {
+      title:"The far thermometer cools when a heater switches on",
+      prompt:"A one-dimensional insulated rod starts at a uniform 30 °C. Its total heat capacity is 12 J/K and its end-to-end conductance is 1.50 W/K. A 12 W heater switches on at the left end. Use one linear element with consistent capacity C = (12/6) times the matrix with diagonals 2 and off-diagonals 1. Find both initial temperature rates and the far-end temperature at 0.200 s under exact time integration. Is the early response credible?",
+      steps:[
+        {text:"Initially the conduction term vanishes. The nodal rates therefore come from the capacity matrix alone.",math:"\\begin{bmatrix}4&2\\\\2&4\\end{bmatrix}\\begin{bmatrix}\\dot T_L\\\\\\dot T_R\\end{bmatrix}=\\begin{bmatrix}12\\\\0\\end{bmatrix}\\quad\\Rightarrow\\quad(\\dot T_L,\\dot T_R)=(4,-2)\\ \\mathrm{K/s}"},
+        {text:"Add the evolving equations to find the mean temperature. Subtract them to find the difference D, left minus right. The initial difference is zero.",math:"\\bar T=30+t,\\qquad2\\dot D+3D=12,\\qquad D=4(1-e^{-1.5t})"},
+        {text:"The far end is half the difference below the mean. At 0.200 s it falls to about 29.682 °C. With only positive heating and no sinks, the physical rod cannot cool below its uniform initial temperature."},
+        {text:"The dip occurs even without a time-step error. Test spatial refinement and compare with a row-sum lumped capacity. The latter gives initial rates of 2 and 0 K/s."},
+      ],
+      check:"At 0.200 s the mean has risen by 0.200 K, accounting for all 2.40 J supplied. The global heat balance survives the unphysical local dip.",
+    },
   ],
   practice:[
     {kind:'number',label:'Element conductance',unit:'W/K',value:1.5,abs:0.001,slips:[

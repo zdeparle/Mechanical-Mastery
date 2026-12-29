@@ -5,6 +5,21 @@ export default {
   question:'A gauge under a load shows acceptable sag. Could another point on the same beam exceed the travel limit?',
   goals:['Integrate a bending diagram with a consistent curvature sign.','Apply support and continuity conditions to a piecewise beam.','Locate an extreme displacement independently of the peak moment.'],
   needs:['Moments from free bodies','Integration with constants','Flexural rigidity and its units'],workshop:'06-03',
+  onPaper: {
+    after:"Search for the quantity actually limited",
+    title:"A hinge that moves with the end of a cantilever",
+    ask:"Beam AB is clamped at A, extends 1 m right and has EI = 20,000 N·m². An ideal internal pin at B joins it to beam BC, extending another 2 m right to a roller at C. On BC, EI = 40,000 N·m² and a central point load of 600 N acts downward. Both beams start level. Neglect weight, axial and shear deformation. With small slopes, locate the lowest point and find the slopes immediately on both sides of B. Use upward displacement and x increasing right.",
+    steps:[
+      {text:"Isolate BC. Symmetry of its force arms gives 300 N upward at both ends. The pin loads AB downward by 300 N with no end moment. Integrate the cantilever moment −300(1 − x) in SI with zero displacement and slope at A.",
+        math:"v_B=-\\frac{300(1)^3}{3(20000)}=-0.005\\ \\mathrm m,\\qquad\\theta_{B^-}=-\\frac{300(1)^2}{2(20000)}=-0.0075\\ \\mathrm{rad}"},
+      {text:"On BC the bending displacement relative to its chord is symmetric. The midpoint tangent therefore equals the chord slope, 0.005/2. From B to midspan the slope increases by the area of the triangular moment diagram divided by EI. Subtract that change to recover the slope at B.",
+        math:"\\theta_{B^+}=0.005/2-\\frac{300(1)}{2(40000)}=-0.00125\\ \\mathrm{rad}"},
+      {text:"Measure s in meters from B. Up to the load, integrate the moment 300s using the hinge height and right-hand slope. The stationary point lies inside this segment.",
+        math:"v=-0.005-0.00125s+0.00125s^3,\\qquad v'=0\\ \\Rightarrow\\ s=1/\\sqrt3"},
+      {text:"AB descends all the way to the pin. On BC the nonnegative moment makes slope increase throughout, so this stationary point is the global low point, about 0.577 m right of B and 5.481 mm below the original line."},
+    ],
+    verify:"At s = 1 m the loaded midpoint is 5 mm below the original line, level with B. The low point lies between them. The pin keeps both beam ends at the same height while permitting their different slopes.",
+  },
   sections:[
     {title:'Turn a moment diagram into a shape',steps:[
       {text:'Take x to the right, displacement v positive upward and moment positive when it compresses the top. For small slopes the section rotation θ is approximately dv/dx in radians. Its derivative with respect to x approximates curvature. A positive moment gives a concave-up curve even where displacement is negative.',math:String.raw`\theta\simeq v',\qquad v''=\frac{M(x)}{E(x)I(x)}`},
@@ -42,6 +57,17 @@ export default {
       {text:'The two contributions are 1.458 and 0.833 mm, giving 2.292 mm in total.'},
       {text:'Swapping the segments puts the flexible part under larger moments. The same integral now gives 6.042 mm.'},
     ],check:'Both arrangements have the same average EI. Averaging rigidity along the span would miss the difference.'},
+    {
+      title:"Does a zero center reading mean a straight rail?",
+      prompt:"A uniform 2.00 m rail rests on level simple supports with axial expansion free. Its depth is 50 mm, EI = 50,000 N·m² and α = 12 μm/(m·K). The top is 10 K warmer than the bottom, with a linear temperature profile through the depth everywhere. Find the downward force at midspan that restores the center to its original elevation. What would a gauge at quarter span read? Assume small slopes, elastic bending and negligible shear deformation and weight. Take upward deflection as positive.",
+      steps:[
+        {text:"The top wants to be longer by 120 microstrain. With y measured upward, bending strain varies as −yκ. Free thermal curvature is therefore negative.",math:"\\kappa_T=-\\alpha\\Delta T/h=-0.0024\\ \\mathrm{m^{-1}}"},
+        {text:"The unloaded thermal shape is a parabola with both ends at zero. Its midpoint rises 1.20 mm. In a simply supported beam a centered force P adds a downward displacement PL³/(48EI) there.",math:"v_T=\\tfrac12\\kappa_T x(x-L),\\qquad P=\\frac{48EI}{L^3}(0.00120)=360\\ \\mathrm N"},
+        {text:"For x on the left half, integrate the load curvature Px/(2EI) with zero displacement at the support and zero slope at the center.",math:"v_P=-\\frac{Px}{48EI}(3L^2-4x^2)"},
+        {text:"At x = 0.50 m the thermal rise is 0.900 mm and the force produces 0.825 mm of sag. The quarter point stays 0.075 mm above the support line, even though the center gauge reads zero."},
+      ],
+      check:"At midspan the bending moment is 180 N·m. Its curvature contribution of +0.0036 per meter exceeds the thermal curvature magnitude. The total curvature there is positive, consistent with a local low point between two raised portions.",
+    },
   ],
   practice:[
     {kind:'number',prompt:'A 2.0 m span has constant positive moment 120 N·m and constant rigidity 60000 N·m². Find the change in angle from left to right, positive for increasing slope.',label:'Change in slope',unit:'rad',value:.004,abs:.00001,

@@ -15,6 +15,19 @@ export default {
     'Differentiate a sinusoidal displacement twice and distinguish peak from RMS.',
     'Convert revolutions per minute to hertz and linear lead per turn to displacement.',
   ],
+  onPaper: {
+    after:"Choose how to estimate speed",
+    title:"Can the counter tell which way the shaft turned?",
+    ask:"A decoder gives 1000 counts per revolution. Its register wraps from 4095 to 0 in the positive direction and back in reverse. It reads 3900 then 135 across 50.0 ms. The magnitude of the true net count is at most 750 for this gate. Recover the mean signed rate in rpm. If the same readings span 300 ms with a 4500-count bound, what net changes are possible? Assume no missed edges.",
+    steps:[
+      {text:"Ordinary subtraction gives −3765. Every wrap changes the unwrapped answer by one full register length, so the readings identify a family of possible net changes.",
+        math:"\\Delta c=135-3900+4096k,\\qquad k\\in\\mathbb Z"},
+      {text:"Only k = 1 gives a count within the short-gate bound. The net change is +331 counts, which estimates a positive mean rate.",
+        math:"\\bar n=\\frac{60(331)}{1000(0.0500)}=397.2\\ \\mathrm{rpm}"},
+      {text:"The longer gate admits −3765, +331 and +4427 counts. Either net direction is possible, even though the register readings did not change."},
+    ],
+    verify:"A symmetric integer bound of 2047 counts or less guarantees at most one candidate for any pair of readings. At 2048 counts the two changes +2048 and −2048 end at the same register value. Even a unique net change cannot exclude a reversal within the gate.",
+  },
   sections: [
     {
       title: 'Establish the mechanical meaning of one count',

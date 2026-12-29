@@ -60,6 +60,16 @@ export default {
         {text:'The roots of λ² − 2.25λ + 1 = 0 are approximately 0.6096 and 1.6404.'},
         {text:'Taking square roots gives frequency ratios 0.7808 and 1.2808.'},
       ],check:'Their product is one. The cancellation at ratio one lies between them and is neither eigenfrequency.'},
+    {
+      title:"A small force acting on the absorber itself",
+      prompt:"A 5.00 kg machine with 2500 N/m support stiffness carries a 1.00 kg auxiliary mass on a 400 N/m spring. At 20 rad/s the machine receives 4.00 N peak and an attached cable applies 0.200 N peak directly to the auxiliary mass in phase. Neglect damping and free motion. Does the auxiliary spring stay within 10.5 mm peak relative travel, as a calculation omitting the cable might suggest?",
+      steps:[
+        {text:"Call the machine and auxiliary displacement phasors X and Y. The auxiliary dynamic stiffness at fixed X vanishes at this frequency. Its force balance still contains the cable term.",math:"-400X+(400-1(20)^2)Y=0.200\\quad\\Rightarrow\\quad X=-0.500\\ \\mathrm{mm}"},
+        {text:"The primary equation includes the spring force through relative travel. The bare machine dynamic stiffness is 500 N/m.",math:"500X-400(Y-X)=4.00"},
+        {text:"Insert X in meters. The relative displacement is −0.010625 m. Its magnitude, 10.625 mm, exceeds the allowance. Without the cable force, X would vanish and the stroke would be 10.0 mm."},
+      ],
+      check:"The auxiliary displacement is −11.125 mm. Spring and cable together act on that mass with +4.25 + 0.20 = +4.45 N, exactly the force needed for its acceleration. The usual cancellation result depends on which coordinate receives the input.",
+    },
   ],
   practice:[
     {kind:'number',label:'Required stiffness',unit:'N/m',value:3200,abs:1,slips:[

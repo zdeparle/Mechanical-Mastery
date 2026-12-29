@@ -44,6 +44,17 @@ export default {
         {text:'With no potential variation, Lagrange’s equation reduces to the following after division by m.',math:String.raw`(1+4a^2x^2)\ddot x+4a^2x\dot x^2=0`},
         {text:'At x positive with nonzero x velocity the x acceleration is negative, even though the total speed remains constant.'},
       ],check:'Multiply the equation by m ẋ. The result is exactly the time derivative of kinetic energy, which vanishes for the ideal stationary guide.'},
+    {
+      title:"Where can a bead stay still on a turning hoop?",
+      prompt:"A bead slides without friction on a circular hoop of radius 0.50 m. A drive maintains the hoop in a vertical plane rotating uniformly at 5 rad/s about its vertical diameter. Gravity is 10 m/s². Use the signed angle θ along the hoop from its lowest point. Is the bottom stable? Find the two equilibria away from the vertical axis and the angular frequency of small oscillations around either one.",
+      steps:[
+        {text:"The bead moves along the hoop and around the vertical axis. These two velocity components are perpendicular. The radius of the circular sweep about the vertical axis has magnitude R|sin θ|.",math:"T=\\tfrac12 mR^2(\\dot\\theta^2+\\Omega^2\\sin^2\\theta),\\qquad V=mgR(1-\\cos\\theta)"},
+        {text:"Use θ as the independent coordinate and Ω as a prescribed constant. The θ dependence of kinetic energy contributes a term even if the bead is stationary relative to the hoop.",math:"\\ddot\\theta+\\underbrace{(g/R-\\Omega^2\\cos\\theta)\\sin\\theta}_{f(\\theta)}=0"},
+        {text:"At the bottom the slope of f is 20 − 25 = −5 s⁻². A small displacement grows. Off the axis the bracket vanishes, giving two positions symmetric about the vertical.",math:"\\cos\\theta_0=\\frac{g}{R\\Omega^2}=0.80,\\qquad \\theta_0\\approx\\pm36.87^\\circ"},
+        {text:"At either position the bracket vanishes. Its derivative, multiplied by sin θ, gives a positive slope for f. Both positions are stable in the small-motion model.",math:"\\omega_n^2=f'(\\theta_0)=\\Omega^2\\sin^2\\theta_0=9\\ \\mathrm{s^{-2}},\\quad \\omega_n=3\\ \\mathrm{rad/s}"},
+      ],
+      check:"At the threshold Ω = √(g/R) the two off-axis solutions merge at the bottom and the linear frequency falls to zero. With the drive stopped the same equation reduces to the ordinary pendulum equation.",
+    },
   ],
   practice:[
     {kind:'number',label:'Generalized torque',unit:'N·m',value:-6,abs:0.01,slips:[

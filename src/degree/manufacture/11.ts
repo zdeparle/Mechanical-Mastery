@@ -45,6 +45,16 @@ x = 25021 - bias
 print(x, x-4, x+4)`,output:'25017.0 25013.0 25021.0',explain:'A positive calibration bias shifts the corrected value downward. The separate 4 μm bound still permits a value outside the drawing limit.'}},
         {text:'The corrected center lies inside the tolerance. The upper endpoint lies 1 μm above the allowed limit, so the specified rule leaves the part unresolved.'},
       ],check:'Subtracting the same estimated bias repeatedly cannot shrink the residual error bound. Seek an independent check near this measurement level.'},
+    {
+      title:"Reverse the reference to expose the bias",
+      prompt:"A comparator reports the signed rise across an 80 mm reference bar. Reversing the bar swaps the ends while preserving the instrument offset. Two readings are +12 μm and −4 μm. Each also has a separate unknown error bounded by ±1 μm. Under a whole-interval rule, can you accept an absolute slope limit of 110 μrad? Assume small angles.",
+      steps:[
+        {text:"Call the true rise in the first orientation d and the fixed offset b. Reversing the bar changes the sign of d alone. Write the two readings in micrometers.",math:"12=b+d+e_1,\\qquad -4=b-d+e_2"},
+        {text:"Half the difference removes the common bias. Half the sum estimates it. The two separate reading errors can oppose each other, so dividing by two still leaves a 1 μm bound on rise.",math:"\\hat d=8\\ \\mathrm{\\mu m},\\qquad \\hat b=4\\ \\mathrm{\\mu m},\\qquad 7\\le d\\le9\\ \\mathrm{\\mu m}"},
+        {text:"Divide the possible rises by the span in the same units. The interval straddles the limit. Neither acceptance nor rejection is established.",math:"10^6\\frac{[7,9]}{80000}=[87.5,112.5]\\ \\mathrm{\\mu rad}"},
+      ],
+      check:"The limit corresponds to a rise of 8.8 μm. A 9 μm rise with 4 μm bias fits the original readings if the errors are −1 and +1 μm. An 8 μm rise fits them with zero errors.",
+    },
   ],
   practice:[
     {kind:'number',label:'Rotation-induced shift',unit:'μm',value:24,abs:0.01,slips:[

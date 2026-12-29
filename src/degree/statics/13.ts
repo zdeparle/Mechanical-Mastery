@@ -48,6 +48,17 @@ export default {
       {text:'Subtract the full shifted square to obtain Iₓ ≈ 4163333.33 mm⁴. The original product is zero. The removed product was 400(20)(−15) = −120000 mm⁴.'},
       {text:'Subtracting that negative contribution leaves Iₓᵧ = +120000 mm⁴. The origin is no longer the remaining section’s centroid.'},
     ],check:'An opening on the x axis would still reduce Iₓ by its own centroidal value while contributing zero translation term to that moment.'},
+    {
+      title:"Recover a weak direction from three section readings",
+      prompt:"A section report lists second moments about centroidal axes. Along x and y the values are 55 and 45 cm⁴. About an axis rotated 45° counterclockwise from x the value is 38 cm⁴. The section must provide at least 38 cm⁴ about every centroidal in-plane axis. Do the three readings establish compliance? Take Iₓᵧ = ∫xy dA and use the reported values as exact.",
+      steps:[
+        {text:"A point’s signed distance to a rotated axis is y cos θ − x sin θ. Squaring and integrating gives the moment in cm⁴.",math:"I(\\theta)=50+5\\cos(2\\theta)-I_{xy}\\sin(2\\theta)"},
+        {text:"At 45° the cosine drops out. The third reading identifies the product of inertia and the amplitude of the double-angle variation.",math:"I_{xy}=50-38=12,\\qquad \\sqrt{5^2+12^2}=13"},
+        {text:"The range is 50 ± 13 cm⁴. The minimum of 37 cm⁴ misses the requirement. To find its direction, point the unit pair (cos 2θ, sin 2θ) opposite the coefficients (5, −12)."},
+        {text:"Both signs place 2θ in the second quadrant. The weak axis is about 56.31° counterclockwise from x, between the tested directions.",math:"\\cos 2\\theta=-5/13,\\qquad\\sin 2\\theta=12/13"},
+      ],
+      check:"The two principal moments are 37 and 63 cm⁴. Their sum is 100 cm⁴ and their product is 2331 cm⁸, equal to 55 × 45 − 12². Both invariants survive the rotation.",
+    },
   ],
   practice:[
     {kind:'number',label:'Centroidal horizontal second moment',unit:'mm⁴',value:40000,abs:1,

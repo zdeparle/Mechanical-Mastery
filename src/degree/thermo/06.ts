@@ -6,6 +6,20 @@ export default {
   question:'A moving belt can carry an object through a doorway. What carries a fluid element across the inlet of a compressor, and where does that energy appear?',
   goals:['Derive the pressure term that combines with internal energy in a flowing stream.','Apply mass and energy balances with several crossings.','Check whether a steady-flow approximation is supported by the record.'],
   needs:['Mass conservation and average velocity.','Energy balances for closed systems.'],workshop:'09-03',
+  onPaper: {
+    after:"Count what passes through a section",
+    title:"What would a mean-speed meter miss?",
+    ask:"A steady liquid stream enters a mixing section through two equal strips of 2.00 cm² each, at uniform normal speeds of 5.00 and 15.0 m/s. It leaves through the same total area with uniform speed. Take density 1000 kg/m³ throughout. Find the inlet and outlet kinetic energy rates and the difference missed by using the inlet area-average speed. Assume both streams point downstream.",
+    steps:[
+      {text:"The two strips carry different mass rates despite equal areas. Add those rates to find the uniform exit speed.",
+        math:"\\dot m_1=1.00,\\quad\\dot m_2=3.00\\quad(\\mathrm{kg/s}),\\qquad C_e=\\frac{4}{1000(4\\times10^{-4})}=10\\ \\mathrm{m/s}"},
+      {text:"Each kilogram in the faster strip carries nine times the kinetic energy of a kilogram in the other strip. Three times as much mass passes through it per second.",
+        math:"\\dot K_i=\\tfrac12[1(5^2)+3(15^2)]=350\\ \\mathrm W"},
+      {text:"At the exit all 4 kg/s move at 10 m/s. The area-average shortcut assigns that speed to the inlet as well, concealing a 150 W decrease.",
+        math:"\\dot K_e=\\tfrac12(4)(10^2)=200\\ \\mathrm W"},
+    ],
+    verify:"Without changing area or mass rate, replace both inlet speeds by 10 m/s. The actual kinetic energy decrease then vanishes. A mass balance cannot distinguish these two profiles.",
+  },
   sections:[
     s('Count what passes through a section',
       t('Draw a fixed boundary across each pipe in a device. In a short interval dt, a uniform stream of normal speed C sweeps a prism of length C dt. Its mass is density times area times that length. Treat the inlet and outlet rates as positive magnitudes in their respective sums.',String.raw`\dot m=\rho A C,\qquad \frac{dm_{\rm cv}}{dt}=\sum_{\rm in}\dot m-\sum_{\rm out}\dot m`),

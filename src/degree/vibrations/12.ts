@@ -42,6 +42,17 @@ export default {
         {text:'At midspan φ = 0. The point sensor makes no contribution to this assumed mode. At a quarter span φ = 1, adding 0.020 kg.'},
         {text:'With the shape held fixed, the quarter-span frequency ratio is √(0.40/0.42) = 0.9759.'},
       ],check:'A midpoint displacement sensor would also be blind to this mode. A good measurement location must balance motion sensitivity against loading.'},
+    {
+      title:"Where does a weak beam segment matter most?",
+      prompt:"A 1.00 m simply supported Euler–Bernoulli beam has uniform mass per length 1.00 kg/m and nominal EI = 100 N·m². A different material halves EI over half the length while preserving mass. Compare placing it in the middle half with splitting it over the two end quarters. Use the original first bending shape in a Rayleigh estimate. Can either layout be ruled out for a required first frequency of at least 13 Hz?",
+      steps:[
+        {text:"Use u = x/L and φ = sin(πu). The squared curvature has the same spatial weighting as sin²(πu). Only the stiffness integral changes. For the uniform beam the angular frequency is π²√(EI/(ρAL⁴)), giving f₀ = 5π Hz."},
+        {text:"The middle half contains more than half the bending energy of this trial motion. Integrate with sin² z = (1 − cos 2z)/2.",math:"p=\\frac{\\int_{1/4}^{3/4}\\sin^2(\\pi u)\\,du}{\\int_0^1\\sin^2(\\pi u)\\,du}=\\frac12+\\frac1\\pi"},
+        {text:"Halving stiffness where the energy fraction is p removes p/2 of the numerator. The two end quarters have the complementary weighting.",math:"f_{\\rm mid}=f_0\\sqrt{1-p/2}\\approx12.07\\ \\mathrm{Hz},\\quad f_{\\rm ends}=f_0\\sqrt{1-(1-p)/2}\\approx14.98\\ \\mathrm{Hz}"},
+        {text:"An admissible Rayleigh trial gives an upper bound on the first frequency. The middle layout fails even by this upper bound. The end layout needs a stronger calculation before claiming it passes."},
+      ],
+      check:"The two squared frequency ratios add to 1.5 because the weakened regions partition the span. Uniformly halving EI everywhere would instead multiply the frequency by 1/√2.",
+    },
   ],
   practice:[
     {kind:'number',unitWords:'v1',label:'Fundamental frequency',unit:'Hz',value:25,abs:0.01,slips:[

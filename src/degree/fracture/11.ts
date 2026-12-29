@@ -43,6 +43,16 @@ export default {
         {text:'From age 1000 h to 2000 h the conditional probability is exp(−1)/exp(−0.25) = exp(−0.75) ≈ 0.4724.'},
         {text:'The same mission duration carries a lower conditional chance of completion at the later age under this model.'},
       ],check:'Their product equals exp(−1), the probability that a fresh unit reaches 2000 h through both successive intervals.'},
+    {
+      title:"Does a falling hazard mean each seal improves?",
+      prompt:"A synthetic population starts with equal numbers from two seal lots. Within each lot lifetimes are exponential. The constant hazards are 0.0005 and 0.0020 per hour. Lot identity was omitted from a pooled plot. Could its declining hazard mimic a Weibull shape below one even though neither individual rate changes? Compare the initial hazard with the rate at 1000 h.",
+      steps:[
+        {text:"The initial rate weights the two hazards equally. At a later age, weight each lot by how many of its members remain exposed.",math:"h(0)=0.00125\\ \\mathrm{h^{-1}},\\qquad S(t)=\\tfrac12e^{-0.0005t}+\\tfrac12e^{-0.0020t}"},
+        {text:"Only 37.09% of the initial population is expected to survive to 1000 h. Most survivors belong to the slower-failing lot.",math:"w_{\\rm slow}=\\frac{e^{-0.5}}{e^{-0.5}+e^{-2}}\\approx0.8176"},
+        {text:"Average the hazards with these updated weights. A decreasing pooled rate is compatible with simple selection among survivors. Examine the two lot histories separately before assigning a wear mechanism.",math:"h(1000)=0.0005w_{\\rm slow}+0.0020(1-w_{\\rm slow})\\approx0.000774\\ \\mathrm{h^{-1}}"},
+      ],
+      check:"As age grows the slower lot dominates, so the pooled hazard approaches 0.0005 per hour. A Weibull hazard with shape strictly between zero and one approaches zero. The two models need not extrapolate alike.",
+    },
   ],
   practice:[
     {kind:'number',label:'Failure fraction at characteristic life',unit:'%',value:63.2121,abs:0.01,slips:[

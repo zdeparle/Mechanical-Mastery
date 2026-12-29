@@ -44,6 +44,16 @@ export default {
 print(cpk(9), cpk(0))`,output:'1.25 2.0',explain:'Taking the smaller distance selects the vulnerable side. Recenter the process and both distances become equal.'}},
         {text:'The original upper margin is 15 μm, giving 1.25. Centering leaves 24 μm on each side and raises the index to 2.'},
       ],check:'No variation was removed. The improvement comes entirely from redistributing tolerance between the two tails.'},
+    {
+      title:"How much spread belongs to the gauge?",
+      prompt:"A stable grinding process has a measured mean error of +4 μm and a measured within-subgroup standard deviation of 6.0 μm. A separate study gives a repeatability standard deviation of 3.6 μm. Model gauge errors as mutually independent, independent of part size, additive and zero mean. Treat these moments as known. Does the underlying process meet Cpk ≥ 1.33 for limits of ±25 μm?",
+      steps:[
+        {text:"The recorded variance contains variation among parts and variation on repeated readings. Remove the latter in squared units.",math:"\\sigma_p^2=6.0^2-3.6^2=23.04\\ \\mathrm{\\mu m^2},\\qquad \\sigma_p=4.8\\ \\mathrm{\\mu m}"},
+        {text:"The upper specification lies closer to the mean. With that distance and the inferred part variation, the process clears the index target.",math:"C_{pk}=\\frac{25-4}{3(4.8)}\\approx1.46"},
+        {text:"The same calculation on recorded readings gives 1.17. The distinction matters for screening parts with this gauge. An unknown bias would also change the distance to the nearer limit.",math:"C_{pk,\\mathrm{readings}}=\\frac{21}{3(6.0)}\\approx1.17"},
+      ],
+      check:"Recombine the two standard deviations by root sum of squares to recover 6.0 μm. The part spread alone can be at most 5.26 μm for this mean and target.",
+    },
   ],
   practice:[
     {kind:'number',label:'Upper limit for subgroup mean',unit:'μm',value:5.4,abs:0.005,slips:[

@@ -48,6 +48,17 @@ export default {
         {text:'One exact way fixes the transverse position and rotation. The second, if truly compatible, repeats both constraints. The rank remains two for the three carriage coordinates.'},
         {text:'One longitudinal translation remains. In a real assembly small misalignment can cause binding or loads that depend on compliance.'},
       ],check:'A redundant rigid guide can leave the intended motion unchanged while making reaction sharing indeterminate.'},
+    {
+      title:"Does the second motion need a second motor?",
+      prompt:"A planar crank of radius 40 mm carries a freely spinning roller of radius 10 mm on its end pin. The roller runs in a vertical straight slot in a yoke that slides horizontally on the frame. First allow sliding against one slot wall while contact is maintained. How many independent motions remain? Now require rolling against the right wall. With the crank pointing right and turning counterclockwise at 3 rad/s, can the roller also roll without slip against a second vertical wall on its left?",
+      steps:[
+        {text:"Count three moving bodies. The crank pivot, the roller pin and the yoke guide each remove two planar freedoms. Touching one slot wall fixes one distance.",math:"M=3(3)-2(3)-1=2"},
+        {text:"Crank angle determines yoke position while that contact is maintained. The second freedom is the roller spin, which does not change the yoke stroke. A single motor can control the stroke."},
+        {text:"Rolling adds one tangential velocity condition. The roller center now moves up at 120 mm/s while the slot has zero vertical velocity. At the right contact, counterclockwise roller spin adds upward velocity. Solve for the absolute spin.",math:"120+10\\omega_r=0\\quad\\Rightarrow\\quad \\omega_r=-12\\ \\mathrm{rad/s}"},
+        {text:"Touching a second wall in a slot exactly one diameter wide repeats the normal constraint. Rolling there would require 120 − 10ωᵣ = 0, demanding +12 rad/s. Both rolling constraints cannot hold during this motion."},
+      ],
+      check:"With the roller rolling on the right, the point on its left moves up at 240 mm/s. Its center speed is the average of the two opposite rim velocities, (0 + 240)/2 = 120 mm/s.",
+    },
   ],
   practice:[
     discrete({kind:'number',label:'Planar mobility',unit:'count',value:1,abs:0.001,slips:[

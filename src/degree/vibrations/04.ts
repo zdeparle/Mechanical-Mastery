@@ -39,6 +39,16 @@ export default {
         {text:'Maximum displacement occurs at 100√0.82 = 90.55 rad/s. The lag reaches 90° at 100 rad/s.'},
         {text:'The ordering is displacement peak, free oscillation frequency, then phase crossing. They approach one another as damping decreases.'},
       ],check:'For high damping a clear displacement peak may disappear while the 90° phase condition remains.'},
+    {
+      title:"Which shaker supplies the dissipated energy?",
+      prompt:"Two shakers push the same 2.00 kg stage in the same coordinate. Grounded stiffness is 2000 N/m and viscous damping is 20.0 N·s/m. Shaker A delivers 6 cos(20t) N with t in seconds. To maintain a settled displacement of 5.00 cos(20t) mm, what must shaker B deliver? Find each shaker’s average mechanical power into the stage.",
+      steps:[
+        {text:"Use peak phasors with real part taken after multiplication by exp(iΩt). The demanded motion fixes the sum of both forces.",math:"F_A+F_B=(2000-2(20)^2+i\\,20(20))(0.005)=6+2i\\ \\mathrm N"},
+        {text:"Shaker A supplies the entire in-phase part. Shaker B must supply 2i N, a lead of 90° over displacement. In time this is −2 sin(20t) N."},
+        {text:"The velocity is −0.100 sin(20t) m/s. The power from A contains a cosine times a sine and averages to zero. B acts in phase with velocity and delivers positive power.",math:"\\bar P_A=0,\\qquad\\bar P_B=\\tfrac12(2)(0.100)=0.100\\ \\mathrm W"},
+      ],
+      check:"The damper removes 20(0.100)²/2 = 0.100 W on average. The larger shaker force exchanges energy with the mass and spring during each cycle but supplies none of this net loss.",
+    },
   ],
   practice:[
     {kind:'number',label:'Peak amplitude',unit:'mm',value:12.5,abs:0.02,slips:[

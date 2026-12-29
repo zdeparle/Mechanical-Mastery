@@ -6,6 +6,19 @@ export default {
   question:'A probe reports the same speed all afternoon. Can a fluid particle passing the probe still be accelerating?',
   goals:['Distinguish a particle history from a field at fixed coordinates.','Compute the local and convective parts of acceleration.','Interpret velocity gradients as expansion, shear and rotation.'],
   needs:['The multivariable chain rule and partial derivatives.','Vectors and uniform circular motion.'],
+  onPaper: {
+    after:"Inspect a tiny marked square",
+    title:"Does a steady diagonal mean the fluid has no spin?",
+    ask:"A thin patch of ink moves in the planar field u = 2x + 3y and v = −x − 2y, with coordinates in meters and velocities in m/s. At this instant a tiny square’s diagonals point along (1, −1) and (1, 1). Find their signed angular rates and the local fluid spin, positive counterclockwise. Can one visible diagonal give a misleading impression of rotation?",
+    steps:[
+      {text:"Use the velocity difference between the ends of each diagonal. For a separation (a, b) the difference is (2a + 3b, −a − 2b). Take the dot product with the perpendicular (−b, a) and divide by the squared length to get the angular rate.",
+        math:"\\dot\\theta=\\frac{-b\\,\\Delta u+a\\,\\Delta v}{a^2+b^2}"},
+      {text:"A common length scale cancels. For (1, −1) the difference (−1, 1) points back along the line, so it shortens without turning. For (1, 1) the difference is (5, −3).",
+        math:"\\dot\\theta_1=0,\\qquad\\dot\\theta_2=\\frac{-5-3}{2}=-4\\ \\mathrm{rad/s}"},
+      {text:"The average angular rate of the perpendicular diagonals gives the local spin of −2 rad/s. Watching only the shortening line would hide this clockwise spin."},
+    ],
+    verify:"Half the vorticity gives (−1 − 3)/2 = −2 rad/s in the original axes. The divergence is 2 − 2 = 0. The patch can change shape without changing area.",
+  },
   sections:[
     s('Describe what the observer follows',
       t('A Lagrangian description follows a marked parcel and records its position over time. An Eulerian description gives the velocity at each point and time. An ideal tracer moves with the local fluid velocity, so a velocity field supplies a differential equation for its trajectory.',String.raw`\frac{d\mathbf{x}_p}{dt}=\mathbf{u}(\mathbf{x}_p(t),t)`),

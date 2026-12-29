@@ -15,6 +15,19 @@ export default {
     'Apply steady incompressible continuity and Bernoulli’s equation.',
     'Combine independent standard uncertainties using local sensitivities.',
   ],
+  onPaper: {
+    after:"Test against a collection record",
+    title:"Is extra collected mass a clock error or a tare error?",
+    ask:"A diverter collects a steady stream for a commanded time t plus a repeatable extra time τ. Every reported mass includes the same additive tare error b. At one flow, 8.00 and 20.00 s commands give 2.480 and 6.080 kg. At an independently known 0.150 kg/s, a 10.00 s command gives 1.550 kg. Assume full capture without loss. Determine both errors. Could more timings at the first flow separate them?",
+    steps:[
+      {text:"At fixed mass rate q, both errors affect the intercept of reported mass against commanded time. Subtract runs to identify the first rate.",
+        math:"m=qt+(q\\tau+b),\\qquad q_1=\\frac{6.080-2.480}{20-8}=0.300\\ \\mathrm{kg/s}"},
+      {text:"The excess above qt is 0.080 kg for the first flow and 0.050 kg for the second. The change in excess isolates the extra time.",
+        math:"\\tau=\\frac{0.080-0.050}{0.300-0.150}\\ \\mathrm s=0.200\\ \\mathrm s"},
+      {text:"At the lower flow the extra time adds 0.030 kg. The rest is a +0.020 kg tare error. Extra timings at just one flow would measure the same combined intercept."},
+    ],
+    verify:"At 20.00 s the actual capture lasts 20.20 s, yielding 6.060 kg before the balance adds 0.020 kg. As flow tends to zero the clock contribution vanishes and the tare error remains.",
+  },
   sections: [
     {
       title: 'Define the reference at each pressure port',

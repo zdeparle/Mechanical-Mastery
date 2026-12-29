@@ -7,6 +7,19 @@ export default {
   goals:['Relate planar displacement gradients to engineering strains.','Choose between plane stress and plane strain from out-of-plane conditions.','Convert boundary traction and thickness into consistent work and reaction units.'],
   needs:['Hooke’s law and Poisson contraction','Partial derivatives','Stress transformation and equivalent stress'],
   workshop:'05-02',
+  onPaper: {
+    after:"Supply the dimensions omitted by the mesh",
+    title:"A cut through a panel in pure shear",
+    ask:"What restraint belongs on the middle cut of a flat panel in pure shear? The panel is 100 mm wide in x and 2 mm thick. It has u = 0.001y and v = 0.001x, in mm about its center. Use small-strain plane stress with shear modulus 25 GPa. Keep only the half at y ≥ 0. Find the required cut displacement condition and horizontal force on this half.",
+    steps:[
+      {text:"Reflect a point across y = 0. Its horizontal displacement reverses while the vertical one stays the same. At the cut set tangential u to zero and leave normal v free. Remove any remaining rigid translation separately."},
+      {text:"Both cross derivatives change the right angle. The constant shear stress is positive on the positive y face in the x direction.",
+        math:"\\begin{aligned}\\gamma_{xy}&=0.001+0.001=0.002\\\\\\tau_{xy}&=25000(0.002)=50\\ \\mathrm{MPa}\\end{aligned}"},
+      {text:"The retained material has a downward outward normal on the cut. Reverse the shear sign and integrate over width times thickness.",
+        math:"F_x=-50(100)(2)=-10000\\ \\mathrm N"},
+    ],
+    verify:"The top face carries +10 kN in x. The vertical sides contribute no horizontal force. An ordinary mirror restraint would let the cut slide and could not balance that top force.",
+  },
   sections:[
     {title:'Keep the shear convention visible',steps:[
         {text:'Let u and v denote small displacements along x and y. Normal strains are derivatives along the corresponding axes. Engineering shear strain is the change in the original right angle to first order. It combines two cross derivatives.',math:String.raw`\boldsymbol\varepsilon=[\varepsilon_x,\varepsilon_y,\gamma_{xy}]^T=[u_{,x},v_{,y},u_{,y}+v_{,x}]^T`},
@@ -37,6 +50,16 @@ export default {
         {text:'Line load is 12(4) = 48 N/mm. The integrated right edge force is 48(50) = 2400 N.'},
         {text:'The opposite end of the full plate is absent from this quadrant. Its influence appears through symmetry conditions on the cut.'},
       ],check:'Mirroring across the horizontal midplane restores a 4800 N force on the entire right edge. Dividing the original right-end force by four would underload this edge.'},
+    {
+      title:"A longitudinal restraint between two plane idealizations",
+      prompt:"An isotropic block carries uniform stresses σₓ = 100 MPa and σᵧ = 50 MPa. E = 150 GPa and ν = 0.30. Its z faces, 100 mm apart and each 400 mm², are linked by an initially unstressed linear spring of 600,000 N/mm that resists either sign of length change. Assume uniform stress, free lateral sliding and no shear. Find the z strain and stress. How well would plane stress or plane strain represent them?",
+      steps:[
+        {text:"Contraction along z compresses the external spring. The compressed spring then pushes the faces apart and puts the block in axial tension. With tension positive, the axial stress the spring applies is proportional to the negative of the strain.",math:"\\sigma_z=-\\frac{kL}{A}\\varepsilon_z=-150000\\varepsilon_z\\quad(\\mathrm{MPa})"},
+        {text:"Use the three-dimensional isotropic compliance law. Move the spring term to the left and solve.",math:"E\\varepsilon_z=\\sigma_z-\\nu(\\sigma_x+\\sigma_y),\\qquad 300000\\varepsilon_z=-45"},
+        {text:"The longitudinal strain is −150 microstrain and the longitudinal stress is +22.5 MPa. Plane stress would allow −300 microstrain at zero stress. Plane strain would require +45 MPa at zero strain."},
+      ],
+      check:"The block shortens by 0.0150 mm. The spring supplies 9000 N, equal to the computed stress times face area. The finite restraint is as stiff axially as the block, placing its response halfway between the two idealizations.",
+    },
   ],
   practice:[
     reported({kind:'number',label:'Engineering shear',unit:'με',value:300,abs:0.2,slips:[

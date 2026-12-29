@@ -47,6 +47,16 @@ for rpm in [2500, 3000, 4000]:
 print(records)`,output:'[(18.0, 0.08), (15.0, 0.08), (15.0, 0.06)]',explain:'All three passes follow the same path. The final two reach the same feed limit despite different rates of tooth passage.'}},
         {text:'At the top speed the table still travels at 960 mm/min. The actual tooth advance falls to 0.060 mm, which may change the cutting regime.'},
       ],check:'A faster spindle has reduced travel time from 18 to 15 seconds only once. Maintaining 0.08 mm per tooth at 4,000 rpm would require a 1,280 mm/min table feed.'},
+    {
+      title:"Which circle sets the feed in a pocket?",
+      prompt:"A 6 mm radius cutter follows one circular path inside a pocket of radius 20 mm. Three equally spaced teeth turn at 4000 rpm. Inspection calls for at most 0.080 mm of wall arc swept by the line of centers per tooth interval. A program applies 960 mm/min to the tool center. Find the fastest compliant center feed and lap time. Assume steady motion.",
+      steps:[
+        {text:"Draw the two concentric paths. The wall station and tool center turn through the same angle, yet traverse different arc lengths.",math:"r_c=20-6=14\\ \\mathrm{mm},\\qquad \\frac{s_w}{s_c}=\\frac{20}{14}"},
+        {text:"There are 12,000 tooth intervals per minute. At the programmed feed, 0.080 mm per interval describes the center path. The corresponding wall advance is too large.",math:"\\Delta s_w=\\frac{960}{12000}\\frac{20}{14}\\approx0.1143\\ \\mathrm{mm}"},
+        {text:"Limit the wall advance first, then scale back to the center path. Time the lap using the matching radius.",math:"v_c=0.080(12000)\\frac{14}{20}=672\\ \\mathrm{mm/min},\\qquad t=\\frac{2\\pi(14)}{672}(60)\\approx7.85\\ \\mathrm s"},
+      ],
+      check:"The wall circumference is about 125.66 mm. At 200 tooth intervals per second, the permitted wall rate is 16 mm/s and the same lap takes 7.85 s. This spacing describes geometry alone. Chip thickness also depends on engagement.",
+    },
   ],
   practice:[
     {kind:'number',label:'Spindle speed',unit:'rpm',value:954.92966,abs:0.2,slips:[

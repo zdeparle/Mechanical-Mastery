@@ -35,6 +35,20 @@ The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-p
 
 The link stores only the term and week. Attempts, help and drafts come from the current profile. Opening a solution never counts as an independent success. An assignment with writing remains a draft for self-assessment.
 
+### Choosing the next problem
+
+Open the **Study plan** from a syllabus, timetable or course record. The [controls plan](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls?view=plan&week=11) shows how to link directly to a week. The link can specify a destination without carrying any scores or answers. Another learner opening it sees advice from their own work. Clear the week to consider the full subject.
+
+The plan explains what prompted the suggestion. It considers question-level results, including errors a high paper score can conceal. It keeps a running exam and a due review visible, uses the date of an actual check when available and distinguishes a starting question from its follow-up. A diagnostic samples just three skills. You can still open a chosen week or a prerequisite directly. When an investigation has an unfinished prediction, its link returns to the editable prediction. A later visit offers only a question you can actually answer or a forecast you can make with the evidence released so far.
+
+### End-of-term design reviews
+
+Each of the eight terms ends with a design decision that uses all its subjects. In [the swinging sign](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/term-1/design), check the entire interval of possible latch angles before choosing a weight. A measured change in friction can upset a recommendation based on nominal conditions.
+
+Make a prediction, submit a calculation and defend your choice. The reader exposes the changed conditions after a first check or a deliberate look at the worked solution. You can compare your original decisions and revisions, check your argument against three criteria and attempt a further change. The 59 short answers across the eight reviews are checked. The written reasoning and the eight further problems are for self-review. In the interactive reader, print each part separately. Download your responses only on a device where you want to keep a copy.
+
+To edit a published design, keep its previous module and edition in [the ledger](../scripts/term-editions.json). Run `npm run courses:index` and inspect the diff. [The numerical references](../tests/termReview/proof.ts) are separate from the reader. Serve the built site on port 5275 and run `node --import tsx scripts/check-term-reviews.ts 5275` to try all eight reviews and print the sixteen parts on both paper sizes.
+
 ## A week of study
 
 1. Read the opening question. On paper, identify the system, coordinates, units and relevant model limits.
@@ -53,9 +67,11 @@ In [Fluid Mechanics, week three](https://mechanical-mastery-git-rebuild-785528-z
 
 ## Try it on paper
 
-Every course has a short ungraded calculation inside a lesson. Use **Try it on paper** on the syllabus or in that week’s contents. Each prompt asks for a decision before you see the solution. The last step checks the result by another method, a physical bound or a special case. For example, in [the rolling drum](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/09#on-paper), compare the work done at the free end of a cord with the sum of translational and rotational work at the center.
+In each course, four lessons have a short ungraded calculation. Use **Try it on paper** on the syllabus or in that week’s contents. Each prompt asks for a decision before you see the solution. The last step checks the result by another method, a physical bound or a special case. For example, in [the rolling drum](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/09#on-paper), compare the work done at the free end of a cord with the sum of translational and rotational work at the center.
 
-A native disclosure keeps the answer closed until you choose to read it. No response, grade, hint or review date is stored. This also works with scripting disabled. The [independent checks](../tests/paper/references.ts) and [benchmarks](../tests/paper/benchmarks.ts) cover 173 numerical results. The browser walk in [check-lesson-links.ts](../scripts/check-lesson-links.ts) opens all 34 calculations in both versions of the reader.
+A native disclosure keeps the answer closed until you choose to read it. No response, grade, hint or review date is stored. This also works with scripting disabled. Each syllabus has a [paper set](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2#paper-checks). Choose **Prepare printouts** to load the four weeks, then **Print four problems** for the question pages or **Print worked notes** for the separate solution pages. The first problem falls in weeks 1–3, the second in weeks 4–7, the third in weeks 8–10 and the last in weeks 11–14.
+
+[Independent reference calculations](../tests/paper) check the published solutions. With a compiled app on port 5275, run `node --import tsx scripts/check-lesson-links.ts 5275` to open the disclosures in both readers and `node --import tsx scripts/check-paper-sets.ts 5275` to check all 34 sets in Letter and A4.
 
 ## Across courses
 
@@ -118,6 +134,24 @@ Each of the 476 assignments includes a sample argument. Read it as a reviewer. L
 The first question asks you to select or apply a method without seeing the lesson title. Try it before opening the hint. The second problem comes seven local days after an unaided correct answer unless you marked it unsure. You see the next problem the following day after help, uncertainty, a miss or a skip. Opening a question early stays in its record even if you answer it later. The report distinguishes elapsed time from dates on the calendar. An interrupted question takes priority, followed by a mix of subjects when possible.
 
 Each response, including a skip, is recorded separately. Use the solution and the link back to the lesson to diagnose an error. Two examples can expose a gap. They cannot establish mastery of a topic or predict an exam score.
+
+## Field notes
+
+Every subject has one optional activity where you choose the test conditions and supply readings. Seven involve anonymous observations, 16 use a paper model and 11 use a simulation. The [Physics I exercise](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/field-notes) asks whether a straight-line chart built from one braking run can predict the rest. In [Differential equations](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/diffeq/field-notes) you use a passive cooldown to predict a powered one. A [senior design exercise](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/field-notes) asks what matching check totals can establish about a copied record.
+
+1. Read the criterion before selecting test cases. Predict the outcome. For simulated readings, use the printed control increments and pause at 100% of the run. Avoid personal or proprietary information.
+2. Enter three to five rows in the printed units. A blank means a missing reading. A zero means you observed zero. Calculate at least one row by hand before comparing.
+3. Inspect the signed row results. A table can meet a numerical limit while omitting a required condition. Resolve any warnings about the method. An interval that crosses a limit can leave the decision open.
+4. Use Set B for another sample under the same conditions. Describe the independent check and explain what could overturn the decision. Use the final writing area for a change in method, conditions or limits.
+5. The separate synthetic example shows how to use the method. It leaves both tables alone. **Print blank field notes** gives two pages without your responses or the example. **Download my notes** includes your own work.
+
+The results have no grade. They cannot qualify real equipment. An observation, hand model, deterministic simulation and synthetic example supply different kinds of evidence. For an investigation with fixed observations instead, follow the related investigation link.
+
+### Checking a field exercise
+
+The [activity library](../src/degree/field/activities) keeps each protocol with its synthetic sample. [The edition list](../scripts/field-editions.json) protects the wording and the input contract of earlier copies. The [calculation rules](../src/degree/field/analysis.ts) compare signed decimal inputs using integer arithmetic where exact thresholds matter. Rates use cross multiplication. A separate [method review](../src/degree/field/review.ts) checks such conditions as covering both classes in a detection test. It never changes the rows.
+
+Run `npm run courses:index` when publishing a new activity. The [independent references](../tests/field/references.ts) reconstruct the examples from counts, geometry and governing equations. The [rig tests](../tests/field/rigs.ts) compare the printed simulation settings and readings against the working instruments. With the compiled site on port 5275, run `node --import tsx scripts/check-field-notes.ts 5275` to enter all 34 tables, inspect the script-free versions and check A4 and Letter output.
 
 ## Working with supplied data
 

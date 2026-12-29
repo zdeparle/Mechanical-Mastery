@@ -41,6 +41,17 @@ export default {
       {text:'The cross derivatives sum to 0.002 − 0.001 = 0.001 rad. The tensor shear component is 0.0005.'},
       {text:'The local rigid rotation is half the difference of the cross derivatives, (−0.001 − 0.002)/2 = −0.0015 rad. Rotation and shear can coexist.'},
     ],check:'Changing the second coefficient to −0.002 would give zero first-order shear despite nonzero displacement at many points.'},
+    {
+      title:"Which modulus predicts the next small load?",
+      prompt:"A uniform 100 mm pad of original area 500 mm² is tested in uniaxial tension with free sides. Its reversible law in engineering measures is σ = 1000ε + 2,000,000ε³ in MPa for 0 ≤ ε ≤ 0.012. At strain 0.010 estimate the extra force for another 0.010 mm extension. Find the energy stored up to strain 0.010 and test the triangular area approximation.",
+      steps:[
+        {text:"The current stress is 12 MPa. The secant from zero measures the whole loading path with one slope. The next increment depends on the local tangent.",math:"E_s=\\sigma/\\varepsilon=1200\\ \\mathrm{MPa},\\qquad E_t=1000+6{,}000{,}000\\varepsilon^2=1600\\ \\mathrm{MPa}"},
+        {text:"The extra extension corresponds to strain 0.0001. Use the tangent for a first-order prediction and multiply the engineering stress increment by the original area.",math:"\\Delta F\\simeq 500(1600)(0.0001)=80\\ \\mathrm N"},
+        {text:"Integrate the stress against strain. The area is work per original volume. Reversibility lets the pad return it on unloading.",math:"u=\\left[500\\varepsilon^2+500{,}000\\varepsilon^4\\right]_0^{0.010}=0.055\\ \\mathrm{N/mm^2}"},
+        {text:"The original volume is 50,000 mm³, so the pad stores 2750 N·mm or 2.75 J. A triangle using the final stress gives 3.00 J. The straight chord lies above this upward-curving loading law."},
+      ],
+      check:"Substituting strain 0.0101 in the full law gives a force increase of 80.301 N. The tangent estimate is close. The secant would predict only 60 N.",
+    },
   ],
   practice:[
     reported({kind:'number',label:'Axial strain',unit:'με',value:600,abs:0.1,

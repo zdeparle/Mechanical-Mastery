@@ -1,0 +1,69 @@
+{
+  "activity": {
+    "course": "numerical",
+    "week": "04",
+    "companion": "05",
+    "title": "A stop rule for an area budget",
+    "origin": "paper",
+    "analysis": "bound",
+    "columns": [
+      {
+        "name": "Required area",
+        "unit": "cm²",
+        "min": 1.1,
+        "max": 2.8,
+        "step": 0.1
+      },
+      {
+        "name": "Bracket midpoint",
+        "unit": "cm",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "name": "Half-width",
+        "unit": "cm",
+        "min": 0,
+        "max": 0.5
+      }
+    ],
+    "limit": 1.42,
+    "unit": "cm",
+    "size": 3,
+    "decision": "After three bisections, can you establish that every required square has side at most 1.42 cm?",
+    "collect": "Choose three areas from 1.1 to 2.8 cm² in tenths. For each area A, bracket the positive root of x² − A on [1, 2] in centimeters. Halve the interval three times. Keep the sign-changing half each time. If a midpoint is exact, use that point with half-width zero.",
+    "hold": "Use exact decimal products on paper. Record the midpoint and half-width of the remaining bracket after the third split.",
+    "calculate": "Compare both ends with 1.42 cm. Both below or at the limit support that case. A lower end above the limit rules it out. A bracket crossing the limit leaves it unresolved.",
+    "interpret": "All three upper endpoints must fit to support the whole set. If a case remains open, refine only that bracket before deciding.",
+    "check": "Squaring is increasing on the positive interval. Compare each required area directly with 1.42² = 2.0164 cm² and see what the three-step solver could not yet establish.",
+    "repeat": "Choose one new area just below the area threshold and one just above. Compare how many additional splits each needs.",
+    "limitation": "The interval bounds numerical error for this increasing function. Uncertain area data would require separate bounds."
+  },
+  "example": {
+    "course": "numerical",
+    "origin": "synthetic",
+    "rows": [
+      [
+        1.5,
+        1.1875,
+        0.0625
+      ],
+      [
+        1.8,
+        1.3125,
+        0.0625
+      ],
+      [
+        2,
+        1.4375,
+        0.0625
+      ]
+    ],
+    "expected": [
+      1.375,
+      1.5
+    ],
+    "outcome": "open",
+    "note": "The largest area fits the squared limit. Three bisections alone leave its side between 1.375 and 1.5 cm."
+  }
+}

@@ -6,6 +6,19 @@ export default {
   question:'How does a wing acquire drag from producing lift even if each two-dimensional section is modeled without drag?',
   goals:['Relate spanwise variation of circulation to a trailing wake.','Estimate lift-curve slope and induced drag with a declared loading model.','Compare changes in span, area and loading on a fixed-lift basis.'],
   needs:['Section lift from circulation and the thin airfoil slope.','Small-angle projections and force coefficients.'],workshop:'10-02',
+  onPaper: {
+    after:"Use a solvable spanwise distribution",
+    title:"Does the wing root see the same bending moment?",
+    ask:"A wing of full span 4.00 m carries 600 N total upward lift. The elliptical line load on the right half is w(y) = w₀√[1 − (y/s)²], with s the semispan and y measured outboard from the root. Both halves are symmetric. Compare the bending moment magnitude at the right root with uniform lift per span at the same total lift. Which distribution satisfies a simulated balance limit of 270 N·m? Ignore weight and all other loads.",
+    steps:[
+      {text:"Each half carries 300 N. Use u = y/s and the area of a quarter unit circle to normalize the elliptical distribution.",
+        math:"300=w_0s\\int_0^1\\sqrt{1-u^2}\\,du=w_0s\\frac{\\pi}{4}"},
+      {text:"Take the first moment about the root. Set s = 2.00 m and use 1 − u² as the integration variable.",
+        math:"M_e=w_0s^2\\int_0^1u\\sqrt{1-u^2}\\,du=\\frac{w_0s^2}{3}=\\frac{800}{\\pi}\\ \\mathrm{N\\,m}"},
+      {text:"The elliptical load gives about 254.6 N·m and passes. A uniform load places 300 N at the semispan midpoint, producing 300 N·m and missing the limit."},
+    ],
+    verify:"The effective arm for the ellipse is 4s/(3π), about 0.849 m. It lies inboard of the uniform-load arm of 1.00 m, as expected from the larger lift near the root.",
+  },
   sections:[
     s('Continue the vortices into the wake',
       t('A two-dimensional section assumes the same loading indefinitely along the span. On an isolated finite wing the pressure difference tends to zero at a free tip. The bound circulation changes along the span and a trailing sheet of vorticity extends downstream.'),

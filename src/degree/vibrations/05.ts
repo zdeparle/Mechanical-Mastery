@@ -39,6 +39,17 @@ export default {
         {text:'The exact strict threshold is δ > 2g/(2π × 12)². This is approximately 3.451 mm.'},
         {text:'At exact equality the ratio is one. Meaningful isolation needs additional margin, which may demand still more travel.'},
       ],check:'The damping ratio does not move this particular crossover. It does change how far below one the response lies.'},
+    {
+      title:"Can an actuator hold an isolated table still?",
+      prompt:"A moving base drives a 4.00 kg table through a spring of 8000 N/m and a parallel damper of 200 N·s/m. Base displacement is 0.500 cos(30t) mm. A separate actuator pushes the table along the same axis with arbitrary phase, up to 4.50 N peak at 30 rad/s. Find the smallest possible steady absolute motion. Can it stay below 0.060 mm peak?",
+      steps:[
+        {text:"Use peak displacement phasors X for the table and Y for the base. Take the base as phase reference. The actuator force F adds to the force transmitted by the moving ends of the spring and damper.",math:"(k-m\\Omega^2+ic\\Omega)X=(k+ic\\Omega)Y+F"},
+        {text:"The right-hand base term is 4 + 3i N. Complete cancellation would take 5.00 N. For any smaller available force, choose its direction opposite the entire base term."},
+        {text:"Using the full 4.50 N leaves 0.500 N peak. Divide by the magnitude of dynamic stiffness to find the motion that even this choice cannot remove.",math:"|X|_{\\min}=\\frac{0.500}{\\sqrt{4400^2+6000^2}}\\ \\mathrm m\\approx0.0672\\ \\mathrm{mm}"},
+        {text:"The table exceeds the requested travel limit. A phase adjustment alone cannot achieve it with this force bound."},
+      ],
+      check:"The best actuator phasor is −3.60 − 2.70i N. Adding it to 4 + 3i gives 0.40 + 0.30i N, confirming the residual. The calculation concerns absolute motion, so a probe spanning the spring would read a different quantity.",
+    },
   ],
   practice:[
     {kind:'number',label:'Relative motion amplitude',unit:'mm',value:3,abs:0.005,slips:[

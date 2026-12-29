@@ -45,6 +45,17 @@ export default {
         {text:'The equivalent load is the cube root, 1.533 kN. An arithmetic average gives only 1.20 kN.'},
         {text:'The high-load contribution is 2.70 out of 3.60, or 75% of the calculated damage.'},
       ],check:'Ten percent of operating time can dominate the modeled damage. Replacing the measured duty with its mean force loses this effect.'},
+    {
+      title:"Two duty histograms without a common clock",
+      prompt:"During every repeated hour a ball bearing runs for 30 min at 200 rpm and 30 min at 800 rpm. A separate load record shows 30 min at 1 kN and 30 min at 3 kN, with no timing information linking the records. These are equivalent dynamic loads. Use C = 15 kN, exponent 3, basic life of one million times (C/P)³ revolutions and linear usage accumulation. Do the two records establish a basic rating life of at least 10,000 h? What overlap between high load and high speed is permissible?",
+      steps:[
+        {text:"Let t be the minutes at both high speed and high load. From the two half-hour totals, each mixed condition lasts 30 − t minutes. The low-speed, low-load condition lasts t minutes. Any t from 0 to 30 is possible.",math:"\\begin{array}{c|cc}\\text{minutes}&1\\ \\mathrm{kN}&3\\ \\mathrm{kN}\\\\ \\hline 200\\ \\mathrm{rpm}&t&30-t\\\\800\\ \\mathrm{rpm}&30-t&t\\end{array}"},
+        {text:"Multiply the revolutions in each cell by the cube of its load in kN. Pairing one more minute of high speed with high load adds (800 − 200)(27 − 1) = 15,600 to that weighted sum.",math:"D_{\\rm hour}=\\frac{186000+15600t}{10^6(15)^3}"},
+        {text:"The hourly usage may be at most 1/10,000. This sets an upper bound of about 9.71 min on the overlap.",math:"186000+15600t\\le337500\\qquad\\Rightarrow\\qquad t\\le151500/15600\\ \\mathrm{min}"},
+        {text:"No timing record establishes that bound. The separate histograms therefore cannot confirm the target. A synchronized measurement of overlap would resolve this particular uncertainty."},
+      ],
+      check:"At zero overlap the basic life is about 18,145 h. At full overlap it falls to about 5,161 h. Both schedules have exactly 30,000 revolutions per hour, so average speed alone cannot distinguish them.",
+    },
   ],
   practice:[
     {kind:'number',label:'Basic life',unit:'h',value:5000,abs:1,slips:[

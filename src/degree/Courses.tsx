@@ -24,17 +24,26 @@ import {shortDate} from '../core/route'
 import {StudyRecord} from './StudyRecord'
 import {reviews} from './reviews'
 import {sheetPath} from './review/plan'
-import {recordPath} from './record/path'
+import {recordPath,recentSubject} from './record/path'
+import {chosenWeek,planPath} from './advising/path'
 import {readTerm,termUrl} from './term'
+import {termReviews} from './termReview'
+import {fieldNotes} from './field'
+import {FieldLink} from './field/Launch'
+import {PaperSet} from './PaperSet'
+import {TermLaunch} from './termReview/Launch'
 import {TermPlan} from './TermPlan'
 import {derivations,deriveAt} from './derivations'
 import {formulaPath} from './algebra/record'
 import './course.css'
 
 import {recallPath} from './recall/record'
+const FieldNotes=lazy(()=>import('./field/FieldNotes'))
+const TermDesign=lazy(()=>import('./termReview/DesignPage'))
 const Recall=lazy(()=>import('./recall/Recall'))
 const StudySheet=lazy(()=>import('./review/Review'))
 const RecordPage=lazy(()=>import('./record/Record'))
+const StudyPlan=lazy(()=>import('./advising/StudyPlan'))
 const Notebook=lazy(()=>import('./project/Notebook'))
 const PairReader=lazy(()=>import('./connections/PairReader'))
 const Readiness=lazy(()=>import('./entry/Readiness'))
@@ -143,7 +152,7 @@ function ExtendedList({course}:{course?:string}){
 }
 function Outline({course:c}:{course:Course}){
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
-  const check=rows.find(row=>row.onPaper)
+  const checks=rows.filter(row=>row.onPaper)
   const formulae=derivations.filter(row=>row.course===c.id)
   return <article className="page degree flow">
     <Back href="/courses">All courses</Back>
@@ -155,6 +164,7 @@ function Outline({course:c}:{course:Course}){
         <Link href={entryPath(c.id)}>Check prerequisites</Link>
         <Link href={href(c.id,'01')}>Start week 1</Link>
         <Link href={recordPath(c.id)}>Course record</Link>
+        <Link href={planPath(c.id)}>Study plan</Link>
         <Link href="#connections">Across courses</Link>
         {reviews.some(r=>r.course===c.id)&&<Link href={sheetPath(c.id)}>Study sheet</Link>}
       </div>
@@ -169,6 +179,7 @@ function Outline({course:c}:{course:Course}){
         {isDesign(c.id)&&<Link href={fromLesson(c.id,'01')}>Senior design notebook</Link>}
         {!!formulae.length&&<Link href="#derivations">Derive a formula</Link>}
         {investigations.some(r=>r.course===c.id)&&<Link href="#investigations">Data investigations</Link>}
+        {!!checks.length&&<Link href="#paper-checks">Try it on paper</Link>}
         {extended.some(r=>r.course===c.id)&&<Link href="#extended">Extended problems</Link>}
         {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
         <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
@@ -188,13 +199,8 @@ function Outline({course:c}:{course:Course}){
         })}</ol>:<p>This course is in preparation. You can study the open weeks from the course index.</p>}
       </section>
     </div>
-    {check&&<section className="head-rule stack">
-      <Tag>Try it on paper</Tag>
-      <Link className="term-line" href={href(c.id,check.id)+'#on-paper'}>
-        <span className="mono">Week {check.id}</span>
-        <strong>{check.onPaper}</strong><ArrowRight size={18} aria-hidden/>
-      </Link>
-    </section>}
+    <FieldLink course={c.id}/>
+    {!!checks.length&&<PaperSet key={c.id} course={c} rows={checks}/>}
     {!!formulae.length&&<section id="derivations" className="head-rule stack">
       <Tag>Symbolic practice</Tag>
       <h2>Derive a formula</h2>
@@ -207,11 +213,13 @@ function Outline({course:c}:{course:Course}){
     <Connections id={c.id}/>
     <CaseList course={c.id}/>
     <ExtendedList course={c.id}/>
+    <div className="head-rule"><TermLaunch term={c.term}/></div>
     <CoursePapers course={c.id}/>
   </article>
 }
 
 function Sequence(){
+  const recent=recentSubject(useVault())
   const seed=(useRoute().query.get('find')??'').slice(0,120)
   const [term,search]=useState(seed)
   const [limit,show]=useState(10)
@@ -241,7 +249,7 @@ function Sequence(){
           {deriveAt(c.id,'01')&&<Link href={href(c.id,'01')+'#derive'} aria-label={'Derive a formula in '+c.title}>Derive a formula</Link>}</div></>}
       </div>
     })}</section>
-    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href={recallPath}>Practice from memory</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
+    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href={planPath(recent?.id??a.id)}>Plan my study</Link><Link href={recallPath}>Practice from memory</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
@@ -271,6 +279,7 @@ function Sequence(){
               const contents=<><span className="stack-tight"><strong>{c.title}</strong><small>{c.question}</small></span><small className="mono">{label(n)}</small>{!!n&&<ArrowUpRight size={18}/>}</>
               return <li key={c.id}>{n?<Link className="term-line subject-line" href={href(c.id)}>{contents}</Link>:<div className="term-line subject-line">{contents}</div>}</li>
             })}</ul>
+            {!q&&<TermLaunch term={i+1} compact/>}
           </section>
         })}
         {!found.length&&<div className="head-rule stack"><p>No subject matches that search. Try a broader term such as “energy”.</p><button className="link" onClick={()=>search('')}>Show the full index</button></div>}
@@ -292,7 +301,11 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const {query}=useRoute()
   const sheet=mode==='review'?reviews.find(r=>r.course===id):undefined
   const record=!!id&&!mode&&query.get('view')==='record'
+  const plan=!!id&&!mode&&query.get('view')==='plan'
+  const goal=chosenWeek(query)
   const recall=id==='recall'&&!mode
+  const field=mode==='field-notes'?fieldNotes.find(r=>r.course===id):undefined
+  const design=mode==='design'?termReviews.find(r=>id==='term-'+r.term):undefined
   const notebook=id==='senior-design'&&!mode
   const timetable=!id&&!mode&&query.has('term')
   const {term,week}=readTerm(query)
@@ -302,10 +315,13 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
   const connection=pairedProblems.find(r=>r.to===id&&mode==='from-'+r.from)
   const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
-  useEffect(()=>{document.title=[sheet?'Study sheet':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet])
+  useEffect(()=>{document.title=[sheet?'Study sheet':plan&&c?'Study plan':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:field?.title??design?.title??connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet,plan,design,field])
   if(sheet&&c)return <Suspense fallback={<Loader label="Opening the study sheet…"/>}><StudySheet key={c.id} course={c} library={sheet}/></Suspense>
+  if(plan&&c)return <Suspense fallback={<Loader label="Opening your study plan…"/>}><StudyPlan key={c.id} course={c} week={goal}/></Suspense>
   if(record&&c)return <Suspense fallback={<Loader label="Opening your course record…"/>}><RecordPage key={c.id} course={c}/></Suspense>
   if(recall)return <Suspense fallback={<Loader label="Opening your review schedule…"/>}><Recall/></Suspense>
+  if(field&&c)return <Suspense fallback={<Loader label="Opening field notes…"/>}><FieldNotes key={field.course} live={field}/></Suspense>
+  if(design)return <Suspense fallback={<Loader label="Opening the design review…"/>}><TermDesign key={design.term} live={design}/></Suspense>
   if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>
   if(timetable)return <TermPlan term={term} week={week}/>
   if(!id&&!mode)return <Sequence/>

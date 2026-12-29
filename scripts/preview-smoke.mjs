@@ -52,7 +52,7 @@ async function page(){
 }
 async function api(p,body){
   return await p.evaluate(async body=>{
-    const r=await fetch('/api/workspace',{method:body?'POST':'GET',cache:'no-store',credentials:'same-origin',
+    const r=await fetch('/api/workspace',{method:body?'POST':'GET',cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(25000),
       ...(body?{headers:{'X-Workshop-Request':'1','Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
     const data=await r.json().catch(()=>({}))
     return {ok:r.ok,status:r.status,code:data.code==='unavailable'?'unavailable':'',mode:data.mode,user:data.user?.id,
@@ -176,11 +176,28 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:156,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={fieldNotes:34,fieldRows:128,observedNotes:7,paperNotes:16,simulationNotes:11,paperChecks:136,termReviews:8,termDesignQuestions:59,workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:156,courseExamples:1456,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
   await capture(a,'log')
+  stage='statics plan and worked cable check'
+  await a.goto('/courses/statics?view=plan&week=7')
+  const bracePath=a.locator('.advice-action .primary[href="/courses/statics/07"]')
+  await bracePath.waitFor()
+  await capture(a,'statics-plan')
+  await bracePath.press('Enter')
+  const brace=a.locator('article.reader #example-3')
+  await brace.getByRole('heading',{name:'Can one cable brace handle reversing side load?'}).waitFor()
+  await brace.locator(':scope > details > summary').press('Enter')
+  await brace.locator('details .inkline').filter({hasText:'5.25 kN'}).waitFor()
+  await brace.evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
+  await capture(a,'cable')
+  await a.goto('/courses/statics#paper-checks')
+  await btn(a,'Prepare printouts').click()
+  await btn(a,'Print worked notes').waitFor()
+  await btn(a,'Print four problems').waitFor()
+  console.log('Opened a chosen week, checked a cable under load reversal and prepared the separate paper sets')
   stage='public routes'
   await a.goto('/#/tools')
   await a.waitForURL('**/tools')
@@ -792,6 +809,42 @@ try{
     await bar.locator('.checked-conversion').filter({hasText:'600 με'}).waitFor()
     await bar.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
     await capture(a,'strain')
+    stage='private field readings'
+    const stripe='/courses/calc2/field-notes'
+    const firstIdea='The number of turns will matter.'
+    await a.goto(stripe)
+    await a.locator('#prediction textarea').fill(firstIdea)
+    for(const [i,rise] of [3,-3,3,-3].entries()){
+      await a.locator('#grid-a-'+i+'-0').fill(String(rise))
+      await a.locator('#grid-a-'+i+'-2').fill('1.25')
+    }
+    await a.getByRole('button',{name:'Compare set A'}).click()
+    await a.locator('[data-grid=a] [role=region] .fn-ruling').filter({hasText:'Outside the limit'}).waitFor()
+    await a.locator('#grid-a-0-0').fill('0')
+    await a.locator('#grid-a-0-2').fill('1')
+    await a.locator('#prediction textarea').fill('Only inclined runs add length.')
+    await a.getByRole('button',{name:'Compare set A'}).click()
+    await a.locator('[data-grid=a] [role=region] .fn-ruling').filter({hasText:'Within the limit'}).waitFor()
+    await a.locator('#argument textarea').fill('Three slopes give a length of 19 grid steps.')
+    await a.locator('#set-b summary').first().click()
+    await a.locator('#grid-b-0-0').fill('-')
+    stage='private term review'
+    const signReview='/courses/term-1/design'
+    const decisionA='Review the band of available kinetic energy.'
+    await a.goto(signReview)
+    await a.locator('#A1 input').fill('10 mrad')
+    await a.locator('#A2 input').fill('0.02452822 J')
+    await a.locator('#A3 input').fill('56.9222 mJ')
+    await a.locator('#A4 input[value="1"]').check()
+    await a.locator('#main-argument textarea').fill(decisionA)
+    await a.getByRole('button',{name:'Check part A',exact:true}).click()
+    await a.locator('#main-argument .case-result').filter({hasText:'3 of 4'}).waitFor()
+    await a.locator('#A1 input').fill('0.02 rad')
+    await a.locator('#main-argument textarea').fill('Both limits matter.')
+    await a.getByRole('button',{name:'Recheck part A',exact:true}).click()
+    await a.locator('#main-argument .case-result').filter({hasText:'4 of 4'}).waitFor()
+    await a.getByRole('button',{name:'Hint for B1',exact:true}).click()
+    await a.locator('#B1 input').fill('1.496 rad')
     stage='private cross-course answers'
     const dosingPair='/courses/thermo/from-calc2'
     await a.goto(dosingPair)
@@ -964,6 +1017,28 @@ try{
     await savedQuestion.locator('summary').press('Enter')
     if(await savedQuestion.getByRole('textbox').inputValue()!==scratch)throw Error('study notes transfer')
     console.log('Recovered the exact panel count, study notes and marked question with the answer hidden')
+    stage='verified field readings'
+    await b.goto(stripe)
+    const current=b.locator('[data-grid=a] [role=region] .fn-ruling')
+    await current.filter({hasText:'Within the limit'}).waitFor()
+    if(!(await current.innerText()).includes('19 grid steps'))throw Error('field recomputation')
+    if(await b.locator('#argument textarea').inputValue()!=='Three slopes give a length of 19 grid steps.')throw Error('field argument')
+    if(await b.locator('#grid-b-0-0').inputValue()!=='-'||await b.locator('[data-grid=b] [role=region]').count())throw Error('field draft')
+    await b.locator('[data-grid=a] .fn-copy summary').click()
+    await b.locator('[data-grid=a] .fn-copy .fn-writing').filter({hasText:firstIdea}).waitFor()
+    await b.locator('[data-grid=a] .fn-copy .fn-ruling').filter({hasText:'Outside the limit'}).waitFor()
+    await b.locator('#set-a').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(b,'field-notes')
+    console.log('Recovered the first prediction, revised calculation and a separate unfinished set of field readings')
+    stage='verified term review'
+    await b.goto(signReview)
+    await b.locator('#main-argument .case-result').filter({hasText:'4 of 4'}).waitFor()
+    await b.locator('#main-argument summary').filter({hasText:'3 of 4 correct without help'}).press('Enter')
+    await b.locator('#main-argument .case-entry').filter({hasText:decisionA}).waitFor()
+    if(await b.locator('#A1 input').inputValue()!=='0.02 rad'||await b.locator('#main-argument textarea').inputValue()!=='Both limits matter.')throw Error('term review revision')
+    await b.locator('#B1 p').filter({hasText:'Hint.'}).waitFor()
+    if(await b.locator('#B1 input').inputValue()!=='1.496 rad'||await b.locator('#comparison').count())throw Error('term review draft')
+    console.log('Recovered the term review, first argument, correction and guided draft on a second device')
     stage='verified cross-course answers'
     await b.goto(dosingPair)
     await b.locator('#setup').filter({hasText:'2 of 2 checked · 1 correct'}).waitFor()
@@ -1122,6 +1197,11 @@ try{
   // only the failing script line for diagnosis on this machine and in CI.
   const step=String(e.stack??'').match(/preview-smoke\.mjs:(\d+):\d+/)?.[1]
   console.error(local?'Local check interrupted during':'Hosted check interrupted during',stage,'·',e.name,step?'· line '+step:'')
+  if(local&&e.name==='TimeoutError'){
+    // Record only actionability flags. Keep navigation, account and form data out.
+    const causes=['not visible','not enabled','not stable','intercepts pointer events','was detached','waiting for locator','waiting for getByRole','waiting for scheduled navigations']
+    console.error('Local action checks',causes.filter(c=>String(e.message).includes(c)).join(', ')||'inconclusive')
+  }
   process.exitCode=1
 }finally{
   if(created){
@@ -1144,9 +1224,19 @@ try{
     if(!deleted){console.error('Temporary account cleanup needs verification');process.exitCode=1}
     else{
       console.log('Temporary account deleted')
-      for(const p of accounts){
-        const s=await api(p).catch(()=>null)
-        if(!s?.ok||s.user){console.error('A browser still reports an active account');process.exitCode=1}
+      // Use each context's own cookie jar without relying on a background
+      // tab or its service worker to process one last fetch after deletion.
+      for(const [index,p] of accounts.entries()){
+        try{
+          const r=await p.context().request.get('/api/workspace',{maxRedirects:0,timeout:25000})
+          const s=await r.json()
+          if(r.status()!==200||!r.headers()['cache-control']?.includes('no-store')||
+            s.mode!==(local?'local':'private')||s.user!==null)throw Error('not a guest')
+          console.log('Confirmed guest access after deletion in browser',index+1)
+        }catch{
+          console.error('Could not confirm sign-out in browser',index+1)
+          process.exitCode=1
+        }
       }
     }
   }

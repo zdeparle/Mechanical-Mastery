@@ -7,6 +7,19 @@ export default {
   question:'A plant discards equal rates of heat through a warm water pipe and a hot exhaust stack. Which stream offers more opportunity to recover work?',
   goals:['Define a reference environment and calculate physical flow exergy.','Locate destroyed work potential from entropy generation.','Distinguish heat from a reservoir from heat recovered as a stream cools.'],
   needs:['Entropy balance for a steady control volume.','Absolute temperature, specific heat and enthalpy.'],workshop:'09-04',
+  onPaper: {
+    after:"Follow the source temperature as it falls",
+    title:"Does the evaporator have to follow the falling temperature?",
+    ask:"A steady refrigerator cools a liquid stream from 300 K to 250 K at ambient pressure. Its heat capacity rate is 2.00 kW/K. The surroundings at 300 K receive all rejected heat. Could 15.0 kW of shaft power suffice in principle? Compare ideal stages tracking the liquid temperature with a single evaporator held at 250 K. Neglect speed and height changes. Use limiting reversible cycles and no phase change of the liquid.",
+    steps:[
+      {text:"The liquid loses 100 kW of enthalpy. With evaporator temperatures following the stream, heat can cross at an arbitrarily small temperature difference. In that limit the minimum work equals the stream’s exergy increase.",
+        math:"\\dot W_{\\min}=2[(250-300)-300\\ln(250/300)]\\approx9.39\\ \\mathrm{kW}"},
+      {text:"A single 250 K evaporator receives the full 100 kW there. To expel at least the same entropy at 300 K the cycle must reject at least 300/250 times that heat rate. The difference comes from the shaft.",
+        math:"\\dot W_{\\rm fixed}\\ge100(300/250-1)=20.0\\ \\mathrm{kW}"},
+      {text:"The 15.0 kW budget permits ideal staging and rules out the fixed evaporator. Heat transfer across the temperature gap between the stream and the fixed evaporator destroys work potential."},
+    ],
+    verify:"The fixed evaporator receives 100/250 = 0.400 kW/K of entropy while the liquid loses about 0.36464 kW/K. Multiplying the difference by 300 K gives 10.61 kW of destruction, the gap between the two limits.",
+  },
   sections:[
     s('Choose a reference environment',
       t('A tank of water at room temperature contains internal energy. Its temperature alone gives no way to drive a heat engine rejecting to that same room. Exergy measures the maximum useful work as a system reaches equilibrium with a specified environment through ideal reversible processes.'),

@@ -1,0 +1,81 @@
+.field-notes :is(header,section,.flow,.stack,.fn-copy,.fn-repeat,.fn-sample,form){min-width:0;overflow-wrap:anywhere}
+.field-notes header .lead{max-width:63ch}
+.field-notes h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
+.field-notes nav a{width:fit-content}
+.field-notes nav a,.field-notes summary{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--rule)}
+.field-notes summary{font-weight:600;cursor:pointer;padding-block:.6rem}
+.field-notes details[open] summary{margin-bottom:.6rem}
+.field-notes summary::marker{color:var(--oxide)}
+.fn-rule,.fn-ruling{display:flex;align-items:baseline;gap:.6rem 1.5rem;flex-wrap:wrap;padding-block:.7rem;border-block:1px solid var(--rule)}
+.fn-rule strong,.fn-ruling span{font:500 1rem/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.fn-rule .mini{color:var(--oxide)}
+.field-notes .field{display:grid;gap:.5rem;min-width:0}
+.field-notes .field textarea{max-inline-size:100%;resize:vertical}
+.fn-writing{white-space:pre-wrap}
+.field-notes form{container-type:inline-size}
+.fn-editor{display:grid;align-items:end;gap:.65rem .85rem;min-width:0}
+.fn-columns,.fn-line{display:contents}
+.fn-columns>*{font-size:.89rem;line-height:1.36;min-width:0}
+.fn-columns small,.fn-reading small{display:block;color:var(--gray);line-height:1.35;font-size:.8rem;margin-top:.24rem}
+.fn-line>b{align-self:center;text-align:center;font:500 .89rem/1.2 var(--mono);color:var(--gray)}
+.fn-reading{min-width:0;align-self:stretch;display:flex;align-items:center}
+.fn-line>b span,.fn-reading>span:first-child,.fn-reading small{display:none}
+.fn-reading input[type=text]{font:500 1rem/1.5 var(--mono);padding:.55rem .6rem;height:2.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.fn-reading input[aria-invalid=true]{border:2px solid var(--oxide)}
+.fn-reading .fn-constant{width:100%;text-align:right;font-variant-numeric:tabular-nums;line-height:1.3;padding-inline:.4rem}
+.fn-warning,.fn-checks{border-left:3px solid var(--accent);padding-inline-start:.9rem}
+.fn-warning{color:var(--oxide)}
+.fn-result .fn-ruling b{font-size:1.1rem}
+.fn-pair{padding:1rem 1.2rem;background:var(--wash);font-variant-numeric:tabular-nums}
+.fn-repeat{border-top:1px solid var(--rule);padding-top:.5rem}
+.fn-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;font-variant-numeric:tabular-nums}
+.fn-table caption{text-align:left;font-weight:650;padding-block:.4rem .65rem}
+.fn-table :is(th,td){text-align:right;line-height:1.33;padding:.58rem .36rem;border-block-end:1px solid var(--rule);overflow-wrap:anywhere}
+.fn-table thead th{vertical-align:bottom;border-block:1px solid var(--ink);font-size:.86rem}
+.fn-table th:first-child{text-align:left;width:3.1rem}
+.fn-table tbody th{color:var(--gray);font-weight:500}
+.fn-limits{margin:0}.fn-limits>div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:.35rem 0;gap:1rem}
+.fn-limits dd{margin:0;text-align:right}
+@container (max-width:38rem){
+  .fn-editor{display:block}
+  .fn-columns{display:none}
+  .fn-line{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--rule);padding-block:.9rem}
+  .fn-line>b{text-align:left;color:var(--oxide)}
+  .fn-line>b span{display:inline}
+  .fn-reading>span:first-child,.fn-reading small{display:block}
+  .fn-reading{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:.7rem;align-items:center;line-height:1.35}
+  .fn-reading>span:first-child{align-self:end}
+  .fn-reading small{grid-column:1;align-self:start}
+  .fn-reading input[type=text],.fn-reading .fn-constant{grid-column:2;grid-row:1/3}
+}
+@media screen and (max-width:720px){
+  .fn-table:not(.fn-values){display:block}
+  .fn-table:not(.fn-values) thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .fn-table:not(.fn-values) :is(tbody,caption,tr){display:block}
+  .fn-table:not(.fn-values) tbody th{display:block;width:100%;color:var(--oxide);text-align:left;border-bottom-color:var(--ink)}
+  .fn-table:not(.fn-values) tbody th::before{content:"Row "}
+  .fn-table:not(.fn-values) td{display:flex;gap:.65rem;justify-content:space-between}
+  .fn-table:not(.fn-values) td::before{content:attr(data-label);max-width:62%;text-align:left}
+}
+@media print{
+  .fn-print{font:10pt/1.3 Inter,Arial,sans-serif}
+  .fn-print .study-print-line{gap:1rem;margin-bottom:7pt}
+  .fn-print .study-print-line span{white-space:nowrap}
+  .fn-print .study-print-course{margin-top:5pt}
+  .fn-print h1{font-size:20pt;line-height:1.12}
+  .fn-print h2{font-size:13pt}
+  .fn-print section{margin-top:8pt;padding-top:7pt}
+  .fn-print .stack,.fn-print .stack-tight{display:block}
+  .fn-print p{margin:3pt 0;max-width:none}
+  .fn-print .inkline{border:none;padding:0}
+  .fn-print .inkline small{display:none}
+  .fn-print .fn-limits{font-size:9pt}
+  .fn-print .fn-limits>div{padding-block:1.2pt}
+  .fn-print section:first-of-type .study-print-lines i{height:14pt}
+  .fn-print .fn-table{font-size:9pt}
+  .fn-print .fn-table caption{padding:4pt 0}
+  .fn-print .fn-table :is(th,td){padding:3pt;height:17pt;color:black;font-size:9pt}
+  .fn-print .fn-table th:first-child{width:28pt}
+  .fn-print .fn-second{break-before:page;border:0;margin:0;padding-top:4mm}
+  .fn-print .study-print-lines i{height:16pt}
+}

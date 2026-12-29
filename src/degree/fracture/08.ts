@@ -43,6 +43,16 @@ export default {
         {text:'For an accessible flaw, both miss with probability 0.05². Weighting by 0.90 adds 0.00225.'},
         {text:'The combined miss probability is 0.10225, or 10.225%. A single pass misses 0.10 + 0.90(0.05) = 0.145 of flaws on average. After one miss, the chance of inaccessibility is already 0.10/0.145 ≈ 69%. The second-pass miss rate in that group is much higher than 0.145. Squaring 0.145 would give only 0.0210.'},
       ],check:'Adding more identical passes cannot remove the 10% inaccessible branch. A second procedure with different access could change it.'},
+    {
+      title:"Can two inspection rates justify a combined claim?",
+      prompt:"For a specified flaw class on the same synthetic population, methods A and B detect 85% and 90% respectively. Treat these rates as exact. There are no paired results. A review asks whether applying both methods could guarantee a combined miss probability no greater than 2% for this class. What information would settle the claim?",
+      steps:[
+        {text:"Among 1000 flawed pieces, A misses 150 and B misses 100 in proportion to the stated rates. The combined miss event is the overlap of those two groups.",math:"P(M_A)=0.15,\\qquad P(M_B)=0.10"},
+        {text:"The groups could be disjoint. Equally, every piece missed by B could also be missed by A. Both arrangements preserve the individual rates.",math:"0\\le P(M_A\\cap M_B)\\le0.10"},
+        {text:"The proposed limit depends on B’s performance specifically among flaws missed by A. A paired study must preserve those cases and establish an upper bound on that conditional miss rate.",math:"P(M_B\\mid M_A)\\le\\frac{0.02}{0.15}=\\frac{2}{15}\\approx13.33\\%"},
+      ],
+      check:"Independent misses would give only 1.50% combined. Shared access restrictions could yield 10% with the very same individual detection rates. The separate rates alone cannot support the 2% guarantee.",
+    },
   ],
   practice:[
     {kind:'number',label:'Expected misses',unit:'misses',value:12,abs:0.02,slips:[

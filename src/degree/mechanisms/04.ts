@@ -46,6 +46,17 @@ export default {
         {text:'The normal force is 80/cos 25° = 88.27 N. Its transverse component is 80 tan 25° = 37.30 N.'},
         {text:'The guide supplies the opposite transverse reaction for a straight translating follower.'},
       ],check:'Resolving the two perpendicular components back into a magnitude gives 88.27 N.'},
+    {
+      title:"Can braking the cam lift the follower clear?",
+      prompt:"A horizontal centered roller follower rises 24 mm over β = π/2 rad by the cycloidal law s = h[u − sin(2πu)/(2π)], with u the fraction of rise angle. At u = 0.50 the cam still turns forward but its angular acceleration is −800 rad/s². The follower mass is 0.75 kg, the prime radius is 44 mm and a constant 16 N force pulls inward. Ignore friction. Can this single-sided cam maintain contact at that instant? Find the local lower bound on angular acceleration for nonnegative contact force.",
+      steps:[
+        {text:"Differentiate with respect to cam angle first. Halfway through the rise, the lift is 12 mm and the slope is largest. The second derivative with respect to angle vanishes.",math:"s_\\theta=\\frac{h}{\\beta}(1-\\cos2\\pi u)=\\frac{0.048}{\\pi/2}\\ \\mathrm{m/rad},\\qquad s_{\\theta\\theta}=0"},
+        {text:"Now differentiate with respect to time. The slowing shaft still calls for substantial inward acceleration. The instantaneous speed drops out here.",math:"a=s_{\\theta\\theta}\\omega^2+s_\\theta\\alpha\\approx-24.45\\ \\mathrm{m/s^2}"},
+        {text:"A positive axial component of cam force points outward. The requested motion needs about −2.33 N of axial cam force. The cam cannot pull, so contact cannot sustain this command.",math:"N\\cos\\phi=16+0.75a,\\qquad\\tan|\\phi|=\\frac{s_\\theta}{0.044+0.012}\\approx0.546"},
+        {text:"Set the required axial force to zero. The limiting acceleration is local to this angle. Other positions require the full speed term.",math:"\\alpha\\ge-\\frac{16}{0.75s_\\theta}\\approx-698.1\\ \\mathrm{rad/s^2}"},
+      ],
+      check:"With constant shaft speed at the same pose, acceleration would be zero. The pressure angle is about 28.62°, so a compressive normal force of 18.23 N would supply the needed 16 N axial component. The geometry is unchanged.",
+    },
   ],
   practice:[
     {kind:'number',label:'Peak follower speed',unit:'m/s',value:0.4,abs:0.001,slips:[

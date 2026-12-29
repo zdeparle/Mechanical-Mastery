@@ -44,6 +44,16 @@ export default {
         {text:'The higher stress multiplies rate by (120/80)⁴ = 5.0625. In 200 h it contributes 0.0002025.'},
         {text:'The shorter high-stress period produces slightly more secondary strain than the much longer low-stress period.'},
       ],check:'These contributions assume the rate law remains valid across the change. Transient response after a load change and tertiary creep are outside this estimate.'},
+    {
+      title:"How does a spring change the wear history?",
+      prompt:"A guided rubbing pad wears uniformly over 100 mm². Its spring supplies 300 N initially and loses 1000 N per millimeter of pad wear. Assume constant hardness 2000 N/mm² and a dimensionless wear coefficient of 0.000020. Apply the sliding wear law incrementally over 5 km, starting with zero wear. Does the predicted depth exceed 0.13 mm?",
+      steps:[
+        {text:"Write removed volume as contact area times depth h. With sliding distance s in millimeters, use the force still carried at each instant.",math:"100\\frac{dh}{ds}=\\frac{0.000020}{2000}(300-1000h)"},
+        {text:"Separate the variables. The no-contact depth is 0.300 mm. The remaining spring compression decays exponentially under this ideal law.",math:"\\frac{dh}{ds}=10^{-7}(0.300-h),\\qquad h(s)=0.300\\left(1-e^{-10^{-7}s}\\right)"},
+        {text:"At five million millimeters of travel the predicted depth stays below the limit. The pad still carries about 182 N, so the assumption of contact is consistent.",math:"h\\approx0.1180\\ \\mathrm{mm},\\qquad F\\approx181.96\\ \\mathrm N"},
+      ],
+      check:"Holding the initial 300 N throughout predicts 0.150 mm and reverses the decision. The constant-force result bounds wear from above only while spring unloading reduces force and the wear coefficient remains fixed.",
+    },
   ],
   practice:[
     {kind:'number',label:'Wear volume',unit:'mm³',value:4,abs:0.005,slips:[

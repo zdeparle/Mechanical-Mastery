@@ -43,6 +43,17 @@ export default {
         {text:'The shortened length is 8.4 mm, giving a ratio of 1.40. The fraction with just one engaged pair rises to 60%.'},
         {text:'At unchanged base-circle speed the time for one base pitch has not changed. More of that period depends on a single tooth pair carrying the load.'},
       ],check:'A value averaged over a tooth period should not be used to divide peak load equally among a fractional number of teeth.'},
+    {
+      title:"Where do the tooth surfaces stop sliding?",
+      prompt:"An external involute spur pair has 20 and 60 teeth, module 3 mm and standard center distance. The pinion turns counterclockwise at 120 rad/s. Let P be the pitch point, n a fixed unit vector along the line of action toward the end of contact, and t the result of rotating n counterclockwise by 90°. At two valid contacts, Q = P + qn with q = −4 mm and +5 mm. Find the signed velocity of the pinion surface relative to the gear along t at each position. Assume rigid teeth and maintained contact.",
+      steps:[
+        {text:"The pitch radii are 30 and 90 mm. The gear turns at −40 rad/s. The two rigid velocity fields agree at P, where each pitch speed is 3.60 m/s.",math:"\\omega_2=-120(20/60)=-40\\ \\mathrm{rad/s},\\qquad 120(0.030)=40(0.090)"},
+        {text:"Moving from P to Q changes each velocity by angular speed times q in the t direction. Subtract the two velocity fields. The common pitch velocity drops out.",math:"\\mathbf v_1(Q)-\\mathbf v_2(Q)=(\\omega_1-\\omega_2)q\\,\\mathbf t"},
+        {text:"Use q in meters. The slip reverses at the pitch point, even though neither angular velocity changes sign.",math:"v_{\\rm slide}(-4\\ \\mathrm{mm})=-0.640\\ \\mathrm{m/s},\\qquad v_{\\rm slide}(5\\ \\mathrm{mm})=+0.800\\ \\mathrm{m/s}"},
+        {text:"Constant speed ratio requires equal normal velocities where the teeth meet. Tangential speeds agree only at q = 0 for this pair."},
+      ],
+      check:"At +5 mm the pinion velocity gains +0.600 m/s along t relative to its pitch value, while the gear velocity changes by −0.200 m/s. Their difference is +0.800 m/s. The relative velocity has zero projection on n everywhere on this line.",
+    },
   ],
   practice:[
     {kind:'number',label:'Reference center distance',unit:'mm',value:105,abs:0.01,slips:[

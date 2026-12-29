@@ -1,0 +1,80 @@
+{
+  "activity": {
+    "course": "robotics",
+    "week": "11",
+    "companion": "02",
+    "title": "Clearance during a rotating sweep",
+    "origin": "paper",
+    "analysis": "bound",
+    "columns": [
+      {
+        "name": "Start angle",
+        "unit": "°",
+        "min": -120,
+        "max": 60,
+        "step": 60
+      },
+      {
+        "name": "End angle",
+        "unit": "°",
+        "min": -60,
+        "max": 120,
+        "step": 60
+      },
+      {
+        "name": "Peak nominal x",
+        "unit": "mm",
+        "min": 20,
+        "max": 40,
+        "step": 20
+      },
+      {
+        "name": "Base shift bound",
+        "unit": "mm",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "limit": 41,
+    "unit": "mm",
+    "size": 3,
+    "decision": "For one installed base with unknown shift, can the bounds establish whether the tip stays at x ≤ 41 mm throughout all three sweeps?",
+    "collect": "On paper use a 40 mm arm with point tip x = 40 cos θ in millimeters. Choose three distinct arcs from a smaller to a larger angle among −120°, −60°, 0°, 60° and 120°. Reset at the start of each arc.",
+    "hold": "The arm follows each indicated interval continuously. A common base shift adds between −2 and +2 mm to x throughout. Use the same base for all trials.",
+    "calculate": "Find the largest nominal x on each interval. Check both endpoints and 0° whenever included. Record that maximum with a 2 mm half-width. Compare the interval for the largest x with 41 mm.",
+    "interpret": "An upper endpoint at or below 41 mm establishes clearance. A lower endpoint above 41 mm establishes a miss. If the interval crosses the limit, the installed result is unknown. The permitted shifts include one that violates the limit.",
+    "check": "For a sweep from −60° to +60°, the endpoints both give 20 mm. At the middle the horizontal projection is the entire 40 mm arm. Try the same +2 mm shift on all three positions.",
+    "repeat": "On paper, tighten the shared shift bound to ±1 mm. Does a sweep through zero now meet the inclusive limit? Explain why repeating the same sweep cannot refine the base location.",
+    "limitation": "The plane checks one coordinate of a point tip. It says nothing about the rest of an arm, its width or other obstacles."
+  },
+  "example": {
+    "course": "robotics",
+    "origin": "synthetic",
+    "rows": [
+      [
+        -120,
+        -60,
+        20,
+        2
+      ],
+      [
+        -60,
+        60,
+        40,
+        2
+      ],
+      [
+        60,
+        120,
+        20,
+        2
+      ]
+    ],
+    "expected": [
+      38,
+      42
+    ],
+    "outcome": "open",
+    "note": "The shared shift can move the nominal 40 mm maximum to 42 mm. Measurements at the sweep endpoints alone would suggest far more room."
+  }
+}

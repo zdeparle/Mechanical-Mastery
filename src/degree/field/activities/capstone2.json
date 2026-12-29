@@ -1,0 +1,60 @@
+{
+  "activity": {
+    "course": "capstone2",
+    "week": "13",
+    "companion": "12",
+    "title": "Can a copied service record survive a replay?",
+    "origin": "observed",
+    "analysis": "error",
+    "columns": [
+      {
+        "name": "Source check total",
+        "unit": "points",
+        "min": 10,
+        "max": 90,
+        "step": 1
+      },
+      {
+        "name": "Copy check total",
+        "unit": "points",
+        "min": 0,
+        "max": 90,
+        "step": 1
+      }
+    ],
+    "limit": 0,
+    "unit": "points",
+    "size": 3,
+    "decision": "Can you reproduce three short, ordered service records after copying them to a fresh page?",
+    "collect": "Make three groups of four small tallies on paper. Each tally has one to nine strokes. Count the strokes in order and write the four digits. Copy only the digits to a separate part of the page. Keep the numbers anonymous.",
+    "hold": "Preserve row order and leading positions. Use weights 1, 2, 3 and 4 from left to right. Check both copies independently without using one total to compute the other.",
+    "calculate": "For each record multiply each digit by its position and add. Enter source and copy totals. Find the largest absolute difference.",
+    "interpret": "A disagreement requires direct comparison before using that copy. Agreement clears only this check. Compare the individual digits with the tallies before accepting a record.",
+    "check": "Swap two unequal neighboring digits in a spare copy. Its ordinary sum is unchanged, but the weighted total changes by the difference between those digits.",
+    "repeat": "Try two different test records, 3211 and 1311, and compare their weighted totals. Decide what stronger replay check would catch a collision.",
+    "limitation": "Weighted totals can coincide for different records. These digit counts exercise transcription and verification only. They do not establish that any source measurement was correct."
+  },
+  "example": {
+    "course": "capstone2",
+    "origin": "synthetic",
+    "rows": [
+      [
+        23,
+        23
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        19,
+        20
+      ]
+    ],
+    "expected": [
+      1
+    ],
+    "outcome": "outside",
+    "note": "The third row differs by one point. Compare its four positions directly. A one-point mismatch cannot identify a unique transcription error."
+  }
+}

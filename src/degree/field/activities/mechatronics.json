@@ -1,0 +1,70 @@
+{
+  "activity": {
+    "course": "mechatronics",
+    "week": "02",
+    "companion": "05",
+    "title": "How much pulse width can a count hide?",
+    "origin": "paper",
+    "analysis": "bound",
+    "columns": [
+      {
+        "name": "High samples",
+        "unit": "samples",
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "name": "Width midpoint",
+        "unit": "ms",
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      {
+        "name": "Half-width",
+        "unit": "ms",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "limit": 4.5,
+    "unit": "ms",
+    "size": 3,
+    "decision": "Can a 1 ms sampler establish that every pulse lasts at most 4.5 ms?",
+    "collect": "On paper make three short logs, each with a zero, a run of one to ten ones of your choice and a final zero. Each log covers one uninterrupted high pulse. Count the consecutive high samples n.",
+    "hold": "Sample at exact 1 ms intervals. The edges can occur anywhere between samples. Assume no additional pulses, missed samples or input filtering.",
+    "calculate": "The distance between the first and last high samples is n − 1 ms. The two outer zeros span n + 1 ms. Use these as conservative endpoints, giving midpoint n ms and half-width 1 ms.",
+    "interpret": "A lower endpoint above 4.5 ms proves at least one long pulse. If every upper endpoint is at most 4.5 ms, all pulses meet the limit. If neither test settles the question, leave it open.",
+    "check": "For four highs at 1, 2, 3 and 4 ms, try edges at 0.8 and 4.2 ms, then at 0.1 and 4.9 ms. Both traces have the same samples. Check the two durations.",
+    "repeat": "Write a fresh sequence at 0.5 ms spacing for both proposed pulses. Recompute the endpoints using the new spacing on paper.",
+    "limitation": "This bound assumes one contiguous pulse. An unseen low interval between samples could divide it into two separate events."
+  },
+  "example": {
+    "course": "mechatronics",
+    "origin": "synthetic",
+    "rows": [
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        1
+      ]
+    ],
+    "expected": [
+      3,
+      5
+    ],
+    "outcome": "open",
+    "note": "The largest pulse could be shorter or longer than 4.5 ms. A count of four highs does not give four milliseconds exactly."
+  }
+}

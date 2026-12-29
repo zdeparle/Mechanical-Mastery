@@ -16,6 +16,22 @@ export default {
     'Analyze the sign of a factored expression on consecutive intervals.',
     'Determine convergence of a basic improper integral.',
   ],
+  onPaper: {
+    after:"Ask how long the motion takes",
+    title:"Which reservoir drains first?",
+    ask:"Two test reservoirs start full at depth H = 0.90 m. At depth h the flared tank has horizontal area A₀(1 + h/H), with A₀ a positive area. A straight tank has the same initial volume and depth. Both discharge at volume rate A₀v√(h/H), where v = 0.050 m/s. Assume no inflow and use this law until empty. Compare their initial rates of level drop and their emptying times. Do the two comparisons agree?",
+    steps:[
+      {text:"An increment dh adds volume A(h) dh. Integrating the varying area gives the common initial volume and hence the straight tank’s constant area.",
+        math:"V_0=\\int_0^H A_0(1+h/H)\\,dh=\\tfrac32 A_0 H,\\quad A_{\\rm straight}=\\tfrac32 A_0"},
+      {text:"Balance the volume change against outflow. At full depth the flared tank drops at 0.025 m/s and the straight one at about 0.033 m/s.",
+        math:"A(h)\\dot h=-A_0v\\sqrt{h/H}"},
+      {text:"Separate and reverse the falling limits. With u = h/H both time integrals have an integrable singularity at zero.",
+        math:"T_{\\rm flare}=\\frac H v\\int_0^1\\frac{1+u}{\\sqrt u}\\,du=18(2+2/3)\\ \\mathrm s=48\\ \\mathrm s"},
+      {text:"The straight tank takes 54 s. The flare starts slower but has less water to expel through the low-flow part of the run.",
+        math:"T_{\\rm straight}=\\frac{3H}{2v}\\int_0^1 u^{-1/2}\\,du"},
+    ],
+    verify:"With constant volume flow both times would agree because both initial volumes match. Here the area difference changes sign halfway down. At equal distances above and below that depth the lower slice carries more time per unit volume.",
+  },
   sections: [
     {
       title: 'Check for stationary states before dividing',

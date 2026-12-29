@@ -1,0 +1,64 @@
+{
+  "activity": {
+    "course": "statistics",
+    "week": "09",
+    "companion": "02",
+    "title": "Which end should a lookup start from?",
+    "origin": "observed",
+    "analysis": "gain",
+    "columns": [
+      {
+        "name": "A from right",
+        "unit": "inspections",
+        "min": 1,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "B from left",
+        "unit": "inspections",
+        "min": 1,
+        "max": 8,
+        "step": 1
+      }
+    ],
+    "limit": 1,
+    "unit": "inspections",
+    "size": 4,
+    "decision": "Would starting from the right save at least one inspection on every request you sampled?",
+    "collect": "Choose four different target digits from 1 through 8. Then write the eight digits once each in a shuffled row. For each target, count how many labels a search visits from the right and from the left, including the matching label.",
+    "hold": "Use the same row for each paired comparison. A search examines one label at a time without jumping or remembering a location. Alternate which direction you count first.",
+    "calculate": "For each request subtract the right-start count from the left-start count. Compare the smallest saving with one inspection. Keep the two readings for each target together.",
+    "interpret": "If any saving is below one, a blanket change fails this requirement. A separate question about average effort could have a different answer. Check the mean paired saving too.",
+    "check": "The two counts for a target should sum to nine. Across all eight distinct targets each direction uses 36 inspections, so neither wins under a uniform request mix.",
+    "repeat": "Leave the row unchanged and use the other four targets. Explain any reversal using the original request positions.",
+    "limitation": "These matched counts are dependent through one arrangement. They cannot support a population claim about demand or human search speed."
+  },
+  "example": {
+    "course": "statistics",
+    "origin": "synthetic",
+    "rows": [
+      [
+        2,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "expected": [
+      -1
+    ],
+    "outcome": "outside",
+    "note": "The mean saving is 3.5 inspections, but one target takes an extra inspection. A positive average cannot guarantee an improvement for every request."
+  }
+}

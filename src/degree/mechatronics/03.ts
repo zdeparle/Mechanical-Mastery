@@ -6,6 +6,19 @@ export default {
   goals:['Decode a signed quadrature record and distinguish cycles from edges.','Recover signed increments across a wrapping hardware register under a speed bound.','Select an estimator for sparse motion and flag ambiguous records.'],
   needs:['Two-bit logic states','Counts per unit displacement','Speed as a difference over elapsed time'],
   workshop:'02-02',
+  onPaper: {
+    after:"Estimate rate without inventing resolution",
+    title:"Which turn is the carriage on?",
+    ask:"Can the controller assign a unique turn number from these position readings? The screw advances 4 mm per turn and the motor turns twice per screw turn. Zero carriage position coincides with a motor index. At rest, an angle reading falls in bin 250 of 1000 equal bins numbered from zero at each index. Each bin includes its lower edge only. A separate probe gives 7.50 ± 1.00 mm with inclusive hard limits. Assume positive travel with increasing count and no lost motion.",
+    steps:[
+      {text:"Convert a full motor turn and one bin to load travel. The reading locates a short interval that repeats after each turn.",
+        math:"L=4/2=2\\ \\mathrm{mm},\\qquad q=L/1000=0.002\\ \\mathrm{mm}"},
+      {text:"Write the possible positions in mm with n an integer number of completed motor turns. Intersect each bin with the probe interval.",
+        math:"\\begin{aligned}x&\\in[2n+0.500,2n+0.502)\\\\x&\\in[6.50,8.50]\\end{aligned}"},
+      {text:"For n = 3, every position from 6.500 up to but excluding 6.502 mm survives. For n = 4, exactly 8.500 mm survives. The inclusive probe limit leaves two possible turns."},
+    ],
+    verify:"An independent reading of 8.00 ± 0.70 mm at the same position would rule out turn 3 and keep turn 4. Repeating the original within-turn reading alone would leave the ambiguity intact.",
+  },
   sections:[
     {title:'Follow two shifted channels',steps:[
         {text:'An incremental encoder produces two periodic channels A and B displaced in phase. Use AB as the state and declare the forward order to be 00, 01, 11, 10, then 00. Reversing the order changes the count sign. Another wiring convention can reverse which order means forward.'},
@@ -53,6 +66,16 @@ for a,b in zip(states,states[1:]):
 print(count, valid)`,output:'0 False',explain:'A forward step has remainder one. A reverse step has remainder three. Remainder two has no unique direction.'}},
         {text:'The verified prefix nets zero. The last transition invalidates a unique estimate of the total. Retain the raw trace for diagnosis.'},
       ],check:'A naive rule that treats every changed state as one forward count would even miss the reversal in the valid prefix.'},
+    {
+      title:"When every encoder transition looks legal",
+      prompt:"A polled encoder cycles forward through 00, 01, 11, 10, then 00. Every edge represents 4 μm. Polls 100 μs apart return 00, 10, 11, 01, 00. Assume a constant integer number of edge pitches per interval, with magnitude at most three, and no reversals. What interval-mean velocities fit? A separate scale reports +49 μm of total motion with a hard ±3 μm error. Which history survives?",
+      steps:[
+        {text:"Number the four states in forward order. Every observed step changes that index by −1 modulo four, even though no sampled pair differs in both bits.",math:"n=-1+4j,\\quad j\\in\\mathbb Z,\\quad |n|\\le3\\quad\\Rightarrow\\quad n=-1\\ \\text{or}\\ 3"},
+        {text:"One edge pitch per interval is 40 mm/s. Both −40 mm/s and +120 mm/s reproduce the entire digital trace."},
+        {text:"There are four intervals between the five polls. The two possible displacements are −16 and +48 μm. Only +48 μm lies in the separate scale’s 46 to 52 μm interval."},
+      ],
+      check:"At +120 mm/s the first interval runs through 01 and 11 before reaching 10. A decoder that sees only the endpoints would infer a perfectly plausible backward step. Valid adjacent states cannot certify capture of every edge.",
+    },
   ],
   practice:[
     {kind:'number',label:'Decoded pitch',unit:'μm',value:0.625,abs:0.001,slips:[

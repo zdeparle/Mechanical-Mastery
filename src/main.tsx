@@ -1,4 +1,5 @@
 import {previousLink} from './core/previous'
+import {keepCourseLink} from './core/courseLink'
 import {keepReading} from './core/readingStart'
 import {offline} from './core/offline'
 import {observeDeadlines} from './core/deadlines'
@@ -20,7 +21,9 @@ async function open(){
   const stopDeadlines=observeDeadlines()
   if(import.meta.hot)import.meta.hot.dispose(stopDeadlines)
   keepReading()
-  createRoot(document.getElementById('root')!).render(<App/>)
+  const root=document.getElementById('root')!
+  keepCourseLink(root)
+  createRoot(root).render(<App/>)
   if(document.readyState==='complete')void offline()
   else window.addEventListener('load',()=>void offline(),{once:true})
 }

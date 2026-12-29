@@ -46,6 +46,17 @@ export default {
         {text:'The second static candidate is 0.60(2.4) + 0.50(1.2) = 2.04 kN. The larger static candidate is Fᵣ = 2.4 kN.'},
         {text:'The static factor is 7.2/2.4 = 3.0. It predicts no number of operating hours. The dynamic rating and duty would be needed for that calculation.'},
       ],check:'The two equivalent loads differ because they answer different questions about the same physical reaction.'},
+    {
+      title:"A thrust reversal that changes the radial bearing load",
+      prompt:"A shaft on the x axis has a locating bearing A at 0 and a floating bearing B at 0.30 m. A gear applies (Fₓ, −3.00) kN in the x,y plane at (0.12, 0.050) m. Compare Fₓ = +1.20 and −1.20 kN. Assume ideal force supports, no other loads and all thrust carried at A. At A use P = Fᵣ for Fₐ/Fᵣ ≤ 0.30 and P = 0.55Fᵣ + 1.50Fₐ otherwise. Does P stay within a stated 2.80 kN limit in both directions?",
+      steps:[
+        {text:"Take moments about A with counterclockwise positive. The axial force acts above the shaft line, so shifting it to the shaft center requires a couple. Keeping it at the stated point captures that effect directly.",math:"0.30B_y-0.12(3.00)-0.050F_x=0,\\qquad A_y=3.00-B_y"},
+        {text:"For positive thrust B carries 1.40 kN upward and A carries 1.60 kN upward. For negative thrust these become 1.00 and 2.00 kN. The axial reaction at A changes sign and retains magnitude 1.20 kN."},
+        {text:"Both axial-to-radial ratios at A exceed 0.30. Use load magnitudes after the signed equilibrium calculation.",math:"P_+=0.55(1.60)+1.50(1.20)=2.68\\ \\mathrm{kN},\\qquad P_-=0.55(2.00)+1.50(1.20)=2.90\\ \\mathrm{kN}"},
+        {text:"Only the positive-thrust case passes. Dropping the offset would give 1.80 kN radial load at A in both directions and a misleading P = 2.79 kN."},
+      ],
+      check:"The thrust reversal changes the applied moment by 0.050(2.40) = 0.120 kN·m. The two radial reactions change by opposite increments of 0.40 kN. Across 0.30 m they supply exactly the balancing moment change.",
+    },
   ],
   practice:[
     {kind:'number',label:'Radial load',unit:'kN',value:2.5,abs:0.003,slips:[

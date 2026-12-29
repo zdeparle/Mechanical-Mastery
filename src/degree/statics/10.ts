@@ -58,6 +58,18 @@ export default {
       {text:'Symmetry gives 4 kN upward at each end. The three shear levels are +4, 0 and −4 kN.'},
       {text:'Over the first 2 m the moment rises by 8 kN·m. It remains there from x = 2 through 4 m and then decreases by 8 kN·m before the end.'},
     ],check:'Any cut between the loads gives 4x − 4(x − 2) = 8 kN·m. Reporting the midpoint alone would omit equally loaded sections.'},
+    {
+      title:"Where should a stock bar be supported for lifting?",
+      prompt:"A 6.00 m uniform bar carries 4.00 kN/m downward over its entire length. In a static lifting model a pin and an upward roller sit equal distances a from the two free ends, with 0 < a < 3 m. Choose a to minimize the largest absolute bending moment anywhere on the bar. Include the overhangs. Use sagging positive.",
+      steps:[
+        {text:"By symmetry each support carries 12 kN. Cutting just at either support exposes a loaded overhang. Its hogging moment grows with a.",math:"M_s=-(4a)(a/2)=-2a^2\\quad(\\mathrm{kN\\,m})"},
+        {text:"From the left support to midspan the shear is 12 − 4x in kN, with x in meters from the left end. The moment therefore rises from the support to the middle.",math:"M_c=12(3-a)-(4)(3)(1.5)=18-12a\\quad(\\mathrm{kN\\,m})"},
+        {text:"The overhang moment runs from zero to the support value. Symmetry covers the other half. While the center moment is positive, its magnitude falls as the support magnitude grows. Once it turns negative it lies between the support moment and zero."},
+        {text:"The best compromise is where the two opposing peaks first match. Keep the positive length root.",math:"2a^2=18-12a,\\qquad a=3(\\sqrt2-1)\\ \\mathrm m\\approx1.243\\ \\mathrm m"},
+        {text:"The largest magnitude is about 3.088 kN·m. Moving the supports inward increases hogging, and moving them outward increases the positive center moment."},
+      ],
+      check:"The shear triangle from one support to the center has area 2(3 − a)² in kN·m. At the selected offset this is twice 2a², exactly the rise between equal negative and positive peaks.",
+    },
   ],
   practice:[
     {kind:'number',label:'Shear at the right end of the interval',unit:'kN',value:-2,abs:0.01,

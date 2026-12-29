@@ -1,0 +1,74 @@
+{
+  "activity": {
+    "course": "statics",
+    "week": "07",
+    "companion": "03",
+    "title": "A shortlist of truss heights",
+    "origin": "simulation",
+    "rig": "/lab/04-03",
+    "analysis": "rate",
+    "columns": [
+      {
+        "name": "Apex rise",
+        "unit": "m",
+        "min": 0.5,
+        "max": 2.5,
+        "step": 0.1
+      },
+      {
+        "name": "Each foot",
+        "unit": "N",
+        "min": 0,
+        "max": 500
+      },
+      {
+        "name": "Tie",
+        "unit": "N",
+        "min": 0,
+        "max": 3000
+      }
+    ],
+    "limit": 1.5,
+    "unit": "N/N",
+    "size": 4,
+    "decision": "Does the tie tension stay within 1.5 times the reaction at one foot for every rise on your shortlist?",
+    "collect": "Choose four different apex rises from 0.5 to 2.5 m in the triangular truss simulation. At the end of the load ramp copy Each foot and Tie in newtons.",
+    "hold": "Use a base span of 3 m and an apex weight of 500 N. Keep the symmetric, weightless pin-jointed model.",
+    "calculate": "Divide tie tension by one upward foot reaction at each rise. Look at the largest ratio and the rise where it occurs.",
+    "interpret": "Remove any rise whose ratio exceeds 1.5 from this shortlist. A ratio right at 1.5 meets this exercise criterion.",
+    "check": "At one base joint the member force components form a similar triangle to half the roof. The ratio should be 1.5 m divided by the rise. Use this expression to locate the boundary.",
+    "repeat": "Add rises just above and below the boundary. Then change only the apex weight for a separate check. Both force readings should scale together.",
+    "limitation": "The ratio describes how the ideal geometry redirects force. It cannot establish the compression capacity of a member or the strength of a connection."
+  },
+  "example": {
+    "course": "statics",
+    "origin": "synthetic",
+    "rows": [
+      [
+        0.6,
+        250,
+        625
+      ],
+      [
+        1,
+        250,
+        375
+      ],
+      [
+        1.5,
+        250,
+        250
+      ],
+      [
+        2,
+        250,
+        187.5
+      ]
+    ],
+    "expected": [
+      2.5
+    ],
+    "outcome": "outside",
+    "note": "The 0.6 m rise requires a ratio of 2.5. At a rise of 1 m the ratio equals 1.5."
+  }
+}

@@ -6,6 +6,20 @@ export default {
   goals:['Form the residual and consistent tangent for a nonlinear equilibrium equation.','Apply unilateral contact conditions and compare active-set and penalty solutions.','Distinguish iteration, load-step and mesh errors in an analysis record.'],
   needs:['Newton’s method for roots','Piecewise functions','Equilibrium and elastic stiffness'],
   workshop:'05-03',
+  onPaper: {
+    after:"Enforce a contact that can only push",
+    title:"Separate pad compression from penetration",
+    ask:"How far should the slider move when numerical penetration vanishes? A 100 N/mm spring resists travel u from zero. After 0.30 mm a physical linear pad engages. Its unknown stiffness acts in series with a numerical penalty of 400 N/mm. A static run gives u = 0.40 mm under +60 N. Treat the run as exact, with no other forces.",
+    steps:[
+      {text:"The pad and penalty transmit the same contact force. The original spring still resists motion in parallel with this path once the gap closes.",
+        math:"R=60-100(0.40)=20\\ \\mathrm N"},
+      {text:"Subtract artificial penetration from the total travel beyond the gap. The remainder is physical pad compression.",
+        math:"\\begin{aligned}d_{\\rm pen}&=20/400=0.05\\ \\mathrm{mm}\\\\d_{\\rm pad}&=0.40-0.30-0.05=0.05\\ \\mathrm{mm}\\\\k_{\\rm pad}&=20/0.05=400\\ \\mathrm{N/mm}\\end{aligned}"},
+      {text:"Remove the penalty compliance and solve equilibrium again. Subtracting 0.05 mm from the old position alone would keep the wrong load split.",
+        math:"100u+400(u-0.30)=60\\quad\\Rightarrow\\quad u=0.36\\ \\mathrm{mm}"},
+    ],
+    verify:"The spring now carries 36 N and the compressed pad carries 24 N. Both add to 60 N. Simply setting u = 0.35 mm would leave 5 N unbalanced.",
+  },
   sections:[
     {title:'Solve for equilibrium after the state changes',steps:[
         {text:'Contact changes the set of available force paths. Large displacement changes geometry. Plasticity can change material response and retain history. For any of these, a single constant matrix may fail to describe the full loading process.'},
@@ -42,6 +56,17 @@ print(round(u, 4))`,output:'1.8182',explain:'The first step reaches 2.0. The sec
         {text:'For the penalty model solve 100u + 900(u − 0.50) = 80. The result is 0.530 mm and the penalty reaction is 27 N.'},
         {text:'The artificial penetration is 0.030 mm. Support force grows by 3 N, exactly the shortfall in the contact reaction.'},
       ],check:'Both formulations can balance to machine precision. Force residual alone cannot prove that the geometric constraint is accurate.'},
+    {
+      title:"A solver that quits before contact",
+      prompt:"A simulated slider moves toward a rigid stop at u = 2.20 mm. Its restoring spring resists with 100u N, while a controller applies 50 + 80u N, with u in mm. Starting at zero, a solver divides the negative free residual by 100 N/mm at each iteration. It stops when a displacement increment is smaller than 0.100 mm. Will it detect contact? Find the equilibrium using the consistent tangent and an exact stop.",
+      steps:[
+        {text:"Subtract the displacement-dependent applied force from the internal resistance. The derivative of the residual is only 20 N/mm. The unrestricted solution lies beyond the stop.",math:"r=20u-50,\\qquad u_{\\rm free}=2.50\\ \\mathrm{mm}"},
+        {text:"With the oversized iteration stiffness, each update advances just one fifth of the remaining free-solution error.",math:"u_{j+1}=0.8u_j+0.5,\\qquad u_j=2.50(1-0.8^j)\\quad(\\mathrm{mm})"},
+        {text:"The ninth increment is 0.08389 mm, the first below the stopping tolerance. The iterate is about 2.16446 mm, still short of contact. The free residual is roughly −6.711 N."},
+        {text:"Using the true tangent gives a free step to 2.50 mm and triggers the contact check. Set u = 2.20 mm. Applied force is 226 N and spring resistance is 220 N. A compressive stop reaction of 6 N closes equilibrium."},
+      ],
+      check:"Continuing the original iteration once more would give 2.23156 mm and expose the missed constraint. Verify both force balance and the unilateral gap before accepting a small displacement correction.",
+    },
   ],
   practice:[
     {kind:'number',label:'First updated displacement',unit:'mm',value:2.5,abs:0.001,slips:[

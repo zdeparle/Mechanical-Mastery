@@ -16,6 +16,19 @@ export default {
     'Convert production rates, machine hours and yield fractions to a common output.',
     'Distinguish selling price from contribution after avoidable costs.',
   ],
+  onPaper: {
+    after:"Follow material through the process",
+    title:"Three spacers short of an order",
+    ask:"What is the least cost of delivering 75 accepted spacers? A shop can run up to four whole lots. Each lot costs USD 180 for 30 starts and yields exactly 24 accepted parts. One setup costs USD 100 if any lot runs. A supplier can fill any remainder at USD 11 per accepted spacer. All combinations meet the date. Rejects and excess stock have no value. Ignore time value and other costs.",
+    steps:[
+      {text:"Count accepted pieces by whole lots. A fourth lot would cover the last three pieces. The excess accepted parts earn nothing. The supplier quantity cannot become negative.",
+        math:"q(n)=\\max(0,75-24n)"},
+      {text:"Buying all 75 outside costs 75 × 11 = USD 825. For one through four internal lots the cost in USD is 100 + 180n + 11q(n). Pay for setup only once.",
+        math:"\\begin{array}{c|rrrr}n&1&2&3&4\\\\q&51&27&3&0\\\\C&841&757&673&820\\end{array}"},
+      {text:"Run three lots and buy three spacers for a total of USD 673. Making only one lot would cost more than buying all 75. The next two lots spread the setup over more output."},
+    ],
+    verify:"The shop starts 90 and rejects 18. The other 72 replace USD 792 in purchases at an internal cost of USD 640. Saving USD 152 against USD 825 recovers the same total.",
+  },
   sections: [
     {
       title: 'Define what both alternatives must deliver',

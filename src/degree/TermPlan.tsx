@@ -1,3 +1,4 @@
+import {TermLaunch} from './termReview/Launch'
 import {ArrowLeft,ArrowRight} from 'lucide-react'
 import {Tag,Back,Fold} from '../ui/base'
 import {Link,go} from '../core/route'
@@ -15,6 +16,7 @@ import {papers} from './papers'
 import {termUrl,blocks,progress} from './term'
 import {connections} from './connections'
 import {recordPath} from './record/path'
+import {planPath} from './advising/path'
 
 export function TermPlan({term,week}:{term:number,week:number}){
   const db=useVault()
@@ -75,6 +77,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
                 {revise>=0&&<Link href={path+'#problem-'+(revise+1)}>Revisit problem {revise+1}</Link>}
                 <Link href={path+'#assignment'}>{notes?'Continue assignment':'Assignment'}</Link>
                 <Link href={recordPath(course.id)}>Course record</Link>
+                <Link href={planPath(course.id,unit.id)}>Plan week {unit.id}</Link>
               </div>
               {isDesign(course.id)&&<Link href={fromLesson(course.id,unit.id)}>Senior design notebook</Link>}
               {study&&<Link href={labUrl(study)}>Investigation · {study.title}</Link>}
@@ -94,6 +97,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
           </section>)}
       </div>
     </div>
+    {week===weeksInTerm&&<div className="head-rule"><TermLaunch term={term}/></div>}
     <nav className="actions head-rule" aria-label="Change study week">
       {week>1&&<Link href={termUrl(term,week-1)}><ArrowLeft size={16}/> Previous week</Link>}
       {week<weeksInTerm?<Link href={termUrl(term,week+1)}>Next week <ArrowRight size={16}/></Link>

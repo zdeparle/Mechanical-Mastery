@@ -16,6 +16,19 @@ export default {
     'Apply the Laplace transform to a derivative and invert simple rational functions.',
     'Solve linear equations and factor a polynomial.',
   ],
+  onPaper: {
+    after:"Derive each path at its actual injection point",
+    title:"A sensor that picks up its own command",
+    ask:"Does the feedback calculation give one command at this instant? The sensor voltage is y = x − au and the controller sets u = 2(r − y), all signals in volts. The mechanical contribution x is momentarily fixed at 0.30 V. Set r = 0.32 V. Compare instantaneous pickup factors a = 0.45 and 0.50, ignoring delays and limits.",
+    steps:[
+      {text:"The sensor sees the present command, so both equations must hold at once. Carry the pickup sign through the subtraction.",
+        math:"(1-2a)u=2(r-x)=0.040\\ \\mathrm V"},
+      {text:"At a = 0.45 the small remaining coefficient amplifies the difference. Substitute the command back into the sensor equation.",
+        math:"u=0.40\\ \\mathrm V,\\qquad y=0.12\\ \\mathrm V"},
+      {text:"At a = 0.50 the left side vanishes for every finite command. No value can produce the required 0.040 V. Resolve the instantaneous model before asking whether a trajectory settles."},
+    ],
+    verify:"Set r = x with a = 0.50. Now u = 0 V and u = 0.40 V both satisfy the equations, as does every other command. Removing the offset restores consistency but still leaves the command undetermined.",
+  },
   sections: [
     {
       title: 'Separate the initial condition from the input response',

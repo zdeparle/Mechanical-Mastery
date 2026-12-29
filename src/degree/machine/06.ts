@@ -43,6 +43,16 @@ export default {
         {text:'Each bolt loses 0.80(P/2) of its associated compression. Setting 20 − 0.80P = 12 gives P = 10 kN.'},
         {text:'At this point each bolt has 11 kN tension and its share of compression is 6 kN. Neither region is open.'},
       ],check:'Symmetric separation would require 25 kN total. The lower friction threshold controls the specified positioning function.'},
+    {
+      title:"Can a stiffness break reveal retained clamp force?",
+      prompt:"A simulated single-bolt tensile test shows a slope of 0.003 mm/kN on a graph of crosshead travel from the zero-load position against separating load up to 12 kN, then 0.006 mm/kN. The load frame contributes 0.002 mm/kN in series throughout. Assume a centered, linear joint and a slope break caused only by complete separation. Infer the retained preload.",
+      steps:[
+        {text:"Remove the frame travel per kilonewton before taking reciprocals. While closed, bolt stretch and member unloading share the same displacement. Only the bolt resists further opening.",math:"k_b+k_m=\\frac1{0.003-0.002}=1000,\\qquad k_b=\\frac1{0.006-0.002}=250\\quad(\\mathrm{kN/mm})"},
+        {text:"Of each additional kilonewton while closed, 0.25 kN increases bolt tension and 0.75 kN removes member compression.",math:"C=\\frac{k_b}{k_b+k_m}=0.25"},
+        {text:"At separation the entire initial compression has been relieved. The initial tensile preload has the same magnitude.",math:"F_i=(1-C)P_{\\rm sep}=0.75(12)=9.00\\ \\mathrm{kN}"},
+      ],
+      check:"At 12 kN, actual joint motion is 0.012 mm after subtracting frame travel. The bolt gains 3 kN, bringing it from 9 to 12 kN, exactly the external load when contact force reaches zero.",
+    },
   ],
   practice:[
     {kind:'number',label:'Remaining compression',unit:'kN',value:6.6,abs:0.005,slips:[

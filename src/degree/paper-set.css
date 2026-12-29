@@ -1,0 +1,20 @@
+#paper-checks>p{max-width:68ch}
+#paper-checks .term-line{grid-template-columns:6rem minmax(0,1fr) auto}
+#paper-checks .term-line strong{line-height:1.4}
+@media(max-width:560px){
+  #paper-checks .term-line{grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem}
+  #paper-checks .term-line strong{grid-column:1}
+  #paper-checks .term-line svg{grid-row:1/3;grid-column:2}
+}
+@media print{
+  .calculation-set .paper-leaf{break-inside:avoid}
+  .calculation-set .paper-leaf:nth-child(2n+3),.worked-print .paper-leaf+.paper-leaf{break-before:page}
+  .calculation-set .paper-leaf h1{font-size:19pt;margin-top:8pt}
+  .calculation-set .paper-leaf h2{font-size:13pt}
+  .calculation-set .paper-leaf section{margin-top:8pt;padding-top:7pt}
+  .calculation-set .study-print-lines i{height:16pt}
+  .calculation-set .study-print-return{font-size:8pt;margin-top:7pt}
+  .calculation-set .calculation-notes .paper-step{margin-top:9pt;break-inside:avoid}
+  .calculation-set .paper-step p{max-width:none}
+  .calculation-set .equation{font-size:10pt}
+}

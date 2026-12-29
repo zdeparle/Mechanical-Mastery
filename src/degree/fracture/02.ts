@@ -44,6 +44,16 @@ export default {
         {text:'A single loaded plane gives 280 MPa shear and about 485 MPa equivalent stress.'},
         {text:'The idealized loading cases fall on opposite sides of the yield screen. Examine hole wear and pin bending for evidence about the actual force path.'},
       ],check:'Under uniform pure shear, one plane reaches the nominal yield screen at 50 × 360/√3 ≈ 10.39 kN, or about 74.2% of the load. Both of the trial distributions preserve the 14 kN resultant. Global force balance alone cannot select between the load distributions.'},
+    {
+      title:"Which area belongs under the axial force?",
+      prompt:"A reconstruction gives a planar intact ligament of actual area 80 mm² just before separation. Its normal makes 30° with a centered 18 kN tensile force. Assume uniform uniaxial stress along the force with no bending. A report compares 18,000/80 = 225 MPa with a uniaxial yield scale of 250 MPa. Does that comparison use the right stress?",
+      steps:[
+        {text:"The measured patch is inclined. The axial force divided by its actual area gives the traction magnitude on that patch. The normal cross section is smaller.",math:"A_\\perp=80\\cos30^\\circ\\approx69.28\\ \\mathrm{mm^2}"},
+        {text:"Divide by projected area to recover axial stress. The result exceeds the stated yield scale, so continued elastic behavior deserves scrutiny.",math:"\\sigma=\\frac{18000}{A_\\perp}\\approx259.81\\ \\mathrm{MPa}"},
+        {text:"Resolve the traction into components normal and tangent to the inclined plane. Neither single component describes the full uniaxial stress state.",math:"\\sigma_n=225\\cos30^\\circ\\approx194.86\\ \\mathrm{MPa},\\qquad |\\tau|=225\\sin30^\\circ=112.50\\ \\mathrm{MPa}"},
+      ],
+      check:"The vector magnitude from these components is 225 MPa. Multiplying it by the actual patch area recovers 18 kN. This nominal screen cannot establish when the crack initiated.",
+    },
   ],
   practice:[
     {kind:'number',label:'Remaining area',unit:'mm²',value:42,abs:0.02,slips:[

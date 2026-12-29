@@ -6,6 +6,19 @@ export default {
   goals:['Construct a comparison residual in a shared coordinate and time frame.','Set an explicit threshold and persistence rule with a missing-data branch.','Distinguish a detected inconsistency from an identified failed component.'],
   needs:['Signed error bounds','Synchronized measurements','Finite state transitions'],
   workshop:'04-04',
+  onPaper: {
+    after:"Ask what each monitor can miss",
+    title:"Can three scales isolate a bad channel?",
+    ask:"Three simultaneous readings of the same stationary slide are A = 1002, B = 1011 and C = 1018 μm in one calibrated coordinate system. A healthy scale has an inclusive absolute error bound of 4 μm. At most one scale may violate it. Can you identify the reading outside its bound? Would the answer change if A read 1003 μm instead?",
+    steps:[
+      {text:"A pair of healthy readings must have a common possible true position. Write the intervals in μm before choosing a pair.",
+        math:"\\begin{aligned}I_A&=[998,1006]\\\\I_B&=[1007,1015]\\\\I_C&=[1014,1022]\\end{aligned}"},
+      {text:"A is disjoint from each other interval. B and C have a common interval. Because at least two scales are healthy, A must be outside its error bound.",
+        math:"I_B\\cap I_C=[1014,1015]\\ \\mathrm{\\mu m}"},
+      {text:"After the change, A and B can both be healthy at 1007 μm. B and C remain compatible near 1014 μm. The readings still establish a mismatch, but either A or C could now be at fault."},
+    ],
+    verify:"At 1007 μm the revised signed reading errors are −4, +4 and +11 μm. At 1014 μm they are −11, −3 and +4 μm. Both explanations meet the one-fault assumption.",
+  },
   sections:[
     {title:'Build a residual from independent evidence',steps:[
         {text:'A residual is an observed quantity minus its model prediction. Convert motor counts into an estimated carriage position xₘ. Compare this with a load-side reading xₗ after transforming both to the same origin and direction. Define residual as load reading minus motor estimate.'},
@@ -53,6 +66,16 @@ for t,x in enumerate([18,26,28,None,32,30,31]):
 print(bad, latch)`,output:'3 6',explain:'The missing sample flags a data problem immediately. The later three valid violations generate the independent mismatch event.'}},
         {text:'The missing pair is flagged at 3 ms. A fresh run from 4 to 6 ms then confirms mismatch at 6 ms.'},
       ],check:'A stale-value substitution at 3 ms could have created false confirmation using a measurement that never occurred.'},
+    {
+      title:"Which probe can be trusted when three disagree?",
+      prompt:"Three synchronized probes measure the same signed tool error. A reads +12 μm, B reads +20 μm and C reads +31 μm. Healthy error bounds are ±5, ±5 and ±8 μm respectively. At most one probe may be faulty, with arbitrary output. Which probes must be healthy? Can the record certify a ±22 μm tool tolerance?",
+      steps:[
+        {text:"Convert each reading into the interval of possible true errors if that probe is healthy.",math:"A=[7,17],\\quad B=[15,25],\\quad C=[23,39]\\qquad(\\mathrm{\\mu m})"},
+        {text:"A and C have disjoint intervals. One of those two must be faulty. Since the model allows at most one fault, B must be healthy. Both candidate healthy pairs include B."},
+        {text:"Intersect within each pair, then keep both possibilities. The tool may be inside or outside tolerance.",math:"(A\\cap B)\\cup(B\\cap C)=[15,17]\\cup[23,25]\\qquad(\\mathrm{\\mu m})"},
+      ],
+      check:"A true error of 16 μm fits A and B. An error of 24 μm fits B and C. The median reading of 20 μm fits neither pair as an exact tool error, even though the probe reporting it is healthy.",
+    },
   ],
   practice:[
     {kind:'number',label:'Comparison threshold',unit:'μm',value:42,abs:0.01,slips:[

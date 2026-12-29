@@ -38,6 +38,17 @@ export default {
       {text:'The first derivative vanishes at zero for either stiffness. At zero the second derivative is the torsional stiffness minus mgL. With angles measured in radians, gravity contributes −19.60 J per radian squared.'},
       {text:'At 24.0 the curvature is positive and upright is stable. At 18.0 it is negative and upright is unstable.'},
     ],check:'The initial balance is identical in both trials. Only a disturbance reveals the opposite tendencies.'},
+    {
+      title:"Two lift positions under one constant torque",
+      prompt:"An ideal captive cam raises a guided 400 N weight by y = 0.050(1 − cos θ) m. It has one coordinate, 0 < θ < π radians. The motor supplies a constant positive torque of 12 N·m. Ignore friction and all other weights. Find every equilibrium in this interval and classify it. Would increasing the torque to 20 N·m give a stable holding position?",
+      steps:[
+        {text:"The guide and cam contacts do no net virtual work on the assembly. An increase in angle gives motor work and increases gravitational energy.",math:"\\delta W=(T-400\\cdot0.050\\sin\\theta)\\,\\delta\\theta"},
+        {text:"For T = 12 N·m, equilibrium calls for sin θ = 0.60. The two possible angles are about 36.87° and 143.13°. Equal lift slopes allow the same torque to hold two different heights.",math:"y_1=0.010\\ \\mathrm m,\\qquad y_2=0.090\\ \\mathrm m"},
+        {text:"Include the constant drive in a local potential. Its second derivative is positive at the lower position and negative at the higher one. Only the lower position is stable.",math:"U=20(1-\\cos\\theta)-T\\theta,\\qquad U''=20\\cos\\theta"},
+        {text:"At 20 N·m the only equilibrium is θ = π/2. The second derivative vanishes there. The net torque 20(1 − sin θ) is positive on both sides, so a disturbance to the right moves farther away. The equilibrium is unstable."},
+      ],
+      check:"At θ = π/2 with the original 12 N·m drive the net torque is −8 N·m. This lies between the two equilibria and pushes the cam toward the lower angle, consistent with the stability test.",
+    },
   ],
   practice:[
     {kind:'number',label:'Input force magnitude',unit:'N',value:75,abs:0.1,

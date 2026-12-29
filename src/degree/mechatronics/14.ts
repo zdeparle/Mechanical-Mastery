@@ -47,6 +47,17 @@ print(bad, min(margins))`,output:'[3] -2',explain:'The first and last readings h
         {text:'Resistive, motion and inductive voltage components are 6, 5 and 2 V. The 13 V sum exceeds the available voltage by 1 V.'},
         {text:'At this operating instant only 1 V is available for current rise after resistance and induced voltage. This bounds current rate at 250 A per second.'},
       ],check:'A steady-current check would predict 11 V and miss the shortfall. A changed motion profile needs a fresh simultaneous check.'},
+    {
+      title:"Does a faster sample path make the move feasible?",
+      prompt:"A horizontal 4.00 kg carriage must travel 0.120 m forward from rest to rest in at most 0.500 s. A 10 N/A actuator allows ±1.00 A. Drag is 2 N backward during forward motion. The timing contract requires peak speed times maximum sample age to stay within 0.120 mm. Compare ages of 0.400 and 0.350 ms. Assume instantaneous switching, adequate voltage and no other limits.",
+      steps:[
+        {text:"The current limit gives 10 N of force in either direction. Drag subtracts during launch and adds to braking. The fastest admissible motion uses maximum acceleration, then the allowed speed, then maximum braking.",math:"a_+=(10-2)/4=2,\\qquad a_-=(10+2)/4=3\\quad(\\mathrm{m/s^2})"},
+        {text:"At 0.400 ms the speed cap is 0.300 m/s. Accelerating and braking consume 0.0375 m together. The remaining 0.0825 m requires 0.275 s of cruise. Total time is 0.525 s, too long."},
+        {text:"At 0.350 ms the cap rises to about 0.34286 m/s. The two ramps still fit inside the stroke. Substitute their distances into the cruise time and add both ramp times.",math:"T=\\frac{D}{V}+\\frac{V}{2}\\left(\\frac{1}{a_+}+\\frac{1}{a_-}\\right)\\approx0.49286\\ \\mathrm s"},
+        {text:"The shorter age admits a feasible ideal trajectory. Its roughly 7.14 ms margin must cover any extra delays omitted from this model."},
+      ],
+      check:"For a fixed 0.500 s, the speed trace lies below the launch ramp, speed cap and backward braking ramp. Their lower envelope encloses at most 0.1125 m with the first cap and about 0.12245 m with the second. Only the latter spans the stroke.",
+    },
   ],
   practice:[
     {kind:'number',label:'Maximum count age',unit:'ms',value:0.4,abs:0.002,slips:[

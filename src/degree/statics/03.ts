@@ -48,6 +48,16 @@ export default {
       {text:'At y = 0 the horizontal component has no moment. Solve −1200x = −2220 in newton meters, giving x = 1.85 m.'},
       {text:'This identifies a point on the equivalent line. A physical plate too short to reach it could instead take the force at another point together with a compensating couple.'},
     ],check:'Substituting x = 1.85 m gives the correct signed moment. Dividing by the resultant magnitude would give a perpendicular distance, a different geometric quantity.'},
+    {
+      title:"Does a probe transmit a twist as well as a force?",
+      prompt:"A six-component balance reports force (60, −80, 100) N and moment (25, 3, −10.6) N·m about the origin in right-handed axes. The only loading is at a probe tip on the plane z = 0.25 m. The tip can transmit a force and possibly a free couple about z. Locate the tip and decide whether a force alone explains the readings. Take all readings as exact.",
+      steps:[
+        {text:"A z couple cannot contribute to the first two moment channels. With z fixed, the nonzero vertical force makes those two equations sufficient to locate the tip.",math:"M_x=100y+20=25,\\qquad M_y=15-100x=3"},
+        {text:"The coordinates are x = 0.12 m and y = 0.05 m. Predict the third moment from the force at that location.",math:"M_{z,F}=0.12(-80)-0.05(60)=-12.6\\ \\mathrm{N\\,m}"},
+        {text:"The measured z moment exceeds that prediction by +2.0 N·m. Include this positive z couple at the tip. Moving the point in the plane to correct the third channel would disturb at least one of the first two."},
+      ],
+      check:"A force alone always has a moment perpendicular to itself. Here F · M = 200 N²·m. The recovered couple accounts for the entire nonzero dot product through 100 N times 2 N·m.",
+    },
   ],
   practice:[
     {kind:'number',label:'Moment about the pin',unit:'N·m',value:13,abs:0.02,

@@ -23,6 +23,14 @@ export async function publicEntry(){
     if(type==='courses'){
       include('src/degree/Courses.tsx')
       if(id==='senior-design')include('src/degree/project/Notebook.tsx')
+      else if(id?.startsWith('term-')&&mode==='design'){
+        include('src/degree/termReview/DesignPage.tsx')
+        include('src/degree/termReview/0'+id.slice(5)+'.ts')
+      }
+      else if(id&&mode==='field-notes'){
+        include('src/degree/field/FieldNotes.tsx')
+        include('src/degree/field/activities/'+id+'.json')
+      }
       else if(id&&mode==='readiness'){
         include('src/degree/entry/Readiness.tsx')
         include('src/degree/entry/'+id+'.ts')

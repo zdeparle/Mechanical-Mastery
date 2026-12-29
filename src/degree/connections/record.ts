@@ -1,5 +1,5 @@
 import type {Vault} from '../../core/vault'
-import {practiceEntry} from '../first'
+import {practiceEntry,practiceTime} from '../first'
 import {href} from '../catalog'
 import type {LinkRow,StudyLink} from './types'
 
@@ -18,7 +18,8 @@ export function caseRecord(db:Book,r:LinkRow){
     const tried=!!value?.tries
     const editing=!!value&&value.entry!==value.submitted&&(tried||!!value.entry.trim())
     const touched=tried||editing||!!(value?.help||value?.reveal)
-    return {at:touched&&row?row.at:-1,tried,editing,guided:!!(value?.help||value?.reveal),revealed:!!value?.reveal,first:value?.first??'open'}
+    const at=tried&&!editing?practiceTime(db,questionKey(r,i),row):touched&&row?row.at:-1
+    return {at,tried,editing,guided:!!(value?.help||value?.reveal),revealed:!!value?.reveal,first:value?.first??'open'}
   })
   const latest=items[0].at>=items[1].at?0:1
   const checked=items.filter(t=>t.tried).length

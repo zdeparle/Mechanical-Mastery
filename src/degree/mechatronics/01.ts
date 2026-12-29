@@ -44,6 +44,16 @@ export default {
         {text:'A speed of 100 mm/s is 100 μm per millisecond. The remaining allowance buys just 0.30 ms.'},
         {text:'The full path from acquisition through transport, task release and actuation must fit this age allowance if the reading is used directly throughout that path.'},
       ],check:'With the same fixed terms at rest the age contribution to position vanishes. This does not remove a separate data-freshness requirement.'},
+    {
+      title:"The alignment point beyond the two probes",
+      prompt:"Two probes read the signed forward displacement of a rigid table at transverse coordinates −40 and +40 mm. They report −10 and +20 μm. Displacement varies linearly across the table. Each reading contains the same unknown zero shift within ±5 μm and its own independent error within ±3 μm. Can the readings guarantee alignment within ±45 μm at a tool 80 mm to the right of center?",
+      steps:[
+        {text:"Call the left and right readings L and R. The tool sits half a probe spacing beyond the right probe. Extend the measured slope through that extra distance.",math:"x_{\\rm est}=R+\\tfrac12(R-L)=1.5R-0.5L=35\\ \\mathrm{\\mu m}"},
+        {text:"A common shift b enters with the sum of the weights. The two individual errors can reinforce each other because the left weight is negative.",math:"x_{\\rm est}-x_{\\rm true}=b+1.5e_R-0.5e_L,\\qquad |x_{\\rm est}-x_{\\rm true}|\\le5+4.5+1.5=11\\ \\mathrm{\\mu m}"},
+        {text:"The possible tool displacement spans 24 to 46 μm. The nominal reading looks acceptable, but a guarantee would require 1 μm more margin."},
+      ],
+      check:"Take a common shift of −5 μm and separate errors of −3 μm right and +3 μm left. The true readings would be −8 and +28 μm. Extending their slope gives 46 μm, a concrete case outside the tolerance.",
+    },
   ],
   practice:[
     {kind:'number',label:'Tray displacement',unit:'mm',value:2.5,abs:0.002,slips:[

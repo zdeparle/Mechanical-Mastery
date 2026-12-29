@@ -6,6 +6,19 @@ export default {
   question:'A sensor ground shifts when a motor starts. How can you solve the shared return path without guessing how the branch currents divide?',
   goals:['Write and solve node-voltage equations relative to an explicit reference.','Express a shared branch current as the difference of mesh currents.','Handle an ideal voltage source between nonreference nodes.'],
   needs:['Kirchhoff balances and Ohm’s law.','Two-by-two systems of linear equations.'],
+  onPaper: {
+    after:"Keep the source constraint separate",
+    title:"Which way does power flow through a floating reference?",
+    ask:"A simulated two-terminal reference holds node a exactly 2.00 V above node b and can carry current either way. Node a connects to a DC feed at 8.50 V through 1.00 kΩ and to ground through 2.00 kΩ. Node b connects to ground through 3.00 kΩ. There are no other branches. Does the reference supply or absorb power, and at what feed voltage does the direction change?",
+    steps:[
+      {text:"Draw a boundary around both nodes. Currents leaving through the three resistors sum to zero. Use volts and kilohms so each term is in milliamps.",
+        math:"\\frac{V_a-8.50}{1.00}+\\frac{V_a}{2.00}+\\frac{V_b}{3.00}=0,\\quad V_a-V_b=2.00"},
+      {text:"Solving gives 5.00 V at a and 3.00 V at b. The b resistor draws 1.00 mA, all of which must arrive through the reference. It enters the positive terminal at a.",
+        math:"P_{\\rm absorbed}=(2.00\\ \\mathrm V)(1.00\\ \\mathrm{mA})=2.00\\ \\mathrm{mW}"},
+      {text:"At zero reference current, b sits at ground and a at 2.00 V. The feed resistor must supply the 1.00 mA drawn by the 2.00 kΩ resistor. That puts the crossover at a 3.00 V feed. Below it the reference supplies power."},
+    ],
+    verify:"The ideal 8.50 V feed delivers 29.75 mW. The resistors dissipate 12.25, 12.50 and 3.00 mW, leaving exactly 2.00 mW for the reference.",
+  },
   sections:[
     s('Pick coordinates for the node voltages',
       t('Choose one conductor as zero potential. Label the voltage of every remaining node relative to that one. For a resistor between nodes a and b, current leaving a is (Va − Vb)/R. Write every current at a node with the same outward convention.'),

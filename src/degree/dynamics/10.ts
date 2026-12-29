@@ -6,6 +6,21 @@ export default {
   goals:['Distinguish rolling velocity compatibility from the friction inequality.','Compute the friction required by an assumed no-slip motion.','Switch to sliding dynamics when a surface cannot supply that friction.'],
   needs:['Planar force and moment equations','Static and kinetic friction models','Rigid-body contact velocity'],
   workshop:'04-04',
+  onPaper: {
+    after:"Test the assumed contact state",
+    title:"Where does the belt drive’s work go during slip?",
+    ask:"A horizontal belt runs steadily right at 3 m/s. A uniform disk of mass 3 kg and radius 0.20 m starts at rest in contact with it, with no vertical impact. The disk is free to translate and spin. Use I = mR²/2, g = 10 m/s² and kinetic friction coefficient 0.20. Ignore rolling losses. Find when rolling begins and divide the extra work supplied by the belt drive between disk kinetic energy and contact heating. Use the laboratory frame.",
+    steps:[
+      {text:"The belt initially runs ahead of the bottom point. Kinetic friction on the disk is 6 N rightward and its moment is counterclockwise. Both effects increase the bottom point’s horizontal velocity.",
+        math:"a=f/m=2\\ \\mathrm{m/s^2},\\qquad \\alpha=fR/I=20\\ \\mathrm{rad/s^2}"},
+      {text:"The velocity of the point currently in contact catches the belt after 0.50 s. At that instant the center moves right at 1 m/s and the spin is 10 rad/s. Zero friction then sustains rolling.",
+        math:"v+R\\omega=(a+R\\alpha)t=6t\\quad\\text{in m/s}"},
+      {text:"The drive replaces work at the belt speed for the full slip interval. The disk gains both translation and spin energy.",
+        math:"W=6(3)(0.50)=9\\ \\mathrm J,\\quad K=\\tfrac12(3)(1)^2+\\tfrac12(0.060)(10)^2=4.5\\ \\mathrm J"},
+      {text:"The remaining 4.5 J becomes heat. Using just the motion of the center to calculate friction work on the disk would omit 3 J of rotational energy."},
+    ],
+    verify:"Relative slip speed falls linearly from 3 m/s to zero in 0.50 s. Its area is 0.75 m of slip. Multiplying by 6 N recovers 4.5 J of heating without subtracting the kinetic energy.",
+  },
   sections:[
     {title:'Write a signed contact velocity',steps:[
         {text:'Take a circular wheel of radius R on a flat horizontal surface. Its mass center lies at the geometric center and contact is maintained. Use rightward center motion as positive and counterclockwise rotation as positive. The material point currently at the bottom has horizontal velocity v + Rω. On stationary ground rolling without slip requires zero horizontal velocity there.',math:String.raw`v+R\omega=0,\qquad a+R\alpha=0`},
@@ -45,6 +60,17 @@ export default {
         {text:'The angular acceleration is −μₖg/(0.5R) = −13.08 rad/s². Slip velocity decreases at 1.962 + 0.30(13.08) = 5.886 m/s².'},
         {text:'Slip reaches zero in 0.3058 s. At that instant the center speed is 2.40 m/s and ω = −8 rad/s.'},
       ],check:'The final contact velocity vanishes. With no other resistance, steady rolling requires zero additional friction.'},
+    {
+      title:"Perfect rolling at the edge of a slippery patch",
+      prompt:"A uniform 5 kg solid disk of radius 0.20 m enters a smooth-finished strip on a straight fixed incline. At entry it rolls downhill without slip at 2 m/s. The strip has static and kinetic friction coefficients 0.15 and 0.12. It extends beyond the next 0.50 s of travel. Use sin θ = 0.60, cos θ = 0.80 and g = 10 m/s². Ignore rolling resistance and assume no step or impulse at the transition. Find the contact slip velocity after 0.50 s and the energy dissipated by sliding.",
+      steps:[
+        {text:"Take downhill translation and rotation in the rolling direction as positive. Let f act uphill. With I = 0.10 kg·m², pure rolling needs 10 N of friction. The static limit is only 0.15(40) = 6 N.",math:"5a=30-f,\\qquad 0.10\\alpha=0.20 f,\\qquad a=0.20\\alpha\\ \\text{if rolling}"},
+        {text:"Without traction, gravity speeds up the center without spinning up the disk. Slip therefore starts downhill. Kinetic friction acts uphill with magnitude 4.8 N.",math:"a=(30-4.8)/5=5.04\\ \\mathrm{m/s^2},\\qquad \\alpha=0.20(4.8)/0.10=9.60\\ \\mathrm{rad/s^2}"},
+        {text:"At entry the contact slip speed is zero. Its rate of change is positive, confirming the assumed slip direction. After half a second the slip is 1.56 m/s downhill.",math:"u=v-R\\omega,\\qquad \\dot u=a-R\\alpha=3.12\\ \\mathrm{m/s^2}"},
+        {text:"Integrate slip speed to obtain relative travel of 0.390 m. Sliding dissipates 4.8(0.390) = 1.872 J. The center travels farther, but some of the work friction takes from translation goes into spin."},
+      ],
+      check:"The center travels 1.63 m and ends at 4.52 m/s. Spin rises from 10 to 14.8 rad/s. Gravity supplies 48.9 J, while translation and spin together gain 47.028 J. The difference is exactly 1.872 J.",
+    },
   ],
   practice:[
     {kind:'number',label:'Required friction',unit:'N',value:-10,abs:0.02,slips:[

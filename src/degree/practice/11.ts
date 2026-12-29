@@ -16,6 +16,19 @@ export default {
     'Convert energy, mass and activity factors to consistent units.',
     'Solve an inequality and distinguish an annual total from an amount per delivered unit.',
   ],
+  onPaper: {
+    after:"Reduce inventory before comparing indicators",
+    title:"Which recovered heat displaces a purchase?",
+    ask:"Does heat recovery lower the modeled climate burden of one shift? Two chillers provide identical cooling. A uses 30 kWh of electricity and dumps its heat. B uses 36 kWh and offers 40 kWh of usable heat. A wash line needs 60 kWh of heat, but only 12 kWh can coincide with recovery. There is no storage. Use fictional factors of 0.40 kg CO₂e per kWh of electricity and 0.15 per kWh of purchased heat delivered. All other burdens match.",
+    steps:[
+      {text:"Count cooling and washing together. With A all heat is purchased. With B only recovered heat that meets a simultaneous demand replaces a purchase.",
+        math:"\\begin{aligned}I_A&=30(0.40)+60(0.15)=21\\\\I_B&=36(0.40)+48(0.15)=21.6\\end{aligned}"},
+      {text:"B adds 0.6 kg CO₂e per shift at this overlap. Crediting all 40 kWh would count 28 kWh with no recipient."},
+      {text:"Let q be coincident useful heat in kWh. Equate the additional electrical burden to the avoided heating burden. B improves this indicator only above the tie.",
+        math:"6(0.40)=0.15q\\quad\\Longrightarrow\\quad q=16\\ \\mathrm{kWh}"},
+    ],
+    verify:"If 20 kWh coincided, B would need 40 kWh of purchased heat. Its total would fall to 20.4 kg CO₂e, now 0.6 below A. A shift total alone cannot establish this timing.",
+  },
   sections: [
     {
       title: 'Specify the service and the boundary',

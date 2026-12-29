@@ -49,6 +49,16 @@ print(round(stress), round(stress * A))`,output:'-42 -2100',explain:'Zero total 
         {text:'Allowing the right end to move gives 0.240 mm extension, zero elastic strain and zero stress.'},
         {text:'Fixing both ends gives total strain zero. Elastic strain is −0.00048 and stress is −96 MPa.'},
       ],check:'The fixed bar carries 7680 N of compression. Left reaction on the bar is positive and right reaction negative, balancing with zero net axial force.'},
+    {
+      title:"A heated pair that loads itself",
+      prompt:"Two initially stress-free bars, each 400 mm long, connect a rigid wall to one rigid cap guided in translation. Bar A has EA = 7.00 MN and expansion coefficient 20 microstrain per kelvin. Bar B has EA = 14.0 MN and 12 microstrain per kelvin. Both warm by 50 K. The cap carries no external axial force. Find its travel and the signed axial force in each bar, taking extension and tension as positive.",
+      steps:[
+        {text:"Calculate each free thermal extension before joining the nodes. Bar A would extend 0.400 mm and B would extend 0.240 mm. Their axial stiffnesses are 17,500 and 35,000 N/mm."},
+        {text:"At the shared cap both total extensions equal u. Elastic force depends on the difference between u and the free extension. Balance the two forces.",math:"17500(u-0.400)+35000(u-0.240)=0\\quad\\Rightarrow\\quad u\\approx0.29333\\ \\mathrm{mm}"},
+        {text:"A is compressed relative to its free state and carries about −1.867 kN. B is stretched beyond its free state and carries +1.867 kN. The stiffer bar pulls the common displacement closer to its own expansion."},
+      ],
+      check:"The free lengths would differ by 0.160 mm. Equal and opposite forces close that difference through the sum of the two compliances. Dividing 0.160 by (1/17500 + 1/35000) gives the same force magnitude.",
+    },
   ],
   practice:[
     {kind:'number',label:'Right nodal force',unit:'N',value:240,abs:0.1,slips:[

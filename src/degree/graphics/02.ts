@@ -6,6 +6,19 @@ export default {
   question:'Two brackets have the same front view. Which other view tells the shop whether the mounting hole is drilled from above or from the side?',
   goals:['Project the same point into three aligned views and recover its coordinates.','Use visible, hidden and center lines to explain a hole or recess.','Choose views that remove ambiguity and recognize when an inclined face needs an auxiliary view.'],
   needs:['Rectangular coordinates and the Pythagorean theorem','Paper with a straightedge or a sketching application'],workshop:'01-02',
+  onPaper: {
+    after:"Transfer a feature, then decide what is visible",
+    title:"Two stud centers at the same width",
+    ask:"Do these two projections prove that both stud centers avoid the restricted space? Two unlabeled stud centers on a fixture appear at (10, 8) and (10, 24) mm in front (x, z) and at (10, 6) and (10, 30) mm in plan (x, y). No center may have both y < 12 mm and z > 18 mm. Check centers only.",
+    steps:[
+      {text:"Use the shared x coordinate to match the views. Both centers have x = 10 mm, so either pairing preserves every supplied coordinate."},
+      {text:"Pair the smaller depth with the smaller height. The right view then has these (y, z) points. The shallow center lies below the restricted region.",
+        math:"(6,8),\\quad(30,24)\\quad\\mathrm{mm}"},
+      {text:"Exchange the two heights. The shallow center now violates both boundaries. Request a right view or matching feature identifiers before clearing the layout.",
+        math:"(6,24),\\quad(30,8)\\quad\\mathrm{mm}"},
+    ],
+    verify:"Even the center distance cannot resolve this. Each pairing gives a depth difference of 24 mm and a height difference of magnitude 16 mm, hence the same distance of 8√13 mm.",
+  },
   sections:[
     s('Choose directions before drawing outlines',
       t('Set the origin at the lower front left corner of a rectangular block. Let x increase to the right, y toward the back and z upward. Look toward the back for the front view, downward for the top view and toward the left for the right view. Each projecting ray is perpendicular to its view plane.'),

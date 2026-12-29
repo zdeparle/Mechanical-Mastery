@@ -6,6 +6,20 @@ export default {
   question:'Two strips cut at right angles from the same panel have identical mass. Why can their extension under the same pull differ by a factor of ten?',
   goals:['Translate mass fractions into the volume fractions needed for stiffness.','Derive parallel and series estimates from force balance and compatibility.','Identify when a unidirectional coupon is a poor model for an assembled part.'],
   needs:['Elastic modulus and axial extension.','Mass, volume and density.'],workshop:'05-03',
+  onPaper: {
+    after:"Exchange the geometry for an equal-stress model",
+    title:"How much does a short unreinforced strip stretch?",
+    ask:"A straight 250 mm coupon has constant section. In reinforced portions, continuous fibers and matrix each occupy half the section and share axial strain. Their moduli are 65 and 5 GPa. A 10 mm length across the full section is matrix alone. At the same small tensile force the extension may exceed that of a fully reinforced coupon by at most 10%. Does this coupon pass? Find the boundary length of the matrix-only region. Neglect interface compliance and end effects.",
+    steps:[
+      {text:"Combine constituents side by side first. The aligned reinforced portions have modulus 35 GPa.",
+        math:"E_r=0.5(65)+0.5(5)=35\\ \\mathrm{GPa}"},
+      {text:"Along the length, both regions carry the same force through equal areas. Add extensions. Divide by the extension of a fully reinforced length L, writing b for matrix-only length.",
+        math:"\\frac{\\delta}{\\delta_0}=\\frac{L-b}{L}+\\frac{bE_r}{LE_m}=1+6\\frac b L"},
+      {text:"At b = 10 mm the extension rises 24%, so the coupon misses the requirement. The permitted side of the boundary is the shorter side.",
+        math:"b\\le\\frac{0.10(250)}{6}\\ \\mathrm{mm}=\\frac{25}{6}\\ \\mathrm{mm}"},
+    ],
+    verify:"A coupon made entirely of matrix would stretch seven times as much. Setting b = L gives that ratio. Local load transfer where the fibers end still needs a separate check.",
+  },
   sections:[
     s('Define the material axes',
       t('Mark axis 1 along continuous aligned fibers and axis 2 across them in the plane of the sheet. The matrix holds those fibers in place and transfers shear near load introduction, broken fibers and free ends. A specimen rotated 90° changes the way force passes through both constituents.'),

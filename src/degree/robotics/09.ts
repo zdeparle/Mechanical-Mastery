@@ -39,6 +39,16 @@ export default {
         {text:'The coupling coefficient is 0.12 kg·m². The velocity-dependent terms are (0.36,0.48) N·m.'},
         {text:'Adding gravity gives (10.782,0.570) N·m. The shoulder needs less than its stationary torque at this instant because the acceleration term is negative.'},
       ],check:'Replacing both rates by their negatives reproduces the same h. Reversing accelerations instead reverses the inertia contribution.'},
+    {
+      title:"An unpowered elbow that accelerates",
+      prompt:"A frictionless arm starts at rest in a horizontal plane. Its massless links are 0.400 and 0.200 m long. Point masses are 1.00 kg at the elbow and 2.00 kg at the tip. Initial relative angles are 0° and +60° measured counterclockwise. Apply +2.00 N·m at the shoulder and zero elbow torque. Find both initial angular accelerations and explain what the unpowered joint does.",
+      steps:[
+        {text:"At rest the velocity terms vanish. Each point contributes its mass times the product of its transposed velocity Jacobian and that Jacobian. With a and b the link lengths, the off-diagonal entry comes entirely from the tip.",math:"M_{12}=2(b^2+ab\\cos60^\\circ)=0.160\\ \\mathrm{kg\\,m^2}"},
+        {text:"The elbow mass adds a² to the first diagonal. The tip adds twice its squared distance from the shoulder and twice b² to the respective diagonals.",math:"\\begin{bmatrix}0.720&0.160\\\\0.160&0.080\\end{bmatrix}\\begin{bmatrix}\\ddot q_1\\\\\\ddot q_2\\end{bmatrix}=\\begin{bmatrix}2\\\\0\\end{bmatrix}"},
+        {text:"The second row gives elbow acceleration equal to −2 times shoulder acceleration. Substituting into the first gives +5.00 rad/s² at the shoulder and −10.00 rad/s² at the elbow. The absolute acceleration of the second link is −5.00 rad/s²."},
+      ],
+      check:"The elbow point accelerates upward at 2.00 m/s² in the plan view. Project that onto the second link’s positive tangent to get +1.00 m/s². Rotation of that link contributes −1.00 m/s² along the same tangent. The tip’s net tangential component vanishes, consistent with zero elbow torque.",
+    },
   ],
   practice:[
     {kind:'number',label:'Tip inertia contribution',unit:'kg·m²',value:0.18,abs:0.0002,slips:[

@@ -97,8 +97,11 @@ type AttemptProps={
   save:Update<StageWork>
   priorHelp?:boolean
   familiar?:boolean
+  argumentRequired?:boolean
 }
-function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:AttemptProps){
+export function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false,argumentRequired=false}:AttemptProps){
+  const [missing,requireText]=useState(false)
+  const writing=useRef<HTMLTextAreaElement>(null)
   const [warnings,warn]=useState<string[]>([])
   const [show,display]=useState(false)
   const summary=useRef<HTMLDivElement>(null)
@@ -109,7 +112,8 @@ function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:Attempt
     const i=toFocus.current
     if(i===null)return
     toFocus.current=null
-    if(i<0)summary.current?.focus()
+    if(i===stage.tasks.length)writing.current?.focus()
+    else if(i<0)summary.current?.focus()
     else document.querySelector<HTMLInputElement>('#'+code(part,i)+' input')?.focus()
   })
   const id=labels[part]
@@ -124,9 +128,11 @@ function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:Attempt
   function check(){
     const errors=marks(stage,w.entries).map(m=>m.state==='invalid'?m.note:'')
     const first=errors.findIndex(Boolean)
-    toFocus.current=first
+    const noArgument=argumentRequired&&!w.argument.trim()
+    requireText(noArgument)
+    toFocus.current=first===-1&&noArgument?stage.tasks.length:first
     warn(errors)
-    if(first===-1)save(current=>checkStage(stage,current,priorHelp||familiar))
+    if(first===-1&&!noArgument)save(current=>checkStage(stage,current,priorHelp||familiar))
   }
   const guided=helped(w)||priorHelp
   return <form className="flow" aria-label={'Part '+id+' answers'} onSubmit={event=>{event.preventDefault();check()}}>
@@ -154,10 +160,13 @@ function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:Attempt
       <Tag>In writing / Self-assessed</Tag><h3>Defend your reasoning</h3>
       <p id={part+'-defend'}>{stage.defend}</p>
       <label className="field">Part {id} argument
-        <textarea rows={5} maxLength={5000} aria-describedby={part+'-defend'} value={w.argument}
-          onChange={e=>{const value=e.target.value;save(current=>({...current,argument:value}))}}/>
+        <textarea ref={writing} rows={5} maxLength={5000} aria-describedby={part+'-defend'+(missing?' '+part+'-error':'')}
+          aria-invalid={missing||undefined} aria-required={argumentRequired||undefined} value={w.argument}
+          onChange={e=>{const value=e.target.value;if(value.trim())requireText(false);save(current=>({...current,argument:value}))}}/>
       </label>
-      <small>Writing is optional. You can revise it at any point. Only the questions above count toward your score.</small>
+      {argumentRequired?<small>Write a recommendation before you check. You can open the solution instead to study this part with help. Only the questions above are scored.</small>
+        :<small>Writing is optional. You can revise it at any point. Only the questions above count toward your score.</small>}
+      {missing&&<p role="alert" className="oxide" id={part+'-error'}>Give your recommendation and a reason for it. No attempt recorded.</p>}
       {issues>0&&<p role="alert" className="oxide">Complete {issues===1?'one answer':issues+' answers'} before checking part {id}. No attempt recorded.</p>}
       <div className="actions">
         <button type="submit" className="primary" disabled={!!w.first&&!dirty}>{w.first?'Recheck':'Check'} part {id}</button>
@@ -173,15 +182,15 @@ function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:Attempt
         {count<results.length&&<div className="actions">{results.map((m,i)=>m.state==='miss'&&<Link key={i} href={'#'+code(part,i)}>Revisit {code(part,i)}</Link>)}</div>}
         <FirstCheck stage={stage} part={part} first={w.first}/>
       </div>}
-      {available(w)&&<Link className="link" href={part==='main'?'#transfer':'#rubric'}>
-        {part==='main'?'Continue to part B':'Review your writing'} <ArrowRight size={16} aria-hidden/>
+      {available(w)&&<Link className="link" href={part==='main'?'#transfer':argumentRequired?'#comparison':'#rubric'}>
+        {part==='main'?'Continue to part B':argumentRequired?'Compare your recommendations':'Review your writing'} <ArrowRight size={16} aria-hidden/>
       </Link>}
     </section>
     {show&&<WorkedSolution part={part} stage={stage}/>}
   </form>
 }
 
-function Review({problem:p,work,save}:{problem:StudyCase,work:WritingReview,save:Update<WritingReview>}){
+export function Review({problem:p,work,save}:{problem:Pick<StudyCase,'rubric'>,work:WritingReview,save:Update<WritingReview>}){
   const [show,toggle]=useState(work.opened)
   return <section className="stack head-rule" id="rubric">
     <Tag>Self-assessment</Tag>

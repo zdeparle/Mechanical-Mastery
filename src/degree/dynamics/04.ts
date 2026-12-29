@@ -46,6 +46,17 @@ export default {
         {text:'The distance is m(6 − 2)/b = 6.0 m. In time the speed decays exponentially, giving t = (m/b) ln(6/2) = 1.648 s.'},
         {text:'The kinetic energy removed is 0.5(12)(36 − 4) = 192 J. The mean drag over distance is 8(6 + 2)/2 = 32 N, giving the same work magnitude.'},
       ],check:'Extending this model gives a limiting distance of 9 m. Exact rest would take infinite time with this drag law alone.'},
+    {
+      title:"Energy fits in the store but power exceeds the limit",
+      prompt:"A 20 kg carriage descends 3 m while slowing uniformly from 2 m/s to 1 m/s. A damper resists the motion with 30v newtons for downward speed v in m/s. A regenerative brake supplies all remaining control force and would send 80% of its mechanical input to storage. With g = 9.81 m/s² and no other losses, can a store with 400 J of free capacity and a 220 W input limit accept this full braking command? There is no alternate path for excess electrical power.",
+      steps:[
+        {text:"Take downward travel s as positive. Constant acceleration gives −0.50 m/s². Gravity adds energy while the carriage releases some of its initial kinetic energy.",math:"v^2=4-s,\\qquad W_{\\rm removed}=20(9.81)(3)+\\tfrac12(20)(4-1)=618.6\\ \\mathrm J"},
+        {text:"The damper takes a share that varies with speed. Integrate its force over travel. The electrical energy that would reach storage is about 383 J, within the free capacity.",math:"W_d=\\int_0^3 30\\sqrt{4-s}\\,ds=140\\ \\mathrm J,\\qquad E_e=0.80(618.6-140)=382.88\\ \\mathrm J"},
+        {text:"From vertical force balance the upward brake force is 206.2 − 30v newtons. The electrical power increases with v over this interval because 206.2 − 60v stays positive.",math:"P_e=0.80(206.2-30v)v,\\qquad P_e(2)=233.92\\ \\mathrm W"},
+        {text:"The starting power exceeds 220 W. With the stated energy path the store cannot accept the full command, even though the total energy fits."},
+      ],
+      check:"The descent lasts 2 s. With v = 2 − 0.5t in SI units the time integral of damper power 30v² also gives 140 J. The mean electrical power is only 191.44 W, which would conceal the initial overload.",
+    },
   ],
   practice:[
     {kind:'number',label:'Work',unit:'J',value:54,abs:0.01,slips:[

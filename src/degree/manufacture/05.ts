@@ -6,6 +6,21 @@ export default {
   goals:['Infer chip velocity and shear angle in orthogonal cutting.','Resolve measured tool forces onto the shear plane and rake face.','Separate net cutting power, drive input and energy per removed volume.'],
   needs:['Velocity from continuity','Force projections','Power as force times velocity'],
   workshop:'04-01',
+  onPaper: {
+    after:"Account for power at the correct boundary",
+    title:"How much power reaches the chip face?",
+    ask:"How can thrust help predict sliding losses even though the tool has no motion in the thrust direction? For an ideal steady orthogonal cut take zero rake, cutting force C = 400 N, thrust T = 120 N and cutting speed 1.60 m/s. Chip thickness is four thirds of the uncut thickness. Assume unchanged width and density, one shear plane and sliding contact. Neglect changes in kinetic energy.",
+    steps:[
+      {text:"At the drive, only the cutting channel has speed along its axis. Volume conservation gives a different speed along the tool face.",
+        math:"\\begin{aligned}P_{\\rm drive}&=400(1.60)=640\\ \\mathrm W\\\\v_{\\rm chip}&=1.60(3/4)=1.20\\ \\mathrm{m/s}\\end{aligned}"},
+      {text:"At zero rake the face friction magnitude equals T. Its power uses chip sliding speed. The remaining power goes into shear in this idealization.",
+        math:"\\begin{aligned}P_{\\rm face}&=120(1.20)=144\\ \\mathrm W\\\\P_{\\rm shear}&=640-144=496\\ \\mathrm W\\end{aligned}"},
+      {text:"Resolve the velocity jump across the shear plane. Incoming and outgoing velocities are perpendicular, so their difference has magnitude 2 m/s. The thickness ratio gives tan φ = 3/4.",
+        math:"\\begin{aligned}S&=C\\cos\\phi-T\\sin\\phi\\\\&=400(4/5)-120(3/5)=248\\ \\mathrm N\\end{aligned}"},
+      {text:"Multiplying S by the velocity jump recovers 496 W. The face power is part of the original drive work. Adding it again at the motor would count it twice."},
+    ],
+    verify:"The face takes 144/640 = 22.5% of the power. If thrust fell to zero at the same kinematics, the model would assign all 640 W to shear.",
+  },
   sections:[
     {title:'Model one slice of the cut',steps:[
         {text:'Idealize a straight cutting edge perpendicular to the motion. In a steady two-dimensional cut the width b and density remain constant as a layer of thickness t becomes a chip of thickness h. Material passes through a narrow shear zone and slides up the tool face.'},
@@ -42,6 +57,16 @@ export default {
         {text:'The specific energy is 1,500 joules per second divided by 600 cubic millimeters per second, or 2.50 J per cubic millimeter.'},
         {text:'A full facility energy estimate would retain idle losses, including the times between cuts. This estimate isolates the useful cut.'},
       ],check:'At a cutting speed of 3 m/s, the model predicts 500 N of cutting resistance. An independent force trace can test that value.'},
+    {
+      title:"Why did the lighter cut use more energy per cubic millimeter?",
+      prompt:"Two steady cuts at one speed and a common width of 3.00 mm give tangential forces of 210 N and 570 N at uncut thicknesses of 0.050 and 0.200 mm. Across this range, model force as a constant edge term plus a term proportional to uncut area. Does a 0.100 mm cut meet a tool energy limit of 1.00 J/mm³? Ignore feed power.",
+      steps:[
+        {text:"Use differences to isolate the area coefficient. Back-substitution recovers the force that remains in the fit even as area decreases.",math:"K=\\frac{570-210}{3(0.200-0.050)}=800\\ \\mathrm{N/mm^2},\\qquad F_0=210-800(0.150)=90\\ \\mathrm N"},
+        {text:"Cutting power and swept volume per second share the same speed. Dividing gives force per uncut area. Each newton millimeter contributes 0.001 joule.",math:"u=\\frac{F_0+Kbh}{1000bh}=\\frac{330}{1000(0.300)}=1.10\\ \\mathrm{J/mm^3}"},
+        {text:"The proposed cut exceeds the energy limit. The fixed term acts over less removed volume. Solve for the thickness where the limit is just met.",math:"800+\\frac{90}{3h}\\le1000\\quad\\Longrightarrow\\quad h\\ge0.150\\ \\mathrm{mm}"},
+      ],
+      check:"Over 1 m of travel the proposed cut requires 330 J to remove 300 mm³. At 0.200 mm it requires 570 J for 600 mm³, or 0.95 J/mm³. Keep the fit inside the tested range.",
+    },
   ],
   practice:[
     {kind:'number',label:'Chip speed',unit:'m/s',value:0.9,abs:0.002,slips:[

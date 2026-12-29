@@ -6,6 +6,20 @@ export default {
   question:'A displacement log has 101 rows at 50 Hz. Did the test run for 2.00 seconds or 2.02 seconds?',
   goals:['Locate a sample by index and a physical event by time.','Pair adjacent readings without losing an interval or shifting a time stamp.','Separate net motion from sampled travel and identify what the log cannot tell you.'],
   needs:['Variables, subtraction and division','The meaning of a sample rate'],workshop:'01-03',
+  onPaper: {
+    after:"A slice includes its start",
+    title:"Separate shaft runout from a drifting zero",
+    ask:"A probe measures a shaft at 10 revolutions per second. The logger takes exactly four samples per turn at equal intervals, starting at a fixed mark. In μm the list x is [13, 9.5, 8, 12.5, 15, 11.5, 10, 14.5, 17]. Model each reading as an initial baseline, a constant drift rate times elapsed time and a repeatable offset for that angular position. The four offsets sum to zero. Which two Python slices isolate the drift? Recover the rate, baseline and offsets.",
+    steps:[
+      {text:"Count intervals between matching angles. Pair x[:-4] with x[4:] to obtain indices (0, 4) through (4, 8). Each pair is one turn apart. The shared sample at index 4 has a role in two comparisons."},
+      {text:"Subtract earlier from later. All five differences equal +2 μm. The angular offset cancels, leaving the drift in one tenth of a second.",
+        math:"b=\\frac{2\\ \\mathrm{\\mu m}}{4/(40\\ \\mathrm{Hz})}=20\\ \\mathrm{\\mu m/s}"},
+      {text:"Remove 0.5 μm per index from the first four readings. These four corrected values include each angular position once. Their mean is the initial baseline.",
+        math:"[13,9,7,11]\\ \\mathrm{\\mu m}\\quad\\Longrightarrow\\quad x_0=10\\ \\mathrm{\\mu m}"},
+      {text:"Subtracting the baseline gives the four offsets (+3, −1, −3, +1) μm. Giving all nine samples equal weight after drift removal would count the mark three times and each other angle twice."},
+    ],
+    verify:"At index 8 the time is 0.20 s and the mark has come around twice. Baseline 10, drift 4 and offset 3 add to 17 μm. Without the zero-sum convention a constant could move between the baseline and all four offsets.",
+  },
   sections:[
     s('Put time next to the index',
       t('In a Python list, index zero selects the first element and index −1 selects the last. With uniform sampling at frequency f and no drops, the record with index i arrives i/f seconds after the first sample. A log containing N rows ends at index N − 1.'),
