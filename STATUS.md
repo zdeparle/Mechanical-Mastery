@@ -6,63 +6,14 @@ The development branch is `rebuild/workshop` in `zdeparle/Mechanical-Mastery`. T
 
 On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` and verified against GitHub. The original site and 35 tests were checked before the rewrite. The working branch starts from the rollback point. The original storage keys remain intact.
 
-## Content and code checkpoint · 22:30 UTC
+## Content and code checkpoint · 29 December 2026
 
-The latest direction prioritizes content and coding. New illustration, audio and film production is paused. Retain the local proof and use the written companions. The only approved metered integration is private Blob on the existing free Hobby allowance for accounts. The protected preview branch is being refreshed hourly while development continues. Continue to protect main until the production checks pass.
+[Hosted workshop](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) · [Earlier checks and deploys](docs/preview-history.md) · [Coverage](docs/coverage.json)
 
-- Twelve chapters with 48 guided experiments, worked examples and two steps of fading support. Chapters end with a normal and a revised design brief. Three longer projects have their own solvers and saved design records.
-- The current bank contains 480 distinct family IDs. All 24 chapter forms and both cumulative forms are constructed from reserved pools. The bank checks 24,000 seeded instances. The build also checks a separate sample, solves presets, validates typesetting, traverses prerequisites and generates the inventory.
-- Guest data stays on this origin. The first 21 browser journeys passed across Chromium, WebKit and Firefox, including keyboard design submission and export into a fresh browser. A separate sweep found one tablet overflow on the cooling project. The adjusted project layout passed all 54 width checks. The local built edition passed 31 browser cases. Four local-only proof cases per engine and two redundant content sweeps were intentionally skipped. The development proof passed six separate Chrome checks. Verify the hosted alias again after deployment.
-- The camera lab has a 12-second interactive demonstration. The local 130-second proof is a development cut. Its last frame needs the revised transfer blank. All 48 written companions are available. Sixteen experiments have dedicated technical drawings. Additional experiments show live values and accessible sample tables. Published film count is zero.
-- The first dependency audit found no known vulnerabilities. The first production-mode bundle and static pages built locally. The release audit still requires the completed film inventory. No claims of final approval, live learner data or physical qualification.
+Keep publishing tested changes to the protected workshop branch each hour during development. Use the existing free Hobby allowance for private account sync. No paid service is authorized. New illustration, film and audio production is paused. Preserve the local camera proof, the 16 existing drawings and the 32 experiments with numerical readouts. The separate production check still requires 48 published films. None has been published.
 
-See [the review path](docs/checkpoint.md) for concrete tests. Next work includes private account continuity, stronger offline coverage, accessibility checks and the documented final media gate.
+- [Engineering tools](docs/calculators.md) restore the old calculator bookmarks and add 23 setups, 69 worked examples and a converter for 44 types of quantity. A paused camera shot can be checked against an independent section choice without disturbing a free lab.
+- The [workspace](docs/continuity.md) keeps each capstone review with its own explanation, comparison, replay and notes. The offline cache now includes a late-arriving handbook. [Phone timings](docs/performance.md) use a controlled lab profile.
+- Verify with Node 24, `npm ci`, `npm run check`, `npm run check:media` and `npm run e2e` with the three Playwright browsers installed. Run `npm run audit:source` after staging. Keep `npm run audit:release` as the separate publishing check.
 
-### First hosted work in progress · 22:34 UTC
-
-Committed `0f1beaeeed512af6f06b4ee67bca00ef54c7773e` after 245 passing tests. Deployed via GitHub on `rebuild/workshop` as `dpl_DW4QDnw21qo4FF5ejV8R3K9zVCA3`. The [stable preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/) and its [build log](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) are Vercel protected. The inventory, home, lab, lesson, reader, practice, design project and static reading routes returned 200. Unknown path returned the custom 404. Main stayed at `1f2f00d8`. A clean remote browser fixed the rail and returned to the personalized desk. Continue hourly on this alias while implementation is under way.
-
-### Study sessions and sync · 23:20 UTC
-
-- Added resumable study plans, a technical index and 48 static articles with 154 replayable trials and 478 checked quantities. Added keyboard and precision checks at design thresholds. The camera quiz, prerequisite repair and delayed transfer now have browser coverage.
-- Implemented optional accounts, recovery, scoped IndexedDB saves, a local SQLite service and server-only private sync. Local tests cover offline exam reloads, submitting once on a second device, isolation, recovery, multi-tab sign-out and deletion. Read [continuity](docs/continuity.md) for the storage contract.
-- [Phone lab and costs](docs/performance.md) separates initial text from the first interactive control and models two levels of monthly usage. The browser checks simulate device sizes. A physical handset and assistive technology review are outstanding.
-- Run `npm run check`, `npm run check:media`, `npm run audit:source`, `npm run e2e` and `npm audit` to verify the candidate. Build using the project lockfile on Node 24.
-
-### Second hosted build · 23:30 UTC
-
-`c8876e4f43ab0c9f1b759767db657deb7b04d803` deployed as `dpl_4A4h2jA4GEUVDXZR3ufpUmNmvp1i`. A fresh checkout passed 343 tests and rebuilt 48 manuscripts. The local browser rerun passed 86 checks, with 28 local-proof and duplicate-browser exclusions. [GitHub checks](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52408790699) passed. Hosted guest checks included a correct camera fix, the returning desk, a short session and the full printer article with scripting disabled.
-
-The first remote account test saved the offline exam but could not reopen or remove it. The consistent download returned a weak validator for the larger compressed document. Storage metadata gave the matching strong validator. The temporary profile was verified, conditionally deleted and confirmed absent. The adapter now requests an unencoded response and checks authoritative metadata on weak reads before mutating. Five regression checks cover this path, stale versions and concurrent edits. The [corrected build](https://github.com/zdeparle/Mechanical-Mastery/commit/6fb132f6b87fea43ed9b98bf9403cea08b43420f) reached Vercel at 23:36 UTC as `dpl_2XFp8JVmEFpDmRkN7BevCuW1qCqy`. The hosted two-browser exam passed, including offline reload, reconnect, one scored submission and account deletion. The guest and no-script checks passed. All 177 route checks returned the expected status. A separate Firefox run on GitHub exposed a race opening a native disclosure while the reader was starting.
-
-### Investigations and feedback · 29 December
-
-- Carry a paper reader’s expanded exercises and focus through a slow first load. Browser tests hold the initial module on two lesson routes. Keyboard checks also cover menu focus and chapter links that load slowly.
-- Added 48 [fault investigations](docs/faults.md) and 258 [coach comparisons](docs/coach.md). The build validates all three changes in each fault and checks the registered reading on every follow-up. These tools write no independent grades.
-- The scheduled check uses a fresh setup after supported work. Marking an answer as a guess or asking for help on a due review reserves a fresh check the following day. Timed submissions use the deadline even on another page. Project reports link to the original design and critical replay instant.
-- Continue verifying the protected preview and recording new builds on [the log](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status). The next hosted pass should include a tied fault, saved rail case, the coach and a two-device exam.
-
-### Hosted investigations · 00:17 UTC
-
-[Commit 3b7d26b2](https://github.com/zdeparle/Mechanical-Mastery/commit/3b7d26b21da16ec769ccbb40ffc281034c520225) is the third hourly edition on the [protected branch](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status), Vercel `dpl_GQbzeTK6YHpre4HRCj55aeKZ7LVH`. The clean build passed 404 tests. Chromium, WebKit and Firefox passed 126 journeys, with 30 excluded duplicates or media-only checks. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52415628693) passed, including the Firefox reader that exposed the previous startup race.
-
-On that hosted revision, all 177 route checks passed. The protected browser run verified the camera fix, daily session, recorder log, a tied diagnosis, calculated feedback, a complete printer lesson without JavaScript, guest mode, offline exam reload, cross-browser account sync, one graded submission and removal of the disposable account. Public production remains on the rollback edition. No paid service was enabled.
-
-### Working backward from a measurement · 00:58 UTC
-
-- All 48 calculators have a [target problem](docs/calculators.md). The 56 verified settings include eight cases with two answers. Explicit units, temperature intervals, movable baselines and a separate handoff to the lab preserve the original setup.
-- Each of 12 [chapter reviews](docs/design.md) has two feasible briefs. Recommendation, quantity and choice of test are checked against the submitted design. Written reasoning is saved separately for a person to review. The local instructor files include the example and proposal for each brief.
-- All 48 guided calculations now give enough information at the last step. The course can recognize 98 intermediate values and errors. Practice has 122 pairs of related decisions, a time budget and a difficulty choice. Retake reports identify comparable questions. The two cumulative forms balance the four types of evidence in each half.
-- Placement rotates through untested topics and preserves edits during loading. The Refresh session follows the most recent placement recommendation. Earlier solutions cannot qualify as independent work after a clock correction. The camera’s section control now focuses its destination without scheduling another scroll.
-- The local candidate passed 514 tests. Throttled [phone timings](docs/performance.md) include the increase in time to the first question. Recheck the branch from an empty installation, run the browser and hosted checks, then verify saved-record compatibility and reduce the cost of opening the first lesson. The [preview log](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) checks for a new version every five minutes while visible. Production stays on the original release.
-
-### Hosted design reviews · 01:06 UTC
-
-[Commit 1e060459](https://github.com/zdeparle/Mechanical-Mastery/commit/1e060459e9fbc687a9dbb06219d9508e5e138479) reached the protected branch as `dpl_2W9AMhA3UsEfEpeqr7amFhvN92tk`. The clean build passed 514 tests and the three browsers passed 157 checks, excluding 32 duplicate or local media cases. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52422371499) passed. All 177 hosted routes responded as expected. The hosted rehearsal included both inverse rail solutions, an adjusted design, a saved review, a script-free article and a two-device test. All 26 workspace requests returned 200. The two browsers saw the same hand-in and the temporary account was removed.
-
-### Checking a single step · 01:54 UTC
-
-- Each lesson has a [math refresher](docs/math.md). Learners can leave an estimate or a calculation unfinished, return from a lesson or calculator and check their work. The 48 problems include 108 explanations of plausible wrong results. A refresher can help with a prerequisite without affecting a test score.
-- All 48 labs have a [comparison](docs/inspection.md) grounded in the current settings. Two alternative conditions per rig let the learner find a limit or a reversal without losing the original setup. In the rail lab, first predict how rotation changes bending stress. Then move the load onto the roller and ask the same question.
-- The [mistake notebook](docs/retrieval.md) distinguishes another check on the same step from practice on a related problem. A bank audit found an unused question for all 960 synthetic first misses. Of those checks, 692 exercised the same decision directly. No personal study history was used.
-- The workshop now recognizes former bookmarks, offers earlier quiz scores for inspection and isolates damaged [local records](docs/continuity.md). The compiled build passed 697 tests. The separate release check requires all 48 published films. Media production remains paused and the public address still serves the earlier edition.
+Next, inspect each project’s explanation and replay against the reading it claims to show. Test imported project records against the current model and check which practice follow-ups demonstrate the exact step that went wrong. Preserve existing attempts and the reserved exam bank.

@@ -11,7 +11,7 @@ export const address = (id: ProjectKey, run = '') => '/projects/' + id + (run ? 
 export const identifier = (s: unknown): s is string =>
   typeof s === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(s)
 export type Statement = { choice: number; numeric: string; defense: string; endorsed: boolean }
-export type Preserved = { values: Values; revised: boolean }
+export type Preserved = { values: Values; revised: boolean; sourceId?: string }
 export type Draft = Preserved &
   Statement & {
     edition: string
@@ -29,7 +29,7 @@ export type Score = {
   written: boolean
   points: number
 }
-export type Origin = { id: string; values: Values; answer: Statement }
+export type Origin = { id: string; values: Values; answer: Statement; assisted?: boolean }
 export type Submission = {
   edition: string
   id: string
@@ -92,7 +92,9 @@ export function readDraft(id: ProjectKey, input: unknown): Draft | null {
     const select = (v: Values) => validValues(c.controls, v)
     const baseline = d.baseline
     if (baseline != null && (!baseline || typeof baseline.revised !== 'boolean')) return null
+    if (baseline?.sourceId !== undefined && !identifier(baseline.sourceId)) return null
     const origin = d.origin
+    if (origin?.assisted !== undefined && typeof origin.assisted !== 'boolean') return null
     if (
       (origin != null) !== d.revised ||
       (d.revised && !origin) ||
@@ -105,9 +107,20 @@ export function readDraft(id: ProjectKey, input: unknown): Draft | null {
       revised: d.revised,
       t: d.t,
       values: select(d.values),
-      baseline: baseline ? { values: select(baseline.values), revised: baseline.revised } : null,
+      baseline: baseline
+        ? {
+            values: select(baseline.values),
+            revised: baseline.revised,
+            ...(baseline.sourceId ? { sourceId: baseline.sourceId } : {}),
+          }
+        : null,
       origin: origin
-        ? { id: origin.id, values: select(origin.values), answer: statement(origin.answer) }
+        ? {
+            id: origin.id,
+            values: select(origin.values),
+            answer: statement(origin.answer),
+            ...(origin.assisted === undefined ? {} : { assisted: origin.assisted }),
+          }
         : null,
     }
   } catch {
@@ -199,7 +212,7 @@ export function revision(run: Submission): Draft {
   return {
     ...fresh(cases[run.project](true)),
     values: { ...initial.values },
-    origin: { id: run.id, values: { ...initial.values }, answer: statement(initial) },
-    baseline: { revised: false, values: { ...initial.values } },
+    origin: { id: run.id, values: { ...initial.values }, answer: statement(initial), assisted: run.assisted },
+    baseline: { revised: false, values: { ...initial.values }, sourceId: run.id },
   }
 }

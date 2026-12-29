@@ -25,7 +25,7 @@ test('only published hash routes on the old home reopen a related page',()=>{
   }
   assert.equal(previousLink('/','#/'),'/')
   assert.equal(previousLink('/','#/sims/shm'),'/lab/07-03')
-  assert.equal(previousLink('/','#/tools/torsion'),'/reference/05-04#calculator')
+  assert.equal(previousLink('/','#/tools/torsion'),'/tools/torsion')
   for(const hash of ['#step-3','#chapter-01','#/quiz-other','#//quiz','#/quiz?goto=elsewhere','#/learn/missing','#/tools/../heat']){
     assert.equal(previousLink('/',hash),undefined)
   }

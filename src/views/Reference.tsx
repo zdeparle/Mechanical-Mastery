@@ -8,6 +8,7 @@ import type {LessonRecord} from '../course/book'
 import {useBench,ModelNote} from '../ui/rig'
 import {surfaceFor} from '../core/surfaces'
 import {Measure} from './Measure'
+import {matchingTools,shortcuts,relatedPath} from '../tools/find'
 import {MathPanel} from './MathReview'
 import {GoalSeek} from './GoalSeek'
 import {Action,Back,Fold,Mark,Journal,Tag} from '../ui/base'
@@ -31,6 +32,11 @@ function Calculator({l}:{l:LessonRecord}){
         <div className="actions">
           <Action href={surface.guided('explain')}>Follow the explanation</Action><Link href={'/lesson/'+l.id+'/text'}>Read the example</Link>
         </div>
+        {shortcuts.some(t=>t.related.includes(l.id))&&<div className="stack-tight">
+          <h2 className="minor">Use your own dimensions</h2>
+          {shortcuts.filter(t=>t.related.includes(l.id)).map(t=><Link className="subtle" key={t.id} href={relatedPath(t,l.id)}>
+            {t.name} <ArrowRight size={17}/></Link>)}
+        </div>}
         {l.guide&&<Fold title="Terminology">{l.guide.glossary.map(([term,d])=><p key={term}><b>{term}</b> · {d}</p>)}</Fold>}
         <MathPanel id={r.id} onOpen={()=>{if(b.playback.playing)b.playback.pause()}}/>
         <GoalSeek b={b}/>
@@ -49,14 +55,19 @@ function ReferenceIndex({glossary}:{glossary:boolean}){
   const [q,set]=useState(query.get('q')??'')
   if(!value)return <Issue error={error} retry={retry}/>
   const match=(...s:string[])=>hits(s.join(' '),q)
+  const tools=glossary?[]:matchingTools(q)
   const terms=value.flatMap(v=>v.terms.map(([t,d])=>({id:v.id,t,d}))).filter(s=>match(s.t,s.d,titleFor(s.id))).sort((a,b)=>a.t.localeCompare(b.t))
   const results=subjects(q,value).map(s=>value.find(v=>v.id===s.id)!)
   return <div className="page narrow flow">
     <Tag>Handbook</Tag>
     <h1>{glossary?'Glossary':'Equations & calculators'}</h1>
-    <div className="actions"><Link href={glossary?'/reference':'/reference/glossary'}>{glossary?'Use the calculators':'Look up a term'}</Link><Link href="/math">Math refreshers</Link><Link href="/learn">Course guide</Link></div>
+    <div className="actions"><Link href={glossary?'/reference':'/reference/glossary'}>{glossary?'Use the calculators':'Look up a term'}</Link><Link href="/tools">Engineering tools</Link><Link href="/math">Math refreshers</Link><Link href="/learn">Course guide</Link></div>
     <label className="line-search"><Search size={20}/><input type="search" aria-label={glossary?'Search glossary':'Find equations'} value={q} onChange={e=>set(e.target.value)} placeholder="Moment, heat, force…"/></label>
-    {(glossary?!terms.length:!results.length)&&<p>No entries match. <button className="link" onClick={()=>set('')}>Clear search</button></p>}
+    {!!tools.length&&<section className="head-rule stack">
+      <h2 className="subhead">{q?'Related tools':'General calculators'}</h2>
+      <div className="actions">{tools.map(t=><Link className="subtle" key={t.id} href={relatedPath(t,q.trim().replace('.','-'))}>{t.name} <ArrowRight size={15}/></Link>)}</div>
+    </section>}
+    {(glossary?!terms.length:!results.length&&!tools.length)&&<p>No entries match. <button className="link" onClick={()=>set('')}>Clear search</button></p>}
     {glossary?<dl className="term-list flow">{terms.map(({id,t,d},index)=><div className="stack-tight head-rule" key={id+t+index}>
       <dt className="subhead title">{t}</dt><dd>{d}</dd><dd><Link href={'/reference/'+id}>{titleFor(id)}</Link></dd>
     </div>)}</dl>:results.map(v=><article key={v.id} className="head-rule stack">

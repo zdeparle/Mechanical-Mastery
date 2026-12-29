@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react'
 import {ArrowRight,BookOpen} from 'lucide-react'
 import {Link,useRoute,go,readable} from '../core/route'
 import {vault,useSaved} from '../core/vault'
-import {surfaceFor} from '../core/surfaces'
+import {beamPath,surfaceFor} from '../core/surfaces'
 import {lens,type Setup,type Take} from '../core/take'
 import type {Confidence} from '../core/study'
 import {calendarLabel} from '../core/study'
@@ -237,6 +237,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
       <div className="stack"><Finish g={g} s={s} patch={patch}/>{next('quiz','Close notes & start quiz')}</div>
     </div>:step==='quiz'?<Action href={'/quiz/'+id}>Start the quiz</Action>:<Reflection g={g} s={s} patch={patch}/>}
     {!read&&<MathPanel id={id} onOpen={()=>{if(b.playback.playing)b.playback.pause()}}/>}
+    {surface.source==='beam'&&<p className="inkline">The setup came from the beam calculator. <Link href={beamPath} onClick={()=>b.playback.pause()}>Check this frame in the beam calculator</Link></p>}
     {surface.source==='calculator'&&<p className="inkline">These settings are shared with your calculator. <Link href={'/reference/'+id+'#calculator'} onClick={()=>b.playback.pause()}>Return to the calculator</Link></p>}
     <div className="between head-rule"><div className="actions"><Link href={'/lab/'+id}>Free play</Link><Link href={'/watch/'+id}>Scene by scene</Link><Link href={'/reference/'+id}>Equation & calculator</Link></div>
     {!read&&<button className="link" onClick={()=>toggle(!showOpen)}>{showOpen?'Hide terms':'Terms in this lesson'}</button>}</div>

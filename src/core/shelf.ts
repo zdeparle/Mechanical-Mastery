@@ -56,9 +56,9 @@ export function remember(j:Journey){
   if(!safeRoute(j.route)||!skillFor(j.id))return
   if(JSON.stringify(j)!==JSON.stringify(vault.get('journey')))vault.put('journey',j)
 }
-export function useJourney(j:Journey){
+export function useJourney(j:Journey,active=true){
   const {id,name,detail,route,minutes}=j
-  useEffect(()=>{remember({id,name,detail,route,minutes})},[id,name,detail,route,minutes])
+  useEffect(()=>{if(active)remember({id,name,detail,route,minutes})},[id,name,detail,route,minutes,active])
 }
 export function lastVisit(){
   const j=vault.get<Journey>('journey')

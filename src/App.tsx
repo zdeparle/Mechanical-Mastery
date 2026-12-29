@@ -1,5 +1,6 @@
 import {Component,lazy,Suspense,useEffect,useLayoutEffect,useRef} from 'react'
 import type {ErrorInfo,ReactNode} from 'react'
+import {isTool} from './tools/schema'
 import {focusFragment} from './core/fragment'
 import {Link,useRoute} from './core/route'
 import {useMedia,usePrefs,useVault} from './core/vault'
@@ -22,6 +23,8 @@ const Progress=lazy(()=>import('./views/Progress').then(m=>({default:m.Progress}
 const Mistakes=lazy(()=>import('./views/Progress').then(m=>({default:m.Mistakes})))
 const Notebook=lazy(()=>import('./views/Progress').then(m=>({default:m.Notebook})))
 const Settings=lazy(()=>import('./views/Settings').then(m=>({default:m.Settings})))
+const Converter=lazy(()=>import('./tools/Converter').then(m=>({default:m.Converter})))
+const Tools=lazy(()=>import('./tools').then(m=>({default:m.Tools})))
 const Reference=lazy(()=>import('./views/Reference').then(m=>({default:m.Reference})))
 const About=lazy(()=>import('./views/About').then(m=>({default:m.About})))
 const Status=lazy(()=>import('./views/Status').then(m=>({default:m.Status})))
@@ -37,7 +40,7 @@ class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   }
   render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
 }
-const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',math:'Math refreshers',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
+const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',math:'Math refreshers',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',tools:'Engineering tools',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
 export function Missing(){
   return <section className="page narrow flow"><Tag>404 / Out of sequence</Tag><h1>That page isn’t in this edition.</h1><p>Check the lesson number or search the index for the machine you were working on.</p><Action href="/index">Open the index</Action><Link href="/today">Return to my desk</Link></section>
 }
@@ -59,6 +62,8 @@ function Page(){
   if(section==='mistakes'&&!id)return <Mistakes/>
   if(section==='notebook'&&!id)return <Notebook/>
   if(section==='settings'&&!id)return <Settings/>
+  if(section==='tools'&&id==='converter'&&!mode)return <Converter/>
+  if(section==='tools'&&(!id||isTool(id))&&!mode)return <Tools id={id}/>
   if(section==='reference'&&(!id||id==='glossary'||skillFor(id))&&!mode)return <Reference id={id}/>
   if(section==='about'&&!id)return <About/>
   if(section==='status'&&!id)return <Status/>
@@ -84,7 +89,7 @@ export function App(){
   },[dark,prefs.theme,prefs.motion,prefs.hand,prefs.read])
   useLayoutEffect(()=>{
     const topic=skillFor(id)?id==='06-03'?'Night shoot':titleFor(id):''
-    const label=titles[section]??(topic?'':'Workshop')
+    const label=section==='tools'&&id==='converter'?'Unit converter':titles[section]??(topic?'':'Workshop')
     document.title=[label,topic,'Mechanical Mastery'].filter(Boolean).join(' · ')
     const changed=previous.current&&previous.current!==url
     previous.current=url

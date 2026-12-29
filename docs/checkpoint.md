@@ -14,6 +14,8 @@ The first preview saves work in this browser. Later builds also support [account
 6. Open any equation from `/reference`, then read its conventions, change one control and inspect the result in the matching experiment.
 7. Open `/today`, start a five-minute session and save a comparison in the notebook. Reload and resume the unfinished step. Check a pair of calculated values against `/lesson/06-03/text` with JavaScript off.
 8. In two separate browser profiles, sign into one test account. Start an untimed chapter test in the first. Go offline, edit an answer and reload. Reconnect, sync on both devices and submit from the second. Refresh the first and verify that both profiles show the same single result.
+9. Open `/#/tools`. Choose the beam calculator, select **Camera rail** and swap width and depth. Verify the original 3.125 mm and new 0.1953125 mm. Carry the pair into the lab. Pause the flat run at 20%, return to the calculator and apply the frame. Verify that the camera reads 0.405 mm while the largest movement occurs closer to midspan.
+10. At `/tools/converter?unit=mm&to=in`, enter 25.4 and swap units. Check the source value and the return calculation. At `/tools/pipe?case=custom`, enter zero speed. Pressure loss should vanish and the friction factor should be unavailable.
 
 ## What to distinguish
 

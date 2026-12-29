@@ -18,17 +18,29 @@ Placement reports store an optional unsure flag. A blank answer with low confide
 
 A learner can explicitly save the settings and run position from a coach question. Its lab link opens at the recorded value and offers a return link to the original activity. The replay and the ordinary lab have different workspace keys. Weekly investigations and open samples also have separate records. Only a submitted graded question can add independent evidence.
 
+## Returning to a design review
+
+Each saved project has its own notes and bookmarks, separate from the current draft. A paused comparison keeps both submission identifiers even when two designs use the same settings. If the linked review is unavailable, open the project from the shelf. The broken link leaves the previous resume point intact.
+
+Trying a sensor position or replay control preserves an explanation. A change to a design variable can invalidate an earlier judgment. A revision shows the help used on the original submission and the support requested for the changed condition separately. Older reviews without a source identifier use their saved design and answers to check the original record.
+
 ## Local persistence and replay
 
 `src/core/vault.ts` uses the `entries` store in version 2 of IndexedDB `mechanical-mastery-v2`. Keys have a guest or opaque account prefix. The synchronous `mm2:journal:` write protects an in-flight edit. The matching journal entry is removed after commit. Reload replays newer journal values. Browser storage events and BroadcastChannel relay edits and identity changes to adjacent tabs. A storage warning calls for an export before closing the tab. A private browsing session may discard all local data.
 
-The public service worker caches a build-specific list of static resources and visited course material. It can reopen a saved test from the exact question snapshots in the vault. Initial installation and content never opened on this device can require a connection. API responses, movies, range requests and learner records stay out of the service worker cache. One prior public bundle is retained for open tabs.
+The public service worker caches a build-specific list of static resources and visited course material. It can reopen a saved test from the exact question snapshots in the vault. Initial installation and content never opened on this device can require a connection. API responses, movies, range requests and learner records stay out of the service worker cache. The browser also checks public requests that began before the worker took control and finished afterwards, including the calculator handbook. If a copy fails, the browser reports limited offline coverage and tries again when the connection returns. One prior public bundle is retained for open tabs.
 
 Old `mm-theme` and `mm-best-scores` keys are untouched. Import accepts workshop archive versions 1 and 2. Version 1 entries without a revision get a deterministic revision. Validation checks the whole archive, entry types and bounds before merging. A future schema must have a reader and migration tests before any writer emits it. To recover a damaged workspace, export it first, test the last known good export in an isolated guest browser, verify a saved result and a note, then import into the intended scope. Keep both files until the resulting workspace has been checked.
 
+## Calculator records
+
+The eight general calculators save a separate draft per setup. A draft keeps the text as entered, its source units, menu choices, example number and an optional set of inputs for comparison. Both results are recalculated when the page opens. An unfinished number can be resumed. A display change never rewrites the stored coefficient. The unit converter is a scratch tool. Its link can specify the unit pair, while the typed quantity stays out of the URL, storage and account.
+
+The camera handoff saves a separate lab record at `beam:06-03`. Copying a second setup into the lab replaces that particular record. The free lab, original shot, lesson exercise and inverse question each have their own settings. Returning a paused frame requires selecting **Use this frame** to apply it. To keep a run permanently, name and save it in the lab first.
+
 ## Returning from the original site
 
-A visit to `/#/tools` opens the new equation and calculator index. Recognized topic and experiment bookmarks open the related lesson, lab or reference entry. An ordinary section link still points to its heading. Bookmark handling never changes a browser storage key.
+A visit to `/#/tools` opens the nine engineering tools at `/tools`. Earlier calculator addresses such as `/#/tools/beam` go directly to the appropriate tool. The 48 lesson calculators remain under `/reference`. Recognized topic and experiment bookmarks open the related lesson, lab or reference entry. An ordinary section link still points to its heading. Bookmark handling never changes a browser storage key.
 
 In a guest workspace on the original origin, **Settings → Earlier workshop on this browser** offers any recognized earlier theme and best quiz scores. Applying the theme requires a choice. The earlier quizzes stored only the highest rounded result on this browser. They cannot establish who took a quiz or which questions were answered. Those scores never appear as skill evidence, transfer with a guest copy or enter a normal archive. A protected preview on a separate origin cannot see the public site's local data.
 

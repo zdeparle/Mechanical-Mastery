@@ -13,19 +13,22 @@ export function Logo(){
   </Link>
 }
 export const primary=[['today','Today'],['learn','Lessons'],['lab','Workshop'],['practice','Practice'],['progress','Progress']]
-export const more=[['reference','Equations & calculators'],['reference/glossary','Glossary'],['math','Math refreshers'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
+export const more=[['tools','Engineering tools'],['reference','Equations & calculators'],['reference/glossary','Glossary'],['math','Math refreshers'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
 export function IndexList({close}:{close?:()=>void}){
   const [term,set]=useState('')
   const query=term.trim()
   const {value,error:indexError}=useHandbook(!!query)
   const matches=subjects(query,value)
+  const [lookup,showTools]=useState<typeof import('../tools/find')>()
   const [titles,updateTitles]=useState<Record<string,string>>({})
   useEffect(()=>{
-    if(!query||Object.keys(titles).length)return
+    if(!query||Object.keys(titles).length&&lookup)return
     let current=true
-    import('../refresh/catalog').then(data=>{if(current)updateTitles(data.mathTitles)}).catch(()=>{})
+    if(!Object.keys(titles).length)import('../refresh/catalog').then(data=>{if(current)updateTitles(data.mathTitles)}).catch(()=>{})
+    if(!lookup)import('../tools/find').then(data=>{if(current)showTools(data)}).catch(()=>{})
     return ()=>{current=false}
-  },[!!query])
+  },[!!query,lookup,titles])
+  const matchesForTools=query&&lookup?lookup.matchingTools(query):[]
   const mathMatches=query?Object.entries(titles).filter(([id,title])=>hits(title+' '+id,query)):[]
   const tools=[['projects/rover','Save the rover'],['projects/ghost','Fix the ghost print'],['projects/cooling','Keep the camera cool'],
     ['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
@@ -37,11 +40,14 @@ export function IndexList({close}:{close?:()=>void}){
     <div className="search-results">
       {query&&termMatch&&<Link href={'/reference/glossary?q='+encodeURIComponent(query)} onClick={close}>Definitions matching “{query}” <ChevronRight size={17}/></Link>}
       {links.map(([path,name])=><Link href={'/'+path} key={path} onClick={close}>{name}<ChevronRight size={17}/></Link>)}
+      {matchesForTools.map(t=><Link href={'/tools/'+t.id} key={'tool-'+t.id} onClick={close}>
+        <span><small>Calculator</small> {t.name}</span><ChevronRight size={17}/>
+      </Link>)}
       {matches.map(s=><div key={s.id}><Link href={'/lesson/'+s.id} onClick={close}><small>{s.id.replace('-','.')}</small> <span>{s.title}</span></Link>{query&&<Link className="mini" href={'/reference/'+s.id} onClick={close} aria-label={'Formula · '+s.title}>Formula</Link>}<Link href={'/lab/'+s.id} onClick={close} aria-label={'Lab · '+s.title}>Lab</Link></div>)}
       {mathMatches.map(([id,title])=><Link href={'/math/'+id} key={'math-'+id} onClick={close}>
         <span><small>Math · {id.replace('-','.')}</small> {title}</span><ChevronRight size={17}/>
       </Link>)}
-      {!matches.length&&!links.length&&!mathMatches.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
+      {!matches.length&&!links.length&&!mathMatches.length&&!matchesForTools.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
     </div>
   </>
 }

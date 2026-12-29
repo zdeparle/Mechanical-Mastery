@@ -14,6 +14,7 @@ function normalize(unit: string) {
     .replace(/\s*([·/^])\s*/gu,'$1')
     .replace(/\(\s+/gu,'(').replace(/\s+\)/gu,')')
     .replace(/°\s+([CFR])/gu,'°$1')
+    .replace(/^deg\s+([CFR])$/u,'deg$1').replace(/^Δ\s+/u,'Δ')
     .replace(/([a-zA-Z)])\^(-?[1-5])\b/gu,'$1$2')
     .replace(/\s+/gu,'·')
 }
@@ -48,6 +49,10 @@ add('angle', [1,'rad|radian|radians'],[Math.PI/180,'°|deg|degree|degrees'],[2*M
 add('angular speed', [1,'rad/s'],[Math.PI/180,'°/s|deg/s'],[2*Math.PI/60,'rpm|RPM|rev/min'],[2*Math.PI,'rev/s|rps'])
 add('angular acceleration', [1,'rad/s²'],[Math.PI/180,'°/s²|deg/s²'],[2*Math.PI,'rev/s²'],[Math.PI/30,'rpm/s|RPM/s|rev/(min·s)'])
 add('viscous coefficient', [1,'N·s/m'],[1e3,'kN·s/m'])
+// Fluid properties and damping coefficients describe different quantities.
+// NIST SP 811 B.9 distinguishes dynamic viscosity from kinematic viscosity.
+add('dynamic viscosity',[1,'Pa·s|N·s/m²|kg·m⁻¹·s⁻¹'],[1e-3,'mPa·s|cP|centipoise'],[1e-6,'μPa·s'],[.1,'P|poise'])
+add('kinematic viscosity',[1,'m²/s'],[1e-6,'mm²/s|cSt|centistokes'],[1e-4,'cm²/s|St|stokes'])
 add('frequency', [1,'Hz|1/s|s-1|cycles/s'],[1e3,'kHz'],[.001,'mHz'])
 add('frequency', [1/60,'min⁻¹|1/min'],[1/3600,'h⁻¹|1/h'])
 add('velocity', [1,'m/s|mps'],[1e-3,'mm/s'],[1e-2,'cm/s'],[1/60,'m/min'],[1e-3/60,'mm/min'],[1e-2/60,'cm/min'],[1/3.6,'km/h|km/hr|kph'],[.44704,'mph'])
@@ -78,6 +83,9 @@ add('linear expansion coefficient',[1,'K⁻¹|1/K|1/°C|1/ΔK|1/Δ°C'],[9/5,'1/
 add('heat flux', [1,'W/m²'],[1e3,'kW/m²'])
 add('heat transfer coefficient', [1,'W/(m²·K)|W/(m²·°C)|W/m²·K|W/m²·°C'])
 add('entropy or heat capacity', [1,'J/K|J/°C'],[1e3,'kJ/K|kJ/°C'])
+add('specific heat capacity',[1,'J/(kg·K)|J/(kg·°C)|J·kg⁻¹·K⁻¹'],
+  [1e3,'kJ/(kg·K)|kJ/(kg·°C)|J/(g·K)|J/(g·°C)|kJ·kg⁻¹·K⁻¹'],
+  [4186.8,'Btu/(lb·°F)|Btu/(lbm·°F)|BTU/(lb·°F)|BTU/(lbm·°F)'])
 add('amount of substance', [1,'mol'],[1e-3,'mmol'])
 // Keep the original generic target for already-issued questions. New
 // commands and part lists specify what was counted.
@@ -117,7 +125,7 @@ add('entropy or heat capacity',[1,'J·K⁻¹|J·°C⁻¹'],[1e3,'kJ·K⁻¹'])
 // Exact factors from the international inch, avoirdupois pound and
 // conventional standard gravity. Keep US gallons explicit in written input.
 // NIST SP 811 Appendix B.8 distinguishes mass, force and force moments.
-const inch=.0254, foot=12*inch, pound=.45359237
+const inch=.0254, foot=.3048, pound=.45359237
 const poundForce=pound*9.80665, psi=poundForce/inch**2, gallon=231*inch**3
 add('area',[foot**2,'ft²'])
 add('volume',[inch**3,'in³'],[foot**3,'ft³'],[gallon,'US gal'])
@@ -135,6 +143,57 @@ add('pressure or stress',[psi,'psi|lbf/in²'],[1e3*psi,'ksi|kip/in²'],[101325,'
 add('force per length',[poundForce/inch,'lbf/in'],[poundForce/foot,'lbf/ft'])
 add('temperature',[5/9,'°R|degR'])
 
+// Handbook conversions retain the original reference system. A gallon
+// needs an explicit system. Btu means International Table, cal is the
+// thermochemical calorie and hp is mechanical horsepower.
+const imperialGallon=4.54609e-3,nauticalMile=1852,btu=4186.8*pound*(5/9)
+add('length',[.9144,'yd|yard|yards'],[1609.344,'mi|mile|miles'],[nauticalMile,'nmi'],[.0000254,'thou'],
+  [.0254,'international inch'],[foot,'foot'],[1e-3,'millimeter|millimetre'],[1e-6,'micron|micrometer|micrometre'])
+add('area',[.9144**2,'yd²'],[1e6,'km²'],[1e4,'ha'])
+add('volume',[.9144**3,'yd³'],[gallon/128,'US fl oz'],[imperialGallon,'imp gal|UK gal|Imperial gal|imperial gal'],
+  [imperialGallon/160,'imp fl oz|UK fl oz|Imperial fl oz'],[1e-3,'liter|litre'])
+add('volume per time',[imperialGallon/60,'imp gal/min|UK gal/min|Imperial gal/min|imperial gal/min'],
+  [1e-3/3600,'L/h|l/h'],[1e-6/60,'mL/min|cm³/min'],[1/60,'m³/min'])
+add('mass',[poundForce/foot,'slug|slugs'],[pound,'pound|pounds|lbs'],[1,'kilogram'],[.001,'gram'])
+add('mass flow',[1/3600,'kg/h'],[pound,'lb/s|lbm/s'],[pound/60,'lb/min|lbm/min'],[pound/3600,'lb/h|lbm/h'])
+add('density',[pound/inch**3,'lb/in³|lbm/in³'],[poundForce/foot**4,'slug/ft³'])
+add('specific volume',[foot**3/pound,'ft³/lb|ft³/lbm'])
+add('mass moment of inertia',[pound*inch**2,'lbm·in²'],[pound*foot**2,'lbm·ft²'],[poundForce*foot,'slug·ft²'])
+add('velocity',[nauticalMile/3600,'knot|knots|kn|kt'])
+add('acceleration',[9.80665,'g₀|standard gravity'])
+add('angle',[Math.PI/10800,'arcmin'],[Math.PI/648000,'arcsec'])
+add('time',[1e-9,'ns'],[86400,'day|days|d'])
+add('frequency',[1e6,'MHz'])
+add('force',[poundForce/16,'ozf'])
+add('moment',[9.80665,'kgf·m|kgf-m'],[.0980665,'kgf·cm'],[1000*poundForce*foot,'kip·ft'])
+// An explicit work label keeps the selector dimensions strict, even though
+// the numerical unit factors for force times length are the same.
+add('energy',[poundForce*foot,'ft·lbf (work)'],[1,'N·m (work)'],[4.184,'cal|cal_th'],[4184,'kcal|kcal_th'],
+  [btu,'Btu|BTU|Btu_IT|BTU_IT'])
+add('power',[btu/3600,'Btu/h|BTU/h|Btu_IT/h|BTU_IT/h'],[75*9.80665,'PS|metric hp'])
+add('impulse',[poundForce,'lbf·s'])
+add('viscous coefficient',[poundForce/foot,'lbf·s/ft'],[poundForce/inch,'lbf·s/in'])
+add('pressure or stress',[1e-3,'mPa'],[100,'hPa|mbar'],[98066.5,'kgf/cm²'],[101325/760,'Torr|torr'],
+  [13595.1*9.80665/1000,'mmHg'],[13595.1*9.80665*inch,'inHg'])
+add('pressure rate',[psi,'psi/s'])
+add('dynamic viscosity',[poundForce/foot**2,'lbf·s/ft²'])
+add('kinematic viscosity',[foot**2,'ft²/s'])
+add('thermal resistance',[3600*(5/9)/btu,'h·°F/Btu'])
+add('thermal conductance',[btu/3600*(9/5),'Btu/(h·°F)'])
+add('thermal conductivity',[btu/3600/foot*(9/5),'Btu/(h·ft·°F)'])
+add('heat transfer coefficient',[btu/3600/foot**2*(9/5),'Btu/(h·ft²·°F)'])
+add('heat flux',[btu/3600/foot**2,'Btu/(h·ft²)'])
+add('entropy or heat capacity',[btu*(9/5),'Btu/°F'])
+add('amount of substance',[1e3,'kmol'])
+// Keyboard spellings for symbols that can be hard to type on a phone.
+add('temperature',[1,'Celsius',273.15],[5/9,'Fahrenheit',273.15-32*5/9],[5/9,'Rankine'])
+add('temperature difference',[1,'delta K|delta C|delta °C'],[5/9,'delta F|delta °F|delta R|delta °R'])
+add('volume',[gallon,'US gallon|US gallons|US liquid gallon|US liquid gallons'],
+  [imperialGallon,'imperial gallon|imperial gallons|UK gallon|UK gallons|imp gallon|imp gallons'])
+add('volume per time',[gallon/60,'US gallon/min|US gallons/min'],
+  [imperialGallon/60,'imp gpm|UK gpm|imperial gpm|imperial gallon/min|imperial gallons/min'])
+add('pressure or stress',[1,'pascal|pascals'],[1e3,'kilopascal|kilopascals'],[1e6,'megapascal|megapascals'])
+
 // Keep the menus short. Spelling variants belong in the input vocabulary.
 // The requested unit always stays first, including the empty ratio unit.
 const menus:Record<string,string[]> = {
@@ -151,6 +210,8 @@ const menus:Record<string,string[]> = {
   'angular speed':['rpm','rad/s','°/s','rev/s'],
   'angular acceleration':['rpm/s','rad/s²','°/s²','rev/s²'],
   'viscous coefficient':['N·s/m','kN·s/m'],
+  'dynamic viscosity':['Pa·s','mPa·s','μPa·s','cP','P'],
+  'kinematic viscosity':['m²/s','mm²/s','cSt','St'],
   'frequency':['Hz','kHz','mHz'],
   'velocity':['m/s','mm/s','m/min','mm/min','km/h','ft/s','in/s','mph'],
   'acceleration':['m/s²','mm/s²','ft/s²','in/s²'],
@@ -178,6 +239,7 @@ const menus:Record<string,string[]> = {
   'heat flux':['W/m²','kW/m²'],
   'heat transfer coefficient':['W/(m²·K)','kW/(m²·K)'],
   'entropy or heat capacity':['J/K','kJ/K'],
+  'specific heat capacity':['J/(kg·K)','kJ/(kg·K)','J/(g·K)','Btu/(lb·°F)'],
   'amount of substance':['mol','mmol'],
 }
 export function unitChoices(unit:string):string[] {
@@ -187,17 +249,55 @@ export function unitChoices(unit:string):string[] {
   if(!key)return [unit,'%']
   const options=entry.dimension==='ratio' && !['ratio','%','percent'].includes(key)
     ? ['strain','%','με']
-    : entry.dimension==='frequency' && !['Hz','kHz','mHz','cycles/s'].includes(key)
+    : entry.dimension==='frequency' && !['Hz','kHz','mHz','MHz','cycles/s'].includes(key)
       ? ['s⁻¹','min⁻¹','h⁻¹']
       : menus[entry.dimension]??[]
   return [unit,...options.filter(other=>normalize(other)!==key)]
 }
 
+/** The handbook can recognize aliases without owning another conversion table.
+ * Return a copy so callers can never modify the shared grading vocabulary. */
+export function unitDetails(unit:string) {
+  const key=normalize(unit)
+  const entry=convert.get(key)
+  return entry ? {key,...entry} : undefined
+}
+
+// Preserve the two scale landmarks across all four thermometers. Subtracting
+// rounded SI offsets can otherwise turn −459.67 °F into a negative kelvin
+// reading, or turn 491.67 °R into a small nonzero Celsius reading.
+function landmarks(unit:Unit) {
+  return unit.scale===1
+    ? unit.offset ? [-273.15,0] : [0,273.15]
+    : unit.offset ? [-459.67,32] : [0,491.67]
+}
 function scaledValue(value:number,from:Unit,to:Unit):number {
+  if(from.offset===to.offset&&from.scale===to.scale)return value
+  // All current length factors are exact integer counts of nanometers.
+  // Divide once at the end when the count fits. This keeps a load at
+  // 12 inches on the same coordinate as a support at 1 foot. Precision
+  // of the input is never clipped to a nanometer.
+  if(from.dimension==='length' && to.dimension==='length'){
+    const a=Math.round(from.scale*1e9),b=Math.round(to.scale*1e9)
+    if(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a/1e9===from.scale&&b/1e9===to.scale){
+      const count=value*a
+      return Number.isSafeInteger(count)?count/b:value*(a/b)
+    }
+  }
+  if(from.dimension==='temperature' && to.dimension==='temperature') {
+    const [zero,ice]=landmarks(from),[targetZero,targetIce]=landmarks(to)
+    if(value===zero)return targetZero
+    if(value===ice)return targetIce
+    // Fahrenheit and Rankine share the same size degree.
+    if(from.scale===to.scale)return value-zero+targetZero
+    if(from.offset && to.offset)return from.scale===1 ? value*1.8+32 : (value-32)/1.8
+    if(to.offset && to.scale===1)return (value-ice)/1.8
+    // Use the exact decimal degree ratio for the inverse, rather than
+    // inverting a rounded 5/9 and manufacturing a residue at 0 °F.
+    return (from.scale===1?(value-zero)*1.8:(value-zero)/1.8)+targetZero
+  }
   // Applying a direct factor avoids overflow in an unnecessary SI intermediate.
   if(from.offset===to.offset)return value*(from.scale/to.scale)
-  // Preserve the exact Celsius/Fahrenheit freezing point through both directions.
-  if(from.offset && to.offset)return from.scale===1 ? value*1.8+32 : (value-32)/1.8
   return (value*from.scale+from.offset-to.offset)/to.scale
 }
 
@@ -216,20 +316,29 @@ export function convertQuantity(value:number,from:string,to:string):number {
 
 export type Parsed = { value: number } | { error: string; pattern: string }
 
-export function parseQuantity(raw: string, unit: string): Parsed {
-  const bad = { error: 'Enter one finite decimal or scientific notation value with an optional unit.', pattern: 'format' }
-  if (typeof raw !== 'string' || !raw.trim() || raw.length>100) return bad
+const formatError=()=>({error:'Enter one finite decimal or scientific notation value with an optional unit.',pattern:'format'})
+
+/** Split one reading before resolving its unit in the context of a problem.
+ * The original coefficient is retained for editable handbook fields. */
+export function quantityParts(raw:string) {
+  if (typeof raw !== 'string' || !raw.trim() || raw.length>100) return formatError()
   const text = raw.trim().replace(/−/gu,'-')
   // An integer thousands separator is deliberately ambiguous. Never silently
   // reinterpret 1,000 as either one or one thousand.
   if (/[0-9],[0-9]/u.test(text)) return {error:'Use a decimal point and omit thousands separators.', pattern:'format'}
   const match = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(.*)$/u.exec(text)
-  if (!match || /^[+\-.,]/u.test(match[2])) return bad
+  if (!match || /^[+\-.,]/u.test(match[2])) return formatError()
   const given = Number(match[1])
-  if (!Number.isFinite(given) || (given===0 && /[1-9]/.test(match[1].split(/[eE]/)[0]))) return bad
+  if (!Number.isFinite(given) || (given===0 && /[1-9]/.test(match[1].split(/[eE]/)[0]))) return formatError()
+  return {literal:match[1],given,suffix:match[2].trim()}
+}
+
+export function parseQuantity(raw: string, unit: string): Parsed {
+  const parts=quantityParts(raw)
+  if ('error' in parts) return parts
+  const {given,suffix}=parts
   const target = convert.get(normalize(unit))
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
-  const suffix = match[2].trim()
   if (!suffix) return { value: given }
   let from = convert.get(normalize(suffix))
   if ((target.dimension==='bolt count'||target.dimension==='encoder count') && /^counts?$/u.test(suffix)) from=target
@@ -264,7 +373,7 @@ export function parseQuantity(raw: string, unit: string): Parsed {
     pattern:'unit'
   }
   const value=scaledValue(given,from,target)
-  if (!Number.isFinite(value) || (value===0 && given!==0 && from.offset===target.offset)) return bad
+  if (!Number.isFinite(value) || (value===0 && given!==0 && from.offset===target.offset))return formatError()
   return { value }
 }
 

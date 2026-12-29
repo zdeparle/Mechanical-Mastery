@@ -44,14 +44,22 @@ export function readSetting(c:Control,input:string,unit=c.unit){
   return {value}
 }
 
-export function measurement(id:string,m:Metric,selection?:string,prior?:Metric){
+/** Work in the original scale first to retain small changes. Temperature
+ * readings use offsets, but a change is an interval, even in Fahrenheit. */
+export function difference(value:number,prior:number,base:string,unit:string){
+  const absolute=['K','°C','°F','°R'].includes(base)
+  const from=absolute?'Δ'+base:base
+  const to=absolute?'Δ'+unit:unit
+  const delta=convertQuantity(value-prior,from,to)
+  return {delta,deltaUnit:to==='%'?'percentage points':to}
+}
+
+type Measured={value:number,unit:string,before?:number,delta?:number,deltaUnit?:string}
+export function measurement(id:string,m:Metric,selection?:string,prior?:Metric):Measured{
   const base=readingUnit(id,m)
   const unit=preferredUnit(base,selection)
   const value=convertQuantity(m.value,base,unit)
   if(!prior||prior.key!==m.key||prior.unit!==m.unit)return {value,unit}
   const before=convertQuantity(prior.value,base,unit)
-  const absolute=['K','°C','°F','°R'].includes(unit)
-  const deltaUnit=absolute?'Δ'+unit:unit==='%'?'percentage points':unit
-  const delta=absolute?convertQuantity(m.value-prior.value,'ΔK',deltaUnit):convertQuantity(m.value-prior.value,base,unit)
-  return {value,unit,before,delta,deltaUnit}
+  return {value,unit,before,...difference(m.value,prior.value,base,unit)}
 }

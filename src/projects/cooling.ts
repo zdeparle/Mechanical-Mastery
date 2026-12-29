@@ -147,13 +147,13 @@ function decision(
 ): Decision {
   if (!q.feasible) {
     const at = Math.min(1, crossing + 1 / 60)
-    const when = `The module reaches 55 °C after ${round((crossing * span) / 60, 2)} min.`
+    const when = `At ${speeds[q.level]}% fan speed the module reaches 55 °C after ${round((crossing * span) / 60, 2)} min.`
     if (q.repair !== best.repair)
       return revised
         ? {
             at,
             title: 'The heat reaches the sink but the air path resists it',
-            evidence: `${when} At full speed the as-found flow is ${round(found.flow * 1000, 3)} L/s. The healthy unit moves 10 L/s, yet both have a ${round(found.module - found.sink, 1)} K interface drop.`,
+            evidence: `${when} In the separate full-speed test at thermal equilibrium, the as-found unit moves ${round(found.flow * 1000, 3)} L/s and the healthy unit moves 10 L/s. Both show a ${round(found.module - found.sink, 1)} K drop across the interface.`,
             investigate:
               'Compare pressure loss at the same flow. Which service action would move the crossing toward higher flow at the same fan speed?',
             lesson: '10-04',
@@ -161,17 +161,18 @@ function decision(
         : {
             at,
             title: 'The large temperature drop occurs before the sink',
-            evidence: `${when} The as-found unit moves the same 10 L/s as the reference at full speed. Across its interface the drop rises from 4.8 K to ${round(found.module - found.sink, 1)} K.`,
+            evidence: `${when} In the separate full-speed test at thermal equilibrium, both units move 10 L/s. The interface drop is ${round(found.module - found.sink, 1)} K on the as-found unit and 4.8 K on the healthy one.`,
             investigate:
               'Compare interface drops at equal heat input. Which repair can reduce this part of the thermal resistance?',
             lesson: '11-01',
           }
+    const instant = q.at(crossing * span)
     return {
       at,
       title: q.level ? 'The repaired unit still needs more airflow' : 'Natural convection falls short',
-      evidence: `${when} At ${speeds[q.level]}% speed the sink alone rises ${round(q.sink - q.ambient, 2)} K above the room. Contact adds another ${round(q.module - q.sink, 2)} K.`,
+      evidence: `${when} At that instant the sink is ${round(instant.sink - q.ambient, 2)} K above the room and the module is ${round(instant.module - instant.sink, 2)} K above the sink. The contact carries ${round(instant.conducted, 2)} W. At steady state it carries all ${q.heat} W. The sink rise is then ${round(q.sink - q.ambient, 2)} K and the contact drop is ${round(q.module - q.sink, 2)} K.`,
       investigate:
-        'Hold the repair fixed and increase speed by one step. Which temperature difference falls, and which one stays fixed?',
+        'Hold the repair fixed and increase fan speed by one step. At steady state, which temperature difference falls and which stays fixed?',
       lesson: '11-02',
     }
   }

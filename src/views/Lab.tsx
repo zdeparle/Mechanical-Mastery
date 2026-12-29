@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import {ArrowRight,Copy,Play,Save} from 'lucide-react'
 import {Link,useRoute,shortDate,readable,safeRoute} from '../core/route'
-import {surfaceFor} from '../core/surfaces'
+import {beamPath,surfaceFor} from '../core/surfaces'
 import {useSaved,uid,useVault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import {DesignReview} from '../design'
@@ -88,6 +88,10 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
     <header className="rig-head stack-tight"><Tag>{c.machine} / {id.replace('-','.')} {challenge?' / Design review':''}</Tag><h1>{challenge?r.challenge?.title:title}</h1><p className="lead">{challenge?changed?r.challenge?.twist:r.challenge?.brief:r.question}</p></header>
     {surface.source==='calculator'&&<p className="inkline">This run shares your calculator settings. Free play keeps its own values. <Link href={'/reference/'+id+'#calculator'} onClick={()=>b.playback.pause()}>Return to the calculator</Link></p>}
     {surface.source==='lesson'&&<p className="inkline">You’re editing the lesson experiment. Your free-play setup stays separate.</p>}
+    {surface.source==='beam'&&<p className="inkline">
+      {db.get(surface.key)?'You’re working on a copy of the beam setup. The gauge follows the camera. The largest deflection can occur elsewhere.':'No beam setup has been copied to this desk. The rail starts at the original settings.'}
+      {' '}<Link href={beamPath} onClick={()=>b.playback.pause()}>Check this frame in the beam calculator</Link>
+    </p>}
     {surface.source==='rail'&&<p className="inkline">This is a copy of the shot. The camera lesson keeps the original take.</p>}
     {reading&&<div className="inkline stack-tight">
       <p>{reading.title} · Your free-play settings stay separate.</p>

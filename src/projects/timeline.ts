@@ -30,6 +30,34 @@ export function replayRoute(run: Submission, t?: number) {
   return address(run.project, run.id) + '&at=' + (t === undefined ? 'decision' : range(t)) + '#project-replay'
 }
 
+/** Resume only a validated review and an action the page actually knows.
+ * Resolve "first" to its stable attempt so a later merge cannot replace
+ * the design the learner was comparing. */
+export function visitRoute(
+  run: Submission,
+  at: string | null,
+  report: Report,
+  reference: Submission | null,
+  hash: string,
+  clear = false,
+) {
+  if (clear) return run.route + '&compare=none#project-comparison'
+  if (
+    hash === '#project-comparison' &&
+    reference &&
+    reference.project === run.project &&
+    reference.id !== run.id
+  )
+    return run.route + '&compare=' + reference.id + hash
+  if (at === 'decision') return replayRoute(run)
+  if (at !== null) {
+    const t = pointAt(at, report, run.draft.t)
+    if (String(t) === at || (Number.isFinite(Number(at)) && /^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(at)))
+      return replayRoute(run, t)
+  }
+  return run.route + (hash === '#project-replay' || hash === '#project-comparison' ? hash : '')
+}
+
 export const pinId = (run: Submission) => 'project-replay-' + run.id
 
 export function pinAt(run: Submission, report: Report, t: number, text: string): Note {

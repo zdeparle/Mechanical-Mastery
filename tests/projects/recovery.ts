@@ -272,7 +272,8 @@ async function recover(id: ProjectKey) {
   await statement().getByRole('checkbox').press('Space')
   await submit(true)
   const latest = await grade(points + 1, 5)
-  await page.getByText(/No worked help recorded \/ Attempt 1/).waitFor()
+  await page.getByText(/Changed brief \/ No worked help recorded \/ Attempt 1/).waitFor()
+  await page.getByText(/The original used worked help/).waitFor()
   await enter(disclosure('Check my submitted settings'))
   await page
     .getByText(sensitivity(changed, { ...changed.start, ...sample.final }).steps[1], { exact: true })

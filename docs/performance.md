@@ -6,26 +6,26 @@ Run `npm run build` followed by `npm run profile:mobile`. The command starts a l
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 440 ms | 1,786 ms | 0.052 | 48 ms | 462,583 |
-| Night shoot | 584 ms | 2,371 ms | 0.009 | 72 ms | 497,195 |
-| Motion lesson | 612 ms | 2,533 ms | 0.006 | 32 ms | 390,476 |
+| Public home | 1,164 ms | 1,149 ms | 0.001 | 40 ms | 466,292 |
+| Night shoot | 592 ms | 1,686 ms | 0.001 | 64 ms | 508,584 |
+| Motion lesson | 592 ms | 1,827 ms | 0.001 | 32 ms | 400,793 |
 
 The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
 
-The table was measured on the calculator and design-review candidate. Against the preceding build, the time to a visible control increased by 70 ms on the homepage, 54 ms on the camera and 162 ms on the motion lesson. The motion lesson is the next page to profile.
+The table describes the general calculator candidate. On the preceding build, the same three medians to a visible control were 1,793, 2,367 and 2,528 ms. The first HTML now uses local system faces until the interactive document replaces it. That leaves the early connection available for the course code. A narrower fallback headline also kept the large type from wrapping to one extra line on phone screens. Measured layout shift on the homepage dropped from 0.052 to 0.001. The largest homepage paint moved from the early heading at 428 ms to a paragraph in the mounted page at 1,164 ms. A visible control is measured at layout, which can precede the paint by a frame.
 
 In an earlier comparison using the same first-frame method, moving the entry script and base stylesheet ahead of chapter preloads and raising script fetch priority changed the camera median from 2,550 to 2,317 ms and the motion median from 2,878 to 2,371 ms. The home median was effectively unchanged. One of the three pre-change motion runs had an 8.96 s main-thread stall. It is retained in the three-run sample. Short local tests cannot establish typical field behavior.
 
 ## Monthly scenarios
 
-Assume each learner makes ten cold page visits at the largest observed transfer above. This gives 4.85 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
+Assume each learner makes ten cold page visits at the largest observed transfer above. At 508,584 bytes per visit this gives 5.09 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
 
 | Monthly learners | Ten cold page visits each | Ten minutes of future video each | Combined estimate |
 | ---: | ---: | ---: | ---: |
-| 100 | 0.49 GB | 5.45 GB | 5.94 GB |
-| 1,000 | 4.85 GB | 54.54 GB | 59.39 GB |
+| 100 | 0.51 GB | 5.45 GB | 5.96 GB |
+| 1,000 | 5.09 GB | 54.54 GB | 59.62 GB |
 
-Use decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and deployment traffic can increase these totals. An entire course viewing at the proof size would consume about 567 GB for 1,000 people. [Film notes](films.md) give the measured input. There is no authorized public media store in this estimate.
+Totals use unrounded values and decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and deployment traffic can increase these totals. An entire course viewing at the proof size would consume about 567 GB for 1,000 people. [Film notes](films.md) give the measured input. There is no authorized public media store in this estimate.
 
 ## Private sync budget
 

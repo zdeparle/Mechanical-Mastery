@@ -11,6 +11,10 @@
     "challenges": 12,
     "designBriefs": 24,
     "inverseProblems": 48,
+    "generalTools": 9,
+    "generalCalculatorSetups": 23,
+    "generalExamples": 69,
+    "unitCategories": 44,
     "mathRefreshers": 48,
     "labPredictions": 48,
     "contrastingConditions": 96,
@@ -39,6 +43,7 @@
     "art": "16 drawings in use, additional visual production paused",
     "films": "one local narrated proof, no films published",
     "technical": "model and guide checks in tests",
+    "handbook": "9 tools, 23 setups, 69 examples, 44 conversion categories and camera transfer of a paused frame",
     "calculators": "48 inverse questions with 56 verified settings, including 8 two-solution cases",
     "designReviews": "24 feasible briefs, decisions and unit-aware margin checks with saved replay",
     "practice": "122 reasoning contrasts with a time and difficulty budget",
@@ -46,7 +51,7 @@
     "investigations": "48 cases, 144 changed settings, 9 cases can require a further observation",
     "coaching": "258 follow-ups with computed readings, broad family and specific error selection",
     "accounts": "local recovery and isolation verified, hosted private account passed offline handoff, second browser submission and deletion",
-    "accessibility": "keyboard and motion paths, automated accessibility checks on 29 routes, manual review in progress",
+    "accessibility": "keyboard and motion paths, automated accessibility checks on 41 routes in light and dark themes, manual review in progress",
     "devices": "three browser engines on Mac and a throttled phone profile, physical devices unverified",
     "production": "preserved original, pending release checks"
   }

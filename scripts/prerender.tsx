@@ -8,6 +8,8 @@ import {skills,chapters} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
 import {article,parseHandbook,type Index} from '../src/course/handbook'
 import {Written} from './reading'
+import {StaticTool,StaticUnits} from './tool-reading'
+import {allTools,converterInfo} from '../src/tools/catalog'
 import {mathTitles,loadMath} from '../src/refresh/catalog'
 import type {Manuscript} from '../media/types'
 
@@ -57,12 +59,21 @@ await page('/','How machines work','Explore a mechanical engineering workshop. T
 for(const key of ['learn','lab','reference'] as const){
   const title={learn:'Lessons',lab:'Workshop',reference:'Equations and calculators'}[key]
   await page('/'+key,title,'Twelve machines and 48 experiments, from measuring motion to testing a design.',<>
-    <h1>{title}</h1>{chapters.map(c=><section key={c.id} className="head-rule stack">
+    <h1>{title}</h1>{key==='reference'&&<a href="/tools">Engineering tools and unit converter</a>}{chapters.map(c=><section key={c.id} className="head-rule stack">
       <h2>{c.name}</h2><p>{c.build}</p>
       {c.lessons.map(s=><a href={'/lesson/'+s.id} key={s.id}>{s.title}</a>)}
     </section>)}
   </>)
 }
+const tools=await allTools()
+await page('/tools','Engineering tools','Work through beam bending, axial loading, torque, gas processes, flow, heat transfer, projectile motion and unit conversions.',<>
+  <h1>Engineering tools</h1>
+  {[converterInfo,...tools].map(tool=><section key={tool.id} className="stack-tight head-rule">
+    <h2><a href={'/tools/'+tool.id}>{tool.title}</a></h2><p>{tool.prompt}</p>
+  </section>)}
+</>)
+await page('/tools/converter','Unit converter',converterInfo.prompt,<StaticUnits/>)
+for(const tool of tools)await page('/tools/'+tool.id,tool.title,tool.prompt,<StaticTool tool={tool}/>)
 await page('/math','Math refreshers','Start with a worked calculation, then test a different case in any of the 48 lessons.',<>
   <h1>Math refreshers</h1>
   {chapters.map(c=><section className="stack head-rule" key={c.id}>

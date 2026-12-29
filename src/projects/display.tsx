@@ -7,6 +7,7 @@ import { Frame } from './replay'
 import { ValueInput } from '../ui/rig'
 import { address, type Draft, type Preserved, type Submission } from './review'
 import { ComparisonPanel, type Comparison } from './evidence'
+import { controlEdit } from './comparison'
 import { replayRoute } from './timeline'
 import { answerWithUnit, reasoning, quantityFeedback, nextPractice } from './feedback'
 import { sensitivity } from './sensitivity'
@@ -250,8 +251,7 @@ export function Desk({
   const [reset, setReset] = useState(0)
   const before = context.data?.before
   const main = c.id === 'rover' ? 1 : 0
-  const change = (key: string, n: number) =>
-    patch?.({ values: { ...draft.values, [key]: n }, endorsed: false })
+  const change = (key: string, n: number) => patch?.(controlEdit(c, draft, { ...draft.values, [key]: n }))
   return (
     <>
       <div className="bench-layout">
@@ -290,7 +290,7 @@ export function Desk({
                 className="subtle"
                 onClick={() => {
                   setReset(reset + 1)
-                  patch({ values: { ...c.start }, t: 1, endorsed: false })
+                  patch({ ...controlEdit(c, draft, { ...c.start }), t: 1 })
                 }}
               >
                 Reset test controls
@@ -319,11 +319,13 @@ export function Desk({
 
 export function SavedReview({
   run,
+  originalAssisted,
   c,
   report,
   seen,
 }: {
   run: Submission
+  originalAssisted?: boolean
   c: Case
   report: Report
   seen: () => void
@@ -335,7 +337,8 @@ export function SavedReview({
   return (
     <section className="stack head-rule">
       <Tag>
-        Saved review / {run.assisted ? 'Supported' : 'No worked help recorded'} / Attempt {run.attempt}
+        Saved review / {original ? 'Changed brief' : 'Original brief'} /{' '}
+        {run.assisted ? 'Supported' : 'No worked help recorded'} / Attempt {run.attempt}
       </Tag>
       <h2>
         {run.pass
@@ -366,8 +369,13 @@ export function SavedReview({
         {original && draft.origin && (
           <p>
             <Link href={address(c.id, draft.origin.id)}>Original review</Link> ·{' '}
-            {readable(original.points, 2)} / 4. Adaptation · {readable(run.adapt, 3)} / 1. Each point below
-            adds one quarter to adaptation.
+            {readable(original.points, 2)} / 4.{' '}
+            {originalAssisted === undefined
+              ? 'No record of help on the original brief is available.'
+              : originalAssisted
+                ? 'The original used worked help.'
+                : 'No worked help was recorded on the original.'}{' '}
+            Adaptation · {readable(run.adapt, 3)} / 1. Each point below adds one quarter to adaptation.
           </p>
         )}
         <p>

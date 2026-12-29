@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Try `/lesson/06-03`, `/lesson/01-01`, `/lab/04-01`, `/practice`, `/practice/fault?case=s06-03` and `/projects`. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
+Open the URL printed by Vite. Try `/lesson/06-03`, `/tools/beam`, `/tools/converter?unit=mm&to=in`, `/lesson/01-01`, `/lab/04-01`, `/practice`, `/practice/fault?case=s06-03` and `/projects`. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
 
 ## Verify a change
 
@@ -37,6 +37,7 @@ npm audit
 | `src/course` | Stable skills, prerequisite graph, versioned lesson records and edited [guides](docs/guides.md), [coach comparisons](docs/coach.md) and [mystery faults](docs/faults.md) |
 | `src/rigs` and `src/rail` | SI calculations, assumptions, limits, challenges and [lab models](docs/rigs.md) |
 | `src/design` | [Design decisions, numerical margins and saved comparisons](docs/design.md) |
+| `src/tools` | [Mechanics](docs/mechanics-tools.md), [gas, flow and heat](docs/thermal-tools.md), [unit conversion](docs/converter.md) and the [rail handoff](docs/calculators.md#moving-between-the-calculator-and-the-rail) |
 | `src/core/inverse.ts` and `src/course/targets.ts` | [Calculator questions and the bounded search](docs/calculators.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
 | `src/refresh` and `src/inspection` | [Just-in-time math](docs/math.md) and [predictions from the current lab](docs/inspection.md) |

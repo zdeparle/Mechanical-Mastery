@@ -1,3 +1,4 @@
+import {validToolDraft} from '../tools/schema.js'
 import {validMath} from '../refresh/schema.js'
 import {validAssessment,validDecision} from '../design/schema.js'
 
@@ -63,6 +64,9 @@ function response(q:unknown){
 function experiment(v:unknown){
   return object(v)&&settings(v.values)&&num(v.t,0,1)&&one(v.view,'machine','diagram')&&(v.baseline===null||settings(v.baseline))&&text(v.baselineTitle)&&num(v.explode,0,1)&&num(v.azimuth,12,45)
 }
+function railSetup(x:unknown){
+  return object(x)&&Object.keys(x).length===4&&int(x.edge,0,1)&&int(x.flip,0,1)&&num(x.position,0,1)&&num(x.magnification,1,12)
+}
 function take(v:unknown){
   return object(v)&&bool(v.edge)&&bool(v.flip)&&num(v.position,0,1)&&one(v.idea,'','turn','flip','move','own')
 }
@@ -114,6 +118,7 @@ function validValue(key:string,value:unknown):boolean{
       (v.origin===''||route(v.origin))&&(v.returnTo===''||route(v.returnTo))&&bool(v.review)&&list(v.questions,response,1,24)&&int(v.index,0,v.questions.length-1)
     case 'submit':return v.id===id&&times(v.at)&&list(v.rows,attempt,1,24)&&text(v.title)&&one(v.kind,'placement','chapter','cumulative')&&one(v.form,'A','B')&&bool(v.timed)&&optional(v.limitSeconds,x=>v.timed===true&&int(x,1,86400))&&one(v.reason,'submitted','expired')&&num(v.seconds,0)
     case 'answer':return v.id===id&&attempt(v)
+    case 'tool':return validToolDraft(key,v)
     case 'math':return skill(id)&&key==='math:'+id&&validMath(v)
     case 'units':return skill(id)&&Object.keys(v).length<=64&&Object.entries(v).every(([k,x])=>/^[io][.][a-z0-9_-]{1,40}$/i.test(k)&&text(x,60))
     case 'target':return skill(id)&&int(v.version,1,1)&&bool(v.custom)&&text(v.control,50)&&text(v.metric,50)&&text(v.target,100)&&text(v.trial,100)&&text(v.estimate,100)
@@ -122,6 +127,7 @@ function validValue(key:string,value:unknown):boolean{
     case 'film-sound':return bool(v.muted)&&num(v.volume,0,1)
     case 'clip':return v.id===id&&text(v.title)&&skill(v.skill)&&route(v.route)&&num(v.start,0)&&num(v.end,v.start)
     case 'decision':return skill(id)&&text(v.answer)&&bool(v.responded)&&optional(v.values,settings)&&optional(v.original,text)&&optional(v.fraction,x=>num(x,0,1))
+    case 'beam':return key==='beam:06-03'&&experiment(v)&&railSetup(v.values)&&(v.baseline===null||railSetup(v.baseline))
     case 'take':case 'replay':case 'challenge':case 'lab':case 'calculator':case 'experiment':return skill(id)&&experiment(v)
     case 'study':return skill(id)&&one(v.step,'predict','try','explain','worked','practice','quiz','reflect')&&confidence(v.confidence)&&fields(v,['prediction','reason','setup'],pick)&&
       fields(v,['finish','reflect','reading'],text)&&fields(v,['expanded','finishHint','revealed','correct','solution'],bool)&&int(v.tries)

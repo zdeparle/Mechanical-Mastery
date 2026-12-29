@@ -11,8 +11,8 @@ async function download(p:Page,name:string){
 
 test('old calculator bookmarks and optional previous scores reopen without importing evidence',async({page:p})=>{
   await p.goto('/#/tools')
-  await expect(p).toHaveURL(/\/reference$/)
-  await expect(p.getByRole('heading',{name:'Equations & calculators'})).toBeVisible()
+  await expect(p).toHaveURL(/\/tools$/)
+  await expect(p.getByRole('heading',{name:'Engineering tools'})).toBeVisible()
   const saved='{"statics":9,"heat":0,"all":6,"unrelated":8}'
   await p.evaluate(scores=>{
     localStorage.setItem('mm-theme','dark')

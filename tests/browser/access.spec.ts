@@ -6,6 +6,8 @@ const pages=[
   '/lesson/06-03/text','/watch/01-01','/learn','/learn/map','/index','/lab','/lab/01-01',
   '/lab/06-03','/challenge/08-04','/practice','/quiz/08-03','/test/03','/progress',
   '/reference/01-02','/reference/glossary','/about','/notebook','/settings','/account',
+  '/math','/math/06-03','/tools','/tools/converter','/tools/beam','/tools/stress','/tools/torsion',
+  '/tools/gas','/tools/process?case=adiabatic','/tools/pipe?case=custom','/tools/heat?case=cooling','/tools/projectile-calc',
   '/projects/ghost','/projects/cooling','/projects/rover','/harder/06-03','/status',
 ]
 // Chromium runs the automated semantics sweep. Cross-engine checks in
@@ -28,6 +30,7 @@ for(const colorScheme of ['light','dark'] as const)test('accessibility of public
     await page.locator('main#content h1').first().waitFor()
     await expect(page.locator('main')).not.toContainText('That page didn’t open.')
     if(path==='/account')await page.getByLabel('Username',{exact:true}).waitFor()
+    if(path.startsWith('/tools/')&&path!=='/tools/converter')await page.locator('main#content math').first().waitFor()
     await page.evaluate(()=>document.fonts.ready)
     await expect(page.locator('html')).toHaveAttribute('data-theme',phone?'dark':'paper')
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']).analyze()

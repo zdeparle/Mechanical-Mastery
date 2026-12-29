@@ -15,6 +15,7 @@
     "check": "npm run typecheck && npm test && npm run build",
     "audit:release": "node --import tsx scripts/audit.ts --release && npm run films:audit",
     "lesson": "node --import tsx scripts/lesson.ts",
+    "tools:keys": "node --import tsx scripts/write-tool-keys.ts",
     "audit:source": "node --import tsx scripts/source.ts",
     "profile:mobile": "node scripts/mobile-lab.mjs",
     "check:media": "tsc -p media/tsconfig.json --noEmit && node --import tsx media/manuscripts.ts --check --all",

@@ -35,7 +35,10 @@ self.addEventListener('activate',event=>{
 self.addEventListener('message',event=>{
   if(event.data?.type!=='used-assets'||!Array.isArray(event.data.paths))return
   const list=event.data.paths.filter(p=>typeof p==='string'&&staticPath(p)).slice(0,160)
-  event.waitUntil(Promise.allSettled(list.map(cacheAsset)).then(()=>event.ports[0]?.postMessage('stored')))
+  event.waitUntil(Promise.allSettled(list.map(cacheAsset)).then(results=>{
+    const ok=results.every(r=>r.status==='fulfilled')
+    event.ports[0]?.postMessage(ok?'stored':'limited')
+  }))
 })
 async function navigation(request){
   try{return await fetch(request)}catch{

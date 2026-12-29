@@ -6,6 +6,9 @@ import {
   edition,
   identifier,
   openSubmission,
+  statement,
+  type Draft,
+  type Origin,
   type Preserved,
   type Submission,
 } from './review'
@@ -55,11 +58,33 @@ export function boundaryRun(project: ProjectKey, rows: Row[], latest = false) {
 }
 
 export const preserve = (run: Submission): Preserved => ({
+  sourceId: run.id,
   values: run.draft.values,
   revised: run.draft.revised,
 })
 export const compareRoute = (id: ProjectKey, run: string, compare = 'first') =>
   address(id, run) + (run ? '&' : '?') + 'compare=' + compare + '#project-comparison'
+
+/** Previously a single project key served every attempt. Keep each old note
+ * or bookmark editable only on the page named by its saved link. No migration
+ * writes are needed, and a newer per-page entry (including a removal) wins.
+ */
+export function projectEntryId(
+  project: ProjectKey,
+  run: string | undefined,
+  read: (key: string) => Entry<{ route: string }> | undefined,
+) {
+  const page = run ? 'project-review-' + project + '-' + run : 'project-draft-' + project
+  if (read(page)) return page
+  const shared = 'project-' + project
+  const route = read(shared)?.value?.route
+  if (!route) return page
+  const [path, query] = route.split('#', 1)[0].split('?', 2)
+  return path.replace(/\/$/, '') === address(project) &&
+    new URLSearchParams(query).get('run') === (run ?? null)
+    ? shared
+    : page
+}
 
 export function selection(
   project: ProjectKey,
@@ -72,6 +97,28 @@ export function selection(
   const row = rows.find((v) => v.id === query)
   const candidate = query === 'first' ? first : row ? openSubmission(project, row.data) : null
   return candidate && candidate.project === project && candidate.id !== current ? candidate : null
+}
+
+/** Two designs can have identical controls and entirely different arguments.
+ * Attach the explanation only to the exact recorded attempt. The numerical
+ * comparison still works on a device without the matching review. */
+export function baselineReview(
+  project: ProjectKey,
+  baseline: Preserved | null,
+  data: unknown,
+  current?: string,
+) {
+  if (!baseline?.sourceId || baseline.sourceId === current) return null
+  const run = openSubmission(project, data)
+  if (!run || run.id !== baseline.sourceId || run.draft.revised !== baseline.revised) return null
+  return Object.entries(run.draft.values).every(([k, v]) => baseline.values[k] === v) ? run : null
+}
+
+export function originalSupport(project: ProjectKey, origin: Origin | null, data: unknown) {
+  if (!origin || origin.assisted !== undefined) return origin?.assisted
+  const run = baselineReview(project, { sourceId: origin.id, values: origin.values, revised: false }, data)
+  if (!run || JSON.stringify(statement(run.draft)) !== JSON.stringify(statement(origin.answer))) return
+  return run.assisted
 }
 
 function number(value: number, digits: number) {
@@ -112,6 +159,11 @@ export function changedControls(c: Case, old: Values, current: Values) {
       return false
     return old[k] !== current[k]
   })
+}
+
+/** A separate test or a no-op leaves the signed-off design unchanged. */
+export function controlEdit(c: Case, draft: Pick<Draft, 'values' | 'endorsed'>, values: Values) {
+  return { values, endorsed: draft.endorsed && changedControls(c, draft.values, values).length === 0 }
 }
 
 export function compareDesign(

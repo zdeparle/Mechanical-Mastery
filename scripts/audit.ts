@@ -1,3 +1,4 @@
+import {checkTools} from './audit-tools'
 import {readFile,writeFile,mkdir,access} from 'node:fs/promises'
 import {strict as assert} from 'node:assert'
 import katex from 'katex'
@@ -30,7 +31,7 @@ function visit(id:string){
   node.prerequisites.forEach(visit)
   active.delete(id);complete.add(id)
 }
-const counts={chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
+const counts={...await checkTools(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
   faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)

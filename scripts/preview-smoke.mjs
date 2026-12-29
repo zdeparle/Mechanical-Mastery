@@ -107,15 +107,37 @@ try{
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  const required={lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
-  const minimum={mathFeedback:108,probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const required={tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
+  const minimum={examples:69,mathFeedback:108,probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
   await capture(a,'log')
   stage='public routes'
   await a.goto('/#/tools')
-  await a.waitForURL('**/reference')
+  await a.waitForURL('**/tools')
+  await a.getByRole('heading',{name:'Engineering tools',exact:true}).waitFor()
+  await a.locator('main nav a[href="/tools/beam"]').first().waitFor()
+  await capture(a,'tools')
+  stage='unit conversion'
+  await a.goto('/tools/converter?unit=mm&to=in')
+  await a.getByRole('textbox',{name:'Value to convert'}).fill('25.4')
+  const converted=a.locator('output[aria-label="Converted value"]')
+  await converted.getByText('1',{exact:true}).waitFor()
+  await capture(a,'converter')
+  await btn(a,'Swap units').click()
+  await converted.getByText('25.4',{exact:true}).waitFor()
+  stage='flow regime'
+  await a.goto('/tools/pipe?case=custom')
+  const speed=a.getByRole('textbox',{name:'Mean speed',exact:true})
+  await speed.fill('0')
+  await a.locator('[data-result="factor"]').getByText('Unavailable',{exact:true}).waitFor()
+  await a.locator('[data-result="drop"]').getByText('0',{exact:true}).waitFor()
+  await speed.fill('30 cm/s')
+  await a.locator('[data-result="re"]').getByText('3000',{exact:true}).waitFor()
+  console.log('Verified a reversed inch conversion, stopped flow and a transitional reading')
+  stage='lesson calculators'
+  await a.goto('/reference')
   await a.getByRole('heading',{name:'Equations & calculators',exact:true}).waitFor()
   await a.locator('article a[href="/reference/06-03"]').first().waitFor()
   await capture(a,'calculators')
@@ -246,6 +268,24 @@ try{
   await btn(learner,'Start a set').click()
   await learner.getByText('Question 1 / 1',{exact:true}).waitFor()
   console.log('Verified two inverse settings, calculator handoff, a short practice set, targeted feedback and the saved gearbox review')
+  stage='camera rail comparison'
+  await learner.goto('/tools/beam')
+  await learner.getByRole('combobox',{name:'Try an example'}).selectOption({label:'Camera rail'})
+  await btn(learner,'Keep for comparison').click()
+  await learner.getByRole('textbox',{name:'Section width b',exact:true}).fill('1 cm')
+  await learner.getByRole('textbox',{name:'Vertical depth h',exact:true}).fill('40')
+  await learner.locator('[data-result="stress"]').getByText('9.375',{exact:true}).waitFor()
+  await learner.locator('#inputs').evaluate(el=>el.scrollIntoView({block:'start'}))
+  await capture(learner,'beam')
+  stage='return a paused camera to beam bending'
+  await btn(learner,'Copy to the rail lab').click()
+  await learner.getByText('Comparing with Saved beam calculation at the same run position').waitFor()
+  await learner.getByRole('combobox',{name:'Orientation',exact:true}).selectOption('0')
+  await learner.getByRole('slider',{name:'Run position',exact:true}).fill('0.2')
+  await learner.getByRole('link',{name:'Check this frame in the beam calculator'}).click()
+  await btn(learner,'Use this frame').click()
+  await learner.locator('[data-result="under-load"]').getByText('0.405',{exact:true}).waitFor()
+  console.log('Transferred the paused frame and recovered the local movement at 10 cm')
   await learner.context().close()
   accounts.splice(accounts.indexOf(learner),1)
   console.log('Verified a saved fault, a tied diagnosis, the extra measurement and a calculated coach response')
@@ -258,6 +298,14 @@ try{
     console.log('Guest gets',status.mode,'mode, no profile and no-store')
     stage='temporary registration'
     await identity(a,true)
+    stage='private comparison'
+    await a.goto('/tools/beam')
+    await a.getByRole('combobox',{name:'Try an example'}).selectOption({label:'Camera rail'})
+    await btn(a,'Keep for comparison').click()
+    await a.getByRole('textbox',{name:'Section width b',exact:true}).fill('1 cm')
+    await a.getByRole('textbox',{name:'Vertical depth h',exact:true}).fill('40')
+    await a.locator('[data-result="movement"]').getByText('0.1953125',{exact:true}).waitFor()
+    await a.locator('[data-result="movement"]').getByText('Saved · 3.125 mm',{exact:true}).waitFor()
     stage='saved test'
     await a.goto('/test/06')
     await btn(a,'Start test · Form A').click()
@@ -280,6 +328,11 @@ try{
     await b.getByText(/isn’t on this device/).waitFor()
     stage='second browser'
     await identity(b)
+    await b.goto('/tools/beam')
+    const load=b.locator('[data-result="stress"]')
+    await load.getByText('9.375',{exact:true}).waitFor()
+    await load.getByText('Saved · 37.5 MPa',{exact:true}).waitFor()
+    console.log('Reopened the original and rotated rail settings from a second browser')
     await b.goto(path)
     if(await b.getByLabel('Centroid height').inputValue()!=='19.5')throw Error('different answer')
     await btn(b,'Question 1, unanswered, flagged').waitFor()

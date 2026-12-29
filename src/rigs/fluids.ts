@@ -1,6 +1,8 @@
-import { finite, gravity as g, nonnegative, positive, pressure, pumpIntersection, range, transitionGap } from './physics'
+import { darcyFactor, finite, gravity as g, nonnegative, positive, pressure, pumpIntersection, range, transitionGap } from './physics'
 import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, series, source } from './factory'
 import type { Values } from './types'
+
+export { colebrook } from './physics'
 
 const book='https://openstax.org/books/university-physics-volume-1/pages/'
 const water=source('OpenStax University Physics I, fluids and pressure',book+'14-1-fluids-density-and-pressure')
@@ -81,32 +83,10 @@ const manifold=measurementRig({
   }
 })
 
-/** Darcy factor from Colebrook's implicit turbulent law. Solve for
- * 1/sqrt(f) rather than f. The transformed residual is strictly increasing.
- */
-export function colebrook(Re:number,relativeRoughness:number) {
-  if(positive(Re)<4000)throw new RangeError('Use a turbulent Reynolds number of at least 4,000.')
-  const e=range(relativeRoughness,0,.05)
-  const fn=(x:number)=>x+2*Math.log10(e/3.7+2.51*x/Re)
-  let lower=.01,upper=40
-  if(fn(lower)>0||fn(upper)<0)throw new RangeError('Roughness or Reynolds number is outside the solver bracket.')
-  for(let i=0;i<52;i++){
-    const middle=(lower+upper)/2
-    if(fn(middle)>0)upper=middle
-    else lower=middle
-  }
-  const z=.5*(lower+upper)
-  if(Math.abs(fn(z))>1e-10)throw new RangeError('The Darcy friction factor did not converge.')
-  return 1/z**2
-}
 export function pipeLeg(v:Values,t=1) {
   const length=positive(v.length),Q=nonnegative(v.flow)*range(t)/conversion
   const d=positive(v.bore)*1e-3,V=Q/area(v.bore),nu=1e-6
-  const computed=V*d/nu,e=range(v.roughness*1e-6/d,0,.05)
-  const reynolds=transitionGap(computed,2300)===0?2300:transitionGap(computed,4000)===0?4000:computed
-  const transitional=reynolds>2300&&reynolds<4000
-  const f=reynolds===0?null:reynolds<=2300?64/reynolds:reynolds>=4000?colebrook(reynolds,e):
-    64/2300+(colebrook(4000,e)-64/2300)*(reynolds-2300)/1700
+  const {reynolds,transitional,f}=darcyFactor(V*d/nu,v.roughness*1e-6/d)
   const velocityHead=V**2/(2*g)
   const major=f===null?0:f*length/d*velocityHead
   const minor=nonnegative(v.fittings)*velocityHead

@@ -9,12 +9,24 @@ type Inventory={version:string,built:string,counts:Record<string,number>}
 const labels=[
   ['chapters','Chapters',12],['lessons','Written lessons',48],['models','Experiments',48],['challenges','Chapter design reviews',12],
   ['refreshers','Math refreshers',48],['inspections','Lab predictions',48],
+  ['tools','General tools',9],['calculations','Calculator setups',23],['conversions','Unit categories',44],
   ['briefs','Design briefs',24],['targets','Inverse calculations',48],
   ['families','Question families',480],['chapterForms','Chapter test forms',24],['examForms','Cumulative exam forms',2],
   ['faults','Mystery faults',48],['coached','Skills with follow-up questions',48],
   ['readings','Scene-by-scene readers',48],['projects','Design projects',3],['films','Published narrated films',48]
 ] as const
 const checkpoints=[
+  {
+    title:'Bring your own measurements',
+    changes:[
+      ['/tools','Open the engineering tools','Look up a calculation outside a lesson. Each setup keeps its own inputs. Save a result to compare it with a change.'],
+      ['/tools/beam','Send a beam into the camera lab','Choose Camera rail, then swap width and depth. Copy both settings to the lab. Pause the carriage and bring a reading back.'],
+      ['/tools/converter?unit=mm%5E4&to=in%5E4','Convert a section property','Try a fourth power of length. See why multiplying by the length conversion alone gives a different answer.'],
+      ['/tools/process?case=adiabatic','Compress a gas','Follow the work into a thermally insulated cylinder and check the change in temperature.'],
+      ['/tools/pipe?case=custom','Stop the flow','Set the speed to zero. Which readings vanish and which lose their meaning?'],
+      ['/tools/heat?case=cooling','Test the uniform temperature assumption','Choose the insulating block. Check whether one temperature can represent the whole solid.']
+    ]
+  },
   {
     title:'Check the reasoning behind a result',
     changes:[
@@ -80,7 +92,10 @@ async function inventory():Promise<Inventory>{
     const readers=import.meta.glob('/public/films/*.read.json')
     const [{targets},{stepChecks},{contrastFor}]=await Promise.all([import('../course/targets'),import('../course/stepFeedback'),import('../bank/blueprint')])
     const [{mathTitles},{cases:changes}]=await Promise.all([import('../refresh/catalog'),import('../inspection/inspect')])
-    return {version:'local',built:'',counts:{chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
+    const [{allTools},{quantities}]=await Promise.all([import('../tools/catalog'),import('../tools/conversion/catalog')])
+    const calculators=await allTools()
+    const setups=calculators.flatMap(t=>t.cases)
+    return {version:'local',built:'',counts:{tools:calculators.length+1,calculations:setups.length,examples:setups.reduce((n,s)=>n+s.examples.length,0),conversions:quantities.length,chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
       refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
       contrasts:Object.values(changes).reduce((n,change)=>n+change.conditions.length,0),
       targets:Object.keys(targets).length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
@@ -147,6 +162,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
+      {!!v.counts.examples&&<p>Choose from {v.counts.examples} worked setups in the general calculators. Each lets you replace the inputs and keep a result for comparison.</p>}
       {!!v.counts.contrasts&&<p>In each lab, change one input and compare two readings. The {v.counts.contrasts} follow-up cases show what can happen under different conditions.</p>}
       {!!v.counts.matches&&<p>The calculator examples have {v.counts.matches} verified settings across {v.counts.targets} machines. {v.counts.multiple} examples admit more than one setting.</p>}
       {!!v.counts.comparisons&&<p>Practice can pair related decisions in {v.counts.comparisons} ways. The last steps in the lessons recognize {v.counts.stepChecks} intermediate results or common errors.</p>}

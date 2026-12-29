@@ -10,8 +10,11 @@ export function beam(b = 40, h = 10, a = 0.5, P = 100, L = 1, E = 200e9) {
   const c = L-a, left = P*c/L, right = P*a/L, M = left*a
   const deflection = (x: number) => {
     if (!(x>=0 && x<=L)) throw new RangeError('Position is outside the span.')
-    const [u, v] = x<=a ? [x,c] : [L-x,a]
-    return 1000 * P * v * u * (L*L-v*v-u*u) / (6*L*E*i)
+    const [u, v, k] = x<=a ? [x,c,a] : [L-x,a,c]
+    // k+v=L and 0≤u≤k. This factors L²−v²−u² into nonnegative
+    // terms, retaining the small displacement next to either support.
+    const shape=(k-u)*(k+u)+2*k*v
+    return 1000 * P * v * u * shape / (6*L*E*i)
   }
   const sag = deflection(a)
   const stress = M*(h/2000)/i/1e6

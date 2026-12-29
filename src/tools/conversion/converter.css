@@ -1,0 +1,28 @@
+.converter select{text-overflow:ellipsis;width:100%;font-size:max(16px,.98rem)}
+.converter .field input{font-size:max(16px,1.08rem)}
+.converter .field input[aria-invalid=true]{border-color:var(--oxide);box-shadow:inset 2px 0 var(--oxide)}
+.converter-units{display:grid;gap:.78rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.converter-number{display:flex;gap:.2em .36em;align-items:baseline;flex-wrap:wrap;font-size:clamp(2rem,4vw,4.35rem);line-height:1.1;letter-spacing:-.055em}
+.converter-number>*{min-width:0}
+.converter-number.converter-long{font-size:clamp(1.4rem,3.15vw,2.6rem)}
+.converter-symbol{font-size:.6em;letter-spacing:-.035em}
+.converter-error{display:block;color:var(--oxide);font:500 1rem/1.5 Inter,sans-serif;letter-spacing:normal}
+.converter-format{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap}
+.converter-format label{display:flex;align-items:center;gap:.6em;min-height:44px;cursor:pointer;font-size:max(.9rem,14px)}
+.converter-format select{width:auto;padding-inline:.4rem 1rem}
+.converter-list>div{display:flex;gap:.25em .75em;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-block:.2rem}
+.converter-list dt{font-size:max(.9rem,14px)}
+.converter-list dd{max-width:100%}
+.converter-list .link{max-width:100%}
+.converter-steps{display:flex;flex-direction:column;gap:.7rem;padding-inline-start:1.25em}
+.converter-steps li::marker{color:var(--oxide);font-family:var(--mono);font-size:.92em}
+.converter-steps .mono{font-size:1.05rem;margin-top:.28em;color:var(--teal)}
+.converter .tools-work .fold p{margin-bottom:.4rem}
+@media (max-width:500px){
+ .converter-units{grid-template-columns:minmax(0,1fr)}
+ .converter-units .field{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:center}
+ .converter .tools-work{gap:1.35rem}
+ .converter .tools-work>section{gap:.82rem}
+ .converter-number{font-size:clamp(1.75rem,8vw,2.45rem)}
+}
+@media (min-width:801px) and (max-width:1120px){.converter-units{grid-template-columns:minmax(0,1fr)}}

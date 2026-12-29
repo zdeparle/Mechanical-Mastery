@@ -6,8 +6,18 @@ import { useJourney } from '../core/shelf'
 import { Action, Back, Fold, Journal, Mark, Tag } from '../ui/base'
 import { Desk, SavedReview, Specs, Worked } from './display'
 import { Data, Metrics } from './readouts'
-import { archiveRows, boundaryRun, compareDesign, compareRoute, preserve, selection } from './comparison'
-import { pointAt } from './timeline'
+import {
+  archiveRows,
+  baselineReview,
+  originalSupport,
+  boundaryRun,
+  compareDesign,
+  compareRoute,
+  preserve,
+  projectEntryId,
+  selection,
+} from './comparison'
+import { pointAt, visitRoute } from './timeline'
 import { directionCheck } from './feedback'
 import { parseQuantity } from '../bank/units'
 import type { Comparison } from './evidence'
@@ -45,7 +55,13 @@ export function Projects({ id }: { id: string }) {
   const { query } = useRoute()
   if (!isProject(id)) return <Directory missing={!!id} />
   const selected = query.get('run')
-  return <Station key={id + ':' + (selected ?? '')} id={id} selected={selected} />
+  return (
+    <Station
+      key={id + ':' + (selected ?? '') + ':' + (query.get('compare') ?? '')}
+      id={id}
+      selected={selected}
+    />
+  )
 }
 function Directory({ missing }: { missing: boolean }) {
   const db = useVault()
@@ -258,32 +274,28 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   // the two 241-row print tables stable while a learner types an explanation.
   const controlKey = JSON.stringify(draft.values)
   const report = useMemo(() => c.run(draft.values), [c, controlKey])
-  const [manual, setManual] = useState<{ baseline: Preserved | null; reference: Submission | null }>()
   const [message, alert] = useState('')
   const entries = listSaved(id)
   const first = boundaryRun(id, entries)
   const latest = review && review.id === first?.id ? boundaryRun(id, entries, true) : null
   const requested = review ? query.get('compare') : null
-  const selectedRun = requested ? selection(id, requested, entries, first, review?.id ?? '') : null
-  const baseline = !review
-    ? draft.baseline
-    : manual
-      ? manual.baseline
-      : requested
-        ? selectedRun
-          ? preserve(selectedRun)
-          : null
-        : draft.baseline
-  const reference = manual
-    ? manual.reference &&
-      baseline &&
-      manual.reference.draft.revised === baseline.revised &&
-      JSON.stringify(manual.reference.draft.values) === JSON.stringify(baseline.values)
-      ? manual.reference
-      : null
-    : selectedRun
+  const clear = requested === 'none'
+  const selectedRun = requested && !clear ? selection(id, requested, entries, first, review?.id ?? '') : null
+  const baseline = requested ? (selectedRun ? preserve(selectedRun) : null) : draft.baseline
+  const source = baseline?.sourceId ? db.get('portfolio:' + baseline.sourceId) : undefined
+  const storedReference = useMemo(
+    () => baselineReview(id, baseline, source, review?.id),
+    [id, JSON.stringify(baseline), source, review?.id],
+  )
+  const reference = selectedRun ?? storedReference
+  const origin = draft.origin
+  const originalEntry = origin ? db.get('portfolio:' + origin.id) : undefined
+  const originalAssisted = useMemo(
+    () => originalSupport(id, origin, originalEntry),
+    [id, origin, originalEntry],
+  )
   const missing =
-    !manual && !!requested && !selectedRun && !(requested === 'first' && first?.id === review?.id)
+    !clear && !!requested && !selectedRun && !(requested === 'first' && first?.id === review?.id)
   const baselineKey = JSON.stringify(baseline)
   const data = useMemo(
     () => (baseline ? compareDesign(c, draft.values, report, baseline) : null),
@@ -294,19 +306,23 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   useEffect(() => {
     if (hash === '#project-comparison' || hash === '#project-replay') focusSection(hash.slice(1))
   }, [hash])
-  const route = address(id, review?.id)
-  useJourney({
-    id: skills[id],
-    name: c.title,
-    detail: review
-      ? 'Inspect your saved project review'
-      : draft.revised
-        ? 'Complete the changed brief'
-        : 'Continue the design review',
-    route,
-    minutes: 12,
-  })
-  if (selected !== null && (!review || review.id !== selected))
+  const route = review ? visitRoute(review, query.get('at'), report, reference, hash, clear) : address(id)
+  const available = selected === null || review?.id === selected
+  useJourney(
+    {
+      id: skills[id],
+      name: c.title,
+      detail: review
+        ? 'Inspect your saved project review'
+        : draft.revised
+          ? 'Complete the changed brief'
+          : 'Continue the design review',
+      route,
+      minutes: 12,
+    },
+    available,
+  )
+  if (!available)
     return (
       <div className="page flow">
         <Back href="/projects">Design projects</Back>
@@ -320,8 +336,11 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
     )
   const patch = (diff: Partial<Draft>) => save((old) => ({ ...(readDraft(id, old) ?? fresh(base)), ...diff }))
   const compare = (v: Preserved | null, source?: Submission) => {
-    setManual({ baseline: v, reference: source ?? null })
-    if (!review) patch({ baseline: v })
+    if (review) {
+      go(compareRoute(id, review.id, source?.id ?? 'none'))
+      return
+    }
+    patch({ baseline: v })
     if (source) requestAnimationFrame(() => focusSection('project-comparison'))
   }
   const choose = (next: Draft) => {
@@ -339,13 +358,16 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
     submitted.current = true
     go(snapshot.route)
   }
+  const pageId = (kind: 'note' | 'bookmark') =>
+    projectEntryId(id, review?.id, (key) => db.entry<{ route: string }>(kind + ':' + key))
+  const pageTitle = review?.title ?? c.title + ' · working draft'
   return (
     <div className="page flow">
       <div className="between">
         <Back href="/projects">Design projects</Back>
         <div className="row tools">
-          <Mark id={'project-' + id} title={c.title} />
-          <Journal id={'project-' + id} title={c.title} />
+          <Mark id={pageId('bookmark')} title={pageTitle} />
+          <Journal id={pageId('note')} title={pageTitle} />
         </div>
       </div>
       <header className="rig-head stack-tight">
@@ -369,7 +391,13 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           {first && review.id !== first.id && (
             <Link href={compareRoute(id, review.id)}>Compare this design with the first submission</Link>
           )}
-          <SavedReview run={review} c={c} report={report} seen={markHelp} />
+          <SavedReview
+            run={review}
+            originalAssisted={originalAssisted}
+            c={c}
+            report={report}
+            seen={markHelp}
+          />
           <div className="stack-tight">
             <div className="actions">
               {!c.revised && (
@@ -456,7 +484,6 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           <button
             className="link"
             onClick={() => {
-              setManual(undefined)
               save(fresh(base))
             }}
           >

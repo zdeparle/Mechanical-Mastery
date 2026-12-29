@@ -105,6 +105,41 @@ export function preloadBounds(torque:number,K:number,spread:number,d=.010) {
   return {nominal,low:nominal/(1+s),high:nominal/(1-s),Klow:K*(1-s),Khigh:K*(1+s)}
 }
 
+/** Darcy factor from Colebrook's implicit turbulent law. Solve for
+ * 1/sqrt(f), which gives a strictly increasing residual.
+ */
+export function colebrook(Re:number,relativeRoughness:number) {
+  if(positive(Re)<4000)throw new RangeError('Use a turbulent Reynolds number of at least 4,000.')
+  const e=range(relativeRoughness,0,.05)
+  const fn=(x:number)=>x+2*Math.log10(e/3.7+2.51*x/Re)
+  let lower=.01,upper=40
+  if(fn(lower)>0||fn(upper)<0)throw new RangeError('Roughness or Reynolds number is outside the solver bracket.')
+  for(let i=0;i<52;i++){
+    const middle=(lower+upper)/2
+    if(fn(middle)>0)upper=middle
+    else lower=middle
+  }
+  const z=.5*(lower+upper)
+  if(Math.abs(fn(z))>1e-10)throw new RangeError('The Darcy friction factor did not converge.')
+  return 1/z**2
+}
+
+/** Fully developed circular pipe, Darcy convention. A stopped flow has
+ * zero wall loss but no defined factor. Interpolation in the uncertain
+ * transition band is only an illustration. Both callers flag this band.
+ */
+export function darcyFactor(Re:number,relativeRoughness:number) {
+  const computed=nonnegative(Re),e=range(relativeRoughness,0,.05)
+  const reynolds=transitionGap(computed,2300)===0?2300:transitionGap(computed,4000)===0?4000:computed
+  const transitional=reynolds>2300&&reynolds<4000
+  let f:number|null
+  if(reynolds===0)f=null
+  else if(reynolds<=2300)f=finite(64/reynolds)
+  else if(transitional)f=64/2300+(colebrook(4000,e)-64/2300)*(reynolds-2300)/1700
+  else f=colebrook(reynolds,e)
+  return {reynolds,transitional,f}
+}
+
 /** Pump head H₀−aQ² intersects a rising z+bQ² system. Use a single unit of
  * head and the same flow unit for the two coefficients. Only forward flow.
  * The upper bracket is selected using the steeper of the two curves.

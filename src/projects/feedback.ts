@@ -38,7 +38,7 @@ type Pattern = readonly [number, string]
 function patterns(c: Case, r: Report): Pattern[] {
   if (c.id === 'rover') {
     const line = r.test.target * 0.8
-    return [
+    const errors: Pattern[] = [
       [
         line,
         'This is the mechanical output at the line. How much input must the drive draw to supply that output at 80% efficiency?',
@@ -49,7 +49,9 @@ function patterns(c: Case, r: Report): Pattern[] {
       ],
       [
         (line + 0.5) / 0.8,
-        'This value would lift the 50 kg trolley along with the prop. Check which mass actually moves upward.',
+        c.revised
+          ? 'This would lift the 50 kg trolley along with the prop at constant speed. Which mass actually rises?'
+          : 'This includes the trolley’s 500 N weight in the line pull. To lift the 50 kg trolley at the prop’s upward acceleration would take 600 N for the trolley alone. Which mass actually rises?',
       ],
       [
         line + 0.5,
@@ -62,6 +64,12 @@ function patterns(c: Case, r: Report): Pattern[] {
           : 'This value would hold the speed steady. Which extra force takes the prop from rest to the final speed?',
       ],
     ]
+    if (!c.revised)
+      errors.push([
+        (r.test.target * 200) / 150,
+        'This would accelerate all 200 kg upward at 2 m/s². The trolley stays at the same height. Which mass gains kinetic energy from the lifting line?',
+      ])
+    return errors
   }
   if (c.id === 'ghost') {
     if (!c.revised)

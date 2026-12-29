@@ -1,3 +1,5 @@
+import {toolIds} from '../tools/schema'
+
 /** The original quiz stored the largest rounded score per topic, on the
  * same browser and origin. It has neither a learner ID nor response data.
  * Keep it out of accounts, archives and the skill evidence ledger. */
@@ -35,14 +37,10 @@ export function previousGuest(read:(key:string)=>string|null){
 // Map only the former published navigation. Deep-link fragments used to
 // focus an equation, chapter, replay or other heading remain unchanged.
 const originalLinks:ReadonlyMap<string,string>=new Map([
-  ['/','/'],['/learn','/learn'],['/tools','/reference'],['/sims','/lab'],
+  ['/','/'],['/learn','/learn'],['/tools','/tools'],['/sims','/lab'],
   ['/quiz','/practice'],['/reference','/reference'],
   ...previousTopics.slice(1).map(([key,,chapter])=>['/learn/'+key,'/learn#chapter-'+chapter] as const),
-  ['/tools/converter','/reference'],['/tools/beam','/reference/06-01#calculator'],
-  ['/tools/stress','/reference/05-01#calculator'],['/tools/torsion','/reference/05-04#calculator'],
-  ['/tools/gas','/reference/09-01#calculator'],['/tools/process','/reference/09-02#calculator'],
-  ['/tools/pipe','/reference/10-03#calculator'],['/tools/heat','/reference/11-01#calculator'],
-  ['/tools/projectile-calc','/reference/01-04#calculator'],
+  ...toolIds.map(id=>['/tools/'+id,'/tools/'+id] as const),
   ['/sims/projectile','/lab/01-04'],['/sims/beam','/lab/06-01'],['/sims/shm','/lab/07-03']
 ])
 export function previousLink(path:string,hash:string){

@@ -112,6 +112,11 @@ export function ranking(revised = false) {
     .map((_, section) => ({ section, ...lift(section, revised) }))
     .sort((a, b) => a.mass - b.mass)
 }
+function tradeoff(end: ReturnType<typeof lift>, winner: ReturnType<typeof lift>) {
+  const stress = winner.stress - end.stress
+  const sag = winner.sag - end.sag
+  return `Compared with the lightest passing cut, this rail weighs ${round(end.mass - winner.mass, 2)} kg more. It leaves ${round(Math.abs(stress), 3)} MPa ${stress > 0 ? 'more' : 'less'} stress margin and ${round(Math.abs(sag), 3)} mm ${sag > 0 ? 'more' : 'less'} sag allowance.`
+}
 function decision(
   end: ReturnType<typeof lift>,
   winner: ReturnType<typeof ranking>[number],
@@ -136,17 +141,13 @@ function decision(
       lesson: '06-03',
     }
   if (end.mass > winner.mass) {
-    const comparison = winner.sag - end.sag
     return {
       at: 1,
       title: 'Both limits pass with extra mass',
-      evidence: `Your cut adds ${round(end.mass - winner.mass, 2)} kg over the lightest passing choice. ${
-        comparison > 0
-          ? `It reduces sag by ${round(comparison, 3)} mm.`
-          : `It also sags ${round(-comparison, 3)} mm farther than that lighter choice.`
-      }`,
-      investigate:
-        'Which cut trades stress margin for mass? Keep your passing section as a baseline and try a lighter member with more vertical depth.',
+      evidence: tradeoff(end, winner),
+      investigate: revised
+        ? 'Keep this cut as a baseline and try a lighter, deeper section. What happens to each margin at constant lift speed?'
+        : 'Keep this cut as a baseline. Hold the vertical depth at 120 mm and reduce the width. What fraction of each limit does the narrower rail use?',
       lesson: '06-03',
     }
   }
@@ -394,7 +395,7 @@ export function rover(revised = false): Case {
           (section === winner.section
             ? 'This is the lightest passing cut.'
             : r.feasible
-              ? `The extra ${round(r.mass - winner.mass)} kg buys additional margin.`
+              ? tradeoff(r, winner)
               : ''),
       }
     }),
