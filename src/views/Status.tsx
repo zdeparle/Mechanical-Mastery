@@ -19,6 +19,16 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Derive a formula before choosing numbers',
+    changes:[
+      ['/courses/calc2/01#derive','How far does the carriage drift?','A carriage moves back and forth. Its velocity dies away as it moves. Integrate one full cycle and check what happens when the damping vanishes.'],
+      ['/courses/physics1/01#derive','Recover the initial acceleration','An encoder gives the signed displacement. Two velocity readings add enough information to find the initial acceleration if it changes linearly with time.'],
+      ['/courses/solids/08#derive','Locate a hidden force','A cantilever bends under a single load. Use the slope and displacement at its tip to locate the load without knowing the beam stiffness.'],
+      ['/courses/controls/09#derive','Do two controllers forget their history?','Both outputs hit the same limit. Follow the integral terms for two updates to see whether the next voltage requests agree.'],
+      ['/courses/capstone2/14#derive','What could happen between two measurements?','Combine reading uncertainty and a curvature limit to check a probe over its full travel. Find the margin that the evidence supports.']
+    ]
+  },
+  {
     title:'Work from a physical model',
     changes:[
       ['/courses/calc2/14#idea-3','What cancels between two sensors?','Estimate a reading halfway between two sensors. Work out how much error can remain when the two readings agree.'],
@@ -373,6 +383,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.formulaProblems&&<p><Link href="/courses/physics1/01#derive">Formula problems</Link> give you {v.counts.formulaProblems} derivations in {v.counts.formulaSubjects} subjects. Write a symbolic expression, check its units and compare your reasoning with a worked solution.</p>}
       {!!v.counts.studySheets&&<p><Link href="/courses/calc2/review">Study sheets</Link> offer {v.counts.studyPrompts} questions across {v.counts.studySheets} courses. Print the questions and worked notes separately.</p>}
       {!!v.counts.guidedExamples&&<p><Link href="/courses/calc2/01#guide-4">Guided examples</Link> give you {v.counts.exampleDecisions} places to try a step before reading its solution. There are {v.counts.guidedExamples} examples in {v.counts.guidedSubjects} subjects.</p>}
       {!!v.counts.assignmentGuides&&<p>There are {v.counts.assignmentGuides} take-home assignments with a sample argument to critique. The review notes cover {v.counts.evidencePoints} specific checks across {v.counts.subjectsWithGuides} subjects.</p>}

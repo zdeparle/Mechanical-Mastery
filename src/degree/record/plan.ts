@@ -11,15 +11,17 @@ export const groups={
   edit:'Unchecked edits',
   writing:'Writing marked for review',
   lab:'Investigations',
-  project:'Extended problems'
+  project:'Extended problems',
+  formula:'Formula problems'
 }
 export type Group=keyof typeof groups
 export function groupFor(row:WeeklyRecord,key:Group){
   switch(key){
     case 'all':return true
     case 'unfinished':return row.set.tried<row.set.total
-    case 'first':return !!(row.set.missed+row.set.guided||row.lab&&(row.lab.questions.missed+row.lab.questions.guided)||row.pair&&row.pair.first<row.pair.checked)
-    case 'edit':return row.set.items.some(q=>q.editing)||!!row.lab?.questions.items.some(q=>q.editing)
+    case 'formula':return !!row.formula
+    case 'first':return !!(row.formula?.submitted&&row.formula.revisit||row.set.missed+row.set.guided||row.lab&&(row.lab.questions.missed+row.lab.questions.guided)||row.pair&&row.pair.first<row.pair.checked)
+    case 'edit':return !!(row.formula?.submitted&&row.formula.editing)||row.set.items.some(q=>q.editing)||!!row.lab?.questions.items.some(q=>q.editing)
     case 'writing':return row.report.revisit>0
     case 'lab':return !!row.lab
     case 'project':return !!row.pair
@@ -40,6 +42,9 @@ export function nextStep(book:CourseRecord){
         path:edit.path,reason:'You have an unchecked change. Compare it with the question before submitting it.'}
     }
   }
+  const draft=book.rows.filter(r=>r.formula?.editing).sort((a,b)=>b.formula!.at-a.formula!.at)[0]
+  if(draft?.formula)return {action:'Continue week '+draft.row.id+' formula',path:draft.formula.path,
+    reason:draft.formula.submitted?'You have edited the expression since checking it. Review the units and check your revision.':'You have an expression in progress. Check its dimensions and try a limiting case.'}
   const marked=book.rows.find(r=>r.report.revisit)
   if(marked)return {action:'Revise week '+marked.row.id,path:marked.report.path,
     reason:'You flagged a point in your written work. Add a calculation or explain which assumption supports it.'}
@@ -56,6 +61,8 @@ export function nextStep(book:CourseRecord){
   const start=book.rows.find(r=>!r.set.tried)
   if(start)return {action:'Read week '+start.row.id,path:start.path,
     reason:book.set.tried?'Work through the next set of examples. Sketch the system and write the units first.':start.row.question}
+  const formula=book.rows.find(r=>r.formula&&!r.formula.submitted)
+  if(formula?.formula)return {action:'Derive a formula for week '+formula.row.id,path:formula.formula.path,reason:formula.formula.title}
   const missing=book.rows.find(r=>r.lab&&!r.lab.questions.tried)?.lab
   if(missing)return {action:'Open the investigation',path:missing.path,reason:missing.title}
   const pending=book.rows.find(r=>r.pair&&r.pair.checked<2)?.pair
@@ -83,6 +90,7 @@ export function description(record:CourseRecord){
     'Weekly problems · '+set.tried+' of '+set.total+' checked',
     'First try · '+set.first+' correct without help, '+set.missed+' missed without help, '+set.guided+' with help.',
     'Guided examples · '+quantity(record.decisions,'decision')+' tried, '+record.passedOver+' skipped. Separate from the problem sets.',
+    'Formula problems · '+record.derived+' of '+record.formulae+' tried, '+record.derivedFirst+' correct on the first check without help.',
     'Writing · '+record.written+' assignments started, '+record.revised+' changed after review, '+record.flagged+' points flagged.',
     'Recall · '+record.returned+' answered, '+record.skipped+' skipped, '+record.ready+' ready.',
     'Prerequisites · '+checks.filter(r=>r.tried).length+' of '+checks.length+' answered, '+checks.filter(r=>r.skipped).length+' skipped.',
@@ -91,6 +99,8 @@ export function description(record:CourseRecord){
   ]
   for(const r of rows){
     lines.push('','Week '+r.row.id+' · '+r.row.title,r.path)
+    if(r.formula)lines.push('  Formula · '+r.formula.label+(r.formula.corrected?' · Corrected':'')+
+      (r.formula.editing&&r.formula.submitted?' · Edited since check':''),r.formula.path)
     if(r.example&&r.example.at>=0)lines.push('  Guided example · '+r.example.tried+' tried, '+r.example.skipped+' skipped',r.example.path)
     for(const item of r.set.items)lines.push('  Problem '+item.number+' · '+problemLabel(item))
     lines.push('  Assignment · '+assignmentLabel(r.report))

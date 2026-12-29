@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "a*v/(b*b+a*a)-b*u/(b*b+a*a)"
+  },
+  {
+    "week": "07",
+    "equivalent": "c*(U/a^2+V/b^2)/(2+(c/a)^2+(c/b)^2)"
+  },
+  {
+    "week": "09",
+    "equivalent": "J*a+w*b+m*r*(a*r+2*w*v)"
+  },
+  {
+    "week": "12",
+    "equivalent": "d/((1/k+1/h)*(1+r))"
+  }
+]

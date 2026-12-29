@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "G*d^4*((x+y)^2-x^2)/(D^3*(16*n+54*m))"
+  },
+  {
+    "week": "06",
+    "equivalent": "(u*B-u*A-S)/(2*u)"
+  },
+  {
+    "week": "09",
+    "equivalent": "F*a*u*(17*q+11*p)/(10*q+8*p)"
+  },
+  {
+    "week": "12",
+    "equivalent": "e/(1+4*(b/a)^2)"
+  }
+]

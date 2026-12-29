@@ -1,0 +1,470 @@
+{
+  "calc2/01": [
+    "a21e5014f59b"
+  ],
+  "calc2/02": [
+    "283d342ab94a"
+  ],
+  "calc2/03": [
+    "6fe99a027e0a"
+  ],
+  "calc2/04": [
+    "6c9374a2176c"
+  ],
+  "calc2/05": [
+    "2fc1f2a1b965"
+  ],
+  "calc2/06": [
+    "5ae5464d7fb4"
+  ],
+  "calc2/07": [
+    "d4ed674e590d"
+  ],
+  "calc2/08": [
+    "b07b82bf41e9"
+  ],
+  "calc2/09": [
+    "d9e39ac0966e"
+  ],
+  "calc2/10": [
+    "f4c0da7d32e2"
+  ],
+  "calc2/11": [
+    "1896be3ceea2"
+  ],
+  "calc2/12": [
+    "f777a3945cc8"
+  ],
+  "calc2/13": [
+    "e2eb2a47e0d8"
+  ],
+  "calc2/14": [
+    "228ef7a38d9c"
+  ],
+  "physics1/01": [
+    "37ee61062490"
+  ],
+  "physics1/02": [
+    "f2453f2e56c0"
+  ],
+  "physics1/03": [
+    "28351535cb45"
+  ],
+  "physics1/04": [
+    "5f8a320bab1b"
+  ],
+  "physics1/05": [
+    "5372b89946aa"
+  ],
+  "physics1/06": [
+    "c66d12d1d005"
+  ],
+  "physics1/07": [
+    "6b9b7a4e79a5"
+  ],
+  "physics1/08": [
+    "a5e9e99d9888"
+  ],
+  "physics1/09": [
+    "f97648ac6799"
+  ],
+  "physics1/10": [
+    "d4a295f6ea7c"
+  ],
+  "physics1/11": [
+    "450f90f69a5d"
+  ],
+  "physics1/12": [
+    "88147e4435fe"
+  ],
+  "physics1/13": [
+    "627b8efee843"
+  ],
+  "physics1/14": [
+    "d4b63de828ee"
+  ],
+  "computing/03": [
+    "fe7e4bb49d21"
+  ],
+  "computing/06": [
+    "a38a1cff4b44"
+  ],
+  "computing/11": [
+    "61c64b859faf"
+  ],
+  "computing/13": [
+    "0dc2b1059cf2"
+  ],
+  "graphics/03": [
+    "00b55a680efa"
+  ],
+  "graphics/06": [
+    "a28c46f33083"
+  ],
+  "graphics/10": [
+    "672cbceabbb1"
+  ],
+  "graphics/13": [
+    "23ed344333b7"
+  ],
+  "calc3/02": [
+    "6adad2d4e26e"
+  ],
+  "calc3/05": [
+    "0d7db9bfd3b2"
+  ],
+  "calc3/09": [
+    "7c89aac61e32"
+  ],
+  "calc3/12": [
+    "cbb2b657fc91"
+  ],
+  "linear/03": [
+    "3cc74b29436a"
+  ],
+  "linear/05": [
+    "42d7545d9443"
+  ],
+  "linear/07": [
+    "3fb735d72ed9"
+  ],
+  "linear/12": [
+    "c4697546350a"
+  ],
+  "chemistry/01": [
+    "26aba5c25258"
+  ],
+  "chemistry/06": [
+    "4b0179aaa821"
+  ],
+  "chemistry/10": [
+    "81b5f9f483a1"
+  ],
+  "chemistry/13": [
+    "aa6b7790fd20"
+  ],
+  "statics/02": [
+    "1a120658711a"
+  ],
+  "statics/08": [
+    "ea47447fb9cc"
+  ],
+  "statics/11": [
+    "957a76e1107f"
+  ],
+  "statics/13": [
+    "9a0a767e9774"
+  ],
+  "diffeq/02": [
+    "a04a567575a0"
+  ],
+  "diffeq/05": [
+    "5684c9a46aa0"
+  ],
+  "diffeq/09": [
+    "5c4d2beb109c"
+  ],
+  "diffeq/14": [
+    "6356966ce906"
+  ],
+  "physics2/02": [
+    "b323ece54ac5"
+  ],
+  "physics2/04": [
+    "af81071e2f54"
+  ],
+  "physics2/10": [
+    "c2e3305ca420"
+  ],
+  "physics2/12": [
+    "a962b02684d5"
+  ],
+  "solids/04": [
+    "75d594527a50"
+  ],
+  "solids/05": [
+    "846eaf91761c"
+  ],
+  "solids/08": [
+    "3f700b9640c5"
+  ],
+  "solids/13": [
+    "124d30941142"
+  ],
+  "materials/03": [
+    "749c97f90717"
+  ],
+  "materials/05": [
+    "b2404e0703ce"
+  ],
+  "materials/09": [
+    "ec89bf233eb6"
+  ],
+  "materials/13": [
+    "7664670bd5e8"
+  ],
+  "dynamics/03": [
+    "de9b924026fc"
+  ],
+  "dynamics/06": [
+    "56fde6200b7b"
+  ],
+  "dynamics/10": [
+    "97af820a0d37"
+  ],
+  "dynamics/13": [
+    "299ce1beabeb"
+  ],
+  "thermo/02": [
+    "1bfd5e0770a5"
+  ],
+  "thermo/05": [
+    "792119c81148"
+  ],
+  "thermo/08": [
+    "d6724065321c"
+  ],
+  "thermo/13": [
+    "d5dffdbc7722"
+  ],
+  "numerical/02": [
+    "56eef8d6ae0f"
+  ],
+  "numerical/06": [
+    "470121a4ccc6"
+  ],
+  "numerical/09": [
+    "0866ab95c966"
+  ],
+  "numerical/13": [
+    "c304e20e2e72"
+  ],
+  "circuits/02": [
+    "a077e4ee11b7"
+  ],
+  "circuits/05": [
+    "4cb46e6c915c"
+  ],
+  "circuits/09": [
+    "e2b3bd20ce64"
+  ],
+  "circuits/12": [
+    "e2ffe4518f17"
+  ],
+  "statistics/02": [
+    "c65af99cf020"
+  ],
+  "statistics/05": [
+    "79ad04552d94"
+  ],
+  "statistics/09": [
+    "c99409a35c73"
+  ],
+  "statistics/14": [
+    "9ce579e91c05"
+  ],
+  "fluids/03": [
+    "03dde0d62bf6"
+  ],
+  "fluids/06": [
+    "e33d2c28c0ad"
+  ],
+  "fluids/10": [
+    "03d6959767f1"
+  ],
+  "fluids/12": [
+    "5a4d112b9e78"
+  ],
+  "mechanisms/02": [
+    "a87f8460c4b8"
+  ],
+  "mechanisms/06": [
+    "84d7131045d1"
+  ],
+  "mechanisms/09": [
+    "9cdef70ff640"
+  ],
+  "mechanisms/13": [
+    "7a4c3b948178"
+  ],
+  "measure/02": [
+    "7b96a4ada8fe"
+  ],
+  "measure/05": [
+    "f352a776c473"
+  ],
+  "measure/09": [
+    "61fab206a1c6"
+  ],
+  "measure/14": [
+    "8459809027f3"
+  ],
+  "manufacture/02": [
+    "47d185c67921"
+  ],
+  "manufacture/05": [
+    "d9c70b118329"
+  ],
+  "manufacture/09": [
+    "6f768fefb325"
+  ],
+  "manufacture/13": [
+    "e62f17b8f145"
+  ],
+  "heat/02": [
+    "c583772c8936"
+  ],
+  "heat/05": [
+    "e6f9bf0f1da2"
+  ],
+  "heat/10": [
+    "6f5c0050382a"
+  ],
+  "heat/13": [
+    "3488129e9b43"
+  ],
+  "vibrations/01": [
+    "b3c2094ab913"
+  ],
+  "vibrations/06": [
+    "bc9437529e97"
+  ],
+  "vibrations/09": [
+    "5161206b9911"
+  ],
+  "vibrations/12": [
+    "e486e9f2d121"
+  ],
+  "controls/02": [
+    "7aa25a3ee61e"
+  ],
+  "controls/05": [
+    "4a3f5a65ca64"
+  ],
+  "controls/09": [
+    "58450e7e59b1"
+  ],
+  "controls/12": [
+    "0cc2f15d7e51"
+  ],
+  "machine/03": [
+    "94d6d69d5713"
+  ],
+  "machine/06": [
+    "1d6ecbf5ef63"
+  ],
+  "machine/09": [
+    "e468cd10c601"
+  ],
+  "machine/12": [
+    "83fc63df79bd"
+  ],
+  "fea/03": [
+    "9182ba6ec97e"
+  ],
+  "fea/06": [
+    "28b94d9913ad"
+  ],
+  "fea/09": [
+    "97d04ca8bad0"
+  ],
+  "fea/13": [
+    "7f87f43dd799"
+  ],
+  "mechatronics/03": [
+    "fff591b7e174"
+  ],
+  "mechatronics/07": [
+    "d3e7ce69b457"
+  ],
+  "mechatronics/09": [
+    "33fa129ec7e2"
+  ],
+  "mechatronics/14": [
+    "07631f8d7473"
+  ],
+  "energy/03": [
+    "c6e97f5af71a"
+  ],
+  "energy/06": [
+    "dd952c21308e"
+  ],
+  "energy/10": [
+    "b5a8d83d7d8e"
+  ],
+  "energy/12": [
+    "9ddbc7bdd854"
+  ],
+  "practice/03": [
+    "2150f7fcbb1f"
+  ],
+  "practice/06": [
+    "a9640d9f3be7"
+  ],
+  "practice/09": [
+    "9b43712a5ec1"
+  ],
+  "practice/12": [
+    "e7899ac4d6a7"
+  ],
+  "capstone1/03": [
+    "b517de145148"
+  ],
+  "capstone1/06": [
+    "b2a6e3cbcd0c"
+  ],
+  "capstone1/09": [
+    "eb6fa0180db7"
+  ],
+  "capstone1/13": [
+    "229717225797"
+  ],
+  "robotics/03": [
+    "d93562d4be21"
+  ],
+  "robotics/07": [
+    "55e60a097b54"
+  ],
+  "robotics/09": [
+    "b293b98bd391"
+  ],
+  "robotics/12": [
+    "e667bbe056ae"
+  ],
+  "aero/03": [
+    "625aeb407f55"
+  ],
+  "aero/07": [
+    "cff20aeadd52"
+  ],
+  "aero/09": [
+    "2604fd5a4126"
+  ],
+  "aero/13": [
+    "263b38c3eaa9"
+  ],
+  "fracture/04": [
+    "826544334ea7"
+  ],
+  "fracture/07": [
+    "a9550974c33b"
+  ],
+  "fracture/10": [
+    "ffe3e8bba3bd"
+  ],
+  "fracture/12": [
+    "cdd1c72d3278"
+  ],
+  "capstone2/03": [
+    "b40727d8e823"
+  ],
+  "capstone2/05": [
+    "736e5cac6d98"
+  ],
+  "capstone2/10": [
+    "eb30a314153c"
+  ],
+  "capstone2/14": [
+    "ac48a4b1d280"
+  ]
+}

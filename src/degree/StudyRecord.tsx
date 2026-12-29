@@ -17,6 +17,8 @@ import {recordPath} from './record/path'
 import {problemKey,workbookKey} from './mark'
 import {guidedAt,exampleProgress,exampleId} from './tutorial/record'
 import {practiceEntry} from './first'
+import {deriveAt} from './derivations'
+import {formulaProgress} from './algebra/record'
 
 /** No completion flag inferred from a visit or a revealed solution. Use only
  * records that belong to the current problem edition and active profile. */
@@ -63,6 +65,15 @@ export function studyProgress(db:Pick<Vault,'entry'|'get'>,course?:string){
         at=reviewedAt
         back=sheetPath(c.id,w.id)
         label='Week '+w.id+' · Study sheet'
+      }
+      const formula=deriveAt(c.id,w.id)
+      if(formula){
+        const progress=formulaProgress(db,formula)
+        if(progress.at>at){
+          at=progress.at
+          back=progress.path
+          label='Week '+w.id+' · '+formula.title
+        }
       }
       const tutorial=guidedAt(c.id,w.id)
       if(tutorial){

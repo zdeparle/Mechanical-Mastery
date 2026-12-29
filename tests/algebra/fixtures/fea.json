@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "(a+b)^2/(4*a*b)-1"
+  },
+  {
+    "week": "06",
+    "equivalent": "P*L^3/(3*B)-P*k*L^4/(4*B*(B+k*L))"
+  },
+  {
+    "week": "09",
+    "equivalent": "p*a*((1+c/3)*(1-b/3)-1)"
+  },
+  {
+    "week": "13",
+    "equivalent": "(F/k-P/h-g)/(1/k+1/h)"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "week": "02",
+    "equivalent": "L/(B/R)"
+  },
+  {
+    "week": "05",
+    "equivalent": "(L*(u-v-d)+M*(u-v+d))/(L+M)"
+  },
+  {
+    "week": "09",
+    "equivalent": "1/(1+w^2*((R*C)^2+(R*D)^2+(S*D)^2+2*R*D*(R*C+S*D))+w^4*(R*S*C*D)^2)"
+  },
+  {
+    "week": "12",
+    "equivalent": "E*L*x*(R+L)/((R+2*L)*(R*(1+x)+L*(2+x)))"
+  }
+]

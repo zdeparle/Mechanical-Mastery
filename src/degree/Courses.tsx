@@ -25,6 +25,8 @@ import {sheetPath} from './review/plan'
 import {recordPath} from './record/path'
 import {readTerm,termUrl} from './term'
 import {TermPlan} from './TermPlan'
+import {derivations,deriveAt} from './derivations'
+import {formulaPath} from './algebra/record'
 import './course.css'
 
 import {recallPath} from './recall/record'
@@ -138,6 +140,7 @@ function ExtendedList({course}:{course?:string}){
 }
 function Outline({course:c}:{course:Course}){
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
+  const formulae=derivations.filter(row=>row.course===c.id)
   return <article className="page degree flow">
     <Back href="/courses">All courses</Back>
     <div className="stack">
@@ -159,6 +162,7 @@ function Outline({course:c}:{course:Course}){
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
         <p className="caption">Each week includes readings, worked examples, practice and an assignment. Plan several study sessions.</p>
         {isDesign(c.id)&&<Link href={fromLesson(c.id,'01')}>Senior design notebook</Link>}
+        {!!formulae.length&&<Link href="#derivations">Derive a formula</Link>}
         {investigations.some(r=>r.course===c.id)&&<Link href="#investigations">Data investigations</Link>}
         {extended.some(r=>r.course===c.id)&&<Link href="#extended">Extended problems</Link>}
         {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
@@ -179,6 +183,15 @@ function Outline({course:c}:{course:Course}){
         })}</ol>:<p>This course is in preparation. You can study the open weeks from the course index.</p>}
       </section>
     </div>
+    {!!formulae.length&&<section id="derivations" className="head-rule stack">
+      <Tag>Symbolic practice</Tag>
+      <h2>Derive a formula</h2>
+      <p>Work in symbols before choosing numbers. Check your expression, compare equivalent forms and test a limiting case.</p>
+      <div>{formulae.map(q=><Link key={q.week} className="term-line" href={formulaPath(q)}>
+        <span className="mono">Week {q.week}</span>
+        <strong>{q.title}</strong><ArrowRight size={18} aria-hidden/>
+      </Link>)}</div>
+    </section>}
     <CaseList course={c.id}/>
     <ExtendedList course={c.id}/>
     <CoursePapers course={c.id}/>
@@ -211,7 +224,8 @@ function Sequence(){
         <h2>{c.title}</h2>
         {row&&<><p>{row.question}</p><div className="actions"><Action href={href(c.id,row.id)}>{row.title}</Action>
           <Link href={entryPath(c.id)} aria-label={'Check prerequisites for '+c.title}>Check prerequisites</Link>
-          <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
+          <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link>
+          {deriveAt(c.id,'01')&&<Link href={href(c.id,'01')+'#derive'} aria-label={'Derive a formula in '+c.title}>Derive a formula</Link>}</div></>}
       </div>
     })}</section>
     <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href={recallPath}>Practice from memory</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
@@ -256,8 +270,8 @@ function Sequence(){
 }
 function Reader({row}:{row:WeekEntry}){
   const Article=useMemo(()=>lazy(async()=>{
-    const [unit,view]=await Promise.all([row.read(),import('./WeekReader')])
-    return {default:()=> <view.WeekReader row={row} unit={unit}/>}
+    const [unit,view,problem]=await Promise.all([row.read(),import('./WeekReader'),deriveAt(row.course,row.id)?.read()])
+    return {default:()=> <view.WeekReader row={row} unit={unit} formula={problem}/>}
   }),[row])
   return <Suspense fallback={<Loader label="Opening coursework…"/>}><Article/></Suspense>
 }

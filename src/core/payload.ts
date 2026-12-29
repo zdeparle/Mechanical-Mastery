@@ -1,3 +1,4 @@
+import {validFormula,fixedFormula} from '../degree/algebra/validation.js'
 import {validToolDraft} from '../tools/schema.js'
 import {hasWorkshop} from '../bank/scenario.js'
 import {validShop} from '../rail/bracketSchema.js'
@@ -105,12 +106,13 @@ function validValue(key:string,value:unknown):boolean{
       &&int(v.index,0,n-1)&&bool(v.review)&&list(v.rows,r=>object(r)&&text(r.entry,100)&&text(r.notes,2600)
         &&bool(r.flag)&&confidence(r.confidence),n,n)
   }
-  if(v===null)return !fixedExample(key)&&!fixedPractice(key)&&!fixedCheck(key)&&!fixedRecall(key)&&!fixedDraft(key)&&!['submit','answer','seen'].includes(type)&&!/^coursework:.*:lab-[a-f0-9]{12}-release[12]$/.test(key)
+  if(v===null)return !fixedFormula(key)&&!fixedExample(key)&&!fixedPractice(key)&&!fixedCheck(key)&&!fixedRecall(key)&&!fixedDraft(key)&&!['submit','answer','seen'].includes(type)&&!/^coursework:.*:lab-[a-f0-9]{12}-release[12]$/.test(key)
   switch(type){
     case 'coursework':{
       if(!/^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):/.test(key))return false
       const part=key.split(':')[3]
       if(key.split(':').length!==4)return false
+      if(part.startsWith('formula-'))return validFormula(key,v)
       if(part.startsWith('design-'))return validDesignNote(key,v)
       if(part.startsWith('case-'))return validCase(key,v)
       if(part.startsWith('entry-'))return validCheck(key,v)

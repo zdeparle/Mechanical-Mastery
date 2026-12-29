@@ -1,0 +1,18 @@
+[
+  {
+    "week": "02",
+    "equivalent": "(a+d)/2-a^2/(2*(a+d))"
+  },
+  {
+    "week": "06",
+    "equivalent": "w*s*(s+2*r)/(s+r)^2-w*s/(s+r)"
+  },
+  {
+    "week": "09",
+    "equivalent": "P*(b*b*R+a*a*L)/(L*R*(a+b)^2)"
+  },
+  {
+    "week": "13",
+    "equivalent": "T*(v-u)*(3*Q^3+P*Q^2-P^2*Q-3*P^3)/(20000000*C^3)"
+  }
+]

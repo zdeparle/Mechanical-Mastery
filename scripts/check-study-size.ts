@@ -10,6 +10,8 @@ import {type Entry,parseArchive,transferable} from '../src/core/records'
 import {batchLimit,maxBody} from '../src/account/protocol'
 import {synchronize,validateBatch,type Journal} from '../server/sync'
 import {weeks} from '../src/degree/editions'
+import {derivations} from '../src/degree/derivations'
+import {formulaKey} from '../src/degree/algebra/record'
 import {workbookKey,problemKey} from '../src/degree/mark'
 import {sheetKey,earlierSheetKeys} from '../src/degree/review/plan'
 import {firstKey} from '../src/degree/first'
@@ -61,6 +63,15 @@ for(const row of weeks){
   add(sheetKey(row.course,row.id,'note'),prose(540))
   for(const old of earlierSheetKeys(row.course,row.id))add(old,prose(540))
   add(workbookKey(row.course,row.id,'sheet-mark'),true)
+}
+for(const row of derivations){
+  const q=await row.read()
+  add(formulaKey(row,'first'),{entry:q.errors[0].expression,correct:false,guided:false})
+  add(formulaKey(row,'hint'),true)
+  add(formulaKey(row,'solution'),true)
+  add(formulaKey(row,'input'),q.expected)
+  add(formulaKey(row,'last'),{entry:q.expected,correct:true,guided:true})
+  add(formulaKey(row,'notes'),prose(800))
 }
 for(const item of byLesson.values())for(const phase of ['start','pause'] as const){
   add(stopKey(item,phase,'draft'),2)
@@ -145,5 +156,5 @@ do{
   if(!result.more)break
 }while(cursor<journal.revision)
 assert.equal(recovered.size,rows.size)
-console.log({weeks:weeks.length,guidedAssignments:writing.reduce((n,r)=>n+r.items.length,0),reviewPairs:topics.length,guidedExamples:byLesson.size,records:rows.size,
+console.log({weeks:weeks.length,derivations:derivations.length,guidedAssignments:writing.reduce((n,r)=>n+r.items.length,0),reviewPairs:topics.length,guidedExamples:byLesson.size,records:rows.size,
   archiveBytes:Buffer.byteLength(archive),journalBytes:raw.length,compressedBytes:stored.length,batches,downloads})

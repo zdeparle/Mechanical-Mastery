@@ -176,7 +176,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:156,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -792,6 +792,41 @@ try{
     await bar.locator('.checked-conversion').filter({hasText:'600 με'}).waitFor()
     await bar.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
     await capture(a,'strain')
+    stage='private symbolic work'
+    const algebra='/courses/physics1/01#derive'
+    const revised='2*(3*d-T*(2*u+v))/T^2'
+    const symbolNotes='Eliminate the slope between two integrals.'
+    await a.goto(algebra)
+    const formula=a.locator('#derive')
+    const entryBox=formula.locator('#formula-input')
+    await entryBox.fill('('+revised+')*v/v')
+    await entryBox.press('Enter')
+    await formula.getByRole('alert').filter({hasText:'nonzero'}).waitFor()
+    await formula.getByRole('button',{name:'Check formula',exact:true}).waitFor()
+    await entryBox.fill('(v-u)/T')
+    await entryBox.press('Enter')
+    const responseLine=formula.getByRole('status')
+    await responseLine.filter({hasText:'mean acceleration'}).waitFor()
+    await responseLine.locator('summary').press('Enter')
+    await formula.locator('.formula-work').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'correction')
+    await formula.getByText('Write out the steps',{exact:true}).press('Enter')
+    await formula.getByRole('textbox',{name:'Derivation notes'}).fill(symbolNotes)
+    await entryBox.fill(revised)
+    await entryBox.press('Enter')
+    await responseLine.filter({hasText:'Equivalent formula'}).waitFor()
+    await formula.filter({hasText:'First check · Incorrect without help'}).waitFor()
+    await formula.getByRole('button',{name:'Show derivation'}).press('Enter')
+    await formula.locator('.model-solution li').last().waitFor()
+    await a.goto('/courses/calc2/01#derive')
+    const model=a.locator('#derive')
+    const altForm='v(1-q)a/(w²+a²)'
+    await model.locator('#formula-input').fill(altForm)
+    await model.locator('#formula-input').press('Enter')
+    await model.getByRole('status').filter({hasText:'Equivalent formula'}).waitFor()
+    await model.filter({hasText:'First check · Correct without help'}).waitFor()
+    await model.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'formula')
     stage='private prerequisites'
     await a.goto('/courses/physics1/readiness?skill=1#check')
     await btn(a,'Get a hint').click()
@@ -915,6 +950,21 @@ try{
     await savedQuestion.locator('summary').press('Enter')
     if(await savedQuestion.getByRole('textbox').inputValue()!==scratch)throw Error('study notes transfer')
     console.log('Recovered the exact panel count, study notes and marked question with the answer hidden')
+    stage='verified symbolic work'
+    await b.goto(algebra)
+    const checkedFormula=b.locator('#derive')
+    await checkedFormula.getByRole('status').filter({hasText:'Equivalent formula'}).waitFor()
+    await checkedFormula.filter({hasText:'First check · Incorrect without help'}).waitFor()
+    if(await checkedFormula.locator('#formula-input').inputValue()!==revised)throw Error('formula transfer')
+    await checkedFormula.getByText('Working notes · Saved',{exact:true}).press('Enter')
+    if(await checkedFormula.getByRole('textbox',{name:'Derivation notes'}).inputValue()!==symbolNotes)throw Error('formula notes')
+    await checkedFormula.getByText('Compare your first formula',{exact:true}).press('Enter')
+    if(await checkedFormula.locator('code').innerText()!=='(v-u)/T')throw Error('first formula')
+    await b.goto('/courses/calc2/01#derive')
+    const cleanFormula=b.locator('#derive')
+    await cleanFormula.filter({hasText:'First check · Correct without help'}).waitFor()
+    if(await cleanFormula.locator('#formula-input').inputValue()!==altForm)throw Error('independent answer')
+    console.log('Recovered the original symbolic answer, correction, private notes and an unaided first check')
     stage='verified equivalent strain'
     await b.goto('/courses/solids/02#problem-1')
     const loadedBar=b.locator('#problem-1')

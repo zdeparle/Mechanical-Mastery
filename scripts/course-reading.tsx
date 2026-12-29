@@ -1,4 +1,8 @@
 import katex from 'katex'
+import {deriveAt} from '../src/degree/derivations'
+import type {Application} from '../src/degree/algebra/check'
+import {previewFormula} from '../src/degree/algebra/check'
+import {Given,quantity} from '../src/degree/algebra/Display'
 import type {Entry} from '../src/degree/entry/types'
 import type {Tutorial,Fork} from '../src/degree/tutorial/schema'
 import type {Guide} from '../src/degree/writing/record'
@@ -63,6 +67,7 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
       <small>Week {r.id} · {r.problems.length} problems</small>
       <h2><a href={href(c.id,r.id)}>{r.title}</a></h2><p>{r.question}</p>
       <CaseLink course={c.id} week={r.id}/>
+      {deriveAt(c.id,r.id)&&<a href={href(c.id,r.id)+'#derive'}>Derive a formula · {deriveAt(c.id,r.id)?.title}</a>}
     </div>)}
     <p>Enable JavaScript to keep your work, compare attempts and sit an exam.</p>
   </>
@@ -114,7 +119,7 @@ function GuidedReading({tutorial:t,example:e}:{tutorial:Tutorial,example:Week['w
   </details>
 }
 
-export function WeekReading({course,unit:w,next,guide,tutorial}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide,tutorial?:Tutorial}){
+export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide,tutorial?:Tutorial,problem?:Application}){
   return <article className="flow degree static-course">
     <header className="stack">
       <a href={href(course.id)}>{course.title}</a><p className="mini">Term {course.term} / Week {w.id}</p>
@@ -124,6 +129,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial}:{course:Course,u
       <a href="#examples">Worked examples</a>
       {tutorial&&<a href={'#guide-'+tutorial.example}>Try example {tutorial.example} step by step</a>}
       <a href="#problems">Problem set</a>
+      {problem&&<a href="#derive">Derive a formula</a>}
       <CaseLink course={course.id} week={w.id}/>
       {reviews.some(r=>r.course===course.id)&&<a href={sheetPath(course.id,w.id)}>Study sheet · Week {w.id}</a>}
       <a href="#assignment">Take-home assignment</a><a href="#readings">Further reading</a>
@@ -158,6 +164,20 @@ export function WeekReading({course,unit:w,next,guide,tutorial}:{course:Course,u
         </details>
       </section>)}
     </section>
+    {problem&&<section id="derive" className="stack head-rule">
+      <p className="mini">Derive a formula</p>
+      <h2>{problem.title}</h2>
+      <p>{problem.prompt}</p>
+      {problem.givenMath?.map(eq=><Formula key={eq} value={eq}/>)}
+      <Given problem={problem}/>
+      <p>Find an expression for {quantity(problem)}. Check a limiting case.</p>
+      <details><summary>Formula hint</summary><p>{problem.hint}</p></details>
+      <details><summary>Show derivation</summary>
+        <ol>{problem.derivation.map((s,i)=><li key={s}>{s}{problem.stepMath?.[i]&&<Formula value={problem.stepMath[i]}/>}</li>)}</ol>
+        <Formula value={previewFormula(problem,problem.expected)}/>
+        <p>{problem.check}</p>
+      </details>
+    </section>}
     <section id="assignment" className="stack head-rule">
       <p className="mini">Take-home assignment</p><h2>{w.assignment.title}</h2><p>{w.assignment.brief}</p>
       <ol>{w.assignment.deliverables.map(item=><li key={item}>{item}</li>)}</ol>

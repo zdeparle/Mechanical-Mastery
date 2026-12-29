@@ -61,6 +61,7 @@ function StudyActions({record:r}:{record:CourseRecord}){
       <small>{r.set.revealed>0&&<>{quantity(r.set.revealed,'more problem')} with help opened before a first check. </>}
       {r.set.earlier>0&&<>{quantity(r.set.earlier,'earlier record')} kept separately. </>}
       Looking at a solution alone never counts as an attempt.</small>
+      {!!r.formulae&&<small>Formula problems · {r.derived} of {r.formulae} tried · {r.derivedFirst} correct without help on the first check. Tracked separately.</small>}
       {r.decisions+r.passedOver>0&&<small>Guided examples · {quantity(r.decisions,'decision')} tried · {r.passedOver} skipped. These stay separate from problem sets.</small>}
     </section>
     <Fold title="Prerequisites and review">
@@ -122,6 +123,11 @@ function Week({week:w}:{week:WeeklyRecord}){
       <div className="stack-tight">
         <h3><Link href={w.path}>Week {row.id} lesson</Link></h3>
         <p>{row.question}</p>
+        {w.formula&&<div>
+          <Link href={w.formula.path}>Derive a formula · {w.formula.title}</Link>
+          <small> · {w.formula.label}{w.formula.editing&&w.formula.submitted?' · Edited since check':''}
+            {w.formula.corrected?' · Corrected':''}</small>
+        </div>}
         {w.example&&<div>
           <Link href={w.example.path}>Guided example</Link>
           {w.example.at>=0&&<small> · {w.example.tried} tried · {w.example.skipped} skipped{w.example.pending?' · Draft saved':''}</small>}

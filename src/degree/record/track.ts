@@ -12,6 +12,8 @@ import {investigationFor,labKey,labUrl} from '../labs/record'
 import {caseFor,caseProgress,caseUrl,copyUrl} from '../cases/record'
 import {exampleId,exampleProgress,guidedAt} from '../tutorial/record'
 import {byWeek} from '../recall/queue'
+import {deriveAt} from '../derivations'
+import {formulaProgress} from '../algebra/record'
 import {trail,early,roundPath} from '../recall/record'
 import type {Script} from '../paper'
 
@@ -86,6 +88,8 @@ function extended(db:Book,unit:WeekEntry){
 
 export function detailsFor(db:Book,row:WeekEntry,today:number){
   const path=href(row.course,row.id)
+  const problem=deriveAt(row.course,row.id)
+  const formula=problem?formulaProgress(db,problem):null
   const tutorial=guidedAt(row.course,row.id)
   const example=tutorial?{path:path+'#'+exampleId(tutorial.example),...exampleProgress(db,tutorial)}:null
   const set=counts(db,row.problems.map((_,i)=>problemKey(row,i)),path,row.former)
@@ -98,12 +102,12 @@ export function detailsFor(db:Book,row:WeekEntry,today:number){
     early:early(r),path:r.opened?roundPath(r):undefined,due:r.due,opened:!!r.opened,
     ready:!r.answer&&(!!r.opened||r.due<=today)
   })):[]
-  const revisit=!!(set.missed+set.guided+set.revealed+report.revisit||
+  const revisit=!!(formula?.revisit||set.missed+set.guided+set.revealed+report.revisit||
     lab&&(lab.questions.missed+lab.questions.guided+lab.questions.revealed)||pair&&pair.checked>pair.first)
-  const active=!!(example&&example.at>=0||set.items.some(i=>i.opened)||report.started||report.seen||
+  const active=!!(formula&&formula.at>=0||example&&example.at>=0||set.items.some(i=>i.opened)||report.started||report.seen||
     lab&&(lab.questions.items.some(i=>i.opened)||lab.prediction||lab.report||lab.released)||
     pair?.checked||memory.length)
-  return {row,path,set,report,lab,pair,memory,revisit,active,example}
+  return {row,path,set,report,lab,pair,memory,revisit,active,example,formula}
 }
 export type WeeklyRecord=ReturnType<typeof detailsFor>
 export type QuestionTallies=WeeklyRecord['set']
@@ -127,7 +131,9 @@ export function courseRecord(db:Book,c:Course,history:ExamLog,today:number){
   const cases=rows.flatMap(w=>w.pair?[w.pair]:[])
   const memory=rows.flatMap(w=>w.memory)
   const examples=rows.flatMap(r=>r.example?[r.example]:[])
+  const formulae=rows.flatMap(w=>w.formula?[w.formula]:[])
   return {c,rows,active,finished,checks,
+    formulae:formulae.length,derived:formulae.filter(q=>q.submitted).length,derivedFirst:formulae.filter(q=>q.independent).length,
     decisions:examples.reduce((n,e)=>n+e.tried,0),
     passedOver:examples.reduce((n,e)=>n+e.skipped,0),
     ready:memory.filter(v=>v.ready).length,

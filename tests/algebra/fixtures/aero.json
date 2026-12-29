@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "2*q*(3*v+2*u)"
+  },
+  {
+    "week": "07",
+    "equivalent": "x+2*x*y/(x-y)"
+  },
+  {
+    "week": "09",
+    "equivalent": "m*U*(6/d-12*D/(d*d))"
+  },
+  {
+    "week": "13",
+    "equivalent": "m*d/(d-b+s)-m"
+  }
+]

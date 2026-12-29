@@ -29,6 +29,9 @@ import {copyKey} from './writing/record'
 import {WeeklyReminder} from './recall/Reminder'
 import {firstKey,practiceWork,saveFirst,singleAnswer,type FirstAnswer} from './first'
 import {rememberStart} from './recall/queue'
+import type {Application} from './algebra/check'
+import {deriveAt} from './derivations'
+const Derive=lazy(()=>import('./algebra/Derive'))
 const AssignmentReview=lazy(()=>import('./writing/Review'))
 const Earlier=lazy(()=>import('./Earlier'))
 
@@ -161,6 +164,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
         if(fold)fold.open=true
       }}>Try example {example.example} step by step</Link>}
       <Link href="#problems">Problem set</Link>
+      {deriveAt(row.course,row.id)&&<Link href="#derive">Derive a formula</Link>}
       <Link href="#assignment">Take-home assignment</Link>
       <Link href="#readings">Further reading</Link>
     </nav>
@@ -178,7 +182,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   return <aside className="head-rule stack">{compact?<Fold title={'Contents · '+attempts+' of '+answers.length+' problems tried'}>{contents}</Fold>:contents}</aside>
 }
 
-export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
+export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula?:Application}){
   const course=findCourse(row.course)!
   const guided=guidedAt(row.course,row.id)
   const study=investigationFor(row.course,row.id)
@@ -192,7 +196,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
       <Tag>Term {course.term} / Week {row.id}</Tag>
       <h1>{u.title}</h1>
       <p className="lead">{u.question}</p>
-      <div className="actions"><Link href="#problems">Go to problems</Link>{row.id==='01'&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link><Link href={recordPath(course.id)}>Course record</Link></div>
+      <div className="actions"><Link href="#problems">Go to problems</Link>{formula&&<Link href="#derive">Derive a formula</Link>}{row.id==='01'&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link><Link href={recordPath(course.id)}>Course record</Link></div>
     </div>
     <div className="degree-spread">
       <Sidebar row={row} unit={u}/>
@@ -223,6 +227,11 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
           {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i} former={row.former?.[i+1]}/>)}
           <WeeklyReminder row={row}/>
         </section>
+        {formula&&<section className="head-rule stack formula-problem" id="derive">
+          <Suspense fallback={<p role="status">Opening the derivation…</p>}>
+            <Derive problem={formula} key={formula.edition}/>
+          </Suspense>
+        </section>}
         {study&&<section className="head-rule stack-tight"><Tag>Data investigation</Tag>
           <h2><Link href={labUrl(study)}>{study.title}</Link></h2>
           <p>Analyze {study.rows} synthetic observations and write a short report. You can download the data and a blank worksheet.</p>

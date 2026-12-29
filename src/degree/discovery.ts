@@ -4,6 +4,7 @@ import {extended} from './extended'
 import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {topics} from './topics'
+import {deriveAt} from './derivations'
 
 type Topic={course:string,href:string,title:string,caption:string,words:string[],order:number}
 type Match=Omit<Topic,'order'|'words'>
@@ -98,6 +99,8 @@ for(const [id,number,title,question,headings,examples,assignment] of topics){
   append('',label,title,[title,aliases[id+'/'+number]??'',question,wordsFor(id)])
   headings.forEach((heading,i)=>append('#idea-'+(i+1),label+' · Reading',heading,[heading,title,wordsFor(id)]))
   examples.forEach((example,i)=>append('#example-'+(i+1),label+' · Example',example,[example,title,wordsFor(id)]))
+  const formula=deriveAt(id,number)
+  if(formula)append('#derive',label+' · Derive a formula',formula.title,[formula.title,'derive a formula symbolic expression',title,wordsFor(id)])
   append('#assignment',label+' · Assignment',assignment,[assignment,title,wordsFor(id)])
 }
 for(const r of investigations){

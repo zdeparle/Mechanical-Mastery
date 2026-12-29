@@ -1,0 +1,58 @@
+.formula-problem{border-top:2px solid var(--ink);min-width:0}
+.formula-problem .between{flex-wrap:wrap;gap:.55rem}
+.formula-problem .mini{color:var(--oxide)}
+.formula-problem :is(p,code,li,small,dd,dt){overflow-wrap:anywhere}
+.formula-problem #derive-question{font-size:clamp(1.08rem,1.45vw,1.24rem);line-height:1.53}
+.formula-problem var,.model-print var{font:italic 540 1.18em/1.3 var(--serif)}
+.model-givens{margin:0;border-top:1px solid var(--rule)}
+.model-givens>div{display:grid;grid-template-columns:minmax(7.25rem,23%) 1fr;align-items:baseline;gap:.75em;
+  padding:.6em 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.model-givens dt{display:flex;gap:.5rem;align-items:baseline;margin:0}
+.model-givens dt var{flex:0 0 1.5em;color:var(--oxide);text-align:center}
+.model-givens dt span{font:500 .86em/1.4 var(--mono);color:var(--gray);overflow-wrap:anywhere}
+.model-givens dd{margin:0;line-height:1.45}
+.formula-work{padding:clamp(.85rem,2vw,1.6rem);background:var(--wash);min-width:0}
+.formula-work>*{min-width:0}
+.formula-work label,.math-answer strong{font-weight:650}
+.reader .formula-work input[type=text]{max-width:none}
+.formula-work input{font:500 1.1rem/1.5 var(--mono);width:100%;min-width:0;background:var(--paper);border:1px solid var(--ink)}
+.formula-pad{display:flex;flex-wrap:wrap;gap:.3rem;margin:.2rem 0}
+.formula-pad button{display:grid;place-items:center;min-height:44px;min-width:44px;flex:1 0 2.75rem;
+  max-width:4.3rem;font:500 1.1rem/1 var(--mono);border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.formula-pad button.symbol-key{border-bottom:2px solid var(--oxide)}
+.formula-pad button:hover,.formula-pad button:active{background:var(--ink);color:var(--paper)}
+.formula-preview{border-top:1px solid var(--rule);padding-top:1rem}
+.formula-preview>.equation,.math-answer .equation{min-height:4rem;max-width:100%;padding:.5em;margin:0;background:var(--paper)}
+.formula-preview>.equation .katex-display{margin:.62em auto}
+.model-feedback .fold[open]>summary{margin-bottom:.7rem}
+.formula-problem .equation .katex{font-size:clamp(1.04em,1.38vw,1.16em)}
+.formula-problem .model-solution ol{min-width:0;padding-inline-start:1.4rem}
+.formula-problem .model-solution li{min-width:0}
+.formula-problem .model-solution .equation{margin-block:.7em}
+.model-math{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem}
+.model-math .equation{margin-block:0}
+.formula-problem .model-notes{white-space:pre-wrap}
+.model-solution{padding:clamp(.8rem,2vw,1.4rem);border:1px solid var(--rule)}
+.formula-problem .model-sample{padding:0;display:flex;flex-wrap:wrap;gap:.5em 1.4em;font-variant-numeric:tabular-nums;list-style:none;margin:.8em 0}
+.formula-problem .model-sample li{margin:0}
+.formula-problem .fold{margin:0}
+.formula-problem code{white-space:pre-wrap}
+@media(max-width:500px){
+  .model-givens>div{grid-template-columns:minmax(0,5rem) minmax(0,1fr);gap:.5em}
+  .model-givens dt{display:grid;gap:.13rem}
+  .model-givens dt var{text-align:left;padding-left:.06rem}
+  .model-givens dd{font-size:.95rem}
+  .formula-work{margin-inline:-.45rem;padding:.85rem}
+}
+@media print{
+  .model-print .model-math{gap:0}
+  .model-print .model-math .equation{font-size:11pt;padding:1pt 0;margin:0;break-inside:avoid}
+  .model-print .model-math .katex-display{margin:3pt auto}
+  .model-print .model-givens{margin:10pt 0}
+  .model-print .model-givens>div{padding:4pt 0;grid-template-columns:95pt 1fr}
+  .model-print .model-givens dt :is(var,span){color:#191a18}
+  .model-print .study-print-lines i{height:22pt}
+  .model-print .study-print-return{text-transform:none;color:#252623}
+  .model-print h2{margin-top:9pt}
+  .model-print .model-math{margin:5pt 0 9pt}
+}

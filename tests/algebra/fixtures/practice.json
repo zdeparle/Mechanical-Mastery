@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "(f/(1+i)+f*p/(1+i)^2)/(1+p)-f/(1+i)^3"
+  },
+  {
+    "week": "06",
+    "equivalent": "((a+b)*z*(1+i)-a*(1+i)-b*v)/(b*v)"
+  },
+  {
+    "week": "09",
+    "equivalent": "(p*s*s-c*(p*s*s+(1-p)*f*f))/(1+p*s+(1-p)*f)"
+  },
+  {
+    "week": "12",
+    "equivalent": "T-(b-a+r*T)/(r+s)"
+  }
+]

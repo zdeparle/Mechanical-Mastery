@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "d/a+d/b-2*d/(a+b)"
+  },
+  {
+    "week": "07",
+    "equivalent": "T*(P/2-B+B^2/(2*P))"
+  },
+  {
+    "week": "09",
+    "equivalent": "J*a*(a/(a-b)-1)"
+  },
+  {
+    "week": "14",
+    "equivalent": "((F+b*d/T)/H)^2+(3*b^2*d^2*T^2+120*m^2*d^2)/(7*T^4*H^2)"
+  }
+]

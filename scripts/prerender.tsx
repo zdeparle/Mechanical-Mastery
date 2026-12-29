@@ -8,6 +8,7 @@ import {labUrl} from '../src/degree/labs/record'
 import {writing} from '../src/degree/assignments'
 import {tutorials} from '../src/degree/tutorials'
 import {reviews} from '../src/degree/reviews'
+import {deriveAt} from '../src/degree/derivations'
 import {sheetPath} from '../src/degree/review/plan'
 import {SheetReading,CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
@@ -142,7 +143,7 @@ for(const course of courses){
   for(const [i,row] of rows.entries()){
     const unit=await row.read()
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
-      <WeekReading course={course} unit={unit} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
+      <WeekReading course={course} unit={unit} problem={await deriveAt(course.id,row.id)?.read()} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
   }
 }
 for(const row of investigations){

@@ -1,0 +1,18 @@
+[
+  {
+    "week": "03",
+    "equivalent": "(D*L-a*(L-x)-b*x)/(2*L)"
+  },
+  {
+    "week": "06",
+    "equivalent": "((B+e)*(1+b)-(s+e)*(1+a)-2*g)/(1+a+1+b)"
+  },
+  {
+    "week": "10",
+    "equivalent": "(M-r*L*(W*t+b*H))/(r*b*W-r*b^2)"
+  },
+  {
+    "week": "13",
+    "equivalent": "(T*(p+s+2*u)-a*(T-t)-b*t)/T"
+  }
+]

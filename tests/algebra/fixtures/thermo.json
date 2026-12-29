@@ -1,0 +1,18 @@
+[
+  {
+    "week": "02",
+    "equivalent": "g*f/(g*f+l*(D/V+(1-f)))"
+  },
+  {
+    "week": "05",
+    "equivalent": "(6*Q-p*V*(6*r+12*r*s+6+3*s))/(p*V)"
+  },
+  {
+    "week": "08",
+    "equivalent": "d/(m*c*u/(n*k)+d)"
+  },
+  {
+    "week": "13",
+    "equivalent": "h-w*h/q"
+  }
+]
