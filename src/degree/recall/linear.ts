@@ -166,14 +166,14 @@ export default [
   {
     week:"09", anchor:2, objective:"Check a least-squares fit using residual orthogonality to each design column.",
     checks:[
-      decide("A straight-line fit includes an intercept and a slope. The x values are 0, 1 and 2. Which nonzero residual vector could remain after ordinary unweighted least squares?", [
-          ["(1, −2, 1)","Both the sum and the x-weighted sum vanish."],
-          ["(1, 0, −1)","The sum vanishes, but the x-weighted sum is −2."],
-          ["(0, −2, 1)","The x-weighted sum vanishes, but the residual sum is −1."],
-        ], 0, "Which two columns span the fitted values?", [
-          text("The design columns are (1, 1, 1) and (0, 1, 2). The residual must be orthogonal to both."),
-          text("For (1, −2, 1) the two dot products are 1 − 2 + 1 = 0 and −2 + 2 = 0."),
-        ], "Those residuals can be added to any exact straight line without changing its fitted coefficients."),
+      decide("A least-squares fit uses a straight line with an intercept and a slope. The inputs, in order, are 0, 1 and 3. All observations have equal weight. Which residual vector could remain after fitting?", [
+          ["(2, −3, 1)","Its entries sum to zero and their input-weighted sum is also zero."],
+          ["(1, −2, 1)","The sum vanishes but the input-weighted sum is −2 + 3 = 1. The slope could still improve the fit."],
+          ["(0, −3, 1)","The input-weighted sum vanishes but the residuals sum to −2. The intercept could still improve the fit."],
+        ], 0, "Which directions can the predictions move when you adjust the intercept or the slope?", [
+          text("The intercept changes all predictions equally. The slope changes them in proportion to (0, 1, 3). The residual must be perpendicular to both design columns."),
+          text("For (2, −3, 1), the ordinary sum is 2 − 3 + 1 = 0. The input-weighted sum is 0(2) + 1(−3) + 3(1) = 0."),
+        ], "Adding these residuals to any exact straight line leaves its fitted intercept and slope unchanged."),
       numerical("An instrument is modeled by y = gx with no intercept. Its dimensionless observations are (x, y) = (1, 5), (2, 6) and (3, 9). Find the unweighted least-squares gain.",
         "Gain", "", 44/14, .0005,
         "Make the residual vector perpendicular to the input column.", [

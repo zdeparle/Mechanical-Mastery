@@ -44,7 +44,7 @@ const middle=[2,-4,1].map((x,i)=>[5,-6,7][i]-x/(-4)*(-6))
 const lastRow=Math.abs(middle[0])<Math.abs(middle[2])?0:2
 verify('Linear',b,[
  N(solve([1,1,1,18],[2,1,0,21],[0,-1,1,3])[2]),
- N(R(a=>det3([1,0,2],[1,1,a],[0,1,5]),-20,20)),
+ N(R(a=>det3([1,0,2],[1,2,a],[0,1,5]),-20,20)),
  C(2,'Injectivity fails exactly when a nonzero command produces a channel vector erased by the display.'),
  N([2,-4,1][lastRow]/-4),
  C(0,'One new independent output equation increases rank and row count by one, leaving the number of row dependencies fixed.'),
@@ -66,7 +66,7 @@ verify('Linear',c,[
  N(power([[11/30,13/30],[13/15,-1/15]],3,[5,-1])[0]),
  C(0,'A telescoping sum of differences must vanish. The observed sum of one cannot be removed by any common translation.'),
  N(-.5*dot([10,0],solve([6,2,10],[2,4,0]))),
- N(dot([3,0],solve([1,2,5],[2,-1,0]))),
+ N(dot([3,-4],solve([1,2,4],[2,-1,3]))),
  C(1,'A three-unit change along the weak right vector explains 0.15 of the signal. The orthogonal 0.20 is unreachable.'),
  N(power([[2,1,0],[0,2,2],[0,0,2]],2,[2,-3,4])[1]),
  C(3,'Any displacement q gives vᵀKq=(Cv)ᵀD(Cq)=0, so the prescribed nonzero work is impossible.'),

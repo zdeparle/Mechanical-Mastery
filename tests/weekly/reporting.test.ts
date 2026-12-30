@@ -78,7 +78,7 @@ test('context-specific aliases respect old scores, signs and the distinction bet
   const seen=new Map<string,number>()
   for(const [key,q] of numbers){
     const {context,unit,value}=q
-    if(!context||context==='length limit')continue
+    if(!context||context==='length limit'||context==='specified limit')continue
     seen.set(context,(seen.get(context)??0)+1)
     const previous={...q,context:undefined}
     if(context==='nonperiodic rate'){

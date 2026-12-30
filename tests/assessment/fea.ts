@@ -38,7 +38,15 @@ const q4=(s:number,t:number)=>[20+20*s+4*s*t,10+10*t+2*s]
 const diff=(a:number[],b:number[])=>a.map((x,i)=>x-b[i])
 const dx=diff(q4(1,-.5),q4(0,-.5)),dy=diff(q4(.5,0),q4(.5,-1))
 verify('fea',c,[
- N(e*1e6),C(3,'The product field is nonconstant but both derivatives vanish at the center.'),
+ N(e*1e6),
+ C(
+   ((w) => w(2, 0) === w(1, 0) && w(1, 0) > 0 && w(2, 1) > w(1, 1))((b: number, s: number) =>
+     [-1, 1].reduce((u, k) => u + (1 + (k * s * b) / Math.sqrt(3)) ** 2 + (s * b) ** 2 / 6, 0)
+   )
+     ? 3
+     : -1,
+   'Normalize strain by e and weight by E/2. Average the sampled axial and shear squares in symmetric pairs. Center samples have equal positive energy at either amplitude.'
+ ),
  N(R(lim=>(lim-4.89)**2-(lim-4.62)*(lim-4.98),4.98,5.3)-4.98),
  N(R(t=>36-2*(t-18)-3*(t-28),10,40)),
  C(0,'The output requires a two-coordinate surface field.'),
@@ -47,11 +55,28 @@ verify('fea',c,[
  N(I(x=>(4-.004*(500-x))/2000,0,500)),
  C(1,'A convergence sequence supplies no data on additional support compliance.'),
  N(I(x=>600*x/.4*(x-.1),0,.4)),
- C(3,'Only a boundary-driven affine patch with free interior tests both recovery and balance.'),
+ C(
+   [
+     [12, 4],
+     [3, -5],
+     [-12, -4],
+     [-3, 5]
+   ].every((v, i, a) => v.every((f, j) => f === -a[(i + 2) % 4][j])) && Math.hypot(3, -5) > 0
+     ? 3
+     : -1,
+   'Pairwise cancellation requires zero residual on the two free coordinates. The nonzero reported vector occurs before any iterative solve.'
+ ),
  N(dot([.6,-.8],[20*.8,10*.6])),N(dx[0]*dy[1]-dx[1]*dy[0]),
  C(2,'The relative increment is (0, 0, −6). The two translational constraints vanish while a third rigid-joint constraint would fail.'),
  N(2400*(30/30+10/20)/40),N(solve([1,-.25,35],[-.25,1,-7])[1]),
- C(0,'A single straight segment between equal endpoint temperatures cannot show curvature.'),
+ C(
+   ((t) => Math.abs(t + (28 - t) / 3 - 28) < 1e-9 && 20 + 8 * 0.5 + 32 * 0.25 === 32)(
+     solve([4 + 1 / 0.75, 4 * 20 + 28 / 0.75 + (16 + 48) / 2])[0]
+   )
+     ? 0
+     : -1,
+   'Solve the interior heat balance and interpolate one third of the way to the right endpoint. The exact interior curvature adds four kelvins at midspan.'
+ ),
  N(R(p=>250*(.4+p/1000)+2750*p/1000-130,0,100)),
  N(100*(.63/I(x=>x*(2*.7-.005*40),0,1)-1)),
 ])
@@ -68,6 +93,12 @@ verify('fea',d,[
  N(solve([1,4,164],[1,1,172])[0]),N(solve([1,-12000,24000*.006],[0,4,-2*.006])[0]),
  C(0,'Multiplying the vector by a scalar leaves the generalized eigenvalue unchanged.'),
  N(R(s=>(s+.28*50)/1e5,-100,100)),
- C(1,'A zero of the determinant between opposite signs means a singular map.'),
+ C(
+   [-1, 1].every((x) => [-1, 1].every((y) => -2 + 0.4 * x + 0.3 * y < 0)) &&
+     (1 - 0.8 - 0.6) * (1 + 0.8 + 0.6) < 0
+     ? 1
+     : -1,
+   'The first determinant stays negative at all four corners and is affine. The second takes opposite signs on the endpoints of one diagonal, regardless of a cyclic reversal.'
+ ),
  N(R(t=>6*(65-t)+30-4*(t-15),15,65)),N(184*(450-60-90)/24000),
 ])

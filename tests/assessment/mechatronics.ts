@@ -13,7 +13,26 @@ for(let i=1;i<codes.length;i++)count+=change(codes[i-1],codes[i],4)
 const top=Array.from({length:2000},(_,i)=>i).find(n=>48e6/12/(n+1)===2500)!
 verify('mechatronics',a,[
  N(23-(21100-18400)/(2400*15)*360),N(top),
- C(3,'Complementary bit states can be reached by two steps on either arc.'),
+ C(
+   [-1, 1]
+     .flatMap((d) =>
+       [1, 2].flatMap((a) =>
+         [1, 2].flatMap((b) =>
+           [1, 2]
+             .filter((c) =>
+               [a, a + b, a + b + c].every(
+                 (n, i) => ['00', '10', '11', '01'][(10 + d * n) % 4] === ['10', '01', '11'][i]
+               )
+             )
+             .map((c) => d * (a + b + c))
+         )
+       )
+     )
+     .join(',') === '-4'
+     ? 3
+     : -1,
+   'Enumerate both directions and one or two actual edges per interval. The only feasible history takes one, two and one negative counts.'
+ ),
  N(R(t=>2.4*exp(-t*1e-6/(15000*40e-12))-.0012,0,20)),
  C(1,'The time interval must include waiting both before and after transmission.'),
  N((3**2*1.2+.004*3*500+.08*100*3)/3),N(R(p=>24*p/100-24*(1-p/100)-9-1.5*2,0,100)),
@@ -29,7 +48,20 @@ verify('mechatronics',b,[
  N(count*360/(4*150)),C(0,'Sampling folds 830 Hz to 1000-830 and 1200-830 Hz.'),
  N(Math.max(...[2,3].map(x=>818-806.5-x))),
  N(R(t=>1.6*(t+.03)/.06+240*.06-20,-.03,5*.06-.03)),
- C(2,'Peak capacitor energy needs the cumulative net power as a function of time.'),
+ C(
+   [
+     [36, -16],
+     [10, 10]
+   ]
+     .map((p) => {
+       let v = 256
+       return Math.sqrt(Math.max(v, ...p.map((w) => (v += (2 * 0.05 * w) / 0.025)))).toFixed(2)
+     })
+     .join(',') === '20.00,18.33'
+     ? 2
+     : -1,
+   'Integrate both histories in squared volts. A visits 256, 400, 336 while B visits 256, 296, 336.'
+ ),
  N(R(t=>9+12+(50+30)*t-65,0,2)),
  C(3,'First three adjacent high readings begin at index four and end at six.'),
  N(Math.min(...[[-.2,.1],[.35,3.15]].map(([v,b])=>(b-1.4)/v))),
@@ -73,9 +105,36 @@ verify('mechatronics',d,[
  N(Math.max(...[1,-1].flatMap(i=>[1,-1].flatMap(j=>[1,-1].map(k=>20*i+12*j+75*.4*k))))),
  C(2,'At sample B the position bound is exceeded, despite permissible age.'),
  N(-4+10*(1.8755-.6)/2),N(peak),
- C(2,'The freshest complete absolute measurement supersedes the older records.'),
+ C(
+   [
+     [101, 109, 1],
+     [105, 108, 1],
+     [108, 109.5, 0]
+   ].filter(([s, a, ok]) => ok && a <= 110 && [-0.4, 0.4].every((d) => 110 - (s + d) <= 5.2))
+     .length === 0
+     ? 2
+     : -1,
+   'Evaluate both endpoint offsets for each valid record. The oldest possible ages are 9.4 and 5.4 ms. The only younger record fails validation.'
+ ),
  N(.12*(Math.round(12.487/.04)-311)),N(7.6*(7.6-.12*90)/.8),
- C(1,'Only an explicit reset can terminate the latched fault.'),
+ C(
+   ['timeout+7', 'reset', 'start8', 'index7'].reduce(
+     (s, e) =>
+       e.startsWith('timeout')
+         ? 'fault'
+         : s === 'fault' && e === 'reset'
+           ? 'idle'
+           : s === 'idle' && e.startsWith('start')
+             ? e.slice(5)
+             : e === 'index' + s
+               ? 'referenced'
+               : s,
+     '7'
+   ) === '8'
+     ? 1
+     : -1,
+   'The four updates give Fault, Idle, Armed 8, Armed 8. Neither the stale edge nor reset supplies a valid reference.'
+ ),
  N(1.60+.5*(8+16)/.002*.25/25000),
  C(0,'Matched angular and torque histories test whether the relative displacement changes with load.'),
  N(R(i=>.09*i/.045*(.6/2)**2-.72,0,10)),

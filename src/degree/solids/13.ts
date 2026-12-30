@@ -58,9 +58,9 @@ export default {
     },
   ],
   practice:[
-    {kind:'number',label:'Von Mises stress',unit:'MPa',value:120,abs:.02,prompt:'A plane stress state has σₓ = 120 MPa, σᵧ = 60 MPa and τₓᵧ = 20√3 MPa. Compute the von Mises equivalent stress.',
-      hint:'In plane stress expand the squared equivalent stress as σₓ² − σₓσᵧ + σᵧ² + 3τ².',slips:[{value:103.923,feedback:'This accounts for the normal components alone. Include the applied shear in the squared measure.'}],
-      solution:[{text:'For plane stress the principal pair is C ± R and the third value is zero. Substituting into the squared von Mises expression gives C² + 3R² = σₓ² − σₓσᵧ + σᵧ² + 3τ². The normal terms give 14400 − 7200 + 3600 = 10800 MPa².'},{text:'The shear terms add 3600 MPa². The square root of 14400 MPa² is 120 MPa.'}],check:'Rotating to principal axes gives the same equivalent stress when the third principal value is retained.'},
+    {kind:'number',label:'Von Mises stress',unit:'MPa',value:Math.sqrt(13500),abs:.02,prompt:'A plane stress state has σₓ = 120 MPa, σᵧ = 60 MPa and τₓᵧ = 30 MPa. Compute the von Mises equivalent stress.',
+      hint:'In plane stress expand the squared equivalent stress as σₓ² − σₓσᵧ + σᵧ² + 3τ².',slips:[{value:Math.sqrt(10800),feedback:'This accounts for the normal components alone. Include the applied shear in the squared measure.'}],
+      solution:[{text:'For plane stress the principal pair is C ± R and the third value is zero. Substituting into the squared von Mises expression gives C² + 3R² = σₓ² − σₓσᵧ + σᵧ² + 3τ². The normal terms give 14400 − 7200 + 3600 = 10800 MPa².'},{text:'The shear term adds 3(30²) = 2700 MPa². The square root of 13,500 MPa² gives about 116.19 MPa.'}],check:'The in-plane principal stresses are 90 ± 30√2 MPa. Including the third stress of zero gives the same result from the three principal differences.'},
     {kind:'number',label:'Critical edge depth',unit:'mm',value:7.77124,abs:.01,prompt:'Use a constant edge geometry factor 1.12, a remote tension of 200 MPa and toughness 35 MPa√m under linear elastic opening. Find the predicted critical edge crack depth.',
       hint:'Solve for the crack depth in meters before converting to millimeters.',slips:[{value:.007771,feedback:'That is the numerical value in meters. The requested depth is in millimeters.'}],
       solution:[{text:'Divide 35 by 1.12(200), square and divide by π.'},{text:'The result is 0.007771 m, or 7.771 mm.'}],check:'Using the full depth as a for this edge crack follows the specified geometry convention.'},

@@ -155,21 +155,25 @@ export default {
       kind: 'number',
       label: 'Signed first-order extension',
       unit: 'mm',
-      value: -0.2,
+      value: -0.4,
       abs: 0.0005,
       slips: [
-        { value: 1, feedback: 'Subtract the motion of the first joint before taking the projection.' },
+        { value: 0.8, feedback: 'Subtract the motion of the first joint before taking the projection.' },
         {
-          value: 0.2,
+          value: 0.4,
           feedback:
             'Positive extension requires relative motion along the direction from the first joint to the second.',
         },
       ],
       prompt:
-        'A bar points from i to j along (3, 4)/5. Pin i moves (2, 0) mm and pin j moves (1, 0.5) mm. Compute the first-order extension, positive for lengthening.',
+        'A bar points from i to j along (3, 4)/5. Pin i moves (2, 0) mm and pin j moves (1, 0.25) mm. Compute the first-order extension, positive for lengthening.',
       hint: 'Project the relative displacement uⱼ − uᵢ onto the original bar direction.',
       solution: [
-        { text: 'The change in the joining vector is (−1, 0.5) mm. Its projection is (−3 + 2)/5 = −0.2 mm.' },
+        { text: 'Subtract the motion of pin i. The vector from i to j changes by (−1, 0.25) mm. Moving both pins together would leave this difference unchanged.' },
+        {
+          text: 'Project that change along the original bar. The leftward relative motion shortens the bar more than the upward motion lengthens it.',
+          math: String.raw`\delta=\frac{3(-1)+4(0.25)}{5}\,\mathrm{mm}=-0.4\,\mathrm{mm}`,
+        },
       ],
       check:
         'Reversing the bar labels reverses both the unit vector and relative displacement. The extension stays negative.',

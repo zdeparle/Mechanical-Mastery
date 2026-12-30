@@ -244,32 +244,35 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'The exact series 1 − 1/2 + 1/3 − 1/4 + … converges. Which operation is guaranteed to preserve its sum?',
+        'A signed series converges to a nonzero sum S. Partition all its terms in order into finite, nonempty consecutive blocks. Let Bₖ be the sum of block k alone and Cₖ the cumulative sum through that block. As k grows, which limits must hold?',
       options: [
         {
-          text: 'Combine each consecutive pair in the original order.',
-          feedback:
-            'Partial sums of these pairs are a subsequence of an already convergent sequence of partial sums.',
+          text: 'Bₖ tends to zero and Cₖ tends to S.',
+          feedback: 'The cumulative totals are original partial sums. A single block contributes the change between two successive totals.',
         },
         {
-          text: 'Reorder all terms so each positive term appears before all negative terms.',
-          feedback:
-            'There are infinitely many positives. This instruction never reaches a negative term and fails to list the original terms.',
+          text: 'Bₖ tends to S and Cₖ tends to S.',
+          feedback: 'A block far out in the series omits the earlier terms. Repeated increments near the same nonzero S would prevent the cumulative totals from settling.',
         },
         {
-          text: 'Choose any permutation using every term once.',
-          feedback: 'The series is conditional, so its sum need not survive an arbitrary rearrangement.',
+          text: 'Bₖ tends to zero and Cₖ tends to zero.',
+          feedback: 'Small changes can accumulate to a nonzero total. Every cumulative total here includes the early blocks.',
         },
       ],
       correct: 0,
-      hint: 'Identify the operation whose partial sums already appear in the original sequence of partial sums.',
+      hint: 'Mark each block endpoint on the sequence of original partial sums. How do two adjacent marks determine the intervening block?',
       solution: [
         {
-          text: 'Consecutive pairing selects the original even partial sums. They converge to the full limit. The absolute series is harmonic, so a general permutation has no such guarantee. Listing every positive term before the first negative term would never reach that negative term at a finite index. It would fail to list the whole series.',
+          text: 'Write sₙ for the original partial sum and nₖ for the last index of block k. The endpoints increase without bound because every block contains at least one term.',
+          math: String.raw`C_k=s_{n_k}\longrightarrow S`,
+        },
+        {
+          text: 'Subtract successive cumulative totals to isolate one block. This argument allows the block lengths to grow.',
+          math: String.raw`B_k=C_k-C_{k-1}\longrightarrow S-S=0`,
         },
       ],
       check:
-        'For an absolutely convergent series, every actual permutation that uses all terms once would preserve the infinite sum.',
+        'Keeping the order is what makes the endpoint totals original partial sums. Arbitrary rearrangement of a conditionally convergent series can change its sum.',
     },
     {
       kind: 'number',

@@ -89,20 +89,20 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A straight rail carries a downward distributed load from x = 0 to 3.00 m. Its intensity is 1.00 kN/m at the origin and follows the quadratic law shown. At which x should a single downward force act to reproduce both the total force and its moment?',
-      math:String.raw`w(x)=\left[1+\frac13\left(\frac{x}{1\ \mathrm m}\right)^2\right]\ \mathrm{kN/m}`,
-      label:'Resultant position', unit:'m', value:1.875, abs:0.002,
+      prompt:'A three-meter rail carries a downward distributed load over its full length. Measure x from the left end. The intensity rises quadratically from 1.00 kN/m at that end as shown. At which x should a single downward force act to reproduce both the total force and its moment?',
+      math:String.raw`w(x)=\left[1+\frac12\left(\frac{x}{1\ \mathrm m}\right)^2\right]\ \mathrm{kN/m}`,
+      label:'Resultant position', unit:'m', value:1.95, abs:0.002,
       slips:[
         {value:1.5,feedback:'The midpoint gives the centroid of only the uniform part. More intensity lies toward the right.'},
         {value:2.25,feedback:'This is the centroid of the quadratic part alone. The uniform part also contributes.'},
       ],
       hint:'Find both the area and the first moment of the load distribution. Use the same origin for each integral.',
       solution:[
-        {text:'Use numerical x in meters. Integrate the intensity to recover total downward force.',math:String.raw`R=\int_0^3(1+x^2/3)\,dx=3+3=6\ \mathrm{kN}`},
-        {text:'Equate the magnitude of the clockwise moment to force times lever arm.',math:String.raw`R\bar x=\int_0^3(x+x^3/3)\,dx=4.50+6.75=11.25\ \mathrm{kN\,m}`},
-        {text:'Divide by the force.',math:String.raw`\bar x=11.25/6=1.875\ \mathrm m`},
+        {text:'Use numerical x in meters. Integrate the intensity to recover total downward force.',math:String.raw`R=\int_0^3(1+x^2/2)\,dx=3+4.5=7.5\ \mathrm{kN}`},
+        {text:'Equate the magnitude of the clockwise moment to force times lever arm.',math:String.raw`R\bar x=\int_0^3(x+x^3/2)\,dx=4.50+10.125=14.625\ \mathrm{kN\,m}`},
+        {text:'Place the force at the lever arm that gives that same moment about the left end.',math:String.raw`\bar x=14.625/7.5=1.95\ \mathrm m`},
       ],
-      check:'The two parts each contribute 3 kN. Their respective positions are 1.50 m and 2.25 m, so the resultant falls halfway between.',
+      check:'The uniform part acts at 1.50 m. The larger quadratic part acts at 2.25 m. The resultant at 1.95 m lies between those points and nearer the second.',
     }},
     {week:'07',task:{
       kind:'number',

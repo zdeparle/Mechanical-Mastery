@@ -231,18 +231,18 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A two-phase alloy is measured to have 60% α by volume and 40% β by volume. Densities are 3 and 9 g/cm³ respectively. The phase assays are 12% B by mass in α and 54% B by mass in β. Neglect porosity. Find the bulk mass percentage of B.',
-      label:'Bulk composition', unit:'%', value:40, abs:0.04,
+      prompt:'A two-phase alloy is measured to have 60% α by volume and 40% β by volume. Densities are 3 and 9 g/cm³ respectively. The phase assays are 12% B by mass in α and 51% B by mass in β. Neglect porosity. Find the bulk mass percentage of B.',
+      label:'Bulk composition', unit:'%', value:38, abs:0.04,
       slips:[
-        {value:28.8,feedback:'This weights the assays by volume fractions. The assays are given on a mass basis.'},
-        {value:26,feedback:'This swaps the phase mass fractions. β is denser and contributes the larger mass.'},
+        {value:27.6,feedback:'This weights the assays by volume fractions. The assays are given on a mass basis.'},
+        {value:25,feedback:'This swaps the phase mass fractions. β is denser and contributes the larger mass.'},
       ],
       hint:'Choose a unit volume. Compute phase masses before taking the weighted mean of their compositions.',
       solution:[
         {text:'Take one cubic centimeter. The two masses are 1.8 and 3.6 g.',math:String.raw`w_\alpha=\frac{0.60(3)}{0.60(3)+0.40(9)}=\tfrac13,\qquad w_\beta=\tfrac23`},
-        {text:'Average the mass percentages with the converted weights.',math:'c_B=\\tfrac13(0.12)+\\tfrac23(0.54)=0.40=40\\%'},
+        {text:'Average the mass percentages with the converted weights.',math:'c_B=\\tfrac13(0.12)+\\tfrac23(0.51)=0.38=38\\%'},
       ],
-      check:'A 1 cm³ portion contains 2.16 g of B in 5.40 g of alloy. The bulk mass percentage lies closer to the β assay because the denser β phase carries more mass.',
+      check:'A 1 cm³ portion contains 2.052 g of B in 5.40 g of alloy. The bulk mass percentage lies closer to the β assay because the denser β phase carries more mass.',
     }},
     {week:'12',task:{
       kind:'choice',
@@ -263,18 +263,18 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'Two steel tests use matched starting conditions and the same end-quench procedure. At 10 and 25 mm from the cooled end, hardness readings for steel A are 56 and 35 HRC. Steel B gives 50 and 44 HRC. Assume straight segments between the measured points. At what test-bar distance are their hardness readings equal?',
-      label:'Distance', unit:'mm', value:16, abs:0.025,
+      prompt:'Two steel tests use matched starting conditions and the same end-quench procedure. At 10 and 25 mm from the cooled end, hardness readings for steel A are 56 and 35 HRC. Steel B gives 48 and 42 HRC. Assume straight segments between the measured points. At what test-bar distance are their hardness readings equal?',
+      label:'Distance', unit:'mm', value:18, abs:0.025,
       slips:[
-        {value:6,feedback:'This is the distance beyond the 10 mm measurement. Use the cooled end as the origin.'},
-        {value:17.5,feedback:'That is the midpoint between measurements. The hardness difference changes from +6 to −9, which is asymmetric.'},
+        {value:8,feedback:'This is the distance beyond the 10 mm measurement. Use the cooled end as the origin.'},
+        {value:17.5,feedback:'That is the midpoint between measurements. The hardness difference changes from +8 to −7, which is asymmetric.'},
       ],
       hint:'Interpolate the difference between curves and locate its zero inside the common interval.',
       solution:[
-        {text:'At 10 mm the A minus B difference is +6. At 25 mm it is −9. Its slope is −1 HRC per mm.',math:String.raw`\Delta H(x)=6-(x-10)`},
-        {text:'Set that difference to zero with x measured from the cooled end.',math:String.raw`x=10+6=16\ \mathrm{mm}`},
+        {text:'At 10 mm the A minus B difference is +8. At 25 mm it is −7. Its slope is −1 HRC per mm.',math:String.raw`\Delta H(x)=8-(x-10)`},
+        {text:'Set that difference to zero with x measured from the cooled end.',math:String.raw`x=10+8=18\ \mathrm{mm}`},
       ],
-      check:'At 16 mm both readings interpolate to 47.6 HRC. Equal hardness at this point does not establish equal toughness or hardenability across the record.',
+      check:'At 18 mm both readings interpolate to 44.8 HRC. Equal hardness at this point does not establish equal toughness or hardenability across the record.',
     }},
     {week:'09',task:{
       kind:'choice',

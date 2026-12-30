@@ -23,7 +23,7 @@ verify('Thermal',b,[
  C(1,'Equal opposing temperature profiles at a mirror cut have an odd normal derivative that must vanish.'),
  N(60/I(r=>1/(2*PI*.055*r*2),.010,.035)),
  N(R(x=>2e6*x*.001/4-((50-30)/.020+2e6*.020/8),0,20)),
- C(2,'From the base inward excess falls. Added area supplies a decreasing but positive incremental contribution to total rate.'),
+ C(2,'At equal mL the temperature profile versus fractional length is invariant. Its base gradient is inversely proportional to length, so heat rate halves while efficiency stays fixed.'),
  N(R(d=>75*(PI*d**3/6)/(PI*d**2)/.60-.05,.0001,.01)*1000),
  C(0,'The rear coordinate is only .4 of the penetration measure. A reflecting boundary can affect a finite wall.'),
  N(.664*sqrt(4*.50/1.6e-5)*Math.cbrt(.729)*.028*.25*40),
@@ -50,14 +50,14 @@ verify('Thermal',c,[
  N(R(g=>g+.75*(sig*340**4-g)-900,0,3000)),
  C(2,'Equal nontrivial temperature fractions require 3/√5=9/√t in this half-space model.'),
  N(.08*(.65*(2200+4.2*15)+.35*4.2*15)),
- C(0,'Under the substitution s=√x the heat input is constant per unit s, so the first segment supplies √(1/2) of the total.'),
+ C(0,'The antiderivative is proportional to the square root of distance. Both intervals gain one unit in that coordinate, giving equal totals and an inverse length ratio of means.'),
  N(.59*sqrt(sqrt(6.25e8))*.028*.30*20),
  N(R(T=>2*(T-25)-3*(115-T),25,115)),
  N(R(h=>.12*(30*h+.75*sig*(330**4-300**4))-40,0,20))
 ])
 verify('Thermal',d,[
  N(R(l=>25+70*2**(-(l+3.60)/3.60)-40,0,15)),
- C(0,'The screening denominator is insensitive to reversal, while the buoyant momentum contribution retains its direction.'),
+ C(0,'The buoyancy perturbation is downward because the wall-adjacent density excess is positive. Balancing momentum scales does not enforce a zero thermal gradient.'),
  N((.8/(1-.2*.6)-.5/(1-.5*.6))*.4*sig*(550**4-350**4)),
  C(2,'At the left boundary outward heat points toward decreasing x. Fourier conduction then has a positive slope.'),
  N(R(m=>m*4.18*12-.030*2280-.030*4.2*10,0,30)),

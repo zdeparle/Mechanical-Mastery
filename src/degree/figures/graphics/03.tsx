@@ -1,6 +1,18 @@
 import {drawing,label,path,rect,circle,span,axis,arrow,hatch,paper,ink,gray,inside,type Figures} from '../Ink'
 
 export default {
+  'problem-1':drawing('Through hole with a counterbore',
+    'The section passes through the hole axis. The upper recess ends on the two flat shoulders at 8.2 mm below the top face. A smaller hole runs through the remaining thickness of the 15 mm plate.',247,<>
+    {hatch(94,52,89,150)}{hatch(237,52,89,150)}
+    {path('M150 50H185V134H150Z M235 50H270V134H235Z',1,paper,paper)}
+    {axis(210,25,210,223)}
+    {path('M94 52H150V134H183V202M326 52H270V134H237V202',2)}
+    <g transform="translate(94 202) rotate(-90)">{span(0,150,-42,0,'15 mm')}</g>
+    {path('M326 52H375M329 134H375M369 52V134M369 134V202M326 202H375',1,gray)}
+    {path('M366 60L369 52L372 60ZM366 126L369 134L372 126ZM366 142L369 134L372 142ZM366 194L369 202L372 194Z',1,gray,gray)}
+    {label(369,98,'8.2 mm')}{label(369,174,'t',inside)}
+    {label(210,19,'Counterbore')}{label(210,239,'Through hole')}
+  </>),
   'section-4':drawing('A conical seat through the axis',
     'A full section through a ten-millimeter plate. A diameter 6 mm passage opens through a 120 degree conical seat to an upper mouth of radius 8 mm. The inclined sides extend as construction lines to their theoretical apex.',284,<>
     {hatch(60,69,300,150,10)}

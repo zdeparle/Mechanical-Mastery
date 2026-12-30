@@ -75,9 +75,9 @@ verify('Materials',d,[
  N(R(stress=>log(stress*16*PI/14000)-.180,10,500)),
  C(2,'A pillbox at a massless source-free interface must have zero net flux.'),
  N(I(x=>1/(.002*x*x),.1,.25)),
- N((12*.6*3+54*.4*9)/(.6*3+.4*9)),
+ N((12*.6*3+51*.4*9)/(.6*3+.4*9)),
  C(1,'A change of tension face changes the mode-I opening condition, and fractographic origins match the altered sites.'),
- N(R(x=>56-21*(x-10)/15-(50-6*(x-10)/15),10,25)),
+ N(R(x=>56-21*(x-10)/15-(48-6*(x-10)/15),10,25)),
  C(3,'At the full critical point the smaller frozen Y still predicts an intensity below the criterion.'),
  N(R(t=>exp(ab[0]-ab[1]*t)-3.5,30,60)),
  N(Array.from({length:50},(_,i)=>(i+1)*10).find(A=>8000/A<=100&&8*(200/(100*100)+400/(70*A))<=.6)!)

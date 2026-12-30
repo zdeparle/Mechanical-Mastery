@@ -244,13 +244,13 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'An insulated pressure-reducing valve discharges at a pressure where saturated-liquid and saturated-vapor enthalpies are 280 and 2380 kJ/kg. A 2.50 kg/s stream enters at 700 kJ/kg. A downstream insulated separator removes all vapor at this pressure without further flashing or losses. Neglect kinetic and elevation effects and shaft work. Find the saturated-vapor outlet flow rate.',
+      prompt:'At steady state, an insulated pressure-reducing valve feeds an insulated separator. A single 2.50 kg/s stream enters the valve at 700 kJ/kg. The separator discharges saturated liquid and saturated vapor separately at the valve outlet pressure. Their specific enthalpies are 280 and 2380 kJ/kg, respectively. Neglect kinetic and elevation effects and shaft work. Find the vapor outlet mass flow rate.',
       label:'Vapor flow', unit:'kg/s', value:0.5, abs:0.001,
       slips:[
         {value:0.2,feedback:'That is the dimensionless vapor quality. Multiply by the total mass rate.'},
         {value:2,feedback:'This is the saturated-liquid flow. The vapor carries the complementary mass.'},
       ],
-      hint:'Combine valve and separator in one boundary. One mixed inlet supplies two saturated outlet streams.',
+      hint:'Combine valve and separator in one boundary. One inlet supplies two saturated outlet streams.',
       solution:[
         {text:'Let x be the vapor mass fraction. The steady enthalpy balance across the complete device gives both outlet shares.',math:String.raw`700=(1-x)280+x(2380),\qquad x=0.20`},
         {text:'Convert the vapor fraction into its own mass rate.',math:String.raw`\dot m_g=0.20(2.50)=0.500\ \mathrm{kg/s}`},

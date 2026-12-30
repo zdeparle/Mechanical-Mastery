@@ -28,5 +28,5 @@ export default [
   {answer:25*(.64/2), slip:25*.64, pick:0,
     reason:"Intensity relative to the maximum is cos²(2πd/λ). At d=λ/4 it vanishes, ruling out both nonzero alternatives."},
   {answer:5/(40e-6/.30)/1000, slip:2*.30/(40e-6*1000), pick:1,
-    reason:"At phase zero the discrete sequence is A sin(nπ). At phase π/2 it is A(−1)ⁿ. Only the possible all-zero claim is independent of an unjustified starting assumption."},
+    reason:"The simultaneous sample vector has length A and successive vectors are negatives. Phase π/4 makes both components have magnitude A/√2, ruling out a guaranteed peak or zero channel."},
 ] satisfies Proof[]

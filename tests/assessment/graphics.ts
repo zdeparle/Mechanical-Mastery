@@ -33,7 +33,7 @@ verify('Graphics',b,[
  C(2,'A least-squares enclosure is an upper bound on the minimum range. A failed upper bound alone cannot rule out a feasible better orientation.'),
  N(R(theta=>.036+180*theta-.09,0,.01)),
  N(R(D=>D*cos(PI/3)-9,9,50)),
- N(R(t=>(t-18)*sqrt(3)-6,18,30)),
+ N(Math.ceil(1000*R(t=>(t-18)*sqrt(3)-6,18,30))/1000),
  C(1,'Exhausting all shared offset extremes leaves the same pitch window, because both generated positions contain the same signed d.'),
  N(Math.abs((diag1[0]+diag1[1]-diag2[0]-diag2[1])/2))
 ])
@@ -42,7 +42,7 @@ const C0=R(W=>3.08+W+.02-6.98-.52,4,5)
 const theta=atan(40/30)
 const marker=[45*cos(theta),45*sin(theta)]
 verify('Graphics',c,[
- N(Math.min(8.024-2*hypot(frame[0],frame[1]),8.04-2*hypot(frame[2],frame[3]))-7.9),
+ N(Math.min(8.024-2*hypot(frame[0],frame[1]),8.048-2*hypot(frame[2],frame[3]))-7.9),
  C(0,'With each center 12 mm from its respective edge, changing width by 20 must change pitch by 20 while keeping the offsets.'),
  N((PI*30**2*8+PI*16**2*12-PI*10**2*20)*2.7/1000),
  N(48-.15-10.05-1.20),
@@ -65,13 +65,13 @@ verify('Graphics',c,[
 ])
 
 verify('Graphics',d,[
- N(R(z=>2*hypot(.03+.002*z,.04)-.2,0,100)),
+ N(Math.floor(1000*R(z=>2*hypot(.03+.002*z,.04)-.2,0,100))/1000),
  C(3,'The two circles intersect at heights plus and minus 24, either of which meets both distance constraints.'),
  N((80*60-4*PI*4**2)*12-4*PI*(7**2-4**2)*5),
  N(52-Math.max(...[0,atan(3/4),PI/2].map(t=>40*cos(t)+30*sin(t)))),
  C(0,'Neither absolute deflection nor an unpowered pose is the requested relative dynamic error.'),
  C(1,'Applying the same zone diameter under a different secondary reference can change location or orientation on a physical part.'),
- N(contact(10,70,50,14,35)),
+ N(contact(10,70,50,14,30)),
  N(R(v=>v+.012-.005-15.028,15,16)),
  N(18-hypot(3,4)-10),
  C(2,'All three gate comparisons are inclusive. Only the third case satisfies the threshold and evidence conditions together.'),
@@ -81,7 +81,7 @@ verify('Graphics',d,[
  N(8-2-2-1),
  C(1,'A true end offset must remain invariant as the stock length and corner radius vary independently.'),
  N(42+15+3+.2+.4+.3+1.5),
- N(R(T=>20.030-20*(1+12e-6*(T-20))-.010,20,200)),
+ N(Math.floor(10*R(T=>20.030-20*(1+12e-6*(T-20))-.010,20,200))/10),
  C(3,'The four heights of z=kxy violate coplanarity whenever k is nonzero, even though every axis-parallel trace is a line.'),
  N(Array.from({length:64},(_,i)=>i+1).find(n=>2*hypot(12/sqrt(n),3)<=8)!),
  N(Math.max(...Array.from({length:301},(_,i)=>17900+i).filter(w=>18060-(w+10+20)>=30&&18120-(w-10)<=140))/1000)

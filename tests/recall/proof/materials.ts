@@ -15,7 +15,7 @@ export default [
     reason:"The proposed fractions yield 53, 17 and 23 wt% B. Only one meets the bulk balance."},
   {answer:30-(43-39)*(30-12)/(51-39), slip:(51-43)*(30-12)/(51-39), pick:0,
     reason:"At 17 mm, strictly falling records make B harder than 40 and A softer. The end values alone cannot reverse that observation or predict arbitrary part depths."},
-  {answer:80/(40*(.12/8-.005)), slip:80/(40*(.12/8)), pick:1,
+  {answer:80/(40*(.14/8-.005)), slip:80/(40*(.14/8)), pick:1,
     reason:"With positive frame compliance Cf and gauge compliance Cs the inferred modulus ratio is Cs/(Cs+Cf), strictly below one."},
   {answer:1e3/Math.PI*(18/(1.2*125))**2, slip:1000*(18/150)**2, pick:2,
     reason:"The intensity ratios for the candidates are 0.64, about 0.894 and 1. Only the last attains the same threshold."},

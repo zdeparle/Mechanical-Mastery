@@ -86,6 +86,61 @@ export function drawingLimit(answer:string,key:number,unit:string){
   return delta*200_000_000_000n<=(target<0n?-target:target)
 }
 
+/** For a fixed setting, compare the actual decimal submitted. Binary
+ * rounding must never turn an off-grid entry into a design limit.
+ * Each registered scale in a dimension is an integer in the units below.
+ * Only the conversion constant is rounded, never the submitted reading. */
+function factor(n:number){
+  const integer=Math.round(n)
+  if(!Number.isSafeInteger(integer)||Math.abs(n-integer)>Math.abs(n)*8*Number.EPSILON)
+    throw RangeError('Unsupported precision for a specified limit.')
+  return BigInt(integer)
+}
+function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
+  const {scale,dimension,offset}=u
+  switch(dimension){
+    case 'temperature':
+      // 900 ticks per kelvin accommodates both 5/9 and hundredth-degree offsets.
+      return [factor(scale*900),factor(offset*900)]
+    case 'ratio':return [factor(scale*1e6),0n]
+    case 'area':return [scale>=1?factor(scale)*10n**12n:factor(scale*1e12),0n]
+    case 'velocity':return [factor(scale*3600e6),0n]
+    case 'volume per time':return [factor(scale*3600e12),0n]
+    case 'force':{
+      // Exact definitions of the pound and standard gravity. One ounce
+      // force is 1/16 pound force. Larger SI prefixes use nanonewtons.
+      const pound=45359237n*980665n*16n
+      if(u.key==='lbf')return [pound,0n]
+      if(u.key==='ozf')return [pound/16n,0n]
+      if(u.key==='kip')return [1000n*pound,0n]
+      return [factor(scale*1e9)*160000n,0n]
+    }
+    default:throw RangeError('Unsupported dimension for a specified limit.')
+  }
+}
+
+export function specifiedLimit(answer:string,key:number,unit:string){
+  const input=quantityParts(answer)
+  if('error' in input)return false
+  const from=unitDetails(input.suffix||unit),to=unitDetails(unit)
+  if(!from||!to||from.dimension!==to.dimension)return false
+  const [mult,zero]=ticks(from)
+  const [scale,offset]=ticks(to)
+  const [n,d]=fraction(input.literal,{numerator:1,denominator:1})
+  const [a,b]=fraction(String(key),{numerator:1,denominator:1})
+  const value=n*mult*b
+  const target=(a*scale+(offset-zero)*b)*d
+  if(value===target)return true
+  // A nonterminating equivalent, such as 36 N in pounds force, must
+  // be rounded. Test the exact target in the learner's chosen unit.
+  let rest=mult*b
+  while(rest%2n===0n)rest/=2n
+  while(rest%5n===0n)rest/=5n
+  if((a*scale+(offset-zero)*b)%rest===0n)return false
+  const delta=value<target?target-value:value-target
+  return delta*200_000_000_000n<=(target<0n?-target:target)
+}
+
 export function instruction({unit,discrete:rule}:Field){
   if(!rule)return ''
   if(typeof rule==='object')return 'Enter an exact integer, alone or with the unit “'+rule.count[rule.count.length>1?1:0]+'”.'

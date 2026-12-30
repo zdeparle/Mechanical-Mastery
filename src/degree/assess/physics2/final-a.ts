@@ -311,7 +311,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'An encoder produces one complete A/B quadrature cycle per 32 μm of travel. Electronics count every rising and falling transition of both channels. A processing budget permits at most 180,000 counted transitions per second across two axes during uniform travel. The other axis continuously uses 30,000 of those transitions per second. What is the maximum steady speed from that rate bound alone, assuming perfect signals?',
-      label:'Rate-limited speed', unit:'m/s', value:1.2, abs:0.002,
+      label:'Rate-limited speed', unit:'m/s', value:1.2, abs:0, context:'specified limit',
       slips:[
         {value:1.44,feedback:'The first axis cannot use the full transition capacity. The other axis is consuming part of the shared budget.'},
         {value:4.8,feedback:'This counts only one event per scale period. Both edges of both channels are included.'},

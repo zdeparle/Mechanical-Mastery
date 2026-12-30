@@ -88,19 +88,19 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'In a counterbalanced classroom comparison, the same number of students try each order. In the original-then-revised group the mean successful sorting time falls from 74 to 58 s. In the revised-then-original group it rises from 62 to 70 s. Assume a common additive period effect and no carryover. Estimate the time saved by the revision, original minus revised.',
-      label:'Estimated saving', unit:'s', value:12, abs:0.05,
+      prompt:'A sorting-station study uses equal group sizes and all trials succeed. The group using the original design first averages 75 s on the original and 56 s on the revision. In the reverse order, the original averages 68 s when used second. Allow a common additive period effect, a group offset and no carryover. What is the largest revised-first group mean that gives an estimated saving of at least 14 s, using equally weighted within-group differences of original minus revised?',
+      label:'Largest revised-first mean', unit:'s', value:75-56+68-2*14, abs:0.05,
       slips:[
-        {value:16,feedback:'That order combines the design saving with the effect of practicing first.'},
-        {value:4,feedback:'That is the estimated second-period improvement. The design contrast keeps the original-minus-revised order in both groups.'},
+        {value:54,feedback:'This requires the reverse order alone to save 14 s. The target applies to the combined comparison.'},
+        {value:61,feedback:'Subtracting 14 s from 75 s compares different groups in the first period. A group offset can shift that contrast.'},
+        {value:73,feedback:'This sets the sum of the two contrasts to 14 s. The rule divides that sum by two.'},
       ],
-      hint:'Use the design labels to orient both paired differences.',
+      hint:'Call the missing mean x. Subtract revised time from original time in each group, even when the revision came first.',
       solution:[
-        {text:'Let p be the extra time in the second period and Δ the revision saving. In the original-first order the revised trial carries p. In the reverse order the original trial carries p. Compare original minus revised in both groups.',math:String.raw`d_{OR}=\Delta-p,\qquad d_{RO}=\Delta+p`},
-        {text:'The two original-minus-revised estimates contain opposite period contributions.',math:String.raw`d_{OR}=74-58=16,\qquad d_{RO}=70-62=8`},
-        {text:'Equal weighting cancels the period term.',math:String.raw`\Delta=(16+8)/2=12\ \mathrm s`},
+        {text:'In original-first order the saving estimate is 19 s. In reverse order it is 68 − x. A common second-period shift enters the two estimates with opposite signs.',math:String.raw`\widehat S=\tfrac12[(75-56)+(68-x)]`},
+        {text:'As x increases, the combined saving falls. The largest admissible mean makes the inequality tight.',math:String.raw`19+68-x\ge28\quad\Rightarrow\quad x\le59\ \mathrm s`},
       ],
-      check:'This comparison concerns successful tasks. Report failed and abandoned attempts separately.',
+      check:'A revised-first mean of 59 s gives contrasts of 19 and 9 s. Their mean is 14 s. A further second in that group lowers the estimate by half a second.',
     }},
     {week:'02',task:{
       kind:'number',

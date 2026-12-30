@@ -39,19 +39,19 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A 3.0 kΩ source resistance feeds a node with a 6.0 kΩ input and a 0.50 μF capacitor, both to ground. An ideal sine source sits ahead of the source resistance. At what positive frequency is the gain from ideal source to node 1/√2 of its own DC value?',
-      label:'Relative corner frequency', unit:'Hz', value:1000/(2*Math.PI), abs:0.2,
+      prompt:'One ideal sinusoidal voltage source feeds a measurement node through a 3.0 kΩ resistor. Two identical recorders connect to that same node. Each presents 6.0 kΩ in parallel with 0.20 μF to ground. With both recorders attached, find the positive frequency at which the node voltage gain magnitude falls to 1/√2 of its own DC value.',
+      label:'Loaded corner frequency', unit:'Hz', value:1/(2*Math.PI*1500*.40e-6), abs:0.2,
       slips:[
-        {value:1/(2*Math.PI*3000*.5e-6),feedback:'This neglects the finite input resistance in the time constant.'},
-        {value:1000,feedback:'This is angular frequency in rad/s. The requested frequency counts cycles per second.'},
+        {value:1/(2*Math.PI*3000*.40e-6),feedback:'Using only the source resistor with both capacitors misses both resistive input paths. Suppress the ideal source and look into the node.'},
+        {value:1/(2*Math.PI*2000*.20e-6),feedback:'That corner belongs to one attached recorder. The second adds both conductance and capacitance.'},
       ],
-      hint:'Find the resistance seen from the capacitor terminals with the ideal voltage source set to zero. Distinguish relative attenuation from absolute gain.',
+      hint:'For the natural decay, replace the ideal voltage source by a short. Find the total resistance and capacitance seen by that node.',
       solution:[
-        {text:'Find the decay resistance by setting the ideal source voltage to zero. That puts the left end of the source resistor at ground, so the capacitor can discharge through both resistors.',math:String.raw`C\dot v=-v\left(\frac{1}{R_s}+\frac{1}{R_{\rm in}}\right)`},
-        {text:'The input and source resistances then appear in parallel. The DC gain before normalization is 6/(3 + 6).',math:String.raw`R_{\rm eq}=3\parallel6=2\ \mathrm{k\Omega},\quad H(0)=2/3`},
-        {text:'The pole time constant is one millisecond. The relative corner is its reciprocal in angular frequency.',math:String.raw`f_c=\frac{1}{2\pi(2000)(0.50\times10^{-6})}=159.155\ \mathrm{Hz}`},
+        {text:'Both recorder capacitors share the same node voltage. Add them in parallel. All three resistors also reach ground when the ideal source is suppressed.',math:String.raw`C=0.40\ \mu\mathrm F,\qquad R=\left(\frac1{3000}+\frac2{6000}\right)^{-1}=1500\ \Omega`},
+        {text:'The DC divider gives a gain of 1/2. Relative to that level, the response is a single pole with time constant 0.600 ms.',math:String.raw`\frac{|H(f)|}{|H(0)|}=\frac{1}{\sqrt{1+(2\pi fRC)^2}}`},
+        {text:'The specified ratio requires the squared frequency term to be one.',math:String.raw`f_c=\frac{1}{2\pi(1500)(0.40\times10^{-6})}\approx265.26\ \mathrm{Hz}`},
       ],
-      check:'At the corner the absolute magnitude is (2/3)/√2, about 0.471. The DC divider attenuation remains part of the physical signal path.',
+      check:'At that frequency the combined capacitive susceptance equals the total conductance. The absolute gain is about 0.354, consistent with a DC gain of 0.5.',
     }},
     {week:'02',task:{
       kind:'number',

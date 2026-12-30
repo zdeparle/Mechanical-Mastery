@@ -26,9 +26,9 @@ verify('Vibrations',b,[
  C(0,'Gravity has zero derivative with respect to displacement. Its potential is linear in vertical coordinate.'),
  N(R(t=>exp(-3*t)*(12*cos(4*t)+9*sin(4*t)),0,PI/4)),
  N(R(c=>18*exp(-c*.30/10)-12,0,100)),
- C(3,'Roots and the displacement gain extremum have squared ratios .84 and .68 respectively.'),
+ C(3,'The free characteristic discriminant is negative with normalized imaginary part 0.60. The derivative of squared dynamic stiffness is 1.12r + 4r³, positive for r above zero.'),
  N(R(z=>.75*hypot(1,2*sqrt(5)*z)-.30*hypot(4,2*sqrt(5)*z),0,1)),
- C(1,'The numerator and dominant denominator term are each quadratic in angular frequency.'),
+ C(1,'Inertia balances rotating force at leading order, giving MX near U. Damper force relative to inertia is c divided by Mω, which vanishes.'),
  N(sqrt((1600*.006**2+4*(.84/4-.050)**2)/1600)*1000),
  N(sqrt((1500*.20**2+900*.30**2)/.90)),
  C(2,'The fitted and static data imply stiffness 1600 and mass 10. An impulse of 1 would produce a jump .10.'),
@@ -54,7 +54,7 @@ verify('Vibrations',c,[
  N(c14[0]*cos(PI/2)-3*c14[1]*cos(PI)),
  C(0,"Multiply −2+i by 1+2i. Its contribution is −4−3i, exactly the negative of the current reading."),
  N(R(z=>2*z*3*60-12*(1+.5)**2,0,1)),
- N(sqrt((.5*2*(J/2)**2*2)*2/(2*30**2))*1000),
+ N(1000*hypot(J+.18*cos(2*PI/3),.18*sin(2*PI/3))/(2*30)),
  C(2,'At every positive frequency the imaginary component cΩ of the numerator is nonzero.'),
  N(42*sqrt(6*I(x=>sin(PI*x)**2,0,1)/(6*I(x=>sin(PI*x)**2,0,1)+2))),
  N(R(z=>2*z*4*96*PI*(96*PI*.00040)-18,0,1))
@@ -79,7 +79,7 @@ verify('Vibrations',d,[
  N(R(m=>m*.001*.020*60**2-hypot(25000-10*60**2,100*60)*.00030,0,500)),
  N(120*((3/1.25)/2)**2),
  C(1,"The homogeneous state about the loaded equilibrium scales by exp(−aD) after one damped cycle. The initial velocity is zero and the initial displacement offset is negative."),
- C(3,'For a free pair translation has zero energy curvature. In relative motion the reduced mass is m/2.'),
+ C(3,'The reduced mass is (m)(3m)/(4m) = 3m/4. The stiffness matrix has a translation null vector and the relative mode has squared frequency 4k/(3m).'),
  N(R(m=>sqrt(3200/m)/(2*PI)-12,.01,10)),
  N(R(c=>c*(1+.40)**2*2*PI*85*.00025-15+20*.40,0,100))
 ])

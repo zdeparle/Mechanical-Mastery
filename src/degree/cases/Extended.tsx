@@ -6,7 +6,7 @@ import {Link,useRoute} from '../../core/route'
 import {Equation} from '../../ui/formula'
 import {findCourse,href,openingWeeks} from '../catalog'
 import {termUrl} from '../term'
-import {evaluate,studyNumber,answerGuide} from '../mark'
+import {evaluate,printedResult,answerGuide} from '../mark'
 import {Conversion} from '../Conversion'
 import type {Exercise} from '../types'
 import {displayed} from '../choices'
@@ -71,7 +71,7 @@ function WorkedSolution({part,stage}:{part:Part,stage:CaseStage}){
     <h3>Part {labels[part]} worked solution</h3>
     {stage.tasks.map((q,i)=><div key={i} className="head-rule stack-tight">
       <h4>{code(part,i)} · {q.kind==='number'?q.label:'Decision'}</h4>
-      <p><strong>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</strong></p>
+      <p><strong>{printedResult(q)}</strong></p>
       <Steps rows={q.solution}/><p className="inkline">{q.check}</p>
     </div>)}
     <h4>Compare your reasoning</h4><Steps rows={stage.review}/>

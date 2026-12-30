@@ -126,13 +126,13 @@ export default [
   {
     week:"07", anchor:3, objective:"Track sensible heating separately from energy available for a phase change.",
     checks:[
-      numerical("A 0.50 kg solid starts 10 K below its melting point. Its specific heat is 2 kJ/(kg·K) and latent heat of fusion is 160 kJ/kg. At constant pressure it receives 34 kJ with no loss. Assume equilibrium and no other transitions. What percentage of the original mass melts?",
-        "Melted fraction", "%", 30, .01,
+      numerical("A 0.50 kg sample of a pure solid starts 10 K below its melting point. Its specific heat is 2 kJ/(kg·K) and latent heat of fusion is 160 kJ/kg. At constant pressure it receives 38 kJ with no loss. Assume equilibrium and no other transitions. What percentage of the original mass melts?",
+        "Melted fraction", "%", 35, .01,
         "First reach the melting temperature.", [
-          text("The initial warming needs 0.50 × 2 × 10 = 10 kJ. The remaining 24 kJ can melt solid."),
-          text("Melting the entire sample would require 80 kJ at the melting point. The fraction melted is 24/80 = 0.30, or 30%."),
-        ], "The melted mass is 0.15 kg. Multiplying by 160 kJ/kg recovers the 24 kJ.",
-        [[42.5, "Using all 34 kJ for fusion skips the initial warming stage."]]),
+          text("The initial warming needs 0.50 × 2 × 10 = 10 kJ. The remaining 28 kJ can melt solid."),
+          text("Melting the entire sample would require 80 kJ at the melting point. The fraction melted is 28/80 = 0.35, or 35%."),
+        ], "The melted mass is 0.175 kg. Multiplying by 160 kJ/kg recovers the 28 kJ.",
+        [[47.5, "Using all 38 kJ for fusion skips the initial warming stage."]]),
       decide("A pure substance is part liquid and part solid in equilibrium at fixed pressure. A small amount of heat is removed, leaving both phases present. Which change follows for positive latent heat of fusion?", [
           ["The liquid fraction increases at constant temperature.","Melting would require added heat."],
           ["The solid fraction increases at constant temperature.","Freezing releases heat while both phases remain at their common transition temperature."],
@@ -146,14 +146,14 @@ export default [
   {
     week:"08", anchor:3, objective:"Update dissolved amount and total volume independently through withdrawal and replacement.",
     checks:[
-      decide("A well-mixed tank contains a dissolved nonvolatile salt. One quarter of the solution is drained without replacement and no salt precipitates. What happens immediately to the remaining concentration in mol/L?", [
-          ["It remains unchanged.","The dissolved amount and solution volume both fall to three quarters of their original values."],
-          ["It falls by one quarter.","The volume falls in the same proportion as the dissolved amount."],
-          ["It rises by one third.","That would require removing only solvent while retaining every salt ion."],
-        ], 0, "What concentration does the withdrawn portion have?", [
-          text("A representative withdrawal takes salt and solvent in their existing proportion."),
-          text("The new ratio is (0.75n)/(0.75V) = n/V. Restoring the volume with pure solvent later would dilute the tank."),
-        ], "Two identical bottles poured from one homogeneous solution initially have the same concentration."),
+      decide("A well-mixed tank contains a dissolved nonvolatile salt. Only solvent evaporates until the measured solution volume is three quarters of its initial value. No salt reacts or precipitates. How does the concentration in mol/L change?", [
+          ["It rises by one third.","The same dissolved amount occupies three quarters of the original volume, so the concentration becomes four thirds of its initial value."],
+          ["It rises by one quarter.","The volume falls by one quarter. Concentration varies inversely with the remaining volume fraction."],
+          ["It stays the same.","Draining well-mixed solution could preserve concentration. Here the vapor carries away no salt."],
+        ], 0, "Keep a separate account of moles of salt and liters of solution.", [
+          text("Let n be the dissolved amount and V the original volume. The final concentration is n/(0.75V) = (4/3)(n/V)."),
+          text("Subtract the original concentration to get an increase of (1/3)(n/V), or one third of the initial concentration."),
+        ], "For example, 6 mol in 4 L gives 1.5 mol/L. The same 6 mol in 3 L gives 2 mol/L."),
       numerical("A well-mixed 20 L tank holds 0.60 mol/L of dissolved salt. Remove 5 L, replace it with pure water to 20 L and mix. Repeat the same withdrawal and refill once more. Assume no reaction or precipitation. Find the final concentration.",
         "Concentration", "mol/L", .3375, .0005,
         "The second withdrawal acts on a more dilute solution.", [
@@ -234,13 +234,13 @@ export default [
           text("In consistent units, ΔG° = ΔH° − TΔS°. The stated inequality makes this difference negative."),
           text("For a particular mixture ΔG = ΔG° + RT ln Q. A sufficiently large Q can reverse the sign."),
         ], "At equilibrium ΔG is zero even when ΔG° is negative."),
-      numerical("A model reaction has ΔH° = −36 kJ/mol and ΔS° = −90 J/(mol·K), constant over the temperature interval. At what positive absolute temperature does ΔG° vanish?",
-        "Crossover temperature", "K", 400, .01,
-        "Put entropy and enthalpy on the same energy scale.", [
-          text("Set ΔH° − TΔS° equal to zero. The two negative signs cancel in their ratio."),
-          text("Divide −36,000 J/mol by −90 J/(mol·K) to obtain 400 K."),
-        ], "At 300 K the standard change is −9 kJ/mol. At 500 K it is +9 kJ/mol.",
-        [[.4, "The raw numbers 36 and 90 use different energy units. Convert kilojoules to joules before dividing."]]),
+      numerical("Use constant values ΔH° = +27.0 kJ/mol and ΔS° = +75.0 J/(mol·K) for a reaction from 290 to 420 K. At what temperature in that range does the standard reaction Gibbs energy vanish?",
+        "Crossover temperature", "K", 360, .01,
+        "Convert both energy terms to the same units. At the crossing, which two terms balance?", [
+          text("Setting ΔG° = ΔH° − TΔS° to zero gives TΔS° = ΔH°. The positive entropy term grows with temperature."),
+          text("Use 27,000 J/mol for ΔH°. Dividing by 75.0 J/(mol·K) gives 360 K."),
+        ], "At 290 K the standard change is +5.25 kJ/mol. At 420 K it is −4.50 kJ/mol, placing the crossing inside the stated range.",
+        [[.36, "The enthalpy uses kilojoules and the entropy uses joules. Reconcile the factor of 1000 before dividing."]]),
     ]
   },
   {
@@ -266,14 +266,14 @@ export default [
   {
     week:"14", anchor:2, objective:"Count fractional sites in a cubic cell and use the actual material content to calculate density.",
     checks:[
-      decide("A monatomic cubic unit cell contains atoms at all eight corners and at the centers of all six faces, with no other occupied sites. How many whole atoms does one cell contribute to the bulk count?", [
-          ["Seven","Each face-centered site is shared between two neighboring cells."],
-          ["Four","The corners contribute one atom in total and the six faces contribute three."],
-          ["Fourteen","Counting every depicted site as wholly inside the cell counts shared atoms repeatedly."],
-        ], 1, "How many cells share a corner, and how many share a face?", [
-          text("Each of eight corner atoms contributes one eighth. Each of six face atoms contributes one half."),
-          text("The count is 8/8 + 6/2 = 4 atoms per unit cell."),
-        ], "Tiling many cells gives the same average count as boundary effects vanish."),
+      decide("A crystal repeats a cubic cell with an A atom at every corner and a B atom at every face center. All these sites are fully occupied and there are no other atoms. What is the bulk ratio of A atoms to B atoms?", [
+          ["4 to 3","Counting eight corners and six faces as whole sites counts shared atoms repeatedly. Corner and face sites have different sharing factors."],
+          ["1 to 3","The corners supply one A atom per cell and the face centers supply three B atoms per cell."],
+          ["1 to 6","The corner count accounts for sharing. Each face atom also belongs to a neighboring cell."],
+        ], 1, "How many cells meet at a corner? How many meet at a face?", [
+          text("Each of the eight corner sites contributes one eighth of an A atom to a cell. Together they give one A."),
+          text("Each of the six face sites contributes one half of a B atom. The cell contains three B on average for every one A."),
+        ], "Count the sites of one cell with periodic boundaries. Only one corner is distinct, and the three pairs of opposite faces supply three distinct centers."),
       numerical("A model cubic crystal has one atom at each corner and one at the body center. Its edge is 0.300 nm. Use molar mass 48.6 g/mol and 6.00 × 10²³ atoms/mol. Find the ideal density in g/cm³.",
         "Density", "g/cm³", 6, .005,
         "Count shared corners and convert the edge to centimeters before cubing.", [

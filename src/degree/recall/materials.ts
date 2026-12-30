@@ -153,13 +153,13 @@ export default [
           text("Crosshead travel includes two positive elastic extensions in series. Using the full travel overstates gauge strain."),
           text("For the same measured stress this reduces the inferred elastic modulus."),
         ], "A local extensometer spanning the gauge would avoid the modeled frame contribution."),
-      numerical("A uniform elastic coupon has gauge length 80 mm and area 40 mm². At 8 kN the total extension of frame plus gauge is 0.120 mm. The frame compliance is 0.005 mm/kN. Ignore slip and other compliance. Find the specimen modulus.",
-        "Elastic modulus", "GPa", 200, .05,
+      numerical("A uniform linear elastic coupon has gauge length 80 mm and area 40 mm². At 8 kN the total extension of frame plus gauge is 0.140 mm. The frame compliance is 0.005 mm/kN. Ignore slip and other compliance. Find the specimen modulus.",
+        "Elastic modulus", "GPa", 160, .05,
         "Compute and subtract the frame extension at the measured load.", [
-          text("The frame accounts for 8 × 0.005 = 0.040 mm. The gauge therefore extends 0.080 mm, giving strain 0.001."),
-          text("The stress is 8000/40 = 200 MPa. Dividing by strain gives 200,000 MPa or 200 GPa."),
-        ], "The gauge compliance 0.010 mm/kN plus the frame compliance recovers the measured total of 0.015 mm/kN.",
-        [[400/3, "Using all crosshead travel as specimen extension gives about 133.3 GPa. The frame also stretches."]]),
+          text("The frame accounts for 8 × 0.005 = 0.040 mm. The gauge therefore extends 0.100 mm, giving strain 0.100/80 = 0.00125."),
+          text("The stress is 8000/40 = 200 MPa. Dividing by strain gives 160,000 MPa or 160 GPa."),
+        ], "The gauge compliance 0.0125 mm/kN plus the frame compliance recovers the measured total of 0.0175 mm/kN.",
+        [[800/7, "Using all crosshead travel as specimen extension gives about 114.3 GPa. The frame also stretches."]]),
     ]
   },
   {

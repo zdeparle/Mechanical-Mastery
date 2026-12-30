@@ -98,7 +98,7 @@ export default {
         {text:'The fractional change is −18/1500 = −0.0120. The starting volume is 1500 mL.'},
         {text:'Multiplying by the initial volume yields approximately −18.0 mL. This first-order model uses the initial volume in the denominator.'},
       ],check:'An estimate of 1482 mL for the final volume is consistent with a 1.2% compression.'},
-    {kind:'number',label:'Required area',unit:'mm²',value:75,abs:0.1,
+    {kind:'number',label:'Required area',unit:'mm²',value:75,abs:0,context:'specified limit',
       prompt:'A straight tie of uniform cross section must extend by at most 0.200 mm under a centered 5.00 kN tension over a 600 mm length. Assume linear elasticity with E = 200 GPa. What minimum area satisfies this displacement criterion alone?',
       hint:'Rearrange the axial extension relation. The modulus is 200000 N/mm².',
       slips:[{value:15,feedback:'This equals FL/E in cubic millimeters. Divide by the allowed extension to get area.'}],

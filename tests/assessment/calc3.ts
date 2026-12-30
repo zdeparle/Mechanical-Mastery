@@ -52,7 +52,7 @@ verify('Calc III',c,[
  N(6*PI*I(z=>z*z,1,3)-81*PI+3*PI),
  N(derivative(t=>norm([cos(t)-sin(t),sin(t)+cos(t),1])*exp(t),log(2))),
  C(2,"Close the port with a matching outward patch of curl flux +4. The intact lateral flux is +5−18, so removing the patch gives −17."),
- N(second(x=>x===0?1:Math.expm1(x*x)/(x*x),0)),
+ N(I(t=>2*t,0,3)),
  C(0,'At both z extremes the set contracts to the axis. Width grows up to the intersection plane then shrinks.'),
  N(.05*derivative(r=>PI*r*r*(80-3*(r-20)),20,.0001)),
  N(area((u,y)=>u**2,1,3,u=>u/3,u=>u/2)),

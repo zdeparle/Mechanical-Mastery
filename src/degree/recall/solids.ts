@@ -87,13 +87,13 @@ export default [
   {
     week:"05", anchor:4, objective:"Combine signed twists of shaft segments without assuming zero net twist means zero internal stress.",
     checks:[
-      numerical("Two circular shaft segments in series have internal torques +60 and −40 N·m measured with one common sign convention. The respective lengths are 0.30 and 0.40 m, and the torsional rigidities GJ are 900 and 1600 N·m². What is the signed rotation of the right end relative to the left?",
-        "Relative rotation", "mrad", 10, .005,
-        "Calculate each signed contribution using its own rigidity.", [
-          text("The first twist is 60 × 0.30/900 = +0.020 rad. The second is −40 × 0.40/1600 = −0.010 rad."),
-          text("Add the signed rotations. The net is +0.010 rad, or +10 mrad."),
-        ], "The junction rotates 20 mrad relative to the left end. The second segment undoes half of that motion.",
-        [[30, "Adding magnitudes ignores that the second torque reverses the twist."]]),
+      numerical("Two uniform circular shaft segments meet at a rigid coupling. From left to right their internal torques are +60 and −72 N·m, where a positive torque produces increasing rotation to the right. The lengths are 0.30 and 0.40 m and the respective torsional rigidities GJ are 900 and 1600 N·m². In linear elastic torsion, find the signed rotation of the right end relative to the left.",
+        "Relative rotation", "mrad", 2, .005,
+        "Use each segment’s own rigidity. Express both twists about the same positive axis.", [
+          text("The junction rotates 60 × 0.30/900 = +0.020 rad relative to the left end."),
+          text("From the junction to the right end the added twist is −72 × 0.40/1600 = −0.018 rad. The end-to-end rotation is +0.002 rad, or +2 mrad."),
+        ], "The junction turns through +20 mrad. The second segment undoes 90% of that rotation, leaving a small positive angle.",
+        [[38, "The segments twist in opposite directions. Adding magnitudes counts both rotations as positive."]]),
       decide("Two uniform solid shaft segments of equal length, diameter and material carry equal and opposite nonzero internal torques. A torque is applied at their junction. Which statement describes small elastic torsion?", [
           ["Both segments are unstressed because the end rotations agree.","The end condition constrains a sum. Both internal torques remain nonzero."],
           ["End-to-end twist is zero but both segments store energy.","Opposite twists cancel. Each elastic energy depends on torque squared."],
@@ -195,13 +195,13 @@ export default [
           text("Plane stress supplies the third principal value zero. The full ordered set is 70, 40 and 0 MPa."),
           text("The absolute maximum shear is half the largest difference, or 35 MPa, from 70 and 0."),
         ], "Restricting rotation to the original plane gives only 15 MPa and misses the governing planes."),
-      numerical("The in-plane principal stresses in a thin plate are −110 and −50 MPa, with plane stress at the point of interest. Find the absolute maximum shear stress over all planes.",
-        "Maximum shear stress", "MPa", 55, .005,
+      numerical("The in-plane principal stresses in a thin plate are −125 and −50 MPa, with plane stress at the point of interest. Find the absolute maximum shear stress over all planes.",
+        "Maximum shear stress", "MPa", 62.5, .005,
         "The absent normal stress is itself a principal value.", [
-          text("The ordered principal stresses are 0, −50 and −110 MPa. Zero is the largest signed value here."),
-          text("Half the spread from 0 to −110 gives 55 MPa."),
-        ], "The three principal pairs produce shear radii 25, 30 and 55 MPa. Only the last spans the entire range.",
-        [[30, "This is the in-plane maximum. The stress-free direction extends the three-dimensional range."]]),
+          text("The ordered principal stresses are 0, −50 and −125 MPa. Zero is the largest signed value here."),
+          text("Half the spread from 0 to −125 gives 62.5 MPa."),
+        ], "The three principal pairs produce shear radii 25, 37.5 and 62.5 MPa. Only the last spans the entire range.",
+        [[37.5, "This is the in-plane maximum. The stress-free direction extends the three-dimensional range."]]),
     ]
   },
   {
@@ -275,12 +275,12 @@ export default [
           text("Euler’s critical load scales directly with bending stiffness and inversely with the square of effective length."),
           text("The ratio B/A is 4/2² = 1. The thresholds coincide, so this comparison cannot select a unique buckling direction."),
         ], "A small change in either end restraint could separate these equal ideal loads."),
-      numerical("For an ideal slender column, the effective length in one plane is 1.50 m with bending stiffness EI = 1350 N·m². In the other plane, effective length is 2.00 m and EI = 2000 N·m². Find the smaller elastic Euler load. Ignore imperfections and material yielding.",
-        "Lower critical load", "kN", .5*Math.PI**2, .005,
+      numerical("For an ideal slender column, the effective length in one plane is 1.50 m with bending stiffness EI = 1350 N·m². In the other principal plane, effective length is 2.00 m and EI = 2200 N·m². Find the smaller elastic Euler load. Ignore imperfections and material yielding.",
+        "Lower critical load", "kN", .55*Math.PI**2, .005,
         "Form each ratio EI/Lₑ² before comparing the two planes.", [
-          text("The first ratio is 1350/1.50² = 600 N. The second is 2000/2.00² = 500 N."),
-          text("The second plane governs. Multiplying by π² gives 4935 N, or about 4.935 kN."),
-        ], "The stiffer plane governs because its effective length is sufficiently longer. A service load rating would also require checking the assumptions and other failure modes.",
+          text("The first ratio is 1350/1.50² = 600 N. The second is 2200/2.00² = 550 N."),
+          text("The second plane governs. Multiplying by π² gives about 5428 N, or 5.428 kN."),
+        ], "The larger EI cannot offset the longer effective length. The other plane would reach about 5.922 kN. A service load rating would also require checking the assumptions and other failure modes.",
         [[.6*Math.PI**2, "This is the first plane’s load. The second has a larger EI but a still larger squared effective length penalty."]]),
     ]
   },

@@ -1,6 +1,20 @@
-import {drawing,label,path,rect,circle,span,axis,hatch,paper,ink,gray,wash,type Figures} from '../Ink'
+import {drawing,label,path,rect,circle,span,axis,hatch,paper,ink,gray,wash,inside,type Figures} from '../Ink'
 
 export default {
+  'problem-1':drawing('One-sided clearance in an offset bore',
+    'End view of a pin displaced to the right inside a bore. The pin axis P is 0.028 mm to the right of bore axis O. At the limiting sizes the bore diameter is 8.10 mm and the pin diameter is 8.02 mm. Both gaps are enlarged.',254,<>
+    {circle(149,127,103,paper,ink,2)}
+    {circle(169,127,75,wash,ink,1.8)}
+    {axis(25,127,271,127)}{axis(149,10,149,245)}{axis(169,32,169,224)}
+    {circle(149,127,2,ink)}{circle(169,127,2,ink)}
+    {label(133,116,'O')}{label(185,116,'P')}
+    {path('M230 63L270 27H385M233 88L273 71H385M248 128L287 155H385M159 157L234 218H387',1,gray)}
+    {label(282,20,'Bore ⌀8.10',ink,'start',15)}
+    {label(282,64,'Pin ⌀8.02',ink,'start',15)}
+    {label(292,149,'Near gap',inside,'start',15)}
+    {label(279,210,'OP = 0.028',inside,'start',15)}
+    {label(305,244,'mm · gaps enlarged',gray,'middle',14)}
+  </>),
   'example-2':drawing('Head radius and driver envelope',
     'The head and the straight driver share a vertical axis. Viewed from above, the head radius is 6 mm, the driver needs 8.5 mm and the nearby wall is 9.5 mm from the axis. The additional clearance is left for the check.',315,<>
     {circle(184,163,119,wash)}

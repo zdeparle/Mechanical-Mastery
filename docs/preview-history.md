@@ -228,3 +228,9 @@ The hosted sweep checked 1,074 addresses. The signed-in test used two browsers a
 [Commit 55b63ce9](https://github.com/zdeparle/Mechanical-Mastery/commit/55b63ce907672ff770ce074777cd5a0341d7e06a) reached the [protected branch preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). The 476 weekly readings link to 14 books. A new series of 28 senior design cases follows the scanner drive through sizing, component selection and verification. The first 460 problem drawings appeared in 196 weeks.
 
 The working tree passed 2,482 tests. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52625630874) passed 731 browser tests with 58 platform skips. The hosted sweep checked 1,074 addresses. Two signed-in browsers exchanged a corrected response. The offline and guest checks passed and the disposable account was deleted. The public address stayed on the rollback version.
+
+### Course editions and weekly illustrations · 23:11 UTC
+
+[Commit bda83059](https://github.com/zdeparle/Mechanical-Mastery/commit/bda830593c2f48f96664e14e10a59c7c11a7596a) reached the [protected preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). All 34 subjects pair original drawings and typography with a companion edition. Fourteen books guide the 476 reading assignments. Each week has a problem diagram, with 1,109 figures across the full sequence. The print check examined 652 A4 and Letter copies of 326 illustrated worksheets.
+
+The local check passed 2,484 tests. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52634216285) passed 739 browser tests and skipped 62. The hosted sweep checked 1,074 responses. Two browsers verified account recovery and returned to guest access after the temporary account was deleted. The public site remained on its previous release.

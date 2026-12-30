@@ -225,23 +225,28 @@ export default {
       kind: 'number',
       label: 'Axial field fraction',
       unit: '',
-      value: 1 / Math.sqrt(8),
+      value: (2 / 5) ** 1.5,
       abs: 0.00055,
       slips: [
         {
-          value: 0.5,
-          feedback: 'The field includes a projection factor as well as an inverse-square distance.',
+          value: 0.4,
+          feedback: 'An inverse-square factor accounts for distance alone. Each field contribution also tilts farther from the axis as the probe moves out.',
         },
       ],
       prompt:
-        'For a thin circular coil of radius a, find the fraction of its axial center field present at z = a. Round to three decimals.',
-      hint: 'Cancel all constant prefactors in B(a)/B(0).',
+        'A thin circular coil of radius a carries a steady nonzero current in air. A probe on its axis moves from z = a to z = 2a, with z measured from the center. What fraction of the first field magnitude remains? Ignore other fields and round to three decimals.',
+      hint: 'Write the axial field at each probe location before canceling the common coil factors.',
       solution: [
         {
-          text: 'At z = a, the denominator grows by a factor 2√2 compared with its center value. The ratio is 1/(2√2) ≈ 0.354.',
+          text: 'Every part of the loop lies at the same distance r from the probe. The inverse-square contribution and its axial projection a/r give a net factor proportional to 1/r³.',
+          math: String.raw`r_1=\sqrt{a^2+a^2}=\sqrt{2}\,a,\qquad r_2=\sqrt{a^2+4a^2}=\sqrt{5}\,a`,
+        },
+        {
+          text: 'The coil and current stay fixed. Divide the second field magnitude by the first.',
+          math: String.raw`\frac{B(2a)}{B(a)}=\left(\frac{r_1}{r_2}\right)^3=\left(\frac25\right)^{3/2}\approx 0.253`,
         },
       ],
-      check: 'The ratio depends only on normalized axial distance for this ideal geometry.',
+      check: 'The field weakens. Using only the squared distances would predict a fraction of 0.4, an overestimate because the axial projection also falls.',
     },
   ],
   assignment: {

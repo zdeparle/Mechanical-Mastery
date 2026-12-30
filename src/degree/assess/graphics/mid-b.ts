@@ -71,7 +71,7 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'An ideal inspection setup establishes its side reference with two pads separated by L along x. The first pad is fixed at the intended line while the second can be misplaced by up to 0.015 mm normal to it. A critical point is 240 mm along x from the first pad. A separate origin-setting error can add up to 0.020 mm at that point in either direction. Find the least L to keep the combined transverse offset at or below 0.050 mm in the small-angle model.',
-      label:'Required pad spacing', unit:'mm', value:120, abs:0.12,
+      label:'Required pad spacing', unit:'mm', value:120, abs:0, context:'length limit',
       slips:[
         {value:72,feedback:'This spends the full 0.050 mm on angular displacement and leaves no room for the origin error.'},
         {value:240*.015/.07,feedback:'The two unknown errors may have the same sign and reinforce. Add their magnitudes in a worst-case budget.'},
@@ -148,18 +148,20 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A blind drilled hole has a 12.0 mm finished diameter and a conical bottom with included point angle 120°. The drawing specifies a full-diameter cylindrical depth of 16.0 mm from the entry face. At least 2.00 mm of material must remain on the axis beneath the drill tip. With exact ideal geometry, find the minimum plate thickness.',
-      label:'Required plate thickness', unit:'mm', value:18+6/Math.tan(Math.PI/3), abs:0.023,
+      prompt:'A blind drilled hole has a 12.0 mm finished diameter and a conical bottom with included point angle 120°. The drawing specifies a full-diameter cylindrical depth of 16.0 mm from the entry face. At least 2.00 mm of material must remain on the axis beneath the drill tip. Choose the thinnest plate that meets the requirement. Thickness is available in increments of 0.001 mm. Use exact ideal geometry.',
+      label:'Required plate thickness', unit:'mm', value:21.465, abs:0, context:'length limit',
       slips:[
+        {value:21.464,feedback:'At that setting the web is just under 2 mm. Subtract the unrounded tip depth from your plate thickness.'},
         {value:18,feedback:'This distance leaves material below the end of the cylindrical portion. Include the additional penetration of the point.'},
         {value:18+6/Math.tan(Math.PI/6),feedback:'The half-angle between the conical wall and the drill axis is 60°, since the supplied included angle is 120°.'},
       ],
       hint:'Draw one side of the axial section and distinguish the full-diameter shoulder from the deepest point. Relate radius to point height.',
       solution:[
-        {text:'The cone radius is 6 mm. Its half-angle is 60° at the point.',math:String.raw`h_{\rm point}=\frac{6}{\tan60^\circ}=3.4641\ \mathrm{mm}`},
-        {text:'Add the full-depth cylinder, the point height and the required bottom web.',math:String.raw`t_{\min}=16.0+3.4641+2.00=21.4641\ \mathrm{mm}`},
+        {text:'The cone radius is 6 mm. Its half-angle is 60° at the point.',math:String.raw`h_{\rm point}=\frac{6}{\tan60^\circ}=2\sqrt{3}\ \mathrm{mm}`},
+        {text:'Add the full-depth cylinder, the point height and the required bottom web.',math:String.raw`t\ge16+2\sqrt{3}+2\approx 21.464102\ \mathrm{mm}`},
+        {text:'A plate 21.464 mm thick leaves about 1.999898 mm under the tip. Go up one increment to 21.465 mm.'},
       ],
-      check:'The tip is about 19.46 mm from the entry face. A production drawing would also need depth and point-angle variation if the remaining web is critical.',
+      check:'The selected plate leaves about 2.000898 mm under the tip. A drawing for production would also need limits on drill depth and point angle.',
     }},
     {week:'04',task:{
       kind:'choice',

@@ -38,7 +38,13 @@ verify('robotics',b,[
  N(R(q=>norm(chain([.5,0],[.3,q]))-norm(sub([.26,.48],scale([.60,.80],.10))),0,180)),
  N(R(v=>solve([.2,.1,v],[.3,-.1,0])[1]-1.5,.1,.3)),
  C(3,'The independent task mismatch is forty times the permitted residual.'),
- N(rot(rot([200,0],75),-30)[1]),C(1,'No spatial origin motion does not imply zero velocity off the axis.'),
+ N(rot(rot([200,0],75),-30)[1]),
+ C(
+   [0.25, 0.4].every((x, i) => Math.abs(((x - 0.15) * sin(-2e-6)) / 1e-6 - [-0.2, -0.5][i]) < 1e-8)
+     ? 1
+     : -1,
+   'Rotate the two radii relative to the physical axis for a microsecond. The initial vertical velocity field at the new origin and at the pen is −0.20 and −0.50 m/s.'
+ ),
  N(chain([300,40-10],[180,-70+10])[1]),N(((-155-175)%360+360)%360),
  N(solve([1,1,.10],[0,1,.02])[0]),
 ])
@@ -72,7 +78,7 @@ verify('robotics',d,[
  C(3,'A static geometric interference survives a change in timing.'),
  N(rot([.30,.35],90)[0]),N(Math.max(...solve([1,1,18],[-.03,.03,.90]).map((force,i)=>Math.abs(force)/[.10,.60][i]))),
  C(2,'Sign reversal of a continuous elbow sine requires a zero.'),
- N((30*.5**2*(1-.5)**2)*Math.max(.8/1,1.5/2.5)),
+ N(R(T=>{const u=R(x=>60*x-180*x*x+120*x**3,.3,.7),v=(30*u*u-60*u**3+30*u**4)/T,a=.80*v,b=-1.50*v;return Math.max(a,-b/2.50,(.30*a-.20*b)/.50)-1},.5,4)),
  N(cross([0,0,.6],[.3,.1,0])[0]+cross([0,0,.6-.8],[-.05,.35,0])[0]),
  C(0,"The signed projections (t·v,n·v,n·F,t·F) must be (5,0,10,0). Only the first pair satisfies all four."),
  N(norm(solve([.5,0,0],[0,.02,.006]))),

@@ -4,6 +4,6 @@ export const bookTotals={
   "passages": 476,
   "readingChecks": 448,
   "designWeeks": 28,
-  "diagrams": 1109,
+  "diagrams": 1124,
   "illustratedWeeks": 476
 } as const

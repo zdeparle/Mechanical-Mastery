@@ -143,7 +143,7 @@ export const values: Record<string, () => number[]> = {
     expect(pair(0.005), 0.899074, 6)
     expect(100 * (pair(0.005) / pair(0) - 1), -0.0114, 4)
     expect((((mu * 50 * 0.2) / (2 * 0.04)) * 1e6) / sqrt(8), 55.54, 2)
-    return [((mu * 3) / (2 * pi * 0.02)) * 1e6, (500 * mu * 1e3) / 0.5, integrateCoil(a) / integrateCoil(0)]
+    return [((mu * 3) / (2 * pi * 0.02)) * 1e6, (500 * mu * 1e3) / 0.5, integrateCoil(2 * a) / integrateCoil(a)]
   },
   '09'() {
     const v = (R: number) => (2 * R) / (R + 25),

@@ -7,20 +7,20 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'Two ideal vertical holes have separate basic locations in a fixed frame. Each has diameter limits 8.000 to 8.080 mm and a diametral position tolerance of 0.100 mm at maximum material condition. Hole A measures 8.024 mm and its axis offset is (0.030, 0.040) mm. Hole B measures 8.040 mm with offset (−0.060, 0.045) mm. Compute the smaller signed diametral margin across the two holes, defined as available position tolerance minus required position diameter.',
-      label:'Governing diametral margin', unit:'mm', value:-0.01, abs:0.000015,
+      prompt:'Two ideal vertical holes have separate basic locations in a fixed frame. Each has diameter limits 8.000 to 8.080 mm and a diametral position tolerance of 0.100 mm at maximum material condition. Hole A measures 8.024 mm and its axis offset is (0.030, 0.040) mm. Hole B measures 8.048 mm with offset (−0.060, 0.045) mm. Compute the smaller signed diametral margin across the two holes, defined as available position tolerance minus required position diameter.',
+      label:'Governing diametral margin', unit:'mm', value:-0.002, abs:0.000015,
       slips:[
         {value:0.024,feedback:'This is hole A’s margin only. Each feature must satisfy its own available tolerance.'},
-        {value:-0.005,feedback:'This is the radial miss at the governing hole. The requested margin is diametral.'},
+        {value:-0.001,feedback:'This is the radial miss at the governing hole. The requested margin is diametral.'},
       ],
       hint:'Find each bonus from its measured bore diameter. Compare the full zone diameter with twice the offset vector length, one hole at a time.',
       solution:[
-        {text:'Both diameters satisfy the size requirement. The internal maximum-material size is the smallest permitted opening.',math:String.raw`T_A=0.100+0.024=0.124,\qquad T_B=0.100+0.040=0.140`},
+        {text:'Both diameters satisfy the size requirement. The internal maximum-material size is the smallest permitted opening.',math:String.raw`T_A=0.100+0.024=0.124,\qquad T_B=0.100+0.048=0.148`},
         {text:'Each offset vector ends at an axis. Its length is the required zone radius. A cylindrical position value specifies a diameter, so compare twice that offset with the available tolerance.',math:String.raw`D_{\rm req}=2\sqrt{\Delta x^2+\Delta y^2}`},
         {text:'Compute the diameters needed to include the two parallel axes.',math:String.raw`D_A=2\sqrt{0.030^2+0.040^2}=0.100,\quad D_B=2\sqrt{0.060^2+0.045^2}=0.150`},
-        {text:'The lesser margin is negative at B.',math:String.raw`\min(0.124-0.100,\ 0.140-0.150)=-0.010\ \mathrm{mm}`},
+        {text:'The lesser margin is negative at B.',math:String.raw`\min(0.124-0.100,\ 0.148-0.150)=-0.002\ \mathrm{mm}`},
       ],
-      check:'At B the permitted radial offset is 0.070 mm and the actual offset is 0.075 mm. Extra clearance at A cannot be transferred to B.',
+      check:'At B the permitted radial offset is 0.074 mm and the actual offset is 0.075 mm. Extra clearance at A cannot be transferred to B.',
     }},
     {week:'09',task:{
       kind:'choice',
@@ -57,7 +57,7 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A round pin slides along the centerline of a straight slot with semicircular ends. The specified slot length is 48.00 ± 0.15 mm overall from extreme end to extreme end. The pin diameter ranges from 9.90 to 10.05 mm and the slot is at least 10.40 mm wide. Allow 0.60 mm axial clearance from the pin surface to each end at its respective travel limit. What minimum end-to-end center travel is guaranteed? Ignore tilt and form error.',
-      label:'Guaranteed center travel', unit:'mm', value:36.6, abs:0.04,
+      label:'Guaranteed center travel', unit:'mm', value:36.6, abs:0, context:'length limit',
       slips:[
         {value:37.8,feedback:'This permits contact at both slot ends. Reserve the specified axial gap at each end.'},
         {value:37.2,feedback:'A single 0.60 mm margin protects only one end of the stroke. Both travel limits need it.'},
@@ -121,7 +121,7 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'Two opposing surfaces define a clearance C = B − A. The instruments read B = 30.080 mm and A = 30.000 mm. Both use the same additive zero shift, unknown within ±0.010 mm. After that common shift, the remaining individual reading errors can independently reach ±0.004 mm on B and ±0.006 mm on A. Assume exact geometry and a simultaneous setup. Find the smallest true clearance consistent with these hard bounds.',
-      label:'Lower clearance bound', unit:'mm', value:0.07, abs:0.00009,
+      label:'Lower clearance bound', unit:'mm', value:0.07, abs:0, context:'length limit',
       slips:[
         {value:0.05,feedback:'This applies opposite extremes of a single common offset to the two readings. The given zero shift is identical and cancels.'},
         {value:0.078,feedback:'The independent remaining errors can oppose one another in sign and reinforce in the difference. Add their magnitudes.'},
@@ -313,7 +313,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A removable gauge head must meet two independent static requirements. The moment magnitude at its seat may not exceed 4.80 N·m. The probe’s vertical shift relative to the rigid base may not exceed 0.100 mm. Fixed hardware contributes 1.20 N·m and 0.028 mm respectively. An added downward service load P acts 90 mm from the seat and adds 0.0020 mm of shift per newton. Assume linear response and that both contributions act in the adverse direction. Find the largest P satisfying both requirements.',
-      label:'Allowable added load', unit:'N', value:36, abs:0.04,
+      label:'Allowable added load', unit:'N', value:36, abs:0, context:'specified limit',
       slips:[
         {value:40,feedback:'This reaches the moment limit. Check the shift requirement with 40 N added.'},
         {value:50,feedback:'The probe already uses part of its shift allowance under the fixed hardware. Reserve that contribution first.'},

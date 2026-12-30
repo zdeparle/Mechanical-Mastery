@@ -14,7 +14,7 @@ verify('Physics I',a,[
  N(solve(mu=>9.8*sin(PI/6)-mu*9.8*cos(PI/6)-2*9.8*mu*cos(PI/6),0,1)),
  N(solve(k=>2*PI/sqrt(k/.5-4)-.5,3,200)),
  N(solve(t=>hypot(210/t+2,6)-10,1,200)),
- C(0,'As an earlier and higher piece of the profile reaches the material point its height increases.'),
+ C(0,'At fixed x the first wave brings in +0.025c while the other contributes −0.040c, for a net −0.015c.'),
  N(solve(a=>a*cos(PI/6)+9.8*sin(PI/6),-15,0)),
  N(solve(L=>7*343/(4*L)-420,.1,3)),
  N(hypot(12*12/24,4.5)/9.8),

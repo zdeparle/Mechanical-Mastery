@@ -146,24 +146,28 @@ export default {
       kind: 'number',
       label: 'Gain',
       unit: 'mV/N',
-      value: 2.2,
+      value: 2.6,
       abs: 0.0005,
       slips: [
         {
-          value: 2.5,
+          value: 2.75,
           feedback:
-            'An unweighted mean of the two ratios gives equal influence to two loads with different squared sensitivities.',
+            'Averaging the two gains gives equal weight to both ratios. The same gain error creates twice as much voltage error at the higher load.',
         },
       ],
       prompt:
-        'A zero-offset transducer model predicts gF mV for a known load F in N. Measured outputs are 3 and 4 mV at 1 and 2 N. Find the gain minimizing the sum of squared voltage errors.',
+        'A zero-offset transducer model predicts gF mV for a known load F in N. Measured outputs are 3 and 5 mV at 1 and 2 N, respectively. Find the gain minimizing the sum of squared voltage errors.',
       hint: 'Use one column whose entries are the two loads.',
       solution: [
         {
-          text: 'The fitted column is g times (1, 2). Orthogonality gives 3 + 2·4 = (1 + 4)g, so g = 11/5 = 2.2 mV/N.',
+          text: 'With zero offset the two predictions are g and 2g in mV. The residual must be perpendicular to the load column.',
+          math: String.raw`1(3-g)+2(5-2g)=0`,
+        },
+        {
+          text: 'Collect the gain terms to get 5g = 13. The gain is 2.6 mV/N and the predicted voltages are 2.6 and 5.2 mV.',
         },
       ],
-      check: 'The residual vector (0.8, −0.4) has zero dot product with the load column.',
+      check: 'The residuals are 0.4 and −0.2 mV. Their weighted sum 1(0.4) + 2(−0.2) vanishes even though their ordinary sum does not.',
     },
     {
       kind: 'choice',

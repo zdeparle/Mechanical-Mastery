@@ -6,20 +6,20 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'choice',
-      prompt:'Three torque transducers measure the same reference shaft ten times each at a fixed true torque. Only transducer A has a mean reading consistently above the reference. All three have closely matched small within-instrument scatter. Which statement best describes the evidence?',
+      prompt:'Two torque meters give stable means at two reference loads. At 20 and 80 N·m, meter A reads 22 and 82 N·m while B reads 22 and 88 N·m. Treat these means as exact. Each meter’s mean response is a straight line over this range. Which corrections recover the applied torque from a mean reading r in N·m?',
       correct:3,
       options:[
-        {text:'The similar spreads show equally accurate means at this torque.',feedback:'Repeatability alone does not control offset. A tightly repeated reading can remain biased.'},
-        {text:'The readings represent thirty independent production instruments.',feedback:'Repeated use of one device supplies repeated readings from that device, not new independent devices.'},
-        {text:'More repeats on transducer A will average away its offset.',feedback:'Averaging independent zero-mean noise reduces random scatter. A persistent additive shift remains.'},
-        {text:'The tight spread on A is consistent with a bias at this torque.',feedback:'A stable displacement of the center can coexist with low scatter. Additional references would test whether the offset changes across the range.'},
+        {text:'Subtract 2 from both readings.',feedback:'Both meters have error +2 at the lower reference. At the upper reference B is high by 8.'},
+        {text:'Divide both readings by 1.10.',feedback:'This fixes B at both levels. A rises by exactly the change in reference torque, so its slope already equals one.'},
+        {text:'Subtract 2 from A and multiply B by 0.90.',feedback:'Reducing the displayed value by 10% removes too much. B’s excess is 10% of the reference value.'},
+        {text:'Subtract 2 from A and divide B by 1.10.',feedback:'A has constant offset. B has a gain of 1.10 with zero offset, so the inverse uses division.'},
       ],
-      hint:'Separate the mean error from the variation around that mean. Identify the object being sampled independently.',
+      hint:'Compare the change in each mean reading with the change in reference. Then find the offset at either reference.',
       solution:[
-        {text:'For a reference torque T, model repeated readings as reference plus a device offset and a zero-mean random term.',math:String.raw`Y_{ij}=T+b_i+\epsilon_{ij}`},
-        {text:'The within-device spread estimates repeatability. The difference between the device mean and T estimates its bias at this point, subject to reference uncertainty and sample error.'},
+        {text:'A spans 60 N·m for a 60 N·m change. B spans 66 N·m. Evaluate their offsets at the lower reference.',math:String.raw`r_A=T+2,\qquad r_B=1.10T`},
+        {text:'Invert the two lines. An additive error and a scale error call for different adjustments.',math:String.raw`T_A=r_A-2,\qquad T_B=r_B/1.10`},
       ],
-      check:'A second reference at another torque could distinguish a constant shift from a gain error. One reference level cannot identify both.',
+      check:'At 50 N·m the lines predict readings of 52 and 55 N·m. The corrections return 50 from both. Two points alone cannot establish linearity between them.',
     }},
     {week:'02',task:{
       kind:'number',

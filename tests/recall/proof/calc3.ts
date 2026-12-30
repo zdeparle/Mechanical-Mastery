@@ -3,7 +3,7 @@ import {integral} from './common'
 
 export default [
   {answer:(-8*2+5*(-1)+3*2)/Math.hypot(2,-1,2), slip:-8*2+5*(-1)+3*2, pick:2,
-    reason:"On the x axis, d=(5,2,1) yields components +5 and −5. Both produce vector (5,0,0) under opposite basis directions."},
+    reason:"For nonzero d·u, reversing u negates this scalar. Its product with the reversed direction is unchanged. For d=(5,2,1) both x directions give the same vector (5,0,0)."},
   {answer:Math.hypot(5-1,2-2,-1-7), slip:(25-9)/(6-2), pick:0,
     reason:"In coordinates aligned to the plane normal the ray has constant nonzero normal coordinate relative to the plane. No parameter solves the intersection equation."},
   {answer:Math.pow(6,3)/Math.abs(6*(-4)), slip:36/Math.hypot(4,3), pick:1,
@@ -25,7 +25,7 @@ export default [
   {answer:integral(t=>4*(1+t)*t+2*((1+t)**2+12*t*t),0,1), slip:2*2*2, pick:0,
     reason:"A one-dimensional descent with U(x)=12−12x for 0≤x≤1 gives F=+12. The line-integral theorem establishes the same result for every stated path."},
   {answer:-3*3*4-2*4*3, slip:3*3*4+2*4*3, pick:1,
-    reason:"At the rightmost point of each circle the retained area points left on the outer boundary and right on the inner. Traversal must go upward on the outer and downward on the inner."},
+    reason:"For the annulus to lie on the left, the outer record must be reversed while the inner record already has the required orientation. The total is 19−4=15."},
   {answer:integral(()=>3*(4-.5),0,2), slip:4*2*3, pick:2,
     reason:"Each vertical stream tube crosses the projected footprint once. No tube is added or lost by changing the planar slope."},
   {answer:integral(()=>.8,0,15)-(-3), slip:15*.8-3, pick:0,

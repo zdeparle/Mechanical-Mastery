@@ -7,19 +7,21 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'An ideal straight bore axis has the given offsets from its basic line at depth z into a plate. Position is controlled by a cylindrical zone of diameter 0.200 mm regardless of feature size. The plate starts at z = 0. What is the greatest controlled thickness that keeps this axis inside the zone at every depth? The bore’s size already passes. Use the numerical depths and offsets in millimeters.',
+      prompt:'An ideal straight bore axis has the given offsets from its basic line at depth z into a plate. Position is controlled by a cylindrical zone of diameter 0.200 mm regardless of feature size. The plate starts at z = 0. The thickness can be set in increments of 0.001 mm. What is the greatest setting that keeps the axis inside the zone at every depth? The bore’s size already passes. Use the numerical depths and offsets in millimeters.',
       math:String.raw`\Delta x=0.030+0.002z,\qquad \Delta y=0.040`,
-      label:'Maximum allowable depth', unit:'mm', value:(Math.sqrt(.1**2-.04**2)-.03)/.002, abs:0.035,
+      label:'Maximum allowable depth', unit:'mm', value:30.825, abs:0, context:'length limit',
       slips:[
+        {value:30.826,feedback:'That rounds the boundary to the nearest increment. Substitute your value into the squared radius and compare it with 0.010000 mm².'},
         {value:35,feedback:'This spends the full radial allowance on x. The nonzero y displacement already uses some of the available radius.'},
         {value:25,feedback:'The offset at entry has magnitude 0.050 mm, but further motion is in x alone. Its direction differs from the initial offset vector.'},
       ],
       hint:'Convert the diameter to radius. Test the squared vector magnitude as a function of z and identify where it is greatest.',
       solution:[
         {text:'Both x offset and its square increase for nonnegative z. The far endpoint therefore controls.',math:String.raw`(0.030+0.002z)^2+0.040^2\le0.100^2`},
-        {text:'Solve the positive branch for depth.',math:String.raw`z_{\max}=\frac{\sqrt{0.100^2-0.040^2}-0.030}{0.002}\approx30.826\ \mathrm{mm}`},
+        {text:'Solve the positive branch for depth.',math:String.raw`z_{\max}=\frac{\sqrt{0.100^2-0.040^2}-0.030}{0.002}\approx30.825757\ \mathrm{mm}`},
+        {text:'The entire axis must lie in the zone. Take the last whole increment below the boundary, 30.825 mm.'},
       ],
-      check:'At 30 mm the radial offset is about 0.0985 mm and at 31 mm it exceeds 0.100 mm. The limiting thickness lies between those values.',
+      check:'The radial offset is about 0.09999861 mm at 30.825 mm depth. At 30.826 mm it rises to 0.10000045 mm, just outside the zone.',
     }},
     {week:'09',task:{
       kind:'choice',
@@ -107,23 +109,23 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'Aligned front and top views show the endpoints of a straight internal passage. Its front xz projection goes from (10, 12) to (70, 42) mm. Its top xy projection goes from (10, 50) to (70, 14) mm. An inspection section normal to x is taken at x = 35 mm. At what y coordinate will the passage centerline pierce that section? Use the drawing’s common x origin.',
-      label:'Section center coordinate y', unit:'mm', value:35, abs:0.04,
+      prompt:'Aligned front and top views show the endpoints of a straight internal passage. Its front xz projection goes from (10, 12) to (70, 42) mm. Its top xy projection goes from (10, 50) to (70, 14) mm. An inspection section normal to x is taken at x = 30 mm. At what y coordinate will the passage centerline pierce that section? Use the drawing’s common x origin.',
+      label:'Section center coordinate y', unit:'mm', value:38, abs:0.04,
       slips:[
-        {value:32,feedback:'This is the midspan y coordinate. The cutting plane is 25 mm from the first end of a 60 mm run.'},
-        {value:24.5,feedback:'This is the z coordinate read from the front projection. Use the top projection for y.'},
+        {value:32,feedback:'This is the midspan y coordinate. The cutting plane is 20 mm from the first end of a 60 mm run.'},
+        {value:22,feedback:'This is the z coordinate read from the front projection. Use the top projection for y.'},
       ],
       hint:'Mark the cutting plane at its x position in each view. Use the same fraction of the passage length in both projections.',
       solution:[
-        {text:'Both projections span x = 10 to x = 70. The section occurs at the fraction shown from the first endpoint.',math:String.raw`u=\frac{35-10}{70-10}=\frac5{12}`},
-        {text:'The top view carries the required y coordinate. Its value decreases with increasing x.',math:String.raw`y=50+(14-50)(5/12)=35.0\ \mathrm{mm}`},
+        {text:'Both projections span x = 10 to x = 70. The section occurs at the fraction shown from the first endpoint.',math:String.raw`u=\frac{30-10}{70-10}=\frac13`},
+        {text:'The top view carries the required y coordinate. Its value decreases with increasing x.',math:String.raw`y=50+(14-50)(1/3)=38.0\ \mathrm{mm}`},
       ],
-      check:'The front view gives z = 24.5 mm at this same station. The side section should mark the center at (35, 24.5) in y and z.',
+      check:'The front view gives z = 22 mm at this same station. The side section should mark the center at (38, 22) in y and z.',
     }},
     {week:'13',task:{
       kind:'number',
       prompt:'An inspection chain measures a distance from the face against a stop. The known measurement model is indicated value = true value + fixed bias + remaining error. The indication is 15.028 mm. A reference artifact establishes a +0.012 mm bias in the same setup. The remaining error has a hard bound of ±0.005 mm including the uncertainty of that correction. Find the largest true distance compatible with the reading.',
-      label:'Largest true distance', unit:'mm', value:15.021, abs:0.00005,
+      label:'Largest true distance', unit:'mm', value:15.021, abs:0, context:'length limit',
       slips:[
         {value:15.045,feedback:'This adds a positive readout bias to the reported value. An instrument that reads high needs a subtraction.'},
         {value:15.016,feedback:'This is the bias-corrected center. The unknown remaining error can still move the true value upward.'},
@@ -266,19 +268,21 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',unitWords:'v1',
-      prompt:'A pin at 20 °C has maximum diameter 20.000 mm, and its mating bore has minimum diameter 20.030 mm. The bore remains at 20 °C. The pin expands freely at a constant linear coefficient of 12 × 10⁻⁶ per kelvin. At least 0.010 mm diametral clearance must remain. Find the highest pin temperature in degrees Celsius that meets the requirement under this model.',
-      label:'Maximum pin temperature', unit:'°C', value:20+.020/(20*12e-6), abs:0.11,
+      prompt:'A pin at 20 °C has maximum diameter 20.000 mm, and its mating bore has minimum diameter 20.030 mm. The bore remains at 20 °C. The pin expands freely at a constant linear coefficient of 12 × 10⁻⁶ per kelvin. At least 0.010 mm diametral clearance must remain. An ideal controller holds the pin at its set temperature in steps of 0.1 °C. What is the highest setting that meets the requirement?',
+      label:'Maximum pin temperature', unit:'°C', value:103.3, abs:0, context:'specified limit',
       slips:[
+        {value:103.4,feedback:'This uses the first setting above the threshold. Calculate the diameter growth at that temperature and compare it with the available 0.020 mm.'},
         {value:.020/(20*12e-6),feedback:'This is the allowable temperature rise. The requested reading starts from 20 °C.'},
         {value:145,feedback:'That temperature consumes the entire reference gap. The specified minimum operating gap must remain.'},
       ],
       hint:'Use the difference between the initial clearance and the required final clearance as permitted diameter growth.',
       solution:[
         {text:'Pair the smallest stationary bore with the largest expanded pin at the limiting temperature. Keep the specified clearance even after the pin grows.',math:String.raw`20.030-20.000(1+\alpha\Delta T)\ge0.010\quad(\mathrm{mm})`},
-        {text:'The permitted increase is 0.030 − 0.010 = 0.020 mm. Apply it to the largest pin.',math:String.raw`\Delta T_{\max}=\frac{0.020}{20.000(12\times10^{-6})}=83.333\ \mathrm K`},
-        {text:'Add the allowable rise to the reference temperature.',math:String.raw`T_{\max}=20+83.333=103.333^\circ\mathrm C`},
+        {text:'The permitted increase is 0.030 − 0.010 = 0.020 mm. Apply it to the largest pin.',math:String.raw`\Delta T_{\max}=\frac{0.020}{20.000(12\times10^{-6})}=\tfrac{250}{3}\ \mathrm K`},
+        {text:'Add the allowable rise to the reference temperature.',math:String.raw`T_{\max}=\left(20+\tfrac{250}{3}\right)^\circ\mathrm C`},
+        {text:'The controller accepts tenths of a degree. Its highest permissible setting is 103.3 °C.'},
       ],
-      check:'At the threshold the pin is 20.020 mm in diameter. The cold bore then leaves 0.010 mm diametral clearance, or 5 μm on each side if concentric.',
+      check:'At 103.3 °C the gap is 0.010008 mm. The next setting leaves 0.009984 mm. The small difference matters in this ideal model.',
     }},
     {week:'07',task:{
       kind:'choice',

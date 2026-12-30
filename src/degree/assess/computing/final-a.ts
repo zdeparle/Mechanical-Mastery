@@ -143,7 +143,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'A quality screen accepts a flow ratio q_out/q_in only when every value consistent with the hard error bounds is at least 0.92. The inlet reads 50.0 L/min with error bounded by ±0.50 L/min. The outlet reading has error bounded by ±0.25 L/min. Both rates are positive and the errors may vary independently. What is the least indicated outlet reading that guarantees acceptance? Treat readings as continuous.',
-      label:'Required outlet reading', unit:'L/min', value:46.71, abs:0.006,
+      label:'Required outlet reading', unit:'L/min', value:46.71, abs:0, context:'specified limit',
       slips:[
         {value:46,feedback:'This ratio uses only the indicated values and leaves no allowance for either error.'},
         {value:46.21,feedback:'This subtracts the outlet error when solving for the required indication. Ensure its lowest possible true value meets the ratio.'},

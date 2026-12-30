@@ -23,7 +23,15 @@ verify('Control',b,[
  C(1,'At 25 mm the sensor output is ten volts and the comparator residual vanishes.'),
  N((6*.00001-4.8*sin(.00001))/.00001),
  N(R(y=>y+3*.50*(y+.40),-1,1)),
- C(3,'The step transform has a negative initial slope, two stable poles and a static limit of one.'),
+ C(
+   ((s) => {
+     const g = (12 - 4 * s) / ((s + 1) * (s + 2) * (s + 6))
+     return Math.abs(s * g) < 1e-5 && Math.abs(s * s * g + 4) < 1e-5 && 12 / (1 * 2 * 6) === 1
+   })(1e8)
+     ? 3
+     : -1,
+   'For a large positive real s, sG tends to zero while s²G tends to −4. The three decaying modes leave unit gain.'
+ ),
  N(R(k=>7*14-8-k,0,200)),
  C(2,'The open-loop value at −3 is −2K/9, reaching −1 at K = 4.5.'),
  N(1+1),
@@ -47,7 +55,7 @@ verify('Control',c,[
  C(2,"An in-band value above 0.86 would force a nearest sample above 0.76. Values above 0.91 in the tail contradict its independent bound."),
  N(R(n=>2*(3+n)/7-1,0,5)),
  C(0,"Intersect the independent set {Q,R} with the released-configuration set {P,R}. The only shared record is R."),
- N(100*exp(-6*PI/8)),
+ N(((t,w)=>100*(.95*(1-exp(-4*t)*(Math.cos(w*t)+4*sin(w*t)/w))-1))(R(t=>sin(sqrt(84)*t),.2,.5),sqrt(84))),
  C(2,'The two limit gains are 10 at DC and 1 at infinity. The lower pole supplies more lag than the zero recovers at crossover.'),
  N([1,2,1,-6,5].filter((s,i,a)=>i>0&&a[i-1]*s<0).length),
  N(1.5+.1*(4*2+6*(Math.min(5,3*2+1.5)-3*2-1.5))),
@@ -71,7 +79,16 @@ verify('Control',d,[
  C(2,'A clips. B has no clipping and uses equality at both allowed limits.'),
  N(R(t=>1-exp(-t/120)-.90,0,900)-R(t=>1-exp(-t/120)-.10,0,900)),
  N(R(k=>.08*k*hypot(1,5)/hypot(1,.20)-1,0,20)),
- C(1,'The characteristic permits a sinusoidal solution at 3 rad/s that persists in time.'),
+ C(
+   [0.12, 0.83, 2.5].every((t) => {
+     const y = (u: number) => (u * sin(3 * u)) / 6,
+       h = 0.0001
+     return Math.abs((y(t - h) - 2 * y(t) + y(t + h)) / (h * h) + 9 * y(t) - Math.cos(3 * t)) < 1e-6
+   })
+     ? 1
+     : -1,
+   'Direct substitution gives the cosine forcing. Both initial conditions on y vanish, and its values at successive positive sine crests have no upper bound.'
+ ),
  N(R(k=>-1+2*k+6,-10,10)),
  N(7*(1+5)),
  C(3,"Immediate gain exceeds the integrator stability bound of two. For the split hold the Jury quantities are 2.20,0.90,0.45, all positive."),

@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react'
+import {panAcross} from '../../ui/pan'
 
 /** Dimensioned diagrams have a fixed drawing scale. The caption, annotations
  * and magnifier reflow independently. No fonts or images are fetched here. */
@@ -71,9 +72,9 @@ export function Diagram({item,folio,print=false}:{item?:Drawing,folio:string,pri
     <div className="plate-zoom">
       {!print&&<details className="magnify-plate">
         <summary>Enlarge diagram<span className="sr"> · {item.name}</span></summary>
-        <small>Scroll across the drawing. Use the arrow keys when the drawing has focus.</small>
+        <small>Scroll across the drawing, or focus it and press the left and right arrow keys. Home and End jump to either edge.</small>
       </details>}
-      <div className="plate-paper" role="group" aria-label={item.name} tabIndex={print?undefined:0}>
+      <div className="plate-paper" role="group" aria-label={item.name} tabIndex={print?undefined:0} onKeyDown={print?undefined:panAcross}>
         <svg viewBox={`0 0 ${item.width??420} ${item.height}`} role="img" aria-label={item.description} focusable="false">
           <title>{item.name}</title><desc>{item.description}</desc>
           {item.lines}

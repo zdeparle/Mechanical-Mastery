@@ -1,0 +1,102 @@
+/** Paragraph breaks for the longer questions, placed at
+ * the change of setup, observations or request. Each number is the index
+ * of a space in the exact issued prompt. The paper itself never changes.
+ * Entries use the edition and one-based question number. */
+export const paragraphBreaks:Record<string,Record<number,number[]>>={
+  '8a624df042c48bef':{16:[261]}, // physics1/final-b
+  '6cce19f31f909597':{9:[234]}, // physics1/mid-a
+  '49c3f07e69259dae':{9:[126,304],10:[121,252],17:[225]}, // computing/final-a
+  '6678fdeef7ad41a9':{1:[225],4:[168,288],10:[243],13:[259]}, // computing/final-b
+  '00efc267bc522634':{5:[234],12:[152,271]}, // computing/mid-a
+  '885b28b3127cee74':{1:[193,317],4:[254],8:[105,294],9:[163,306],11:[159,300],13:[143,319],14:[151,271],19:[222],20:[206,367]}, // graphics/final-a
+  '2eef88629670c761':{1:[188,267],8:[190],12:[249],14:[197,364],16:[156,325],19:[230],20:[245,352]}, // graphics/final-b
+  '7a3de6b85a49ceb4':{6:[155],7:[213],8:[149,304],9:[180]}, // graphics/mid-a
+  'b7a884354c6399b0':{5:[204,349],8:[169],10:[269]}, // graphics/mid-b
+  'f08ef3795fad0ab9':{10:[156]}, // calc3/final-a
+  'ab5dcd9dce385d08':{8:[184,283]}, // linear/final-a
+  '3888254e9f23801a':{20:[238]}, // linear/final-b
+  '4008d5d246a0dcfc':{18:[141,301]}, // chemistry/final-a
+  '1addd71434fc4d3a':{8:[97]}, // chemistry/final-b
+  '6a9fa8a6090abe28':{5:[225]}, // chemistry/mid-b
+  '4dfa1ed7f2505be4':{1:[190,385],2:[287],5:[126,261],20:[190,367]}, // statics/final-a
+  '93193d821e9f3133':{2:[170],10:[191,288],13:[125,313],20:[140]}, // statics/final-b
+  '6a54db5aa3d8023f':{7:[152,259]}, // statics/mid-a
+  '968fda2e68e23bde':{2:[211,356]}, // statics/mid-b
+  '53ac851c5deb5835':{20:[146]}, // physics2/final-a
+  '5e5fe25b7e514cda':{16:[204,317]}, // physics2/final-b
+  '092de61fe9ac65a7':{11:[256]}, // physics2/mid-b
+  '5851d9caec03e31a':{19:[157]}, // solids/final-a
+  'e74a5f5b6be619e4':{11:[119,263],17:[183],20:[137,250,471]}, // solids/final-b
+  '94577be8e2578f38':{2:[248]}, // solids/mid-a
+  'bf65ed8729e8f77e':{6:[190],11:[235],13:[138,271],16:[197],20:[122,258]}, // materials/final-a
+  'f44bc1043ee1c1fa':{20:[199]}, // materials/final-b
+  '23f7dda7eb0bab41':{11:[220]}, // materials/mid-a
+  '28a08695586bcc9a':{6:[162,257],8:[162,296],14:[222],19:[223,323]}, // dynamics/final-a
+  'e4ea94e08e523919':{7:[188],10:[195,337],19:[194],20:[232]}, // dynamics/final-b
+  '18bcd013907251f9':{7:[171]}, // dynamics/mid-b
+  'd4b4f5f9e85e9cc2':{1:[254]}, // thermo/final-a
+  'fecf797b299afdb2':{5:[224,309],9:[163,296],12:[145,278],16:[140]}, // thermo/final-b
+  '1c807fa32e2dfad3':{2:[259]}, // thermo/mid-a
+  '38e961bc4f10efe6':{4:[221]}, // thermo/mid-b
+  '47a55924c96c9540':{11:[131,269]}, // numerical/mid-a
+  '3ad19e87bf39d142':{12:[165]}, // numerical/mid-b
+  'c03708b509e350bb':{20:[200,318]}, // circuits/final-a
+  '74f4956f1c3bd299':{11:[243,444],18:[181,272]}, // circuits/final-b
+  'e0461b9478308cb4':{9:[211]}, // statistics/final-a
+  '198dc44dbd3c1565':{12:[210,360],17:[200]}, // statistics/final-b
+  '8b840d5e5a5cc53f':{4:[145],7:[182,265],9:[217,328],14:[221]}, // fluids/final-a
+  'eed2bde2270def3d':{7:[206,351],10:[162]}, // fluids/final-b
+  '6128f277aa90a86a':{1:[258],6:[204],12:[192]}, // fluids/mid-a
+  'd29a4c9384350f6c':{9:[202,328],11:[179]}, // fluids/mid-b
+  '7da36c3d9a25c8e1':{9:[261],10:[191],17:[197]}, // mechanisms/final-a
+  '22107c6e83d6c398':{5:[227,390],7:[207],17:[243],20:[200,357]}, // mechanisms/final-b
+  '55694936261710ee':{9:[222],11:[249]}, // mechanisms/mid-a
+  'fd7b50c279ae1775':{4:[179,276],7:[108,287]}, // mechanisms/mid-b
+  '21ad840cf3744077':{4:[214],8:[109,275]}, // measure/final-a
+  'a0b3743dc7bf76aa':{3:[155]}, // measure/mid-a
+  'e01bf5e8c3226078':{3:[216],16:[126,388]}, // manufacture/final-a
+  'e5bd8c1213822222':{5:[216],9:[81,273],14:[189],20:[231]}, // manufacture/final-b
+  '2d5dafb0762f13f0':{1:[212],5:[205],7:[159],8:[128,246]}, // manufacture/mid-a
+  '1d46cf05437da591':{8:[228]}, // manufacture/mid-b
+  'd567f010c785caaf':{20:[211]}, // heat/final-a
+  '4c136b709fff3cac':{3:[194,375],5:[125,271],20:[222]}, // heat/final-b
+  '8f5285f423f48fae':{11:[257]}, // heat/mid-b
+  '0653f7833e29d522':{20:[213]}, // vibrations/final-b
+  '01132c057b2fb9c2':{10:[229],19:[200]}, // controls/final-a
+  '229fb6c6ff77935b':{6:[204],20:[160,250]}, // controls/final-b
+  'b4b5dc90f3f5ce9f':{1:[141]}, // controls/mid-a
+  '31cde6f412316100':{2:[209],4:[162],8:[183,298]}, // controls/mid-b
+  'ee9c47d867870d8d':{5:[143,330],12:[128,286]}, // machine/final-a
+  '574ab05fd54edba3':{5:[175],9:[160,291],14:[145,286],20:[207]}, // machine/final-b
+  '52fa47e329fef77b':{3:[119,274]}, // machine/mid-a
+  '910007b6a5e28e82':{10:[216],11:[150,258]}, // machine/mid-b
+  '9df3d20b7f555776':{12:[141,327],15:[145],18:[169,284]}, // fea/final-a
+  'fb635e75d8bde463':{9:[220],11:[151,274],13:[248],16:[226,315],20:[182]}, // mechatronics/final-b
+  '84f8a9056a7a82c6':{11:[198,329]}, // mechatronics/mid-a
+  '76dbeb597a1ba348':{8:[169,321]}, // mechatronics/mid-b
+  '29eb61fa0bad6158':{1:[175,330],19:[176],20:[237]}, // energy/final-a
+  'ebb3b6ac3f89bf8c':{2:[304],14:[206],17:[216]}, // energy/final-b
+  '9c938d28a5764a58':{5:[208],7:[202],12:[227]}, // energy/mid-a
+  '44f416480b170e94':{10:[168]}, // energy/mid-b
+  '371e99b12ab7e671':{3:[212],8:[125,356],16:[261],17:[243],18:[237]}, // practice/final-a
+  '61be8befa81b8d85':{2:[198,315],3:[186],4:[151],12:[240],14:[232],16:[234]}, // practice/final-b
+  'b6a67399e9f12467':{4:[246],7:[223],10:[223,322],19:[276,482]}, // capstone1/final-a
+  '78ee2c21e31a2664':{3:[212],13:[184]}, // capstone1/final-b
+  '2b9b64d1440a32ce':{7:[191,358],9:[173]}, // capstone1/mid-b
+  '43d98e482fad7183':{12:[262],19:[277]}, // robotics/final-b
+  'b33ed09577ddb100':{5:[254],9:[243]}, // robotics/mid-b
+  '6a485a369c126c6e':{2:[213],3:[330],8:[229]}, // aero/final-a
+  '53fa32e69e92f9c1':{20:[282,385]}, // aero/final-b
+  '1c70e916b2c7685d':{9:[158]}, // aero/mid-a
+  'f8c53df28f19c6eb':{9:[133,397],15:[234],20:[240,407]}, // fracture/final-b
+  'ab1033e46ed535fd':{7:[178],11:[188,366]}, // fracture/mid-b
+  '770f08cd4f38e731':{4:[147,371],6:[235,307]}, // capstone2/final-a
+  '39055e84da2a9281':{12:[176,320],15:[177]}, // capstone2/final-b
+  '46a6df8ff9b1135a':{9:[159,317],11:[137,382]}, // capstone2/mid-b
+}
+
+export function paragraphs(edition:string,slot:number,prompt:string){
+  const at=paragraphBreaks[edition]?.[slot]
+  if(!at||!at.every(i=>prompt[i]===' '))return [prompt]
+  return [0,...at.map(i=>i+1)].map((from,j)=>prompt.slice(from,at[j]))
+}

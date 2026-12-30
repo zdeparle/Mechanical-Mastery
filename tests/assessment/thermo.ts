@@ -6,7 +6,7 @@ import {verify,N,C,root as R,integral as I,log} from './reference'
 import {solve} from './vector'
 verify('Thermo',a,[
  N(R(x=>98-(x-950*9.81*1.8/1000)-22,0,200)),
- C(3,'In the two-phase interval a change in phase masses changes total volume but leaves both saturation coordinates unchanged.'),
+ C(3,'The stated level leaves 300 L of vapor at 100 L/kg. The liquid takes 10 L at 1 L/kg. These records predict 13 kg rather than 12.'),
  N(I(t=>.950+.0004*t,300,600)-.29*300),
  N(.45-I(v=>180+3*(v-10)**2,10,18)/1000),
  C(1,'The pressure ratio is four with a volume ratio of one half. Products with the first power disagree while those with the square match.'),
@@ -42,7 +42,7 @@ verify('Thermo',c,[
  N(R(x=>610+(2750-610)*x-400*((1-x)*.0011+x*.46)-1030,0,1)*100),
  C(2,'The actual turbine preserves some available enthalpy. The compressor adds more than the ideal minimum. Both exits are higher.'),
  N(R(p=>p/(1.04*420)-5/(.92*350),1,10)),
- N(R(a=>w(a+.00005)-w(a-.00005),1,4)**3.5),
+ N(Math.min(R(a=>w(a+.00005)-w(a-.00005),1,4),R(a=>300*a-540,1,4))**3.5),
  C(0,'Mechanical power is traction dotted with velocity integrated over the moving face.'),
  N(5*3350-2900-4*2350-55),
  C(3,'The top leg is expansion. Work is 12.6 minus 3.6 kJ and state energy has zero cycle change.'),
@@ -53,7 +53,7 @@ verify('Thermo',c,[
  C(3,'The heat ratio .44 strictly exceeds the reversible .4, and the work plus rejection equals input.'),
  N(R(p=>I(t=>1.005/t,300,540)-I(q=>.287/q,100,p),100,1000)),
  N(100*I(v=>v/1000,150,390)/80),
- C(0,'The only port property conserved by the specified steady valve model is enthalpy among the proposed alternatives.'),
+ C(0,'The 2 kJ/kg excess in A supplies one hundredth of the latent heat. The cooler in B removes twice that excess and leaves single-phase liquid.'),
  N(Math.min(...[1480,1520].flatMap(x=>[425,415].flatMap(w=>[640,660].flatMap(p=>[352,368].map(r=>x-w-p-r))))))
 ])
 verify('Thermo',d,[

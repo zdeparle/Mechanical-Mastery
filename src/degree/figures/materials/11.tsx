@@ -12,6 +12,16 @@ function element(){
 }
 
 export default {
+  'problem-2':drawing('A Maxwell element at fixed strain',
+    'A spring of modulus 500 MPa lies in series with a dashpot of viscosity 7.50 × 10¹⁰ Pa·s. The supports hold the total length fixed after loading. The common force is free to change.',184,<>
+    {hatch(27,55,13,88)}{hatch(380,55,13,88)}
+    {coil(40,94,205,7,14)}
+    {path('M205 94H235M314 74H235V114H314M280 79V109M280 94H380',2)}
+    {span(40,380,36,56,'Held length')}
+    {label(120,137,'500 MPa')}
+    {label(292,137,'7.50 × 10¹⁰ Pa·s')}
+    {label(120,164,'Spring',gray)}{label(292,164,'Dashpot',gray)}
+  </>),
   'example-2':drawing('Hold the total extension',
     'A spring and dashpot are in series. After the strain step both ends are held at fixed positions. The initial stress of 12 MPa is a reading at the start of the hold.',234,<>
     {element()}{hatch(338,48,15,94)}

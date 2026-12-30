@@ -316,7 +316,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A straight tension member of length 0.60 m must fit within a total mass budget of 0.320 kg. Fittings account for 0.050 kg. The member has density 2500 kg/m³, modulus 80 GPa and nominal stress limit 120 MPa. The fittings add 0.015 mm/kN of elastic compliance. Size the member continuously up to the mass limit. What maximum tensile force satisfies both the stress limit and total extension limit of 0.85 mm?',
-      label:'Force', unit:'kN', value:.85/(.015+600000/(80000*180)), abs:0.02,
+      label:'Force', unit:'kN', value:15, abs:0, context:'specified limit',
       slips:[
         {value:21.6,feedback:'This is the stress limit at the largest permitted area. Check total extension.'},
         {value:20.4,feedback:'That uses the compliance of the member alone. Add the fittings in series.'},

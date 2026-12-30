@@ -1,6 +1,20 @@
 import {drawing,label,path,rect,circle,span,axis,arrow,hatch,paper,ink,gray,wash,red,inside,type Figures} from '../Ink'
 
 export default {
+  'problem-4':drawing('Error along the locating edge',
+    'The reference edge rotates about the first pad. The second pad is a distance s away with a transverse error of 0.012 mm. The allowable shift is 0.03 mm at the station 150 mm from the first pad. The inclination is exaggerated.',232,<>
+    {span(45,355,39,137,'150 mm')}
+    {path('M24 147H396',1.2,gray,'none','9 4')}
+    {path('M45 147L370 70',2)}
+    {circle(45,147,5,paper)}{circle(161,119.52,5,paper)}
+    {label(45,127,'A')}{label(148,96,'B')}
+    {path('M161 147V125M355 147V74',1,inside)}
+    {path('M161 133H203M355 109L314 125V162',1,gray)}
+    {label(210,137,'0.012 mm',inside,'start',15)}
+    {label(314,179,'0.03 mm max.',inside,'middle',15)}
+    {span(45,161,187,155,'s')}
+    {label(210,218,'Schematic · rotation enlarged',gray,'middle',15)}
+  </>),
   'example-1':drawing('A plate seated against five pads',
     'Plan looking down on the base. Three noncollinear contacts support the bottom face. Two separated side pads touch one long edge parallel to x. No clamp direction is used as an extra locating contact.',276,<>
     {rect(54,57,312,151,wash,ink)}

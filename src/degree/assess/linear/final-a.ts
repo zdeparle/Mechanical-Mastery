@@ -108,19 +108,19 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A stage can move by any real linear combination of two fixed translation vectors a and b. A proposed three-coordinate move d has two known coordinates. What third coordinate q makes the move reachable exactly?',
-      math:String.raw`a=(1,2,3),\qquad b=(2,-1,0),\qquad d=(5,0,q)`,
-      label:'Third coordinate', unit:'', value:3, abs:0.003,
+      prompt:'A stage can move by any real linear combination of two fixed translation vectors a and b. A test move d specifies the first two coordinates. What third coordinate q makes the move reachable exactly?',
+      math:String.raw`a=(1,2,3),\qquad b=(2,-1,-4),\qquad d=(4,3,q)`,
+      label:'Third coordinate', unit:'', value:2, abs:0.003,
       slips:[
-        {value:6,feedback:'This uses the coefficient of b on the vertical component of a. Only the first vector contributes to the third coordinate.'},
-        {value:15,feedback:'Assigning all five horizontal units to a would also create an unwanted second coordinate. Use both directions together.'},
+        {value:6,feedback:'This is the contribution from a alone. The matching move along b changes the third coordinate by −4.'},
+        {value:10,feedback:'The two contributions to the third coordinate have opposite signs. A positive move along b reduces that coordinate.'},
       ],
       hint:'Use the first two coordinates to solve for the two actuator coefficients. Then predict the remaining coordinate from those same coefficients.',
       solution:[
-        {text:'Let the move be ua + vb. The first two coordinates form an invertible two-equation system.',math:String.raw`u+2v=5,\qquad2u-v=0\quad\Rightarrow\quad u=1,\quad v=2`},
-        {text:'Only a has a nonzero final coordinate.',math:String.raw`q=3u+0v=3`},
+        {text:'Let the move be ua + vb. The first two coordinates form an invertible two-equation system.',math:String.raw`u+2v=4,\qquad 2u-v=3\quad\Rightarrow\quad u=2,\quad v=1`},
+        {text:'Use these same two moves on the third coordinate. The second actuator cancels part of the rise from the first.',math:String.raw`q=3u-4v=6-4=2`},
       ],
-      check:'The normal (3, 6, −5) is perpendicular to both actuator vectors. It also has zero dot product with (5, 0, 3), confirming reachability.',
+      check:'The normal (−1, 2, −1) is perpendicular to both actuator vectors. It also has zero dot product with (4, 3, 2), confirming reachability.',
     }},
     {week:'13',task:{
       kind:'choice',

@@ -1,4 +1,5 @@
 import katex from 'katex'
+import {Measured} from '../src/degree/Measured'
 import {Diagram} from '../src/degree/figures/Ink'
 import {DesignReading as DriveReading,ReviewMemo} from '../src/degree/project/drive/Reading'
 import {readingId} from '../src/degree/reading-id'
@@ -256,7 +257,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
       <h2>Worked examples</h2>
       {w.worked.map((e,i)=><section key={e.title} id={'example-'+(i+1)} className="head-rule stack">
         <div className="stack" id={tutorial?.example===i+1?'guide-'+tutorial.example:undefined}>
-          <span className="worked-label">Example {i+1}</span><h3>{e.title}</h3><p>{e.prompt}</p>
+          <span className="worked-label">Example {i+1}</span><h3>{e.title}</h3><p><Measured text={e.prompt}/></p>
           <Diagram item={w.figures?.[`example-${i+1}`]} folio={'Fig. E'+(i+1)}/>
           {tutorial?.example===i+1&&<GuidedReading tutorial={tutorial} example={e}/>}
         </div>
@@ -266,7 +267,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
     <section id="problems" className="flow">
       <div className="stack"><h2>Problem set</h2><p>Work on paper. Keep the units and assumptions with your calculation.</p></div>
       {w.practice.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
-        <h3>Problem {i+1}</h3><p>{q.prompt}</p>
+        <h3>Problem {i+1}</h3><p><Measured text={q.prompt}/></p>
         <Diagram item={w.figures?.[`problem-${i+1}`]} folio={'Fig. P'+(i+1)}/>
         {q.math&&<Formula value={q.math}/>}
         {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}

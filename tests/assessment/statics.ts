@@ -11,7 +11,7 @@ verify('Statics',a,[
  C(2,'Taking the lower force line for reference leaves a clockwise 90 × 0.2 N m pair.'),
  N(solve([1,0,-.6,0],[0,1,.8,300],[1,-4,0,-600+160])[0]),
  C(0,'Vertical forces have zero moment about every vertical line. The ball cannot supply a couple.'),
- N(R(x=>I(t=>(t-x)*(1+t*t/3),0,3),1,3)),
+ N(R(x=>I(t=>(t-x)*(1+t*t/2),0,3),1,3)),
  N(R(F=>30*(0-3)-10*(2-3)-F*1.6,-60,0)),
  C(3,'Horizontal and vertical forces for each cable follow from symmetry and the vertical weight component.'),
  N(dot(cross(sub([3,1,1],[1,5,-3]),[10,30,-20]),unit([0,3,-4]))),
@@ -44,7 +44,7 @@ const arm=[1.2,.6,0]
 const secondSlope=(k:number)=>second(t=>280*cos(t)+k*t*t/2+50*sin(t)**2,0)
 
 verify('Statics',c,[
- N(solve([.08,0,.24*40],[.06,-.02,0])[1]),
+ N(solve([.08,0,.24*40],[.05,-.02,0])[1]),
  N(-cross(arm,[120,-300,0])[2]+40+I(x=>200*x,.6,1.2)),
  C(1,'The perpendicular residual has zero dot product with (−3,4,12), attained at T = 1500/13.'),
  N(I(x=>12-x*x,0,R(x=>12-x*x,1,5))),
@@ -82,7 +82,7 @@ verify('Statics',d,[
  C(1,'The pin force must have zero moment about Q since both other lines pass through Q.'),
  C(3,'Transverse reactions of opposite sign with magnitude M/L form the required couple.'),
  N(R(T=>cross([.4,-2.4,4.8],scale(unit([0,-3,4]),T))[0]+cross([0,.40,0],[0,0,-300])[0]+cross([0,0,.50],[0,120,0])[0]+36,0,400)),
- C(2,'On a vanishingly small piece the cut moment on its right edge balances the left-edge negative moment plus the applied negative couple.'),
+ C(2,'The small piece has 3 kN down and 10 kN·m clockwise. The difference between the two right-face cut actions must be 3 kN up and 10 kN·m counterclockwise.'),
  N(R(M=>(1200-M/.1)*exp(PI*.25)-1200,0,100)),
  N(R(i=>(23-4*.5**2-i)*(14-4-i)-(2+4*.5)**2,0,10)),
  N((I(t=>8*t*4,0,1)+6*4+I(t=>10*4*(1-t),0,1))/30),

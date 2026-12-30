@@ -6,19 +6,19 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'Two levers turn about separate fixed pins and are joined by a horizontal two-force link. Its left attachment is 80 mm above the first pin. Its right attachment is 60 mm above the second pin. A 40 N downward effort acts 240 mm left of the first pin on the first lever. A workpiece exerts a purely horizontal reaction 20 mm above the second pin on the second lever. Ignore lever weights. Find the magnitude of the force the second lever applies to the workpiece.',
-      label:'Jaw force', unit:'N', value:360, abs:0.4,
+      prompt:'Two levers turn about separate fixed pins and are joined by a horizontal two-force link. Its left attachment is 80 mm above the first pin. Its right attachment is 50 mm above the second pin. A 40 N downward effort acts 240 mm left of the first pin on the first lever. A workpiece exerts a purely horizontal reaction 20 mm above the second pin on the second lever. Ignore lever weights. Find the magnitude of the force the second lever applies to the workpiece.',
+      label:'Jaw force', unit:'N', value:300, abs:0.4,
       slips:[
         {value:120,feedback:'This balances the first lever. Transfer the link force to the second lever and use its two arms.'},
-        {value:480,feedback:'Use the 60 mm arm at the second lever. The two fixed pins lie at different heights.'},
+        {value:480,feedback:'Use the 50 mm arm at the second lever. The two fixed pins lie at different heights.'},
       ],
       hint:'Draw each lever alone. Eliminate the reaction at its pin by taking moments about that pin.',
       solution:[
         {text:'The effort turns the first lever counterclockwise. A rightward link pull at its upper attachment balances the moment.',math:String.raw`40(240)=T(80)\quad\Rightarrow\quad T=120\ \mathrm N`},
-        {text:'The two-force link pulls its end pins toward one another with equal magnitude. Move to the second lever and reverse the force direction. Its new moment arm is measured from the second pin.',math:String.raw`M_{{\rm link},2}=+120(0.060)=+7.20\ \mathrm{N\,m}`},
-        {text:'The link pulls the second lever left. The workpiece acts right above the pin. The jaw applies the opposite force on the workpiece.',math:String.raw`120(60)=F(20)\quad\Rightarrow\quad F=360\ \mathrm N`},
+        {text:'The two-force link pulls its end pins toward one another with equal magnitude. Move to the second lever and reverse the force direction. Its new moment arm is measured from the second pin.',math:String.raw`M_{{\rm link},2}=+120(0.050)=+6.00\ \mathrm{N\,m}`},
+        {text:'The link pulls the second lever left. The workpiece acts right above the pin. The jaw applies the opposite force on the workpiece.',math:String.raw`120(50)=F(20)\quad\Rightarrow\quad F=300\ \mathrm N`},
       ],
-      check:'Each stage multiplies force by three. In a small compatible motion the effort point travels nine times the jaw travel along the load lines.',
+      check:'The effort acts at three times the first link arm. On the second lever the link arm is 2.5 times the jaw arm. The product, 7.5, agrees with 300 N divided by 40 N.',
     }},
     {week:'09',task:{
       kind:'number',

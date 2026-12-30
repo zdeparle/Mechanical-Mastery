@@ -69,6 +69,12 @@ Before opening a review, record a prediction and one observation that would make
 - Separate [repeatability from registration error](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/lab-08).
 - Compare [two workflows](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/lab-12) without hiding a difficult batch in the average.
 
+## Interpret the test record
+
+In [Senior Design II, Midterm B](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/mid-b), question 11 separates instrument offset, change in offset and uncertainty in a single measurement. Mark the signed references on a common vertical scale. Take each final reading minus its initial reading before comparing the magnitude of the change with the drift limit. Treat the two blocks separately. The uncertainty interval for a trial is a different check.
+
+After submission, open the solution to follow the week’s reading back to the scanner drive.
+
 ## Make a defensible decision
 
 For each upper limit, compare the full supported interval with the limit. If its upper endpoint meets the limit, this observation supports a pass. If its lower endpoint exceeds the limit, this observation establishes a failure. If the interval crosses the limit, keep the comparison open. Missing, inapplicable and unresolved evidence need different follow-up. Never add margins in different units.

@@ -45,9 +45,10 @@ export default {
       'The lighter material occupies more space for the same mass.')
   ],
   practice:[
-    num('A two-phase alloy has C₀ = 42 wt% B. The α and β endpoints are 30 and 70 wt% B. Find mass percent β.','β fraction','%',30,.05,'Use the lever arm from α to the overall composition.',[
-      t('The ratio is (42 − 30)/(70 − 30) = 0.30, giving 30%.')],
-      'Most of the alloy is α because C₀ is closer to the α endpoint.',[[70,'That is the α fraction.']]),
+    num('An alloy contains 44 wt% B overall. At equilibrium the only phases are α with 30 wt% B and β with 70 wt% B. What percentage of the alloy mass is β?','β fraction','%',35,.05,'On a 100 g basis, account for the grams of B supplied by each phase.',[
+      t('Let m be the grams of β in 100 g of alloy. The balance of B requires 0.30(100 − m) + 0.70m = 44.'),
+      t('Replacing 1 g of α with β adds 0.40 g of B. The required increase over pure α is 14 g, so m = 14/0.40 = 35 g. The mass fraction is 35%.')],
+      'Of the 44 g of B, α supplies 0.30(65) = 19.5 g and β supplies 0.70(35) = 24.5 g.',[[65,'This is the mass percentage of α. A mixture richer in β than α would exceed 50 wt% B.']]),
     decide('At fixed temperature and pressure, a binary alloy remains in the α + β region. As bulk composition moves toward the β end of the tie line, what changes?',[
       ['The β fraction rises at fixed phase compositions.','The same tie line now carries different weights.'],['Both phases gain the same fraction of solute.','At this temperature the boundary intersections have not changed.'],['The proportions of α and β stay fixed.','Then the original composition balance would still apply.']],0,'Hold the horizontal tie line fixed.',[
       t('The endpoints fix the phase compositions. A larger fraction of the B-rich phase is required to raise the average.')],

@@ -4,6 +4,7 @@ import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
 import {Equation} from '../ui/formula'
+import {Measured} from './Measured'
 import {WeekHeading} from './books/Opening'
 import {Seminar} from './books/Seminar'
 import type {ReadingCheck} from './books/editions'
@@ -47,7 +48,7 @@ const Earlier=lazy(()=>import('./Earlier'))
 export function Steps({rows}:{rows:Step[]}){
   return <div className="steps-reading">{rows.map(({text,math,program},i)=><div key={i}>
     <p>{text}</p>
-    {math&&<Equation value={math}/>}
+    {math&&<Equation value={math} wrap/>}
     {program&&<Predict example={program}/>}
   </div>)}</div>
 }
@@ -84,8 +85,8 @@ export function Checkpoint({task,slot,index,guided=false,former,heading,diagram,
     {heading?<div className="stack-tight"><Tag>Problem {index+1}</Tag><h2>{heading}</h2></div>:<h3>Problem {index+1}</h3>}
     {prior.length>0&&<Suspense fallback={<small>Reading earlier work…</small>}><Earlier records={prior}/></Suspense>}
     {(guided||seenHelp)&&work.first==='open'&&<small>You've seen supporting information for this question. Your first answer will count as guided practice.</small>}
-    <p id={id}>{task.prompt}</p>
-    {task.math&&<Equation value={task.math}/>}
+    <p id={id}><Measured text={task.prompt}/></p>
+    {task.math&&<Equation value={task.math} wrap/>}
     <Diagram item={diagram} folio={'Fig. P'+(index+1)}/>
     <form className="stack" onSubmit={e=>{e.preventDefault();check()}}>
       {task.kind==='number'?<div className="stack-tight">
@@ -284,7 +285,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
           {u.worked.map((ex,i)=><section key={ex.title} id={'example-'+(i+1)} className="head-rule stack">
             <div className="stack" id={guided?.example===i+1?exampleId(guided.example):undefined}>
               <span className="worked-label">Example {i+1}</span>
-              <h3>{ex.title}</h3><p>{ex.prompt}</p>
+              <h3>{ex.title}</h3><p><Measured text={ex.prompt}/></p>
               <Diagram item={u.figures?.[`example-${i+1}`]} folio={'Fig. E'+(i+1)}/>
               {guided?.example===i+1&&<Guide item={guided} example={ex}/>}
             </div>

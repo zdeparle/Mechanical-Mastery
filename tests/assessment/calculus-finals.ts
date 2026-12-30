@@ -50,5 +50,5 @@ verify('Calculus II',b,[
   N(sum(100,n=>.5**n/(n*(n+1)))),
   N(I(x=>200*x+10000*x**3,.05,.15)),
   C(3,'The even subsequence of partial sums equals that of the alternating odd reciprocals. The unsigned sum diverges.'),
-  N(root(h=>(2*h**3+2*h**3)/(2*h)-.0005,.001,.1)),
+  N(Math.floor(1e6*root(h=>(2*h**3+2*h**3)/(2*h)-.0005,.001,.1))/1e6),
 ])

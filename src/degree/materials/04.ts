@@ -63,9 +63,10 @@ export default {
       ['Use it as a valid fraction below one.','The perpendicularity of the plane normal and slip direction gives a tighter bound.'],['Recompute the two direction cosines.','The absolute factor cannot exceed 0.5 for this stress state.'],['Reverse the sign of the slip direction.','That changes the sign without correcting the magnitude.']],1,'Find the maximum product of two perpendicular projections of one unit vector.',[
       t('The maximum occurs when each projection has magnitude 1/√2. Their product has magnitude 1/2.')],
       'Check the geometry before assigning a material anomaly.'),
-    num('A fit has σ₀ = 90 MPa and k = 480 MPa·√μm with grain size in μm. Find the yield estimate at 16 μm.','Yield stress','MPa',210,.1,'Divide the slope by the square root of the grain size.',[
-      t('Compute 90 + 480/4 = 210 MPa.')],
-      'At larger grain sizes this positive-slope fit predicts lower strength.')
+    num('A Hall–Petch fit has σ₀ = 90 MPa and k = 480 MPa·√μm. Estimate the yield stress for a grain size of 25 μm within the fitted range.','Yield stress','MPa',186,.1,'Find the grain-size contribution before adding the intercept.',[
+      t('The slope uses √μm. Taking the square root of the grain size gives 5 √μm, so the increment k/√d is 480/5 = 96 MPa.'),
+      t('Add the intercept. The fitted yield stress is 90 + 96 = 186 MPa.')],
+      'Quadrupling grain size in this model halves the 96 MPa increment and leaves the intercept unchanged.',[[96,'This is just the grain-size increment. The intercept still contributes to the fitted stress.']])
   ],
   assignment:assignment('Test one strengthening explanation','Matched laboratory coupons yield at 180 MPa for d = 100 μm and 250 MPa for d = 25 μm. A third coupon with d = 49 μm yields at 240 MPa. Use the first two to fit a Hall–Petch law and reserve the third to test it. Treat the data as a teaching set.',
     ['Report both fitted parameters and a prediction for the third coupon.','Compute the signed residual as measured minus predicted and the grain size the fit would infer from 240 MPa.','Suggest a check that distinguishes grain-size measurement error from prior work hardening.'],

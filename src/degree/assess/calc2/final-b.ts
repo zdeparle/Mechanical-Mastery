@@ -335,10 +335,11 @@ export default {
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'A sensor estimates f′(0) by the central difference shown. Assume f has three continuous derivatives and |f‴(x)| ≤ 12 on [−1, 1]. Ignore measurement error and roundoff. What is the largest positive step h that the third-derivative Taylor bound certifies for absolute derivative error at most 0.0005? Both coordinates are dimensionless.',
+      prompt:'A sensor estimates f′(0) by the central difference shown. Assume f has three continuous derivatives and |f‴(x)| ≤ 12 on [−1, 1]. Ignore measurement error and roundoff. The sensor takes steps in multiples of 0.000001. What is the largest positive step h that the third-derivative Taylor bound certifies for absolute derivative error at most 0.0005? Both coordinates are dimensionless.',
       math:String.raw`D_h=\frac{f(h)-f(-h)}{2h}`,
-      label:'Maximum step', unit:'', value:Math.sqrt(.0005/2), abs:0.000002,
+      label:'Maximum step', unit:'', value:0.015811, abs:0, context:'specified limit',
       slips:[
+        {value:.015812,feedback:'A step above the root makes the bound too large. Evaluate twice your squared step before rounding the error.'},
         {value:Math.sqrt(.0005/4),feedback:'The two remainders add in the worst case, but the denominator is twice the step. Check both factors.'},
         {value:Math.sqrt(.0005),feedback:'Bounding only one endpoint remainder omits the possible contribution from the other.'},
       ],
@@ -348,6 +349,7 @@ export default {
         {text:'Subtract the two expansions. Even powers cancel exactly. The unknown remainders are evaluated at different intermediate points, so bound their difference by the sum of their magnitudes.',math:String.raw`D_h-f'(0)=\frac{R_+-R_-}{2h},\qquad |R_+-R_-|\le |R_+|+|R_-|`},
         {text:'The remainder difference is at most 4h³. Dividing by 2h gives the derivative error bound.',math:String.raw`|D_h-f'(0)|\le2h^2`},
         {text:'Solve at equality. The step lies inside the stated derivative interval.',math:String.raw`h_{\max}=\sqrt{0.0005/2}\approx0.0158114`},
+        {text:'The largest available step is 0.015811. Its error bound is 0.000499975442. The next step, 0.015812, gives 0.000500038688.'},
       ],
       check:'The example f(x) = 2x³ attains the error 2h² exactly and has third derivative 12. A larger step cannot be certified for the entire class.',
     }},

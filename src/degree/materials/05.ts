@@ -47,9 +47,10 @@ export default {
     num('At fixed temperature a constant-D half-space reaches a specified normalized threshold at depth 0.40 mm after 2.00 h. How long to reach 0.60 mm from the same initial state and surface condition?','Total time','h',4.5,.005,'Time scales with the square of depth.',[
       t('The depth ratio is 1.5. The total time is 2.00 × 1.5² = 4.50 h.')],
       'This is total time from the initial uniform state.',[[3,'Linear time scaling misses the square-root dependence.']]),
-    num('A fixed threshold has η = 0.75 in a half-space with D = 4.00 × 10⁻¹² m²/s. Find depth after 10,000 s.','Depth','mm',.30,.0005,'Evaluate 2η times the square root of Dt.',[
-      t('The square root of 4.00 × 10⁻⁸ m² is 0.200 mm. Multiply by 1.50 for 0.300 mm.')],
-      'The depth is positive and measured from the treated face.'),
+    num('A surface treatment holds the face of a uniform half-space at constant concentration. The target concentration corresponds to η = 0.75. For D = 4.00 × 10⁻¹² m²/s, find its depth after 6400 s.','Depth','mm',.24,.0005,'Which distance in the diffusion solution sets the scale for η?',[
+      t('The product Dt is 2.56 × 10⁻⁸ m². Its square root is 0.000160 m, or 0.160 mm.'),
+      t('Solve η = x/(2√(Dt)) for the depth from the treated face. This threshold lies at 2(0.75)(0.160) = 0.240 mm.')],
+      'At a quarter of the time the same threshold would be half as deep, at 0.120 mm.',[[.16,'This is the length √(Dt). The threshold is at 2η times this distance.']]),
     decide('A slab has concentration decreasing linearly with x at steady state. Diffusivity is uniform and positive. What is the flux along x?',[
       ['Zero at each position.','A nonzero slope produces flux.'],['Positive and growing with x.','This would deplete a source-free slice.'],['Positive and uniform.','The negative constant slope gives a positive constant flux.']],2,'Compare the first and second derivatives of a line.',[
       t('The slope gives nonzero flux. Zero curvature makes its divergence vanish, so no solute accumulates.')],

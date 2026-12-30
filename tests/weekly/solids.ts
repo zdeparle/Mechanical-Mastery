@@ -99,7 +99,7 @@ export const oracles:Record<string,()=>Record<number,number>>={
  '13':()=>{
     const k=(s:number,a:number)=>1.12*s*sqrt(PI*a/1e3)
     near(k(200,2),17.76,.02);near(k(220,2.3),20.95,.02)
-    const r=hypot(30,20*sqrt(3)), A=90+r,B=90-r
+    const r=hypot(30,30), A=90+r,B=90-r
     return {1:sqrt(((A-B)**2+A*A+B*B)/2),2:root(a=>k(200,a)-35,0,10),4:80/160+120/600}
  },
  '14':()=>{

@@ -33,7 +33,16 @@ verify('capstone2',b,[
  N(Math.sqrt((2*PI*4)**2+R(x=>1.60*exp(-x*.75)-.20,0,6)**2)),
  C(0,'An epoch qualifies the reused sequence ID and a pending check gives at most one transition.'),
  N(last(t=>2*t+3+16<=46)),N(last(n=>23*n+36*Math.ceil(n/8)<=540)),
- C(2,'A reference can move at any time after the last successful bracketing check.'),
+ C(
+   [2, 5, -1].every((v) => Math.abs(v) <= 8) &&
+     Math.abs(5 - 2) <= 4 &&
+     Math.abs(-1 - 5) > 4 &&
+     6 - 3 < 8 &&
+     6 + 3 > 8
+     ? 2
+     : -1,
+   'In hundredths of a degree the offsets stay within eight, but only the first change lies within four. The interval from three to nine straddles eight.'
+ ),
  N(rss([sampleSE([-.12,0,.06,-.06,.12]),.035]))
 ])
 let peak=0,q=0
@@ -46,7 +55,7 @@ verify('capstone2',c,[
  C(2,'The last required event is the durable acknowledgement, at 1.48 seconds.'),
  N((83-96)-(95-99)),N(.19-(.29-(.29-.05)*20/80)),
  C(0,'Gate inertia and drive configuration condition the stopping response.'),
- N((74+70)/2-(58+62)/2),N(36.04-2*1.24-33.45),
+ N(R(x=>(75+68)/2-(56+x)/2-14,30,90)),N(36.04-2*1.24-33.45),
  C(3,'A documented unit change and both post-change service checks are required.'),
  N(peak),C(1,'The guarded interval leaves one required comparison undecided.'),
  N(R(d=>.26+.41*(d+9.55)-4.02,-1,1)),

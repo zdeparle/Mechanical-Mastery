@@ -19,6 +19,24 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Read the drawing, then check the limits',
+    changes:[
+      ['/courses/graphics/14#problem-1','Will the pin clear the bore?','Enlarge the end view. Locate both axes before deciding how much space remains on the tight side.'],
+      ['/courses/machine/final-a','How much tolerance is left for the blocks?','In question 6, one dimension appears twice. After submitting the paper, open the solution to find the matching reading in Shigley and try a second assembly.'],
+      ['/courses/capstone2/mid-b','Which trials can you trust?','In question 11, use three signed reference readings to decide whether either block of trials must be set aside.'],
+      ['/courses/solids/13#problem-1','Which way does shear act?','Follow the tractions around a small element, then calculate the equivalent stress.']
+    ]
+  },
+  {
+    title:'Find your place in the textbook',
+    changes:[
+      ['/courses/calc2','Calculus II with Stewart','Start with the work done by a press. Compare what a force curve tells you with the rectangles you use to approximate it.'],
+      ['/courses/physics1','Physics I with Giancoli','Use the reading list to find the section for each week. Then apply the model to a new situation.'],
+      ['/courses/fluids/01#example-1','Fluid mechanics with White','Check the drawing before opening the worked steps. Use the arrow keys to pan across an enlarged figure.'],
+      ['/courses/capstone1/06','Senior design with Shigley','Trace the load through a pinion and decide which component the bearing must carry even though it transmits no power.']
+    ]
+  },
+  {
     title:'Carry an idea into another course',
     changes:[
       ['/courses/thermo/from-calc2','How much energy stays in a dosing cylinder?','Integrate a changing spring force. On the next stroke, account for all the work done by the gas.'],
@@ -363,6 +381,17 @@ async function inventory():Promise<Inventory>{
     labels.some(([k])=>!Number.isInteger(result.counts[k])||result.counts[k]<0))throw Error()
   return result
 }
+function Update({item,label}:{item:typeof checkpoints[number],label:string}){
+  return <section className="stack head-rule">
+    <Tag>{label}</Tag>
+    <h2>{item.title}</h2>
+    <div>{item.changes.map(([path,name,body])=><Link className="ruled-row" href={path} key={path}>
+      <span className="stack-tight"><strong>{name}</strong><small>{body}</small></span>
+      <ArrowUpRight size={18}/>
+    </Link>)}</div>
+  </section>
+}
+
 export function Status(){
   const [v,show]=useState<Inventory>()
   const [error,report]=useState(false)
@@ -392,7 +421,7 @@ export function Status(){
   },[fresh])
   return <div className="page narrow flow">
     <Tag>Working edition / {__BUILD__}</Tag><h1>Build log</h1>
-    <p className="lead">This preview focuses on the course, calculations and learning tools. New illustration and video production is paused.</p>
+    <p className="lead">Explore the new textbook editions and illustrated problems. All 48 workshop lessons have written guides. Video production is paused.</p>
     <div className="between">
       <p className="caption" role="status">{v?.built?(fresh?'New build available':'Built')+' · '+new Date(v.built).toLocaleString()+' local time · '+v.version:!v&&!error?'Checking the latest edition…':''}</p>
       {fresh?<button className="primary" onClick={()=>location.reload()}>Open newer edition</button>:<button className="link" onClick={retry}>Check for updates</button>}
@@ -400,15 +429,14 @@ export function Status(){
     {error?<p role="status">Couldn’t reach the build log. {v?'The figures below are from the last successful check.':'Check your connection and try again.'}</p>:
       fresh?<p>The counts below are for the new build. Open it to read the latest changes.</p>:
       !import.meta.env.DEV&&<small>Keep this page open to see new builds. It checks every five minutes while visible.</small>}
-    <div className="actions"><Action href="/lesson/06-03">Try Night shoot</Action><Link href="/today">See my desk</Link><Link href="#inventory">Course inventory</Link></div>
-    {checkpoints.map(({title,changes},i)=><section key={title} className="stack head-rule">
-      <Tag>{i?'Earlier':'Latest changes'}</Tag>
-      <h2>{title}</h2>
-      <div>{changes.map(([path,name,body])=><Link className="ruled-row" href={path} key={path}>
-        <span className="stack-tight"><strong>{name}</strong><small>{body}</small></span>
-        <ArrowUpRight size={18}/>
-      </Link>)}</div>
-    </section>)}
+    <div className="actions"><Action href="/courses">Browse courses</Action><Link href="/today">See my desk</Link><Link href="/lesson/06-03">Try Night shoot</Link><Link href="#inventory">Course inventory</Link></div>
+    {checkpoints.slice(0,2).map((item,i)=><Update key={item.title} item={item} label={i?'Textbook editions':'Latest changes'}/>)}
+    <details className="fold">
+      <summary>Earlier updates ({checkpoints.length-2})</summary>
+      <div className="flow">
+        {checkpoints.slice(2).map(item=><Update key={item.title} item={item} label="Earlier"/>)}
+      </div>
+    </details>
     <section className="stack head-rule" id="inventory">
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
@@ -429,6 +457,7 @@ export function Status(){
       {!!v.counts.courseInvestigations&&<p><Link href="/courses#investigations">Data investigations</Link> include {v.counts.courseInvestigations} studies across {v.counts.investigationSubjects} subjects. They contain {v.counts.investigationRows} rows of synthetic observations, {v.counts.investigationTasks} analysis problems and one written report per study.</p>}
       {!!v.counts.stagedInvestigations&&<p>In {v.counts.stagedInvestigations} investigations you can make a forecast before the next trial. The {v.counts.comparisonTrials} comparisons include {v.counts.reservedReadings} withheld readings. You can also reveal the data without answering.</p>}
       {!!v.counts.extendedCases&&<p><Link href="/courses#extended">Extended problems</Link> cover {v.counts.caseSubjects} subjects. Each of the {v.counts.extendedCases} problems changes the conditions in its second part. There are {v.counts.caseTasks} questions altogether.</p>}
+      {!!v.counts.examDrawings&&<p>{v.counts.illustratedPapers} midterms and finals include {v.counts.examDrawings} diagrams. Each figure stays with its question when you reopen a submitted paper.</p>}
       {!!v.counts.courseMidterms&&<p>{v.counts.fullSequences} subjects have all 14 weeks open. <Link href="/courses#exams">Course assessments</Link> include {v.counts.courseMidterms} midterm forms and {v.counts.courseFinals} final forms with {v.counts.courseExamQuestions} questions in total.</p>}
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
       {!!v.counts.railCases&&<p>Night shoot has {v.counts.railCases} optional experiments. These all belong to lesson 06.03. The shop check covers {v.counts.railCutChecks} combinations of cut size and shot conditions.</p>}

@@ -44,6 +44,12 @@ The [course opening](src/degree/books/Opening.tsx) carries one original [subject
 
 The [companion](src/degree/books/volumes.ts) stays with the course through the syllabus, reading, practice, investigations, exams and record. Open a week with its actual reference even if a second text supplies that lesson. Use the order on the page for section numbers. Preserve existing fragment addresses when the order changes. In [binding](src/degree/books/binding.css), [chapter openings](src/degree/books/chapter.css) and [examples](src/degree/books/examples.css), keep readable contrast on paper and in dark mode. Check enlarged text, grayscale print, keyboard focus on a repeated link and the first page before scripts run.
 
+### Reading an exam
+
+Keep the subject’s chapter type, paper, rules and ink. Put the paper title and current question number in one running head. Separate a long setup, trial evidence and the decision at sentence boundaries. Keep a measurement and unit together. When two complete equations share a line, let them stack on a narrow page while the reader receives one mathematical expression.
+
+Show the figure again in the submitted paper at the same question number. Give every solution its own argument and check before the textbook reference. Keep the reference and its further exercise out of the live exam.
+
 ### Problem drawings
 
 Put the figure next to the words it clarifies. Show the actual applied loads, kinematic pairs and dimensions. Preserve an unknown when drawing it would solve the task. A pin and a roller need to look and act differently. Keep a plotted interval faithful to the scale. Use separate views when a single projection would misstate the mechanism.

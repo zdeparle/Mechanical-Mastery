@@ -11,7 +11,7 @@ verify('Circuits',a,[
  N(R(r=>4.5*(1/6+1/r)-(12-4.5)/6,1,50)),
  C(0,'At A = 2 V, the 5 mA feed splits into a 1.5 mA sink and 3.5 mA through the floating source to B. B sits 1.5 V above A.'),
  N(v/(r+r)*v/2),
- C(1,'A bounded derivative cannot cause a finite jump in any storage state in zero elapsed time.'),
+ C(1,'Initial capacitor power is −3 W. With 2 W dissipated, the inductor absorbs 1 W at 1 A. Its slope is +2 A/s, and the capacitor slope is +10 V/s.'),
  N(R(t=>2+6*exp(-t/6)-3,1,20)),
  C(3,'Storage energy decrease is the only source of dissipation in a source-free series loop.'),
  C(2,'The common upper wire and ground define just two electrical nodes.'),
@@ -35,7 +35,7 @@ verify('Circuits',b,[
  N(R(r=>1+4*exp(-.008/(r*1e-5))-2,100,1500)),
  N(R(f=>4*f*(f*f-1)+8*.3**2*f,.01,1.5)*1000)
 ])
-const resp=(f:number)=>(1/3000)/hypot(1/3000+1/6000,2*PI*f*.5e-6)
+const resp=(f:number)=>(1/3000)/hypot(1/3000+2/6000,2*PI*f*2*.20e-6)
 verify('Circuits',c,[
  N(I(t=>12*(2*Math.cos(t))**2,0,2*PI)/(2*PI)),
  C(2,'The average of vi depends on their covariance. A resistor current can have zero mean but positive mean square.'),
@@ -68,7 +68,7 @@ verify('Circuits',d,[
  N(R(e=>4*(.5-1/(2+2*e*1e-6))-.008,0,10000)),
  N(R(v=>{const i=solve([8,-3,14],[-3,12,v]);return i[0]-i[1]},-100,100)),
  C(1,'The high margin less the disturbance is 0.15 V, whereas the disturbed low margin is negative.'),
- C(2,'A test voltage still drives the controlled relationship. Its incremental current is part of the port conductance.'),
+ C(2,'The two data points both satisfy i = −0.004 v in SI units. The corresponding resistance is −250 Ω for the connected controlled source.'),
  N(R(f=>300*f/200*.001+.012/5-.012/4,-10,10)),
  N(.60+I(()=>-8,0,.002)/.040+I(()=>3,0,.004)/.040),
  N(R(l=>hypot(10*sqrt(3),2*PI*200*l*.001)-20,0,30)),
@@ -77,6 +77,6 @@ verify('Circuits',d,[
  C(0,'Normalized charge-equation stiffness drops by four and the damping coefficient by four. Their frequency and damping ratios halve.'),
  N(R(i=>6-.470*(i+2.7)-2.7,0,50)),
  N(1.8/(1+450/4050)),
- C(1,'The two angular increments sum to one complete turn per sample. Only the combined two-dimensional sinusoid can be observed.'),
+ C(1,'The high tone has absolute reduced increments, in cycles per sample, of 3/10, 7/24, 3/14 and zero. Only 7/24 differs from the lower tone and avoids both endpoints.'),
  N(R(f=>.7+(f+200)*2/800-1.465,-200,600)-R(f=>.7+(f+200)*2/800-1.435,-200,600))
 ])

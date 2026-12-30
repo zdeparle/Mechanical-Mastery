@@ -1,6 +1,19 @@
 import {drawing,label,path,circle,paper,ink,gray,inside,type Figures} from '../Ink'
 
 export default {
+  'problem-1':drawing('Compositions on a tie line',
+    'At this temperature the phase endpoints are 30 and 70 weight percent B. The bulk composition is 44 weight percent B, between the two endpoints. All three positions use the same linear scale.',172,<>
+    {path('M30 89H390',1,gray)}
+    {path('M50 89H370',3,ink)}
+    {path('M50 79V99M130 82V96M210 82V96M290 82V96M370 79V99',1.4,gray)}
+    {circle(50,89,4,paper,ink,2)}{circle(370,89,4,paper,ink,2)}
+    {path('M162 47V94',1.5,inside)}
+    {circle(162,89,4,inside,inside)}
+    {label(50,67,'α')}{label(370,67,'β')}
+    {label(162,33,'Alloy · 44',inside)}
+    {label(50,119,'30')}{label(130,119,'40')}{label(210,119,'50')}{label(290,119,'60')}{label(370,119,'70')}
+    {label(210,156,'Composition (wt% B)',gray)}
+  </>),
   'example-1':drawing('One composition between two phases',
     'At the given temperature a horizontal tie line joins α of 20 wt% B to β of 80 wt% B. The bulk alloy contains 35 wt% B. The axis is composition. No phase amounts are shown.',193,<>
     {path('M55 91H361',2.5,ink)}

@@ -46,7 +46,7 @@ verify('Numerical',b,[
 ])
 
 const ax=(v:number[])=>[3*v[0]+v[1],v[0]+2*v[1]]
-const A2=ax(ax([1,0]))
+const A2=ax(ax([0,1]))
 const lumped=[3,5,4]
 verify('Numerical',c,[
  N(solve([1,9,6.810],[1,1,6.090])[0]),
@@ -55,11 +55,11 @@ verify('Numerical',c,[
  N(solve([1,1,0],[1,1.001,.0002])[0]),
  N(3+.25*(-1)+.25**2/2*(2+1)),
  C(1,'The rational characteristic root is negative with magnitude about .818 while the reference exponential is positive and tiny.'),
- N(dot(A2,ax(A2))/dot(A2,A2)),
+ N(dot(A2,ax(A2))/dot(A2,A2)-1),
  C(2,'Symmetric continuation at a flat end exchanges the ghost and interior values exactly.'),
  N(1000*(2-R(x=>16*(x-2)+.064+.016,1,2))),
- N(R(h=>lumped.reduce((s,g)=>s-g*h/24,1),0,3)),
- C(0,'A nonnegative squared residual touches zero and division by its derivative halves the offset.'),
+ N(R(h=>Math.min(lumped.reduce((s,g)=>s-g*h/24,1),1-7*h/18-8*h/18),0,3)),
+ C(0,'A repeated interior root keeps both endpoint signs positive. At 4 the Newton correction is 5/11. Locally the leading term in f is four times squared error, giving linear convergence with factor one half.'),
  N(Math.min(...natural.map(n=>3+n/333).map(r=>r+4/r))),
  C(1,'The quadratic fit nests the line. Orthogonality accompanies the least-squares solution without implying correct extrapolation.'),
  N(Math.max(...signs.flatMap(u=>signs.flatMap(v=>signs.map(w=>dot([-3,4,-1],[u,v,w])/.04/4))))),
@@ -84,7 +84,7 @@ for(let k=0;k<3;k++){
 verify('Numerical',d,[
  C(2,'The minimizer of Ah²+B/h satisfies B=2Ah³. The second derivative is positive on the positive axis.'),
  N(I(t=>16*t-8*t*t,0,1)),
- C(3,'A nonzero force scale gives finite normalized imbalance, and absolute error is defined at zero.'),
+ C(3,'At 20 kN the permitted errors are 3 and 6 mN respectively. The observed 4 mN lies between them.'),
  N(2*(1+.2+.2**2/2+.2**3/6+.2**4/24)-1.2),
  N(R(ms=>Math.min(1-8*ms/1000,1-160*ms/1000),1,100)),
  C(1,'Only the revised residual tests equilibrium for the revised row.'),

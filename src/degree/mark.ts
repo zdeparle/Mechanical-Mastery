@@ -1,5 +1,5 @@
 import {quantityParts} from '../bank/units'
-import {drawingLimit,exactKey,instruction,readQuantity} from './discrete'
+import {drawingLimit,specifiedLimit,exactKey,instruction,readQuantity} from './discrete'
 import {wordEntry,wordHint} from './unitWords'
 import type {Exercise} from './types'
 
@@ -25,9 +25,17 @@ export function studyNumber(value:number,significant=10){
   return Number(value.toPrecision(significant)).toString().replace(/^-/, '−')
 }
 
+/** The text a learner can copy from a worked answer. Exercise this exact
+ * rounding and notation against the marker, including archived papers. */
+export function printedResult(q:Exercise,significant=10){
+  if(q.kind==='choice')return q.options[q.correct].text
+  return studyNumber(q.value,significant)+(q.unit?' '+q.unit:'')
+}
+
 export function answerGuide(q:Extract<Exercise,{kind:'number'}>){
   const words=wordHint(q)
   if(q.discrete)return instruction(q)+words
+  if(q.context==='specified limit')return 'Give the exact value'+(q.unit?' in '+q.unit:' as a ratio')+'. If the unit conversion repeats, keep at least 12 significant digits.'+words
   if(q.context==='length limit')return 'Give the exact limit in '+q.unit+'. If the conversion repeats, keep at least 12 significant digits.'+words
   const unit=q.unit?' '+q.unit:''
   const rel=q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''
@@ -59,7 +67,7 @@ export function convertedReading(task:Exercise,answer:string){
       (one.value<1?'divide':'multiply')+' by '+approx+studyNumber(factor)+'.'
   }
   // A rounded representation could make an off-grid input look exact.
-  if(input.whole===null||task.context==='length limit')return {per}
+  if(input.whole===null||task.context==='length limit'||task.context==='specified limit')return {per}
   return {per,reading:label(input.value)}
 }
 
@@ -73,11 +81,12 @@ export function evaluate(task:Exercise,answer:string):Check{
   if('error' in parsed)return {state:'invalid',note:parsed.error}
   const tolerance={abs:task.abs,rel:task.rel??0}
   const correct=task.discrete?parsed.whole===exactKey(task):
+    task.context==='specified limit'?specifiedLimit(wordEntry(task,answer),task.value,task.unit):
     task.context==='length limit'?drawingLimit(wordEntry(task,answer),task.value,task.unit):close(parsed.value,task.value,tolerance)
   if(correct)return {state:'correct',note:task.check}
-  // A diagnostic value can be a repeating decimal even when the drawing
+  // A diagnostic value can be a repeating decimal even when the specified
   // limit is exact. It can select feedback only after the answer missed.
-  const diagnostic=task.context==='length limit'?{abs:0,rel:5e-12}:tolerance
+  const diagnostic=task.context==='length limit'||task.context==='specified limit'?{abs:0,rel:5e-12}:tolerance
   const slip=task.slips?.find(s=>close(parsed.value,s.value,diagnostic))
   if(parsed.whole===null&&!slip)return {state:'miss',note:instruction(task)+' Check the last complete increment before rounding.'}
   return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}

@@ -45,12 +45,12 @@ export default [
   {
     week:"03", anchor:2, objective:"Identify the correct conduction length and surface heat flux in a symmetric heat-generating wall.",
     checks:[
-      decide("A very wide slab of full thickness 2L generates heat uniformly at rate q per unit volume. Both faces are at the same fixed temperature. In steady one-dimensional conduction, what heat flux leaves each face?", [
+      decide("A very wide slab of full thickness 2L has constant thermal conductivity and generates heat uniformly at rate q per unit volume. Both faces are at the same fixed temperature. In steady one-dimensional conduction, what heat flux leaves each face?", [
           ["qL","Each side removes half of the heat generated per unit face area."],
           ["2qL","That is the total produced per unit area across the full slab, shared by both faces."],
           ["qL/2","This would remove only half the total generation once both faces are counted."],
         ], 0, "Locate the plane with zero heat flux by symmetry.", [
-          text("Equal boundary conditions place the zero-slope plane at the center. No heat crosses it."),
+          text("Uniform generation, uniform conductivity and equal face temperatures make the profile symmetric. No heat crosses the center plane."),
           text("Each half-slab has volume L per unit surface area and generates qL per unit area. All of it exits the neighboring face."),
         ], "Summing the two face fluxes gives 2qL, the generation integrated through the full thickness."),
       numerical("A wide wall 30 mm thick generates heat at 4.0 MW/m³. Both faces stay at 45 °C. Conductivity is 15 W/(m·K). For steady one-dimensional conduction with constant properties, find the center temperature.",

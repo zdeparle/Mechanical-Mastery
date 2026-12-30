@@ -42,9 +42,10 @@ export default {
     discrete(num('Balance Fe + O₂ → Fe₂O₃ with the smallest positive whole numbers. Give the coefficient on O₂.','Oxygen coefficient','',3,0,'Use a multiple of both two and three oxygen atoms.',[
       t('Six oxygen atoms give 3O₂ and 2Fe₂O₃. Balance iron with 4Fe.')],
       'All coefficients share no factor greater than one.'),{count:['coefficient']}),
-    num('In 2A + 3B → C, a closed batch starts with 0.80 mol A and 0.90 mol B and no C. Find the theoretical maximum C.','Product','mol',.30,.0005,'Compare amount per stoichiometric coefficient.',[
-      t('The bounds are 0.40 mol and 0.30 mol. The smaller bound gives 0.30 mol extent and the same amount of C.')],
-      'At that extent 0.20 mol A remains.',[[.4,'That extent would require 1.20 mol B.']]),
+    num('In 2A + 3B → C, a closed batch starts with 0.80 mol A, 1.05 mol B and no C. Assuming this is the only reaction, find the theoretical maximum amount of C.','Product','mol',.35,.0005,'Find the product each reactant could supply if the other were in excess.',[
+      t('Each mole of C consumes 2 mol A and 3 mol B. The A inventory allows 0.80/2 = 0.40 mol C.'),
+      t('B can supply only 1.05/3 = 0.35 mol C. At that point B runs out and production stops.')],
+      'Forming 0.35 mol C consumes 0.70 mol A, leaving 0.10 mol A.',[[.4,'That extent would require 1.20 mol B. Compare it with the starting inventory.']]),
     decide('Oxide flakes leave a coupon during exposure. Within the balance resolution its mass is unchanged. What does this observation establish?',[
       ['No further metal oxidized during exposure.','Oxygen uptake could be offset by mass leaving.'],['Loss matched gain within the resolution.','The scale measures the net change.'],['All the original metal converted to oxide.','Net mass alone cannot establish a conversion.']],1,'Draw the boundary around what goes on the balance.',[
       t('A mass gain from oxygen and a loss of fragments can cancel. Collecting and analyzing the fragments would give another balance.')],

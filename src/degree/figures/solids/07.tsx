@@ -1,6 +1,18 @@
-import {drawing,label,path,rect,circle,span,axis,hatch,ink,gray,wash,red,inside,type Figures} from '../Ink'
+import {drawing,label,path,rect,circle,span,axis,hatch,ink,gray,wash,red,inside,arrow,paper,type Figures} from '../Ink'
 
 export default {
+  'problem-3':drawing('Two rows on one interface',
+    'Plan view of two aligned rows of connectors, one connector per row in each pitch s. The joint transfers a total of 72 N per millimeter of length. Each connector has a shear limit of 1.8 kN.',213,<>
+    {rect(27,79,366,89,wash)}
+    {axis(15,102,403,102)}{axis(15,145,403,145)}
+    {circle(61,102,8,paper)}{circle(160,102,8,paper)}{circle(259,102,8,paper)}{circle(358,102,8,paper)}
+    {circle(61,145,8,paper)}{circle(160,145,8,paper)}{circle(259,145,8,paper)}{circle(358,145,8,paper)}
+    {span(160,259,43,91,'Pitch s')}
+    {path('M110.5 68V178M209.5 68V178',1,inside,'none','5 4')}
+    {arrow(42,60,126,60,red)}
+    {label(34,42,'72 N/mm',red,'start',15)}
+    {label(210,203,'Limit per connector 1.8 kN',gray)}
+  </>),
   'example-1':drawing('A line above the neutral axis',
     'End view of a 50 mm wide, 120 mm deep rectangular beam. A second horizontal line marks the level 30 mm above the neutral axis where a shear reading is wanted. The specified shear magnitude is 8 kN.',316,<>
     {rect(135,38,100,240,wash,ink)}

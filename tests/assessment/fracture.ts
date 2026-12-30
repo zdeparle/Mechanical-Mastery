@@ -33,7 +33,14 @@ verify('fracture',b,[
  N((.012-720/180000)*5e5),N(I(a=>1/(2e-11*(100*Math.sqrt(Math.PI*a))**4),.002,R(a=>100*Math.sqrt(Math.PI*a)-12,.002,.005))),
  C(3,'Independent bracket and specimen measurements discriminate the two motions.'),
  N(15600/(20*6-7*6)),N(R(r=>36/sqrt(2*PI*r/1000)-480,.1,2)),
- C(2,'For fixed counts and denominators the index is invariant to permutations.'),
+ C(
+   ((d) => d('LHHL', 2.5) > d('HLLH', 2.5) && d('LHHL', 4) === d('HLLH', 4))((s: string, n: number) =>
+     [...s].reduce((u, c, i) => u + Math.max(0, Math.min(1, n - i)) * (c === 'H' ? 4 : 1), 0)
+   )
+     ? 2
+     : -1,
+   'Scale damage by 8000. The first two cycles contribute five in each history. The partial cycles add one half to A and two to B. Both finish at ten.'
+ ),
  N(R(s=>s*(1-100/500)-90*(1+.6*(2-1)),0,300)),
 ])
 let vote=0

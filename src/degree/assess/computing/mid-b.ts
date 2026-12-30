@@ -143,20 +143,20 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A sampled signal toggles between active and idle. The state at each timestamp applies from that time until the next timestamp. For the complete interval 0 ≤ t < 50 ms, find the total active duration. A value of 1 means active. The last row marks the end of the observation.',
-      math:String.raw`\begin{array}{c|rrrrrr}t\ (\mathrm{ms})&0&4&15&20&41&50\\s&0&1&0&1&1&0\end{array}`,
-      label:'Active duration', unit:'ms', value:41, abs:0.05,
+      prompt:'A sampled signal toggles between active and idle. The state at each timestamp applies from that time until the next timestamp. For the complete interval 0 ≤ t < 45 ms, find the total active duration. A value of 1 means active. The final column marks the end of observation.',
+      math:String.raw`\begin{array}{c|rrrrrr}t\ (\mathrm{ms})&0&4&15&20&38&45\\s&0&1&0&1&1&0\end{array}`,
+      label:'Active duration', unit:'ms', value:36, abs:0.05,
       slips:[
-        {value:30,feedback:'Thirty milliseconds can result from equal weighting or assigning each gap to the right endpoint. Use actual widths and left states together.'},
-        {value:32,feedback:'The final 9 ms interval begins in the active state. The last zero marks the end of observation.'},
+        {value:27,feedback:'Twenty-seven milliseconds can result from equal weighting or assigning each gap to the right endpoint. Use actual widths and left states together.'},
+        {value:29,feedback:'The final 7 ms interval begins in the active state. The last zero marks the end of observation.'},
       ],
       hint:'Pair each interval width with the state at its left endpoint. Do not add a duration for the endpoint itself.',
       solution:[
-        {text:'The timestamp differences in milliseconds are 4, 11, 5, 21 and 9. Active intervals begin at 4, 20 and 41 ms.',math:String.raw`D=0(4)+1(11)+0(5)+1(21)+1(9)=41\ \mathrm{ms}`},
+        {text:'The timestamp differences in milliseconds are 4, 11, 5, 18 and 7. Active intervals begin at 4, 20 and 38 ms.',math:String.raw`D=0(4)+1(11)+0(5)+1(18)+1(7)=36\ \mathrm{ms}`},
         {text:'The final recorded zero is outside any interval of positive observed duration. It contributes nothing.'},
-        {text:'Use one fewer step than the number of timestamps.',program:{source:'time = [0, 4, 15, 20, 41, 50]\nstate = [0, 1, 0, 1, 1, 0]\nactive = 0\nfor i in range(len(time) - 1):\n    active += state[i] * (time[i+1] - time[i])\nprint(active)',output:'41',explain:'Using state[i+1] would assign the state at the right to the preceding interval.'}},
+        {text:'Use one fewer step than the number of timestamps.',program:{source:'time = [0, 4, 15, 20, 38, 45]\nstate = [0, 1, 0, 1, 1, 0]\nactive = 0\nfor i in range(len(time) - 1):\n    active += state[i] * (time[i+1] - time[i])\nprint(active)',output:'36',explain:'Using state[i+1] would assign the state at the right to the preceding interval.'}},
       ],
-      check:'The idle intervals total 4 + 5 = 9 ms. Their sum with active time recovers all 50 ms.',
+      check:'The idle intervals total 4 + 5 = 9 ms. Their sum with active time recovers all 45 ms.',
     }},
     {week:'04',task:{
       kind:'choice',

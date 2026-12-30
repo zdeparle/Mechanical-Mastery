@@ -124,6 +124,61 @@ main[data-volume] :is(.head-rule,.ruled-row){border-top-color:var(--rule)}
 main[data-volume] .degree-spread>aside.head-rule{border-top:3px solid var(--print)}
 main[data-volume] :is(.degree-spread>.head-rule,.degree-spread>.flow>.head-rule:first-child){border-top-color:var(--print)}
 main[data-volume] .actions{row-gap:.34rem}
+/* Set the question in the book's reading face. The running head, folio
+   and question index can be found without scanning a long prompt. */
+main[data-volume] .degree.problem .answer-body{gap:clamp(1rem,1.55vw,1.4rem);min-width:0}
+main[data-volume] .degree.problem .exam-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.7rem 1.5rem;max-width:none;padding-block:.75rem .82rem;
+  border-top:3px solid var(--print);border-bottom:1px solid var(--rule);
+  font:var(--strong) clamp(1.32rem,1.78vw,1.6rem)/1.14 var(--heading);
+  letter-spacing:var(--heading-gap);text-wrap:balance
+}
+main[data-volume] .degree.problem .exam-index{
+  flex:none;display:flex;align-items:baseline;gap:.3em;
+  color:var(--print);font:570 .92rem/1 var(--sans);
+  font-variant-numeric:tabular-nums;letter-spacing:0
+}
+main[data-volume] .exam-index b{font:700 1.72rem/1 var(--heading);letter-spacing:-.03em}
+main[data-volume] .exam-stem{display:grid;gap:.61em;font:clamp(1.1rem,1.54vw,1.35rem)/1.44 var(--body)}
+main[data-volume] .exam-stem p{max-width:64ch;font:inherit;overflow-wrap:anywhere;text-wrap:pretty}
+main[data-volume] :is(.exam-stem,.reader,.static-course) .quantity,.study-print .quantity{white-space:nowrap}
+main[data-volume] .reader .exam-stem{font-size:1.14rem}
+main[data-volume] .degree .paper-index{align-self:start;min-width:0;border-top:3px solid var(--print);padding-top:1rem}
+main[data-volume] .degree .paper-index .marker-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:.16rem 0 .4rem;gap:.4rem
+}
+main[data-volume] .degree .paper-index .marker-grid[data-length="12"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+main[data-volume] .degree .paper-index .marker{
+  font:550 1rem/1.15 var(--sans);font-variant-numeric:tabular-nums;padding:0 .08em
+}
+main[data-volume] .degree .marker[aria-current]{
+  background:var(--print);border-color:var(--print);color:var(--paper);font-weight:750
+}
+main[data-volume] .degree .marker[aria-current] svg{color:inherit}
+main[data-volume] .degree .marker:not([aria-current]):hover{border-color:var(--print);background:var(--panel)}
+@media(max-width:1020px){
+  main[data-volume] .degree.problem .exam-heading{gap:.6rem .85rem}
+  main[data-volume] .degree .paper-index .marker-grid{gap:.3rem}
+  main[data-volume] .degree .paper-index .marker{font-size:.93rem}
+}
+@media(max-width:600px){
+  main[data-volume] .degree.problem .exam-heading{font-size:1.14rem;font-weight:650;line-height:1.22}
+  main[data-volume] .degree.problem .exam-index{font-size:.82rem}
+  main[data-volume] .exam-index b{font-size:1.3rem}
+  main[data-volume] .exam-index .index-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  main[data-volume] .degree.problem .exam-stem{font-size:1.11rem;line-height:1.41}
+}
+@media(forced-colors:active){
+  main[data-volume] .degree .marker[aria-current]{outline:2px solid Highlight;outline-offset:-4px}
+}
+main[data-volume] .exam-reading{
+  padding-block:1.15rem .25rem;border-top:1px solid var(--rule);
+  font:1.04rem/1.52 var(--body)
+}
+main[data-volume] .exam-reading .mini{color:var(--print)}
+main[data-volume] .exam-reading cite{font:610 italic 1.08rem/1.4 var(--serif)}
+main[data-volume] .exam-reading a{justify-self:start;min-height:2.75rem;padding-block:.5rem}
 main[data-volume] .eyebrow{color:var(--print);font:650 .83rem/1.4 var(--sans);letter-spacing:.075em}
 main[data-volume] .primary{background:var(--print);border-color:var(--print);color:var(--paper)}
 main[data-volume] .primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--paper)}

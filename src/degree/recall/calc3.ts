@@ -12,9 +12,9 @@ export default [
           text("Dot the force with that direction to obtain (−16 − 5 + 6)/3 = −5 N."),
         ], "The magnitude is smaller than the total force. Reversing the axis would give +5 N.",
         [[-15, "The dot product with the unnormalized direction is −15. Divide by the direction length to get a component."]]),
-      decide("A camera reports a signed displacement along a line and the corresponding vector projection in space. The engineer reverses the positive direction of that line. What changes for the same physical displacement?", [
-          ["The scalar stays fixed and the projection reverses.","The unit direction in the dot product reverses, changing the scalar sign."],
-          ["Both the scalar and vector reverse.","The vector includes a second factor of the unit direction."],
+      decide("A camera reports a nonzero signed component of a displacement along a line and the corresponding vector projection in space. The engineer reverses the positive direction of that line. What changes for the same physical displacement?", [
+          ["The scalar stays fixed and the projection reverses.","The dot product contains the unit direction once. Reversal negates that nonzero component."],
+          ["Both the scalar and vector reverse.","The scalar changes sign, but multiplying it by the reversed unit direction restores the original vector."],
           ["The scalar changes sign and the vector stays fixed.","The two sign changes cancel when reconstructing the vector."],
         ], 2, "Write the vector projection as a scalar times the unit direction.", [
           text("If u is the unit direction, the signed component is d · u. Replacing u by −u negates that number."),
@@ -232,14 +232,14 @@ export default [
           text("A positive traversal gives 5 × 12 = 60. Clockwise traversal reverses the sign, giving −60."),
         ], "Along a rectangle starting at the origin and rising first, the top and right edges contribute −36 and −24.",
         [[60, "This is the counterclockwise circulation. Reversing the traversal negates a vector line integral."]]),
-      decide("A smooth field has constant positive scalar curl throughout a planar annular region. To compute its area integral using the two bounding circles, which traversal is positive for the annulus?", [
-          ["Both counterclockwise","The inner boundary would leave the annulus on the walker’s right."],
-          ["Outer counterclockwise, inner clockwise","The region lies to the left throughout both traversals."],
-          ["Outer clockwise, inner counterclockwise","Both signs are reversed relative to the positive orientation."],
-        ], 1, "Stand on each circle facing in the proposed direction and locate the retained material.", [
-          text("A positively oriented outer loop encloses the full disk counterclockwise."),
-          text("The hole is excluded. Its boundary must run clockwise so that the retained ring remains to the left."),
-        ], "For a constant curl defined on the entire disk, the result is proportional to outer disk area minus inner disk area."),
+      decide("A smooth planar field is defined on and near a closed annulus. A probe records circulation once clockwise around each circle, giving −19 on the outer circle and −4 on the inner one. Using dimensionless coordinates and positive curl for counterclockwise rotation, what is the area integral of scalar curl over the annulus?", [
+          ["+23","Reversing both records counts the hole with the wrong orientation. The inner record already leaves the annulus on the left."],
+          ["+15","Reverse the outer record alone. The positively oriented circulation is 19 − 4."],
+          ["−15","This gives the circulation with the annulus on the right. Reverse the orientation of that entire boundary."],
+        ], 1, "Walk each circle with the retained region on your left. Which record needs a sign change?", [
+          text("Green’s theorem uses the outer circle counterclockwise and the inner circle clockwise. The probe traversed both clockwise."),
+          text("The outer contribution becomes +19. Keep the inner contribution of −4 and add to obtain +15."),
+        ], "Adding an equal clockwise circulation to both records would cancel in this difference. The field inside the hole need not be known."),
     ]
   },
   {

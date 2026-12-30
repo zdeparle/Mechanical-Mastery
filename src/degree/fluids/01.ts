@@ -54,7 +54,7 @@ export default {
     num('A no-slip film of viscosity 0.060 Pa·s fills a uniform 0.50 mm gap. The upper plate translates at 0.40 m/s. The lower plate is fixed. Assume steady linear shear. Find the shear stress magnitude.','Wall stress','Pa',48,.01,'The velocity difference spans the full gap.',[
       t('The gradient is 0.40/0.00050 = 800 s⁻¹. Multiplying by 0.060 Pa·s gives 48 Pa.')],
       'A stress calculation needs no plate area.',[[.048,'Check the millimetre conversion on the gap.']]),
-    decide('A slide moves at fixed speed over a stationary plate. The liquid film is Newtonian, with no slip or imposed pressure gradient. At steady state, what happens to the drive power if only the uniform gap is halved?',[
+    decide('A slide moves at constant speed over a stationary plate. A Newtonian liquid fills the uniform gap. Assume steady, fully developed laminar flow, no slip and no pressure gradient or body force along the plates. What happens to the drive power if only the gap is halved?',[
       ['It halves.','A thinner film produces a steeper gradient.'],['It doubles.','At constant speed the doubled shear force doubles the power.'],['It quadruples.','The squared factor belongs to speed in this model.']],1,'Start with power as force times speed.',[
       t('Power is μAU²/h. Only h changes, giving a factor of two.')],
       'Holding the force fixed instead would pose a different problem.')

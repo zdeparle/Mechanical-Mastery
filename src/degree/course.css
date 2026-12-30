@@ -41,6 +41,16 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .reader :is(p,li,label){line-height:1.6}
 .reader .steps-reading,.steps-reading>div{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1em}
 .reader .steps-reading p,.reader li,.reader section>p{max-width:68ch;text-wrap:pretty}
+/* Both lines retain their own relation and the author's punctuation. */
+.equation .relation-line{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+  width:max-content;max-width:100%;min-width:min-content;column-gap:1.8em;row-gap:.54em;
+  margin:.56em auto
+}
+.equation .relation-line .katex-display{margin:0;flex:none}
+@media print{
+  .equation .relation-line{break-inside:avoid;gap:.36em 1.22em}
+}
 .reader .equation{max-width:100%;padding:.25em 0 .5em}
 .reader .equation .katex-display{width:max-content;margin:.45rem auto;max-width:none}
 .reader .equation .katex{font-size:1.18em}

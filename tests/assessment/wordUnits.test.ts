@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {beforeRevision} from './issueHistory'
 import assert from 'node:assert/strict'
 import {papers} from '../../src/degree/papers'
 import {begin,resolvePaper,resultFor,sealedAt,syntax,paperKey,handInKey} from '../../src/degree/paper'
@@ -29,9 +30,11 @@ test('written units travel with the published scoring contract and leave older a
   for(const {id,before,after,slots,examples} of changes){
     const [course,form]=id.split('/')
     const a=papers.find(e=>e.edition===before)
-    const b=resolvePaper(papers,course,form,null)
+    const live=resolvePaper(papers,course,form,null)
+    assert(live,id)
+    const b=beforeRevision(live)
     assert(a&&!a.current&&a.course===course&&a.id===form)
-    assert(b&&b.current&&b.edition===after,id)
+    assert.equal(b.edition,after,id)
     assert.equal(new Set(slots).size,slots.length)
     assert.equal(resolvePaper(legacy,course,form,'missing-attempt'),undefined)
     assert.equal(slots.length,examples.length)
@@ -82,7 +85,7 @@ test('written units travel with the published scoring contract and leave older a
 
 async function numeric(id:string,slot:number){
   const [course,form]=id.split('/')
-  const p=resolvePaper(papers,course,form,null)!
+  const p=beforeRevision(resolvePaper(papers,course,form,null)!)
   const q=(await p.read()).questions[slot-1].task
   assert(q.kind==='number')
   return q

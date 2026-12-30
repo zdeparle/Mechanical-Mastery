@@ -22,20 +22,20 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A vertical surface warmer than still air produces an upward buoyant boundary layer. An externally driven parallel stream can be directed either upward or downward at the same speed. A screening calculation gives |Ri| near one for both. Which interpretation is justified?',
+      prompt:'A vertical wall is cooler than an air stream flowing parallel to it. Density increases on cooling, and the magnitude of the Richardson number is near one for either flow direction at the same speed. What can be inferred about upward flow and downward flow before choosing a mixed convection correlation?',
       correct:0,
       options:[
-        {text:'Allow different rates. Buoyancy assists the upward stream and opposes the downward stream.',feedback:'The magnitude only establishes comparable forcing scales. It does not encode the relative direction.'},
-        {text:'Use equal rates. Matching speed gives the two boundary layers the same Reynolds number.',feedback:'At comparable buoyant and forced scales the orientation relative to gravity matters.'},
-        {text:'Set the downward rate to zero. The opposing contributions cancel at unit Richardson number.',feedback:'The ratio compares scales. It is not an exact pointwise cancellation of velocity or heat flux.'},
-        {text:'Use free convection for both rates. Heating a vertical plate makes buoyancy the dominant force.',feedback:'The imposed stream has comparable strength according to the given screen.'},
+        {text:'Upward flow opposes buoyancy. The heat rate need not vanish.',feedback:'The denser air next to the wall tends to descend. Opposing motion alters the boundary layer without imposing zero heat flux.'},
+        {text:'Upward flow opposes buoyancy. The heat rate must vanish at unit magnitude of Ri.',feedback:'A ratio of momentum scales gives no cancellation rule for heat flux. Even a stagnant layer can conduct heat.'},
+        {text:'Downward flow opposes buoyancy. The heat rate need not vanish.',feedback:'Cooling makes the near-wall air denser. Its natural direction is downward, so a downward stream assists it.'},
+        {text:'Neither direction matters. Equal speed fixes the same heat rate in both cases.',feedback:'Equal speed gives equal Reynolds number, but the buoyant acceleration relative to the imposed flow changes sign.'},
       ],
-      hint:'Compare each stream direction with the motion expected from buoyancy alone.',
+      hint:'Follow a small parcel cooled at the wall. Then separate the comparison of momentum scales from any conclusion about the temperature gradient.',
       solution:[
-        {text:'Heating reduces the adjacent air density in the stated model. Buoyancy drives it upward along the plate. The externally driven flow can add to or oppose this direction.',math:String.raw`|Ri|=g\beta|\Delta T|L/V^2`},
-        {text:'Squaring V erases its sign. At comparable forcing scales, select evidence or correlations accounting for aiding and opposing configurations.'},
+        {text:'At the same pressure, cooled air is denser than the outer stream. Its buoyant motion is downward, assisting downward flow and opposing upward flow.'},
+        {text:'A Richardson number of order one calls for both effects in the momentum balance. It cannot determine the wall temperature gradient, which sets the heat flux.',math:String.raw`|Ri|=\frac{|Gr|}{Re^2}\sim 1,\qquad q''_w=-k\left.\frac{\partial T}{\partial n}\right|_w`},
       ],
-      check:'Reversing the fan in otherwise matched trials directly tests the direction effect.',
+      check:'A wall-normal temperature gradient can persist even where streamwise velocity is zero. Flow reversal alone supplies no numerical heat rate.',
     }},
     {week:'10',task:{
       kind:'number',
@@ -326,7 +326,7 @@ export default {
         {text:'The maximum case reading is 62 °C and the largest through-path rate is 32 W.',math:String.raw`T_{j,\max}=62+32R_{jc}`},
         {text:'Limit the internal rise to the remaining 23 K margin.',math:String.raw`R_{jc,\max}=(85-62)/32=0.71875\ \mathrm{K/W}`},
       ],
-      check:'At that resistance the simultaneous upper extremes reach exactly 85 °C. The result relies on the assumed heat path and bounded data.',
+      check:'At 0.71875 K/W the simultaneous upper extremes reach exactly 85 °C. A reported approximation of 0.719 K/W would put the modeled junction at 85.008 °C. Use the unrounded bound to judge a proposed setting.',
     }},
   ],
 } satisfies Assessment

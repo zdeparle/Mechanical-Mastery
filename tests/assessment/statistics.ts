@@ -28,7 +28,7 @@ verify('Statistics',a,[
 const pos=[-3,1,1,5]
 const T=PI/6
 verify('Statistics',b,[
- C(3,'Scatter concerns the random term. A nonzero mean error can persist at the stated torque.'),
+ C(3,'Corrected results must be 20 and 80 at both endpoints. Only subtracting 2 from A and dividing B by 1.10 satisfies all four values.'),
  N(100*380/(380+576)),
  N(sum([3,4,5,6].map(k=>(k-2)*choose(6,k)*.15**k*.85**(6-k)))),
  N(100*I(t=>2*t/250000*exp(-t*t/250000),400,500)/exp(-.25)),
@@ -45,14 +45,14 @@ verify('Statistics',b,[
 const [intercept,slope]=solve([12,60,1],[60,390,8])
 verify('Statistics',c,[
  N(100*rounded(normal(18-1.645-16),4)),
- C(0,'The motor is the independently sampled unit and each contributes one difference.'),
+ C(0,'The target is the mean of 18 independent contrasts. The two means from each motor can covary, and different repeat counts preclude pooling as an equal-motor estimator.'),
  N(2.34+.35*(2.34-2.10)/.40),
  N((.20-.075)**2/(.15*.85*(1/120+1/80))),
  N(21+2.228*.60*sqrt(1+intercept+8*slope)),
  C(1,'Taking the covariance of the two group-dependent rates yields a positive multiple of the product of their increases.'),
- N(solve([10,4,26],[4,5,7])[0]),
+ N(solve([10/4,4/2,25/2],[4/2,5,7])[0]),
  N(100*sum(counts.slice(1,18).map(k=>exp(-.6)*.6**k/facts(k)))),
- C(3,'Batch deviations are independent by model and supplier intercepts induce covariance within each supplier.'),
+ C(3,'Variances of pair differences are 2 within a batch and 10 across batches of a supplier. Each reading has variance 14, hence covariances 13 and 9.'),
  N((24+20-16-18)/2),
  N(I(v=>12/v,2,5)/3),
  C(2,'A size-.05 null is not rejected. Values above the positive assembly tolerance remain in the interval.'),

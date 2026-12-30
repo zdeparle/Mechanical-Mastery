@@ -1190,5 +1190,401 @@
         ]
       }
     ]
+  },
+  {
+    "course": "computing",
+    "week": "03",
+    "anchor": 2,
+    "edition": "38900ae35d9e",
+    "reason": "This version accepted a rounded boundary. The new question requires a value that satisfies the stated limit exactly.",
+    "checks": [
+      {
+        "prompt": "A gauge reports 26.064 mm. The true length must lie between 25.95 and 26.10 mm inclusive. What is the largest symmetric hard error bound around this reading that still guarantees compliance? Treat all decimals as exact.",
+        "label": "Maximum bound",
+        "unit": "mm"
+      },
+      {
+        "prompt": "A batch rule accepts a true mass from 498 to 502 g inclusive. An instrument reads 503 g with a hard error bound of ±1 g. What can the program conclude for this item?",
+        "options": [
+          "Reject because the reading exceeds 502 g.",
+          "Accept because the error interval touches 502 g.",
+          "The reading leaves the decision open."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "statics",
+    "week": "04",
+    "anchor": 4,
+    "edition": "a97cf9276560",
+    "reason": "This version accepted a rounded boundary. The new question requires a value that satisfies the stated limit exactly.",
+    "checks": [
+      {
+        "prompt": "A horizontal bench rests freely on pads at x = 0 and x = 1.2 m. The bench weighs 240 N acting at x = 0.50 m. A downward point load P is added at x = 1.50 m. The pads can push upward only. Find the largest P admitting static equilibrium, including a just-unloaded pad.",
+        "label": "Limiting load",
+        "unit": "N"
+      },
+      {
+        "prompt": "A rigid plank rests freely on two narrow pads beneath it. After including its own weight, the combined downward load acts strictly to the left of both pads. No other support or couple acts. Can both contacts sustain a static rest?",
+        "options": [
+          "Yes, with greater compression at the right pad.",
+          "No, the right pad would have to pull down.",
+          "Yes, if the right reaction is exactly zero."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "heat",
+    "week": "03",
+    "anchor": 2,
+    "edition": "ec606b51b963",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A very wide slab of full thickness 2L generates heat uniformly at rate q per unit volume. Both faces are at the same fixed temperature. In steady one-dimensional conduction, what heat flux leaves each face?",
+        "options": [
+          "qL",
+          "2qL",
+          "qL/2"
+        ]
+      },
+      {
+        "prompt": "A wide wall 30 mm thick generates heat at 4.0 MW/m³. Both faces stay at 45 °C. Conductivity is 15 W/(m·K). For steady one-dimensional conduction with constant properties, find the center temperature.",
+        "label": "Center temperature",
+        "unit": "°C"
+      }
+    ]
+  },
+  {
+    "course": "computing",
+    "week": "13",
+    "anchor": 3,
+    "edition": "ced4e0f1d8d8",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "Four reserved calibration readings have measured-minus-predicted residuals of −3, −1, +1 and +3 N. Find the root mean square residual over these four readings. Use no parameter-count correction.",
+        "label": "Residual magnitude",
+        "unit": "N"
+      },
+      {
+        "prompt": "Two temperature models have the same zero mean residual on a reserved run. One has residuals consistently positive during warming and negative during cooling. What should the analyst do before using it in both directions?",
+        "options": [
+          "Examine errors by direction and compare their magnitudes.",
+          "Accept both as equally accurate.",
+          "Add a single offset equal to the mean residual."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "graphics",
+    "week": "03",
+    "anchor": 2,
+    "edition": "246a0e6e2302",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A sectional view shows a counterbore floor 7.4 mm below the top face. A 1.2 mm spacer supports a 6.6 mm tall screw head on that floor. With rigid flat parts and no other layers, what is the signed height of the head above the top face? Use positive for protrusion.",
+        "label": "Head height",
+        "unit": "mm"
+      },
+      {
+        "prompt": "A plug rests on the flat shoulder of a stepped hole. Its top is flush with the part face. A revision deepens only the narrower passage below the shoulder. The plug never touches its bottom. How does the plug top move?",
+        "options": [
+          "It stays flush.",
+          "It recedes by the added depth.",
+          "It rises because the remaining wall is thinner."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "graphics",
+    "week": "13",
+    "anchor": 3,
+    "edition": "d3dbd91d962f",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A probe repeats the same dimension 25 times under stable conditions. The readings are independent with sample standard deviation 15 µm. Estimate the standard uncertainty of the mean from repeatability alone.",
+        "label": "Standard uncertainty",
+        "unit": "µm"
+      },
+      {
+        "prompt": "Every reading in one inspection run shares the same unknown probe zero offset. Independent repeatability noise is also present. What improves if the team averages more readings at the same setting?",
+        "options": [
+          "Both uncertainty contributions fall with the square root of the count.",
+          "Only the zero-offset contribution falls.",
+          "Only the contribution from independent noise falls."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "calc3",
+    "week": "01",
+    "anchor": 1,
+    "edition": "423a9c75bc40",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A load cell’s positive axis points from A = (2, 1, 4) to B = (4, 0, 6) in a common Cartesian frame. A force (−8, 5, 3) N acts on the cell. What signed axial component should it report?",
+        "label": "Component",
+        "unit": "N"
+      },
+      {
+        "prompt": "A camera reports a signed displacement along a line and the corresponding vector projection in space. The engineer reverses the positive direction of that line. What changes for the same physical displacement?",
+        "options": [
+          "The scalar stays fixed and the projection reverses.",
+          "Both the scalar and vector reverse.",
+          "The scalar changes sign and the vector stays fixed."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "calc3",
+    "week": "12",
+    "anchor": 2,
+    "edition": "de615187356e",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A planar field is F = (−3y, 2x). A rectangle of width 4 and height 3 is traversed once clockwise. In dimensionless coordinates, find the signed circulation.",
+        "label": "Circulation",
+        "unit": ""
+      },
+      {
+        "prompt": "A smooth field has constant positive scalar curl throughout a planar annular region. To compute its area integral using the two bounding circles, which traversal is positive for the annulus?",
+        "options": [
+          "Both counterclockwise",
+          "Outer counterclockwise, inner clockwise",
+          "Outer clockwise, inner counterclockwise"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "linear",
+    "week": "09",
+    "anchor": 2,
+    "edition": "75f62edee4c5",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A straight-line fit includes an intercept and a slope. The x values are 0, 1 and 2. Which nonzero residual vector could remain after ordinary unweighted least squares?",
+        "options": [
+          "(1, −2, 1)",
+          "(1, 0, −1)",
+          "(0, −2, 1)"
+        ]
+      },
+      {
+        "prompt": "An instrument is modeled by y = gx with no intercept. Its dimensionless observations are (x, y) = (1, 5), (2, 6) and (3, 9). Find the unweighted least-squares gain.",
+        "label": "Gain",
+        "unit": ""
+      }
+    ]
+  },
+  {
+    "course": "chemistry",
+    "week": "07",
+    "anchor": 3,
+    "edition": "cf834db4de77",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A 0.50 kg solid starts 10 K below its melting point. Its specific heat is 2 kJ/(kg·K) and latent heat of fusion is 160 kJ/kg. At constant pressure it receives 34 kJ with no loss. Assume equilibrium and no other transitions. What percentage of the original mass melts?",
+        "label": "Melted fraction",
+        "unit": "%"
+      },
+      {
+        "prompt": "A pure substance is part liquid and part solid in equilibrium at fixed pressure. A small amount of heat is removed, leaving both phases present. Which change follows for positive latent heat of fusion?",
+        "options": [
+          "The liquid fraction increases at constant temperature.",
+          "The solid fraction increases at constant temperature.",
+          "Both phases cool with unchanged proportions."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "chemistry",
+    "week": "08",
+    "anchor": 3,
+    "edition": "ad84b52c832b",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A well-mixed tank contains a dissolved nonvolatile salt. One quarter of the solution is drained without replacement and no salt precipitates. What happens immediately to the remaining concentration in mol/L?",
+        "options": [
+          "It remains unchanged.",
+          "It falls by one quarter.",
+          "It rises by one third."
+        ]
+      },
+      {
+        "prompt": "A well-mixed 20 L tank holds 0.60 mol/L of dissolved salt. Remove 5 L, replace it with pure water to 20 L and mix. Repeat the same withdrawal and refill once more. Assume no reaction or precipitation. Find the final concentration.",
+        "label": "Concentration",
+        "unit": "mol/L"
+      }
+    ]
+  },
+  {
+    "course": "chemistry",
+    "week": "12",
+    "anchor": 2,
+    "edition": "21d293c5a533",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A reaction has ΔH° > 0 and ΔS° > 0, treated as constant over the temperature range of interest. At a temperature above ΔH°/ΔS°, which conclusion is justified without a reaction quotient?",
+        "options": [
+          "The forward rate must be rapid.",
+          "Every possible mixture favors the forward reaction.",
+          "The standard reaction Gibbs energy is negative."
+        ]
+      },
+      {
+        "prompt": "A model reaction has ΔH° = −36 kJ/mol and ΔS° = −90 J/(mol·K), constant over the temperature interval. At what positive absolute temperature does ΔG° vanish?",
+        "label": "Crossover temperature",
+        "unit": "K"
+      }
+    ]
+  },
+  {
+    "course": "chemistry",
+    "week": "14",
+    "anchor": 2,
+    "edition": "3d47df16305b",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A monatomic cubic unit cell contains atoms at all eight corners and at the centers of all six faces, with no other occupied sites. How many whole atoms does one cell contribute to the bulk count?",
+        "options": [
+          "Seven",
+          "Four",
+          "Fourteen"
+        ]
+      },
+      {
+        "prompt": "A model cubic crystal has one atom at each corner and one at the body center. Its edge is 0.300 nm. Use molar mass 48.6 g/mol and 6.00 × 10²³ atoms/mol. Find the ideal density in g/cm³.",
+        "label": "Density",
+        "unit": "g/cm³"
+      }
+    ]
+  },
+  {
+    "course": "physics2",
+    "week": "14",
+    "anchor": 4,
+    "edition": "20027bec4fc7",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A stage crosses an ideal sinusoidal scale with spatial period 40 µm at constant speed 0.30 m/s. A uniform sampler must take five readings per cycle. What sampling rate meets that exact ratio?",
+        "label": "Sampling rate",
+        "unit": "kHz"
+      },
+      {
+        "prompt": "A moving periodic scale produces a single sinusoidal detector signal. A uniform logger takes exactly two samples per cycle, with unknown start phase and no noise. Can the recorded samples all be zero despite nonzero amplitude?",
+        "options": [
+          "No, two samples always give the peak and trough.",
+          "Yes, the logger could sample every zero crossing.",
+          "No, a nonzero sinusoid cannot stay zero over a cycle."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "solids",
+    "week": "05",
+    "anchor": 4,
+    "edition": "6e30a11e71dd",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "Two circular shaft segments in series have internal torques +60 and −40 N·m measured with one common sign convention. The respective lengths are 0.30 and 0.40 m, and the torsional rigidities GJ are 900 and 1600 N·m². What is the signed rotation of the right end relative to the left?",
+        "label": "Relative rotation",
+        "unit": "mrad"
+      },
+      {
+        "prompt": "Two uniform solid shaft segments of equal length, diameter and material carry equal and opposite nonzero internal torques. A torque is applied at their junction. Which statement describes small elastic torsion?",
+        "options": [
+          "Both segments are unstressed because the end rotations agree.",
+          "End-to-end twist is zero but both segments store energy.",
+          "The end-to-end twist is twice either twist magnitude."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "solids",
+    "week": "10",
+    "anchor": 4,
+    "edition": "99736ac3963e",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "The two in-plane principal stresses at a free surface are +70 and +40 MPa. Assume plane stress. Which principal pair controls the absolute maximum shear stress?",
+        "options": [
+          "+70 and 0 MPa",
+          "+70 and +40 MPa",
+          "+40 and 0 MPa"
+        ]
+      },
+      {
+        "prompt": "The in-plane principal stresses in a thin plate are −110 and −50 MPa, with plane stress at the point of interest. Find the absolute maximum shear stress over all planes.",
+        "label": "Maximum shear stress",
+        "unit": "MPa"
+      }
+    ]
+  },
+  {
+    "course": "solids",
+    "week": "14",
+    "anchor": 4,
+    "edition": "0a4a1205dfdb",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "An ideal slender column can buckle in two independent planes. Plane B has four times the bending stiffness of A and twice its effective length. Both follow elastic Euler behavior. Which critical load is lower?",
+        "options": [
+          "A, because its bending stiffness is smaller.",
+          "The two loads are equal.",
+          "B, because its effective length is larger."
+        ]
+      },
+      {
+        "prompt": "For an ideal slender column, the effective length in one plane is 1.50 m with bending stiffness EI = 1350 N·m². In the other plane, effective length is 2.00 m and EI = 2000 N·m². Find the smaller elastic Euler load. Ignore imperfections and material yielding.",
+        "label": "Lower critical load",
+        "unit": "kN"
+      }
+    ]
+  },
+  {
+    "course": "materials",
+    "week": "08",
+    "anchor": 1,
+    "edition": "aac897a27df9",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A tensile machine’s frame stretches along with a uniform specimen. A student divides crosshead travel by the original specimen gauge length, ignoring frame compliance. Assume no slip and all travel is the sum of gauge extension and frame stretch. How is the elastic modulus estimate biased?",
+        "options": [
+          "High, because the frame carries load.",
+          "Low, because the apparent strain is too large.",
+          "Unchanged, because the force is measured correctly."
+        ]
+      },
+      {
+        "prompt": "A uniform elastic coupon has gauge length 80 mm and area 40 mm². At 8 kN the total extension of frame plus gauge is 0.120 mm. The frame compliance is 0.005 mm/kN. Ignore slip and other compliance. Find the specimen modulus.",
+        "label": "Elastic modulus",
+        "unit": "GPa"
+      }
+    ]
   }
 ]

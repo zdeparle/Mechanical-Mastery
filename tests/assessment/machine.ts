@@ -1,3 +1,5 @@
+import {strict as assert} from 'node:assert'
+import {evaluate} from '../../src/degree/mark'
 import a from '../../src/degree/assess/machine/mid-a'
 import b from '../../src/degree/assess/machine/mid-b'
 import c from '../../src/degree/assess/machine/final-a'
@@ -19,7 +21,10 @@ verify('Machine',a,[
  N((g=>{const w=2.60*45/g.reduce((a,[x,y])=>a+x*x+y*y,0);return Math.max(...g.map(([x,y])=>Math.hypot(2.60/4-y*w,x*w)))})([[45,0],[-45,0],[0,30],[0,-30]])),
  C(2,'A minus B varies from −0.6 to +1.2 over the preference interval.'),
  N(R(x=>2+3*x-8,0,5)),
- C(1,'For a fixed stroke the effective stress range is unchanged when both spring forces gain the same preload.'),
+ C(
+   (180 - 60) * 5 + (180 + 60) * 3 === (190 - 100) * 5 + (190 + 100) * 3 && 190 > 185 ? 1 : -1,
+   'Scale U by 1800. Five times the range plus three times the endpoint sum gives 1320 in both cases. The 190 MPa endpoint exceeds 185.'
+ ),
  N(R(angle=>(1.50*angle/360-.025)/(1/180+1/360)-15,0,360)),
  N(R(tau=>tau*4*2*PI*50**2-1500000,0,100))
 ])
@@ -33,7 +38,7 @@ verify('Machine',b,[
  N(720000*hypot(40,60)/(2*I(y=>3*(40**2+y**2),-60,60))),
  N(3*220*2*(7.5*.80)*60*18*2),
  C(1,'The demand is two thirds of the reference allowable while its proportional growth to that boundary is 50 percent.'),
- N(300*1.10**4/1.10**3),
+ N(R(t=>Math.max(t*1.10**3/300/1.10**4-1,t*1.10**3/300/1.25-1),100,600)),
  N(R(t=>Math.min(61-t-14-39-4,(75-61-t)*6-60),0,9)),
  N(((15+.30*14)-(15+.30*2))*1000/(2*60))
 ])
@@ -43,13 +48,16 @@ verify('Machine',c,[
  N((.0015*40**2+.0030*10**2+15*.60**2)/40**2),
  N(solve([1,1,900],[0,320,900*400])[0]),
  C(2,'The periodic trace closes after two one-way moves at a mean equal to the midpoint of symmetric extrema.'),
- N(R(t=>50+.050-2*(12-t/1000)-(25.60-.03)-.55,0,100)),
+ N(Math.max(...counts.filter(b=>[49950,50050].every(a=>[25610,25670].every(c=>[12000-b,12000+b].every(t=>{const g=a-2*t-c;return g>=250&&g<=550})))))),
  N(220/(9400/(4.80*11.7))),
  C(0,'One repeated assembly supplies only one first-use outcome, whereas all first trials on separate units provide independent exposure when sampled correctly.'),
  N(12+12/(1.20**3)),
  C(3,'At constant translational speed and force, load torque scales with radius and speed inversely with radius.'),
  N(R(x=>{const lo=25*x,hi=25*(x+6);return(hi-lo)/360+(hi+lo)/1080-1},0,50)),
- C(0,'With one round locator at the origin the remaining motion is rotation. It creates transverse but no first-order longitudinal motion at the second locator.'),
+ C(
+   Math.atan2(0.08, 200.2) > 0 && Math.abs((50000 * 0.08) / hypot(0.08, 200.2) - 20) < 0.03 ? 0 : -1,
+   'The actual pin direction normalized by its length has positive y-component. The probe’s unit direction is its positive quarter turn, with x-component −0.080/r.'
+ ),
  N(R(f=>f*(30/80+20/50)/200-(1-f)/600,0,1)),
  N(R(b=>Math.hypot(4*Math.sqrt(2),b*Math.sqrt(1.5),2*Math.sqrt(2.5))/Math.sqrt(8)-3,0,8)),
  C(2,'The minimum and maximum clamp bounds are monotone in retained preload, with opposite implications for slip and bolt margin.'),
@@ -64,7 +72,10 @@ verify('Machine',d,[
  N(R(n=>3*.24*I(r=>r*n/(.085-.045),.045,.085)-63,0,5000)),
  N(R(t=>4.8*t*t/4-.30,0,5)),
  N(.75*(I(w=>.080*w,30,90)-24)),
- C(3,'Axial reaction forces can be self-equilibrated. External loads do not reveal internal interference.'),
+ C(
+   Math.abs(40 * solve([1, 1, 15], [40, -120, 0])[0] - 450) < 1e-8 ? 3 : -1,
+   'The two displacements sum to 15 μm and balance under the stiffness-weighted force equation. Solving gives equal 450 N force magnitudes.'
+ ),
  N(R(l=>Math.max(Math.abs(45+80*l),Math.abs(45-80*l))-165,0,5)),
  N(hypot(6-.75*6,6*sqrt(1-.75**2),4)),
  C(2,'The force is fixed so the torsional load per coil is fixed. Elastic displacement adds over the active coils.'),
@@ -81,3 +92,22 @@ verify('Machine',d,[
  N(R(c=>1e6*(c/2.8)**3-12000*30*900,0,100)),
  N(R(x=>{const f=25*x+50;return(520+f)/(520-f)-2.25},0,16))
 ])
+
+{
+  // Preserve the earlier 35 µm proof in the historical amendment test.
+  // This off-center drawing has its own hard boundary on the active paper.
+  const q=c.questions[5].task
+  assert(q.kind==='number'&&q.context==='length limit'&&q.abs===0&&q.unit==='μm')
+  const permitted=(nm:number)=>
+    360_000-(50_000+2*nm+30_000)>=250_000&&
+    360_000+(50_000+2*nm+30_000)<=550_000
+  assert(permitted(15_000)&&!permitted(15_001)&&!permitted(15_020))
+  assert.equal(q.value,15)
+  for(const answer of ['15','15 μm','15 µm','15000 nm','0.015 mm','1.5e-5 m']){
+    assert.equal(evaluate(q,answer).state,'correct',answer)
+  }
+  for(const other of ['15.02 μm','15001 nm','14999 nm','15000.00000000000001 nm','35 μm']){
+    assert.equal(evaluate(q,other).state,'miss',other)
+  }
+  assert.equal(evaluate(q,'15000 Hz').state,'invalid')
+}

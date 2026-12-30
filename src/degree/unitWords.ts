@@ -46,7 +46,7 @@ function vocabulary(field:Field){
   if(unitWords==='edges-v1')return unit==='Hz'&&!context?edges:undefined
   if(unitWords!=='v1')return
   if(context==='nonperiodic rate')return unit==='1/s'||unit==='s⁻¹'?rates:undefined
-  if(context&&context!=='length limit')return
+  if(context&&context!=='length limit'&&context!=='specified limit')return
   if(context==='length limit'&&unit!=='μm')return
   if(unit==='Hz')return cycles
   return aliases.get(unit)

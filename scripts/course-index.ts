@@ -8,6 +8,7 @@ import {evaluate} from '../src/degree/mark'
 import {checkWordRule} from '../src/degree/unitWords'
 import {publishedAddresses} from './reading-addresses'
 import {indexBooks} from './book-index'
+import {paperFigures} from './paper-figures'
 import {indexFieldNotes} from './field-index'
 import {indexTermReviews} from './term-index'
 import {indexConnections} from './connection-index'
@@ -64,9 +65,10 @@ function exercise(q:Exercise,archived=false){
   if(q.kind==='number'){
     checkWordRule(q)
     if(q.context){
-      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm','μm']}
+      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm','μm'],
+        'specified limit':['','°C','L/min','mm²','N','kN','m/s']}
       assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
-      if(q.context==='length limit')assert(q.abs===0&&!q.rel,q.label)
+      if(q.context==='length limit'||q.context==='specified limit')assert(q.abs===0&&!q.rel,q.label)
     }
     assert(q.label&&Number.isFinite(q.value)&&q.abs>=0&&(q.rel??0)>=0)
     assert.equal(evaluate(q,String(q.value)).state,'correct',q.prompt)
@@ -151,6 +153,7 @@ console.log({courses:courses.length,weeks:records.length,examples,exercises,read
 
 const studyTasks=exercises,studyMath=equations
 const ledger='src/degree/assess/issued.json'
+const illustrations=paperFigures()
 let archivedQuestions=0,archivedMath=0
 const earlier:string[]=existsSync(ledger)?JSON.parse(readFileSync(ledger,'utf8')):[]
 for(const {id:course} of courses){
@@ -187,9 +190,11 @@ for(const {id:course} of courses){
     assert(!issued.has(key));issued.add(key)
     if(current)live.add(course+'/'+id)
     const fields={course,id,edition,title,minutes,length,current}
-    publications.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./assess/"+course+'/'+file.slice(0,-3)+"').then(m=>m.default)},")
+    const figures=await illustrations.link(key,length)
+    publications.push('  {'+text(fields).slice(1,-1)+figures+",read:()=>import('./assess/"+course+'/'+file.slice(0,-3)+"').then(m=>m.default)},")
   }
 }
+illustrations.finish(process.argv.includes('--write'))
 for(const paper of live)assert(live.has(paper.slice(0,-1)+(paper.endsWith('a')?'b':'a')),'Missing alternate form for '+paper)
 for(const key of earlier)assert(issued.has(key),'Keep the previously issued paper under src/degree/assess/'+key+'.ts')
 const pages="// Generated with the weekly catalog.\nimport type {Publication} from './paper'\nexport const papers:Publication[]=[\n"+publications.join('\n')+'\n]\n'

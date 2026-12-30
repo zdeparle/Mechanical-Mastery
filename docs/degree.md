@@ -102,7 +102,7 @@ The [course list](../src/degree/books/volumes.ts) generally uses the most freque
 
 ### Drawings beside problems
 
-Every subject has diagrams in all fourteen weeks. The [illustration index](../src/degree/books/totals.ts) counts 1,109 drawings. They show the quantities a reader needs to connect a calculation to the physical arrangement. Labels in the drawing agree with the question. The description gives the same information in words.
+Every subject has diagrams in all fourteen weeks. The [illustration index](../src/degree/books/totals.ts) counts 1,124 weekly drawings. They show the quantities a reader needs to connect a calculation to the physical arrangement. Labels in the drawing agree with the question. The description gives the same information in words.
 
 In [the reversing truss](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/07#example-3), trace the force from joint D across the top bar to the cable before revealing the solution. In [the hatch calculation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/07#assignment), read both water depths from the same surface and draw the outside pressure separately.
 
@@ -304,6 +304,10 @@ After week seven, try a 12-question midterm. After week fourteen, try a 20-quest
 
 A student can type equivalent units, leave working notes, mark confidence and flag a question. The review page identifies unparseable entries and missing responses before submission. It withholds scores and solutions until hand-in. Reopen a submitted form to review missed and low-confidence work by week. A new attempt creates its own report. Use the course record to return to a specific practice problem or saved assignment. Only answered problems count toward the practice total.
 
+The 974 [exam diagrams](../scripts/paper-figures.json) appear next to the relevant question and return on the marked paper. Use **Enlarge diagram** to inspect a small dimension. Focus a wide figure or equation and use the arrow keys, Home or End to move across it. When the connection fails, the statement still gives the information needed to solve the problem.
+
+Open **Worked solution** on a submitted current paper to find the assigned section and printed pages. A link leads to the same week’s application, even when it uses a different book from the course cover. In senior design the link opens the drive case. The reference is optional and carries no points.
+
 **Returning to a saved paper.** The link in the course record goes to the paper you opened. If it says **Earlier edition**, you can finish it or review the score with its original questions. The clock on a timed attempt keeps running. A new attempt uses the current edition. A revised form can still contain familiar problems. Choose the other form for a different set.
 
 In [Statics Final A](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/final-a), consider whether a drive can supply both a force and a couple. In [Controls Final A](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/final-a), decide what can happen between measured frequencies. For each, identify the information needed to defend a decision before working through the arithmetic.
@@ -318,7 +322,11 @@ In [Statics Final A](https://mechanical-mastery-git-rebuild-785528-zachary-depar
 4. Include a separate solution in `tests/assessment/{subject}.ts` for each issued problem. Verify all current forms with `node --import tsx --test tests/assessment/publications.test.ts`. The tests compare each recorded answer or choice with a second calculation or an explanation of the underlying principle.
 5. For a previously issued form, retain the old file under its exact entry from `issued.json` followed by `.ts` before replacing the live file. The index fails if the old content changes or disappears. A saved attempt refers to one edition. This prevents later edits from changing the questions in a submitted report.
 
-When a paper changes, record its previous and current editions in [the amendment list](../tests/assessment/rotations.json). Include the original and replacement numerical keys for a changed problem. List individual fields for a correction that preserves the problem. Check the [independent limits](../tests/assessment/drawingLimits.test.ts) if a question asks for a dimensional boundary.
+If the question needs a diagram, save the [drawing](../src/degree/figures/papers) under the subject and exact form edition. Use the printed question number as the key. Draw the arrangement and givens. Leave the requested result for the student. For a long statement, add [paragraph breaks](../src/degree/paragraphs.ts) at complete sentences and preserve every character. Run `npm run courses:index` and inspect `scripts/paper-figures.json`. Never reuse a figure from another edition without verifying every dimension, sign and label.
+
+Run `npm run preview -- --port 5275 --strictPort` after a build. In another terminal run `node --import tsx scripts/check-exam-layout.ts 5275`. Append course IDs for a short run. The check takes every paper with the keyboard in a fresh guest profile. It verifies question order, focus, the marked answers, reading links, uncut labels and access to long equations at 320, 360, 390, 768 and 1440 px. Inspect representative figures at natural size as well.
+
+When a paper changes, record its previous and current editions in [the amendment list](../tests/assessment/rotations.json). Include the original and replacement numerical keys for a changed problem. List individual fields for a correction that preserves the problem. For the illustrated editions keep the [question amendments](../tests/assessment/new-editions.json) and [edition checks](../tests/assessment/new-editions.test.ts) together. Check the [independent limits](../tests/assessment/drawingLimits.test.ts) if a question asks for a dimensional boundary.
 
 ## Teaching a calculation in Python
 

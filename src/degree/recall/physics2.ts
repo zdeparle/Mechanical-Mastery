@@ -273,14 +273,14 @@ export default [
           text("Five samples per cycle require 37,500 samples/s, or 37.5 kHz."),
         ], "At this rate the stage travels 8 µm per sample. Five such intervals make one period.",
         [[15, "This provides two samples per cycle. The stated requirement is five."]]),
-      decide("A moving periodic scale produces a single sinusoidal detector signal. A uniform logger takes exactly two samples per cycle, with unknown start phase and no noise. Can the recorded samples all be zero despite nonzero amplitude?", [
-          ["No, two samples always give the peak and trough.","That holds only for a special starting phase at an extremum."],
-          ["Yes, the logger could sample every zero crossing.","At exactly half a period between samples, all values vanish if the first one does."],
-          ["No, a nonzero sinusoid cannot stay zero over a cycle.","The detector varies between measurements even when every sampled value is zero."],
-        ], 1, "Write the phase increment from sample to sample.", [
-          text("Exactly two samples per cycle give a phase step of π. A starting phase of zero produces sin(nπ) for every recorded point."),
-          text("All those values vanish. The record alone cannot distinguish this waveform from a zero signal."),
-        ], "Starting at a peak would give alternating maxima and minima. That dependence on phase is the problem."),
+      decide("A moving scale produces two simultaneous signals A sin θ and A cos θ, with the same constant amplitude A > 0. The phase increases uniformly. A noiseless logger samples both channels together exactly twice per cycle at equal intervals. Which pattern is guaranteed for every starting phase?", [
+          ["Both logs alternate between their positive and negative peaks.","When one signal reaches a peak, the other passes through zero. A half-cycle step cannot put both at peaks together."],
+          ["At least one log alternates between opposite nonzero values.","The pair has constant nonzero magnitude. Advancing half a cycle reverses both signs."],
+          ["One log stays at zero while the other alternates between peaks.","This happens if a channel starts at a zero crossing. At θ = π/4 both readings are nonzero."],
+        ], 1, "What is the sum of the squares of a simultaneous pair? Then advance the phase by half a cycle.", [
+          text("The sum of the squares is A² at every reading. At least one channel is nonzero in the first simultaneous pair."),
+          text("A phase step of π negates both entries. A channel starting at a nonzero value therefore alternates between that value and its negative."),
+        ], "At θ = π/4 the first pair has two entries A/√2. Neither channel reaches a peak in this record, yet the pair still gives the amplitude."),
     ]
   },
 ] satisfies RecallPair[]

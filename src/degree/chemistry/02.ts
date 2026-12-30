@@ -42,9 +42,10 @@ export default {
     num('A hypothetical sample has atom fractions 0.25 at 62.0 and 0.75 at 64.0 g/mol. Find its mean molar mass.','Molar mass','g/mol',63.5,.01,'Weight each isotope by its number fraction.',[
       t('Use 0.25 × 62.0 + 0.75 × 64.0 = 63.5 g/mol.')],
       'The result should be closer to 64.0.',[[63,'The two isotopes have unequal populations.']]),
-    num('Use c = 3.00 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s. Find one photon’s energy at 600 nm in vacuum.','Photon energy','J',3.313e-19,5e-22,'Use metres for wavelength and scientific notation such as 2e-19 for the answer.',[
-      t('The frequency is 5.00 × 10¹⁴ Hz. Multiplying by h gives 3.313 × 10⁻¹⁹ J.')],
-      'A 600 nm photon carries less energy than a 500 nm photon.'),
+    num('A light source emits at a vacuum wavelength of 530 nm. Use c = 3.00 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s. Find the energy of one photon.','Photon energy','J',6.626e-34*3e8/530e-9,5e-22,'Use metres for wavelength and scientific notation such as 2e-19 for the answer.',[
+      t('One cycle takes the time light needs to travel 5.30 × 10⁻⁷ m. The frequency c/λ is about 5.6604 × 10¹⁴ Hz.'),
+      t('Multiply the frequency by h. The seconds cancel and the energy is about 3.75 × 10⁻¹⁹ J.')],
+      'Twice the wavelength would halve both the frequency and the photon energy.',[[6.626e-34*3e8/530,'The numerical wavelength is in nanometres. Convert it to metres for use with the stated speed.']]),
     decide('Which neutral atom has the greater expected radius, lithium (1s² 2s¹) or sodium (1s² 2s² 2p⁶ 3s¹)?',[
       ['Lithium, because its nucleus is less positive.','Also compare principal shells and shielding.'],['Sodium, because the outer electron occupies a higher shell.','Core electrons screen the nucleus and the outer orbital extends farther.'],['They must have equal radii because both have one outer electron.','The shared valence count explains similar chemistry, but the shells differ.']],1,'Locate the outer electron in each configuration.',[
       t('The sodium 3s electron occupies a more extended shell outside a larger core than the lithium 2s electron.')],

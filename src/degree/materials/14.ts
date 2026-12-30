@@ -46,9 +46,10 @@ export default {
       'The joints leave 0.25 − 0.08 = 0.17 mm for the tie. Holding those joints and the load fixed would require a tie stiffness of at least 4/0.17 ≈ 23.53 kN/mm.')
   ],
   practice:[
-    num('Find the required area for a 500 mm tie carrying 6 kN. Take E = 150 GPa, maximum extension 0.50 mm and stress screen 100 MPa.','Required area','mm²',60,.01,'Find two lower bounds and choose the larger.',[
-      t('Extension requires 6000 × 500/(150,000 × 0.50) = 40 mm². Stress requires 60 mm², which controls.')],
-      'Both conditions hold at 60 mm².',[[40,'The extension check passes but the stress limit would be exceeded.']]),
+    num('A uniform 500 mm tie carries 5.50 kN in axial tension. Its extension may reach 0.50 mm and its stress may reach 100 MPa. With E = 150 GPa and rigid joints, find the smallest continuous area allowed by the linear elastic model.','Required area','mm²',55,.01,'Write the lower bound on area from each limit. Both must hold at the same time.',[
+      t('With E = 150,000 N/mm² the extension limit requires A ≥ 5500 × 500/(150,000 × 0.50) = 110/3 mm².'),
+      t('Stress requires A ≥ 5500/100 = 55 mm². That larger bound sets the minimum area.')],
+      'At 55 mm² the stress is exactly 100 MPa. The extension is (100/150,000) × 500 = 1/3 mm, within budget.',[[110/3,'That area uses the full extension budget, but the stress reaches 150 MPa. Check the stress limit too.']]),
     num('A stock tie has area 80 mm², length 750 mm and density 2800 kg/m³. Find its mass without joints.','Tie mass','g',168,.05,'Convert cubic millimetres to cubic metres.',[
       t('The volume is 60,000 mm³ = 0.000060 m³. The mass is 0.168 kg = 168 g.')],
       'One cubic centimetre contains 1000 cubic millimetres.'),

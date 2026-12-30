@@ -1,14 +1,18 @@
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {ArrowRight,Flag,Check} from 'lucide-react'
 import {Link,go,shortDate,useRoute} from '../core/route'
+import {Measured} from './Measured'
+import {paragraphs} from './paragraphs'
 import {displayed} from './choices'
-import {studyNumber,answerGuide} from './mark'
+import {printedResult,answerGuide} from './mark'
 import {useVault} from '../core/vault'
 import {testClock} from '../core/testTime'
 import {Action,Back,Fold,Loader,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect} from '../ui/controls'
 import {Equation} from '../ui/formula'
 import {Steps} from './WeekReader'
+import {examPlates,PaperDiagram,type Plates} from './figures/PaperDiagram'
+import {FurtherStudy,useReadingList} from './books/FurtherStudy'
 import {Conversion} from './Conversion'
 import {weeks} from './editions'
 import {findCourse,href} from './catalog'
@@ -34,7 +38,7 @@ function MissingPaper({course}:{course:string}){
   </div>
 }
 
-function Start({pub,exam}:{pub:Publication,exam:Assessment}){
+function Start({pub,exam,plates}:{pub:Publication,exam:Assessment,plates:Plates}){
   const [timed,time]=useState(false)
   const [error,warn]=useState(false)
   const starting=useRef(false)
@@ -56,6 +60,11 @@ function Start({pub,exam}:{pub:Publication,exam:Assessment}){
     <h1>{pub.title}</h1>
     <p className="lead">{pub.length} questions · {pub.minutes} minutes suggested</p>
     <p>{exam.description}</p>
+    {pub.drawings&&(Object.values(plates).includes(null)
+      ?<p className="caption" role="status">Loading diagrams. You can start from the written questions.</p>
+      :Object.values(plates).includes(false)
+      ?<p className="inkline" role="status">The diagrams could not load. You can work from the text or reconnect and reload before starting.</p>
+      :<p className="caption">Choose <b>Enlarge diagram</b> to inspect a drawing. Use the stated dimensions for your calculations.</p>)}
     <section className="stack head-rule">
       <h2>Test conditions</h2>
       <p>Use scratch paper and a scientific calculator. Close your notes, the course and any formula sheet. Equations supplied with the question are available throughout.</p>
@@ -116,7 +125,11 @@ function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:
   </div>
 }
 
-function Sitting({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
+function QuestionText({id,edition,slot,prompt}:{id?:string,edition:string,slot:number,prompt:string}){
+  return <div id={id} className="exam-stem">{paragraphs(edition,slot,prompt).map((text,j)=><p key={j}><Measured text={text}/></p>)}</div>
+}
+
+function Sitting({p,exam,current,plates}:{p:Script,exam:Assessment,current:boolean,plates:Plates}){
   const [ask,confirm]=useState(false)
   const [returnTo,focusRow]=useState<number>()
   const heading=useRef<HTMLHeadingElement>(null)
@@ -169,9 +182,13 @@ function Sitting({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
         <button className="link" onClick={()=>jump(i)}>Keep working</button></div>
     </div>:<div className="spread" key={i}>
       <section className="flow answer-body">
-        <Tag>{exam.title} / Question {i+1} of {n}</Tag>
-        <h1 className="prompt-title" tabIndex={-1} ref={heading}>{task.prompt}</h1>
-        {task.math&&<Equation value={task.math}/>}
+        <h1 className="exam-heading" tabIndex={-1} ref={heading} aria-describedby="question-stem">
+          <span>{exam.title}</span>
+          <span className="exam-index"><span className="index-word">Question </span><b>{i+1}</b> of {n}</span>
+        </h1>
+        <QuestionText id="question-stem" edition={p.edition} slot={i+1} prompt={task.prompt}/>
+        {task.math&&<Equation value={task.math} wrap/>}
+        <PaperDiagram plates={plates} slot={i+1}/>
         <Entry task={task} row={here} update={edit} warning={warning}/>
         <ConfidenceSelect value={here.confidence} set={confidence=>edit({confidence})}/>
         <Fold title={here.notes?'Working notes · Saved':'Working notes'}>
@@ -184,9 +201,9 @@ function Sitting({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
           <button className="subtle" aria-pressed={here.flag} onClick={()=>edit({flag:!here.flag})}><Flag size={16}/> Flag for review</button>
         </div>
       </section>
-      <aside className="stack">
+      <aside className="stack paper-index">
         {overview}
-        <nav className="marker-grid" aria-label="Paper questions">{p.rows.map((r,j)=><button key={j} className="marker"
+        <nav className="marker-grid" data-length={n} aria-label="Paper questions">{p.rows.map((r,j)=><button key={j} className="marker"
           aria-label={'Question '+(j+1)+(answered(r)?', answered':', unanswered')+(r.flag?', flagged':'')}
           aria-current={j===i?'step':undefined} onClick={()=>jump(j)}>
           {j+1}{r.flag?<Flag size={13} className="flag"/>:answered(r)&&<Check size={13}/>}
@@ -209,7 +226,8 @@ function Sitting({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
   </div>
 }
 
-function Review({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
+function Review({p,exam,current,plates}:{p:Script,exam:Assessment,current:boolean,plates:Plates}){
+  const reading=useReadingList(p.course,current)
   const {marks,weeks:breakdown,right,empty,targets,mistakes,guesses}=resultFor(p,exam)
   const other=papers.find(r=>r.course===p.course&&r.current&&r.id===p.form.slice(0,-1)+(p.form.endsWith('a')?'b':'a'))
   const previous=other&&history(p.course).finished.some(row=>row.form===other.id)
@@ -261,15 +279,17 @@ function Review({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
             return <section className="head-rule stack" key={i}>
               <Tag>Question {i+1} / {correct?'1 of 1':'0 of 1'}{row.flag?' / Flagged':''}</Tag>
               <h3>{correct?uncertain?'Correct guess':'Correct':mark.state==='empty'?'Unanswered':mark.state==='invalid'?'Entry problem':surprise?'Missed with high confidence':'Incorrect'}</h3>
-              <p>{task.prompt}</p>{task.math&&<Equation value={task.math}/>}
+              <QuestionText edition={p.edition} slot={i+1} prompt={task.prompt}/>{task.math&&<Equation value={task.math} wrap/>}
+              <PaperDiagram plates={plates} slot={i+1}/>
               <p><b>Your answer</b> · {answerLabel(task,row.entry)}{task.kind==='number'&&task.unit&&row.entry.trim()?' (field in '+task.unit+')':''}</p>
               <Conversion task={task} entry={row.entry}/>
               {!correct&&<p className="inkline">{mark.note}</p>}
               {row.notes&&<Fold title="Working notes"><p style={{whiteSpace:'pre-wrap'}}>{row.notes}</p></Fold>}
               <Fold title="Worked solution">
                 <div className="stack">
-                  <p><strong>{task.kind==='number'?studyNumber(task.value,8)+' '+task.unit:task.options[task.correct].text}</strong></p>
+                  <p><strong>{printedResult(task,8)}</strong></p>
                   <Steps rows={solutionFor(p,i,task)}/><p className="inkline">{task.check}</p>
+                  <FurtherStudy course={p.course} item={reading.find(r=>r.week===week)}/>
                 </div>
               </Fold>
               <Link href={href(p.course,week)}>Review week {week} · {weekTitle(p.course,week)}</Link>
@@ -282,12 +302,21 @@ function Review({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
 }
 
 function Open({pub,paper}:{pub:Publication,paper?:Script}){
+  // A slow drawing must not hide a running timer or the answer fields.
+  // Keep the learner's focus and any draft input when the figures arrive.
+  const [plates,setPlates]=useState<Plates>(()=>Object.fromEntries((pub.drawings?.slots??[]).map(n=>[n,null])))
+  useEffect(()=>{
+    if(!pub.drawings)return
+    let active=true
+    void examPlates(pub).then(result=>{if(active)setPlates(result)})
+    return ()=>{active=false}
+  },[pub])
   const Screen=useMemo(()=>lazy(async()=>{
     const exam=await pub.read()
-    return {default:({attempt}:{attempt?:Script})=>!attempt?<Start pub={pub} exam={exam}/>:
-      attempt.finished?<Review p={attempt} exam={exam} current={pub.current}/>:<Sitting p={attempt} exam={exam} current={pub.current}/>}
+    return {default:({attempt,plates}:{attempt?:Script,plates:Plates})=>!attempt?<Start pub={pub} exam={exam} plates={plates}/>:
+      attempt.finished?<Review p={attempt} exam={exam} current={pub.current} plates={plates}/>:<Sitting p={attempt} exam={exam} current={pub.current} plates={plates}/>}
   }),[pub])
-  return <Suspense fallback={<Loader label="Opening paper…"/>}><Screen attempt={paper} key={paper?.id}/></Suspense>
+  return <Suspense fallback={<Loader label="Opening paper…"/>}><Screen attempt={paper} plates={plates} key={paper?.id}/></Suspense>
 }
 export default function Exam({course,form}:{course:string,form:string}){
   const {query}=useRoute(),id=query.get('paper')
@@ -296,5 +325,5 @@ export default function Exam({course,form}:{course:string,form:string}){
   const pub=resolvePaper(papers,course,form,id,p)
   useEffect(()=>{document.title=[pub?.title??'Course paper','Mechanical Mastery'].join(' · ')},[pub,id])
   if(!pub)return <MissingPaper course={course}/>
-  return <Open pub={pub} paper={p}/>
+  return <Open key={pub.edition} pub={pub} paper={p}/>
 }

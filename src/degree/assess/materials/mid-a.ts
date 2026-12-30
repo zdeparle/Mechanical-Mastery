@@ -103,7 +103,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A supplied end-quench hardness record has 52 HRC at 8 mm from the cooled end and 40 HRC at 20 mm. Interpolate linearly in distance. At each location the reported hardness can overstate actual hardness by at most 2 HRC. What is the greatest equivalent distance in this interval whose lower-bound hardness is at least 44 HRC?',
-      label:'Limiting equivalent distance', unit:'mm', value:14, abs:0.018,
+      label:'Limiting equivalent distance', unit:'mm', value:14, abs:0, context:'length limit',
       slips:[
         {value:16,feedback:'This uses the nominal curve at 44 HRC. The required lower bound must include the possible overstatement.'},
         {value:18,feedback:'If a reading overstates true hardness, the required nominal value must be higher than the target.'},

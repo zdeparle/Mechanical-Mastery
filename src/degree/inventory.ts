@@ -47,6 +47,8 @@ export function courseInventory(){
     caseTasks:extended.reduce((n,r)=>n+r.main+r.transfer,0),
     courseMidterms:current.filter(r=>r.id.startsWith('mid-')).length,
     courseFinals:current.filter(r=>r.id.startsWith('final-')).length,
+    illustratedPapers:current.filter(p=>p.drawings).length,
+    examDrawings:current.reduce((n,p)=>n+(p.drawings?.slots.length??0),0),
     courseExamQuestions:current.reduce((n,r)=>n+r.length,0)
   }
 }

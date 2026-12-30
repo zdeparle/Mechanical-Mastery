@@ -1,6 +1,6 @@
 import {Link} from '../../core/route'
 import {href} from '../catalog'
-import {readingId} from '../reading-id'
+import {readingLink} from './readingLink'
 import {Locator} from './Locator'
 import {books,pages,type Companion,type ReadingCheck} from './editions'
 
@@ -27,9 +27,8 @@ export function BookPlan({course,items}:{course:string,items:Companion[]}){
     <ol>{items.map(r=>{
       const [title,author,edition]=books[r.book]
       const design='title' in r
-      const anchor=design?readingId(course,r.week,0):'textbook'
       return <li key={r.week}>
-        <Link className="book-entry" href={href(course,r.week)+'#'+anchor}>
+        <Link className="book-entry" href={readingLink(course,r)}>
           <span className="mini">Week {r.week}</span>
           <span className="book-focus">{design?r.title:r.focus}</span>
           <span className="book-reference"><cite>{title}</cite> · {edition} edition

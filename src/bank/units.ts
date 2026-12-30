@@ -479,7 +479,7 @@ export function quantityParts(raw:string) {
 }
 
 /** A saved assessment retains the unit rules it had when first issued. */
-export type ReportingContext='length ratio'|'revolutions'|'nonperiodic rate'|'length limit'
+export type ReportingContext='length ratio'|'revolutions'|'nonperiodic rate'|'length limit'|'specified limit'
 
 export function parseQuantity(raw: string, unit: string,context?: ReportingContext): Parsed {
   // Only US currency prompts accept leading currency notation. Keep the

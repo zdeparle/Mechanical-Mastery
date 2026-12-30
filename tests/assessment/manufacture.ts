@@ -9,7 +9,7 @@ verify('Manufacturing',a,[
  C(1,'From 72 to 95 s the completed freeze across the neck breaks the only feed connection.'),
  N((160+120*I(h=>1/h,40,60))*500*60/40/1000),
  N(42+28+I(()=>3+.40*2,0,2*PI/3)),
- C(3,'Twice the moving area at equal mass transfer and constant density requires half the speed.'),
+ C(3,'In 1 ms the tool accepts a 3 mm length with a 1 mm² cross section. Passing 3 mm³ through 2.4 mm² in that interval requires 1.25 m/s.'),
  N(R(t=>t*(1200/60)*.12-(18+2+1+5*tan(PI/6)),0,100)),
  N(ints.filter(n=>216*(n*2.2)**.25<=180*48**.25).length),
  C(0,'The costs of B less A at 520 and 720 pieces are respectively +560 and −840.'),
@@ -28,7 +28,7 @@ verify('Manufacturing',b,[
  C(2,'A quadratic height prediction offers no exact conversion to average filtered surface deviation.'),
  N(R(n=>18*n/.9+1000-12*n/.8-2500,0,1000)),
  N(R(c=>88.5+(c-84)*(95.1-88.5)/6-92.9,84,90)),
- C(1,'Area scales by four and volume by eight, so the square of their ratio scales by four.'),
+ C(1,'An unmasked small coupon needs one quarter of the large time. Retaining two fifths of the area multiplies that time by 25/4, giving 25/16 overall.'),
  N(tan(atan(200/600)+10*PI/180)),
  N(ints.filter(j=>j<=28&&24970+2.5*(j-1)<=25020).length)
 ])

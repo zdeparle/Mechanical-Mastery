@@ -36,7 +36,7 @@ verify('Computing',b,[
  N(60-(66*.75+50*.25)),
  C(2,'The set intersection contains 0,10,40. The two unused observations can still be kept in their original files.'),
  N(.04*(2*PI)**2*(30-20)*(30+20)),
- N(50-4-5),
+ N(45-4-5),
  C(0,'A zero target and state −16 give successive states +4, −1 and +0.25. The sign alternates while the magnitude decreases.'),
  N(12+(4+1)*2.5),
  N(Math.max(...Array.from({length:41},(_,i)=>i*.25).filter(x=>x-(10-x)===6).map(x=>x+(x-6))))

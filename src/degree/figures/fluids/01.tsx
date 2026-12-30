@@ -1,6 +1,17 @@
 import {drawing, ink, paper, wash, red, gray, green, motion, path, rect, label, arrow, hatch, type Figures} from '../Ink'
 
 export default {
+  'problem-4':drawing('Two gaps at the same slide speed',
+    'The top plates move to the right at the same speed U over stationary lower surfaces. The two liquid layers have heights h and h/2. The plate area and liquid are unchanged.',198,<>
+    {rect(22,72,148,86,wash,gray)}{rect(224,115,148,43,wash,gray)}
+    {hatch(22,158,148,12)}{hatch(224,158,148,12)}
+    {rect(22,61,148,11,paper)}{rect(224,104,148,11,paper)}
+    {arrow(48,42,144,42,motion)}{arrow(250,85,346,85,motion)}
+    {label(96,29,'U',motion)}{label(298,72,'U',motion)}
+    {path('M170 72H202M170 158H202M195 72V158M372 115H406M372 158H406M397 115V158',1,gray)}
+    {label(195,119,'h')}{label(397,142,'h/2')}
+    {label(96,190,'Fixed',gray,'middle',14)}{label(298,190,'Fixed',gray,'middle',14)}
+  </>),
   'example-3': drawing("Shear across a thin oil film",
     "A 0.020 m² upper plate moves right at 0.50 m/s under a 4.0 N drive after the bearing correction. The plate below is fixed. In the enlarged 0.25 mm oil gap the no-slip speed varies linearly.", 229, <>
     {rect(102,69,217,108,wash,wash)}

@@ -11,7 +11,7 @@ const pool=(a:number[])=>{const m=a.reduce((s,t)=>s+t,0)/a.length;return sqrt(a.
 verify('Measurements',a,[
  C(2,'A plateau from .25 to .75 seconds can straddle a fixed boundary, while a moving window captures the complete plateau.'),
  N(R(x=>2.20+(3.82-2.20)*(x-8)/6-3.28,8,14)),
- N(hypot(4-3*.5,3*sqrt(.75))),
+ N(hypot(4-1.5*.5,1.5*sqrt(.75))),
  C(1,'Phase correction multiplies by a complex number of unit magnitude. The more distant low-pass rolloff preserves more signal.'),
  N(R(r=>3*r/(2.5+r)-2.985,0,1000)),
  N(f0[0]),
@@ -42,15 +42,15 @@ const th=(v:number)=>v*PI*.024**2/4*1000
 const u=R(v=>.5*800*(v*v-(v*.36)**2)-18000,0,100)
 verify('Measurements',c,[
  N(R(e=>2.500-5/(2+2*e/1e6)-.002,0,2000)),
- C(1,'Lead drop is removed at the potential terminals while electrical power remains dissipated at the element.'),
+ C(1,'The high excitation raises resistance nine times as much. Eight rises sum to 1.60 Ω, leaving a 0.20 Ω correction at low current. The sense points span the element alone.'),
  N(R(e=>78/(1+e/100)*20/60000*998.4-24.96,-50,50)),
  N((990-180)/(.12*360*4*5/8)),
  C(3,'Spatial location, axis, band, operating state and velocity averaging method define the requested quantity.'),
  N(sqrt(solve([1,0,0,2],[1,2,0,8],[1,2,12,26])[2])),
  N((15.9-offset)/gain),
- C(0,'The gearbox is the independently manufactured unit and receives both oil conditions.'),
+ C(0,'For the four matched boxes the total B loss is 76 W versus 80 W under A. The signed difference per matched gearbox is −1 W. The experimental unit is the gearbox.'),
  N(80*hypot(.015-.6*.005,.8*.005)),
- C(2,'Independent observations must have no influence on the curve fitted before validation.'),
+ C(2,'The selected predictor is a function of A and B. Only the independent C observations played no role in fitting or choosing it.'),
  N(-I(t=>4*exp(-t/.15),0,.30)),
  C(3,'A common strain of 180 με plus or minus half of 240 με reproduces +600 and −240 μV with the two signed sensitivities.'),
  N(R(c=>1/hypot(1+4000/16000,4000*2*PI*2000*c*1e-9)-.8/sqrt(2),0,200)),

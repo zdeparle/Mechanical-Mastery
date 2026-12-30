@@ -1,4 +1,4 @@
-import {discrete} from '../discrete'
+import {discrete,reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -46,21 +46,21 @@ export default [
   {
     week:"03", anchor:2, objective:"Use the full error interval to distinguish assured acceptance, rejection and uncertainty.",
     checks:[
-      numerical("A gauge reports 26.064 mm. The true length must lie between 25.95 and 26.10 mm inclusive. What is the largest symmetric hard error bound around this reading that still guarantees compliance? Treat all decimals as exact.",
-        "Maximum bound", "mm", .036, .00005,
+      reported(numerical("A gauge reports 26.064 mm. The true length must lie between 25.95 and 26.10 mm inclusive. What is the largest symmetric hard error bound around this reading that still guarantees compliance? Treat all decimals as exact.",
+        "Maximum bound", "mm", .036, 0,
         "Compute the distance to each permitted endpoint.", [
           text("There is 0.114 mm of room on the low side and 0.036 mm on the high side."),
           text("The smaller clearance controls. A bound of ±0.036 mm reaches the upper endpoint exactly, which is allowed."),
         ], "The resulting lower endpoint is 26.028 mm. Any larger bound permits an excessive length.",
-        [[.075, "Half the full tolerance works only for a reading at the center of that tolerance."]]),
-      decide("A batch rule accepts a true mass from 498 to 502 g inclusive. An instrument reads 503 g with a hard error bound of ±1 g. What can the program conclude for this item?", [
-          ["Reject because the reading exceeds 502 g.","A true mass of 502 g is still possible and is allowed."],
-          ["Accept because the error interval touches 502 g.","Touching the limit leaves other possible masses outside the tolerance."],
-          ["The reading leaves the decision open.","The interval includes both a permitted endpoint and excessive values."],
-        ], 2, "Check membership separately at the two extreme possible masses.", [
-          text("The possible interval is [502, 504] g. Only 502 g belongs to the accepted interval."),
-          text("The intervals overlap without containment. More precise evidence may resolve the item."),
-        ], "Changing the rule to a strict upper limit below 502 g would make this same reading a definite rejection."),
+        [[.075, "Half the full tolerance works only for a reading at the center of that tolerance."]]),'length limit'),
+      decide("A batch rule accepts a true mass of at least 498 g and strictly less than 502 g. A scale reads 503 g with a hard error bound of ±1 g. What can the program conclude for this item?", [
+          ["Accept it because the mass may be as low as 502 g.","Equality at the upper limit fails the rule. Acceptance would also require every possible mass to qualify."],
+          ["Leave it open because 502 g is still possible.","Uncertainty would require a possible mass on each side of the decision. Even 502 g is outside the accepted set."],
+          ["Reject it because every possible mass is too high.","The minimum compatible mass is the excluded upper endpoint. No allowed mass can generate this reading."],
+        ], 2, "Translate the wording into an interval. Which endpoints belong to it?", [
+          text("The error bound gives the closed interval [502, 504] g for the true mass. The rule accepts [498, 502) g."),
+          text("The value 502 g belongs to only the first interval. There is no overlap, so the item is rejected."),
+        ], "If the rule allowed equality at 502 g, the uncertain mass could fall inside or outside the limits. The same reading would leave the decision open."),
     ]
   },
   {
@@ -246,13 +246,13 @@ export default [
   {
     week:"13", anchor:3, objective:"Distinguish residual bias from typical residual size on independent check data.",
     checks:[
-      numerical("Four reserved calibration readings have measured-minus-predicted residuals of −3, −1, +1 and +3 N. Find the root mean square residual over these four readings. Use no parameter-count correction.",
-        "Residual magnitude", "N", Math.sqrt(5), .001,
-        "Square before averaging so opposite signs cannot cancel.", [
-          text("The squared errors total 9 + 1 + 1 + 9 = 20 N². Their mean is 5 N²."),
-          text("Take the square root to recover the original units. The result is 2.236 N."),
-        ], "It lies between the smallest and largest absolute residuals, 1 and 3 N.",
-        [[0, "The signed mean vanishes by symmetry. Nonzero residuals still contribute to the mean square."]]),
+      numerical("A force calibration is fixed before a separate test run. The four test residuals, measured minus predicted, are −4, 0, +2 and +2 N. Find their root mean square. Use all four readings without a parameter-count correction.",
+        "Residual magnitude", "N", Math.sqrt(6), .001,
+        "What does a negative residual contribute to the sum of squares?", [
+          text("Squaring gives 16, 0, 4 and 4 N². The zero still counts as a reading, so the mean square is 24/4 = 6 N²."),
+          text("Take the square root to return to force. The RMS residual is about 2.449 N."),
+        ], "The signed mean is zero. The RMS is greater than the mean absolute residual of 2 N because the error magnitudes vary.",
+        [[0, "Positive and negative errors cancel in the signed mean. Squaring makes every nonzero error contribute to the RMS."]]),
       decide("Two temperature models have the same zero mean residual on a reserved run. One has residuals consistently positive during warming and negative during cooling. What should the analyst do before using it in both directions?", [
           ["Examine errors by direction and compare their magnitudes.","Opposite conditional biases can cancel in the overall mean."],
           ["Accept both as equally accurate.","A common mean says little about individual errors or directional patterns."],

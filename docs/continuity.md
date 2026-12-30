@@ -155,6 +155,10 @@ A saved attempt has its own ID, course, form and edition. The [paper lookup](../
 
 To exercise a transition, build the two commits separately and keep their output folders. In the newer checkout, use `node --import tsx scripts/check-exam-upgrade.ts /path/to/earlier/dist /path/to/newer/dist`. The first test pair uses the computing midterm before and after its stopping-rule revision. Use a different fixture when testing a different change. The check serves both builds in succession on a private loopback address, disconnects twice, compares a draft including its flag and notes, and verifies submission from two tabs and the original grade after another sitting.
 
+For the next change use the same command with `--slide` after the two directories. Build the earlier folder from `bda83059`. The earlier Mechanical Design Final A sets one dimension to 25.60 mm. The new paper gives 25.64 mm. A response of 35 μm keeps the original mark on the earlier paper. The current question needs 15 μm. The test also checks that the new diagram stays off the earlier edition.
+
+A missing drawing or a failed reading request does not prevent a student from viewing the question, answering, submitting or reopening the report. The timer runs independently of optional figures.
+
 ### A textbook in the same browser
 
 A local textbook stays outside the account. The [file selector](../src/degree/books/Locator.tsx) checks the PDF header, creates a browser object URL and keeps that URL in the page’s memory by book. The link can follow the same book from week to week inside the app. **Forget this PDF** revokes the URL. Changing profiles, clearing the desk or leaving the page revokes the links, including a selection still being opened. Reloading starts with no book connected. An open viewer may retain a copy until closed.

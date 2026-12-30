@@ -266,19 +266,19 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'Two equal positive impulses of 0.24 N·s are applied to a 2.0 kg undamped oscillator initially at rest at the unforced equilibrium. They are separated by one quarter of the natural period. The natural angular frequency is 30 rad/s. Find the free displacement amplitude after the second impulse.',
-      label:'Residual amplitude', unit:'mm', value:4*Math.SQRT2, abs:0.003,
+      prompt:'A 2.0 kg undamped oscillator starts at rest at its unforced equilibrium. Two ideal impulses act in the positive direction. The first delivers 0.24 N·s and the second 0.18 N·s exactly one third of a natural period later. The natural angular frequency is 30 rad/s. Find the amplitude of the subsequent free displacement about equilibrium.',
+      label:'Residual amplitude', unit:'mm', value:Math.sqrt(13), abs:0.003,
       slips:[
-        {value:8,feedback:'Both impulses would add directly to velocity if simultaneous. Here a quarter period separates them.'},
-        {value:4,feedback:'The first displacement peak persists as the second impulse adds velocity. Both enter the residual amplitude.'},
+        {value:Math.sqrt(37),feedback:'That amplitude would follow if the mass still moved forward at 0.060 m/s just before the second impulse. Check the sign of the cosine at one third of a turn.'},
+        {value:5,feedback:'Combining the two isolated amplitudes in quadrature assumes a quarter-period spacing. Track the actual phase before adding the second impulse.'},
       ],
-      hint:'Find the state immediately before the second impulse and change velocity without changing displacement.',
+      hint:'Find the displacement and signed velocity just before the second impulse. Which state can jump during that impulse?',
       solution:[
-        {text:'The first velocity jump is 0.12 m/s. A quarter cycle later that motion is at its displacement peak.',math:String.raw`x^-=0.12/30=0.004\ \mathrm m,\qquad v^-=0`},
-        {text:'A finite impulse changes velocity instantly while leaving displacement continuous. Just after the second impulse the oscillator has both a spring deflection and a velocity. Their contributions to the new free amplitude represent two energy terms.',math:String.raw`\tfrac12kX^2=\tfrac12k(x^-)^2+\tfrac12m(v^-+J/m)^2`},
-        {text:'The second impulse adds 0.12 m/s. Use quadrature components of the new free response.',math:String.raw`X=\sqrt{(4)^2+(4)^2}=5.657\ \mathrm{mm}`},
+        {text:'The first impulse launches the mass at 0.12 m/s. After one third of a period the displacement remains positive but the velocity has reversed.',math:String.raw`\begin{aligned}x^-&=\frac{0.12}{30}\sin(2\pi/3)\ \mathrm m=2\sqrt3\ \mathrm{mm}\\v^-&=0.12\cos(2\pi/3)=-0.060\ \mathrm{m/s}\end{aligned}`},
+        {text:'The second impulse changes the velocity by +0.090 m/s without moving the mass during the jump.',math:String.raw`x^+=x^-,\qquad v^+=-0.060+0.18/2=0.030\ \mathrm{m/s}`},
+        {text:'The positive velocity now contributes a quadrature displacement of 1.00 mm. Combine it with the displacement at release.',math:String.raw`A=\sqrt{(x^+)^2+(v^+/\omega_n)^2}=\sqrt{13}\ \mathrm{mm}\approx3.606\ \mathrm{mm}`},
       ],
-      check:'The second impulse occurs when the incoming velocity is zero. It adds the same energy as the first impulse, increasing amplitude by √2.',
+      check:'The second impulse opposes the incoming velocity and leaves a smaller speed at unchanged displacement. The amplitude must fall below the 4.00 mm from the first impulse alone.',
     }},
     {week:'11',task:{
       kind:'choice',

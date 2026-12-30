@@ -35,7 +35,22 @@ verify('practice',c,[
  N(25000-4000-3000),N((100*(14*.30+1.2)+80*.3*3)/80),
  C(3,'Inspected installed quantity is the common service.'),
  N(Array.from({length:15},(_,b)=>b).filter(b=>Math.max(Math.max(8,b+3)+3,b+3+6)+4===15).at(-1)!),N(R(v=>v*exp(.005*30)-18000,10000,18000)),
- C(0,'Independent review is required and the changed conditions are material.'),
+ C(
+   [
+     ['A', 50000, 0],
+     ['A', 50000, 0],
+     ['A', 41000, 1],
+     ['B', 50000, 0],
+     ['A', 49000, 0]
+   ]
+     .filter(([v]) => v === 'A')
+     .map(([, n, f]) => (f ? 'F' : Number(n) >= 50000 ? 'P' : 'I'))
+     .sort()
+     .join('') === 'FIPP'
+     ? 0
+     : -1,
+   'Filter by tested revision before classifying endpoints. A has one observed failure and three intact traces, only two of which reach the endpoint.'
+ ),
  N((900*1.06**2+900*1.06-250)/1.06**2),
  C(2,'Yield evidence fails for the pilot and updated equipment is untested.'),
  N(pv(.1,18000,2000,3300-11000)/series(.1,2)),
@@ -43,7 +58,23 @@ verify('practice',c,[
  N(pv(.08,-12000,5000,5000,5000)),N(1000*aValue),
  C(3,'Deflating the cash amounts preserves supplier changes in excess of inflation.'),
  N(1+((11-8)-(9.4-7))/(8-7)),N(.7*12000+9000+4000+2000*.7),
- C(1,'Compare equal quality and total delivered volume, including use-phase and replacements.'),
+ C(
+   (() => {
+     let out = 0,
+       n = 0,
+       gross = 0
+     while (out < 980) {
+       const use = Math.min(320, 980 - out)
+       n++
+       gross += 20 + use
+       out += use
+     }
+     return gross === 1060 && 200 * n + gross === 1860
+   })()
+     ? 1
+     : -1,
+   'Consume cartridges successively until the service target is reached. Input totals 340 + 340 + 340 + 40 L and the burden is 1860 hundredths of a kilogram.'
+ ),
  N(R(p=>(1-p/100)**40-.05,0,30)),N(30000/series(.08,5)),
 ])
 const policies=(guessLow:number,guessHigh:number)=>{
@@ -67,7 +98,14 @@ verify('practice',d,[
  N(21000/series(.06,4)*series(.06,12)),N(Math.min(...annualCosts)),
  C(0,'The polynomial has two positive accumulation-factor roots and positive worth in between.'),
  N(140000-105000-12000),N(pv(.0815,0,0,0,0,12000*1.03**4)),
- C(3,'The remaining validation work becomes the controlling path.'),
+ C(
+   first((t) => t >= 10 && t - 5 >= 7 && t - 5 >= 13) -
+     first((t) => t >= 15 && t - 5 >= 7 && t - 5 >= 8) ===
+     3
+     ? 3
+     : -1,
+   'Scan integer dates for the first review that permits both prerequisites and the validation duration. The two earliest dates are 15 and 18.'
+ ),
  N(12000+2000*.75),C(2,'Preserving the original action supplies a lower bound on expected gross payoff.'),
  N(first(n=>36+.7*n<2.5*n)),N(R(h=>h*3.2*.15-480-1200,0,8760)),
 ])

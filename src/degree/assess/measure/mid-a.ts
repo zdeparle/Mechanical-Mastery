@@ -38,19 +38,19 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A fixture clearance is the difference x − y of two length readings. Their standard uncertainties are 4 and 3 μm and their correlation coefficient is +0.50. Assume linear propagation and no other contributions. Find the combined standard uncertainty of clearance.',
-      label:'Standard uncertainty', unit:'μm', value:Math.sqrt(13), abs:0.004,
+      prompt:'A round pin sits next to a flat stop. The perpendicular distance x from the pin center to the stop and the pin diameter d are measured in the same section. Their standard uncertainties are 4 μm and 3 μm respectively, with correlation +0.50. Use linear uncertainty propagation about a positive clearance. Ignoring form and alignment errors, find the standard uncertainty of the shortest gap between pin and stop.',
+      label:'Gap standard uncertainty', unit:'μm', value:Math.sqrt(4**2+(3/2)**2-2*.50*4*3/2), abs:0.004,
       slips:[
-        {value:5,feedback:'That assumes independence. The readings share a positive covariance.'},
-        {value:Math.sqrt(37),feedback:'For a difference the two sensitivity coefficients have opposite signs, changing the covariance contribution.'},
+        {value:Math.sqrt(13),feedback:'That uncertainty applies to the difference between the full readings. Only one radius separates the center from the nearest surface.'},
+        {value:Math.hypot(4,1.5),feedback:'This would apply to uncorrelated errors. A common increase in distance and diameter moves the two gap contributions in opposite directions.'},
       ],
-      hint:'Assign one signed sensitivity coefficient to each reading before combining variances.',
+      hint:'Write the signed change in the gap for a small change in each reading. Retain those signed sensitivities in the covariance term.',
       solution:[
-        {text:'Write the clearance error as one length error minus the other. Squaring and averaging the centered errors yields a negative cross term. Positively correlated fluctuations partly cancel in this difference.',math:String.raw`\operatorname{Var}(x-y)=\operatorname{Var}(x)+\operatorname{Var}(y)-2\operatorname{Cov}(x,y)`},
-        {text:'The covariance is 0.50(4)(3) = 6 μm². The coefficients are +1 and −1.',math:String.raw`u_c^2=4^2+3^2-2(6)=13\ \mathrm{\mu m^2}`},
-        {text:'Return from variance to standard uncertainty.',math:String.raw`u_c=\sqrt{13}=3.606\ \mathrm{\mu m}`},
+        {text:'Only half a diameter lies on the measured side of the pin. Increasing the diameter reduces the gap.',math:String.raw`g=x-\tfrac12d,\qquad (c_x,c_d)=(1,-\tfrac12)`},
+        {text:'The positive correlation gives positive covariance, but its contribution to the gap variance is negative.',math:String.raw`\operatorname{cov}(x,d)=0.50(4)(3)=6\ \mu\mathrm{m}^2`},
+        {text:'Apply both sensitivities before taking the square root.',math:String.raw`u_g=\sqrt{4^2+(3/2)^2+2(1)(-1/2)(6)}\ \mu\mathrm{m}=3.50\ \mu\mathrm{m}`},
       ],
-      check:'In the limit of perfect positive correlation only the difference in the two standard uncertainties would remain.',
+      check:'With perfect positive correlation the gap uncertainty would be 2.50 μm. With no correlation it would be 4.27 μm. The result falls between them.',
     }},
     {week:'04',task:{
       kind:'choice',

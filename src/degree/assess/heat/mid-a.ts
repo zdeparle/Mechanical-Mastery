@@ -98,10 +98,10 @@ export default {
       hint:'Identify the coefficient that decreases as the time step grows.',
       solution:[
         {text:'The new surface temperature is a weighted average of the surface, neighbor and air temperatures if the coefficients are nonnegative. The neighbor and air terms already are. Check the remaining weight as the step grows.',math:String.raw`1-2Fo(1+Bi_\Delta)\ge0,\qquad Bi_\Delta=\frac{1800(0.002)}{12}`},
-        {text:'The surface grid Biot number is 0.30. The old surface value receives nonnegative weight only below this limit.',math:String.raw`Fo\le 1/[2(1+0.30)]=0.384615`},
-        {text:'This is stricter than the interior bound. Convert Fourier number back to seconds.',math:String.raw`\Delta t_{\max}=0.384615(0.002)^2/(1.2\times10^{-5})=0.12821\ \mathrm s`},
+        {text:'The surface grid Biot number is 0.30. The old surface value receives nonnegative weight at or below the following limit.',math:String.raw`Fo\leq\frac{1}{2(1+0.30)}=\frac5{13}`},
+        {text:'This is stricter than the interior bound. Convert Fourier number back to seconds.',math:String.raw`\Delta t_{\max}=\frac5{13}\frac{(0.002)^2}{1.2\times10^{-5}}=\frac5{39}\ \mathrm s\approx0.12821\ \mathrm s`},
       ],
-      check:'At equality the old surface value has zero weight and the other two coefficients sum to one. This criterion still leaves accuracy to be assessed.',
+      check:'At the exact limit the old surface weight vanishes. If setting the step to five decimal places, use 0.12820 s or less. Rounding the bound up to 0.12821 s makes the old surface weight negative. Accuracy still needs a separate check.',
     }},
     {week:'07',task:{
       kind:'number',

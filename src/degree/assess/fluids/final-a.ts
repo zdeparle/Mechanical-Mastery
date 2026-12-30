@@ -73,7 +73,7 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A steady Newtonian film between parallel plates has no slip and no pressure gradient. Double both the nonzero relative speed and the uniform gap at fixed viscosity and wetted area. How do shear force magnitude and viscous dissipation rate change?',
+      prompt:'A Newtonian liquid is in steady, fully developed laminar flow between two large parallel plates. Assume no slip and no pressure gradient or body force along the plates. Double both the nonzero relative speed and the uniform gap at fixed viscosity and wetted area. How do shear force magnitude and viscous dissipation rate change?',
       correct:3,
       options:[
         {text:'Force and dissipation both double.',feedback:'The velocity change also spans twice the thickness, leaving the shear rate unchanged.'},

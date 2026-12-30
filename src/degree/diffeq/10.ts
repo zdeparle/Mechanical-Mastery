@@ -192,7 +192,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'One coefficient in a normalized linear equation is 1/(1 + x²). The others are analytic for every complex x. What radius of convergence about zero follows from the coefficient singularities alone?',
+        'In a normalized linear differential equation one coefficient is 1/(1 + x²). Every other coefficient is analytic for all complex x. What is the radius of the largest open disk centered at zero on which all these coefficients are analytic?',
       hint: 'Look for zeros of the denominator over the complex numbers.',
       options: [
         {
@@ -212,11 +212,14 @@ export default {
       correct: 2,
       solution: [
         {
-          text: 'The factorization (x − i)(x + i) gives nearest singularities at distance one. The coefficient theorem guarantees convergence throughout |x| < 1.',
+          text: 'Factor the denominator as (x − i)(x + i). The numerator is one, so neither zero cancels. Both poles lie one unit from the center.',
+        },
+        {
+          text: 'The open disk |x| < 1 excludes both poles. Any larger disk centered at zero includes them, so one is the largest possible radius.',
         },
       ],
       check:
-        'A local theorem giving a lower bound need not identify the exact radius for each particular solution.',
+        'The coefficient disk gives a convergence guarantee for solutions of the homogeneous equation. A particular solution can extend farther, as the zero solution shows.',
     },
     {
       kind: 'number',

@@ -61,9 +61,10 @@ export default {
       ['Change in internal energy','The fixed volume removes boundary work.'],['Change in enthalpy','Pressure can change even at constant volume.'],['Zero regardless of the reaction','A rigid boundary can conduct heat.']],0,'Identify each work term in the first law.',[
       t('With no work, ΔU equals the net heat input. The change in pV may still be nonzero.')],
       'The conclusion follows from the selected boundary.'),
-    num('At constant pressure with only expansion work, 0.0400 mol extent releases 2.40 kJ to the surroundings. Find signed molar reaction enthalpy.','Reaction enthalpy','kJ/mol',-60,.1,'Heat released carries a negative system sign.',[
-      t('Compute −2.40/0.0400 = −60.0 kJ per mole extent.')],
-      'Multiply by extent to return to −2.40 kJ.'),
+    num('A reaction at constant pressure advances by 0.0400 mol of extent and releases 2.60 kJ to its surroundings. With only pressure–volume work, find the signed molar reaction enthalpy for this interval.','Reaction enthalpy','kJ/mol',-65,.1,'Identify which way heat crosses the boundary of the reacting system.',[
+      t('At constant pressure with only pressure–volume work, the enthalpy change equals the heat entering the system. Heat leaves, so the change is −2.60 kJ.'),
+      t('Divide by the positive extent. The mean reaction enthalpy is −2.60/0.0400 = −65.0 kJ/mol.')],
+      'Multiplying by the extent gives −2.60 kJ for the system, consistent with +2.60 kJ received by the surroundings.',[[65,'A positive sign would describe heat entering the reacting system. Here the surroundings gain heat.']]),
     num('For A + 2B → C, standard formation enthalpies in kJ/mol are A = −10, B = −30 and C = −95. Find the reaction value.','Standard reaction enthalpy','kJ/mol',-25,.01,'Subtract the entire reactant sum.',[
       t('The reactant sum is −10 − 60 = −70. The product minus reactant difference is −95 − (−70) = −25 kJ/mol.')],
       'Including B twice is essential.')

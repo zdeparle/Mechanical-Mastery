@@ -44,7 +44,7 @@ verify('Differential equations',b,[
  N(evolve(PI/4,[0,0],(s,[x,v])=>[v,1/cos(s)-x])[0]),
  N(evolve(2,[0,3,-8],(s,[x,v,a])=>[v,a,-6*a-12*v-8*x])[0]),
  C(3,'Causal Green functions are exp(−3t) and exp(−.75t) sin(√31 t/4) times 2/√31. Their right limits and second derivative balance give the required jumps.'),
- N(I(v=>2/v,1,4)),
+ N(I(v=>2*v/(1+v*v),1,4)),
  N(R(t=>mat(t)[1],.1,1)),
  C(1,'By linearity the coefficients of the two forced solutions must each be one. Their sum includes two initial responses so the homogeneous coefficient must be minus one.'),
  N(I(s=>s*exp(s-3),2,3)),

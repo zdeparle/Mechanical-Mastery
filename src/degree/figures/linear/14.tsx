@@ -39,17 +39,17 @@ export default {
     {label(77,35,'x₁',motion)}{label(330,35,'x₂',motion)}
   </>),
   'problem-1':drawing('Two pins with different displacements',
-    'The bar extends right and up from i to j with direction ratio three to four. The two displacement arrows share a scale enlarged relative to the bar. Pin i moves right by 2 mm and j moves by (1, 0.5) mm.',292,<>
+    'The bar extends right and up from i to j with direction ratio three to four. The two displacement arrows share a scale enlarged relative to the bar. Pin i moves right by 2 mm and j moves by (1, 0.25) mm.',292,<>
     {path('M99 220H222V56',1,gray,'none','5 4')}
     {label(161,248,'3')}{label(237,146,'4')}
     {path('M99 220L222 56',7,ink)}
     {path('M99 220L222 56',3,wash)}
     {arrow(99,220,199,220,motion)}
-    {arrow(222,56,272,31,motion)}
+    {arrow(222,56,272,43.5,motion)}
     {circle(99,220,5)}{circle(222,56,5)}
     {label(79,225,'i')}{label(204,53,'j')}
     {label(166,204,'2 mm',motion)}
-    {label(285,32,'(1, 0.5) mm',motion,'start')}
+    {label(280,43,'(1, 0.25) mm',motion,'start')}
     {label(210,278,'Bar ratios · motions enlarged',gray)}
   </>),
   'problem-4':drawing('Loads on an unanchored pair',

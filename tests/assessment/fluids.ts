@@ -29,7 +29,7 @@ verify('Fluids',b,[
  N(25*((80*.24)*8-(80*.10)*(-3))/1000),
  C(0,'The pressure and velocity contributions to the radial derivative have equal positive signs.'),
  N(I(r=>.060*(50*r/.0004)**2*2*PI*r*.0004,0,.12)/50),
- C(2,'Vertical cargo movement inside leaves the displacement and waterplane geometry unchanged.'),
+ C(2,'With G 0.80 m above B, neutral roll occurs at I = 19.2 m⁴. Dividing each departure from that by 24 gives −0.05 m and +0.20 m.'),
  N(.5*exp(-.40*(log(.8/.2)/.4))),
  N(1000*600e-6*(16-6)*(16-6)),
  N(R(h=>8000+1.05*4500-2*4500-1000*g*h,0,2))

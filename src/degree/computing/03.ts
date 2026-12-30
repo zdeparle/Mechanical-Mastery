@@ -1,5 +1,5 @@
 import figures from '../figures/computing/03'
-import {discrete} from '../discrete'
+import {discrete,reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
@@ -55,7 +55,7 @@ print(result)`,'inspect','If the first branch were removed, NaN would fall throu
       'Check each single-signal change from the one permitted state.')
   ],
   practice:[
-    num('The drawing permits lengths in [49.90, 50.10] mm. With a hard error bound of 0.03 mm, what is the largest reading guaranteed inside under the whole-interval rule?','Largest reading','mm',50.07,.0001,'Which possible true length is largest?',[t('At the top edge d + 0.03 must be at most 50.10 mm. The largest d is 50.07 mm.')],'Adding the bound returns the upper limit.',[[50.13,'This reading could be farther outside the band. Subtract the error allowance at the upper edge.']]),
+    reported(num('The drawing permits lengths in [49.90, 50.10] mm. With a hard error bound of 0.03 mm, what is the largest reading guaranteed inside under the whole-interval rule?','Largest reading','mm',50.07,0,'Which possible true length is largest?',[t('At the top edge d + 0.03 must be at most 50.10 mm. The largest d is 50.07 mm.')],'Adding the bound returns the upper limit.',[[50.13,'This reading could be farther outside the band. Subtract the error allowance at the upper edge.']]),'length limit'),
     decide('A measurement of 5.03 mm with a hard ±0.02 mm bound is compared with the inclusive drawing band [4.99, 5.01] mm. What can you conclude?',[
       ['Certainly outside','A possible value at the upper endpoint is allowed.'],['Unresolved','One endpoint lies on the allowed boundary. Larger values fail.'],['Certainly inside','The possible maximum is 5.05 mm.']],1,'Check whether a single shared endpoint counts as overlap.',[t('The possible interval starts at 5.01 mm. Its intersection with the allowed band contains exactly that point.')],'The stated policy includes both limits.'),
     decide('A velocity column contains a numeric zero when the motor stops and None when communication fails. Which test detects only the absent reading?',[

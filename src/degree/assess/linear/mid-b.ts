@@ -21,19 +21,19 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A calibration library uses the following polynomials as candidate basis functions for a three-term model. Find the value of a for which they become linearly dependent.',
-      math:String.raw`p_1(t)=1+t,\quad p_2(t)=t+t^2,\quad p_3(t)=2+at+5t^2`,
-      label:'Exceptional coefficient', unit:'', value:7, abs:0.007,
+      prompt:'A calibration routine fits a linear combination of the three polynomials below. Find the value of a for which they become linearly dependent.',
+      math:String.raw`p_1(t)=1+t,\quad p_2(t)=2t+t^2,\quad p_3(t)=2+at+5t^2`,
+      label:'Exceptional coefficient', unit:'', value:12, abs:0.007,
       slips:[
-        {value:3,feedback:'Both the constant-matching and quadratic-matching multiples contribute to the linear term with the same sign.'},
-        {value:5,feedback:'The second polynomial alone cannot reproduce the constant term. Include the contribution of p₁ to the linear coefficient.'},
+        {value:8,feedback:'Both matched multiples contribute positively to the coefficient of t. Subtracting their contributions changes the sign of the first one.'},
+        {value:10,feedback:'This counts the linear term from the second polynomial only. The multiple of the first polynomial needed for the constant also contributes to the linear term.'},
       ],
       hint:'The first two polynomials are independent. Try to express the third as their linear combination by matching constant and highest-power coefficients first.',
       solution:[
         {text:'The constant and quadratic coefficients force a unique pair of multipliers.',math:String.raw`p_3=\alpha p_1+\beta p_2\quad\Rightarrow\quad\alpha=2,\quad\beta=5`},
-        {text:'The resulting coefficient on t is the sum of these multipliers.',math:String.raw`2(1+t)+5(t+t^2)=2+7t+5t^2\quad\Rightarrow\quad a=7`},
+        {text:'The linear term of the second polynomial has coefficient two. Add that contribution to the one from the first polynomial.',math:String.raw`2(1+t)+5(2t+t^2)=2+12t+5t^2\quad\Rightarrow\quad a=12`},
       ],
-      check:'At any other value the unmatched first-degree term introduces a third independent coefficient direction.',
+      check:'At t = 1 this combination gives 2(2) + 5(3) = 19. The third polynomial gives 7 + a. Any other a fails this check even though the outer coefficients still match.',
     }},
     {week:'03',task:{
       kind:'choice',

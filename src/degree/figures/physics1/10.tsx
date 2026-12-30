@@ -1,6 +1,49 @@
-import {drawing,label,path,rect,circle,span,arrow,hatch,support,paper,ink,gray,wash,red,type Figures} from '../Ink'
+import {drawing,label,path,rect,circle,span,arrow,hatch,support,paper,ink,gray,wash,red,axis,inside,type Figures} from '../Ink'
 
 export default {
+  'problem-2':drawing('A rigid beam on three taut hangers',
+    'Three taut vertical ties run from fixed anchors to the left end, midpoint and right end of a rigid beam. Their axial stiffnesses are k₁, k₂ and k₃. A small additional load ΔP acts downward at the midpoint. The beam is drawn before the increment.',236,<>
+    {hatch(38,17,344,13,10)}
+    {span(73,210,64,39,'L/2')}{span(210,347,64,39,'L/2')}
+    {[73,210,347].map((x,i)=><g key={x}>
+      {rect(x-3,30,6,116,paper)}
+      {circle(x,34,4)}
+      {label(x+18,109,['k₁','k₂','k₃'][i],inside,'start')}
+    </g>)}
+    {rect(65,136,290,19,wash,ink,5)}
+    {[73,210,347].map(x=><g key={x}>{circle(x,145.5,4)}</g>)}
+    {label(140,151,'Rigid beam',ink,'middle',15)}
+    {arrow(210,155,210,220,red)}{label(224,207,'ΔP',red,'start')}
+  </>),
+  'problem-3':drawing('Shear in a bonded pad',
+    'The bottom of the 8.00 mm pad is fixed. The top plate moves 0.240 mm to the right under a horizontal force F. The dashed outline marks the original position of the pad. The shift is enlarged. The area bonded to each plate is 1200 square millimeters.',254,<>
+    {path('M95 174H265L308 79H138Z',1.5,ink,wash)}
+    {path('M95 174V79H265V174',1.2,gray,'none','6 4')}
+    {rect(130,65,186,14,paper,ink,1)}
+    {hatch(83,174,194,14,9)}
+    {arrow(316,72,398,72,red)}{label(357,60,'F',red)}
+    {path('M95 72V24 M138 60V24 M65 32H240 M83 28L95 32L83 36 M150 28L138 32L150 36',1,gray)}
+    {label(158,25,'0.240 mm',ink,'start',15)}
+    {path('M270 174H376 M315 79H376 M352 79V174 M348 91L352 79L356 91 M348 162L352 174L356 162',1,gray)}
+    {label(352,131,'8.00 mm',ink,'middle',15)}
+    {label(202,118,'Bond 1200 mm²',inside)}
+    {label(202,145,'G = 3.00 MPa',inside)}
+    {label(180,211,'Fixed base',ink)}
+    {label(210,241,'Dashed outline at rest · shift enlarged',gray,'middle',14)}
+  </>),
+  'problem-5':drawing('Extension of a straight tie',
+    'Two equal outward forces of 5.00 kN act through the centroid of a uniform 600 mm tie. Its cross-sectional area A is unknown. The allowed increase in length is 0.200 mm.',183,<>
+    {span(82,338,42,71,'600 mm')}
+    {rect(82,72,256,38,wash)}
+    {axis(9,91,148,91)}{axis(306,91,409,91)}
+    {arrow(82,91,16,91)}{arrow(338,91,404,91)}
+    {label(47,72,'5.00 kN',red,'middle',15)}{label(373,72,'5.00 kN',red,'middle',15)}
+    {label(229,97,'E = 200 GPa')}
+    {path('M145 72L145 110',2,inside)}
+    {path('M145 110L168 134H119',1,gray)}
+    {label(111,139,'Area A',inside,'end')}
+    {label(210,171,'Allowable extension 0.200 mm',gray)}
+  </>),
   'example-1':drawing('Loaded bracket and diagonal cable',
     'The two-meter horizontal bracket has a pin on the left. Its uniform 100 N weight acts at midspan and another 300 N acts 1.50 m from the pin. The cable at the right end rises 30 degrees toward the left.',301,<>
     {hatch(31,14,18,218)}

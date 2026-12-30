@@ -18,7 +18,7 @@ export default [
   {answer:-2+(2*4-(-2)+2*8-8)/(4+1+4), slip:-2-18/9, pick:2,
     reason:"The two equivalent equations have opposite unit normals. The same set has the same unique nearest point and distance."},
   {answer:3+2/(1+4+9), slip:(5+6/2+9/3)/3, pick:0,
-    reason:"Each residual vector must be proportional to the only orthogonal direction (1,−2,1). Only the first is in that line."},
+    reason:"The cross product of (1,1,1) and (0,1,3) is (2,−3,1). Only that candidate belongs to the one-dimensional orthogonal complement."},
   {answer:(-5*2-7.5*3-2.5)/(4+9+1), slip:Math.hypot(-5,7.5,-2.5)/Math.hypot(2,-3,1), pick:2,
     reason:"The matrix diag(0,3) and q=e₁ satisfy the premise. Its eigenvalues 0 and 3 refute both other proposed necessities."},
   {answer:Array.from({length:3}).reduce<[number,number]>(([x,y])=>[(-x+y)/2,x],[6,6])[0], slip:4/8+2, pick:1,

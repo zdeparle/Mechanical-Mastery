@@ -1,3 +1,4 @@
+import type {Drawing} from './figures/Ink'
 import type {Confidence} from '../core/study'
 import type {Assessment,Exercise} from './types'
 import {instruction,readQuantity} from './discrete'
@@ -5,6 +6,7 @@ import {evaluate,type Check} from './mark'
 
 export type Publication={
   course:string,id:string,edition:string,title:string,minutes:number,length:number,current:boolean
+  drawings?:{slots:number[],read:()=>Promise<Partial<Record<number,Drawing>>>}
   read:()=>Promise<Assessment>
 }
 export type ScriptRow={entry:string,notes:string,flag:boolean,confidence:Confidence}

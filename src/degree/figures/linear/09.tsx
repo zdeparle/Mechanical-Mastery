@@ -1,6 +1,19 @@
-import {drawing,label,path,rect,circle,paper,gray,red,inside,type Figures} from '../Ink'
+import {drawing,label,path,rect,circle,paper,gray,red,inside,ink,type Figures} from '../Ink'
 
 export default {
+  'problem-1':drawing('Calibration with a fixed zero',
+    'Force in newtons is the horizontal coordinate. The two measured points are (1, 3) and (2, 5), with voltage in millivolts. The model passes through zero. Its slope remains to be chosen.',254,<>
+    {path('M65 39V204H380',1.6)}
+    {path('M65 114H196V204M65 54H327V204',1,gray,'none','5 4')}
+    {circle(65,204,4,paper)}{label(52,222,'0')}
+    {circle(196,114,5,red,red)}{circle(327,54,5,red,red)}
+    {label(65,21,'Output (mV)',ink,'start')}
+    {label(196,223,'1')}{label(327,223,'2')}
+    {label(45,119,'3')}{label(45,59,'5')}
+    {label(212,106,'(1, 3)',red,'start')}{label(312,42,'(2, 5)',red,'end')}
+    {label(218,247,'Force (N)')}
+    {label(81,187,'Fixed zero',inside,'start',15)}
+  </>),
   'example-1':drawing('Load cell observations',
     'The reference load in kN is on the horizontal axis. The measured response in mV is on the vertical axis. Data are (0, 1), (1, 3), (2, 4) and (3, 8), all with equal weight. No line is fitted.',293,<>
     {path('M72 38V221H386',1.5)}

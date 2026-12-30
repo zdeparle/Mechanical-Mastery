@@ -1,6 +1,19 @@
-import {drawing,label,path,rect,span,arrow,hatch,ink,gray,wash,red,inside,type Figures} from '../Ink'
+import {drawing,label,path,rect,span,arrow,hatch,ink,gray,wash,red,inside,paper,type Figures} from '../Ink'
 
 export default {
+  'problem-2':drawing('Depth from the treated face',
+    'A boundary at x = 0 holds the surface concentration fixed. Depth increases into the material to the right. The desired depth corresponds to η = 0.75 after 6400 s. Its position in this section is schematic.',200,<>
+    {rect(103,51,286,85,wash,gray)}
+    {path('M103 43V147',3,inside)}
+    {path('M384 51H401V136H384Z',1,paper,paper)}
+    {path('M389 51L381 73L395 90L383 108L389 136',1.5,gray)}
+    {path('M244 41V148',1.5,ink,'none','4 4')}
+    {label(103,25,'Treated face',inside)}{label(244,25,'η = 0.75')}
+    {arrow(43,75,95,75,gray,true)}{arrow(43,94,95,94,gray,true)}{arrow(43,113,95,113,gray,true)}
+    {label(103,169,'0')}{label(244,169,'x')}
+    {arrow(116,164,230,164,ink,true)}
+    {label(322,99,'6400 s')}
+  </>),
   'example-1':drawing('Two fixed boundary concentrations',
     'In a section normal to the wall the positive x-axis points right. The left face at x = 0 has concentration 80 mol/m³. The right face at x = 2.0 mm has concentration 20 mol/m³. No flux arrow is shown.',231,<>
     {hatch(142,56,132,122,11)}

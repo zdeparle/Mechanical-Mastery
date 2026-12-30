@@ -166,7 +166,7 @@ export const values: Record<string, () => number[]> = {
     expect(norm(r2) ** 2, 1.6, 8)
     expect(dot(r2, a), 0, 8)
     return [
-      dot([3, 4], [1, 2]) / norm([1, 2]) ** 2,
+      dot([3, 5], [1, 2]) / norm([1, 2]) ** 2,
       norm(cross([2, 0, 0], [7, 3, 4])) / 2,
       (3 * 4 - 8 * 3) / (2 * 4),
     ]
@@ -263,6 +263,6 @@ export const values: Record<string, () => number[]> = {
     const t = pi / 5
     assert.deepEqual(add(scale(shapes[0], 4 * cos(5 * t)), scale(shapes[1], 2 * cos(10 * t))), [-2, -6])
     expect(sqrt(120 * (0.5 + 1 / 3)) / (2 * pi), 1.592, 3)
-    return [diff((t) => norm(add([3, 4], scale([-1, 0.5], t))), 0, 1e-5), sqrt(25), -(2 / 4)]
+    return [diff((t) => norm(add([3, 4], scale([-1, 0.25], t))), 0, 1e-5), sqrt(25), -(2 / 4)]
   },
 }

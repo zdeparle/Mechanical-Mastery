@@ -12,13 +12,13 @@ verify('Mechanisms',a,[
  N(R(x=>hypot(x-10,40+.75*(40-x))-65,-50,40)),
  N(40*offset),
  N(solve([40,0,48+.4*30],[14,-1,0])[1]),
- C(3,'The normal line stays tangent to the same base circle. Its orientation changes to span the increased center distance.'),
+ C(3,'The tangent of the base circles requires a larger pressure angle at higher center distance. Normal speed at contact scales with pinion speed times base radius, hence force scales by 4/5.'),
  N(R(s=>30*(s-240)+90*(420-240),-1000,1000)),
  N(R(p=>PI*6*p*p/105000*20-1.2*1500,100,2000)),
  N(5*3-(14-1)),
- C(1,'An axial force line through the crank center has zero lever arm at dead center.'),
+ C(1,'To quadratic order the slider displacement is −0.075θ². Differentiating the force work −37.5θ² at +0.020 rad gives −1.50 N·m.'),
  C(0,'One-sided polynomial derivatives of orders one and two vanish. The third derivative is 60 on the rise side.'),
- N(R(f=>6.5*(f+2*(100-f))-1040,0,100)),
+ N(R(s=>6.50*(s+2*(100-s))-100*(10.40-.26),0,100)),
  N(R(n=>-n*(24/54)*(20/80)-160,-3000,0))
 ])
 const x=(t:number)=>{const u=PI/2+20*t+40*t*t; return .030*cos(u)+sqrt(.05**2-(.03*sin(u))**2)}
@@ -29,7 +29,7 @@ verify('Mechanisms',b,[
  N(second(x,0,.0001)),
  C(2,'Net inward force must be 36 N, so an inward 40 N leaves 4 N outward at contact.'),
  N(420/sin(25*deg)*cos(25*deg)*124/4000),
- C(1,'A fixed ring does no work. A quarter-speed carrier returns four times the sun torque, requiring 18 at the ring.'),
+ C(1,'Steady planet rotation balances tangential tooth forces at opposite contacts. The external torques on ring and sun have the same sign and scale with tooth count, so the sun takes +3 N·m. It does no work.'),
  N(R(T=>Math.max(1.4*T/.03/22/2.5/.30/150,1.4*T/.03/22/2.5/.38/105)-1,0,200)),
  C(3,'The tangent circles intersect uniquely. The rows of their distance Jacobian point in opposite directions.'),
  N(Math.hypot(39,13)*Math.hypot(8,44)*Math.hypot(31,31)/(2*(39*44-13*8))),

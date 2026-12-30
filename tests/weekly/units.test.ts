@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {evaluate} from '../../src/degree/mark'
+import {evaluate,printedResult,studyNumber} from '../../src/degree/mark'
 import {extended} from '../../src/degree/extended'
 import {investigations} from '../../src/degree/investigations'
 import {weeks} from '../../src/degree/editions'
@@ -10,9 +10,11 @@ import {convertQuantity,parseQuantity,unitChoices} from '../../src/bank/units'
 
 // Exercise the same marker used after a student changes units, including
 // alternative symbols pasted from lecture notes and common mistaken answers.
-function inspect(name:string,q:Exercise){
+function inspect(name:string,q:Exercise,significant=10){
   if(q.kind!=='number')return
   assert.equal(evaluate(q,String(q.value)).state,'correct',name)
+  for(const copy of [studyNumber(q.value,significant),printedResult(q,significant)])
+    assert.equal(evaluate(q,copy).state,'correct',name+' rounded answer '+copy)
   for(const input of ['1e999','2??','0 '+(unitChoices(q.unit).includes('mm')?'kJ':'mm')])
     assert.equal(evaluate(q,input).state,'invalid',name+' '+input)
   // An integer field accepts only exact equivalents, and repeating minute
@@ -51,7 +53,7 @@ test('extended practice uses the same units and slip checks in both parts',async
 test('exam questions preserve signed values and give consistent feedback in every offered unit',async()=>{
   for(const paper of papers){
     const p=await paper.read()
-    for(const [i,row] of p.questions.entries())inspect(paper.course+'/'+paper.id+'/'+(i+1),row.task)
+    for(const [i,row] of p.questions.entries())inspect(paper.course+'/'+paper.id+'/'+(i+1),row.task,8)
   }
 })
 test('symbol meanings respect the requested physical quantity',()=>{

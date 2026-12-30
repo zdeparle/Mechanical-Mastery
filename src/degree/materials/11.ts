@@ -50,9 +50,10 @@ export default {
     num('Double the applied stress at fixed temperature. The fitted steady rate increases from 3 × 10⁻⁹ to 24 × 10⁻⁹ per second. Find the stress exponent.','Exponent','',3,.001,'Compare the rate ratio with a power of two.',[
       t('The ratio is eight. The equation 2ⁿ = 8 gives n = 3.')],
       'It is the ratio of logarithms.'),
-    num('A Maxwell element has E = 500 MPa and η = 6.00 × 10¹⁰ Pa·s. Find its relaxation time.','Time constant','s',120,.1,'Convert the modulus to pascals.',[
-      t('Divide 6.00 × 10¹⁰ by 5.00 × 10⁸ for 120 s.')],
-      'Viscosity divided by modulus has units of time.'),
+    num('A spring of modulus 500 MPa and a dashpot of viscosity 7.50 × 10¹⁰ Pa·s form a Maxwell element. Find its stress relaxation time under held strain.','Time constant','s',150,.1,'Write both properties using pascals before forming the time scale.',[
+      t('At fixed total strain the dashpot takes up the strain lost by the spring. The stress decays exponentially at a fractional rate E/η.'),
+      t('The time constant is the reciprocal of that rate. Dividing 7.50 × 10¹⁰ Pa·s by 5.00 × 10⁸ Pa gives 150 s.')],
+      'After 150 s the stress should be 1/e of its initial value. Doubling the viscosity would double the time.',[[1.5e8,'Convert the spring modulus from MPa to Pa before dividing the viscosity by it.']]),
     decide('A long test at strictly constant strain settles reproducibly at 35% of the initial stress after all observed transients decay. Which feature would a single Maxwell element miss if the plateau persists indefinitely?',[
       ['An immediate elastic load','Its spring can provide this.'],['A finite relaxation time','The ratio η/E supplies one.'],['A nonzero equilibrium stress','Its exponential tends to zero.']],2,'Evaluate the long-time limit of the Maxwell response.',[
       t('A spring in parallel with a relaxing branch is one way to provide persistent elastic resistance at fixed strain.')],

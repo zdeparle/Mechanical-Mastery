@@ -1,6 +1,7 @@
 import {useEffect,useState,type ReactNode} from 'react'
 import {createPortal,flushSync} from 'react-dom'
 import {Diagram,type Figures} from './figures/Ink'
+import {Measured} from './Measured'
 import {ReviewMemo} from './project/drive/Reading'
 import {displayed} from './choices'
 import {ReferenceSheet} from './project/Requirements'
@@ -17,7 +18,7 @@ type Props={course:Course,week:Week}
 export function PaperProblems({tasks,prefix,figures}:{figures?:Figures,tasks:(Exercise|undefined)[],prefix?:string}){
   return <>{tasks.map((task,i)=>task&&<section key={i}>
     <h2>{prefix?prefix+(i+1)+' · '+(task.kind==='number'?task.label:'Decision'):'Problem '+(i+1)}</h2>
-    <p>{task.prompt}</p>
+    <p><Measured text={task.prompt}/></p>
     <Diagram print item={figures?.[`problem-${i+1}`]} folio={'Fig. P'+(i+1)}/>
     {task.math&&<Equation value={task.math}/>}
     {task.kind==='choice'?<ol type="A">{displayed(task).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>:

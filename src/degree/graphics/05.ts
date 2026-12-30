@@ -1,5 +1,5 @@
 import figures from '../figures/graphics/05'
-import {discrete} from '../discrete'
+import {discrete,reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -62,7 +62,7 @@ export default {
     decide('A machined bracket bolts down on a broad face, slides against a side rail and then seats at an end. Which choice best reproduces its location during inspection?',[
       ['Seat the cover and center the edge on a flat plate.','The cover has no locating role in this assembly.'],['Seat the base, rail face and end in sequence.','This follows the stated sequence of locating contacts.'],['Find the width and align on its center plane.','A centered frame may shift with width even when the rail face stays fixed.']],1,'Identify the interface that fixes the plane in service.',[t('The functional support takes precedence, followed by the side and end that remove the remaining allowed motions.')],'Verify the actual drawing references before accepting a part.'),
     num('A fence offset of 0.02 mm occurs across a 100 mm pad spacing. With one pad fixed, estimate the transverse shift at 250 mm along the fence using the small-angle model.','Shift magnitude','mm',.05,.00001,'Scale the offset by the distance ratio.',[t('The shift is 0.02 × 250/100 = 0.05 mm.')],'A longer baseline would reduce this error if the same offset were present.'),
-    num('Limit a transverse shift at 150 mm from a fixed pad to 0.03 mm. The differential pad error can reach 0.012 mm. Find the minimum pad spacing in the small-angle model.','Pad spacing','mm',60,.001,'Rearrange the relation a|e|/L ≤ 0.03 mm.',[t('The spacing must be at least 150 × 0.012/0.03 = 60 mm.')],'At 30 mm separation the same setup would produce twice the allowed shift.')
+    reported(num('Limit a transverse shift at 150 mm from a fixed pad to 0.03 mm. The differential pad error can reach 0.012 mm. Find the minimum pad spacing in the small-angle model.','Pad spacing','mm',60,0,'Rearrange the relation a|e|/L ≤ 0.03 mm.',[t('The spacing must be at least 150 × 0.012/0.03 = 60 mm.')],'At 30 mm separation the same setup would produce twice the allowed shift.'),'length limit')
   ],
   assignment:assignment('Design a repeatable inspection nest','An ideal 120 × 60 × 12 mm plate seats on the underside and locates against the rear long edge and a left end stop. Take the first fence contact as fixed. The hole of interest is 100 mm to its right. Use the small-angle model and ignore common translation of the fence. A transverse change from fence mismatch alone must stay below or equal to 0.025 mm for a differential pad error bounded by 0.018 mm.',[
     'Sketch the support triangle, side contacts and end stop. Mark the contact normals and list the motion each group constrains. Add a seating force inside the triangle.',

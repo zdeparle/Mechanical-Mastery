@@ -47,12 +47,12 @@ export default [
   {
     week:"03", anchor:2, objective:"Read a section from a common reference face to check whether recessed hardware protrudes.",
     checks:[
-      numerical("A sectional view shows a counterbore floor 7.4 mm below the top face. A 1.2 mm spacer supports a 6.6 mm tall screw head on that floor. With rigid flat parts and no other layers, what is the signed height of the head above the top face? Use positive for protrusion.",
-        "Head height", "mm", .4, .001,
+      numerical("A sectional view shows a counterbore floor 7.4 mm below the top face. A 0.45 mm spacer supports a 6.6 mm tall screw head on that floor. With rigid flat parts and no other layers, what is the signed height of the head above the top face? Use positive for protrusion.",
+        "Head height", "mm", -.35, .001,
         "Start at the floor below the zero reference and move upward through each part.", [
-          text("The floor is at −7.4 mm. The spacer brings the seating surface to −6.2 mm."),
-          text("Add 6.6 mm for the head to reach +0.4 mm, so it stands proud."),
-        ], "Removing the spacer would lower the top to −0.8 mm.",
+          text("The floor is at −7.4 mm. The spacer brings the seating surface to −6.95 mm."),
+          text("Add 6.6 mm for the head to reach −0.35 mm. The head is recessed."),
+        ], "A spacer 0.35 mm thicker would bring the head exactly flush.",
         [[-.8, "The head alone would clear the top face by 0.8 mm. The spacer raises it."]]),
       decide("A plug rests on the flat shoulder of a stepped hole. Its top is flush with the part face. A revision deepens only the narrower passage below the shoulder. The plug never touches its bottom. How does the plug top move?", [
           ["It stays flush.","The shoulder that sets the plug’s position has not moved."],
@@ -247,13 +247,13 @@ export default [
   {
     week:"13", anchor:3, objective:"Distinguish the uncertainty of a sample mean from scatter in individual readings or a shared bias.",
     checks:[
-      numerical("A probe repeats the same dimension 25 times under stable conditions. The readings are independent with sample standard deviation 15 µm. Estimate the standard uncertainty of the mean from repeatability alone.",
-        "Standard uncertainty", "µm", 3, .001,
+      numerical("A probe repeats the same dimension 25 times under stable conditions. The readings are independent with sample standard deviation 14 µm. Estimate the standard uncertainty of the mean from repeatability alone.",
+        "Standard uncertainty", "µm", 2.8, .001,
         "Independent variances add before taking the square root.", [
-          text("The mean divides the sum by 25. Its estimated variance is 25 × 15² / 25² = 9 µm²."),
-          text("Taking the square root gives 3 µm. This component describes the average of repeated readings."),
-        ], "Four times as many independent readings at the same scatter would halve this contribution.",
-        [[.6, "Dividing the standard deviation by the sample count ignores the increasing spread of the sum."]]),
+          text("The mean divides the sum by 25. Its estimated variance is 25 × 14² / 25² = 7.84 µm²."),
+          text("Taking the square root gives 2.8 µm. This component describes the average of repeated readings."),
+        ], "At the same scatter, 100 independent readings would halve this contribution to 1.4 µm.",
+        [[.56, "Dividing the standard deviation by the sample count ignores the increasing spread of the sum."]]),
       decide("Every reading in one inspection run shares the same unknown probe zero offset. Independent repeatability noise is also present. What improves if the team averages more readings at the same setting?", [
           ["Both uncertainty contributions fall with the square root of the count.","A common offset survives in every average."],
           ["Only the zero-offset contribution falls.","Repeating the observation supplies no independent zero reference."],

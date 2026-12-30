@@ -14,7 +14,12 @@ verify('energy',a,[
  C(1,'Both boiler and reheat sections supply energy from outside the cycle.'),N(R(rank,0,10)),
  C(0,'A permutation does not change the sorted values but can place a peak before charging.'),
  N(100-100*(5.1-4.2)/5.1),N(295*(4.56-(1.8+2.6))),
- C(2,'Gross work and useful work per unit heating are different functions.'),
+ C(
+   ((w) => w(1.8) < w(1.5) && 1 - 1 / 1.8 > 1 - 1 / 1.5)((x: number) => (900 - 400 * x) * (1 - 1 / x))
+     ? 2
+     : -1,
+   'Using the ideal-cycle thermal efficiency, multiply the heating interval by 1 − 1/x. The two net temperature equivalents are 100 and 80 K.'
+ ),
  N(R(b=>(6.5*260+b*2810)/(6.5+b)-860,0,10)),
 ])
 verify('energy',b,[
@@ -25,7 +30,20 @@ verify('energy',b,[
  C(2,'Internal transfers cancel when summing energy balances.'),
  N(90*(1-300/600)-90*(1-300/450)),
  N(R(q=>q*Math.sqrt(363/300)/.88-12,0,20)),
- C(0,'Even an ideal exchange is directed toward the cooler exhaust for these inlet states.'),
+ C(
+   [
+     [680, 720],
+     [660, 750],
+     [680, 700],
+     [640, 780]
+   ]
+     .filter(([h, c]) => 3 * h + 2 * c === 3 * 760 + 2 * 600 && Math.min(760 - c, h - 600) >= 20)
+     .flat()
+     .join(',') === '680,720'
+     ? 0
+     : -1,
+   'Only one candidate conserves the capacity-weighted temperature sum while maintaining both counterflow terminal differences at or above 20 K.'
+ ),
  N(R(w=>(3300-w-180)/2350-.9,0,1500)),N(100*(41+21-3.5)/130),
 ])
 const q=R(q=>36-.12*q*q-14-.1*q*q,5,14)
