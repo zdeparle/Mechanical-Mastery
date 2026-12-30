@@ -29,6 +29,10 @@ export default {
     ],1,"Distinguish keeping two ends together from fixing them to the bed.",
     [t("Use compatibility at the crosspiece and equilibrium of its axial forces. The common displacement depends on the axial stiffnesses as well as the free elongations.")],
     "A free mismatch is a useful input to a restraint model, not its final displacement."),
+  response:[
+    "My fixed attachment sets the axial position of the scale at the calibration origin. The far attachment locates it laterally while allowing motion along the scale. Mark the direction of that motion on the drawing. A fastener that bottoms against its slot can turn a sliding attachment into a second fixed point.",
+    "Measure temperature on both the scale and the supporting frame near the origin, midspan and far end during a scan. A single room thermometer misses a local warm region. If the sliding end sticks, the expansion can load the scale. A free-expansion calculation would miss that load.",
+  ],
   record:"Identify the common datum and the allowed directions of motion at each scale attachment. Specify where temperatures must be sampled.",
   diagram:drawing("Free ends at a common datum",
     "Rail and scale have the same original 600 mm length and a common left datum. Their right ends are free. The rail warms by 4 K, the scale by 3 K.",202,<>

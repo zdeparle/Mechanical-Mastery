@@ -9,7 +9,7 @@ export default [
     "end": 222,
     "viewer": 250,
     "focus": "Separate a material’s elastic modulus from the stiffness of a member made from it. Follow the units of each.",
-    "ask": "A 200 mm long tensile coupon of area 40 mm² has measured load-extension slope 14 kN/mm. If the gauge section accounts for all measured extension and is linearly elastic, does that indicate a 70 or 140 GPa modulus?",
+    "ask": "A uniform tensile gauge section has length 200 mm and area 40 mm². Its measured load-extension slope is 14 kN/mm. If the section accounts for all measured extension and is linearly elastic, does that indicate a 70 or 140 GPa modulus?",
     "explain": "For a uniform coupon the modulus is the load-extension slope multiplied by length and divided by area. That gives 14,000 × 200/40 = 70,000 N/mm² or 70 GPa. Doubling length at fixed section would halve the slope without changing the material."
   },
   {
@@ -41,9 +41,9 @@ export default [
     "page": 286,
     "end": 287,
     "viewer": 314,
-    "focus": "Resolve a uniaxial load into shear on a chosen plane and along one particular direction within it. A favorable plane can still have an unfavorable direction.",
-    "ask": "For a crystal in tension, the selected plane has its normal at 45° to the load, but the chosen slip direction is perpendicular to the load. Can a tensile stress of 100 MPa activate this system if its critical resolved shear stress is 20 MPa?",
-    "explain": "The resolved shear is 100 cos 45° cos 90° = 0 MPa. It cannot activate this system. The plane may carry shear, but the shear has no component along this slip direction."
+    "focus": "After resolving a tensile load onto a plane, distinguish the total shear on the plane from its projection onto one slip direction.",
+    "ask": "A single crystal carries 100 MPa in uniaxial tension. A plane has its normal at 45° to the loading axis. An analysis reports resolved shear magnitudes of 40 and 35 MPa along two perpendicular directions in that same plane. Can both be correct?",
+    "explain": "The shear traction has magnitude 100 cos 45° sin 45° = 50 MPa. The two perpendicular components would give √(40² + 35²) ≈ 53.2 MPa, which is too large. If the first component has magnitude 40 MPa, the other must have magnitude 30 MPa."
   },
   {
     "week": "05",
@@ -52,9 +52,9 @@ export default [
     "page": 192,
     "end": 192,
     "viewer": 220,
-    "focus": "Identify the similarity variable in the constant-surface-concentration solution. A measured depth depends on time and diffusivity together.",
-    "ask": "A concentration threshold lies 0.60 mm below a surface after 4 h. A second process has twice the constant diffusivity but runs for only 1 h. With identical initial and surface concentrations and both solids effectively semi-infinite, will the second threshold reach 0.50 mm?",
-    "explain": "The same concentration corresponds to the same x/√(Dt). The depth scales by √(2 × 1/4), giving about 0.424 mm. Faster diffusion does not fully compensate for the shorter time."
+    "focus": "Under constant surface conditions, track the position of one concentration threshold over time. Consider how a biased surface reference would affect the measurements.",
+    "ask": "A uniform half-space with constant diffusivity has its surface concentration stepped to a fixed higher value. The same interior concentration threshold is recorded at depths of 0.45 mm after 1 h and 0.75 mm after 4 h. If each depth includes the same additive zero error, what is that error, reported minus true?",
+    "explain": "At fixed threshold the depth divided by √t is constant. The true depth must double between 1 and 4 h. The 0.30 mm difference survives the common offset, so the true depths are 0.30 and 0.60 mm. Both readings are high by 0.15 mm."
   },
   {
     "week": "06",
@@ -74,9 +74,9 @@ export default [
     "page": 627,
     "end": 628,
     "viewer": 655,
-    "focus": "Distinguish peak hardness from hardness retained farther from a quenched end. Connect the relevant distance to the part’s cooling history.",
-    "ask": "The center of a part cools like a 16 mm position in the same end-quench test geometry. Steel A reads 60 HRC at the quenched end and 35 HRC at 16 mm. Steel B reads 55 and 45 HRC respectively. Which passes a 42 HRC center minimum under this mapping?",
-    "explain": "Use the readings at 16 mm. B reaches 45 HRC while A falls to 35 HRC. The higher end hardness of A would mislead a selection for this slower-cooling location."
+    "focus": "Connect each possible cooling history to a position on a hardenability record. Identify the reading that controls a minimum hardness guarantee.",
+    "ask": "The cooling rate at the center of a part could match any position from 13 to 19 mm on matched end-quench tests. Hardness decreases monotonically there. At 13 and 19 mm steel A reads 49 and 40 HRC, while B reads 45 and 43 HRC. Which steel meets a 41 HRC center minimum throughout that range?",
+    "explain": "Hardness is lowest at the 19 mm position. A drops to 40 HRC and cannot guarantee the requirement. B stays at or above 43 HRC. Monotonicity makes interpolation unnecessary for this decision."
   },
   {
     "week": "08",
@@ -85,9 +85,9 @@ export default [
     "page": 239,
     "end": 239,
     "viewer": 267,
-    "focus": "On unloading a plastically strained specimen, follow the elastic slope back to zero stress. Determine which part of the extension remains.",
-    "ask": "A 100 mm gauge section reaches 0.80% total engineering strain at 300 MPa. Assume unloading is linear at 200 GPa with no further plastic flow. Will the residual extension fit a 0.60 mm allowance?",
-    "explain": "The recoverable strain is 300/200,000 = 0.0015. The residual strain is 0.0080 − 0.0015 = 0.0065, leaving 0.65 mm. The specimen exceeds the allowance by 0.05 mm."
+    "focus": "In an unloading test, mark the stress at the last recorded displacement. Decide how much of that displacement is still recoverable.",
+    "ask": "A 100 mm tensile gauge is still 0.61 mm longer than its original length when unloading stops at a seating stress of 40 MPa. The limit on permanent extension at zero load is 0.60 mm. If unloading continues linearly at 200 GPa without further plastic flow, does this specimen pass?",
+    "explain": "At the last reading the recoverable strain is 40/200,000 = 0.00020. Full unloading would recover another 0.020 mm over the gauge. Permanent extension is 0.61 − 0.020 = 0.59 mm, within the limit. Treating the last reading as permanent would reverse the decision."
   },
   {
     "week": "09",
@@ -97,7 +97,7 @@ export default [
     "end": 334,
     "viewer": 361,
     "focus": "Identify the conditions attached to a fracture toughness measurement. A change in temperature can affect both the driving load and the resistance to cracking.",
-    "ask": "A thick plate with an unchanged sharp flaw has a mode-I intensity of 27 MPa√m and a plane-strain toughness of 40 MPa√m at room temperature. A cold test raises opening stress by 20% and reduces measured toughness to 31 MPa√m. Does the linear-elastic screen still pass?",
+    "ask": "A thick plate with a sharp flaw has mode-I intensity 27 MPa√m and plane-strain toughness 40 MPa√m at room temperature. At a lower temperature the entire opening stress distribution scales up by 20%, geometry is unchanged and plane-strain toughness falls to 31 MPa√m. Does the linear-elastic screen still pass?",
     "explain": "With geometry fixed the stress intensity scales with opening stress, becoming 27 × 1.20 = 32.4 MPa√m. It now exceeds 31 MPa√m. Comparing only with the room-temperature toughness would miss this reversal."
   },
   {
@@ -107,9 +107,9 @@ export default [
     "page": 350,
     "end": 351,
     "viewer": 378,
-    "focus": "Distinguish the stress range, half-range and mean of a repeated cycle. Equal ranges alone do not specify the loading history.",
-    "ask": "A fatigue record lists stress amplitude 80 MPa and mean stress 50 MPa. An engineer proposes a test cycling between 10 and 90 MPa to reproduce both. Which endpoints are required?",
-    "explain": "The proposed endpoints give a range of 80 MPa and amplitude of only 40 MPa. The target endpoints are 50 ± 80 MPa, or −30 and +130 MPa. The intended cycle crosses zero."
+    "focus": "Identify the lowest and highest stress in a fatigue specification. Changing the mean can leave the amplitude fixed while changing the test.",
+    "ask": "A fatigue request specifies a mean stress of 65 MPa and a full stress range of 156 MPa. The test frame can apply any tensile stress up to 200 MPa or zero, but no compression. Can it run that cycle, and what is the smallest mean it could reach while preserving the requested range?",
+    "explain": "The amplitude is 156/2 = 78 MPa. The requested low stress is 65 − 78 = −13 MPa, outside the frame’s capability. With the low end set to zero, the cycle runs from 0 to 156 MPa and has mean 78 MPa. This would be a different fatigue test."
   },
   {
     "week": "11",
@@ -140,9 +140,9 @@ export default [
     "page": 676,
     "end": 676,
     "viewer": 704,
-    "focus": "Read the longitudinal modulus rule as an equal-strain model. Identify the fraction that weights each constituent.",
-    "ask": "An aligned continuous-fiber strap must have axial modulus at least 54 GPa. Fibers have modulus 130 GPa and the matrix 4 GPa. With perfect bonding and no voids, is 38% fiber by volume enough under the equal-strain model?",
-    "explain": "The estimate is 4 + (130 − 4)(0.38) = 51.88 GPa. Reaching 54 GPa requires at least 50/126 of the volume in fiber. A whole-percent specification therefore needs at least 40% under this idealization."
+    "focus": "Identify the volume weights in the equal-strain modulus estimate. Distinguish a nominal prediction from a guarantee over an allowed range.",
+    "ask": "A void-free strip with perfectly bonded continuous axial fibers must have a longitudinal modulus of at least 54 GPa. The fiber volume fraction is 0.40 ± 0.02 and the fiber modulus is 130 ± 5 GPa. Any pairing is allowed. The matrix modulus is 4 GPa. Does the equal-strain model guarantee compliance?",
+    "explain": "The nominal estimate is 4 + (130 − 4) × 0.40 = 54.4 GPa. Both greater fiber modulus and a larger fiber fraction raise the estimate here. At the lowest permitted pair it becomes 4 + (125 − 4) × 0.38 = 49.98 GPa. The nominal pass does not cover that case."
   },
   {
     "week": "14",

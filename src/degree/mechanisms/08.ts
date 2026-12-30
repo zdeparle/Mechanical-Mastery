@@ -82,7 +82,11 @@ export default {
         {text:'The working radius is 0.060 m.'},
         {text:'Torque divided by radius gives 9/0.060 = 150 N.'},
       ],check:'The individual tensions and the total shaft load still require more information.'},
-    {kind:'number',label:'Minimum slack tension',unit:'N',value:80,abs:0.05,slips:[
+    {kind:'number',label:'Minimum slack tension',unit:'N',value:80,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:"Multiply your slack tension by the limiting ratio to get the largest possible tight tension. Their difference must cover the full 120 N.",
+        above:"Add 120 N to your slack tension. The resulting tight-to-slack ratio is still below its limit, so you could reduce both tensions by the same amount."
+      },slips:[
         {value:48,feedback:'Dividing the difference by the ratio treats the difference as tight tension.'},
       ],prompt:'A flat belt must transmit a tension difference of 120 N. The limiting tension ratio is 2.5. Find the minimum positive slack tension from traction alone.',hint:'Substitute the required difference into T₁ = T₂ + 120 before using the limiting ratio.',
       solution:[

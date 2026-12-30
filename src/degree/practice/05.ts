@@ -260,7 +260,7 @@ print(round(100*(lo+hi)/2, 3))`,
       hint: 'List each actual payment date and the running balance.',
       solution: [
         {
-          text: 'Balances after years one, two and three are −3000, −1000 and +1000 USD. The first crossing occurs at year three.',
+          text: 'Successive year-end payments bring the balance to −3000, −1000 and +1000 USD. The balance first becomes nonnegative after 3 years.',
         },
       ],
       check: 'There is no payment at midyear to bring the year-two shortfall to zero.',

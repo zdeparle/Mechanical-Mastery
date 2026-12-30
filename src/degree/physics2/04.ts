@@ -92,7 +92,7 @@ export default {
       prompt:
         'A vacuum gap is 0.25 mm across a 100 mm² plate. Use ε₀ = 8.85 × 10⁻¹² F/m. At 5 V, find the capacitance, charge magnitude and stored energy.',
       steps: [
-        { text: 'Area is 10⁻⁴ m² and separation is 2.5 × 10⁻⁴ m. Their ratio is 0.4 m. Hence C = 3.54 pF.' },
+        { text: 'Assume two parallel plates with equal overlap area. Neglect fringing. The area is 10⁻⁴ m² and the separation is 2.5 × 10⁻⁴ m. Their ratio is 0.4 m, giving C = ε₀A/d = 3.54 pF.' },
         { text: 'At 5 V the charge is 17.7 pC. The energy is half the charge times the voltage, 44.25 pJ.' },
       ],
       check:
@@ -203,7 +203,7 @@ export default {
       prompt:
         'An ideal differential gap sensor has g = 100 μm. The measured capacitances are C+ = 15 pF and C− = 9 pF. Positive motion closes the plus gap. Find displacement in μm.',
       hint: 'Divide the signed difference by the sum, then multiply by g.',
-      solution: [{ text: 'The normalized difference is (15 − 9)/(15 + 9) = 1/4. Thus x = +25 μm.' }],
+      solution: [{ text: 'The ideal equal-area gaps share one dielectric and have no fringing. Their capacitances vary as 1/(g − x) and 1/(g + x). The normalized difference is x/g = (15 − 9)/(15 + 9) = 1/4, so x = +25 μm.' }],
       check: 'The inferred gaps 75 and 125 μm give a capacitance ratio 125/75 = 15/9.',
     },
     {

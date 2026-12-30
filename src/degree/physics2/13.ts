@@ -80,7 +80,7 @@ export default {
   ],
   worked: [
     {
-      title: 'Three polarizers transmit through crossed end axes',
+      title: 'Three polarizers with crossed outer axes',
       prompt:
         'Unpolarized light of intensity 80 W/m² passes ideal polarizers with axes 0°, 45° and 90° in order. Find each transmitted intensity.',
       steps: [
@@ -180,7 +180,7 @@ export default {
       prompt:
         'Two coherent, identically polarized beams have individual intensities 9 and 4 W/m² at the measurement point. Find the minimum possible combined intensity as phase varies.',
       hint: 'Set the cosine of the phase difference to −1.',
-      solution: [{ text: 'At destructive phase the intensity is (√9 − √4)² = 1 W/m².' }],
+      solution: [{ text: 'For the same polarization and detection geometry the field amplitudes scale as square roots of intensity. A half-cycle relative shift makes the amplitudes oppose one another. The minimum intensity is (√9 − √4)² = 1 W/m².' }],
       check:
         'At constructive phase the value is 25 W/m². The mean of the two extremes is 13 W/m², the sum of the original intensities.',
     },
@@ -194,7 +194,7 @@ export default {
       prompt:
         'A Michelson mirror moves away from the splitter in vacuum. The continuously tracked phase advances by 20 full cycles at vacuum wavelength 600 nm. Find the mirror travel in μm.',
       hint: 'Each full cycle requires one wavelength of extra round-trip distance.',
-      solution: [{ text: 'The mirror travels 20·600/2 nm = 6000 nm = 6 μm.' }],
+      solution: [{ text: 'Take mirror motion along the incident beam at normal incidence. Each 600 nm of added round-trip distance advances the tracked phase by one cycle. The mirror moves half of 20 × 600 nm, or 6 μm.' }],
       check: 'Twice the travel gives a path difference of 12 μm, exactly 20 wavelengths.',
     },
     {

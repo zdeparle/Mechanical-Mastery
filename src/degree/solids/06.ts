@@ -43,7 +43,7 @@ export default {
     {title:'Find the controlling face of a channel section',prompt:'A homogeneous channel has its web across the top and its two legs pointing down. It is symmetric about the vertical loading plane. At one cut I = 180000 mm⁴ about the horizontal centroidal axis, which lies 15 mm below the top and 35 mm above the bottom. Use illustrative compression and tension limits of 60 and 84 MPa respectively. Find the largest positive moment by nominal flexure alone.',steps:[
       {text:'Positive bending compresses the top. Its moment limit is 60(180000)/15 = 720000 N·mm.'},
       {text:'The bottom sees tension. It permits 84(180000)/35 = 432000 N·mm. The lower value governs, giving +432 N·m.'},
-      {text:'For a reversed moment the bottom would see compression and allow only 308.6 N·m in magnitude. The top tensile check would allow more.'},
+      {text:'On reversal the bottom face enters compression. Its boundary is 60(180000)/35 N·mm, or 2160/7 N·m in magnitude. That rounds to 308.6 N·m, just above the limit. At 0.1 N·m increments the largest permissible magnitude is 308.5 N·m. Top tension would permit 1008 N·m.'},
     ],check:'The larger material limit on the tension side does not compensate fully for its longer lever arm.'},
     {
       title:"Can two strain readings distinguish bending from heating?",

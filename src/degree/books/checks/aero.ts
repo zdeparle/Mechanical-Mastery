@@ -74,9 +74,9 @@ export default [
     "page": 572,
     "end": 572,
     "viewer": 593,
-    "focus": "Look at both the induced coefficient and its conversion back to force. A common span can make a chord change less effective than expected.",
-    "ask": "Two ideal elliptically loaded wings have identical span and carry equal lift at the same dynamic pressure. Wing B has twice the planform area of A. With induced drag coefficient CL²/(π AR) and AR equal to span squared divided by area, how does induced drag force change?",
-    "explain": "The lift coefficient of B is half that of A, and its aspect ratio is also halved. Its induced drag coefficient therefore halves. Multiplying by twice the area restores the same induced drag force."
+    "focus": "Follow the induced drag coefficient all the way back to force. At fixed span and ideal loading, when would reducing lift still increase that drag force?",
+    "ask": "Wing B has the same span as wing A and twice its area. Both have elliptical loading with induced drag coefficient CL²/(π AR), where AR is span squared divided by area. B must carry 95% of A’s lift at 80% of A’s dynamic pressure. Does it produce less induced drag force? What positive lift ratio B/A would give equal induced drag at these pressures?",
+    "explain": "Write CL = L/(qS) for lift L at dynamic pressure q. Multiplying the coefficient by qS gives induced drag L²/(πqb²) at span b. The force ratio B/A is 0.95²/0.80 ≈ 1.128, so B produces about 13% more induced drag despite carrying less lift. Equal drag requires a positive lift ratio of √0.80 ≈ 0.894."
   },
   {
     "week": "08",
@@ -129,9 +129,9 @@ export default [
     "page": 504,
     "end": 505,
     "viewer": 525,
-    "focus": "Compare profile and induced contributions on a drag polar. A lower zero-lift drag can be offset by the lift-dependent term.",
+    "focus": "Locate the induced contribution to drag in the wing comparison. In a fit to measured total drag, which other losses can change with lift?",
     "ask": "For two wings of equal area the drag coefficients are 0.018 + 0.060 CL² and 0.024 + 0.036 CL². Both fits cover lift coefficient CL from 0.2 to 0.8. At common dynamic pressure, where in this interval does the lower-drag choice switch?",
-    "explain": "Equality requires 0.024 CL² = 0.006, giving CL = 0.50 on the positive branch. The first wing wins below 0.50 due to its smaller constant term. Above the crossing, the smaller quadratic term favors the second wing."
+    "explain": "At the same lift and dynamic pressure, equal areas give equal CL. Matching the two drag coefficients requires 0.024 CL² = 0.006, so CL = 0.50 in the fitted interval. The first wing wins below that point and the second above it. These fits alone cannot separate lift-dependent profile losses from induced drag."
   },
   {
     "week": "13",
@@ -140,9 +140,9 @@ export default [
     "page": 566,
     "end": 566,
     "viewer": 587,
-    "focus": "Track the point where the resultant lift acts. A shift of moment reference changes the response to an incremental lift even when the force distribution stays fixed in form.",
-    "ask": "A hinged test section has lift acting at 25% chord and its hinge at 32% chord. A small nose-up disturbance from trim increases lift by 16 N. Chord is 0.40 m, lift is perpendicular to the chord and an upward force ahead of the hinge pitches the nose up. With other moments fixed, is this response restoring?",
-    "explain": "The lift acts (0.32 − 0.25) × 0.40 = 0.028 m ahead of the hinge. The incremental moment is 16 × 0.028 = 0.448 N·m nose up. It reinforces the initial disturbance, so the response is destabilizing."
+    "focus": "Identify the assumptions behind a quarter-chord center of pressure for a thin flat plate. In a test of a cambered section, check whether the line of action moves when incidence changes.",
+    "ask": "A cambered tunnel section has chord 0.40 m and a hinge at 32% chord, measured aft from the leading edge. At trim the upward force normal to the chord is 40 N at 25% chord. After a small nose-up disturbance it is 56 N at 28% chord. An upward force ahead of the hinge pitches the nose up. With the balancing couple fixed and no other moments, is the response restoring?",
+    "explain": "The nose-up moment about the hinge starts at 40 × 0.40 × (0.32 − 0.25) = 1.12 N·m. After the disturbance it is 56 × 0.40 × (0.32 − 0.28) = 0.896 N·m. The original balancing couple now leaves 0.224 N·m nose down. The shorter arm more than offsets the rise in force, giving a restoring tendency."
   },
   {
     "week": "14",

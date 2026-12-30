@@ -242,7 +242,7 @@ export default {
       hint: 'Recover rank from the input dimension and right nullity first.',
       solution: [
         {
-          text: 'Rank is five minus two, which is three. The complement in the output space has dimension eight minus three, which is five.',
+          text: 'The rank is 5 − 2 = 3. The left nullspace is perpendicular to the columns in the eight-dimensional output space. Its dimension is 8 − 3 = 5.',
         },
       ],
       check:

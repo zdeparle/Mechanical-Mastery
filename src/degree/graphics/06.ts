@@ -32,7 +32,7 @@ export default {
       t('The smallest clearance is 18.000 − 17.982 = 0.018 mm. The largest is 18.018 − 17.971 = 0.047 mm.'),
       t('The diametral clearance is 18 to 47 μm. At the tight limit the centered radial gap is only 9 μm.')],
       'The clearance range width of 29 μm equals the sum of the two size tolerance widths.'),
-    ex('A fit that crosses zero','A bore can be 25.000 to 25.021 mm and a pin 25.010 to 25.023 mm. What should an assembler expect from size alone?',[
+    ex('Pairing a bore and a pin','A bore can be 25.000 to 25.021 mm and a pin 25.010 to 25.023 mm. What should an assembler expect from size alone?',[
       t('The smallest signed clearance is −0.023 mm. The largest is +0.011 mm.'),
       t('Both interference and clearance are allowed. The endpoints alone say nothing about what fraction of parts will press together.')],
       'A transition fit is compatible with several different manufacturing distributions.'),

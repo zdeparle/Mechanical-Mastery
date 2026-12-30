@@ -29,6 +29,10 @@ export default {
     ],1,"Which input can reach a limit near zero shaft speed?",
     [t("A short ramp must supply the rate of change of momentum as well as drag. Reflect the moving inertia through the actual ratio, include the rotating parts and compare the time trace to the available torque.")],
     "Name the duration whenever you quote a peak rating."),
+  response:[
+    "My drawing has three measurement points. Voltage times current at the controller input gives electrical power on a DC supply. Torque times angular speed at the motor shaft gives shaft power. Pull times carriage speed gives the rate of work at the carriage.",
+    "At a reversal, the carriage can be stationary while the motor still has to supply torque. Before choosing a ratio I would ask for the acceleration history, reflected inertia, peak current duration and how often the move repeats. A steady power reading misses all four.",
+  ],
   record:"State where each power is measured. Add the missing reversal data you would ask for before freezing the ratio.",
   diagram:drawing("Power boundary at the moving head",
     "A transmission drives a carriage to the right at 75 mm/s. Drag is 22 N to the left. The shaft input is upstream of a transmission with efficiency 0.80.",194,<>

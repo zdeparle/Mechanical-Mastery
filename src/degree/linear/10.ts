@@ -128,7 +128,7 @@ export default {
           text: 'Choose the first component to be one. The first row requires −v₂ = λ, so the vectors are (1, −i) for i and (1, i) for −i.',
         },
         {
-          text: 'Both roots have magnitude one. Successive quarter turns cycle through four real states and preserve length in these physical coordinates.',
+          text: 'Both roots have magnitude one. The origin stays fixed. Each nonzero real vector returns after four quarter turns, visiting four distinct vectors of equal length along the way.',
         },
       ],
       check: 'The second row requires 1 = λv₂ = −λ², which holds for both roots.',

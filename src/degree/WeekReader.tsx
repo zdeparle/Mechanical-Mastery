@@ -11,6 +11,7 @@ import type {ReadingCheck} from './books/editions'
 import {readingId} from './reading-id'
 import {Diagram,type Drawing} from './figures/Ink'
 import {DesignReading,ReviewMemo} from './project/drive/Reading'
+import {NumberEntryHelp} from './NumberEntryHelp'
 import {Conversion} from './Conversion'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
@@ -100,6 +101,7 @@ export function Checkpoint({task,slot,index,guided=false,former,heading,diagram,
           checked={work.entry===String(j)} onChange={()=>edit(String(j))}/><span>{o.text}</span></label>)}
       </fieldset>}
       {warning&&<p role="alert" className="oxide" id={id+'-error'}>{warning}</p>}
+      {warning&&task.kind==='number'&&<NumberEntryHelp field={task} text={work.entry} inputId={id+'-entry'} choose={edit}/>}
       <div className="actions">
         <button className="primary" type="submit">{work.tries?'Check again':'Check answer'}</button>
         {!work.help&&!work.reveal&&result?.state!=='correct'&&<button className="link" type="button" onClick={()=>save(w=>({...w,help:true}))}>Get a hint</button>}
@@ -274,7 +276,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
         {u.sections.map(({title,steps},i)=><section key={title} id={readingId(row.course,row.id,i)} className="stack">
           {i===0&&u.drive&&<Tag>Machine design · Shigley’s</Tag>}
           <h2 data-section={Number(row.id)+'.'+(i+1)}>{title}</h2>
-          {i===0&&<DesignReading unit={u} live/>}
+          {i===0&&<DesignReading unit={u} course={row.course} live/>}
           <Diagram item={u.figures?.[`section-${i+1}`]} folio={'Fig. '+row.id+'.'+(i+1)}/>
           <Steps rows={steps}/>
           {u.onPaper?.after===title&&<OnPaper item={u.onPaper}><Steps rows={u.onPaper.steps}/></OnPaper>}

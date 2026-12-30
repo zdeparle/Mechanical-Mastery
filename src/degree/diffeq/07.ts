@@ -117,12 +117,12 @@ export default {
         'The result and its initial slope both vanish at zero. Differentiation gives y′ + 2y = t exactly.',
     },
     {
-      title: 'A second impulse cancels the first',
+      title: 'Two strikes half a period apart',
       prompt:
         'An undamped 1 kg slider with stiffness 16 N/m starts at rest. Two positive impulses of 2 N·s act one half of its natural period apart. Does the second one add vibration?',
       steps: [
         {
-          text: 'The first strike produces x = 0.5 sin(4t) m relative to its own time origin. Half a period later, at π/4 s, the position is zero and velocity is −2 m/s.',
+          text: 'Take the slider to start at equilibrium with zero velocity. The first strike raises its speed to 2 m/s, giving x = 0.5 sin(4t) m relative to the time of that strike. At π/4 s the position is zero and the velocity is −2 m/s.',
         },
         {
           text: 'The second impulse adds +2 m/s. Position and velocity are now both zero. The slider remains at rest.',

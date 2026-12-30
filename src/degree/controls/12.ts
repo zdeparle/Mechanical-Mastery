@@ -106,10 +106,10 @@ print(round(now, 3), round(late, 3))`,
         'A drive obeys ẋ = −4x + 2u with time in seconds and input held over 0.10 s. Derive its exact sample update and check the DC gain.',
       steps: [
         {
-          text: 'The free coefficient is exp(−0.4) ≈ 0.670320. The held-input coefficient is (2/4)[1 − exp(−0.4)] ≈ 0.164840.',
+          text: 'Hold uₖ fixed. The equilibrium for that hold is uₖ/2. The deviation x − uₖ/2 decays by a factor exp(−0.4) in 0.10 s. Thus xₖ₊₁ = exp(−0.4)xₖ + [1 − exp(−0.4)]uₖ/2.',
         },
         {
-          text: 'For a constant command the equilibrium solves (1 − 0.670320)x ≈ 0.164840u, giving x/u ≈ 0.5.',
+          text: 'The two coefficients are about 0.670320 and 0.164840. At constant input the fixed point satisfies [1 − exp(−0.4)]x = [1 − exp(−0.4)]u/2. The DC gain is exactly 0.5.',
         },
       ],
       check: 'The continuous equilibrium from 0 = −4x + 2u gives the same gain.',

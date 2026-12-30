@@ -40,7 +40,7 @@ export default {
       t('Temperature is (53 − 2501 × 0.0105)/(1.006 + 1.86 × 0.0105) ≈ 26.07°C. Vapor pressure is 100 × 0.0105/(0.622 + 0.0105) ≈ 1.66 kPa.')],
       'The vapor pressure lies below saturation, so the assumed gas outlet is plausible.'),
     ex('Read a condensate meter','A coil handles 2 kg/s dry air. Humidity ratio falls from 15 to 9 g/kg. Enthalpy drops by 25 kJ/kg dry air. Liquid leaves through the drain at 10 °C. Find its mass rate and the heat removal rate at the coolant boundary.',[
-      t('Liquid flow is 2 × 0.006 = 0.012 kg/s. It carries 0.012 × 41.8 = 0.5016 kW.'),
+      t('Liquid flow is 2 × 0.006 = 0.012 kg/s. On the moist-air enthalpy datum, take liquid water at 0 °C as zero. At 10 °C its specific enthalpy is about 4.18 × 10 = 41.8 kJ/kg. The drain carries 0.012 × 41.8 = 0.5016 kW.'),
       t('The coil removes 50 − 0.5016 ≈ 49.50 kW.')],
       'An independent water collection over one hour should approach 43.2 kg if the drain has reached steady flow.')
   ],

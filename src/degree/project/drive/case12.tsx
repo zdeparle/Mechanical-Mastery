@@ -29,6 +29,10 @@ export default {
     ],2,"Consider a spare made at the opposite end of its size interval.",
     [t("Pairing and selective assembly can work under a different service agreement. Here the independently permitted extremes must meet the agreed function.")],
     "Record the inspection temperature and any form controls separately."),
+  response:[
+    "Pair the smallest bore with the largest shaft to find minimum diametral clearance. Then pair the largest bore with the smallest shaft for the maximum. A negative minimum permits interference. For concentric, circular parts the radial gap is half the diametral value.",
+    "The next two checks are bore form and centerline alignment after tightening the housing. A gauge that clears each bore separately can still miss binding when a single shaft passes through both. Recheck the limiting pair at the intended operating temperatures.",
+  ],
   record:"Add the tightest and loosest pair to the service drawing review. State what the diameter checks leave unresolved.",
   diagram:drawing("Diameters before assembly",
     "An ideal bore of diameter D and a shaft of diameter d share an axis. The annular gap is enlarged. Both diameter callouts span the full features.",216,<>

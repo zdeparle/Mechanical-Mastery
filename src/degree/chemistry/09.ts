@@ -34,13 +34,13 @@ export default {
       t('Use k = −ln(0.75)/10 = 0.02877 per minute. The half-life is ln 2/k = 24.1 min.')],
       'A linear extrapolation would predict only 50% remaining at 20 min.'),
     ex('Estimate temperature sensitivity','Take Ea/R = 6000 K. Estimate k at 320 K relative to its value at 300 K.',[
-      t('The log ratio is 6000(1/300 − 1/320) = 1.25.'),
+      t('For the same Arrhenius prefactor and activation energy, division cancels the prefactor. The natural log of k(320 K)/k(300 K) is 6000(1/300 − 1/320) = 1.25.'),
       t('Exponentiate to obtain 3.49. The first-order half-life would fall to 0.287 of its previous value.')],
       'A positive barrier and a higher temperature give a ratio above one.')
   ],
   practice:[
     num('For first-order loss with k = 0.0200 s⁻¹, find the half-life.','Half-life','s',Math.log(2)/.02,.05,'Set the remaining fraction to 0.5.',[
-      t('The time is ln 2/0.0200 = 34.66 s.')],
+      t('First-order loss multiplies the starting concentration by exp(−kt). For one half remaining, −kt = ln(1/2). Thus t = ln 2/(0.0200 s⁻¹) ≈ 34.66 s.')],
       'The time constant 1/k is longer.',[[50,'One time constant leaves about 36.8%.']]),
     num('Second-order disappearance at 0.250 mol/L proceeds at 0.0250 mol/(L·s). Find k for r = kc².','Rate coefficient','L/(mol·s)',.4,.001,'Square concentration before dividing.',[
       t('Divide 0.0250 by 0.250² to get 0.400 L/(mol·s).')],

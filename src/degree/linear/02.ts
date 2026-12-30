@@ -258,7 +258,7 @@ export default {
       hint: 'Only one component decreases with t. Find when it reaches zero.',
       solution: [
         {
-          text: 'The family is (2 − t, 2t, 3 + t). The first component imposes t ≤ 2. At t = 2 the second component is four.',
+          text: 'The commands are (2 − t, 2t, 3 + t). For t ≥ 0 only the first can turn negative. It reaches zero at t = 2, where the second command is 2 × 2 = 4.',
         },
       ],
       check: 'The new command (0, 4, 5) differs from q₀ by twice the given zero-output command.',

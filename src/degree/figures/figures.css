@@ -11,10 +11,24 @@
 .engineering-plate figcaption .mini{color:var(--oxide)}
 .engineering-plate figcaption strong{font:670 1.17rem/1.1 var(--serif);letter-spacing:-.023em}
 .engineering-plate .plate-zoom{display:flex;flex-direction:column;min-width:0}
-.engineering-plate .magnify-plate{margin:0;border:0;background:none;padding:0;align-self:start;order:2}
-.engineering-plate .magnify-plate summary{padding:.6em .1em;min-height:44px;font-size:.87rem;line-height:1.45;font-weight:550;text-decoration:underline;text-underline-offset:.22em}
+.engineering-plate .magnify-plate{margin:0;border:0;background:none;padding:0;align-self:stretch;order:2}
+.engineering-plate .magnify-plate summary{width:fit-content;padding:.6em .1em;min-height:44px;font-size:.87rem;line-height:1.45;font-weight:550;text-decoration:underline;text-underline-offset:.22em}
 .engineering-plate .magnify-plate small{display:block;margin-bottom:.4rem}
-.plate-paper{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;padding-block:.6rem 0}
+.plate-paper{overflow-x:auto;overscroll-behavior-x:contain;max-width:100%;margin-block:.72rem .5rem}
+.plate-paper:focus-visible{outline-offset:2px}
+.plate-pan{display:flex;align-items:center;gap:.7rem;margin:0 0 .9rem;max-width:31rem}
+.plate-pan button{
+  min-height:44px;padding:.4rem .64rem;font:600 .94rem/1.28 var(--sans);
+  color:var(--ink);background:none;border:1px solid var(--ink);white-space:nowrap
+}
+.plate-pan button[aria-disabled=true]{color:var(--gray);border-color:var(--rule);cursor:default}
+.plate-pan button[aria-disabled=false]:hover{background:var(--ink);color:var(--paper)}
+.plate-range{flex:1;position:relative;block-size:.5rem;background:var(--wash);box-shadow:inset 0 0 0 1px var(--rule)}
+.plate-range span{position:absolute;top:0;block-size:100%;background:var(--ink)}
+@media(forced-colors:active){
+  .plate-range{outline:1px solid CanvasText}
+  .plate-range span{background:Highlight;forced-color-adjust:none}
+}
 .plate-paper svg{margin:auto;display:block;width:min(100%,30rem);height:auto}
 .plate-paper text{font-family:var(--mono);letter-spacing:-.03em}
 .magnify-plate[open]+.plate-paper svg{width:clamp(42rem,90vw,70rem);max-width:none}
@@ -52,7 +66,7 @@
   .engineering-plate{--ink:#111;--paper:#fff;--gray:#333;--wash:#eee;--oxide:#771d0e;--teal:#125957;--travel:#463922;--section:#2b294b;color:#111;padding:5pt 0 1pt;margin:4pt 0}
   .engineering-plate .magnify-plate,.own-copy{display:none!important}
   .engineering-plate figcaption strong,.engineering-plate .mini{font-size:10pt}
-  .engineering-plate .plate-paper{overflow:visible;padding-top:3pt}
+  .engineering-plate .plate-paper{overflow:visible;padding-top:3pt;margin:0}
   .engineering-plate .plate-paper svg,.engineering-plate .magnify-plate[open]+.plate-paper svg{width:100%;max-width:300pt}
 }
 @media(forced-colors:active){

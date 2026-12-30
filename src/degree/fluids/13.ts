@@ -36,7 +36,7 @@ export default {
       t('Sound speed is √(1.4 × 287 × 300) = 347.19 m/s, giving M ≈ 0.288.'),
       t('Stagnation temperature is 300(1 + 0.2 × 0.288²) ≈ 304.98 K.')],
       'The kinetic energy raises the stagnation temperature by about 5 K.'),
-    ex('Compare two downstream pressures','A converging nozzle receives air at 300 kPa absolute stagnation pressure with γ = 1.4. Compare back pressures of 200 and 120 kPa absolute.',[
+    ex('Compare two downstream pressures','A converging nozzle receives air at 300 kPa absolute stagnation pressure with γ = 1.4. Assume steady isentropic flow of an ideal gas. At back pressures of 200 and 120 kPa absolute, does the exit choke?',[
       t('The critical pressure is 0.52828 × 300 ≈ 158.5 kPa. The 200 kPa case has a subsonic exit.'),
       t('At 120 kPa the exit is choked. Its ideal static pressure is about 158.5 kPa and the jet adjusts beyond the lip.')],
       'Setting exit pressure equal to 120 kPa in the isentropic exit formula would incorrectly demand a supersonic branch.'),

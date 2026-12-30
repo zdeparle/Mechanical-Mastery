@@ -12,7 +12,7 @@ export default {
   worked:example("Choose a discriminating trial",
     "Two models give central compliances of 0.6 and 2.4 μm/N over a linear range. The measured displacement has a bounded error of ±3 μm and the force is known. Could a 2 N load guarantee separated reading intervals?",
     [t("At 2 N the predictions differ by 3.6 μm. Two possible reading intervals can overlap when the gap is at most twice the error bound.","(2.4-0.6)(2)=3.6\\ \\mu{\\rm m}<6\\ \\mu{\\rm m}"),
-     t("A 4 N test in the same linear range would give 7.2 μm of separation.")],
+     t("If both models remain linear at 4 N, the predictions differ by 7.2 μm. With the same ±3 μm reading bound, the possible readings run from −0.6 to 5.4 μm and from 6.6 to 12.6 μm. The clear gap is 1.2 μm.")],
     "The test can distinguish the two predictions under these assumptions without proving either model complete."),
   calculation:numerical(
     "A simply supported beam model predicts 64 μm of sag under a centered load. A second model replaces both ends with ideal clamps. Use Euler–Bernoulli theory and the same load, material and uniform section. Both models neglect support translation. What center sag does the clamped model predict?",
@@ -29,6 +29,10 @@ export default {
     ],1,"Look for a response that the imposed condition makes impossible.",
     [t("A perfect clamp enforces zero end rotation. A measured nonzero angle beyond uncertainty challenges that assumption. The center reading shows whether the difference matters to performance.")],
     "Document the test location, reference and measurement uncertainty."),
+  response:[
+    "A useful observation is center motion relative to the chord between the two supports. For the same uniform beam and central force, the ideal simply supported prediction is four times the ideal fixed-end value. I would record all three points under the same load.",
+    "I would compute an interval for each predicted probe reading, including both model uncertainty and instrument error. The intervals must be disjoint for an unambiguous choice. If they overlap, a more precise probe or a separate rotation measurement at an end may resolve the difference.",
+  ],
   record:"Choose an observation that distinguishes the two support models. Decide how much separation is needed before the trial.",
   diagram:drawing("Two models of the same span",
     "A central downward force acts first on a pin and roller span and then on a beam clamped at both ends. The span length, cross-section and material are unchanged.",243,<>

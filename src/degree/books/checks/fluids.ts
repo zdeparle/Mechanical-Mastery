@@ -9,8 +9,8 @@ export default [
     "end": 27,
     "viewer": 47,
     "focus": "A viscosity value needs its units before it can enter a stress calculation. Trace the role of density in converting between the two common labels.",
-    "ask": "Two Newtonian oils each have kinematic viscosity 10 mm²/s. Their densities are 800 and 1200 kg/m³. At the same local velocity gradient of 2000 s⁻¹, would a shear sensor report identical stresses?",
-    "explain": "The dynamic viscosities are density times 0.000010 m²/s, giving 0.008 and 0.012 Pa·s. The corresponding stresses are 16 and 24 Pa. The denser oil needs 50% more stress at this shear rate."
+    "ask": "A Newtonian oil has density 850 kg/m³ at the test temperature. A data export lists viscosity as 12 with the unit missing. In simple shear at the same temperature, a velocity gradient of 500 s⁻¹ produces 5.10 Pa of shear stress. Was the export in mPa·s or mm²/s?",
+    "explain": "Dividing stress by shear rate gives dynamic viscosity 0.0102 Pa·s, or 10.2 mPa·s. Dividing again by density gives 0.000012 m²/s, or 12 mm²/s. The missing unit belongs to kinematic viscosity."
   },
   {
     "week": "02",
@@ -28,11 +28,11 @@ export default [
     "book": "white",
     "section": "2.5",
     "page": 79,
-    "end": 80,
+    "end": 81,
     "viewer": 100,
-    "focus": "Separate the net pressure on a gate into a constant part and a part growing with depth. Locate the force from each before combining moments.",
-    "ask": "A vertical rectangular gate is 1.50 m high. Net pressure increases linearly from zero at the top to 12 kPa at the bottom. A sealed headspace then adds 6 kPa uniformly. Does the resultant still act 1.00 m below the top?",
-    "explain": "The original triangular pressure distribution averages 6 kPa and acts at 1.00 m. The added distribution also averages 6 kPa but acts at 0.75 m. Equal forces give a new line of action at 0.875 m, closer to the top."
+    "focus": "Compare how liquid density enters the force and its moment on a vertical plate. Track both factors when locating a line of action.",
+    "ask": "A vertical circular cover of radius 0.40 m is centered 2.0 m below the surface of a still liquid of uniform density. Its dry side is at the same pressure as the free surface. A technician locates the resultant 40 mm below the center. Given the horizontal centroidal area moment πR⁴/4, could an error in density explain that offset?",
+    "explain": "The force is ρg times area times centroid depth. Its moment about the horizontal centerline is ρg times the given area moment. Dividing cancels density and gives an offset of R²/(4h) = 0.40²/(4 × 2.0) = 0.020 m. The reported 40 mm needs another explanation."
   },
   {
     "week": "04",
@@ -42,18 +42,18 @@ export default [
     "end": 230,
     "viewer": 251,
     "focus": "Read the two ways a parcel can experience a changing velocity component. A fixed probe captures only one of them.",
-    "ask": "At a point on a duct centerline the axial speed is 3 m/s. The probe there registers a rise at 6 m/s² while the axial velocity gradient is −2 s⁻¹. Cross-stream velocities vanish there. At that instant is a passing parcel speeding up?",
+    "ask": "At a point on a duct centerline the axial velocity is +3 m/s. The probe there registers a rise at 6 m/s² while the axial velocity gradient is −2 s⁻¹. Cross-stream velocities vanish there. At that instant is a passing parcel speeding up?",
     "explain": "The parcel enters slower fluid at a rate of 3 × (−2) = −6 m/s². This cancels the local rise, giving zero axial acceleration and zero instantaneous rate of change of speed. The cancellation need not persist farther down the duct."
   },
   {
     "week": "05",
     "book": "white",
     "section": "3.3",
-    "page": 152,
+    "page": 151,
     "end": 152,
-    "viewer": 173,
+    "viewer": 172,
     "focus": "Separate the averaging of instrument readings from the averaging of a transported quantity. Ask which two readings belong at the same point.",
-    "ask": "Equal halves of a 0.20 m² duct carry uniform outward streams. One has density 1.5 kg/m³ and speed 4 m/s, the other 0.75 kg/m³ and 8 m/s. Does multiplying the two area means by total area overstate or understate mass flow?",
+    "ask": "Equal halves of a 0.20 m² duct carry uniform streams normal to the outlet and directed outward. One has density 1.5 kg/m³ and speed 4 m/s, the other 0.75 kg/m³ and 8 m/s. Does multiplying the two area means by total area overstate or understate mass flow?",
     "explain": "Each half carries 0.60 kg/s, so the total is 1.20 kg/s. The product of the means gives 1.125 × 6 × 0.20 = 1.35 kg/s. It overstates flow because the higher density accompanies the lower speed."
   },
   {
@@ -64,8 +64,8 @@ export default [
     "end": 156,
     "viewer": 177,
     "focus": "Trace the direction of each momentum flux across a splitter. Keep track of which body receives the force.",
-    "ask": "A stationary guide splits a horizontal jet of 3 kg/s traveling at 6 m/s along +x into equal streams at 8 m/s angled 60° to either side of +x. All ports discharge or enter at ambient pressure. Neglect body forces in the horizontal plane. What horizontal force does the fluid exert on the guide?",
-    "explain": "Each exit carries an x velocity of 8 cos 60° = 4 m/s, and the transverse fluxes cancel. The guide exerts 3 × (4 − 6) = −6 N on the fluid. The fluid therefore pushes the guide with 6 N along +x even though both exit speeds exceed the inlet speed."
+    "ask": "A fixed splitter receives a steady water jet of 3 kg/s at 6 m/s along +x. Two exits 2.0 m lower carry equal flows at 8 m/s, angled 60° to either side of +x. All three jets are horizontal and uniform at atmospheric pressure. Take g = 9.81 m/s² and neglect air drag. What horizontal force does the water exert on the splitter?",
+    "explain": "The drop can supply the extra kinetic energy without contributing horizontal force. The exit velocities have x components of 8 cos 60° = 4 m/s and the transverse momentum fluxes cancel. The splitter exerts 3 × (4 − 6) = −6 N on the water along x. The water pushes the splitter with 6 N along +x."
   },
   {
     "week": "07",
@@ -86,7 +86,7 @@ export default [
     "end": 357,
     "viewer": 378,
     "focus": "Read the fully developed circular-tube law once in terms of mean speed and again in terms of total flow. Check the contribution from the section area.",
-    "ask": "A replacement capillary has the same length and 10% larger internal diameter. A new Newtonian oil has three times the dynamic viscosity. At fixed pressure drop in a horizontal tube, will the replacement deliver at least half the original flow if both runs remain fully developed and laminar?",
+    "ask": "Two horizontal capillaries are circular and of equal length. The replacement has a 10% larger inside diameter. Both oils are Newtonian and the new oil has three times the original dynamic viscosity. Both runs have the same pressure drop and steady, fully developed laminar flow with no slip. Will the replacement deliver at least half the original volume flow?",
     "explain": "The diameter contributes two powers through mean speed and two through area. The flow ratio is 1.10⁴/3 ≈ 0.488, just below one half. The larger bore recovers much of the flow lost to viscosity but misses the target."
   },
   {
@@ -118,7 +118,7 @@ export default [
     "page": 389,
     "end": 389,
     "viewer": 410,
-    "focus": "Put straight-duct and fitting losses on one velocity basis. Compare the reductions from two changes at the same delivered flow.",
+    "focus": "Compare the fitting loss coefficients with the straight-pipe coefficient fL/D, where f is the Darcy factor. Check that both use the same velocity head.",
     "ask": "A line of uniform bore has Darcy factor 0.022 and length equal to 150 diameters. Four elbows each have a loss coefficient of 0.55. With other losses unchanged, which saves more head at fixed flow, shortening the line by 40% or halving every elbow coefficient?",
     "explain": "The original straight-pipe coefficient is 0.022 × 150 = 3.30. Shortening saves 1.32 velocity heads, while improving the elbows saves 4 × 0.55/2 = 1.10. The shorter route saves 0.22 velocity heads more."
   },
@@ -141,7 +141,7 @@ export default [
     "end": 625,
     "viewer": 645,
     "focus": "Read the critical-area ratio in terms of mass flux. Distinguish a flux measurement from identification of the local flow regime.",
-    "ask": "For a perfect gas with fixed stagnation state, critical mass flux is 540 kg/(m²·s). At one section of an isentropic duct it is 405 kg/(m²·s). Does this prove that section is subsonic?",
+    "ask": "In steady one-dimensional isentropic flow of a perfect gas, the stagnation state gives a critical mass flux of 540 kg/(m²·s). A section normal to the flow carries an actual mass flux of 405 kg/(m²·s). Does this prove the local flow is subsonic?",
     "explain": "The flux ratio is 0.75, so the section area is 4/3 of the critical area. A subsonic and a supersonic state can each give that flux at the same stagnation state. An independent static pressure measurement could distinguish the branches."
   },
   {
@@ -152,7 +152,7 @@ export default [
     "end": 400,
     "viewer": 421,
     "focus": "Read a parallel network from the common end pressures. A control valve in one path can redistribute flow through several others.",
-    "ask": "Three cooling branches share two headers. A pump holds their total flow at 4.00 L/s. B takes 1.50 L/s. At any common positive pressure drop C passes twice as much as A. Can A and C still receive their required minima of 0.86 and 1.60 L/s respectively?",
+    "ask": "Three parallel cooling branches connect the same two pressure nodes with negligible header losses. A pump holds their total flow at 4.00 L/s. B takes 1.50 L/s. At any common positive pressure drop C passes twice as much as A. Can A and C still receive their required minima of 0.86 and 1.60 L/s respectively?",
     "explain": "A and C share 2.50 L/s in the ratio 1 to 2. Their flows are about 0.833 and 1.667 L/s, so A falls short while C passes. Their combined minimum of 2.46 L/s fits the flow budget, but meeting it requires a different split."
   }
 ] satisfies ReadingCheck[]

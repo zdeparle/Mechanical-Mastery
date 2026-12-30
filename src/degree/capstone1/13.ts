@@ -60,7 +60,7 @@ export default withDrive({
   ],
   practice:[
     discrete(num('Cross three ambient levels with two payloads and two travel settings. Run four full replicates per combination. Count complete passes.','Pass count','',48,0,'Multiply factor levels and replicate count.',[
-      t('There are twelve combinations and four passes per combination.')],'This count assumes no missed or invalid runs.'),{count:['pass','passes','run','runs']}),
+      t('There are 3 × 2 × 2 = 12 combinations. Four complete replicates of each require 12 × 4 = 48 passes.')],'This count assumes no missed or invalid runs.'),{count:['pass','passes','run','runs']}),
     discrete(num('Require a one-sided 95% upper confidence limit at most 0.05 after zero failures in independent equal-probability jobs. Find the smallest integer n.','Independent jobs','',59,0,'Solve 0.95 to the power n ≤ 0.05.',[
       t('ln(0.05)/ln(0.95) ≈ 58.40, so use 59 jobs.')],'At 58 jobs, 0.95⁵⁸ ≈ 0.0510. At 59 jobs it falls to about 0.0485, just below 0.05.',[[58,'An integer minimum must be rounded upward here.']]),{count:['job','jobs','trial','trials']}),
     decide('A corner on the reserved chart fails. The team adds a polynomial term using that corner and the residual vanishes. What is its new role?',[

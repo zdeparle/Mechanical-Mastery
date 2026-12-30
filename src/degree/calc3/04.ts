@@ -81,7 +81,7 @@ export default {
   ],
   worked: [
     {
-      title: 'A curved approach finds the fault',
+      title: 'Approaching the origin along straight lines and curves',
       prompt:
         'Investigate x²y/(x⁴ + y²) near the origin. Decide whether assigning zero at the origin makes the function continuous.',
       steps: [
@@ -205,7 +205,7 @@ export default {
       hint: 'Substitute the path in each term separately and simplify before taking the limit.',
       solution: [
         {
-          text: 'The first term becomes 9x³/(1 + 9x²), which tends to zero. The second becomes the constant 3/10.',
+          text: 'Along y = 3x² the first term becomes 9x³/(1 + 9x²) and vanishes in the limit. In the second, 3x⁴ divided by 10x⁴ gives 0.30 for every nonzero x on this path.',
           math: String.raw`\lim_{x\to0}c(x,3x^2)=0+\frac3{10}`,
         },
       ],

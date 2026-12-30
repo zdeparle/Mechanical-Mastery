@@ -8,9 +8,9 @@ export default [
     "page": 489,
     "end": 489,
     "viewer": 524,
-    "focus": "Read the endpoint product in definite integration by parts as a physical quantity, with units. Ask what must be subtracted before calling it work.",
-    "ask": "A test cell receives charge Q = 3u² C as voltage rises from zero to V = 4u V, with u running from 0 to 1. A meter labels the final product VQ as the electrical work ∫V dQ. By how much is its reading high?",
-    "explain": "The endpoint product is 12 J. Integration by parts subtracts ∫Q dV = ∫₀¹ 12u² du J = 4 J, so only 8 J went in. The meter assigns the final voltage even to charge delivered earlier."
+    "focus": "Read the endpoint product in definite integration by parts as a physical quantity, with units. Trace the contribution from the changing voltage.",
+    "ask": "A test cell receives charge Q = 3u² C at voltage V = 4u V as a dimensionless control u rises from 0 to 1. A meter reports the final VQ product as electrical work. What is its signed error, meter minus ∫V dQ?",
+    "explain": "The endpoint product is 12 J. Integration by parts subtracts ∫Q dV = ∫₀¹ 12u² du J = 4 J, leaving 8 J of work. The error is +4 J because the meter assigns the final voltage even to charge delivered earlier."
   },
   {
     "week": "02",
@@ -31,8 +31,8 @@ export default [
     "end": 500,
     "viewer": 535,
     "focus": "Locate the absolute value when a radical becomes a trigonometric function. Follow its sign through a turning point.",
-    "ask": "A contact advances and retreats with x = 6 sin θ mm for 0 ≤ θ ≤ π. Its clearance is the nonnegative square root of (6 mm)² − x². What clearance should a logger report at θ = 2π/3 if its software currently returns −3 mm?",
-    "explain": "The root gives 6∣cos θ∣ mm, hence 3 mm. A single positive-cosine branch works only up to π/2 on this sweep. The returning contact reaches the same x and clearance as at π/3."
+    "ask": "A constant-speed rotary guide gives x = 8 cos θ mm. Its available grip depth is the nonnegative square root of (8 mm)² − x². What mean depth should the monitor report over the half-turn from π/2 to 3π/2?",
+    "explain": "The depth is 8∣sin θ∣ mm. Split at π, where the sine changes sign. Each quarter-turn contributes 8 mm·rad to the angular integral. The mean over π radians is 16/π mm, about 5.09 mm."
   },
   {
     "week": "04",
@@ -87,7 +87,7 @@ export default [
     "viewer": 708,
     "focus": "Distinguish a vertical path tangent from a stopped carriage. Check both velocity components before interpreting a slope.",
     "ask": "Near a turn, a stylus follows x = 4 − u² and y = 3u + u² in millimeters, where u is signed time in seconds relative to the turn. A switch triggers only at a complete stop. Should it trigger at u = 0?",
-    "explain": "At the turn dx/dt vanishes but dy/dt is 3 mm/s. The tangent is vertical and the stylus is still moving upward, so the switch stays open. Only the horizontal drive reverses here."
+    "explain": "At the turn dx/du vanishes but dy/du is 3 mm/s. The tangent is vertical and the stylus is moving upward, so the switch should stay inactive. Only the horizontal drive reverses here."
   },
   {
     "week": "09",
@@ -151,8 +151,8 @@ export default [
     "page": 812,
     "end": 813,
     "viewer": 847,
-    "focus": "Read the Taylor remainder as an interval around a model prediction. Identify the derivative that must be bounded over the entire step.",
-    "ask": "A quadratic fit is the degree-two Taylor polynomial for a force at x = 0. It predicts 49.98 N at x = 0.10 m. If the third derivative has magnitude at most 150 N/m³ throughout, does this guarantee a 50 N ceiling there?",
-    "explain": "The maximum error is 150(0.10)³/6 = 0.025 N, larger than the 0.020 N margin. Adding the cubic term (150 N/m³)x³/6 preserves the given Taylor coefficients and reaches 50.005 N. The ceiling can actually be exceeded."
+    "focus": "Trace the distance from the expansion point through the Taylor remainder. Then consider how a pointwise error accumulates over the stroke.",
+    "ask": "An actuator uses the tangent to its force curve at x = 0 to predict 18.00 J of work over 0 ≤ x ≤ 0.20 m. The actual force is smooth with second derivative bounded in magnitude by 240 N/m² throughout. Does this guarantee at most 18.25 J of work?",
+    "explain": "At position x the tangent error is bounded by (240 N/m²)x²/2. Integrating this allowance over the stroke gives 0.32 J, exceeding the 0.25 J margin. Adding (120 N/m²)x² to the tangent leaves the initial force and slope unchanged and gives 18.32 J of work. The ceiling can be exceeded."
   }
 ] satisfies ReadingCheck[]

@@ -60,7 +60,7 @@ export default {
   ],
   practice:[
     num('A symmetric slab has half-thickness 0.020 m, generation 500,000 W/m³ and k = 5 W/(m·K). Both surfaces have the same fixed temperature. Find the center-to-face temperature rise.','Rise','ΔK',20,.01,'Use the supplied half-thickness directly.',[
-      t('The rise is 500,000 × 0.020²/(2 × 5) = 20 K.')],
+      t('In the steady one-dimensional slab, symmetry puts zero flux at the center. Integrating the outward heat flux divided by conductivity from the center to one face gives a temperature rise of 500000 × 0.020²/(2 × 5) = 20 K.')],
       'The rise scales with the square of the distance to a face.',[[80,'The length in the center-rise expression is half the total thickness.']]),
     num('A uniformly generating slab is 16 mm thick and cooled symmetrically at steady state. It generates 1.0 × 10⁶ W/m³. Find outward flux on one face.','Flux','kW/m²',8,.002,'Each face removes heat generated in one half of the slab.',[
       t('One half is 0.008 m thick. The rate per area is 8000 W/m², or 8 kW/m².')],

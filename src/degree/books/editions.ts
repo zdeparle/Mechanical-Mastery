@@ -21,4 +21,4 @@ export type Passage={book:Book,section:string,page:number,end:number,viewer:numb
 export type ReadingCheck=Passage&{week:string,ask:string,explain:string}
 export type DriveReading=Passage&{week:string,title:string,record:string}
 export type Companion=ReadingCheck|DriveReading
-export const pages=({page,end}:Passage)=>end===page?'p. '+page:'pp. '+page+'–'+end
+export const pages=({page,end}:Pick<Passage,'page'|'end'>)=>end===page?'p. '+page:'pp. '+page+'–'+end

@@ -115,7 +115,7 @@ print(trace)`,output:'[(2, 0), (1, 0.5), (-0.5, 0.0)]',explain:'Each pair holds 
       ],prompt:'Manual current is 0.30 A. At transfer feedforward is 0.20 A, Kₚ is 2.5 A per millimeter and error is positive 0.20 mm. What z matches the manual command without clipping?',hint:'Subtract all other request contributions from the desired initial output.',
       solution:[
         {text:'The proportional contribution is positive 0.50 A. Together with feedforward it totals 0.70 A.'},
-        {text:'A stored term of negative 0.40 A restores the requested 0.30 A.'},
+        {text:'Set the stored contribution to z = 0.30 − 0.70 = −0.40 A. The first request then matches the manual command.'},
       ],check:'The signed sum of all three terms equals the manual current exactly.'},
   ],
   assignment:{title:'Review an eight-sample firmware trace',brief:'The recorded error sequence in mm is 2, 2, 1, 0.5, 0, −0.5, −0.5, 0. Start z at 0.4 A. Use Kₚ of 1.2 A per millimeter, Kᵢ of 40 A per millimeter per second and 10 ms sampling. Current clips to ±2 A with no slew bound or feedforward. Apply the stated command-first clamping rule. A second implementation rounds every proposed increment to the nearest 0.5 A before clamping.',

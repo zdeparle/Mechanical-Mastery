@@ -46,7 +46,7 @@ export default withDrive({
   ],
   practice:[
     num('The two relative heights are reported as +12 and −3 µm. Separate measurement errors can each reach 2 µm. Find the largest possible absolute difference.','Upper difference','μm',19,.001,'Subtract the signed readings and add both residual bounds.',[
-      t('The central difference is 15 µm and the adverse measurement allowance is 4 µm.')],'The two readings lie on opposite sides of nominal.',[[15,'This omits uncertainty in the difference.']]),
+      t('The largest separation puts the high point at +14 µm and the low one at −5 µm. The difference is 14 − (−5) = 19 µm.')],'The two readings lie on opposite sides of nominal.',[[15,'This omits uncertainty in the difference.']]),
     reported(num('Individual height deviation is allowed up to 8 µm in magnitude. Bound the measurement error by 2 µm. What is the largest measured magnitude for automatic acceptance?','Acceptance threshold','μm',6,0,'Keep the entire possible interval inside the specification.',[
       t('8 − 2 = 6 µm.')],'Values above this may require additional evidence.'), 'length limit'),
     num('Measured mismatch is exactly 18 µm across 180 mm supports. Estimate the position effect at a sensitive offset of 90 mm.','Tilt contribution','μm',9,.001,'Scale mismatch by the offset-to-span ratio.',[

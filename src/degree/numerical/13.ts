@@ -235,7 +235,11 @@ print(new, sum(new))`,
       label: 'Largest step',
       unit: 's',
       value: 0.25,
-      abs: 0.0005,
+      abs: 0, context: 'specified limit',
+      limitFeedback:{
+        below:"Add the four neighbor weights. Their sum still leaves a positive weight at the center for a positive step of this size. Increase the step until the center weight first reaches zero.",
+        above:"Subtract all four neighbor weights from one. A negative center weight lets a hot cell surrounded by cold cells fall below all its neighbors in a single step."
+      },
       slips: [
         { value: 0.5, feedback: 'That is the one-direction limit. Include the second pair of neighbors.' },
       ],

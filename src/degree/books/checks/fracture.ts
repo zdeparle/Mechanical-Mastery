@@ -31,7 +31,7 @@ export default [
     "end": 350,
     "viewer": 352,
     "focus": "Find the stress definition paired with a crack geometry factor. A change of reference area needs a matching change in that factor.",
-    "ask": "A calibration gives K = 1.50σgross√(πa) for one crack configuration. The gross area is 200 mm² and the remaining area 120 mm². With the same force and crack length, what factor should multiply σnet√(πa) to reproduce K?",
+    "ask": "A calibration gives K = 1.50σgross√(πa) for one crack configuration in axial tension. The gross area is 200 mm² and the remaining area 120 mm². Using nominal force divided by the corresponding area in each convention, what factor should multiply σnet√(πa) to recover the same K?",
     "explain": "The net stress is 200/120 times the gross stress. To preserve the product, the factor must be 1.50 × 120/200 = 0.90. Reusing 1.50 with net stress would count the area change twice."
   },
   {
@@ -85,9 +85,9 @@ export default [
     "page": 608,
     "end": 608,
     "viewer": 610,
-    "focus": "Treat access as part of the inspection method. A repeat visit can share the first visit’s blind region even when measurement noise is independent.",
-    "ask": "Among assemblies with a given crack, 20% hide it behind a permanent cover. For the rest, each of two independent scans detects the crack with probability 0.90. Neither can see through the cover. What fraction of the cracked assemblies escape both scans?",
-    "explain": "The hidden 20% escape every scan in this configuration. Of the visible 80%, a fraction 0.10² escapes twice. The total is 0.20 + 0.80 × 0.01 = 0.208, so changing access could matter more than adding a third identical scan."
+    "focus": "Check which regions the inspection can reach. If a flaw lies in a blind region, how should that change the value assigned to a second pass?",
+    "ask": "Each test assembly has one flaw. The first view exposes the flaw on 80% of assemblies. Scans from this view independently detect an exposed flaw with probability 0.90. For a second look, repeat the scan or use a window that reaches only the previously hidden 20%. What probability of detection through the window would give more new detections in expectation than a repeat?",
+    "explain": "For every 1000 assemblies, expect 800 visible flaws and 80 visible misses after the first scan. A repeat recovers 90% of those misses, or 72. The window instead offers 200 hidden flaws, so its detection probability must exceed 72/200 = 36%. At 36% the expected gains tie."
   },
   {
     "week": "09",
@@ -108,7 +108,7 @@ export default [
     "end": 1022,
     "viewer": 1048,
     "focus": "Condition survival on reaching the start of an interval. Keep track of which surviving units can still be observed at its end.",
-    "ask": "Of 100 test units, 80 are confirmed working at 200 h. By 300 h, 60 of those 80 still work, 12 have failed and eight were withdrawn while working before 300 h. With no repairs and no assumption about withdrawals, what range is possible for this cohort’s fraction surviving from 200 to 300 h?",
+    "ask": "Of 100 test units, 80 still work at 200 h. Of these 80, 12 have observed failures by 300 h and 60 still work then. Eight leave the test while working before 300 h, with no later observations. With no repairs and no assumptions about withdrawals, what bounds apply to the fraction of the 80 surviving to 300 h?",
     "explain": "The denominator is the 80 units alive at 200 h. At least 60 and at most 68 survive to 300 h, depending on the eight unknown outcomes. The possible fraction ranges from 75% to 85%."
   },
   {

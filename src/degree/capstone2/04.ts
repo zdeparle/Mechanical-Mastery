@@ -44,7 +44,7 @@ export default withDrive({
     ]}
   ],
   worked:[
-    ex('Invert a two-point scale','Reference positions 0 and 500 mm indicate 0.020 and 500.120 mm. Correct an indication of 300.080 mm.',[
+    ex('Invert a two-point scale','Reference positions 0 and 500 mm indicate 0.020 and 500.120 mm. Assume an affine response between those positions. Correct an indication of 300.080 mm.',[
       t('The offset is 0.020 mm. Slope is (500.120 − 0.020)/500 = 1.0002.'),
       t('Corrected position is (300.080 − 0.020)/1.0002 = 300.000 mm.')],
       'Forward substitution returns the original indication.'),

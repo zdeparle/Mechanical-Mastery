@@ -34,7 +34,7 @@ export default {
       t('The gradient is (20 − 80)/0.002 = −30,000 mol/m⁴. The flux is +6.00 × 10⁻⁶ mol/(m²·s).'),
       t('Multiply by 0.10 m² and 3600 s to obtain 0.00216 mol.')],
       'The net transport is toward decreasing concentration.'),
-    ex('Locate a threshold','In a half-space model take D = 2.50 × 10⁻¹¹ m²/s and t = 3600 s. For a chosen threshold use η = 0.50, since erfc(0.50) ≈ 0.4795.',[
+    ex('Locate a threshold','A solid initially at uniform concentration occupies a half-space. Its surface concentration is raised and held fixed. With constant D = 2.50 × 10⁻¹¹ m²/s, find the depth after 3600 s where the concentration rise reaches 47.95% of the surface rise. Use erfc(0.50) ≈ 0.4795.',[
       t('The product Dt is 9.00 × 10⁻⁸ m². Its square root is 0.000300 m.'),
       t('Twice η is one, so the depth is 0.300 mm. At that depth the increase above c₀ is about 48% of the increase at the surface.')],
       'At four hours the same threshold would be at 0.600 mm if the boundary assumptions held.'),

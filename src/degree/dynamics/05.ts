@@ -55,7 +55,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Resolve a smooth oblique impact',prompt:'A 2 kg particle A moves at (5, 2) m/s toward a 3 kg particle B moving at (−1, 1) m/s. At impact the line of centers is +x from A to B. With e = 0.50 and negligible external impulses, find outgoing velocities.',
+    {title:'Resolve a smooth oblique impact',prompt:'A 2 kg particle A moves at (5, 2) m/s toward a 3 kg particle B moving at (−1, 1) m/s. At impact the line of centers is +x from A to B. Assume smooth contact with impulse only along the line of centers. With e = 0.50 and negligible external impulses, find outgoing velocities.',
       steps:[
         {text:'The closing speed is 6 m/s and the reduced mass is 1.2 kg. The impulse magnitude is 1.5(1.2)(6) = 10.8 N·s.'},
         {text:'The x components become 5 − 10.8/2 = −0.4 m/s and −1 + 10.8/3 = 2.6 m/s. The y components remain 2 and 1 m/s.'},

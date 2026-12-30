@@ -74,7 +74,7 @@ export default {
         {text:'It rises toward one.',feedback:'Adding the same positive amount to the smaller numerator and larger denominator moves their ratio toward one.'},
       ],prompt:'A viscously damped base-excited mount operates at r = 4. The mass and stiffness stay fixed while damping increases. What happens to its steady absolute displacement ratio?',hint:'Write the squared ratio as (1 + u)/(225 + u) with u = (2ζr)².',
       solution:[
-        {text:'Here the derivative of (1 + u)/(225 + u) with respect to u is positive.'},
+        {text:'Set u = (2ζr)². At r = 4 the squared absolute displacement ratio is (1 + u)/(225 + u). Its derivative with respect to u is 224/(225 + u)², which is positive.'},
         {text:'Increasing damping therefore increases the ratio while it stays below unity for finite damping.'},
       ],check:'Near resonance the ordering can be reversed, so the relevant operating band matters.'},
     {kind:'number',label:'Transmitted force amplitude',unit:'N',value:60,abs:0.02,slips:[

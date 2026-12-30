@@ -64,8 +64,8 @@ export default [
     "end": 114,
     "viewer": 128,
     "focus": "Follow a stream across one control surface. Locate each contribution from the fluid state and from its motion.",
-    "ask": "A uniform inlet delivers 0.30 kg/s with internal energy 220 kJ/kg, absolute pressure 300 kPa, specific volume 0.40 m³/kg and speed 40 m/s. At zero elevation a spreadsheet adds 36 kW of push work to the enthalpy flow and kinetic energy flow. What inlet energy rate belongs in the balance?",
-    "explain": "The pressure term contributes 120 kJ/kg, giving enthalpy 340 kJ/kg. The speed adds 0.80 kJ/kg, so the inlet carries 102.24 kW. The separate 36 kW repeats the pressure term already counted in enthalpy."
+    "ask": "A uniform inlet carries 98.32 kW at 0.20 kg/s and 80 m/s. On the same energy datum, specific internal energy is 396 kJ/kg and elevation is zero. Specific volume is 0.330 m³/kg. A pressure channel records 180 kPa with local atmosphere at 100 kPa. Does this balance require a gauge or absolute reading?",
+    "explain": "The stream carries 491.6 kJ/kg, including 80²/2000 = 3.2 kJ/kg of kinetic energy. Subtracting this and the internal energy leaves 92.4 kJ/kg of flow work. Dividing by 0.330 m³/kg gives 280 kPa absolute. The recorded 180 kPa must be gauge pressure."
   },
   {
     "week": "07",
@@ -85,16 +85,16 @@ export default [
     "page": 127,
     "end": 127,
     "viewer": 141,
-    "focus": "Mark the ports of an exchanger before following heat between its streams. A bypass can alter the flow pattern without creating another external port.",
-    "ask": "Across a steady exchanger the hot stream loses 48 kW of enthalpy flow and the cold stream gains 42 kW. All hot bypass flow rejoins before the measured mixed outlet. With exact readings, no shaft work and negligible motion and height changes, can this internal bypass alone close the balance?",
-    "explain": "Both passages and the bypass lie inside the measurement boundary. Internal transfers cancel in the combined balance, which still shows 6 kW leaving by another path. A bypass could change either outlet temperature, but the 6 kW requires external heat loss under these assumptions."
+    "focus": "Draw one boundary around two exchangers in series and another around just the first. Which stream temperatures enter each balance?",
+    "ask": "A coolant at 20 °C passes steadily through two heat exchangers in series. A adds 4 kW and B adds 8 kW. The coolant flows at 0.20 kg/s with constant specific heat 4.0 kJ/(kg·K). Ignore other energy transfers and pressure, speed and elevation changes. Can readings at the inlet and final outlet alone identify which exchanger comes first?",
+    "explain": "The coolant carries 0.20 × 4.0 = 0.80 kW per kelvin of rise. Either order gives 20 + 12/0.80 = 35 °C at the outlet. A probe between the exchangers would read 25 °C with A first and 30 °C with B first."
   },
   {
     "week": "09",
     "book": "moran",
     "section": "5.9.2",
     "page": 168,
-    "end": 168,
+    "end": 169,
     "viewer": 182,
     "focus": "Follow the reversible refrigerator limit as the cold temperature changes. Keep work and cooling duty separate when several loads share a supply.",
     "ask": "Two independent cyclic refrigerators reject to the same 300 K reservoir. One must remove 6 kW at 250 K and the other 12 kW at 270 K. Could a 2.50 kW drive run both, even with perfect power distribution?",
@@ -141,7 +141,7 @@ export default [
     "end": 375,
     "viewer": 389,
     "focus": "Keep the two refrigerant temperatures distinct from the temperatures of the spaces they serve. Each heat exchanger requires a finite temperature difference.",
-    "ask": "A cooler operates with refrigerant temperatures of 260 and 310 K. One redesign raises the evaporating temperature by 5 K. Another lowers the condensing temperature by 5 K. Both retain the same fraction of the reversible cooling coefficient, the colder absolute temperature divided by the temperature lift. Which uses less work at fixed cooling duty?",
+    "ask": "A cooler serves a 275 K space and rejects heat to a 300 K sink. Its refrigerant evaporates at 260 K and condenses at 310 K. One redesign raises the evaporating temperature by 5 K. Another lowers the condensing temperature by 5 K. Both achieve the same fraction of the reversible cooling coefficient, the evaporating temperature in kelvin divided by the temperature lift. Which uses less work at fixed cooling duty?",
     "explain": "Each lift drops to 45 K. Raising the evaporating temperature gives a reversible coefficient of 265/45, against 260/45 for the condenser change. The first design has the larger coefficient and therefore draws less work under the common performance assumption."
   },
   {

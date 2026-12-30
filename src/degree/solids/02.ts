@@ -33,7 +33,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Extract two elastic constants',prompt:'A freely contracting coupon of initial width 20.0 mm and gauge length 100 mm is loaded elastically to 140 MPa. Gauge length grows by 0.0700 mm and width falls by 0.00420 mm. Assume isotropic linear behavior and zero initial stress.',steps:[
+    {title:'Extract two elastic constants',prompt:'A freely contracting coupon of initial width 20.0 mm and gauge length 100 mm is loaded in uniaxial tension to 140 MPa. Gauge length grows by 0.0700 mm and width falls by 0.00420 mm. Assume isotropic linear elasticity and zero initial stress. Determine Young’s modulus and Poisson’s ratio, then infer the shear modulus.',steps:[
       {text:'Normalize each dimensional change by its own starting length. Axial strain is +700 microstrain and lateral strain is −210 microstrain.'},
       {text:'The stress divided by the axial strain gives 200000 MPa or 200 GPa. Negating the strain ratio gives ν = 0.300.'},
       {text:'The isotropic relation gives a shear modulus of about 76.92 GPa.',math:String.raw`G=\frac{200}{2(1.300)}\,\mathrm{GPa}`},

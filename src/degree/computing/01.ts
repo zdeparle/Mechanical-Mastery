@@ -50,7 +50,7 @@ print(round(stress_mpa, 2))`,'23.87','Squaring the radius gives 36 mm² before m
       t('Compute the balance from the actual cuts, 26 − 3 × 7.5 = 3.5 m. In Python, divmod(26, 7.5) returns the quotient and remainder together.')],
       'The spare length must be nonnegative and shorter than one spool. For dimensions close to a cut limit, use an explicit tolerance policy.'),
     ex('An assignment freezes a value','A calibration script sets radius = 0.020, then area = 3.14159 * radius**2, then radius = 0.030. Which area does the program retain?',[
-      t('The assignment to area ran once with radius equal to 0.020 m. The new radius is a separate binding. The stored area is still 0.001256636 m².'),
+      t('The expression for area ran once, when radius was 0.020. Reassigning radius leaves the stored area at 0.001256636 in squared length units. If the radius is in meters, the area is in m².'),
       t('Recompute area for every radius. One way to enforce that relationship is to put the calculation in a function and call it with each input.')],
       'After a fresh evaluation the area must grow by (30/20)² = 2.25.')
   ],
@@ -60,7 +60,7 @@ print(round(stress_mpa, 2))`,'23.87','Squaring the radius gives 36 mm² before m
     decide('A pressure transducer exports force in N and loaded area in mm². Which expression returns the pressure in Pa?',[
       ['force / area_mm2','This reports a value in N/mm².'],['force / (area_mm2 * 1e-6)','Each of the two length factors converts by 0.001.'],['force / (area_mm2 * 1e-3)','One length conversion leaves a mixed area unit.']],1,
       'Convert the whole denominator into square meters.',[t('One square millimeter is one millionth of a square meter. Divide the force by that converted area.')],'A 1 N force on 1 mm² produces one million Pa.'),
-    num('A one-hour process uses a steady 175 W for the first 12 minutes. How much energy is used during those 12 minutes?','Energy','kJ',126,.01,'A watt is a joule each second.',[t('The interval is 720 s. Multiply 175 by 720 and divide by 1000 to express 126,000 J in kJ.')],'A 1 kW input for two minutes delivers 120 kJ, close to this result.'),
+    num('A one-hour process uses a steady 175 W for the first 12 minutes. How much energy is used during those 12 minutes?','Energy','kJ',126,.01,'A watt is a joule each second.',[t('Only the first 12 × 60 = 720 s matter. A watt is a joule per second, so the input is 175 × 720 = 126000 J, or 126 kJ.')],'A 1 kW input for two minutes delivers 120 kJ, close to this result.'),
     discrete(num('The starting packet holds 103 washers. Each complete joint uses 6. With no partial joints allowed, how many washers remain after making as many joints as possible?','Spare washers','',1,0,'Find the integer quotient before subtracting the washers used.',[t('Seventeen complete joints consume 102 washers. Python returns 1 for 103 % 6.')],'A quantity of six or more washers would permit another joint.'),{count:['washer','washers']})
   ],
   assignment:assignment('Check the cable take-up calculation','A cable drive needs 2.50 to 2.90 m/s at a fixed 600 rpm. Its effective winding radius grows from 40 to 47 mm. Assume perfect tracking and no slip.',[

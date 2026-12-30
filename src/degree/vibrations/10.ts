@@ -91,7 +91,7 @@ export default {
       solution:[
         {text:'The sum a + bω² is 0.60 + 0.002(400) = 1.40 s⁻¹.'},
         {text:'Dividing by 40 s⁻¹ gives ζ = 0.035.'},
-      ],check:'Changing the frequency changes the damping ratio even though a and b stay fixed.'},
+      ],check:'Use the natural frequency of each mode. Different modes can share a damping ratio. At 15 rad/s the same coefficients give (0.60 + 0.002 × 15²)/30 = 0.035, just as at 20 rad/s.'},
     {kind:'number',label:'Observed amplitude',unit:'mm',value:5,abs:0.005,slips:[
         {value:9.9301,feedback:'Adding magnitudes assumes the modal contributions have the same phase. Here their real parts oppose.'},
       ],prompt:'At one forcing frequency, two modal contributions to the same displacement sensor are 6 + 2i mm and −3 + 2i mm. Find the observed peak amplitude.',hint:'Add real parts and imaginary parts separately before computing the magnitude.',

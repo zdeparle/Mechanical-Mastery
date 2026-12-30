@@ -32,7 +32,7 @@ export default {
   ],
   worked:[
     ex('Replace a steel tie','Compare a steel-like tie (E = 210 GPa, ρ = 7800 kg/m³) with an aluminum-like tie (E = 70 GPa, ρ = 2700 kg/m³). Both have the same length, force and extension. Ignore strength for this comparison.',[
-      t('Equal extension requires equal EA. The lower modulus requires three times the area.'),
+      t('Assume prismatic ties operating in linear elasticity. For a common force and length, δ = FL/(EA) fixes EA when δ must be the same. The aluminum-like tie needs three times as much area as the steel-like tie.'),
       t('The mass ratio of the new to the old tie is 3 × 2700/7800 = 1.0385. Matching extension makes this replacement about 3.85% heavier.')],
       'With the original area it would be lighter but stretch three times as much.'),
     ex('Find the controlling requirement','A tie carries 12 kN over 450 mm. Use S = 150 MPa, E = 180 GPa and δ limit = 0.250 mm. Find the minimum area.',[

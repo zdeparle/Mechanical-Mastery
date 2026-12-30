@@ -46,14 +46,14 @@ export default withDrive({
   ],
   practice:[
     discrete(num('A 600 × 400 mm grid uses one sample per 0.100 mm square cell with two bytes stored per sample. Find the raw image size in decimal MB.','Raw data','MB',48,.001,'Count cells in both directions.',[
-      t('6,000 × 4,000 × 2 = 48 million bytes.')],'This assumes no compression or metadata.'),'bytes'),
+      t('The grid has 6000 × 4000 = 24 million samples. Two bytes per sample give a raw size of 48 MB in decimal units.')],'This assumes no compression or metadata.'),'bytes'),
     num('An unrecorded exposure change to 0.52 ms occurs at 50 mm/s. How much does motion exceed the 25 µm ceiling?','Excess motion','μm',1,.001,'Subtract the allowance from predicted movement.',[
       t('Motion is 50 × 0.52 = 26 µm. The excess is 1 µm.')],'The original setting cannot justify the changed exposure.'),
     decide('A log lists controller version 3 but omits which calibration file was loaded. The same controller accepts several files. What should happen to its registration result?',[
       ['Assign the latest file available in the version log.','The newest file might have been unavailable at run time.'],['Require evidence of the loaded calibration before approval.','A missing dependency prevents attribution.'],['Apply the average of the possible calibrations.','The average need never have run.']],1,'Identify the input required to reproduce the reported coordinate.',[
       t('Recover a contemporaneous manifest or repeat the evaluation. Preserve the ambiguous log as such.')],'Separate informational use from qualification evidence.'),
     discrete(num('A mount change affects 12 tests and an image change affects 8. Five additional tests are unique to a controller change. The first two sets share 3 tests. Count distinct affected tests.','Retest set size','',22,0,'Count shared items only once.',[
-      t('12 + 8 − 3 + 5 = 22 distinct tests.')],'Document why any other results remain applicable.'),{count:['test','tests','retest','retests']})
+      t('Count the three shared tests only once. The affected set contains 12 + 8 − 3 + 5 = 22 tests.')],'Document why any other results remain applicable.'),{count:['test','tests','retest','retests']})
   ],
   assignment:assignment('Open the B1 build record','The approved D1 record lists a 5 µm encoder increment, 20 counts per row, a 0.40 ms exposure and 50 mm/s capture. A supplied B1 log instead lists 4 µm per count and the same count interval. At the same speed and exposure it stops after 6,000 requests. The camera limit remains 530 Hz. Assume center cells, exact increments and no interpolation.',
     ['Prepare an as-designed and as-run comparison with the seven requirements.','Compute actual pitch, covered length, trigger frequency and motion during exposure.','Write a disposition and identify evidence affected by a proposed correction.'],[

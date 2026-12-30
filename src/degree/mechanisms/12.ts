@@ -88,7 +88,7 @@ export default {
         {value:0.072,feedback:'The housing gains more length. The shaft seat moves toward the locator in housing coordinates.'},
       ],prompt:'The shaft seats grow 0.180 mm farther apart as the housing seats grow 0.252 mm farther apart. Find signed shaft movement relative to the housing at the floating end, positive away from the locator.',hint:'Both growth values use the same locating end as origin. Subtract housing growth.',
       solution:[
-        {text:'The shaft seat moves +0.180 mm in an external reference.'},
+        {text:'Measure both changes from the locator. In that frame the shaft seat advances 0.180 mm and the housing seat advances 0.252 mm.'},
         {text:'Relative movement is 0.180 − 0.252 = −0.072 mm.'},
       ],check:'A stop on the side toward the locator would restrict this movement.'},
   ],

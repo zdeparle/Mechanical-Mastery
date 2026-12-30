@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react'
+import {useLayoutEffect,useRef,useState,type ReactNode,type RefObject} from 'react'
 import {panAcross} from '../../ui/pan'
 
 /** Dimensioned diagrams have a fixed drawing scale. The caption, annotations
@@ -65,16 +65,61 @@ export function coil(x:number,y:number,x1:number,turns=6,amp=11,color=ink){
   for(let i=0;i<2*turns;i++)d+=`L${x+10+step*(i+.5)} ${y+(i%2?amp:-amp)}`
   return path(d+`L${x1-10} ${y}H${x1}`,1.65,color)
 }
+/** Reflect the actual visible part of a drawing. Only attach listeners
+ * for an open magnifier. Native scrolling and the keyboard work without it. */
+function PanControls({view,name}:{view:RefObject<HTMLDivElement|null>,name:string}){
+  const [part,setPart]=useState({start:0,size:1})
+  useLayoutEffect(()=>{
+    const area=view.current
+    if(!area)return
+    const measure=()=>{
+      const width=area.scrollWidth
+      if(!width)return
+      const size=Math.min(1,area.clientWidth/width)
+      setPart({start:Math.max(0,Math.min(1-size,area.scrollLeft/width)),size})
+    }
+    const observer=new ResizeObserver(measure)
+    observer.observe(area)
+    const picture=area.querySelector('svg')
+    if(picture)observer.observe(picture)
+    area.addEventListener('scroll',measure,{passive:true})
+    measure()
+    return ()=>{
+      area.removeEventListener('scroll',measure)
+      observer.disconnect()
+    }
+  },[view])
+  if(part.size>=.999)return null
+  function move(sign:number){
+    const area=view.current
+    // Keep a quarter of this view in sight as a reference for the next.
+    if(area)area.scrollLeft+=sign*Math.max(1,Math.floor(area.clientWidth*.75))
+  }
+  return <><div className="plate-pan" role="group" aria-label={'Move across '+name}>
+    <button type="button" aria-disabled={part.start<.001} onClick={()=>move(-1)}>
+      <span aria-hidden>←</span> Left
+    </button>
+    <span className="plate-range" aria-hidden><span style={{width:part.size*100+'%',left:part.start*100+'%'}}/></span>
+    <button type="button" aria-disabled={part.start+part.size>.999} onClick={()=>move(1)}>
+      Right <span aria-hidden>→</span>
+    </button>
+  </div>
+    <small>Scroll across the drawing or use the arrow keys while it has focus. Home and End jump to either edge.</small>
+  </>
+}
+
 export function Diagram({item,folio,print=false}:{item?:Drawing,folio:string,print?:boolean}){
+  const [expanded,show]=useState(false)
+  const view=useRef<HTMLDivElement>(null)
   if(!item)return null
   return <figure className="engineering-plate">
     <figcaption><span className="mini">{folio}</span><strong>{item.name}</strong></figcaption>
     <div className="plate-zoom">
-      {!print&&<details className="magnify-plate">
-        <summary>Enlarge diagram<span className="sr"> · {item.name}</span></summary>
-        <small>Scroll across the drawing, or focus it and press the left and right arrow keys. Home and End jump to either edge.</small>
+      {!print&&<details className="magnify-plate" onToggle={e=>show(e.currentTarget.open)}>
+        <summary>{expanded?'Fit full diagram':'Enlarge diagram'}<span className="sr"> · {item.name}</span></summary>
+        {expanded&&<PanControls view={view} name={item.name}/>}
       </details>}
-      <div className="plate-paper" role="group" aria-label={item.name} tabIndex={print?undefined:0} onKeyDown={print?undefined:panAcross}>
+      <div ref={view} className="plate-paper" role="group" aria-label={item.name} tabIndex={print?undefined:0} onKeyDown={print?undefined:panAcross}>
         <svg viewBox={`0 0 ${item.width??420} ${item.height}`} role="img" aria-label={item.description} focusable="false">
           <title>{item.name}</title><desc>{item.description}</desc>
           {item.lines}

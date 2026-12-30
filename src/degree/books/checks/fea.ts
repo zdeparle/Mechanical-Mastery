@@ -42,7 +42,7 @@ export default [
     "end": 971,
     "viewer": 991,
     "focus": "Find the temperature assigned to the stress-free state before interpreting a contour. Passing a field from a heat solver leaves that choice to the structural model.",
-    "ask": "A short elastic tie is locked at both ends and stress-free at 35 °C. A solver uses 20 °C instead as its stress-free state. With E = 100 GPa and α = 16 μm/(m·K), what signed error does that introduce in the axial stress for uniform operation at 50 °C, taking tension positive?",
+    "ask": "A short linear elastic bar is fixed axially at both ends and stress-free at 35 °C. Ignore buckling. A solver uses 20 °C instead as its stress-free state. Use E = 100 GPa and α = 16 μm/(m·K). For uniform operation at 50 °C, what is the calculated axial stress minus the correct one, with tension positive?",
     "explain": "The restrained thermal stress is −Eα times the rise. The model uses 30 K instead of 15 K, giving −48 MPa instead of −24 MPa. The calculated stress minus the correct stress is −24 MPa."
   },
   {
@@ -52,7 +52,7 @@ export default [
     "page": 961,
     "end": 961,
     "viewer": 982,
-    "focus": "A truss spring measures length change along its own axis. Check what happens to both the displacement difference and the axis when the node order changes.",
+    "focus": "Treat an inclined truss member as an axial spring and project the relative displacement onto its axis. Which two signs change if the end labels swap?",
     "ask": "A pin-ended bar points from A to B along (0.8, 0.6). A is fixed and B moves (0.10, −0.05) mm in global coordinates. A preprocessing step reverses the bar’s local numbering. In a small-displacement model with rate 900 N/mm, what axial force should the reversed element report, taking tension positive?",
     "explain": "From B to A the relative motion is (−0.10, 0.05) mm and the unit direction is (−0.8, −0.6). Their dot product is +0.050 mm. The tensile force stays +45 N because both vectors reversed."
   },
@@ -85,7 +85,7 @@ export default [
     "page": 958,
     "end": 959,
     "viewer": 979,
-    "focus": "Inspect both limitations of a three-node triangle. A straight boundary can be represented perfectly while the interior strain still varies.",
+    "focus": "Distinguish the straight sides of the mesh from the strain field inside each triangle. If the physical strain varies linearly in bending, which part can a constant-strain element reproduce?",
     "ask": "A straight-sided strip in pure bending has axial strain increasing linearly from −600 με at y = −6 mm to +600 με at y = 6 mm. One constant-strain triangle has vertices at y = −6, −6 and +6 mm. Even if it reproduced the exact area-average strain, what value would it assign at its upper vertex without nodal averaging?",
     "explain": "An affine field averages to its value at the centroid. Here the centroid is at y = −2 mm, giving −200 με. A constant field would carry that compression to the upper vertex where the true strain is tensile."
   },
@@ -114,13 +114,13 @@ export default [
   {
     "week": "11",
     "book": "bergman",
-    "section": "3.1",
-    "page": 115,
-    "end": 116,
-    "viewer": 141,
+    "section": "3.1.2",
+    "page": 114,
+    "end": 115,
+    "viewer": 140,
     "focus": "At a boundary node, identify the temperature on each side of a convection resistance. Putting the fluid temperature directly on the surface changes the network.",
     "ask": "A steady insulated-sided slab has a hot face fixed at 80 °C and total through-thickness conductance 6 W/K. Its opposite face loses heat to air at 20 °C through hA = 3 W/K. With no heat generation, by what factor would a model overpredict heat loss if it fixed the opposite face at air temperature?",
-    "explain": "The two resistances in series total 1/6 + 1/3 = 0.50 K/W, so the true heat rate is 120 W. Pinning that face to 20 °C removes the second resistance and gives 360 W. That triples the prediction."
+    "explain": "The conduction and convection resistances add to 1/6 + 1/3 = 0.50 K/W, so heat leaves at 60/0.50 = 120 W. The exposed surface is at 20 + 120/3 = 60 °C. Setting it to 20 °C removes the film resistance and predicts 6 × 60 = 360 W, three times the physical rate."
   },
   {
     "week": "12",

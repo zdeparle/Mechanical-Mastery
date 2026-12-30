@@ -36,7 +36,7 @@ export default withDrive({
       t('The margin is 1.6 s, or 8.89% of the limit.')],
       'No return time belongs in this particular budget.'),
     ex('Check whether a slower run is covered','Suppose speed stays at or above 47 mm/s throughout capture and file completion takes at most 4.9 s. Both extremes can occur together. Use 0.4 s total for ramps.',[
-      t('Time is bounded above by 600/47 + 0.4 + 4.9 = 18.066 s.'),
+      t('The longest allowed capture and completion times give a total of 600/47 + 0.4 + 4.9 ≈ 18.066 s. These assumptions permit an overrun.'),
       t('The allowed assumptions include an overrun. At that speed the available completion allowance is 18 − 0.4 − 600/47 ≈ 4.834 s.')],
       'An upper estimate above the limit is a reason to resolve the assumptions before making a guarantee.'),
     ex('Couple a setting to a second budget','A reviewer requests 0.55 ms exposure for better signal at the planned 50 mm/s. Assess the change.',[

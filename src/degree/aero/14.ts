@@ -32,7 +32,7 @@ export default {
     ]}
   ],
   worked:[
-    ex('Recover a small force','Gross streamwise reading is 0.735 N ten minutes into a 40 minute block. Zero rises from 0.100 to 0.160 N. Zero-corrected support drag is 0.140 N. At qS = 20 N, estimate CD.',[
+    ex('Recover a small force','The gross streamwise reading is 0.735 N ten minutes into a 40 minute block. Assume the zero drifts linearly from 0.100 to 0.160 N. Zero-corrected support drag is 0.140 N. At qS = 20 N, estimate CD.',[
       t('Elapsed fraction is 0.25. Interpolated zero is 0.115 N. Wing drag estimate is 0.735 − 0.115 − 0.140 = 0.480 N.'),
       t('Divide by 20 N to get CD = 0.0240.')],
       'Using the final zero throughout gives 0.435 N instead of 0.480 N, a 9.375% underestimate in this early run.'),

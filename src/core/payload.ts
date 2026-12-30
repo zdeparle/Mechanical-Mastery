@@ -8,6 +8,7 @@ import {validAdjustment,validAssessment,validDecision,validProposalDraft} from '
 import {validDesignNote} from '../degree/project/validation.js'
 import {fixedExample,validExample} from '../degree/tutorial/validation.js'
 import {fixedPractice} from '../degree/first-validation.js'
+import {validMargin} from '../degree/books/validMargin.js'
 import {fixedDraft,validWriting} from '../degree/writing/validation.js'
 import {fixedRecall,validRecall} from '../degree/recall/validation.js'
 import {fixedCheck,validCheck} from '../degree/entry/validation.js'
@@ -122,6 +123,7 @@ function validValue(key:string,value:unknown):boolean{
       if(part.startsWith('entry-'))return validCheck(key,v)
       if(part.startsWith('recall-'))return validRecall(key,v)
       if(part.startsWith('example-'))return validExample(key,v)
+      if(part.startsWith('margin-'))return validMargin(part,v)
       if(part.startsWith('writing-'))return validWriting(key,v)
       if(fixedPractice(key))return object(v)&&Object.keys(v).length===2&&text(v.submitted,100)
         &&!!v.submitted.trim()&&one(v.first,'miss','met','guided')

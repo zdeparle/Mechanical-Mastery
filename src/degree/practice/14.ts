@@ -148,7 +148,7 @@ print(max(eligible))`,
         'At equal accepted output a design avoids 12000 kWh annually at USD 0.20 per kWh of avoidable cost. It adds USD 600 per year of maintenance. With no other effects, find annual net saving.',
       hint: 'Multiply physical consumption avoided by the marginal tariff before subtracting maintenance.',
       solution: [
-        { text: 'The avoided electricity charge is USD 2400. Subtract USD 600 to obtain USD 1800.' },
+        { text: 'The avoided electricity charge is USD 2400 per year. Subtracting the new annual maintenance cost leaves USD 1800 per year.' },
       ],
       check:
         'The annual improvement remains positive because the avoided bill exceeds the additional maintenance.',

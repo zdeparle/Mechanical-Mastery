@@ -75,6 +75,14 @@ The 448 applications outside senior design draw on fourteen titles. The choice d
 
 **Read alongside my PDF** lets a student select a local copy and change the page number sent to a new browser tab. A viewer may ignore the page hint. **Forget this PDF** removes the link from the course. Close any separate viewer tab on a shared machine. Section references and application questions remain available with scripting disabled.
 
+### Find a lesson from a textbook page
+
+The [reading index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#book-index) works in both directions. Try [printed page 489 of Stewart](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?book=stewart&by=page&at=489#book-index) or [page 524 in the reference scan](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?book=stewart&by=pdf&at=524#book-index). Both open the entry for integration by parts. Choose **Section** and enter a chapter number to include its subsections. In Shigley’s, [section 8–2](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?book=shigley&by=section&at=8.2#book-index) appears in both Statics and Mechanisms. The printed numbers on the pages are the best guide if a scan has a different cover or front matter.
+
+Inside a lesson, choose **Write in the margin**. Start with your own explanation. Open the comparison, then add the observation or calculation that changed your mind. The second field leaves your first note in place. Choose **Read my course notes** to see them together under the original question. Both fields remain editable. These notes are ungraded and stay separate from a submitted design decision.
+
+The [generated citations](../src/degree/books/citations.ts) contain only the course, week, book, section and page numbers. The [index tests](../tests/weekly/find-reading.test.ts) check every page of each assigned passage against its scan coordinates, including the last page of a range. The reader resolves to the stable section address for a scanner case or the textbook exercise in the other subjects.
+
 ### A companion text for each subject
 
 Open [Calculus II](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2), [Linear algebra](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/linear) and [Senior design I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone1) side by side. The chapter number, title, worked examples and rules echo the assigned editions. Each subject has its own drawing. Both senior design terms follow Shigley’s, first through the arrangement of the drive, then through its verification.
@@ -107,6 +115,8 @@ Every subject has diagrams in all fourteen weeks. The [illustration index](../sr
 In [the reversing truss](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/07#example-3), trace the force from joint D across the top bar to the cable before revealing the solution. In [the hatch calculation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/07#assignment), read both water depths from the same surface and draw the outside pressure separately.
 
 Use **Enlarge diagram** on a phone or with a keyboard. Focus the drawing to move across it with the arrow keys. The print sheet includes the setup drawings with the relevant problems. A construction that would answer a question belongs in the solution.
+
+On screen, **Enlarge diagram** opens the drawing at a larger scale. When a drawing extends past the edge, use the left and right controls or focus the drawing and use the arrow keys. Home and End move to either extreme. Adjacent views overlap so a student can follow the same dimension line. **Fit full diagram** restores the whole drawing.
 
 ### Editing and verification
 
@@ -250,6 +260,10 @@ Run `node --import tsx scripts/check-lesson-links.ts 5275` against the local pre
 
 ## Answer units
 
+When a number could mean two different quantities, the reader asks the student to choose. For example, `1,250 L/s` can mean `1.250 L/s` or `1250 L/s`. The [notation helper](../src/degree/numericRewrite.ts) checks syntax, dimensions and the field’s reporting rule. It can also offer an equivalent decimal for a simple fraction. An exact boundary or a count never receives a rounded fraction. Choosing a reading edits the field. The student still has to check the answer or submit the paper.
+
+For the [cooling loop](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/fluids/14#problem-1), a value just below the required flow cannot carry the specified heat. Eleven weekly settings now compare the submitted decimal to the physical limit and give different advice on each side. The [independent checks](../tests/weekly/design-limits.test.ts) verify those boundaries. A separate [written result check](../tests/weekly/written-results.test.ts) finds each of the 1,461 numerical answers in a worked solution and enters the number with its written unit.
+
 Some questions accept either the engineering symbol or the unit written out. The field tells you which words it accepts. In [the orbital speed problem](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/11#problem-5), both `7200 km/h` and `7200 kilometres per hour` mean the same thing. In [the cart exercise](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/robotics/from-mechatronics), an interval in microseconds can be checked against a whole-millisecond requirement without first rounding the reading.
 
 [Written units](../src/degree/unitWords.ts) use a fixed vocabulary for each published field. Words may be capitalized. Uppercase and lowercase symbols keep their original meanings. A cycle rate, a nonperiodic rate, a count of edges per second and an angular velocity have different meanings. Earlier questions retain their original accepted units, prompts and marking rules.
@@ -269,6 +283,8 @@ Some results must land on a specific increment. A beam deflection can use a tole
 Drawing limits have a separate exact check. Convert the given length and the exact key to nanometers as fractions. Compare without rounding if the requested unit can express the answer as a terminating decimal. If the conversion repeats, such as 12.05 mm in inches, allow a relative difference of at most 5 × 10⁻¹². Retaining 12 significant digits is sufficient. Whole setting and stock increments have their own exact checks.
 
 ## Preserving earlier work
+
+The [earlier guided examples](../src/degree/tutorial/earlier.json) retain the original problem, both prompts and their answer choices. A student who answered the first prompt and left a draft at the second can still read both. An option position from a previous edition never fills the revised question. See the [two-release check](continuity.md#reopening-a-revised-week).
 
 Each [study-sheet prompt](../scripts/sheet-questions.json) retains its original note. The first version uses the existing course and week key. Later versions also include a fingerprint of the prompt. Run `npm run courses:index` when editing a sheet. The generated reader offers earlier notes only for a student who has them. A change to the worked explanation alone leaves the note in place.
 

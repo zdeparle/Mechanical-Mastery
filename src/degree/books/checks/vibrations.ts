@@ -20,7 +20,7 @@ export default [
     "end": 67,
     "viewer": 93,
     "focus": "Follow both displacement and velocity through one damped period. Relate the repeating phase to energy stored in the spring and mass.",
-    "ask": "Two successive positive displacement peaks of a linear underdamped oscillator are 10 and 8 mm. An energy log claims the same 20% reduction over this cycle. What fraction of the initial mechanical energy has actually been dissipated?",
+    "ask": "In free motion of a linear underdamped mass and spring, two successive positive peaks measured from equilibrium are 10 and 8 mm. An energy log claims the same 20% reduction over this cycle. What fraction of the energy at the first peak has actually been dissipated?",
     "explain": "The velocity vanishes at both peaks. Spring energy scales with displacement squared, so 0.8² = 0.64 remains. The dissipated fraction is 36%, even though the amplitude fell by only 20%."
   },
   {
@@ -31,7 +31,7 @@ export default [
     "end": 176,
     "viewer": 195,
     "focus": "Relate the first overshoot of a step response to the time between successive extrema. Test whether two measurements could arise from the same damping.",
-    "ask": "A single linear mass, spring and viscous damper start at rest. A force step gives 10% displacement overshoot at 0.25 s. With the same hardware, a free test shows successive positive peaks 0.50 s apart, the second 10% of the first. Can both exact records be right?",
+    "ask": "A mass on a linear spring with viscous damping starts at rest in equilibrium. A force step produces 10% overshoot at the first peak, 0.25 s after the step. In a free test of the same system, consecutive positive peaks above equilibrium are 0.50 s apart, the second 10% of the first. Can both exact records be right?",
     "explain": "The first step peak is half a damped period after the step, so the timing agrees. Over that half-period the distance from the new equilibrium falls to 0.10 of its initial magnitude. A full period should leave 0.10² = 0.01 of the free peak, one tenth of the reported fraction."
   },
   {
@@ -42,7 +42,7 @@ export default [
     "end": 90,
     "viewer": 116,
     "focus": "Read the squared denominator of steady displacement as a function of squared forcing frequency. Look for symmetry on the correct axis.",
-    "ask": "A single linear oscillator with viscous damping has equal steady displacement amplitudes at 12 and 16 rad/s under the same force amplitude. Where between those speeds should its displacement peak occur?",
+    "ask": "A mass on a linear spring with positive viscous damping has equal steady displacement amplitudes at 12 and 16 rad/s under sinusoidal forcing of the same nonzero amplitude. Where between those speeds should its displacement peak occur?",
     "explain": "For mass m, stiffness k and damping c, the squared denominator is (k − mu)² + c²u with u = ω². This upward-opening parabola takes equal values at u = 144 and 256, putting the minimum at u = 200. Displacement peaks at √200 ≈ 14.14 rad/s, a little above the arithmetic midpoint."
   },
   {
@@ -64,7 +64,7 @@ export default [
     "end": 395,
     "viewer": 416,
     "focus": "Trace the path from eccentric mass to shaft deflection. Separate the rotating force from the response of the flexible support.",
-    "ask": "A rotor has one fixed unbalance and no other excitation. Between steady speeds of 100 and 200 rad/s the synchronous displacement at a probe rises from 12 to 24 µm. If the model is linear, how has the displacement per unit unbalance force changed?",
+    "ask": "A single unbalance U in kg·m supplies a rotating force of magnitude Uω² at angular speed ω in rad/s. A probe measures synchronous peak displacement of 12 µm at 100 rad/s and 24 µm at 200 rad/s. With fixed U, a linear support and no other excitation, how has the displacement amplitude per newton changed between steady runs?",
     "explain": "The rotating force is mass times eccentricity times speed squared, so its amplitude quadruples. The displacement only doubles. The magnitude of the displacement per newton is therefore half its former value, even as visible motion grows."
   },
   {
@@ -97,8 +97,8 @@ export default [
     "end": 333,
     "viewer": 358,
     "focus": "Inspect how an assumed common oscillation reduces the two mass balances to an eigenvector condition. Pay attention to what stretches the coupling spring.",
-    "ask": "Two identical 1 kg carts each have a 100 N/m spring to ground and share a 150 N/m coupling spring. A replacement doubles only the coupling stiffness. Which free motion keeps exactly the same frequency, equal displacements or equal and opposite displacements?",
-    "explain": "Equal displacements leave the coupling spring unstretched, preserving the 10 rad/s mode. Opposite displacements stretch it by twice either amplitude. The second mode moves from √400 = 20 rad/s to √700 ≈ 26.46 rad/s."
+    "ask": "Two slides of masses 2 and 3 kg have grounding springs of 288 and 432 N/m respectively. An ideal massless lever makes a third spring extend by x₁ − 2x₂ for signed slide motions x₁ and x₂ from equilibrium. With no damping, which motion keeps its natural frequency for every positive coupling stiffness, x₁ = x₂ or x₁ = 2x₂?",
+    "explain": "Both grounding springs give stiffness divided by mass of 144 s⁻². If the first slide moves twice as far in phase, the third spring never stretches. Both slides therefore satisfy their own balances at 12 rad/s for any coupling stiffness. Equal travel stretches the extra spring, so it cannot preserve that free motion."
   },
   {
     "week": "10",
@@ -108,8 +108,8 @@ export default [
     "end": 190,
     "viewer": 210,
     "focus": "Look at the canceled factor in a transfer function. Separate the motions of the structure from what a particular input and output can reveal.",
-    "ask": "A two-mode undamped rig has modes at 3 and 5 rad/s. For zero initial conditions the measured channel has transfer function (s² + 9) divided by the product (s² + 9)(s² + 25), in consistent units. Does the missing 3 rad/s peak establish that the structure lacks this mode?",
-    "explain": "The common factor cancels, so this transfer path has only the 5 rad/s pole pair. The drive could have zero projection onto the other mode, or the sensor could be blind to it. A trial with different force and measurement locations can distinguish a hidden mode from a missing one."
+    "ask": "A linear structure has distinct undamped modes at 3 and 5 rad/s. For the same force input and zero initial motion, the displacement transfer to probe X has numerator s² + 9 and denominator (s² + 9)(s² + 25) in consistent units. A second probe Y retains the 3 rad/s pole. Can moving only the force input reveal that pole at X if the structure and ideal probes stay unchanged?",
+    "explain": "At X the common factor cancels. Each simple mode contributes through the product of how strongly the force excites it and how strongly the probe senses it. Probe Y confirms that this force excites the 3 rad/s mode, so X has zero sensitivity to that mode. Moving the force cannot fix that blind spot."
   },
   {
     "week": "11",
@@ -129,8 +129,8 @@ export default [
     "page": 547,
     "end": 547,
     "viewer": 573,
-    "focus": "Locate the stationary points of a fixed-end string in a single mode. Test whether a point mass there must add inertia to that motion.",
-    "ask": "An ideal taut string of length L vibrates transversely in its third mode. A small point mass is attached at L/3 without changing tension or geometry. Neglect gravity, bending and damping. Can the original shape still oscillate at the original frequency?",
+    "focus": "Locate the nodes of a fixed-end string in a single mode. Test whether a point mass at such a node must add inertia to that motion.",
+    "ask": "A uniform taut string of length L has both ends fixed. A small point mass is attached at L/3 without changing tension or geometry. For small transverse vibrations, neglect gravity, bending and damping. Can the original third mode still oscillate with its original shape and frequency?",
     "explain": "The mode is proportional to sin(3πx/L), zero at L/3. The added mass has no transverse acceleration, so it demands no jump in transverse force and the original smooth shape still works. Modes that move the attachment need a new calculation."
   },
   {

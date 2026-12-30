@@ -44,6 +44,12 @@ The [course opening](src/degree/books/Opening.tsx) carries one original [subject
 
 The [companion](src/degree/books/volumes.ts) stays with the course through the syllabus, reading, practice, investigations, exams and record. Open a week with its actual reference even if a second text supplies that lesson. Use the order on the page for section numbers. Preserve existing fragment addresses when the order changes. In [binding](src/degree/books/binding.css), [chapter openings](src/degree/books/chapter.css) and [examples](src/degree/books/examples.css), keep readable contrast on paper and in dark mode. Check enlarged text, grayscale print, keyboard focus on a repeated link and the first page before scripts run.
 
+### Following the reader’s book
+
+The [reading index](src/degree/books/BookFinder.tsx) should read like an index inside a cover. Keep the title, authors and edition together. Set each reference in the selected book’s accent and align the printed page with its PDF counterpart. A student should recognize the same section on the page, in the lookup and at the top of the lesson.
+
+Leave room for a student to make a prediction before the solution. Place the first margin field above the comparison and the revision below it. Keep the same type, line spacing and scale when a reader returns to their notes. A blank worksheet leaves room to reason on paper and omits personal writing.
+
 ### Reading an exam
 
 Keep the subject’s chapter type, paper, rules and ink. Put the paper title and current question number in one running head. Separate a long setup, trial evidence and the decision at sentence boundaries. Keep a measurement and unit together. When two complete equations share a line, let them stack on a narrow page while the reader receives one mathematical expression.
@@ -57,6 +63,8 @@ Put the figure next to the words it clarifies. Show the actual applied loads, ki
 Use the paper color for open cuts, a fine hatch at fixed boundaries, long and short dashes on centers, a filled head for force and a broken arrow for travel. Label the object or quantity as well as using color. Set labels in the book’s monospaced face. Place leaders in open areas and check the drawing on paper in grayscale. The caption carries the example or problem number. The accessible description supplies the setup in words.
 
 A drawing can enlarge within its own column. Keep the page at reading width. Show prompt drawings on an unmarked worksheet and reserve worked constructions for the response. Check the neighboring question, figure, dimensions and space to write together on A4 and Letter.
+
+Use a fixed scale inside an enlarged drawing. Give the title and keyboard focus outline separate space. When a dimension line continues off the edge, show a position bar and two directional controls. Move less than a viewport at a time to keep one feature in view. Hide the movement controls and instructions when the whole figure fits.
 
 ## Review before release
 

@@ -109,7 +109,7 @@ export default [
   {
     week: '06', example: 3, after: 1,
     start: {
-      prompt: 'Before solving, evaluate the feasible endpoint (2, 0). What can it establish for the largest response?',
+      prompt: 'Before solving, evaluate the response at the feasible point (2, 0). What does this tell you about the maximum?',
       options: [
         {text: 'An upper bound of 6', feedback: 'A single trial cannot rule out larger values elsewhere on the ellipse.'},
         {text: 'The maximum is exactly 6', feedback: 'Moving a little toward positive y initially adds response while x changes only to second order.'},

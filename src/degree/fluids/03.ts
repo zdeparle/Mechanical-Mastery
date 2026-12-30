@@ -66,11 +66,11 @@ export default {
       t('The ratio of the second to first depth moment is (3³/3)/(3²/2) = 2 m.')],
       'More pressure acts on the deeper half.',[[1.5,'That is the depth of the area centroid.']]),
     num('A small float displaces 0.080 m³ of a liquid of density 950 kg/m³. No moorings or other supports act. Find the total floating mass.','Mass','kg',76,.01,'Equate the two weights and cancel g.',[
-      t('The displaced mass is 950 × 0.080 = 76 kg, equal to the floating mass.')],
+      t('At floating equilibrium, neglect air buoyancy and surface tension. The weight balances the displaced liquid’s weight. Gravity cancels, giving a total mass of 950 × 0.080 = 76 kg.')],
       'The force would require a further multiplication by gravity.'),
     decide('A rigid float carries a mass that moves upward along its centerline. The upright displacement and waterplane stay fixed. What happens to the signed initial metacentric height GM?',[
       ['It decreases.','The buoyancy geometry remains fixed and KG increases.'],['It increases.','Raising G shortens the vertical distance from G up to M.'],['It stays fixed.','The position of the mass matters for stability.']],0,'Identify which term changes in KB + BM − KG.',[
-      t('The upright buoyancy and weight remain equal. The moment response to a small rotation changes as the center of gravity rises.')],
+      t('Fixed upright geometry keeps the center of buoyancy and the metacenter M fixed. Raising a mass raises the combined center of gravity G. The signed height GM decreases by the rise of G, even if the float stays upright.')],
       'Floating at the intended draft does not establish a restoring moment.')
   ],
   assignment:assignment('Move a battery without changing draft','An ideal rectangular pontoon floats level in still fresh water of density 1000 kg/m³. Its vertical sides give a 3.0 m by 1.50 m waterplane. Total mass is 1800 kg and KG = 0.58 m. A 360 kg battery moves vertically upward by 0.55 m on the centerline. Ignore free liquid inside. Treat the hull as a box over the submerged depth.',

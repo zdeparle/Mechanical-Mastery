@@ -36,7 +36,7 @@ export default {
       t('Stress requires 3000/100 = 30 mm². Extension requires 3000 × 600/(100,000 × 0.30) = 60 mm².'),
       t('Select at least 60 mm² in the ideal model. At that area stress is 50 MPa and extension is exactly 0.30 mm.')],
       'Adding the two areas would count the same material twice.'),
-    ex('Spot a ranking reversal','For a stiffness-controlled tie, A has E = 72 GPa and density 2700 kg/m³. B has E = 45 GPa and density 1800 kg/m³. Which has lower ideal mass?',[
+    ex('Weigh two ties after resizing','For a stiffness-controlled tie, A has E = 72 GPa and density 2700 kg/m³. B has E = 45 GPa and density 1800 kg/m³. Which has lower ideal mass?',[
       t('The same extension requires B to have 72/45 = 1.6 times the section area of A. Its density is two thirds as large.'),
       t('The ratio mB/mA is 1.6 × 2/3 = 1.067. B is about 6.7% heavier when resized.')],
       'If fixed stock area were the only option, feasibility would have to be checked at that area first.'),

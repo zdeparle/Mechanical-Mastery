@@ -194,7 +194,7 @@ export default {
       hint: 'Solve x = x³ for all three intersections. Compare the two heights at x = 1/2.',
       solution: [
         {
-          text: 'On the positive side the line sits above the cubic. On the negative side the order reverses. The areas match by a half turn about the origin.',
+          text: 'For 0 < x < 1 the line lies above the cubic. On the left the order reverses. A half turn about the origin pairs the lobes, each of area 0.25, so their total area is 0.50.',
           math: String.raw`A=2\int_0^1(x-x^3)\,dx=2(\tfrac12-\tfrac14)=\tfrac12`,
         },
       ],

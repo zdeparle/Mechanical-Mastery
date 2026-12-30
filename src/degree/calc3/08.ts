@@ -206,7 +206,7 @@ export default {
       hint: 'The two angular factors cancel between numerator and denominator. Keep the radial factor ρ² in both.',
       solution: [
         {
-          text: 'A squared distance multiplies the radial factor in the numerator. The denominator contains the volume factor alone.',
+          text: 'Spherical shells carry weight 4πρ² dρ. Multiply this by ρ² for the numerator and use the shell volume alone for the denominator. After the common 4π cancels, the mean is 2.40 m².',
           math: String.raw`\overline{\rho^2}=\frac{\int_0^2\rho^4\,d\rho}{\int_0^2\rho^2\,d\rho}=\frac{12}{5}\,\mathrm{m}^2`,
         },
       ],

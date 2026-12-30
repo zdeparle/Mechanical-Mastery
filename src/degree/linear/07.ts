@@ -114,7 +114,7 @@ export default {
         'The triangular base in the horizontal plane has area 3 cm² and perpendicular height is 4 cm. Their product divided by three agrees.',
     },
     {
-      title: 'The same area, very different gains',
+      title: 'Area and measurement sensitivity',
       prompt:
         'Compare the identity matrix with a diagonal matrix having entries 1000 and 0.001. Both act on normalized two-component inputs. What does their determinant show?',
       steps: [

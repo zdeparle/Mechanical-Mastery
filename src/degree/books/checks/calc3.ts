@@ -63,9 +63,9 @@ export default [
     "page": 281,
     "end": 282,
     "viewer": 303,
-    "focus": "Follow the multiplier condition along a constraint and check what happens at its endpoints.",
-    "ask": "Two parallel feeders must supply a total of 6 kg/s. At nonnegative numerical rates x and y in kg/s their combined power is x² + 2y² kW. Is an equal split the least-power setting?",
-    "explain": "At an interior minimum the marginal costs 2x and 4y agree, giving x = 4 and y = 2. That uses 24 kW against 27 kW at equal flow. The endpoint powers are 36 and 72 kW, so the interior setting wins."
+    "focus": "Use the constraint to identify feasible variations. Compare each interior candidate with the endpoints allowed by the fabrication process.",
+    "ask": "A rectangular liner must cover exactly 54 m². Cutting its two horizontal edges costs 2 credits per meter of width x in total, and cutting both vertical edges costs 3 credits per meter of height y in total. With 6 ≤ x ≤ 18 m, does a square minimize the charge?",
+    "explain": "The area constraint gives y = 54/x in meter coordinates. The cost 2x + 162/x has derivative 2 − 162/x², zero at x = 9 m. The 9 m by 6 m liner costs 36 credits, below the endpoint costs of 39 and 45. A square costs about 36.74 credits."
   },
   {
     "week": "07",
@@ -118,9 +118,9 @@ export default [
     "page": 441,
     "end": 441,
     "viewer": 463,
-    "focus": "Match the sign of the potential gradient to the field you are integrating. Keep work by the field separate from work against it.",
-    "ask": "A probe moves slowly from (0, 2) to (2, 1) in meter coordinates. A conservative field exerts force −∇U with U = (3x² + xy) J for numerical coordinates x and y. Ignoring other losses, does the actuator absorb or supply energy?",
-    "explain": "U rises from 0 to 14 J. The field does −14 J of work by the endpoint rule. The actuator supplies 14 J if kinetic energy is unchanged, regardless of the path."
+    "focus": "Match the sign of the potential gradient to the field you are integrating. Identify which forces do the remaining work.",
+    "ask": "A 2 kg probe travels from (0, 2) to (2, 1) in meter coordinates, slowing from 5 m/s to 1 m/s. Only an actuator and a conservative force −∇U do work, with U = (3x² + xy) J for numerical coordinates in meters. Does the actuator supply energy to the probe or absorb it, and how much?",
+    "explain": "The potential rises from 0 to 14 J, so the field does −14 J of work. The kinetic energy changes from 25 to 1 J. The actuator therefore does −24 − (−14) = −10 J of work on the probe. It absorbs 10 J even as the potential increases."
   },
   {
     "week": "12",
@@ -129,9 +129,9 @@ export default [
     "page": 429,
     "end": 429,
     "viewer": 451,
-    "focus": "Fix the direction of traversal before using Green’s theorem. The same local rotation gives opposite signed readings on reversed circuits.",
-    "ask": "A flow mapper follows a rectangular loop of area 3 m² clockwise in the xy plane as seen from +z. The smooth velocity field has ∂vᵧ/∂x = 4 s⁻¹ and ∂vₓ/∂y = 1 s⁻¹ throughout. Should the integral of tangential velocity along the route be positive?",
-    "explain": "Green’s theorem gives (4 − 1) × 3 = 9 m²/s for the counterclockwise loop. Reversing the route negates the line integral. The expected reading is −9 m²/s."
+    "focus": "Follow the boundary of each of two neighboring patches in the positive sense. Track the segments that remain when their line integrals are added.",
+    "ask": "A flow mapper circles each of two adjacent rectangular cells counterclockwise in the xy plane. They share one full edge and cover 3 m² together. A smooth steady velocity field has 0 ≤ ∂vᵧ/∂x − ∂vₓ/∂y ≤ 2 s⁻¹ throughout. Can the two circulations be 3 and 4 m²/s?",
+    "explain": "The shared edge is traced in opposite directions, so its integrals cancel. The reported sum of 7 m²/s would be the circulation around the outside. Green’s theorem bounds that integral above by 2 s⁻¹ × 3 m² = 6 m²/s. At least one reading, orientation or field assumption must be wrong."
   },
   {
     "week": "13",

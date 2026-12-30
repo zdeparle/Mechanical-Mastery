@@ -40,7 +40,7 @@ export default {
   ],
   practice:[
     discrete(num('Balance Fe + O₂ → Fe₂O₃ with the smallest positive whole numbers. Give the coefficient on O₂.','Oxygen coefficient','',3,0,'Use a multiple of both two and three oxygen atoms.',[
-      t('Six oxygen atoms give 3O₂ and 2Fe₂O₃. Balance iron with 4Fe.')],
+      t('Oxygen arrives in pairs and enters the product in groups of three. The smallest shared count is six atoms, so the O₂ coefficient is 6/2 = 3. Two formula units of Fe₂O₃ then require four Fe atoms.')],
       'All coefficients share no factor greater than one.'),{count:['coefficient']}),
     num('In 2A + 3B → C, a closed batch starts with 0.80 mol A, 1.05 mol B and no C. Assuming this is the only reaction, find the theoretical maximum amount of C.','Product','mol',.35,.0005,'Find the product each reactant could supply if the other were in excess.',[
       t('Each mole of C consumes 2 mol A and 3 mol B. The A inventory allows 0.80/2 = 0.40 mol C.'),

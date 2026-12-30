@@ -29,6 +29,10 @@ export default {
     ],0,"Start with the same two speed states.",
     [t("Integrating torque over stopping angle must give the same work in both runs. A torque rating and a thermal rating answer different questions.")],
     "For a real brake, this classroom balance cannot establish safe stopping performance."),
+  response:[
+    "My energy inventory for one stop includes the translating masses, each rotating inertia and its speed just before braking. Use one reference shaft for reflected inertia and check whether the supplier has already included the moving carriage.",
+    "Stopping time needs the net braking torque as speed falls, including any delay before engagement. Repeat duty also needs the interval between stops, the fraction of the energy retained as heat and a cooling record. A successful first stop cannot establish the temperature at the tenth.",
+  ],
   record:"Separate energy, stopping time and thermal recovery. Name the missing evidence for each claim in the simulated fault review.",
   diagram:drawing("Two stores of kinetic energy",
     "A rotating shaft at 30 rad/s is connected to a carriage of 6 kg translating at 0.40 m/s. The brake is the only energy sink.",204,<>

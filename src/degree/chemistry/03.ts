@@ -50,7 +50,7 @@ export default {
       t('Nitrogen has formal charge 5 − 0 − 8/2 = +1. Each hydrogen has 1 − 2/2 = 0. The four bond directions form a tetrahedron.')],
       'The charges sum to +1. Adding a lone pair would violate the count.'),
     ex('A bent triatomic model','Use equal dipole magnitudes μ and a 120° bond angle. Report the net magnitude as a multiple of μ.',[
-      t('The angle to the bisector is 60°. Each projection along it is μ/2 and the other components oppose.'),
+      t('Take both dipoles to point outward along their respective bonds. Each then makes 60° with the bisector, contributing μ/2 along it. Their perpendicular components cancel.'),
       t('The ratio is 2 cos 60° = 1. Reducing the angle would increase the ratio.')],
       'Adding the magnitudes alone gives an upper bound of two.')
   ],

@@ -75,8 +75,8 @@ export default [
     "end": 1071,
     "viewer": 1097,
     "focus": "Check which estimate supplies the spread when the population variance is unknown. Follow that choice into the interval multiplier.",
-    "ask": "Nine independent normal torque readings have mean 18.0 N·m and sample standard deviation 1.5 N·m. An acceptance rule requires the entire two-sided 95% interval for the mean inside 17 to 19 N·m. With unknown spread and the supplied t multiplier 2.306, does the run qualify?",
-    "explain": "The standard error is 0.50 N·m and the half-width is 1.153 N·m. The interval reaches past both limits. Substituting 1.96 would shrink the half-width to 0.98 N·m and reverse the decision without justification."
+    "ask": "Sixteen independent torque readings from one normal population have mean 18.0 N·m and sample standard deviation 1.2 N·m. A run qualifies only if its two-sided 95% interval for the mean fits within 17.4 to 18.6 N·m. With unknown population spread and a supplied t multiplier of 2.131, does the run qualify?",
+    "explain": "The standard error estimate is 1.2/√16 = 0.30 N·m. The half-width is about 0.639 N·m, just over the 0.60 N·m allowed on either side. Substituting 1.96 gives only 0.588 N·m and reverses the decision without justification."
   },
   {
     "week": "08",
@@ -107,9 +107,9 @@ export default [
     "page": 1097,
     "end": 1097,
     "viewer": 1123,
-    "focus": "Follow how the chi-square reference distribution accounts for both the fixed total and the parameters fitted from the counts.",
-    "ask": "A goodness-of-fit test starts with eight bins. A pooling rule fixed in advance merges two adjacent bins into one, leaving adequate expected counts. Two identifiable model parameters are then fitted by maximum likelihood from the pooled counts. How many degrees of freedom should the usual large-sample test use?",
-    "explain": "The merge leaves seven bins and the fixed total leaves six independent counts. Fitting two parameters leaves 4 degrees of freedom. If independent calibration had fixed both parameters in advance, the same pooled table would have six."
+    "focus": "Locate the expected count in the denominator of each Pearson contribution. Distinguish an impossible outcome from one that is merely rare.",
+    "ask": "A fixed model assigns probabilities 0.60, 0.40 and exactly zero to three mutually exclusive modes of a positioning stage. Reliable counts from 200 independent starts are 122, 77 and 1 in that order. Can the analyst omit the third cell and use an ordinary Pearson test of the original model?",
+    "explain": "The expected counts are 120, 80 and zero. The third contribution would divide 1² by zero, and a larger sample cannot make that denominator positive. A single verified occurrence contradicts the model. Removing that start would test a different claim about the remaining modes."
   },
   {
     "week": "11",
@@ -135,14 +135,14 @@ export default [
   },
   {
     "week": "13",
-    "book": "callister",
-    "section": "7.19",
-    "page": 257,
-    "end": 257,
-    "viewer": 285,
-    "focus": "The materials discussion lists several sources of scatter. Use a grouped record to separate shifts between batches from variation within them.",
+    "book": "strang",
+    "section": "4.3",
+    "page": 220,
+    "end": 221,
+    "viewer": 230,
+    "focus": "A projection and its residual form a right triangle. Try this split on breaking loads by replacing each centered reading with its group’s mean shift.",
     "ask": "Two groups of specimens give breaking loads of 48, 50, 52 N and 54, 56, 58 N. A report attributes all scatter to variation within groups. How much of the total squared deviation about the grand mean comes from the separation of group means?",
-    "explain": "The means are 50 and 56 N with grand mean 53 N. The shifts contribute 3 × 3² + 3 × 3² = 54 N², while deviations about each group mean contribute 8 N² per group. Thus 54 of 70 N², about 77%, lies between groups in this sample."
+    "explain": "Relative to the grand mean of 53 N, the two group means shift by −3 and +3 N. Repeating each shift three times gives a squared length of 54 N². Within each group the residuals are −2, 0 and 2 N, so their dot product with the constant shift vanishes. The squared lengths add, putting 54 of 70 N², about 77%, between groups."
   },
   {
     "week": "14",
@@ -153,6 +153,6 @@ export default [
     "viewer": 327,
     "focus": "Read how prior cold work affects recrystallization. Treat the processing history as a factor in an experiment on annealing.",
     "ask": "Independent coupons from one alloy are assigned randomly to four treatments. Without and with a fixed anneal, mean strengths are 280 and 260 MPa at low cold work, and 390 and 270 MPa at high cold work. Is a common additive annealing adjustment adequate to reproduce these four means?",
-    "explain": "The observed changes are −20 and −120 MPa, a difference of −100 MPa. A common adjustment would preserve the original 110 MPa gap, yet the final gap is 10 MPa. Assessing how reliably that interaction repeats would require information about replication and scatter."
+    "explain": "Annealing changes mean strength by −20 MPa at low cold work and −120 MPa at high cold work. The full difference is −100 MPa, so one additive adjustment cannot reproduce both changes. The lesson uses half this difference for the interaction effect, giving −50 MPa. Judging repeatability would still require replication and scatter information."
   }
 ] satisfies ReadingCheck[]

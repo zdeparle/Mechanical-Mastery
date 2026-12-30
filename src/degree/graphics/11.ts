@@ -30,12 +30,12 @@ export default {
     ]}
   ],
   worked:[
-    ex('A trapped pin','A 32 mm straight pin must enter a close bore along its axis. It has to be fully aligned outside the entrance before moving in. A fixed wall is 29 mm from that entrance. Ignore tools and chamfers.',[
+    ex('A pin beside a fixed wall','A 32 mm straight pin must enter a close bore along its axis. It has to be fully aligned outside the entrance before moving in. A fixed wall is 29 mm from that entrance. Ignore tools and chamfers.',[
       t('The pin length required outside the entrance at the start is 32 mm. Only 29 mm is available.'),
       t('The 3 mm shortfall prevents the specified insertion even if the final location is empty. Consider inserting the pin before fitting the wall.')],
       'A different sequence is useful only if the wall can still be installed and the joint can later be serviced.'),
-    ex('A hidden collision','An 80 mm arm swings from −30° to +30° about the origin. The tip pad has radius 5 mm. A wall spans the entire sweep at x = 82 mm.',[
-      t('At each end, the leading edge is at 80 cos 30° + 5 ≈ 74.28 mm. Each end clears the wall by about 7.72 mm.'),
+    ex('A pad moving past a wall','An 80 mm arm swings from −30° to +30° about the origin. The tip pad has radius 5 mm. A wall spans the entire sweep at x = 82 mm.',[
+      t('Measure θ from positive x. The pad center lies 80 mm from the pivot, and the outer edge reaches 5 mm farther right. At either endpoint its x coordinate is 80 cos 30° + 5 ≈ 74.28 mm, leaving 7.72 mm.'),
       t('At zero degrees the edge reaches 85 mm, giving −3 mm clearance. The ideal sweep intersects the wall.')],
       'At contact 80 cos θ + 5 = 82. The two roots in the sweep are ±arccos(77/80). Starting at −30°, the arm reaches −15.74° first.'),
     ex('A joint that will still slide','A shaft and its housing are constrained only by a concentric relation between their circular axes. What can still move?',[
@@ -44,7 +44,7 @@ export default {
       'Using two opposing hard stops as simultaneous exact seats can make the model inconsistent after a length change.')
   ],
   practice:[
-    discrete(num('A single free carriage is related to a fixed rail by one ideal prismatic joint, without an end stop or drive. How many independent motions remain?','Freedoms','',1,0,'Identify the allowed coordinate along the rail.',[t('The joint permits translation along one axis and constrains the other two translations and all three rotations.')],'The actuator position is still a variable.'),{count:['motion','motions','degree of freedom','degrees of freedom','DOF','freedom','freedoms','independent motion','independent motions']}),
+    discrete(num('A single free carriage is related to a fixed rail by one ideal prismatic joint, without an end stop or drive. How many independent motions remain?','Freedoms','',1,0,'Identify the allowed coordinate along the rail.',[t('An ideal prismatic joint blocks all three rotations and both translations across the rail. That leaves 6 − 5 = 1 motion, translation along the rail.')],'Fixing a position with a drive would remove that last freedom.'),{count:['motion','motions','degree of freedom','degrees of freedom','DOF','freedom','freedoms','independent motion','independent motions']}),
     num('A pivot is at x = 12 mm. The center of a circular tip pad lies 60 mm from the pivot at +60° from positive x. The pad radius is 4 mm. Find the largest x coordinate of the pad in this pose.','Leading coordinate','mm',46,.001,'Add the pivot location, the arm projection and one radius.',[t('Compute 12 + 60 cos 60° + 4 = 46 mm.')],'At zero degrees the pad could reach 76 mm.'),
     num('A pivot at x = 0 carries a circular pad of radius 6 mm whose center is 65 mm from the pivot. The arm sweeps from −20° to +35° measured from positive x. A vertical wall covers the whole sweep at x = 70 mm. Find the minimum signed gap, negative for overlap.','Minimum gap','mm',-1,.001,'The interval contains zero degrees.',[t('Maximum x of the leading edge is 65 + 6 = 71 mm. The signed clearance is 70 − 71 = −1 mm.')],'Both endpoints are less critical than the intermediate position.'),
     decide('The final assembly has positive gaps, but its captive screw must be inserted along an axis blocked by a welded frame. What should the design review examine first?',[

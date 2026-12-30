@@ -70,7 +70,7 @@ export function drawingLimit(answer:string,key:number,unit:string){
   const from=unitDetails(parts.suffix||unit)
   if(from?.dimension!=='length')return false
   const scale=Math.round(from.scale*1e9)
-  const targetScale=unit==='mm'?1e6:unit==='μm'?1e3:0
+  const targetScale=unit==='cm'?1e7:unit==='mm'?1e6:unit==='μm'?1e3:0
   if(!targetScale)throw RangeError('Unsupported drawing unit.')
   const limit=native(String(key),{numerator:targetScale,denominator:1})
   if(limit===null||!Number.isSafeInteger(scale)||scale<=0||scale/1e9!==from.scale)
@@ -96,13 +96,39 @@ function factor(n:number){
     throw RangeError('Unsupported precision for a specified limit.')
   return BigInt(integer)
 }
+// The pressure references have different denominators. Use a common
+// multiple so a decimal in Pa, psi, Torr or a mercury column can be
+// compared by cross multiplication. This also distinguishes Torr from
+// mmHg, whose conversion uses the conventional density in the unit table.
+function pressureTicks(key:string,scale:number){
+  const perPascal=10n**10n*760n*254n**2n
+  const psi=45359237n*980665n*(perPascal/(100000n*254n**2n))
+  const mercury=135951n*980665n
+  switch(key){
+    case 'psi':case 'lbf/in2':return psi
+    case 'ksi':case 'kip/in2':return psi*1000n
+    case 'Torr':case 'torr':return 101325n*(perPascal/760n)
+    case 'mmHg':return mercury*(perPascal/10n**9n)
+    case 'inHg':return mercury*254n*(perPascal/10n**10n)
+    default:return factor(scale*1000)*(perPascal/1000n)
+  }
+}
 function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
   const {scale,dimension,offset}=u
   switch(dimension){
     case 'temperature':
       // 900 ticks per kelvin accommodates both 5/9 and hundredth-degree offsets.
       return [factor(scale*900),factor(offset*900)]
+    case 'time':return [factor(scale*1e9),0n]
+    case 'voltage gain':
     case 'ratio':return [factor(scale*1e6),0n]
+    case 'pressure or stress':return [pressureTicks(u.key,scale),0n]
+    case 'mass':{
+      // One pound is exactly 0.45359237 kg, split into 16 ounces.
+      // A slug multiplies that mass by standard gravity in ft/s².
+      if(u.key==='slug'||u.key==='slugs')return [45359237n*16n*980665n,0n]
+      return [factor(scale*1.6e9)*30480n,0n]
+    }
     case 'area':return [scale>=1?factor(scale)*10n**12n:factor(scale*1e12),0n]
     case 'velocity':return [factor(scale*3600e6),0n]
     case 'volume per time':return [factor(scale*3600e12),0n]
@@ -123,7 +149,9 @@ export function specifiedLimit(answer:string,key:number,unit:string){
   const input=quantityParts(answer)
   if('error' in input)return false
   const from=unitDetails(input.suffix||unit),to=unitDetails(unit)
-  if(!from||!to||from.dimension!==to.dimension)return false
+  if(!from||!to)return false
+  const gain=to.dimension==='voltage gain'&&from.dimension==='ratio'&&['%','percent','ratio'].includes(input.suffix)
+  if(from.dimension!==to.dimension&&!gain)return false
   const [mult,zero]=ticks(from)
   const [scale,offset]=ticks(to)
   const [n,d]=fraction(input.literal,{numerator:1,denominator:1})

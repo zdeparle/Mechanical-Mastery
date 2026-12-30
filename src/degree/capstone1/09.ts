@@ -59,9 +59,9 @@ export default withDrive({
   ],
   practice:[
     num('A carriage accelerates uniformly from rest to 0.050 m/s at 0.25 m/s². What distance is needed to reach cruise at the field edge?','One ramp','mm',5,.001,'Use average speed during the ramp.',[
-      t('The ramp lasts 0.2 s at mean speed 0.025 m/s. Distance is 0.005 m.')],'A symmetric stop uses another 5 mm.',[[10,'This is the sum of both ramps.']]),
+      t('The ramp lasts 0.20 s at a mean speed of 0.025 m/s. Its length is 0.005 m, or 5 mm.')],'A symmetric stop uses another 5 mm.',[[10,'This is the sum of both ramps.']]),
     num('A 4 kg horizontal load accelerates at 0.25 m/s² against 3 N through a 20 mm radius pulley at 80% forward efficiency. Ignore rotary inertia. Find input torque.','Input torque','N·m',.1,.0001,'Add resistance before multiplying by radius.',[
-      t('Total force is 4 N. Torque is 4 × 0.020/0.80 = 0.10 N·m.')],'Input torque exceeds the ideal 0.08 N·m.'),
+      t('The load needs 4 × 0.25 + 3 = 4 N. With the input and pulley at the same speed, the input torque is 4 × 0.020/0.80 = 0.10 N·m.')],'Input torque exceeds the ideal 0.08 N·m.'),
     decide('A delayed first trigger would have to occur inside the acceleration ramp to meet its target. Which response preserves the constant-speed derivation?',[
       ['Reserve extra travel to start cruise sooner.','The entire trigger-to-exposure path can then lie in cruise.'],['Apply the same cruise advance everywhere.','The integral of speed changes on the ramp.'],['Double the number of requested exposures.','A count alone cannot correct the timing model.']],0,'Identify the interval on which speed must be constant.',[
       t('Extra run-in lets the earliest command occur at the modeled velocity.')],'Recheck stroke and timing with the added distance.'),

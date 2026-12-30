@@ -53,17 +53,17 @@ export default {
       t('Pressure force over length L equals wall shear acting over perimeter times length. Divide the circular end area by its perimeter to obtain D/4.'),
       t('Wall stress is 6000 × 0.010/(4 × 3) = 5.0 Pa.')],
       'The fluid exerts downstream traction on the stationary wall.'),
-    ex('Check the capillary model','A tube of radius 1 mm and length 0.50 m carries oil with μ = 0.040 Pa·s and ρ = 850 kg/m³ under a 20 kPa drop. Use the developed laminar model.',[
+    ex('Check the capillary model','A horizontal tube of radius 1 mm and length 0.50 m carries oil with μ = 0.040 Pa·s and ρ = 850 kg/m³ under a 20 kPa drop. Use the developed laminar model. Find the volume flow rate and check the flow regime.',[
       t('The flow is π × 0.001⁴ × 20,000/(8 × 0.040 × 0.50) = 3.927 × 10⁻⁷ m³/s, or 0.393 mL/s.'),
       t('Mean speed is 0.125 m/s. The diameter Reynolds number ρUD/μ ≈ 5.31 is consistent with laminar flow.')],
       'The tube spans 250 diameters. The calculation excludes any additional entrance or fitting losses.')
   ],
   practice:[
     num('A horizontal upper plate moves at 1.2 m/s over a fixed parallel lower plate. Assume steady fully developed laminar Newtonian flow, no slip and no streamwise pressure gradient or body force. Find the mean speed.','Mean speed','m/s',.6,.001,'Average the two ends of a linear profile.',[
-      t('No slip fixes the endpoints at 0 and 1.2 m/s. The mean is 0.60 m/s.')],
+      t('With no pressure gradient or streamwise body force, shear stress is constant across the gap. For constant viscosity the velocity profile is linear. No slip fixes the endpoints at 0 and 1.2 m/s, so the mean is 0.60 m/s.')],
       'The speed at half the gap is also 0.60 m/s.'),
     num('A horizontal circular tube of diameter 8 mm loses 4 kPa over 4 m of fully developed flow. Find the wall shear stress magnitude.','Wall stress','Pa',2,.001,'Divide the pressure force by the wetted wall area.',[
-      t('Wall stress is ΔpD/(4L) = 4000 × 0.008/16 = 2 Pa.')],
+      t('In the steady, fully developed model the pressure force ΔpπD²/4 balances wall shear over area πDL. The mean wall stress magnitude is ΔpD/(4L) = 4000 × 0.008/16 = 2 Pa.')],
       'Pressure acts on a disk and shear acts around the perimeter.',[[4,'The form using 2L in the denominator requires the radius.']]),
     decide('Which fact removes the convective acceleration from the steady straight pipe model used here?',[
       ['Density is constant throughout the pipe.','Incompressible flow can accelerate in a contraction.'],['Purely axial flow stays constant along each streamline.','The only nonzero component multiplies a vanishing directional derivative.'],['Viscosity is small compared with that of oil.','The velocity field determines convective acceleration.']],1,'Write the directional derivative of axial speed along the velocity.',[

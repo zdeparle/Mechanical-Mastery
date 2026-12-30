@@ -57,7 +57,7 @@ export default {
       'The two poles are complex with negative real parts.'),
     decide('A series RLC circuit has damping ratio 0.80. Compare its free response with its steady capacitor voltage during a fixed-amplitude source-voltage sweep. What is possible?',[
       ['Free oscillation with no positive-frequency gain peak.','The free response can oscillate below ζ = 1, while the voltage peak disappears above 1/√2.'],['No free oscillation at this damping ratio.','That threshold refers to one forced response.'],['A capacitor voltage peak at the free frequency.','The transfer function numerator depends on the observed quantity.']],0,'Compare the discriminant of the characteristic equation with the peak condition for voltage gain.',[
-      t('The factor 1 − ζ² remains positive. The factor 1 − 2ζ² is negative. The two conditions therefore give different conclusions.')],
+      t('The free response can oscillate because ζ = 0.80 is below one. For a capacitor voltage peak at positive frequency the squared frequency ratio would have to be 1 − 2ζ². Here that is −0.28, so the largest gain occurs at zero frequency.')],
       'Name the output and whether the source is still driving.')
   ],
   assignment:assignment('Separate two possible resonances','An instrument rings at 800 Hz after a stop. The electrical path can be modeled as a series RLC with L = 40 mH, C = 1 μF and total R = 40 Ω. A second recording with the mechanical input held fixed and an electrical step applied is possible. Assume an ideal voltage source and unchanged loading.',

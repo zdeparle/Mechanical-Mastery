@@ -315,7 +315,7 @@ export default {
           text: 'The fourth derivative is the constant 24. Isolate n before rounding.',
           math: String.raw`n\ge\left(\frac{24}{180(0.0001)}\right)^{1/4}\approx6.043`,
         },
-        { text: 'Round up to the next even integer, eight. This grid uses nine endpoint samples.' },
+        { text: 'Six panels miss the bound. Seven cannot form pairs of panels, so the first admissible grid has 8 panels and 9 sample points.' },
       ],
       check:
         'At eight panels the bound is about 0.0000326. Doubling to sixteen would reduce it by a factor of sixteen.',

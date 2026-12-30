@@ -1,0 +1,393 @@
+[
+  {
+    "course": "capstone1",
+    "week": "10",
+    "example": 3,
+    "edition": "0c00cddd9413",
+    "prompt": "Each pass raises one patch by 1.3 K and 45% of the excess remains at the next pass. Predict the first three peaks.",
+    "start": {
+      "prompt": "Start the first pass with no temperature excess. If an extra wait reduces the retained fraction from 45% to 30%, which peak first changes?",
+      "options": [
+        "The second.",
+        "The first.",
+        "The third."
+      ]
+    },
+    "pause": {
+      "prompt": "Each pass still adds 1.3 K from an initially cool start. With 30% retention, what does the model predict relative to an inclusive 2 K peak limit for repeated passes?",
+      "options": [
+        "Eventually above 2 K.",
+        "Exactly 2 K in the limit.",
+        "Always below 2 K."
+      ]
+    }
+  },
+  {
+    "course": "capstone2",
+    "week": "03",
+    "example": 3,
+    "edition": "af1ea4f9d830",
+    "prompt": "Two simultaneous markers appear at A = 0 and 10 s and B = 0.200 and 10.202 s. Find the B reading corresponding to A = 6 s.",
+    "start": {
+      "prompt": "Treat the two marker pairs as exact. What additional timing assumption makes them sufficient to predict B at an interior A time?",
+      "options": [
+        "The two clocks show the same origin.",
+        "The B minus A offset is constant.",
+        "A constant relative clock rate."
+      ]
+    },
+    "pause": {
+      "prompt": "Using the shown rate and offset, an analyst corrects only the offset. At A = 5 s, how far off is that mapped B time?",
+      "options": [
+        "1 ms too early.",
+        "1 ms too late.",
+        "2 ms too early."
+      ]
+    }
+  },
+  {
+    "course": "robotics",
+    "week": "11",
+    "example": 2,
+    "edition": "83abe4269ee3",
+    "prompt": "A two-link path segment changes the shoulder by 0.012 rad and elbow by −0.020 rad. Every downstream point lies within 0.70 m of the shoulder and 0.30 m of the elbow for the corresponding joint action. Initial surface clearance is 25 mm. Require at least 8 mm.",
+    "start": {
+      "prompt": "Assume fixed obstacles. Why require each joint to vary monotonically when using just its endpoint angle change to bound travel?",
+      "options": [
+        "To keep every point moving on a straight line.",
+        "To make net angle magnitude equal total angular travel.",
+        "To keep every point moving away from the obstacle."
+      ]
+    },
+    "pause": {
+      "prompt": "A second calculation starts with 20 mm of clearance and keeps the 14.4 mm travel bound. What can it establish against fixed obstacles in this model?",
+      "options": [
+        "A gap, possibly less than 8 mm.",
+        "A definite violation of the 8 mm requirement.",
+        "A guaranteed 8 mm clearance."
+      ]
+    }
+  },
+  {
+    "course": "robotics",
+    "week": "13",
+    "example": 2,
+    "edition": "6edc769d4bed",
+    "prompt": "A base intended to travel 2 m straight records actual ideal rolling distances of 2.000 m left and 2.010 m right. Track width is 0.50 m. Assume uniform curvature. What endpoint and tool error can this small distance difference produce?",
+    "start": {
+      "prompt": "Take initial travel along +x, with +y to the robot’s left and positive yaw counterclockwise. Which side does the midpoint drift toward under the stated rolling model?",
+      "options": [
+        "Left, toward the shorter left-wheel path.",
+        "Right, toward the longer right-wheel path.",
+        "Neither, because both distances are positive."
+      ]
+    },
+    "pause": {
+      "prompt": "For the shown +0.020 rad yaw, a tool is placed 0.60 m behind the midpoint on the centerline. Relative to midpoint drift, how does its lateral error change from the ideal straight path?",
+      "options": [
+        "It stays equal to the midpoint error.",
+        "It increases by about 12 mm.",
+        "It decreases by about 12 mm."
+      ]
+    }
+  },
+  {
+    "course": "dynamics",
+    "week": "03",
+    "example": 1,
+    "edition": "a99645000d7c",
+    "prompt": "A 0.40 kg slider moves outward at constant 0.25 m/s in a horizontal radial slot turning at +8 rad/s. At r = 0.30 m find the in-plane forces required along and across the slot. Ignore friction.",
+    "start": {
+      "prompt": "The slider moves outward at fixed angular speed. What happens to its angular momentum about the slot axis?",
+      "options": [
+        "It stays fixed because the angular speed is fixed.",
+        "It increases because both radius and transverse speed grow.",
+        "It decreases because the slider moves away from the drive."
+      ]
+    },
+    "pause": {
+      "prompt": "Which acceleration component would reverse if the slider began moving inward at the same constant rate through this radius?",
+      "options": [
+        "Only the transverse component.",
+        "Only the radial component.",
+        "Both components."
+      ]
+    }
+  },
+  {
+    "course": "dynamics",
+    "week": "04",
+    "example": 1,
+    "edition": "2b1f21707951",
+    "prompt": "A 6 kg cart initially at rest is pushed along a frictionless guide by a constant 90 N over 0.30 m. The motion compresses a 400 N/m spring from 0.05 to 0.35 m. Find the final speed and the sign of acceleration at the end.",
+    "start": {
+      "prompt": "Assume the guide is level. How can you use a force–displacement graph to account for the preload?",
+      "options": [
+        "Start the spring line at zero and use the stated stiffness.",
+        "Start the spring line above zero and integrate it over the cart travel.",
+        "Use the final spring force over the whole travel."
+      ]
+    },
+    "pause": {
+      "prompt": "The work comparison gives a positive kinetic energy at the proposed end. What additional check rules out an earlier turning point?",
+      "options": [
+        "Check that the spring force stays positive.",
+        "Require the net force to point forward at every position.",
+        "Check that accumulated net work stays positive at every intermediate position."
+      ]
+    }
+  },
+  {
+    "course": "thermo",
+    "week": "07",
+    "example": 3,
+    "edition": "c251195eadda",
+    "prompt": "Liquid enters an insulated throttle at 260 kJ/kg. At the lower pressure a teaching table gives hf = 200 and hg = 400 kJ/kg. Neglect speed and height changes.",
+    "start": {
+      "prompt": "For a steady flow through the valve with no shaft connection, which energy terms should the inlet and exit pressure forces contribute?",
+      "options": [
+        "Include the work of pushing each stream across the boundary.",
+        "Omit pressure work because the valve body is fixed.",
+        "Subtract the full pressure drop as a specific energy loss."
+      ]
+    },
+    "pause": {
+      "prompt": "At the same outlet pressure, a second feed has 20 kJ/kg more enthalpy. Which change follows for equilibrium vapor mass fraction?",
+      "options": [
+        "It rises by 0.05.",
+        "It falls by 0.10.",
+        "It rises by 0.10."
+      ]
+    }
+  },
+  {
+    "course": "fluids",
+    "week": "08",
+    "example": 3,
+    "edition": "76a6bc719d86",
+    "prompt": "A tube of radius 1 mm and length 0.50 m carries oil with μ = 0.040 Pa·s and ρ = 850 kg/m³ under a 20 kPa drop. Use the developed laminar model.",
+    "start": {
+      "prompt": "Assume a horizontal, smooth, no-slip tube with the given drop entirely along the developed length. If radius doubles at fixed pressure gradient and viscosity, which changes account for the laminar flow increase?",
+      "options": [
+        "Only cross-sectional area changes.",
+        "The cross-sectional area and mean speed both increase fourfold.",
+        "The area increases fourfold but mean speed falls to a quarter."
+      ]
+    },
+    "pause": {
+      "prompt": "Keep the same fluid and driving conditions. Under the laminar model, how does the doubled radius change the Reynolds number used to check the model?",
+      "options": [
+        "It increases eightfold.",
+        "It increases sixteenfold.",
+        "It doubles."
+      ]
+    }
+  },
+  {
+    "course": "fluids",
+    "week": "13",
+    "example": 2,
+    "edition": "37563be54018",
+    "prompt": "A converging nozzle receives air at 300 kPa absolute stagnation pressure with γ = 1.4. Compare back pressures of 200 and 120 kPa absolute.",
+    "start": {
+      "prompt": "Assume steady isentropic discharge from a large reservoir through a purely converging nozzle. What prevents an arbitrarily low back pressure from producing an arbitrarily high exit Mach number?",
+      "options": [
+        "The smallest section is at the exit, where the accelerating subsonic branch can first reach sonic speed.",
+        "The exit static pressure must always equal the surroundings.",
+        "The stagnation pressure must fall until it matches the surroundings."
+      ]
+    },
+    "pause": {
+      "prompt": "At fixed reservoir state and exit area, compare back pressures of 120 and 100 kPa absolute. What happens to the ideal mass flow when the pressure falls further?",
+      "options": [
+        "It rises in proportion to the extra pressure drop.",
+        "It stays the same because both cases are choked.",
+        "It falls because the gas becomes less dense at the exit."
+      ]
+    }
+  },
+  {
+    "course": "mechanisms",
+    "week": "06",
+    "example": 2,
+    "edition": "f8f04b806545",
+    "prompt": "An ideal simple planetary gear has sun 20 teeth, ring 60 teeth and a fixed ring. A motor applies +5 N·m to the sun at +1200 rpm. Determine carrier speed and the torques applied to the gearset by the load and ring restraint.",
+    "start": {
+      "prompt": "Assume steady motion. Why can you use only the sun and carrier to balance shaft power even though three members can exchange torque?",
+      "options": [
+        "The ring has zero angular speed.",
+        "The ring is stationary, so its teeth carry no force.",
+        "The ring and sun carry equal and opposite torques."
+      ]
+    },
+    "pause": {
+      "prompt": "The mount is instrumented to measure torque applied by the train to the mount. With the given positive sense, which value should it report?",
+      "options": [
+        "+15 N·m.",
+        "−20 N·m.",
+        "−15 N·m."
+      ]
+    }
+  },
+  {
+    "course": "mechanisms",
+    "week": "10",
+    "example": 2,
+    "edition": "fd13cd529a81",
+    "prompt": "A nominal bending amplitude of 60 MPa accompanies steady shear of 25 MPa. Use Kₜ = 2.0, q = 0.70 and Kₜₛ = 1.4, with Sᵧ = 320 MPa, Sₙ = 150 MPa and Sᵤ = 500 MPa. Use the stated screening method.",
+    "start": {
+      "prompt": "Use the course model in which notch sensitivity q adjusts the alternating stress concentration, and local elastic peaks enter the yield screen. What would setting q to zero change at fixed geometry?",
+      "options": [
+        "The local elastic peak would equal nominal stress.",
+        "The effective alternating factor would fall to one.",
+        "The steady local shear would disappear."
+      ]
+    },
+    "pause": {
+      "prompt": "Keep bending amplitude fixed and reverse the steady torque for an otherwise identical separate run. Under equivalent-stress screens based on squared shear, which result changes?",
+      "options": [
+        "Neither screen changes.",
+        "Only the fatigue screen changes because the shear is now compressive.",
+        "Only the yield screen changes because the peak shear reverses."
+      ]
+    }
+  },
+  {
+    "course": "mechanisms",
+    "week": "14",
+    "example": 2,
+    "edition": "f35bd5fe81cd",
+    "prompt": "An ideal reducer has root utilization 0.82, contact-pressure utilization 0.93, shaft deflection utilization 0.81 and basic bearing life 1.40 times target. Applied torque increases by 15% at unchanged speeds and times. Use a ball-bearing exponent of three.",
+    "start": {
+      "prompt": "Suppose bearing load scales directly with transmitted torque, the rating stays fixed and the life law is proportional to (rating/load)³. How would you compare the quoted life reserve with a torque increase?",
+      "options": [
+        "Treat 40% extra life as permission for 40% extra torque.",
+        "Cube the 1.40 life ratio to recover the torque allowance.",
+        "Take the cube root of the life ratio to express the limiting torque factor."
+      ]
+    },
+    "pause": {
+      "prompt": "If the basic bearing life were restored by changing only the dynamic rating, which of the other three checks would become critical first under a further proportional torque increase? Hold limits and geometry fixed.",
+      "options": [
+        "Contact pressure.",
+        "Root bending.",
+        "Shaft deflection."
+      ]
+    }
+  },
+  {
+    "course": "computing",
+    "week": "03",
+    "example": 2,
+    "edition": "500524f78666",
+    "prompt": "A gauge reads 12.024 mm with a hard error bound of ±0.004 mm. The permitted band is 11.980 to 12.020 mm inclusive. Is failure certain?",
+    "start": {
+      "prompt": "A part would be certainly too large only if which comparison held for every possible true dimension?",
+      "options": [
+        "The reading is above the upper drawing limit.",
+        "The lower possible dimension is strictly above the limit.",
+        "The upper possible dimension is at least the limit."
+      ]
+    },
+    "pause": {
+      "prompt": "What extra check would establish a definite pass for a reading whose lower bound lies exactly at the upper specification?",
+      "options": [
+        "Verify that the upper possible dimension stays at or below that same limit.",
+        "Verify that the reading rounds to the permitted boundary.",
+        "Verify that the nominal gauge bias is zero."
+      ]
+    }
+  },
+  {
+    "course": "calc3",
+    "week": "06",
+    "example": 3,
+    "edition": "8efb33b0f9ac",
+    "prompt": "A test input must satisfy x²/4 + y² = 1. Find the largest value of 3x + 4y using a multiplier. Inputs and output are dimensionless.",
+    "start": {
+      "prompt": "Before solving, evaluate the feasible endpoint (2, 0). What can it establish for the largest response?",
+      "options": [
+        "An upper bound of 6",
+        "The maximum is exactly 6",
+        "A lower bound of 6"
+      ]
+    },
+    "pause": {
+      "prompt": "Do you have to test the coordinate-axis crossings separately after writing these two multiplier equations?",
+      "options": [
+        "No, either zero coordinate would contradict a nonzero objective derivative",
+        "Yes, because the ellipse ends at those crossings",
+        "Yes, because the constraint gradient vanishes there"
+      ]
+    }
+  },
+  {
+    "course": "physics2",
+    "week": "07",
+    "example": 2,
+    "edition": "137046358945",
+    "prompt": "A flat 40-turn coil has area 6 cm² per turn and carries 0.5 A. Its current-defined normal forms 30° with a uniform 0.20 T field. Compute the initial torque magnitude and resultant force.",
+    "start": {
+      "prompt": "The angle is quoted to the coil normal. At what orientation would the torque magnitude be greatest for the same field and current?",
+      "options": [
+        "The normal perpendicular to the field",
+        "The normal parallel to the field",
+        "The coil plane perpendicular to the field"
+      ]
+    },
+    "pause": {
+      "prompt": "Reverse the current without rotating the coil. What changes?",
+      "options": [
+        "The moment and field reverse together",
+        "The torque magnitude doubles",
+        "The torque vector reverses at the same magnitude"
+      ]
+    }
+  },
+  {
+    "course": "materials",
+    "week": "05",
+    "example": 2,
+    "edition": "a0df39472d45",
+    "prompt": "In a half-space model take D = 2.50 × 10⁻¹¹ m²/s and t = 3600 s. For a chosen threshold use η = 0.50, since erfc(0.50) ≈ 0.4795.",
+    "start": {
+      "prompt": "For a constant surface concentration and constant D, take η = x/(2√(Dt)). How long would it take to reach the same normalized threshold at twice the depth?",
+      "options": [
+        "Twice as long",
+        "Four times as long",
+        "Half as long"
+      ]
+    },
+    "pause": {
+      "prompt": "A second material has four times the diffusivity. Which duration preserves the same depth and normalized threshold?",
+      "options": [
+        "900 s",
+        "1800 s",
+        "14400 s"
+      ]
+    }
+  },
+  {
+    "course": "materials",
+    "week": "08",
+    "example": 1,
+    "edition": "20b80f0222ae",
+    "prompt": "At 8.00 kN crosshead travel is 0.190 mm. The calibrated external compliance is 0.0100 mm/kN. Use a 50.0 mm gauge and 20.0 mm² original area.",
+    "start": {
+      "prompt": "Assume the measured travel is the sum of specimen gauge extension and the calibrated external displacement. How do you isolate the external part?",
+      "options": [
+        "Divide load by compliance",
+        "Multiply the load in kN by the compliance in mm/kN",
+        "Multiply the crosshead travel by the compliance"
+      ]
+    },
+    "pause": {
+      "prompt": "Which reported quantity would be unchanged if you accidentally used all the crosshead travel as gauge extension?",
+      "options": [
+        "The engineering strain",
+        "The secant modulus",
+        "The nominal engineering stress"
+      ]
+    }
+  }
+]

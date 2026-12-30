@@ -84,7 +84,11 @@ export default {
         {text:'A negative reaction means a pushing surface cannot enforce the prescribed motion at the current speed.'},
         {text:'For the same displacement law a smaller speed reduces the magnitude of the negative inertial term. Recheck the whole cycle after the change.'},
       ],check:'A closed groove could transmit force from the opposite side but introduces another contact and clearance problem.'},
-    {kind:'number',label:'Maximum follower mass',unit:'kg',value:0.75,abs:0.002,slips:[
+    {kind:'number',label:'Maximum follower mass',unit:'kg',value:0.75,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:"Use the outward direction as positive. With this mass the return force alone would accelerate the follower inward too quickly. How much mass makes the cam force fall to zero?",
+        above:"At this mass the required inward force exceeds the return force. The cam would have to pull on the follower. Find the boundary where the two parts just lose contact pressure."
+      },slips:[
         {value:1.33333,feedback:'Divide force by acceleration magnitude to get mass in kilograms.'},
       ],prompt:'At a cam pose the required follower acceleration is −40 m/s² along the outward axis and the return force is 30 N inward. Take |φ| below 90°. Find the largest mass for nonnegative required contact force at this pose alone.',hint:'Set the required axial force from the cam equal to zero at the boundary.',
       solution:[

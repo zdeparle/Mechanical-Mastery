@@ -86,7 +86,7 @@ print(round(x, 2), round(y, 2))`,output:'346.41 450.0',explain:'The second link 
       ],prompt:'At a pose with tool heading +90° a calibration adds 30 mm along local tool +y. Find the change in base x.',hint:'The second column of a planar rotation gives the mapped local y direction.',
       solution:[
         {text:'Rotate the offset (0,30) mm by +90° to obtain (−30,0) mm.'},
-        {text:'The x coordinate decreases by 30 mm.'},
+        {text:'Local +y points along base −x in this pose. The signed change in x is −30 mm.'},
       ],check:'The same offset at zero heading would change only base y.'},
   ],
   assignment:{title:'Audit the geometry of a marker arm',brief:'A two-link arm has a = 300 mm and b = 200 mm. Start at the end of link two and add (40,20) mm in that link’s frame to reach the marker. Its axes are parallel to the link axes. Zero joints align both links with base +x. A controller accidentally omits the marker offset. Test poses (q₁,q₂) in degrees are (0,0), (90,0), (90,−90) and (−90,90).',

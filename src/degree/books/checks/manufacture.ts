@@ -152,7 +152,7 @@ export default [
     "end": 1093,
     "viewer": 1118,
     "focus": "Look for the finite lot in an acceptance probability. Compare random coverage of a lot with what one passing inspection can establish.",
-    "ask": "A qualification lot contains exactly 30 carriers, of which two have a hidden fault. A perfect inspection samples 10 distinct carriers uniformly without replacement and accepts only if none is faulty. What is the chance the lot passes?",
-    "explain": "Both faulty units must lie in the 20 positions left uninspected. The probability is (20/30)(19/29) ≈ 43.7%. Passing this plan would therefore be quite possible even for the stated two-fault lot."
+    "ask": "Two trays each hold 15 carriers and each contains exactly one hidden fault. Inspectors reject the lot if they find either fault. They can sample ten carriers uniformly across all 30 or sample five uniformly from each tray, independently. With perfect inspection and no replacement, does fixing the count per tray reduce the chance of passing this lot?",
+    "explain": "For one random sample both faults must lie among the 20 untested carriers, with probability (20/30)(19/29) ≈ 43.7%. With separate samples each tray hides its fault with probability 10/15, so both escape with probability (10/15)² ≈ 44.4%. Equal tray coverage raises the miss probability slightly for this particular fault pattern."
   }
 ] satisfies ReadingCheck[]

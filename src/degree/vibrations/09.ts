@@ -83,7 +83,7 @@ export default {
       solution:[
         {text:'Write q₁ + q₂ = 5 and q₁ − q₂ = −1 in mm.'},
         {text:'Adding gives 2q₁ = 4 mm, so q₁ = 2 mm.'},
-      ],check:'The second amplitude is 3 mm. Summing the two shape contributions reconstructs the initial displacement.'},
+      ],check:'The second initial modal coordinate is 3 mm. Together the two coordinates give (2 + 3, 2 − 3) mm, as required. Finding peak modal amplitudes would also require initial velocity data.'},
   ],
   assignment:{title:'Reconstruct a coupled release',brief:'Two horizontal carriages have masses 1 and 2 kg. Their respective grounding springs are 100 and 200 N/m and the connecting spring is 200 N/m. There is no damping. Release the carriages at (3, 0) mm with both velocities zero. Use shapes with first component one.',
     deliverables:['Form M and K, find the squared frequencies and both shapes, and check their mass orthogonality.','Determine both modal masses and initial amplitudes. Write the complete physical response and compute both positions at t = π/10 s.','Compute the initial energy directly and again as a sum of modal energies. Explain the second carriage movement despite its initial rest.'],

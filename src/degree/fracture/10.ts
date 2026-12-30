@@ -102,7 +102,7 @@ print(round(rate, 6), round(exp(-100*rate), 4))`,output:'0.002069 0.8131',explai
       ],prompt:'Four failures occur across independent right-censored tests with 1600 total observed unit-hours. Under the exponential model find the fitted hazard in inverse hours.',hint:'Use the total time contributed by all units until failure or withdrawal.',
       solution:[
         {text:'The likelihood score for a positive rate satisfies 4/λ − 1600 = 0.'},
-        {text:'The estimate is 4/1600 = 0.0025 per hour.'},
+        {text:'The fitted hazard is 4/1600 = 0.0025 h⁻¹.'},
       ],check:'At that rate the expected survival over 400 h is exp(−1), rather than zero.'},
     {kind:'number',label:'Conditional survival',unit:'%',value:75,abs:0.01,slips:[
         {value:60,feedback:'This uses the original population as the denominator. Condition on the 200 h survivors.'},

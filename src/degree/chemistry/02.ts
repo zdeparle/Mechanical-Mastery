@@ -30,7 +30,7 @@ export default {
       t('Three more positive charges than negative charges require 23 electrons. Changing the ion charge leaves the isotope unchanged.')],
       'The net charge in elementary units is 26 − 23 = 3.'),
     ex('A green line','A line has vacuum wavelength 500 nm. Find the energy carried by each photon and the energy of one mole of these photons.',[
-      t('Convert to 5.00 × 10⁻⁷ m. The frequency is 6.00 × 10¹⁴ Hz and the photon energy is 3.9756 × 10⁻¹⁹ J.'),
+      t('Convert λ to 5.00 × 10⁻⁷ m. Using c ≈ 3.00 × 10⁸ m/s gives ν = c/λ ≈ 6.00 × 10¹⁴ Hz. Multiply by h ≈ 6.626 × 10⁻³⁴ J·s to get 3.9756 × 10⁻¹⁹ J before rounding, or about 3.98 × 10⁻¹⁹ J per photon.'),
       t('Multiply by 6.022 × 10²³ photons/mol and divide by 1000 J/kJ to obtain about 239 kJ/mol.')],
       'Expressing the same physics in kJ per mole changes the counting basis.'),
     ex('Rank a set with ten electrons','Rank the expected ionic radii of O²⁻, Na⁺ and Mg²⁺ under the isoelectronic model, which compares ions with the same number of electrons. Use a common ionic-radius convention and comparable coordination in crystals. Their nuclear charges are 8, 11 and 12.',[
@@ -44,14 +44,14 @@ export default {
       'The result should be closer to 64.0.',[[63,'The two isotopes have unequal populations.']]),
     num('A light source emits at a vacuum wavelength of 530 nm. Use c = 3.00 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s. Find the energy of one photon.','Photon energy','J',6.626e-34*3e8/530e-9,5e-22,'Use metres for wavelength and scientific notation such as 2e-19 for the answer.',[
       t('One cycle takes the time light needs to travel 5.30 × 10⁻⁷ m. The frequency c/λ is about 5.6604 × 10¹⁴ Hz.'),
-      t('Multiply the frequency by h. The seconds cancel and the energy is about 3.75 × 10⁻¹⁹ J.')],
+      t('Planck’s constant converts cycles per second to joules per photon. Multiplying h by c/λ gives about 3.75 × 10⁻¹⁹ J, written 3.75e-19 J in decimal scientific notation.')],
       'Twice the wavelength would halve both the frequency and the photon energy.',[[6.626e-34*3e8/530,'The numerical wavelength is in nanometres. Convert it to metres for use with the stated speed.']]),
     decide('Which neutral atom has the greater expected radius, lithium (1s² 2s¹) or sodium (1s² 2s² 2p⁶ 3s¹)?',[
       ['Lithium, because its nucleus is less positive.','Also compare principal shells and shielding.'],['Sodium, because the outer electron occupies a higher shell.','Core electrons screen the nucleus and the outer orbital extends farther.'],['They must have equal radii because both have one outer electron.','The shared valence count explains similar chemistry, but the shells differ.']],1,'Locate the outer electron in each configuration.',[
       t('The sodium 3s electron occupies a more extended shell outside a larger core than the lithium 2s electron.')],
       'This comparison runs down one group.'),
     num('Two emissions share the same lower state and have frequencies 650 THz and 500 THz. Use h = 6.626 × 10⁻³⁴ J·s. Find the positive energy separation of the upper states.','Level spacing','J',9.939e-20,5e-23,'Subtract the frequencies first. One THz is 10¹² Hz.',[
-      t('Subtracting the photon energies cancels the common lower energy. Multiply 150 × 10¹² Hz by h for 9.939 × 10⁻²⁰ J.')],
+      t('Both transitions end at the same lower state. Subtracting their energies cancels that term. The remaining frequency difference is 150 THz, so the separation is h times 1.50 × 10¹⁴ Hz, or 9.939e-20 J.')],
       'The spacing is less than the energy of either photon here.')
   ],
   assignment:assignment('Read a line pair','A detector records peaks at vacuum wavelengths 400 and 600 nm with integrated counts 1800 and 900. A reference identifies two transitions to the same ground state. Use h = 6.626 × 10⁻³⁴ J·s and c = 3.00 × 10⁸ m/s.',

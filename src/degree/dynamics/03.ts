@@ -50,7 +50,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Size the cross-slot force',prompt:'A 0.40 kg slider moves outward at constant 0.25 m/s in a horizontal radial slot turning at +8 rad/s. At r = 0.30 m find the in-plane forces required along and across the slot. Ignore friction.',
+    {title:'Size the cross-slot force',prompt:'A 0.40 kg slider moves outward at constant 0.25 m/s in a horizontal radial slot turning at a constant +8 rad/s. At r = 0.30 m find the in-plane forces required along and across the slot. Ignore friction.',
       steps:[
         {text:'The radial coordinate rate and angular rate are constant. Thus the radial acceleration is −0.30(8²) = −19.2 m/s² and the transverse acceleration is 2(0.25)(8) = +4.0 m/s².'},
         {text:'A separate actuator must supply 7.68 N inward. The slot wall supplies +1.60 N in the transverse direction.'},
@@ -88,7 +88,7 @@ export default {
       solution:[
         {text:'The angular acceleration term is +1.80 m/s². The cross term is 2(−0.20)(3) = −1.20 m/s².'},
         {text:'The net transverse acceleration is +0.60 m/s².'},
-      ],check:'A slightly larger inward speed could reverse the required transverse force even with positive angular acceleration.'},
+      ],check:'The transverse acceleration reaches zero at an inward speed of 0.30 m/s. At the same radius, angular velocity and angular acceleration, faster inward motion reverses its sign.'},
     {kind:'choice',correct:1,options:[
         {text:'Mechanical energy of the puck.',feedback:'The inward tension does positive work while the radius decreases.'},
         {text:'Angular momentum of the puck.',feedback:'The horizontal force acts through the pole and supplies no moment about that axis.'},

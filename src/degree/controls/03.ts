@@ -266,7 +266,7 @@ print(round(display, 4), round(hidden, 4))`,
       prompt:
         'A stable scaled unity negative feedback loop has static loop gain 3. A disturbance adds to the physical output before it is measured. Find the steady output change per unit of that disturbance.',
       hint: 'Write y = 3(r − y) + d with reference held fixed.',
-      solution: [{ text: 'Collect output terms to obtain 4y = 3r + d. The coefficient from d to y is 1/4.' }],
+      solution: [{ text: 'Collect output terms to obtain 4y = 3r + d. At fixed r the gain from d to y is 1/4 = 0.25.' }],
       check: 'At zero loop gain the direct output disturbance would pass unchanged.',
     },
   ],

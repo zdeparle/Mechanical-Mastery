@@ -69,7 +69,7 @@ export default {
       t('Pressure and temperature stay linked at saturation. Specific volume changes with the mass split and fixes x away from the critical point.')],
       'Both endpoint volumes must come from the same pressure row.'),
     num('A single-phase teaching table at fixed pressure lists 2800 kJ/kg at 150 °C and 2900 kJ/kg at 200 °C. Estimate h at 175 °C by linear interpolation.','Specific enthalpy','kJ/kg',2850,.1,'Find the fraction of the temperature interval.',[
-      t('At 25/50 of the interval, add half of 100 kJ/kg to 2800 kJ/kg.')],
+      t('The requested 175 °C is halfway from 150 to 200 °C. Add half the 100 kJ/kg increase to the lower value of 2800 kJ/kg. The interpolated enthalpy is 2850 kJ/kg.')],
       'A midpoint must give the average of the two tabulated values under a linear model.')
   ],
   assignment:assignment('Reconcile the level sensor and the scale','An equilibrium vessel contains only liquid water and water vapor at 100 kPa absolute. Internal volume is 0.340 m³ and net fluid mass is 2.00 kg. At that pressure take vf = 0.001043 m³/kg, vg = 1.694 m³/kg, hf = 417.5 kJ/kg and hg = 2675.0 kJ/kg. The level sensor reports that liquid occupies 0.55% of vessel volume.',

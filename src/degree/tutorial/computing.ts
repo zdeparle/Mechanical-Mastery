@@ -46,7 +46,7 @@ export default [
   {
     week: '03', example: 2, after: 1,
     start: {
-      prompt: 'A part would be certainly too large only if which comparison held for every possible true dimension?',
+      prompt: 'Which comparison by itself proves that every possible true dimension exceeds the inclusive upper limit?',
       options: [
         {text: 'The reading is above the upper drawing limit.', feedback: 'The central reading alone ignores the possibility that the gauge reads high.'},
         {text: 'The lower possible dimension is strictly above the limit.', feedback: 'Even the smallest compatible part must violate the inclusive band to establish this failure.'},

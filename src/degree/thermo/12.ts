@@ -73,7 +73,7 @@ export default {
       'Compression ratio is a different pair of volumes.'),
     decide('An ideal Brayton cycle with constant specific heats has fixed inlet and maximum temperatures. What happens to efficiency and net specific work as pressure ratio increases just above its maximum-work value while heat input remains positive?',[
       ['Efficiency rises and net specific work falls.','The efficiency and work expressions have different slopes beyond the maximum.'],['Efficiency and net work both rise.','The heat input per kilogram can decrease.'],['Both immediately become zero.','The maximum-work point lies inside the feasible range.']],0,'Differentiate each expression with respect to the temperature ratio a.',[
-      t('The efficiency slope is 1/a². The work slope divided by cp is T₃/a² − T₁, which has become negative.')],
+      t('Let a = T₂/T₁ be the isentropic compressor temperature ratio. It rises with pressure ratio. Ideal efficiency is 1 − 1/a, so it increases. Net work divided by cp is T₃(1 − 1/a) − T₁(a − 1). Its slope with respect to a is T₃/a² − T₁, negative beyond the maximum.')],
       'Efficiency is a ratio. Net work also depends on the heat input.'),
     num('A Brayton plant has measured compressor temperatures 300 and 520 K and turbine temperatures 1250 and 750 K, each pair in inlet-to-outlet order. Use constant cp = 1.005 kJ/(kg·K), steady adiabatic components and negligible changes in port speed and elevation. Find net specific work delivered by the shaft pair.','Net specific work','kJ/kg',281.4,.05,'Subtract the compression rise from the expansion drop.',[
       t('The net temperature difference is 500 − 220 = 280 K. Multiplication by cp gives 281.4 kJ/kg.')],

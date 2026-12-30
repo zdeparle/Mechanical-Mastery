@@ -58,7 +58,7 @@ print(apply(120, -50, 1), apply(1, 0, 0))`,output:'(650, 320) (0, 1)',explain:'T
       ],prompt:'A camera frame is rotated +90° from a robot base and its origin lies at (300,−50) mm in the base. A point in the camera is (40,30) mm. Find its base x coordinate.',hint:'The camera y-axis points along negative base x.',
       solution:[
         {text:'The camera displacement rotates to (−30,40) mm.'},
-        {text:'Adding translation gives (270,−10) mm in the base.'},
+        {text:'Add the camera origin to get (270,−10) mm in the base. The requested x coordinate is 300 − 30 = 270 mm.'},
       ],check:'The point lies 50 mm from the camera origin in either description.'},
     {kind:'choice',correct:1,options:[
         {text:'The matrix is a valid 180° rotation.',feedback:'Any proper three-dimensional rotation, including a half turn, has determinant +1.'},
@@ -74,7 +74,7 @@ print(apply(120, -50, 1), apply(1, 0, 0))`,output:'(650, 320) (0, 1)',explain:'T
       ],prompt:'Frame C sits at (100,200) mm in B with heading +90°. A target has B coordinates (60,230) mm. Find its y coordinate expressed in C.',hint:'Subtract the camera origin first, then apply the transpose rotation.',
       solution:[
         {text:'The displacement from the camera origin is (−40,30) mm in B.'},
-        {text:'A −90° rotation gives (30,40) mm in C.'},
+        {text:'A −90° rotation gives (30,40) mm in C. The target lies 40 mm along positive camera y.'},
       ],check:'Forward transformation returns (100 − 40,200 + 30) = (60,230) mm.'},
     {kind:'number',label:'Small-angle position error',unit:'mm',value:1.2,abs:0.002,slips:[
         {value:0.002,feedback:'This is an angle in radians. Multiply by the distance from the rotation center.'},

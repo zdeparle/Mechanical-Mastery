@@ -31,7 +31,7 @@ export default [
     "end": 81,
     "viewer": 102,
     "focus": "Draw one force diagram for each side of a coupling. Locate the other member of each interaction pair on the body that feels it.",
-    "ask": "A motor pulls the front 3 kg cart of a linked pair with 20 N horizontally. The rear cart has mass 2 kg. Ignore drag and link mass. Should a load cell in the link read 20 N as well?",
+    "ask": "Two carts on a level track are coupled by a taut inextensible link of negligible mass. A motor pulls the front 3 kg cart forward with 20 N. The rear cart has mass 2 kg. No other external horizontal force acts on the pair. Should a load cell in the link read 20 N as well?",
     "explain": "Both carts accelerate at 20/5 = 4 m/s². The link supplies the rear cart’s entire horizontal force of 2 × 4 = 8 N. The rear cart pulls back with that same 8 N, leaving 12 N net on the front cart."
   },
   {
@@ -42,7 +42,7 @@ export default [
     "end": 116,
     "viewer": 136,
     "focus": "Locate the source of inward force on a level curve. Compare the friction required with the maximum available before assuming slip.",
-    "ask": "A sample rests 0.18 m from the center of a level carousel rotating steadily at 4 rad/s. Static friction has coefficient 0.35 and g = 9.8 m/s². Can the mount move out to 0.24 m at the same speed without the sample slipping?",
+    "ask": "A small sample sits on a level carousel. Static friction, with coefficient 0.35, supplies the only horizontal force. Compare separate trials at radii 0.18 m and 0.24 m, each at a steady 4 rad/s. With g = 9.8 m/s², can the sample stay fixed relative to the carousel in both trials?",
     "explain": "The friction budget allows an inward acceleration of 0.35 × 9.8 = 3.43 m/s². The requirement ω²r rises from 2.88 to 3.84 m/s². The first location holds but the proposed one exceeds the limit."
   },
   {
@@ -75,7 +75,7 @@ export default [
     "end": 177,
     "viewer": 197,
     "focus": "A rebound reverses one velocity in the momentum balance. Decide whose momentum is changing before assigning an impulse sign.",
-    "ask": "A 0.20 kg shuttle moving right at 3 m/s hits a fixed stop and leaves moving left at 1 m/s. With no other horizontal contact, can the stop keep force magnitude below 70 N throughout a 10 ms impact?",
+    "ask": "A 0.20 kg shuttle moving right at 3 m/s hits a fixed stop and leaves moving left at 1 m/s. The stop supplies the only horizontal force. Could its force magnitude stay below 70 N throughout the 10 ms impact?",
     "explain": "Taking right as positive, the shuttle receives 0.20(−1 − 3) = −0.80 N·s. The force averages −80 N over the contact. Its peak magnitude must reach at least 80 N, already beyond the proposed limit."
   },
   {
@@ -97,7 +97,7 @@ export default [
     "end": 216,
     "viewer": 236,
     "focus": "Before applying angular momentum conservation, decide whether the motor torque is internal to the chosen system.",
-    "ask": "An untethered instrument starts at rest. About the same axis its case has inertia 0.12 kg·m² and its reaction wheel 0.03 kg·m². With negligible external torque, a motor spins the wheel at +50 rad/s relative to the case. What case speed would a stationary observer see?",
+    "ask": "An untethered instrument starts at rest. Its case and coaxial reaction wheel have inertias 0.12 and 0.03 kg·m² about their common axis. External torque is negligible. A motor spins the wheel at +50 rad/s relative to the case. What signed angular velocity does the case have in the original inertial frame?",
     "explain": "If the case turns at ω, the wheel turns at ω + 50 in the stationary frame. Zero total angular momentum requires 0.12ω + 0.03(ω + 50) = 0. The case turns at −10 rad/s, leaving the wheel at +40 rad/s."
   },
   {
@@ -108,7 +108,7 @@ export default [
     "end": 241,
     "viewer": 262,
     "focus": "Read the elongation law in reverse to infer force from a common extension. State what in the fixture enforces that extension.",
-    "ask": "Two straight rods of the same linear elastic material connect rigid parallel plates guided against tilt. Both start unstressed. Rod A has twice the section area and three times the free length of B, using stepped seats. How do they divide a 500 N axial pull?",
+    "ask": "Two straight rods of the same linear elastic material join rigid plates. Ideal guides prevent tilt but carry no axial force. Both rods start unstressed on stepped seats. Rod A has twice the area and three times the free length of B. How do they divide a 500 N axial pull?",
     "explain": "Both rods stretch by the same amount, so their forces scale as area divided by length. A carries two thirds as much as B. Their sum is 500 N, giving 200 N in A and 300 N in B."
   },
   {
@@ -118,9 +118,9 @@ export default [
     "page": 123,
     "end": 123,
     "viewer": 144,
-    "focus": "Read the radius in the circular orbit relation from the center of attraction. Keep orbital speed and revolutions per hour separate.",
-    "ask": "A survey satellite is moved between circular orbits of radii R and 4R about one spherical planet. Neglect the transfer and satellite mass. If the inner orbit takes 3 hours, how long does one outer revolution take?",
-    "explain": "At four times the radius the circular speed is halved. The circumference quadruples, making the period eight times as large, or 24 hours. The change comes from both distance and speed."
+    "focus": "In the circular orbit balance, identify the combination of measured speed and orbital radius that belongs to the planet alone.",
+    "ask": "Two small probes travel in circular orbits about one spherical planet under gravity alone. Their reported radii from its center are 12,000 km and 27,000 km. A log gives orbital speeds of 6.00 and 4.50 km/s respectively in the planet’s inertial frame. Can both records be exact?",
+    "explain": "Balancing v²/r against GM/r² gives v²r = GM for each probe. The two records imply 432,000 and 546,750 km³/s² for the same planet, so they disagree. If the first record is right, the second speed at the stated radius should be 4.00 km/s."
   },
   {
     "week": "12",
@@ -141,7 +141,7 @@ export default [
     "end": 310,
     "viewer": 331,
     "focus": "Separate the intensity intercepted by a small detector from the total power crossing a sphere. The collecting area matters.",
-    "ask": "A far-field acoustic monitor faces an isotropic point source in a lossless medium. It is moved from 3 m to 9 m away, and the area of its small collecting face doubles. What fraction of the former incident power reaches the face?",
+    "ask": "A far-field acoustic monitor faces an isotropic point source of constant power in a lossless medium. It moves from 3 m to 9 m away. Its small collecting face stays normal to the arriving wave and doubles in area. What fraction of the former incident power reaches the face?",
     "explain": "The radius triples, so the same emitted power spreads over nine times the area. The doubled face intercepts 2/9 of its former power. This comparison assumes the face remains perpendicular to the wave direction."
   },
   {
@@ -152,7 +152,7 @@ export default [
     "end": 342,
     "viewer": 362,
     "focus": "Identify which phase difference comes from travel and which comes from the source. Compare path differences in wavelengths at the frequency of interest.",
-    "ask": "Two equal-amplitude tones arrive by paths differing by 0.50 m. The sources are coherent at 340 Hz and emit in opposite phase. For sound speed 340 m/s, does a microphone at that point hear cancellation or reinforcement?",
+    "ask": "Two coherent 340 Hz sources emit in opposite phase. Their direct waves arrive at a microphone with equal pressure amplitudes along paths differing by 0.50 m. Ignore reflections. With sound speed 340 m/s, do the arrivals cancel or reinforce?",
     "explain": "The wavelength is 1.0 m, so the longer path adds a half-cycle delay. Together with the half-cycle source offset that leaves the arrivals in phase. Their pressure amplitudes add, giving reinforcement."
   }
 ] satisfies ReadingCheck[]

@@ -8,7 +8,7 @@ export default {
   lesson:section("The gear load that does no work",
     t("The shaft must carry the whole tooth force. In the pitch plane of a frictionless spur mesh, draw a tangent at the pitch point. The normal force makes the operating pressure angle ϕ with that tangent."),
     t("Only the tangential component Wₜ has a moment about the gear axis. The radial component Wᵣ pushes the gears apart. With pitch diameter d and shaft torque T, the magnitudes are","W_t=\\frac{2T}{d},\\qquad W_r=W_t\\tan\\phi"),
-    t("At a fixed torque, shrinking the pinion increases both components. A narrow gearbox may cost space elsewhere if the bearings or the housing must grow.")),
+    t("At fixed torque and pressure angle, reducing the pitch diameter increases both force components. If the pressure angle also changes, compare the separating loads explicitly. Extra bearing or housing space can erase a packaging advantage.")),
   worked:example("Compare equal torque at two radii",
     "At 1.2 N·m a pinion has a 20 mm pitch radius. Its replacement has a 30 mm pitch radius and the same pressure angle. How does the tangential force change?",
     [t("Use the pitch radii directly. Both torques are taken about their respective shaft axes.","W_{t,1}=\\frac{1.2}{0.020}=60\\ {\\rm N},\\quad W_{t,2}=40\\ {\\rm N}"),
@@ -29,6 +29,10 @@ export default {
     ],1,"Keep the moment about the shaft fixed.",
     [t("For an acute pressure angle, the tangent increases with the angle. The same torque can require a higher resultant load at the bearings.")],
     "State whether the packaging study used pitch diameter or tooth outside diameter."),
+  response:[
+    "On a spur gear, resolve the contact force at the pitch point. Draw the tangential component perpendicular to the radius and the separating component along the line of centers, away from the mating gear. Apply both at the gear plane on the shaft diagram.",
+    "The radial force has zero moment about the shaft axis but bends the shaft and loads the bearings. The comparison now needs bearing reactions and mesh alignment for each concept. A ranking based on output torque alone leaves those differences out.",
+  ],
   record:"Add the separating load to the bearing sketch. Explain whether it changes the concept ranking.",
   diagram:drawing("Pitch diagram of the spur pinion",
     "A schematic pitch circle has its pitch point at the right. The tooth force points up and toward the center at 20 degrees to the upward tangent. Its magnitude is unknown.",244,<>

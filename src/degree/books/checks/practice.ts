@@ -8,7 +8,7 @@ export default [
     "page": 13,
     "end": 13,
     "viewer": 34,
-    "focus": "Consider the cost of using standard stock from the owner’s perspective. Material already in a bin can have a competing use at today’s decision date.",
+    "focus": "Find the economic reason for specifying standard stock before placing an order. Once the pins are on the shelf, what does the shop give up by using them?",
     "ask": "A fixture order needs 60 standard pins. A shop holds 40 bought last year for 9 dollars each, all resalable today for 5 dollars each net. New pins cost 8 dollars each. With identical service and no other costs, what incremental cost should be charged to the order if it uses the inventory first?",
     "explain": "The 40 pins consume a resale opportunity worth 200 dollars. Buying the remaining 20 costs 160 dollars, for a total of 360 dollars. Last year’s purchase stays the same whether or not the order proceeds."
   },
@@ -41,9 +41,9 @@ export default [
     "page": 255,
     "end": 255,
     "viewer": 269,
-    "focus": "Find which costs share a common annual basis in the design comparison. A recoverable asset changes the annual charge for owning equipment.",
-    "ask": "A two-year exchanger option costs 11,000 dollars now and returns 3630 dollars at retirement. Fuel costs 2100 dollars at each year end. At 10% effective annually with no other costs, how does its equivalent annual cost compare with an all-inclusive annual rental of 6800 dollars paid at each year end?",
-    "explain": "The retirement credit is worth 3630/1.10² = 3000 dollars today, leaving 8000 dollars in net capital cost. Two equal year-end payments worth that much today are about 4609.52 dollars each. Adding fuel gives 6709.52 dollars per year, about 90.48 below rental."
+    "focus": "Identify the annualized capital and fuel costs in the exchanger comparison. Then use this week’s cash-flow method to include a resale receipt at the end of a finite contract.",
+    "ask": "An exchanger costs 11,000 dollars now. Fuel costs 2100 dollars at each of two year ends. The exchanger sells for 3630 dollars at the second year end. For the same service a rental costs 6800 dollars at each year end, including fuel. At 10% effective annually with no other costs, which is cheaper per year and by how much?",
+    "explain": "Discount the sale to get 3630/1.10² = 3000 dollars today, leaving 8000 in net capital cost. Each dollar paid at both year ends is worth 1/1.10 + 1/1.10² today. Dividing 8000 by that sum gives 4609.52 dollars per year for capital. With fuel, ownership costs 6709.52 dollars a year, about 90.48 less than rental."
   },
   {
     "week": "05",
@@ -86,7 +86,7 @@ export default [
     "end": 234,
     "viewer": 268,
     "focus": "Compare a finite increase in total cost with a local slope. An indivisible year of service calls for a difference over the whole year.",
-    "ask": "At zero discount, an aging cutter’s cumulative cost through n service years is 9000 + 600n + 120n² dollars, including the change in resale value. After four years a substitute can supply the fifth year alone for 1620 dollars all in. Which choice costs less for that year?",
+    "ask": "At zero discount an aging cutter costs 9000 + 600n + 120n² dollars in total if sold after n whole years. The total includes its sale proceeds as a credit. After year four, sell now and hire a substitute for 1620 dollars for year five, or run one more year and then sell. Which costs less?",
     "explain": "Keeping the cutter adds 600 + 120(25 − 16) = 1680 dollars. The substitute is cheaper by 60 dollars. The slope at year four is only 1560 dollars per year and would reverse the decision."
   },
   {
@@ -96,9 +96,9 @@ export default [
     "page": 14,
     "end": 14,
     "viewer": 35,
-    "focus": "Read the cost crossing alongside the quantity each process can actually supply. A mathematical intersection may lie outside the common service range.",
-    "ask": "A standard route charges 18 dollars per housing. A fixture route charges 840 dollars for setup plus 12 per housing and is limited to 130 accepted housings before the deadline. The standard route can fill any order under review. Is there any feasible whole order for which using the fixture alone saves money?",
-    "explain": "Equal cost occurs at 840/(18 − 12) = 140 housings. Even at its limit the fixture saves only 780 dollars in variable cost against the 840 dollar setup. It remains 60 dollars dearer and cannot reach the crossing."
+    "focus": "Identify the fixed cost and the cost per unit in a process comparison. If another setup is due partway through an order, where does the cost line change?",
+    "ask": "A standard route charges 18 dollars per housing. A fixture route charges 12 dollars per housing plus 540 dollars for each batch started. Each batch holds up to 100 housings. The shop uses the fewest possible batches, with no mixing of routes. For which whole orders from 80 through 135 housings is the fixture strictly cheaper?",
+    "explain": "The fixture saves 6 dollars per housing before setup. One setup absorbs the savings on 90 housings, leaving a strict advantage on orders of 91 through 100. A second batch raises setup to 1080 dollars, so even 180 housings would only recover that amount. No order from 101 through 135 reaches that point."
   },
   {
     "week": "10",
@@ -129,7 +129,7 @@ export default [
     "page": 976,
     "end": 976,
     "viewer": 1002,
-    "focus": "A path length can represent elapsed work. In a schedule where every predecessor must finish, the controlling path is the one that finishes last.",
+    "focus": "Identify how a weighted path gets its length in a shortest-route problem. If every route into a milestone must finish, which path should determine the earliest start of the next task?",
     "ask": "Machining takes 5 days and wiring takes 3, both available from day zero. Calibration takes 4 days after wiring. Integration takes 2 days after both calibration and machining. With separate crews and no lags, how much earlier could integration finish if machining alone were shortened by 3 days?",
     "explain": "The paths through machining and through wiring plus calibration take 7 and 9 days including integration. Shortening machining reduces the first to 4 days while the second still takes 9. The project gains zero days."
   },
@@ -141,7 +141,7 @@ export default [
     "end": 12,
     "viewer": 32,
     "focus": "Look for the link between recording assumptions and communicating results responsibly. A changed test condition can narrow the claim supported by a measurement.",
-    "ask": "A report says all 24 actuators completed the specified 10,000 cycles at full load. A log shows that six were switched to half load after 7000 cycles. All 24 finished, and no failure was recorded. How many completed full-load trials can the report claim under this protocol?",
+    "ask": "A report claims all 24 actuators completed 10,000 cycles at full load. The complete log confirms that six switched to half load after 7000 full-load cycles and the rest ran at full load throughout. All reached 10,000 cycles without an observed failure. How many completed the specified trial, and what should the correction say about the other units?",
     "explain": "Only 18 completed the specified full-load sequence. Record the six changed histories separately, including the switch point, and correct the report. Their observed survival for 7000 full-load cycles leaves the remaining full-load outcome unknown."
   },
   {

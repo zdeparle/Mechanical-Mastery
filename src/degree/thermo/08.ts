@@ -49,14 +49,14 @@ export default {
       t('The exit is (0.30 × 80 + 0.70 × 20)/(0.30 + 0.70) = 38 °C.')],
       'An equal-weight average would overstate the hot contribution.',[[50,'The rates are different. Weight each stream by its share of the outlet.']]),
     num('A liquid cools by 50 K at 0.40 kg/s in an insulated two-stream exchanger. Its cp is 4.0 kJ/(kg·K). Neglect work and energy storage. Find the heat rate gained by the other stream.','Heat rate gained','kW',80,.02,'Multiply heat capacity rate by temperature drop.',[
-      t('The hot side releases 0.40 × 4.0 × 50 = 80 kW. The second stream gains 80 kW.')],
+      t('With negligible changes in speed and elevation, take the hot-stream enthalpy drop as cp times its temperature drop. The hot stream releases 0.40 × 4.0 × 50 = 80 kW. With no loss to the room, the other stream gains 80 kW.')],
       'No heat has to cross the outer shell.'),
     decide('An insulated counterflow exchanger has a cold outlet warmer than the hot outlet. What should be checked first?',[
       ['Reject both outlets and rerun the balances.','An energy balance uses inlet and outlet rates on both sides.'],['Check both end differences and energy rates.','The outlets occur at opposite ends. A positive local driving difference can still exist.'],['Set both outlets equal and solve again.','A separating wall does not force the streams to equilibrate.']],1,'Place arrows on the two streams and pair the temperatures that share an end.',[
       t('Compare hot inlet with cold outlet and hot outlet with cold inlet. Then verify the heat rates and conditions throughout the exchanger.')],
       'End checks are especially useful for constant-property sensible heat transfer.'),
     num('An initially evacuated rigid tank is filled adiabatically with a constant-property ideal gas supplied at 290 K. Take k = 1.40, negligible wall energy and negligible kinetic and potential contributions. Find settled temperature.','Tank temperature','K',406,.05,'Use u₂ = hin for this initially empty receiver.',[
-      t('The incoming enthalpy becomes internal energy. The temperature is 1.40 × 290 = 406 K.')],
+      t('For an initially empty, rigid tank with no shaft or electrical input, the final internal energy equals the enthalpy carried in. Constant specific heats give cv T₂ = cp T₁, so T₂ = 1.40 × 290 = 406 K.')],
       'The upstream pressure work accounts for the rise.',[[290,'Incoming gas carries flow work as well as internal energy.']])
   ],
   assignment:assignment('Measure what the shell is hiding','A steady exchanger cools 0.60 kg/s of liquid with cp = 2.0 kJ/(kg·K) from 100 to 50 °C. The cold side carries 0.40 kg/s at cp = 4.0 kJ/(kg·K) from 15 to 48 °C. Assume negligible work, kinetic and potential effects. Treat properties as constant.',

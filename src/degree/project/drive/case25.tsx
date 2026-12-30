@@ -6,12 +6,12 @@ export default {
   goal:"Separate average bond shear from local load transfer at the ends of an overlap.",
   reading:shigley("9–9",510,512,"Inspect how a double lap transfers force. Find where the adhesive shear varies along the overlap and where a uniform stress estimate loses information."),
   lesson:section("A longer bond and a crack at the edge",
-    t("A narrow scale carrier lifts near the end of a bond after the frame warms. A replacement with twice the overlap has half the nominal average shear, yet the new crack starts in the same place. Where does the tensile load leave the carrier?"),
+    t("A narrow scale carrier lifts near a bond end after the frame warms. A repair doubles the overlap at unchanged width. At the same applied pull this halves the average shear, yet a crack starts at the same end. Where does the tensile load leave the carrier?"),
     t("Consider a symmetric double lap with two identical bonded faces of width b and length L. Symmetry divides the total axial load P equally between the faces. Force equilibrium fixes an average shear magnitude.","\\bar\\tau=\\frac{P}{2bL}"),
     t("The adhesive loads the outer strips progressively as the center strip sheds force. The resulting shear is rarely uniform. End stress, mismatch strain and any opening displacement matter when comparing the failed mount with a revised one.")),
   worked:example("Change the number of active faces",
-    "A symmetric test coupon transfers 360 N through two bonded faces, each 15 × 20 mm. Find the average shear on a face, then estimate the average required if one entire face is lost at the same load.",
-    [t("Initially each face carries 180 N over 300 mm². The single remaining face must carry all 360 N for equilibrium.","\\bar\\tau_2=0.60\\ {\\rm MPa},\\qquad \\bar\\tau_1=1.20\\ {\\rm MPa}"),
+    "A symmetric test coupon transfers 450 N through two bonded faces, each 15 × 20 mm. Find the average shear on a face, then estimate the average required if one entire face is lost at the same load.",
+    [t("Initially each face carries 225 N over 300 mm². The single remaining face must carry all 450 N for equilibrium.","\\bar\\tau_2=0.75\\ {\\rm MPa},\\qquad \\bar\\tau_1=1.50\\ {\\rm MPa}"),
      t("The new load path can introduce bending as well. The second average cannot predict peak shear or continued load capacity.")],
     "Check which faces actually transfer load before counting bond area."),
   calculation:numerical(
@@ -29,6 +29,10 @@ export default {
     ],1,"Separate where the joint is stressed from how strong the adhesive is.",
     [t("Compare the two end regions under the same thermal and mechanical cycle. Record failure location and surface preparation with the comparison coupon.")],
     "A failure diagnosis should identify an observation capable of contradicting it."),
+  response:[
+    "My sketch of a symmetric double lap shows the central strip carrying the full incoming force. The two adhesive layers transfer that load progressively to the outer strips. At a section beyond complete transfer, each identical outer strip carries half the force.",
+    "I would retain the original crack location and load, then compare end opening and strain near both overlap ends under the same loading. More overlap reduces the average shear at a given force. It need not remove local peel at the end where the first crack appeared.",
+  ],
   record:"Draw the load path through the repair and identify the observations needed at the ends. Keep the original failed record.",
   diagram:drawing("Two loaded adhesive layers",
     "A middle strip is pulled to the left by 840 N. Two identical overlapping outer strips react to the right. The bond length is 35 mm and each face is 20 mm wide.",221,<>

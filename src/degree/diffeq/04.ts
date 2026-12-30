@@ -242,7 +242,7 @@ export default {
       prompt:
         'A critically damped position in mm is x = (A + Bt) exp(−4t) with t in seconds. Initial position is 5 mm and signed velocity is −6 mm/s. Find the signed coefficient B.',
       hint: 'Write the initial velocity as B − 4A.',
-      solution: [{ text: 'The initial position gives A = 5 mm. Then B − 20 = −6, so B = 14 mm/s.' }],
+      solution: [{ text: 'From the initial position A = 5 mm. Apply the product rule before setting t = 0. The velocity there is B − 4A, so in mm/s the balance is B − 20 = −6. Hence B = 14 mm/s.' }],
       check: 'At zero, the envelope term contributes −20 mm/s and the prefactor contributes +14 mm/s.',
     },
   ],

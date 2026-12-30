@@ -56,7 +56,7 @@ export default {
       t('The wake-side departure condition selects the circulation compatible with a finite edge velocity in this model.')],
       'Extensive separated flow makes a steady attached approximation questionable.'),
     num('A clockwise vortex contributes −2 m/s tangential velocity at radius 0.30 m. With counterclockwise positive, find that contribution at 0.10 m.','Tangential component','m/s',-6,.001,'Keep the product r uθ constant.',[
-      t('The signed velocity is −2 × 0.30/0.10 = −6 m/s.')],
+      t('Use the point vortex from the lesson. Every circle around its center encloses the same circulation, so r times tangential velocity stays constant. At 0.10 m the signed contribution is −2 × 0.30/0.10 = −6 m/s.')],
       'A smaller contour needs a greater speed magnitude for the same circulation.',[[6,'Keep the clockwise direction negative.']])
   ],
   assignment:assignment('Check a circulation estimate against four probes','At radius a = 0.20 m on an ideal cylinder, four outer-flow probes report tangential components at 0°, 90°, 180° and 270°. They read −3, −27, −3 and +21 m/s. The model is uθ = −2U sin θ + g. Density is 1.20 kg/m³. Use counterclockwise positive.',

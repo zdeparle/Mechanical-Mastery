@@ -254,7 +254,7 @@ print(effect(a), effect(b), effect(ab))`,
       hint: 'Count independent treatment and block parameters including a single intercept.',
       solution: [
         {
-          text: 'There are 16 observations. The model uses one intercept, three treatment contrasts and three block contrasts, leaving nine degrees of freedom.',
+          text: 'There are 16 observations. The model uses one intercept, three treatment contrasts and three block contrasts. The residual has 16 − 1 − 3 − 3 = 9 degrees of freedom.',
         },
       ],
       check: 'The formula (4 − 1)(4 − 1) gives the same result.',

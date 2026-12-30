@@ -29,6 +29,10 @@ export default {
     ],0,"Consider which geometric assumption the added force challenges.",
     [t("A nearly concentric fluid film is a useful reference state. Shaft displacement can redistribute film thickness and create pressure forces, or allow rubbing.")],
     "Record lubricant temperature as well as shaft position before interpreting the residual."),
+  response:[
+    "At fixed shaft speed, log input torque and lubricant temperature, then measure shaft position relative to the housing in two planes. A torque increase that follows viscosity with steady alignment is consistent with film drag. It still does not identify the cause by itself.",
+    "One check is to compare runs at the same speed and temperature with different alignment readings. A misaligned journal can produce a varying gap or local contact. Either breaks the assumption of uniform film thickness behind the estimate.",
+  ],
   record:"Add a torque measurement and an independent alignment observation to the interface test. Explain what could invalidate the film model.",
   diagram:drawing("Journal section and radial gap",
     "A shaft is centered in a circular sleeve. Fluid fills the enlarged annular gap. The 80 micrometer dimension is total diametral clearance. Wetted length is 20 mm.",216,<>

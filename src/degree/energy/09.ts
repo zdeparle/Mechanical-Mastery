@@ -56,7 +56,7 @@ export default {
       t('The vapor fraction is 60/200 = 0.30. Report 30%.')],
       'The liquid mass fraction is 0.70.',[[70,'That is the liquid percentage.']]),
     num('A coil receives 0.20 kg/s at 220 kJ/kg. Outlet enthalpy is 380 kJ/kg. How much heat does the refrigerant absorb per second?','Cooling rate','kW',32,.01,'Multiply mass rate by the enthalpy rise inside the coil.',[
-      t('A rise of 160 kJ/kg at 0.20 kg/s gives 32 kJ/s.')],
+      t('Use a steady coil with no shaft work and negligible changes in kinetic and potential energy. The refrigerant gains 380 − 220 = 160 kJ/kg. At 0.20 kg/s the heat input is 32 kW.')],
       'The coil alone sets this cooling credit.')
   ],
   assignment:assignment('Price the last degree of subcooling','A 60 kW cold store has h₁ = 400, h₂ = 450 and h₃ = 250 kJ/kg. Assume lossless lines and insulated throttling. A proposed cooler lowers h₃ to 230 at the same pressures and leaves h₁ and h₂ unchanged. Motor efficiency is 0.90. An added outdoor fan draws 3.0 kW. Its losses are outside the cold space. Ignore other auxiliaries.',

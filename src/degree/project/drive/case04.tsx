@@ -4,7 +4,7 @@ import {shigley,type Study} from './study'
 
 export default {
   goal:"Translate motor counts into carriage travel through a screw of known lead.",
-  reading:shigley("8–2",426,427,"Follow one thread around a full revolution. The axial rise of that thread sets the advance per turn."),
+  reading:shigley("8–1",422,423,"Compare pitch and lead on a screw with two starts. Trace one thread for a full revolution before translating the encoder count into travel."),
   lesson:section("How far does one encoder edge move the nut?",
     t("Trace a single helix around the feed screw. On a multi-start screw an adjacent crest may belong to a different helix. Its distance from the first crest is the pitch p. A nut restrained against rotation moves by the lead ℓ in one full turn."),
     t("With z starts, the lead is zp. At n revolutions per second the nut advances at ℓn. An ideal encoder on the screw supplies C counts per turn.","\\ell=zp,\\qquad v=\\ell n,\\qquad \\Delta x=\\ell/C"),
@@ -12,7 +12,7 @@ export default {
   worked:example("The lead after a supplier change",
     "The original screw has one start and a 4 mm pitch. The replacement has two starts and a 3 mm pitch. The motor stays at 10 rev/s with no reduction. Compare the forward speeds.",
     [t("Use the advance per turn in each case. A smaller pitch can accompany a larger lead.","v_1=4(10)=40,\\quad v_2=2(3)(10)=60\\ {\\rm mm/s}"),
-     t("The controller now commands 50% more speed at the same shaft rate.")],
+     t("The shaft still turns at 10 rev/s. Each turn now advances the nut 6 mm instead of 4 mm, so the carriage moves 50% faster at the same shaft speed.")],
     "Travel after ten complete turns is a useful check on the count scale."),
   calculation:numerical(
     "A two-start screw with 3 mm pitch drives the scanner directly. Its encoder records 2,400 counts per screw revolution. Assume rigid parts, zero backlash and a nut locked against rotation. How much forward travel corresponds to one count?",
@@ -29,6 +29,10 @@ export default {
     ],2,"Choose a test that changes the side of contact.",
     [t("At the same indicated angle, a single-valued scale law predicts one displacement. A difference between directions suggests hysteresis, including play or frictional deflection.")],
     "Use several positions so a local lead error cannot dominate the comparison."),
+  response:[
+    "My encoder sits on the motor shaft, ahead of the coupling. A count then records motor angle. Travel inferred from that count assumes the intended drive ratio and screw lead, a coupling that transmits each turn and a nut that follows the thread.",
+    "Put a scale beside the carriage and compare the same five motor turns in both directions. A wrong lead changes the travel per turn in either run. A period of motor rotation with little carriage motion just after reversal points to lost motion downstream of the encoder.",
+  ],
   record:"Mark the encoder location on the drive drawing. Name the part of the motion chain that it leaves unobserved.",
   diagram:drawing("Two interleaved threads",
     "The encoder is directly coupled to a two-start screw. A nut is guided horizontally. An inset unrolled view distinguishes successive crests at 3 mm pitch and one full turn of a single thread.",233,<>

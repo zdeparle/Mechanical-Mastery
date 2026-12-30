@@ -57,7 +57,7 @@ export default {
   worked:[
     {title:'Split forces between two bearings',prompt:'A massless horizontal shaft lies along x. A locator A at x = 0 can react all three force components. A floating bearing B at x = 1.00 m reacts only in y and z. Two loads act on the centerline, (−100, −240, −320) N at x = 0.200 m and (0, 150, −100) N at x = 0.800 m. Neither bearing supplies a couple. Find both reactions.',steps:[
       {text:'Every force intersects the shaft axis. The x moment equation is already satisfied. Moments about y use −xFz and those about z use xFy.',math:String.raw`\begin{aligned}0&=0.2(320)+0.8(100)-B_z\\0&=0.2(-240)+0.8(150)+B_y\end{aligned}`},
-      {text:'With lengths in meters and forces in newtons, B supplies (0, −72, 144) N. The opposite signs reflect the two load directions at the outer station.'},
+      {text:'The two applied moments about z sum to −48 + 120 = 72 N·m. Bearing B must supply the opposite moment, hence the negative y force. Both applied z forces contribute the same sense about y, giving B a positive z force. The result is (0, −72, 144) N.'},
       {text:'Force balance gives A = (100, 162, 276) N. Only A can react the axial load.'},
     ],check:'The total support force is (100, 90, 420) N. A separate 5 N·m drive torque about x would remain unbalanced with these supports alone.'},
     {title:'Choose the useful cable component',prompt:'A light horizontal platform is hinged along x by a locator at A = (0, 0, 0) and a floating bearing at B = (1.2, 0, 0) m. A 600 N downward load acts at (0.6, 0.4, 0) m. A cable joins (1.2, 0.8, 0) to (1.2, 0, 0.6) m. Take z upward. Find tension and reactions.',steps:[

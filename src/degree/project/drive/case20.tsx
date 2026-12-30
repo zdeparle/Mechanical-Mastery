@@ -29,6 +29,10 @@ export default {
     ],0,"Test the physical meaning of a negative contact force.",
     [t("Find the load at zero compression. For higher loads, release the contact constraint and solve equilibrium with the remaining active elements.")],
     "State whether the joint can still maintain the alignment required by the sensor."),
+  response:[
+    "While the clamped faces remain in contact, the bolt takes part of the separating load and the members lose compression. At the first loss of local contact, that joint model needs to be reconsidered. Beyond full separation the faces cannot transmit tension.",
+    "Plot bolt force and gap against applied pull. A rising gap at the opening edge, together with a change in slope of bolt force, is stronger evidence than a slope change alone. An eccentric load can open one edge while the opposite edge is still compressed.",
+  ],
   record:"Identify the event that invalidates the joint stiffness split and the indication that would reveal it in the simulated bracket.",
   diagram:drawing("Preloaded joint under separation",
     "A centered bolt compresses two plates. Equal external loads of 3 kN act upward on the top plate and downward on the lower plate. Preload is 5 kN.",233,<>

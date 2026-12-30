@@ -31,7 +31,7 @@ export default {
       steps:[
         {text:'The contribution from missed detection is 0.01(0.05) = 0.0005.'},
         {text:'The contribution from ineffective response after detection is 0.01(0.95)(0.20) = 0.0019.'},
-        {text:'Total loss probability is 0.0024, or 0.24%. The larger remaining contribution follows a successful detection.'},
+        {text:'Together these paths give a 0.0024 probability of loss from this fault, or 0.24% per mission. The larger contribution follows a successful detection.'},
       ],check:'Making detection perfect alone leaves 0.20% mission loss. Making the response perfect at the original detection level leaves just 0.05%. A response improvement deserves investigation.'},
     {title:'Interpret paired evidence',prompt:'Ten independent matched pairs compare an old and a revised notch. The revised part has lower measured peak strain in nine pairs and higher strain in one. No ties occur. Lower strain was the prespecified direction. Evaluate a one-sided fair-sign test.',
       steps:[

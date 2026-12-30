@@ -49,7 +49,7 @@ export default {
       t('Continuity gives H₁ = 16 × 0.10/20 = 0.080 m.'),
       t('The drag is 1.2 × 16 × (20 − 16) × 0.10 = 7.68 N/m.')],
       'Using 0.10 m on both faces would create a fictitious mass imbalance.'),
-    ex('Use the actual strip widths','At U = 10 m/s and ρ = 1.0 kg/m³, a central strip 20 mm wide has u = 6 m/s. Two outer strips 30 mm wide each have u = 9 m/s. The pressure has recovered.',[
+    ex('Use the actual strip widths','In a steady two-dimensional wake at U = 10 m/s and ρ = 1.0 kg/m³, a central strip 20 mm wide has u = 6 m/s. Two outer strips 30 mm wide each have u = 9 m/s. Speed elsewhere equals U. Pressure has recovered. For a 0.40 m chord, estimate drag per span and the section drag coefficient from these strip averages.',[
       t('The central contribution is 6 × 4 × 0.020 = 0.480 N/m. Each outer strip contributes 9 × 1 × 0.030 = 0.270 N/m.'),
       t('Total is 1.020 N/m. For c = 0.40 m, q∞c = 20 N/m and cd = 0.051.')],
       'Together the shallow outer deficits contribute slightly more than the deep central one.'),

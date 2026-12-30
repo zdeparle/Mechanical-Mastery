@@ -39,7 +39,7 @@ export default {
       t('Write C₂² = 80² + 2 × 40,000 = 86,400 m²/s².'),
       t('The positive speed is 293.94 m/s. Dropping the inlet term would give only 282.84 m/s.')],
       'Check that the kinetic energy gain is 40,000 J/kg.'),
-    ex('Predict flash vapor','Liquid enters an insulated throttle at 260 kJ/kg. At the lower pressure a teaching table gives hf = 200 and hg = 400 kJ/kg. Neglect speed and height changes.',[
+    ex('Predict flash vapor','Liquid with enthalpy 260 kJ/kg flows steadily into an insulated throttle. Assume no shaft work. At the lower pressure a teaching table gives hf = 200 and hg = 400 kJ/kg. Neglect speed and height changes. At equilibrium downstream, what fraction of the mass is vapor?',[
       t('No shaft work crosses the valve. Outlet enthalpy is 260 kJ/kg, between the saturated endpoints.'),
       t('The mass fraction of vapor is (260 − 200)/(400 − 200) = 0.30.')],
       'Vapor formation is possible even though heat transfer through the valve is negligible.')

@@ -65,7 +65,7 @@ export default {
         {text:"A stationary wrap imposes a bound on the larger tension divided by the smaller. Write both senses of that bound for the unknown middle tension T, using radians."},
         {text:"Post A admits this interval, with forces in newtons.",math:"100e^{-0.20\\pi}\\le T\\le100e^{0.20\\pi}"},
         {text:"At B the known end tension is 240 N. The smaller wrap angle changes the exponent. The same T must satisfy both posts.",math:"240e^{-0.15\\pi}\\le T\\le240e^{0.15\\pi}"},
-        {text:"The intersection runs from about 149.81 to 187.45 N. A reading of 140 N is inconsistent with static contact at B. The end loads alone could be supported with a different middle tension."},
+        {text:"The lower bound comes from B and the upper bound from A. Their exact values are 240 exp(−0.15π) N and 100 exp(0.20π) N, about 149.81 and 187.45 N. Both rounded endpoints lie just outside the interval. At 0.01 N increments, 149.82 through 187.44 N work. A reading of 140 N violates the bound at B."},
       ],
       check:"At 160 N the two actual ratios are 1.60 and 1.50, below the respective limits of about 1.8745 and 1.6020. Saturating both wraps simultaneously would give an overall ratio near 3.003, larger than the actual 2.40.",
     },

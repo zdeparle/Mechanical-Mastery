@@ -318,7 +318,7 @@ export default {
       hint: 'List the index pairs (0, 4), (1, 3) and continue until the second index is zero.',
       solution: [
         {
-          text: 'All coefficients from the first factor are one. Choose each of the five possible powers from the second factor.',
+          text: 'For a power k from the second factor, choose power 4 − k from the first. The five weights, for k from 0 to 4, sum to 31/16 = 1.9375.',
           math: String.raw`c_4=1+\frac12+\frac14+\frac18+\frac1{16}=\frac{31}{16}`,
         },
       ],

@@ -181,7 +181,7 @@ print(axial, bending)`,
       correct: 2,
       solution: [
         {
-          text: 'The left normalized midpoint becomes 1/(2 + g), below the right midpoint of one half for positive g.',
+          text: 'Write g for the fractional resistance increase. The left midpoint as a fraction of supply becomes 1/(2 + g). With g positive this is below the right midpoint of one half, so left minus right is negative.',
         },
       ],
       check: 'Swapping the meter leads would reverse the result.',

@@ -158,7 +158,11 @@ print(round(a, 3), round(b, 3))`,
       label: 'Feasible length',
       unit: 'mm',
       value: 8,
-      abs: 0.005,
+      abs: 0, context: 'length limit',
+      limitFeedback:{
+        below:"This length falls outside the allowed interval. Mark the stationary point and both feasible endpoints on the same number line.",
+        above:"Check the sign of dJ/dL throughout the allowed interval. Which endpoint is closest to the unconstrained minimum?"
+      },
       slips: [
         { value: 5, feedback: 'That minimizes the unconstrained quadratic. Check the required lower bound.' },
       ],

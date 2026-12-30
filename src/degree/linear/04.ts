@@ -100,7 +100,7 @@ export default {
         'Multiplying the original matrix by either inverse column gives the corresponding coordinate vector. The recovered input gives 2(3) + 1 = 7 and 3 + 1 = 4.',
     },
     {
-      title: 'A later pivot moves an earlier multiplier',
+      title: 'A row exchange after the first pivot',
       prompt:
         'Factor the matrix with rows (2, 2, 1), (1, 1, 2) and (0, 3, 3) using partial pivoting. Solve for the right side (5, 1, 3).',
       steps: [

@@ -100,7 +100,7 @@ export default {
         'The field points toward decreasing potential. A negative bead feels a force toward increasing potential, consistent with this motion.',
     },
     {
-      title: 'An equipotential with a nonzero field',
+      title: 'The plane midway between opposite charges',
       prompt:
         'Two point charges +Q and −Q lie symmetrically on the x axis about the origin, with +Q on the left. In vacuum with zero potential at infinity, what happens on the plane x = 0?',
       steps: [
@@ -208,9 +208,9 @@ export default {
           feedback: 'It cannot reach even the crest under the stated force model.',
         },
         {
-          text: 'Yes, a lower final potential ensures arrival.',
+          text: 'Yes, the guide supplies the extra energy needed at the crest.',
           feedback:
-            'Local forces determine the motion. An inaccessible region cannot be crossed by specifying a favorable destination.',
+            'The guide can redirect the velocity. Its normal force does no work, so it cannot supply the missing 3 nJ.',
         },
       ],
       correct: 1,

@@ -29,6 +29,10 @@ export default {
     ],2,"Separate moments about the shaft from moments about a support.",
     [t("Equal additions to the strand tensions add 20 N to the side load. A between-bearing load shares this increase between the supports.")],
     "Report shaft torque and bearing reactions on separate lines."),
+  response:[
+    "Set the left bearing center at x = 0 and the right at x = L. Place the pulley’s belt plane at x = a. The bending load is the vector sum of the two strand pulls. Their tension difference times the pitch radius gives the torque for a simple parallel belt drive.",
+    "For a downward resultant W between the bearings, moment balance gives the right reaction W·a/L. The left takes the remainder. If the belt overhangs the right bearing, a exceeds L and the left reaction reverses. That makes the location worth dimensioning.",
+  ],
   record:"Put the pulley and bearing center planes on the same dimensioned shaft sketch. Identify the load used for bending.",
   diagram:drawing("Pulley between bearing centers",
     "Two belt strands exert 58 and 26 newtons downward, as seen from the end. In the side view the pulley sits between supports A and B, 150 millimeters along a 400 millimeter span.",248,<>

@@ -15,13 +15,13 @@ export type Exercise={
   check:string
 } & (
   | {kind:'number',label:string,unit:string,value:number,abs:number,rel?:number,discrete?:DiscreteRule,context?:ReportingContext,unitWords?:'v1'|'edges-v1',
-      slips?:{value:number,feedback:string}[]}
+      limitFeedback?:{below:string,above:string},slips?:{value:number,feedback:string}[]}
   | {kind:'choice',options:{text:string,feedback:string}[],correct:number}
 )
 export type PaperCheck={after:string,title:string,ask:string,steps:Step[],verify:string}
 export type Week={
   figures?:Figures
-  drive?:{source:Passage,record:string}
+  drive?:{source:Passage,record:string,response:[string,string]}
   /** Two digits, relative to course. */
   id:string
   title:string

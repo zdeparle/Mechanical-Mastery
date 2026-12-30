@@ -122,7 +122,7 @@ export default {
         },
       ],
       check:
-        'The absolute minimum is 1/2. Both (0, 0) and (0, 2) attain the maximum 5. A closed region guarantees existence, while uniqueness needs its own argument.',
+        'The absolute minimum is 1/2. Both (0, 0) and (0, 2) attain the maximum 5. A continuous function on this nonempty, closed and bounded triangle attains both extrema. Closedness alone would allow the entire plane, where this function has no maximum.',
     },
     {
       title: 'Largest response on an ellipse',
@@ -189,7 +189,7 @@ export default {
       hint: 'For any fixed positive x, increasing y helps until x + y = 6.',
       solution: [
         {
-          text: 'The sloping boundary gives x(6 − x). Complete the square to locate its largest value.',
+          text: 'At any interior point y is positive. Moving right at fixed y increases xy until x + y = 6. On that edge the product is x(6 − x). Complete the square to find its largest value.',
           math: String.raw`x(6-x)=9-(x-3)^2\le9`,
         },
         { text: 'The point (3, 3) is feasible and reaches nine. Both coordinate edges give zero.' },

@@ -34,8 +34,8 @@ print(left, right)`,'-100.0 300.0','The left support would have to pull down. A 
       t('When b − a is small, a small error in the load location can cause a large shift in the individual reactions even if the force sum remains accurate. Check reaction signs against the support model, then perturb the uncertain data and solve again.'))
   ],
   worked:[
-    ex('A two-cell scale','The load cells are at 0.2 and 1.0 m. A 400 N package acts at 0.5 m. Assume vertical forces only, with the unloaded platform already tared.',[
-      t('From the left cell the lever arms are 0.8 and 0.3 m. The right cell reads 400 × 0.3/0.8 = 150 N.'),
+    ex('A two-cell scale','The load cells are at 0.2 and 1.0 m. A stationary 400 N package acts at 0.5 m. Assume vertical forces only, with the unloaded platform already tared. What should each cell read?',[
+      t('Assume static equilibrium and take moments about the left cell. The right reaction acts 0.8 m away and the package acts 0.3 m away. The right cell reads 400 × 0.3/0.8 = 150 N.'),
       t('The left cell reads 250 N. About the survey origin, 0.2 × 250 + 1.0 × 150 = 200 N·m. The applied load contributes −200 N·m.')],
       'The larger reaction is closer to the package. Both values are compressive.'),
     ex('A residual with units','The proposed reactions on a 2 m span are 100 and 200 N. A 300 N point load acts 1.5 m from the left support. Are both equations satisfied?',[

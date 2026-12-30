@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import figures from '../figures/fluids/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
@@ -45,9 +46,13 @@ export default {
       'An inconclusive acceptance test does not establish that the true flow is below the limit.')
   ],
   practice:[
-    num('A loop removes 16 kW with at most a 5 K bulk water rise. Use density 1000 kg/m³, cp = 4000 J/(kg·K) and steady operation. Find minimum flow.','Required flow','L/s',.8,.001,'Divide heat rate by specific heat and allowable rise, then use density.',[
+    {...reported(num('A loop removes 16 kW with at most a 5 K bulk water rise. Use density 1000 kg/m³, cp = 4000 J/(kg·K) and steady operation. Find minimum flow.','Required flow','L/s',.8,0,'Divide heat rate by specific heat and allowable rise, then use density.',[
       t('Required mass flow is 16,000/(4000 × 5) = 0.8 kg/s, equivalent to 0.8 L/s for this density.')],
-      'The result represents a bulk energy balance.'),
+      'At 0.8 L/s the bulk rise is exactly 5 K. A smaller flow would exceed the limit at the same load. This balance places no separate bound on a local hot spot.'),'specified limit'),
+      limitFeedback:{
+        below:"The flow cannot carry 16 kW within a 5 K rise. Convert to mass flow, then multiply by the specific heat and the allowed rise. Compare that capacity with the load.",
+        above:"That flow would keep the temperature rise below 5 K. To find the minimum, use the entire allowed rise and solve the energy balance again."
+      }},
     num('Two parallel paths have equal drop given by 4q₁² = 16q₂², with positive flows in L/s. Their total is 1.80 L/s. Find flow in path 2.','Path 2 flow','L/s',.6,.001,'Take the positive square root before imposing mass balance.',[
       t('The first path carries twice the flow of the second. Therefore 3q₂ = 1.80 and q₂ = 0.60 L/s.')],
       'The more restrictive branch carries less.',[[.9,'The paths have equal head drop but different resistance.'],[.36,'Take the square root of the resistance ratio to obtain the flow ratio.']]),
@@ -56,7 +61,7 @@ export default {
       'Pump losses account for 20 W in this model.',[[60,'This is the useful power transferred to the fluid.']]),
     decide('A total-flow meter remains above its required minimum after one branch warms up unexpectedly. Which measurement best checks for maldistribution?',[
       ['Repeat the total-flow reading at the operating point.','A total alone cannot separate the branches.'],['Record each branch flow at a measured common head.','The split and available head can identify a change in one path’s resistance.'],['Record the pump shutoff head at zero delivery.','A shutoff measurement does not reveal the split at the operating point.']],1,'Count the independent branch unknowns before interpreting a single total.',[
-      t('Using both branch rates gives a mass closure check. With the measured common head, compare h/qᵢ² against each clean baseline.')],
+      t('Measure each branch flow at the same observed head difference and compare with the clean baseline. Branch flows should add to the total. If losses follow a quadratic law, a rise in h/qᵢ² indicates increased resistance in branch i.')],
       'Also check load and inlet temperature if the symptom is a temperature rise.')
   ],
   assignment:assignment('Recover a starved branch','A closed water circuit has a pump curve Hp = 8 − 2q² m and common loss 1.5q² m, with total q in L/s. Parallel loads A and B initially lose 4qA² and 9qB² m. Required flows are at least 0.75 and 0.50 L/s respectively. A fouled filter raises the B coefficient to 16. The models apply over 0 to 1.6 L/s total. Ignore temperature dependence.',

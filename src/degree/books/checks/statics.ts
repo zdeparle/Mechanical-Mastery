@@ -30,9 +30,9 @@ export default [
     "page": 34,
     "end": 34,
     "viewer": 56,
-    "focus": "Follow how the cross product retains the sense of a torque. A force offset and a free couple can have different effects on a machine.",
-    "ask": "On a flat xy plate, a force of 80 N in +x acts along y = +60 mm. A technician proposes replacing it by the same force through the origin plus a 4.8 N·m couple about +z. Will this preserve the external effect?",
-    "explain": "The original moment is −0.060 × 80 = −4.8 N·m about z. The replacement gets the magnitude right but the sense wrong. Its error is 9.6 N·m, so the added couple must be reversed."
+    "focus": "Identify which component of a displacement changes the moment when a force moves to another point on a rigid body.",
+    "ask": "A force (60, 80) N acts in a right-handed xy plane. A clamp redesign shifts its point of application by either (15, 20) mm or (15, −20) mm with no change in the force. Which shift preserves the moment about any fixed origin without adding a couple?",
+    "explain": "The moment change about +z is Δx Fᵧ − Δy Fₓ. The first shift gives 0.015(80) − 0.020(60) = 0 N·m because it runs along the force. The second gives +2.4 N·m and would need a compensating negative couple."
   },
   {
     "week": "04",
@@ -43,7 +43,7 @@ export default [
     "viewer": 30,
     "focus": "Translate each support symbol into the motions it blocks. Check whether a one-sided contact can exert the computed reaction.",
     "ask": "A weightless 2 m bar is pinned at its left end and sits on a smooth horizontal pad at its right end. An upward 90 N force acts at midspan. Can the bar stay horizontal without a hold-down?",
-    "explain": "A moment balance at the pin requires the right support to supply 90 × 1/2 = 45 N downward. A pad underneath can push only upward. The assumed contact cannot sustain equilibrium and the bar starts to lift."
+    "explain": "A moment balance at the pin requires the right support to supply 90 × 1/2 = 45 N downward. A pad underneath can push only upward. The bar cannot stay horizontal in static equilibrium under this load."
   },
   {
     "week": "05",
@@ -63,9 +63,9 @@ export default [
     "page": 9,
     "end": 9,
     "viewer": 34,
-    "focus": "Treat a distributed load diagram as an area with a centroid. Check the side on which the heavy end lies.",
-    "ask": "A 3 m rail carries a downward line load that falls linearly from 8 kN/m at the left end to zero at the right. If a single upward force must cancel both the load and its moment, where should it act?",
-    "explain": "The load triangle has area 3 × 8/2 = 12 kN. Its centroid lies one third of the length from the heavy end, 1 m from the left. A 12 kN upward force there cancels both effects."
+    "focus": "Identify which features of a load diagram survive when you replace it with a single external resultant.",
+    "ask": "A weightless horizontal beam spans 2 m between a pin and a roller on level ground. Two records suggest either 300 N/m downward over the full span or 600 N/m downward over just the central meter. Could exact vertical reaction measurements at both ends identify the true loading?",
+    "explain": "Either load totals 600 N with a centroid 1 m from the left support by symmetry. Each gives 600 N·m clockwise about that support, requiring a 300 N upward reaction at the right and another 300 N at the left. The readings cannot distinguish the loads. An internal shear measurement 0.25 m from the left would."
   },
   {
     "week": "07",
@@ -75,7 +75,7 @@ export default [
     "end": 232,
     "viewer": 253,
     "focus": "Apply the two component balances at one truss joint. Follow a member force to the opposite end before naming tension or compression.",
-    "ask": "At a weightless pin joint, one bar runs left horizontally and another runs down and right at 45°. A 60 N downward load acts there. With no other forces at the pin, could a tension-only tie replace the horizontal bar?",
+    "ask": "At a weightless pin joint, one ideal two-force bar runs left horizontally and another runs down and right at 45° below horizontal. A 60 N downward load acts there. With no other forces at the pin, could a tension-only tie replace the horizontal bar?",
     "explain": "The diagonal must push up and left to supply the missing 60 N upward. Its horizontal component is 60 N left, demanding 60 N right from the horizontal bar. That bar must push the joint, so a tie would fail to support it."
   },
   {
@@ -85,9 +85,9 @@ export default [
     "page": 95,
     "end": 95,
     "viewer": 116,
-    "focus": "Compare a free-body diagram of a whole machine with that of one moving part. Use the same interface force with opposite directions on the two diagrams.",
-    "ask": "A horizontal lever pivots on a fixed pin. A downward 85 N hand force acts 210 mm right of the pin. A vertical two-force link 35 mm right of the pin joins the lever to a lower slider. Does the link pull the slider up or press it down?",
-    "explain": "Balancing moments requires the link to push up on the lever with 85 × 210/35 = 510 N. The link is in compression, so it pushes down on the slider with 510 N. Reversing the interface arrow is essential when changing bodies."
+    "focus": "Isolate the connecting link. Distinguish its own weight from the forces that reverse at the pins.",
+    "ask": "An 85 N hand force presses down on a weightless horizontal lever 210 mm right of the pivot. A vertical link at 35 mm right connects the lever to a stationary slider below. All joints are ideal pins. The link weighs 20 N on its centerline. What vertical force does it apply to the slider in equilibrium?",
+    "explain": "Moments about the pivot require the link to push up on the lever with 85 × 210/35 = 510 N. On the link that force acts downward, alongside its 20 N weight. The slider must support 530 N upward at the lower pin. The link therefore presses down on the slider with 530 N."
   },
   {
     "week": "09",
@@ -107,9 +107,9 @@ export default [
     "page": 97,
     "end": 98,
     "viewer": 118,
-    "focus": "Translate the area beneath a shear diagram into a change in moment. Check whether opposing signed areas conceal an interior peak.",
-    "ask": "On a 4 m beam segment with no applied couples, shear falls linearly from +5 to −5 kN. At both ends the measured moment is +2 kN·m. If dM/dx = V, can the moment exceed 6 kN·m between the gauges?",
-    "explain": "At the midpoint the shear reaches zero. The positive triangle before it adds 5 × 2/2 = 5 kN·m, bringing moment to +7 kN·m. The second triangle removes that increase before the other gauge."
+    "focus": "Use both measured moments to check the area under a shear diagram. Then find where the corrected shear changes sign.",
+    "ask": "Over 3 m of beam, indicated shear falls linearly from +6 to −4 kN with an unknown constant zero offset. The actual end moments from left to right are +2 and +8 kN·m. With dM/dx = V and no applied couples, could the actual moment exceed 9 kN·m between the gauges?",
+    "explain": "The 6 kN·m rise requires mean shear 2 kN, while the indicated mean is 1 kN. Add 1 kN throughout, giving endpoints +7 and −3 kN. Shear vanishes 2.1 m from the left. The positive triangle gives a peak of 2 + 7 × 2.1/2 = 9.35 kN·m, above the limit."
   },
   {
     "week": "11",
@@ -129,9 +129,9 @@ export default [
     "page": 427,
     "end": 428,
     "viewer": 448,
-    "focus": "Read the lowering torque of a square thread as a sign test. The axial travel in one revolution sets the slope of the unwrapped thread.",
-    "ask": "A two-start square thread has pitch 3 mm and mean diameter 20 mm. With friction coefficient 0.08 and negligible collar friction, will the thread alone be self-locking under an axial load?",
-    "explain": "The lead is 2 × 3 = 6 mm per turn. The threshold π × 0.08 × 20 is about 5.03 mm, below that lead. The ideal thread can back-drive, whereas substituting the pitch would falsely predict self-locking."
+    "focus": "Trace how thread geometry enters both travel per turn and resistance to back-driving. Identify which end of the friction range controls the latter.",
+    "ask": "A simulated square thread of pitch 2 mm and mean diameter 22 mm must advance at least 5 mm per turn and resist back-driving under an axial load. The static thread friction coefficient ranges from 0.10 to 0.12. Ignore collar friction. Which positive integer number of starts gives both with a strict self-locking margin?",
+    "explain": "With n starts the lead is 2n mm, so travel needs at least three starts. At the lowest friction, self-locking requires lead below π × 22 mm × 0.10, about 6.91 mm. Three starts give 6 mm. Four would give 8 mm and lose the guarantee, leaving three as the only choice."
   },
   {
     "week": "13",
@@ -151,8 +151,8 @@ export default [
     "page": 755,
     "end": 757,
     "viewer": 780,
-    "focus": "Identify which force multiplies a displacement and which moment multiplies an angle. Apply the same work pairing to a rigid mechanism in equilibrium.",
-    "ask": "In a small compatible motion, a frictionless linkage raises a 250 N load by 0.30 mm while the input shaft turns +0.015 rad. Neglect member weight, inertia and elastic storage. What holding torque is required, positive in the input direction?",
-    "explain": "The load does −250(0.00030) = −0.075 J of virtual work. The shaft must contribute +0.075 J along the same motion. Dividing by 0.015 rad gives +5 N·m at that configuration."
+    "focus": "Track the sign of each weight’s virtual work before converting the sum to an input torque.",
+    "ask": "In one compatible virtual displacement of a frictionless single-input linkage, the shaft turns +0.015 rad, a 250 N load rises 0.30 mm and a 150 N counterweight drops 0.60 mm. Neglect other weights and elastic storage. What signed shaft torque holds the linkage in equilibrium?",
+    "explain": "The load does −250(0.00030) = −0.075 J of virtual work. The counterweight does +150(0.00060) = +0.090 J. The shaft must supply −0.015 J, so the holding torque is −0.015/0.015 = −1 N·m. The descending counterweight would otherwise drive the lift."
   }
 ] satisfies ReadingCheck[]

@@ -100,7 +100,7 @@ export default {
   ],
   worked: [
     {
-      title: 'An impossible endpoint command',
+      title: 'A second condition at the far end',
       prompt: 'On 0 ≤ x ≤ π solve y″ + y = 0 with y(0) = 0 and y(π) = b. Compare b = 1 and b = 0.',
       steps: [
         {
@@ -117,7 +117,7 @@ export default {
       prompt: 'Find the modes of −X″ = λX with X(0) = 0 and X′(L) = 0 for L > 0.',
       steps: [
         {
-          text: 'The boundary term XX′ vanishes because X(0) = 0 and X′(L) = 0. Negative eigenvalues are excluded and the near fixed value eliminates the constant mode.',
+          text: 'Multiply by X and integrate from 0 to L. Integration by parts cancels the endpoint product XX′ at both ends, giving λ∫X² dx = ∫(X′)² dx. A nonzero mode therefore has λ ≥ 0. Equality would make X constant and X(0) = 0 would force that constant to be zero.',
         },
         {
           text: 'With λ = k² > 0 the mode is A sin(kx). A zero derivative at L requires cos(kL) = 0.',
@@ -185,7 +185,7 @@ export default {
       prompt:
         'For −X″ = λX on a 2 m interval with zero value at both ends, find the smallest eigenvalue to three decimals.',
       hint: 'Exactly one half-wave fits the fundamental mode.',
-      solution: [{ text: 'The first wavenumber is π/2 m⁻¹. Its square is π²/4 ≈ 2.467 m⁻².' }],
+      solution: [{ text: 'Use x from one end. A nonzero mode must fit whole half-waves between the two fixed zeros. The first fits exactly one, so k(2 m) = π. Its eigenvalue is k² = π²/4 m⁻² ≈ 2.467 m⁻².' }],
       check: 'Doubling the length at fixed boundary type would reduce this eigenvalue by a factor of four.',
     },
     {

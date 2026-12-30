@@ -33,7 +33,7 @@ export default {
   ],
   worked:[
     ex('A diameter and a position error','The smallest bore is 10.080 mm, the largest fixed pin is 10.000 mm and a fixed Ø0.060 mm position tolerance locates the bore. Ideal cylinders remain parallel. Is a 0.015 mm radial gap guaranteed?',[
-      t('The least centered radial gap is (10.080 − 10.000)/2 = 0.040 mm. The bore axis can depart by 0.030 mm.'),
+      t('Take the pin at its exact basic location with no datum shift. The least centered radial gap is (10.080 − 10.000)/2 = 0.040 mm. Relative to this pin, the bore axis can depart by up to half the zone diameter, 0.030 mm.'),
       t('The guaranteed near gap is 0.010 mm. The design falls short by 0.005 mm. With sizes unchanged the diameter of the position zone must be at most 0.050 mm.')],
       'Changing a diametral tolerance by 0.010 mm changes the radial allowance by 0.005 mm.'),
     ex('A cover that blocks the tool','A fastener axis is 9.5 mm from a wall. Its largest head radius is 6 mm. The driver needs an 8.5 mm radius envelope and a 1.5 mm additional radial gap. Can it enter?',[

@@ -263,7 +263,7 @@ export default {
       hint: 'Write all four coefficients explicitly and evaluate both constraints.',
       solution: [
         {
-          text: 'The constant and linear coefficients vanish. The square and cube coefficients are unrestricted.',
+          text: 'Evaluating p at zero picks out its constant coefficient. Evaluating p′ there picks out the linear one. Both vanish. The coefficients of t² and t³ remain free, giving dimension 2.',
           math: String.raw`p(t)=a t^2+b t^3`,
         },
       ],

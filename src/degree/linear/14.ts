@@ -259,7 +259,7 @@ export default {
         'Two sliders have diagonal masses 2 kg and 4 kg and a rigid mode (1, 1). A distinct elastic mode is mass-orthogonal to it. With first component normalized to one, find the second component.',
       hint: 'Use the mass matrix inside the dot product of the shapes.',
       solution: [
-        { text: 'For a second component c, mass orthogonality requires 2 + 4c = 0. Thus c = −1/2.' },
+        { text: 'Weight the modal components by their masses before taking the dot product with (1, 1). This gives 2 + 4c = 0 and hence c = −1/2 = −0.5.' },
       ],
       check: 'The heavier slider moves half as far in the opposite direction, preserving the center of mass.',
     },

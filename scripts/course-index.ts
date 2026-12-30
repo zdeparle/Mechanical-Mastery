@@ -65,10 +65,15 @@ function exercise(q:Exercise,archived=false){
   if(q.kind==='number'){
     checkWordRule(q)
     if(q.context){
-      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm','μm'],
-        'specified limit':['','°C','L/min','mm²','N','kN','m/s']}
+      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['cm','mm','μm'],
+        'specified limit':['','°C','L/min','L/s','mm²','N','kN','m/s','s','kg','kPa','V/V']}
       assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
       if(q.context==='length limit'||q.context==='specified limit')assert(q.abs===0&&!q.rel,q.label)
+    }
+    if(q.limitFeedback){
+      assert(q.context==='length limit'||q.context==='specified limit',q.label)
+      const {below,above}=q.limitFeedback
+      assert(below.trim().length>30&&above.trim().length>30&&above!==below,q.label)
     }
     assert(q.label&&Number.isFinite(q.value)&&q.abs>=0&&(q.rel??0)>=0)
     assert.equal(evaluate(q,String(q.value)).state,'correct',q.prompt)

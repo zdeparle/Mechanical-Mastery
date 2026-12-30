@@ -54,7 +54,7 @@ export default {
       steps:[
         {text:"The peak magnitude passes. For a heating screen proportional to current squared, reversing the force still contributes positive demand.",math:"\\int F^2\\,dt=160^2(0.40)+80^2(0.60)+30^2(1.00)=14980\\ \\mathrm{N^2\\,s}"},
         {text:"Rest increases cycle time without adding to this integral. The original cycle gives 86.54 N RMS. Solve for the shortest cycle at the continuous rating.",math:"T_{\\min}=\\frac{14980}{75^2}\\ \\mathrm s\\approx2.6631\\ \\mathrm s"},
-        {text:"The rest requirement is about 0.6631 s. A controller set in whole milliseconds would need 664 ms. Even at that boundary the clamp averages only 22.53 parts/min. Changing rest alone cannot close the gap.",math:"T_{\\max}=60/26\\approx2.3077\\ \\mathrm s<T_{\\min}"},
+        {text:"The shortest possible rest is about 0.6631 s. Even with continuous timing the clamp can make only 22.53 parts/min. If the controller sets whole milliseconds, round the rest up to 664 ms. A cycle then lasts 2.664 s, giving 60/2.664 ≈ 22.52 parts/min. Both rates fall short of 26.",math:"T_{\\max}=60/26\\approx2.3077\\ \\mathrm s<T_{\\min}"},
       ],
       check:"At the demanded rate the force budget is 75² × 60/26, about 12,981 N²·s per part, less than the 14,980 required. Transient motor temperatures would need a separate model.",
     },
@@ -88,7 +88,7 @@ export default {
       ],prompt:'A test machine performs 12 complete out-and-back cycles per minute for 8 operating hours per day and 250 operating days. A spring undergoes one full load cycle per complete out-and-back motion. Find its annual cycle count.',hint:'Use the stated component cycle definition before counting direction changes.',
       solution:[
         {text:'The operating minutes are 8(60)(250) = 120000.'},
-        {text:'Multiplying by 12 gives 1440000 spring cycles.'},
+        {text:'One spring cycle per complete return gives 12 × 120000 = 1440000 cycles.'},
       ],check:'The motor can experience a different number of direction changes even over this same year.'},{count:['cycle','cycles','service cycles','load cycle','load cycles','cycles per year','cycles/year','load cycles per year']}),
   ],
   assignment:{title:'Choose an architecture for a sample positioner',brief:'A horizontal carriage must move 0.30 m in 0.50 s from rest to rest, with equal constant acceleration and deceleration magnitudes over 0.10 s at each end. Total translating mass is 8 kg and resistance is 12 N. Required absolute endpoint error at the carriage is at most 0.080 mm from either direction after settling. Candidates A, B and C have compatible output envelopes of 85, 90 and 100 N through 0.80 m/s in both directions. Verified endpoint error bounds in the stated duty are 0.060, 0.100 and 0.070 mm. Assume all meet the energy-return requirement.',

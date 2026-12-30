@@ -29,6 +29,10 @@ export default {
     ],0,"Consider the limit of infinite section inertia.",
     [t("In a linear model the change is from s + δᵦ to s + δᵦ/2. Equating the latter to half the former leaves s = 0.")],
     "Check the probe reference before blaming a brace for an unexpected result."),
+  response:[
+    "A probe fixed to the base reads the motion of the point beneath its tip relative to that base. Take a vertical reading over each support and one at midspan. Subtract the mean of the two support readings from the middle reading to isolate the bridge’s midspan deflection relative to the support chord.",
+    "Measure how the registered X coordinate changes when the bridge height changes by a known amount. Use that sensitivity to convert vertical motion to an image error. Adding vertical micrometers directly to the X budget assumes a coupling that the test has yet to establish.",
+  ],
   record:"Separate support motion, beam curvature and optical sensitivity in the error budget. State which displacement the instrument actually reports.",
   diagram:drawing("Bridge and moving support chord",
     "A central 24 N load bends a 600 mm simply supported beam. Both end supports move down 7 micrometers relative to the bed. The dashed curve is exaggerated.",225,<>

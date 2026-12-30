@@ -82,7 +82,11 @@ export default {
         {text:'The torque is 100000 N·mm and the effective arm is 12.5 mm.'},
         {text:'Their ratio is 8000 N.'},
       ],check:'Multiplying by 0.0125 m recovers 100 N·m.'},
-    {kind:'number',label:'Minimum effective length',unit:'mm',value:30,abs:0.02,slips:[
+    {kind:'number',label:'Minimum effective length',unit:'mm',value:30,abs:0,context:'length limit',
+      limitFeedback:{
+        below:"The engaged face is too short. Multiply its height by your proposed length and the allowed bearing pressure. The resulting load capacity must reach 5400 N.",
+        above:"Your proposed face can carry more than 5400 N. Use only the loaded height of the flank and solve for the length that just reaches the bearing limit."
+      },slips:[
         {value:15,feedback:'This would require twice the specified engaged height at the same pressure.'},
       ],prompt:'A key carries 5400 N tangentially. Its loaded height on the limiting flank is 3 mm and the illustrative bearing limit is 60 MPa. Find the minimum effective length from bearing alone.',hint:'Solve the pressure condition using the engaged side height.',
       solution:[

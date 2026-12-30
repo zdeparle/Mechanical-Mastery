@@ -49,7 +49,7 @@ export default {
       t('The total mass divided by the combined volume is 1.714 g/cm³.')],
       'The denser component occupies less than its 60% mass share.'),
     ex('Partition a tensile load','At Vf = 0.60 take Ef = 70 GPa and Em = 3 GPa. Find the common-strain modulus and the two force contributions for a 4320 N pull.',[
-      t('The terms are 42 GPa and 1.2 GPa. Their sum gives E1 = 43.2 GPa.'),
+      t('Assume continuous aligned fibers, perfect bonding and common axial strain. With no voids the matrix fraction is 0.40. The fiber and matrix terms in the modulus are 0.60(70) = 42 GPa and 0.40(3) = 1.2 GPa. Together they give E₁ = 43.2 GPa.'),
       t('The fiber load is 4320 × 42/43.2 = 4200 N. The remaining 120 N passes through the matrix.')],
       'The two forces recover the applied load. Equal strain allows a large difference in stress.'),
     ex('Replace fibers with ideal layers','For a repeated series stack with fractions 0.60 and 0.40 and scalar moduli 70 and 3 GPa, find the effective modulus normal to the layers.',[
@@ -59,8 +59,8 @@ export default {
   ],
   practice:[
     num('An equal mass of each constituent is mixed without voids. Fiber density is 2.0 g/cm³ and matrix density is 1.0 g/cm³. Find the fiber volume fraction.','Fiber fraction','',1/3,.0005,'Choose one gram of each material.',[
-      t('One gram occupies 0.50 cm³ of fiber or 1.00 cm³ of matrix. The fiber share is 0.50/1.50 = 1/3.')],
-      'Density changes the weighting.',[[.5,'You have found the mass fraction. Use volumes in this model.']]),
+      t('Take 1 g of each constituent. Dividing mass by density gives 0.50 cm³ of fiber and 1.00 cm³ of matrix. The volume fraction of fiber is 0.50/1.50 = 1/3 ≈ 0.3333.')],
+      'Equal densities would give equal volumes. Here the fiber is twice as dense, so it occupies half as much volume as the matrix.',[[.5,'You have found the mass fraction. Use volumes in this model.']]),
     num('A continuous aligned composite has Vf = 0.55, Ef = 120 GPa and Em = 4 GPa. Compute E1 with the equal-strain approximation.','Longitudinal modulus','GPa',67.8,.01,'Use 0.45 for the matrix fraction.',[
       t('Multiply and sum to get 0.55 × 120 + 0.45 × 4 = 67.8 GPa.')],
       'The matrix contributes 1.8 GPa of the total.'),

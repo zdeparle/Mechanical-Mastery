@@ -44,7 +44,7 @@ export default {
     ]}
   ],
   worked:[
-    ex('Match the viscous scale','A 0.90 m wing at 12 m/s is modeled with a 0.30 m chord in air with ν = 1.5 × 10⁻⁵ m²/s and a = 340 m/s. Find both Reynolds and Mach numbers with matched Re.',[
+    ex('Match the viscous scale','A wing of chord 0.90 m moves at 12 m/s. A tunnel model has chord 0.30 m. Use ν = 1.5 × 10⁻⁵ m²/s and sound speed 340 m/s for both. Find the model speed that matches chord Reynolds number and compare the two Mach numbers.',[
       t('Full Reynolds number is 12 × 0.90/0.000015 = 720,000. The model needs 36 m/s.'),
       t('Mach numbers are about 0.0353 and 0.1059. The model Mach number triples. For simultaneous Mach matching in this air the speed would instead be 12 m/s, giving a model Reynolds number of only 240,000.')],
       'Both speeds may be low enough for a chosen incompressible approximation, but exact Mach similarity is absent.'),
@@ -59,7 +59,7 @@ export default {
   ],
   practice:[
     num('A model chord is 0.30 m and tunnel speed is 20 m/s. Air has ν = 1.50 × 10⁻⁵ m²/s. Find chord Reynolds number.','Reynolds number','',400000,1,'Use kinematic viscosity directly in Uc/ν.',[
-      t('Speed times chord is 6 m²/s. Dividing by 0.000015 m²/s gives 400,000.')],
+      t('Speed times chord is 6 m²/s. Divide by the kinematic viscosity to get Re = 6/0.000015 = 400000.')],
       'All length and time units cancel.'),
     num('The original wing has 1.2 m chord at 15 m/s. A 0.30 m model uses the same fluid at the same temperature and pressure. Find the speed for equal chord Reynolds number.','Model speed','m/s',60,.001,'Preserve the product of speed and chord.',[
       t('Equate 1.2 × 15 to 0.30 × U. The model requires 60 m/s.')],

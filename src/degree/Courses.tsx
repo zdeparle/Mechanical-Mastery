@@ -6,6 +6,7 @@ import {Link,useRoute} from '../core/route'
 import {bookPlan,checkAt} from './books/library'
 import {Opening,Spine} from './books/Opening'
 import {BookPlan} from './books/Seminar'
+import {BookFinder} from './books/BookFinder'
 import {findStudy} from './discovery'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
 import {problemKey,workbookKey,type WeekEntry} from './mark'
@@ -157,7 +158,7 @@ function ExtendedList({course}:{course?:string}){
 function Outline({course:c}:{course:Course}){
   const ReadingList=useMemo(()=>lazy(async()=>{
     const items=await bookPlan(c.id)
-    return {default:()=> <BookPlan course={c.id} items={items}/>}
+    return {default:()=> <BookPlan course={c.id} items={items} live/>}
   }),[c.id])
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
   const checks=rows.filter(row=>row.onPaper)
@@ -260,12 +261,14 @@ function Sequence(){
     })}</section>
     <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href={planPath(recent?.id??a.id)}>Plan my study</Link><Link href={recallPath}>Practice from memory</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
+    <BookFinder/>
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
         <Tag>Eight terms</Tag><h2>Course index</h2>
         <p>Follow {courses.length} subjects over eight terms. Each subject has {weeksInTerm} weekly lessons, four data investigations, two extended problems and a take-home assignment every week.</p>
         <p>See how the courses come together in <Link href={href('capstone1','01')}>a scanner for engineering drawings</Link>. Develop the design, then <Link href={href('capstone2','01')}>test the assembled system</Link> using simulated records.</p>
         <Link href={scanner}>Senior design notebook</Link>
+        <Link href="/courses#book-index">Look up a textbook page</Link>
         <label className="field">Find a subject<input type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(10)}}/></label>
         {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found · {passages.length} reading {passages.length===1?'match':'matches'}</small>}
         {q&&<button type="button" className="link" onClick={()=>{search('');show(10)}}>Clear search</button>}

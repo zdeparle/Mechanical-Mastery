@@ -39,7 +39,7 @@ print(round(dx, 2), round(dy, 2))`,output:'-2.5 49.92',explain:'Lateral displace
         {text:'The instantaneous turn radius is 0.30/0.20 = 1.50 m to the left of the midpoint.'},
         {text:'The new coordinates are x = 1.50 sin 0.20 ≈ 0.29800 m and y = 1.50(1 − cos 0.20) ≈ 0.02990 m. Heading is +0.20 rad.'},
       ],check:'The chord length is slightly shorter than the 0.30 m traveled along the arc. A straight update along the initial heading would miss the sideways displacement.'},
-    {title:'Expose yaw drift during a straight command',prompt:'A base intended to travel 2 m straight records actual ideal rolling distances of 2.000 m left and 2.010 m right. Track width is 0.50 m. Assume uniform curvature. What endpoint and tool error can this small distance difference produce?',
+    {title:'Expose yaw drift during a straight command',prompt:'A differential-drive base commanded 2 m straight rolls without slip. Wheel travel is 2.000 m on the left and 2.010 m on the right. The track is 0.50 m wide. A tool lies on the centerline 0.60 m ahead of the axle midpoint. Assume constant curvature. Find the lateral endpoint errors at the axle midpoint and tool, positive to the left.',
       steps:[
         {text:'The heading error is 0.010/0.50 = 0.020 rad. Center arc length is 2.005 m.'},
         {text:'The midpoint lateral displacement is about 2.005(1 − cos 0.020)/0.020 = 0.02005 m.'},

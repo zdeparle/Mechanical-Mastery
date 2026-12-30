@@ -82,7 +82,11 @@ export default {
         {text:'With β = 0.5, f = −0.5F/1.5.'},
         {text:'The disk requires 10 N to the left, so f = −10 N.'},
       ],check:'The remaining 20 N accelerates the center to the right.'},
-    {kind:'number',label:'Minimum coefficient',unit:'',value:0.125,abs:0.0005,slips:[
+    {kind:'number',label:'Minimum coefficient',unit:'',value:0.125,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:"Multiply your coefficient by the normal force. The largest friction force it permits falls short of the traction the rolling solution needs.",
+        above:"That surface can supply the traction. How far could you lower the coefficient before the available friction just equals the required force?"
+      },slips:[
         {value:8,feedback:'That ratio divides normal by traction. The coefficient multiplies the normal force.'},
       ],prompt:'A rolling solution requires 24 N of traction at a contact with 192 N normal force. Find the smallest Coulomb static coefficient compatible with this solution.',hint:'Use the inequality on friction magnitude and solve for the limiting coefficient.',
       solution:[

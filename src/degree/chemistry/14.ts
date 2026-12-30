@@ -29,7 +29,7 @@ export default {
     ex('Calculate a lattice density','A fully occupied monatomic face-centered cubic crystal has edge 0.405 nm and M = 26.98 g/mol. Use Nₐ = 6.022 × 10²³ per mole. What density in g/cm³ follows from the unit cell?',[
       t('The cell contains 8/8 + 6/2 = 4 effective atoms. Its edge is 4.05 × 10⁻⁸ cm and its volume is 6.643 × 10⁻²³ cm³.'),
       t('The mass per cell is 4 × 26.98/(6.022 × 10²³) = 1.792 × 10⁻²² g. Density is 2.698 g/cm³.')],
-      'An error of ten in cell edge changes the density by a factor of a thousand.'),
+      'If the edge is recorded ten times too large, the cell volume grows by a factor of 1000. The computed density then falls to one thousandth of its correct value.'),
     ex('Separate bulk and contact drops','A plate has L = 3.0 mm, A = 0.0050 m² and k = 150 W/(m·K). The contact adds 0.020 K/W. Find the total drop at 100 W under the one-dimensional model.',[
       t('The bulk resistance is 0.003/(150 × 0.0050) = 0.0040 K/W. The contact is five times as resistive.'),
       t('The total drop is 100(0.0040 + 0.020) = 2.40 K. Doubling k would lower it to 2.20 K.')],
@@ -40,7 +40,7 @@ export default {
   ],
   practice:[
     discrete(num('A monatomic cubic cell has eight corner sites and an atom at the center of each face, all fully occupied. Find effective atoms per conventional cell.','Atoms per cell','count',4,0,'Assign the appropriate shared fraction to each site.',[
-      t('The eight corners supply one and the six faces supply three, giving four atoms per cell.')],
+      t('Eight cells share each corner atom and two share each face atom. A single cell therefore contains 8/8 + 6/2 = 4 atoms.')],
       'Counting all 14 sites as whole atoms overcounts the neighbors.'),{count:['atom','atoms','atom/cell','atoms/cell','atom per cell','atoms per cell','atom per conventional cell','atoms per conventional cell']}),
     num('A BCC monatomic solid has M = 55.85 g/mol and a = 0.2866 nm. Use Nₐ = 6.022 × 10²³ per mole. Estimate density.','Density','g/cm³',2*55.85/(6.022e23*(2.866e-8)**3),.01,'Use two atoms per cell and convert the edge to cm.',[
       t('The edge is 2.866 × 10⁻⁸ cm. Divide 2 × 55.85 g/mol by the product of Avogadro’s constant and the cubed edge. The result is 7.88 g/cm³.')],

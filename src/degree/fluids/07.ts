@@ -36,7 +36,7 @@ export default {
       t('Speed is √(2 × 4500/1000) = 3.00 m/s.')],
       'This is a local reading. Flow rate requires a profile or an established profile correction.'),
     ex('Test a diffuser','Water slows from 6 to 2 m/s through a horizontal diffuser. Static pressure rises 12 kPa. Assume uniform sections, density 1000 kg/m³ and g = 9.81 m/s². Find head loss.',[
-      t('The ideal static gain is 1000(6² − 2²)/2 = 16 kPa. The measured gain falls short by 4 kPa.'),
+      t('The ideal static pressure rise is 1000(6² − 2²)/2 = 16,000 Pa, or 16 kPa. The measured rise falls short by 4 kPa.'),
       t('The corresponding loss is 4000/(1000 × 9.81) = 0.408 m.')],
       'The hydraulic grade line rises about 1.22 m while the energy grade line falls.'),
     ex('Lift between two reservoirs','Water flows at 8 L/s to a free surface 7 m above the source. The line dissipates 3 m of head. Both large open tanks share atmospheric pressure and have negligible surface speeds. Count all entrance and discharge losses in the stated 3 m. For ρ = 1000 kg/m³, g = 9.81 m/s² and pump efficiency 0.65, find shaft input.',[
@@ -49,7 +49,7 @@ export default {
       t('Speed is √(2 × 32000/1000) = 8 m/s.')],
       'Squaring the speed and multiplying by half the density recovers the reading.'),
     num('Water flows steadily at equal mean speeds and equal kinetic factors between two stations. The second lies 2 m higher. With negligible losses and no machine, find p₁ − p₂. Use ρ = 1000 kg/m³ and g = 9.81 m/s².','Pressure difference','kPa',19.62,.001,'The increase in elevation is supplied by pressure head.',[
-      t('The difference is ρg(z₂ − z₁) = 19,620 Pa.')],
+      t('Equal kinetic terms cancel. The pressure difference p₁ − p₂ is ρg(z₂ − z₁) = 19620 Pa = 19.62 kPa.')],
       'A positive result means the higher section has lower pressure.'),
     num('A pump adds 6 m of head to 5.0 L/s of water. Density is 1000 kg/m³, g = 9.81 m/s² and pump efficiency is 75%. Find required shaft input.','Shaft power','W',392.4,.05,'Divide hydraulic power by the efficiency as a fraction.',[
       t('The water receives 1000 × 9.81 × 0.005 × 6 = 294.3 W. Input is 294.3/0.75 = 392.4 W.')],

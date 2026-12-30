@@ -31,7 +31,7 @@ export default [
     "end": 710,
     "viewer": 730,
     "focus": "Carry a single reading’s rounding error through a position difference. The two endpoints need separate error bounds.",
-    "ask": "A linear encoder rounds to the nearest 4 μm. Over a 5 ms interval its reading advances by two counts, with no wrap or missed edges. What conservative speed interval follows for the signed average velocity if rounding is the only error?",
+    "ask": "A linear encoder rounds to the nearest 4 μm. Between two readings exactly 5 ms apart its signed count increases by two, with no wrap or missed edges. If rounding is the only error, what conservative interval contains the average velocity?",
     "explain": "Each endpoint can differ from the indicated position by up to 2 μm. An indicated 8 μm change allows a true change bounded by 4 and 12 μm. Dividing by 5 ms gives 0.8 to 2.4 mm/s."
   },
   {
@@ -53,7 +53,7 @@ export default [
     "end": 587,
     "viewer": 606,
     "focus": "Distinguish a common data delay from an offset between acquisition times. Pairing signals by packet arrival can create a false mechanical lag.",
-    "ask": "A torque and a speed channel sample synchronized sinusoids at 50 Hz with zero true phase difference. The display aligns packets by arrival and shows speed 27° behind torque. If only fixed transport delays differ and the difference is below 5 ms in magnitude, what extra delay is on the speed path?",
+    "ask": "Torque and speed vary as 50 Hz sinusoids with zero true phase difference. Two synchronized channels resolve both waveforms accurately. A display aligns packets by arrival and shows speed 27° behind torque. The only timing error is a fixed difference in transport delay of less than 5 ms. How much later do the speed data arrive?",
     "explain": "Each cycle lasts 20 ms. A lag of 27/360 of a cycle means 1.5 ms of additional delay. The bound rules out other delays separated by a whole cycle."
   },
   {
@@ -87,7 +87,7 @@ export default [
     "viewer": 94,
     "focus": "Reflect inertia to the motor and then update the acceleration at that same shaft. A reduction changes both factors in the torque demand.",
     "ask": "An ideal massless reduction spins a motor r times as fast as a table. Motor and table inertias are 0.020 and 0.180 kg·m². The table must accelerate at 5 rad/s² without resisting torque. Which of r = 2 and r = 4 needs less motor torque?",
-    "explain": "The motor sees 0.020 + 0.180/r² in kg·m² while its acceleration is 5r. The torques are 0.650 N·m at r = 2 and 0.625 N·m at r = 4. The larger reduction wins narrowly because it also doubles the motor acceleration."
+    "explain": "The motor must accelerate its rotor at 5r and supply the table torque through the reduction. Its demand is 0.020 × 5r + 0.180 × 5/r in N·m. At r = 2 the two terms give 0.200 + 0.450 = 0.650 N·m. At r = 4 the rotor costs an extra 0.200 N·m, but the table saves 0.225 N·m, leaving 0.625 N·m."
   },
   {
     "week": "09",
@@ -119,7 +119,7 @@ export default [
     "end": 714,
     "viewer": 734,
     "focus": "Locate the continuous command between two steps of a held reference. A moving target may gain ground even if every sampled value is reproduced exactly.",
-    "ask": "A reference starts from rest at t = 0 with constant acceleration 4 m/s². A controller holds each exact position for 10 ms. How far behind is the held reference just before the update at 50 ms?",
+    "ask": "A reference starts from rest at t = 0 with constant acceleration 4 m/s². Beginning at t = 0 a controller samples the exact position every 10 ms and holds each value until the next sample. Just before the update at 50 ms, how far behind the continuous reference is the held position?",
     "explain": "The held value still belongs to 40 ms. The position gain over that interval approaches 2(0.05² − 0.04²) m = 1.8 mm. Using the final speed for the whole interval would give 2.0 mm."
   },
   {

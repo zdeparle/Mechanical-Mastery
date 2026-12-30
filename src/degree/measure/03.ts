@@ -239,7 +239,11 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
       label: 'Largest accepted point estimate',
       unit: 'kPa',
       value: 79.4,
-      abs: 0.005,
+      abs: 0, context: 'specified limit',
+      limitFeedback:{
+        below:"Your estimate would pass with room to spare. Raise it until the upper end of its expanded interval just touches 80 kPa.",
+        above:"Add the expanded uncertainty to your estimate. The upper endpoint exceeds the specification. Check where the coverage factor enters the allowance."
+      },
       slips: [
         {
           value: 80.6,

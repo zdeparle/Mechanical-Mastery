@@ -219,7 +219,7 @@ export default {
       hint: 'Differentiate the constraint with y fixed. Collect every occurrence of the unknown derivative.',
       solution: [
         {
-          text: 'The derivative equation is 2x + (y + 2z)zₓ = 0. The coefficient of zₓ is five at the operating point.',
+          text: 'At fixed y, differentiation gives 2x + (y + 2z)zₓ = 0. At (1, 1, 2) the coefficient of zₓ is 5, so we can solve for the local rate, −2/5 = −0.40.',
           math: String.raw`z_x=-\frac{2x}{y+2z}=-\frac25`,
         },
       ],

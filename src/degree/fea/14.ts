@@ -43,7 +43,7 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
     ]},
   ],
   worked:[
-    {title:'Compare three stress references',prompt:'A nominal 12 kN force acts on a lug of width 50 mm, thickness 8 mm and radius 10 mm. Compare net-section stress, projected pressure and cosine pressure amplitude.',
+    {title:'Compare three stress references',prompt:'A nominal 12 kN axial force acts on a lug 50 mm wide and 8 mm thick with a centered circular bore of radius 10 mm. Compare net-section stress, projected pressure and the peak of a radial cosine pressure acting on the loaded semicircle.',
       steps:[
         {text:'The net area is 8(50 − 20) = 240 mm². Mean tensile stress is 50 MPa.'},
         {text:'Projected area is 2(10)(8) = 160 mm². Nominal bearing pressure is 75 MPa.'},

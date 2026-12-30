@@ -234,3 +234,11 @@ The working tree passed 2,482 tests. [GitHub Actions](https://github.com/zdeparl
 [Commit bda83059](https://github.com/zdeparle/Mechanical-Mastery/commit/bda830593c2f48f96664e14e10a59c7c11a7596a) reached the [protected preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). All 34 subjects pair original drawings and typography with a companion edition. Fourteen books guide the 476 reading assignments. Each week has a problem diagram, with 1,109 figures across the full sequence. The print check examined 652 A4 and Letter copies of 326 illustrated worksheets.
 
 The local check passed 2,484 tests. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52634216285) passed 739 browser tests and skipped 62. The hosted sweep checked 1,074 responses. Two browsers verified account recovery and returned to guest access after the temporary account was deleted. The public site remained on its previous release.
+
+### Drawing dimensions and exam review · 30 December 2026, 00:05 UTC
+
+[Commit 6833cf33](https://github.com/zdeparle/Mechanical-Mastery/commit/6833cf33a4d15add1b5ca2718cd896e2f7953f6e) reached the protected workshop preview. All 136 current midterms and finals carry drawings. The layout review examined 974 drawings, 2,176 questions and 5,057 displayed equations. Printing all 476 weekly worksheets on A4 and Letter produced 952 documents with 2,201 pages. The check found no overflow.
+
+The clean build passed 2,515 tests. The hosted sweep verified 1,074 responses. The long browser run completed the guest exercises and stalled during registration. A separate two-browser test passed account creation, sync, offline recovery and submission, then deleted the temporary account and checked guest access in each browser.
+
+[GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52642435913) passed 748 browser checks, skipped 62 and failed the same keyboard path on all three engines. The sensor, collision and support links were in the closed **Earlier updates** section. The corrected test opens the section before following each link. The public domain stayed on the previous release.

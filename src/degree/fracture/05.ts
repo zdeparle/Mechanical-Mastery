@@ -26,7 +26,7 @@ export default {
       ]},
   ],
   worked:[
-    {title:'Compare two cycles of the same range',prompt:'A fully reversed specimen cycles between −160 and +160 MPa. A second unnotched specimen cycles between −40 and +280 MPa. Apply the stated tensile-mean correction with Sᵤ = 600 MPa.',
+    {title:'Compare two cycles of the same range',prompt:'Two unnotched specimens have stress limits of −160 to +160 MPa and −40 to +280 MPa respectively. Compare their equivalent amplitudes using the stated tensile-mean correction with Sᵤ = 600 MPa.',
       steps:[
         {text:'Both specimens are unnotched in this comparison, so use Kf = 1. Both amplitudes equal 160 MPa. Mean stresses are 0 and 120 MPa.'},
         {text:'The first equivalent amplitude is 160 MPa. For the second it is 160/(1 − 120/600) = 200 MPa.'},

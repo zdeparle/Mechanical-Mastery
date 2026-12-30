@@ -36,7 +36,7 @@ export default {
       t('The net pressure force is 220,000 × 0.004 = 880 N toward the outside.')],
       'Absolute pressure belongs in a gas law. The pressure difference belongs in this force balance.'),
     ex('Locate a pressure port','A tank contains a stationary liquid with density 920 kg/m³. A sensor reads 110 kPa absolute at 0.75 m below the surface. Find surface pressure with g = 9.81 m/s².',[
-      t('Going up removes 920 × 9.81 × 0.75 = 6769 Pa of hydrostatic head.'),
+      t('Moving up 0.75 m reduces the pressure by 920 × 9.81 × 0.75 ≈ 6769 Pa.'),
       t('Surface pressure is about 110 − 6.77 = 103.23 kPa absolute.')],
       'A deeper port would read higher at the same surface pressure.'),
     ex('Account for a divided vessel','Two sealed compartments each hold 0.40 kg of the same fluid at a common equilibrium state. Each occupies 60 L. Find total volume and specific volume.',[
@@ -56,7 +56,7 @@ export default {
       t('The volume is 0.018 m³ and the mass is 0.060 kg. Dividing gives 0.300 m³/kg.')],
       'The density is its reciprocal, about 3.33 kg/m³.'),
     num('A vertical piston in static equilibrium has area 30 cm². Gas below supports a total downward weight and applied load of 120 N in addition to an upper atmosphere of 102 kPa. Neglect friction and any support stops. Find absolute gas pressure.','Absolute gas pressure','kPa',142,.02,'Draw the forces on both piston faces.',[
-      t('Thirty square centimetres is 0.0030 m². The gauge contribution is 120/0.0030 = 40 kPa. Adding 102 kPa gives 142 kPa.')],
+      t('Convert 30 cm² to 0.0030 m². The load adds (120 N)/(0.0030 m²) = 40000 Pa, or 40 kPa. The absolute pressure is 102 + 40 = 142 kPa.')],
       'Removing the load would bring a freely moving massless piston to atmospheric pressure.',[[40,'That is the pressure difference across the piston.']])
   ],
   assignment:assignment('Audit the log from a filling station','A rigid 24 L vessel initially contains 0.040 kg of air at 45 kPa gauge. After filling and settling it holds 0.100 kg at 260 kPa gauge. A local barometer reads 98 kPa throughout. The valve is shut at both recorded states. Assume well-mixed equilibrium at the endpoints and no outlet or leaks.',

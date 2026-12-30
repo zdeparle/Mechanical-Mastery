@@ -49,7 +49,7 @@ export default {
       t('The credited service is 60 + 70 = 130 MWh. Divide by 200 to get 65%.')],
       'Unused recovery does not replace an external service.',[[80,'The user could accept only 70 MWh of the recovered heat.']]),
     num('Two one-hour periods each offer 40 kW of eligible heat. Loads are 70 and 10 kW. No store or thermal export exists. Find total backup heat delivered.','Backup heat','kWh',30,.01,'Apply the demand ceiling in each hour.',[
-      t('The first hour needs 70 − 40 = 30 kWh more. The second needs none.')],
+      t('The first-hour shortfall is 70 − 40 = 30 kW. Over one hour the backup delivers 30 kWh. The second hour needs none.')],
       'The second hour’s surplus cannot meet the earlier deficit.',[[0,'Summing before matching loses the time of delivery.']]),
     num('A reference generator converts fuel to delivered electricity at 0.40 efficiency and a separate boiler supplies useful heat at 0.80 efficiency. Find the fuel energy for 32 MWh electricity plus 32 MWh useful heat.','Fuel','MWh',120,.01,'Divide each service by its own efficiency.',[
       t('Electricity requires 80 MWh fuel. Heat requires 40 MWh. Total input is 120 MWh.')],

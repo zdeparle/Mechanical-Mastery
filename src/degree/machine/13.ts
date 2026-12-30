@@ -74,7 +74,7 @@ export default {
       ],prompt:'Plan an all-success demonstration for a one-sided 95% lower confidence bound of at least 0.90. How many independent complete unit missions are needed under the binomial model?',hint:'Use a tail probability of 0.05. Check the two integers adjacent to the logarithmic result.',
       solution:[
         {text:'Solve 0.90ⁿ ≤ 0.05. The logarithmic ratio is about 28.43.'},
-        {text:'Round upward to 29 independent missions with zero failures.'},
+        {text:'Round up to 29 missions. They must be independent, and all 29 must succeed.'},
       ],check:'The probabilities at 28 and 29 are about 0.0523 and 0.0471, respectively.'},{count:['mission','missions','trial','trials','success','successes','unit mission','unit missions','complete unit missions']}),
     {kind:'number',label:'Largest acceptable reading magnitude',unit:'μm',value:72,abs:0,context:'length limit',slips:[
         {value:88,feedback:'That outer reading can include an actual magnitude of 96 μm.'},

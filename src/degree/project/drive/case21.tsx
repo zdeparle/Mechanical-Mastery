@@ -29,6 +29,10 @@ export default {
     ],1,"Write down the success event for the assembly.",
     [t("Independence gives 0.90 × 0.90. Common debris, heat or installation errors would require a different dependence model.")],
     "Keep individual component reliability separate from a system claim."),
+  response:[
+    "For example, 900 rpm for 20 minutes is 18,000 turns. Ten such runs give 180,000 turns in 3⅓ operating hours. Record each run’s speed and equivalent bearing load. Count idle time separately.",
+    "A short run may reveal a mounting fault. It gives little evidence about the lower tail of a fatigue-life distribution. A scanner that repeatedly reverses over a short arc can also exercise a different contact region from continuous full rotations.",
+  ],
   record:"Record the assumed duty in turns and hours. Explain which effects the simulated qualification run cannot reproduce.",
   diagram:drawing("Continuous rotation on the test fixture",
     "A single radial test bearing sees a steady equivalent 0.60 kN load. The shaft rotates at 400 rpm. The rating C is 2.4 kN.",222,<>

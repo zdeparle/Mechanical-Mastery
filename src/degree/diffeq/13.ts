@@ -104,7 +104,7 @@ export default {
       check: 'The initial midpoint slope in time is 0.01π²(−30 + 54) K/s, which is positive.',
     },
     {
-      title: 'Insulated ends preserve the average',
+      title: 'The long-time state of an insulated rod',
       prompt:
         'Both ends are insulated. Initially the temperature in °C is 40 + 12 cos(πx/L) − 4 cos(2πx/L). Find the long-time state and compare the decay rates.',
       steps: [

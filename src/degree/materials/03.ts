@@ -46,14 +46,14 @@ export default {
   ],
   practice:[
     num('A region has 2.00 × 10⁸ normal lattice sites and 5000 vacancies. Report vacant sites as a fraction of all normal sites.','Vacant fraction','',2.5e-5,1e-8,'The denominator includes both empty and occupied sites.',[
-      t('5000/(2.00 × 10⁸) = 2.50 × 10⁻⁵.')],
+      t('The site count already includes the vacancies. Divide 5000 by 2.00 × 10⁸ to obtain a vacant fraction of 0.0000250.')],
       'This corresponds to 25 parts per million.'),
     decide('Solute atoms replace some host atoms on the ordinary lattice. What kind of defect does this describe?',[
       ['A vacant lattice site','The site contains an atom.'],['A substitutional atom','The site remains occupied by a different species.'],['An interstitial atom','That would require a location between ordinary sites.']],1,'Decide whether the solute occupies an existing site.',[
       t('One solute takes the place of one host on the normal sublattice. It is substitutional.')],
       'Mass fraction alone cannot establish site occupancy.'),
     num('A dilute model has A = 1 and Hf/kB = 9000 K. Find equilibrium vacant fraction at 1000 K.','Vacant fraction','',Math.exp(-9),3e-7,'Use absolute temperature in the exponential.',[
-      t('The exponent is −9. The fraction is 1.2341 × 10⁻⁴.')],
+      t('Dividing Hf/kB by the absolute temperature gives 9000/1000 = 9. With A = 1 the equilibrium fraction is exp(−9) ≈ 0.00012341.')],
       'The result must be a small positive number.'),
     num('In a periodic cubic-grain model, reduce edge length from 60 μm to 15 μm at fixed specimen volume. Find new internal area divided by initial internal area.','Area ratio','',4,.001,'Count each shared face once and compare 3/d.',[
       t('The ratio is (3/15)/(3/60) = 4.')],

@@ -55,7 +55,7 @@ export default {
   ],
   practice:[
     num('An isolated assembly has a combined surroundings capacity of 640 J/K. A reaction lowers the surroundings temperature by 1.50 K. Find the signed heat received by the reaction.','Reaction heat','J',960,1,'Find the surroundings heat before reversing the sign.',[
-      t('The surroundings lose 640 × 1.50 = 960 J. The reaction receives +960 J.')],
+      t('With the bath and vessel included in the stated heat capacity, the surroundings exchange 640 × (−1.50) = −960 J. Isolation gives the reaction the opposite heat, +960 J.')],
       'A cooling bath can supply heat to an endothermic process.',[[-960,'This is the transfer into the surroundings.']]),
     decide('A rigid, closed reaction cell has no work mode other than possible pressure–volume work. Changes in bulk kinetic and gravitational energy are negligible. What equals its net heat input?',[
       ['Change in internal energy','The fixed volume removes boundary work.'],['Change in enthalpy','Pressure can change even at constant volume.'],['Zero regardless of the reaction','A rigid boundary can conduct heat.']],0,'Identify each work term in the first law.',[

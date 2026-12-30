@@ -9,7 +9,7 @@ export default [
     "end": 6,
     "viewer": 27,
     "focus": "Follow the change from a request to a specification someone can test. Decide which operating conditions must travel with a drawing.",
-    "ask": "A camera must stay within 0.10 mm of a target under a 20 N side force at the lens. A bracket test applies 20 N at the foot and records 0.06 mm of foot movement. The lens sits 150 mm above the foot. Does that test establish compliance?",
+    "ask": "A camera’s lens center must stay within 0.10 mm of a fixed target under a horizontal 20 N load there. A test applies the same load at the bracket foot, 150 mm directly below the lens, and records 0.06 mm of foot movement. Does the test establish compliance?",
     "explain": "The force at the lens adds a 20 × 0.15 = 3 N·m moment about the foot that the test omits. It also matters where displacement is measured because rotation moves the lens. Apply the specified force at lens height and measure target-relative lens motion."
   },
   {
@@ -31,8 +31,8 @@ export default [
     "end": 7,
     "viewer": 32,
     "focus": "Borrow the imaginary cut used to expose internal forces. For a section drawing, trace exactly which material the cutting plane intersects.",
-    "ask": "A solid plate is 12 mm thick. Two coaxial flat-bottom pockets are cut from opposite faces to depths 5 and 6 mm. In a section through their common axis, should the drafter show a clear passage between them?",
-    "explain": "The opposing depths leave 12 − 5 − 6 = 1 mm of material. The section must show a hatched web across the common footprint. Matching circles in the two face views alone cannot establish a through hole."
+    "ask": "A 44 mm wide plate has a centered slot 10 mm wide through its thickness. The slot starts at the near edge and ends 26 mm into the plate. A transverse section is taken 20 mm from the near edge, looking farther into the plate. The back of the slot is visible. Should hatching cross the opening?",
+    "explain": "No. The plane cuts two strips, each (44 − 10)/2 = 17 mm wide. The solid face 6 mm behind the plane can appear in the view but contributes no cut material. Moving the section to 30 mm from the near edge would give an unbroken 44 mm cut."
   },
   {
     "week": "04",
@@ -42,7 +42,7 @@ export default [
     "end": 29,
     "viewer": 50,
     "focus": "Find the dimension in a chain that absorbs the sum of the individual variations. Check both ends of its allowed range.",
-    "ask": "A rail has four consecutive pitches of 25.00 ± 0.03 mm. The first-to-last span must stay within 100.00 ± 0.08 mm. If all pitch errors may align, what equal symmetric pitch tolerance would just guarantee the span?",
+    "ask": "Five successive hole centers on a rail define four pitches, each currently 25.00 ± 0.03 mm. The span from the first center to the fifth must stay within 100.00 ± 0.08 mm. If errors may align, what is the largest equal symmetric pitch tolerance that guarantees that span?",
     "explain": "Four positive errors can add to 0.12 mm, and four negative errors produce the opposite extreme. Dividing the permitted 0.08 mm among four pitches gives ±0.02 mm each. A direct span requirement could instead control the assembled function."
   },
   {
@@ -97,7 +97,7 @@ export default [
     "end": 28,
     "viewer": 49,
     "focus": "Follow a redundant drawing dimension into a parametric sketch. Decide which dimensions should drive the geometry and which should merely report it.",
-    "ask": "Two equal end margins and one central slot span a bar. Width is driven at 60 mm, slot length at 42 mm and each equal margin at 9 mm. The slot must stay centered and 42 mm long when width changes to 64 mm. Which dimension should become a reference?",
+    "ask": "A bar of width W has a centered slot of length L with equal end margins m. Its sketch lists W = 60 mm, L = 42 mm and m = 9 mm as driving dimensions. W will increase to 64 mm while L must stay 42 mm. Which variable should become a reference?",
     "explain": "Leave width and slot length driving the sketch and enforce equality of the margins. Report the margin as a reference, which becomes (64 − 42)/2 = 11 mm. Holding it at 9 mm would conflict with the new width."
   },
   {
@@ -141,7 +141,7 @@ export default [
     "end": 1001,
     "viewer": 1022,
     "focus": "Inspect what the indicator measures during a rotation and what stays fixed when it moves to a second axial station.",
-    "ask": "On a shaft, an indicator referenced to the specified datum axis reads 0.00 to 0.02 mm at one station and 0.06 to 0.07 mm at another, with a common zero. Are those two stations enough to reject a total runout limit of 0.05 mm?",
+    "ask": "A cylindrical shaft surface has a total radial runout limit of 0.05 mm. An ideal indicator reads 0.00 to 0.02 mm during a full rotation at one station and 0.06 to 0.07 mm at another. Both scans use one zero and the specified datum axis. Do those readings suffice for rejection?",
     "explain": "The readings already span 0.07 mm across the surface, so the limit fails. Rezeroing at each station would hide that difference. Two stations can reveal a violation even though they could never certify the entire surface."
   },
   {
@@ -151,8 +151,8 @@ export default [
     "page": 1004,
     "end": 1005,
     "viewer": 1025,
-    "focus": "Separate control of a feature’s size from control of where the assembly will find it. Look for both in a release review.",
-    "ask": "A camera slides against a stop and looks through a circular port of diameter at least 14 mm. Its round beam has diameter 12 mm with its center fixed relative to the stop. In the same plane, can a port-center error as large as 1.2 mm guarantee an unclipped beam?",
-    "explain": "The smallest port leaves only (14 − 12)/2 = 1 mm of radial margin. At 1.2 mm offset the beam could extend 0.2 mm beyond the rim. Release requires tighter location relative to the seating references or a larger minimum port."
+    "focus": "When two locations refer to the same stop, separate motion of that reference from relative motion of the features it locates.",
+    "ask": "A camera projects a 12 mm diameter circular beam through a 14 mm diameter port. In the port plane the centers have equal heights and lie 40.60 and 40.00 mm from the same stop, respectively. The only uncertainty is a shared horizontal shift of that stop by up to 1.2 mm. Is the beam guaranteed clear?",
+    "explain": "The stop moves both centers by the same amount. Their separation remains 0.60 mm, below the available radial margin of (14 − 12)/2 = 1.00 mm. The worst edge gap is 0.40 mm. An independent motion of the port relative to the stop would require a separate allowance."
   }
 ] satisfies ReadingCheck[]

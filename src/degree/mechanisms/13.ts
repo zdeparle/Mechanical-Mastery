@@ -72,7 +72,7 @@ export default {
       ],prompt:'One repeated operating block has 4 h at 200 rpm with high load and 1 h at 800 rpm with light load. Find the percentage of revolutions under high load.',hint:'Multiply speed by duration in each interval before forming the share.',
       solution:[
         {text:'The high-load interval gives 4(60)(200) = 48000 revolutions.'},
-        {text:'The light-load interval also gives 48000 revolutions. Half the rolling exposure is at high load.'},
+        {text:'The light-load interval also gives 48000 revolutions. The high-load share is 48000/96000 = 0.50, or 50%.'},
       ],check:'This does not imply equal fatigue damage because the loads differ.'},
     {kind:'choice',correct:1,options:[
         {text:'Subtract equivalent revolutions as recovery during the stop.',feedback:'The assumed damage sum has no recovery term.'},

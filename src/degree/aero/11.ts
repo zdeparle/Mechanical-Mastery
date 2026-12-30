@@ -40,7 +40,7 @@ export default {
       t('Sound speed is √(1.4 × 287 × 300) ≈ 347.19 m/s. Stream speed is about 173.59 m/s.')],
       'Substituting the total temperature in the sound speed would overestimate U.'),
     ex('Estimate a low-speed measurement floor','A pressure transducer has a bounded zero error of ±2 Pa. Assume density is exact and incompressibility adequate. Compare fractional speed errors at 50 and 500 Pa signals.',[
-      t('Differentiating the square root gives a fractional speed bound of about half the fractional pressure bound.'),
+      t('Speed scales with the square root of dynamic pressure. For small errors the fractional speed change is approximately half the fractional pressure change. The exact error can exceed this linear estimate.'),
       t('At 50 Pa the first-order estimate is 2%. At 500 Pa it is 0.2%.')],
       'At a true signal of 50 Pa the exact range runs from √(48/50) − 1 to √(52/50) − 1, about −2.02% to +1.98%. The first-order ±2% estimate would miss the negative extreme.')
   ],
@@ -49,7 +49,7 @@ export default {
       t('The rise is 256 × 0.2 × 0.50² = 12.8 K.')],
       'The absolute stagnation temperature would be 268.8 K.',[[268.8,'The question asks for a rise above the static value.']]),
     num('Air with γ = 1.4 is at 100 kPa absolute and M = 0.50. Find dynamic pressure in pascals.','Dynamic pressure','Pa',17500,.01,'Use γ p M²/2 with p in Pa.',[
-      t('Dynamic pressure is 0.7 × 100,000 × 0.25 = 17,500 Pa.')],
+      t('Use the absolute pressure of 100 kPa. Dynamic pressure is 0.7 × 100 × 0.25 = 17.5 kPa, or 17500 Pa.')],
       'An isentropic probe would measure a different pressure difference.',[[18621.2638,'That is the ideal impact pressure.']]),
     decide('Two transducers have gauge readings of 20 kPa at the total port and 0 kPa at the static port relative to a 100 kPa atmosphere. Which ratio belongs in the ideal Mach calculation?',[
       ['20 divided by zero.','The gauge reference is not a vacuum.'],['120 divided by 100.','The absolute total and static pressures are 120 and 100 kPa.'],['20 divided by 100.','This ratio represents the pressure increment divided by static pressure.']],1,'Reconstruct absolute pressure at both ports before taking a ratio.',[

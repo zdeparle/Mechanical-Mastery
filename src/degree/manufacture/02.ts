@@ -80,7 +80,11 @@ export default {
         {text:'Volume increases by eight and area by four, so their ratio doubles.'},
         {text:'Squaring the modulus ratio multiplies 6 min by four, giving 24 min.'},
       ],check:'The units of B cancel between the two tests.'},
-    {kind:'number',label:'Minimum reservoir modulus',unit:'cm',value:1.2,abs:0.001,slips:[
+    {kind:'number',label:'Minimum reservoir modulus',unit:'cm',value:1.2,abs:0,context:'length limit',
+      limitFeedback:{
+        below:"For a positive modulus this small, the feeder would freeze too soon. Square the ratio of the two moduli and compare it with the required time ratio.",
+        above:"The feeder would stay liquid longer than required. Find the positive modulus that gives exactly the specified freezing time ratio."
+      },slips:[
         {value:1.44,feedback:'This applies the time multiplier directly to a length.'},
       ],prompt:'A hot spot has a modulus of 1.00 cm. A bare feeder must freeze no sooner than 1.44 times the hot spot time. Find its minimum modulus for common B and exponent 2.',hint:'Undo the power on the ratio of freezing times.',
       solution:[

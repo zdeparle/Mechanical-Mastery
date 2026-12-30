@@ -34,7 +34,7 @@ export default {
       ]},
   ],
   worked:[
-    {title:'Separate pulley force, shaft torque and bearing load',prompt:'Two parallel belt spans pull a driven pulley in the same general direction with a combined 500 N. During acceleration the carriage needs a 100 N difference. The pulley has radius 30 mm and inertia 0.002 kg·m². Find the span forces and shaft torque for angular acceleration 150 rad/s².',
+    {title:'Separate pulley force, shaft torque and bearing load',prompt:'Two parallel belt spans pull a motor-driven pulley toward the same side with a combined 500 N. The pulley drives a carriage that needs a 100 N tension difference during acceleration. Pulley radius is 30 mm and inertia is 0.002 kg·m². Find the span forces and the required shaft torque for angular acceleration 150 rad/s². Neglect bearing drag.',
       steps:[
         {text:'Solve the sum and difference equations. The tight and slack sides carry 300 and 200 N.'},
         {text:'The belt consumes 100(0.030) = 3.0 N·m. An additional 0.002(150) = 0.30 N·m accelerates the pulley, giving 3.30 N·m total.'},

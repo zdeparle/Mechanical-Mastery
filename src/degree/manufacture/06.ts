@@ -82,7 +82,7 @@ print(records)`,output:'[(18.0, 0.08), (15.0, 0.08), (15.0, 0.06)]',explain:'All
       ],prompt:'A blind-hole print requires 18 mm of full cylindrical depth. A drill with a 120 degree included conical point and diameter 10 mm stops with its tip 18 mm below the face. What can you conclude if no other process follows?',hint:'Locate the cutting corners relative to the deepest point.',
       solution:[
         {text:'The tip defines the deepest location but the outside corners define the end of the cylindrical wall.'},
-        {text:'For a conical point shorter than the drilled depth, subtract its height from the tip depth. A 90 degree included point would have height equal to one radius. Other angles give different heights. Deeper tip travel also changes the remaining bottom thickness.'},
+        {text:'With a 120° included angle, the cone has a 60° half angle. Its height is 5/tan 60° ≈ 2.89 mm. A tip depth of 18 mm leaves only about 15.11 mm at full diameter, short by the point height. Check the remaining bottom thickness before changing tip travel.'},
       ],check:'For a perfectly flat-bottom tool, ideal point height tends to zero and this distinction disappears.'},
     {kind:'number',label:'Feed travel time',unit:'s',value:6,abs:0.01,slips:[
         {value:4.5,feedback:'The tip would emerge, but the full circumference would still be inside the material.'},

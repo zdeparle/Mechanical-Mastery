@@ -6,7 +6,7 @@ export default {
   goal:"Estimate elastic modulus using a local extension and reject a contaminated displacement measurement.",
   reading:shigley("2–1",42,44,"Identify the gauge length used to calculate strain and the original area used for engineering stress. Compare those quantities with a machine crosshead reading."),
   lesson:section("Is the specimen soft or is the fixture moving?",
-    t("The scanner team uses a thin tie bar to calibrate the force channel in a simulated fixture. A displacement transducer measures motion between two marks on the bar. A second transducer spans the grips as well."),
+    t("The scanner team checks a simulated tie bar with a calibrated force reference. One displacement transducer reads the change in distance between two gauge marks. A second spans the grips as well. Which reading belongs in the material test?"),
     t("In a uniform uniaxial elastic region, the slope of stress against strain is the tensile modulus E. With original area A and gauge length L, use the change in force and local extension over the same interval.","E=\\frac{\\Delta F/A}{\\Delta\\ell/L}"),
     t("Grip seating and frame compliance add motion to the second transducer. Substituting that larger displacement would make the material appear softer. A stronger alloy may still have the same elastic slope.")),
   worked:example("Recover fixture compliance",
@@ -29,6 +29,10 @@ export default {
     ],1,"Write the elastic stiffness in terms of material and geometry.",
     [t("The slope of the linear load-extension curve is fixed by the modulus, cross section and gauge length. A change in yield strength alone does not change that slope.")],
     "Compare both stiffness and onset of permanent deformation when a material changes."),
+  response:[
+    "I mark both ends of the gauge length directly on the specimen. A local extensometer reads motion between those marks. A crosshead encoder spans a longer path and can include the grips, frame and parts of the specimen outside the gauge length.",
+    "At the same force, subtract local extension from crosshead travel. The difference measures motion outside the gauge length. A reference test is useful only when it includes the same fixtures and load path. A reference bar can stretch too, so subtract its own extension before assigning a compliance to the rig.",
+  ],
   record:"Identify which distance the calibration transducer spans and whether the reference includes grip compliance.",
   diagram:drawing("Two ways to measure elongation",
     "Grips hold a dog-bone coupon in tension. Local gauge marks are 120 mm apart. Local extension is 12 micrometers and grip separation changes by 18 micrometers.",213,<>

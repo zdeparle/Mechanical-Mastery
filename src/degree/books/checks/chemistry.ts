@@ -8,9 +8,9 @@ export default [
     "page": 19,
     "end": 19,
     "viewer": 47,
-    "focus": "Separate a mole of formula units from a mole of atoms of one constituent. Keep the counted entity attached to each mass conversion.",
-    "ask": "An inventory requires 0.30 mol of aluminum atoms bound in an oxide. Does a 17.0 g batch of pure Al₂O₃ meet the requirement if its molar mass is 102 g/mol?",
-    "explain": "The batch contains 17/102 = 1/6 mol of oxide formula units. Each contains two aluminum atoms, so the inventory is 1/3 mol of aluminum atoms. This exceeds the requested 0.30 mol."
+    "focus": "Keep the element name attached to each mole count. Independent measurements in grams and moles can test one formula.",
+    "ask": "Two records describe the same pure Al₂O₃ sample. One lists 0.30 mol of oxygen atoms and the other 8.1 g of aluminum. Taking the molar mass of aluminum as 27 g/mol, can both be correct?",
+    "explain": "The oxygen count corresponds to 0.30/3 = 0.10 mol of oxide formula units. That requires 0.20 mol of aluminum atoms, or 5.4 g. The second record implies 0.30 mol of aluminum atoms, so the two reports cannot describe this same pure oxide."
   },
   {
     "week": "02",
@@ -30,9 +30,9 @@ export default [
     "page": 38,
     "end": 38,
     "viewer": 66,
-    "focus": "Look for asymmetry in the charge distribution of the entire molecule. Individual bond dipoles have directions.",
-    "ask": "A molecular model has three coplanar bond dipoles pointing outward 120° apart. Two have magnitude 1.0 D and one has magnitude 1.4 D. With no other contributions, does the model predict a permanent dipole?",
-    "explain": "Three equal 1.0 D vectors would close a triangle. The extra 0.4 D on the stronger bond remains as the net dipole along that bond. The geometry alone cannot make unequal contributions cancel here."
+    "focus": "Separate the dipole of one molecule from the average dipole of a group. Consider one molecule turning around without changing any bonds.",
+    "ask": "In a film model, each identical molecule has a permanent dipole of 2.0 D, where D denotes debye. Half point along +x and half along −x. Does a zero mean dipole prove the molecules are nonpolar, and what mean would a 60% to 40% split favoring +x give?",
+    "explain": "With equal populations the opposite vectors cancel in the average while each molecule retains its own dipole. Reorientation changes that balance. With the new split the mean x component is 0.60(2.0) − 0.40(2.0) = +0.40 D per molecule."
   },
   {
     "week": "04",
@@ -63,9 +63,9 @@ export default [
     "page": 512,
     "end": 512,
     "viewer": 526,
-    "focus": "Keep the reference state attached to a formation enthalpy. When two phases share a formula, their enthalpies can still differ.",
-    "ask": "At the reference temperature and pressure a compound has formation enthalpies −180 kJ/mol as liquid and −148 kJ/mol as vapor. A reaction producing 0.50 mol was calculated with liquid product. How must its enthalpy change be corrected if vapor actually leaves at the same conditions?",
-    "explain": "The vapor lies 32 kJ/mol above the liquid on the common reference scale. Add 0.50 × 32 = 16 kJ to the calculated reaction enthalpy. For an exothermic run this means less heat available to transfer out."
+    "focus": "Follow the reference chosen for each element through a balanced reaction. Find the terms that cancel under a common change of energy zero.",
+    "ask": "For the conversion 2XY → X₂Y₂ at one temperature and pressure, a ledger puts XY at −23 kJ/mol and X₂Y₂ at −78 kJ/mol on a common enthalpy scale. Another ledger shifts each entry up by 6 kJ per mole of Y atoms in that species. Does this change the enthalpy of the conversion?",
+    "explain": "The first ledger gives −78 − 2(−23) = −32 kJ per mole of reaction. The second uses −17 for XY and −66 kJ/mol for X₂Y₂, giving −66 − 2(−17) = −32 kJ again. The number of Y atoms is conserved, so both sides acquire the same shift."
   },
   {
     "week": "07",
@@ -108,7 +108,7 @@ export default [
     "end": 563,
     "viewer": 576,
     "focus": "Separate the pressure powers in an equilibrium expression from the total number of gas molecules. An unchanged total pressure need not imply equilibrium.",
-    "ask": "The ideal gas reaction A + B ⇌ 2C is at equilibrium. At constant volume and temperature, a separator removes half the B and replaces it with an equal number of inert molecules. Which way does reaction then proceed?",
+    "ask": "The ideal gas reaction A + B ⇌ 2C is at equilibrium with all three species present. At fixed volume and temperature, half the B is replaced by an equal number of inert molecules before any appreciable reaction. Which way does the net reaction then proceed?",
     "explain": "The total pressure is unchanged, but the partial pressure of B falls by half. The quotient pC²/(pA pB) doubles to 2K. Net reaction consumes C and replenishes A and B."
   },
   {
@@ -141,7 +141,7 @@ export default [
     "end": 714,
     "viewer": 742,
     "focus": "Connect oxidation and reduction by the total number of electrons transferred. Avoid assuming equal numbers of ions on each side.",
-    "ask": "A corrosion model has only two half-reactions. Each metal atom lost yields three electrons, while each dissolved ion reduced consumes two. A record shows 0.40 mmol of metal lost and 0.50 mmol of ions reduced. Is that consistent with no charge accumulation?",
+    "ask": "An electrically isolated corrosion model has just two half-reactions. Each metal atom lost yields three electrons and each dissolved ion reduced consumes two. In one interval 0.40 mmol of metal is lost and 0.50 mmol of ions are reduced. Is this consistent with no charge accumulation?",
     "explain": "Oxidation releases 1.20 mmol of electrons, while reduction consumes only 1.00 mmol. The model needs 0.60 mmol of reduced ions to account for all the electrons. One reading or the two-reaction assumption needs another look."
   },
   {

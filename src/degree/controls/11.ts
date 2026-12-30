@@ -157,7 +157,7 @@ print(round(p, 3), round(v, 3))`,
       hint: 'Multiply the row C by A before stacking it beneath C.',
       solution: [
         {
-          text: 'The product CA is [0,1]. The two rows of the observability matrix are independent, giving rank two.',
+          text: 'Stack C = [1,0] over CA = [0,1]. This gives the two-by-two identity matrix, so the observability rank is 2.',
         },
       ],
       check:

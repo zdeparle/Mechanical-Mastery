@@ -47,7 +47,7 @@ print(out_j, in_j, round(100*out_j/in_j, 2))`,'300.0 410.0 73.17','Output areas 
       t('Both integrated energies and their difference are 1.02 times the correct values because every strip width gained the same factor.'),
       t('The ratio cancels the common factor exactly. A time shift on only the torque channel is a different error and may distort each product.')],
       'An efficiency comparison cannot independently validate the time scale.'),
-    ex('Account for a run-down','A rotor of inertia 0.04 kg·m² slows from 100 to 50 rad/s over a test. The electrical port supplies 500 J and the load receives 600 J. Assume no other mechanical storage or port.',[
+    ex('Account for a run-down','A rotor of inertia 0.04 kg·m² slows from 100 to 50 rad/s over a test. The electrical port supplies 500 J and the load receives 600 J. Assume no other mechanical storage or port. Does the measured output violate energy conservation? Account for the difference.',[
       t('The rotor energy change is 0.5 × 0.04 × (50² − 100²) = −150 J. The rotor releases energy while slowing.'),
       t('The energy available for heating or transfer to the surroundings is 500 − 600 − (−150) = 50 J.')],
       'The raw output-to-input ratio is 120%. The endpoints do not represent a complete repeated cycle.')

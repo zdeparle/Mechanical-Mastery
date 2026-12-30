@@ -50,7 +50,7 @@ export default {
   worked:[
     {title:'The brief message that saturates a line',prompt:'A position source produces 12-byte packets at 1 kHz. The line uses 115,200 baud, 8N1 and one bit per symbol. Transmission is continuous with no added gaps. Can every packet arrive before the next is generated?',
       steps:[
-        {text:'Each frame consumes 120 line bits. Its wire time is about 1.042 ms, already longer than the 1 ms generation interval.'},
+        {text:'With 8N1 each byte needs a start bit, eight data bits and one stop bit. The 12-byte packet occupies 120 line bits. Its wire time is about 1.042 ms, already longer than the 1 ms generation interval.'},
         {text:'The generation demand is 120,000 bits per second. A fully occupied line carries at most 960 complete packets per second in the long-run average.'},
         {text:'The backlog grows by about 40 packets each second until some queue overflows or production is limited.'},
       ],check:'Counting only eight payload bits per byte predicts 96,000 bits per second and would miss the overload entirely.'},

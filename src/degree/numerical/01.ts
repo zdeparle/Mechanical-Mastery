@@ -208,7 +208,7 @@ print(a, b)`,
       prompt: 'For f(x) = √x at x = 4, find the local relative condition number.',
       hint: 'Compare a fractional output change with a fractional input change.',
       solution: [
-        { text: 'The derivative is 1/(2√x) = 1/4 here. The condition number is |4·(1/4)/2| = 1/2.' },
+        { text: 'The derivative is 1/(2√x) = 1/4 here. The relative condition number is |4·(1/4)/2| = 1/2 = 0.5.' },
       ],
       check: 'A small 1% increase in the input produces about a 0.5% increase in its square root.',
     },

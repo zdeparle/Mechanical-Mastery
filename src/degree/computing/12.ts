@@ -65,13 +65,13 @@ print(round(t + h*fraction, 5))`,'0.23125','This removes a delay due to reportin
       t('The multiplier 1 − 6/4 = −0.5 gives −6 K after one step and +3 K after two.'),
       t('The magnitude decays, but a body governed solely by this first-order model cannot cool through ambient and return.')],
       'Stability alone is a weak test of physical accuracy.'),
-    ex('Refine a stopping prediction','For dω/dt = −ω with time in seconds and initial speed 10 rad/s, compare step sizes of 0.5 and 0.25 s at t = 1 s.',[
+    ex('Refine a speed prediction','For dω/dt = −ω with time in seconds and initial speed 10 rad/s, compare step sizes of 0.5 and 0.25 s at t = 1 s.',[
       t('Two half-second steps give 10(0.5)² = 2.5 rad/s. Four quarter-second steps give 10(0.75)⁴ ≈ 3.1641 rad/s.'),
       t('The exact value is 10/e ≈ 3.6788 rad/s. The errors shrink from 1.1788 to about 0.5147 rad/s.')],
       'Both approximations take the same total time, which is essential for this comparison.')
   ],
   practice:[
-    num('A first-order actuator has rate (8 − x)/0.4 in mm/s for x in mm. From x = 2 mm take one 0.1 s forward Euler step.','New position','mm',3.5,.001,'Multiply the initial rate by the time step.',[t('The rate is 15 mm/s. Add the 1.5 mm increment to 2 mm.')],'The position moved one quarter of the way to 8 mm.',[[1.5,'That is the increment alone.']]),
+    num('A first-order actuator has rate (8 − x)/0.4 in mm/s for x in mm. From x = 2 mm take one 0.1 s forward Euler step.','New position','mm',3.5,.001,'Multiply the initial rate by the time step.',[t('At the start of the step the rate is (8 − 2)/0.4 = 15 mm/s. Forward Euler holds that rate for 0.1 s, so the next position is 2 + 0.1(15) = 3.5 mm.')],'The position moved one quarter of the way to 8 mm.',[[1.5,'That is the increment alone.']]),
     num('A force rises from 14 to 26 N between 0.2 and 0.5 s. Estimate the time at 22 N using linear interpolation.','Time','s',.4,.0001,'Measure the fraction of the rise from the first reading.',[t('The fraction is 8/12. Add (8/12) × 0.3 s to 0.2 s to obtain 0.4 s.')],'The answer lies inside the reported step.'),
     decide('Forward Euler is applied to dy/dt = −y/τ with τ positive and step h = 2τ. Starting from a positive value, what happens in exact arithmetic?',[
       ['The state alternates between ±y₀.','The multiplier equals −1 on every step.'],['The state decays toward zero.','A multiplier with magnitude less than one would do that.'],['The first update reaches zero.','That would require h = τ.']],0,'Compute 1 − h/τ.',[t('At h = 2τ the multiplier lies exactly at the boundary of the decay interval.')],'The true viscous decay has no sign reversal.'),

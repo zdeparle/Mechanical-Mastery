@@ -40,7 +40,7 @@ export default {
   ],
   practice:[
     num('An ideal gas occupies 12.471 L at 300 K and 100 kPa absolute. Take R = 8.314 J/(mol·K). Find n.','Amount','mol',.5,.0005,'Pair litres with kilopascals.',[
-      t('Divide 1247.1 J by 2494.2 J/mol to get 0.500 mol.')],
+      t('Use 1 kPa·L = 1000 Pa × 0.001 m³ = 1 J. Hence pV = 1247.1 J. Divide by RT = 2494.2 J/mol to obtain 0.500 mol.')],
       'The implied molar volume is about 25 L/mol.'),
     num('A gauge reads −15 kPa relative to a local atmosphere of 96 kPa. Find absolute pressure.','Absolute pressure','kPa',81,.05,'Add the signed difference to the reference.',[
       t('The absolute pressure is 96 + (−15) = 81 kPa. Taking the magnitude of the gauge reading first would erase the direction of the pressure difference.')],

@@ -32,7 +32,7 @@ export default {
         {text:'Taking moments of that force already supplies the 72 N·m torque. Adding a same-sense couple at the center would double the applied torque.'},
         {text:'To shift the force to the shaft center, retain a parallel force there and add the 72 N·m couple once. Then add the actual opposing torque at the load station.'},
       ],check:'Both valid free bodies give the same resultant force and moment about any point. Compare these two invariants whenever loads are moved.'},
-    {title:'Choose which limit to revisit',prompt:'An ideal reducer has root utilization 0.82, contact-pressure utilization 0.93, shaft deflection utilization 0.81 and basic bearing life 1.40 times target. Applied torque increases by 15% at unchanged speeds and times. Use a ball-bearing exponent of three.',
+    {title:'Choose which limit to revisit',prompt:'An ideal reducer has root utilization 0.82, contact-pressure utilization 0.93, shaft deflection utilization 0.81 and basic bearing life 1.40 times target. Applied torque increases by 15% at unchanged speeds and times. Keep geometry and limits fixed. Assume all forces scale with torque and use a ball-bearing exponent of three. Which checks pass, and how must the bearing rating change to meet the life target?',
       steps:[
         {text:'Root and deflection utilizations rise to 0.943 and 0.932. Contact utilization rises to 0.93√1.15 ≈ 0.997. These three remain within unity.'},
         {text:'Bearing life relative to target falls to 1.40/1.15³ ≈ 0.921. The design no longer meets the bearing target.'},

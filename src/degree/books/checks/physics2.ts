@@ -9,7 +9,7 @@ export default [
     "end": 454,
     "viewer": 475,
     "focus": "Separate the field produced by the sources from the force reported by a test charge. Keep the test charge’s sign.",
-    "ask": "A probe carrying −2 nC feels a +6 µN force along x with the sources fixed. It is replaced at the same point by a +1 nC probe. Assuming neither disturbs the field, what signed x force should the replacement read?",
+    "ask": "A probe carrying −2 nC feels an electric force of +6 µN along x with the sources fixed. It is replaced at the same point by a +1 nC probe. Assuming neither disturbs the field, what signed x component of electric force should the replacement read?",
     "explain": "The field component is 6 µN divided by −2 nC, or −3000 N/C. The new probe reads −3 µN. The source field stays fixed while the force changes direction and magnitude."
   },
   {
@@ -74,8 +74,8 @@ export default [
     "page": 565,
     "end": 565,
     "viewer": 586,
-    "focus": "Keep track of both directions in the magnetic force rule for a wire. Reversing the source of the field is different from reversing the current in the wire.",
-    "ask": "A straight 50 mm segment carries 2 A along +x in a uniform 0.30 T field along +z. Both current and field reverse while their magnitudes stay fixed. What force acts on this segment afterward?",
+    "focus": "Follow the two directions in the wire-force rule. Compare reversing one factor with reversing both together.",
+    "ask": "A straight 50 mm segment carries 2 A along +x in a uniform 0.30 T field along +z in right-handed axes. Both current and field reverse while their magnitudes stay fixed. What magnetic force acts on this segment afterward?",
     "explain": "The perpendicular segment experiences 2 × 0.050 × 0.30 = 0.030 N. Initially +x crossed with +z points toward −y. Reversing both factors preserves that direction, so the force is still 0.030 N toward −y."
   },
   {
@@ -86,7 +86,7 @@ export default [
     "end": 572,
     "viewer": 593,
     "focus": "Identify the winding density in the long-solenoid field relation. The number of turns and the length can change together.",
-    "ask": "A long, tightly wound air-core sensor coil has 800 turns over 0.40 m. A replacement has 1200 turns over 0.50 m. At the same current and far from either end, does the replacement increase field magnitude by 50%?",
+    "ask": "Two long, tightly wound air-core coils carry the same nonzero steady current. One has 800 turns over 0.40 m and its replacement has 1200 turns over 0.50 m. In the long-solenoid approximation, does the interior field magnitude far from the ends increase by 50%?",
     "explain": "The turn densities are 2000 and 2400 turns/m. The ideal field is proportional to this density at fixed current, giving a factor of 1.20. The field increases by only 20%."
   },
   {
@@ -96,9 +96,9 @@ export default [
     "page": 592,
     "end": 592,
     "viewer": 613,
-    "focus": "Distinguish the flux through a single loop from the total flux linkage reported for a winding.",
-    "ask": "A 200-turn pickup trace is labeled total flux linkage. It rises linearly from 1 to 4 mWb·turn in 6 ms. With positive emf defined by the right-hand circulation for positive flux, what signed emf belongs on the trace?",
-    "explain": "The linkage already includes all turns. Faraday’s law gives −0.003/0.006 = −0.50 V. Multiplying by 200 again would count the winding twice."
+    "focus": "Distinguish flux through a single loop from flux linkage. Trace the winding direction as you add the contributions of several sections.",
+    "ask": "A 200-turn pickup has 120 turns in the chosen positive loop sense and 80 wound in reverse, all in series. With a common normal set by the right-hand rule for the positive turns, flux through each turn rises uniformly by 24 µWb in 8 ms. What is the signed emf along the winding?",
+    "explain": "The 80 reversed turns subtract, leaving an effective count of 120 − 80 = 40. The linkage change is 40 × 24 µWb = 960 µWb·turn. Faraday’s law gives −960 µWb·turn / 8 ms = −0.12 V. Counting every turn positively would overstate the magnitude fivefold."
   },
   {
     "week": "10",
@@ -119,7 +119,7 @@ export default [
     "end": 630,
     "viewer": 650,
     "focus": "Relate phase to the fraction of a wavelength spanned by a known separation along the propagation direction.",
-    "ask": "Two synchronized receivers lie 0.40 m apart along the path of a plane wave in vacuum. For frequency 375 MHz and wave speed 300,000,000 m/s, do they record the same signed electric field component when the upstream one sees its positive peak?",
+    "ask": "Two synchronized receivers with parallel, equally oriented axes lie 0.40 m apart along a sinusoidal plane wave traveling in vacuum at 300,000,000 m/s. Its frequency is 375 MHz. When the upstream receiver measures a positive peak of the electric field along its axis, what signed value occurs downstream?",
     "explain": "The wavelength is 0.80 m, so the separation is half a cycle. At that instant the downstream receiver sees the negative peak. A comparison of magnitudes alone would miss the phase reversal."
   },
   {
@@ -141,8 +141,8 @@ export default [
     "end": 700,
     "viewer": 721,
     "focus": "Notice what information a squared projection preserves. A reading of transmitted intensity may not uniquely fix the direction of polarization.",
-    "ask": "A lossless analyzer passes 75% of a linearly polarized beam. Is the incident polarization necessarily rotated +30° from its axis if signed angles are restricted to −90° through +90°?",
-    "explain": "Both +30° and −30° give cos²θ = 0.75. A second reading with the analyzer turned +30° would give full transmission for the first case and 25% for the second. The original reading alone cannot choose the sign."
+    "ask": "An ideal linear analyzer transmits half of a linearly polarized beam. Two candidate polarization angles relative to its axis are +45° and −45°. Can a second exposure of the unchanged incident beam distinguish them if the same analyzer is rotated by +45° in the same view?",
+    "explain": "Both candidates give cos²45° = 1/2 at first. The rotated axis is parallel to the +45° candidate and perpendicular to the −45° candidate. The new reading would be full transmission for the first and zero for the second."
   },
   {
     "week": "14",
@@ -151,8 +151,8 @@ export default [
     "page": 729,
     "end": 729,
     "viewer": 750,
-    "focus": "Compare the angular spacing of two sources with the diffraction limit set by a circular aperture. Keep image enlargement separate from physical resolution.",
-    "ask": "Two distant, equally bright, mutually incoherent point emitters are 50 µrad apart. A diffraction-limited camera has a circular 10 mm aperture and works at 500 nm. Under the Rayleigh criterion, could digital enlargement alone resolve the pair?",
-    "explain": "The minimum angular spacing is about 1.22 × 500 nm / 10 mm = 61 µrad. The pair falls inside that limit. Enlarging the sampled image cannot reduce the optical criterion."
+    "focus": "Compare the angular spacing of two sources with the circular-aperture diffraction limit at each wavelength an instrument must resolve.",
+    "ask": "Two distant, equally bright, mutually incoherent point emitters are 70 µrad apart. A diffraction-limited camera with a 10 mm circular aperture records separate 450 and 650 nm images. An engineer tests only the mean wavelength of 550 nm. Does that certify both channels under the Rayleigh criterion?",
+    "explain": "The angular threshold 1.22λ/D is 67.1 µrad at 550 nm, so the mean-wavelength test passes. The actual thresholds are 54.9 µrad at 450 nm and 79.3 µrad at 650 nm. Only the shorter-wavelength image meets the criterion at 70 µrad."
   }
 ] satisfies ReadingCheck[]

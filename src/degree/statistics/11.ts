@@ -197,7 +197,7 @@ print(fit([0,1,2], [1,4,7]), fit([2,3,4], [1,4,7]))`,
       ],
       correct: 0,
       solution: [
-        { text: 'Use the prediction factor √(1 + h₀) under the independent constant-variance model.' },
+        { text: 'Let h₀ be the leverage at the prediction input and s the residual standard deviation. The fitted mean contributes variance s²h₀. An independent new reading adds s², giving prediction standard error s√(1 + h₀).' },
       ],
       check:
         'With many calibration points the individual prediction band still reflects one measurement’s scatter.',

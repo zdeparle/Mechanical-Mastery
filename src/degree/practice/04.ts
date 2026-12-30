@@ -191,7 +191,7 @@ print(capital)`,
       prompt:
         'A unit costs USD 5000, returns USD 1000 after three years and requires USD 800 per year-end. Find equivalent annual cost at 10% effective annually to cents.',
       hint: 'Discount salvage before annualizing the capital amount.',
-      solution: [{ text: 'Use (5000 − 1000/1.10³)·0.10/[1 − 1.10⁻³] + 800 ≈ USD 2508.46.' }],
+      solution: [{ text: 'Credit the resale at year three. The equivalent annual cost is (5000 − 1000/1.10³)·0.10/[1 − 1.10⁻³] + 800 ≈ USD 2508.46 per year.' }],
       check:
         'Recovering the USD 4000 difference plus annual interest of USD 100 on the terminal amount gives the same capital component.',
     },
@@ -239,7 +239,7 @@ print(capital)`,
       hint: 'Use the decomposition into recovery of lost value and interest on retained value.',
       solution: [
         {
-          text: 'There is no lost purchase value. Annual interest on the retained USD 6000 gives 0.08·6000 = USD 480.',
+          text: 'Resale recovers the full purchase price. Annual interest on the capital tied up gives 0.08 × 6000 = USD 480 per year.',
         },
       ],
       check: 'Discounting four USD 480 payments equals 6000 minus the discounted resale.',

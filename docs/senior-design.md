@@ -18,6 +18,10 @@ The examples, figures and problems use original scenarios. A trial dimension bel
 
 ## Keep the design record
 
+Before committing to a design, [trace the signal from the encoder](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone1/04#margin-note). Sketch where it measures rotation and mark where the nut drives the carriage. If the motor turns but the nut slips, which instrument would catch the error? Compare your answer with the reasoning beside the reading. Use the second margin field for the measurement you would add.
+
+Each of the 28 weeks offers this comparison for its own engineering decision. The reading note is a place to try an argument. Move a conclusion into the project notebook with the requirement, evidence and reason for accepting or rejecting the change.
+
 Your original predictions, forecasts and reports are searchable in the notebook and included in the personal text download. A forecast can be a draft until you open the next trial. The notebook then uses the text from the time of the reveal, even if another device still has an older draft.
 
 Use **Log this decision** in an assignment or open [the project notebook](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/senior-design). **Your work** is the same draft in both places. Record the revision, decision, assumptions and the observation that would change your mind. Link the entry to every requirement it affects. Search the weekly log for a rejected idea or failed trial. The eight investigation weeks also bring in the prediction and report from that investigation.

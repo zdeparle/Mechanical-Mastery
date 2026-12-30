@@ -41,7 +41,7 @@ export default {
       'At a still larger ratio the compression penalty grows faster than turbine work.'),
     ex('Estimate a hot-day derating','Use 500 kJ/kg turbine output, compressor rise factor (T₂ − T₁)/T₁ = 1.2 and cp = 1.00 kJ/(kg·K). Inlet temperature rises from 300 to 320 K. Original mass flow is 20 kg/s. Hold inlet pressure, volumetric flow, turbine work per kilogram and compressor rise factor fixed. Estimate the fractional change in net shaft power.',[
       t('Compressor work rises from 360 to 384 kJ/kg. Specific net work falls from 140 to 116 kJ/kg.'),
-      t('Flow becomes 20 × 300/320 = 18.75 kg/s. Shaft power falls from 2800 to 2175 kW, a drop of about 22.3%.')],
+      t('For ideal gas at fixed inlet pressure, density varies inversely with absolute temperature. At fixed volume flow, mass flow falls to 20 × 300/320 = 18.75 kg/s. Shaft power falls from 2800 to 2175 kW, a drop of about 22.3%.')],
       'This estimate holds the component behavior fixed. Check actual corrected map positions before extrapolating.')
   ],
   practice:[

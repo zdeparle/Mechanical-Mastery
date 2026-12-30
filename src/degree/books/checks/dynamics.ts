@@ -20,8 +20,8 @@ export default [
     "end": 920,
     "viewer": 954,
     "focus": "Separate the change in the magnitude of velocity from the change in its direction. Keep track of what happens when the path curvature changes abruptly.",
-    "ask": "A horizontal guide joins a straight segment tangentially to a 2 m radius arc. A 3 kg carriage crosses at 4 m/s with smooth speed history. Can a continuous net force vector carry it exactly along this ideal path?",
-    "explain": "Tangency keeps velocity continuous, but the normal acceleration changes from zero to 4²/2 = 8 m/s². The normal component of net force must jump by 24 N. A transition segment with gradually changing curvature could remove this demand."
+    "ask": "A 1.5 kg carriage travels at a steady 6 m/s on a level guide. The guide supplies all lateral force. Its signed normal force can change by at most 90 N/s. Can a 0.90 m transition connect a straight to a circular arc of radius 3 m without exceeding that limit?",
+    "explain": "On the straight the side force is zero. On the arc it must reach 1.5 × 6²/3 = 18 N. The proposed transition lasts only 0.15 s, allowing a change of at most 13.5 N. Even a uniform rise needs 0.20 s, or 1.2 m of travel."
   },
   {
     "week": "03",
@@ -32,7 +32,7 @@ export default [
     "viewer": 147,
     "focus": "Translate the equal-area construction into an instantaneous sweep rate. Separate the roles of radial and transverse velocity.",
     "ask": "A test particle moves under a central force about a fixed origin. At radius 0.80 m it has outward speed 3 m/s and transverse speed 2 m/s. Later its radius is 1.00 m and its total speed is reported as 1.50 m/s. Is that report possible?",
-    "explain": "The radius times transverse speed must stay at 1.60 m²/s, twice the swept area per second. At the second position the transverse component alone must be 1.60 m/s. No choice of radial velocity can reduce total speed below it."
+    "explain": "A central force has zero moment about the pole, so angular momentum per unit mass stays fixed. Its magnitude is radius times transverse speed, twice the area swept per second, here 1.60 m²/s. At 1.00 m the transverse component alone must be 1.60 m/s. No radial velocity can reduce the total speed to 1.50 m/s."
   },
   {
     "week": "04",
@@ -42,7 +42,7 @@ export default [
     "end": 160,
     "viewer": 181,
     "focus": "Mark where the resisting force enters the drive power. Compare instantaneous motor demand with the rate of change of kinetic energy.",
-    "ask": "A motor pulls a 5 kg trolley up to speed on a level track with a constant 20 N pull. Resistance in newtons is twice the speed in m/s. A report places the fastest increase of kinetic energy at the limiting speed. At what speed does it really occur?",
+    "ask": "A motor pulls a 5 kg trolley from rest on a level track with a constant 20 N pull. Resistance in newtons is twice the speed in m/s. A report places the fastest increase of kinetic energy at the limiting speed. At what speed does it really occur?",
     "explain": "With speed v in m/s the net power in watts is (20 − 2v)v = 50 − 2(v − 5)². It peaks at 50 W at 5 m/s. At the limiting 10 m/s the motor still supplies 200 W, all spent against resistance."
   },
   {
@@ -141,8 +141,8 @@ export default [
     "end": 75,
     "viewer": 94,
     "focus": "Reflect both inertia and spring stiffness through a lossless gear pair. Check which ratios survive the change of coordinate.",
-    "ask": "A rotor of inertia 0.12 kg·m² twists a grounded spring of stiffness 12 N·m/rad. A freely turning input shaft of negligible inertia turns three times as far as this rotor through ideal massless gears. Does describing the oscillation at the input triple its natural frequency?",
-    "explain": "Both stored energies involve the square of the output angle or its time derivative. The input therefore sees one ninth of both stiffness and inertia. The frequency remains √(12/0.12) = 10 rad/s, although the input angle swings three times as far."
+    "ask": "A spring of stiffness 9 N·m/rad restrains a rotor of inertia 0.18 kg·m². Through ideal massless gears an input shaft of negligible inertia turns three times as far as the rotor. Does measuring the motion at that shaft change the natural frequency as much as attaching a 0.020 kg·m² flywheel to it?",
+    "explain": "At the input both spring stiffness and rotor inertia divide by nine. Their ratio stays fixed, so observing that shaft alone leaves the frequency unchanged. Adding the flywheel doubles the input inertia from 0.020 to 0.040 kg·m² at the same stiffness. The frequency falls to 1/√2 of its original value."
   },
   {
     "week": "14",

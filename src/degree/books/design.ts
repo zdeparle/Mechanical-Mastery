@@ -27,7 +27,7 @@ export const driveList:Record<string,DriveReading[]>={
     {
       "week": "03",
       "title": "Recover drag from paired acceleration tests",
-      "record": "Explain how to tell a rise in cable drag from a heavier carriage using two synchronized force records.",
+      "record": "Compare two passes at the same station and forward speed, with accelerations +a and −a. Which combination of the pulls would change with added drag alone, and which with added mass alone?",
       "book": "shigley",
       "section": "3–1",
       "page": 94,
@@ -40,11 +40,11 @@ export const driveList:Record<string,DriveReading[]>={
       "title": "How far does one encoder edge move the nut?",
       "record": "Mark the encoder location on the drive drawing. Name the part of the motion chain that it leaves unobserved.",
       "book": "shigley",
-      "section": "8–2",
-      "page": 426,
-      "end": 427,
-      "viewer": 447,
-      "focus": "Follow one thread around a full revolution. The axial rise of that thread sets the advance per turn."
+      "section": "8–1",
+      "page": 422,
+      "end": 423,
+      "viewer": 443,
+      "focus": "Compare pitch and lead on a screw with two starts. Trace one thread for a full revolution before translating the encoder count into travel."
     },
     {
       "week": "05",
@@ -172,7 +172,7 @@ export const driveList:Record<string,DriveReading[]>={
     {
       "week": "02",
       "title": "A datum error grows with distance",
-      "record": "Show where the fixture contacts establish orientation. Report the uncertainty at the far mark in the same coordinate frame as the requirement.",
+      "record": "Two pads at 0 and 150 mm locate a rigid bar. At the 400 mm mark, bound the effect of pad-height errors that can each independently reach ±1 μm. Compare that bound with a common +1 μm zero shift.",
       "book": "shigley",
       "section": "20–3",
       "page": 983,
@@ -211,7 +211,7 @@ export const driveList:Record<string,DriveReading[]>={
       "page": 528,
       "end": 528,
       "viewer": 549,
-      "focus": "Check which coil diameter is measured to the wire center and which turns contribute elastic deformation. Apply the rate to a separate one-mass vibration model."
+      "focus": "Trace the active turns through the spring rate formula. Use the mean diameter D through the wire centers in the diagram, then apply the rate in the separate one-mass model."
     },
     {
       "week": "06",
@@ -293,7 +293,7 @@ export const driveList:Record<string,DriveReading[]>={
     {
       "week": "13",
       "title": "A spare key that seats but carries less load",
-      "record": "Put a minimum effective engagement on the spare-part inspection sheet and state the separate retention method.",
+      "record": "For a spare carrying 900 N tangentially, use a 5 mm width and 2 mm loaded height. The assigned limits are 12 MPa in average shear and 27 MPa in bearing. What minimum engagement is required, and which limit controls it? Specify axial retention separately.",
       "book": "shigley",
       "section": "7–7",
       "page": 401,

@@ -246,7 +246,7 @@ print(size(2), size(1))`,
       solution: [
         { text: 'The continuous requirement is [(1.645 + 1.282)·6/4]² ≈ 19.28. The minimum integer is 20.' },
       ],
-      check: 'A planned count must be rounded upward when a lower bound is strict between integers.',
+      check: 'With 19 observations the standardized shift is 4√19/6 ≈ 2.906, short of the required 2.927. With 20 it is about 2.981, so 20 is the first count that meets the power target.',
     },{count:['observation','observations','sample','samples']}),
   ],
   assignment: {

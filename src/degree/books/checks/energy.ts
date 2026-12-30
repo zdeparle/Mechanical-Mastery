@@ -9,7 +9,7 @@ export default [
     "end": 5,
     "viewer": 19,
     "focus": "Draw a boundary through the actual meters before comparing plant totals. An internal transfer can appear on two operators’ reports.",
-    "ask": "A mill’s turbine meter reads 720 kW gross. During an eight-hour run a plant meter records an average 640 kW exported to the mill after all local loads. The cooling crew reports using 320 kWh of that local electricity. How much electricity did the other plant loads use?",
+    "ask": "During one eight-hour run a power plant generates 720 kW gross on average and exports an average of 640 kW to a mill. With no other transfers, storage changes or distribution losses, how much local electricity remains for other plant loads after cooling uses 320 kWh?",
     "explain": "Gross production minus export is (720 − 640) × 8 = 640 kWh. The cooling crew has already been counted within this boundary. Other loads consumed 320 kWh."
   },
   {
@@ -42,7 +42,7 @@ export default [
     "end": 765,
     "viewer": 786,
     "focus": "Check the inlet term in the rotor balance. Changing the direction of the inlet swirl changes the torque even at a fixed exit condition.",
-    "ask": "In a pump, 8 kg/s enters at radius 0.05 m with absolute tangential velocity +4 m/s and leaves at 0.12 m with +10 m/s. Positive is the rotation direction. If only the inlet swirl reverses, how does the torque imparted to the fluid change?",
+    "ask": "At each of two steady pump settings, 8 kg/s crosses the impeller from radius 0.05 m to 0.12 m. Absolute tangential velocities at inlet and exit are initially +4 and +10 m/s in the rotation sense. Assume uniform flow at each station and no other torque on the fluid between them. If only the inlet swirl reverses, how does the impeller torque on the fluid change?",
     "explain": "Initially the torque is 8(0.12 × 10 − 0.05 × 4) = 8.0 N·m. Reversing the inlet swirl makes the second term additive, giving 11.2 N·m. The required torque increases by 3.2 N·m."
   },
   {
@@ -75,7 +75,7 @@ export default [
     "end": 340,
     "viewer": 353,
     "focus": "Locate supplemental firing on the boundary of a combined plant. Compare the incremental yield with the plant efficiency before the change.",
-    "ask": "A combined plant generates 54 MW net on 100 MW of external heat input. Extra firing adds 8 MW of heat and 4 MW of gross steam power while auxiliaries rise 0.3 MW. Does overall net efficiency improve if nothing else changes?",
+    "ask": "A combined plant exports 54 MW of electricity on 100 MW of external fuel input. Extra firing adds 8 MW of fuel input on the same basis. Gross electrical output from the steam unit rises 4 MW, while plant auxiliaries draw an extra 0.3 MW. Does overall net efficiency improve if nothing else changes?",
     "explain": "The incremental net yield is (4 − 0.3)/8 = 46.25%, below the original 54%. The new efficiency is 57.7/108 ≈ 53.43%. Net power rises even as efficiency falls."
   },
   {
@@ -86,7 +86,7 @@ export default [
     "end": 294,
     "viewer": 307,
     "focus": "Identify the link between delivery temperature and turbine back pressure. A thermal customer can impose a constraint on available power.",
-    "ask": "A cogeneration plant can condense its steam at 95 °C while producing 510 kW electric or at 110 °C while producing 470 kW. Heat capacity is sufficient in either mode. A process requires water leaving at 91 °C with at least 8 K approach to the condensing steam. What electric output is available while serving the process?",
+    "ask": "A cogeneration plant has two fixed modes. Steam condenses at 95 °C with 510 kW electric output or at 110 °C with 470 kW. Either mode has enough thermal duty. A process needs water leaving at 91 °C with at least 8 K between condensing steam and outlet water. Which electrical output can the plant deliver while serving the process?",
     "explain": "The steam must condense at 91 + 8 = 99 °C or above. Only the 110 °C setting qualifies, so the plant can supply 470 kW electric. The cooler setting misses the approach even with ample thermal duty."
   },
   {
@@ -107,7 +107,7 @@ export default [
     "page": 387,
     "end": 388,
     "viewer": 401,
-    "focus": "Track the indoor coil when the refrigerant circuit reverses. A short interval spent extracting indoor heat changes both the service and electricity totals.",
+    "focus": "Follow the heat flow at the indoor coil when the circuit reverses. During that interval, which energy changes sign and which meter keeps advancing?",
     "ask": "In one cold hour a heat pump heats indoors at 9 kW for 54 minutes and reverses for 6 minutes, extracting 3 kW from indoors. Electrical draw is 3 kW throughout. What effective heating COP applies for this hour without backup heat?",
     "explain": "Useful heat is 9 × 0.9 − 3 × 0.1 = 7.8 kWh. Electricity use is 3 kWh, giving a heating COP of 2.6. Treating the reversed interval as idle would overstate the delivered heat."
   },

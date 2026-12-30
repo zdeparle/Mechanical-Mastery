@@ -1,0 +1,30 @@
+main[data-volume] :is(.margin-toggle,.course-margins summary){
+  display:flex;align-items:center;min-height:44px;gap:.55rem;
+  color:var(--mark);font:670 1rem/1.36 var(--sans);text-align:start;
+  text-decoration:underline;text-underline-offset:.22em
+}
+main[data-volume] :is(.margin-toggle,.course-margins summary):hover{color:var(--ink)}
+main[data-volume] .design-case>.stack-tight>p{font:425 clamp(1.16rem,1.31vw,1.31rem)/1.53 var(--body)}
+.design-comparison p{max-width:65ch}
+.book-locator .folio-ref{display:inline-block}
+.reading-margin{min-width:0}
+.margin-toggle span{display:inline-block;font:550 1.18rem/1 var(--mono)}
+.margin-leaf{
+  margin:.42rem 0 .85rem 0;
+  padding:.72rem 0 .5rem clamp(.86rem,2.1vw,1.5rem);
+  border-inline-start:2px solid var(--mark)
+}
+.margin-leaf p,.margin-copy>p{font:425 1.13rem/1.53 var(--body)}
+.margin-field{min-width:0;max-width:64ch}
+.margin-field textarea{resize:vertical;field-sizing:content;min-height:7.9em;max-height:32em;width:100%;font:430 1.065rem/1.6 var(--body);padding:.7rem;line-height:1.56}
+.margin-field small{justify-self:end;font-variant-numeric:tabular-nums}
+.margin-leaf a{display:inline-block;min-height:44px;padding-block:.53rem;font-weight:610;font-size:1rem}
+.course-margins{border-block:1.5px solid var(--mark);padding:.25rem 0}
+main[data-volume] .course-margins summary{display:list-item;cursor:pointer;padding:.68rem 0}
+.course-margins section{padding:1.4rem 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.margin-copy div{border-inline-start:2px solid var(--mark);padding-inline-start:1rem}
+.margin-copy div p{white-space:pre-wrap;font-size:1.06rem}
+.margin-copy strong{font:670 1rem/1.46 var(--sans);color:var(--mark)}
+main[data-volume] :is(#margin-note,#margin-notes){scroll-margin-top:6.25rem}
+@media print{.course-margins,.margin-toggle,.margin-leaf{display:none!important}}
+@media(forced-colors:active){.margin-leaf,.course-margins,.margin-copy div{border-color:CanvasText}}

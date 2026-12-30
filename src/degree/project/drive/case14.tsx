@@ -8,7 +8,7 @@ export default {
   lesson:section("Which stress belongs in the yield check?",
     t("The gear load bends the spindle as the drive twists it. A stress report that lists each maximum separately cannot show whether those maxima occur at the same point or time. Recover a simultaneous stress state."),
     t("At one point on a smooth free surface suppose only longitudinal normal stress σ and in-plane shear τ act. For an isotropic ductile material, the von Mises equivalent stress and the elastic factor against first yield are","\\sigma'=\\sqrt{\\sigma^2+3\\tau^2},\\qquad n_y=\\frac{S_y}{\\sigma'}"),
-    t("The criterion here applies to static onset of yield. A rotating shaft sees a changing bending stress at a material point. Ask for the load history before making a durability claim.")),
+    t("The stress ratio gives the factor by which a load can grow only when all stress components scale together. A rotating shaft can experience a changing bending stress at a material point even under a steady transverse load. Check that history separately for fatigue.")),
   worked:example("How much shear can the bracket still carry?",
     "At a bracket point the allowable equivalent stress is 100 MPa. The uniaxial normal stress is 80 MPa and only an in-plane shear remains unknown. What is the greatest shear magnitude under this criterion?",
     [t("Set the equivalent stress equal to the allowable value and solve for the nonnegative shear magnitude.","|\\tau|=\\sqrt{\\frac{100^2-80^2}{3}}=34.64\\ {\\rm MPa}"),
@@ -29,6 +29,10 @@ export default {
     ],2,"A stress tensor belongs to a point.",
     [t("Evaluate the stress states at both shoulders under the same load cases. Keep the smallest factor, along with its location, geometry and loading.")],
     "If peak values are deliberately combined as a bound, identify the assumptions that make it a bound."),
+  response:[
+    "My margin belongs to a particular surface point. I label it with the shaft section, diameter, heat treatment, load combination and yield strength used. At a surface point with bending stress σ and torsional shear τ, the plane-stress von Mises value is √(σ² + 3τ²). Both components must belong to that same point and instant.",
+    "Compare yield strength with that equivalent stress for the stated load case. For life, track one material point through a revolution. A stationary transverse force can reverse its bending stress even though the maximum stress magnitude in a fixed view stays constant.",
+  ],
   record:"Attach a stress state, material condition, load case and location to the reported margin. Explain why this does not finish the life calculation.",
   diagram:drawing("Plane stress at the spindle surface",
     "A square surface element is pulled outward on the x faces by 70 MPa. Equal positive complementary shear stresses of 40 MPa act on all four faces. No y normal stress acts.",244,<>

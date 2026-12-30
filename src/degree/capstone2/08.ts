@@ -45,9 +45,9 @@ export default withDrive({
   ],
   practice:[
     num('Three residuals at the same fiducial are −20, 0 and +20 µm. Find the signed mean.','Signed mean','μm',0,.001,'Retain the signs.',[
-      t('The two nonzero residuals cancel, so the mean is zero.')],'Individual errors remain present.'),
+      t('Keep the signs when adding the residuals. Their mean is (−20 + 0 + 20)/3 = 0 µm.')],'Individual errors remain present.'),
     num('For independent residuals −20, 0 and +20 µm, compute the sample standard deviation using n − 1.','Sample deviation','μm',20,.001,'Square deviations about their zero mean.',[
-      t('The squared deviations sum to 800 µm². Divide by two and take the square root.')],'This is a scatter estimate rather than the standard error of the mean.'),
+      t('The mean is zero. Squaring the deviations gives 400 + 0 + 400 = 800 µm². The sample variance is 800/(3 − 1) = 400 µm², so the sample standard deviation is 20 µm.')],'This is a scatter estimate rather than the standard error of the mean.'),
     num('At one location e = −71 µm and the total comparison bound is 6 µm. Find the signed remaining margin below 80 µm after guarding.','Margin','μm',3,.001,'Take the absolute value before adding the bound.',[
       t('80 − (71 + 6) = 3 µm.')],'The complete interval fits inside tolerance.'),
     decide('All points meet the criterion only after subtracting the mean residual of each evaluation sheet. That adjustment is absent from the service procedure. What should be reported?',[

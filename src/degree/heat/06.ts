@@ -56,7 +56,7 @@ export default {
       'Both neighbors are warmer, so the node warms.',[[40,'The neighbor average would correspond to r = 0.50.']]),
     decide('A one-dimensional heat equation uses a forward time step and centered spatial differences with r = αΔt/(Δx)² = 0.40. Halve the grid spacing at the same time step and diffusivity. What happens to the interior stability check?',[
       ['r becomes 0.20 and passes.','Spacing is squared in the denominator.'],['r becomes 1.60 and fails.','Divide the old time step by four to recover the original ratio.'],['r stays at 0.40 and passes.','The ratio also depends on space and time increments.']],1,'Compare the new Δx² with the original value.',[
-      t('The denominator falls to a quarter. The central coefficient 1 − 2r becomes negative and high-frequency errors can grow.')],
+      t('Halving the spacing quarters the denominator of r. The new value is 4 × 0.40 = 1.60, above the one-dimensional interior limit of 0.50. The center weight is now 1 − 2r = −2.20, and high-frequency errors can grow.')],
       'Check the boundary-node scheme before choosing the final time step.')
   ],
   assignment:assignment('Check a quench estimate at depth','A half-space initially at 180 °C is held at 20 °C at x = 0 from t = 0 onward. Use α = 4.0 × 10⁻⁶ m²/s. At 8 mm depth evaluate t = 4 s and t = 16 s using erf(1) = 0.84270 and erf(0.5) = 0.52050. A reviewer suggests applying the same approximation to a 10 mm wall whose far face is also cooled.',

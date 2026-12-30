@@ -46,7 +46,7 @@ export default {
   ],
   practice:[
     num('A circular tube of inside diameter 10 mm has an isothermal wall. Use fully developed laminar flow with kf = 0.60 W/(m·K). Find h.','Coefficient','W/(m²·K)',219.6,.05,'Select the constant-temperature Nusselt value.',[
-      t('The relation gives h = 3.66 × 0.60/0.010 = 219.6 W/(m²·K).')],
+      t('For laminar flow developed in both velocity and temperature, a circular tube at uniform wall temperature has Nu = 3.66 under the constant-property model. Hence h = 3.66 × 0.60/0.010 = 219.6 W/(m²·K).')],
       'The Nusselt number uses inside diameter.',[[261.6,'The 4.36 value belongs to uniform wall heat flux.']]),
     num('A steady single-phase stream receives 1.6 kW through its wall. With ṁ = 0.050 kg/s and cp = 4000 J/(kg·K), find its bulk temperature rise.','Rise','ΔK',8,.001,'Divide the heat rate by ṁcp.',[
       t('The heat-capacity rate is 200 W/K. The rise is 1600/200 = 8 K.')],

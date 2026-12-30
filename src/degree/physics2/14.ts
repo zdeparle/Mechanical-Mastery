@@ -88,7 +88,7 @@ export default {
       check: 'Using tan(arcsin 0.005) in place of 0.005 changes this width by much less than 0.01 mm.',
     },
     {
-      title: 'A missing grating order',
+      title: 'The second order of a transmission mask',
       prompt:
         'A many-slit transmission mask has pitch 4 μm and slit width 2 μm. A 500 nm wave arrives normally. Is the second principal order visible in the ideal far field?',
       steps: [
@@ -221,7 +221,7 @@ export default {
       prompt:
         'A stage travels monotonically at 0.20 m/s. The scale provides one cycle per 20 μm and the decoder counts four edges per cycle. Compute the total edge rate in events per second, entered as Hz.',
       hint: 'Divide the speed by physical pitch, then apply the decoding factor.',
-      solution: [{ text: 'The cycle rate is 0.20/(20 × 10⁻⁶) = 10000 Hz. The total is 40000 edges/s.' }],
+      solution: [{ text: 'One scale period takes (20 × 10⁻⁶)/0.20 = 0.0001 s. Four counted edges per period give an event rate of 4/0.0001 = 40000 Hz.' }],
       check: 'One count every 25 μs at 0.20 m/s corresponds to 5 μm, a quarter period.',
     },
   ],

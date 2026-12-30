@@ -38,7 +38,7 @@ export default withDrive({
       t('Time constant is 10 s. The constant-input asymptote is 3 K.'),
       t('At 5 s the rise is 3(1 − exp(−0.5)) ≈ 1.180 K. The lossless screen gives 30/20 = 1.5 K.')],
       'The lossy prediction lies below the lossless bound.'),
-    ex('Catch an accumulating retry','Each pass raises one patch by 1.3 K and 45% of the excess remains at the next pass. Predict the first three peaks.',[
+    ex('Catch an accumulating retry','Start the patch in equilibrium with the room. Each pass raises its temperature by 1.3 K and 45% of the excess above room temperature remains at the next pass. Predict the first three peak rises.',[
       t('The peaks are 1.300, 1.885 and 2.14825 K from an initial zero excess.'),
       t('The third exceeds the 2 K limit. The limiting peak would be 1.3/0.55 ≈ 2.364 K.')],
       'The first successful pass alone cannot establish a retry policy.')

@@ -47,7 +47,7 @@ export default {
       {text:'Vertical equilibrium makes S negative. Both slopes push the peak upward.',math:String.raw`-2(4/5)S-10=0\quad\Rightarrow\quad S=-6.25\,\mathrm{kN}`},
       {text:'At the left support the slope pushes 3.75 kN left and 5.00 kN down. The tie supplies 3.75 kN to the right, so it is in tension.'},
     ],check:'Each support carries 5 kN upward. The horizontal components at either end cancel without external horizontal force.'},
-    {title:'Why a king post can be unloaded',prompt:'Divide the horizontal tie of the roof truss into two collinear members at its midpoint. Connect that midpoint to the peak by a vertical post. Compare the post force with the original 10 kN peak load alone and after adding 2 kN downward at the tie midpoint.',steps:[
+    {title:'A king post under two roof loadings',prompt:'Divide the horizontal tie of the roof truss into two collinear members at its midpoint. Connect that midpoint to the peak by a vertical post. Compare the post force with the original 10 kN peak load alone and after adding 2 kN downward at the tie midpoint.',steps:[
       {text:'The two tie members cannot supply a vertical component at the midpoint. In the original loading the post therefore carries zero force.'},
       {text:'After the new load is added the post must pull the midpoint upward by 2 kN. It is in tension. At the peak it now adds 2 kN to the downward demand.'},
       {text:'The two slopes each carry 12/(2 × 0.8) = 7.50 kN in compression. Each tie segment carries 4.50 kN in tension.'},
@@ -96,7 +96,7 @@ export default {
       hint:'Each joint offers two component balances. Include the support unknowns in the total.',
       solution:[
         {text:'Eight joints give sixteen scalar balances. The pin contributes two reaction components and the roller one.'},
-        {text:'Subtract those three from sixteen, leaving thirteen axial member forces.'},
+        {text:'Counting one axial force per member gives m + 3 = 16. The count balances at m = 13 members.'},
       ],check:'The member layout must still be checked for mechanisms or dependent equations.'},{count:['member','members','bar','bars']}),
   ],
   assignment:{

@@ -9,7 +9,7 @@ export default [
     "end": 91,
     "viewer": 117,
     "focus": "In the boundary-condition table, distinguish a derivative taken through space from one taken through time.",
-    "ask": "An electrically heated slab has perfectly insulated faces and uniform internal heat generation. A sensor on one face reports a rise of 0.20 K/s. A reviewer says insulation requires that reading to be zero. Is this objection justified?",
+    "ask": "An electrically heated isotropic slab has perfectly insulated faces and uniform internal heat generation. A sensor on one face reports a rise of 0.20 K/s. A reviewer says insulation requires that reading to be zero. Is this objection justified?",
     "explain": "Insulation fixes the heat flux normal to the face. With positive conductivity it requires zero normal temperature gradient there. A slab heating uniformly at 0.20 K/s could have zero spatial gradient everywhere while storing the generated energy."
   },
   {
@@ -42,8 +42,8 @@ export default [
     "end": 171,
     "viewer": 196,
     "focus": "Identify which part of a finned surface stays at the base temperature. Watch the area used in each efficiency definition.",
-    "ask": "A heat sink has 0.010 m² of exposed isothermal base and 0.050 m² of exposed fins. At a common h of 30 W/(m²·K) and base excess of 40 K it removes 54 W by convection alone. Does that demonstrate a fin efficiency of 75%?",
-    "explain": "The bare portion removes 12 W, leaving 42 W for the fins. Isothermal fins would remove 60 W, so the fin efficiency is 70%. The 75% value belongs to the entire surface because 54 W is three quarters of 72 W."
+    "ask": "A heat sink has 0.010 m² of exposed isothermal base and 0.050 m² of exposed fins. Each fin root is at the base temperature. At a common h of 30 W/(m²·K) and a base excess of 40 K the assembly removes 54 W by convection alone. Does that demonstrate an area-weighted fin efficiency of 75%?",
+    "explain": "The bare portion removes 12 W, leaving 42 W for the fins. Isothermal fins would remove 60 W, so the area-weighted fin efficiency is 70%. The 75% value belongs to the entire surface because 54 W is three quarters of 72 W."
   },
   {
     "week": "05",
@@ -63,9 +63,9 @@ export default [
     "page": 331,
     "end": 332,
     "viewer": 357,
-    "focus": "Look at the weight on the old center temperature in explicit conduction. Check how many neighboring nodes share that weight in two dimensions.",
-    "ask": "A source-free square grid uses the standard four-neighbor explicit diffusion update. At a 16 ms step the Fourier number αΔt/Δx² is 0.16. Both spatial spacings are halved at fixed diffusivity. What is the largest new step that keeps every interior weight nonnegative?",
-    "explain": "At the old step the refined Fourier number would be 0.64. The four neighbors each receive this coefficient, so the center requires 1 − 4Fo ≥ 0. The step can be at most 16 × 0.25/0.64 = 6.25 ms, with accuracy still to assess."
+    "focus": "Check how each neighboring node reduces the weight on the old center temperature. Use the sign test in the reading when the grid spacings differ.",
+    "ask": "In a two-dimensional explicit diffusion step, each neighbor at distance d gets weight αΔt/d². The center receives the remainder so the weights sum to one. On a square mesh the four neighbor weights are 0.20 each. If one spacing halves and the other doubles at fixed step and diffusivity, does preserving cell area preserve nonnegative interior weights?",
+    "explain": "The square mesh leaves 0.20 on the center. The closer neighbors now get 0.80 each and the farther ones 0.05 each, leaving 1 − 2(0.80 + 0.05) = −0.70. To restore a nonnegative center weight the step must shrink to at most 1/1.70 of its old value. Boundary nodes still need their own check."
   },
   {
     "week": "07",
@@ -74,9 +74,9 @@ export default [
     "page": 382,
     "end": 383,
     "viewer": 408,
-    "focus": "Find where uniform surface temperature enters the definition of a whole-plate coefficient. Consider a plate whose hotter patch sees less flow.",
-    "ask": "Two patches of 0.030 m² each face the same air stream. Their local coefficients are 40 and 10 W/(m²·K), paired with uniform surface excesses of 10 and 40 K respectively. Does multiplying the two area means by total area recover convective loss?",
-    "explain": "Each patch loses 12 W, giving 24 W in total. Multiplying the means predicts 25 × 25 × 0.060 = 37.5 W. That overestimate comes from pairing high temperatures with convection coefficients that occur elsewhere."
+    "focus": "Find where a uniform surface temperature enters the definition of an average convection coefficient. Ask what to average when the heat flux is fixed instead.",
+    "ask": "Two thermally isolated, isothermal patches of 0.020 m² each dissipate 8 W apiece by steady convection alone to the same air. Their coefficients are 20 and 80 W/(m²·K). A report uses the mean coefficient of 50 W/(m²·K) to predict a mean surface rise of 8 K above the air. Is the 10 K limit on mean rise satisfied?",
+    "explain": "Each patch loses 400 W/m². Divide that flux by the local coefficient to find rises of 20 K and 5 K. The equal areas give a mean of 12.5 K, above the limit. The same flux divided by this mean rise gives an effective coefficient of 32 W/(m²·K)."
   },
   {
     "week": "08",
@@ -130,8 +130,8 @@ export default [
     "end": 723,
     "viewer": 748,
     "focus": "Locate the smaller heat capacity rate in the definition of maximum duty. Revisit that reference when the flow changes.",
-    "ask": "A heat exchanger transfers 48 kW with a smaller stream heat capacity rate of 0.80 kW/K. After throttling, the smaller rate is 0.50 kW/K and duty falls to 36 kW. Both steady trials have inlet temperatures of 110 and 30 °C and negligible external loss. Can effectiveness have increased?",
-    "explain": "The reference maximum falls from 64 to 40 kW. The first effectiveness is 48/64 = 0.75 and the second is 36/40 = 0.90. At the second operating point the exchanger transfers a larger fraction of a smaller available duty."
+    "ask": "A counterflow exchanger has hot and cold heat capacity rates of 1.20 and 0.90 kW/K. A restriction halves one rate and leaves the other unchanged. With inlets held at 130 and 50 °C the measured duty is 40 kW. Assume steady single-phase flow, constant specific heats and no external loss. Which stream could have been restricted?",
+    "explain": "The inlet difference is 80 K. Halving the cold rate gives a maximum duty of 0.45 × 80 = 36 kW, too small. Halving the hot rate permits up to 0.60 × 80 = 48 kW, so only that change fits the bound. The measured duty would then require an effectiveness of 40/48 ≈ 0.833."
   },
   {
     "week": "13",
@@ -152,7 +152,7 @@ export default [
     "end": 10,
     "viewer": 36,
     "focus": "Keep air temperature separate from the temperature of surrounding surfaces. Test whether the two outward heat rates have the same sign.",
-    "ask": "A 0.10 m² electronics box at 310 K faces a large black enclosure at 330 K. Air at 290 K gives h = 5 W/(m²·K). The box is diffuse gray with emissivity 0.80 and view factor one to the enclosure. With σ = 5.67 × 10⁻⁸ W/(m²·K⁴) and no other heat paths, could it run steadily at 310 K with positive internal dissipation?",
-    "explain": "Air removes 10 W. Radiation supplies 0.80 × 0.10 × σ × (330⁴ − 310⁴) ≈ 11.90 W to the box. The surroundings alone add a net 1.90 W, so positive internal power would take the box above 310 K."
+    "ask": "An isothermal 0.10 m² electronics case must stay at or below 320 K in steady operation. It loses heat only by convection to air at 300 K with h = 12 W/(m²·K) and radiation to a large black shroud that fills its view. Choose a diffuse gray coating of emissivity 0.20 or 0.80. With σ = 5.67 × 10⁻⁸ W/(m²·K⁴), which coating allows more internal power and by how much for shrouds at 300 K and 340 K?",
+    "explain": "At 320 K the air removes 24 W with either coating. Raising emissivity adds 0.60 × 0.10 × σ × (320⁴ − T⁴) watts of outward radiation for shroud temperature T in kelvin. With the cooler shroud, 0.80 allows 8.12 W more. With the hotter shroud, radiation enters the case and 0.20 allows 9.79 W more."
   }
 ] satisfies ReadingCheck[]

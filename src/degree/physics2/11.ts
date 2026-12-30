@@ -112,7 +112,7 @@ export default {
       prompt:
         'A plane wave in vacuum has electric amplitude 60 V/m and frequency 600 THz. Use c = 3.00 × 10⁸ m/s and ε₀ = 8.85 × 10⁻¹² F/m. Find its wavelength, peak B and average intensity.',
       steps: [
-        { text: 'Frequency 600 THz is 6.00 × 10¹⁴ Hz. Thus λ = c/f = 5.00 × 10⁻⁷ m = 500 nm.' },
+        { text: 'Take the wave to be sinusoidal and 60 V/m to be its peak field. With 600 THz = 6.00 × 10¹⁴ Hz, λ = c/f = 5.00 × 10⁻⁷ m = 500 nm.' },
         {
           text: 'Magnetic amplitude is 60/c = 2.00 × 10⁻⁷ T. The average intensity is 0.5 ε₀c·60² = 4.779 W/m².',
         },

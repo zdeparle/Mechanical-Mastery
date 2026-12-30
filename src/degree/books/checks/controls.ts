@@ -42,8 +42,8 @@ export default [
     "end": 340,
     "viewer": 360,
     "focus": "Before using a final value, inspect the modes that survive in the error. A finite limit of an algebraic expression can mask a persistent motion.",
-    "ask": "A proposed positioning model gives the Laplace transform of a position error as E(s) = 2/s + 3/(s² + 9), with position in millimeters and time in seconds. A designer quotes a settled error of 2 mm. Does that value describe a limit?",
-    "explain": "The poles at ±3j remain in sE(s). Inverting the transform gives e(t) = 2 + sin(3t) mm, which visits 1 and 3 mm repeatedly. The reported value is the center of the oscillation."
+    "ask": "A position error has Laplace transform E(s) = 2/s + 3/(s² + 9), with time in seconds and position in millimeters. A logger samples at t = 0 and every 2π/3 s thereafter. What does it record, and can those readings establish a settled error?",
+    "explain": "The poles at ±3j remain in sE(s). Inversion gives e(t) = 2 + sin(3t) mm. Every sample is 2 mm because the logger returns to the same phase, while the error still visits 1 and 3 mm between samples. A second observation π/6 s after each sample would read 3 mm."
   },
   {
     "week": "05",
@@ -52,9 +52,9 @@ export default [
     "page": 304,
     "end": 305,
     "viewer": 324,
-    "focus": "Read the first column of the stability table as a condition on every permitted setting. An extreme setting deserves its own root check.",
-    "ask": "The characteristic polynomial of a normalized drive model is s³ + 4s² + 5s + k. Adjustment permits every k from 16 through 20 inclusive. Is asymptotic stability guaranteed for every setting?",
-    "explain": "For k below 20 the first column is 1, 4, (20 − k)/4, k, all positive on the specified lower interval. At k = 20 the polynomial factors as (s + 4)(s² + 5). The undamped pair rules out the guarantee at the upper endpoint."
+    "focus": "Follow the first column of the Routh table as a setting changes several coefficients together. What evidence would justify checking only the ends of a range?",
+    "ask": "A normalized servo has characteristic polynomial s³ + (3 + k)s² + (3 + k)s + 6 + 10k. A technician checks asymptotic stability at k = 0 and k = 4, then approves every setting between them. Does the Routh table support approval of the full range?",
+    "explain": "The first column starts with 1 and 3 + k and ends with 6 + 10k. The entry between them is [(3 + k)² − (6 + 10k)]/(3 + k) = (k − 1)(k − 3)/(3 + k). It is positive at both ends but equals −1/5 at k = 2. Two sign changes there give two right-half-plane roots, so the full range fails."
   },
   {
     "week": "06",
@@ -85,9 +85,9 @@ export default [
     "page": 624,
     "end": 625,
     "viewer": 644,
-    "focus": "A lead network changes the magnitude at the frequency of strongest phase advance. Retuning the gain there also changes the low-frequency loop.",
-    "ask": "An uncompensated loop has magnitude 0.25 at 6 rad/s. Insert C(s) = K(1 + s/2)/(1 + s/18) with positive K. What DC multiplier gives unity magnitude at 6 rad/s?",
-    "explain": "The break frequencies straddle 6 rad/s geometrically. The lead shape there has magnitude √10/√(1 + 1/9) = 3. Unity requires 0.25 × 3K = 1, so the DC multiplier is 4/3."
+    "focus": "Find the frequency of maximum phase lead. A specification can put gain crossover somewhere else, so distinguish the two frequencies before adjusting the loop.",
+    "ask": "A loop has magnitude 0.25 at 12 rad/s. Insert the lead network C(s) = K(1 + s/3)/(1 + s/12) with K positive. A technician uses the gain of the lead shape at maximum phase advance and chooses K = 2. What gain actually gives unity magnitude at 12 rad/s?",
+    "explain": "Maximum lead occurs at √(3 × 12) = 6 rad/s. At 12 rad/s the shape has magnitude |1 + 4j|/|1 + j| = √(17/2). Solving 0.25K√(17/2) = 1 gives K = 4√(2/17) ≈ 1.372. The proposed gain would leave the loop magnitude about 1.46 at the specified frequency."
   },
   {
     "week": "09",
@@ -97,8 +97,8 @@ export default [
     "end": 192,
     "viewer": 212,
     "focus": "Compare the output of a limited amplifier with the signal driving it. The difference matters when the command includes a stored integral term.",
-    "ask": "A test drive computes current as a proportional term plus an integral state, then clips it to ±4 A. The state starts at 1 A and gains 0.8 A after each of five intervals during which the proportional term is 5 A. The error then vanishes. What current appears on the next interval if integration continued while clipped?",
-    "explain": "The integral term alone reaches 1 + 5 × 0.8 = 5 A. With the proportional term now zero, the actuator still delivers 4 A. Zero error stops further accumulation but leaves the stored command in place."
+    "ask": "A PI controller adds proportional and integral terms to form a current command, then clips it to ±4 A. The integral state starts at 1 A and gains 0.8 A after each of five intervals with a 5 A proportional term. Error then falls to zero. If integration continued during clipping, what current command leaves the limiter on the next interval?",
+    "explain": "The integral term reaches 1 + 5 × 0.8 = 5 A. With the proportional term now zero, the limiter still commands +4 A. Zero error stops further accumulation but leaves the stored state in place."
   },
   {
     "week": "10",
@@ -130,7 +130,7 @@ export default [
     "end": 727,
     "viewer": 746,
     "focus": "Compare a sampled error’s sign pattern with its envelope. Stability depends on distance from the origin in the discrete pole plane.",
-    "ask": "A scalar sampled alignment error has one real mode, no forcing and no noise. At t = 0, 20 and 40 ms the readings are +4.00, −3.60 and +3.24 mm. What is the first sample time at which the magnitude falls below 2 mm?",
+    "ask": "An alignment error follows one unforced real discrete mode with constant multiplier. Samples are exact and 20 ms apart. The first three readings, beginning at t = 0, are +4.00, −3.60 and +3.24 mm. At what sample time does the magnitude first fall below 2 mm?",
     "explain": "The repeated ratio is −0.9, inside the unit circle. At six intervals the magnitude is 4(0.9)⁶ ≈ 2.126 mm and at seven it is about 1.913 mm. Taking the first reading at time zero, the first qualifying sample is at 140 ms."
   },
   {

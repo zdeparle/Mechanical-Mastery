@@ -104,7 +104,7 @@ print(times)`,output:'[7800.0, 6900.0]',explain:'Six hundred fewer layers save 1
       ],prompt:'A build reaches 20.10 mm including supports. Layer thickness is 0.08 mm. A 4 s overhead is charged for every layer, including the first. Find total overhead time.',hint:'The final fraction of a layer still incurs a full overhead.',
       solution:[
         {text:'The height divided by layer thickness gives 251.25. Round up to 252 layers.'},
-        {text:'Multiplying by 4 seconds yields 1,008 s.'},
+        {text:'Charge all 252 layers, including the first. The overhead is 252 × 4 s = 1008 s.'},
       ],check:'After 251 layers the height is 20.08 mm, short of the required envelope.'},
   ],
   assignment:{title:'Decide whether to rotate a manifold',brief:'A simulated single-part job uses 50 μm layers and 5 s recoating per layer. Net exposure rate is 15 mm³ per second. Both orientations have 72,000 mm³ of solid part. A reaches 70 mm including 3,000 mm³ of supports and needs 8 min downstream. B reaches 35 mm including 12,000 mm³ of supports and needs 45 min downstream. All stages are sequential. A mating face is accessible on A. B hides a critical channel exit behind support and lacks inspection evidence. Setup is common.',

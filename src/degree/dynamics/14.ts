@@ -64,14 +64,14 @@ export default {
         {value:-20,feedback:'This gives the required net force. The spring also acts on the yoke.'},
       ],prompt:'At θ = 0 a 0.10 m crank drives a 2 kg yoke at constant 10 rad/s. A centered spring has k = 320 N/m and the damper velocity is zero. Find the signed pin force on the yoke.',hint:'The spring already pulls left. The pin must make the resultant match the required acceleration.',
       solution:[
-        {text:'At this position x = 0.10 m and a = −10 m/s². The spring force is −32 N.'},
+        {text:'Use the lesson’s ideal yoke with rightward positive and x = r cos θ. At θ = 0 the yoke is 0.10 m to the right of center, with acceleration −rω² = −10 m/s². The spring supplies −320(0.10) = −32 N.'},
         {text:'The pin must supply +12 N so the net force is −20 N.'},
       ],check:'At k = mω² the spring alone could supply this instantaneous acceleration.'},
     {kind:'number',label:'Motor torque',unit:'N·m',value:-1.2,abs:0.005,slips:[
         {value:1.2,feedback:'This is the pin moment on the crank. The motor must oppose it at steady speed.'},
       ],prompt:'At θ = 30° a pin pushes a yoke with +40 N. The balanced crank has radius 0.060 m and constant angular speed. There are no other applied couples except the motor. Find signed motor torque.',hint:'Reverse the force for the crank free body and balance its moment about the shaft.',
       solution:[
-        {text:'The pin acts left on the crank at height 0.060 sin 30° = 0.030 m.'},
+        {text:'Take θ counterclockwise from the rightward horizontal. The pin pushes the yoke right, so the yoke pushes the crank left at height 0.060 sin 30° = 0.030 m.'},
         {text:'Its moment is +1.20 N·m, so the motor must supply −1.20 N·m.'},
       ],check:'With positive rotation the yoke is moving left while the pin pushes it right. The motor receives mechanical power.'},
     {kind:'choice',correct:1,options:[

@@ -40,7 +40,7 @@ export default {
   ],
   worked:[
     {title:'The same pull before and after a shove',prompt:'A 20 kg sled on level ground is pulled horizontally to the right with 55 N. The static and kinetic friction coefficients are 0.32 and 0.24. Find the acceleration from rest and while it is already sliding right. Use g = 9.8 m/s².',steps:[
-      {text:'With no vertical acceleration, N = 196 N. The required leftward friction at rest is 55 N. The available static limit is 62.72 N. The sled can stay still.'},
+      {text:'With no vertical acceleration, N = 196 N. Holding the sled still requires 55 N of friction to the left, below the static limit 0.32 × 196 = 62.72 N. The forces balance, so from rest its acceleration is 0 m/s².'},
       {text:'While it slides right, kinetic friction acts left with magnitude 47.04 N. The same pull then increases speed.',math:String.raw`a_x=\frac{55-47.04}{20}\,\mathrm{m/s^2}=0.398\,\mathrm{m/s^2}`},
       {text:'A shove to the left initially makes friction act right. After that leftward motion stops, retest sticking. The steady pull alone cannot restart the sled.'},
     ],check:'A static friction value forced to its maximum would give a net force leftward even from rest. No interaction here starts such a motion.'},

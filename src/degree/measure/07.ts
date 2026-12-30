@@ -173,7 +173,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
       prompt:
         'A uniformly sampled record of 4096 values was taken at 5120 samples per second. Find the unpadded transform spacing.',
       hint: 'How many records of this duration fit in one second?',
-      solution: [{ text: 'The period is 4096/5120 = 0.8 s, giving a spacing of 1/0.8 = 1.25 Hz.' }],
+      solution: [{ text: 'The transform treats the sample block as one period of duration N/fs = 4096/5120 = 0.8 s. Its frequency spacing is 1/0.8 = 1.25 Hz.' }],
       check: 'Bin 80 then represents 100 Hz.',
     },
     {
@@ -215,7 +215,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
         'A real sinusoid at an isolated interior frequency bin has unscaled transform magnitude 80 m/s². It is coherent with the record. The window weights sum to 256, and the negative-frequency image contributes zero at this bin. Find peak sinusoidal acceleration.',
       hint: 'Combine the equal amplitudes at the two conjugate bins.',
       solution: [{ text: 'The peak is 2·80/256 = 0.625 m/s².' }],
-      check: 'Each of the two exponentials contributes half the recovered peak.',
+      check: 'Each exponential in the real sinusoid has half the peak amplitude. At this positive-frequency bin the negative-frequency image contributes zero, so 256 × 0.625/2 recovers the measured magnitude of 80 m/s².',
     },
     {
       kind: 'choice',

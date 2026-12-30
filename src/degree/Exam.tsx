@@ -13,6 +13,7 @@ import {Equation} from '../ui/formula'
 import {Steps} from './WeekReader'
 import {examPlates,PaperDiagram,type Plates} from './figures/PaperDiagram'
 import {FurtherStudy,useReadingList} from './books/FurtherStudy'
+import {NumberEntryHelp} from './NumberEntryHelp'
 import {Conversion} from './Conversion'
 import {weeks} from './editions'
 import {findCourse,href} from './catalog'
@@ -122,6 +123,7 @@ function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:
       aria-invalid={warning?true:undefined} aria-describedby={name+'-guide'+(warning?' '+name+'-issue':'')}/>
     <small id={name+'-guide'}>{answerGuide(task)}</small>
     {warning&&<small id={name+'-issue'} className="oxide">{warning}</small>}
+    {warning&&<NumberEntryHelp field={task} text={row.entry} inputId={name} choose={entry=>update({entry})}/>}
   </div>
 }
 

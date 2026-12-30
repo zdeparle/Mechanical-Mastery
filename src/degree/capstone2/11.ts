@@ -45,7 +45,7 @@ export default withDrive({
   ],
   practice:[
     num('Targets at 30 and 150 mm move +6 and +30 µm in one load change. Find the signed small rotation.','Small rotation','mrad',.2,.0001,'The slope in µm per mm is numerically the angle in mrad.',[
-      t('(30 − 6)/(150 − 30) = 0.20 mrad.')],'Both positive displacements fit a rotation about zero height.'),
+      t('Take rotation as positive when displacement increases with height. The rise is 24 µm over 120 mm, so the small rotation is +0.20 mrad.')],'Both positive displacements fit a rotation about zero height.'),
     num('The X residual is +87 µm at 150 mm offset. Hold all other terms and the +0.20 mrad rotation fixed. Predict the residual at 50 mm offset.','Revised residual','μm',67,.001,'Use new minus old offset.',[
       t('The change is −100 × 0.20 = −20 µm. Predicted residual is +67 µm.')],'Shortening the arm reduces this positive term.'),
     decide('A mount revision removes the observed warm-corner error. Which earlier test most clearly needs review before its evidence can be carried forward?',[

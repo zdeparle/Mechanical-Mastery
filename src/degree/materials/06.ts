@@ -35,8 +35,8 @@ export default {
       t('The β fraction is (35 − 20)/(80 − 20) = 0.25. Thus 2.00 kg is β and 6.00 kg is α.'),
       t('The B inventories are 1.60 kg in β and 1.20 kg in α. Their sum is 2.80 kg.')],
       'The bulk label gives 0.35 × 8.00 = 2.80 kg B independently.'),
-    ex('Identify the striped constituent','Use a hypothetical eutectic with Cα = 10, Cₑ = 60 and Cβ = 90 wt% B. An alloy has C₀ = 30. Neglect further solid-state changes.',[
-      t('Above the eutectic, the residual liquid fraction is (30 − 10)/(60 − 10) = 0.40. The other 0.60 is primary α.'),
+    ex('Identify the striped constituent','A model eutectic has Cα = 10, Cₑ = 60 and Cβ = 90 wt% B. An alloy at C₀ = 30 wt% B cools in equilibrium through the eutectic. Neglect further solid-state changes. What mass fraction forms the eutectic mixture? Compare the fraction of β in the whole solid with its fraction in that mixture.',[
+      t('Just above the eutectic temperature, take the limiting liquid composition Cₑ and the corresponding α composition. The liquid mass fraction approaches (30 − 10)/(60 − 10) = 0.40. It all becomes eutectic mixture. The other 0.60 is primary α.'),
       t('Below the eutectic, the total β fraction is (30 − 10)/(90 − 10) = 0.25. The eutectic contains this 0.25 β plus 0.15 α on the whole-specimen basis.')],
       'The β fraction inside the striped material is 0.25/0.40 = 0.625. The tie line applied to the last liquid alone gives (60 − 10)/(90 − 10) = 0.625 as an independent check.'),
     ex('Change the reporting basis','A solid contains 50 mass% of each phase. Densities are 4.0 and 8.0 g/cm³. Find the volume fraction of the denser phase, assuming additive phase volumes and no voids.',[

@@ -47,7 +47,7 @@ print(turns_per_second(1200))`,'10.0','The required conversion would give 20.0. 
       t('At 30 rev/s, the angular speed is 60π rad/s. Divide 810 W by this angular speed to get 4.297 N·m.')],
       'Using electrical power directly predicts 5.305 N·m. Multiplying the smaller result by the angular speed recovers 810 W.'),
     ex('Confusing return with print','A helper prints the correct pressure but multiplying its result by area fails. What should change?',[
-      t('A function that falls through after printing returns None. The screen contains digits but the caller receives no pressure value.'),
+      t('Inspect what the helper returns. One common cause is a missing return statement. A function that reaches its end after printing returns None. The screen shows digits, but the caller receives no numerical pressure.'),
       t('Return the pressure in the stated unit. Use a separate print in the calling script to display that returned quantity. With pressure in Pa and area in m², multiplication returns force in N.')],
       'Check that 10,000 Pa acting uniformly over 0.02 m² returns 200 N.'),
     ex('An upper efficiency bound','A function scales input by efficiency. The input is a nonnegative power and the efficiency is a fraction. Which cases anchor the contract?',[

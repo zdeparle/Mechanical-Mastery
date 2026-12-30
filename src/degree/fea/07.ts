@@ -14,7 +14,7 @@ export default {
     title:"A cut through a panel in pure shear",
     ask:"What restraint belongs on the middle cut of a flat panel in pure shear? The panel is 100 mm wide in x and 2 mm thick. It has u = 0.001y and v = 0.001x, in mm about its center. Use small-strain plane stress with shear modulus 25 GPa. Keep only the half at y ≥ 0. Find the required cut displacement condition and horizontal force on this half.",
     steps:[
-      {text:"Reflect a point across y = 0. Its horizontal displacement reverses while the vertical one stays the same. At the cut set tangential u to zero and leave normal v free. Remove any remaining rigid translation separately."},
+      {text:"Across y = 0 the horizontal displacement reverses and the vertical displacement stays the same. Set tangential u to zero on the cut. Symmetry leaves normal v free. A rigid shift in y and a rigid rotation still fit this condition. If the exterior loads are tractions alone, fix the two rigid motions separately. For this field, take v = 0 at x = 0 and v = 0.050 mm at x = 50 mm on the cut."},
       {text:"Both cross derivatives change the right angle. The constant shear stress is positive on the positive y face in the x direction.",
         math:"\\begin{aligned}\\gamma_{xy}&=0.001+0.001=0.002\\\\\\tau_{xy}&=25000(0.002)=50\\ \\mathrm{MPa}\\end{aligned}"},
       {text:"The retained material has a downward outward normal on the cut. Reverse the shear sign and integrate over width times thickness.",

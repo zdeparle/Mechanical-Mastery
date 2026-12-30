@@ -75,7 +75,7 @@ export default [
     "end": 822,
     "viewer": 847,
     "focus": "Look at the conditions imposed where cubic pieces meet. Translate derivatives of a position command into what a stage would experience.",
-    "ask": "Two cubic position segments agree in position and speed at 1 s. Their one-sided accelerations there are 2 and −1 m/s². A 0.40 kg carriage follows the command with negligible drag. What force change betrays the failure to join as a twice continuously differentiable spline?",
+    "ask": "On a straight rail, two cubic position segments agree in position and signed velocity at 1 s. Acceleration tends to +2 m/s² just before the join and −1 m/s² just after. A 0.40 kg carriage follows the command. All forces along the path except the drive are continuous. What signed jump in drive force betrays the failure to join as a twice continuously differentiable spline?",
     "explain": "Acceleration jumps by −3 m/s², requiring a drive force change of −1.2 N. The finite jump can leave speed continuous. A twice continuously differentiable position spline would require matching accelerations too."
   },
   {
@@ -119,7 +119,7 @@ export default [
     "end": 920,
     "viewer": 946,
     "focus": "Follow the coupled backward Euler update. Use an invariant of the continuous motion to test what stability alone can tell you.",
-    "ask": "A 1 kg mass on a 1 N/m spring starts at 1 m displacement with zero velocity and no damping. A simulation advances both state variables together by backward Euler for 1 s. How much of its initial mechanical energy survives?",
+    "ask": "A 1 kg mass on a 1 N/m spring starts at 1 m displacement with zero velocity and no damping. A simulation advances both state variables together in one backward Euler step of 1 s. How much of its initial mechanical energy survives?",
     "explain": "With SI values the new displacement and velocity satisfy x = 1 + v and v = −x. Thus x = 0.5 m and v = −0.5 m/s, giving 0.25 J instead of the initial 0.50 J. The step discards half the energy even though the true motion conserves it."
   },
   {

@@ -36,7 +36,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Start against a preloaded spring',prompt:'A 6 kg cart initially at rest is pushed along a frictionless guide by a constant 90 N over 0.30 m. The motion compresses a 400 N/m spring from 0.05 to 0.35 m. Find the final speed and the sign of acceleration at the end.',
+    {title:'Start against a preloaded spring',prompt:'A 6 kg cart starts at rest on a straight, level, frictionless guide. A constant 90 N push along the guide acts over 0.30 m, compressing an opposing 400 N/m spring from 0.05 to 0.35 m. Find the speed and acceleration at the end while the push still acts. Take the push as positive.',
       steps:[
         {text:'Applied work is 27 J. The increase in spring energy is 200(0.35² − 0.05²) = 24 J.'},
         {text:'The net 3 J goes into kinetic energy. The positive speed is 1.00 m/s. At displacement x the net work is 90x − 200[(0.05 + x)² − 0.05²] = x(70 − 200x) joules for x in meters. For 0 < x ≤ 0.30 m both factors are positive, so the cart reaches 0.30 m without turning back.'},

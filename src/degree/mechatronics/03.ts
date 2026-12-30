@@ -85,7 +85,7 @@ print(count, valid)`,output:'0 False',explain:'A forward step has remainder one.
       ],prompt:'Channel A yields 800 full cycles per motor turn. Count both edges of both channels. The reduction is four motor turns per screw turn, and the screw lead is 8 mm per turn. Find nominal translation per decoded count.',hint:'Separate complete cycles from edge counts, then include the transmission.',
       solution:[
         {text:'One motor revolution produces 3,200 counts. A screw revolution requires 12,800.'},
-        {text:'Divide 8,000 μm by 12,800 to get 0.625 μm per count.'},
+        {text:'One decoded count advances the tray by 8000/12800 = 0.625 μm.'},
       ],check:'Exactly 1,600 counts would indicate 1 mm in the ideal transmission.'},
     {kind:'choice',correct:2,options:[
         {text:'Only +128 counts fits.',feedback:'Subtracting 128 from 20 gives the same register result modulo 256.'},
@@ -101,7 +101,7 @@ print(count, valid)`,output:'0 False',explain:'A forward step has remainder one.
       ],prompt:'At a pitch of 2 μm per count a window begins at unwrapped count 510 and ends at 480 after 5 ms. Increasing count means positive travel. What signed mean velocity follows?',hint:'Keep the sign of the final count minus the initial count.',
       solution:[
         {text:'The signed displacement is negative 30 counts times 2 μm, or negative 60 μm.'},
-        {text:'Divide by 5 ms to obtain negative 12 mm/s.'},
+        {text:'The stage moves −0.060 mm in 0.005 s. Its mean velocity is −12 mm/s.'},
       ],check:'Multiplying this velocity by 0.005 s recovers negative 0.060 mm.'},
     {kind:'number',label:'Edge frequency',unit:'kHz',value:48,abs:0.02,slips:[
         {value:192,feedback:'Applying four-edge multiplication again quadruples the specified count.'},

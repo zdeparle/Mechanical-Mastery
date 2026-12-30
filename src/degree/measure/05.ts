@@ -212,7 +212,7 @@ print(errors)`,
       correct: 2,
       solution: [
         {
-          text: 'Measure the time offset and sign, then align records or apply a justified phase correction. Characterize any remaining random timing variation separately.',
+          text: 'The fixed 100 μs delay is interchannel sampling skew. Measure its sign before aligning the records or applying a phase correction. Check any remaining random timing variation separately.',
         },
       ],
       check: 'Doubling the tone frequency doubles the phase bias from a fixed delay.',

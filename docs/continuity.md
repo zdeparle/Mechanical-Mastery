@@ -26,6 +26,14 @@ The [written edition table](../src/course/readingHistory.ts) lists the exact pai
 
 Progress reconstructs answer comparisons from saved submissions and graded responses. It adds no derived scores or separate history. Imported records, a late offline answer and a corrected clock all pass through the same evidence rules as new work.
 
+## Reopening a revised week
+
+Each reading keeps two independent records, one for the first argument and one for a revision. Both include the printed reference and original question. The reading identity covers the edition, section, purpose and prompt. A corrected page offset or a change in the example answer alone leaves the identity intact. If the assignment changes, the older note remains under its own question in the course list. PDF selections are local to the browser tab and stay out of the note records.
+
+Run `node --import tsx scripts/check-reading-upgrade.ts /path/to/previous/dist dist` across the release that introduces margin notes. The [local rehearsal](../scripts/check-reading-upgrade.ts) opens a worked example and a measurement question on the earlier release, records the response to a flow limit and reloads offline. After switching builds, check the old attempts before entering a corrected flow. Both reading notes must survive another offline reload.
+
+The [preview check](../scripts/preview-smoke.mjs) follows the same notes into a second browser. Use `--local --account` for the full local rehearsal or `--local --signed-only` to isolate account behavior in fresh profiles. Each run checks deletion and guest access. No shared preview link belongs in a command argument or report.
+
 ## Returning to a design review
 
 Each saved project has its own notes and bookmarks, separate from the current draft. A paused comparison keeps both submission identifiers even when two designs use the same settings. If the linked review is unavailable, open the project from the shelf. The broken link leaves the previous resume point intact.

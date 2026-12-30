@@ -49,14 +49,14 @@ export default {
       t('The intensity is 1.10 × 120 × √(π × 0.00200) = 10.46 MPa·√m.')],
       'Using millimetres directly would give a numerical value √1000 times larger in MPa·√mm.'),
     num('Hold Y and Kc fixed. If applied tensile stress is multiplied by 1.25, what fraction of the previous critical crack size remains?','Size ratio','',.64,.001,'Square the inverse stress ratio.',[
-      t('The ratio is 1/(1.25)² = 0.640.')],
+      t('At the threshold, Yσ√(πa) equals the same toughness in both cases. Multiplying σ by 1.25 requires √a to fall by the reciprocal factor. The ratio of critical sizes is 1/(1.25)² = 0.640.')],
       'A larger stress brings the threshold to a smaller crack.'),
     decide('The estimated nonlinear region is comparable to the remaining ligament. How should a linear-elastic K comparison be reported?',[
       ['Provisional because yielding is extensive.','The elastic near-tip region may be too small to justify the criterion.'],['Conclusive below nominal yield stress.','The local plastic region is the concern.'],['A valid plane-strain toughness test.','A calculation cannot establish the required test validity.']],0,'Which dimensions must be large compared with the nonlinear region?',[
       t('A substantial yielded ligament can invalidate the elastic model. Additional elastic-plastic analysis and applicable test data are needed.')],
       'Nominal stress and crack-tip validity answer different questions.'),
     num('For plane stress take E = 100 GPa and K = 10.0 MPa·√m. Find G.','Energy release rate','J/m²',1000,1,'Convert both quantities to a pascal basis.',[
-      t('Divide (10⁷)² by 10¹¹ to obtain 1000 J/m².')],
+      t('Under plane stress use G = K²/E. With K = 10⁷ Pa·√m and E = 10¹¹ Pa, division gives 1000 Pa·m. Since Pa·m = N/m = J/m², the release rate is 1000 J/m².')],
       'The same result is 1.00 kJ/m².')
   ],
   assignment:assignment('Decide whether a claim survives measurement bounds','A teaching model uses Y = 1.12 and opening stress 125 MPa. An edge crack is reported to lie between 1.60 and 2.50 mm depth. A separate load record permits stress up to 150 MPa. Compare against a supplied screening level of 14.0 MPa·√m. Assume positive independent bounds and the same geometry factor throughout.',

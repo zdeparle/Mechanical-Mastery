@@ -2,7 +2,8 @@
  * Verify a protected deployment in two isolated browsers. No saved browser
  * profile or authentication data is used. Pass the Vercel share URL over
  * standard input only. The optional account check uses one disposable
- * workspace and deletes it before the test exits.
+ * workspace and deletes it before the test exits. --signed-only repeats the
+ * account checks in fresh browser contexts without relying on guest drafts.
  */
 import {createInterface} from 'node:readline'
 import {randomUUID} from 'node:crypto'
@@ -12,7 +13,8 @@ import {chromium} from '@playwright/test'
 
 const local=process.argv.includes('--local')
 const allowed=local?'http://127.0.0.1:5285':'https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app'
-const check=process.argv.includes('--account')
+const signedOnly=process.argv.includes('--signed-only')
+const check=signedOnly||process.argv.includes('--account')
 const screenshots=process.env.MM_SHOTS
 const sha=process.env.MM_EXPECTED
 async function access(){
@@ -49,8 +51,10 @@ async function page(){
     if(openedAt&&Date.now()-openedAt>3000)console.log('Slow navigation during',stage,Date.now()-openedAt,'ms')
     openedAt=undefined
   })
-  p.on('pageerror',()=>events.push('page error'))
+  p.on('pageerror',()=>{events.push('page error');console.log('Failed page script during',stage)})
+  p.on('requestfailed',q=>{if(['script','document'].includes(q.resourceType()))console.log('Failed request type',q.resourceType(),stage)})
   p.on('response',r=>{
+    if(r.status()>=400&&['script','document'].includes(r.request().resourceType())) console.log('Unexpected',r.request().resourceType(),r.status(),stage)
     if(new URL(r.url()).pathname==='/api/workspace')events.push(r.request().method()+' '+r.status())
   })
   const entry=await ctx.request.get(link,{maxRedirects:5,failOnStatusCode:false})
@@ -71,17 +75,42 @@ async function api(p,body){
   },body)
 }
 async function identity(p,create=false){
+  // The guest journey uses a second tab for reading without scripts. Move
+  // the interaction back to the intended tab before measuring a form.
+  await p.bringToFront()
   await p.goto('/account')
   if(create)await btn(p,'Create').click()
   await p.getByLabel('Username',{exact:true}).fill(handle)
   await p.getByLabel('Password',{exact:true}).fill(password)
-  const response=p.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'&&r.request().method()==='POST')
-  await p.getByRole('form').getByRole('button',{name:create?'Create account':'Sign in',exact:true}).click()
-  const result=await response
-  if(!result.ok())throw Error('identity')
+  const start=Date.now()
+  const submit=p.getByRole('form').getByRole('button',{name:create?'Create account':'Sign in',exact:true})
+  const [response]=await Promise.all([
+    p.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'&&r.request().method()==='POST').then(r=>{
+      // Retain deletion responsibility even if the UI assertion times out.
+      if(create&&r.ok())created=true
+      return r
+    }),
+    submit.click()
+  ])
+  const timing=response.request().timing()
+  console.log('Identity status',response.status(),'interaction',Date.now()-start,'ms, first byte',Math.round(timing.responseStart),'ms')
+  if(!response.ok())throw Error('identity')
   if(create){
-    created=true
-    await btn(p,'I’ve saved it').click()
+    stage='confirm recovery key'
+    const dialog=p.getByRole('dialog',{name:'Save your recovery key'})
+    try{
+      await dialog.waitFor()
+      await btn(dialog,'I’ve saved it').click()
+    }catch(e){
+      // Only state flags. Never capture the form, identity or recovery key.
+      console.log('Confirmation state',await p.evaluate(()=>({
+        busy:!!document.querySelector('form button:disabled'),
+        alert:!!document.querySelector('[role=alert]'),
+        form:!!document.querySelector('form'),dialog:!!document.querySelector('dialog[open],[role=dialog]'),
+        background:document.hidden,offline:!navigator.onLine
+      })).catch(()=>null))
+      throw e
+    }
   }
   await p.getByText('Up to date',{exact:true}).waitFor()
 }
@@ -181,18 +210,7 @@ async function capture(p,slug){
   await p.mouse.move(0,0)
   await p.screenshot({path:resolve(join(screenshots,slug+'.png'))})
 }
-try{
-  if(local)server=await (await import('vite')).preview({preview:{port:5285,host:'127.0.0.1',strictPort:true}})
-  const a=await page()
-  stage='inventory'
-  const d=await a.request.get('/inventory.json')
-  const v=await d.json()
-  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={assignedBooks:14,passages:476,readingChecks:448,designWeeks:28,diagrams:1124,illustratedWeeks:476,examDrawings:974,illustratedPapers:136,fieldNotes:34,fieldRows:128,observedNotes:7,paperNotes:16,simulationNotes:11,paperChecks:136,termReviews:8,termDesignQuestions:59,workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:476,courseExamples:1484,courseProblems:2107,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
-  if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
-    Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
-  console.log('Confirmed edition',v.version,'and course inventory')
-  await capture(a,'log')
+async function checkGuest(a){
   stage='statics plan and worked cable check'
   await a.goto('/courses/statics?view=plan&week=7')
   const bracePath=a.locator('.advice-action .primary[href="/courses/statics/07"]')
@@ -211,6 +229,18 @@ try{
   await btn(a,'Print worked notes').waitFor()
   await btn(a,'Print four problems').waitFor()
   console.log('Opened a chosen week, checked a cable under load reversal and prepared the separate paper sets')
+  stage='textbook page lookup'
+  await a.goto('/courses?book=shigley&by=section&at=8.2#book-index')
+  const finder=a.locator('.book-finder')
+  await finder.locator('#book-matches').filter({hasText:'2 lessons · Section 8–2'}).waitFor()
+  await finder.getByRole('link',{name:/Mechanisms and machine elements/}).waitFor()
+  await finder.evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}))
+  await capture(a,'book-index')
+  await finder.getByRole('combobox',{name:'Look up',exact:true}).selectOption('pdf')
+  await finder.getByRole('textbox').fill('443')
+  await finder.getByRole('link',{name:/Senior design I/}).first().press('Enter')
+  await a.locator('article.reader .design-case').filter({hasText:'422–423'}).waitFor()
+  console.log('Followed a section to two courses and a scan page to the senior design passage')
   stage='textbooks and senior design'
   await a.goto('/courses/calc2')
   const calculusCover=a.locator('main#content[data-volume="stewart"] .volume-cover')
@@ -219,9 +249,9 @@ try{
   await capture(a,'stewart-cover')
   await a.getByRole('link',{name:'Reading list',exact:true}).first().press('Enter')
   const readingList=a.locator('article.degree .book-plan')
-  await readingList.getByRole('link').first().waitFor()
+  await readingList.locator('li a.book-entry').first().waitFor()
   if(await readingList.locator('li').count()!==14)throw Error('Incomplete reading list')
-  await readingList.getByRole('link').first().press('Enter')
+  await readingList.locator('li a.book-entry').first().press('Enter')
   const reading=a.locator('article.reader #textbook')
   await reading.locator('.book-answer summary').press('Enter')
   await reading.locator('.book-answer p').waitFor()
@@ -233,7 +263,7 @@ try{
   await scannerCover.locator('cite').filter({hasText:'Shigley'}).waitFor()
   await capture(a,'shigley-cover')
   await a.getByRole('link',{name:'Reading list',exact:true}).first().press('Enter')
-  await readingList.getByRole('link').nth(5).press('Enter')
+  await readingList.locator('li a.book-entry').nth(5).press('Enter')
   const design=a.locator('article.reader .design-case')
   await design.locator('cite').filter({hasText:'Shigley'}).waitFor()
   const assigned=a.locator('article.reader .chapter-running a')
@@ -435,12 +465,16 @@ try{
   await a.goto('/courses/graphics/14')
   await a.getByRole('button',{name:'Print blank worksheet'}).waitFor()
   await capture(a,'fixture')
+  stage='fixture entry'
   const gap=a.locator('#problem-1')
   await gap.locator('input').fill('12 μm')
   await btn(gap,'Check answer').click()
+  stage='fixture check'
   await gap.getByText('Correct',{exact:true}).waitFor()
+  stage='fixture reload'
   await a.reload()
   await gap.getByText('Correct',{exact:true}).waitFor()
+  stage='chemistry practice'
   await a.goto('/courses/chemistry/13')
   const charge=a.locator('#problem-1')
   await charge.locator('input').fill('12 C')
@@ -754,7 +788,10 @@ try{
   const slideView=slideQuestion.locator('figure.engineering-plate')
   await slideView.getByRole('img',{name:/25.64/}).waitFor()
   if(await slideView.innerText().then(text=>text.includes('15 μm')))throw Error('solution in exam drawing')
+  await slideQuestion.evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
+  await capture(learner,'full-clearance')
   await slideView.locator('summary').press('Enter')
+  await slideView.getByRole('button',{name:'Right',exact:true}).press('Enter')
   await slideView.locator('.plate-paper').focus()
   await slideQuestion.evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
   await capture(learner,'slide-tolerance')
@@ -776,6 +813,20 @@ try{
   await learner.context().close()
   accounts.splice(accounts.indexOf(learner),1)
   console.log('Verified a saved fault, a tied diagnosis, the extra measurement and a calculated coach response')
+}
+try{
+  if(local)server=await (await import('vite')).preview({preview:{port:5285,host:'127.0.0.1',strictPort:true}})
+  const a=await page()
+  stage='inventory'
+  const d=await a.request.get('/inventory.json')
+  const v=await d.json()
+  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
+  const minimum={assignedBooks:14,passages:476,readingChecks:448,designWeeks:28,diagrams:1124,illustratedWeeks:476,examDrawings:974,illustratedPapers:136,fieldNotes:34,fieldRows:128,observedNotes:7,paperNotes:16,simulationNotes:11,paperChecks:136,termReviews:8,termDesignQuestions:59,workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:476,courseExamples:1484,courseProblems:2107,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
+    Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
+  console.log('Confirmed edition',v.version,'and course inventory')
+  await capture(a,'log')
+  if(!signedOnly)await checkGuest(a)
   if(check){
     stage='script-free reading'
     await checkArticle()
@@ -810,6 +861,20 @@ try{
     if(await tutorial.locator('.steps-reading').count()!==1)throw Error('later steps revealed before the choice')
     await tutorial.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
     await capture(a,'guided')
+    stage='recording a textbook argument'
+    const firstReading='I used the last voltage throughout the transfer.'
+    const newReading='Account for the charge that arrived at lower voltage.'
+    const driveNote='The motor encoder misses motion at the coupling.'
+    await a.goto('/courses/calc2/01#margin-note')
+    await a.getByLabel('My first approach',{exact:true}).fill(firstReading)
+    await a.locator('article.reader #textbook .book-answer summary').press('Enter')
+    await a.getByLabel('After comparing my reasoning').fill(newReading)
+    await a.goto('/courses/capstone1/04#margin-note')
+    await a.getByLabel('My first design choice').fill(driveNote)
+    await a.locator('.design-case .design-comparison summary').press('Enter')
+    await a.locator('.design-comparison p').first().waitFor()
+    await a.locator('.design-case').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'drive-reading')
     stage='private coursework'
     await a.goto('/courses/calc2/01#assignment')
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
@@ -1089,6 +1154,19 @@ try{
     await b.getByText(/isn’t on this device/).waitFor()
     stage='second browser'
     await identity(b)
+    stage='recovered textbook arguments'
+    await b.goto('/courses/calc2#margin-notes')
+    const bookNotes=b.locator('.course-margins')
+    await bookNotes.getByText(firstReading,{exact:true}).waitFor()
+    await bookNotes.getByText(newReading,{exact:true}).waitFor()
+    await capture(b,'reading-notes')
+    await bookNotes.getByRole('link',{name:'Edit week 01 note'}).press('Enter')
+    if(await b.getByLabel('My first approach',{exact:true}).inputValue()!==firstReading)throw Error('original note')
+    if(await b.getByLabel('After comparing my reasoning').inputValue()!==newReading)throw Error('second note')
+    if(await b.locator('article.reader .book-answer[open]').count())throw Error('unexpected disclosure')
+    await b.goto('/courses/capstone1/04#margin-note')
+    if(await b.getByLabel('My first design choice').inputValue()!==driveNote)throw Error('drive note')
+    console.log('Recovered two reading notes and an independent design note in another browser')
     stage='recovered guided decisions'
     await b.goto('/courses/calc2/01#guide-4')
     const guided=b.locator('#guide-4')
@@ -1290,10 +1368,10 @@ try{
   // only the failing script line for diagnosis on this machine and in CI.
   const step=String(e.stack??'').match(/preview-smoke\.mjs:(\d+):\d+/)?.[1]
   console.error(local?'Local check interrupted during':'Hosted check interrupted during',stage,'·',e.name,step?'· line '+step:'')
-  if(local&&e.name==='TimeoutError'){
+  if(e.name==='TimeoutError'){
     // Record only actionability flags. Keep navigation, account and form data out.
     const causes=['not visible','not enabled','not stable','intercepts pointer events','was detached','waiting for locator','waiting for getByRole','waiting for scheduled navigations']
-    console.error('Local action checks',causes.filter(c=>String(e.message).includes(c)).join(', ')||'inconclusive')
+    console.error('Action checks',causes.filter(c=>String(e.message).includes(c)).join(', ')||'inconclusive')
   }
   process.exitCode=1
 }finally{

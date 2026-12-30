@@ -51,14 +51,14 @@ export default withDrive({
       t('Without losses the queue would end at 34. Rearranging conservation gives L = 24 + 90 − 80 − 30 = 4.'),
       t('Search the event list for discarded identities and confirm both counts refer to the same interval.')],
       'An uncounted in-flight buffer could explain the residual.'),
-    ex('Estimate clock drift','Two simultaneous markers appear at A = 0 and 10 s and B = 0.200 and 10.202 s. Find the B reading corresponding to A = 6 s.',[
-      t('The relative rate is 10.002/10 = 1.0002 and the offset is 0.200 s.'),
+    ex('Estimate clock drift','Two synchronization pulses register at 0 and 10 s on clock A and at 0.200 and 10.202 s on clock B. Treat these readings as exact. Do the markers alone determine the B reading at A = 6 s? State a timing assumption that permits an estimate and use it.',[
+      t('The markers leave the drift between them undetermined. Assume clock B advances at a constant rate relative to A. The rate is then 10.002/10 = 1.0002 and the offset is 0.200 s.'),
       t('The mapped B time is 6.2012 s. Correcting only the offset leaves a 1.2 ms discrepancy at this event.')],
       'At 50 mm/s that discrepancy corresponds to 60 µm of travel.')
   ],
   practice:[
     discrete(num('A stored file has 6,000 rows, each with one valid index from a required set of 6,000. There are 5,996 distinct indices. How many required indices are absent?','Missing indices','',4,0,'Compare the expected set and observed distinct count.',[
-      t('6,000 − 5,996 = 4 required indices absent.')],'There are also four extra copies beyond the first occurrences.'),{count:['index','indices','missing indices']}),
+      t('Only distinct index values count toward coverage. The difference is 6000 − 5996 = 4 missing indices.')],'There are also four extra copies beyond the first occurrences.'),{count:['index','indices','missing indices']}),
     num('A receiver accumulates data at a net 2 MB/s between t = 0.20 and 0.80 s. Find the increase in decimal MB over that interval.','Backlog growth','MB',1.2,.0001,'Integrate the net rate over the interval.',[
       t('The interval lasts 0.60 s, giving 1.2 MB of growth.')],'The initial backlog must be added for total occupancy.'),
     decide('The sensor log contains every accepted identity once. The file repeats index 20 and omits 21. Which follow-up best localizes the discrepancy?',[

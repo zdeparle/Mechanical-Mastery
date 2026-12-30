@@ -35,7 +35,7 @@ export default {
       t('Mass gives 1 + a = 0. Time gives −2 − b = 0. These fix a = −1 and b = −2.'),
       t('Length requires 1 − 3a + b + c = 0. Thus c = −2. The product is F/(ρU²L²).')],
       'The denominator has units kg·m/s², confirming the reduction.'),
-    ex('Scale an underwater test','A one-quarter-length model in the same liquid represents a 2 m/s full-size submerged body. Use Reynolds similarity and geometrically similar reference areas.',[
+    ex('Scale an underwater test','A one-quarter-length model in the same liquid represents a 2 m/s full-size submerged body. Assume unchanged fluid properties and geometrically similar reference areas. What model speed matches Reynolds number? Compare the force magnitudes if the force coefficients match.',[
       t('Equal UL/ν requires model speed 8 m/s. The speed-squared ratio is 16 and the area ratio is 1/16.'),
       t('At matched force coefficient the two force magnitudes are equal. The smaller model gains exactly as much in dynamic pressure as it loses in area.')],
       'Check that the higher speed avoids new effects such as cavitation.'),
@@ -46,7 +46,7 @@ export default {
   ],
   practice:[
     num('A passage has diameter 0.030 m and mean speed 1.50 m/s. The liquid kinematic viscosity is 1.5 × 10⁻⁶ m²/s. Find the diameter Reynolds number.','Reynolds number','',30000,1,'Use UL/ν directly when kinematic viscosity is supplied.',[
-      t('The ratio is 1.50 × 0.030/(1.5 × 10⁻⁶) = 30,000.')],
+      t('The diameter Reynolds number is 1.50 × 0.030/(1.5 × 10⁻⁶) = 30000.')],
       'No density is needed once ν is given.'),
     num('A submerged prototype travels at 3 m/s. A geometrically similar model is one quarter as long. They use the same fluid at the same temperature. Match Reynolds number. Find model speed.','Model speed','m/s',12,.01,'The products UL must agree.',[
       t('The model needs four times the prototype speed, or 12 m/s.')],

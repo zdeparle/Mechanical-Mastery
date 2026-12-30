@@ -29,6 +29,10 @@ export default {
     ],0,"Where is the controlled temperature defined?",
     [t("Measure or bound the sheet hot spot over the repeated sequence, including the idle interval and sensor response. A casing limit can hold while a sheet limit is exceeded.")],
     "A successful workflow trial cannot close a missing thermal check."),
+  response:[
+    "The right-angle reducer may clear the technician’s sightline. I would verify that with the designated reader and all twelve marks, then run the same scan schedule with the reducer in its proposed position. An empty line of sight by itself does not meet the legibility requirement.",
+    "The difference between input and output power is the steady rate of loss. It cannot by itself predict sheet temperature. For R5, measure the largest local sheet rise from its starting temperature, including repeats. If its uncertainty interval crosses 2 K, the thermal decision is still open.",
+  ],
   record:"Keep the technician’s sightline and the thermal result in the same comparison. Record which measurement still controls the decision.",
   diagram:drawing("Thirty-second drive cycle",
     "Power is delivered for the first 12 seconds of each 30 second cycle. The output is 18 W when on and zero when idle. The reducer efficiency while on is 0.75.",216,<>

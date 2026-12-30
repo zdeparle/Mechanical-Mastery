@@ -106,7 +106,7 @@ print(round(v, 5), round(a, 4))`,output:'1.40625 2.7063',explain:'Speed scales i
       ],prompt:'At one fixed path state joint torque in N·m equals −2s̈ + 4. Allowed torque lies between −2 and +8 N·m. Find the largest permitted s̈ in inverse seconds squared.',hint:'As path acceleration increases the torque decreases. The lower torque bound sets the maximum acceleration.',
       solution:[
         {text:'Set −2s̈ + 4 = −2 at the largest acceleration.'},
-        {text:'Solving gives s̈ = +3 per second squared.'},
+        {text:'Solving gives s̈ = +3 s⁻². Any larger value would put torque below its lower limit.'},
       ],check:'The other endpoint is −2. Every intermediate value maps into the permitted torque range.'},
   ],
   assignment:{title:'Time a synchronized two-axis transfer',brief:'Two independent axes move along a straight joint path with changes (+1.0,−0.80) rad. Their speed magnitude limits are 1.50 and 1.0 rad/s. Under an illustrative constant-coefficient model, torques in N·m are τ₁ = 0.50q̈₁ + 2 and τ₂ = 0.30q̈₂ − 0.50. Magnitude limits are 3.5 and 1.1 N·m. Use one quintic progress law with no other loads.',

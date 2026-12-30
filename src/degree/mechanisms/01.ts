@@ -68,14 +68,14 @@ export default {
       ],prompt:'A generic planar slider-crank consists of a grounded frame, a crank, a connecting rod and a slider. It has three revolute joints and one prismatic joint. Find its mobility away from singular positions.',hint:'Include the slider as a link and the slide as a one-motion joint.',
       solution:[
         {text:'The three moving links supply nine planar coordinates.'},
-        {text:'The four joints remove eight independent scalar motions. One degree of freedom remains.'},
+        {text:'The four joints remove eight independent scalar motions. Subtracting gives 9 − 8 = 1 degree of freedom.'},
       ],check:'Prescribing the crank angle locally fixes the remaining positions on a selected nonsingular branch.'},{count:['motion','motions','degree of freedom','degrees of freedom','DOF']}),
     discrete({kind:'number',label:'Binary joint count',unit:'count',value:3,abs:0.001,slips:[
         {value:6,feedback:'Counting every pair separately repeats constraints already enforced through the reference link.'},
       ],prompt:'Four independent links share one ideal planar pin at a common center. How many binary revolute joints represent their independent coincidences?',hint:'Choose one link as the reference for the other three at that pin.',
       solution:[
         {text:'The second link must meet the first at the pin. The third and fourth must meet it there as well.'},
-        {text:'This gives three binary joints and six scalar position restrictions.'},
+        {text:'Choosing one reference link leaves 4 − 1 = 3 binary joints. Each imposes two scalar position constraints, for six in total.'},
       ],check:'Relative rotations remain free unless another connection restrains them.'},{count:['joint','joints','binary joint','binary joints','revolute joint','revolute joints','binary revolute joint','binary revolute joints']}),
     {kind:'choice',correct:1,options:[
         {text:'Two. Each gear can rotate independently.',feedback:'That would ignore the engaged contact relating their pitch motions.'},

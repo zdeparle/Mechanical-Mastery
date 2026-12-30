@@ -41,9 +41,9 @@ export default [
     "page": 114,
     "end": 115,
     "viewer": 124,
-    "focus": "Trace the effect of elimination on the right side as well as on the matrix. That intermediate vector has to match the same row order.",
-    "ask": "A stored factorization satisfies PA = LU, where P swaps two rows, L has unit diagonal and lower entry 2, and U has rows (2, 1) and (0, 3). For Ax = (7, 2), what x should a calibration routine return?",
-    "explain": "Permute the readings first, giving (2, 7). Solving Ly = (2, 7) gives y = (2, 3), then Ux = y yields x = (0.5, 1). Multiplying back through L and undoing the swap recovers the original readings."
+    "focus": "Track how row swaps affect the right side in a stored factorization. A poor choice of test input can hide a missing operation.",
+    "ask": "A two-channel calibration uses nonsingular A with PA = LU, where P exchanges the rows. A routine solves LUx = b instead of Ax = b. Its residual Ax − b vanishes for b = (4, 4). Would b = (7, 2) expose the bug, and what residual would appear in the original channel order?",
+    "explain": "The routine enforces PAx = b. Undoing the swap gives Ax = (2, 7) for the second input, leaving residual (−5, 5). Equal entries are unchanged by the permutation. That is why the first test passed."
   },
   {
     "week": "05",
@@ -96,9 +96,9 @@ export default [
     "page": 219,
     "end": 219,
     "viewer": 229,
-    "focus": "Turn the least-squares normal equations into a test on residuals. A zero mean alone addresses only one model column.",
-    "ask": "A linear fit with free slope and intercept uses times 0, 1 and 2 s. Its reported measured-minus-fitted residuals are (1, 0, −1) mm. Could this be the unweighted least-squares fit with exact data as given?",
-    "explain": "The residuals sum to zero, so the intercept test passes. Their dot product with the time column is −2 mm·s. The slope can still improve the fit, ruling out a least-squares optimum."
+    "focus": "Read each normal equation as a balance over individual observations. Look for balances that break if a record is repeated.",
+    "ask": "An ordinary least-squares line with free slope and intercept fits a length log. At t = 2 s the measured length exceeds the fitted value by 0.6 mm. A file merge repeats just this row and gives every resulting row equal weight. Can the old line still minimize the new sum of squared errors?",
+    "explain": "At the old optimum the residuals sum to zero because the intercept is free. Evaluated on the merged log, the old line leaves a residual sum of +0.6 mm. Increasing its intercept a little would reduce the squared error. The extra copy gives this observation twice its former weight relative to each other reading."
   },
   {
     "week": "10",
@@ -140,9 +140,9 @@ export default [
     "page": 373,
     "end": 373,
     "viewer": 383,
-    "focus": "Match each input singular direction with its corresponding output direction before interpreting a sensor error.",
-    "ask": "A displacement probe has singular gains 5 and 0.25 V/mm. Its output error has components 0.05 and 0.01 V in the corresponding left singular directions. Which component contributes more to the length of the error after exact inversion?",
-    "explain": "Divide each component by its own gain. The larger voltage error becomes 0.010 mm while the smaller one becomes 0.040 mm. The weak channel dominates because the recovered directions are orthogonal."
+    "focus": "Trace the measurement error through the inverse map. Compare the effect of noise orientation with that of its size.",
+    "ask": "A two-axis probe has singular gains 5 and 0.25 V/mm. A mounting choice changes the output error in the corresponding left singular directions from (0.05, 0.01) V to (0.01, 0.05) V. Under exact inversion, which mounting keeps the displacement error within 0.050 mm in Euclidean length?",
+    "explain": "Divide by the gains and combine perpendicular components. The original mounting gives errors (0.010, 0.040) mm, with length about 0.041 mm. After the change the weak direction alone contributes 0.200 mm. Only the original mounting meets the limit even though the two voltage errors have equal length."
   },
   {
     "week": "14",

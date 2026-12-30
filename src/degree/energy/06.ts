@@ -50,7 +50,7 @@ export default {
       'Rejection is 2350 − 180 = 2170 kJ/kg. Rejection plus work returns 3200.'),
     ex('Account for the second heater','Use h₁ = 180, h₂ = 190 and h₃ = 3390 kJ/kg. For reheat take hₐ = 2910, hᵦ = 3510 and h₄ = 2610 kJ/kg. Compare net work and efficiency with the single expansion ending at 2350 kJ/kg.',[
       t('Expansion work is (3390 − 2910) + (3510 − 2610) = 1380 kJ/kg. Net work is 1370 kJ/kg.'),
-      t('Total supply is 3200 + 600 = 3800 kJ/kg. Efficiency becomes 1370/3800 ≈ 36.05%.')],
+      t('Total heat supplied is 3200 + 600 = 3800 kJ/kg. Efficiency becomes 1370/3800 ≈ 36.05%. Single expansion gives 3390 − 2350 − 10 = 1030 kJ/kg net and 1030/3200 ≈ 32.19%. Reheat raises both net work and efficiency here.')],
       'Ignoring reheat input would falsely report about 42.81%.'),
     ex('Determine the bleed fraction','In an insulated open heater the pumped condensate enters at 200 kJ/kg and extraction steam at 2800 kJ/kg. Mixed outlet is at 720 kJ/kg. For 50 kg/s main flow find the steam diverted.',[
       t('The required fraction is (720 − 200)/(2800 − 200) = 0.20.'),

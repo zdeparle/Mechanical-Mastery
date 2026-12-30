@@ -88,6 +88,13 @@ export function evaluate(task:Exercise,answer:string):Check{
   // limit is exact. It can select feedback only after the answer missed.
   const diagnostic=task.context==='length limit'||task.context==='specified limit'?{abs:0,rel:5e-12}:tolerance
   const slip=task.slips?.find(s=>close(parsed.value,s.value,diagnostic))
+  if(!slip&&task.limitFeedback){
+    // Two different decimals can round to the same binary value. Never
+    // infer a physical direction when they cannot be distinguished here.
+    if(close(parsed.value,task.value,{abs:0,rel:0}))return {state:'miss',note:'Check the last digit you entered. Use the exact decimal in the requested unit. For a repeating conversion, keep at least twelve significant digits.'}
+    if(parsed.value>0)return {state:'miss',note:parsed.value<task.value?task.limitFeedback.below:task.limitFeedback.above}
+    if(task.value>0)return {state:'miss',note:'Check whether zero or a negative value can meet the stated conditions. Start with a positive trial value and test the limiting case.'}
+  }
   if(parsed.whole===null&&!slip)return {state:'miss',note:instruction(task)+' Check the last complete increment before rounding.'}
   return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}
 }

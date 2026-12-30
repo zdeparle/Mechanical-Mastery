@@ -43,7 +43,7 @@ export default {
       {text:'Substitution gives σₙ = 20 + 18 + 32 = 70 MPa and τₙₘ = 24 − 24 = 0. Using a single inverse tangent could have selected the smaller principal stress.'},
     ],check:'Including the out-of-plane zero leaves the largest spread unchanged because zero lies between −30 and +70 MPa.'},
     {
-      title:"A traction report that cannot come from one stress tensor",
+      title:"Two traction reports at the same point",
       prompt:"An ideal plane-stress calculation gives traction (60, 20) MPa on the +x face and (50, 36) MPa on a face with unit normal (0.6, 0.8). Both vectors use the same global x,y basis at the same point. There are no body couples. Test consistency. If only the x component on the inclined face is suspect, repair it and find the signed shear there with the tangent rotated 90° counterclockwise from the normal.",
       steps:[
         {text:"The first measurement gives the first column of the stress matrix. Moment balance fixes the off-diagonal entry of the other column as well.",math:"\\boldsymbol\\sigma=\\begin{bmatrix}60&20\\\\20&s\\end{bmatrix}\\ \\mathrm{MPa}"},

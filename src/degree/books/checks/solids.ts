@@ -19,9 +19,9 @@ export default [
     "page": 104,
     "end": 104,
     "viewer": 129,
-    "focus": "Track the sign of lateral strain during axial compression. Convert the strain to a size change on the transverse dimension.",
-    "ask": "A round plug 25.000 mm in diameter sits in a rigid bore of diameter 25.006 mm. The plug has Poisson ratio 0.30 and would undergo uniform axial strain −0.001 in unrestrained linear compression. Is the free lateral expansion small enough to avoid contact?",
-    "explain": "The free transverse strain would be +0.00030, increasing diameter by 0.0075 mm. The available diametral clearance is only 0.006 mm. Contact begins before the target compression, so the unrestrained model cannot predict the final contact stress."
+    "focus": "Relate lateral strain to the distance a surface moves toward a bore. Find the side with the least space before testing for contact.",
+    "ask": "A 24.000 mm round plug sits parallel to a rigid 24.010 mm bore with its axis held 0.002 mm off center. With free sides the isotropic elastic plug would see uniform axial strain −0.001 under compression. Its Poisson ratio is 0.30. Would contact begin before this target?",
+    "explain": "The nominal radial gap is 0.005 mm, leaving only 0.003 mm on the near side. Free transverse strain is +0.00030, so the 12 mm radius would grow by 0.0036 mm. That exceeds the near gap. Contact begins even though the free diameter would still be smaller than the bore."
   },
   {
     "week": "03",
@@ -31,8 +31,8 @@ export default [
     "end": 153,
     "viewer": 178,
     "focus": "Separate the length change a heated bar would choose freely from the length change its supports actually impose.",
-    "ask": "An initially unstressed 400 mm bar with thermal expansion coefficient 16.5 µm/(m·K) warms by 40 K. Supports permit just 0.18 mm total growth. With E = 110 GPa and no buckling, what signed elastic stress results, taking tension positive?",
-    "explain": "Free expansion would be 0.264 mm. The mechanical strain is (0.18 − 0.264)/400 = −0.00021. Multiplication by E gives −23.1 MPa, compression even though the bar lengthens."
+    "ask": "A uniform, linearly elastic 400 mm bar starts unstressed between moving grips. The bar has expansion coefficient 16.5 µm/(m·K). The grips separate by 0.0045 mm per kelvin regardless of force. With E = 110 GPa and no buckling, what stress follows a uniform 40 K rise, taking tension positive?",
+    "explain": "The grips separate by 0.0045 × 40 = 0.180 mm. The bar would expand by 0.264 mm if free. Mechanical strain is (0.180 − 0.264)/400 = −0.00021, so the stress is −23.1 MPa. The bar lengthens yet carries compression because the grips lag its free growth."
   },
   {
     "week": "04",
@@ -42,8 +42,8 @@ export default [
     "end": 139,
     "viewer": 164,
     "focus": "Locate the displacement condition needed in addition to equilibrium. A rigid crosshead can enforce compatibility even on unequal rods.",
-    "ask": "A crosshead slides without tilting on frictionless guides. Two initially unstressed parallel rods attach it to a wall with axial stiffnesses 3 and 7 kN/mm. Under a 4 kN axial pull, can the weaker rod stay within a 1.0 kN force limit?",
-    "explain": "Both rods elongate by the same amount, 4/(3 + 7) = 0.40 mm. The weaker one carries 3 × 0.40 = 1.2 kN and exceeds the limit. The second rod carries the other 2.8 kN."
+    "ask": "A rigid crosshead slides without tilting on frictionless guides. Two initially unstressed parallel rods attach it to a wall with axial stiffnesses 3 and 7 kN/mm. Under a 4 kN axial pull, can the less stiff rod stay within a 1.0 kN force limit?",
+    "explain": "Both rods elongate by the same amount, 4/(3 + 7) = 0.40 mm. The less stiff rod carries 3 × 0.40 = 1.2 kN and exceeds the limit. The second rod carries the other 2.8 kN."
   },
   {
     "week": "05",
@@ -64,7 +64,7 @@ export default [
     "end": 290,
     "viewer": 315,
     "focus": "Follow the linear bending stress through the centroidal neutral axis. Distances to both extreme fibers matter on an asymmetric section.",
-    "ask": "A homogeneous beam bends elastically about a principal axis without axial force. Its top is 12 mm above the neutral axis and its bottom 28 mm below. A top gauge implies 36 MPa compression. Does the bottom meet an 80 MPa tensile limit?",
+    "ask": "A homogeneous beam in linear elastic pure bending about a principal axis has top and bottom faces 12 mm above and 28 mm below the neutral axis. The top surface stress at one section is 36 MPa in compression. Does the bottom at that section meet an 80 MPa tensile limit?",
     "explain": "The stress magnitude rises by 36/12 = 3 MPa per millimeter away from the neutral axis. The bottom is in tension at 3 × 28 = 84 MPa. It exceeds the limit even with a modest top reading."
   },
   {
@@ -74,9 +74,9 @@ export default [
     "page": 382,
     "end": 383,
     "viewer": 407,
-    "focus": "Read shear flow as force per length along a joint. Identify the portion of the joint served by one fastening station.",
-    "ask": "A flange must transfer a total uniform shear flow of 45 N/mm to a web. Two identical fasteners share each station equally, each limited to 800 N in shear. Stations repeat every 40 mm. Does this spacing pass the model?",
-    "explain": "One station transfers 45 × 40 = 1800 N. Equal sharing still gives 900 N per fastener, above the limit. The model allows spacing at most 1600/45 mm, so a whole-millimeter selection cannot exceed 35 mm."
+    "focus": "Assign each shear connector a length of joint before checking its force. Distinguish the nominal pitch from an actual interval between neighbors.",
+    "ask": "A joint transfers uniform shear flow of 25 N/mm through a single row of fasteners every 24 mm. One interior fastener is missing. Model each remaining fastener as carrying the flow halfway to its neighbors on both sides. Can the two next to the gap each meet an 800 N limit?",
+    "explain": "A regular station transfers 25 × 24 = 600 N. Each station beside the gap serves half of 24 mm on one side and half of 48 mm on the other. Its force rises to 25 × 36 = 900 N, exceeding the limit. This is a tributary-length estimate of redistribution."
   },
   {
     "week": "08",
@@ -118,9 +118,9 @@ export default [
     "page": 508,
     "end": 508,
     "viewer": 533,
-    "focus": "Orient each strain gauge axis before using its reading. A diagonal on the opposite side of the x direction reverses one term in the transformation.",
-    "ask": "A rectangular rosette reads 100 µε along x, 60 µε along y and 130 µε at −45° from x. With positive engineering shear defined to increase the +45° normal strain, what signed shear strain do these readings imply?",
-    "explain": "The mean of the axial readings is 80 µε. At −45° the measured strain equals that mean minus half the engineering shear. Solving 130 = 80 − γ/2 in microstrain gives γ = −100 µε."
+    "focus": "Compare two gauge directions at equal and opposite angles to x. Identify the terms that change sign when the angle is reversed.",
+    "ask": "Two co-located strain grids at +30° and −30° from x toward y give 180.0 and 93.4 µε respectively. Both include the same unknown additive offset. Under small strain, can you recover signed engineering shear without axial grids, with positive shear increasing the +45° reading?",
+    "explain": "At opposite angles the axial terms and offset are identical. The shear terms are ±(γ/2) sin 60°, so subtracting the second reading from the first leaves γ sin 60°. Thus γ = 86.6/sin 60° ≈ +100 µε, independent of the shared offset."
   },
   {
     "week": "12",
@@ -129,9 +129,9 @@ export default [
     "page": 410,
     "end": 411,
     "viewer": 435,
-    "focus": "Compare the membrane force balances for a cylinder and a sphere. Hold pressure, wall thickness and radius fixed for the comparison.",
-    "ask": "A thin cylindrical shell ends in a hemispherical cap of the same 100 mm radius and 2 mm thickness. At 0.80 MPa gauge pressure, is the cap’s membrane stress as large as the cylinder’s hoop stress away from the junction?",
-    "explain": "The cylinder hoop stress is pr/t = 40 MPa. The spherical cap carries pr/(2t) = 20 MPa in either tangent direction. The membrane comparison does not resolve local bending at the junction."
+    "focus": "Follow the force balance across a hemisphere. Distinguish the area collecting the pressure load from the material area resisting that load.",
+    "ask": "In a thin spherical shell model the mean radius stays at 180 mm while the uniform wall thickness falls from 3.6 to 2.4 mm. The internal pressure difference above ambient falls from 0.50 to 0.36 MPa. Does the new membrane stress remain below an illustrative limit of 13 MPa?",
+    "explain": "Pressure acts on a projected area πr² and tension acts around the cut on area 2πrt. Thus stress is pr/(2t), rising from 12.5 to 13.5 MPa. The reduction in pressure is too small to offset the thinner wall, so the new state exceeds the model limit."
   },
   {
     "week": "13",
@@ -151,7 +151,7 @@ export default [
     "page": 671,
     "end": 671,
     "viewer": 696,
-    "focus": "Identify the distance between effective zero-moment points before comparing ideal elastic buckling loads.",
+    "focus": "Use the end restraints to find the equivalent pin-ended length before comparing ideal elastic buckling loads.",
     "ask": "A pin-ended slender column of length 2.0 m has ideal Euler load 12 kN. A proposed replacement of identical flexural rigidity is 1.2 m long with one end fixed and the other free. Assuming both remain in the Euler regime, does shortening increase the ideal load?",
     "explain": "The replacement has effective length 2(1.2) = 2.4 m, longer than the original effective length. Euler load scales with inverse effective length squared, giving 12(2/2.4)² ≈ 8.33 kN. The new support condition outweighs the reduction in physical length."
   }

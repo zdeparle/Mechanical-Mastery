@@ -50,7 +50,7 @@ export default {
       t('The forward slope is positive. Decreasing the extent reduces G until the driving force vanishes or a boundary is reached.')],
       'Reversing the equation would invert both Q and K.'),
     num('At 300 K the standard molar reaction Gibbs energy is −2.4942 kJ/mol. Take R = 8.314 J/(mol·K). Find K.','Equilibrium constant','',Math.E,.003,'Solve for the natural log of K, then exponentiate.',[
-      t('The log is 2494.2/(8.314 × 300) = 1. Hence K = 2.718.')],
+      t('At equilibrium ln K = −ΔG°/(RT). Convert −2.4942 kJ/mol to −2494.2 J/mol to match R. The signs cancel and 2494.2/(8.314 × 300) = 1, giving K = exp(1) ≈ 2.718.')],
       'A negative standard value requires K above one.')
   ],
   assignment:assignment('Challenge a temperature rule','A proposed reaction has ΔH° = 24.0 kJ/mol and ΔS° = 60.0 J/(mol·K) over 300–500 K. Use R = 8.314 J/(mol·K). A memo says forward reaction is impossible below 400 K.',

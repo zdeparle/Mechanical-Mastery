@@ -53,7 +53,7 @@ export default {
       t('The factor is 1 − 300/400 = 0.25. This yields 187.5 kW of work potential.')],
       'This result is smaller than the energy transfer rate.'),
     num('A plant supplied with 5000 kW of heat exports 2000 kW and delivers 1800 kW of heat to a load. Find useful energy recovery as a percentage.','Useful share','%',76,.01,'Use the sum of the two delivered services.',[
-      t('Divide 3800 by 5000 and convert to 76%.')],
+      t('Count the 2000 kW export and the separate 1800 kW heat delivery as useful outputs. Their combined share of input is (2000 + 1800)/5000 = 0.76, or 76%.')],
       'The electric yield alone is 40%.',[[40,'Include heat delivered to the useful process.']]),
     decide('A report credits all recoverable heat to production even during hours when the process is shut down. What correction is needed for an annual useful-energy calculation?',[
       ['Use the installed heat exchanger rating for every hour.','Rated capability alone does not establish useful delivery.'],['Count useful heat when delivered, including stored heat.','The credited service must reach a load and should be counted once.'],['Discard the power exported during those hours.','Electricity can remain a delivered service when heat demand falls.']],1,'Trace heat to the recipient over time.',[

@@ -1,57 +1,14 @@
 /** Open an actual paper in an earlier build, then switch deployments
  * without changing the browser origin or clearing local state. Only the
  * two local production builds are used. The test writes no account data. */
-import assert from 'node:assert/strict'
-import {createServer} from 'node:http'
-import {readFileSync,existsSync} from 'node:fs'
-import {extname,resolve} from 'node:path'
-import {chromium,expect,type Page} from '@playwright/test'
+import {expect} from '@playwright/test'
+import {rehearsal} from './study-rehearsal'
 
 // Pass --slide for the machine design change, or omit it to check the
 // initial change of stopping rule in the computing midterm.
 const slide=process.argv.includes('--slide')
 const [then,now='dist']=process.argv.slice(2).filter(s=>s!=='--slide')
-assert(then&&[then,now].every(d=>existsSync(resolve(d,'sw.js'))),'Pass the previous dist folder, then the new one.')
-assert(!readFileSync(resolve(then,'sw.js')).equals(readFileSync(resolve(now,'sw.js'))),'Use two different builds.')
-const media:Record<string,string>={
-  '.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
-  '.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json'
-}
-let active=then
-// Stand in for a deployment switch on a loopback-only public files server.
-// No directory listings, redirects, API writes, file queries or proxying.
-const server=createServer((req,res)=>{
-  const path=(req.url??'').split('?')[0]
-  if(req.method!=='GET'||!(path==='/sw.js'||path==='/mark.svg'||path==='/'
-    ||/^\/courses(?:\/[a-z0-9-]+)*$/.test(path)||/^\/assets\/[a-zA-Z0-9_][\w.-]*$/.test(path)
-    ||/^\/readings\/[a-f0-9]{16}\/(?:films\/)?[a-z0-9.-]+\.json$/.test(path))){
-    res.writeHead(404).end()
-    return
-  }
-  const file=extname(path)?path:'/index.html'
-  const type=media[extname(file)]
-  const target=resolve(active,'.'+file)
-  if(!type||!existsSync(target)){res.writeHead(404).end();return}
-  res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'})
-  res.end(readFileSync(target))
-})
-const browser=await chromium.launch()
-try{
-  await new Promise<void>((ok,fail)=>{server.on('error',fail);server.listen(0,'127.0.0.1',ok)})
-  const key=server.address()
-  assert(key&&typeof key!=='string')
-  const origin='http://127.0.0.1:'+key.port
-  const classroom=await browser.newContext({baseURL:origin,viewport:{width:390,height:846},reducedMotion:'reduce'})
-  const errors:string[]=[]
-  classroom.on('page',p=>p.on('pageerror',e=>errors.push(e.message.slice(0,90))))
-  const snapshot=async(p:Page,name:string)=>{
-    if(process.env.MM_SHOTS)await p.screenshot({path:resolve(process.env.MM_SHOTS,name+'.png')})
-  }
-  const press=(p:Page,name:string)=>p.getByRole('button',{name,exact:true}).press('Enter')
-  const ready=async(p:Page)=>{
-    await p.waitForFunction(()=>document.documentElement.dataset.offline==='ready'&&!!navigator.serviceWorker.controller)
-    await p.evaluate(()=>document.fonts.ready.then(()=>true))
-  }
+await rehearsal(then,now,async({classroom,ready,snapshot,press,deploy})=>{
   const {home,start,question,label,note,before,earlier,after,revised,grade}=slide?{
     home:'/courses/machine/final-a',start:'Start Final A',question:'Question 6',
     label:'Half-tolerance for B',note:'Both blocks can be at the same limit.',
@@ -81,7 +38,7 @@ try{
   await expect(a.getByLabel(label)).toHaveValue(earlier)
   console.log('Earlier question, entry and flag saved. Reloaded the old sitting offline.')
 
-  active=now
+  deploy()
   await classroom.setOffline(false)
   const b=await classroom.newPage()
   await b.goto(link)
@@ -146,11 +103,5 @@ try{
   if(slide)await expect(b.locator('#answers figure')).toHaveCount(0)
   await expect(b.locator('#answers')).toContainText(before)
   await expect(b.locator('#answers')).not.toContainText(after)
-  assert.deepEqual(errors,[])
   console.log('The new sitting used the revised rule. The earlier grade is still available.')
-  await classroom.close()
-}finally{
-  server.closeAllConnections()
-  server.close()
-  await browser.close()
-}
+})

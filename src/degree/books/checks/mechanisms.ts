@@ -42,7 +42,7 @@ export default [
     "end": 543,
     "viewer": 563,
     "focus": "Look beyond the static spring rate of a follower return spring. Identify the frequencies imposed on its coils by a nonsinusoidal lift.",
-    "ask": "A cam gives three identical lifts per revolution at 600 rpm. The follower force has a measurable fourth harmonic of the lift repetition rate. A spring model puts its first internal mode at 120 Hz. Does comparing that mode only with shaft speed justify ignoring spring vibration?",
+    "ask": "A cam gives three identical, equally spaced lifts per revolution at a steady 600 rpm. The follower force has a measurable fourth harmonic of the lift repetition rate. A spring model puts its first internal mode at 120 Hz. Does comparing that mode only with shaft speed justify ignoring spring vibration?",
     "explain": "The shaft runs at 10 Hz, but the lifts repeat at 30 Hz. Their fourth harmonic lands at 120 Hz. This coincidence calls for a dynamic check because a rigid spring model cannot predict internal motion, though frequency alone does not give the amplitude."
   },
   {
@@ -120,7 +120,7 @@ export default [
     "viewer": 430,
     "focus": "Check how the interference-fit equation defines its mismatch. The difference between a diameter change and a radial displacement matters here.",
     "ask": "At assembly temperature a shaft spans 25.016 to 25.024 mm in diameter and the hub bore 25.002 to 25.010 mm. All pairings are possible. A pressure model needs at least 5 µm of radial interference. Do the drawing limits guarantee it?",
-    "explain": "The smallest shaft and largest bore differ by 6 µm on diameter. The corresponding radial interference is only 3 µm, below the target. Using the diameter difference as the radial value would incorrectly pass every pairing."
+    "explain": "The smallest shaft and largest bore differ by 6 µm on diameter. That is the interference as defined in the reading. The specified radial minimum here uses half the diameter difference, leaving only 3 µm for this pair. The limits therefore do not guarantee 5 µm radially."
   },
   {
     "week": "12",
@@ -130,8 +130,8 @@ export default [
     "end": 586,
     "viewer": 606,
     "focus": "Follow the rotation factor through the branch test for combined bearing load. Check where it belongs again after selecting the branch.",
-    "ask": "A bearing calculation uses rotation factor V = 1.20, radial load R = 2 kN and thrust A = 0.66 kN. If A/(VR) ≤ 0.30, take equivalent load as VR. Otherwise use 0.55VR + 1.50A. Which branch applies and what load follows?",
-    "explain": "The adjusted radial term is 2.40 kN. The ratio 0.66/2.40 = 0.275 selects the first branch, giving 2.40 kN. Omitting the factor in the test would give 0.33 and select the wrong branch."
+    "ask": "A bearing carries radial load R = 1.50 kN and thrust A = 0.45 kN. Use equivalent load VR if A/(VR) ≤ 0.25, otherwise 0.60VR + 1.60A. Changing the rotating ring raises V from 1.00 to 1.20. Does this raise the equivalent load by 20% at these exact inputs?",
+    "explain": "Initially the ratio is 0.30, so the equivalent load is 0.60 × 1.50 + 1.60 × 0.45 = 1.62 kN. With the new ring the ratio is exactly 0.25, selecting VR = 1.80 kN. The increase is about 11.1% because the governing expression changes."
   },
   {
     "week": "13",
@@ -141,18 +141,18 @@ export default [
     "end": 591,
     "viewer": 611,
     "focus": "Read the damage sum in terms of revolutions. Decide how to count a drive that reverses its direction.",
-    "ask": "A ball bearing runs steadily for 1000 revolutions in one direction at 2 kN equivalent load, then 1000 revolutions back at 4 kN. Ignore reversal transients and use cubic damage per revolution. What constant equivalent load over 2000 revolutions gives the same damage?",
-    "explain": "Zero net angle still means 2000 loaded turns. Their average cubed load is (2³ + 4³)/2 = 36 kN³, giving an equivalent load of about 3.30 kN. The arithmetic mean of 3 kN would understate the influence of the heavier return."
+    "ask": "A ball bearing makes 400 turns at 3 kN on the outward stroke and 400 turns back at 5 kN. Model rolling damage per turn as proportional to the cube of equivalent load. Ignore reversal transients. Which revision cuts damage per round trip by at least 15%, halving return speed at the same load or reducing return load by 10% at the same speed?",
+    "explain": "Both revisions leave 400 loaded turns on each stroke, even though net angle is zero. A slower return alone leaves damage per trip unchanged. Reducing load changes the sum of cubed loads from 3³ + 5³ = 152 to 3³ + 4.5³ = 118.125 in kN³. That saves about 22.3% per trip."
   },
   {
     "week": "14",
     "book": "shigley",
-    "section": "18–1",
-    "page": 937,
-    "end": 938,
-    "viewer": 958,
-    "focus": "Follow a change in bearing choice back into shaft layout. Identify a calculation that must be repeated even if the output torque stays fixed.",
-    "ask": "A reducer shaft is simply supported at A and B, 200 mm apart. Its only transverse load is a 900 N gear force initially halfway between them. A wider package moves the force 30 mm toward B without moving the supports. Does the original 500 N radial reaction limit at each support still hold?",
-    "explain": "Moments about A give 900 × 130/200 = 585 N at B, leaving 315 N at A. The original equal reactions of 450 N met the limit, but the new layout exceeds it at B. The gear ratio and total force alone would not expose this change."
+    "section": "18–3",
+    "page": 938,
+    "end": 939,
+    "viewer": 959,
+    "focus": "Follow how integer tooth counts connect a speed requirement to package size. Check both constraints before choosing a tooth strength model.",
+    "ask": "A housing fixes two shaft centers 112 mm apart. A single external spur pair must give a speed reduction within 1% of 4.20. Use standard centers, module 2 mm and pitch diameter equal to module times tooth count. Can any integer tooth counts satisfy both constraints?",
+    "explain": "The two pitch radii must sum to 112 mm, so the tooth counts must sum to 112. Exact reduction would require 112/5.20 ≈ 21.54 pinion teeth. The neighboring choices give 91/21 ≈ 4.33 and 90/22 ≈ 4.09, both outside 4.158 to 4.242. The ratio decreases as pinion teeth increase, so no other integer helps."
   }
 ] satisfies ReadingCheck[]

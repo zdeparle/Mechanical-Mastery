@@ -9,7 +9,7 @@ export default [
     "end": 7,
     "viewer": 27,
     "focus": "A requirement needs a measurable output and a time window. Look for the point in the design process where these become grounds for ruling out a concept.",
-    "ask": "A tray loader must deliver every batch of eight filled trays in 40 s. It loads one tray at a time in 4.6 s and has to spend another 3.8 s changing carriers once per batch. No overlap is possible. Does its service rate meet the requirement?",
+    "ask": "A tray loader must complete each eight-tray batch within 40 s, including one 3.8 s carrier change. It loads one tray at a time in 4.6 s and no steps overlap. Does it meet the limit? If the carrier change stays fixed, how long can each identical load take?",
     "explain": "Eight loads occupy 36.8 s. The carrier change brings the batch to 40.6 s, a miss of 0.6 s. With that change fixed, loading would have to average at most 4.525 s per tray."
   },
   {
@@ -31,7 +31,7 @@ export default [
     "end": 528,
     "viewer": 549,
     "focus": "Trace the active coil count through the force–deflection law. A rigid platen can impose a common displacement on springs with different rates.",
-    "ask": "Two linear compression springs of equal free length carry 250 N together under a guided platen that stays parallel. They have 8 and 12 active coils, with identical wire, mean diameter and material. Both remain clear of solid height. Does either exceed a 140 N per-spring limit?",
+    "ask": "Two linear compression springs of equal free length stand on a common flat base. A rigid platen stays parallel to the base and the springs carry 250 N together. Both remain clear of solid height. With the same wire, mean diameter and material but 8 and 12 active turns, does either spring exceed 140 N?",
     "explain": "The rate varies inversely with active turns, so the eight-turn spring is 12/8 times as stiff. Equal compression divides the force into 150 N and 100 N. The shorter active winding exceeds the limit by 10 N."
   },
   {
@@ -63,9 +63,9 @@ export default [
     "page": 447,
     "end": 448,
     "viewer": 468,
-    "focus": "Follow the force through a preloaded joint while its faces remain in contact. Bolt extension and the loss of compression share a displacement.",
+    "focus": "Trace the force magnitudes in the bolt and plates from the preload point on the diagram. How does the signed member force in the equations relate to the clamp force available for friction?",
     "ask": "A single bolt starts at 16 kN tension. Under a centered separating force of 12 kN its measured tension reaches 19 kN. Assume the only transverse load path is friction on one flat interface with coefficient 0.22 and no prying. Can the joint sustain 1.62 kN of shear without sliding?",
-    "explain": "Force balance leaves 19 − 12 = 7 kN of contact compression. That positive value is consistent with a closed joint, but it gives only 0.22 × 7 = 1.54 kN of friction capacity. The shear demand exceeds it by 0.08 kN."
+    "explain": "Take tension as positive. The bolt and member forces sum to the applied pull, so the member force is 12 − 19 = −7 kN. The interface stays closed, yet its friction limit is only 0.22 × 7 = 1.54 kN. The shear demand exceeds it by 0.08 kN."
   },
   {
     "week": "07",
@@ -75,7 +75,7 @@ export default [
     "end": 492,
     "viewer": 513,
     "focus": "The direct shear in a weld group has one direction. The shear from the applied moment turns with position around the centroid.",
-    "ask": "At two weld throat points a model gives 12 MPa of direct shear along +x and counterclockwise tangential shear of 0.40 MPa per millimeter of radius. From the group centroid the points are A at (40, 0) and B at (0, −25) mm, with +y up. Which has the larger resultant?",
+    "ask": "Take +x right and +y up. At two weld throat points a model gives 12 MPa of direct shear along +x plus counterclockwise tangential shear of 0.40 MPa per millimeter of radius. Relative to the group centroid, A is at (40, 0) and B at (0, −25) mm. Which point has the larger resultant?",
     "explain": "At A the 16 MPa tangential component points upward, giving √(12² + 16²) = 20 MPa. At B the 10 MPa tangential component points right and adds to the direct component, giving 22 MPa. B carries more despite its smaller radius."
   },
   {
@@ -98,7 +98,7 @@ export default [
     "viewer": 871,
     "focus": "Compare clutch designs at a fixed peak pressure. A change in inner radius can affect both axial load capacity and torque arm.",
     "ask": "A single annular contact obeys uniform wear, so pressure times radius is constant. Two linings have the same friction coefficient and outer radius of 60 mm. Each is loaded to the same allowable pressure at its own inner edge. Would moving that edge from 20 to 35 mm increase or decrease torque capacity?",
-    "explain": "At the pressure limit, integrating friction times radius gives torque proportional to rᵢ(60² − rᵢ²) in common millimeter units. This factor rises from 64,000 to 83,125 mm³. The narrower lining transmits about 30% more torque in this model."
+    "explain": "On a narrow ring of area 2πr dr, friction torque is μp(2πr dr)r. Uniform wear gives p = pₘₐₓ rᵢ/r, so integrating to 60 mm gives πμpₘₐₓ rᵢ(60² − rᵢ²). The geometric factor rises from 64,000 to 83,125 mm³. The narrower lining transmits about 30% more torque at the same peak pressure."
   },
   {
     "week": "10",
@@ -140,9 +140,9 @@ export default [
     "page": 24,
     "end": 24,
     "viewer": 45,
-    "focus": "A series system needs each component to complete its mission. Before multiplying success probabilities, identify which failure events can occur together.",
+    "focus": "Find the assumption behind multiplying component reliabilities in a series system. In the latch records below, decide which comparisons need the two outcomes from the same trial.",
     "ask": "In 200 machine trials both latches must engage for a success. The first latch missed six trials and the second missed four. The trial identifiers have been lost. Can these totals alone verify that at least 96% of the recorded trials succeeded?",
-    "explain": "The failed trials could number as few as six if all four misses coincide with misses of the first latch, or as many as ten if none coincide. Observed success therefore lies between 95% and 97%. The trial totals cannot settle the 96% check without a record linking the two events."
+    "explain": "If m trials contain both misses, there are 6 + 4 − m failed trials. With m between 0 and 4, observed success can range from 95% to 97%. At least 96% requires two or more joint misses. The separate totals leave that condition unresolved."
   },
   {
     "week": "14",
@@ -152,7 +152,7 @@ export default [
     "end": 949,
     "viewer": 969,
     "focus": "Compare the stress and deflection reviews for a transmission shaft. Follow a diameter change through to the displacement at the working point.",
-    "ask": "A carriage has a predicted 11 μm positioning error from shaft bending and 13 μm from its support, both in the same direction. The shaft stress index is 1.20 against a limit of 1.00. At fixed load, index scales with diameter to power −3 and shaft error to power −4. Does a 10% larger shaft alone meet both the index and a 20 μm error cap?",
+    "ask": "A carriage has 11 μm of predicted error from shaft bending and 13 μm from its support in the same direction. The shaft stress index is 1.20 against a limit of 1.00. Hold load and support motion fixed. The index varies as d⁻³ and shaft error as d⁻⁴ with shaft diameter d. Does increasing d by 10% meet both the index and a 20 μm error cap?",
     "explain": "The index becomes 1.20/1.1³ ≈ 0.902 and passes. Shaft error falls to 11/1.1⁴ ≈ 7.51 μm, but the support contribution stays unchanged. The combined 20.51 μm still exceeds the cap."
   }
 ] satisfies ReadingCheck[]

@@ -37,7 +37,7 @@ export default {
       t('A proof stress is a measured material descriptor. Allowable service loads also depend on geometry, environment, failure modes, uncertainty and the governing design criteria. Check the assumptions before transferring a coupon result to a part.'))
   ],
   worked:[
-    ex('Correct a displacement trace','At 8.00 kN crosshead travel is 0.190 mm. The calibrated external compliance is 0.0100 mm/kN. Use a 50.0 mm gauge and 20.0 mm² original area.',[
+    ex('Correct a displacement trace','At 8.00 kN, crosshead travel from the unloaded state is 0.190 mm. The calibrated external compliance is 0.0100 mm/kN. Use a 50.0 mm gauge and 20.0 mm² original area. Find the engineering strain and stress, then compare the secant modulus with and without the external displacement correction.',[
       t('Subtract 0.080 mm of external displacement. The gauge extends 0.110 mm, so e = 0.00220. Stress is 8000/20 = 400 MPa.'),
       t('The secant slope from the origin is 400/0.00220 ≈ 182 GPa. Using all 0.190 mm would give only 105 GPa.')],
       'A secant from one point estimates E only if the interval is elastic and the origin is established.'),

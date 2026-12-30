@@ -135,7 +135,7 @@ export default {
         'A hollow isolated conductor has initial net charge −2 nC. A separate +7 nC charge is introduced into its closed internal cavity without contact. Find the totals on the two conductor surfaces.',
       steps: [
         {
-          text: 'In the metal, a closed surface surrounding the cavity has zero flux. The cavity wall therefore carries −7 nC in total.',
+          text: 'Compare two electrostatic equilibria, with the conductor closed in each. A closed surface entirely in the metal around the occupied cavity has zero electric flux. Gauss’s law gives 7 nC plus the wall charge equal to zero, so the wall carries −7 nC.',
         },
         {
           text: 'The metal still has net charge −2 nC. Its outside surface must carry +5 nC. Compare electrostatic equilibria before and after moving the enclosed charge without contact. The inner distribution changes while both totals stay fixed.',

@@ -29,7 +29,11 @@ export default {
     ],2,"Mark the region actually touched by the hub.",
     [t("The projected area remains hL. Longer stock may affect access or surrounding clearances without changing this area.")],
     "Verify the engagement after installation and specify a separate axial locator."),
-  record:"Put a minimum effective engagement on the spare-part inspection sheet and state the separate retention method.",
+  response:[
+    "For effective engagement L in millimeters, the two nominal areas are 5L for shear and 2L for bearing, both in square millimeters. The shear limit requires L ≥ 900/(5 × 12) = 15 mm. Bearing requires L ≥ 900/(2 × 27) = 16⅔ mm.",
+    "Bearing controls. Specify a minimum effective length of 17 mm if the drawing uses whole millimeters. At 17 mm the average shear and bearing pressure are 10.59 and 26.47 MPa. Exclude chamfers from engagement. A separate shoulder and retainer would locate the hub axially and need their own load check.",
+  ],
+  record:"For a spare carrying 900 N tangentially, use a 5 mm width and 2 mm loaded height. The assigned limits are 12 MPa in average shear and 27 MPa in bearing. What minimum engagement is required, and which limit controls it? Specify axial retention separately.",
   diagram:drawing("Engaged length inside a keyed hub",
     "A shaft passes through a sectioned hub. A longer key contacts the hub over only 16 mm. The side face projects 2.5 mm above the shaft surface.",221,<>
     {rect(28,107,356,50)}{hatch(126,49,168,36)}{hatch(126,157,168,27)}

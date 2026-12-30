@@ -65,7 +65,7 @@ print(work[-1],sum(work))`,output:'250.0 520.0',explain:'Pairing the list with i
       ],prompt:'A dense billet of area 800 mm² and height 24 mm is uniformly upset to 16 mm without loss. Find the final contact area.',hint:'Keep track of a volume with units of cubic millimeters.',
       solution:[
         {text:'The initial volume is 19,200 mm³ and the final height is 16 mm.'},
-        {text:'Dividing volume by height gives 1,200 mm².'},
+        {text:'For a dense billet with conserved volume, divide 19200 mm³ by 16 mm to obtain 1200 mm².'},
       ],check:'The product of final height and area recovers the full starting volume.'},
     {kind:'number',label:'Compression strain magnitude',unit:'',value:0.693147,abs:0.0005,slips:[
         {value:0.5,feedback:'This is the total engineering reduction based on original height.'},

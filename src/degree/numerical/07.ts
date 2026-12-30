@@ -274,7 +274,7 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
       prompt:
         'For Lagrange interpolation at knots 0, 2 and 4, what is the basis weight on the middle ordinate when evaluating at x = 1?',
       hint: 'Construct the polynomial that is zero at 0 and 4 and one at 2.',
-      solution: [{ text: 'The weight is (1 − 0)(1 − 4)/[(2 − 0)(2 − 4)] = 3/4.' }],
+      solution: [{ text: 'The middle basis polynomial must vanish at 0 and 4 and equal one at 2. At x = 1 its weight is (1 − 0)(1 − 4)/((2 − 0)(2 − 4)) = 3/4 = 0.75.' }],
       check: 'The other weights are 3/8 and −1/8. All three sum to one.',
     },
   ],

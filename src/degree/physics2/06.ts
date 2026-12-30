@@ -197,7 +197,7 @@ export default {
       prompt:
         'A divider has a 10 kΩ upper resistor and 15 kΩ lower resistor across an ideal voltage source. What resistance does a capacitor across the lower resistor see when finding the circuit time constant?',
       hint: 'Replace the independent voltage source by a short and inspect both resistor endpoints.',
-      solution: [{ text: 'The parallel value is 10·15/(10 + 15) = 6 kΩ.' }],
+      solution: [{ text: 'To find the resistance seen by the capacitor, set the ideal source voltage to zero. The two ends of the divider now share a node, placing both resistors across the capacitor terminals. Their parallel resistance is 10·15/(10 + 15) = 6 kΩ.' }],
       check: 'A parallel resistance must be smaller than the smaller individual value.',
     },
     {
@@ -237,7 +237,7 @@ export default {
       prompt:
         'A first-order sensor circuit has τ = 2 ms. When does its remaining error first reach 1% of the initial difference to its final reading? Round to three decimals.',
       hint: 'Solve exp(−t/τ) = 0.01.',
-      solution: [{ text: 'Taking logarithms gives t = 2 ln(100) ms ≈ 9.210 ms.' }],
+      solution: [{ text: 'For a nonzero starting error the remaining fraction is exp(−t/τ). At 1% the exponent equals ln(0.01), so t = 2 ln(100) ms ≈ 9.210 ms to three decimals. The exact time is slightly later than that rounded reading.' }],
       check: 'At five time constants the remaining fraction is about 0.00674, already below 1%.',
     },
   ],

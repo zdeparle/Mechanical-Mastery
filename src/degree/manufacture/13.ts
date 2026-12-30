@@ -83,7 +83,7 @@ print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the ex
       ],prompt:'A first stage accepts 75 starts per hour at most, of which 80 percent advance. Stage two can accept 70 per hour and passes 90 percent. No rework or other loss occurs. Find maximum long-run good output per hour.',hint:'Determine how many arrivals stage two can actually receive.',
       solution:[
         {text:'Seventy-five starts produce 60 arrivals per hour, within the downstream capacity.'},
-        {text:'A 90 percent pass rate yields 54 finished units per hour.'},
+        {text:'Applying the 90% yield to those arrivals gives a maximum long-run good output of 54 parts/h.'},
       ],check:'At that rate the second stage has ten unused slots per hour in this idealized flow.'},
     {kind:'number',label:'Mean time in cell',unit:'min',value:18,abs:0.02,slips:[
         {value:20,feedback:'This divides the inventory of all units by only the repaired exits.'},
@@ -106,7 +106,7 @@ print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the ex
       ],prompt:'Stage one costs 3 credits per start and passes 75 percent. Stage two costs 4 per arrival and accepts every arrival. Rejects leave after stage one. Find the long-run variable cost per accepted unit.',hint:'Choose four input units to make the first yield exact on average.',
       solution:[
         {text:'Four starts cost 12 at stage one. Three arrivals cost another 12 at stage two.'},
-        {text:'Total spend of 24 produces three acceptable units on the stated average basis, or 8 per unit.'},
+        {text:'On average those four starts produce three accepted parts. Divide the total cost of 24 credits by three to get 8 credits/part.'},
       ],check:'Charging the first-stage cost across only three sales adds one credit per accepted unit.'},
   ],
   assignment:{title:'Budget one shift of a carrier line',brief:'Three stations can process 80, 72 and 60 entrants per scheduled hour respectively. Conditional yields are 0.90, 0.95 and 0.96 with no rework. Each entrant costs 4, 3 and 2 credits at the respective stations. A fixed shift charge is 640 credits. Assume an established steady line, eight scheduled hours per shift and adequate buffers. Demand is 440 good units per shift. A proposed upgrade raises the first rate to 100 and leaves other figures unchanged.',

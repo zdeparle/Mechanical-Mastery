@@ -51,7 +51,7 @@ export default {
       t('The radial error is √(0.03² + 0.04²) = 0.05 mm. The diameter needed is 0.10 mm.'),
       t('The remaining diametral allowance is 0.02 mm, equivalent to 0.01 mm of additional radial offset along the same direction.')],
       'Changing the sign of one offset changes direction but preserves its length.'),
-    ex('An acceptable entrance and a failing exit','An ideal straight bore axis has offsets (0, 0) mm and (0.08, 0.06) mm at the two ends of a plate. The control is Ø0.16 mm with no bonus.',[
+    ex('Inspect a tilted bore axis','An ideal straight bore axis has offsets (0, 0) mm and (0.08, 0.06) mm at the two ends of a plate. The control is Ø0.16 mm with no bonus.',[
       t('At entry the required diameter is zero. At exit it is twice √(0.08² + 0.06²) = 0.20 mm.'),
       t('The axis extends outside the permitted cylinder at the far side. A check at the entry alone would have accepted it.')],
       'A check at the thickness midpoint would also miss the largest deviation.'),

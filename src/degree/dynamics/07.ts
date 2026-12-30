@@ -70,7 +70,7 @@ export default {
         {value:-1.8,feedback:'Both the changing lever arm and the rotation of the relative velocity contribute.'},
       ],prompt:'At this instant a radial slot points right and turns at +6 rad/s. A block slides inward at relative speed 0.30 m/s. Find the upward component of Coriolis acceleration.',hint:'Cross the positive z rotation vector with the negative x relative velocity, then include the factor two.',
       solution:[
-        {text:'The direction is −y. The magnitude is 2(6)(0.30) m/s².'},
+        {text:'Take counterclockwise as positive. The velocity relative to the slot points left. Rotating that vector a quarter turn counterclockwise gives the direction of 2ω × vᵣ, which is down. Its magnitude is 2(6)(0.30) m/s².'},
         {text:'With upward positive the requested component is −3.60 m/s².'},
       ],check:'An outward slide would give the opposite sign.'},
     {kind:'choice',correct:1,options:[

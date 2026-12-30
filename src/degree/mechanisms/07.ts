@@ -73,7 +73,7 @@ export default {
       ],prompt:'Effective tooth face width drops to one quarter. Keep total force, module, tooth shape and materials fixed. What happens to the root bending stress and peak line-contact pressure?',hint:'Track the width exponent in each formula with all other terms fixed.',
       solution:[
         {text:'The root estimate scales as 1/b and the contact pressure as 1/√b.'},
-        {text:'Replacing b by b/4 gives the two stated multipliers.'},
+        {text:'At fixed contact curvature, replacing face width b by b/4 multiplies the nominal root stress by four and the peak contact pressure by two.'},
       ],check:'This simplified width reduction cannot resolve an actual localized edge-pressure profile.'},
     {kind:'number',label:'Peak pressure',unit:'MPa',value:500,abs:0.2,slips:[
         {value:250000,feedback:'This is the calculated pressure squared. Take its positive square root.'},

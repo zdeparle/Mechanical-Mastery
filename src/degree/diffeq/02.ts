@@ -89,7 +89,7 @@ export default {
   ],
   worked: [
     {
-      title: 'Same initial slope, different stopping times',
+      title: 'Two braking laws at the same initial speed',
       prompt:
         'At 4 m/s a test carriage decelerates at 2 m/s². Compare constant braking of 2 m/s² while moving forward with linear drag v′ = −0.5v in SI units. Find the time to 1 m/s and to zero.',
       steps: [

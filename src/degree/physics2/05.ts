@@ -110,7 +110,7 @@ export default {
         'The resistance lies between one half and one times that of the narrow reference, consistent with the limiting widths.',
     },
     {
-      title: 'Two temperature readings from one sensor',
+      title: 'A resistance sensor warms itself',
       prompt:
         'A resistance element would be 200 Ω at its bath temperature. A constant 2 mA passes through it. The path to the bath has thermal resistance 250 K/W. Estimate the steady self-heating rise using the unheated resistance. Then assess a coefficient of 0.004 K⁻¹.',
       steps: [

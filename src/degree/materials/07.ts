@@ -23,7 +23,7 @@ export default {
       t('A part radius is not a Jominy distance. Relating a shaft location to a test-bar reading needs a validated thermal correspondence. Residual stress, distortion, service toughness and the finished condition require separate evidence.'))
   ],
   worked:[
-    ex('Read a eutectoid balance','In a teaching diagram just above the eutectoid, ferrite has 0.02 wt% carbon and austenite has 0.76 wt%. The alloy has 0.39 wt%. Assume all remaining austenite becomes pearlite.',[
+    ex('Read a eutectoid balance','In a teaching diagram just above the eutectoid, ferrite has 0.02 wt% carbon and austenite has 0.76 wt%. The alloy has 0.39 wt% carbon. Assume all remaining austenite becomes pearlite. Find the final mass fractions of pearlite and proeutectoid ferrite.',[
       t('The austenite fraction is (0.39 − 0.02)/(0.76 − 0.02) = 0.500. Half the mass is already ferrite.'),
       t('The final microstructure has 50% pearlite and 50% proeutectoid ferrite by mass. Some ferrite also lies inside the pearlite.')],
       'The total ferrite phase fraction exceeds the proeutectoid fraction.'),

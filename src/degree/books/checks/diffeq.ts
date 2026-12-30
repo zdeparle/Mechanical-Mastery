@@ -8,7 +8,7 @@ export default [
     "page": 10,
     "end": 11,
     "viewer": 36,
-    "focus": "Follow the location of each slope evaluation in Euler’s method. A rate can change sign inside one step.",
+    "focus": "Follow the time of each slope evaluation in Euler’s method. Check what a zero sample can tell you about the rest of the step.",
     "ask": "A battery monitor integrates current I = 4 − 2t A, with t in seconds from 0 to 4. Positive current adds charge. Using two forward Euler steps of 2 s, will it correctly report zero net added charge?",
     "explain": "Euler samples 4 and 0 A at the left endpoints, predicting +8 C. The actual linear current has equal positive and negative triangular areas, so the net is zero. The second step misses the entire negative contribution."
   },
@@ -20,8 +20,8 @@ export default [
     "end": 12,
     "viewer": 38,
     "focus": "Identify any factor involving the unknown that is divided out during separation. Check its zeros in the original equation.",
-    "ask": "A temperature offset y in kelvin obeys dy/dt = −0.2y for t in seconds. An analyst writes ln y = −0.2t + C and rejects records starting at −3 K or 0 K. Is either initial offset impossible?",
-    "explain": "Both are possible. For nonzero offsets integrate using ln ∣y∣ and restore the sign, giving y = −3 exp(−0.2t) K for the negative start. The zero start stays at zero and was lost when dividing by y."
+    "ask": "A temperature offset y obeys dy/dt = −0.2y with time in seconds. Writing Y for its numerical value in kelvin, an analyst integrates to ln Y = −0.2t + C and rejects offsets starting at −3 K or 0 K. Is either initial offset impossible?",
+    "explain": "Both are possible. For a nonzero start, integrate using ln ∣Y∣ and restore the sign. The negative start gives y = −3 exp(−0.2t) K. The zero start stays at zero and was lost when dividing by the unknown."
   },
   {
     "week": "03",
@@ -52,9 +52,9 @@ export default [
     "page": 90,
     "end": 90,
     "viewer": 116,
-    "focus": "Compare the displacement at the undamped natural frequency with the response to a constant force. A dashpot changes the comparison.",
-    "ask": "A 2 kg stage has stiffness 128 N/m and viscous damping 20 N·s/m. A constant 6.4 N produces a static offset. Would a sinusoid of the same peak force at 8 rad/s necessarily produce a larger steady displacement amplitude?",
-    "explain": "The static displacement is 6.4/128 = 0.050 m. At 8 rad/s, k − mω² vanishes and cω = 160 N/m, giving amplitude 6.4/160 = 0.040 m. Damping holds this response below the static deflection."
+    "focus": "Compare the phases of force, velocity and displacement in a steady harmonic response. Separate terms in phase with velocity from those a quarter-cycle away.",
+    "ask": "A 2 kg stage on a linear spring and viscous damper has steady velocity 0.32 cos(8t) m/s under the sole drive 6.4 cos(8t) N, with t in seconds. Could the spring stiffness be 100 N/m, and what damping coefficient is consistent with the record?",
+    "explain": "The oscillatory displacement is 0.040 sin(8t) m and acceleration is −2.56 sin(8t) m/s². No sine term appears in the force, so stiffness must be 2(8²) = 128 N/m. The stated spring fails that check. The cosine terms give c = 6.4/0.32 = 20 N·s/m."
   },
   {
     "week": "06",
@@ -63,9 +63,9 @@ export default [
     "page": 219,
     "end": 220,
     "viewer": 245,
-    "focus": "Follow which time origin belongs to the function inside a delayed step. Test the expression at the instant the switch closes.",
-    "ask": "A speed command must stay zero until 3 s, then follow a clock already running at 2t mm/s for t in seconds. Does the Laplace expression exp(−3s) × 2/s² encode the requested command?",
-    "explain": "That expression starts a fresh ramp at 3 s with value zero. The requested right-hand value is 6 mm/s. The delayed function must therefore include a 6 mm/s step, giving exp(−3s) × (2/s² + 6/s)."
+    "focus": "Read the time origin of each delayed term. Look at the whole command after the second switch, when both terms are active.",
+    "ask": "A dimensionless drive command must rise as t from 0 to 2, then drop to zero and stay there. A controller uses the transform (1 − exp(−2s))/s². In normalized time, what persistent command error does that leave, and which term removes it?",
+    "explain": "The inverse is t until the second ramp begins at 2. After that it equals t − (t − 2) = 2, a constant excess. Subtract a delayed step of height 2, equivalent to subtracting 2 exp(−2s)/s from the transform."
   },
   {
     "week": "07",
@@ -118,9 +118,9 @@ export default [
     "page": 501,
     "end": 501,
     "viewer": 527,
-    "focus": "Notice the weight in the orthogonality relation. A sensor array may average uniformly where the differential operator does not.",
-    "ask": "Two modes of a regular Sturm–Liouville problem on 0 ≤ x ≤ 1 have different eigenvalues and weight 1 + x. The unweighted integral of their product is 0.12. What must the integral of x times their product be?",
-    "explain": "The integral of the product multiplied by 1 + x must be zero. Splitting the weight gives 0.12 plus the requested integral, so the latter is −0.12. The nonzero uniform reading alone does not refute orthogonality."
+    "focus": "In a weighted projection, track both the numerator and the squared length of the mode. A change in normalization can look like a change in amplitude.",
+    "ask": "In a weighted modal fit, a displacement record f has weighted inner product 12 mm with dimensionless shape X. The weighted squared norm of X is 3. A report doubles X at every point, keeping the same data and weight. How should the fitted coefficient and reconstructed displacement change?",
+    "explain": "The original coefficient is 12/3 = 4 mm. Doubling X doubles the numerator to 24 mm and quadruples the denominator to 12. The coefficient falls to 2 mm, but the reconstructed contribution remains (2 mm)(2X) = (4 mm)X everywhere."
   },
   {
     "week": "12",
@@ -140,9 +140,9 @@ export default [
     "page": 560,
     "end": 561,
     "viewer": 586,
-    "focus": "Trace the mode number into the time factor for diffusion in a uniform rod with fixed end temperatures.",
-    "ask": "A rod with ends held at the same reference temperature has a first sine mode that halves in 8 min. Its third sine mode initially has amplitude 16 K. With the same constant diffusivity and no sources, how large is that amplitude after 8 min?",
-    "explain": "The decay exponent scales with the square of mode number, so the third mode experiences nine halvings. Its amplitude becomes 16/512 = 0.03125 K. The higher spatial frequency smooths away much faster."
+    "focus": "Separate the spatial and temporal predictions of one heat mode. Test each against the records at equal time intervals.",
+    "ask": "A uniform rod has insulated sides, fixed equal end temperatures, constant diffusivity and no sources. A model predicts only the first sine mode above the end temperature. At 0, 1 and 2 min the midpoint excesses are 12, 9 and 6 K. At 1 min the excess one sixth of the way along the rod is 4.5 K. Can all four readings be exact?",
+    "explain": "The spatial ratio works. At one sixth of the length the shape is sin(π/6) = 1/2 of its midpoint value, giving 4.5 K at 1 min. But a single mode decays by the same factor each minute. The first factor 9/12 predicts 6.75 K at 2 min, contradicting 6 K."
   },
   {
     "week": "14",

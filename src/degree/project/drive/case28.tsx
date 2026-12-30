@@ -29,6 +29,10 @@ export default {
     ],1,"Keep the allocation, test condition and system requirement separate.",
     [t("The mechanical check closes one modeled term at one load. It cannot establish every position error or a thermal bound. Retain the earlier failure, document the revision and specify a measurement that can settle the open comparison.")],
     "A design defense can end with a justified hold and a specific next test."),
+  response:[
+    "For the chosen revision I would follow motor torque through the reduction and losses to the pulley, then divide rim torque by pitch radius to get the available pull. Compare it with the largest demand. Convert shaft twist and belt extension to carriage displacement and check the sum against an independent position trace.",
+    "I would withhold release for any requirement supported only by an earlier assembly until I could justify the transfer. A failed corner fiducial on the current revision can overturn an otherwise good average. A passing calculation for the drive still leaves the other scanner requirements to verify.",
+  ],
   record:"Defend the latest drive configuration from input torque to measured carriage position. Identify the evidence that would change your release recommendation.",
   diagram:drawing("Shaft and belt in the same load path",
     "Two views of the same pulley. The side view shows a shaft 160 mm long between the fixed input and pulley. In the end view the belt leaves the 20 mm pitch radius horizontally, stretches like a spring and pulls a head loaded by 30 N.",223,<>

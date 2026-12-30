@@ -42,8 +42,8 @@ export function Locator({source:r,live=false}:{source:Passage,live?:boolean}){
   const [title,author,edition]=books[r.book]
   return <div role="note" className="book-locator stack-tight" aria-label="Read alongside">
     <span className="mini">Section {r.section}</span>
-    <div><cite>{title}</cite> · {edition} edition</div>
-    <small>{author} · {pages(r)} · PDF page {r.viewer}</small>
+    <div><cite>{title}</cite> · <span className="folio-ref">{edition} edition</span></div>
+    <small>{author} · <span className="folio-ref">{pages(r)}</span> · <span className="folio-ref">PDF page {r.viewer}</span></small>
     <p>{r.focus}</p>
     {live&&<LocalCopy key={r.book+r.section+r.page} refPage={r}/>}
   </div>

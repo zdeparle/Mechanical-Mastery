@@ -41,7 +41,7 @@ export default {
       'Grid input is 720/3 + 20 = 260 kW, exactly the service limit.'),
     ex('Find a price boundary','A feasible option adds 200 MWh grid purchases, avoids 700 MWh of fuel and adds 6000 annual currency units in fixed costs. Fuel costs 40 per MWh. At what electricity price does the annual cost change sign, and which option is less costly on either side?',[
       t('Annual cost change is 6000 + 200ce − 700 × 40. Setting the change to zero gives ce = 110 per MWh.'),
-      t('At 90 per MWh, the change is −4000 per year. At 130 it is +4000.')],
+      t('Below 110 per MWh the proposed option costs less. Above 110 the original system costs less. At 90 per MWh the change is −4000 per year. At 130 it is +4000.')],
       'The new system buys more electricity. Higher electricity prices therefore weaken its case.')
   ],
   practice:[

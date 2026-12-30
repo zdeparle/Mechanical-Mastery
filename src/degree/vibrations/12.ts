@@ -38,7 +38,7 @@ export default {
         {text:'The integral of u²(1 − u)² from 0 to 1 is 1/30. Effective mass in this normalization is μL/30.'},
         {text:'The estimated angular frequency is √120 times √(EI/μ)/L². The exact coefficient is π². Their ratio is 1.110, about 11% high.'},
       ],check:'The geometric end constraints are satisfied. The assumed shape does not also enforce zero end curvature, which helps explain the imperfect estimate.'},
-    {title:'Place a sensor on a string mode',prompt:'An unloaded fixed-end string has total mass 0.80 kg. For the second mode use φ = sin(2πx/L). Estimate the added modal mass from a 20 g point sensor at midspan and at one quarter span.',
+    {title:'Place a sensor on a string mode',prompt:'A uniform fixed-end string before instrumentation has total mass 0.80 kg. For the second mode use φ = sin(2πx/L). Estimate the added modal mass from a 20 g point sensor at midspan and at one quarter span.',
       steps:[
         {text:'The unloaded generalized mass in this normalization is half the total, or 0.40 kg.'},
         {text:'At midspan φ = 0. The point sensor makes no contribution to this assumed mode. At a quarter span φ = 1, adding 0.020 kg.'},

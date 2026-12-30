@@ -168,7 +168,7 @@ print(column, changes)`,
       hint: 'For a monic cubic the third leading entry equals b − c/a.',
       solution: [
         {
-          text: 'The first column is 1, 3, −2, 12. Its signs change twice, so there are two right-half-plane roots.',
+          text: 'In row three the leading entry is (3 × 2 − 12)/3 = −2. The first column reads 1, 3, −2, 12. Its two sign changes put 2 roots in the open right half-plane.',
         },
       ],
       check: 'No zero row or zero first entry occurs in this array.',

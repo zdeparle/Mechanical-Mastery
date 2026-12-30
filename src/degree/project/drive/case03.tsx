@@ -10,7 +10,7 @@ export default {
     t("Match two records at the same forward speed and position. Give them opposite accelerations of equal magnitude a. If the drag D is repeatable, it appears with the same sign in each record.","T_+=D+ma,\\qquad T_-=D-ma"),
     t("Adding isolates drag. Subtracting isolates inertia. A reversal of velocity instead of acceleration can reverse dry friction, so mark both velocity arrows on the test sheet.")),
   worked:example("Weigh a moving bridge without stopping it",
-    "While travelling forward at one station, the bridge needs 19 N at +2 m/s² and 11 N at −2 m/s². Assume constant drag and no other changes. Estimate its translating mass.",
+    "A lightweight mock-up moves forward through the same station twice at the same speed. It requires 19 N at +2 m/s² and 11 N at −2 m/s². With repeatable drag, estimate the translating mass.",
     [t("Subtract the two force balances so that the common resistance cancels.","m=\\frac{19-11}{2-(-2)}=2.0\\ {\\rm kg}"),
      t("With this mass the inertial term is ±4 N. Both runs imply 15 N of resistance.")],
     "The slope of pull against acceleration has the units of mass."),
@@ -29,7 +29,11 @@ export default {
     ],0,"Distinguish the direction of motion from the direction of acceleration.",
     [t("The original cancellation assumes matched drag. Repeat the second run with forward velocity and negative acceleration at the same mark.")],
     "Pair trials by position and velocity as well as acceleration."),
-  record:"Explain how to tell a rise in cable drag from a heavier carriage using two synchronized force records.",
+  response:[
+    "Let the common resistance be D and the moving mass m. At the same forward speed, the two signed pulls are D + ma and D − ma. Average them to recover D. Half their difference is ma.",
+    "More drag raises both readings together. Added mass alone moves them apart by twice the added mass times a. The test depends on direction, position and speed matching. If loading the carriage also raises friction, both combinations can change.",
+  ],
+  record:"Compare two passes at the same station and forward speed, with accelerations +a and −a. Which combination of the pulls would change with added drag alone, and which with added mass alone?",
   diagram:drawing("Same velocity, opposite accelerations",
     "Two trials have rightward velocity, leftward drag D and rightward pulls of 26 and 17 newtons. The acceleration on the first is rightward and on the second leftward.",214,<>
     {rect(152,46,116,40)}{rect(152,147,116,40)}

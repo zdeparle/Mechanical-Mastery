@@ -236,7 +236,7 @@ print(gain, sum(y)/len(y))`,
       correct: 0,
       solution: [
         {
-          text: 'The prediction increases by Jd. To close the gap between prediction and measurement, this change should approximate the present residual.',
+          text: 'To first order, the prediction changes by Jd. The new residual is approximately r − Jd. Choose the correction d that minimizes the norm of this expression, then add d to the current parameters.',
         },
       ],
       check:

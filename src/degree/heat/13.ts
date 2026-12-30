@@ -66,7 +66,7 @@ export default {
   ],
   practice:[
     num('A dilute gas concentration drops by 3 mol/m³ across a 5 mm plane film. Use D = 2 × 10⁻⁵ m²/s and equimolar counterdiffusion. Find the outward flux in mmol/(m²·s).','Molar flux','mmol/(m²·s)',12,.002,'Find the gradient in mol/m⁴ before converting the flux to millimoles.',[
-      t('The flux is 2 × 10⁻⁵ × 3/0.005 = 0.012 mol/(m²·s) = 12 mmol/(m²·s).')],
+      t('Take the concentration drop in the outward direction. For a steady film with no reaction, the gradient is −3/0.005 mol/m⁴. Multiplying by −D gives 0.012 mol/(m²·s) = 12 mmol/(m²·s) outward.')],
       'A halved thickness at fixed end concentrations would double the flux.',[[.012,'The number in mol/(m²·s) still needs conversion if you answer in millimoles.']]),
     num('An average Sherwood number of 200 applies to a surface of length 0.10 m. Diffusivity is 2.5 × 10⁻⁵ m²/s. Find the mean mass transfer coefficient.','Coefficient','m/s',.05,.0001,'Solve Sh = kmL/D for km.',[
       t('The coefficient is 200 × 2.5 × 10⁻⁵/0.10 = 0.050 m/s.')],

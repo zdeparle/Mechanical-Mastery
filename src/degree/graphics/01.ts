@@ -35,8 +35,8 @@ export default {
       t('The moment magnitude is 28 × 0.035 = 0.98 N·m, clockwise for a rightward offset in the front view.')],
       'Moving the center of mass straight up leaves this static weight moment unchanged.'),
     ex('Allocate lens motion','An assembled mount allows a downward change of 0.12 mm. Translation can account for 0.05 mm. The lens reference sits 140 mm forward of the rotation axis. Estimate a conservative rotation allowance.',[
-      t('The remaining displacement is 0.07 mm. Assume both effects act in the same direction.'),
-      t('The rotation limit is 0.07/140 = 0.0005 rad. At this small angle the difference between sine and the angle is negligible here.')],
+      t('Assume pitch about a horizontal axis across the mount, with the lens reference initially level with that axis. If translation takes the full 0.05 mm downward, rotation can account for at most 0.12 − 0.05 = 0.07 mm more.'),
+      t('Since sin θ ≤ θ for a downward pitch of θ radians, limit the pitch to 0.07/140 = 0.0005 rad. The exact sine then gives a drop just below 0.07 mm.')],
       'Multiplying by the lever arm recovers 0.07 mm. A longer lens could need a tighter angular limit.'),
     ex('Find the hidden assembly constraint','A driver barrel is 12 mm in diameter. Its axis must coincide with a vertical screw. A nearby wall is 7 mm from that axis. Is 2 mm radial clearance available?',[
       t('The barrel radius is 6 mm. Subtract it from the center-to-wall distance to obtain a gap of 1 mm.'),

@@ -8,7 +8,7 @@ export default {
   lesson:section("Set speed at the belt pitch line",
     t("A return pulley guides the belt. The drive pulley advances it. When the two straight spans move in opposite directions, a head clamped to the upper span travels with that one span."),
     t("Let p be tooth pitch and N the number of pulley teeth. One revolution advances N pitches. For pulley speed n in revolutions per minute, ideal belt speed is","v=\\frac{Npn}{60}"),
-    t("Use matching length units for v and p. Check the available drive force as well. Increasing travel per turn raises speed but reduces the ideal tangential force for fixed torque.")),
+    t("With pitch in mm the result is in mm/s. To compare the belt and screw at the same motor torque T, let s be carriage travel per motor turn after gearing. In a lossless drive at steady speed, one turn gives Fs = 2πT. Use metres for s and N·m for T.")),
   worked:example("Match travel without changing the software",
     "A belt pulley advances 80 mm per turn. The controller expects 5 mm per motor turn. What ideal reduction would keep its travel scale?",
     [t("Write motor revolutions per pulley revolution as i. The carriage advances 80/i mm per motor turn.","\\frac{80}{i}=5,\\qquad i=16"),
@@ -29,6 +29,10 @@ export default {
     ],0,"Hold the drive coordinate fixed while changing the suspected cause.",
     [t("Define the displacement between the belt clamp and a fixed scale. Include an independent check for movement of the frame and pulley mounts before attributing all of the displacement to the belt.")],
     "Keeping teeth engaged and holding exact position are distinct requirements."),
+  response:[
+    "Suppose two candidate drives advance 40 and 80 mm per motor turn at equal efficiency. The second moves twice as far for the same number of turns. At a fixed motor torque the available work per turn is the same, so its steady pull is half as large.",
+    "I would keep the longer advance only if it still meets the peak pull requirement. At equal carriage speed it also cuts motor speed in half. Check the torque available at each actual speed before applying the comparison to a motor.",
+  ],
   record:"Compare travel per motor turn and output force at the same motor torque before recommending a concept.",
   diagram:drawing("Carriage on the upper span",
     "Two toothed pulleys carry a continuous belt. A clamp moves to the right with the upper span. The drive has 24 teeth at 5 mm pitch. The idler is free.",210,<>

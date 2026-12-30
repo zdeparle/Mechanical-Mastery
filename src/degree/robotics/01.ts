@@ -83,7 +83,7 @@ export default {
       ],prompt:'A local mechanism model has five scalar coordinates and three smooth position equations. Their derivative has constant rank two near the configuration. How many independent coordinates remain locally?',hint:'Count independent constraints at a regular configuration.',
       solution:[
         {text:'The constraint rank removes two local directions from the original five.'},
-        {text:'There are 5 − 2 = 3 independent local coordinates.'},
+        {text:'Near a configuration that satisfies the equations, 5 − 2 = 3 coordinates can vary independently.'},
       ],check:'Another copy of an existing constraint would leave its rank and the local count unchanged.'},{count:['coordinate','coordinates','degree of freedom','degrees of freedom','DOF']}),
   ],
   assignment:{title:'Choose a base location for a line scan',brief:'A two-link planar scanner has lengths 0.45 and 0.25 m with full joint travel. Its tip must trace every point of a horizontal line from (−0.40,0) to (0.40,0) m. Candidate bases are at (0,−0.15), (0,−0.30) and (0,−0.60) m. Initially ignore obstacles, rate limits and scanner heading. Require at least 0.04 m radial clearance from each boundary of reach.',

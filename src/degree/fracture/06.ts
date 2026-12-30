@@ -86,7 +86,7 @@ export default {
       ],prompt:'A closed duty block contains 100 cycles at a level with life 4000 cycles and 500 cycles at a level with life 50000 cycles. Compute the linear damage index per block.',hint:'Divide each count by its matching life before adding.',
       solution:[
         {text:'The two terms are 100/4000 = 0.025 and 500/50000 = 0.010.'},
-        {text:'The total is 0.035 per block.'},
+        {text:'One complete block consumes a damage fraction of 0.035.'},
       ],check:'Repeating this exact histogram 28 times would give D = 0.98 and 29 times would give 1.015.'},
   ],
   assignment:{title:'Separate a rare startup from high-volume production',brief:'A machine sees 12 local startup cycles and 10000 production cycles per shift. Fully reversed calibration gives total amplitude 0.005(2N)^−0.1 + 0.30(2N)^−0.5. Startups reach amplitude 0.00499054. Production reaches 0.00155594. Both lie within the calibration range and use the same initiation endpoint. Assume stabilized fully reversed local cycles, a repeating duty and a linear damage sum. Treat the proposed production change as a direct change in damage per cycle.',

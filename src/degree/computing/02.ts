@@ -52,9 +52,9 @@ print(steps)`,'[4, 5, -2, -6]','The five positions make four steps. Summing them
       t('Use readings[:5] for indices 0 through 4 and readings[4:] for 4 through 9. There are five and six points.'),
       t('These groups contain four and five intervals. Their durations add to the original nine intervals. Duplicating one endpoint is intentional here.')],
       'If you later count distinct samples, subtract the shared one.'),
-    ex('Why 6 m/s is too small','A lidar reports positions of 0, 0.12 and 0.36 m at 0, 0.01 and 0.05 s. Assume straight-line interpolation between readings. Compare the second interval’s mean speed with that over the full record.',[
+    ex('A lidar with unequal sample intervals','A lidar reports positions of 0, 0.12 and 0.36 m at 0, 0.01 and 0.05 s. Assume straight-line interpolation between readings. Compare the second interval’s mean speed with that over the full record.',[
       t('The second interval lasts 0.04 s and covers 0.24 m, giving 6 m/s. The first has 12 m/s for only 0.01 s.'),
-      t('Use total displacement over total time to get 7.2 m/s. An unweighted mean of 12 and 6 would give both intervals equal duration.')],
+      t('Position increases on both segments, so distance equals the positive displacement here. Divide 0.36 m by 0.05 s to get 7.2 m/s. Simply averaging 12 and 6 would give unequal intervals equal weight.')],
       'The overall result belongs closer to the speed that lasted longer.')
   ],
   practice:[

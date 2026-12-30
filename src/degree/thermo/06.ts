@@ -67,7 +67,7 @@ export default {
       'The density converts volume rate to mass rate.',[[1.25,'That is the volume flow in m³/s. Include the density.']]),
     decide('An insulated rigid receiver has a single inlet and no exit. Which quantities appear during filling if speed, height and shaft work are negligible?',[
       ['Stored internal energy and incoming enthalpy.','The inlet push comes with the stream, while the stored gas occupies the fixed receiver.'],['Stored enthalpy and incoming internal energy.','The stream would be missing the flow-work term.'],['Equal enthalpy rates in and out.','There is no exit, and mass is accumulating.']],0,'Identify the fluid that crosses a port and the fluid that stays behind.',[
-      t('The integrated balance is U₂ − U₁ = ∫hin dm in the stated model.')],
+      t('Energy stored in the fixed tank changes by U₂ − U₁. Each entering kilogram brings its internal energy plus the flow work needed to push it through the inlet. Together these give h at entry, so the change in storage is the integral of inlet enthalpy over the mass admitted.')],
       'A fixed volume does not imply a fixed mass.'),
     num('A steady expander passes 1.50 kg/s. Inlet and outlet h are 450 and 330 kJ/kg. Speed rises from 40 to 100 m/s. Heat loss is 12 kW. Ignore height change. Find shaft output.','Power out','kW',161.7,.05,'Subtract the gain in stream kinetic energy and the heat loss from the enthalpy rate drop.',[
       t('Enthalpy falls at 180 kW. Kinetic energy increases by 4.2 kJ/kg or 6.3 kW. The shaft receives 180 − 6.3 − 12 = 161.7 kW.')],

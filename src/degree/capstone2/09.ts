@@ -54,7 +54,7 @@ export default withDrive({
       ['The path length over the interval was zero.','A reversal can return to the starting point.'],['Clock error explains the discrepancy.','Physical motion between readings is unconstrained.'],['Zero net motion leaves distance traveled unknown.','Endpoint subtraction loses the intervening motion.']],2,'Construct a forward and return motion.',[
       t('A faster trace or an independent bound on speed and direction is needed to constrain travel.')],'Match the evidence to the exposure interval.'),
     num('In 54 usable minutes the station accepts 35 distinct sheets after all rework. Find observed time per accepted sheet using the complete block.','Time per accepted sheet','s',92.57142857,.001,'Divide 3,240 seconds by the accepted count.',[
-      t('3,240/35 = 92.5714 s per accepted sheet.')],'This block misses the 36-sheet target.')
+      t('All rework consumes station time. The mean time per accepted sheet is 54 × 60/35 ≈ 92.5714 s.')],'This block misses the 36-sheet target.')
   ],
   assignment:assignment('Reconstruct an automatic pass','A job has a valid start at 2.00 s, parks at 19.55 s and verifies at 19.92 s. Duration error is bounded by 0.04 s total. During its worst recorded 0.50 ms exposure, speed varies linearly from 46 to 58 mm/s over the first 0.20 ms and then linearly to 50 mm/s over 0.30 ms. Treat that trace as exact. The 54 min block includes 38 attempts. Three, including this job, are rejected. The other 35 produce distinct, correctly linked accepted sheets.',
     ['Calculate the guarded automatic duration and the travel during the selected exposure.','Record R3, R4 and R7 separately.','Identify the part of the trace that should be investigated and propose an additional observation.'],[

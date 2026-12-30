@@ -51,7 +51,7 @@ export default {
       t('The available 4000 kW divided by 2000 kJ/kg gives 2.00 kg/s.')],
       'The economizer gains energy farther along the gas path.',[[2.25,'The gas needs a 25 K approach above boiling temperature.']]),
     num('A gas unit exports 40% of its fuel input as electricity. The steam loop recovers 80% of the remainder as heat and converts 25% of that heat to net power. Find combined efficiency in percent.','Efficiency','%',52,.01,'Choose 100 units of fuel as a basis.',[
-      t('The second loop supplies 60 × 0.80 × 0.25 = 12 units. Total electricity is 52 units.')],
+      t('For 100 MW of fuel input the gas unit exports 40 MW. The steam loop converts part of the remaining 60 MW, adding 60 × 0.80 × 0.25 = 12 MW. Combined efficiency is (40 + 12)/100 = 52%.')],
       'The second loop cannot use energy already exported by the first.'),
     decide('A passive recovery unit meets its stack temperature limit. Gas entering the superheater is at 480 °C. Steam must enter colder than this and leave at 490 °C. With no other heat source, what follows?',[
       ['Increasing the tube area can close the final 10 K.','Even an infinite surface cannot heat the steam above the source inlet.'],['The stack limit is the only constraint.','Meeting an overall balance does not guarantee the local driving temperature.'],['The steam target is infeasible.','The hot end would require heat flow in the wrong direction.']],2,'Pair the two temperatures at the hottest end.',[

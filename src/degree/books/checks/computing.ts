@@ -64,8 +64,8 @@ export default [
     "end": 809,
     "viewer": 835,
     "focus": "Follow the weights of the two neighboring table entries. Measure distance along the input axis even when the table is stored in reverse order.",
-    "ask": "A thermistor table in increasing temperature order gives 8 kΩ at 20 °C and 5 kΩ at 35 °C. Under a straight-line model between entries, what temperature belongs to 6 kΩ?",
-    "explain": "The resistance has fallen by 2 of the 3 kΩ separating the entries. Moving two thirds of the way from 20 to 35 °C gives 30 °C. A negative slope is expected because this table’s resistance falls with temperature."
+    "ask": "An inverse thermistor lookup sorts resistances into ascending order but leaves temperatures in their original order. The measured pairs were 8 kΩ at 20 °C and 5 kΩ at 35 °C. Under linear interpolation, what error does this introduce at 6 kΩ, reported minus correct?",
+    "explain": "The buggy table pairs 5 kΩ with 20 °C and 8 kΩ with 35 °C. At 6 kΩ it returns 25 °C. Keeping each row intact gives 35 − (35 − 20)/3 = 30 °C, a reporting error of −5 K. Testing either original row would expose the reversal."
   },
   {
     "week": "07",
@@ -96,9 +96,9 @@ export default [
     "page": 864,
     "end": 864,
     "viewer": 890,
-    "focus": "Look at how a small shift in one equation moves the intersection. A tiny residual says how well the reported data are matched.",
-    "ask": "Two channels read sums of loads A and B in newtons. Their equations are A + B = 100 and A + 1.01B = 100.50. If the second reading rises by just 0.10 N, is reporting each inferred load to the nearest newton robust to that shift?",
-    "explain": "Subtraction isolates 0.01B, so the inferred B moves from 50 to 60 N. A falls from 50 to 40 N. Both solutions fit their own readings exactly, yet a tenth of a newton moved each result by 10 N."
+    "focus": "When two equations are nearly dependent, ask which measurement errors alter their difference. A small residual alone cannot certify every inferred force.",
+    "ask": "Two channels measure A + B and A + 1.01B in newtons. They read 100.00 and 100.50 N before a shared zero shift adds 0.10 N to both. The loads are unchanged. By how much do the inferred A and B change if the solver ignores the shift?",
+    "explain": "Subtracting the first row from the second leaves 0.01B = 0.50 N both times. B stays at 50 N, while A rises from 50.00 to 50.10 N. The shared offset cancels in the difference. A shift in just one channel would survive that subtraction."
   },
   {
     "week": "10",
@@ -107,9 +107,9 @@ export default [
     "page": 122,
     "end": 123,
     "viewer": 157,
-    "focus": "Find the continuity condition in the argument that places a root between opposite signs.",
-    "ask": "A relay gives 4 V below a pressure of 50 kPa and 9 V at or above it. A search for exactly 6 V brackets pressures 40 and 60 kPa. Will repeated bisection produce the requested voltage?",
-    "explain": "Subtracting 6 V gives residuals of −2 and +3 V on opposite sides. The interval can shrink around 50 kPa while the residual never vanishes. The jump violates continuity and the relay cannot output 6 V."
+    "focus": "In the intermediate value argument, check the information needed about both endpoints as well as the function between them.",
+    "ask": "A continuous force residual is measured at 0 and 10 mm as −0.50 and +0.02 N. Each reading has an independent error bound of ±0.03 N. Do the measurements guarantee a valid sign-changing bracket for a zero?",
+    "explain": "At 0 mm the residual must be negative. At 10 mm it could lie between −0.01 and +0.05 N. A straight line joining −0.50 and −0.01 N fits the bounds and never reaches zero, while the line through the nominal readings crosses zero. Check the right endpoint more precisely before accepting this bracket."
   },
   {
     "week": "11",
@@ -129,9 +129,9 @@ export default [
     "page": 901,
     "end": 901,
     "viewer": 927,
-    "focus": "In an Euler update, follow where the rate is evaluated and how long the resulting slope is held.",
-    "ask": "A fill model starts at 2 L and adds liquid at a rate of (6 − V) L/s, where V is the current numerical volume in liters. Two explicit Euler steps of 0.5 s predict the volume at 1 s. Does it reach a 5.2 L alarm in that calculation?",
-    "explain": "The first rate is 4 L/s, giving 4 L after half a second. The second rate is 2 L/s, giving 5 L at 1 s. This calculation stays below the alarm, though one full second at the initial rate would predict 6 L."
+    "focus": "In an Euler update, locate the time at which the rate is evaluated. Consider a valve that changes state inside a step.",
+    "ask": "A dosing tank starts with 2 L. Inflow is 4 L/s until t = 0.25 s, then 1 L/s, with no outflow. A program uses one forward Euler step from 0 to 1 s. Would it make the same decision about a 5 L alarm as a program that splits the step at the switch?",
+    "explain": "One step holds the starting rate for the full second and predicts 2 + 4 = 6 L, tripping the alarm. The split run adds 4 × 0.25 + 1 × 0.75 = 1.75 L and ends at 3.75 L. It stays below the alarm and is exact here because each interval has a constant rate."
   },
   {
     "week": "13",

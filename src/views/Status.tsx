@@ -19,6 +19,15 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Take a note beside the reading',
+    changes:[
+      ['/courses?book=shigley&by=section&at=8.2#book-index','Find a lesson from a textbook page','Look up section 8–2 in Shigley’s. Compare how Statics and Mechanisms use the same passage.'],
+      ['/courses/capstone1/04#margin-note','What can the encoder miss?','Trace the drive from the motor to the carriage. Write a first choice, check the argument and record the measurement you would add.'],
+      ['/courses/fluids/14#problem-1','Can this flow carry the heat?','Use the energy balance to find the minimum flow. Try the same answer in liters per minute.'],
+      ['/courses/computing/03#guide-2','When is a part definitely oversize?','Use both ends of a measurement interval before you reject the part.']
+    ]
+  },
+  {
     title:'Read the drawing, then check the limits',
     changes:[
       ['/courses/graphics/14#problem-1','Will the pin clear the bore?','Enlarge the end view. Locate both axes before deciding how much space remains on the tight side.'],
@@ -421,7 +430,7 @@ export function Status(){
   },[fresh])
   return <div className="page narrow flow">
     <Tag>Working edition / {__BUILD__}</Tag><h1>Build log</h1>
-    <p className="lead">Explore the new textbook editions and illustrated problems. All 48 workshop lessons have written guides. Video production is paused.</p>
+    <p className="lead">Find lessons by textbook page and keep a note beside the original question. All 48 workshop lessons have written guides. Video production is paused.</p>
     <div className="between">
       <p className="caption" role="status">{v?.built?(fresh?'New build available':'Built')+' · '+new Date(v.built).toLocaleString()+' local time · '+v.version:!v&&!error?'Checking the latest edition…':''}</p>
       {fresh?<button className="primary" onClick={()=>location.reload()}>Open newer edition</button>:<button className="link" onClick={retry}>Check for updates</button>}
@@ -430,7 +439,7 @@ export function Status(){
       fresh?<p>The counts below are for the new build. Open it to read the latest changes.</p>:
       !import.meta.env.DEV&&<small>Keep this page open to see new builds. It checks every five minutes while visible.</small>}
     <div className="actions"><Action href="/courses">Browse courses</Action><Link href="/today">See my desk</Link><Link href="/lesson/06-03">Try Night shoot</Link><Link href="#inventory">Course inventory</Link></div>
-    {checkpoints.slice(0,2).map((item,i)=><Update key={item.title} item={item} label={i?'Textbook editions':'Latest changes'}/>)}
+    {checkpoints.slice(0,2).map((item,i)=><Update key={item.title} item={item} label={i?'Previous update':'Latest changes'}/>)}
     <details className="fold">
       <summary>Earlier updates ({checkpoints.length-2})</summary>
       <div className="flow">

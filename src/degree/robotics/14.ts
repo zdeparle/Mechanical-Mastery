@@ -34,7 +34,7 @@ export default {
         {text:'Rotating the vector by 45° gives terminal point (−0.10/√2,0.70/√2) m, approximately (−0.07071,0.49497) m.'},
         {text:'The determinant remains 0.30(0.40) sin 90° = 0.12 m² per rad². The arc does not intersect a position singularity.'},
       ],check:'The radius calculated from the terminal point is still 0.50 m. A straight chord joining endpoints would instead change the tip radius.'},
-    {title:'Separate the elbow contributions',prompt:'For a = 0.30 m, b = 0.40 m and m₂ = 2 kg, inspect an instant at shoulder speed 1.5 rad/s and acceleration −2 rad/s². The constant elbow angle is +90°.',
+    {title:'Separate the elbow contributions',prompt:'Use the horizontal two-point-mass arm model with a = 0.30 m, b = 0.40 m and m₂ = 2 kg. The shoulder speed is +1.5 rad/s and its acceleration is −2 rad/s². Hold the relative elbow angle at +90°. Ignoring friction and motor inertia, find the signed torque needed at the elbow.',
       steps:[
         {text:'The angular acceleration term at the elbow is 2(0.40²)(−2) = −0.64 N·m.'},
         {text:'The speed term is 2(0.30)(0.40)(1.5²) = +0.54 N·m. Total elbow torque is −0.10 N·m.'},

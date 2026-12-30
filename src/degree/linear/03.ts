@@ -241,7 +241,7 @@ export default {
       ],
       hint: 'First compute the intermediate y at x = 0.',
       solution: [
-        { text: 'Substitute the first formula into the second.', math: String.raw`z=-4(2x+3)+1=-8x-11` },
+        { text: 'The pickup offset is also scaled by the second map. At x = 0, y = 3 and the output offset is −4(3) + 1 = −11.', math: String.raw`z=-4(2x+3)+1=-8x-11` },
       ],
       check: 'The composite gain is −8 while the offset is −11. These describe different effects.',
     },

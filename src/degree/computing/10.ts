@@ -57,21 +57,21 @@ print(a, b)`,'81.25 87.5','The tested speeds are 75, 87.5 and 81.25 rad/s. The f
       t('Trace the domain before solving. The function 1/(x − 2) changes sign across 2 and is undefined there. A solver that only checks signs and width can converge to the pole. Conversely (x − 2)² touches zero at 2 with positive values on both sides.'))
   ],
   worked:[
-    ex('Budget the iterations','An initial bracket is 80 rad/s wide. Return a midpoint within 0.1 rad/s of a root, assuming exact arithmetic and a continuous residual.',[
+    ex('Budget the iterations','An 80 rad/s bracket has a continuous residual with opposite signs at the ends. In exact arithmetic, how many bisections guarantee that the midpoint of the remaining bracket lies within 0.1 rad/s of a root?',[
       t('The initial midpoint has a bound of 40 rad/s. We need 40/2ⁿ ≤ 0.1, or 2ⁿ ≥ 400.'),
       t('Eight halvings give a bound of 0.15625 rad/s. Nine give 0.078125 rad/s. Choose nine.')],
       'If the code returns an endpoint, the bound can be twice as large.'),
     ex('A speed check by hand','Solve the fan balance independently to check the numerical result.',[
-      t('Divide through by 0.0004 and reverse signs. The resulting equation is ω² + 100ω − 15000 = 0 in the chosen units.'),
+      t('Set the fan torque 0.0004ω² equal to the motor torque 6 − 0.04ω, both in N·m for ω in rad/s. Divide by 0.0004 to get ω² + 100ω − 15000 = 0 in those units.'),
       t('The positive solution is (−100 + √70000)/2 ≈ 82.288 rad/s. The negative solution lies outside the fitted range.')],
-      'The three-step bracket contains 82.288. Inserting this rounded speed gives a residual close to zero.'),
+      'The result lies inside the three-step bracket from 81.25 to 87.5 rad/s. At the rounded speed of 82.288 rad/s the fan torque exceeds the motor torque by about 0.000046 N·m.'),
     ex('When a tiny force means a large displacement','A linear force residual decreases by only 0.02 N per mm near a balance. The current residual is +0.3 N. Estimate the displacement correction.',[
       t('A positive displacement reduces the residual. Divide the required change by the signed slope.'),
       t('The correction is (−0.3)/(−0.02) = 15 mm, assuming the slope holds over that distance.')],
       'The 0.3 N reading alone says little about whether the displacement is precise enough.')
   ],
   practice:[
-    num('The force residual r(x) = 18 − x² is evaluated with x in mm. Starting at [2, 6] mm, make one bisection update and report the midpoint of the new bracket.','New midpoint','mm',5,.001,'First test x = 4 mm.',[t('At 4 the residual is +2. Keep [4, 6], whose midpoint is 5 mm.')],'The new midpoint need not have a smaller absolute residual than the last tested point.',[[4,'That is the trial used to select the new interval.']]),
+    num('The force residual r(x) = 18 − x² is evaluated with x in mm. Starting at [2, 6] mm, make one bisection update and report the midpoint of the new bracket.','New midpoint','mm',5,.001,'First test x = 4 mm.',[t('Test the original midpoint, 4 mm. Its residual is 18 − 16 = +2, whereas at 6 mm the residual is −18. The sign change leaves [4, 6] mm. Its new midpoint is 5 mm.')],'The new midpoint need not have a smaller absolute residual than the last tested point.',[[4,'That is the trial used to select the new interval.']]),
     num('A continuous residual starts with opposite signs at 10 and 42 rad/s. Assume there is a unique root. After six halvings, what is the guaranteed upper bound on the error of the new midpoint?','Error bound','rad/s',.25,.0001,'Find the new width, then halve it once more.',[t('The final width is 32/64 = 0.5 rad/s. The midpoint is at most 0.25 rad/s from either end.')],'The root can lie anywhere in the bracket. Its distance from the midpoint cannot exceed 0.25 rad/s. An endpoint estimate could miss by 0.50 rad/s.',[[.5,'You found the full width.']]),
     decide('A calibration residual is continuous on [0, 8] mm and positive at both ends. What follows from those endpoint values alone?',[
       ['The interval contains no zero.','A pair of crossings can leave the signs unchanged.'],['An interior zero is possible.','A squared distance to 3 mm is one example.'],['There is exactly one zero.','A positive constant is a counterexample.']],1,'Sketch a bowl and a horizontal line with the same two endpoint heights.',[t('Same-sign endpoints neither establish a root nor rule one out. A separate monotonicity argument or extra samples can change the diagnosis.')],'The sign-changing bracket test is sufficient under continuity.'),

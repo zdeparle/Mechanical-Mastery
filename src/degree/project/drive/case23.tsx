@@ -8,7 +8,7 @@ export default {
   lesson:section("A tooth root sees the force peak",
     t("A speed trace averaged over the whole pass can miss a short torque peak. At a gear mesh the corresponding tooth force acts over a small root section. Model one tooth carrying the entire tangential force before considering load sharing."),
     t("In the original circular-pitch form of the Lewis equation, Wₜ is tangential load, F is face width, p is circular pitch and lowercase y is the appropriate dimensionless form factor.","\\sigma_b=\\frac{W_t}{F p y}"),
-    t("The module form uses a different factor. Do not substitute the same numeric factor into both versions. This bending estimate leaves out dynamic amplification, contact durability and nonuniform face loading.")),
+    t("The circular pitch is π times the module m. Keeping the denominator unchanged therefore requires Y = πy when writing it as FmY. This nominal bending estimate still omits dynamic amplification, contact durability and uneven face loading.")),
   worked:example("Keep the same form factor convention",
     "A tooth has a nominal bending stress of 60 MPa at steady torque. In one acceleration pulse its tangential load rises by 40%. The full face width remains active. What nominal stress does the pulse give?",
     [t("Geometry and the form factor are unchanged. The equation is linear in transmitted load.","\\sigma_{\\rm peak}=1.40(60)=84\\ {\\rm MPa}"),
@@ -29,6 +29,10 @@ export default {
     ],2,"Locate the damage on the tooth.",
     [t("The load cycles through a small contact region on each flank. Use a contact model and the observed surface condition before proposing a change in material or alignment.")],
     "A passing bending check cannot establish surface life."),
+  response:[
+    "First align the torque and shaft-angle records. For a torque measured at the pinion during a loaded mesh, subtract any torque accelerating inertia between the transducer and mesh. Divide the remaining mesh torque by the pitch radius to find tangential force. A short pulse can set the root bending case.",
+    "A surface check needs the number of contacts at each load, the face load distribution, surface hardness, lubricant state and mating curvature. The tooth that saw the largest bending pulse may see very few such contacts. Keep the full load history.",
+  ],
   record:"Associate the largest measured drive pulse with a tooth load. List the service evidence needed for a separate surface durability review.",
   diagram:drawing("Single tooth under tangential load",
     "A schematic gear tooth projects from the rim. The 168 N tangential load acts near the tip. The face width of 12 mm is perpendicular to the profile. Circular pitch is 4 mm.",218,<>

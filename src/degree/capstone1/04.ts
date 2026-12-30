@@ -46,9 +46,9 @@ export default withDrive({
   ],
   practice:[
     num('A head travels at 50 mm/s. One line is requested every 0.100 mm. Find the nominal trigger rate.','Line rate','Hz',500,.01,'Divide distance per second by distance per line.',[
-      t('50/0.100 = 500 lines per second.')],'The corresponding period is 2 ms.'),
+      t('Successive triggers are 0.100/50 = 0.002 s apart. One trigger per line gives a rate of 500 Hz.')],'The corresponding period is 2 ms.'),
     num('Each of 500 lines per second contains 4,000 samples stored as two bytes each. Find the raw rate in millions of bytes per second.','Data rate','MB/s',4,.0001,'Count bytes per line first.',[
-      t('Each line takes 8,000 bytes. The stream carries 4,000,000 bytes per second.')],'Header and retry traffic remain additional.'),
+      t('Each line needs 4000 × 2 = 8000 bytes. At 500 lines per second, the raw rate is 8000 × 500/10⁶ = 4 MB/s.')],'Header and retry traffic remain additional.'),
     decide('A camera rejects a trigger while busy. The system still writes a full-sized file by repeating the previous line. Which interface change makes the defect detectable?',[
       ['Raise the nominal count of pixels in each recorded line.','More pixels alone cannot identify a repeated line.'],['Trace each trigger through exposure to the saved row.','Independent counts and associations expose the omission.'],['Compare the byte count of each file with its target size.','A repeated line can preserve the exact byte count.']],1,'Trace one request through all handoffs.',[
       t('Compare the expected position list with actual exposures and their stored rows before the file receives an accepted status.')],'A reference scale image can then test the spatial mapping.'),

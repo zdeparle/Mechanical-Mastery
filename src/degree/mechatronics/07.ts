@@ -69,7 +69,7 @@ print(round(low,4), round(high,4))`,output:'1.85 2.15',explain:'Each half-cycle 
       ],prompt:'An ideal bipolar bridge applies positive 24 V for 40 percent of each period and negative 24 V for the remainder. What is its mean voltage?',hint:'The second interval has opposite polarity.',
       solution:[
         {text:'The positive interval contributes 9.6 V to the mean and the negative interval contributes negative 14.4 V.'},
-        {text:'The resulting average is negative 4.8 V.'},
+        {text:'The two signed contributions add to 9.6 − 14.4 = −4.8 V.'},
       ],check:'Duty below one half gives a negative mean for this bipolar waveform.'},
     {kind:'number',label:'Peak-to-peak ripple',unit:'A',value:0.3,abs:0.002,slips:[
         {value:0.15,feedback:'This is half the peak-to-peak excursion, an estimate of the change from mean to peak.'},

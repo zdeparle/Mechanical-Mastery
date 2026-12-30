@@ -45,7 +45,7 @@ export default withDrive({
   ],
   practice:[
     num('At a fixed 50 mm/s, response begins 80 ms after a simulated fault. Constant deceleration then has magnitude 250 mm/s². Find total travel to rest.','Modeled travel','mm',9,.001,'Add the rectangle and triangle under speed versus time.',[
-      t('The delay adds 4 mm to 5 mm of braking travel.')],'Omitting the delay understates travel.',[[5,'This includes braking alone.']]),
+      t('The delay adds 50 × 0.080 = 4 mm. Braking takes 50/250 = 0.20 s at a mean speed of 25 mm/s. Total travel is 4 + 5 = 9 mm.')],'Omitting the delay understates travel.',[[5,'This includes braking alone.']]),
     decide('Two displays share the same position packet. A frozen packet can retain a valid value. Which observation adds genuinely different information?',[
       ['A second terminal displaying the same packet.','It duplicates the source.'],['More decimal places on the reported position.','Precision does not indicate freshness.'],['A time-stamped independent position reading.','A separate reference can expose disagreement, subject to shared-cause review.']],2,'Trace each proposed signal to its source.',[
       t('Compare the independent reference with the reported state and test how each can become stale.')],'Redundancy claims depend on the failure being considered.'),

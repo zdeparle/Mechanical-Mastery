@@ -70,7 +70,8 @@ test('the log links to the new reasoning, including keyboard review of the suppo
     ['Resolve a glancing impact','#idea-4','50 to 42 J']
   ]){
     await p.goto('/status')
-    await p.getByRole('link',{name:new RegExp(name)}).first().press('Enter')
+    await p.locator('summary').filter({hasText:'Earlier updates'}).press('Enter')
+    await p.getByRole('link',{name}).first().press('Enter')
     await expect(p).toHaveURL(new RegExp(anchor+'$'))
     const section=p.locator(anchor)
     await expect(section).toContainText(lines)
@@ -79,6 +80,7 @@ test('the log links to the new reasoning, including keyboard review of the suppo
     await fits(p)
   }
   await p.goto('/status')
+  await p.locator('summary').filter({hasText:'Earlier updates'}).press('Enter')
   await p.getByRole('link',{name:/Can the stop hold the arm/}).press('Enter')
   const q=p.locator('#problem-2')
   await q.getByRole('radio',{name:/arm loses contact/}).press('Space')

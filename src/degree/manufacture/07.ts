@@ -89,7 +89,7 @@ print(eligible[-1])`,output:'7',explain:'The range includes nine possible parts 
       ],prompt:'A tool has 18.0 cutting minutes remaining. A complete part needs 62 seconds of continuous tool contact and 18 seconds of handling outside contact. How many complete parts can it finish before the stated wear limit? Assume no time-dependent aging during handling.',hint:'Use only the seconds charged to the wear clock.',
       solution:[
         {text:'The cutting budget is 1,080 s. Dividing by 62 s gives about 17.42 cuts.'},
-        {text:'Seventeen whole parts consume 1,054 s, leaving only 26 s.'},
+        {text:'Only 17 complete parts fit. They use 17 × 62 = 1054 s of contact, leaving 26 s. One more would need a full 62 s.'},
       ],check:'The production schedule still includes 18 s of handling per part even though those seconds do not consume this wear budget.'},{count:['part','parts','cut','cuts','complete part','complete parts','complete cut','complete cuts']}),
   ],
   assignment:{title:'Decide which tool-change policy to trial',brief:'A shaft has an upper diameter limit of 35.020 mm and ample lower margin. On part one the gauge reads 34.990 mm. The reading then rises 2 μm per part. Bound the unknown true diameter within 4 μm of each reading. Treat the drift as exact between checks. At 100 m/min tool life is 30 cutting minutes, n is 0.25, and each part takes 1.5 cutting minutes. At 120 m/min duration scales inversely with speed. Assume the same diameter drift per part for the comparison. Handling takes 0.5 min per part and an edge change takes 4 min per batch.',

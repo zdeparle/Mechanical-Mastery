@@ -90,7 +90,7 @@ print(bad, min(margins))`,output:'[3] -2',explain:'The first and last readings h
       ],prompt:'A drive has an 18 V positive ceiling. At one simultaneous demand, induced voltage is 10 V, current is 4 A through 1.8 Ω, and current rises at 1,000 A per second through 2 mH. Compute available voltage minus required voltage.',hint:'Count the inductive term with a positive sign for the rising current.',
       solution:[
         {text:'The resistance drop is 7.2 V and inductance requires 2 V.'},
-        {text:'Adding the 10 V induced term gives a 19.2 V request. Margin is negative 1.2 V.'},
+        {text:'Including the 10 V induced term gives a 19.2 V request. The signed margin is 18 − 19.2 = −1.2 V.'},
       ],check:'Reducing current slew at that instant to 400 A per second would just meet the ceiling under the ideal linear model.'},
   ],
   assignment:{title:'Defend the next stage revision',brief:'Review a synthetic direct-drive stage with total moving mass 6 kg, force constant 12 N/A, induced voltage constant 12 V per m/s, R of 2 Ω and L of 3 mH. Limits are 3 A and 15 V. A recorded demand combines 4 m/s² acceleration, 6 N resistance, speed 0.60 m/s and current rate 1,000 A per second. In a separate moving interval, speed is bounded by 0.60 m/s for the entire sample age of at most 0.18 ms. The age allocation is 0.10 mm. In the settled window the independent signed errors at 0, 2, 4, 6 and 8 ms are 12, 22, 26, 20 and 16 μm, each with ±3 μm hard error. Require continuous error within ±35 μm for that window. Speed is independently bounded by 8 mm/s then. A replayed missing-reference trial correctly raises a flag but reports the move complete despite a rule requiring valid reference throughout.',

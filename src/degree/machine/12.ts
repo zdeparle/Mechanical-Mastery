@@ -46,7 +46,7 @@ export default {
         {text:"Let y be the indicated depth and s the nominal spacer size. Both unknown errors can close the gap together or open it together.",math:"g\\in[y-s-0.010,\\ y-s+0.010]\\ \\mathrm{mm}"},
         {text:"To contain the entire interval inside the drawing limits, each bin can cover only a 0.040 mm range of readings.",math:"0.180\\le y-s\\le0.220,\\qquad s+0.180\\le y\\le s+0.220"},
         {text:"The 0.050 mm pitch leaves gaps. At y = 8.225 mm the first two spacers give possible gaps of 0.215 to 0.235 mm and 0.165 to 0.185 mm. Both intervals cross a limit. A thicker spacer only reduces the gap further."},
-        {text:"Keep the two endpoint sizes. Covering the 0.100 mm span takes at least three intervals. Four equally spaced sizes suffice.",math:"N=1+\\left\\lceil\\frac{0.100}{0.040}\\right\\rceil=4"},
+        {text:"Keep both endpoint sizes. To leave no gaps, adjacent sizes must differ by at most 0.040 mm. Spanning 0.100 mm therefore takes at least three spacings, or four sizes. Equal spacing works.",math:"N=1+\\left\\lceil\\frac{0.100}{0.040}\\right\\rceil=4"},
       ],
       check:"Check the midpoint between adjacent bins. With four evenly spaced sizes the largest nominal gap error is 0.01667 mm. Adding 0.010 mm of uncertainty still leaves the total below 0.030 mm.",
     },

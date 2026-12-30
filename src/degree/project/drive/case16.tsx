@@ -6,7 +6,7 @@ export default {
   goal:"Propagate the orientation error of two locating pads to a remote measurement point.",
   reading:shigley("20–3",983,985,"Distinguish the physical datum features from the ideal frame they establish. Consider which motions each contact is meant to constrain."),
   lesson:section("A datum error grows with distance",
-    t("The mechanic measures both pad heights from a surface plate. The optical target sits beyond the second pad. A small difference in pad height therefore creates two errors, a shift at the first pad and a rotation of the line through the pads."),
+    t("Measure the two pad heights from the same surface plate. Equal departures translate the bar without tilting it. The difference in the two heights sets the slope, which can magnify the error at a target beyond the second pad."),
     t("In a two-dimensional section let A be at x = 0 and B at x = b. Assume a rigid bar in full contact at these two points. For signed vertical departures hₐ and hᵦ, the height error at station x is","e(x)=h_A+\\frac{x}{b}(h_B-h_A)"),
     t("Beyond B the interpolation becomes an extrapolation. A third pad can change which pair is in contact. State the simulated fixture contacts before interpreting a remote indicator.")),
   worked:example("Move an indicator inside the contacts",
@@ -29,7 +29,11 @@ export default {
     ],2,"Ask which observations were used to define the coordinates.",
     [t("Changing the coordinate frame to match the two pads can erase the relative rotation being investigated. Keep a shared datum or an independently measured target.")],
     "A fitted reference and a verification artifact have distinct jobs."),
-  record:"Show where the fixture contacts establish orientation. Report the uncertainty at the far mark in the same coordinate frame as the requirement.",
+  response:[
+    "Let a and b be the pad-height errors in micrometers. At 400 mm the line through the pads gives a + (400/150)(b − a), or (−5a + 8b)/3. Beyond the second pad the first coefficient is negative.",
+    "With independent errors the largest magnitude is 13/3 μm, about 4.33 μm. For example, a = −1 and b = +1 give the upper extreme. A common +1 μm shift gives +1 μm everywhere because it introduces no tilt.",
+  ],
+  record:"Two pads at 0 and 150 mm locate a rigid bar. At the 400 mm mark, bound the effect of pad-height errors that can each independently reach ±1 μm. Compare that bound with a common +1 μm zero shift.",
   diagram:drawing("Overhung mark with tilt exaggerated",
     "Pads A and B lie at 0 and 150 mm. The mark lies at 400 mm. Pad heights are plus 6 and plus 15 micrometers. The tilt is exaggerated.",214,<>
     {path('M26 128H397',1.2,gray,'none','9 4 2 4')}

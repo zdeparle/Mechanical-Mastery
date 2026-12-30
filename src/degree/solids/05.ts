@@ -36,7 +36,7 @@ export default {
       {text:'Along the full left-to-right path the twists are +0.0200 and −0.0200 rad. Their sum gives zero relative rotation of the fixed walls.'},
     ],check:'The stiffer shaft carries more torque. Releasing it would more than double the disk rotation.'},
     {
-      title:"The largest twist is inside the shaft",
+      title:"A shaft with a sleeve and an end brake",
       prompt:"A 1.00 m solid circular shaft, 24 mm in diameter, is clamped at x = 0. A test sleeve applies a uniform +120 N·m of torque per meter along the shaft. An end brake applies −40 N·m at x = 1 m. Define positive rotation by the right-hand rule about increasing x. Use static elastic torsion with G = 80 GPa. Every section must stay within 9 mrad of the clamp, with nominal surface shear at most 32 MPa. Is an angle reading at the free end sufficient?",
       steps:[
         {text:"At a cut the torque driving the remaining right segment is the distributed contribution to its right plus the brake torque. Use this signed total in the twist law, with x in meters.",math:"T(x)=120(1-x)-40=80-120x\\quad(\\mathrm{N\\,m})"},

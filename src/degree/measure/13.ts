@@ -148,7 +148,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
       hint: 'A valid contrast needs both members of the same block.',
       solution: [
         {
-          text: 'The seven intact blocks supply seven differences. The unmatched A record remains documented separately.',
+          text: 'Each intact block supplies one A-minus-B difference. Losing one B record leaves 8 − 1 = 7 contrasts. Document the unmatched A separately.',
         },
       ],
       check:

@@ -214,7 +214,7 @@ export default {
       prompt:
         'A matrix has singular values 12, 7, 4 and 3. Among matrices of rank at most two, minimize the Frobenius norm of the approximation error. What is that minimum norm?',
       hint: 'Square and add the discarded gains, then convert back to a norm.',
-      solution: [{ text: 'Retain 12 and 7. The discarded terms give √(4² + 3²) = 5.' }],
+      solution: [{ text: 'In a best rank-two approximation keep the two largest singular values, 12 and 7. The discarded components are orthogonal under the Frobenius inner product, so their squared norms add. The error norm is √(4² + 3²) = 5.' }],
       check:
         'The retained squared norm is 193 and the omitted squared norm is 25, summing to the original 218.',
     },

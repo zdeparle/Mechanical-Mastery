@@ -254,7 +254,7 @@ print(trial, k2, y+h*k2)`,
       hint: 'First convert the relative allowance into millimeters.',
       solution: [
         {
-          text: 'The combined allowance is 0.001 + 0.0005·2 = 0.002 mm. The normalized error is 0.004/0.002 = 2.',
+          text: 'Use the additive scale from the lesson. The relative term contributes 0.0005 × 2 mm = 0.001 mm. With the absolute term the allowance is 0.002 mm, so the normalized error is 0.004/0.002 = 2.',
         },
       ],
       check: 'This component alone exceeds the acceptance limit of one.',

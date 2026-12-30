@@ -31,7 +31,7 @@ export default {
       t('A rigid vessel has zero boundary displacement work. A motor, heater or other connection can still change the stored energy. A stationary insulated rigid vessel with no work connections has no route for a net energy change.'))
   ],
   worked:[
-    ex('Follow the piston out','A gas expands quasistatically against a frictionless piston from 0.10 to 0.18 m³ while pressure varies linearly with volume from 300 to 150 kPa absolute. Heat input is 30 kJ. Neglect changes in bulk motion and height.',[
+    ex('Follow the piston out','A fixed mass of gas expands quasistatically against a frictionless piston from 0.10 to 0.18 m³ while pressure varies linearly with volume from 300 to 150 kPa absolute. Heat input is 30 kJ. Neglect changes in bulk motion and height. The piston is the only means of work transfer. Find the work done by the gas and the change in its internal energy.',[
       t('A straight trace has mean pressure (300 + 150)/2 = 225 kPa. Boundary work is 225 × 0.08 = +18 kJ.'),
       t('Assuming no other work, ΔU = 30 − 18 = +12 kJ.')],
       'The heat input equals work delivered plus energy retained.'),

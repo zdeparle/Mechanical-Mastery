@@ -51,7 +51,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'A maximum at a shear jump',prompt:'A 5.00 m simply supported beam carries 2.00 kN/m uniformly over the span and a 10.0 kN point load 3.00 m from the left end. Locate the greatest bending moment.',steps:[
+    {title:'A beam under a uniform load and a point force',prompt:'A 5.00 m simply supported beam carries 2.00 kN/m uniformly over the span and a 10.0 kN point load 3.00 m from the left end. Locate the greatest bending moment.',steps:[
       {text:'The right support carries [10(2.5) + 10(3)]/5 = 11 kN. The left carries 9 kN. For x in meters, the shear just before the point is 9 − 2(3) = +3 kN.'},
       {text:'The point force drops shear to −7 kN. It started positive and becomes increasingly negative afterward. The moment therefore increases to x = 3 m and decreases thereafter.'},
       {text:'Use the left section or the signed shear area to calculate the peak.',math:String.raw`M(3)=9(3)-\tfrac12(2)(3^2)=18\,\mathrm{kN\,m}`},

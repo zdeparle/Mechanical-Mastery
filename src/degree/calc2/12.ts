@@ -203,7 +203,7 @@ export default {
       hint: 'Compute the nineteenth partial sum, then identify the smaller of the two neighbors.',
       solution: [
         {
-          text: 'The next partial sum adds a signed negative correction.',
+          text: 'The next correction is negative, so the nineteenth partial sum gives the lower endpoint, 2.350 N − 0.024 N = 2.326 N.',
           math: String.raw`2.350-0.024=2.326,\qquad 2.326\le S\le2.350\quad\text{in newtons}`,
         },
       ],
@@ -235,7 +235,7 @@ export default {
           text: 'Magnitudes decrease to zero. The first omitted magnitude after m terms is 1/(m + 1)!. Seven factorial is 5040 and eight factorial is 40320.',
         },
         {
-          text: 'The first acceptable omitted index is 7, with denominator 8!. The retained indices are zero through six, seven terms in all.',
+          text: 'Since 1/5040 exceeds 0.0001 and 1/40320 is smaller, omit index 7 first. Retaining indices 0 through 6 gives 7 terms.',
         },
       ],
       check:

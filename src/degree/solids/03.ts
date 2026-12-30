@@ -64,7 +64,7 @@ export default {
       {text:'Replacing the section by its arithmetic mean area of 75 mm² would give 0.33333 mm. The thinner region contributes disproportionately to compliance.'},
     ],check:'Uniform sections at the two endpoint areas would stretch 0.500 and 0.250 mm respectively. The tapered result lies between them.'},
     {
-      title:"A folded reference that cancels uniform heating",
+      title:"A probe on a folded two-rod support",
       prompt:"Rod A runs 800 mm right from a fixed base to a rigid crosshead. Rod B runs 400 mm back toward the left from that crosshead to a probe. The parallel rods have axial rigidities EA of 20 MN and 10 MN, and expansion coefficients of 12 and 24 μm/(m·K), respectively. Ideal guides prevent rotation and buckling without axial reactions. Both rods start stress-free. Find the probe’s displacement, positive right, after both warm by 30 K and a 2.00 kN force pulls the probe right. What if B warms by only 25 K?",
       steps:[
         {text:"Reference the probe to the fixed base. Lengthening A moves the probe right. Lengthening B moves it left. Subtract the two signed length changes.",math:"x=L_A-L_B,\\qquad\\Delta x=\\Delta L_A-\\Delta L_B"},

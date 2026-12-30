@@ -51,7 +51,7 @@ export default {
   worked:[
     {title:'An offset hanging load',prompt:'Four fasteners occupy (±30, ±40) mm about their centroid. A vertical 4 kN downward force acts at x = +75 mm. Identify the greatest transmitted fastener resultant.',
       steps:[
-        {text:'The direct load is (0, −1000) N per fastener. The couple is −300000 N·mm and the group sum is 4(30² + 40²) = 10000 mm².'},
+        {text:'Use a rigid plate and identical engaged fasteners with linear shear stiffness. Assume the fasteners carry all the load. The direct share is (0, −1000) N each. The couple is −300000 N·mm and the group sum is 4(30² + 40²) = 10000 mm².'},
         {text:'At (+30,+40), the rotational force is (1200, −900) N. Adding direct shear gives (1200, −1900) N, with magnitude about 2247 N.'},
         {text:'Both right fasteners have that magnitude. At the left pair the vertical component is only −100 N, with the same 1200 N horizontal magnitude.'},
       ],check:'The two right vertical components and two left vertical components sum to −4000 N. The two upper horizontal components point right. They cancel the lower pair as forces, but all four add clockwise moments. The vertical forces contribute −108000 N·mm and the horizontal forces contribute −192000 N·mm.'},

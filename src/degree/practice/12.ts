@@ -146,7 +146,7 @@ print(finish['B'], finish['C'], finish['D'])`,
         'A four-day activity has two required predecessors finishing at elapsed days 3 and 8. With no lag and sufficient resources, find its earliest finish from project time zero.',
       hint: 'Start when every required predecessor is complete.',
       solution: [
-        { text: 'The later predecessor finishes at 8. Adding four days gives an earliest finish of day 12.' },
+        { text: 'The later predecessor finishes after 8 days. With no lag, the earliest finish is 8 + 4 = 12 days from project time zero.' },
       ],
       check: 'It cannot begin at day 3 while the second input is missing.',
     },
@@ -234,7 +234,7 @@ print(finish['B'], finish['C'], finish['D'])`,
       hint: 'Calculate the finish before and after using the larger branch duration each time.',
       solution: [
         {
-          text: 'The finish moves from 18 to 16, a saving of two days. Cost per project day is 1500/2 = USD 750.',
+          text: 'Reducing the longer branch moves the finish from day 18 to day 16. Divide the fee by the two project days actually saved to get USD 750 per day.',
         },
       ],
       check: 'Further shortening only the 15-day branch would produce no added project saving.',

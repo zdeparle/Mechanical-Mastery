@@ -31,7 +31,7 @@ export default [
     "end": 372,
     "viewer": 398,
     "focus": "The rotational velocity field depends on distance from an axis. Use the cross product to recover a point on that axis from a velocity measured elsewhere.",
-    "ask": "A rigid tool rotates about a fixed line parallel to +z at 4 rad/s, with no axial advance. At one instant the tool point at the world origin moves at (+0.12, −0.08, 0) m/s. Where does the rotation axis pierce the xy plane?",
+    "ask": "A rigid tool rotates about a fixed axis with angular velocity (0, 0, +4) rad/s and no axial advance. At one instant the tool point at the world origin moves at (+0.12, −0.08, 0) m/s in the same right-handed frame. Where does the axis pierce the xy plane?",
     "explain": "Call the intersection (a, b, 0). The offset to the moving point is (−a, −b, 0), so its velocity is (4b, −4a, 0). This puts the axis at (0.020, 0.030, 0) m."
   },
   {
@@ -64,7 +64,7 @@ export default [
     "end": 371,
     "viewer": 381,
     "focus": "Use orthonormal singular directions to compare velocity demands in the same norm. Independent checks along each axis may hide a combined actuator limit.",
-    "ask": "A square arm Jacobian has two singular values, 0.50 and 0.10 m/rad. The requested tip velocity has components 0.40 and 0.070 m/s along the corresponding left singular directions. Is a joint-rate vector of Euclidean norm at most 1 rad/s sufficient?",
+    "ask": "A 2 × 2 arm Jacobian has singular values 0.50 and 0.10 m/rad. The requested tip velocity has components 0.40 and 0.070 m/s along the corresponding left singular directions. Is a joint-rate vector of Euclidean norm at most 1 rad/s sufficient?",
     "explain": "The components in the right singular basis must be 0.80 and 0.70 rad/s. Each is below 1, but their combined norm is √1.13 ≈ 1.063 rad/s. Full rank allows a unique kinematic solution that exceeds the limit."
   },
   {
@@ -130,7 +130,7 @@ export default [
     "end": 437,
     "viewer": 458,
     "focus": "Use the series-spring argument from the bolt model to track compliance across the wrist and its environment. The same force can produce unequal deflections.",
-    "ask": "A probe presses 0.50 mm beyond first contact. Its wrist stiffness is 120 N/mm, and the linear work support has an unknown stiffness between 30 and 60 N/mm. Neglect other deformations and dynamics. Can one guarantee the force stays between 10 and 18 N?",
+    "ask": "A rigid actuator advances the base of a compliant wrist 0.50 mm from first contact. The wrist and work support act as two linear springs in series, initially unloaded. The wrist rate is 120 N/mm and the support rate lies between 30 and 60 N/mm. In static equilibrium, can one guarantee a contact force between 10 and 18 N?",
     "explain": "The common contact force is 0.50 divided by the sum of reciprocal stiffnesses. It rises from 12 N to 20 N across the allowed support range. The stiffest support breaks the upper limit by 2 N."
   },
   {

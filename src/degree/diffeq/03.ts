@@ -111,7 +111,7 @@ export default {
         'Start with 50 L at 0.02 kg/L. Feed 4 L/min at 0.08 kg/L and withdraw 2 L/min. There is room for more than 100 L. Find the concentration and mass at 25 min.',
       steps: [
         {
-          text: 'Volume V = 50 + 2t in liters. The concentration difference d = 0.08 − c obeys d′ = −4d/(50 + 2t) and starts at 0.06 kg/L.',
+          text: 'Assume instantaneous mixing and no reaction. The volume V = 50 + 2t in liters. Solute balance gives (Vc)′ = 4(0.08) − 2c. Subtract cV′ = 2c to obtain Vc′ = 4(0.08 − c). Thus d = 0.08 − c starts at 0.06 kg/L and satisfies d′ = −4d/(50 + 2t).',
         },
         {
           text: 'Integrate 4/(50 + 2t) from zero to t to get 2 ln[(50 + 2t)/50]. Exponentiating gives the square of the volume ratio as the integrating factor. Its product with d stays constant.',

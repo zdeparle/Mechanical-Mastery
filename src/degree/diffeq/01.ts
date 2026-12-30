@@ -116,7 +116,7 @@ export default {
         'The slope function y² is smooth at every finite y. Local uniqueness remains consistent with finite-time growth without bound.',
     },
     {
-      title: 'Two solutions through one initial point',
+      title: 'Does the initial slope fix the trajectory?',
       prompt:
         'For normalized time t ≥ 0 consider y′ = 2√|y| with y(0) = 0. Does the initial condition determine a unique trajectory?',
       steps: [

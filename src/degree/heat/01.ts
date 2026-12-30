@@ -56,7 +56,7 @@ export default {
       t('The boundary integral is zero. The positive source integral leaves a positive rate of change of stored energy.')],
       'A steady solver that reports an arbitrary finite solution needs its boundary conditions inspected.'),
     num('At a given instant a component receives 11 W of electrical input, all converted to heat. It loses 5 W by convection and 2 W by radiation. Find the signed thermal storage rate.','Storage rate','W',4,.001,'Subtract both heat losses from generation.',[
-      t('Stored thermal energy increases by 11 − 5 − 2 = 4 J each second.')],
+      t('Count energy entering as positive. The instantaneous storage rate is 11 − 5 − 2 = +4 W. If those rates persist for one second, thermal energy increases by 4 J.')],
       'A positive storage rate is consistent with warmup.')
   ],
   assignment:assignment('Review a proposed case temperature','A sealed instrument generates 18 W. Its exterior is idealized as a uniform 0.10 m² surface with emissivity 0.80 in a much larger isothermal enclosure. Ambient air and surrounding surfaces are both at 300 K. Use h = 7 W/(m²·K) and σ = 5.67 × 10⁻⁸ W/(m²·K⁴). A designer claims a steady 310 K case temperature. Ignore all other heat paths.',

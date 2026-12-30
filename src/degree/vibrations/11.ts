@@ -97,11 +97,15 @@ export default {
         {text:'A cancellation solution typically needs a nonzero absorber displacement or velocity at the chosen starting phase.'},
         {text:'If the actual pair starts at rest, the difference excites a homogeneous response. The primary may move during that response.'},
       ],check:'Damping permits transient decay but changes the forced cancellation as well.'},
-    {kind:'number',label:'Minimum added mass',unit:'kg',value:1.5,abs:0.003,slips:[
+    {kind:'number',label:'Minimum added mass',unit:'kg',value:1.5,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:"At the allowed stroke, the absorber cannot exert the full opposing force. Compare mass times angular frequency squared times stroke amplitude with the force amplitude.",
+        above:"The retuned absorber would use less than the available travel. Put the full stroke amplitude, in meters, into the force balance to find the smallest mass."
+      },slips:[
         {value:0.75,feedback:'Using twice the specified amplitude as the one-sided travel would halve the inferred mass incorrectly.'},
       ],prompt:'A 30 N harmonic force at 50 rad/s must be canceled in the undamped model. Relative stroke amplitude may not exceed 8 mm. Find the minimum absorber mass with stiffness retuned to the same frequency.',hint:'Combine the force-limited stroke formula with k = mΩ².',
       solution:[
-        {text:'The spring must have stiffness at least 30/0.008 = 3750 N/m.'},
+        {text:'In the tuned harmonic response the spring must balance the full 30 N peak force while the primary stays still. Limiting relative amplitude to 0.008 m requires stiffness of at least 30/0.008 = 3750 N/m.'},
         {text:'At 50 rad/s that implies m ≥ 3750/2500 = 1.50 kg.'},
       ],check:'This checks the ideal forced solution at one frequency. Any additional excursion needs its own allowance.'},
   ],

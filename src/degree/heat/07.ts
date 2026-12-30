@@ -46,13 +46,13 @@ export default {
   ],
   practice:[
     num('A stream at 3.0 m/s passes a flat plate. With ν = 1.5 × 10⁻⁵ m²/s, find the Reynolds number 0.20 m from the leading edge.','Local Reynolds number','',40000,1,'Use the distance from the leading edge as x.',[
-      t('The ratio is 3.0 × 0.20/(1.5 × 10⁻⁵) = 40,000.')],
+      t('With distance from the leading edge as the length, the Reynolds number is 3.0 × 0.20/(1.5 × 10⁻⁵) = 40000.')],
       'The reference length is the position along the flow.'),
     num('An average Nusselt number of 200 is based on a 0.20 m plate length. Use fluid conductivity 0.026 W/(m·K). Find the average coefficient.','Average h','W/(m²·K)',26,.01,'Rearrange Nu = hL/kf.',[
       t('The coefficient is 200 × 0.026/0.20 = 26 W/(m²·K).')],
       'Use the same length as the given Nusselt number.'),
     num('A rectangular isothermal plate of constant width has a laminar boundary layer and a trailing-edge h of 15 W/(m²·K). The local h follows x to the power −1/2. One exposed face has area 0.10 m² and is 20 K warmer than the stream. Find its heat rate.','Heat rate','W',60,.01,'Integrate the local law to find the area average.',[
-      t('The average is twice the trailing value, or 30 W/(m²·K). Heat rate is 30 × 0.10 × 20 = 60 W.')],
+      t('Set u = x/L. The local coefficient is 15/√u in W/(m²·K). Uniform width makes the area mean equal to the integral over u from zero to one. Evaluating 30√u at the two ends gives 30 W/(m²·K). The heat rate is 30 × 0.10 × 20 = 60 W.')],
       'The highest transfer per unit area is near the leading edge.',[[30,'The trailing-edge coefficient underestimates the average for this profile.']]),
     decide('A plate’s local Nu doubles when the distance from the leading edge quadruples. Properties stay fixed. How does the local h change?',[
       ['It doubles.','The reference length in Nu also grows.'],['It stays constant.','A constant h would make Nu proportional to distance.'],['It halves.','The ratio of Nu to distance changes by a factor 2/4.']],2,'Write h in terms of Nu and x.',[

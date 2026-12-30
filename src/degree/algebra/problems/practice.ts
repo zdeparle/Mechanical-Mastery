@@ -102,7 +102,7 @@ export default [
       "Subtract the retained fraction from one. The required discount increases as more of the new price moves to the deposit."
     ],
     "stepMath": [
-      "F=(1-d)[f(1+i)^3+(1-f)(1+i)]",
+      "1=(1-d)[f(1+i)^3+(1-f)(1+i)]",
       "1-d=\\frac{1}{f(1+i)^3+(1-f)(1+i)}",
       "d=1-\\frac1{(1+i)[1+f(2i+i^2)]}"
     ],

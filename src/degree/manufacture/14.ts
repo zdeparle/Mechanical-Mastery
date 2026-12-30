@@ -86,7 +86,7 @@ export default {
       ],prompt:'An established carrier route passes 90 percent of blanks to finishing, then accepts 96 percent of those. Demand averages 43.2 good carriers per scheduled hour. No rework occurs. Find the required average upstream start rate.',hint:'Compute how many finished attempts demand requires before accounting for upstream scrap.',
       solution:[
         {text:'Finishing must receive 43.2 divided by 0.96, or 45 pieces per hour.'},
-        {text:'Divide the 45 by 0.90 to obtain 50 starts per scheduled hour.'},
+        {text:'Divide the 45 finishing arrivals per hour by 0.90. The required upstream rate is 50 starts/h on the same scheduled-time basis.'},
       ],check:'At that rate five starts are lost before finishing and another 1.8 per hour at finishing on average.'},
   ],
   assignment:{title:'Chair the production readiness review',brief:'A carrier has an inclusive bore deviation band of 0 to 30 μm from 40.000 mm. Remaining gauge error is bounded by 3 μm. A previously stable process had mean 15 μm and known individual deviation 4 μm. Two consecutive groups of four parts, with independent observations within and between groups, give corrected readings (12, 15, 16, 17) and (20, 23, 25, 28) μm. Use three-standard-error mean limits. The contract requires whole-interval acceptance, evidence of stable Cpk at least 1.20 and a separate face alignment report. The report is missing. A pilot on the old setup had zero failures in 120 independent inspections. A proposed line processes up to 60 starts per hour at overall yield 0.90 against demand of 52 good units per hour.',

@@ -190,8 +190,11 @@ test('machine/01',({number,has,close})=>{
   number(rms(0),2)
   number(hi+2,4)
   number(hi,4)
-  number(Math.ceil(1000*hi),0)
+  const ms=Math.ceil(1000*hi)
+  assert(rms((ms-1)/1000)>75&&rms(ms/1000)<=75)
+  number(ms,0)
   number(60/(hi+2),2)
+  number(60/(ms/1000+2),2)
   number(60/26,4)
   close(load,14980)
   assert(hi>60/26-2)
@@ -321,7 +324,10 @@ test('machine/12',({number,has,close})=>{
   const worst=(n:number)=>.1/(2*(n-1))+.01
   number(worst(4)-.01,5)
   assert(worst(3)>.03&&worst(4)<.03)
-  has('Four equally spaced sizes')
+  const maxStep=2*(.030-.010)
+  number(maxStep,3)
+  assert.equal(1+Math.ceil(.100/maxStep),4)
+  has('four sizes')
 })
 
 test('machine/13',({number,has,close})=>{

@@ -93,7 +93,7 @@ print(round(v, 3))`,output:'5.333',explain:'Each sample contributes four thirds.
       ],prompt:'Integrate ξ² + η² on the reference square with the two-by-two Gauss rule. Find the sum of all weighted values.',hint:'Each of the four points has both squared coordinates equal to one third.',
       solution:[
         {text:'Each sample evaluates to 2/3 and has unit weight.'},
-        {text:'The integral estimate is 4(2/3) = 8/3.'},
+        {text:'The four contributions sum to 4(2/3) = 8/3 ≈ 2.6667.'},
       ],check:'Direct polynomial integration gives the same result. A center sample alone would give zero.'},
     {kind:'choice',correct:2,options:[
         {text:'The plane element has five rigid motions.',feedback:'Two translations and one rotation span the planar rigid motions.'},

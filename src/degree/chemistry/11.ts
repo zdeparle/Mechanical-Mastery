@@ -30,13 +30,13 @@ export default {
       t('Subtract the exponents to obtain 10 raised to 1.5, about 31.6.')],
       'This change lies between tenfold and a hundredfold.'),
     ex('Check a weak-acid approximation','A monoprotic acid starts at 0.100 mol/L with no added conjugate base and Kₐ = 1.00 × 10⁻⁵. Use ideal activities and neglect water autoionization. Compare the pH from the small-dissociation approximation with the positive quadratic root.',[
-      t('If x is small, √(Ka C) = 0.00100 on the molar scale, 1.00% of C.'),
-      t('The positive quadratic root is 0.0009950. The corresponding pH is 3.002, close to 3.000 from the approximation.')],
-      'Hydronium is well above 10⁻⁷ mol/L for this case.'),
+      t('Use concentrations as numerical values in mol/L. Dissociation produces x of each ion and leaves C − x of acid, so x² = Kₐ(C − x). Replacing C − x by C gives x ≈ √(KₐC) = 0.00100, or 1.00% of C.'),
+      t('Keeping C − x gives x = (√(Kₐ² + 4KₐC) − Kₐ)/2 ≈ 0.0009950. The other root is negative and cannot represent a concentration. Taking −log₁₀ x gives pH 3.002, close to 3.000 from the approximation.')],
+      'The approximation overstates dissociation slightly. It therefore puts the pH a little too low, as the two results show.'),
     ex('Account for unequal ion counts','For MX₂ with Ksp = 4.00 × 10⁻¹², find its molar solubility in pure water. Assume excess solid and no other reactions.',[
-      t('Each s of salt gives s of M²⁺ and 2s of X⁻ on the molar scale. The product is s(2s)² = 4s³.'),
+      t('Assume ideal dilute behavior. Write s for the numerical solubility in mol/L relative to a 1 mol/L standard state. Each formula unit releases one metal ion and two counterions, giving Ksp = s(2s)² = 4s³.'),
       t('Divide by four and take the cube root. The solubility is 1.00 × 10⁻⁴ mol/L.')],
-      'The positive and negative charge amounts balance.')
+      'At this solubility, the two ion concentrations are 0.000100 and 0.000200 mol/L. The product of the first and the square of the second, each relative to 1 mol/L, is 4.00 × 10⁻¹².')
   ],
   practice:[
     num('A dilute aqueous solution has hydronium activity 2.50 × 10⁻⁴. Find pH.','pH','pH',-Math.log10(2.5e-4),.003,'Use a base-ten logarithm.',[
@@ -50,7 +50,7 @@ export default {
       t('In a closed mixture with no competing reactions, forming solid consumes free ions and lowers their activity product toward Ksp. Supersaturation makes this direction favorable. Ksp alone supplies no timescale.')],
       'Observed induction times can differ between surfaces.'),
     num('A 1-to-1 salt MX has Ksp = 9.00 × 10⁻¹⁰. Excess solid equilibrates with pure water. Assume ideal behavior and no other reactions. Find molar solubility.','Solubility','mol/L',3e-5,2e-8,'The two ion concentrations are equal.',[
-      t('The numerical molar solubility satisfies s² = 9.00 × 10⁻¹⁰, giving 3.00 × 10⁻⁵ mol/L.')],
+      t('Each mole of MX releases a mole of each ion. For ideal solutions both activities equal s divided by 1 mol/L. Taking the positive square root of 9.00 × 10⁻¹⁰ gives s = 0.0000300 mol/L.')],
       'Both ions are released in equal amounts.')
   ],
   assignment:assignment('Screen a mixing junction','Two equal-volume streams contain 0.600 mmol/L M⁺ in one and 0.400 mmol/L X⁻ in the other, with nonreacting counterions. Their 1-to-1 salt has Ksp = 2.00 × 10⁻⁸. Take additive volumes and ideal activities. Assume no other reactions and sufficient time for equilibrium.',

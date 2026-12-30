@@ -121,7 +121,7 @@ export default {
           math: String.raw`a_n=\frac{2[(-1)^n-1]}{(n\pi)^2}\quad(n\ge1)`,
         },
         {
-          text: 'The even periodic extension rises from zero at x = 0 to one at x = 1 and then decreases. It is continuous at both endpoints, with corners.',
+          text: 'Choose endpoint values by continuity. The even periodic extension rises from zero at x = 0 to one at x = 1 and then decreases. Those are also the Fourier limits. The integrals alone cannot determine values assigned at isolated points.',
         },
       ],
       check:

@@ -8,7 +8,7 @@ export default {
   lesson:section("Which failure sets the design factor?",
     t("A clamp can stay elastic and still let the scale move. Treat slip and yielding as distinct ways to lose registration. Each has its own limit and its own service demand."),
     t("For loads that increase in the same fixed proportion, divide each limiting load by its corresponding service load. The first limit reached sets the load multiplier for the assembly.","n_i=\\frac{F_{i,\\rm lim}}{F_{i,\\rm service}},\\qquad n=\\min_i n_i"),
-    t("This comparison assumes proportional loading and fixed capacities. If tightening increases both grip and bolt stress, vary that preload explicitly. A single multiplier cannot describe both changes.")),
+    t("The required factor is a design target. Compare it with the factor obtained from the actual mount for each failure mode. If tightening increases both grip and bolt stress, recalculate each capacity at the new preload.")),
   worked:example("A mount that slides before it yields",
     "A guide mount slips at a horizontal pull of 105 N and first yields at 180 N. The largest service pull is 60 N. Does the mount meet a specified factor of 2 in both modes?",
     [t("Increase the same pull from 60 N to each threshold.","n_s=105/60=1.75,\\qquad n_y=180/60=3"),
@@ -22,13 +22,17 @@ export default {
     "At 2.75 times the service load, the pull is exactly 132 N.",
     [[4.5,"That is the yield factor. The grip can be lost earlier."]]),
   judgment:decide(
-    "A catalog describes the anchor as having a design factor of 3 against yielding. A reviewer proposes recording its probability of failure as one third. What would make that inference defensible?",[
+    "A catalog quotes a design factor of 3 against yielding. A reviewer infers a one-third failure probability. What information would let the team test that probability claim for the intended use?",[
       ["A repeated calculation with force in kilonewtons.","Changing units leaves both the load ratio and the missing probability model unchanged."],
       ["A second identical anchor in series.","A second link adds a possible failure site."],
       ["A model of the load and resistance distributions and their dependence.","The probability depends on how often demand exceeds resistance. The ratio alone has no probability interpretation."],
     ],2,"Ask what varies among units and among scans.",
     [t("Two populations can have equal nominal ratios and very different scatter. A reliability calculation needs the distribution of the difference between resistance and load, including dependence.")],
     "A deterministic ratio cannot establish a failure frequency."),
+  response:[
+    "A slipping scale mount can ruin a scan before it yields. For R2, compare independent fiducial readings before and after a reversal. Include the measurement bound when checking the 80 μm limit. A permanent shift after unloading calls for a separate check for local yielding or joint slip.",
+    "A second failure can occur with no slip at all. Vibration can carry the image more than 25 μm during an exposure. For R3, mark the exposure gate on the motion trace. A single position recorded after the move cannot show the excursion inside that gate.",
+  ],
   record:"List the modes that can end a scan. Assign a requirement and a measurable criterion to each.",
   diagram:drawing("One pull, two possible limits",
     "The bridge pulls a clamped anchor horizontally with 48 N. The contact interface can slip. The narrow neck of the anchor can yield.",204,<>

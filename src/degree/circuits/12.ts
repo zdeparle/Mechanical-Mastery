@@ -50,7 +50,7 @@ export default {
       t('The strain is 0.0005 so x = 0.001 and R₁ = 350.35 Ω.'),
       t('The exact quarter-bridge output is 5 × 0.001/4.002 = 1.2494 mV. The first-order estimate is 1.2500 mV.')],
       'The left midpoint is slightly lower than the right.'),
-    ex('Infer strain from a half bridge','Two adjacent gauges at R₁ and R₂ experience equal opposite axial strains. R₁ is in tension. G = 2.1 and E = 4 V. A balanced right pair produces a measured right-minus-left output of 3.36 mV.',[
+    ex('Infer strain from a half bridge','A bridge starts with four equal resistances. The top rail is 4 V above the bottom rail. The upper and lower left gauges R₁ and R₂ have G = 2.1 and experience equal, opposite strains, with R₁ in tension. The right resistors stay fixed. An ideal meter reads 3.36 mV at the right midpoint relative to the left. What is the tensile strain?',[
       t('A matched active pair gives vd/E = Gε/2. Solve for the tensile strain.'),
       t('The result is 2 × 0.00336/(4 × 2.1) = 0.0008, or 800 με.')],
       'Using the quarter-bridge coefficient would double the inferred strain.'),

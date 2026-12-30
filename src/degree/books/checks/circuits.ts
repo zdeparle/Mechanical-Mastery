@@ -85,20 +85,20 @@ export default [
     "page": 615,
     "end": 615,
     "viewer": 636,
-    "focus": "Relate phase to the sign of the net reactance. Check which part of that information a wattmeter preserves.",
-    "ask": "A passive series load under sinusoidal drive draws 0.50 A RMS from 10 V RMS and absorbs 3 W on average. Can those readings alone tell whether an added series capacitor would move its power factor closer to unity?",
-    "explain": "The power factor is 3/5 = 0.60, and the implied resistance is 12 Ω out of 20 Ω impedance magnitude. Net reactance could be +16 or −16 Ω. A small added series reactance of −1 Ω would help the first and worsen the second, so a lead or lag measurement matters."
+    "focus": "Follow the phase factor in the average power of a series circuit. Consider how changing the resistance affects both that factor and the current.",
+    "ask": "A fixed 24 V RMS sinusoidal supply drives a resistor in series with a lossless reactance of +12 Ω. Resistance rises from 6 to 12 Ω at unchanged frequency and reactance. Comparing steady states, a technician expects less heating because RMS current falls. Is that conclusion justified?",
+    "explain": "The squared RMS current is 24²/(R² + 12²), so it falls from 3.2 to 2.0 A². Multiplying by the resistance gives 19.2 W initially and 24 W finally. The higher power factor more than offsets the decrease in current."
   },
   {
     "week": "09",
     "book": "nise",
     "section": "10.2",
-    "page": 536,
+    "page": 535,
     "end": 536,
-    "viewer": 556,
-    "focus": "Compare the straight asymptotes with the exact response of a first-order pole. Check how a small difference in one stage propagates through a cascade.",
-    "ask": "Two buffered first-order low-pass sections each have unit DC gain and the same corner frequency. At that frequency an engineer reads unity gain from the intersecting asymptotes of both sections. What fraction of the input amplitude actually emerges?",
-    "explain": "Each stage has magnitude 1/√2 at its corner. Buffering lets the two ratios multiply, giving 0.50 overall, about −6.02 dB. The corner of the complete cascade at a gain of 1/√2 must therefore be lower."
+    "viewer": 555,
+    "focus": "Compare the straight-line magnitude approximation with the actual curve near the break frequency. Look for the effect of the constant term in the pole denominator.",
+    "ask": "A single-pole low-pass filter has unity DC gain and corner frequency 50 Hz. Two steady sinusoidal tests use the same input amplitude. At 1000 Hz the output amplitude is 11.2% of its value at 100 Hz, to the nearest 0.1 percentage point. Does this contradict the single-pole model?",
+    "explain": "A straight line falling 20 dB per decade predicts 10% between those frequencies. The exact amplitude at frequency f in hertz is proportional to 1/√(1 + (f/50)²). The measured ratio should therefore be √(5/401), about 11.2%. The lower test is close enough to the corner for the approximation to matter."
   },
   {
     "week": "10",
@@ -124,13 +124,13 @@ export default [
   },
   {
     "week": "12",
-    "book": "hibbeler",
-    "section": "10.5",
-    "page": 508,
-    "end": 508,
-    "viewer": 533,
-    "focus": "A foil gauge responds along its grid. Link the direction of that grid to a bridge polarity before inferring whether the surface is in tension.",
-    "ask": "Two longitudinal gauges on opposite faces of a bending strip form the upper and lower arms of a divider. Their initially equal resistances change by +0.2% and −0.2% respectively. With 4 V excitation, how far does the midpoint move relative to an unchanged equal divider, measured from the bottom rail?",
+    "book": "giancoli",
+    "section": "19–2",
+    "page": 530,
+    "end": 531,
+    "viewer": 551,
+    "focus": "Follow the current through series resistors to find the voltage at their junction. A bridge compares two such junctions against a common return.",
+    "ask": "Two gauges on opposite faces of a bending strip form the upper and lower arms of a divider. Their initially equal resistances change by +0.2% and −0.2% respectively. The top rail is at +4 V and the bottom at zero. With no meter loading, what is the signed voltage of this midpoint minus that of an unchanged equal divider?",
     "explain": "The arm sum stays at twice the original resistance. The lower arm sets the fraction 0.998/2, giving 1.996 V against the reference midpoint of 2 V. The change is −4 mV, and reversing the bend reverses this sign."
   },
   {
@@ -141,8 +141,8 @@ export default [
     "end": 713,
     "viewer": 732,
     "focus": "Separate the values captured by an ideal sampler from the continuous curve between them. Track the time origin of the sampling clock.",
-    "ask": "A 50 Hz sine voltage of 1 V peak is sampled at exactly 100 samples/s starting at a rising zero crossing. Every code indicates zero. If the clock starts 5 ms later with the same rate, what sequence does the ideal sampler see?",
-    "explain": "The later start lands a quarter cycle after the crossing, at +1 V. Each following sample advances half a cycle, alternating −1 V and +1 V. The original zeros reflect the clock phase, which makes sampling exactly twice the tone frequency unreliable here."
+    "ask": "An ideal input is high from the start of each 10 ms cycle until 1 ms into that cycle, then low. A synchronized sampler reads every 2 ms, beginning 1.5 ms after the first cycle starts. Will a longer record ever reveal a high, and what could you change while keeping the same rate?",
+    "explain": "Within each cycle the samples fall at 1.5, 3.5, 5.5, 7.5 and 9.5 ms. The same five phases repeat forever and all miss the high interval. Starting instead at 0.5 ms captures one high per cycle with no increase in sample rate."
   },
   {
     "week": "14",

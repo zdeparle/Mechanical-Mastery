@@ -155,7 +155,7 @@ print(expected, sum(expected))`,
         'A contingency table has 200 independent units. A row total is 60 and a column total is 50. Under fitted independence, what is the expected count at their intersection?',
       hint: 'Multiply the row total by the overall fraction in that column.',
       solution: [
-        { text: 'The fitted column probability is 50/200 = 0.25. The expected cell count is 60·0.25 = 15.' },
+        { text: 'The fitted column probability is 50/200 = 0.25. Of the 60 units in the row, the expected number in that column is 60 × 0.25 = 15 units.' },
       ],
       check: 'This count is below both marginal totals.',
     },

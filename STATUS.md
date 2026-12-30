@@ -6,7 +6,13 @@ The development branch is `rebuild/workshop` in `zdeparle/Mechanical-Mastery`. T
 
 On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` and verified against GitHub. The original site and 35 tests were checked before the rewrite. The working branch starts from the rollback point. The original storage keys remain intact.
 
-## Content and code checkpoint · 29 December 2026
+## Content and code checkpoint · 30 December 2026
+
+The [textbook index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?book=shigley&by=section&at=8.2#book-index) links readings to a book, chapter, section or page. The [lookup check](tests/weekly/find-reading.test.ts) paired 716 printed page references with scan coordinates across all 476 weeks. The student can write a first response and a revision, then reopen the notes on the course reading list. All 28 scanner readings include an original engineering comparison.
+
+The [written-answer check](tests/weekly/written-results.test.ts) locates all 1,461 weekly numerical results in the worked solutions and submits them with their units. Eleven settings use exact decimal limits with a separate explanation for each side. Fifteen weekly problems and seventeen guided examples retain their previous wording for students who began with an earlier edition. The [two-release test](scripts/check-reading-upgrade.ts) recovered an offline mark, an original answer, an unfinished decision and both reading notes.
+
+The next assessment pass checks model assumptions and exact settings against independent calculations. Preserve original paper identities, diagrams and questions when changing a grade or explanation. Check all earlier and current forms before publishing.
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.
 

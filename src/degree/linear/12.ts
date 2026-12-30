@@ -190,7 +190,7 @@ export default {
       prompt:
         'A symmetric positive definite translational stiffness has eigenvalues 40 and 70 N/m. What minimum elastic energy is possible at displacement length 0.3 m?',
       hint: 'Place the displacement along the eigenvector associated with lower stiffness.',
-      solution: [{ text: 'For fixed length 0.3 m, the minimum energy is (1/2)·40·0.3² = 1.8 J.' }],
+      solution: [{ text: 'Resolve the displacement into distances a and b along the orthonormal stiffness axes, in meters. Twice the energy in joules is 40a² + 70b² = 40(0.3²) + 30b². Set b = 0 to load only the softer direction. The minimum is 40(0.3²)/2 = 1.8 J.' }],
       check: 'The corresponding force magnitude is 12 N. Average force 6 N over 0.3 m gives 1.8 J.',
     },
     {

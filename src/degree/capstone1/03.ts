@@ -45,7 +45,7 @@ export default withDrive({
   ],
   practice:[
     num('Four consecutive accepted jobs including retries occupy 90, 110, 80 and 120 s. Find the observed mean.','Mean time','s',100,.01,'Count each accepted job once.',[
-      t('The jobs occupy 400 s for four accepted sheets.')],'Dividing all 400 s by four gives 100 s per acceptance. Removing the 120 s observation would silently change the sample and understate this block’s workload.'),
+      t('Include every retry in the 400 s total. The observed mean time per accepted sheet is 400/4 = 100 s.')],'The observed mean exceeds the 90 s budget by 10 s. Removing the 120 s job would silently change the sample and understate this block’s workload.'),
     num('Each timestamp can differ from its event by at most 0.25 s in either direction. With no further relation, bound the magnitude of the elapsed-time error.','Bound','s',.5,.001,'A late end can coincide with an early start.',[
       t('The difference of the errors ranges from −0.5 to +0.5 s.')],'A root-sum-square calculation would need a different error model.'),
     decide('The old method always runs first on a page. Reviewers remember the revision on the second attempt. Which change best isolates the method effect?',[

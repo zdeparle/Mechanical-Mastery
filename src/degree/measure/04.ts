@@ -152,7 +152,7 @@ print([round(v, 4) for v in tau])`,
       prompt:
         'A first-order sensor’s remaining departure from its final indication decreases from 12 to 6 V over 0.50 s. Find its time constant to three decimal places.',
       hint: 'Use the ratio of remaining departures, not the total step height.',
-      solution: [{ text: 'The remaining departure ratio is two, giving τ = 0.50/log 2 ≈ 0.721 s.' }],
+      solution: [{ text: 'The remaining departure falls to 6/12 = 0.5 of its initial value. Set exp(−0.50/τ) = 0.5. Solving gives τ = 0.50/ln 2 ≈ 0.721 s.' }],
       check: 'A first-order response reaches half its change before one full time constant.',
     },
     {

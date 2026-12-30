@@ -34,7 +34,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Let the larger inertia govern',prompt:'A column has E = 70 GPa. About axis 1, I = 6000 mm⁴ and KL = 500 mm. About axis 2, I = 18000 mm⁴ and KL = 1200 mm. Find the first of these two elastic flexural modes.',steps:[
+    {title:'Two axes with different restraint',prompt:'A column has E = 70 GPa. About axis 1, I = 6000 mm⁴ and KL = 500 mm. About axis 2, I = 18000 mm⁴ and KL = 1200 mm. Find the first of these two elastic flexural modes.',steps:[
       {text:'Use E = 70000 N/mm². The first candidate gives π²(70000)(6000)/500² = 16.58 kN.'},
       {text:'The second candidate gives π²(70000)(18000)/1200² = 8.636 kN. The longer effective length outweighs the threefold inertia advantage.'},
       {text:'Axis 2 governs this elastic comparison. Divide the predicted load by the cross-sectional area and compare with the material’s proportional limit. Neither the area nor that limit has been supplied.'},
@@ -45,7 +45,7 @@ export default {
       {text:'The moment magnitude is 9 kN times 2 mm, or 18 N·m.'},
     ],check:'At zero load the gauge returns zero while the initial geometry still contains a 0.80 mm bow.'},
     {
-      title:"The column bow a center gauge misses",
+      title:"Is a center gauge enough?",
       prompt:"A slender uniform pin-ended column of length L has first Euler load 10 kN. In its unloaded state the lateral bow in one plane is 0.60 sin(πx/L) + 1.00 sin(2πx/L) mm. An axial load of 5 kN acts along the pin line. Can a gauge at midspan confirm that the loaded column stays within 1.80 mm of that line everywhere? Use small-deflection elastic theory and total displacement relative to the pin line.",
       steps:[
         {text:"The differential equation is linear in the lateral displacement. A sine with n half-waves contributes a factor −(nπ/L)² on differentiation twice. Project each term separately.",math:"EI(v''-v_0'')=-Pv,\\qquad n^2P_1(a_n-e_n)=Pa_n"},
@@ -59,7 +59,7 @@ export default {
   practice:[
     {kind:'number',prompt:'A pin-ended column has E = 200 GPa, I = 8000 mm⁴ and length 2.0 m. Find the ideal first Euler load for this axis.',label:'Critical load',unit:'kN',value:3.947842,abs:.005,
       hint:'Use E in N/mm² and length in mm with the stated I.',slips:[{value:15.7914,feedback:'This would fit a half effective length or the second pinned mode. Use the first pinned mode.'}],
-      solution:[{text:'The pin-ended effective length is 2000 mm.'},{text:'The first load is π²(200000)(8000)/(2000²) = 3948 N, or 3.948 kN.'}],check:'Changing to a fixed–free member at the same length would reduce the ideal load to one quarter.'},
+      solution:[{text:'The pin-ended effective length is 2000 mm.'},{text:'Use E = 200000 N/mm². The first pin-ended mode has wavenumber π/L. Its load is EI(π/L)² = π²(200000)(8000)/(2000²) N ≈ 3.948 kN. This rounded bifurcation load is not a permissible working load.'}],check:'Changing to a fixed–free member at the same length would reduce the ideal load to one quarter.'},
     {kind:'choice',prompt:'An ideal Euler calculation gives a critical stress of 480 MPa for a material with a proportional limit of 230 MPa. What can you conclude from these numbers?',
       options:[{text:'The member stays linear until it reaches 480 MPa.',feedback:'The constant elastic modulus used in Euler theory no longer describes the whole loading path.'},{text:'The Euler estimate lies beyond the linear range.',feedback:'A stockier column can lose elastic proportionality before a nominal elastic instability.'},{text:'The column buckles at the proportional limit.',feedback:'The proportional limit alone gives no exact instability stress for the nonlinear column.'}],correct:1,hint:'Identify the material assumption used when moment was replaced by EI times curvature.',
       solution:[{text:'The theoretical path requires a constant elastic modulus through 480 MPa.'},{text:'Proportionality ends earlier. The information is insufficient to replace the elastic prediction with an exact capacity.'}],check:'Changing slenderness can bring a nominal Euler stress back into the elastic range.'},

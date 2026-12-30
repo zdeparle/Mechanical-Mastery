@@ -64,7 +64,7 @@ print(round((x(q+h)-x(q-h))/(2*h), 5))`,output:'-0.3',explain:'A positive elbow 
       ],prompt:'An ideal planar position task uses lengths 0.40 and 0.30 m at q₁ = 70° and q₂ = 30°. Find the signed determinant in m² per rad².',hint:'A rigid rotation of the entire posture preserves oriented area in the plane.',
       solution:[
         {text:'The determinant depends on the relative angle q₂.'},
-        {text:'Its value is 0.40(0.30) sin 30° = 0.060 in the requested units.'},
+        {text:'Its value is 0.40(0.30) sin 30° = +0.060 m²/rad².'},
       ],check:'Changing q₂ to −30° reverses the determinant sign without changing its magnitude.'},
     {kind:'choice',correct:0,options:[
         {text:'A nonzero purely horizontal velocity.',feedback:'Both columns have zero horizontal component at this posture.'},

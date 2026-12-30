@@ -39,7 +39,7 @@ export default {
       t('The first portion uses 0.100. The second adds 0.050. The total is 0.150 per block.'),
       t('Six full blocks sum to 0.900. The seventh block needs another 0.100 to reach the marker. If the 60,000-life level comes first, 6000 more cycles reach it. In reverse order the 20,000 long-life cycles contribute 0.050 and 3000 short-life cycles supply the rest.')],
       'A ratio of 1/0.15 is a block-equivalent estimate. It does not specify the actual cycle within a block.'),
-    ex('Integrate a special case','For a fitted growth law use m = 2 and C = 2.00 × 10⁻¹⁰ when length is in metres and ΔK in MPa·√m. Assume Y = 1 and Δσ = 100 MPa throughout growth from 1 to 4 mm. Treat the whole interval as within the fit.',[
+    ex('Integrate a special case','For a fitted growth law da/dN = C(ΔK)ᵐ use m = 2 and C = 2.00 × 10⁻¹⁰ when a is in metres and ΔK in MPa·√m. Assume Y = 1 and Δσ = 100 MPa for growth from a = 1 mm to a = 4 mm, entirely within the fit. How many cycles does the model predict? Compare the two successive doublings in a.',[
       t('The rate is proportional to a. The inverse integral gives ln(4/1)/(2 × 10⁻¹⁰ × 100² × π).'),
       t('The result is about 220,636 cycles. Each doubling takes the same modeled number of cycles.')],
       'Multiplying the full length interval by the reciprocal initial rate would overestimate the life.')
@@ -56,7 +56,7 @@ export default {
       t('The Paris law here is fitted to ΔK. The monotonic fracture comparison uses KI at maximum load.')],
       'Account for closure or a changed stress ratio when required by the data.'),
     num('Use the Paris law with C = 1.00 × 10⁻¹¹ and m = 3, giving metres per cycle when ΔK is entered in MPa·√m. At ΔK = 8.00 MPa·√m, find the instantaneous rate.','Growth rate','m/cycle',5.12e-9,5e-12,'Cube the numerical intensity range before multiplying by C.',[
-      t('Eight cubed is 512. The extension is 5.12 × 10⁻⁹ m per cycle.')],
+      t('Use the supplied intensity range in MPa·√m. Cubing 8 gives 512, so the instantaneous rate is 512 × 10⁻¹¹ m/cycle, or 5.12e-9 m/cycle.')],
       'That is 5.12 nm/cycle at this particular crack length.')
   ],
   assignment:assignment('Compare a growth fit to its endpoints','For a tensile teaching cycle, use stress minimum 20 MPa and maximum 100 MPa. Use the Paris law da/dN = C(ΔK)ᵐ with Y = 1, m = 3 and C = 1.00 × 10⁻¹¹ for growth in metres per cycle and intensity in MPa·√m. Ignore crack closure. A fit covers ΔK from 4 to 10 MPa·√m at this stress ratio. Model growth from 1 to 4 mm. Compare maximum K against a supplied 18 MPa·√m screening level.',

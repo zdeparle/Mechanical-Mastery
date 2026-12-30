@@ -133,7 +133,7 @@ export default [
       prompt: 'The angle is quoted to the coil normal. At what orientation would the torque magnitude be greatest for the same field and current?',
       options: [
         {text: 'The normal perpendicular to the field', feedback: 'The magnetic moment points along that normal. Its perpendicular component gives the turning effect.'},
-        {text: 'The normal parallel to the field', feedback: 'Aligned moment and field have zero cross product.'},
+        {text: 'The normal at 45° to the field', feedback: 'The parallel part of the moment contributes no torque. At 45° only about 71% of the moment acts perpendicular to the field.'},
         {text: 'The coil plane perpendicular to the field', feedback: 'This makes the normal parallel or antiparallel to the field, eliminating the torque.'},
       ],
       correct: 0,

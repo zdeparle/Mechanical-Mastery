@@ -64,14 +64,14 @@ export default {
       ],prompt:'A shunt has 0.020 Ω resistance. Its voltage is multiplied by 20 and added to 1.60 V. A settled unclipped measurement gives 1.00 V. Determine signed current.',hint:'Subtract the zero-current offset before dividing by sensitivity.',
       solution:[
         {text:'The voltage change is negative 0.60 V at a sensitivity of 0.40 V per ampere.'},
-        {text:'Divide to obtain negative 1.5 A.'},
+        {text:'The signed current is (1.00 − 1.60)/0.40 = −1.5 A.'},
       ],check:'Reinserting the current gives a negative 30 mV shunt voltage and the specified amplifier output.'},
     {kind:'number',label:'Width of one code bin',unit:'mV',value:0.5,abs:0.0001,slips:[
         {value:2,feedback:'That width corresponds to only 1,024 levels.'},
       ],prompt:'An ideal 12-bit converter divides a 2.048 V span into equal bins. What is one bin width?',hint:'Count the intervals in this specified partition, including the zero code.',
       solution:[
         {text:'Twelve bits provide 4,096 distinct code bins.'},
-        {text:'Dividing 2,048 mV by 4,096 gives 0.500 mV per bin.'},
+        {text:'One bin spans 2048/4096 = 0.500 mV.'},
       ],check:'The in-range midpoint reconstruction error is bounded by 0.250 mV before other contributions.'},
     {kind:'choice',correct:1,options:[
         {text:'A single constant amplifier offset.',feedback:'A constant offset would produce the same sign for the same target voltage.'},
@@ -87,7 +87,7 @@ export default {
       ],prompt:'A 10-bit converter must settle to half a bin after a full-span step. Its only dynamic error is a single RC charging path with time constant 0.25 μs. Find the minimum acquisition time.',hint:'Express the allowed residual as a fraction of the full step before taking a logarithm.',
       solution:[
         {text:'The target residual fraction is one divided by 2,048.'},
-        {text:'The required time is 0.25 μs times the natural logarithm of 2,048, or about 1.906 μs.'},
+        {text:'The threshold occurs at 0.25 ln(2048) ≈ 1.906155 μs. For a timer set in steps of 0.001 μs, round up to 1.907 μs to meet the bound.'},
       ],check:'At two microseconds the remaining fraction is about 0.000335, less than the allowed 0.000488.'},
   ],
   assignment:{title:'Diagnose channel history in a current trace',brief:'A steady test source should produce 1.500 V at a 12-bit ADC with a 4.096 V span. A preceding 3.500 V channel gives averaged readings of 1.771 V at 1 μs acquisition and 1.537 V at 2 μs. A preceding 0.500 V channel instead gives 1.365 and 1.482 V. Treat these as rounded voltage estimates of the acquisition response. The remaining schedule permits at most 4.30 μs acquisition. Ignore other settling contributions for this model.',

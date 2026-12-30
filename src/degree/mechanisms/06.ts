@@ -50,13 +50,13 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Insert a compound reduction',prompt:'A 20-tooth gear at +1500 rpm drives a 60-tooth gear. On the same intermediate shaft a 16-tooth pinion drives an 80-tooth output gear. Both meshes are external. Input torque is 4 N·m. Use stage efficiencies 0.96 and 0.95.',
+    {title:'Insert a compound reduction',prompt:'A 20-tooth gear turning steadily at +1500 rpm drives a 60-tooth gear. On the same intermediate shaft a 16-tooth pinion drives an 80-tooth output gear. Both meshes are external. Input torque is 4 N·m. Use stage efficiencies 0.96 and 0.95. Find the output speed, delivered torque magnitude and power loss.',
       steps:[
         {text:'Intermediate speed is −1500(20/60) = −500 rpm. The second mesh reverses again, giving +100 rpm at the output.'},
         {text:'The total speed reduction factor is 15. Efficiency along the path is 0.96(0.95) = 0.912. Delivered torque magnitude is 4(15)(0.912) = 54.72 N·m.'},
         {text:'Input power is 628.3 W and delivered power about 573.0 W. The remaining 55.3 W represents losses at this operating point.'},
       ],check:'The intermediate gears share a shaft speed. Canceling their tooth counts as though they were a single idler would give a different ratio.'},
-    {title:'Find the stationary ring reaction',prompt:'An ideal simple planetary gear has sun 20 teeth, ring 60 teeth and a fixed ring. A motor applies +5 N·m to the sun at +1200 rpm. Determine carrier speed and the torques applied to the gearset by the load and ring restraint.',
+    {title:'Find the stationary ring reaction',prompt:'An ideal simple planetary gear has sun 20 teeth, ring 60 teeth and a fixed ring. A motor applies +5 N·m to the sun turning steadily at +1200 rpm. Determine carrier speed and the torques applied to the gearset by the load and ring restraint.',
       steps:[
         {text:'The carrier speed is 20(1200)/(20 + 60) = +300 rpm.'},
         {text:'Power balance gives the carrier load torque on the train as −20 N·m. The motor input of 5 N·m is smaller because the sun turns four times as fast.'},
@@ -87,7 +87,7 @@ export default {
       ],prompt:'A simple standard planetary set uses an 18-tooth sun and a 66-tooth ring with one common module. Find the tooth count of each identical planet from radial geometry alone.',hint:'Match the distance from the sun center to the planet center using both pitch meshes.',
       solution:[
         {text:'The sun and planet pitch radii add to the difference of the ring and planet radii.'},
-        {text:'Consequently 2zₚ = 66 − 18 = 48, giving zₚ = 24.'},
+        {text:'Thus 2zₚ = 66 − 18 = 48. Each planet has 24 teeth.'},
       ],check:'This calculation establishes a radial fit. It leaves clearance and multiple-planet spacing to be checked.'},{count:['tooth','teeth']}),
     {kind:'choice',correct:2,options:[
         {text:'The ring absorbs all the power lost by the sun.',feedback:'Ring speed is zero, so its mechanical power is zero regardless of its torque.'},

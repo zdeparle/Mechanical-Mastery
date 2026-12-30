@@ -34,7 +34,7 @@ export default {
         {text:'Total time is 1500 hours. The point experiences 81 million bending cycles.'},
         {text:'At the two opposite sides of the shaft the stress histories differ in phase by half a turn. That does not give two cycles per turn at either point.'},
       ],check:'A stress–life strength specified at one million cycles would need justification before using it for this much longer duty.'},
-    {title:'Compare two shoulder screens',prompt:'A nominal bending amplitude of 60 MPa accompanies steady shear of 25 MPa. Use Kₜ = 2.0, q = 0.70 and Kₜₛ = 1.4, with Sᵧ = 320 MPa, Sₙ = 150 MPa and Sᵤ = 500 MPa. Use the stated screening method.',
+    {title:'Compare two shoulder screens',prompt:'A fully reversed nominal bending stress with amplitude 60 MPa accompanies steady shear of 25 MPa. Use Kₜ = 2.0, q = 0.70 and Kₜₛ = 1.4, with Sᵧ = 320 MPa, Sₙ = 150 MPa and Sᵤ = 500 MPa. Using the stated screening method, compare the yield and target-life multipliers when both loads scale together.',
       steps:[
         {text:'The effective alternating factor is 1.70. The bending term in fatigue is 102 MPa, while the local elastic bending peak used for yield is 120 MPa. Local steady shear is 35 MPa.'},
         {text:'The peak equivalent stress is √(120² + 3 × 35²) = 134.44 MPa, giving nᵧ ≈ 2.38.'},

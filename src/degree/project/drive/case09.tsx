@@ -29,6 +29,10 @@ export default {
     ],1,"Follow the load path beyond the last angular sensor.",
     [t("Two rotary encoders can agree on the shaft behavior and still leave the belt, clamp or supporting structure unmeasured. A bed-referenced head measurement spans those elements.")],
     "Vary torque in both directions to tell a fixed scale offset from compliance."),
+  response:[
+    "Put one angular reference on each end of the loaded shaft. Their difference measures twist. With the angles in radians, multiplying that difference by the pitch radius gives the corresponding change in rim position.",
+    "To isolate belt stretch, compare motion at the driven rim with motion at the carriage along the belt path and check for slip. To isolate frame motion, compare the pulley housing with the independent base. Reusing total carriage lag as one of these components would count part of the loss twice.",
+  ],
   record:"Mark the beginning and end of every compliance term on the drive sketch. Identify the sensor pair that could measure each one.",
   diagram:drawing("Encoder upstream of the flexible shaft",
     "An encoder measures the left shaft end. A 200 mm shaft transmits torque to a pulley on the right. The pulley radius is 25 mm and the belt leaves its upper edge.",218,<>

@@ -195,7 +195,7 @@ print(ratio, net)`,
       hint: 'Convert total minutes to hours first.',
       solution: [
         {
-          text: 'The saving is 15000·4/60 = 1000 hours. At USD 18 per hour the annual benefit is USD 18000.',
+          text: 'The time saved each year is 15000 × 4/60 = 1000 hours. At USD 18 per hour the benefit is USD 18000 per year.',
         },
       ],
       check: 'Each visit saves USD 1.20 of time under this assumption.',

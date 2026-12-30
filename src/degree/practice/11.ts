@@ -163,7 +163,7 @@ print(assigned)`,
       hint: 'Calculate accepted pieces before dividing total energy.',
       solution: [
         {
-          text: 'There are 250·0.8 = 200 accepted parts. The run consumes 500/200 = 2.5 kWh per accepted part.',
+          text: 'The run yields 250 × 0.8 = 200 accepted parts. Each accepted part accounts for 500/200 = 2.5 kWh.',
         },
       ],
       check: 'Multiplying by 200 accepted parts returns all 500 kWh.',
@@ -210,7 +210,7 @@ print(assigned)`,
       prompt:
         'A shared furnace cycle has a modeled 36 kg CO₂-equivalent contribution. Allocate it between A and B by machine time only. A uses 20 minutes and B uses 40 minutes. Find the amount assigned to A.',
       hint: 'Multiply the cycle total by A’s fraction of all allocated time.',
-      solution: [{ text: 'A receives 20/(20 + 40) = one third of the total, or 12 kg CO₂-equivalent.' }],
+      solution: [{ text: 'A uses 20/(20 + 40) = 1/3 of the machine time. Its assigned contribution is 36/3 = 12 kg CO₂e.' }],
       check: 'B receives 24 kg CO₂-equivalent and the two allocations sum to 36.',
     },
     {

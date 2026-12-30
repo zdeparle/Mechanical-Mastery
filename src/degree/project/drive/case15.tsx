@@ -7,7 +7,7 @@ export default {
   reading:shigley("13–13",703,704,"Trace the rotations through each external mesh. Mark which wheels are locked to the same shaft and which act only as idlers."),
   lesson:section("An identical output speed can conceal a changed drive",
     t("The controller can hide a swapped reduction by changing motor speed. Compare encoder records at both ends. Then check the gear count and rotation direction on the build record."),
-    t("For two external meshes in series, an intermediate gear on its own shaft reverses the rotation twice. Its tooth count cancels from the speed ratio. The signs here refer to axes viewed from the same side.","\\frac{n_o}{n_i}=\\left(-\\frac{N_i}{N_b}\\right)\\left(-\\frac{N_b}{N_o}\\right)"),
+    t("With parallel axes viewed from the same side, each external mesh reverses the direction of rotation. If one idler serves both meshes, its tooth count appears once above and once below the fraction bar.","\\frac{n_o}{n_i}=\\left(-\\frac{N_i}{N_b}\\right)\\left(-\\frac{N_b}{N_o}\\right)"),
     t("An idler still sets shaft spacing and carries mesh loads. Two unequal gears fastened to one intermediate shaft form a compound stage. Keep both counts in that calculation.")),
   worked:example("Distinguish a compound stage",
     "An 18-tooth input turns a 54-tooth gear. A 20-tooth pinion on the same intermediate shaft drives a 40-tooth output. At 480 rpm input, what speed and relative direction should the log show?",
@@ -17,7 +17,7 @@ export default {
   calculation:numerical(
     "A scanner drive has three external spur gears in one plane. The input has 20 teeth, the free idler 30 and the output 60. The axes are parallel. The input turns at 540 rpm clockwise as viewed from the cover. Find output speed as a magnitude.",
     "Output speed","rpm",180,0.01,"Cancel the idler count only after writing the two mesh equations.",
-    [t("The intermediate shaft turns at 360 rpm counterclockwise. Its gear drives the 60-tooth wheel.","|n_o|=540\\frac{20}{30}\\frac{30}{60}=180\\ {\\rm rpm}"),
+    [t("The idler turns at 360 rpm counterclockwise. Its teeth drive the 60-tooth wheel.","|n_o|=540\\frac{20}{30}\\frac{30}{60}=180\\ {\\rm rpm}"),
      t("The output turns clockwise as seen from the cover.")],
     "Equal pitch-line speeds give 20 × 540 = 60 × 180.",
     [[360,"That is the idler speed. Carry it through the second mesh."]]),
@@ -29,6 +29,10 @@ export default {
     ],1,"Compare the pitch radii needed for simultaneous contact.",
     [t("A larger idler may demand a different shaft location even with the same tooth module. Check both center distances, contact and housing clearances.")],
     "A matching speed log cannot identify every part inside the housing."),
+  response:[
+    "For example, viewed from the same side of all three parallel shafts, let a clockwise 20-tooth pinion drive a 40-tooth gear. On that shaft a 15-tooth pinion drives a 45-tooth output. The intermediate shaft turns counterclockwise at half input speed. The output turns clockwise at one sixth input speed.",
+    "An indexed coupling installed one tooth out of phase can preserve the speed ratio but shift the carriage at the home mark. I would record the angular witness marks as well as the tooth counts, then verify home position against an independent reference.",
+  ],
   record:"Enter tooth counts, the viewing side and shaft directions against the actual revision. Identify an assembly change that the speed ratio would miss.",
   diagram:drawing("Pitch circles viewed from the cover",
     "The input circle has 20 teeth and meshes with a 30-tooth idler. The idler meshes with a 60-tooth output. The input turns clockwise.",252,<>

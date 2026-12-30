@@ -41,7 +41,7 @@ export default {
       ]},
   ],
   worked:[
-    {title:'Find a hidden collision',prompt:'A disk tool of radius 20 mm moves from (0,0) to (200,0) mm. An obstacle disk centered at (90,25) mm has radius 10 mm. Determine minimum signed surface clearance.',
+    {title:'Find a hidden collision',prompt:'The center of a disk tool of radius 20 mm moves in a straight line from (0,0) to (200,0) mm. A fixed obstacle disk centered at (90,25) mm has radius 10 mm. Determine minimum signed surface clearance.',
       steps:[
         {text:'The projected parameter is 90/200 = 0.45. The closest point lies inside the segment at (90,0) mm.'},
         {text:'The smallest center distance is 25 mm. Subtract the combined radii 30 mm to obtain −5 mm clearance.'},
@@ -49,7 +49,7 @@ export default {
 gaps = [hypot(x-90, 25)-30 for x in (0, 90, 200)]
 print([round(g, 1) for g in gaps])`,output:'[63.4, -5.0, 82.8]',explain:'Both endpoint gaps are positive. At the projected point the disk radii overlap by five millimetres.'}},
       ],check:'The internal minimum reveals an intersection missed by checking endpoints alone. Slowing the movement cannot change that geometric result.'},
-    {title:'Bound a short joint segment',prompt:'A two-link path segment changes the shoulder by 0.012 rad and elbow by −0.020 rad. Every downstream point lies within 0.70 m of the shoulder and 0.30 m of the elbow for the corresponding joint action. Initial surface clearance is 25 mm. Require at least 8 mm.',
+    {title:'Bound a short joint segment',prompt:'A two-link arm moves with each joint angle changing monotonically. The shoulder changes by +0.012 rad and the relative elbow angle by −0.020 rad. During the move, every affected point stays within 0.70 m of the shoulder and, for elbow rotation, within 0.30 m of the elbow. Initial clearance from fixed obstacles is 25 mm. Does the motion guarantee at least 8 mm of clearance?',
       steps:[
         {text:'The shoulder contribution is bounded by 0.70(0.012) = 0.0084 m and the elbow contribution by 0.30(0.020) = 0.0060 m.'},
         {text:'Total travel is bounded by 14.4 mm. A point anywhere on the modeled robot therefore stays at least 25 − 14.4 = 10.6 mm from the fixed obstacles.'},

@@ -55,7 +55,7 @@ export default {
         {text:"Let h be the vertical rise of one link. Each link has only two pin forces. At the knee their vertical components must cancel. The common compression C supplies two rightward components to balance the actuator."},
         {text:"Use mm for the geometry. The force in each link increases without bound in this ideal calculation as x approaches zero.",math:"h=\\sqrt{100^2-x^2},\\qquad 2C(x/100)=168,\\qquad C=8400/x\\quad(\\mathrm N)"},
         {text:"At the punch the guide supplies the horizontal reaction. The upper link pushes upward with the remainder. Since its horizontal force has magnitude 84 N, the requested output sets a lower bound on C.",math:"F_{\\rm punch}=\\sqrt{C^2-84^2},\\qquad \\sqrt{300^2+84^2}\\le C\\le350"},
-        {text:"The link limit sets the smallest offset. The output requirement sets the largest. Keep the exact upper expression at a design boundary.",math:"24\\le x\\le\\frac{8400}{\\sqrt{300^2+84^2}}\\approx26.963\\quad(\\mathrm{mm})"},
+        {text:"The link limit sets the smallest offset. The output requirement sets the largest. The rounded upper value below lies just outside the range. If the offset is set in 0.001 mm increments, the last permissible setting is 26.962 mm.",math:"24\\le x\\le\\frac{8400}{\\sqrt{300^2+84^2}}\\approx26.963\\quad(\\mathrm{mm})"},
       ],
       check:"At x = 28 mm each link carries only 300 N. The rise is 96 mm and the upward force is 288 N, below target even though both links pass the compression test.",
     },

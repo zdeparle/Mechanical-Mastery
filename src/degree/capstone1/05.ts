@@ -50,7 +50,7 @@ export default withDrive({
     num('A candidate integrates for 0.40 ms. Find its highest constant speed if travel in one exposure must be at most 25 µm.','Speed ceiling','mm/s',62.5,.001,'A micrometre per millisecond is a millimetre per second.',[
       t('25/0.40 = 62.5 mm/s.')],'This calculation bounds motion alone.'),
     discrete(num('Tiles each span 220 mm in X with 20 mm overlap between neighbors. What is the fewest whole tiles that cover at least 600 mm?','Tile count','',3,0,'The first tile contributes its full width.',[
-      t('Two tiles span 420 mm. Three span 620 mm, so three suffice.')],'Do not round a fractional requirement downward.'),{count:['tile','tiles']}),
+      t('The first tile covers 220 mm. Each added tile contributes 200 mm, so the span grows from 420 mm with two tiles to 620 mm with three. The minimum is 3 tiles.')],'Do not round a fractional requirement downward.'),{count:['tile','tiles']}),
     decide('The mosaic meets pitch on both axes, but the overlap crosses only unmarked paper. There is no independent stage scale. How should the alignment row read?',[
       ['Approve on both pixel counts alone.','A high count cannot identify a translation of a uniform patch.'],['Leave open pending an independent alignment check.','The proposed evidence cannot distinguish the relative offsets.'],['Reject mosaic capture as a viable design.','Other position references may make a mosaic viable.']],1,'Consider sliding one featureless image over another.',[
       t('Different translations can yield the same overlap values. Add an independent reference and test on a held-out chart.')],'Keep the missing evidence attached to this specific concept.')

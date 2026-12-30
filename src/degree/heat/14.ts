@@ -52,7 +52,7 @@ export default {
       t('Convection removes 25 W. The radiation term is 0.20 × 0.80 × 5.67 × 10⁻⁸ × (325⁴ − 300⁴) ≈ 27.73 W. Total rejection is about 52.73 W.')],
       'The same area participates in both modes.',[[25,'The case also radiates to the surrounding walls.']]),
     num('For a linearized case with C = 200 J/K and total loss slope 2 W/K, find the time to reach 80% of a small temperature step.','Time','s',100*Math.log(5),.02,'Use the remaining fraction of the step.',[
-      t('The time constant is 100 s. Set exp(−t/100) = 0.20, giving t ≈ 160.94 s.')],
+      t('For a step that shifts the case’s equilibrium, the time constant is C divided by the loss slope, or 100 s. Reaching 80% of the final temperature change leaves 20% of the gap. Set exp(−t/100) = 0.20 to obtain 160.94 s.')],
       'The elapsed time is between one and two time constants.'),
     decide('A limit requires that the component stay at or below 355 K. A representative independent test reads 354 K with a stated absolute error bound of 2 K. The rule requires the entire allowed interval to comply. What can you conclude?',[
       ['Accept the 354 K reading as a pass.','The upper possible temperature is 356 K.'],['Record an inconclusive result.','The interval contains values on both sides of the limit.'],['Record a demonstrated overtemperature.','The interval also contains compliant temperatures.']],1,'Compare both ends of the measurement interval with the limit.',[

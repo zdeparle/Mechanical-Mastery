@@ -99,7 +99,7 @@ export default {
       ],prompt:'During a steady cut the resisting force along the motion is 540 N and surface speed is 120 m/min. Find the mechanical cutting power in watts.',hint:'Convert speed to meters per second for watts.',
       solution:[
         {text:'A speed of 120 meters per minute equals 2 meters per second.'},
-        {text:'At 540 N the power is 1,080 W.'},
+        {text:'Multiplying the resisting force by the cutting speed gives 540 N × 2 m/s = 1080 W.'},
       ],check:'The tool transfers 64.8 kJ over one steady minute.'},
   ],
   assignment:{title:'Reconcile chip, force and power records',brief:'A steady orthogonal cut at 120 m/min removes a 2.5 mm wide layer of thickness 0.16 mm. Rake is zero. Record A gives chip thickness 0.32 mm, C of 600 N and T of 240 N. Record B gives 0.40 mm, 720 N and 360 N respectively. Assume the same stock, no width change and an incremental efficiency of 0.80 above 0.5 kW idle. A meter shows 2.00 and 2.45 kW.',

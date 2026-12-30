@@ -36,7 +36,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Detect pure shear with the diagonal grid',prompt:'A rectangular rosette at 0°, 45° and 90° reads 0, +350 and 0 microstrain. Ignore thermal and instrument effects. Recover the in-plane principal strains and directions.',steps:[
+    {title:'A strain rosette with two zero readings',prompt:'A rectangular rosette at 0°, 45° and 90° reads 0, +350 and 0 microstrain. Ignore thermal and instrument effects. Recover the in-plane principal strains and directions.',steps:[
       {text:'Both coordinate normal strains vanish. The shear is 2(350) − 0 − 0 = +700 microstrain in engineering units.'},
       {text:'The mean is zero and the radius is 350 microstrain. The principal strains are +350 at 45° and −350 at 135°.'},
       {text:'A fourth grid at −45° should read −350 microstrain. The two original axis-aligned grids alone would have missed the deformation.'},

@@ -34,7 +34,7 @@ export default withDrive({
       t('The product of the two negative factors is positive, so the X coordinate shifts by +6 µm.'),
       t('This consumes 6 µm of a conservative structural allowance. Focus remains a separate check.')],
       'Without a value or bound for k the opening question has no unique numerical answer.'),
-    ex('Choose a stiffness','The simple beam has P = 18 N, span 0.50 m and |k| = 0.20. Allocate 5 µm to the mapped sag term.',[
+    ex('Choose a stiffness','A simply supported beam of uniform flexural rigidity carries a single central load P = 18 N over a span of 0.50 m. With |k| = 0.20, what minimum EI keeps the mapped sag contribution within 5 µm? Use linear bending theory.',[
       t('Allowable vertical deflection is 5/0.20 = 25 µm.'),
       t('Required EI is at least 18 × 0.50³/(48 × 25 × 10⁻⁶) = 1,875 N·m².')],
       'A second load case can govern even when this condition passes.'),

@@ -50,7 +50,7 @@ export default {
       t('The time constant is 0.0010 s. Divide 1000 by 2π to get 159.15 Hz.')],
       'A tenfold increase in capacitance would divide this result by ten.',[[1000,'You found the angular corner in rad/s.']])),
     num('An ideal unity-DC-gain RC low-pass operates at twice its corner frequency. Find the magnitude of the output-to-input voltage ratio.','Gain','V/V',1/Math.sqrt(5),.0005,'Use the full expression with ωRC = 2.',[
-      t('The magnitude is 1/√(1 + 2²) = 0.4472.')],
+      t('At twice the corner frequency, the magnitude ratio is 1/√(1 + 2²) ≈ 0.4472 V/V.')],
       'The high-frequency asymptote of 0.50 is still approximate here.'),
     decide('An acquisition system must resolve the phase of a slow oscillation and suppress a nearby harmonic. Which evidence is needed to defend an RC filter choice?',[
       ['A DC voltage reading with the actual load connected.','A static reading gives no phase or rejection information.'],['Gain and phase under load at both frequencies.','These quantities test signal fidelity and disturbance rejection under use.'],['Resistance and capacitance with the source removed.','Capacitance, source and input impedance affect the response.']],1,'State both the passband objective and the disturbance constraint.',[

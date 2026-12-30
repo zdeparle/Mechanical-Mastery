@@ -9,8 +9,8 @@ export default [
     "end": 68,
     "viewer": 89,
     "focus": "Identify the reference port of each pressure instrument. A change in its environment can change a reading even at constant process pressure.",
-    "ask": "A vented gauge on a sealed vessel reads +5 kPa while local atmospheric pressure is 101 kPa absolute. It later reads +8 kPa when atmosphere is 98 kPa absolute. Treat both instruments as exact. Do the readings show that the gas pressure inside rose?",
-    "explain": "The absolute pressures are 101 + 5 = 106 kPa and 98 + 8 = 106 kPa. The difference across the vessel wall rose by 3 kPa while the internal absolute pressure stayed fixed. A wall-load study and a gas-state study therefore need different columns from this record."
+    "ask": "A pressure source stays at 130 kPa absolute during two visits. Room pressure is 98 kPa and then 103 kPa. A gauge reads +30 kPa both times. Treat the readings as exact. Could one constant additive bias explain this record for a gauge vented to the room?",
+    "explain": "The expected readings are 32 kPa and 27 kPa. Subtracting those values from the indications gives biases of −2 kPa and +3 kPa, so a single constant bias fails. A fixed 100 kPa reference could explain both readings. Check the reference connection before assigning a cause."
   },
   {
     "week": "02",
@@ -65,7 +65,7 @@ export default [
     "viewer": 509,
     "focus": "Consider how many distinct codes a converter can output. Think about what is gained when a digital record contains many copies of the same code.",
     "ask": "A noiseless 8-bit converter divides 0 to 2.56 V into equal bins, including each lower edge and excluding its upper edge. Code 0 starts at zero. A constant source gives code 100 in 256 consecutive readings. Can averaging justify reporting 1.005 V within ±1 mV?",
-    "explain": "The bin width is 2.56/256 = 0.010 V. Any constant input from 1.000 V up to but excluding 1.010 V gives that same record. Averaging identical codes leaves the midpoint uncertainty as large as 5 mV."
+    "explain": "The bin width is 2.56/256 = 0.010 V. Any constant input from 1.000 V up to but excluding 1.010 V gives that same record. At the included lower edge, reporting the midpoint overstates the input by 5 mV even after averaging."
   },
   {
     "week": "07",
@@ -75,7 +75,7 @@ export default [
     "end": 529,
     "viewer": 554,
     "focus": "Check the indexing of one period in the discrete Fourier transform. Decide which sample would also begin the next record.",
-    "ask": "A 5 Hz tone is sampled at 100 Hz. An analyst keeps all samples from 0 through 1.00 s inclusive and expects the tone to sit exactly in Fourier bin 5. What single edit would restore that alignment with a rectangular window?",
+    "ask": "A 5 Hz tone is sampled at 100 Hz. An analyst keeps all samples from 0 through 1.00 s inclusive and expects the tone to sit exactly in Fourier bin 5. With a rectangular window, which endpoint should be dropped to restore bin alignment and preserve the original time origin?",
     "explain": "There are 101 samples, so the 5 Hz tone lies at bin coordinate 5 × 101/100 = 5.05. Drop the final point to leave 100 samples and five complete cycles in the periodic record. The omitted value repeats the starting phase."
   },
   {
@@ -108,7 +108,7 @@ export default [
     "end": 411,
     "viewer": 431,
     "focus": "Locate the point whose speed a Pitot tube measures. When combining readings across a duct, check the order of averaging and conversion.",
-    "ask": "An ideal Pitot survey splits a duct into two equal areas with uniform parallel speeds. At density 1.0 kg/m³ the two stagnation-minus-static readings are 2 and 18 Pa. Would converting their average pressure to speed give the correct area-mean speed?",
+    "ask": "A steady incompressible stream of density 1.0 kg/m³ fills a duct. In two equal areas its forward speeds are uniform. Ideal Pitot readings of stagnation minus static pressure are 2 and 18 Pa respectively. Would converting their average pressure to speed give the correct area-mean speed?",
     "explain": "The local speeds are √(2 × 2) = 2 m/s and √(2 × 18) = 6 m/s. Equal areas give a mean of 4 m/s. Converting 10 Pa instead gives √20 ≈ 4.47 m/s, the root mean square speed."
   },
   {

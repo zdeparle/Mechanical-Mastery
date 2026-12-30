@@ -29,6 +29,10 @@ export default {
     ],0,"Name the part to which the gauge is bonded.",
     [t("Relative rotation between material and load is the key. A steady field gives a steady response at each fixed axle point, though gauge position determines its value.")],
     "Keep the idler and its axle separate on the kinematic drawing."),
+  response:[
+    "Mark a point on the rotating surface. Under a bending moment fixed in the housing frame, the point goes from maximum tension to maximum compression in half a turn. A complete turn gives one full cycle. For pure bending of constant magnitude the mean normal stress of that point is zero.",
+    "A strain gauge bonded to the shaft follows the material. A stationary probe facing the most highly stressed side sees different material passing the same location. Record a once-per-turn index and check the signal phase against the known direction of the belt pull.",
+  ],
   record:"Describe the stress cycle at the actual shaft surface. State whether the test measured a rotating fiber or a fixed spatial position.",
   diagram:drawing("The same fiber half a turn later",
     "Two cross-sections show a material point at the top then the bottom of a 12 mm rotating shaft. The neutral axis remains horizontal in the housing.",216,<>

@@ -67,7 +67,7 @@ export default {
       t('F₂₁ = 0.50 × 0.80/2.0 = 0.20.')],
       'The reverse fraction is smaller because the second area is larger.',[[.8,'The same fraction in both directions would require equal areas for this nonzero exchange.']]),
     num('A 0.10 m² convex surface at 400 K and ε = 0.80 faces a very large 300 K enclosure. Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴). Find net outward radiation.','Net rate','W',79.38,.02,'Subtract the fourth powers before multiplying by area and emissivity.',[
-      t('The blackbody difference is 992.25 W/m². Multiplying by 0.80 × 0.10 gives 79.38 W.')],
+      t('Treat the surface as diffuse gray with a full view of the large isothermal enclosure. The blackbody emission difference is σ(400⁴ − 300⁴) = 992.25 W/m². Multiplying by 0.80 × 0.10 gives 79.38 W.')],
       'The large enclosure sends energy back to the surface.',[[116.1216,'That is the emitted power before allowing for absorbed irradiation.']]),
     decide('A polished metal target appears warmer when a hot lamp moves into the reflected line of sight, while a bonded reference probe stays steady. Which effect should be checked first?',[
       ['A change in the value of the Stefan–Boltzmann constant.','That constant does not depend on the surface.'],['The reflected background in the camera band.','A low-emissivity opaque surface can return a large reflected component.'],['A sudden increase in the target area.','The area change is unsupported by the reported geometry.']],1,'List all the contributions to radiation leaving an opaque surface.',[

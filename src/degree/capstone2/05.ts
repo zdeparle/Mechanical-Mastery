@@ -45,7 +45,7 @@ export default withDrive({
   ],
   practice:[
     num('Three complete cycles of the residual take 0.150 s. What is the damped cyclic frequency?','Damped frequency','Hz',20,.001,'Divide cycles by elapsed time.',[
-      t('3/0.150 = 20 cycles per second.')],'Multiplying by 2π would give angular frequency.'),
+      t('Each cycle lasts 0.150/3 = 0.050 s. The damped cyclic frequency is 1/0.050 = 20 Hz.')],'Multiplying by 2π would give angular frequency.'),
     num('Positive maxima two complete cycles apart fall from 80 to 20 µm. Find the natural logarithm of the amplitude ratio per complete cycle.','Logarithmic decrement','',.69314718056,.0001,'Divide the total log ratio by two.',[
       t('ln(80/20)/2 = ln 2 ≈ 0.69315.')],'The peak amplitude halves each cycle under this model.'),
     decide('A fitted single-mode decay predicts three successively smaller peak magnitudes. An independent trace falls, rises, then falls by amounts well above the noise. What follows?',[

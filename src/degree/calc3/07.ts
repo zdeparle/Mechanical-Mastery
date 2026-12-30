@@ -206,7 +206,7 @@ export default {
       hint: 'The polar integrand for the numerator is r² times the area factor r.',
       solution: [
         {
-          text: 'Integrating over angle supplies 2π. The disk area in the denominator is 9π.',
+          text: 'A ring at radius r has area element 2πr dr. Weight it by r² and divide the resulting integral by the full area 9π. The mean squared radius is 9/2 = 4.5.',
           math: String.raw`\overline{r^2}=\frac{2\pi}{9\pi}\int_0^3r^3\,dr=\frac92`,
         },
       ],
