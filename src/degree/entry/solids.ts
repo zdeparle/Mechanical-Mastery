@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/solids/E1'
+import figuresE3 from '../figures/returns/solids/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Recover a section force from one side of a cut',
     repair: {
       title: 'Draw the force the removed side must supply',
@@ -58,6 +61,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Separate a normal load from an in-plane load',
     repair: {
       title: 'Subtract the normal vector contribution',

@@ -1,8 +1,18 @@
+import figures01 from '../figures/returns/dynamics/01'
+import figures06 from '../figures/returns/dynamics/06'
+import figures07 from '../figures/returns/dynamics/07'
+import figures08 from '../figures/returns/dynamics/08'
+import figures09 from '../figures/returns/dynamics/09'
+import figures10 from '../figures/returns/dynamics/10'
+import figures11 from '../figures/returns/dynamics/11'
+import figures12 from '../figures/returns/dynamics/12'
+import figures14 from '../figures/returns/dynamics/14'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:2, objective:"Differentiate a fixed-length constraint while retaining the signs of dependent coordinates.",
     checks:[
       decide("Two sliders at positive coordinates (x, 0) and (0, y) are joined by a rigid rod of fixed length. At an instant x = 2y and x increases at speed u. Which vertical velocity is compatible?", [
@@ -45,14 +55,15 @@ export default [
   {
     week:"03", anchor:3, objective:"Use angular momentum conservation without assuming mechanical energy is fixed under a radial pull.",
     checks:[
-      decide("A bead on a smooth horizontal table moves inward under tension from a cord through a fixed central hole. It initially has nonzero transverse speed. What is true during the inward pull?", [
-          ["Both angular momentum and kinetic energy stay constant.","Radial tension does positive work while the bead moves inward."],
-          ["Angular momentum falls because the radius shrinks.","The increasing transverse speed offsets the smaller lever arm."],
-          ["Angular momentum about the hole stays fixed while kinetic energy rises.","The pull has zero torque about the hole but a component along the motion."],
-        ], 2, "Compare the cross product for moment with the dot product for power.", [
-          text("The inward force acts through the hole. Its moment about the hole is zero, so the bead conserves angular momentum about that point."),
-          text("The radial velocity and tension both point inward, making their dot product positive. The cord transfers energy to the bead."),
-        ], "With a constant radius the pull would have no power because velocity would be purely transverse."),
+      decide("A small sliding mass moves outward on a smooth horizontal table. Its only horizontal force comes from a stretched ideal spring pinned at a fixed center. The spring is pulling inward and the mass also has a nonzero transverse speed. During this outward motion, what happens to the mass’s angular momentum about the center and its kinetic energy?", [
+          ["Angular momentum and kinetic energy both stay fixed.", "The spring stores more energy as its extension grows. Include that storage when stating an energy conservation law."],
+          ["Angular momentum rises while kinetic energy falls.", "The spring acts through the center, so it cannot increase the angular momentum there."],
+          ["Angular momentum stays fixed while kinetic energy falls.", "The inward force has no lever arm about the center and does negative work on the mass."],
+        ], 2, "Compare the spring’s moment arm with the direction of motion along the spring.", [
+          text("The force points opposite the radial position vector. The torque about the center vanishes, so the angular momentum is constant."),
+          text("The radial velocity points out while the force points in. Their scalar product is negative. The mass loses kinetic energy as the spring gains elastic energy."),
+        ],
+        "At a turning point of the radius the radial speed vanishes. The spring then does zero instantaneous work even if the mass is moving sideways."),
       numerical("A small mass slides under a central force in a fixed plane. At radius 0.60 m its angular velocity is −3 rad/s, with counterclockwise positive. At radius 0.45 m what is its signed transverse velocity component? The mass stays constant.",
         "Transverse velocity", "m/s", -2.4, .005,
         "Write angular momentum per unit mass once with angular velocity and once with transverse velocity.", [
@@ -65,13 +76,18 @@ export default [
   {
     week:"04", anchor:3, objective:"Apply force and power limits together, including resistance, to predict acceleration.",
     checks:[
-      numerical("A level-track drive can exert at most 450 N and supply at most 1.80 kW of forward mechanical power. At 6 m/s the moving mass is 100 kg and the opposing force is 80 N. What is the greatest instantaneous forward acceleration? Neglect rotating inertia.",
-        "Acceleration", "m/s²", 2.2, .005,
+      {...numerical("A level-track drive can exert at most 450 N and supply at most 1.80 kW of forward mechanical power. At 6 m/s the moving mass is 100 kg and the opposing force is 80 N. What is the greatest instantaneous forward acceleration? Assume the drive can reach either ceiling when the other permits it. Neglect rotating inertia.",
+        "Acceleration", "m/s²", 2.2, 0,
         "Convert the power limit into a force at the given speed.", [
           text("At 6 m/s the power ceiling permits 1800/6 = 300 N, below the 450 N force limit."),
           text("The available net force is 300 − 80 = 220 N. Divide by 100 kg to obtain 2.20 m/s²."),
-        ], "At 450 N and this speed the drive would need 2.70 kW, exceeding its rating.",
-        [[3.7, "Using the full force limit at 6 m/s exceeds the specified power ceiling."]]),
+        ],
+        "At 450 N and this speed the drive would need 2.70 kW, exceeding its rating.",
+        [[3.7, "Using the full force limit at 6 m/s exceeds the specified power ceiling."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Recover the required thrust by adding resistance to mass times acceleration. This value still leaves room under both drive ceilings.",
+          above:"Multiply the thrust needed at this acceleration by track speed. The required mechanical power exceeds the rating.",
+        }},
       decide("A drive has constant positive force and mechanical power ceilings. It is commanded to deliver its maximum permissible forward force at each positive speed with no other limiting effects. What happens as speed passes above power ceiling divided by force ceiling?", [
           ["Drive force falls inversely with speed.","At higher speeds the power constraint becomes the tighter of the two."],
           ["Drive force stays at its low-speed limit.","At that force, required power would exceed the ceiling."],
@@ -103,6 +119,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:3, objective:"Reconstruct rigid-body velocity from one known point and the angular velocity.",
     checks:[
       numerical("A plate rotates at +5 rad/s, counterclockwise positive, while point A moves at (+0.40, −0.10) m/s. Point B lies 120 mm right and 60 mm above A. What is the signed horizontal velocity of B, with right positive?",
@@ -112,17 +129,19 @@ export default [
           text("Add A’s +0.400 m/s to get B’s horizontal velocity +0.100 m/s."),
         ], "The relative velocity (−0.30, +0.60) m/s is perpendicular to the line AB.",
         [[-.3, "This is the horizontal velocity relative to A. The entire reference point also translates right."]]),
-      decide("Two distinct material points of a rigid planar body have identical nonzero velocity vectors at one instant. Which conclusion is forced?", [
-          ["The angular acceleration must vanish.","A snapshot of velocity leaves angular acceleration undetermined."],
-          ["The body must remain in pure translation.","Later angular motion can develop from zero instantaneous angular velocity."],
-          ["The instantaneous angular velocity is zero.","A nonzero planar angular velocity would give a nonzero relative speed across their separation."],
-        ], 2, "Use the length of the velocity difference vector.", [
-          text("The points’ relative speed equals the magnitude of angular velocity times their nonzero separation."),
-          text("Their velocity difference is zero, so the angular velocity is zero at that instant. No acceleration data are supplied."),
-        ], "A plate reversing its rotation while being carried sideways can pass through exactly this state."),
+      decide("Two dots on a rigid plate move in the xy plane. At one instant B is 160 mm right and 120 mm above A. A tracker reports velocity of B minus velocity of A as (+0.15, −0.20) m/s, with right and up positive. What do you conclude about the motion?", [
+          ["The plate is translating without rotating.", "Translation alone gives zero velocity difference, even when both dots move rapidly."],
+          ["The readings would require the distance AB to change.", "Check the projection along AB. The two contributions cancel."],
+          ["The plate is rotating clockwise.", "The relative velocity is perpendicular to AB and points right and down."],
+        ], 2, "Subtracting the velocities removes any translation. What direction would positive rotation give B relative to A?", [
+          text("The product sum 0.160 × 0.15 + 0.120 × (−0.20) is zero. No stretching is required."),
+          text("The vertical component of the relative velocity equals angular velocity times horizontal separation. With counterclockwise positive, the angular velocity is −0.20/0.160 = −1.25 rad/s."),
+        ],
+        "The horizontal component is −(−1.25) × 0.120 = +0.15 m/s. Both components give the same sense of rotation."),
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:2, objective:"Include the signed Coriolis acceleration of a slider in a rotating radial slot.",
     checks:[
       decide("A radial slot points right at the instant considered. It rotates counterclockwise at constant positive angular velocity about a fixed center. A slider moves inward at constant speed relative to the slot. Which direction is the transverse acceleration?", [
@@ -143,9 +162,10 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:4, objective:"Compute inertia after material removal using the removed mass’s moment about the correct axis.",
     checks:[
-      numerical("A plate originally has inertia 0.48 kg·m² about a fixed axis perpendicular to it. Cutting a circular hole removes a disk of mass 0.60 kg and radius 0.10 m. The hole center is 0.40 m from the axis. Find the remaining inertia about that same fixed axis.",
+      numerical("A plate originally has inertia 0.48 kg·m² about a fixed axis perpendicular to it. Cutting a circular hole removes a uniform disk of mass 0.60 kg and radius 0.10 m. The hole center is 0.40 m from the axis. Find the remaining inertia about that same fixed axis.",
         "Remaining inertia", "kg·m²", .381, .0001,
         "Find the removed disk’s moment about the plate axis before subtracting.", [
           text("The disk’s own central moment is 0.60 × 0.10²/2 = 0.003 kg·m². The offset adds 0.60 × 0.40² = 0.096 kg·m²."),
@@ -163,6 +183,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:4, objective:"Transfer a moment balance to an accelerating material point without dropping the translation term.",
     checks:[
       numerical("On a rigid planar link the mass center is 0.25 m right of material point A. The mass is 4 kg, inertia about A is 0.60 kg·m², angular acceleration is −2 rad/s², and A accelerates upward at 3 m/s². Find the signed sum of external moments about A, counterclockwise positive.",
@@ -183,6 +204,7 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:4, objective:"Compute the contact-point slip velocity before assigning kinetic friction direction.",
     checks:[
       decide("A wheel center moves right at 2 m/s above a stationary level floor. Clockwise spin makes the lowest point move left at 3 m/s relative to the center. Contact is sliding. Which way does kinetic friction act on the wheel?", [
@@ -193,16 +215,18 @@ export default [
           text("The contact velocity in the floor frame is +2 − 3 = −1 m/s, so the tire surface slides left."),
           text("Kinetic friction on the wheel acts right. Its direction can match the center velocity while opposing local slip."),
         ], "The wheel exerts an equal leftward friction force on the floor."),
-      numerical("A belt contacts the top of a roller of radius 0.12 m. The center moves to the right at 0.35 m/s and the belt moves to the right at 0.95 m/s. What signed roller angular velocity makes slip zero at that instant? Counterclockwise is positive and both motions are horizontal.",
-        "Angular velocity", "rad/s", -5, .002,
-        "At the top, positive angular velocity contributes a leftward surface speed.", [
-          text("The top surface has signed horizontal velocity 0.35 − 0.12ω in m/s. For zero slip match this to the belt speed."),
-          text("Solving 0.35 − 0.12ω = 0.95 gives ω = −5 rad/s. The needed rotation is clockwise."),
-        ], "Clockwise rotation adds a rightward 0.60 m/s at the top. The belt then sees no relative motion at contact.",
-        [[5, "A counterclockwise spin would move the top left relative to the center. The sign would be appropriate for contact at the bottom instead."]]),
+      numerical("A rigid roller of radius 75 mm touches two parallel horizontal belts, one above it and one below. The upper belt runs at +0.70 m/s and the lower at −0.20 m/s, right positive. The center is free to translate. If neither contact slips, what is the signed angular velocity of the roller, counterclockwise positive?",
+        "Angular velocity", "rad/s", -6, 0.002,
+        "Assign one unknown horizontal velocity to the center. What happens to that term when you subtract the two contact velocities?", [
+          text("With center speed v signed to the right, the upper contact has velocity v − Rω and the lower has v + Rω. Each must match its own belt."),
+          text("Lower minus upper gives 2Rω = −0.20 − 0.70 = −0.90 m/s. The contact spacing is 0.150 m, so ω = −6 rad/s, clockwise."),
+        ],
+        "The center velocity is the mean, +0.25 m/s. Adding and subtracting the 0.45 m/s rim speed recovers the two signed belt velocities.",
+        [[-12, "The two belt speeds differ across the full diameter. Dividing by the radius alone would give twice the needed spin."]]),
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:2, objective:"Use angular impulse about a fixed bearing while accounting for which impulses carry a moment.",
     checks:[
       numerical("A planar rotor has inertia 0.25 kg·m² about its fixed ideal axle and initially turns at +4 rad/s. A horizontal impulse of 8 N·s to the right acts 0.20 m above the axle. Other impulses have zero moment about the axle. Find the final angular velocity, counterclockwise positive.",
@@ -223,9 +247,10 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:3, objective:"Use the change in direction of angular momentum to infer torque and distinguish the reaction.",
     checks:[
-      decide("A rotor at a stationary center has angular momentum along +x. Its angular momentum vector turns at constant magnitude about +z in the positive right-handed sense. What torque direction must the mount apply to the rotor at this instant?", [
+      decide("A rotor at a stationary center has angular momentum along +x. Its angular momentum vector turns at constant magnitude about +z in the positive right-handed sense. Only the mount applies a moment about the center. Which way does the mount’s torque on the rotor point?", [
           ["Along +x","An axial torque would change angular momentum magnitude at this instant."],
           ["Along −y","That is the reaction exerted back on the mount."],
           ["Along +y","The vector derivative follows positive z crossed with positive x."],
@@ -252,7 +277,7 @@ export default [
           text("The effective mass is 5 + 18 = 23 kg."),
         ], "At coordinate speed 1 m/s the actual kinetic energy is 2.5 + 9 = 11.5 J, exactly half the effective mass times the squared speed.",
         [[11, "A linear speed ratio applies to velocity. Kinetic energy contains its square."]]),
-      decide("A massless lever makes a linear spring extend by −2q when a generalized displacement q is positive. The spring starts unstretched. What positive stiffness represents the spring in coordinate q?", [
+      decide("A massless lever imposes a signed spring extension of −2q for generalized displacement q. The linear spring has stiffness k in both tension and compression and is relaxed at q = 0. What is the equivalent stiffness in q?", [
           ["4k","The spring energy uses the square of its signed extension ratio."],
           ["2k","This counts the extension ratio once and misses the change in mechanical leverage."],
           ["−2k","The motion reversal does not turn a relaxed positive spring into negative stored energy."],
@@ -263,6 +288,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:2, objective:"Translate signed yoke force to crank torque using the instantaneous displacement derivative.",
     checks:[
       decide("An ideal balanced crank drives a frictionless translating yoke with x = r cos θ. At θ = 0 the pin pushes the yoke horizontally with nonzero force. Angular speed is constant and no other drive load acts. What is the required shaft torque at that instant?", [

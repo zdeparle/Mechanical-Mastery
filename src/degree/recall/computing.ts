@@ -1,12 +1,20 @@
+import figures01 from '../figures/returns/computing/01'
+import figures06 from '../figures/returns/computing/06'
+import figures07 from '../figures/returns/computing/07'
+import figures09 from '../figures/returns/computing/09'
+import figures11 from '../figures/returns/computing/11'
+import figures12 from '../figures/returns/computing/12'
+import figures14 from '../figures/returns/computing/14'
 import {discrete,reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:3, objective:"Convert units before combining rates measured over unequal intervals.",
     checks:[
-      decide("A script logs a constant heater power in watts for each interval and its duration in milliseconds. Which calculation returns total energy in joules?", [
+      decide("A script logs heater power in watts and duration in milliseconds. Power is constant within each interval, but both power and duration can vary between intervals. How can the script reliably recover total energy in joules?", [
           ["Sum power times duration and divide by 1000.","One watt times one millisecond gives one millijoule."],
           ["Multiply the simple mean power by total seconds.","That gives every power sample equal weight even if one lasts longer."],
           ["Sum power divided by duration in seconds.","That quotient has units of watts per second. Energy requires watts times seconds."],
@@ -46,13 +54,13 @@ export default [
   {
     week:"03", anchor:2, objective:"Use the full error interval to distinguish assured acceptance, rejection and uncertainty.",
     checks:[
-      reported(numerical("A gauge reports 26.064 mm. The true length must lie between 25.95 and 26.10 mm inclusive. What is the largest symmetric hard error bound around this reading that still guarantees compliance? Treat all decimals as exact.",
+      {...reported(numerical("A gauge reports 26.064 mm. The true length must lie between 25.95 and 26.10 mm inclusive. What is the largest symmetric hard error bound around this reading that still guarantees compliance? Treat all decimals as exact.",
         "Maximum bound", "mm", .036, 0,
         "Compute the distance to each permitted endpoint.", [
           text("There is 0.114 mm of room on the low side and 0.036 mm on the high side."),
           text("The smaller clearance controls. A bound of ±0.036 mm reaches the upper endpoint exactly, which is allowed."),
         ], "The resulting lower endpoint is 26.028 mm. Any larger bound permits an excessive length.",
-        [[.075, "Half the full tolerance works only for a reading at the center of that tolerance."]]),'length limit'),
+        [[.075, "Half the full tolerance works only for a reading at the center of that tolerance."]]),'length limit'),limitFeedback:{"below": "A symmetric interval this narrow stays within both limits. Increase its half-width until the nearer endpoint just reaches a limit.", "above": "The high end of the interval extends past the allowed range. Center the interval on the actual reading and compare both distances to the limits."}},
       decide("A batch rule accepts a true mass of at least 498 g and strictly less than 502 g. A scale reads 503 g with a hard error bound of ±1 g. What can the program conclude for this item?", [
           ["Accept it because the mass may be as low as 502 g.","Equality at the upper limit fails the rule. Acceptance would also require every possible mass to qualify."],
           ["Leave it open because 502 g is still possible.","Uncertainty would require a possible mass on each side of the decision. Even 502 g is outside the accepted set."],
@@ -66,19 +74,20 @@ export default [
   {
     week:"04", anchor:3, objective:"Use a residual in physical units to decide whether an iterative answer meets its contract.",
     checks:[
-      decide("A solver updates a force-balance displacement. It reaches its allowed 40 updates with a final force residual of −0.8 N and a displacement change of only 1 nm. Success requires a residual magnitude no larger than 0.2 N. What should it return?", [
-          ["Converged, because the updates are small.","A stalled displacement can leave a large unbalanced force."],
-          ["Iteration limit reached, with the final residual.","The force imbalance still exceeds tolerance, and the remaining update budget is zero."],
-          ["Converged, because −0.8 is below 0.2.","Success uses magnitude. A negative residual can be large."],
-        ], 1, "Which observable appears in the success condition?", [
-          text("Take the absolute value of the residual. The remaining imbalance is 0.8 N, four times the allowed magnitude."),
-          text("Return the estimate with an explicit failure status. A small step alone does not certify the load balance."),
-        ], "A sign reversal of the same residual would leave the verdict unchanged."),
+      decide("A displacement solver may perform at most 12 updates. It succeeds as soon as the force residual has magnitude at most 0.20 N. After update 11 the residual is +0.35 N. Update 12 moves the estimate 1.2 mm and gives exactly −0.20 N. What status should the routine return?", [
+          ["Failure because no updates remain.", "The last allowed update still produces a valid test point. Check its residual before declaring a failure."],
+          ["Success at the last permitted update.", "The residual is exactly on the included limit. The final update is within budget."],
+          ["A further update to test step size.", "The rule sets no displacement tolerance. A thirteenth update would also exceed the budget."],
+        ], 1, "Test the force tolerance on every new iterate, including the last one.", [
+          text("After update 11 the imbalance magnitude exceeds 0.20 N. The loop may continue."),
+          text("At update 12 the magnitude equals 0.20 N. The inclusive comparison succeeds, so return that estimate with a success flag and the signed residual."),
+        ],
+        "With a residual of −0.21 N on the final update, the budget would expire before convergence. A 1.2 mm step by itself decides neither case."),
       discrete(numerical("A correction loop starts with a residual of +48 N. Every completed update multiplies that signed residual by −0.5 exactly. How many updates are needed before its magnitude first reaches 1.5 N or less?",
         "Updates", "", 5, .001,
         "Count the initial residual as update zero.", [
           text("The magnitude after n updates is 48 divided by 2ⁿ. Alternating signs do not alter the stopping condition."),
-          text("The ratio 48/1.5 is 32 = 2⁵. Five updates reach −1.5 N, which qualifies."),
+          text("The ratio 48/1.5 is 32 = 2⁵. At 5 updates the residual is −1.5 N. Its magnitude equals the permitted maximum."),
         ], "At four updates the residual is still +3 N.",
         [[1, "After one update −24 N is numerically below +1.5 N but its magnitude is far too large."]]),{count:['update','updates','iteration','iterations']}),
     ]
@@ -104,6 +113,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:2, objective:"Invert a tabulated linear segment and check whether the inverse is unique.",
     checks:[
       decide("A continuous piecewise-linear calibration gives 1, 4 and 2 volts at increasing loads of 0, 20 and 50 N. A single reading is 3 V. What can a function infer on this load range?", [
@@ -124,15 +134,21 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:2, objective:"Bound the contribution of a missing time interval without inventing a signal shape.",
     checks:[
-      numerical("A torque log accounts for +0.72 N·m·s of angular impulse outside a missing 40 ms interval. During the gap torque is known only to remain between −5 and +9 N·m inclusive. What is the smallest total signed angular impulse consistent with those bounds?",
-        "Lower limit", "N·m·s", .52, .0005,
+      {...numerical("A torque log accounts for +0.72 N·m·s of angular impulse outside a missing 40 ms interval. During the gap torque is known only to remain between −5 and +9 N·m inclusive. What is the smallest total signed angular impulse consistent with those bounds?",
+        "Lower limit", "N·m·s", 0.52, 0,
         "How much can the lowest permitted torque remove during the gap?", [
           text("A 40 ms gap is 0.040 s. Holding −5 N·m throughout gives the minimum contribution −0.20 N·m·s."),
           text("Add that contribution to the known +0.72 to obtain +0.52 N·m·s."),
-        ], "The largest possible total is 1.08 N·m·s. Zero filling would pick one interior estimate.",
-        [[.72, "A zero-filled gap is possible but does not give the smallest allowed total."]]),
+        ],
+        "The largest possible total is 1.08 N·m·s. Zero filling would pick one interior estimate.",
+        [[0.72, "A zero-filled gap is possible but does not give the smallest allowed total."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Subtract the measured contribution, then divide by the missing duration. This would require a mean torque below the permitted floor.",
+          above:"A constant torque at its lower endpoint throughout the missing interval gives a smaller total. Include the entire gap in seconds.",
+        }},
       decide("A power channel loses 2 s of data. Both adjacent endpoint readings are 4 W. The only other information is a 0 to 10 W hard bound throughout the gap. Which statement remains valid without choosing an interpolation model?", [
           ["The gap must contribute exactly 8 J.","The two endpoints do not force the power to stay constant between them."],
           ["The gap can contribute at most 20 J.","The pointwise ceiling times duration gives an upper bound for any trace."],
@@ -154,16 +170,22 @@ export default [
           text("The relative allowance is 0.01 × 3 = 0.03 mm. The absolute allowance is smaller."),
           text("The accepted interval is [−3.03, −2.97] mm. Only its left endpoint occurs in the list."),
         ], "Reversing all signs would give the same verdicts."),
-      numerical("A flow comparator uses the larger of 0.015 L/min and 0.5% of the absolute reference. At what positive reference flow are these two error allowances equal?",
-        "Reference flow", "L/min", 3, .001,
+      {...numerical("A flow comparator uses the larger of 0.015 L/min and 0.5% of the absolute reference. At what positive reference flow are these two error allowances equal?",
+        "Reference flow", "L/min", 3, 0,
         "Express half a percent as a fraction.", [
           text("At the crossover, 0.005 times the reference equals 0.015 L/min."),
           text("Dividing by 0.005 gives 3 L/min."),
-        ], "A 1 L/min reference uses the absolute floor. At 6 L/min the relative allowance is 0.030 L/min.",
-        [[.03, "Treating 0.5% as 0.5 makes the allowance one hundred times too large."]]),
+        ],
+        "A 1 L/min reference uses the absolute floor. At 6 L/min the relative allowance is 0.030 L/min.",
+        [[0.03, "Treating 0.5% as 0.5 makes the allowance one hundred times too large."]]),context:"specified limit",
+        limitFeedback:{
+          below:"At this flow the percentage allowance is smaller than the absolute floor. Increase the reference until both terms coincide.",
+          above:"The percentage rule already dominates here. Divide the absolute floor by the fractional tolerance to locate equality.",
+        }},
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:3, objective:"Decide whether two load readings resolve a force and its location or leave a singular system.",
     checks:[
       numerical("Two tared vertical sensors at x = −0.20 m and +0.40 m under a level rigid bar read 80 and 160 N upward. There is a single downward point load and no other force or couple. Where is the load relative to x = 0 in static equilibrium?",
@@ -194,16 +216,17 @@ export default [
           text("Retain the negative left endpoint and the positive midpoint. Continuity gives at least one zero between them."),
           text("This update reduces the bracket while leaving the number of other roots unresolved."),
         ], "A residual proportional to (x − 2)(x − 5)(x − 7) has these signs and three roots."),
-      discrete(numerical("A calibration routine starts with a 12 mm wide sign-changing interval for a continuous residual. Each update halves the width and keeps a bracket. No midpoint is an exact root. How many completed updates guarantee that the midpoint of the remaining bracket is within 0.05 mm of some root?",
+      discrete(numerical("A calibration routine starts with a 12 mm wide sign-changing interval for a continuous residual. Each update halves the width and keeps a bracket. No midpoint is an exact root. What is the smallest number of completed updates that guarantees, from bracket width alone, that the midpoint of the remaining bracket is within 0.05 mm of some root?",
         "Updates", "", 7, .001,
         "Midpoint error is bounded by half the retained width.", [
           text("After n updates the largest distance from midpoint to either end is 6/2ⁿ mm."),
-          text("After six updates that bound is 0.09375 mm. After seven it is 0.046875 mm, meeting the request."),
+          text("After 6 updates the midpoint bound is 0.09375 mm. After 7 updates it is 0.046875 mm, inside the requested tolerance."),
         ], "The final full width is 0.09375 mm. A root anywhere in that interval lies close enough to its midpoint.",
         [[8, "Requiring the full bracket width to fall below 0.05 mm takes one extra update."]]),{count:['update','updates','bisection','bisections','halving','halvings']}),
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:3, objective:"Integrate signed samples on their own unequal intervals and state what interpolation assumes.",
     checks:[
       numerical("A current logger gives +2 A at 0 s, −2 A at 0.5 s and +6 A at 2.5 s. Assume linear changes between readings. Find the net signed charge transferred.",
@@ -215,15 +238,16 @@ export default [
         [[2.5, "Treating both time intervals as 1.25 s shortens the interval that carries all the net charge."]]),
       decide("Pump samples at 0, 1 and 5 s read 0, 6 and 0 L/s. A script joins adjacent points by straight lines. Which statement describes its volume estimate?", [
           ["The estimate is 10 L from the simple average.","A simple sample average weights timestamps equally, including both endpoints."],
-          ["The estimate is exactly 15 L for every smooth trace.","Smooth traces can bow above or below the straight segments."],
-          ["The estimate is 15 L under the stated interpolation.","The two triangular areas are 3 and 12 L."],
+          ["Every smooth flow history through the samples must deliver exactly 15 L.","Smooth traces can bow above or below the straight segments."],
+          ["Linear interpolation gives 15 L, allowing other true volumes.","The two triangular areas are 3 and 12 L."],
         ], 2, "Treat the logged trace as two triangles with different bases.", [
           text("The rise contributes half of 1 s times 6 L/s. The fall contributes half of 4 s times 6 L/s."),
           text("The sum is 15 L. The logged values alone cannot determine curvature between samples."),
-        ], "Adding a narrow smooth bump strictly between samples would change the true volume without changing the log."),
+        ], "For example, a smooth rate 1.5t(5 − t) L/s with t in seconds fits all three readings. Its integral is 31.25 L, more than double the estimate."),
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:2, objective:"Locate a threshold event within one time step and state what endpoint tests can miss.",
     checks:[
       decide("A limit switch trips whenever pressure exceeds 6 bar. A monitor reads 5 bar at both ends of one step. The true pressure is continuous but its shape is otherwise unknown. What can be concluded?", [
@@ -234,25 +258,27 @@ export default [
           text("Holding 5 bar throughout gives no event. Rising to 7 bar at midstep and falling to 5 gives a trip."),
           text("Straight interpolation would report no event. That model rules out a peak by assumption."),
         ], "A certified bound on rate of change could sometimes rule out the peak without an additional sample."),
-      numerical("A slider passes 13 mm while moving from 10 mm at 0.32 s to 18 mm at 0.48 s. Under linear interpolation within that step, at what clock time is the crossing?",
-        "Clock time", "s", .38, .0005,
-        "What fraction of the 8 mm position change has occurred?", [
-          text("The threshold lies 3/8 of the way through the step. Its duration is 0.16 s."),
-          text("Add 0.16 × 3/8 = 0.06 s to 0.32 s. The crossing is at 0.38 s."),
-        ], "The threshold is below the midpoint position of 14 mm, so the crossing precedes 0.40 s.",
-        [[.06, "This is elapsed time from the first sample. The clock did not start at zero for this step."]]),
+      numerical("A loading rig compares a measured force with a moving reference. At 0.20 s the force is 8 N and the reference 14 N. At 0.65 s they are 16 N and 12 N. Assume linear interpolation of both traces within this step. At what clock time do they agree?",
+        "Crossing time", "s", 0.47, 0.0005,
+        "Interpolate measured force minus reference, then find its zero.", [
+          text("The signed difference goes from −6 to +4 N over 0.45 s. A difference of two linear traces is linear."),
+          text("Zero is six tenths of the way through that rise. Add 0.60 × 0.45 s to the starting 0.20 s to get a crossing at 0.47 s."),
+        ],
+        "At that instant the force is 8 + 0.60 × 8 = 12.8 N, and the reference is 14 − 0.60 × 2 = 12.8 N.",
+        [[0.27, "This is the time since the start of the step. The clock was already running at the first sample."]]),
     ]
   },
   {
     week:"13", anchor:3, objective:"Distinguish residual bias from typical residual size on independent check data.",
     checks:[
-      numerical("A force calibration is fixed before a separate test run. The four test residuals, measured minus predicted, are −4, 0, +2 and +2 N. Find their root mean square. Use all four readings without a parameter-count correction.",
-        "Residual magnitude", "N", Math.sqrt(6), .001,
-        "What does a negative residual contribute to the sum of squares?", [
-          text("Squaring gives 16, 0, 4 and 4 N². The zero still counts as a reading, so the mean square is 24/4 = 6 N²."),
-          text("Take the square root to return to force. The RMS residual is about 2.449 N."),
-        ], "The signed mean is zero. The RMS is greater than the mean absolute residual of 2 N because the error magnitudes vary.",
-        [[0, "Positive and negative errors cancel in the signed mean. Squaring makes every nonzero error contribute to the RMS."]]),
+      numerical("On an independent run a fixed model predicts 10, 15 and 20 N. A reference gauge displays 13, 15 and 23 N in that order. The gauge reads 1 N high on every sample. Find the RMS prediction error against corrected readings, weighting all samples equally.",
+        "RMS error", "N", 1.7320508075688772, 0.0005,
+        "Remove the known offset from the readings first. Do not fit another offset to these test data.", [
+          text("Corrected readings are 12, 14 and 22 N, so corrected minus predicted gives +2, −1 and +2 N."),
+          text("Use all three squared errors in the mean.", String.raw`e_{\rm RMS}=\sqrt{\frac{2^2+(-1)^2+2^2}{3}}\,\mathrm N=\sqrt3\,\mathrm N\approx1.732\ \mathrm N`),
+        ],
+        "The corrected residuals still average +1 N. Their RMS must be at least that magnitude, even with the instrument offset removed.",
+        [[2.449489742783178, "That RMS uses the uncorrected readings. A high-reading reference overstates every measured force."]]),
       decide("Two temperature models have the same zero mean residual on a reserved run. One has residuals consistently positive during warming and negative during cooling. What should the analyst do before using it in both directions?", [
           ["Examine errors by direction and compare their magnitudes.","Opposite conditional biases can cancel in the overall mean."],
           ["Accept both as equally accurate.","A common mean says little about individual errors or directional patterns."],
@@ -264,9 +290,10 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Track imported and returned energy separately when estimating net use over a cycle.",
     checks:[
-      decide("A battery meter records positive energy entering a drive and negative energy returning. A cycle imports 120 J and returns 105 J. Each magnitude has a hard ±2 J error bound with no guaranteed cancellation. Which net energy interval can the report defend?", [
+      decide("A meter records energy entering a drive as positive and energy returning as negative. A cycle imports 120 J and returns 105 J. Each magnitude has a hard ±2 J error bound. The two errors can vary independently. What range of net energies is justified by these bounds?", [
           ["13 to 17 J","This allows error in just one of the two readings."],
           ["Exactly 15 J","A difference cancels identical additive offsets, but the two errors need not match."],
           ["11 to 19 J","The smallest import combined with the largest return gives 11 J. Opposite extremes give 19 J."],
@@ -274,13 +301,14 @@ export default [
           text("The least possible net draw is 118 − 107 = 11 J. The largest is 122 − 103 = 19 J."),
           text("A hard worst-case bound includes both extreme combinations, even when the nominal flows nearly cancel."),
         ], "The 4 J uncertainty is over a quarter of the net reading despite small errors relative to each flow."),
-      numerical("A terminal meter samples three consecutive constant-power intervals. The drive imports 90 W for 3 s, returns 50 W for 4 s, then imports 10 W for 2 s. What signed net energy leaves the battery, with draw positive? Ignore wiring loss.",
-        "Net energy", "J", 90, .05,
-        "Accumulate imported joules separately from regenerated joules.", [
-          text("The two positive intervals use 270 + 20 = 290 J. The middle interval sends 200 J back."),
-          text("Net draw is 290 − 200 = +90 J."),
-        ], "Over 9 s, the mean draw is just 10 W. The imported and returned energies are individually larger than the net.",
-        [[490, "Adding all magnitudes reports total energy exchanged in both directions. A return reduces battery draw."]]),
+      numerical("A drive meter records three consecutive constant-power intervals as a loaded lift travels down. The drive draws 90 W for 3 s, returns 85 W for 4 s as it brakes, then draws 10 W for 2 s. At the battery terminals, what is the signed net energy drawn? Use draw positive and neglect wiring losses.",
+        "Net energy", "J", -50, 0.05,
+        "Accumulate imported and returned joules separately. Use the direction of each power flow.", [
+          text("The two positive intervals draw 90 × 3 + 10 × 2 = 290 J. The braking interval returns 85 × 4 = 340 J."),
+          text("The signed draw is 290 − 340 = −50 J. The drive has supplied net energy to the battery."),
+        ],
+        "The meter accumulates 270 J, then −70 J after braking. The final 20 J of draw still leaves a negative total.",
+        [[630, "Adding magnitudes gives the total exchanged in both directions. Energy flowing back to the battery reduces net draw."]]),
     ]
   },
 ] satisfies RecallPair[]

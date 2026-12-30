@@ -1,3 +1,11 @@
+import figures02 from '../figures/returns/fea/02'
+import figures03 from '../figures/returns/fea/03'
+import figures05 from '../figures/returns/fea/05'
+import figures06 from '../figures/returns/fea/06'
+import figures08 from '../figures/returns/fea/08'
+import figures11 from '../figures/returns/fea/11'
+import figures13 from '../figures/returns/fea/13'
+import figures14 from '../figures/returns/fea/14'
 import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -24,6 +32,7 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:4, objective:"Recover reactions at prescribed degrees of freedom by subtracting any applied load on the same row.",
     checks:[
       decide("Two support reactions in a constrained linear model were recovered as the corresponding entries of Ku. An applied nodal force also acts at one of these prescribed coordinates. What should be reported as the support force on the structure there?", [
@@ -44,6 +53,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:4, objective:"Use the weak form to distinguish an element’s constant axial force from the varying continuum force.",
     checks:[
       numerical("One linear axial element represents a uniform 0.50 m bar fixed at the left. A rightward end load of 100 N and a uniform rightward line load of 600 N/m act together. Use consistent loading. Find the tensile force computed from EA times the element displacement gradient.",
@@ -84,6 +94,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:2, objective:"Project a prescribed joint displacement onto a truss member and return its axial action to global axes.",
     checks:[
       numerical("A linear truss bar runs from a fixed end toward a joint in unit direction (−0.8, +0.6). The joint is displaced by (+0.20, 0) mm. Axial stiffness is 750 N/mm. Find the signed vertical component of the external force required at that joint to balance this bar alone, positive upward.",
@@ -104,6 +115,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:4, objective:"Match the beam tip stiffness to the actual rotational constraint at the loaded end.",
     checks:[
       decide("A uniform Euler–Bernoulli beam is clamped at its left end. The right end receives a vertical force. A guide is added that permits vertical translation but now holds the right-end rotation at zero. Compared with a moment-free tip, what happens to vertical stiffness?", [
@@ -144,6 +156,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:3, objective:"Use an affine displacement patch to test interpolation and assembled equilibrium separately.",
     checks:[
       withWords(numerical("A constant-strain triangle patch should reproduce u = 0.004x − 0.002y + 0.020 mm with x and y in millimeters. Boundary nodes are prescribed this affine field. A free interior node at (8, 3) mm is solved at u = 0.043 mm. Find computed minus exact displacement there in micrometers.",
@@ -153,14 +166,15 @@ export default [
           text("The discrepancy is 0.043 − 0.046 = −0.003 mm or −3 μm."),
         ], "Dropping the rigid translation would preserve strain but corrupt this displacement comparison.",
         [[17, "This removes the translation from the reference field alone. It belongs in the exact nodal displacement."]])),
-      decide("A patch of conforming linear triangles has identical homogeneous elastic properties and no body force. An affine displacement field is imposed on all boundary nodes. Which test best probes the assembled equations at the free interior nodes?", [
-          ["Clamp the interior nodes and compare only strains.","This tests local interpolation while preventing the solver from predicting any interior displacement."],
-          ["Solve for the interior motion and compare with the affine field.","With a constant stress solution the interior degrees should reproduce the field and balance internal forces."],
-          ["Compare only the total reaction with zero.","A zero global resultant can coexist with large errors at individual interior nodes."],
-        ], 1, "Decide which degrees of freedom must remain unknown to test assembly.", [
-          text("An affine field gives constant strain and stress. Across a shared edge the element tractions for that exact solution balance."),
-          text("Leaving interior nodes free checks whether the assembled equations recover that solution from the boundary data."),
-        ], "Also inspect local residuals. A correct global total alone can conceal compensating assembly errors."),
+      decide("A plane-stress patch of linear triangles joins two perfectly bonded strips along a vertical interface with a free interior node. The strips have equal thickness, zero Poisson ratio and different Young’s moduli. With no body or interface force, the outside boundary is prescribed u = 0.001x and v = 0. The solved interior departs from that affine field. Which feature explains the discrepancy without an assembly error?", [
+          ["Linear triangles cannot represent the proposed boundary field.", "Each component is affine. Linear shape functions reproduce it exactly from consistent nodal values."],
+          ["The proposed field gives unequal normal stresses at the bond.", "The proposed strain would give different normal stresses on the two sides. That jump needs an interface load which is absent."],
+          ["The bonding condition requires equal strain in both materials.", "Bonding enforces displacement continuity. For different moduli the equilibrated strains can differ."],
+        ], 1, "Apply the proposed strain on both sides of the interface and compare normal stresses.", [
+          text("The trial field has axial strain 0.001 everywhere. Zero Poisson ratio gives axial stress 0.001E, so the two trial stresses differ."),
+          text("The interface carries no applied load. Its two tractions must cancel, which the trial field cannot achieve. Failing this comparison alone does not establish an assembly defect."),
+        ],
+        "With the same modulus in both strips the proposed field would have continuous traction, restoring the homogeneous patch test."),
     ]
   },
   {
@@ -174,13 +188,18 @@ export default [
           text("The determinant is negative at the lower left and positive at the center. Continuity forces a zero along that diagonal."),
           text("The map degenerates there. Repair the geometry or connectivity before using its inverse gradients."),
         ], "Replacing the determinant by its absolute value in an area sum would hide the sign reversal without repairing the map."),
-      numerical("An element family has determinant J = 5 − aξ + 2η in mm² over −1 ≤ ξ, η ≤ 1. The scalar a is a nonnegative numerical parameter in this expression. For a mesh rule requiring J ≥ 0.50 mm² everywhere, find the largest a.",
-        "Parameter a", "", 2.5, .003,
+      {...numerical("An element family has determinant J = 5 − aξ + 2η in mm² over −1 ≤ ξ, η ≤ 1. The scalar a is a nonnegative numerical parameter in this expression. For a mesh rule requiring J ≥ 0.50 mm² everywhere, find the largest a.",
+        "Parameter a", "", 2.5, 0,
         "Choose the corner that minimizes both variable terms together.", [
           text("The worst corner is ξ = +1, η = −1. There the numerical value of J is 3 − a."),
           text("Requiring 3 − a ≥ 0.50 permits at most a = 2.50."),
-        ], "At the limiting setting the center still reads 5 mm², illustrating why a center-only test can miss a poor corner.",
-        [[3, "This makes the determinant zero at a corner. The stated quality rule leaves a positive reserve."]]),
+        ],
+        "At the limiting setting the center still reads 5 mm², illustrating why a center-only test can miss a poor corner.",
+        [[3, "This makes the determinant zero at a corner. The stated quality rule leaves a positive reserve."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The determinant at the worst corner still clears the required minimum. Increase the parameter until that corner is just at the floor.",
+          above:"The determinant drops below its required floor. Check the sign of each coefficient before choosing the worst parent coordinates.",
+        }},
     ]
   },
   {
@@ -204,15 +223,18 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:3, objective:"Assemble convection with both a diagonal conductance and an ambient-temperature contribution.",
     checks:[
-      numerical("A thermal node connects to a 90 °C reservoir through 2 W/K. A boundary patch of area 0.050 m² loses heat to 20 °C air with h = 60 W/(m²·K). With steady conditions and no other paths or sources, find the nodal temperature.",
-        "Node temperature", "°C", 48, .005,
-        "Reduce the exposed patch to its conductance before writing the node balance.", [
-          text("The patch contributes hA = 3 W/K and a reservoir term of 3 × 20 W on a Celsius basis. The other connection contributes 2 W/K and 2 × 90 W."),
-          text("Collect the balance.", String.raw`(2+3)T=2(90)+3(20),\qquad T=48\,^\circ\mathrm{C}`),
-        ], "The hot side supplies 84 W. The air removes 84 W. The higher conductance pulls the node closer to 20 °C.",
-        [[36, "This adds the convection conductance but omits its ambient load, implicitly replacing 20 °C air by 0 °C air."]]),
+      numerical("A steady thermal node sits at 52 °C. A link of conductance 1.5 W/K connects it to a block at 88 °C. A heater adds 6 W to the node. A 0.040 m² patch with h = 50 W/(m²·K) rejects heat from the node to air. There are no other paths. What air temperature is consistent with equilibrium?",
+        "Ambient temperature", "°C", 22, 0.005,
+        "Balance the heat entering the node before solving the convection relation for its ambient term.", [
+          text("The block supplies 1.5 × (88 − 52) = 54 W. Including the heater, the patch must reject 60 W."),
+          text("The convection conductance is 50 × 0.040 = 2 W/K. A 60 W outflow requires a 30 K drop."),
+          text("The air temperature is 52 − 30 = 22 °C."),
+        ],
+        "The assembled row gives (1.5 + 2) × 52 = 1.5 × 88 + 2 × 22 + 6 = 182 on the same Celsius reference.",
+        [[25, "This balances the link alone. The heater raises the heat that the patch must reject at the stated node temperature."]]),
       decide("A convection boundary in a linear thermal model changes its specified ambient from 295 to 305 K. Geometry and constant heat-transfer coefficient are unchanged. How do the assembled convection terms change?", [
           ["Only the conductance matrix changes.","The matrix depends on h and the shape functions, which remain fixed."],
           ["Only the ambient load vector changes.","The imposed ambient multiplies the known part of the flux. The coefficient on unknown temperature stays fixed."],
@@ -230,7 +252,7 @@ export default [
         "Frequency ratio", "", Math.sqrt(1.5), .0005,
         "Integrate the squared free-end shape function to get its generalized mass.", [
           text("The consistent free mass is one third of the total because the linear velocity profile enters kinetic energy squared. Equal lumping places half the total at the free end."),
-          text("Frequency is proportional to the inverse square root of the free mass. The ratio is √[(1/2)/(1/3)] = √1.5."),
+          text("Frequency is proportional to the inverse square root of the free mass. The ratio is √[(1/2)/(1/3)] = √1.5 ≈ 1.2247."),
         ], "The consistent frequency is higher in this one-element model because its effective mass is lower.",
         [[1.5, "This is the ratio of squared frequencies. Frequency itself contains the square root."]]),
       decide("A uniform linear axial element translates rigidly with both ends at the same velocity. Before applying constraints, how should the standard consistent and equal-end lumped masses compare in kinetic energy?", [
@@ -244,6 +266,7 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:3, objective:"Check the active contact branch, penetration and equilibrium independently in a penalty model.",
     checks:[
       decide("A converged unilateral contact solution reports zero gap and a tensile normal reaction at a frictionless interface with no adhesion. The assembled force residual is tiny. What should the reviewer check first?", [
@@ -254,16 +277,19 @@ export default [
           text("With gap defined positive on opening and compression defined positive, both gap and contact pressure must be nonnegative."),
           text("At zero gap the product condition is automatic. If tension survives the sign audit, recheck whether the active constraint should release."),
         ], "Two touching surfaces may have zero normal force. An unbonded one cannot pull its partner back."),
-      numerical("A 200 N/mm linear spring resists motion u from zero. A stop at u = 0.50 mm adds a penalty reaction of 1800 N/mm times positive penetration. A constant 140 N pushes toward the stop. At equilibrium, find penetration into the stop.",
-        "Penetration", "mm", .02, .0001,
-        "First find the load required to reach the stop with no penetration.", [
-          text("The original spring carries 100 N at first touch. The remaining 40 N increases both spring force and penalty reaction as penetration grows."),
-          text("The two incremental stiffnesses add. Penetration equals 40/(200 + 1800) = 0.020 mm."),
-        ], "At u = 0.520 mm the spring supplies 104 N and contact supplies 36 N. Their sum is 140 N.",
-        [[40/1800, "This gives the entire excess to the penalty spring. The original spring continues to compress after contact."]]),
+      numerical("A slider moves to the right against a 300 N/mm spring, initially unloaded. A stop lies 0.35 mm to the right. Contact adds 2100 N/mm times the positive penetration. A constant 165 N pushes right. With no other horizontal force, what is the magnitude of the stop reaction at equilibrium?",
+        "Stop reaction", "N", 52.5, 0.01,
+        "First test the open-gap solution. Decide how the two stiffnesses share load after contact.", [
+          text("Without the stop the displacement would be 165/300 = 0.55 mm, beyond the available gap. Contact is active."),
+          text("At first touch the spring carries 300 × 0.35 = 105 N. The remaining 60 N compresses both elements by 60/(300 + 2100) = 0.025 mm."),
+          text("The stop supplies 2100 × 0.025 = 52.5 N to the left. Its requested magnitude is 52.5 N."),
+        ],
+        "The spring carries 112.5 N at 0.375 mm. Adding 52.5 N restores the applied 165 N and confirms compressive contact.",
+        [[60, "The primary spring continues to compress after first touch. Only part of the excess load passes to the stop."]]),
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:2, objective:"Integrate the correct component of a bore traction before comparing applied and recovered loads.",
     checks:[
       numerical("A pin model applies uniform radial pressure of 25 MPa outward from the bore center over the right semicircle only. The bore radius is 12 mm and plate thickness is 8 mm. Find the total force component toward the right.",

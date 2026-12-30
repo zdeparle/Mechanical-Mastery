@@ -1,3 +1,4 @@
+import figuresE3 from '../figures/returns/dynamics/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -58,6 +59,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Move a force without losing its moment',
     repair: {
       title: 'Carry the couple to the reference point',
@@ -81,7 +83,7 @@ export default [
          ['A 30 N force through the midpoint', 'That would give a net translational force.'],
          ['No applied force or couple', 'The two lines of action are distinct. Their moments survive the force cancellation.']],
         0, 'Take moments about any point on one force line.',
-        [text('The net force vanishes. One of the two forces has zero arm about the chosen point.'),
+        [text('The net force vanishes. Take moments about a point on the first force’s line of action. Its arm is zero.'),
          text('The other supplies 30 × 0.1 = 3 N·m. A pure couple reproduces this moment.')],
         'Moving the moment center adds a term proportional to net force. That term is zero here.')
     ]

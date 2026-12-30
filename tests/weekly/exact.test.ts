@@ -30,7 +30,7 @@ for(const r of readiness)(await r.read()).forEach(({checks},i)=>checks.forEach((
 for(const r of recallSets)(await r.read()).forEach(({checks,week})=>checks.forEach((q,j)=>inspect('recall/'+r.course+'#'+week+(j?'b':'a'),q)))
 
 test('every exact answer agrees with a separate calculation at the native scale',()=>{
-  assert.equal(counts.size,164)
+  assert.equal(counts.size,165)
   assert.deepEqual([...fields.keys()].sort(),[...counts.keys()].sort())
   for(const [key,q] of fields){
     const n=counts.get(key)!

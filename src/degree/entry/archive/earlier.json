@@ -166,5 +166,425 @@
         ]
       }
     ]
+  },
+  {
+    "course": "machine",
+    "edition": "f851ae4a79f5",
+    "checks": [
+      {
+        "prompt": "A circular hole lies beside a long straight edge. The hole center can move 0.10 mm toward it and the diameter can grow by 0.20 mm. Both extremes can occur together. What is the largest reduction in wall thickness?",
+        "options": [
+          "0.30 mm",
+          "0.10 mm",
+          "0.20 mm"
+        ]
+      },
+      {
+        "prompt": "A sleeve has minimum outside diameter 38.0 mm and maximum bore diameter 31.6 mm. The centers of the two circles can be offset by up to 0.25 mm. Assume these limits can coincide. Find the least radial wall thickness.",
+        "label": "Minimum wall",
+        "unit": "mm"
+      }
+    ],
+    "index": 1,
+    "title": "Protect a minimum wall against positional variation"
+  },
+  {
+    "course": "machine",
+    "edition": "a7db78caca3f",
+    "checks": [
+      {
+        "prompt": "A test requires actual clamp force of at least 1200 N. The indication differs from the actual force by at most 35 N. What is the lowest reading that guarantees the requirement for that test under this bound?",
+        "label": "Minimum indicated force",
+        "unit": "N"
+      },
+      {
+        "prompt": "A test limit allows at most 2.00 mm of travel. A 2.01 mm reading has a hard error bound of ±0.03 mm. What can this observation establish by itself?",
+        "options": [
+          "The outcome is unresolved.",
+          "The part definitely exceeds the limit.",
+          "The part definitely meets the limit."
+        ]
+      }
+    ],
+    "index": 2,
+    "title": "Apply a bounded measurement rule to a design limit"
+  },
+  {
+    "course": "capstone1",
+    "edition": "93ae04a5845e",
+    "checks": [
+      {
+        "prompt": "A fixture processes one part per cycle and must sustain 20 parts/min. Loading and inspection take 0.8 s and 0.7 s respectively. Neither overlaps any other activity. The remaining time covers a 0.30 m outbound stroke and equal return. Find the minimum mean speed during travel.",
+        "label": "Mean travel speed",
+        "unit": "m/s"
+      },
+      {
+        "prompt": "A fixture must complete a 200 mm move in 1 s, starting and ending at rest. Velocity is continuous and the path is straight. Which statement about peak speed is justified?",
+        "options": [
+          "A peak of exactly 200 mm/s suffices.",
+          "The peak must exceed 200 mm/s.",
+          "The peak must be exactly 400 mm/s."
+        ]
+      }
+    ],
+    "index": 0,
+    "title": "Turn a cycle requirement into a time allowance"
+  },
+  {
+    "course": "capstone1",
+    "edition": "d24a15227baa",
+    "checks": [
+      {
+        "prompt": "A requirement limits vertical drift at a loaded probe tip over ten minutes. Which record directly measures that quantity during the stated trial?",
+        "options": [
+          "The motor encoder record over a ten-minute unloaded run",
+          "The housing temperature history under the specified load",
+          "The loaded tip position relative to a stable external reference over ten minutes"
+        ]
+      },
+      {
+        "prompt": "A slide can deviate by at most 0.07 mm from command. The tool tip can move another 0.04 mm relative to the slide along the same axis. Both signs and simultaneous extremes are possible. What is the largest absolute tip error from command?",
+        "label": "Worst-case tip error",
+        "unit": "mm"
+      }
+    ],
+    "index": 1,
+    "title": "Match a verification claim to a measurement location"
+  },
+  {
+    "course": "capstone2",
+    "edition": "caa69f479c82",
+    "checks": [
+      {
+        "prompt": "A sensor moves at 32 mm/s throughout a run. Exposures begin 5 ms apart and each lasts 1.5 ms. How far does the sensor travel during a single exposure?",
+        "label": "Exposure travel",
+        "unit": "μm"
+      },
+      {
+        "prompt": "A sensor integrates uniformly while moving at constant signed velocity −40 mm/s for 2 ms. It starts integrating at x = 15.000 mm. What coordinate represents the mean position during that exposure?",
+        "options": [
+          "14.920 mm",
+          "15.040 mm",
+          "14.960 mm"
+        ]
+      }
+    ],
+    "index": 1,
+    "title": "Account for motion during a sensor exposure"
+  },
+  {
+    "course": "capstone2",
+    "edition": "bbe0f4de5972",
+    "checks": [
+      {
+        "prompt": "A team chooses a correction using runs A and B. Run C reveals an error, so the team adjusts the correction using C and then freezes it. Run D uses an independent specimen and is evaluated once against a predeclared limit. Which run is independent evidence for the frozen correction?",
+        "options": [
+          "Run C, since it first exposed the error",
+          "Run D, performed after the final adjustment",
+          "Run B, since it predates the adjustment"
+        ]
+      },
+      {
+        "prompt": "A plan reserves 36 distinct specimens for a final check. Eight of them are later used to tune the hardware and seven to tune the software. Exactly three are used for both. How many remain unused by either tuning step?",
+        "label": "Reserved specimens left",
+        "unit": "count"
+      }
+    ],
+    "index": 2,
+    "title": "Separate development evidence from a verification result"
+  },
+  {
+    "course": "energy",
+    "edition": "256b5d8bfded",
+    "checks": [
+      {
+        "prompt": "A passive, insulated two-stream exchanger has inlet temperatures of 95 and 35 °C. Its constant heat capacity rates are 1.2 kW/K hot and 0.8 kW/K cold. Neither stream changes phase. Find the ideal upper bound on the heat transfer rate.",
+        "label": "Upper bound",
+        "unit": "kW"
+      },
+      {
+        "prompt": "An insulated exchanger transfers 24 kW between two single-phase streams with no external work. The cold stream has constant heat capacity rate 3 kW/K and enters at 28 °C. Which cold outlet temperature follows?",
+        "options": [
+          "36 °C",
+          "20 °C",
+          "52 °C"
+        ]
+      }
+    ],
+    "index": 2,
+    "title": "Check an exchanger against both stream limits"
+  },
+  {
+    "course": "fracture",
+    "edition": "5f7484d4f7e7",
+    "checks": [
+      {
+        "prompt": "A nominal stress trace cycles from −45 to +135 MPa with tension positive. Find the alternating stress amplitude.",
+        "label": "Stress amplitude",
+        "unit": "MPa"
+      },
+      {
+        "prompt": "A residual offset adds 25 MPa to every point of an elastic stress cycle. Assume linear superposition with no relaxation. Of the mean, range and amplitude, which change?",
+        "options": [
+          "Only the range increases.",
+          "The mean and amplitude both increase.",
+          "Only the mean increases."
+        ]
+      }
+    ],
+    "index": 0,
+    "title": "Separate stress range, amplitude and mean"
+  },
+  {
+    "course": "statistics",
+    "edition": "fbe0f4af80ac",
+    "checks": [
+      {
+        "prompt": "A record contains five scheduled force observations. The values in newtons are 10, 0, missing, 12 and 14. The zero is a valid reading. What is the arithmetic mean of the recorded observations only?",
+        "options": [
+          "9 N",
+          "12 N",
+          "7.2 N"
+        ]
+      },
+      {
+        "prompt": "Six parts were tested. Five measured masses total 210 g. The sixth mass is only known to lie between 36 and 48 g inclusive. What is the largest possible mean mass of all six?",
+        "label": "Maximum mean",
+        "unit": "g"
+      }
+    ],
+    "index": 1,
+    "title": "Find a mean with one value unresolved"
+  },
+  {
+    "course": "fluids",
+    "edition": "30cf50773abe",
+    "checks": [
+      {
+        "prompt": "A piston steadily displaces 8 L in 4 s against a constant pressure difference of 60 kPa. Ignoring friction, what mean mechanical power is required to overcome this pressure difference?",
+        "label": "Required power",
+        "unit": "W"
+      },
+      {
+        "prompt": "Fluid pressure exerts a finite normal force on a stationary, impermeable flat wall. What mechanical power does that pressure force deliver through motion of the wall?",
+        "options": [
+          "Zero",
+          "Pressure times wall area",
+          "Pressure times the fluid speed parallel to the wall"
+        ]
+      }
+    ],
+    "index": 2,
+    "title": "Convert mechanical work to a power requirement"
+  },
+  {
+    "course": "mechanisms",
+    "edition": "5e6098d87ad4",
+    "checks": [
+      {
+        "prompt": "A planar chain has two rigid links 55 and 35 mm long and one free pin between them. With freely rotating joints and no interference, which fixed-pivot spacing gives exactly one possible location of the free pin?",
+        "options": [
+          "20 mm",
+          "60 mm",
+          "95 mm"
+        ]
+      },
+      {
+        "prompt": "A 95 mm link and a 62 mm link join two adjustable mounting pivots through one free pin. The pivots are initially 40 mm apart. Ignoring interference, how much farther can the pivots move toward each other before the links become fully folded?",
+        "label": "Available approach",
+        "unit": "mm"
+      }
+    ],
+    "index": 0,
+    "title": "Check whether a pair of links can close"
+  },
+  {
+    "course": "mechanisms",
+    "edition": "9c376b5e55c7",
+    "checks": [
+      {
+        "prompt": "An instant finds B 150 mm to the right of A on a rigid link. A moves down at 0.4 m/s. The link rotates counterclockwise at 6 rad/s. Taking upward as positive, find the vertical velocity of B.",
+        "label": "Vertical velocity",
+        "unit": "m/s"
+      },
+      {
+        "prompt": "Two distinct points on a rigid link have exactly the same velocity vector at one instant in planar motion. What follows at that instant?",
+        "options": [
+          "The link must be stationary.",
+          "Its angular velocity is zero.",
+          "Its angular acceleration is zero."
+        ]
+      }
+    ],
+    "index": 1,
+    "title": "Combine translation and rotation of a rigid link"
+  },
+  {
+    "course": "manufacture",
+    "edition": "d1c8c4d69b45",
+    "checks": [
+      {
+        "prompt": "A pocket depth can be 8.12 to 8.20 mm. An insert thickness can be 8.05 to 8.15 mm. Every combination is possible. Define recess as depth minus thickness. Find the minimum signed recess.",
+        "label": "Minimum recess",
+        "unit": "mm"
+      },
+      {
+        "prompt": "A stack uses two spacers, each specified as 5.00 ± 0.04 mm. Without sorting or any restrictions on size pairing, which symmetric band about 10.00 mm is the narrowest guaranteed to contain every stack?",
+        "options": [
+          "±0.04 mm",
+          "±0.08 mm",
+          "±0.057 mm"
+        ]
+      }
+    ],
+    "index": 0,
+    "title": "Carry feature limits through an assembly gap"
+  },
+  {
+    "course": "vibrations",
+    "edition": "9f8223ade588",
+    "checks": [
+      {
+        "prompt": "A rotating shaft drives a separate mass m at speed rω without slip. If r doubles and shaft speed stays fixed, how does the mass contribution to inertia referred to the shaft change?",
+        "options": [
+          "It doubles.",
+          "It halves.",
+          "It quadruples."
+        ]
+      },
+      {
+        "prompt": "A shaft has inertia 0.060 kg·m² and drives a 5 kg slider through a no-slip cable at radius 0.10 m. The shaft turns at 8 rad/s. Find the total kinetic energy, neglecting the cable mass.",
+        "label": "Kinetic energy",
+        "unit": "J"
+      }
+    ],
+    "index": 1,
+    "title": "Express kinetic energy in one angular coordinate"
+  },
+  {
+    "course": "aero",
+    "edition": "51f3ddf36fb3",
+    "checks": [
+      {
+        "prompt": "A flat strip is 0.5 m across. A normal pressure difference is 10, 30 and 0 Pa at x = 0, 0.2 and 0.6 m. It varies linearly between taps and is uniform across the width. Find the resultant normal force.",
+        "label": "Normal force",
+        "unit": "N"
+      },
+      {
+        "prompt": "Three taps at 0, 0.1 and 0.5 m each acquire the same +2 Pa calibration offset. How much does the trapezoidal pressure integral per unit span change between the end taps?",
+        "options": [
+          "+0.5 N/m",
+          "+1.0 N/m",
+          "+3.0 N/m"
+        ]
+      }
+    ],
+    "index": 2,
+    "title": "Integrate a measured load over uneven spacing"
+  },
+  {
+    "course": "physics1",
+    "edition": "5fd9233b9f9c",
+    "checks": [
+      {
+        "prompt": "A sled travels to the right on a straight horizontal track at a steady 1.4 m/s. The only horizontal forces are a tow, 18 N of drag and 7 N of sliding resistance. Use net force = mass × acceleration. How large is the tow?",
+        "label": "Tow force",
+        "unit": "N"
+      },
+      {
+        "prompt": "A puck follows a circular path at constant nonzero speed. For fixed mass the net force is proportional to the rate of change of the velocity vector. Which horizontal net force maintains the turn on a level table?",
+        "options": [
+          "Zero throughout the turn",
+          "Toward the circle center",
+          "Forward along the path"
+        ]
+      }
+    ],
+    "index": 2,
+    "title": "Distinguish speed from a change in velocity"
+  },
+  {
+    "course": "graphics",
+    "edition": "f2583ed5326f",
+    "checks": [
+      {
+        "prompt": "A circular recess is 26 mm in diameter. Its center is 19 mm from a long straight plate edge, measured perpendicular to the edge. What is the shortest remaining distance from recess to edge?",
+        "label": "Edge gap",
+        "unit": "mm"
+      },
+      {
+        "prompt": "Two equal holes begin 24 mm apart center to center. Both diameters increase from 10 to 14 mm with the centers fixed. How does the clear gap between holes change?",
+        "options": [
+          "It narrows by 2 mm.",
+          "It narrows by 8 mm.",
+          "It narrows by 4 mm."
+        ]
+      }
+    ],
+    "index": 1,
+    "title": "Translate a center distance into an edge gap"
+  },
+  {
+    "course": "graphics",
+    "edition": "eece9eb30a19",
+    "checks": [
+      {
+        "prompt": "An orthographic front view shows width and height. The top view shows width and depth. A rod advances 40 mm in width and 30 mm in depth with no height change. Which view gives the rod’s true length?",
+        "options": [
+          "Top view only",
+          "Front view only",
+          "Both views equally"
+        ]
+      },
+      {
+        "prompt": "The straight edge of a bracket measures 48 mm in an orthographic front projection at full scale. Its endpoints differ by 14 mm in depth, perpendicular to the view. Find the true edge length.",
+        "label": "Edge length",
+        "unit": "mm"
+      }
+    ],
+    "index": 2,
+    "title": "Recover a true length from perpendicular projections"
+  },
+  {
+    "course": "chemistry",
+    "edition": "cc71501188fd",
+    "checks": [
+      {
+        "prompt": "Two displayed masses are 24.815 g before drying and 24.789 g afterwards. Each reading can differ independently from the true mass by up to 0.002 g. What is the smallest possible mass lost?",
+        "label": "Minimum loss",
+        "unit": "mg"
+      },
+      {
+        "prompt": "A balance adds the same unknown constant in grams to every reading. Assume exact scale and no rounding. Which quantity can be found exactly by weighing an empty cup and then the same cup plus liquid?",
+        "options": [
+          "The mass of the empty cup",
+          "The mass of liquid added",
+          "The ratio of full mass to empty mass"
+        ]
+      }
+    ],
+    "index": 2,
+    "title": "Read a small difference between large masses"
+  },
+  {
+    "course": "diffeq",
+    "edition": "c645927232a1",
+    "checks": [
+      {
+        "prompt": "A model uses h(t,y) = t² + 3y with dimensionless variables. At t = 2 the state has y = 5 and dy/dt = −2. Find dh/dt along the state trajectory.",
+        "label": "Total derivative",
+        "unit": ""
+      },
+      {
+        "prompt": "Let z(t) = exp(−2x(t)) with dimensionless inputs. At one instant x = 0 and dx/dt = −3. Which value is dz/dt there?",
+        "options": [
+          "−2",
+          "+6",
+          "−6"
+        ]
+      }
+    ],
+    "index": 0,
+    "title": "Differentiate a changing input along a trajectory"
   }
 ]

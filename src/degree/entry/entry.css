@@ -4,6 +4,8 @@
 .readiness .entry-nav strong{font-weight:600}
 .readiness .entry-confidence{max-width:16rem}
 .readiness.reader .entry-prompt{font-size:1.14em;line-height:1.52}
+.readiness .entry-source{padding:.38rem 0 .42rem 1rem;border-left:2px solid var(--oxide);max-width:62ch;break-inside:avoid}
+.readiness .entry-source>a{font:500 1.05rem/1.45 var(--body);text-wrap:pretty}
 .readiness .entry-answer{overflow-wrap:anywhere}
 .readiness .fold>summary{gap:.75rem}
 .readiness #response:focus{outline-offset:6px}
@@ -14,5 +16,21 @@
 }
 @media print{
   .readiness-print>div+div{break-before:page}
-  .readiness-print .study-print-lines i{height:23pt}
+  .study-print.readiness-print :is(h1,h2){font-family:var(--heading);font-weight:var(--strong)}
+  .readiness-print :is(p,ol){max-width:none}
+  .study-print.readiness-print{font-size:10.5pt;line-height:1.35}
+  .readiness-print h1{font-size:21pt;margin-bottom:5pt}
+  .readiness-print h2{font-size:13pt}
+  .readiness-print section{margin-top:9pt;padding-top:7pt}
+  .readiness-print section:has(.engineering-plate){
+    display:grid;grid-template-columns:minmax(0,1fr) 236pt;column-gap:14pt;
+    grid-template-rows:repeat(4,auto);align-items:start
+  }
+  .readiness-print section:has(.engineering-plate)>:not(figure){grid-column:1}
+  .readiness-print section .engineering-plate{grid-area:1 / 2 / span 5;height:fit-content;align-self:center;margin:0;padding:0;border:none}
+  .readiness-print section .engineering-plate figcaption{gap:0 6pt;justify-content:center}
+  .readiness-print section .engineering-plate figcaption strong{font-size:10pt}
+  .readiness-print section .study-print-entry{margin-top:8pt}
+  .readiness-print section .study-print-lines i{height:19pt}
+  .readiness-print section:has(ol):not(:has(.engineering-plate)) .study-print-lines i+i{display:none}
 }

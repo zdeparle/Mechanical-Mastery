@@ -1,3 +1,7 @@
+import figures03 from '../figures/returns/calc2/03'
+import figures06 from '../figures/returns/calc2/06'
+import figures07 from '../figures/returns/calc2/07'
+import figures09 from '../figures/returns/calc2/09'
 import {withWords} from '../unitWords'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
@@ -45,6 +49,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Choose a one-to-one trigonometric substitution and recover the correct square-root sign.",
     checks:[
       withWords(numerical("A follower traces the upper half of a circle of radius 4 cm from x = −2 cm to x = 2 cm. Its travel in centimeters is given below with x in centimeters. How far does it move?",
@@ -105,15 +110,18 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:2, objective:"Determine which radii a rotating profile actually covers before integrating volume.",
     checks:[
-      numerical("A rectangular strip spans 1 ≤ x ≤ 6 and 0 ≤ y ≤ 4 in centimeters. Rotate the filled strip once about x = 3. What volume does the swept solid occupy? Count overlaps once.",
-        "Volume", "cm³", 36*Math.PI, .05,
-        "Does any part of the strip touch the rotation axis?", [
-          text("Each horizontal slice crosses x = 3. Its left end reaches radius 2 cm, its right end 3 cm. The radii from 0 through 2 are covered twice."),
-          text("The union is a full disk of radius 3 cm throughout the height.", String.raw`V=4\pi(3)^2=36\pi\approx113.1\,\mathrm{cm^3}`),
-        ], "Discarding the part left of the axis leaves the same swept volume.",
-        [[20*Math.PI, "Subtracting a radius of 2 cm assumes a central hole. The strip contains the axis."]]),
+      numerical("A filled template extends from y = −x to y = 2 for 0 ≤ x ≤ 3, with x and y in centimeters. Rotate it about the x axis once. What volume does it sweep out? Count overlaps once.",
+        "Swept volume", "cm³", 45.0294947014537, 0.005,
+        "Pick a station on each side of x = 2. Which edge reaches farther from the axis?", [
+          text("Every vertical segment contains zero. Its rotation fills a disk, even where the lower endpoint is negative."),
+          text("Up to x = 2 the top edge sets radius 2. Farther along, the bottom edge sets radius x.", String.raw`V=\pi\left(\int_0^2 4\,dx+\int_2^3 x^2\,dx\right)\mathrm{cm^3}`),
+          text("The two contributions are 8π and 19π/3 cm³. Their sum is 43π/3 ≈ 45.03 cm³."),
+        ],
+        "A cylinder of radius 2 cm and length 3 cm fits inside. The radii above 2 cm add material only in the final centimeter.",
+        [[37.69911184307752, "This uses the top edge throughout. At x = 3 the bottom edge reaches farther than the top."]]),
       decide("A plate cross section has a filled vertical interval from y = x − 1 to y = x + 1, for 0 ≤ x ≤ 3. It revolves about the x axis. Where does a central hole first open?", [
           ["Immediately beyond x = 1","There the lower edge becomes positive and the slice stops touching the axis."],
           ["Immediately beyond x = 0","At small positive x the slice still includes y = 0."],
@@ -125,6 +133,7 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:4, objective:"Locate a resultant using a first moment divided by total weight or force.",
     checks:[
       decide("A long scale pan balances at its 40 cm mark. Add two equal test masses at 10 cm and 60 cm. Without knowing the original mass, what can be said about the new balance point?", [
@@ -165,6 +174,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:2, objective:"Compute polar area by subtracting squared radii on the correct angle interval.",
     checks:[
       decide("Two circular grooves subtend the same angle. One spans radii 1 to 3 cm, the other 4 to 6 cm. Which comparison of their plan areas is correct?", [
@@ -215,25 +225,32 @@ export default [
           text("For decreasing height, the rectangle starting at n covers the curve to its right. The rectangle ending at n fits under the curve to its left."),
           text("Sum both inequalities and use the integral of 1/x² from a to infinity, which is 1/a."),
         ], "Both endpoints are much larger than the first omitted term. A single term would understate this tail."),
-      numerical("A modal sum contributes 72/n³ µm at each positive integer n. Keep the first 12 modes. What upper estimate for the omitted displacement comes from integrating the same law from the last retained index to infinity?",
-        "Upper estimate", "µm", .25, .0005,
+      {...numerical("A modal sum contributes 72/n³ µm at each positive integer n. Keep the first 12 modes. What upper estimate for the omitted displacement comes from integrating the same law from the last retained index to infinity?",
+        "Upper estimate", "μm", 0.25, 0,
         "The first omitted mode is 13. To cover its rectangle, start one index earlier.", [
           text("The law is positive and decreasing. The integral on [12, 13] exceeds the height of term 13 times one."),
           text("Extend that comparison through the tail.", String.raw`\int_{12}^{\infty}72x^{-3}\,dx=\frac{36}{12^2}=0.25\,\mathrm{\mu m}`),
-        ], "Repeating with 24 retained modes gives one quarter of this upper estimate.",
-        [[36/169, "The integral starting at 13 lies below the tail. That would give the other side of the bracket."]]),
+        ],
+        "Repeating with 24 retained modes gives one quarter of this upper estimate.",
+        [[0.21301775147928995, "The integral starting at 13 lies below the tail. That would give the other side of the bracket."]]),context:"length limit",
+        limitFeedback:{
+          below:"This is below the required comparison integral. Check whether you started at the first omitted index or the last retained one.",
+          above:"A larger estimate may still cover the tail. Evaluate the specified integral at the last retained index to find its exact value.",
+        }},
     ]
   },
   {
     week:"12", anchor:3, objective:"Use the size and sign of the next term to assess an alternating approximation.",
     checks:[
-      discrete(numerical("An ideal deflection correction starts at n = 1 with +81 µm. Subsequent terms alternate signs, with magnitudes 81/n² µm. What is the fewest terms the first-omitted-term bound requires for an absolute error of at most 1 µm?",
-        "Retained terms", "", 8, .001,
-        "After N terms, which index determines the bound?", [
-          text("The magnitudes decrease to zero, so the error cannot exceed 81/(N + 1)² µm."),
-          text("Require N + 1 ≥ 9. Keeping 8 terms is enough because equality at 1 µm is allowed."),
-        ], "Keeping 7 terms gives a bound of 81/64 µm. That cannot certify the requested precision by this test.",
-        [[9, "Term 9 is the first term small enough to omit. It need not be retained."]]),{count:['term','terms']}),
+      discrete(numerical("A probe adds a series of deflection corrections in order, starting at n = 1. Term n is (−1)ⁿ⁺¹ 50/n² μm. A separate readout error can have either sign and magnitude up to 0.50 μm. How few terms certify a combined error of at most 1.00 μm using the first omitted term and the worst readout error?",
+        "Retained terms", "", 9, 0,
+        "Reserve part of the error budget for the readout. Which index sets the truncation allowance?", [
+          text("Alternating terms decrease in magnitude toward zero. After N terms the truncation error has magnitude at most 50/(N + 1)² μm."),
+          text("A readout error with the same sign can enlarge the total. Add its full allowance, in micrometers.", String.raw`\frac{50}{(N+1)^2}+0.50\le 1.00`),
+          text("This requires (N + 1)² ≥ 100. The tenth term may be omitted, so retain 9 terms."),
+        ],
+        "For eight terms the total bound is 0.50 + 50/81 ≈ 1.12 μm. Nine terms give exactly 1.00 μm in this test.",
+        [[7, "The series alone would meet the full allowance. Include the separate readout error with the more adverse sign."]]),{"count": ["term", "terms"]}),
       decide("The exact partial sum for a force is 17.2 N after a positive term. The next correction is exactly −0.6 N. All corrections alternate strictly in sign and decrease in magnitude toward zero. Which interval is guaranteed to contain the exact sum?", [
           ["16.6 to 17.2 N","Consecutive partial sums bracket the limit. The next sum is lower."],
           ["17.2 to 17.8 N","That would require a positive next correction."],
@@ -255,25 +272,35 @@ export default [
           text("The base (10 − 2u)/3 falls from +1 to −1 across the interval. At the left end, 1/(2n + 1) is at least 1/(3n) for n ≥ 1. Comparison with the harmonic series proves divergence."),
           text("At the right end, (−1)ⁿ changes sign at every step and the magnitudes decrease to zero. The alternating series test gives convergence."),
         ], "At the center u = 5 the base is zero. The endpoints are equally far from the center but the signs of their terms differ.", String.raw`\sum_{n=1}^{\infty}\frac{1}{2n+1}\left(\frac{10-2u}{3}\right)^n`),
-      numerical("A sensor model uses the series below with x the numerical position in millimeters. Starting at x = 8 and increasing x, what is the largest position at which the series converges?",
-        "Position", "mm", 11, .001,
+      {...numerical("A sensor model uses the series below with x the numerical position in millimeters. Starting at x = 8 and increasing x, what is the largest position at which the series converges?",
+        "Position", "mm", 11, 0,
         "Collect everything raised to the nth power into one ratio.", [
           text("The geometric factor is (x − 8)²/9. Above one it outruns the n² denominator. It equals one when x is 3 mm from the center."),
           text("At the upper boundary the sum becomes the convergent sum of 1/n². The position 8 + 3 = 11 mm is included."),
-        ], "At 12 mm the ratio is 16/9. Terms eventually grow, so the fit cannot extend that far.",
-        [[3, "The radius is 3 mm. The requested reading is measured from the position origin, with the series centered at 8 mm."]], String.raw`\sum_{n=1}^{\infty}\frac{(x-8)^{2n}}{9^n n^2}`),
+        ],
+        "At 12 mm the ratio is 16/9. Terms eventually grow, so the fit cannot extend that far.",
+        [[3, "The radius is 3 mm. The requested reading is measured from the position origin, with the series centered at 8 mm."]], String.raw`\sum_{n=1}^{\infty}\frac{(x-8)^{2n}}{9^n n^2}`),context:"length limit",
+        limitFeedback:{
+          below:"The model also converges farther along. Find where the geometric factor reaches one, then test that endpoint separately.",
+          above:"At this position the geometric factor exceeds one. The squared index in the denominator cannot keep the terms small.",
+        }},
     ]
   },
   {
     week:"14", anchor:4, objective:"Turn a derivative bound into a guaranteed truncation error at a specified offset.",
     checks:[
-      numerical("A quadratic approximation to reaction force includes the exact first two derivatives and value at zero displacement. On the interval from 0 to 0.4 mm the third derivative has magnitude at most 75 N/mm³. What force error ceiling follows from the cubic remainder at 0.4 mm?",
-        "Error ceiling", "N", .8, .001,
+      {...numerical("A quadratic approximation to reaction force includes the exact first two derivatives and value at zero displacement. On the interval from 0 to 0.4 mm the third derivative has magnitude at most 75 N/mm³. What force error ceiling follows from the cubic remainder at 0.4 mm?",
+        "Error ceiling", "N", 0.8, 0,
         "Which factorial goes with the first omitted power?", [
           text("The first neglected derivative is order three. Multiply its bound by the cube of the displacement and divide by 3 factorial."),
           text("The millimeters cancel, leaving a force.", String.raw`\lvert R_2\rvert\le 75(0.4)^3/6=0.80\,\mathrm N`),
-        ], "Halving the displacement under the same derivative bound divides the ceiling by eight.",
-        [[4.8, "The product of derivative and displacement cubed still needs the 3! denominator."]]),
+        ],
+        "Halving the displacement under the same derivative bound divides the ceiling by eight.",
+        [[4.8, "The product of derivative and displacement cubed still needs the 3! denominator."]]),context:"specified limit",
+        limitFeedback:{
+          below:"A cubic with constant third derivative at the stated maximum exceeds this estimate. Apply the bound on the full displacement interval.",
+          above:"This allowance is larger than the standard cubic bound. Use the third power of displacement and the factorial for the first neglected term.",
+        }},
       decide("A tangent approximation to a pressure law has a certified error ceiling of 0.12 kPa at a 4 K offset using a uniform second-derivative bound. What ceiling does the same formula give at a 2 K offset within that interval?", [
           ["0.06 kPa","Linear scaling tracks the first-order change in pressure. The neglected term is quadratic."],
           ["0.015 kPa","Cubic scaling would apply after retaining the second-order term."],

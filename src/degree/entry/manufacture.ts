@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/manufacture/E1'
+import figuresE2 from '../figures/returns/manufacture/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Carry feature limits through an assembly gap',
     repair: {
       title: 'Pair opposite tolerance endpoints for a difference',
@@ -15,12 +18,18 @@ export default [
       ]
     },
     checks: [
-      numerical('A pocket depth can be 8.12 to 8.20 mm. An insert thickness can be 8.05 to 8.15 mm. Every combination is possible. Define recess as depth minus thickness. Find the minimum signed recess.',
-        'Minimum recess', 'mm', -0.03, 0.0001, 'Use the shallowest pocket and the thickest insert.',
-        [text('The recess decreases as the pocket gets shallower or the insert gets thicker.'),
-         text('At the two limiting sizes the result is 8.12 − 8.15 = −0.03 mm.')],
-        'A negative recess means the insert can stand 0.03 mm proud of the surface.',
-        [[0.07, 'Using both low endpoints gives 0.07 mm. A thicker insert reduces the recess further.'], [0.15, '0.15 mm is the maximum recess.']]),
+      {...numerical("A pocket depth can be 8.12 to 8.20 mm. An insert thickness can be 8.05 to 8.15 mm. Every combination is possible. Define recess as depth minus thickness. Find the minimum signed recess.",
+        "Minimum recess", "mm", -0.03, 0,
+        "Use the shallowest pocket and the thickest insert.", [
+          text("The recess decreases as the pocket gets shallower or the insert gets thicker."),
+          text("At the two limiting sizes the result is 8.12 − 8.15 = −0.03 mm."),
+        ],
+        "A negative recess means the insert can stand 0.03 mm proud of the surface.",
+        [[0.07, "Using both low endpoints gives 0.07 mm. A thicker insert reduces the recess further."], [0.15, "0.15 mm is the maximum recess."]]),context:"length limit",
+        limitFeedback:{
+          below:"This result is more negative than any allowed combination. Pair the shallowest pocket with the thickest insert and keep the signed order.",
+          above:"The adverse endpoint pair produces a lower signed recess. Check the possibility that the insert projects above the surface.",
+        }},
       decide('A stack uses two spacers, each specified as 5.00 ± 0.04 mm. Without sorting or any restrictions on size pairing, which symmetric band about 10.00 mm is the narrowest guaranteed to contain every stack?',
         [['±0.04 mm', 'Both spacers could be high at the same time.'],
          ['±0.08 mm', 'The end combinations are 4.96 + 4.96 and 5.04 + 5.04 mm.'],
@@ -31,6 +40,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Convert stock volume and density to mass',
     repair: {
       title: 'Keep area, volume and density in compatible units',

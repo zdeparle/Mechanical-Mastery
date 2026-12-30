@@ -60,7 +60,7 @@ export function report(entry:Entry,first?:Response,second?:Response):Report{
   const followup=outcome(entry.checks[1],first?second:undefined)
   return {entry,first,second:first?second:undefined,initial,followup,advice:recommendation(initial,followup,first?.confidence==='sure')}
 }
-export function studyPlan(title:string,rows:Report[]){
+export function studyPlan(title:string,rows:Report[],assignment?:typeof import('./assignment').assignmentFor){
   const lines=[title,'Prerequisite check','A small sample for planning. Follow-ups and first attempts are separate.','']
   rows.forEach(({entry,first,second,initial,followup,advice},i)=>{
     lines.push((i+1)+'. '+entry.skill)
@@ -72,7 +72,11 @@ export function studyPlan(title:string,rows:Report[]){
       if(r.confidence)lines.push(r.confidence==='sure'?'Felt sure':'Felt unsure')
       if(r.helped)lines.push('Hint opened')
     }
-    lines.push(advice,'Review · '+entry.repair.title+' · '+entry.repair.url,'')
+    lines.push(advice)
+    if(first)lines.push('Review · '+entry.repair.title+' · '+entry.repair.url)
+    const reading=first&&assignment?.(entry.repair.url)
+    if(reading)lines.push(reading.week,reading.text+' · '+reading.pdf,reading.href)
+    lines.push('')
   })
   return lines.join('\n')
 }

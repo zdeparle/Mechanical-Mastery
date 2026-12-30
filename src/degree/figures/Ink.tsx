@@ -6,6 +6,9 @@ import {panAcross} from '../../ui/pan'
 export type Drawing={name:string,description:string,height:number,lines:ReactNode,width?:number}
 export type DrawingKey=`problem-${number}`|`example-${number}`|`solution-${number}`|`section-${number}`|'assignment'
 export type Figures=Partial<Record<DrawingKey,Drawing>>
+/** Independent views. Neither the first question nor its solution may
+ * show the change of conditions reserved for the second question. */
+export type PairDrawings={a?:Drawing,b?:Drawing}
 export function drawing(name:string,description:string,height:number,lines:ReactNode,width=420):Drawing{
   return {name,description,height,lines,width}
 }

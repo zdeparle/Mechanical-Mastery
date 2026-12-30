@@ -1,9 +1,12 @@
+import figuresE1 from '../figures/returns/robotics/E1'
+import figuresE2 from '../figures/returns/robotics/E2'
 import {discrete} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Resolve a fixed link into Cartesian coordinates',
     repair: {
       title: 'Measure each direction from the declared reference',
@@ -31,6 +34,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Relate joint rate to endpoint velocity',
     repair: {
       title: 'Turn a radius through a quarter turn',

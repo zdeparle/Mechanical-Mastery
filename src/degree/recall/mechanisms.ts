@@ -1,8 +1,16 @@
+import figures01 from '../figures/returns/mechanisms/01'
+import figures02 from '../figures/returns/mechanisms/02'
+import figures04 from '../figures/returns/mechanisms/04'
+import figures06 from '../figures/returns/mechanisms/06'
+import figures09 from '../figures/returns/mechanisms/09'
+import figures11 from '../figures/returns/mechanisms/11'
+import figures12 from '../figures/returns/mechanisms/12'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:4, objective:"Use circle intersection to distinguish two assembly branches from a limiting pose or an impossible closure.",
     checks:[
       numerical("Two rigid links of lengths 50 and 40 mm are pinned to ground points A and B, respectively. The base AB is horizontal and 70 mm long. Their free ends meet at C above the base. How far right of A is the perpendicular projection of C? Let B lie to the right.",
@@ -23,6 +31,7 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:3, objective:"Evaluate torque transmission from a two-force coupler’s line of action.",
     checks:[
       decide("A two-force coupler exerts a fixed force magnitude on a rocker. The angle between its line and the rocker arm falls from 90° to 30°. What happens to the magnitude of the rocker torque about its pivot?", [
@@ -33,7 +42,7 @@ export default [
           text("At angle μ the moment magnitude is Fr sin μ. At 90° the entire force contributes tangentially."),
           text("At 30° the sine is one half. Equal force and arm length therefore give half the torque."),
         ], "If the force line passed through the pivot, the torque would vanish regardless of pin radius."),
-      numerical("A light rocker must deliver 18 N·m at one pose. Its coupler pin is 120 mm from the pivot and the perpendicular distance from the pivot to the coupler centerline is 45 mm. The coupler is an ideal two-force link. What axial force magnitude is required at this pose?",
+      numerical("At one pose a two-force coupler must exert a moment of 18 N·m about a rocker pivot. Its coupler pin is 120 mm from the pivot and the perpendicular distance from the pivot to the coupler centerline is 45 mm. What axial force magnitude is required at this pose?",
         "Coupler force", "N", 400, .05,
         "Which given distance is normal to the force line?", [
           text("A two-force link pulls or pushes along its centerline. Its effective moment arm is 0.045 m."),
@@ -63,6 +72,7 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:4, objective:"Check whether a commanded follower acceleration is possible with a cam that can only push.",
     checks:[
       decide("A follower moves along a horizontal guide. At a given pose only a return spring and a one-sided cam can exert force along the guide. The motion law requires an inward force of 70 N, but the spring supplies just 50 N inward. The cam can only push outward. What follows?", [
@@ -103,6 +113,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:4, objective:"Solve a planetary speed relation in the carrier frame, keeping signed speeds.",
     checks:[
       decide("A simple planetary set has a sun with 24 teeth and a ring with 72 teeth. Both gears are driven at +120 rpm in the same reference frame. What is the carrier speed?", [
@@ -153,16 +164,22 @@ export default [
           text("Pulley torque depends on the difference between span tensions. That difference is unchanged."),
           text("The tight-to-slack ratio decreases, providing more margin against the same traction limit. Higher span tension can raise support loads."),
         ], "For very large equal additions the ratio approaches one without changing the transmitted torque."),
-      numerical("A flat belt must transmit 21 N·m on a 0.15 m working radius. The largest permitted tight-to-slack tension ratio is 3.5. Ignoring centrifugal effects, find the smallest slack-side tension that can supply the torque.",
-        "Slack tension", "N", 56, .005,
+      {...numerical("A flat belt must transmit 21 N·m on a 0.15 m working radius. The largest permitted tight-to-slack tension ratio is 3.5. Ignoring centrifugal effects, find the smallest slack-side tension that can supply the torque.",
+        "Slack tension", "N", 56, 0,
         "Set the required tension difference first, then impose the limiting ratio.", [
           text("The required difference is 21/0.15 = 140 N. At the smallest slack tension S, the tight tension S + 140 equals 3.5S."),
           text("Solving gives S = 140/2.5 = 56 N. The tight tension is 196 N."),
-        ], "The difference recovers 21 N·m and the ratio is 3.5. An operating margin would require moving away from this limit.",
-        [[40, "The ratio compares tight tension with slack tension. The torque requirement gives their difference, which is only 2.5 times the limiting slack tension."]]),
+        ],
+        "The difference of 140 N times the radius gives 21 N·m. The ratio is 196/56 = 3.5. At the same torque, higher slack tension would reduce the ratio.",
+        [[40, "The ratio compares tight tension with slack tension. The torque requirement gives their difference, which is only 2.5 times the limiting slack tension."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Add the torque-producing difference to this slack tension. The resulting tight-to-slack ratio is too large for the stated traction limit.",
+          above:"This slack tension supplies the torque with ratio to spare. To find the minimum, hold the tension difference fixed and reach the permitted ratio.",
+        }},
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:2, objective:"Combine orthogonal bending moments at the same shaft section before estimating outer-fiber stress.",
     checks:[
       numerical("A solid circular shaft of diameter 30 mm has simultaneous bending moment components of +54 and −72 N·m about perpendicular centroidal axes at one cut. Ignore torque, axial force and stress concentration. What is the maximum tensile bending stress at that section?",
@@ -203,15 +220,21 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:2, objective:"Distinguish key shear area from projected flank bearing area when sizing an engagement.",
     checks:[
-      numerical("A parallel key must transmit 72 N·m at a 30 mm shaft diameter. Its effective loaded flank height is 3 mm, and the nominal bearing-pressure ceiling for this exercise is 80 MPa. Using a uniform pressure model, what minimum effective engagement length meets this bearing check alone?",
-        "Length", "mm", 20, .005,
+      {...numerical("A parallel key must transmit 72 N·m at a 30 mm shaft diameter. Its effective loaded flank height is 3 mm, and the nominal bearing-pressure ceiling for this exercise is 80 MPa. Taking the moment arm as the shaft radius and assuming uniform flank pressure, what minimum effective engagement length meets this bearing check alone?",
+        "Length", "mm", 20, 0,
         "Convert torque to tangential force at the shaft radius.", [
           text("The tangential force is 72,000 N·mm divided by 15 mm, giving 4800 N. The required projected area is 4800/80 = 60 mm²."),
           text("Dividing by the 3 mm loaded height gives 20 mm of effective length."),
-        ], "The area calculation does not check key shear, shaft strength or nonuniform pressure at the ends.",
-        [[10, "Using shaft diameter as the moment arm halves the required force and length. Force acts near the radius."]]),
+        ],
+        "The area calculation does not check key shear, shaft strength or nonuniform pressure at the ends.",
+        [[10, "Using shaft diameter as the moment arm halves the required force and length. Force acts near the radius."]]),context:"length limit",
+        limitFeedback:{
+          below:"The effective flank area is too small. Divide the force at the shaft radius by loaded height times this length to check the pressure.",
+          above:"This engagement keeps nominal pressure below the ceiling. For the minimum length, reduce the projected area until the ceiling is reached.",
+        }},
       decide("A rectangular key transfers fixed torque at a fixed shaft radius. Its width increases, but effective flank height and engagement length stay fixed. Under elementary uniform-load screening, which stress changes?", [
           ["Nominal bearing pressure falls, shear stays fixed.","Bearing area uses the loaded flank height times length, neither of which changed."],
           ["Nominal shear falls, bearing pressure stays fixed.","The shear plane grows with width. The loaded flank projection does not."],
@@ -223,9 +246,10 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:4, objective:"Evaluate how much axial float a bearing arrangement needs from relative seat motion.",
     checks:[
-      decide("A shaft’s locating bearing fixes the left end relative to the housing. The right bearing must accommodate positive axial movement of the shaft relative to its housing seat. Shaft seat spacing grows more than housing seat spacing. What travel should be checked?", [
+      decide("A shaft’s locating bearing fixes the left end relative to the housing. Both seat spacings grow during operation, but the shaft spacing grows more than the housing spacing. What shaft motion relative to the housing should be checked at the right bearing?", [
           ["Travel toward the right by the difference in growth","The shared motion at the locating end cancels. Only the excess shaft growth reaches the other seat."],
           ["Travel toward the left by the difference in growth","The right shaft seat advances farther to the right than the housing seat."],
           ["Travel toward the right by the sum of both growths","The two seat positions move in the same direction relative to the locating end."],
@@ -265,21 +289,24 @@ export default [
   {
     week:"14", anchor:3, objective:"Choose a shaft change that addresses a stiffness limit and quantify the modeled effect.",
     checks:[
-      decide("A gearbox passes its tooth and shaft stress checks. A shaft’s elastic bending deflection is too large. For the same gear force, bearing span, support model and circular section, which revision directly reduces shaft bending deflection?", [
-          ["Use a higher-yield grade with the same modulus.","The strength limit changes but the shaft’s flexural rigidity stays the same."],
-          ["Increase the shaft diameter at unchanged modulus.","Increasing diameter increases second moment of area and therefore flexural rigidity."],
-          ["Use a harder tooth surface at unchanged force.","This may address wear but does not alter shaft bending compliance."],
-        ], 1, "Identify the section property that appears in the bending equation.", [
-          text("Under the same linear support and load model, deflection scales inversely with EI."),
-          text("For a solid circular shaft I grows with the fourth power of diameter. Changing yield strength alone leaves elastic deflection unchanged."),
-        ], "A larger diameter also changes interfaces, so bearing seats and adjacent geometry need separate review."),
-      numerical("A uniform solid circular reducer shaft deflects 0.162 mm in a linear bending model. Only diameter may change, from an initial 20 mm. The force, modulus and support span remain fixed. What diameter gives exactly 0.032 mm predicted deflection?",
-        "Diameter", "mm", 30, .005,
-        "Which power of diameter enters the area moment of a solid circle?", [
-          text("The deflection ratio is the inverse fourth power of the diameter ratio. The required stiffness ratio is 0.162/0.032 = 5.0625."),
-          text("Its fourth root is 1.5. The target diameter is 20 × 1.5 = 30 mm."),
-        ], "Putting 30 mm back into the model gives 0.162(20/30)⁴ = 0.032 mm. This checks stiffness alone.",
-        [[45, "A square-root scale would follow an area law. Bending stiffness uses the fourth power of diameter."]]),
+      decide("A reducer gear applies the same nonzero transverse force at midspan to either of two uniform shafts on the same rigid bearings. Both shafts have the same span and material. One is solid, 20 mm in diameter. The other has 25 mm outside diameter and a 15 mm bore. Both fit the housing. In the slender-beam model, which deflects less?", [
+          ["The solid shaft, because its center carries extra material.", "There is more material near the center but less at large distances from the neutral axis."],
+          ["The hollow shaft, because more material lies farther out.", "The two cross sections have equal area. The hollow section has the larger second moment of area."],
+          ["They bend equally, because the cross-sectional areas are equal.", "Equal area at a given length and density fixes mass. Bending depends on how that area is distributed."],
+        ], 1, "Compare the diameters first as squares for area and then as fourth powers for bending.", [
+          text("The area factors match because 25² − 15² = 20². Both shafts therefore use the same volume of material."),
+          text("For a common modulus and loading geometry, deflection varies inversely with the second moment of area. The common factor π/64 cancels.", String.raw`\frac{I_{\rm hollow}}{I_{\rm solid}}=\frac{25^4-15^4}{20^4}=2.125`),
+          text("The hollow shaft bends about 47% as much as the solid one under this load."),
+        ],
+        "For an unchanged outside diameter a bore would reduce stiffness. The larger outside diameter matters here. Joint and bearing interfaces still need separate checks."),
+      numerical("At a reducer gear, the measured displacement under a prescribed transverse load is 0.300 mm. The bearings and housing account for 0.044 mm in the load direction, unchanged by a shaft swap. The rest is bending of a uniform solid shaft, initially 18 mm in diameter. With fixed span, load, modulus and linear additive deflections, what diameter would give a total displacement of 0.125 mm?",
+        "Shaft diameter", "mm", 24, 0.005,
+        "Separate the support displacement at both states. Only the bending contribution follows the diameter law.", [
+          text("Shaft bending starts at 0.300 − 0.044 = 0.256 mm. The new bending contribution must be 0.125 − 0.044 = 0.081 mm."),
+          text("For the same moment distribution and modulus, bending deflection varies inversely with the fourth power of diameter.", String.raw`d=18\left(\frac{0.256}{0.081}\right)^{1/4}\,\mathrm{mm}=24\,\mathrm{mm}`),
+        ],
+        "At 24 mm the model returns 0.044 + 0.256(18/24)⁴ = 0.125 mm. Even an infinitely stiff shaft would leave the 0.044 mm support motion.",
+        [[22.403987182385222, "That applies the shaft law to the total displacement. The bearings and housing still move by the stated amount."]]),
     ]
   },
 ] satisfies RecallPair[]

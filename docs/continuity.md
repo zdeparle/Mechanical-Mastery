@@ -34,6 +34,12 @@ Run `node --import tsx scripts/check-reading-upgrade.ts /path/to/previous/dist d
 
 The [preview check](../scripts/preview-smoke.mjs) follows the same notes into a second browser. Use `--local --account` for the full local rehearsal or `--local --signed-only` to isolate account behavior in fresh profiles. Each run checks deletion and guest access. No shared preview link belongs in a command argument or report.
 
+## Returning to earlier practice
+
+The prerequisite check and scheduled exercise each keep both questions together by edition. Changing either prompt or its marking rules preserves the previous pair. The earlier question can still show a saved draft, confidence, hint or response. A new reference or a diagram that restates the same givens leaves the original mark intact.
+
+Run [the return rehearsal](../scripts/check-return-upgrade.ts) against the previous and current build folders. It keeps the earlier series question open while another tab submits the revised one. On reopening the old tab, the learner can still change the old draft without moving that edit into the new record. After disconnecting, reopen both questions and confirm that the new nine-term argument and the older estimate still have separate histories. The same rehearsal checks that a design refresher opens its heat-transfer reference only after the new response.
+
 ## Returning to a design review
 
 Each saved project has its own notes and bookmarks, separate from the current draft. A paused comparison keeps both submission identifiers even when two designs use the same settings. If the linked review is unavailable, open the project from the shelf. The broken link leaves the previous resume point intact.

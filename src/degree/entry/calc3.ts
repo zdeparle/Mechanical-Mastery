@@ -1,3 +1,5 @@
+import figuresE2 from '../figures/returns/calc3/E2'
+import figuresE3 from '../figures/returns/calc3/E3'
 import {withWords} from '../unitWords'
 import {reported} from '../discrete'
 import {decide, numerical, text} from '../instruction'
@@ -34,6 +36,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Use polar angles and sector area',
     repair: {
       title: 'Build a thin wedge from a fraction of a disk',
@@ -63,6 +66,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Weight position by distributed mass',
     repair: {
       title: 'Keep the first moment and the total mass separate',

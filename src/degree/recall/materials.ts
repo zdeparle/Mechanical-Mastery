@@ -1,3 +1,13 @@
+import figures02 from '../figures/returns/materials/02'
+import figures03 from '../figures/returns/materials/03'
+import figures04 from '../figures/returns/materials/04'
+import figures05 from '../figures/returns/materials/05'
+import figures07 from '../figures/returns/materials/07'
+import figures08 from '../figures/returns/materials/08'
+import figures09 from '../figures/returns/materials/09'
+import figures11 from '../figures/returns/materials/11'
+import figures13 from '../figures/returns/materials/13'
+import figures14 from '../figures/returns/materials/14'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -13,25 +23,32 @@ export default [
           text("The elastic extension is FL/(EA). The same extension at the same load and length fixes EA."),
           text("The minimum area ratio B/A is 1/2. The mass ratio is 1.5 × 1/2 = 0.75."),
         ], "Under a stress limit alone, the ranking would instead depend on allowable stress and density."),
-      numerical("A uniform tie 800 mm long carries 9 kN. Its elastic modulus is 120 GPa and its permitted tensile stress is 150 MPa. Extension must stay within 0.60 mm. Ignoring joints and local concentrations, find the smallest area meeting both criteria.",
-        "Area", "mm²", 100, .01,
+      {...numerical("A uniform linearly elastic tie 800 mm long carries 9 kN. Its elastic modulus is 120 GPa and its permitted tensile stress is 150 MPa. Extension must stay within 0.60 mm. Ignoring joints and local concentrations, find the smallest area meeting both criteria.",
+        "Area", "mm²", 100, 0,
         "Calculate separate lower bounds from stress and elongation.", [
           text("Stress requires 9000/150 = 60 mm². For extension, use E = 120,000 N/mm² in FL/(EA)."),
           text("The extension limit requires 9000 × 800/(120000 × 0.60) = 100 mm². The larger lower bound governs."),
-        ], "At 100 mm² the stress is 90 MPa. Its elastic strain of 0.00075 gives exactly 0.60 mm extension.",
-        [[60, "This meets the stress criterion alone. Its elastic extension would be 1.0 mm."]]),
+        ],
+        "At 100 mm² the stress is 90 MPa. Its elastic strain of 0.00075 gives exactly 0.60 mm extension.",
+        [[60, "This meets the stress criterion alone. Its elastic extension would be 1.0 mm."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The extension would exceed its allowance. Use the larger of the two lower bounds after expressing the modulus in N/mm².",
+          above:"This is more material than needed under both checks. Reduce the area until the first constraint just becomes active.",
+        }},
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:4, objective:"Connect the measured scattering angle to plane spacing using the correct half-angle.",
     checks:[
-      numerical("A first-order diffraction peak occurs at a detector reading of 2θ = 60°. The incident wavelength is 0.160 nm. Find the spacing of the reflecting planes.",
-        "Plane spacing", "nm", .16, .0001,
-        "Which angle is between the beam and the lattice planes?", [
-          text("The beam makes θ = 30° with the planes. First-order constructive interference requires 2d sin θ = λ."),
-          text("Since 2 sin 30° = 1, the spacing equals the wavelength, 0.160 nm."),
-        ], "Substitution gives a one-wavelength path difference for adjacent planes.",
-        [[.16/Math.sqrt(3), "Using 60° directly treats the measured scattering angle as the angle to the planes."]]),
+      numerical("A second-order reflection from one family of crystal planes occurs at a detector reading 2θ = 90°. The incident wavelength is 0.140 nm. What is the spacing of this family of planes?",
+        "Plane spacing", "nm", 0.19798989873223333, 0.0001,
+        "The instrument reports twice the angle to the planes. The path difference for this peak is two wavelengths.", [
+          text("The angle to the planes is 45°. The second-order Bragg condition is 2d sin 45° = 2 × 0.140 nm."),
+          text("Thus d = 0.140/sin 45° ≈ 0.1980 nm."),
+        ],
+        "Substitution gives a path difference of 0.280 nm. A third-order peak for this same spacing would require a sine greater than one.",
+        [[0.14, "This uses the full detector angle in the sine. The beam meets the planes at half that angle."]]),
       decide("A crystal expands uniformly. An instrument tracks the same plane family and diffraction order at constant wavelength. Which way does its peak move on the usual 2θ scale, with 0° < θ < 90°?", [
           ["Toward larger angles","A larger angle would increase the path difference already increased by expansion."],
           ["Toward smaller angles","The sine must decrease as the spacing grows to keep the path difference fixed."],
@@ -43,15 +60,17 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:4, objective:"Count shared grain-boundary area once and distinguish its density from the number of grains.",
     checks:[
-      numerical("A periodic microstructure is modeled as identical cubic grains of edge 20 µm with negligible interface thickness. Counting every internal boundary once, what grain-boundary area per unit volume does this model predict in inverse meters?",
-        "Boundary area density", "m⁻¹", 150000, 1,
-        "A face between identical grains appears in the area count of both grains.", [
-          text("A cube has six faces. Sharing each face leaves three face areas per grain, or 3d²."),
-          text("Divide by d³ to obtain 3/d. At 20 × 10⁻⁶ m the result is 150,000 m⁻¹."),
-        ], "Area per volume has the dimension of inverse length. Smaller cubes must increase this density.",
-        [[300000, "Six faces per cube counts each interior boundary twice. Each of the two grains owns half the shared face."]]),
+      numerical("Model a periodic grain structure by identical aligned rectangular blocks 20 μm by 40 μm by 50 μm. Adjacent blocks share entire faces. Count each internal interface once. What is the boundary area per unit specimen volume in inverse meters?",
+        "Interface area density", "m⁻¹", 95000, 1,
+        "Count three different pairs of opposite faces. How much of a face belongs to each adjacent block?", [
+          text("The six shared faces contribute one face of each size per grain. The area is 20 × 40 + 40 × 50 + 50 × 20 = 3800 μm²."),
+          text("The grain volume is 40,000 μm³. Dividing gives 0.095 per micrometer, or 95,000 m⁻¹."),
+        ],
+        "Count boundary planes along one meter in each direction. The three families contribute 50,000, 25,000 and 20,000 m⁻¹.",
+        [[190000, "This counts every face for both neighboring grains. Split each face equally before summing."]]),
       decide("At fixed bulk volume a periodic cubic-grain model changes from edge 30 µm to 10 µm. How does the unique grain-boundary area per volume change?", [
           ["It increases by a factor of 27.","That counts the extra grains without allowing for the smaller individual faces."],
           ["It increases by a factor of nine.","Individual face areas shrink to one ninth, but the number of grains rises by 27."],
@@ -63,6 +82,7 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:2, objective:"Resolve uniaxial stress onto a valid slip direction and identify the first system to reach its critical shear.",
     checks:[
       decide("Two candidate slip systems in a crystal have the same positive critical resolved shear stress. Their absolute Schmid factors for one tensile direction are 0.22 and 0.44. Which activates first as tensile load increases?", [
@@ -73,19 +93,20 @@ export default [
           text("Resolved shear magnitude is the axial stress times the absolute Schmid factor."),
           text("The 0.44 system reaches a common shear threshold with half the axial stress of the 0.22 system."),
         ], "A system with zero factor would never reach a positive threshold under this load orientation alone."),
-      numerical("For a valid slip system under uniaxial tension, the loading direction makes 60° with the slip-plane normal and 45° with the slip direction. The critical resolved shear stress is 50 MPa. Find the applied tensile stress at first activation of this system.",
+      numerical("For a valid slip system under uniaxial tension, the loading direction makes 60° with the slip-plane normal and 45° with the slip direction. The critical resolved shear stress is 50 MPa. Estimate the uniform axial stress at which this system would activate, assuming its orientation remains fixed.",
         "Activation stress", "MPa", 100*Math.SQRT2, .05,
         "The two specified angles apply to different projections.", [
           text("The Schmid factor is cos 60° cos 45° ≈ 0.3536. The tensile stress times this factor must reach 50 MPa."),
           text("Dividing gives about 141.42 MPa. Other possible systems have not been assessed."),
-        ], "The factor is below the uniaxial maximum of 0.5. An axial threshold above 100 MPa is therefore consistent.",
+        ], "The exact threshold in this model is 100√2 MPa. Below it the projection falls short of 50 MPa. Rounding the onset to 141.42 MPa slightly understates the required stress.",
         [[100, "This would use the maximum possible Schmid factor of 0.5. The specified orientation gives a smaller projection."]]),
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:2, objective:"Compare diffusion depths at a fixed concentration threshold using the product of diffusivity and time.",
     checks:[
-      numerical("In a constant-surface-concentration half-space test a threshold is reached at 0.45 mm after 4 h. A second condition doubles the uniform diffusivity. Initial and surface concentrations stay the same. How long under the second condition reaches that same threshold at 1.35 mm?",
+      numerical("In a one-dimensional half-space test with uniform initial concentration, fixed surface concentration and constant diffusivity, a threshold is reached at 0.45 mm after 4 h. A second condition doubles the uniform diffusivity. Initial and surface concentrations stay the same. How long under the second condition reaches that same threshold at 1.35 mm?",
         "Time", "h", 18, .005,
         "For a fixed threshold, depth divided by the square root of diffusivity times time is constant.", [
           text("The new depth is three times the old depth. The product Dt must therefore increase ninefold."),
@@ -123,26 +144,30 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:4, objective:"Read the depth of a hardness threshold separately from the peak hardness.",
     checks:[
-      numerical("An idealized end-quench record decreases monotonically. Hardness is 51 HRC at 12 mm from the quenched end and 39 HRC at 30 mm. Using a straight segment between those readings, at what distance does it reach 43 HRC?",
-        "Distance", "mm", 24, .005,
-        "Find what fraction of the hardness drop has occurred.", [
-          text("The requested drop is 51 − 43 = 8 out of a total 12 HRC. This is two thirds of the segment."),
-          text("Advance two thirds of 18 mm from the 12 mm station. The crossing lies at 24 mm."),
-        ], "Only 4 HRC remains to the far endpoint, corresponding to 6 mm of the fitted segment.",
-        [[12, "The crossing is 12 mm beyond the first reading. The coordinate is measured from the quenched end."]]),
-      decide("Two steels in comparable end-quench tests have strictly decreasing hardness profiles. At the cooled end A reads 60 HRC and B reads 56 HRC. A reaches 40 HRC at 10 mm and B at 24 mm. Which claim is supported?", [
-          ["B retains at least 40 HRC farther from the cooled end.","The threshold crossing lies farther along B’s specimen despite its lower peak."],
-          ["A has the greater hardenability by this threshold.","The higher end hardness does not establish retention during slower cooling."],
-          ["B must give a 24 mm hardened depth in any finished shaft.","A distance on this test bar does not transfer directly to an arbitrary geometry and cooling history."],
-        ], 0, "Which observation reflects hardness retained as cooling becomes less severe?", [
-          text("The two end readings compare peak hardness under the fastest cooling. The 40 HRC crossing compares how far a chosen threshold persists."),
-          text("B’s crossing at 24 mm supports greater hardenability by this measure. A finished section requires its own cooling analysis."),
-        ], "Between 10 and 24 mm the records place B at or above the threshold after A has crossed it."),
+      numerical("An 80 mm test bar is quenched at one end. A reading 11 mm from that end gives 51 HRC. A second reading 45 mm from the opposite end gives 39 HRC. Fit a straight line between the readings. At what distance from the quenched end does that line reach 43 HRC?",
+        "Distance", "mm", 27, 0.005,
+        "Locate both readings on one axis starting at the quenched end. Then interpolate the drop in hardness.", [
+          text("The second station lies at 80 − 45 = 35 mm. Hardness falls by 12 HRC across the 24 mm interval from 11 to 35 mm."),
+          text("Reaching 43 HRC requires a drop of 8 HRC, two thirds of the total. Advance 16 mm from the first reading to reach 27 mm."),
+        ],
+        "There are 8 mm left to the second reading. At a drop of 0.5 HRC/mm the remaining hardness change is 4 HRC, bringing 43 down to 39.",
+        [[16, "This is the distance traveled from the first reading. Report the coordinate from the quenched end."]]),
+      decide("Two matched end-quench tests give continuous, strictly decreasing hardness profiles. Steel A reads 60 HRC at the cooled end and 40 HRC at 10 mm. Steel B reads 56 HRC at the cooled end and 35 HRC at 24 mm. No interpolation law is given. What follows about the distances to 40 HRC?", [
+          ["The ranking at 40 HRC is undetermined.", "Steel B crosses 40 HRC somewhere before 24 mm. The readings do not place this crossing relative to 10 mm."],
+          ["Steel A must retain 40 HRC farther.", "The higher cooled-end hardness gives no bound on how quickly B falls to 40 HRC."],
+          ["Steel B must retain 40 HRC farther.", "The longer reported distance for B uses a lower final hardness. A comparison requires the same threshold."],
+        ], 0, "Consider two strictly falling profiles for B. Could they pass on opposite sides of 40 HRC at 10 mm?", [
+          text("Steel A reaches 40 HRC at 10 mm. For B only the interval from 0 to 24 mm brackets that threshold."),
+          text("At 10 mm B could read 38 HRC or 45 HRC. Both are between 56 and 35 HRC, so each admits a continuous, strictly decreasing profile through all its readings. The first would put B’s crossing earlier than A’s and the second later."),
+        ],
+        "One more reading of B at 10 mm would settle this ranking, including a possible tie. The actual crossing depth could need more readings."),
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:1, objective:"Remove machine compliance before estimating specimen strain and material modulus.",
     checks:[
       decide("A tensile machine’s frame stretches along with a uniform specimen. A student divides crosshead travel by the original specimen gauge length, ignoring frame compliance. Assume no slip and all travel is the sum of gauge extension and frame stretch. How is the elastic modulus estimate biased?", [
@@ -163,14 +188,15 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:2, objective:"Infer the critical crack size in a specified linear-elastic model and track its stress sensitivity.",
     checks:[
-      numerical("A classroom plate model uses K = Yσ√(πa) with a the edge crack depth, Y = 1.20 and remote tension 125 MPa. At what crack depth does the model reach K = 18 MPa·√m? Assume small-scale yielding and constant Y.",
+      numerical("A classroom plate model uses K = Yσ√(πa) with a the edge crack depth, Y = 1.20 and remote tension 125 MPa. Estimate the crack depth at which the model reaches K = 18 MPa·√m. Assume small-scale yielding and constant Y.",
         "Crack depth", "mm", 14.4/Math.PI, .005,
         "Divide by the stress factor before squaring, then convert the length unit.", [
           text("The ratio K/(Yσ) is 18/150 = 0.12 √m. Its square is πa, so a = 0.0144/π m."),
           text("This gives about 4.584 mm. It is a threshold within the given model, with no inspection or design margin included."),
-        ], "Substituting the calculated depth in meters recovers 18 MPa·√m.",
+        ], "Use 14.4/π mm as the reference depth. Smaller depths give K below the stated value. The rounded 4.584 mm lies slightly above the crossing.",
         [[14.4, "The squared ratio equals π times the crack depth. Divide by π before reporting the depth."]]),
       decide("In an ideal mode-I calculation, the geometry factor and toughness stay fixed. A change reduces remote tensile stress to 80% of its former value. What factor multiplies the modeled critical crack size?", [
           ["0.64","This uses the square of the stress ratio in the wrong direction."],
@@ -193,16 +219,18 @@ export default [
           text("Each block contributes its own count divided by its own fixed reference life."),
           text("Addition gives the same result in either order. Interactions that change crack closure or later response would need further evidence."),
         ], "A zero-count block contributes zero wherever it appears."),
-      numerical("A teaching model accumulates damage linearly. A prior block consumed 18,000 cycles of a 90,000-cycle reference life. The next block’s reference life is 250,000 cycles. How many cycles of the next block bring the model’s total damage index to 0.50?",
-        "Cycles in next block", "load cycles", 75000, .5,
+      {...numerical("A teaching model accumulates damage linearly. A prior block consumed 18,000 cycles of a 90,000-cycle reference life. The next block’s reference life is 250,000 cycles. How many complete load cycles in the next block bring the model’s total damage index exactly to 0.50?",
+        "Cycles in next block", "load cycles", 75000, 0,
         "Subtract the life fraction already consumed from the target index.", [
           text("The first block contributes 18,000/90,000 = 0.20. The second must add 0.30."),
           text("At 250,000 cycles per unit index, 0.30 corresponds to 75,000 cycles."),
-        ], "The sum is 0.20 + 0.30 = 0.50. This index is not a measured probability of failure.",
-        [[125000, "This assigns the entire target to the second block, overlooking the prior 0.20 contribution."]]),
+        ],
+        "The combined index is 0.50. One cycle less gives 0.499996 and one more gives 0.500004. This index does not measure a probability of failure.",
+        [[125000, "This assigns the entire target to the second block, overlooking the prior 0.20 contribution."]]),discrete:{"count": ["cycle", "cycles", "load cycle", "load cycles", "complete cycles", "complete load cycles"]}},
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:2, objective:"Distinguish stress relaxation at fixed strain from creep under sustained stress in a Maxwell model.",
     checks:[
       numerical("An ideal Maxwell spring and dashpot in series have E = 400 MPa and viscosity η = 1200 MPa·s. After a rapid strain step, the total strain stays fixed. The initial stress is 12 MPa. What stress remains 6 s later?",
@@ -225,7 +253,7 @@ export default [
   {
     week:"12", anchor:1, objective:"Compare a polymer relaxation time with the duration of a measurement before transferring stiffness data.",
     checks:[
-      decide("A polymer mode has a relaxation time of 2 s at a fixed temperature. A displacement is imposed quickly and then held. Which comparison of this mode’s stress contribution after 0.02 s and after 20 s is justified for exponential relaxation?", [
+      decide("At the start of a fixed-strain hold, a polymer mode contributes positive tensile stress. Its relaxation is exponential with time constant 2 s. Temperature remains fixed. How does this mode contribute after 0.02 s and after 20 s?", [
           ["It contributes equally because the imposed strain is the same.","Relaxation changes stress under a fixed imposed strain."],
           ["It contributes more at 20 s because the hold is longer.","The stored stress contribution decreases during the hold."],
           ["It contributes much more at 0.02 s.","The first hold spans only 0.01 relaxation times. The second spans ten."],
@@ -233,16 +261,18 @@ export default [
           text("An exponential contribution retains a fraction exp(−t/τ). The two fractions are about 0.990 and 0.000045."),
           text("The early reading captures nearly the full mode stiffness, while the late reading sees very little of that mode."),
         ], "Other modes or a long-time elastic contribution may still support stress after this one relaxes."),
-      numerical("One polymer relaxation mode has time constant 0.18 s. A manufacturing step lasts 45 ms at the same temperature. Find the ratio of relaxation time to process duration, with relaxation time in the numerator.",
-        "Time ratio", "", 4, .001,
-        "Convert both times to milliseconds.", [
-          text("The mode takes 180 ms for one relaxation time. The process lasts 45 ms."),
-          text("Dividing 180 by 45 gives four. The operation ends before one full relaxation time has passed."),
-        ], "A process lasting 180 ms would have ratio one. A shorter operation gives a larger ratio.",
-        [[.25, "This is process duration divided by relaxation time. The requested ordering is the reciprocal."]]),
+      numerical("A polymer mode has relaxation time 0.33 s at the test temperature. A platen advances 8 mm at a uniform 160 mm/s and then stays in place for 60 ms. Using the entire interval from the start of travel through the end of the hold, find the ratio of relaxation time to process duration.",
+        "Time ratio", "", 3, 0.001,
+        "Build a clock for the entire operation before forming the ratio. The hold matters even though the platen is stationary.", [
+          text("Travel takes 8/160 = 0.050 s. Add the 0.060 s hold for a process duration of 0.110 s."),
+          text("The requested ratio is 0.33/0.110 = 3. The operation lasts one third of a relaxation time."),
+        ],
+        "Three successive intervals of the same duration would fill 0.33 s. This time ratio alone does not determine stress during the moving portion.",
+        [[6.6, "This uses travel time alone. Relaxation can continue during the hold."]]),
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:2, objective:"Choose the correct stiffness average for a bonded composite with common strain.",
     checks:[
       numerical("A straight bar contains two continuous, perfectly bonded materials loaded along their common length. Material A occupies 40% of the cross section and has E = 150 GPa. The remainder has E = 10 GPa. Under common axial strain, find the effective axial modulus.",
@@ -263,15 +293,17 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Include joint compliance and verify the displacement budget at assembly level.",
     checks:[
-      numerical("An elastic support tie has length 600 mm, modulus 100 GPa and area 120 mm². At 4 kN its connections add a measured 0.070 mm of motion in series. What is the modeled total displacement along the load?",
-        "Total displacement", "mm", .27, .0005,
-        "Keep joint motion separate from extension of the straight gauge section.", [
-          text("The axial stiffness of the tie is 100,000 × 120/600 = 20,000 N/mm. It extends by 4000/20000 = 0.200 mm."),
-          text("The series motion is 0.200 + 0.070 = 0.270 mm. A component-only calculation would underpredict the system displacement."),
-        ], "The combined stiffness is about 14.8 kN/mm, lower than the straight tie stiffness as required by the extra compliance.",
-        [[.2, "This accounts for the tie alone. The connection displacement appears in the same load path."]]),
+      numerical("A support uses a uniform tie of area 100 mm² and modulus 100 GPa. Under a tensile load of 3 kN a test assembly with a 400 mm tie extends 0.180 mm including both joints. Replace the tie by one 900 mm long with the same modulus and area. The load is unchanged and each joint retains its previous displacement. In linear axial elasticity, find the total displacement of the new assembly.",
+        "Total extension", "mm", 0.33, 0.0005,
+        "At fixed force the additional extension comes only from the added tie length. The two joints do not get longer.", [
+          text("The uniform tie strain is 3000/(100 × 100,000) = 0.00030. Its original extension was 0.120 mm, leaving 0.060 mm for both joints."),
+          text("The new tie extends 900 × 0.00030 = 0.270 mm. Including both joints gives 0.270 + 0.060 = 0.330 mm."),
+        ],
+        "The extra 500 mm of material adds 0.150 mm. Adding this increment to the measured 0.180 mm gives the same result.",
+        [[0.405, "This scales the entire original extension by the length ratio. At the same load only the tie extension scales that way."]]),
       decide("A lightweight tie must keep the complete attachment motion below 0.10 mm at a stated load. Its joints alone move 0.12 mm in the load direction at that load. Joint behavior stays unchanged with tie sizing. Which response is defensible?", [
           ["Increase tie area until the total motion is below 0.10 mm.","Even a perfectly rigid tie would leave 0.12 mm of joint motion."],
           ["Revisit the joints or load path before selecting a new tie.","The joint contribution already exceeds the full assembly limit."],

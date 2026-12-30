@@ -19,6 +19,15 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Which measurement would settle it?',
+    changes:[
+      ['/courses/capstone1/readiness?skill=2#check','Can one probe rule out a hot spot?','A flash of light heats one small patch. Choose a measurement, then follow the heat transfer reading back to the design problem.'],
+      ['/courses/machine/readiness?skill=2#check','How much wall can disappear?','A bore can grow and its center can move. Use the drawing to find the largest loss of wall thickness.'],
+      ['/courses/aero/readiness?skill=3#check','Three taps across a strip','The taps are unevenly spaced. Use the pressure between each pair and the loaded width to find the force on the whole strip.'],
+      ['/courses/capstone2/readiness?skill=2#check','Which timestamp matters?','The carriage keeps moving after the sample arrives. Find the correction the controller needs when it finally uses the reading.']
+    ]
+  },
+  {
     title:'When does rounding change the decision?',
     changes:[
       ['/courses/capstone2/review#week-08','Recenter a scanner after twelve runs','Choose one correction for all twelve readings. Then test whether it could bring both extremes within the same tolerance.'],

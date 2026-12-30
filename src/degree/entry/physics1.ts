@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/physics1/E1'
+import figuresE2 from '../figures/returns/physics1/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Read velocity from a position record',
     repair: {
       title: 'Compare a chord with a tangent',
@@ -32,6 +35,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Resolve a direction into signed components',
     repair: {
       title: 'Name the axis that touches the angle',
@@ -73,7 +77,7 @@ export default [
       ]
     },
     checks: [
-      numerical('A sled travels to the right on a straight horizontal track at a steady 1.4 m/s. The only horizontal forces are a tow, 18 N of drag and 7 N of sliding resistance. Use net force = mass × acceleration. How large is the tow?',
+      numerical('A sled travels to the right on a straight horizontal track at a steady 1.4 m/s. The only horizontal forces are a horizontal tow, 18 N of drag and 7 N of sliding resistance. Use net force = mass × acceleration. How large is the tow?',
         'Tow force', 'N', 25, 0.01, 'Both resistances oppose the same motion.',
         [text('Neither speed nor direction changes. The horizontal acceleration is zero.'),
          text('Taking right as positive gives T − 18 − 7 = 0 in newtons, so T = 25 N.')],

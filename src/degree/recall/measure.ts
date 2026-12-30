@@ -1,3 +1,6 @@
+import figures05 from '../figures/returns/measure/05'
+import figures08 from '../figures/returns/measure/08'
+import figures09 from '../figures/returns/measure/09'
 import {reported} from '../discrete'
 import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
@@ -29,12 +32,12 @@ export default [
     checks:[
       decide("A slow force sweep gives the same output of 2.00 V at 48 N on loading and 53 N on unloading. Both branches are monotone. A stored trace contains just this voltage with no history. What force is uniquely supported?", [
           ["48 N, because loading comes first","Acquisition order supplies no evidence that the saved point was on the loading branch."],
-          ["50.5 N, the midpoint of the two values","The midpoint is an estimator with a modeling choice. Neither known branch gives that value at 2.00 V."],
+          ["50.5 N, the midpoint of the two values","The midpoint is a modeling choice. The reading does not select it over either calibrated force."],
           ["Neither force is uniquely identified","Two distinct branch inputs produce the same stored reading."],
         ], 2, "Invert each branch separately at the stored voltage.", [
           text("The rising calibration identifies 48 N and the falling calibration 53 N for the same indication."),
-          text("Without approach history or another discriminator, the voltage has two candidate forces. Averaging cannot recover the missing history."),
-        ], "A direction flag would resolve the ambiguity if these two calibrated branches fully describe the run."),
+          text("Without approach history or another discriminator, the voltage has at least two candidate forces. Averaging cannot recover the missing history."),
+        ], "A direction flag would distinguish these two readings. A unique inverse on that branch also requires the voltage to identify just one force there."),
       numerical("A transducer reads 0.030F + 0.10 V under increasing force and 0.030F + 0.16 V under decreasing force, with F in newtons. A 1.66 V reading is known to be on the decreasing branch. Find the indicated force from the correct inverse.",
         "Force", "N", 50, .005,
         "Choose the intercept for the direction used in this run.", [
@@ -85,16 +88,17 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:4, objective:"Translate sampling skew into a signed phase error and separate it from true sensor lag.",
     checks:[
-      numerical("Two channels receive the same 250 Hz cosine. A samples at the displayed time. B samples 80 µs later but is assigned the same displayed time. Under the convention cos(ωt + φ), what apparent phase of B relative to A results solely from this skew?",
+      numerical("Two channels receive the same 250 Hz cosine. A samples at the displayed time. B samples 80 µs later but is assigned the same displayed time. Under the convention cos(ωt + φ), what phase of B relative to A results solely from this skew? Report the angle between −180° and +180°.",
         "Apparent phase", "°", 7.2, .005,
         "Write B’s value at its actual sample time t + Δt.", [
           text("The later sample gives cos(ωt + ωΔt), so B appears advanced under the displayed timestamps."),
           text("The fraction of a cycle is 250 × 80 × 10⁻⁶ = 0.020. Multiplying by 360° gives +7.20°."),
         ], "A 4 ms period divided into fifty equal offsets gives 80 µs per step, matching one fiftieth of a turn.",
         [[-7.2, "A true waveform delay relative to the same clock would give a negative phase. B instead samples farther ahead on the same waveform."]]),
-      decide("A dual-channel recorder has a fixed timing skew. A measured phase mismatch is small at both test frequencies and no phase wrapping occurs. If skew is its only cause, how should the mismatch magnitude change when frequency triples?", [
+      decide("A dual-channel recorder has a fixed nonzero timing skew. A measured phase mismatch is small at both test frequencies and no phase wrapping occurs. If skew is its only cause, how should the mismatch magnitude change when frequency triples?", [
           ["It triples.","A fixed delay occupies three times the fraction of a cycle."],
           ["It stays constant.","A fixed time offset and a fixed phase angle are different across frequencies."],
           ["It falls to one third.","The period shortens, so a fixed offset occupies a larger fraction of the cycle."],
@@ -145,9 +149,10 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:4, objective:"Use opposing strain-grid orientations to separate shear from a common normal strain contribution.",
     checks:[
-      decide("Two matched strain grids at +45° and −45° on a shaft experience torsion and a uniform temperature-induced apparent strain. Each grid has the same thermal sensitivity. Which operation isolates signed engineering shear for small strains?", [
+      decide("Two matched grids sense the same patch of a shaft in torsion. Their angles are +45° and −45°, measured from local x toward y. A uniform temperature change adds a common apparent strain. Which operation recovers the signed engineering shear γxy at small strains?", [
           ["Subtract the −45° reading from the +45° reading.","The common offset cancels and the opposite half-shear terms add."],
           ["Average the two readings.","The shear terms cancel in the mean and leave the common contribution."],
           ["Double the +45° reading alone.","A single doubled reading keeps twice the common thermal offset."],
@@ -165,6 +170,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:4, objective:"Balance competing thermal paths to distinguish sensor temperature from the intended measurand.",
     checks:[
       numerical("A passive temperature bead has conductance 0.18 W/K to a hot surface and 0.02 W/K to surrounding air at 20 °C. It reads 74 °C at steady state. Neglect radiation and self-heating. Estimate the actual surface temperature.",
@@ -187,7 +193,7 @@ export default [
   {
     week:"10", anchor:4, objective:"Correct a differential-pressure offset before converting to flow and recognize weak signals near zero.",
     checks:[
-      decide("A forward-flow meter uses Q = K√Δp for nonnegative true pressure difference. A positive zero offset remains in the pressure signal. Where is its relative effect on inferred flow greatest for positive true flow?", [
+      decide("A forward-flow meter uses Q = K√Δp for nonnegative true pressure difference. A positive zero offset remains in the pressure signal. A test covers five distinct positive true flows with this fixed offset and positive K. Where does the flow estimate have the largest relative error?", [
           ["At the highest flow, where the raw pressure is largest","A fixed offset becomes small compared with the true differential at high flow."],
           ["The same percentage at every flow","An additive differential-pressure bias does not act as a constant multiplicative gain."],
           ["At the smallest flow, where the offset can dominate","The relative error depends on offset divided by true differential pressure."],
@@ -207,13 +213,14 @@ export default [
   {
     week:"11", anchor:5, objective:"Trace a constant acceleration error through velocity and displacement reconstruction.",
     checks:[
-      numerical("A motion recorder integrates acceleration twice with exact zero initial position and velocity. A stationary test gives a constant acceleration bias of −0.003 m/s². If uncorrected, what signed position error appears after 8 s? Report reconstructed minus true position.",
-        "Position error", "mm", -96, .05,
-        "The velocity error starts at zero and grows linearly.", [
-          text("After 8 s the velocity error is −0.024 m/s. Its average over that interval is −0.012 m/s."),
-          text("Multiply by 8 s to obtain −0.096 m, or −96 mm."),
-        ], "Halving the test duration would reduce this position error by a factor of four.",
-        [[-192, "Multiplying the final velocity error by all eight seconds overstates the drift. The error grew from zero."]]),
+      numerical("A recorder reconstructs position from acceleration. At the start its position is correct but its velocity is 5 mm/s too high. Its acceleration reading has a constant bias of −3 mm/s² throughout the next 6 s. Assume exact integration and no other errors. Find the signed final position error, reconstructed minus true.",
+        "Position error", "mm", -24, 0.005,
+        "Start with the initial error in velocity. Does that error keep the same sign for all six seconds?", [
+          text("The velocity error starts at +5 mm/s and ends at 5 − 3 × 6 = −13 mm/s. The motion of the object itself cancels in the error equation."),
+          text("This linear velocity error averages (5 − 13)/2 = −4 mm/s. Its area over 6 s is −24 mm."),
+        ],
+        "The initial-velocity contribution is +30 mm. The acceleration bias contributes −3 × 6²/2 = −54 mm. Their sum is −24 mm.",
+        [[-54, "That drift comes from acceleration bias alone. Include the initial velocity error for the entire interval."]]),
       decide("A reconstructed displacement differs from a trusted reference by +1 mm at 1 s, +4 mm at 2 s and +9 mm at 3 s. Both start at the same position. Under a single constant-error model, which source matches all three differences?", [
           ["A constant positive acceleration bias","Two integrations of a constant give a quadratic position error with correct initial velocity."],
           ["A constant positive initial velocity error alone","That error would give position differences in the ratio 1 to 2 to 3."],
@@ -235,13 +242,18 @@ export default [
           text("The limits describe expected variation when reading the check artifact under the established process."),
           text("A routine block reading supports continuity of that check. It does not convert a product tolerance into a control limit or settle a product decision."),
         ], "A process may be statistically stable and still produce parts outside their specifications."),
-      numerical("A check gauge’s historical mean on a fixed artifact is 15.002 mm with individual-reading standard deviation 0.003 mm. Independent groups of four readings are averaged. Using known parameters, what is the upper three-standard-error control limit for each group mean?",
-        "Upper limit", "mm", 15.0065, .00005,
+      {...numerical("A check gauge’s historical mean on a fixed artifact is 15.002 mm with individual-reading standard deviation 0.003 mm. Readings are independent, with that same mean and standard deviation. The chart follows averages of four readings. Using known parameters, what is the upper three-standard-error control limit for each group mean?",
+        "Upper limit", "mm", 15.0065, 0,
         "The chart follows averages of four independent readings.", [
           text("The subgroup standard error is 0.003/√4 = 0.0015 mm."),
           text("Add three standard errors to the historical center. The upper limit is 15.002 + 0.0045 = 15.0065 mm."),
-        ], "An individual chart would be wider. Neither chart directly supplies a drawing tolerance.",
-        [[15.011, "This uses three individual-reading standard deviations instead of the spread of a four-reading mean."]]),
+        ],
+        "An individual chart would be wider. Neither chart directly supplies a drawing tolerance.",
+        [[15.011, "This uses three individual-reading standard deviations instead of the spread of a four-reading mean."]]),context:"length limit",
+        limitFeedback:{
+          below:"This places the upper line too low and can flag groups the chart rule would retain. Start at the historical center and add three standard errors of the mean.",
+          above:"This places the upper line too high and can hide a signal. Reduce the individual spread to the spread of a group mean before adding the allowance.",
+        }},
     ]
   },
   {
@@ -250,7 +262,7 @@ export default [
       numerical("Three independent days each receive both randomized settings A and B. The day means in watts are (A, B) = (70, 74), (90, 87), (56, 61). Each day is to receive equal weight. Find the estimated mean effect B minus A across blocks.",
         "Mean effect", "W", 2, .005,
         "Use signed differences within each day.", [
-          text("The three paired B minus A effects are +4, −3 and +5 W. The second day favors A."),
+          text("The three paired B minus A effects are +4, −3 and +5 W. Only on the second day is B lower than A."),
           text("The average is (4 − 3 + 5)/3 = +2 W. The result describes these blocks and does not establish significance."),
         ], "The B totals exceed the A totals by 6 W across three equally weighted days.",
         [[4, "Averaging absolute differences discards the reversal on day two. Keep the signs for a treatment contrast."]]),
@@ -267,21 +279,27 @@ export default [
   {
     week:"14", anchor:4, objective:"Apply a lower uncertainty screen to measured pump performance and interpret its limits.",
     checks:[
-      decide("An independent pump test estimates efficiency at 82%. Its stated lower comparison value after subtracting the prescribed uncertainty allowance is 77%. The review requires that lower value to reach 80%. What follows?", [
-          ["Accept the test because the estimate exceeds 80%.","The requirement explicitly applies to the lower comparison value."],
-          ["The test does not establish compliance under this rule.","The lower value misses 80% despite a favorable point estimate."],
-          ["The true efficiency must be below 80%.","A failed acceptance screen leaves the true value uncertain."],
-        ], 1, "Distinguish the measured point estimate, the review statistic and the unobserved true value.", [
-          text("The test estimates 82% but the prescribed allowance reduces the value used for acceptance to 77%."),
-          text("That misses the threshold by three percentage points. The result does not establish compliance and does not prove a true performance shortfall."),
-        ], "A more precise independent measurement might change the decision if it narrowed the allowance while keeping a similar central estimate."),
-      numerical("In an independent pump trial the hydraulic output is 4.80 kW and shaft input is 6.00 kW. The reported standard uncertainty of efficiency is 0.018 in absolute fraction units. The review uses measured efficiency minus twice this uncertainty. What lower value should it compare to the requirement, expressed as a percentage?",
-        "Lower comparison value", "%", 76.4, .005,
+      decide("A pump qualifies at a test point when the measured efficiency minus twice its standard uncertainty reaches at least 80%. At point A the estimate is 85% with uncertainty 3 percentage points. At point B it is 84% with uncertainty 2 percentage points. Apply the rule independently at each point. Which points qualify?", [
+          ["A only", "The higher estimate also has a larger uncertainty. The rule uses a lower comparison value."],
+          ["B only", "B reaches the inclusive cutoff. A falls below it after the larger deduction."],
+          ["Both A and B", "Both estimates exceed the requirement before the deductions. Compare again after subtracting two standard uncertainties."],
+        ], 1, "Keep the allowance in percentage points and pay attention to whether the rule allows equality.", [
+          text("At A the deduction is 6 percentage points, giving 85% − 6 percentage points = 79%. This misses the requirement."),
+          text("At B the deduction is 4 percentage points. The resulting 80% meets the inclusive requirement exactly."),
+        ],
+        "A has the higher measured efficiency but the lower comparison value. Neither outcome establishes an exact true efficiency."),
+      {...numerical("In an independent pump trial the hydraulic output is 4.80 kW and shaft input is 6.00 kW. The reported standard uncertainty of efficiency is 0.018 in absolute fraction units. The review uses measured efficiency minus twice this uncertainty. What lower value should it compare to the requirement, expressed as a percentage?",
+        "Lower comparison value", "%", 76.4, 0,
         "Find the measured efficiency before applying the stated subtraction.", [
           text("The measured ratio is 4.80/6.00 = 0.800. Twice the standard uncertainty is 0.036 in the same fraction units."),
           text("Subtract to obtain 0.764, or 76.4%. This is the review rule’s lower value. A confidence level would require a statistical model."),
-        ], "The reduction is 3.6 percentage points from the measured 80.0%.",
-        [[78.2, "This subtracts only one standard uncertainty. The procedure asks for twice that amount."]]),
+        ],
+        "The reduction is 3.6 percentage points from the measured 80.0%.",
+        [[78.2, "This subtracts only one standard uncertainty. The procedure asks for twice that amount."]]),context:"specified limit",
+        limitFeedback:{
+          below:"This sets the comparison too low. Check the measured efficiency first and deduct twice the stated fraction before converting to a percentage.",
+          above:"This gives the trial too much credit. Subtract the full two-standard-uncertainty allowance from the measured ratio, using the same fraction units for both.",
+        }},
     ]
   },
 ] satisfies RecallPair[]

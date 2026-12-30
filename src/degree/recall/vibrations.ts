@@ -1,9 +1,16 @@
+import figures01 from '../figures/returns/vibrations/01'
+import figures05 from '../figures/returns/vibrations/05'
+import figures06 from '../figures/returns/vibrations/06'
+import figures07 from '../figures/returns/vibrations/07'
+import figures11 from '../figures/returns/vibrations/11'
+import figures14 from '../figures/returns/vibrations/14'
 import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:2, objective:"Reflect mass and rotary inertia into the chosen displacement using squared velocity ratios.",
     checks:[
       numerical("A frictionless slider drives a solid flywheel through a taut inextensible belt with no slip. The belt speed equals slider speed. Flywheel inertia is 0.018 kg·m² about its fixed axis and the belt runs on a 60 mm radius hub. How much mass does the wheel alone add to the slider coordinate?",
@@ -66,7 +73,7 @@ export default [
   {
     week:"04", anchor:2, objective:"Separate the in-phase and quadrature parts of harmonic dynamic stiffness before inferring a physical coefficient.",
     checks:[
-      decide("A single viscous oscillator has sinusoidal direct forcing. At one positive frequency the displacement lags the force by exactly 90°. Stiffness, mass and damping are positive. Which relation must hold there?", [
+      decide("A single viscous oscillator is in steady response to sinusoidal direct forcing. At one positive frequency the displacement lags the force by exactly 90°. Stiffness, mass and damping are positive. Which relation must hold there?", [
           ["The force is opposite the velocity.","The velocity leads displacement by 90°, placing it in phase with this force."],
           ["The spring and damper force magnitudes match.","That requires another condition on damping. Quadrature alone cannot set this ratio."],
           ["The inertia and stiffness terms cancel.","The in-phase dynamic stiffness vanishes, leaving only the viscous term."],
@@ -84,6 +91,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:1, objective:"Recover mount travel from the phase-sensitive difference of mass and base motion.",
     checks:[
       decide("Two displacement probes share a reference and sign convention. The base and the instrument it supports both move sinusoidally at one frequency with the same 0.70 mm peak amplitude. Relative phase was lost. Which peak mount travel is consistent with the readings?", [
@@ -104,6 +112,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:4, objective:"Combine unbalance vectors in one plane before selecting a correction radius and mass.",
     checks:[
       numerical("An ideal thin rotor has two unbalances of 72 and 96 g·mm at right angles in the same plane. A single correction mass may be placed at any angle on a 40 mm radius circle in that plane. What mass cancels their resultant?",
@@ -124,6 +133,7 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:3, objective:"Track phase between brief disturbances to predict reinforcement or cancellation of free vibration.",
     checks:[
       numerical("A 2 kg undamped oscillator starts at rest at equilibrium. Its natural angular frequency is 40 rad/s. A rightward impulse of 0.60 N·s is followed half a natural period later by a leftward impulse of the same magnitude. Find the free displacement amplitude after both ideal impulses.",
@@ -133,7 +143,7 @@ export default [
           text("The leftward impulse adds another −0.30 m/s. From zero displacement the amplitude is 0.60/40 m = 15 mm."),
         ], "Two impulses with zero net applied impulse can still reinforce motion. The spring acts between them.",
         [[0, "Adding the two applied impulses alone leaves out the spring impulse during the half-cycle."]]),
-      decide("A flexible undamped instrument at rest receives two identical rightward impulses. Which positive separation leaves it at equilibrium with zero velocity immediately after the second impulse?", [
+      decide("A single undamped linear oscillator starts at rest at its unforced equilibrium and receives two identical nonzero rightward impulses. How soon can the second impulse stop the oscillator at equilibrium?", [
           ["One quarter period","The mass has its largest displacement then. An ideal impulse cannot remove displacement instantly."],
           ["One full period","The velocity has returned to its launch value. Another equal impulse doubles it."],
           ["One half period","The mass has returned to equilibrium with velocity opposite the second kick."],
@@ -166,27 +176,27 @@ export default [
   {
     week:"09", anchor:3, objective:"Use mass-weighted orthogonality to recover or test a missing mode-shape component.",
     checks:[
-      numerical("An undamped two-coordinate system has symmetric stiffness and diagonal masses 3 and 2 kg in that order. Distinct modes have displacement vectors (2, 1) and (1, b) in the same coordinates. What is the signed value of b?",
+      numerical("A linear undamped two-coordinate system has symmetric stiffness and a diagonal mass matrix with entries 3 and 2 kg in that order. Two modes at distinct natural frequencies have displacement vectors (2, 1) and (1, b) in the same coordinates. What is the signed value of b?",
         "Second component", "", -3, .002,
         "Multiply the coordinate products by their corresponding masses.", [
-          text("Distinct conservative modes have zero cross term in kinetic energy. With these masses the cross term is proportional to 3 × 2 × 1 + 2 × 1 × b."),
+          text("Modes of this symmetric system at distinct natural frequencies have zero mass-weighted inner product. With these masses the cross term is proportional to 3 × 2 × 1 + 2 × 1 × b."),
           text("Solving 6 + 2b = 0 gives b = −3."),
         ], "The second mode must have opposite signs to cancel the first coordinate’s positive contribution.",
         [[-2, "A plain dot product gives −2. Kinetic energy weights the two coordinates unequally."]]),
-      decide("Two undamped normal modes of a conservative structure have distinct frequencies. A colleague reverses the sign of every component of the first mode and multiplies the second by three. What happens to their mass-weighted cross product?", [
+      decide("Two real normal modes of a linear undamped conservative structure have distinct frequencies. A colleague reverses the sign of every component of the first mode and multiplies the second by three. What happens to their mass-weighted inner product?", [
           ["It stays zero.","Each scale factor multiplies the original zero cross term."],
           ["It becomes −3.","The scale factors multiply the inner product. Their product alone is not the result."],
           ["It stays zero only with equal point masses.","The physical mass matrix already defines the inner product, even for unequal masses."],
         ], 0, "Write the transformed inner product with both scalar factors outside it.", [
           text("Changing the sign of a whole shape changes its coordinate convention. Uniformly scaling the other changes its normalization."),
-          text("Both factors pass through the bilinear mass product. Its new value is −3 times zero."),
+          text("With mass matrix M, the original inner product uᵀMv is zero. The rescaled product (−u)ᵀM(3v) equals −3 times that same zero."),
         ], "Changing the sign of only one component would change the shape itself and would need a fresh check."),
     ]
   },
   {
     week:"10", anchor:2, objective:"Separate a mode’s participation in the forcing from its visibility in a combined measurement.",
     checks:[
-      decide("A mode of a linear, classically damped pair has displacement shape (2, −1). Both actuators use the same reference axis. Two synchronized drives apply forces F(t) and 2F(t) at the respective coordinates. An optical sensor sees only the first coordinate. Starting from rest, why can this mode be absent from the trace?", [
+      decide("A mode of a linear, classically damped pair has displacement shape (2, −1). Both actuators use the same reference axis. Two synchronized drives apply forces F(t) and 2F(t) at the respective coordinates. An optical sensor sees only the first coordinate. Starting from rest at the unforced equilibrium, why can this mode be absent from the trace?", [
           ["The first coordinate lies on a node.","A node would have zero motion in this shape. Its first component is 2."],
           ["The forces cancel in the modal coordinate.","The signed work contributions add to 2F − 2F = 0 even when the physical force sum is nonzero."],
           ["The sensor averages opposite motions.","This sensor observes only one coordinate. There is no averaging in the output."],
@@ -198,21 +208,27 @@ export default [
         "Weight on first probe", "", 2/3, .0005,
         "Use one common modal amplitude for all three displacements.", [
           text("For modal amplitude q the probe contributions are q, −2q and q. The logger therefore receives a coefficient w − 2(1 − w) on q."),
-          text("Set that coefficient to zero. The result is 3w = 2 and w = 2/3."),
+          text("Set that coefficient to zero. The result is 3w = 2 and w = 2/3 ≈ 0.6667."),
         ], "At q = 3 mm the weighted inputs are +2 and −2 mm. The third probe still reads 3 mm.",
         [[1/3, "One third belongs on the larger-magnitude second component. Putting it on the first leaves a nonzero negative coefficient."]]),
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:2, objective:"Check the force and stroke required for a tuned attachment to cancel primary motion.",
     checks:[
-      numerical("In an ideal undamped harmonic particular solution a tuned auxiliary mass holds the primary still. Its connecting spring has stiffness 7.5 kN/m. A symmetric travel stop allows 12 mm total peak-to-peak motion across that spring. What largest direct force amplitude can be canceled without exceeding this travel?",
-        "Peak applied force", "N", 45, .01,
+      {...numerical("In an ideal undamped harmonic particular solution a tuned auxiliary mass holds the primary still. Its connecting spring has stiffness 7.5 kN/m. A symmetric travel stop allows 12 mm total peak-to-peak motion across that spring. What largest direct force amplitude can be canceled without exceeding this travel?",
+        "Peak applied force", "N", 45, 0,
         "At zero primary displacement the spring must balance the applied force.", [
           text("A 12 mm peak-to-peak allowance gives a peak relative displacement of 6 mm. The spring must supply the entire harmonic reaction."),
           text("Multiply 7500 N/m by 0.006 m to obtain a peak of 45 N."),
-        ], "Doubling the allowed travel would double the cancelable force at this tuning. Starting transients are a separate check.",
-        [[90, "This treats peak-to-peak travel as a one-sided amplitude. The spring visits both ends of its travel in a cycle."]]),
+        ],
+        "Doubling the allowed travel would double the cancelable force at this tuning. Starting transients are a separate check.",
+        [[90, "This treats peak-to-peak travel as a one-sided amplitude. The spring visits both ends of its travel in a cycle."]]),context:"specified limit",
+        limitFeedback:{
+          below:"This force needs less than the available stroke. Divide by stiffness, then compare twice that amplitude with total travel.",
+          above:"The corresponding peak-to-peak spring motion exceeds the available travel. Recheck which displacement in the force law is a peak.",
+        }},
       decide("An ideal undamped absorber is retuned to the same frequency after its mass doubles. The direct force amplitude on the primary is unchanged. At exact cancellation in the harmonic solution, how does the required relative stroke amplitude change?", [
           ["It doubles.","A larger stiffness can supply the same counterforce with less motion."],
           ["It stays unchanged.","Keeping the frequency fixed requires changing the spring stiffness with the mass."],
@@ -238,7 +254,7 @@ export default [
         "Trial frequency", "Hz", Math.sqrt(300), .005,
         "The weighted average applies to squared frequencies.", [
           text("Using a common conversion from hertz to radians per second makes the factor (2π)² cancel after converting back to hertz."),
-          text("Weight the squares in the stated ratio.", String.raw`f_R=\sqrt{\frac{3(10)^2+1(30)^2}{4}}=\sqrt{300}\ \mathrm{Hz}`),
+          text("Weight the squares in the stated ratio.", String.raw`f_R=\sqrt{\frac{3(10)^2+1(30)^2}{4}}\ \mathrm{Hz}=\sqrt{300}\ \mathrm{Hz}\approx17.321\ \mathrm{Hz}`),
         ], "The result is above 10 Hz and below 30 Hz. Removing the higher-mode contribution returns 10 Hz.",
         [[15, "This averages the frequencies directly. The stiffness-to-mass ratio represents squared angular frequency."]])),
     ]
@@ -253,7 +269,7 @@ export default [
           text("Divide 54° by 360° times 60 Hz. The result is 0.0025 s or 2.5 ms."),
         ], "At 30 Hz and 90 Hz the delay alone gives 27° and 81°, separated by exactly 54°.",
         [[1000*54/(360*90), "This uses a phase difference with the final frequency. Pair it with the frequency difference to remove the offset."]]),
-      decide("Two synchronized channels record a 50 Hz motion. The secondary probe’s electronics may add any nonnegative pure delay. A single wrapped phase measurement shows a 36° secondary lag for the same physical input. Which delays fit?", [
+      decide("Two synchronized channels record a 50 Hz motion. The only difference between the channels is a nonnegative pure delay in the secondary probe’s electronics. A single wrapped phase measurement shows a 36° secondary lag for the same physical input. Which delays fit?", [
           ["Only 2 ms","After a whole period the wrapped phase repeats."],
           ["Only 18 ms","That delay gives 324° lag, equivalent to a 36° lead."],
           ["2 ms plus any whole number of 20 ms periods","The fractional cycle is known and its integer part is missing."],
@@ -264,6 +280,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Use relative velocity, including phase, to judge whether a damper between moving parts can dissipate energy.",
     checks:[
       decide("At a troublesome drive order two machine housings translate with the same nonzero sinusoidal amplitude. A linear viscous damper connects them along that axis. For fixed amplitude and frequency, which relative phase gives the greatest average dissipation?", [

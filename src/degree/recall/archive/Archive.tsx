@@ -3,6 +3,7 @@ import {Back,Tag} from '../../../ui/base'
 import {Equation} from '../../../ui/formula'
 import {useVault} from '../../../core/vault'
 import {findCourse,href} from '../../catalog'
+import {volumeFor} from '../../books/volumes'
 import {reviewPath,roundPath} from '../record'
 import {earlierRounds,type EarlierRound} from './read'
 
@@ -23,7 +24,7 @@ export function EarlierList({subject}:{subject?:string}){
 
 export function EarlierResponse({row,subject}:{row:EarlierRound,subject?:string}){
   const {topic,task,label,reply,reason}=row
-  return <article className="page narrow flow degree">
+  return <article className="page narrow flow degree reader" data-volume={subject?undefined:volumeFor(topic.set.course)}>
     <Back href={reviewPath(subject)}>Practice from memory</Back>
     <Tag>Earlier version · {shortDate(row.at)}</Tag>
     <h1>{name(row)}</h1>

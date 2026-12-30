@@ -67,8 +67,8 @@ function exercise(q:Exercise,archived=false){
     checkWordRule(q)
     if(q.context){
       const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['m','cm','mm','μm'],
-        'specified limit':['','%','K','°C','L/min','L/s','mm²','N','kN','m/s','mm/s','s','ms','μs','h','kg','kPa','V/V',
-          '°','rad','MPa','J','USD','ΔK','mF','mA','MB','m/s²','A/s','N·m','s⁻²','kg/s','kJ/kg','kW·h','kW','kΩ','K/W','parts/h','m/(L/s)²']}
+        'specified limit':['','%','K','°C','L/min','L/s','mm²','N','kN','m/s','mm/s','s','ms','μs','h','kg','g','mg','kPa','V/V',
+          '°','rad','MPa','J','USD','ΔK','mF','mA','MB','m/s²','A/s','N·m','kN·m','N·m·s','mol','kHz','N/m','cost units','s⁻²','kg/s','kJ/kg','kW·h','kW','Ω','kΩ','K/W','parts/h','m/(L/s)²']}
       assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
       if(q.context==='length limit'||q.context==='specified limit')assert(q.abs===0&&!q.rel,q.label)
     }

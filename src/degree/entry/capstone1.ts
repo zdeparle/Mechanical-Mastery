@@ -15,11 +15,18 @@ export default [
       ]
     },
     checks: [
-      numerical('A fixture processes one part per cycle and must sustain 20 parts/min. Loading and inspection take 0.8 s and 0.7 s respectively. Neither overlaps any other activity. The remaining time covers a 0.30 m outbound stroke and equal return. Find the minimum mean speed during travel.',
-        'Mean travel speed', 'm/s', 0.4, 0.0001, 'Subtract both fixed times from one cycle and use the full distance traveled.',
-        [text('A 3 s cycle leaves 3 − 0.8 − 0.7 = 1.5 s for 0.60 m of motion.'),text('The required mean speed is at least 0.60/1.5 = 0.40 m/s.')],
-        'Using the whole travel window at 0.40 m/s just covers the return to the start. The signed displacement over the cycle is zero.',
-        [[0.2, '0.20 m/s can result from counting just the outbound stroke or including the stationary time.'], [0, 'The cycle’s net displacement is zero. Speed uses the full distance.']]),
+      {...numerical("A fixture processes one part per cycle and must sustain 20 parts/min. Loading and inspection take 0.8 s and 0.7 s respectively. Neither overlaps any other activity. The remaining time covers a 0.30 m outbound stroke and equal return. Find the minimum mean speed during travel.",
+        "Mean travel speed", "m/s", 0.4, 0,
+        "Subtract both fixed times from one cycle and use the full distance traveled.", [
+          text("A 3 s cycle leaves 3 − 0.8 − 0.7 = 1.5 s for 0.60 m of motion."),
+          text("The required mean speed is at least 0.60/1.5 = 0.40 m/s."),
+        ],
+        "Using the whole travel window at 0.40 m/s just covers the return to the start. The signed displacement over the cycle is zero.",
+        [[0.2, "0.20 m/s can result from counting just the outbound stroke or including the stationary time."], [0, "The cycle’s net displacement is zero. Speed uses the full distance."]]),context:"specified limit",
+        limitFeedback:{
+          below:"At that mean speed the round trip takes more than the travel window. Subtract both fixed tasks before dividing.",
+          above:"The trip would finish early. Use the full remaining time to find the least mean speed during motion.",
+        }},
       decide('A fixture must complete a 200 mm move in 1 s, starting and ending at rest. Velocity is continuous and the path is straight. Which statement about peak speed is justified?',
         [['A peak of exactly 200 mm/s suffices.', 'The start and stop consume positive time below that peak.'],
          ['The peak must exceed 200 mm/s.', 'The mean is 200 mm/s and the speed is below it near both endpoints.'],
@@ -31,30 +38,35 @@ export default [
     ]
   },
   {
-    skill: 'Match a verification claim to a measurement location',
+    skill: "Connect a thermal test to the hottest point",
     repair: {
-      title: 'Identify what the instrument can actually observe',
-      why: 'Mechanical Design distinguishes verification of the delivered function from checks on a convenient internal part. The distinction matters when writing acceptance tests.',
-      url: '/courses/machine/13',
+      title: "Decide which heat capacity participates",
+      why: "Heat Transfer distinguishes a local temperature from the mean for a whole part. A design team needs that distinction when it chooses where and when to measure a temperature limit.",
+      url: "/courses/heat/05",
       steps: [
-        text('Suppose a brief limits the error of a marking tip on the work surface to 0.20 mm. A motor encoder measures shaft angle, leaving slack and tip compliance downstream.'),
-        text('Measure marks against a reference on the work surface under the specified load. Compare signed mark locations to their commanded locations.'),
-        text('An encoder trace can help explain a failed run. Using it alone would require separate bounds on every downstream contribution.')
+        text("A short pulse deposits 0.12 J into a thin coating. Its heat capacity is 0.060 J/K. Suppose the coating quickly becomes uniform but little heat leaves it during the pulse."),
+        text("The rise in the coating is then 0.12/0.060 = 2 K. Using the 3 J/K capacity of the entire assembly would predict just 0.040 K."),
+        text("The second estimate describes eventual redistribution if the assembly loses no heat. A later reading on the backing could miss the initial peak.")
       ]
     },
     checks: [
-      decide('A requirement limits vertical drift at a loaded probe tip over ten minutes. Which record directly measures that quantity during the stated trial?',
-        [['The motor encoder record over a ten-minute unloaded run', 'This omits both the operating load and motion between motor and probe.'],
-         ['The housing temperature history under the specified load', 'Temperature can explain drift, but a temperature trace alone gives no displacement.'],
-         ['The loaded tip position relative to a stable external reference over ten minutes', 'The record follows the specified point, load and duration.']],
-        2, 'Name the physical point and the reference that define the reported displacement.',
-        [text('The response is the change in vertical coordinate of the tip while loaded.'),text('A stable external reference permits that change to be observed throughout the required period.')],
-        'A conformance claim would still need adequate time resolution and measurement uncertainty.'),
-      numerical('A slide can deviate by at most 0.07 mm from command. The tool tip can move another 0.04 mm relative to the slide along the same axis. Both signs and simultaneous extremes are possible. What is the largest absolute tip error from command?',
-        'Worst-case tip error', 'mm', 0.11, 0.0001, 'Write the tip error as the sum of the slide error and the relative motion.',
-        [text('The largest magnitude occurs when the two deviations have the same sign.'),text('The upper bound 0.07 + 0.04 = 0.11 mm can be attained.')],
-        'The opposite aligned extreme gives −0.11 mm. Opposing errors could instead yield a smaller magnitude.',
-        [[0.03, '0.03 mm occurs when the two extreme errors oppose each other.'], [0.07, 'The slide alone omits motion at the tool.']])
+      decide("A pulsed lamp heats one small spot of a target. The brief limits the peak surface temperature anywhere on the target during the pulse. A small Biot number for convection to room air is the only evidence offered for using one temperature. Which test could establish compliance?", [
+          ["Use one center probe because weak convection ensures a uniform pulse response.", "The Biot number compares internal conduction with air cooling. A localized pulse can still produce steep temperature gradients."],
+          ["Read the entire target after it equilibrates to capture the pulse maximum.", "Heat can spread or escape before that reading. A later uniform temperature can be much lower than the transient peak."],
+          ["Resolve the illuminated area during the pulse and bound any missed peak.", "The source varies in space and time. Sensor lag, hot spots between samples and measurement uncertainty matter to this claim."],
+        ], 2, "Ask which heat-transfer process competes with spreading inside the target during the pulse.", [
+          text("A low convection Biot number supports near-uniform cooling for suitable initial conditions. It does not compare the source duration with the time required to spread a local heat input."),
+          text("Check where the maximum can occur and how rapidly it can develop. Choose spatial coverage and response time accordingly, and justify the remaining error bound."),
+        ],
+        "Shortening the pulse while holding its energy fixed can sharpen a local peak without changing the convection Biot number."),
+      numerical("A small aluminum reference tile stays uniform in temperature. Its heat capacity is 1.8 J/K and its only heat loss is through a conductance of 0.070 W/K to air at 22 °C. At the instant the tile reaches 32 °C it is warming at 0.50 K/s. How much power is the tile absorbing from the lamp at that instant?",
+        "Absorbed power", "W", 1.6, 0.0005,
+        "Find the rate of energy storage and the heat flow to the air separately.", [
+          text("Storage increases at 1.8 × 0.50 = 0.90 J/s. Heat leaves for the cooler air at 0.070 × (32 − 22) = 0.70 W."),
+          text("The lamp supplies both rates. Its absorbed power is 0.90 + 0.70 = 1.60 W."),
+        ],
+        "At the same temperature a lamp input of 0.70 W would just balance the loss. Warming requires more.",
+        [[0.9, "This accounts for stored energy alone. Heat is also leaving the tile at the measured temperature."], [0.2, "The air removes heat. Add that loss to the storage rate when recovering the input."]])
     ]
   },
   {

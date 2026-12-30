@@ -30,31 +30,35 @@ export default [
     ]
   },
   {
-    skill: 'Express kinetic energy in one angular coordinate',
+    skill: "Separate numerical decay from mechanical damping",
     repair: {
-      title: 'Replace each speed by the same coordinate rate',
-      why: 'Rigid-body energy in Dynamics lets a vibration model combine a translating mass and a rotating part without counting either contribution twice.',
-      url: '/courses/dynamics/11',
+      title: "Check what one update does to amplitude",
+      why: "Numerical Methods tests a step by its amplification factor. In Vibrations that test helps distinguish energy loss in a machine from energy loss in the calculation.",
+      url: "/courses/numerical/11",
       steps: [
-        text('A 3 kg carriage moves at speed v = 0.2ω m/s, with ω in rad/s. A separate drum has inertia 0.08 kg·m² about its fixed axis.'),
-        text('The carriage contributes ½ × 3 × 0.2² × ω² to the energy. Combine it with ½ × 0.08 × ω².'),
-        text('The effective inertia is 0.12 + 0.08 = 0.20 kg·m². The radius enters twice because kinetic energy uses speed squared.')
+        text("For a mode z′ = 6iz with time in seconds, the exact amplitude stays fixed. Forward Euler with h = 0.10 s multiplies z by 1 + 0.6i."),
+        text("The squared magnitude of that factor is 1.36, so one step increases amplitude by about 16.6%. The oscillator has no physical source supplying that increase."),
+        text("Check a computation against a known invariant and repeat at smaller steps over the same duration. A stable calculation can also lose amplitude or accumulate phase error.")
       ]
     },
     checks: [
-      decide('A rotating shaft drives a separate mass m at speed rω without slip. If r doubles and shaft speed stays fixed, how does the mass contribution to inertia referred to the shaft change?',
-        [['It doubles.', 'The speed doubles, while kinetic energy depends on its square.'],
-         ['It halves.', 'The mass moves faster at the larger radius for the same angular speed.'],
-         ['It quadruples.', 'Its kinetic energy at fixed angular speed grows by a factor of four.']],
-        2, 'Compare ½m(rω)² with ½Jω².',
-        [text('Matching the energy coefficients gives J = mr².'),text('Replacing r by 2r gives J = 4mr².')],
-        'The contribution vanishes as r tends to zero at fixed shaft speed.'),
-      numerical('A shaft has inertia 0.060 kg·m² and drives a 5 kg slider through a no-slip cable at radius 0.10 m. The shaft turns at 8 rad/s. Find the total kinetic energy, neglecting the cable mass.',
-        'Kinetic energy', 'J', 3.52, 0.001, 'Sum the slider’s translation and the shaft’s rotation.',
-        [text('The slider speed is 0.8 m/s. Its energy is ½ × 5 × 0.8² = 1.60 J.'),
-         text('The shaft energy is ½ × 0.060 × 8² = 1.92 J. The total is 3.52 J.')],
-        'The combined inertia 0.060 + 5 × 0.10² = 0.110 kg·m² yields the same energy at 8 rad/s.',
-        [[1.6, '1.60 J accounts for the slider alone.'], [1.92, '1.92 J accounts for the shaft alone.']])
+      decide("An undamped oscillator has a complex mode satisfying z′ = iωz with ω positive. Its exact amplitude is constant. For a backward Euler step h with ωh = 1, how does the amplitude after two steps of size h/2 compare with that after one step of h? Start both runs from the same nonzero amplitude.", [
+          ["The shorter steps give less amplitude.", "A single half step has a larger multiplier magnitude. Squaring that magnitude still leaves more of the original amplitude than one full step."],
+          ["Both runs retain the same amplitude.", "The exact amplitude stays fixed. The implicit step introduces numerical decay that depends on step length."],
+          ["The shorter steps give more amplitude.", "The two shorter steps retain four fifths of the original amplitude. A single full step retains only about seven tenths."],
+        ], 2, "Write the implicit step with the derivative evaluated at the new state. Compare magnitudes over equal elapsed time.", [
+          text("Backward Euler gives a complex multiplier. Its magnitude sets the amplitude ratio.", String.raw`z_{n+1}=\frac{z_n}{1-i\omega h},\qquad \left|\frac{z_{n+1}}{z_n}\right|=\frac{1}{\sqrt{1+(\omega h)^2}}`),
+          text("A full step retains 1/√2 ≈ 0.707. Two half steps retain 1/(1 + 0.5²) = 0.800. The finer run loses less amplitude over this interval."),
+        ],
+        "Both ratios are below one. A bounded numerical response can still suggest damping absent from the physical model."),
+      numerical("A 3 kg mass on a 1200 N/m spring moves without damping or forcing. Its initial displacement from equilibrium is +0.010 m and its velocity is +0.20 m/s. Use one forward Euler step of 0.025 s for displacement and velocity, both based on the old state. Find the signed change in computed mechanical energy, final minus initial.",
+        "Computed energy change", "J", 0.03, 1e-05,
+        "Update position with old velocity and velocity with old acceleration. Add kinetic and spring energies at each endpoint.", [
+          text("The initial acceleration is −1200 × 0.010/3 = −4 m/s². The computed endpoint is x = 0.015 m and v = 0.10 m/s."),
+          text("Initial energy is 0.060 + 0.060 = 0.120 J. The new kinetic and spring energies sum to 0.015 + 0.135 = 0.150 J. The change is +0.030 J."),
+        ],
+        "The exact motion conserves energy. Here the position increment and velocity decrement leave a positive second-order contribution from both squared terms.",
+        [[0.15, "That is the energy at the computed endpoint. Subtract the sum of kinetic and spring energy at the start."], [0, "The physical oscillator conserves energy exactly. Test whether the specified discrete update also has that property."]])
     ]
   },
   {

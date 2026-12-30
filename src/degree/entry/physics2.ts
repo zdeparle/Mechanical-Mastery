@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/physics2/E1'
+import figuresE3 from '../figures/returns/physics2/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Project a vector onto a signed axis',
     repair: {
       title: 'Normalize the direction first',
@@ -61,6 +64,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Integrate a normal component over a surface',
     repair: {
       title: 'Count what crosses the chosen face',

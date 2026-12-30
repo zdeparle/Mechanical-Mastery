@@ -22,7 +22,7 @@ export default [
   {answer:3600*.7*(80/8)/80, slip:3600/8, pick:2,
     reason:"At a common source length l the dwell times are l/v and l/(2v). Equal total heating per length leaves the time scales and thus heat diffusion different."},
   {answer:Math.hypot(7,6/Math.sqrt(4)), slip:Math.hypot(7,6)/2, pick:0,
-    reason:"The nested design has replicates at both levels. Holding the seat fixes one random effect, while changing the feature introduces an extra source confounded with reseating."},
+    reason:"Each within-seat difference has offset coefficient 1−1=0. Between-seat means retain two distinct offsets and a pooled range can also span two seats."},
   {answer:Math.min(24.96-24.90,25.1-24.96)/(3*.015), slip:.20/(6*.015), pick:1,
     reason:"With limits ±3 and σ=1, moving the mean from zero to 1 leaves Cp=1 and changes Cpk from 1 to 2/3. The smaller clearance decreases for every such shift."},
   {answer:Math.min(100*.8*.9,70*.9), slip:100*.8*.9, pick:2,

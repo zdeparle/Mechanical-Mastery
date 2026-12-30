@@ -1,3 +1,5 @@
+import figuresE2 from '../figures/returns/fea/E2'
+import figuresE3 from '../figures/returns/fea/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -32,6 +34,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Check displacement compatibility at a shared point',
     repair: {
       title: 'Keep one displacement for a bonded joint',
@@ -60,6 +63,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Distinguish a free displacement from an inconsistent load',
     repair: {
       title: 'Find what the equations leave undetermined',

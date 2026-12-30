@@ -1,8 +1,18 @@
+import figures01 from '../figures/returns/robotics/01'
+import figures02 from '../figures/returns/robotics/02'
+import figures03 from '../figures/returns/robotics/03'
+import figures04 from '../figures/returns/robotics/04'
+import figures05 from '../figures/returns/robotics/05'
+import figures08 from '../figures/returns/robotics/08'
+import figures11 from '../figures/returns/robotics/11'
+import figures12 from '../figures/returns/robotics/12'
+import figures13 from '../figures/returns/robotics/13'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:1, objective:"Test both radial limits of an unrestricted two-link arm before promising point coverage.",
     checks:[
       decide("An ideal planar arm has two links of 420 and 180 mm with unrestricted revolute joints. The tip must visit every point of a centered disk of radius 500 mm. There are no obstacles or tool offsets. Does the tip cover that disk?", [
@@ -13,16 +23,22 @@ export default [
           text("The endpoint distance ranges from the absolute length difference, 240 mm, to the sum, 600 mm."),
           text("Points closer than 240 mm are unavailable. One such point, the base center, already disproves complete disk coverage."),
         ], "Equal link lengths could remove the radial hole. Separate constraints would still need checking in a real mechanism."),
-      numerical("An ideal two-link arm has lengths 320 and 200 mm with unrestricted joints. A part may be placed anywhere in a closed disk centered 310 mm from the base. Ignoring orientation, obstacles and singularity margins, what largest disk radius keeps every point reachable?",
-        "Disk radius", "mm", 190, .02,
+      {...numerical("An ideal two-link arm has lengths 320 and 200 mm with unrestricted joints. A part may be placed anywhere in a closed disk centered 310 mm from the base. Ignoring orientation, obstacles and singularity margins, what largest disk radius keeps every point reachable?",
+        "Disk radius", "mm", 190, 0,
         "Compare the distances from the disk center to both circles bounding the workspace.", [
           text("Reachable radii run from 120 to 520 mm. The placement center has 310 − 120 = 190 mm of inward room and 520 − 310 = 210 mm outward."),
           text("Choose the smaller allowance, 190 mm. The disk reaches the folded boundary but stays inside the extended boundary."),
-        ], "Its farthest point is at 500 mm. A radius of 210 mm would instead bring the nearest point inside the unreachable hole.",
-        [[210, "This protects only the extended boundary. The fully folded arm reaches no closer than 120 mm."]]),
+        ],
+        "Its farthest point is at 500 mm. A radius of 210 mm would instead bring the nearest point inside the unreachable hole.",
+        [[210, "This protects only the extended boundary. The fully folded arm reaches no closer than 120 mm."]]),context:"length limit",
+        limitFeedback:{
+          below:"The disk can still grow. Compare the center’s distances to the inner and outer radii of the reachable annulus.",
+          above:"This disk contains points inside the unreachable inner circle. Check the difference of link lengths as well as their sum.",
+        }},
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:1, objective:"Transform measured directions and point differences without adding an origin offset twice.",
     checks:[
       numerical("A camera frame has origin (80, 120) mm in the base and is rotated +90° counterclockwise from it. In camera coordinates a mark moves from (15, 20) to (47, 14) mm while the camera stays fixed. Find the signed base X component of the displacement.",
@@ -43,6 +59,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:1, objective:"Recover point velocity from an offset rotation axis and distinguish it from rotation about the coordinate origin.",
     checks:[
       decide("A rigid plate rotates instantaneously about the positive z direction through point Q in its plane. There is no axial sliding, and velocities are relative to a fixed base. Which statement identifies the physical point with zero velocity in the plate plane?", [
@@ -53,16 +70,18 @@ export default [
           text("The velocity field is angular velocity crossed with the point position relative to Q."),
           text("At Q that relative position is zero. At other in-plane points the radius is perpendicular to the nonzero angular velocity."),
         ], "Choosing Q as the reporting origin simplifies the coordinates without changing the field."),
-      numerical("A plate rotates counterclockwise at 3 rad/s about the fixed point (0.10, 0.40) m. Axes point right and up. A marker is currently at (0.25, 0.20) m. Find its signed horizontal velocity.",
-        "Horizontal velocity", "m/s", .60, .001,
-        "Evaluate the vertical offset from the pivot before taking the cross product.", [
-          text("From pivot to marker the position vector is (+0.15, −0.20) m. The horizontal velocity of a planar rotation is minus angular speed times that vertical component."),
-          text("Thus vₓ = −3 × (−0.20) = +0.60 m/s."),
-        ], "The vertical velocity is +0.45 m/s. The speed is 0.75 m/s, equal to angular speed times the 0.25 m radius.",
-        [[-.6, "Using the marker’s unshifted height gives the opposite sign. The actual marker is below its pivot."]]),
+      numerical("A rigid calibration plate has instantaneous counterclockwise angular velocity 2.5 rad/s in the base XY plane. At (0.32, 0.18) m a marker has instantaneous velocity (+0.20, −0.10) m/s. With X right and Y up, find the base Y coordinate of the instantaneous center of rotation.",
+        "Center Y coordinate", "m", 0.26, 0.0002,
+        "Draw the radius from the unknown center to the marker. Which component of that radius sets the signed horizontal velocity?", [
+          text("Call the coordinates of the center Q (x, y). The marker velocity is perpendicular to the radius from Q, so its horizontal component is −2.5(0.18 − y) m/s with coordinates in meters."),
+          text("The measured +0.20 m/s puts the marker 0.080 m below the center. Thus y = 0.18 + 0.080 = 0.260 m."),
+        ],
+        "The vertical component gives x = 0.360 m. The radius (−0.040, −0.080) m is perpendicular to the measured velocity.",
+        [[0.1, "For counterclockwise rotation a point above the center moves left. Here the positive X velocity puts the marker below the center."]]),
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:4, objective:"Accumulate relative joint rotations before placing a tool offset given in local coordinates.",
     checks:[
       numerical("A planar serial arm starts with both links and the tool X axis horizontal to the right. Its relative joint turns are +30° and +60°, counterclockwise positive. A probe mount places the tip 18 mm along tool X and 7 mm along tool Y from the wrist, with Y 90° counterclockwise from X. Find tip X minus wrist X in base axes.",
@@ -83,6 +102,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:3, objective:"Remove the oriented tool offset before testing planar wrist reach.",
     checks:[
       decide("A planar manipulator has links 200, 150 and 100 mm long. The base is at the origin. The last link points along the requested tool heading. Can the tip reach (300, 0) mm while pointing along negative X? Ignore joint limits and obstacles.", [
@@ -109,7 +129,7 @@ export default [
         "Tool speed", "mm/s", 200/3, .01,
         "Compare the allowed rate multiplier from each joint.", [
           text("The nominal speed is 100 mm/s. The first joint permits scaling by 1.2/1.8 = 2/3 and the second by 0.90/0.80 = 1.125."),
-          text("Apply the smaller factor to the full velocity vector. The greatest speed is 66.67 mm/s."),
+          text("Apply the smaller factor to the full velocity vector. The greatest speed is 200/3 mm/s, approximately 66.67 mm/s."),
         ], "The adjusted rates are approximately (−1.20, +0.533) rad/s. The first joint reaches its limit and the other stays inside.",
         [[112.5, "This uses only the second joint’s allowance and exceeds the first limit. Every joint must admit the same multiplier."]]),
       decide("An invertible two-joint position Jacobian maps a desired pair of nonzero joint rates to a straight-line tool velocity. Only joint two exceeds its speed limit. Why can clipping just joint two bend the commanded direction?", [
@@ -143,6 +163,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:2, objective:"Use virtual work to combine a point force and an applied tool couple in joint effort.",
     checks:[
       numerical("A planar robot is to exert a force (+15, −20) N and a counterclockwise couple +1.2 N·m on a part at its tool point. One joint’s Jacobian column at that point is (+0.12, +0.05) m/rad for translation and +1 rad/rad for rotation. Ignore other loads. Find the signed actuator torque contribution for that joint.",
@@ -165,14 +186,15 @@ export default [
   {
     week:"09", anchor:3, objective:"Put rotor inertia on one side of an ideal transmission and include its acceleration torque exactly once.",
     checks:[
-      decide("A joint model includes shaft load inertia and the motor rotor reflected through an ideal reducer. The computed output-side acceleration torque is divided by the motor-to-joint speed ratio to obtain motor torque. Someone proposes adding rotor acceleration torque at the motor now. What is the effect?", [
-          ["It accounts for a missing torque loss.","An ideal reducer has no loss here. Rotor kinetic energy is already in the joint equation."],
-          ["It changes units without affecting total torque.","Adding a torque alters the result whenever rotor acceleration is nonzero."],
-          ["It counts the rotor acceleration twice.","Dividing the reflected rotor term by the ratio already yields the rotor’s motor-side effort."],
-        ], 2, "Expand the reflected inertia term algebraically before and after the torque conversion.", [
-          text("For speed ratio n and joint acceleration α, the rotor contributes n²Jᵣα on the joint side."),
-          text("Dividing by n gives Jᵣ(nα), the physical torque accelerating the rotor. Adding it again duplicates that demand."),
-        ], "Alternatively compute the load-only joint torque, divide it by n, and add the rotor term once at motor speed."),
+      decide("A simulated joint turns in the positive direction with acceleration −10 rad/s². It needs +0.60 N·m applied at the joint, excluding the rotor. An ideal massless reducer gives five positive motor turns per positive joint turn. Rotor inertia is 0.005 kg·m². With no losses, what signed torque must the motor field apply to the rotor?", [
+          ["+0.12 N·m", "This balances the transmitted load alone and leaves zero net torque to slow the rotor."],
+          ["+0.37 N·m", "Adding both magnitudes makes the rotor speed up. Its angular acceleration is negative."],
+          ["−0.13 N·m", "The rotor is slowing fast enough to supply the positive load torque and still need a braking torque from the motor field."],
+        ], 2, "Draw the rotor alone. The load reaction on it opposes the positive torque delivered through the reducer.", [
+          text("The reducer takes 0.60/5 = 0.12 N·m from the rotor. The rotor accelerates at 5 × (−10) = −50 rad/s²."),
+          text("The rotor needs net torque 0.005 × (−50) = −0.25 N·m. Adding the outgoing 0.12 N·m gives a motor field torque of −0.13 N·m."),
+        ],
+        "At joint speed +2 rad/s, the outgoing power is 1.2 W and the motor field absorbs 1.3 W. The rotor loses kinetic energy at 2.5 W."),
       numerical("An ideal reducer has motor speed six times joint speed, with matching positive directions. Rotor inertia is 0.0015 kg·m². An output-side inverse-dynamics result of +3.60 N·m already includes the reflected rotor during joint acceleration +20 rad/s². What part of this output-side result is due to the load alone?",
         "Load-only joint torque", "N·m", 2.52, .002,
         "Reflect the rotor contribution to the same side as the quoted result before subtracting.", [
@@ -203,6 +225,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:2, objective:"Check the swept path between poses using the closest point on a finite segment.",
     checks:[
       decide("A point tool follows a straight line between sampled poses on opposite sides of a circular keep-out region. Both endpoints are outside. Which calculation directly checks this intervening motion in the planar model?", [
@@ -213,16 +236,22 @@ export default [
           text("The unconstrained minimizer is the perpendicular projection onto the infinite line."),
           text("If that projection falls outside the segment, the nearest endpoint governs. Otherwise use the interior projection and compare with the excluded radius."),
         ], "Endpoints on a diameter line can both be outside while the connecting segment passes through the center."),
-      numerical("In an ideal planar simulation a circular tool of radius 5 mm moves with center from (0, 0) to (60, 80) mm along a straight segment. A fixed circular obstacle of radius 7 mm is centered at (14, 52) mm. Find the smallest signed surface gap, positive for separation.",
-        "Minimum gap", "mm", 8, .005,
+      {...numerical("In an ideal planar simulation a circular tool of radius 5 mm moves with center from (0, 0) to (60, 80) mm along a straight segment. A fixed circular obstacle of radius 7 mm is centered at (14, 52) mm. Find the smallest signed surface gap, positive for separation.",
+        "Minimum gap", "mm", 8, 0,
         "Resolve the vector to the obstacle along and perpendicular to the path’s unit vector.", [
           text("The path direction is (0.6, 0.8). The projection length is 0.6 × 14 + 0.8 × 52 = 50 mm, inside the 100 mm segment."),
           text("The closest tool center is (30, 40) mm. Its distance from the obstacle center is 20 mm. Subtract both radii to get 8 mm."),
-        ], "The separation vector (−16, +12) has zero dot product with the path direction. Neither endpoint is closer.",
-        [[20, "This is the closest center distance. Surface clearance must account for both bodies."]]),
+        ],
+        "The separation vector (−16, +12) has zero dot product with the path direction. Neither endpoint is closer.",
+        [[20, "This is the closest center distance. Surface clearance must account for both bodies."]]),context:"length limit",
+        limitFeedback:{
+          below:"The tool center never comes that close. Locate the perpendicular foot on the segment and subtract the two radii once.",
+          above:"The surfaces come closer at the interior projection. Check that the perpendicular foot lies on the segment and include both radii.",
+        }},
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:2, objective:"Combine robot compliance with contact compliance when mapping approach into a static normal force.",
     checks:[
       numerical("A positioning head has normal stiffness 120 N/mm and an elastic contact has stiffness 60 N/mm. Both deform in series under the same compressive force. After first touch, what total commanded approach gives a steady force of 18 N under this linear model?",
@@ -243,9 +272,10 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:1, objective:"Invert differential-drive kinematics with a stated wheel and yaw convention.",
     checks:[
-      decide("A two-wheel base has no lateral slip at its axle and positive wheel speed means forward. Viewed from above, counterclockwise yaw is positive. Which wheel-speed pattern produces positive yaw with zero axle-midpoint speed?", [
+      decide("A differential-drive base rolls without slip at both wheels. Positive wheel speeds are forward. Viewed from above, counterclockwise yaw is positive. Which wheel-speed pattern produces positive yaw with zero axle-midpoint speed?", [
           ["Right forward and left backward at equal magnitudes","The average vanishes and the right-minus-left difference is positive."],
           ["Left forward and right backward at equal magnitudes","The average vanishes, but the yaw sign is negative."],
           ["Both wheels forward at equal magnitudes","The difference vanishes, so the base translates without yaw."],
@@ -272,14 +302,15 @@ export default [
           text("Add the same −1.1 N·m gravity term. The signed total is +0.10 N·m."),
         ], "Slowing further would let the negative gravity term dominate here. Check the rest of the motion separately for the absolute peak.",
         [[.925, "This divides the original total by four, incorrectly reducing the gravity term along with acceleration demands."]]),
-      decide("Across a simulated maneuver the absolute inertia and gravity torque terms are bounded by 3 and 2 N·m respectively, with no other terms. A drive limit is 4 N·m. The terms can peak at different poses and have opposite signs. What does this evidence establish?", [
-          ["The drive must exceed its rating by 1 N·m.","Adding separate maxima supplies a conservative ceiling. The maxima need not occur together or reinforce."],
-          ["The limit is unresolved from these bounds.","The sum bound is 5 N·m, so it cannot certify the 4 N·m limit. It also cannot prove a violation."],
-          ["The drive is within its rating since each term is below 4 N·m.","The terms could reinforce at the same instant and jointly exceed the limit."],
-        ], 1, "Consider two time histories consistent with the same separate envelopes.", [
-          text("The triangle inequality limits total magnitude to 5 N·m. If the two terms peak together with matching signs they can reach that value."),
-          text("Separated or opposing peaks can instead keep total demand below 4 N·m. Check the signed history and bound its intersample extrema."),
-        ], "If the sum of the separate bounds were below the rating, it would suffice for this two-term model."),
+      decide("A simulated maneuver consists of two intervals. Throughout the first, dynamic and gravity torque magnitudes are bounded by 2.8 and 0.7 N·m respectively. Throughout the second, the bounds are 1.2 and 2.5 N·m. All transitions are included. No other torque acts. With signs unknown, which conclusion follows for an absolute limit of 4.0 N·m?", [
+          ["A violation is certain since the overall bounds sum to 5.3 N·m.", "The two largest component bounds come from different intervals. Adding them does not establish an attained peak."],
+          ["Both intervals meet the limit for every allowed sign combination.", "The interval sums are 3.5 and 3.7 N·m. Each bounds the torque magnitude throughout its corresponding interval."],
+          ["The limit is unresolved without the sign of each contribution.", "Within each interval even perfect reinforcement stays below the limit. Opposite signs could only reduce the magnitude."],
+        ], 1, "Form a worst-case sum at each phase before maximizing over the entire maneuver.", [
+          text("At any instant the absolute sum is no larger than the sum of magnitudes. During the first interval this gives 2.8 + 0.7 = 3.5 N·m."),
+          text("During the second interval it gives 1.2 + 2.5 = 3.7 N·m. The larger of these bounds covers the entire maneuver."),
+        ],
+        "The model certifies at least 0.3 N·m of margin. It does not establish that the peak actually reaches 3.7 N·m."),
     ]
   },
 ] satisfies RecallPair[]

@@ -1,8 +1,12 @@
+import figuresE1 from '../figures/returns/statics/E1'
+import figuresE2 from '../figures/returns/statics/E2'
+import figuresE3 from '../figures/returns/statics/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Select a body and its external forces',
     repair: {
       title: 'Trace each force across a boundary',
@@ -32,6 +36,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Compute a signed moment about a point',
     repair: {
       title: 'Use the perpendicular distance to the force line',
@@ -61,6 +66,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Balance a rigid body and test a support assumption',
     repair: {
       title: 'Check both force and moment at the contacts',
@@ -78,8 +84,8 @@ export default [
          ['The left pad would have to pull down.', 'Taking moments requires 108 N on the right and −18 N on the left. An untied pad cannot supply that pull.'],
          ['The pads share 45 N each.', 'Equal forces would put the support resultant at the midpoint.']],
         1, 'Take moments about the left pad before applying vertical balance.',
-        [text('The right reaction must supply 90 × 1.2 = 108 N·m with a 1 m arm. This exceeds the total downward force by 18 N.'),
-         text('Balancing both equations would require a downward force at the left pad. The proposed resting equilibrium is impossible.')],
+        [text('The right reaction must supply 90 × 1.2 = 108 N·m about the left pad. Dividing by its 1 m arm gives 108 N upward.'),
+         text('This exceeds the 90 N load by 18 N. Vertical balance would require 18 N downward at the left pad. The proposed resting equilibrium is impossible.')],
         'The load lies beyond the entire support span. Two upward reactions can only put their resultant inside that span.'),
       numerical('A uniform horizontal beam weighs 180 N and rests at its ends 3 m apart. A 120 N load acts downward 0.5 m from the right end. Find the upward reaction at the left end.',
         'Left reaction', 'N', 110, 0.01, 'Choose the right support as the moment center. Include the beam’s own weight at midspan.',

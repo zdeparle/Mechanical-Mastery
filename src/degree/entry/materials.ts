@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/materials/E1'
+import figuresE3 from '../figures/returns/materials/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Infer the load carried by one member',
     repair: {
       title: 'Resolve the member force before choosing an area',
@@ -59,6 +62,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Compare directions inside a cube',
     repair: {
       title: 'Build direction vectors from endpoint differences',

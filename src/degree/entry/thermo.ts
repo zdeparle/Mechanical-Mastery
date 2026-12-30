@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/thermo/E1'
+import figuresE3 from '../figures/returns/thermo/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Relate pressure difference to a force balance',
     repair: {
       title: 'Keep both faces of a piston in the balance',
@@ -50,7 +53,7 @@ export default [
          ['596.30 °C', '596.30 is the numerical endpoint on the kelvin scale.']],
         1, 'Apply the pressure ratio to the initial temperature in kelvin, then convert back.',
         [text('At fixed volume, absolute pressure divided by absolute temperature is constant.'),
-         text('Double 25 + 273.15 = 298.15 K and subtract 273.15 from the result. The endpoint is 323.15 °C.')],
+         text('The initial temperature is 25 + 273.15 = 298.15 K. Doubling gives 596.30 K. Subtract 273.15 to obtain 323.15 °C.')],
         'The required rise in kelvin equals the starting absolute temperature, 298.15 K.'),
       numerical('An ideal gas in a sealed rigid tank starts at 300 K and 160 kPa absolute. Its temperature rises by 45 °C. Find the final absolute pressure.',
         'Final pressure', 'kPa', 184, 0.01, 'One Celsius degree of rise is one kelvin of rise.',
@@ -61,6 +64,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Integrate a changing mechanical load',
     repair: {
       title: 'Match the load to the distance it acts through',

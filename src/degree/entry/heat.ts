@@ -1,3 +1,4 @@
+import figuresE2 from '../figures/returns/heat/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -30,6 +31,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Infer a spatial slope from neighboring temperatures',
     repair: {
       title: 'Use the distance between the two readings',

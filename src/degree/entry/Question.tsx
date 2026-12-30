@@ -2,6 +2,9 @@ import {useId,useLayoutEffect,useRef,useState} from 'react'
 import {Link} from '../../core/route'
 import {useSaved,useVault} from '../../core/vault'
 import {Fold} from '../../ui/base'
+import {Measured} from '../Measured'
+import {Diagram,type Drawing} from '../figures/Ink'
+import {assignmentFor} from './assignment'
 import {Equation} from '../../ui/formula'
 import {Steps} from '../WeekReader'
 import {evaluate,answerGuide} from '../mark'
@@ -34,10 +37,11 @@ function Result({task,reply}:{task:Exercise,reply:Response}){
 
 export function Question({row,i,entry,stage,reply}:{row:SubjectCheck,i:number,entry:Entry,stage:Stage,reply?:Response}){
   return <FirstAttempt task={entry.checks[stage==='initial'?0:1]} reply={reply}
+    drawing={entry.drawings?.[stage==='initial'?'a':'b']}
     field={part=>entryKey(row,i,stage,part)}/>
 }
 
-export function FirstAttempt({task,reply,field:key,prepare}:{task:Exercise,reply?:Response,
+export function FirstAttempt({task,reply,field:key,prepare,drawing}:{task:Exercise,reply?:Response,drawing?:Drawing,
   field:(part:'draft'|'hint'|'answer')=>string,prepare?:(r:Response)=>Response}){
   const id=useId(),db=useVault()
   const [draft,save]=useSaved<Draft>(key('draft'),blank)
@@ -65,8 +69,9 @@ export function FirstAttempt({task,reply,field:key,prepare}:{task:Exercise,reply
     }
   }
   return <>
-    <p id={id} className="entry-prompt">{task.prompt}</p>
-    {task.math&&<Equation value={task.math}/>}
+    <p id={id} className="entry-prompt"><Measured text={task.prompt}/></p>
+    <Diagram item={drawing} folio="Problem"/>
+    {task.math&&<Equation value={task.math} wrap/>}
     {reply?<Result task={task} reply={reply}/>:<form className="stack" onSubmit={e=>{e.preventDefault();check(false)}}>
       {task.kind==='number'?<div className="stack-tight">
         <label htmlFor={id+'-value'}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
@@ -76,7 +81,7 @@ export function FirstAttempt({task,reply,field:key,prepare}:{task:Exercise,reply
         <small id={id+'-range'}>{answerGuide(task)}</small>
       </div>:<fieldset className="choices" aria-labelledby={id}>
         {displayed(task).map(({option,index})=><label key={index}><input type="radio" name={id} value={String(index)}
-          checked={draft.entry===String(index)} onChange={()=>change({entry:String(index)})}/><span>{option.text}</span></label>)}
+          checked={draft.entry===String(index)} onChange={()=>change({entry:String(index)})}/><span><Measured text={option.text}/></span></label>)}
       </fieldset>}
       <label className="field entry-confidence">How sure are you?
         <select value={draft.confidence} onChange={e=>change({confidence:e.target.value as Draft['confidence']})}>
@@ -95,6 +100,15 @@ export function FirstAttempt({task,reply,field:key,prepare}:{task:Exercise,reply
   </>
 }
 
+export function AssignedReading({url}:{url:string}){
+  const assigned=assignmentFor(url)
+  return assigned?<div className="stack-tight entry-source">
+    <span className="mini">{assigned.week}</span>
+    <Link href={assigned.href}>{assigned.text}</Link>
+    <small>{assigned.pdf}</small>
+  </div>:null
+}
+
 export function Refresher({repair}:{repair:Entry['repair']}){
   return <section className="sheet stack">
     <span className="mini">Worked refresher</span>
@@ -102,5 +116,6 @@ export function Refresher({repair}:{repair:Entry['repair']}){
     <p>{repair.why}</p>
     <Steps rows={repair.steps}/>
     <Link href={repair.url}>Study the underlying idea</Link>
+    <AssignedReading url={repair.url}/>
   </section>
 }

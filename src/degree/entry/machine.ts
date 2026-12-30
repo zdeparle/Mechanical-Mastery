@@ -1,3 +1,4 @@
+import figuresE2 from '../figures/returns/machine/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -31,6 +32,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Protect a minimum wall against positional variation',
     repair: {
       title: 'Budget both feature size and center shift',
@@ -51,12 +53,18 @@ export default [
         [text('A 0.20 mm diameter growth moves the nearest point by 0.10 mm relative to the center.'),
          text('Moving the center 0.10 mm in the same direction brings the total shift to 0.20 mm.')],
         'A hole growing at a fixed center would consume only half this amount.'),
-      numerical('A sleeve has minimum outside diameter 38.0 mm and maximum bore diameter 31.6 mm. The centers of the two circles can be offset by up to 0.25 mm. Assume these limits can coincide. Find the least radial wall thickness.',
-        'Minimum wall', 'mm', 2.95, 0.001, 'Start with the concentric gap between radii and then allow for the offset.',
-        [text('The outside and inside radii are 19.0 and 15.8 mm in the limiting section.'),
-         text('The thinner side has 19.0 − 15.8 − 0.25 = 2.95 mm of wall.')],
-        'The opposite side has 3.45 mm. Together the walls account for the 6.4 mm difference in diameters.',
-        [[3.2, '3.2 mm is the concentric thickness.'], [3.45, '3.45 mm belongs to the thicker side.']])
+      {...numerical("A sleeve has minimum outside diameter 38.0 mm and maximum bore diameter 31.6 mm. The centers of the two circles can be offset by up to 0.25 mm. Assume these limits can coincide. Find the least radial wall thickness.",
+        "Minimum wall", "mm", 2.95, 0,
+        "Start with the concentric gap between radii and then allow for the offset.", [
+          text("The outside and inside radii are 19.0 and 15.8 mm in the limiting section."),
+          text("The thinner side has 19.0 − 15.8 − 0.25 = 2.95 mm of wall."),
+        ],
+        "The opposite side has 3.45 mm. Together the walls account for the 6.4 mm difference in diameters.",
+        [[3.2, "3.2 mm is the concentric thickness."], [3.45, "3.45 mm belongs to the thicker side."]]),context:"length limit",
+        limitFeedback:{
+          below:"That would require a larger offset or thinner concentric wall than the limits permit. Check which diameters can occur together.",
+          above:"A thinner wall is possible. Subtract the center offset from the smallest concentric radial thickness.",
+        }}
     ]
   },
   {
@@ -72,11 +80,18 @@ export default [
       ]
     },
     checks: [
-      numerical('A test requires actual clamp force of at least 1200 N. The indication differs from the actual force by at most 35 N. What is the lowest reading that guarantees the requirement for that test under this bound?',
-        'Minimum indicated force', 'N', 1235, 0, 'Find the smallest true force compatible with a reading R.',
-        [text('The lowest possible actual force is R − 35 N.'),text('Requiring R − 35 ≥ 1200 gives R ≥ 1235 N. Equality qualifies.')],
-        'At 1234 N the true value could be 1199 N, so a lower indication would leave doubt.',
-        [[1200, 'A reading at the limit can include an actual force below it.'], [1165, '1165 N permits the actual force to reach 1200 N only at the favorable endpoint.']]),
+      {...numerical("A test requires actual clamp force of at least 1200 N. The indication differs from the actual force by at most 35 N. What is the lowest reading that guarantees the requirement for that test under this bound?",
+        "Minimum indicated force", "N", 1235, 0,
+        "Find the smallest true force compatible with a reading R.", [
+          text("The lowest possible actual force is R − 35 N."),
+          text("Requiring R − 35 ≥ 1200 gives R ≥ 1235 N. Equality qualifies."),
+        ],
+        "At 1234 N the true value could be 1199 N, so a lower indication would leave doubt.",
+        [[1200, "A reading at the limit can include an actual force below it."], [1165, "1165 N permits the actual force to reach 1200 N only at the favorable endpoint."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The instrument may read high. Subtract the maximum reading error and compare the resulting force with the required minimum.",
+          above:"This reading guarantees enough force but is stronger than necessary. Lower it until the least possible force just meets the requirement.",
+        }},
       decide('A test limit allows at most 2.00 mm of travel. A 2.01 mm reading has a hard error bound of ±0.03 mm. What can this observation establish by itself?',
         [['The outcome is unresolved.', 'The allowed interval contains travel on both sides of the limit.'],
          ['The part definitely exceeds the limit.', 'A true travel of 1.98 mm is compatible with the reading.'],

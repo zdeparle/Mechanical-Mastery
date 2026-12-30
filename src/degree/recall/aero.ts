@@ -1,3 +1,8 @@
+import figures03 from '../figures/returns/aero/03'
+import figures04 from '../figures/returns/aero/04'
+import figures05 from '../figures/returns/aero/05'
+import figures10 from '../figures/returns/aero/10'
+import figures11 from '../figures/returns/aero/11'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -25,14 +30,15 @@ export default [
   {
     week:"02", anchor:3, objective:"Track shared measurements through a tunnel reduction before assigning uncertainty contributions.",
     checks:[
-      decide("A tunnel displays speed inferred from measured dynamic pressure q and density ρ. A worksheet converts that speed back to dynamic pressure with the same ρ and no rounding. The analyst counts an independent density uncertainty on both conversions. What should change?", [
-          ["Cancel the common density algebraically.","With the same inputs the reconstructed pressure is q. Treating both uses of density independently invents a contribution."],
-          ["Keep two independent density terms.","The two appearances of ρ are the same measurement, so their errors cannot vary independently."],
-          ["Discard dynamic-pressure uncertainty instead.","The final expression still contains the measured q, which can carry its own error."],
-        ], 0, "Substitute the measured-speed expression before propagating errors.", [
-          text("The speed squared equals 2q/ρ. Multiplication by ρ/2 then returns the same pressure reading."),
-          text("The repeated density disappears. Any separate density dependence in the pressure instrument itself would need its own model."),
-        ], "Using an independent speed measurement would be a different experiment in which density could matter explicitly."),
+      decide("A tunnel display infers speed U from dynamic pressure q and a fixed reference density ρ₀. An export script reconstructs pressure as ½ρU² using an independent density ρ from a new sensor. Assume both densities and q are positive and ignore rounding. How is the exported pressure related to q?", [
+          ["It equals q times ρ/ρ₀.", "At fixed displayed speed the output scales with the new density. The denominator still contains the display’s reference density."],
+          ["It equals q times ρ₀/ρ.", "Raising the new sensor reading increases the reconstructed pressure. It cannot appear in the denominator."],
+          ["It equals q for every sensor reading.", "Exact cancellation requires using the same density in both calculations."],
+        ], 0, "Keep the two density labels distinct while substituting for the displayed speed squared.", [
+          text("The display computes U² = 2q/ρ₀. Substitution gives ½ρ(2q/ρ₀) = qρ/ρ₀."),
+          text("A change in the new sensor reading can change the export even when the measured pressure stays fixed."),
+        ],
+        "If the new reading is 2% above the reference, the export is 2% high relative to q. Reusing the reference would restore exact cancellation."),
       numerical("A pressure transducer reads 100 Pa with a hard error bound of 4 Pa. An exact lift of 6 N acts on 0.12 m². Speed is inferred from this same pressure and density using the ideal low-speed relation, then used with the same density to compute lift coefficient. Find the largest true coefficient consistent with the pressure error bound.",
         "Upper coefficient", "", 6/(.12*96), .0002,
         "Simplify the denominator to the measured pressure times area, then choose its smallest permitted value.", [
@@ -43,15 +49,17 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Locate the resultant pressure load using the first moment of the signed chordwise loading.",
     checks:[
-      numerical("A thin model section has a lower-minus-upper pressure coefficient of 1.2 over the front third of its chord and 0.30 over the rear two thirds. Within each panel it is uniform. Neglect shear. Where is the resultant normal force applied, measured aft from the leading edge as a fraction of chord?",
-        "Position fraction", "", 1/3, .0005,
-        "Weight each panel midpoint by its integrated contribution rather than its pressure alone.", [
-          text("The front and rear contributions are 0.40 and 0.20 respectively. Their centroids lie at 1/6 and 2/3 chord."),
-          text("Divide the first moment by the total.", String.raw`\frac{x_R}{c}=\frac{0.40(1/6)+0.20(2/3)}{0.60}=\frac13`),
-        ], "About one third chord, the front force has half the lever arm and twice the magnitude of the rear force. Their moments cancel.",
-        [[5/12, "Averaging the centroids directly assigns equal forces to the two panels. Their integrated loads differ by a factor of two."]]),
+      numerical("A thin section is divided into two equal chordwise panels. The lower-minus-upper pressure coefficient is uniform at +1.00 on the front half and −0.20 on the rear half. Treat both loads as normal to the chord, at a common dynamic pressure and with negligible shear. Find the resultant location aft of the leading edge as a fraction of chord.",
+        "Resultant location", "", 0.125, 0.0005,
+        "Use the signed force of each panel in both the force sum and the first moment.", [
+          text("The signed normal coefficients are +0.50 and −0.10. Their lines of action are at 0.25 and 0.75 chord."),
+          text("Divide the first moment about the leading edge by the nonzero net normal coefficient.", String.raw`\frac{x_R}{c}=\frac{0.50(0.25)-0.10(0.75)}{0.50-0.10}=0.125`),
+        ],
+        "The rear force acts downward. It shifts the upward resultant ahead of the front panel’s centroid. Both moments about 0.125 chord have magnitude 0.0625 in coefficient form.",
+        [[0.3333333333333333, "This uses unsigned panel loads. The negative rear contribution must reverse both its force and its moment."]]),
       decide("A thin-section pressure reduction gives equal upward and downward panel forces acting at distinct chordwise locations. What equivalent most faithfully represents this normal loading?", [
           ["A single zero force at midchord","This loses the nonzero moment created by the separated force pair."],
           ["A pure pitching couple","The forces cancel in the normal balance. Their separated lines of action leave a moment that survives a change of reference."],
@@ -63,6 +71,7 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:4, objective:"Superpose ideal velocities before using the quadratic pressure relation.",
     checks:[
       decide("An inviscid incompressible potential-flow model adds two velocity fields under a shared freestream reference. To evaluate pressure from the total steady speed with one Bernoulli constant, which operation is valid?", [
@@ -77,12 +86,13 @@ export default [
         "Pressure coefficient", "", 0, .0005,
         "The local direction changes. Determine the speed from both components.", [
           text("The velocity sum is (6, 8) m/s. Its squared magnitude is 36 + 64 = 100 m²/s²."),
-          text("The local speed equals the freestream speed, so the coefficient 1 − 100/100 is zero."),
+          text("The local speed equals the freestream speed, so the coefficient is 1 − 100/100 = 0."),
         ], "A zero pressure difference need not indicate an undisturbed velocity direction.",
         [[.64, "This uses only the streamwise velocity of 6 m/s. The transverse component contributes to kinetic energy too."]]),
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:1, objective:"Keep the circulation orientation fixed when relating a two-dimensional airfoil’s lift to the surrounding flow.",
     checks:[
       decide("In an ideal attached section model with air moving right and lift positive upward, positive circulation is counterclockwise. At fixed speed and density the signed circulation changes from −0.6 to −0.3 m²/s. What happens to lift per span?", [
@@ -112,7 +122,7 @@ export default [
           text("Subtract the excess from the incidence. The zero-lift angle is approximately −0.910°."),
         ], "Moving from that negative incidence to +1° adds 1/30 rad, restoring the given coefficient.",
         [[1-1/30, "This subtracts a radian difference directly from a degree reading. Put both angular values in the same unit first."]]),
-      decide("Two attached thin sections share the same ideal linear lift slope. Section B’s zero-lift angle is 2° lower than section A’s. At a common small incidence in the linear range, what is the difference in lift coefficients?", [
+      decide("Two attached thin sections have a common linear lift slope of 2π per radian. Section B’s zero-lift angle is 2° lower than section A’s. At a common small incidence in the linear range, what is the difference in lift coefficients?", [
           ["B exceeds A by about 0.219.","The effective angle is larger for B by 2° or about 0.0349 radians. Multiplication by 2π gives 0.219."],
           ["A exceeds B by about 0.219.","Lowering the zero-lift angle increases the effective angle at fixed incidence."],
           ["They have identical coefficients.","The slope specifies how lift changes. The intercept is set independently by the zero-lift angle."],
@@ -165,13 +175,18 @@ export default [
   {
     week:"09", anchor:4, objective:"Distinguish evidence of a local flow change from a resolved decrease in integrated lift.",
     checks:[
-      numerical("A classroom wing test reports lift coefficients of 0.94 and 0.88 at successive higher incidences. A common additive calibration error is identical in both readings. Each reading also has its own residual error bounded by ±0.015, with all residual combinations permitted. Find the smallest guaranteed fall in true lift coefficient.",
-        "Minimum fall", "", .03, .0002,
+      {...numerical("A classroom wing test reports lift coefficients of 0.94 and 0.88 at successive higher incidences. A common additive calibration error is identical in both readings. Each reading also has its own residual error bounded by ±0.015, with all residual combinations permitted. Find the smallest guaranteed fall in true lift coefficient.",
+        "Minimum fall", "", 0.03, 0,
         "Subtract the readings symbolically before assigning worst-case signs.", [
           text("The indicated fall is 0.060. The shared additive term cancels. To minimize the true fall, the first residual can read high by 0.015 and the second low by 0.015."),
           text("The remaining fall is 0.060 − 0.030 = 0.030."),
-        ], "The lower bound is positive for these points. It resolves a decline over this step without locating the exact maximum between settings.",
-        [[.045, "One residual alone can reduce the apparent fall by 0.015. Both residuals may act in opposite directions."]]),
+        ],
+        "The lower bound is positive for these points. It resolves a decline over this step without locating the exact maximum between settings.",
+        [[0.045, "One residual alone can reduce the apparent fall by 0.015. Both residuals may act in opposite directions."]]),context:"specified limit",
+        limitFeedback:{
+          below:"That fall is smaller than necessary for a guaranteed bound. The common calibration term cancels, leaving two separate residuals.",
+          above:"The true fall can be smaller. Move the first reading down and the second up by their allowed residuals before taking the difference.",
+        }},
       decide("A short surface strip begins showing reverse flow as incidence increases. Corrected, adequately resolved lift measurements continue to rise through the highest tested angle. Which conclusion best matches these observations?", [
           ["The local reversal does not establish a peak in the measured lift curve.","A separated region may coexist with rising integrated lift. The tests did not bracket a decrease."],
           ["The first reversed strip locates maximum lift exactly.","A local surface observation gives no direct integral of the pressure and shear over the entire wing."],
@@ -183,6 +198,7 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:1, objective:"Accumulate wake momentum loss strip by strip and recognize the bias from averaging speed first.",
     checks:[
       decide("Two equal-width strips in a teaching wake have different positive streamwise speeds below a uniform freestream U. Density is constant and static pressure has recovered. How does replacing both speeds by their mean affect the total estimate using u(U − u)?", [
@@ -203,6 +219,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:3, objective:"Recover the absolute static and total pressure ratio before using an isentropic relation.",
     checks:[
       numerical("A subsonic air-tunnel probe reads +3.0 kPa at its total port and −2.0 kPa at its static port relative to a common 97.0 kPa atmosphere. Find the dimensionless absolute total-to-static pressure ratio.",
@@ -233,13 +250,15 @@ export default [
           text("The drag minimum satisfies AV⁴ = B. Required power is AV³ + B/V and has minimum at 3AV⁴ = B."),
           text("The power-optimum speed is therefore the drag-optimum speed divided by the fourth root of three."),
         ], "At the drag optimum the derivative of power equals D + V times the derivative of D, leaving a positive D."),
-      numerical("In an ideal small-model polar reduction the level-flight drag law is D = AV² + B/V². Minimum drag occurs at 12 m/s. Both extrema lie inside the valid interval. Find the speed minimizing required propulsive power DV.",
-        "Minimum-power speed", "m/s", 12/Math.pow(3,.25), .005,
-        "Eliminate B/A between the two optimality conditions.", [
-          text("The drag minimum fixes B/A = 12⁴ in speed units to the fourth power. Differentiating power gives 3AV² − B/V² = 0."),
-          text("The optimal power speed satisfies V⁴ = 12⁴/3. Thus V ≈ 9.12 m/s."),
-        ], "At this speed the inverse-square drag contribution is three times the quadratic one. At minimum drag they are equal.",
-        [[12/Math.sqrt(3), "The ratio of three applies to fourth powers of speed, so the speed ratio uses a fourth root."]]),
+      numerical("A low-speed model has level-flight drag D = AV² + B/V², with positive constant coefficients. At 18 m/s the quadratic contribution is 9 N and the inverse-square contribution is 3 N. Both positive-speed optima are in the tested interval. Find the speed that minimizes required propulsive power DV.",
+        "Minimum-power speed", "m/s", 10.392304845413264, 0.005,
+        "At any trial speed, identify how each of the two measured contributions scales. Minimize their sum after multiplying by speed.", [
+          text("Write r = V/(18 m/s). Drag becomes 9r² + 3/r² in newtons. Required power in watts is 18(9r³ + 3/r)."),
+          text("Setting its derivative to zero gives 27r² = 3/r². The positive solution has r⁴ = 1/9, so r = 1/√3."),
+          text("The minimum-power speed is 18/√3 ≈ 10.392 m/s. The power derivative changes from negative to positive there."),
+        ],
+        "At this point the quadratic drag is 3 N and the inverse-square drag is 9 N. The factor of three is the signature of minimum power.",
+        [[13.677042341728667, "At this speed the drag components would be equal. That minimizes drag, while power also includes the speed factor."]]),
     ]
   },
   {

@@ -1,0 +1,932 @@
+{
+  "aero/09a": {
+    "value": 0.03,
+    "unit": "",
+    "alternate": [
+      "3%"
+    ],
+    "lower": "0.0299",
+    "upper": "0.0301",
+    "hidden": "0.0300000000000000000003"
+  },
+  "calc2/11b": {
+    "value": 0.25,
+    "unit": "μm",
+    "alternate": [
+      "250 nm",
+      "0.00025 mm",
+      "0.00000025 m"
+    ],
+    "lower": "0.24975 μm",
+    "upper": "0.25025 μm",
+    "hidden": "0.2500000000000000000025 μm"
+  },
+  "calc2/13b": {
+    "value": 11,
+    "unit": "mm",
+    "alternate": [
+      "1.1 cm",
+      "11000 μm",
+      "0.011 m"
+    ],
+    "lower": "10.9995 mm",
+    "upper": "11.0005 mm",
+    "hidden": "11.00000000000000000011 mm"
+  },
+  "calc2/14a": {
+    "value": 0.8,
+    "unit": "N",
+    "alternate": [
+      "800 mN",
+      "0.0008 kN"
+    ],
+    "lower": "0.7995 N",
+    "upper": "0.8005 N",
+    "hidden": "0.800000000000000000008 N"
+  },
+  "calc3/06a": {
+    "value": 9,
+    "unit": "",
+    "alternate": [
+      "9 ratio",
+      "900%"
+    ],
+    "lower": "8.995",
+    "upper": "9.005",
+    "hidden": "9.00000000000000000009"
+  },
+  "capstone1/01a": {
+    "value": 86,
+    "unit": "s",
+    "alternate": [
+      "86000 ms"
+    ],
+    "lower": "85.975 s",
+    "upper": "86.025 s",
+    "hidden": "86.00000000000000000086 s"
+  },
+  "capstone1/04b": {
+    "value": 0.84,
+    "unit": "MB",
+    "alternate": [
+      "840000 bytes",
+      "840 kB"
+    ],
+    "lower": "0.83975 MB",
+    "upper": "0.84025 MB",
+    "hidden": "0.8400000000000000000084 MB"
+  },
+  "capstone1/05a": {
+    "value": 30,
+    "unit": "mm",
+    "alternate": [
+      "3 cm"
+    ],
+    "lower": "29.999 mm",
+    "upper": "30.001 mm",
+    "hidden": "30.00000000000000000030 mm"
+  },
+  "capstone1/06b": {
+    "value": 0.075,
+    "unit": "",
+    "alternate": [
+      "7.5%"
+    ],
+    "lower": "0.0749",
+    "upper": "0.0751",
+    "hidden": "0.07500000000000000000075"
+  },
+  "capstone1/12b": {
+    "value": 31,
+    "unit": "μm",
+    "alternate": [
+      "0.031 mm"
+    ],
+    "lower": "30.999 μm",
+    "upper": "31.001 μm",
+    "hidden": "31.00000000000000000031 μm"
+  },
+  "capstone1/E1a": {
+    "value": 0.4,
+    "unit": "m/s",
+    "alternate": [
+      "400 mm/s",
+      "1.44 km/h"
+    ],
+    "lower": "0.39995 m/s",
+    "upper": "0.40005 m/s",
+    "hidden": "0.400000000000000000004 m/s"
+  },
+  "capstone2/02a": {
+    "value": 13,
+    "unit": "μm",
+    "alternate": [
+      "0.013 mm"
+    ],
+    "lower": "12.995 μm",
+    "upper": "13.005 μm",
+    "hidden": "13.00000000000000000013 μm"
+  },
+  "capstone2/06b": {
+    "value": 17,
+    "unit": "ms",
+    "alternate": [
+      "0.017 s",
+      "17000 µs"
+    ],
+    "lower": "16.995 ms",
+    "upper": "17.005 ms",
+    "hidden": "17.00000000000000000017 ms"
+  },
+  "capstone2/14b": {
+    "value": 0.05,
+    "unit": "ΔK",
+    "alternate": [
+      "0.05 K",
+      "0.05 °C",
+      "0.09 Δ°F"
+    ],
+    "lower": "0.04975 ΔK",
+    "upper": "0.05025 ΔK",
+    "hidden": "0.0500000000000000000005 ΔK"
+  },
+  "chemistry/04b": {
+    "value": 2.4,
+    "unit": "mol",
+    "alternate": [
+      "2400 mmol",
+      "2400000 μmol",
+      "2400000000 nmol",
+      "0.0024 kmol"
+    ],
+    "lower": "2.3995 mol",
+    "upper": "2.4005 mol",
+    "hidden": "2.400000000000000000024 mol"
+  },
+  "chemistry/12b": {
+    "value": 360,
+    "unit": "K",
+    "alternate": [
+      "86.85 °C",
+      "188.33 °F",
+      "648 °R"
+    ],
+    "lower": "359.995 K",
+    "upper": "360.005 K",
+    "hidden": "360.00000000000000000360 K"
+  },
+  "chemistry/E3a": {
+    "value": 22,
+    "unit": "mg",
+    "alternate": [
+      "0.022 g",
+      "0.000022 kg",
+      "0.000000022 t"
+    ],
+    "lower": "21.9995 mg",
+    "upper": "22.0005 mg",
+    "hidden": "22.00000000000000000022 mg"
+  },
+  "circuits/07a": {
+    "value": 33,
+    "unit": "Ω",
+    "alternate": [
+      "0.033 kΩ",
+      "33000 mΩ"
+    ],
+    "lower": "32.9975 Ω",
+    "upper": "33.0025 Ω",
+    "hidden": "33.00000000000000000033 Ω"
+  },
+  "circuits/14b": {
+    "value": 200,
+    "unit": "V/V",
+    "alternate": [
+      "200000 mV/V",
+      "20000%",
+      "200 ratio"
+    ],
+    "lower": "199.995 V/V",
+    "upper": "200.005 V/V",
+    "hidden": "200.00000000000000000200 V/V"
+  },
+  "computing/03a": {
+    "value": 0.036,
+    "unit": "mm",
+    "alternate": [
+      "36 μm",
+      "36000 nm",
+      "0.000036 m"
+    ],
+    "lower": "0.034999999999999996 mm",
+    "upper": "0.037 mm",
+    "hidden": "0.03600000000000000000036 mm"
+  },
+  "computing/07a": {
+    "value": 0.52,
+    "unit": "N·m·s",
+    "alternate": [
+      "520 N·mm·s",
+      "520 N·m·ms",
+      "0.00052 kN·m·s",
+      "520000 kg·mm²/s",
+      "0.52 kg·m²/s",
+      "0.52 J·s"
+    ],
+    "lower": "0.51975 N·m·s",
+    "upper": "0.52025 N·m·s",
+    "hidden": "0.5200000000000000000052 N·m·s"
+  },
+  "computing/08b": {
+    "value": 3,
+    "unit": "L/min",
+    "alternate": [
+      "50 mL/s",
+      "0.05 L/s",
+      "0.18 m³/h"
+    ],
+    "lower": "2.9995 L/min",
+    "upper": "3.0005 L/min",
+    "hidden": "3.00000000000000000003 L/min"
+  },
+  "controls/05a": {
+    "value": 24,
+    "unit": "",
+    "alternate": [
+      "2400%"
+    ],
+    "lower": "23.999",
+    "upper": "24.001",
+    "hidden": "24.00000000000000000024"
+  },
+  "controls/14b": {
+    "value": 110,
+    "unit": "ms",
+    "alternate": [
+      "0.11 s"
+    ],
+    "lower": "109.975 ms",
+    "upper": "110.025 ms",
+    "hidden": "110.00000000000000000110 ms"
+  },
+  "dynamics/04a": {
+    "value": 2.2,
+    "unit": "m/s²",
+    "alternate": [
+      "2200 mm/s²"
+    ],
+    "lower": "2.1975 m/s²",
+    "upper": "2.2025 m/s²",
+    "hidden": "2.200000000000000000022 m/s²"
+  },
+  "energy/01a": {
+    "value": 20,
+    "unit": "kW·h",
+    "alternate": [
+      "72000 kJ",
+      "72 MJ"
+    ],
+    "lower": "19.995 kW·h",
+    "upper": "20.005 kW·h",
+    "hidden": "20.00000000000000000020 kW·h"
+  },
+  "energy/04b": {
+    "value": 12,
+    "unit": "m",
+    "alternate": [
+      "1200 cm"
+    ],
+    "lower": "11.9975 m",
+    "upper": "12.0025 m",
+    "hidden": "12.00000000000000000012 m"
+  },
+  "energy/07b": {
+    "value": 3520,
+    "unit": "kW",
+    "alternate": [
+      "3.52 MW",
+      "3520000 W"
+    ],
+    "lower": "3519.9 kW",
+    "upper": "3520.1 kW",
+    "hidden": "3520.00000000000000003520 kW"
+  },
+  "energy/14a": {
+    "value": 70,
+    "unit": "kW",
+    "alternate": [
+      "70000 W"
+    ],
+    "lower": "69.99 kW",
+    "upper": "70.01 kW",
+    "hidden": "70.00000000000000000070 kW"
+  },
+  "energy/E3a": {
+    "value": 48,
+    "unit": "kW",
+    "alternate": [
+      "48000 W"
+    ],
+    "lower": "47.9995 kW",
+    "upper": "48.0005 kW",
+    "hidden": "48.00000000000000000048 kW"
+  },
+  "fea/09b": {
+    "value": 2.5,
+    "unit": "",
+    "alternate": [
+      "250%"
+    ],
+    "lower": "2.4985",
+    "upper": "2.5015",
+    "hidden": "2.500000000000000000025"
+  },
+  "fluids/13a": {
+    "value": 9.6,
+    "unit": "kPa",
+    "alternate": [
+      "9600 Pa",
+      "0.096 bar",
+      "0.0096 MPa"
+    ],
+    "lower": "9.5975 kPa",
+    "upper": "9.6025 kPa",
+    "hidden": "9.600000000000000000096 kPa"
+  },
+  "fracture/01b": {
+    "value": 8,
+    "unit": "ms",
+    "alternate": [
+      "0.008 s",
+      "8000 μs"
+    ],
+    "lower": "7.995 ms",
+    "upper": "8.005 ms",
+    "hidden": "8.00000000000000000008 ms"
+  },
+  "fracture/12b": {
+    "value": 93,
+    "unit": "%",
+    "alternate": [
+      "0.93 ratio"
+    ],
+    "lower": "92.999 %",
+    "upper": "93.001 %",
+    "hidden": "93.00000000000000000093 %"
+  },
+  "graphics/04b": {
+    "value": 30.85,
+    "unit": "mm",
+    "alternate": [
+      "3.085 cm",
+      "0.03085 m",
+      "30850 μm"
+    ],
+    "lower": "30.8495 mm",
+    "upper": "30.8505 mm",
+    "hidden": "30.8500000000000000003085 mm"
+  },
+  "graphics/06b": {
+    "value": 15,
+    "unit": "μm",
+    "alternate": [
+      "0.015 mm",
+      "15000 nm",
+      "0.000015 m",
+      "0.0015 cm"
+    ],
+    "lower": "14.995 μm",
+    "upper": "15.005 μm",
+    "hidden": "15.00000000000000000015 μm"
+  },
+  "graphics/07b": {
+    "value": 23,
+    "unit": "μm",
+    "alternate": [
+      "0.023 mm",
+      "23000 nm",
+      "0.000023 m"
+    ],
+    "lower": "22.995 μm",
+    "upper": "23.005 μm",
+    "hidden": "23.00000000000000000023 μm"
+  },
+  "graphics/08a": {
+    "value": 0.055,
+    "unit": "mm",
+    "alternate": [
+      "55 μm",
+      "55000 nm",
+      "0.0055 cm"
+    ],
+    "lower": "0.054 mm",
+    "upper": "0.056 mm",
+    "hidden": "0.05500000000000000000055 mm"
+  },
+  "graphics/11a": {
+    "value": 7,
+    "unit": "mm",
+    "alternate": [
+      "0.007 m",
+      "0.7 cm",
+      "7000 μm"
+    ],
+    "lower": "6.9995 mm",
+    "upper": "7.0005 mm",
+    "hidden": "7.00000000000000000007 mm"
+  },
+  "graphics/12b": {
+    "value": 0.06,
+    "unit": "mm",
+    "alternate": [
+      "0.006 cm",
+      "60 μm",
+      "0.00006 m"
+    ],
+    "lower": "0.05995 mm",
+    "upper": "0.06005 mm",
+    "hidden": "0.0600000000000000000006 mm"
+  },
+  "graphics/14b": {
+    "value": 0.042,
+    "unit": "mm",
+    "alternate": [
+      "42 μm",
+      "0.0042 cm",
+      "0.000042 m"
+    ],
+    "lower": "0.04195 mm",
+    "upper": "0.04205 mm",
+    "hidden": "0.04200000000000000000042 mm"
+  },
+  "graphics/E2a": {
+    "value": 6,
+    "unit": "mm",
+    "alternate": [
+      "0.006 m",
+      "6000 μm",
+      "0.6 cm"
+    ],
+    "lower": "5.9995 mm",
+    "upper": "6.0005 mm",
+    "hidden": "6.00000000000000000006 mm"
+  },
+  "heat/14a": {
+    "value": 69.1,
+    "unit": "°C",
+    "alternate": [
+      "342.25 K",
+      "156.38 °F",
+      "616.05 °R"
+    ],
+    "lower": "69.095 °C",
+    "upper": "69.105 °C",
+    "hidden": "69.100000000000000000691 °C"
+  },
+  "machine/02a": {
+    "value": 1.6,
+    "unit": "",
+    "alternate": [
+      "160%"
+    ],
+    "lower": "1.599",
+    "upper": "1.601",
+    "hidden": "1.600000000000000000016"
+  },
+  "machine/04b": {
+    "value": 60,
+    "unit": "MPa",
+    "alternate": [
+      "60000 kPa",
+      "0.06 GPa"
+    ],
+    "lower": "59.99 MPa",
+    "upper": "60.01 MPa",
+    "hidden": "60.00000000000000000060 MPa"
+  },
+  "machine/12b": {
+    "value": 40,
+    "unit": "μm",
+    "alternate": [
+      "0.04 mm"
+    ],
+    "lower": "39.999 μm",
+    "upper": "40.001 μm",
+    "hidden": "40.00000000000000000040 μm"
+  },
+  "machine/14b": {
+    "value": 250,
+    "unit": "N",
+    "alternate": [
+      "0.25 kN"
+    ],
+    "lower": "249.975 N",
+    "upper": "250.025 N",
+    "hidden": "250.00000000000000000250 N"
+  },
+  "machine/E2b": {
+    "value": 2.95,
+    "unit": "mm",
+    "alternate": [
+      "2950 μm",
+      "0.00295 m"
+    ],
+    "lower": "2.9495 mm",
+    "upper": "2.9505 mm",
+    "hidden": "2.9500000000000000000295 mm"
+  },
+  "machine/E3a": {
+    "value": 1235,
+    "unit": "N",
+    "alternate": [
+      "1.235 kN"
+    ],
+    "lower": "1234.999 N",
+    "upper": "1235.001 N",
+    "hidden": "1235.00000000000000001235 N"
+  },
+  "manufacture/01b": {
+    "value": 0.25,
+    "unit": "mm",
+    "alternate": [
+      "0.025 cm",
+      "0.00025 m",
+      "250 μm"
+    ],
+    "lower": "0.24975 mm",
+    "upper": "0.25025 mm",
+    "hidden": "0.2500000000000000000025 mm"
+  },
+  "manufacture/13a": {
+    "value": 63,
+    "unit": "parts/h",
+    "alternate": [
+      "1.05 parts/min",
+      "0.0175 parts/s",
+      "63 pieces/h"
+    ],
+    "lower": "62.9975 parts/h",
+    "upper": "63.0025 parts/h",
+    "hidden": "63.00000000000000000063 parts/h"
+  },
+  "manufacture/E1a": {
+    "value": -0.03,
+    "unit": "mm",
+    "alternate": [
+      "-0.003 cm",
+      "-30 μm",
+      "-0.00003 m"
+    ],
+    "lower": "-0.03005 mm",
+    "upper": "-0.02995 mm",
+    "hidden": "-0.0300000000000000000003 mm"
+  },
+  "materials/01b": {
+    "value": 100,
+    "unit": "mm²",
+    "alternate": [
+      "1 cm²",
+      "0.0001 m²",
+      "100000000 μm²"
+    ],
+    "lower": "99.995 mm²",
+    "upper": "100.005 mm²",
+    "hidden": "100.00000000000000000100 mm²"
+  },
+  "measure/12b": {
+    "value": 15.0065,
+    "unit": "mm",
+    "alternate": [
+      "15006.5 μm",
+      "0.0150065 m"
+    ],
+    "lower": "15.006475 mm",
+    "upper": "15.006525 mm",
+    "hidden": "15.006500000000000000150065 mm"
+  },
+  "measure/14b": {
+    "value": 76.4,
+    "unit": "%",
+    "alternate": [
+      "0.764 ratio",
+      "76.40 percent"
+    ],
+    "lower": "76.3975 %",
+    "upper": "76.4025 %",
+    "hidden": "76.400000000000000000764 %"
+  },
+  "mechanisms/08b": {
+    "value": 56,
+    "unit": "N",
+    "alternate": [
+      "0.056 kN",
+      "56000 mN"
+    ],
+    "lower": "55.9975 N",
+    "upper": "56.0025 N",
+    "hidden": "56.00000000000000000056 N"
+  },
+  "mechanisms/11a": {
+    "value": 20,
+    "unit": "mm",
+    "alternate": [
+      "2 cm",
+      "0.020 m",
+      "20000 μm"
+    ],
+    "lower": "19.9975 mm",
+    "upper": "20.0025 mm",
+    "hidden": "20.00000000000000000020 mm"
+  },
+  "mechanisms/E1b": {
+    "value": 7,
+    "unit": "mm",
+    "alternate": [
+      "0.007 m",
+      "0.7 cm",
+      "7000 μm"
+    ],
+    "lower": "6.9995 mm",
+    "upper": "7.0005 mm",
+    "hidden": "7.00000000000000000007 mm"
+  },
+  "mechatronics/03b": {
+    "value": 0.375,
+    "unit": "mm/s",
+    "alternate": [
+      "0.0375 cm/s",
+      "0.000375 m/s"
+    ],
+    "lower": "0.37475 mm/s",
+    "upper": "0.37525 mm/s",
+    "hidden": "0.37500000000000000000375 mm/s"
+  },
+  "mechatronics/05a": {
+    "value": 3.5,
+    "unit": "s",
+    "alternate": [
+      "3500 ms"
+    ],
+    "lower": "3.4995 s",
+    "upper": "3.5005 s",
+    "hidden": "3.500000000000000000035 s"
+  },
+  "mechatronics/07a": {
+    "value": 12.5,
+    "unit": "mF",
+    "alternate": [
+      "12500 μF",
+      "0.0125 farad"
+    ],
+    "lower": "12.4975 mF",
+    "upper": "12.5025 mF",
+    "hidden": "12.500000000000000000125 mF"
+  },
+  "mechatronics/10b": {
+    "value": 100,
+    "unit": "mA",
+    "alternate": [
+      "0.1 A",
+      "100000 μA"
+    ],
+    "lower": "99.99 mA",
+    "upper": "100.01 mA",
+    "hidden": "100.00000000000000000100 mA"
+  },
+  "mechatronics/11a": {
+    "value": 0.6,
+    "unit": "s",
+    "alternate": [
+      "600 ms",
+      "0.01 min"
+    ],
+    "lower": "0.59975 s",
+    "upper": "0.60025 s",
+    "hidden": "0.600000000000000000006 s"
+  },
+  "mechatronics/13a": {
+    "value": 24,
+    "unit": "ms",
+    "alternate": [
+      "0.024 s"
+    ],
+    "lower": "23.975 ms",
+    "upper": "24.025 ms",
+    "hidden": "24.00000000000000000024 ms"
+  },
+  "mechatronics/14b": {
+    "value": 0.6,
+    "unit": "ms",
+    "alternate": [
+      "600 µs",
+      "0.0006 s"
+    ],
+    "lower": "0.5995 ms",
+    "upper": "0.6005 ms",
+    "hidden": "0.600000000000000000006 ms"
+  },
+  "numerical/03a": {
+    "value": 0.3,
+    "unit": "ΔK",
+    "alternate": [
+      "0.30 K",
+      "0.30 Δ°C",
+      "0.54 °F",
+      "0.54 Δ°F"
+    ],
+    "lower": "0.29975 ΔK",
+    "upper": "0.30025 ΔK",
+    "hidden": "0.300000000000000000003 ΔK"
+  },
+  "numerical/04b": {
+    "value": 6,
+    "unit": "μm",
+    "alternate": [
+      "0.006 mm",
+      "6 µm",
+      "0.000006 m",
+      "6000 nm"
+    ],
+    "lower": "5.9975 μm",
+    "upper": "6.0025 μm",
+    "hidden": "6.00000000000000000006 μm"
+  },
+  "numerical/07a": {
+    "value": 0.5,
+    "unit": "mm",
+    "alternate": [
+      "500 μm",
+      "0.05 cm",
+      "0.0005 m"
+    ],
+    "lower": "0.49975 mm",
+    "upper": "0.50025 mm",
+    "hidden": "0.500000000000000000005 mm"
+  },
+  "numerical/14b": {
+    "value": 0.35,
+    "unit": "kg",
+    "alternate": [
+      "350 g",
+      "350000 mg"
+    ],
+    "lower": "0.34975 kg",
+    "upper": "0.35025 kg",
+    "hidden": "0.3500000000000000000035 kg"
+  },
+  "physics2/14a": {
+    "value": 40,
+    "unit": "kHz",
+    "alternate": [
+      "40000 Hz",
+      "40000000 mHz",
+      "0.040 MHz",
+      "0.000040 GHz",
+      "0.000000040 THz",
+      "40000 cycles/s",
+      "144000000 h⁻¹",
+      "2400000 min⁻¹"
+    ],
+    "lower": "39.9975 kHz",
+    "upper": "40.0025 kHz",
+    "hidden": "40.00000000000000000040 kHz"
+  },
+  "practice/05a": {
+    "value": 17,
+    "unit": "%",
+    "alternate": [
+      "0.17 ratio"
+    ],
+    "lower": "16.9995 %",
+    "upper": "17.0005 %",
+    "hidden": "17.00000000000000000017 %"
+  },
+  "practice/08b": {
+    "value": 6600,
+    "unit": "USD",
+    "alternate": [
+      "USD 6600",
+      "$6600",
+      "6600 dollars"
+    ],
+    "lower": "6599.99 USD",
+    "upper": "6600.01 USD",
+    "hidden": "6600.00000000000000006600 USD"
+  },
+  "practice/13b": {
+    "value": 90,
+    "unit": "%",
+    "alternate": [
+      "0.9 ratio"
+    ],
+    "lower": "89.995 %",
+    "upper": "90.005 %",
+    "hidden": "90.00000000000000000090 %"
+  },
+  "robotics/01b": {
+    "value": 190,
+    "unit": "mm",
+    "alternate": [
+      "19 cm",
+      "0.19 m"
+    ],
+    "lower": "189.99 mm",
+    "upper": "190.01 mm",
+    "hidden": "190.00000000000000000190 mm"
+  },
+  "robotics/11b": {
+    "value": 8,
+    "unit": "mm",
+    "alternate": [
+      "0.008 m",
+      "8000 μm"
+    ],
+    "lower": "7.9975 mm",
+    "upper": "8.0025 mm",
+    "hidden": "8.00000000000000000008 mm"
+  },
+  "solids/10b": {
+    "value": 62.5,
+    "unit": "MPa",
+    "alternate": [
+      "62500 kPa",
+      "62500000 Pa",
+      "0.0625 GPa",
+      "62.5 N/mm²",
+      "625 bar"
+    ],
+    "lower": "62.4975 MPa",
+    "upper": "62.5025 MPa",
+    "hidden": "62.500000000000000000625 MPa"
+  },
+  "statics/04a": {
+    "value": 560,
+    "unit": "N",
+    "alternate": [
+      "0.56 kN",
+      "560000 mN"
+    ],
+    "lower": "559.999 N",
+    "upper": "560.001 N",
+    "hidden": "560.00000000000000000560 N"
+  },
+  "statics/10a": {
+    "value": 15,
+    "unit": "kN·m",
+    "alternate": [
+      "15000 N·m",
+      "15.00 kN-m",
+      "15000000 N·mm",
+      "15000 kN·mm",
+      "1500000 N·cm"
+    ],
+    "lower": "14.9975 kN·m",
+    "upper": "15.0025 kN·m",
+    "hidden": "15.00000000000000000015 kN·m"
+  },
+  "statics/11b": {
+    "value": 0.4,
+    "unit": "m",
+    "alternate": [
+      "400 mm",
+      "40 cm",
+      "400000 μm"
+    ],
+    "lower": "0.3995 m",
+    "upper": "0.4005 m",
+    "hidden": "0.400000000000000000004 m"
+  },
+  "statistics/E2b": {
+    "value": 43,
+    "unit": "g",
+    "alternate": [
+      "0.043 kg",
+      "43000 mg"
+    ],
+    "lower": "42.9995 g",
+    "upper": "43.0005 g",
+    "hidden": "43.00000000000000000043 g"
+  },
+  "thermo/09b": {
+    "value": 1.5,
+    "unit": "kW",
+    "alternate": [
+      "1500 W",
+      "0.0015 MW"
+    ],
+    "lower": "1.4975 kW",
+    "upper": "1.5025 kW",
+    "hidden": "1.500000000000000000015 kW"
+  },
+  "vibrations/11a": {
+    "value": 45,
+    "unit": "N",
+    "alternate": [
+      "0.045 kN",
+      "45000 mN"
+    ],
+    "lower": "44.995 N",
+    "upper": "45.005 N",
+    "hidden": "45.00000000000000000045 N"
+  }
+}

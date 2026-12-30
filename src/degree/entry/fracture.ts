@@ -1,3 +1,4 @@
+import figuresE2 from '../figures/returns/fracture/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -15,11 +16,14 @@ export default [
       ]
     },
     checks: [
-      numerical('A nominal stress trace cycles from −45 to +135 MPa with tension positive. Find the alternating stress amplitude.',
-        'Stress amplitude', 'MPa', 90, 0.001, 'The amplitude is the distance from the cycle midpoint to either endpoint.',
-        [text('The stress range is 135 − (−45) = 180 MPa.'),text('Halving this range gives 90 MPa.')],
-        'The mean is 45 MPa. Its distances to −45 and +135 MPa are both 90 MPa.',
-        [[180, '180 MPa is the full excursion between endpoints.'], [45, '45 MPa is the mean stress in this cycle.']]),
+      numerical("A flexure cycles between two stress extrema. The midpoint of those extrema is +14 MPa and the minimum is −58 MPa, with tension positive. What is the alternating stress amplitude?",
+        "Stress amplitude", "MPa", 72, 0.001,
+        "Locate the midpoint and the lower extreme on a signed stress axis.", [
+          text("The amplitude is the distance from the midpoint to either extreme. Starting at −58 MPa takes 58 MPa to reach zero and another 14 MPa to reach the midpoint."),
+          text("The amplitude is 14 − (−58) = 72 MPa. Adding it to the midpoint gives a maximum of +86 MPa."),
+        ],
+        "The full range from −58 to +86 MPa is 144 MPa. Its half is the amplitude.",
+        [[44, "Subtracting the two magnitudes puts the minimum and the midpoint on the same side of zero."], [144, "That is the full distance between extrema. The alternating component spans half that distance from the midpoint."]]),
       decide('A residual offset adds 25 MPa to every point of an elastic stress cycle. Assume linear superposition with no relaxation. Of the mean, range and amplitude, which change?',
         [['Only the range increases.', 'Adding the same offset to both extremes cancels in their difference.'],
          ['The mean and amplitude both increase.', 'The midpoint moves but the distances from it to the peaks stay fixed.'],
@@ -31,6 +35,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Keep area and load in the same test condition',
     repair: {
       title: 'Identify which cross section the stress describes',

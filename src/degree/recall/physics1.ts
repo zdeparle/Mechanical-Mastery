@@ -1,9 +1,21 @@
+import figures01 from '../figures/returns/physics1/01'
+import figures02 from '../figures/returns/physics1/02'
+import figures03 from '../figures/returns/physics1/03'
+import figures04 from '../figures/returns/physics1/04'
+import figures05 from '../figures/returns/physics1/05'
+import figures07 from '../figures/returns/physics1/07'
+import figures08 from '../figures/returns/physics1/08'
+import figures09 from '../figures/returns/physics1/09'
+import figures10 from '../figures/returns/physics1/10'
+import figures11 from '../figures/returns/physics1/11'
+import figures13 from '../figures/returns/physics1/13'
 import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:2, objective:"Recover travel in each direction from signed displacement or a velocity history.",
     checks:[
       decide("A straight carriage rail is positive to the right. The travel counter adds 35 cm in one run while the encoder reports an end position 11 cm left of the start. What must be true?", [
@@ -24,6 +36,7 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:3, objective:"Transform horizontal velocities to one observer before predicting where an object lands.",
     checks:[
       numerical("An eastbound tray moves at 1.5 m/s. A bead leaves a nozzle 0.80 m directly above the moving tray center with no vertical speed. The nozzle moves east at 2 m/s and ejects the bead west at 3 m/s relative to itself. With east positive, g = 10 m/s² and no drag, where is the bead relative to the center at tray height? Both drives maintain speed.",
@@ -33,7 +46,7 @@ export default [
           text("The fall takes √(2 × 0.80/10) = 0.40 s. The signed separation is −2.5 × 0.40 = −1.00 m."),
         ], "The bead moves 0.40 m west while the center moves 0.60 m east. Their separation grows by the sum.",
         [[-.4, "The bead’s ground displacement misses the eastward motion of the tray."]]),
-      decide("A passenger on a steadily moving level train tosses a ball straight up relative to the car. With no drag it returns to the release height. Which comparison with a stationary platform observer holds in ordinary mechanics?", [
+      decide("A train travels at constant nonzero velocity on a straight level track. A passenger tosses a ball straight up relative to the car. With no drag it returns to the release height. How does a stationary platform observer’s account compare with the passenger’s in ordinary mechanics?", [
           ["The platform observer sees a longer flight.","The horizontal path grows longer, but the vertical motion is unchanged."],
           ["Both see the same flight time and different horizontal travel.","A constant horizontal frame shift changes horizontal velocity alone."],
           ["Both see zero horizontal motion of the ball.","Only the passenger shares the ball’s initial horizontal speed."],
@@ -44,6 +57,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Resolve an applied force normal to a constraint before using the measured support load.",
     checks:[
       decide("A box rests on a level platform. A tether pulls up and to the left. A horizontal stop on the left exerts a purely horizontal reaction. The tether angle above horizontal increases while tension stays fixed. The box stays in contact. How does the platform’s upward reaction change?", [
@@ -59,20 +73,22 @@ export default [
         "Find how much of the weight the cable supports.", [
           text("Weight is 120 N. The rail supplies 90 N, so the upward cable component is 30 N."),
           text("Three fifths of the tension acts upward. Dividing 30 by 3/5 gives 50 N."),
-        ], "The remaining 40 N points forward. Together the two components give 50 N by the right triangle.",
+        ], "The forward component is 40 N. Squaring and adding the two perpendicular components gives the square of the cable tension.",
         [[30, "This is the upward component. An inclined cable needs a larger total tension."]]),
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:3, objective:"Use an inward force balance to test a one-sided contact on a curved path.",
     checks:[
-      numerical("A 5 kg cart follows a smooth circular dip of radius 8 m. A load cell reads an upward track force of 90 N at the bottom. Gravity is 10 m/s². With no other forces, what is the speed there?",
-        "Speed", "m/s", 8, .01,
-        "At the bottom the center of curvature is above the cart.", [
-          text("The 90 N track force and 50 N weight leave 40 N upward. This gives 8 m/s² toward the center."),
-          text("Set v²/R equal to 8 m/s² with R = 8 m. The speed is 8 m/s."),
-        ], "At zero speed the reading would be 50 N. It must be higher in a moving dip.",
-        [[12, "Using 90 N alone as the inward force leaves out the opposing weight."]]),
+      numerical("At the bottom of a smooth circular dip of radius 4.5 m, a load cell reads the upward track force on a cart. At rest it reads 80 N. During a pass with the same cart it reads 144 N there. Only gravity and the track act. With g = 10 m/s², find the speed during that pass.",
+        "Speed", "m/s", 6, 0.01,
+        "The first reading determines the mass. At the bottom the center of curvature is above the cart.", [
+          text("The stationary cart weighs 80 N, so its mass is 8 kg. During motion the net upward force is 144 − 80 = 64 N."),
+          text("The inward acceleration is 64/8 = 8 m/s². Using v²/R = 8 m/s² gives v = √(8 × 4.5) m/s = 6 m/s."),
+        ],
+        "The moving reading is 1.8 times the weight. A speed of 6 m/s gives v²/(gR) = 0.8, the expected increase over the static ratio.",
+        [[9, "Using the entire track force as the inward force omits the weight acting downward. Subtract the static reading first."]]),
       decide("A bead approaches the top of a smooth convex circular hump from the outside. Gravity and the surface normal are its only possible forces. Its speed would require an inward acceleration of 1.2g at the summit. Can it stay on the hump there?", [
           ["No, it would need a downward contact force.","Gravity alone can supply at most g inward, and the surface can only push upward."],
           ["Yes, with a normal force of 0.2 times the weight.","An upward normal of that size leaves only 0.8g inward."],
@@ -84,6 +100,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:2, objective:"Calculate energy transfer from the component of force parallel to the motion.",
     checks:[
       decide("A tensioned cable pulls horizontally north on a carriage moving steadily east along a straight rail. The cable remains taut and perpendicular to the motion. What is the cable’s instantaneous mechanical power on the carriage?", [
@@ -120,19 +137,21 @@ export default [
           text("The negative slope of the potential is 12 − 60x newtons. It vanishes at 0.200 m."),
           text("The slope of force is −60 N/m, so a positive displacement produces a negative restoring force and vice versa."),
         ], "At 0.21 m the force is −0.60 N. It points back toward equilibrium.",
-        [[.4, "The quadratic term contributes twice its coefficient to the slope of force. Differentiating 30x² gives 60x."]], String.raw`U(x)=9-12x+30x^2`),
+        [[.4, "The slope of 30x² is 60x. Reverse the sign of the full potential slope to get the force, then solve for zero force."]], String.raw`U(x)=9-12x+30x^2`),
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:1, objective:"Separate the net impulse from the impulse of an individual force during finite contact.",
     checks:[
-      numerical("A 0.50 kg package reaches a vertical buffer moving downward at 4 m/s. After 0.10 s of contact it moves upward at 1 m/s. Gravity is 10 m/s² and the buffer exerts the only other force. With up positive, find the impulse delivered by the buffer.",
-        "Buffer impulse", "N·s", 3, .005,
-        "The momentum change includes gravity throughout contact.", [
-          text("The net impulse is 0.50[1 − (−4)] = 2.50 N·s. Weight contributes −0.50 N·s."),
-          text("Subtract the weight impulse from the net impulse. The buffer contributes +3.00 N·s."),
-        ], "An average push of 30 N leaves 25 N net. That changes velocity by 5 m/s in one tenth of a second.",
-        [[2.5, "This is the total impulse on the package. Gravity contributes a downward part."]]),
+      numerical("A 0.60 kg cart strikes a bumper on a level track. Its velocity changes from +3.0 to −1.5 m/s during 80 ms of contact. A drive keeps pushing right, with force increasing linearly from 1 to 5 N during contact. Only the drive and bumper act horizontally. Find the bumper impulse on the cart, right positive.",
+        "Bumper impulse", "N·s", -2.94, 0.005,
+        "The drive helps the incoming motion. Find its impulse from the area under the force ramp.", [
+          text("The momentum change is 0.60(−1.5 − 3.0) = −2.70 N·s. That includes both horizontal forces."),
+          text("Average the endpoints of the linear ramp. In 0.080 s the drive contributes +0.24 N·s.", String.raw`J_{\rm bumper}=\Delta p-J_{\rm drive}=(-2.70-0.24)\,\mathrm{N\,s}=-2.94\,\mathrm{N\,s}`),
+        ],
+        "A push to the right requires a stronger leftward bumper impulse. The bumper alone must remove more than the net momentum change in magnitude.",
+        [[-2.7, "The velocity record gives the net impulse. Which part comes from the drive?"]]),
       decide("Two horizontal bumpers halt identical carts from the same rightward speed on a level track. A constant leftward brake force of the same magnitude acts on each cart throughout contact. One bumper stops its cart in twice the time. Both bumpers push left and no other horizontal force acts. Which bumper supplies the larger impulse magnitude?", [
           ["The one with longer contact","The brake supplies more stopping impulse during the longer contact."],
           ["Both deliver the same impulse","Equal total impulse constrains the combined brake and bumper forces."],
@@ -144,6 +163,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:1, objective:"Resolve a force into signed moments about a fixed axis and identify a zero lever arm.",
     checks:[
       decide("A planar arm pivots at the origin. Its tip is at (3, 4) cm. Which force at the tip produces zero moment about the pivot?", [
@@ -152,18 +172,20 @@ export default [
           ["(−3, +4) N","The two moment contributions add counterclockwise rather than cancel."],
         ], 1, "Check whether the force is a scalar multiple of the position vector.", [
           text("A force directed along the arm has zero perpendicular lever arm. The signed multiple can be negative."),
-          text("The second force has component ratio −2 at both coordinates and points directly inward."),
+          text("The force (−6, −8) N has component ratio −2 at both coordinates and points directly inward."),
         ], "Using xFᵧ − yFₓ gives −24 + 24 = 0 N·cm for this force."),
-      numerical("A crank pin is 80 mm left and 60 mm below the shaft center. A link exerts 100 N right and 50 N up at the pin. What is the moment about the shaft, positive counterclockwise?",
-        "Moment", "N·m", 2, .005,
-        "Consider the rotation from each component acting alone.", [
-          text("The upward component to the left produces −0.080 × 50 = −4 N·m. The rightward component below produces +0.060 × 100 = +6 N·m."),
-          text("The net moment is +2 N·m. The rightward force has the larger turning effect."),
-        ], "The 0.10 m crank length times the force magnitude gives an upper limit of about 11.2 N·m.",
-        [[10, "Adding both magnitudes ignores the opposing tendencies of the two components."]]),
+      numerical("An arm lies in a vertical plane with x right and y up. Relative to a survey mark the pivot is at (130, 50) mm and the load pin at (50, 120) mm. A cable applies (+60, −80) N at the pin. What moment does it apply about the pivot, counterclockwise positive?",
+        "Moment", "N·m", 2.2, 0.005,
+        "The origin of the survey coordinates is offset from the point about which the moment is wanted.", [
+          text("From the pivot the pin lies 0.080 m left and 0.070 m up. The downward component therefore turns the arm counterclockwise."),
+          text("The horizontal pull opposes that turn.", String.raw`M_z=(-0.080)(-80)-(0.070)(60)=(6.4-4.2)\,\mathrm{N\,m}=+2.2\,\mathrm{N\,m}`),
+        ],
+        "A force of 100 N needs a 22 mm perpendicular lever arm for this moment. The opposing contributions make that much shorter than the pivot-to-pin distance.",
+        [[-11.2, "This is the moment about the survey mark. Start both lever arms at the pivot."]]),
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:4, objective:"Conserve angular momentum about an axis while keeping a separate account of rotational energy.",
     checks:[
       numerical("A freely turning fixture has fixed inertia 0.12 kg·m² plus two small 0.50 kg sliders at radius 0.40 m. It spins at +6 rad/s. The sliders move in radial slots fixed to the fixture. An internal mechanism draws both to radius 0.20 m and locks them there. Neglect external axial torque and treat the sliders as points. What is the final angular velocity?",
@@ -184,9 +206,10 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:2, objective:"Combine force balance with displacement compatibility to share load between elastic supports.",
     checks:[
-      decide("Two vertical elastic wires with different stiffnesses hang from fixed anchors and hold a rigid platform. A frictionless guide keeps the platform horizontal, can carry a couple and exerts no vertical force. Both wires are initially just taut and stay elastic. How do they share a newly added downward load?", [
+      decide("Two vertical wires have different constant axial stiffnesses. Both are just taut before loading and hang from fixed anchors to a rigid platform. A frictionless guide keeps it horizontal, can carry a couple and exerts no vertical force. How do the wires share an added downward load at equilibrium?", [
           ["Each takes half the added load.","Equal force would require equal stiffness for this shared extension."],
           ["The softer wire takes more.","A softer wire needs more stretch for a given force, but both ends move together."],
           ["The stiffer wire takes more.","Each tension increment is stiffness times the same downward movement."],
@@ -194,7 +217,7 @@ export default [
           text("The common platform drop δ stretches each wire by δ. The added tensions are k₁δ and k₂δ."),
           text("Their sum balances the added load, so each fraction is its own stiffness divided by the sum of stiffnesses."),
         ], "If both stiffnesses are equal the two fractions become one half."),
-      numerical("A rigid cap presses two initially touching linear spring stacks in parallel. Both bases are fixed, and a guide prevents tilt without carrying vertical force. A total downward load of 750 N compresses the stacks 0.30 mm. One stack has stiffness 900 N/mm. What upward force does the other provide?",
+      numerical("A rigid cap presses two initially touching linear spring stacks in parallel. Both bases are fixed, and a guide prevents tilt without carrying vertical force. At equilibrium a total downward load of 750 N compresses the stacks 0.30 mm. One stack has stiffness 900 N/mm. What upward force does the other provide?",
         "Force", "N", 480, .1,
         "The known stack feels the full displacement of the cap.", [
           text("The first reaction is 900 N/mm × 0.30 mm = 270 N."),
@@ -204,6 +227,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:4, objective:"Use distance to the gravitating center to scale a circular orbit period.",
     checks:[
       numerical("A spherical planet of radius 3000 km has a satellite in a circular orbit 1000 km above the surface with period 2 h. A second light satellite orbits the same planet at 6000 km altitude. Neglect other forces. Find its circular period.",
@@ -234,7 +258,7 @@ export default [
           text("A free linear oscillation has a decaying exponential envelope. Equal time intervals give a constant amplitude ratio."),
           text("From 8 to 6 and 6 to 4.5 that ratio is 3/4. The next peak is 4.5 × 3/4 = 3.375 mm."),
         ], "The absolute loss per cycle shrinks as the amplitude decreases."),
-      reported(numerical("A linear underdamped stage rings freely with viscous damping. Two positive crests exactly 3.0 s apart have amplitudes of 18 mm and 4 mm above equilibrium. Find the positive exponential decay rate β in the amplitude factor exp(−βt).",
+      reported(numerical("An underdamped stage rings freely in one linear mode with viscous damping. Two positive crests exactly 3.0 s apart have amplitudes of 18 mm and 4 mm above equilibrium. Find the positive exponential decay rate β in the amplitude factor exp(−βt).",
         "Decay rate", "s⁻¹", Math.log(4.5)/3, .0005,
         "Taking the ratio cancels the unknown initial amplitude and phase factor.", [
           text("Positive crests recur at the same phase, so their ratio is 4/18 = exp(−3β)."),
@@ -244,16 +268,18 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:2, objective:"Relate the sign of a traveling profile’s slope to transverse motion at a fixed point.",
     checks:[
-      numerical("A pulse of fixed shape travels left along a wire at 15 m/s. The coordinate x increases rightward and y increases upward. At one instant the local slope dy/dx is −0.12. What signed vertical velocity does a marked piece of wire have there?",
-        "Vertical velocity", "m/s", -1.8, .005,
-        "For a left-moving shape the profile argument is x + ct with c positive.", [
-          text("For y = f(x + ct), differentiating at fixed x gives ∂y/∂t = c f′ while the spatial slope is f′."),
-          text("With c = 15 m/s and slope −0.12 the wire moves at −1.80 m/s."),
-        ], "The lower part just to the right arrives next. The marker should move downward.",
-        [[1.8, "A minus sign in front of speed times slope belongs to a right-moving profile in these axes."]]),
-      decide("A fixed-shape pulse on a string moves horizontally. At a mark on its rising flank, height increases with position to the right, yet the mark is moving downward. Which direction is the pulse traveling?", [
+      numerical("A fixed-shape transverse pulse moves to the left along a string at 12 m/s. The material moves only vertically. A camera pans right at 3 m/s, recording the height directly under its moving crosshair. At one instant the spatial slope is −0.08 with x right and y up. What signed rate of change of height does the camera record?",
+        "Height rate", "m/s", -1.2, 0.005,
+        "During one second, how far along the translating profile would the crosshair advance?", [
+          text("The profile and the camera move toward one another. The camera samples 15 m of the profile each second."),
+          text("Write the pulse as f(x + 12t) in SI units and the crosshair path as x₀ + 3t. Differentiate along that path.", String.raw`\frac{d}{dt}f(x_0+15t)=15f^{\prime}(x_0+15t)=15(-0.08)=-1.20\ \mathrm{m/s}`),
+        ],
+        "A fixed marker descends at 0.96 m/s there. Looking farther right along a falling profile adds another 0.24 m/s downward.",
+        [[-0.96, "That is the vertical speed of a material point. The crosshair sweeps along a sloping profile as well."]]),
+      decide("A fixed-shape transverse pulse travels along a string. Each material point moves only vertically. At a marked point the height increases with position to the right, yet the mark is moving downward. In which direction does the pulse move?", [
           ["Left","A left-moving profile brings in the higher section from the right."],
           ["Right","The lower section to the left must arrive next at the mark."],
           ["Either direction is possible","With fixed shape and a nonzero slope, the transverse velocity fixes the translation direction."],
@@ -274,13 +300,14 @@ export default [
           text("The sealed end forces a displacement node and the open end a displacement antinode. Their separation can be one, three or five quarter wavelengths, and so on."),
           text("Going from one to three quarter wavelengths in the same tube triples the frequency to 480 Hz."),
         ], "The pressure pattern swaps node and antinode locations and gives the same frequencies."),
-      numerical("An air column has a pressure antinode at its sealed end and a pressure node at its open end. The lowest resonance is at 200 Hz. With sound speed 344 m/s and no end correction, what is the tube length?",
-        "Length", "m", .43, .001,
-        "How far apart are neighboring pressure maxima and nodes in a standing pattern?", [
-          text("The wavelength is 344/200 = 1.72 m. The shortest span from a node to an antinode is one quarter wavelength."),
-          text("The fundamental therefore fits a column 1.72/4 = 0.430 m long."),
-        ], "Four tube lengths give one wavelength. Sound traverses that path in 5 ms, one period.",
-        [[.86, "A half wavelength separates adjacent nodes. The sealed and open ends impose opposite pressure conditions."]]),
+      numerical("A straight uniform air column is sealed at one end and open at the other. Two consecutive longitudinal resonances are 510 Hz and 850 Hz. Use a sound speed of 340 m/s and neglect end corrections. How long is the column?",
+        "Column length", "m", 0.5, 0.001,
+        "Count the extra quarter wavelengths in the column between consecutive allowed modes.", [
+          text("The sealed end is a pressure antinode and the open end a pressure node. Only odd counts of quarter wavelengths fit."),
+          text("Neighboring allowed counts differ by two. Subtract their frequencies to remove the unknown mode index.", String.raw`\Delta f=\frac{2c}{4L},\qquad L=\frac{340}{2(850-510)}\,\mathrm m=0.500\,\mathrm m`),
+        ],
+        "The fundamental is 170 Hz. The observed peaks are three and five times that frequency, consistent with the end conditions.",
+        [[0.25, "The spacing is twice the fundamental. Neighboring resonances of this column differ by two quarter wavelengths."]]),
     ]
   },
 ] satisfies RecallPair[]

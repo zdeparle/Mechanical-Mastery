@@ -1,3 +1,4 @@
+import figuresE3 from '../figures/returns/aero/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -51,12 +52,13 @@ export default [
         'With dynamic viscosity instead of kinematic viscosity, bring density into the calculation using ν = μ/ρ.'),
       numerical('A wind-tunnel model uses length 75 mm, speed 4 m/s and kinematic viscosity 1.5 × 10⁻⁵ m²/s. Find its dimensionless Reynolds number VL/ν.',
         'Reynolds number', '', 20000, 1e-9, 'Convert the length so the product of speed and length has the same units as the viscosity.',
-        [text('The speed-length product is 4 × 0.075 = 0.300 m²/s.'),text('Divide by 0.000015 m²/s to obtain 20 000.')],
-        'Working in millimeters gives 4000 mm/s × 75 mm divided by 15 mm²/s, again 20 000.',
+        [text('The speed-length product is 4 × 0.075 = 0.300 m²/s.'),text('Divide by 0.000015 m²/s to obtain 20000.')],
+        'Working in millimeters gives 4000 mm/s × 75 mm divided by 15 mm²/s, again 20000.',
         [[2e7, '75 mm must enter the meter-based formula as 0.075 m.'], [5e-5, 'The viscosity divided by VL is the reciprocal of the requested number.']])
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Integrate a measured load over uneven spacing',
     repair: {
       title: 'Give each interval its actual width',
@@ -69,7 +71,7 @@ export default [
       ]
     },
     checks: [
-      numerical('A flat strip is 0.5 m across. A normal pressure difference is 10, 30 and 0 Pa at x = 0, 0.2 and 0.6 m. It varies linearly between taps and is uniform across the width. Find the resultant normal force.',
+      numerical('A flat strip extends from x = 0 to 0.6 m and is 0.5 m across. A normal pressure difference is 10, 30 and 0 Pa at x = 0, 0.2 and 0.6 m. It varies linearly between taps and is uniform across the width. Find the resultant normal force.',
         'Normal force', 'N', 5, 0.001, 'Integrate along x first. The result at that stage is force per unit width.',
         [text('The interval contributions are 0.2 × (10 + 30)/2 = 4 N/m and 0.4 × (30 + 0)/2 = 6 N/m.'),text('Multiplying 10 N/m by 0.5 m gives 5 N.')],
         'The inferred mean load is 5/0.30 ≈ 16.67 Pa, between the lowest and highest pressure.',

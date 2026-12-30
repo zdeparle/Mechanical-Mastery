@@ -3,11 +3,11 @@ import {integral} from './common'
 
 export default [
   {answer:-(30e-3*5)*8, slip:8*.03*5, pick:0,
-    reason:"The actual current enters B, which is at higher potential. The absorbed power is 6×.5=3 W. The result 12 has units of ohms."},
-  {answer:1/(1/2-1/4), slip:2, pick:2,
+    reason:"With actual current of 1.5 A flowing from B to A inside an absorbing port, B must be the higher potential by 9/1.5=6 V. The reversed probes report B minus A."},
+  {answer:2/(1/3-1/6), slip:1/(1/3-1/6), pick:2,
     reason:"Two equal 1 kΩ legs with a 1 kΩ meter give one third of supply. Two 10 kΩ legs with the same meter give one twelfth. The loading factor decreases monotonically."},
-  {answer:(6-3/2)/(1/2+1/4), slip:6/(1/2+1/4), pick:1,
-    reason:"Summing nodal equations cancels only internal branch currents. The source sets a difference and alone cannot set either endpoint relative to ground."},
+  {answer:Array.from({length:40},(_,i)=>i).find(v=>((v-4)/4+2)===6)!, slip:6+4/2, pick:1,
+    reason:"The added resistor terms in the two node equations are +(A−B)/2 and −(A−B)/2 in mA. Their sum vanishes and the ideal constraint remains A−B=4."},
   {answer:15/.4-11/.4, slip:11/.4, pick:0,
     reason:"At a 2 kΩ load the three choices give +3 V, −3 V, +4 V. Only the first also has the required open voltage and slope."},
   {answer:(1-7)/3000*1000, slip:(1-1)/3, pick:0,
@@ -28,6 +28,6 @@ export default [
     reason:"With excitation 2 and unit arms, increasing the upper left to 1.1 gives 2/2.1−1<0. The sign holds for every positive resistance increase."},
   {answer:Math.acos(Math.cos(2*Math.PI*1840/1500))*1500/(2*Math.PI), slip:1840-750, pick:0,
     reason:"For every integer n, cos(2π·.88n+φ)=cos(2π·.12n−φ). The ambiguity persists for arbitrarily long acquisitions."},
-  {answer:(2.9-.1)/(.014), slip:1.4/.005, pick:1,
+  {answer:(2900-100)/14, slip:1.4/.005, pick:1,
     reason:"Bounds from the endpoints are G≤1/.008 and G≤1.8/.008. The first is strictly smaller, so only the positive side is active."},
 ] satisfies Proof[]

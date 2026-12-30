@@ -1,3 +1,4 @@
+import figuresE3 from '../figures/returns/mechatronics/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -57,6 +58,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Predict the effect of a held command',
     repair: {
       title: 'Mark the instant when a command becomes active',

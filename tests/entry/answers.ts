@@ -38,7 +38,7 @@ export const proofs:Record<string,Proof[]>={
     num(125-32-28,28+32,125-32),
     num((2*19-26)/2,19-26,26/2),
     agree([2,8,4],(24-10)-(24-14)),
-    [hyp(40,30)===50,40===Number(50),40===hyp(40,30)],num(hyp(48,14),48+14,48)
+    [hyp(40,30)===50,40===Number(50),40===hyp(40,30)],num(hyp(2*18,15),2*18+15,2*18)
   ],
   statics:[
     [['head','cable'],['head','cable'],['head','head']].map(acting=>acting.every(b=>b==='head')),
@@ -76,7 +76,7 @@ export const proofs:Record<string,Proof[]>={
     [[20,19],[25-20,24-19],[25/20,24/19]].map(([a,b])=>a===b)
   ],
   diffeq:[
-    num(derivative(t=>t*t+3*(5-2*(t-2)),2),2*2,-2*3),
+    num(derivative(t=>t*t+3*(5-3*(t-2)),2),2*2,-3*3),
     agree([-2,6,-6],derivative(t=>Math.exp(-2*(-3*t)),0)),
     [[0,10],[3,13],[3,3]].map(([a,b])=>a===b),
     num(33+integrate(t=>2*t+1,4,1),4*4+4-2,33+18),
@@ -157,16 +157,14 @@ export const proofs:Record<string,Proof[]>={
     // a=2,b=3,y=4
     agree([2+2*3*4,3*4,2*3*4],derivative(y=>2*7+3*y*y,4)),
     num(derivative(y=>8-500*y*y,.04),-1e3*40,8-500*.04**2),
-    num((60e3*.01)*(.008/.01)/4,60e3*.008,60*.008/4),
-    // Sample force 10 Pa over 4 m², parallel speed 9 m/s, stationary wall.
-    agree([0,10*4,10*9],10*4*0)
+    num(110/Math.E+integrate(t=>4*Math.exp(-(12-t)/12),0,12),110/Math.E,110+12*(4-110/12)),
+    [43,49,31].map(v=>eq((67-v)**2,(91-v)*(55-v)))
   ],
   mechanisms:[
     [20,60,95].map(d=>eq(Math.abs((d*d+55**2-35**2)/(2*d*55)),1)),
     num(40-95+62,95-62,95+62-40),
-    num(derivative(t=>-.4*t+.15*sin(6*t),0),.15*6,.9+.4),
-    // Distinct points at s=0 and 1 on x(s,t)=t+s cos(t²), y(s,t)=s sin(t²) have velocity (1,0) at t=0 and α=2.
-    [false,eq(derivative(t=>t*t,0),0),false],
+    num((20*70000/400+12*180000/400)*.2,20*70000/400*.2,32*125000/400*.2),
+    [[true,false],[false,true],[true,true]].map(([x,y])=>x===(300*45/80000>=.18)&&y===(300*80/120000>=.18)),
     agree([0,2,1],1),
     num(35+80,160-45-35,45+35+80)
   ],
@@ -180,7 +178,7 @@ export const proofs:Record<string,Proof[]>={
     [2,1,.5].map(r=>eq(r*.4,4/(4+6)))
   ],
   manufacture:[
-    num(Math.min(...[8.12,8.2].flatMap(d=>[8.05,8.15].map(t=>d-t))),8.12-8.05,8.2-8.05),
+    num(Math.min(...[812,820].flatMap(d=>[805,815].map(t=>d-t)))/100,8.12-8.05,8.2-8.05),
     agree([.04,.08,.057],2*5.04-10),
     agree([20,72.8,44],100*(144-100)/100),
     num(3.24*pi/4,2.7*1.2*pi,pi*.5**2*1.2),
@@ -201,8 +199,8 @@ export const proofs:Record<string,Proof[]>={
     num(-derivative(x=>60-200*x-500*x*x,.2),200,-400),
     // A nearby positive displacement under U=−x² has positive force, hence the point is unstable.
     [false,-derivative(x=>-x*x,.01)>0,false],
-    agree([2,.5,4],(.5*4*(2*3)**2)/(.5*4*3**2)),
-    num((.06+5*.1**2)*8**2/2,5*.8**2/2,.06*8**2/2),
+    [.8<Math.SQRT1_2,eq(.8,Math.SQRT1_2),.8>Math.SQRT1_2],
+    num((.025**2*1200/3)*(.5*3*.2**2+.5*1200*.01**2),.5*(3*.1**2+1200*.015**2),0),
     num(5+2,(5+2)*3,5-2),
     [[-2,2],[1,0],[1,2]].map(([x,y])=>(2*x+y)*y===(x+2*y)*x)
   ],
@@ -220,7 +218,7 @@ export const proofs:Record<string,Proof[]>={
     num((10*3+30*2)/5,(10*3+30)/4,(10+30)/2),
     [300,200,400].map(w=>w*40===500*10+100*30),
     agree([.3,.1,.2],(10-4)-(9.9-4.1)),
-    num((38-31.6-.5)/2,(38-31.6)/2,(38-31.6+.5)/2),
+    num((3800-3160-50)/200,(38-31.6)/2,(38-31.6+.5)/2),
     num(1200+35,1200,1200-35),
     [[1.98,2.04]].flatMap(([lo,hi])=>[lo<=2&&hi>2,lo>2,hi<=2])
   ],
@@ -261,12 +259,12 @@ export const proofs:Record<string,Proof[]>={
     num(sqrt(36*(18/36)**2),18/36,18)
   ],
   capstone1:[
-    num(2*.3/(60/20-.7-.8),.3/(3-1.5),(.3-.3)/3),
+    num(2*30/(10*(600/20-7-8)),.3/(3-1.5),(.3-.3)/3),
     // Continuous, stationary ends imply strict inequality and trapezoid with .2 s ramps supplies a counterexample to a fixed 400 peak.
     [false,250*(1-.2)===200,250===Number(400)],
-    // Exposure spans 10 minutes, probe position relative to a fixed reference, loaded.
-    [[false,false],[true,false],[true,true]].map(([loaded,tip])=>loaded&&tip),
-    num(Math.max(...[-.07,.07].flatMap(x=>[-.04,.04].map(y=>Math.abs(x+y)))),.07-.04,.07),
+    // Resolution in both space and time matters for a localized transient.
+    [[false,true],[true,false],[true,true]].map(([space,time])=>space&&time),
+    num((18*5+7*(32-22))/100,18*5/100,(18*5-70)/100),
     num(55-(-1.5),55-1.5,55),
     [-.1,.1,0].map(x=>eq(.1+x,0))
   ],
@@ -287,7 +285,7 @@ export const proofs:Record<string,Proof[]>={
     agree([.5,1,3],integrate(()=>2,0,.5))
   ],
   fracture:[
-    num(135-(-45+135)/2,135+45,(135-45)/2),
+    num(((2*14+58)-(-58))/2,58-14,2*14+58+58),
     // Example extrema −10,30 shifted to 15,55
     [[0,25,0],[25,0,25],[25,0,0]].map(([m,r,a])=>m===(15+55)/2-10&&r===(55-15)-40&&a===(55-15)/2-20),
     // Distinct IDs make both a specimen A local peak claim and a specimen B load claim unsupported.
@@ -300,9 +298,9 @@ export const proofs:Record<string,Proof[]>={
   capstone2:[
     [[.2,39.8],[0,39.6],[0,40]].map(([lo,hi])=>eq(hi-lo,99*.4)&&eq(40-hi,lo)),
     num(Array.from({length:400},(_,i)=>i/4).filter(x=>x<=75).length,75/.25,75/.25-1),
-    num(.30*(32*5),32*5,32*1.5/2),
-    agree([14.92,15.04,14.96],integrate(t=>15-40*t,0,.002)/.002),
-    ['C','D','B'].map(k=>!new Set(['A','B','C']).has(k)),
-    num(36-new Set([...Array.from({length:8},(_,i)=>i),...Array.from({length:7},(_,i)=>i+5)]).size,36-8-7,5+4+3)
+    num(-240*(108-100)/10,-240*(108-106)/10,240*(108-100)/10),
+    [[170,190],[130,170],[110,130]].map(([a,b])=>a+40===1650-1500&&b+20===1650-1500),
+    ['suspected','documented','later pass'].map(rule=>rule==='documented'),
+    num(Array.from({length:46},(_,i)=>i).filter(i=>i>=7&&i<46-4-8).length,46-7-4,46-4-8)
   ],
 }

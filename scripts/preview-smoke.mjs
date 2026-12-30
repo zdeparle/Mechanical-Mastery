@@ -925,6 +925,29 @@ try{
     if(screenshots)await eighth.screenshot({path:resolve(join(screenshots,'calibration-answer.png'))})
     await reading.press('Enter')
     await a.locator('#idea-5').waitFor()
+    stage='from a design decision to a heat transfer reading'
+    await a.goto('/courses/capstone1/readiness?skill=2#check')
+    const designCheck=a.locator('#check')
+    await designCheck.getByRole('radio',{name:/Use one center probe/}).waitFor()
+    if(await designCheck.locator('.entry-source').count())throw Error('Early reading cue')
+    await designCheck.getByRole('radio',{name:/Use one center probe/}).check()
+    await btn(a,'Check answer').press('Enter')
+    const designBook=designCheck.locator('.entry-source')
+    await designBook.filter({hasText:'PDF 310–311'}).waitFor()
+    await designBook.locator('a[href="/courses/heat/05#textbook"]').press('Enter')
+    await a.locator('main[data-volume="bergman"] #textbook').waitFor()
+    await a.goBack()
+    await a.locator('main[data-volume="shigley"] #check #response').filter({hasText:'A localized pulse'}).waitFor()
+    if(screenshots)await designBook.screenshot({path:resolve(join(screenshots,'heat-source.png'))})
+    stage='coordinate sample and bore position drawings'
+    for(const course of ['machine','capstone2']){
+      await a.goto('/courses/'+course+'/readiness?skill=2#check')
+      const drawing=a.locator('main[data-volume="shigley"] #check .engineering-plate')
+      await drawing.locator('svg[role="img"]').waitFor()
+      if(!await drawing.locator('svg').getAttribute('aria-label'))throw Error('Missing drawing description')
+      if(screenshots)await drawing.screenshot({path:resolve(join(screenshots,course+'-prerequisite.png'))})
+    }
+    console.log('Followed the heat transfer citation back to the design check and inspected both Shigley course drawings')
     stage='exact panel count'
     await a.goto('/courses/calc2/05#problem-4')
     const panels=a.locator('#problem-4')

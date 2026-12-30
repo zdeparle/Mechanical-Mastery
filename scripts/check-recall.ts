@@ -6,6 +6,9 @@
 import assert from 'node:assert/strict'
 import {chromium} from '@playwright/test'
 import {recallSets} from '../src/degree/returns'
+import {assignmentFor} from '../src/degree/entry/assignment'
+import {volumeFor} from '../src/degree/books/volumes'
+import {href} from '../src/degree/catalog'
 import {topics} from '../src/degree/recall/queue'
 import {anchorKey,roundId,slot,recallPath} from '../src/degree/recall/record'
 import {fresh} from '../src/degree/mark'
@@ -76,8 +79,13 @@ try{
         await p.locator('.recall .entry-prompt').filter({hasText:q.prompt.slice(0,34)}).waitFor()
         try{
           assert.equal((await p.locator('.entry-prompt').textContent())?.trim(),q.prompt.trim())
-          assert.equal(await p.locator('main #response,main .steps-reading,main details').count(),0)
+          assert.equal(await p.locator('main #response,main .steps-reading,main .entry-source,main details:not(.engineering-plate details)').count(),0)
+          const figure=pair.drawings?.[variant]
+          const svg=p.locator('main .engineering-plate svg')
+          assert.equal(await svg.count(),figure?1:0)
+          if(figure)assert.equal(await svg.getAttribute('aria-label'),figure.description,id)
           assert(!(await p.locator('main').innerText()).includes(pair.objective))
+          assert.equal(await p.locator('main[data-volume],main [data-volume]').count(),0,id+' early subject cue')
           await audit(id)
           const form=p.locator('.recall form')
           if(q.kind==='number')await form.getByRole('textbox').fill(String(q.value)+(q.unit?' '+q.unit:''))
@@ -86,6 +94,13 @@ try{
           await p.locator('#response').filter({hasText:'Correct without a hint'}).waitFor()
           await p.locator('main summary').filter({hasText:'Worked solution'}).press('Enter')
           await p.locator('main .steps-reading').waitFor()
+          const source=assignmentFor(href(course.course,topic.week))!
+          const referral=p.locator('main .entry-source a')
+          assert.equal(await referral.getAttribute('href'),source.href,id)
+          assert.equal(await referral.textContent(),source.text,id)
+          assert.equal(await p.locator('article.recall').getAttribute('data-volume'),volumeFor(course.course),id+' book')
+          assert.equal(await svg.count(),figure?1:0,id+' after response')
+          if(figure)assert.equal(await svg.getAttribute('aria-label'),figure.description,id+' after response')
           await audit(id+' solution')
         }catch(error){
           throw new Error('Failed at '+id,{cause:error})

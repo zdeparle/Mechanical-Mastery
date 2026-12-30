@@ -5,7 +5,8 @@ import {calendarLabel} from '../../core/study'
 import {useVault} from '../../core/vault'
 import {Back,Fold,Loader,Tag} from '../../ui/base'
 import {findCourse,href} from '../catalog'
-import {FirstAttempt} from '../entry/Question'
+import {volumeFor} from '../books/volumes'
+import {AssignedReading,FirstAttempt} from '../entry/Question'
 import {outcome} from '../entry/record'
 import {recallSets} from '../returns'
 import {useToday} from './Reminder'
@@ -158,14 +159,17 @@ function Reader({round,pair,next}:{round:Round,pair:RecallPair,next?:Round}){
   const rows=trail(db,topic)
   const later=rows[1]
   const correct=outcome(task,answer?.value)==='correct'
-  return <article className="page narrow flow degree reader readiness recall">
+  // In a mixed session even the heading colour can identify the course.
+  // Reveal the book only once this response is on file.
+  const volume=!subject&&answer?volumeFor(topic.set.course):undefined
+  return <article className="page narrow flow degree reader readiness recall" data-volume={volume}>
     <header className="stack">
       <Back href={reviewPath(subject)}>Review schedule</Back>
       <Tag>{prefix(round)} / {early(round)?'Opened early':'Scheduled practice'}</Tag>
       <h1>{answer?'Your response':'Try from memory'}</h1>
     </header>
     <section className="stack head-rule">
-      <FirstAttempt task={task} field={part=>slot(round,part)} reply={answer?.value}
+      <FirstAttempt task={task} drawing={pair.drawings?.[variant]} field={part=>slot(round,part)} reply={answer?.value}
         prepare={r=>planReply(task,r,offset())}/>
     </section>
     {answer&&<section className="stack head-rule">
@@ -183,6 +187,7 @@ function Reader({round,pair,next}:{round:Round,pair:RecallPair,next?:Round}){
         {variant==='b'&&<Link href={roundPath(rows[0],subject)}>Review first response</Link>}
         {variant==='a'&&later?.opened&&<Link href={roundPath(later,subject)}>{later.answer?'Review second response':'Resume second question'}</Link>}
       </div>
+      <AssignedReading url={href(topic.set.course,topic.week)}/>
       <div className="actions">
         {next&&<Start round={next} label={next.opened?'Resume another question':'Try another question'}/>}
         <Link href={reviewPath(subject)}>Back to schedule</Link>

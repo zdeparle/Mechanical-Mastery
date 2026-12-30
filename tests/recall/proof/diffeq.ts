@@ -19,7 +19,7 @@ export default [
   {answer:7*Math.exp(-1)+integral(t=>6*Math.exp(-2*(.5-t)),0,.5), slip:4*Math.exp(-1), pick:0,
     reason:"The difference of the two variation-of-constants formulas retains only exp(At)(z₁(0)−z₂(0)). Both alternative equations introduce a spurious input."},
   {answer:(-5+Math.sqrt(25-16))/2, slip:(-5-Math.sqrt(25-16))/2, pick:2,
-    reason:"The scalar flow y′=±y³ can point either toward or away from zero while its derivative at zero vanishes. Both combined systems share the stated eigenvalues."},
+    reason:"Both Jacobians are diagonal with entries −2 and 0. For nonzero y, 1/y² changes at rate +2 or −2, giving attraction to the origin only in P."},
   {answer:-6/(3*2*1), slip:-(1*6+0*2), pick:0,
     reason:"For a₀=2 and a₁=3 the equation forces y″(0)=−2. Hence a₂=−1, a value excluded by the other two relations for these data."},
   {answer:(2*Math.PI/(4*3))**2, slip:2*Math.PI/12, pick:1,
@@ -28,6 +28,6 @@ export default [
     reason:"At zero frequency the time-shift phase factor is unity. The same nonzero mean survives and cannot be scaled or removed."},
   {answer:(.4/(2*Math.PI))**2/2e-5, slip:(.4/Math.PI)**2/2e-5, pick:0,
     reason:"Writing the solution in terms of diffusion length √(αt), a threefold smaller wavelength reaches the same fractional damping at one ninth the time."},
-  {answer:(-120/1000)*1000/30, slip:Math.abs(-120)/30, pick:1,
+  {answer:75/(20*Math.sin(7*Math.PI/6)), slip:75/20, pick:1,
     reason:"Each spatial coefficient solves an independent oscillator equation. Initial data (0,v₂) give v₂ sin(ω₂t)/ω₂, while (0,0) for the other modes forces zero."},
 ] satisfies Proof[]

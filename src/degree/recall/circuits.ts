@@ -1,19 +1,28 @@
+import figures01 from '../figures/returns/circuits/01'
+import figures02 from '../figures/returns/circuits/02'
+import figures03 from '../figures/returns/circuits/03'
+import figures05 from '../figures/returns/circuits/05'
+import figures07 from '../figures/returns/circuits/07'
+import figures11 from '../figures/returns/circuits/11'
+import figures12 from '../figures/returns/circuits/12'
 import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:2, objective:"Compute signed absorbed power from terminal references even when a reading is negative.",
     checks:[
-      decide("At a two-terminal device, v is defined as potential at A minus potential at B. The reference current enters A. An instrument reports v = −6 V and i = −0.50 A. Which description fits?", [
-          ["The device absorbs 3 W.","Both voltage and current reverse relative to the passive references, leaving their product positive."],
-          ["The device supplies 3 W.","Delivery would require opposite signs in this passive reference convention."],
-          ["The device absorbs 12 W.","Dividing voltage by current gives 12 ohms. Power requires their product."],
-        ], 0, "Which terminal is actually at higher potential, and where does actual current enter?", [
-          text("B is 6 V above A. The current is 0.50 A entering B, the actual higher-potential terminal."),
-          text("The device absorbs (−6)(−0.50) = +3 W."),
-        ], "Reversing both reference directions makes the two readings positive without changing their power."),
+      decide("A DC device absorbs 9 W. With current defined as positive into terminal A, the reading is −1.5 A. An ideal voltmeter has its positive lead at A and its negative lead at B. A technician swaps the leads without disturbing the circuit. What voltage does the meter now indicate?", [
+          ["+6 V", "The original voltage and current must both be negative. Reversing the voltage probes makes the displayed voltage positive."],
+          ["−6 V", "This is the voltage with the original probes. Swapping their connections negates it."],
+          ["+13.5 V", "Multiplying watts by amperes does not give volts. Recover the signed voltage from power divided by current."],
+        ], 0, "First use the original voltage and current references together. Which factor changes sign when the probes swap?", [
+          text("Initially the assigned current enters the positive voltage reference terminal, so absorbed power is the product of the two signed readings. The voltage is 9/(−1.5) = −6 V."),
+          text("After the swap the monitor displays B minus A. This is +6 V. The current still enters the device at B in the physical circuit."),
+        ],
+        "With the swapped voltage reference the assigned current leaves the positive terminal. Absorbed power is then −(+6)(−1.5) = +9 W, unchanged."),
       numerical("A port maintains terminal A at +8 V relative to B. A steady current of 30 mA leaves A and enters B for 5 s. Find signed energy absorbed by the port, positive for absorption.",
         "Absorbed energy", "J", -1.2, .005,
         "Use current entering the defined positive terminal.", [
@@ -24,15 +33,17 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:2, objective:"Reconstruct loading at the output of a voltage divider using a common node balance.",
     checks:[
-      numerical("A 10 V source feeds a 2 kΩ upper resistor and a 4 kΩ lower resistor to ground. A resistive instrument across the lower leg makes the junction read 5 V. What is its input resistance?",
-        "Input resistance", "kΩ", 4, .005,
-        "At half the supply voltage the lower equivalent resistance equals the upper resistance.", [
-          text("The upper branch supplies (10 − 5)/2 = 2.5 mA, and the lower resistor carries 5/4 = 1.25 mA."),
-          text("The instrument takes the remaining 1.25 mA at 5 V. Its resistance is 4.0 kΩ."),
-        ], "Two 4 kΩ branches in parallel give 2 kΩ, producing an equal divider.",
-        [[2, "This is the entire lower equivalent resistance. The meter is one of two parallel branches."]]),
+      numerical("A divider runs from +12 V through 3 kΩ to a tap and through 6 kΩ from the tap to ground. Two identical resistive loggers both measure this tap relative to ground. While both are connected, the tap voltage is +6 V. Assume ideal connections and no other load. What is the input resistance of one logger?",
+        "One input resistance", "kΩ", 12, 0.005,
+        "At the loaded voltage, subtract the current through the lower divider resistor before sharing the remaining current.", [
+          text("The upper resistor supplies (12 − 6)/3 = 2 mA. The original lower resistor draws 6/6 = 1 mA."),
+          text("That leaves 1 mA for two identical logger inputs in parallel. Each takes 0.50 mA at 6 V, so one input resistance is 6/0.50 = 12 kΩ."),
+        ],
+        "Two 12 kΩ inputs in parallel give 6 kΩ. In parallel with the original 6 kΩ leg they give 3 kΩ, matching the upper leg and halving the supply voltage.",
+        [[6, "That is the parallel equivalent of the two loggers. Each individual logger carries half their combined current."]]),
       decide("An unloaded divider made from two positive resistors is scaled by multiplying both resistances by ten. An unchanged finite positive meter resistance is then placed across the lower leg for each version. Which divider gives the smaller loaded reading under the same positive supply?", [
           ["The readings match because the unloaded ratios match","The meter introduces a third resistance that was not scaled."],
           ["The lower-resistance divider","Its smaller source resistance makes it less sensitive to loading."],
@@ -44,23 +55,26 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Treat an ideal voltage source between unknown nodes as a constraint and balance current on the combined boundary.",
     checks:[
-      decide("An ideal 4 V source connects nodes A and B, with A positive. Neither node is ground. Each connects to additional resistors. Which pair of equations handles that source without introducing its current as an extra unknown?", [
-          ["Apply zero current separately to the resistors at A and B.","The source may transfer current between the nodes. The separate resistor sums need not vanish."],
-          ["Balance external currents around both nodes and hold A four volts above B.","The internal source current cancels on the combined boundary, and the voltage constraint supplies the missing relation."],
-          ["Set A to +4 V and B to ground.","The source sets only a difference. Grounding B would change the circuit."],
-        ], 1, "Enclose both terminals of the voltage source in the same accounting boundary.", [
-          text("Each ampere leaving one source terminal enters the other. That internal exchange drops out of the combined current balance."),
-          text("The remaining source equation fixes A four volts above B. Their absolute values depend on the external network."),
-        ], "Both nodes could be positive while still satisfying this source constraint."),
-      numerical("A floating 3 V source holds A at 3 V above B. A connects to ground through 2 kΩ and B through 4 kΩ. A separate source injects 6 mA from ground into A. No other connections exist. Find B’s potential relative to ground.",
-        "Potential at B", "V", 6, .005,
-        "Account for currents leaving both resistors together.", [
-          text("The injected 6 mA must leave through the two resistors. Write B’s voltage as b, so A is at b + 3 volts."),
-          text("The equation (b + 3)/2 + b/4 = 6 gives 3b + 6 = 24 and b = 6 V."),
-        ], "The currents to ground are 9/2 = 4.5 mA and 6/4 = 1.5 mA. Their sum equals the injection.",
-        [[8, "This treats both nodes as equipotential. The voltage source enforces a 3 V difference."]]),
+      decide("An ideal source holds A at 4 V above B. A and B are unknown voltages relative to a separate ground. External resistors connect both nodes to the rest of a circuit. A 2 kΩ resistor is added directly between A and B. What changes in the nodal equations for the combined A–B boundary?", [
+          ["A new 2 mA term must leave the combined boundary.", "The current leaves A but enters B. It connects two points inside that same boundary."],
+          ["Neither the external current balance nor the voltage constraint changes.", "The added current is internal and the ideal source maintains the same voltage difference."],
+          ["The added resistor makes A and B equipotential.", "The resistor carries finite current at a finite drop. It is not an ideal short."],
+        ], 1, "Trace the two ends of the new branch. Does either lie outside the pair of nodes?", [
+          text("The new branch carries 4 V/2 kΩ = 2 mA from A to B. With currents leaving each node positive, it contributes +2 mA at A and −2 mA at B."),
+          text("Adding the node balances cancels those terms. The ideal source still enforces A minus B equal to 4 V, though its own current can change."),
+        ],
+        "The new resistor absorbs 8 mW. Unchanged external node equations do not imply zero current or zero power in the internal branch."),
+      numerical("An ideal DC source holds A at 4 V above B. Node A connects through 3 kΩ to an adjustable rail and B through 1 kΩ to ground. No other branches connect to A or B. What signed rail voltage relative to ground sets the arithmetic mean of the two node potentials to +6 V?",
+        "Rail potential", "V", 20, 0.005,
+        "Combine the sum and difference of the two node potentials. At steady state which external current supplies the grounded resistor?", [
+          text("The two potentials add to 12 V and A exceeds B by 4 V. Thus A is at +8 V and B at +4 V."),
+          text("The grounded 1 kΩ leg draws 4 mA. The 3 kΩ leg must supply that current through the combined boundary, so the rail sits 12 V above A at +20 V."),
+        ],
+        "The loop has 16 V across 4 kΩ after the 4 V source drop. The resulting 4 mA gives node voltages symmetric about +6 V.",
+        [[8, "That is the potential at A. The rail must also provide the voltage drop across the 3 kΩ resistor."]]),
     ]
   },
   {
@@ -84,6 +98,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:3, objective:"Preserve stored electrical state through an ordinary switching event with no impulsive excitation.",
     checks:[
       decide("A relay transfers a 40 mH ideal coil carrying +0.30 A into a closed loop containing only the coil and a 20 Ω resistor. With no impulse and passive voltage polarity on the coil, which pair describes its current and voltage immediately after transfer?", [
@@ -124,15 +139,21 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:2, objective:"Compute critical damping from the entire resistance in a series RLC loop.",
     checks:[
-      numerical("A series loop has inductance 40 mH, capacitance 100 µF and winding resistance 7 Ω. There is no other loss. What external series resistance makes its free response critically damped?",
-        "External resistance", "Ω", 33, .005,
+      {...numerical("A series loop has inductance 40 mH, capacitance 100 µF and winding resistance 7 Ω. There is no other loss. What external series resistance makes its free response critically damped?",
+        "External resistance", "Ω", 33, 0,
         "Find the required total series resistance before subtracting the winding loss.", [
           text("For critical damping the rate R/(2L) equals 1/√(LC). Thus the total R is 2√(L/C) = 40 Ω."),
           text("The winding already supplies 7 Ω, leaving 33 Ω to add."),
-        ], "With 40 Ω total, both rates equal 500 s⁻¹. Larger resistance would overdamp the series loop.",
-        [[40, "The total critical resistance is 40 Ω. The winding already supplies part of it."]]),
+        ],
+        "With 40 Ω total, the decay parameter and undamped angular frequency both have numerical value 500 in inverse seconds. The repeated pole is −500 s⁻¹. More resistance would overdamp the loop.",
+        [[40, "The total critical resistance is 40 Ω. The winding already supplies part of it."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Including the winding, that much resistance still leaves an oscillatory mode. Recheck the repeated-root condition using total series resistance.",
+          above:"At that total resistance the loop has two distinct real decay rates. Subtract the winding contribution from the critical total.",
+        }},
       decide("An ideal series RLC loop is critically damped. Without changing L or total R, the capacitance becomes four times as large. How is the new free response classified?", [
           ["Overdamped","The critical resistance halves, leaving the fixed total resistance above it."],
           ["Underdamped","Lower natural frequency at fixed decay coefficient increases the damping ratio."],
@@ -154,7 +175,7 @@ export default [
           text("Average power is the product of RMS magnitudes times cos φ. Reactive power uses sin φ with the passive convention."),
           text("Reversing φ preserves the first quantity and reverses the second. Both cases draw positive average power."),
         ], "At 90° either way, average power would vanish even with current present."),
-      numerical("A sinusoidal voltage has peak amplitude 24 V. A load current entering its positive terminal has peak amplitude 5 A and lags by 60°. What is the average absorbed power?",
+      numerical("A sinusoidal voltage has peak amplitude 24 V. Using the passive reference, the current is sinusoidal at the same frequency, has peak amplitude 5 A and lags the voltage by 60°. What is the average absorbed power?",
         "Average power", "W", 30, .01,
         "Both listed amplitudes are peaks, so both need RMS conversion.", [
           text("The RMS product is (24/√2)(5/√2) = 60 VA."),
@@ -166,10 +187,10 @@ export default [
   {
     week:"09", anchor:4, objective:"Use a first-order low-pass transfer function to recover both magnitude and phase at one frequency.",
     checks:[
-      numerical("A unity-DC-gain first-order RC low-pass produces an output amplitude half the input amplitude at a sinusoidal test frequency. Find the signed output phase relative to the input, using the usual positive-frequency convention.",
+      numerical("A unity-DC-gain first-order RC low-pass produces an output amplitude half the input amplitude at a sinusoidal test frequency. Using the positive complex exponential, find the output phase relative to the input on the branch from −180° to +180°.",
         "Output phase", "°", -60, .05,
         "Let u = ωRC. Use the magnitude to find u before computing phase.", [
-          text("The transfer function is 1/(1 + ju). Its magnitude is 1/√(1 + u²). Setting it to 1/2 gives u = √3."),
+          text("Write u = ωRC, with ω the positive angular frequency. The transfer function is 1/(1 + ju). Its magnitude is 1/√(1 + u²). Setting it to 1/2 gives u = √3."),
           text("The phase is −arctan(√3) = −60°. The output lags the input."),
         ], "At the corner the magnitude would be closer to 0.707 and phase −45°. Half amplitude requires a higher frequency.",
         [[-45, "At the corner the amplitude is 1/√2 of its low-frequency value. Half voltage amplitude requires a larger lag."]]),
@@ -204,6 +225,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:3, objective:"Test whether an ideal feedback prediction is compatible with specified output limits.",
     checks:[
       numerical("An ideal noninverting amplifier uses 12 kΩ feedback and 3 kΩ from its inverting node to ground. The input is +0.85 V. Model its output as the ideal linear prediction clipped to [−3.5, +3.5] V, with no other limitations. What output is predicted?",
@@ -224,6 +246,7 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:2, objective:"Determine a bridge signal’s sign and size from the actual active arm and output references.",
     checks:[
       decide("A balanced resistance bridge has equal arms, positive excitation at the top and ground at the bottom. Output is the left midpoint minus the right. Only the upper-left resistance increases slightly. Which way does the output move?", [
@@ -234,7 +257,7 @@ export default [
           text("The left midpoint voltage is excitation times the lower arm divided by the sum of that side’s resistances."),
           text("Increasing only the upper-left resistance increases the denominator. The left voltage falls while the right stays fixed."),
         ], "Moving the active element to the lower-left arm would reverse the sign."),
-      withWords(numerical("An unloaded four-arm bridge has 6 V across top and bottom, with bottom grounded. Three arms are 300 Ω each. The lower-left arm rises to 306 Ω. Find the exact left-minus-right midpoint voltage in millivolts.",
+      withWords(numerical("An unloaded four-arm bridge has its top node at +6 V and its bottom node grounded. Three arms are 300 Ω each. The lower-left arm rises to 306 Ω. Find the exact left-minus-right midpoint voltage in millivolts.",
         "Bridge output", "mV", 18000/606, .005,
         "Compute the two divider voltages separately, retaining the changed denominator.", [
           text("The right midpoint is 3 V. The left is 6 × 306/(300 + 306) V."),
@@ -274,13 +297,18 @@ export default [
           text("A negative 8 mV excursion could use 1.8 V, giving a gain ceiling of 225. The positive 8 mV excursion has only 1 V available."),
           text("The positive endpoint sets a ceiling of 125 V/V under these ideal limits."),
         ], "At gain 125 the negative endpoint outputs 1 V, well clear of the 0.2 V floor."),
-      numerical("A linear readout obeys output = 1.50 V + G times differential input. The valid output range is 0.10 to 2.90 V inclusive. A ±5 mV signal can have an additional input offset anywhere in ±2 mV. Ignoring other errors, find the greatest positive gain that covers every combination.",
-        "Gain", "V/V", 200, .01,
+      {...numerical("A linear readout obeys output = 1.50 V + G times differential input. The valid output range is 0.10 to 2.90 V inclusive. A ±5 mV signal can have an additional input offset anywhere in ±2 mV. Ignoring other errors, find the greatest positive gain that covers every combination.",
+        "Gain", "V/V", 200, 0,
         "The input offset is amplified along with the signal.", [
           text("Either signed signal extreme can align with the offset, giving a worst-case input magnitude of 7 mV. Each output direction has 1.40 V of room."),
           text("The gain ceiling is 1.40/0.007 = 200 V/V. This uses the entire permitted range in the stated model."),
-        ], "The two extremes map to 0.10 and 2.90 V. Additional uncertainty would require additional headroom.",
-        [[280, "The nominal signal alone permits this gain. The same gain with a reinforcing 2 mV offset would exceed the limits."]]),
+        ],
+        "The two extremes map to 0.10 and 2.90 V. Additional uncertainty would require additional headroom.",
+        [[280, "The nominal signal alone permits this gain. The same gain with a reinforcing 2 mV offset would exceed the limits."]]),context:"specified limit",
+        limitFeedback:{
+          below:"At the two worst input combinations this gain leaves headroom. Increase it until the first endpoint just reaches a rail.",
+          above:"Add the signal and offset with matching signs. At that extreme this gain pushes the readout beyond its permitted range.",
+        }},
     ]
   },
 ] satisfies RecallPair[]

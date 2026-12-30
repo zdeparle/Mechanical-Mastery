@@ -49,11 +49,18 @@ export default [
         0, 'Count available measurements before dividing the total.',
         [text('The measured set is 10, 0, 12 and 14 N. Their sum is 36 N.'),text('The recorded mean is 36/4 = 9 N. The scheduled mean is still unknown.')],
         'If the missing reading later proved to be 9 N, the two means would agree.'),
-      numerical('Six parts were tested. Five measured masses total 210 g. The sixth mass is only known to lie between 36 and 48 g inclusive. What is the largest possible mean mass of all six?',
-        'Maximum mean', 'g', 43, 0.001, 'The denominator counts all six parts for every possible value of the last mass.',
-        [text('The sample total grows with the missing mass and reaches 210 + 48 = 258 g.'),text('Divide by six to get 43 g.')],
-        'The five known masses average 42 g. A sixth mass 6 g above that average raises the mean by 1 g.',
-        [[42, '42 g is the mean of the available five measurements.'], [41, '41 g is the lower endpoint obtained with a sixth mass of 36 g.']])
+      {...numerical("Six parts were tested. Five measured masses total 210 g. The sixth mass is only known to lie between 36 and 48 g inclusive. What is the largest possible mean mass of all six?",
+        "Maximum mean", "g", 43, 0,
+        "The denominator counts all six parts for every possible value of the last mass.", [
+          text("The sample total grows with the missing mass and reaches 210 + 48 = 258 g."),
+          text("Divide by six to get 43 g."),
+        ],
+        "The five known masses average 42 g. A sixth mass 6 g above that average raises the mean by 1 g.",
+        [[42, "42 g is the mean of the available five measurements."], [41, "41 g is the lower endpoint obtained with a sixth mass of 36 g."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The sixth part could be at the top of its allowed interval, producing a greater mean. Include all six parts when testing that endpoint.",
+          above:"Multiply this mean by the part count and subtract the known total. The implied sixth mass exceeds its upper bound.",
+        }}
     ]
   },
   {

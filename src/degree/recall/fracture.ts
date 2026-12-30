@@ -1,3 +1,5 @@
+import figures03 from '../figures/returns/fracture/03'
+import figures10 from '../figures/returns/fracture/10'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -14,13 +16,18 @@ export default [
           text("The physical load drop lies between 804 and 808 ms. The switch edge lies between 804 and 810 ms on the same time basis."),
           text("Pairs such as (804, 810) and (808, 804) ms reverse which event leads. The recorder times alone cannot settle chronology."),
         ], "A common constant clock offset would move both intervals together without separating them."),
-      numerical("In a bench test, channel B is stamped 19 ms after channel A. Both use the same constant clock offset. A’s delay lies in [4, 7] ms and B’s in [10, 15] ms, with all combinations possible. What is the smallest possible signed physical time difference B minus A?",
-        "Minimum separation", "ms", 8, .01,
+      {...numerical("In a bench test, channel B is stamped 19 ms after channel A. Both use the same constant clock offset. A’s delay lies in [4, 7] ms and B’s in [10, 15] ms, with all combinations possible. What is the smallest possible signed physical time difference B minus A?",
+        "Minimum separation", "ms", 8, 0,
         "Write the timestamp difference as the true interval plus the difference of channel delays.", [
           text("Subtract B’s delay and add A’s delay to recover the true B-minus-A interval. The shared clock offset cancels."),
           text("The smallest value uses B’s longest delay and A’s shortest, giving 19 − 15 + 4 = 8 ms."),
-        ], "A positive lower bound establishes the order under this timing model. It does not by itself establish causation.",
-        [[4, "This removes B’s delay while leaving A’s timestamp uncorrected. The reference event also occurs before its stamp."]]),
+        ],
+        "A positive lower bound establishes the order under this timing model. It does not by itself establish causation.",
+        [[4, "This removes B’s delay while leaving A’s timestamp uncorrected. The reference event also occurs before its stamp."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Even the largest permitted excess delay on B cannot make the events that close. Compare B’s maximum delay with A’s minimum.",
+          above:"A smaller gap is possible. Subtract each channel delay from its timestamp before minimizing the true difference.",
+        }},
     ]
   },
   {
@@ -44,6 +51,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:1, objective:"Keep the crack-size convention paired with the geometry factor when inverting a stress-intensity relation.",
     checks:[
       decide("A wide-sheet calibration uses a half-length a for a central through crack of total length 2a. Someone substitutes the full measured tip-to-tip length for a in K = Yσ√(πa) without changing Y or remote tension. What factor multiplies the correct K?", [
@@ -66,13 +74,15 @@ export default [
   {
     week:"04", anchor:2, objective:"Match the elastic energy-release relation to the specified constraint state before comparing intensities.",
     checks:[
-      numerical("An ideal isotropic plane-strain model has E = 192 GPa and ν = 0.20. It predicts a mode I elastic energy release rate of 2000 J/m². Under small-scale yielding, what positive stress intensity corresponds to this rate?",
-        "Stress intensity", "MPa·√m", 20, .002,
-        "Choose the plane-strain effective modulus before taking a square root.", [
-          text("Plane strain uses E′ = E/(1 − ν²) = 200 GPa. Energy release rate is K²/E′."),
-          text("In SI units the square root of 2000 × 200 × 10⁹ is 20 × 10⁶ Pa·√m, or 20 MPa·√m."),
-        ], "The plane-stress conversion at the same G would give a slightly smaller K. Neither calculation alone establishes a material toughness.",
-        [[Math.sqrt(384), "This uses E directly. For the specified plane-strain condition the effective modulus is larger."]]),
+      numerical("In a plane-strain coupon model the total elastic energy release rate is 1695 J/m². An independent mode separation attributes 195 J/m² to shear and all remaining release to opening. The solid is isotropic with E = 150 GPa and ν = 0.25. Under small-scale yielding, find the positive mode I stress intensity.",
+        "Opening intensity", "MPa·√m", 15.491933384829668, 0.002,
+        "Isolate the opening share before applying the plane-strain relation.", [
+          text("The opening contribution is 1695 − 195 = 1500 J/m²."),
+          text("Plane strain gives E′ = E/(1 − ν²) = 160 GPa. Use this modulus with the mode I release alone."),
+          text("With SI inputs the square root has units Pa·√m.", String.raw`K_I=\sqrt{(160\times10^9)(1500)}\ \mathrm{Pa}\sqrt{\mathrm m}\approx15.492\ \mathrm{MPa}\sqrt{\mathrm m}`),
+        ],
+        "Squaring the unrounded opening intensity and dividing by E′ returns 1500 J/m². The other 195 J/m² remains assigned to shear.",
+        [[16.46815108019112, "This assigns the entire measured release to opening. The supplied separation attributes some of it to shear."]]),
       decide("A small coupon shows substantial nonlinear deformation and stable tearing before peak load. A linear elastic calculation produces a number with units MPa·√m. What is needed before labeling it a valid plane-strain toughness?", [
           ["Only the calculated number and crack length","Dimensions and crack geometry do not demonstrate that deformation or specimen size meets validity conditions."],
           ["A larger load to make the number more reproducible","Increasing load can enlarge nonlinear deformation and cannot establish the required constraint by itself."],
@@ -86,13 +96,15 @@ export default [
   {
     week:"05", anchor:4, objective:"Apply notch and mean-stress corrections only on the basis used to construct the fatigue curve.",
     checks:[
-      numerical("An illustrative smooth, fully reversed fatigue curve gives amplitude 240 MPa at a chosen life. Use a linear Goodman correction with effective tensile mean 150 MPa, ultimate strength 600 MPa and fatigue notch factor 1.5 on nominal amplitude only. What nominal alternating stress maps to the 240 MPa curve point?",
-        "Nominal amplitude", "MPa", 120, .02,
-        "Work backward through the mean correction and the amplitude factor.", [
-          text("The positive mean leaves a fraction 1 − 150/600 = 0.75 of the fully reversed amplitude for the notch-adjusted alternating term."),
-          text("That term is 240 × 0.75 = 180 MPa. Dividing by 1.5 gives a nominal amplitude of 120 MPa."),
-        ], "A forward check gives 1.5 × 120/0.75 = 240 MPa. This mapping is specific to the stipulated model.",
-        [[180, "This is the permitted notch-adjusted amplitude. Divide it by the fatigue factor to reach the nominal section."]]),
+      numerical("A nominal stress cycle has extrema +50 and +210 MPa. A constant residual stress R shifts the mean directly. Apply a fatigue factor of 1.75 to nominal amplitude only. A classroom Goodman model gives fully reversed equivalent amplitude 224 MPa for ultimate strength 640 MPa. Find R, positive in tension. Assume elastic response, no relaxation and a positive Goodman denominator.",
+        "Residual stress", "MPa", 110, 0.01,
+        "Take the half-range before adding any residual stress. Recover the effective tensile mean from the equivalent amplitude.", [
+          text("The nominal amplitude is (210 − 50)/2 = 80 MPa and the nominal mean is 130 MPa. The notch-adjusted amplitude is 1.75 × 80 = 140 MPa."),
+          text("Invert the specified mean-stress correction.", String.raw`224=\frac{140}{1-(130+R)/640},\qquad 130+R=240\quad(\mathrm{MPa})`),
+          text("The residual stress is 240 − 130 = +110 MPa."),
+        ],
+        "Adding the residual shifts the endpoints to +160 and +320 MPa without changing their range. The corrected amplitude 140 MPa divided by 1 − 240/640 recovers 224 MPa.",
+        [[240, "This is the effective mean. Subtract the cycle’s original midpoint to isolate the residual stress."]]),
       decide("A fatigue database uses nominal section amplitudes measured on the same notched geometry at the same operating stress ratio as the proposed comparison. Which use avoids counting these effects twice?", [
           ["Apply the notch factor once more to nominal amplitude.","The notched specimens already carry the geometry effect on this nominal-stress basis."],
           ["Convert the operating cycle to fully reversed and enter the original curve.","The experimental curve is already at the operating ratio. A fully reversed comparison would require a different reference."],
@@ -149,7 +161,7 @@ export default [
       decide("An inspection misses 5% of relevant flaws and gives a negative result on 98% of truly clear articles. Two populations have different flaw prevalence strictly between zero and one. The stated conditional rates apply to both. Which population has greater flaw probability after a negative result?", [
           ["The lower-prevalence population","With the same test likelihoods, lower prior odds give lower posterior odds."],
           ["Both are identical at 5%.","Five percent is the probability of a negative result given a flaw. It does not reverse the conditioning."],
-          ["The higher-prevalence population","The same positive likelihood ratio multiplier applies to different prior odds and preserves their order."],
+          ["The higher-prevalence population","A negative report multiplies both sets of prior odds by the same factor greater than zero, preserving their order."],
         ], 2, "Count flawed negatives and all negatives in each population.", [
           text("A negative report multiplies prior flaw odds by the common factor 0.05/0.98. This reduces the odds in both populations."),
           text("Multiplication by a positive constant preserves the prior ordering. The higher-prevalence population retains greater residual odds."),
@@ -184,6 +196,7 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:1, objective:"Update the risk set at failures and censoring times before estimating survival.",
     checks:[
       decide("At 40 h a surviving specimen is removed under a predetermined schedule independent of condition. No other event occurs that hour. What happens in a Kaplan–Meier estimate?", [
@@ -226,21 +239,27 @@ export default [
   {
     week:"12", anchor:2, objective:"Bound joint loss of two alternative channels from marginal failure probabilities without assuming independence.",
     checks:[
-      decide("Either of two channels is sufficient for a mission. Both channels fail on exactly 4% of their respective mission records from the same population. The pairing of failures by mission is unknown. What is the smallest joint failure percentage consistent with these marginals?", [
-          ["0.16%","This product would follow from independence. The records do not supply that condition."],
-          ["0%","The two sets of failures could occur on disjoint missions because their probabilities sum to less than one."],
-          ["4%","This requires perfect overlap. It is the largest possible joint percentage here."],
-        ], 1, "Construct a set of 100 missions and assign the failed missions for each channel.", [
-          text("Assign four failures to the first channel and four different failures to the second. Both marginal rates are satisfied."),
-          text("No mission in that construction loses both channels. A probability cannot be negative, so zero is the attainable lower bound."),
-        ], "Assigning the same four failures to both channels would give the opposite extreme."),
-      numerical("Two alternative laboratory monitors have failure probabilities 0.12 and 0.07 on the same trial population. Either one working suffices. With dependence unspecified, what minimum system success percentage follows from the two marginals alone?",
-        "Lower success bound", "%", 93, .002,
+      decide("Two algorithms inspect the same 100 labeled trials. Algorithm A misses 62 trials and B misses 55. The individual trial labels for the misses have been lost. A trial is unresolved if both miss it. What is the smallest possible number of unresolved trials?", [
+          ["0 trials", "The two miss counts total more than the available number of trials. They cannot be disjoint."],
+          ["17 trials", "There are only 38 trials that A did not miss. At least 17 of B’s misses must occur among A’s misses."],
+          ["55 trials", "This places every B miss inside the A misses. It gives the largest possible overlap."],
+        ], 1, "Try placing as many misses of B as possible outside the set of A misses.", [
+          text("Of the 100 trials, 38 are outside A’s miss set. Assign B misses to all 38 before using any shared trial."),
+          text("B still needs 55 − 38 = 17 misses. Assign them to distinct A misses. This construction attains the lower bound."),
+        ],
+        "A feasible table contains 45 A-only misses, 38 B-only misses and 17 shared misses. Its entries total 100."),
+      {...numerical("Two alternative laboratory monitors have failure probabilities 0.12 and 0.07 on the same trial population. Either one working suffices. With dependence unspecified, what minimum system success percentage follows from the two marginals alone?",
+        "Lower success bound", "%", 93, 0,
         "Maximize the overlap of the two failure events.", [
           text("The joint failure event cannot exceed the smaller failure probability of 0.07. This occurs when every failure of the second monitor coincides with a failure of the first."),
           text("The guaranteed lower success bound is 1 − 0.07 = 0.93 or 93%."),
-        ], "The system must succeed whenever the more reliable monitor succeeds. Additional coverage depends on the overlap.",
-        [[99.16, "This complements the product 0.12 × 0.07. The product requires an independence assumption absent here."]]),
+        ],
+        "The system must succeed whenever the more reliable monitor succeeds. Additional coverage depends on the overlap.",
+        [[99.16, "This complements the product 0.12 × 0.07. The product requires an independence assumption absent here."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The more reliable monitor alone guarantees a larger success probability. Consider what must occur for the pair to fail.",
+          above:"One failure set could lie entirely inside the other. Test that dependence pattern before claiming a stronger guarantee.",
+        }},
     ]
   },
   {
@@ -279,7 +298,7 @@ export default [
         "Compare growth rates at the same crack size before inverting them to count cycles.", [
           text("At each common size the intensity range becomes 0.80 times its former value. The rate becomes 0.80³ = 0.512 times the former rate."),
           text("Cycles per unit extension scale with the reciprocal, so the same interval takes 1/0.512 ≈ 1.953 times as many cycles."),
-        ], "The smaller driving range increases the modeled propagation time. This ratio does not include initiation or a changed final critical size.",
+        ], "The smaller driving range increases the modeled number of propagation cycles. This ratio does not include initiation or a changed final critical size.",
         [[.512, "This is the new rate divided by the old rate. At fixed endpoints, the cycle count scales inversely with rate."]]),
     ]
   },

@@ -1,3 +1,7 @@
+import figures01 from '../figures/returns/manufacture/01'
+import figures04 from '../figures/returns/manufacture/04'
+import figures06 from '../figures/returns/manufacture/06'
+import figures13 from '../figures/returns/manufacture/13'
 import {withWords} from '../unitWords'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
@@ -5,6 +9,7 @@ import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:1, objective:"Check the thinnest available cleanup stock when a rough hole is offset from the finished bore axis.",
     checks:[
       decide("A circular rough bore is off center in an otherwise sound blank. The finished bore must be cut about a fixed datum axis. Which quantity determines the smallest radial stock available for cleanup?", [
@@ -15,19 +20,24 @@ export default [
           text("For center separation e and rough radius r, that point lies at r + e from the final axis."),
           text("The least remaining stock is final radius R minus r + e taken together, or R − r − e."),
         ], "A negative result means part of the existing void already lies outside the required finished profile."),
-      numerical("A turned part needs a final bore of diameter 50.00 mm on a fixed axis. The largest possible rough-hole diameter is 48.80 mm and its axis may be displaced by up to 0.35 mm. Assume perfect parallel cylinders and independent limits. What minimum radial cleanup stock is available?",
-        "Minimum stock", "mm", .25, .0005,
+      {...numerical("A turned part needs a final bore of diameter 50.00 mm on a fixed axis. The largest possible rough-hole diameter is 48.80 mm and its axis may be displaced by up to 0.35 mm. Assume perfect parallel cylinders and independent limits. What minimum radial cleanup stock is available?",
+        "Minimum stock", "mm", 0.25, 0,
         "Inspect the side where the rough opening extends farthest from the finished center.", [
           text("The finished radius is 25.00 mm. The farthest rough edge can lie at 24.40 + 0.35 = 24.75 mm."),
           text("Subtract the two radii measured from the same final axis. The minimum stock is 0.25 mm."),
-        ], "The centered calculation alone gives 0.60 mm. The offset uses more than half of that local stock.",
-        [[.6, "This assumes the two axes coincide. The allowable center displacement removes 0.35 mm on the thin side."]]),
+        ],
+        "The centered calculation alone gives 0.60 mm. The offset uses more than half of that local stock.",
+        [[0.6, "This assumes the two axes coincide. The allowable center displacement removes 0.35 mm on the thin side."]]),context:"length limit",
+        limitFeedback:{
+          below:"Even with the largest rough hole and offset, more material remains on the thin side. Check whether you subtracted a radial offset twice.",
+          above:"The rough edge can come closer to the finished wall than this allows. Add the offset to the maximum rough radius before subtracting from the final radius.",
+        }},
     ]
   },
   {
     week:"02", anchor:2, objective:"Use volume-to-cooling-area ratio for a freezing-time comparison and check the feeding path separately.",
     checks:[
-      numerical("Two regions share the same mold constant and satisfy t = C(V/A)² using exposed cooling area. A casting region has V/A = 12 mm and solidifies in 8 min. Its feeder must remain liquid for a modeled 18 min. What feeder modulus V/A gives this time?",
+      numerical("Two regions share the same mold constant and satisfy t = C(V/A)² using exposed cooling area. A casting region has V/A = 12 mm and solidifies in 8 min. What feeder modulus V/A gives a predicted time of 18 min to complete solidification?",
         "Feeder modulus", "mm", 18, .005,
         "Take the square root of the time ratio before scaling the modulus.", [
           text("The required time ratio is 18/8 = 2.25. With exponent two the modulus ratio must be 1.5."),
@@ -40,7 +50,7 @@ export default [
           ["Yes, because the smaller neck freezes first.","Early neck freezing isolates the remaining liquid from the region needing feed."],
         ], 0, "Find the first interruption in the entire feeding path.", [
           text("The hot spot needs a liquid connection through minute 9. The only path closes at minute 6."),
-          text("The feeder remains liquid but cannot supply the isolated hot spot for those final three minutes."),
+          text("Even if the feeder still contains liquid, the solid neck blocks supply to the hot spot during those final three minutes."),
         ], "Keeping the neck open past minute 9 would resolve this timing failure. Feed volume and flow would still require independent checks."),
     ]
   },
@@ -65,6 +75,7 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:2, objective:"Separate straight tangent lengths from neutral-axis bend allowance when laying out a blank.",
     checks:[
       numerical("A sheet bracket has two straight portions totaling 83 mm between edge and tangency points. It turns through 90° around a 4 mm inside radius. Thickness is 2 mm. Place the neutral axis 0.35 thickness from the inner face. Ignoring stretch outside the bend, find the flat length.",
@@ -105,14 +116,15 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:3, objective:"Distinguish full-diameter hole depth from drill-tip depth and remaining bottom stock.",
     checks:[
       numerical("An ideal 12 mm drill has a 120° included point angle. A blind bore requires 20 mm of full cylindrical depth from the top face. No tip flat or breakthrough allowance is present. How far below that face must the point travel?",
         "Tip depth", "mm", 20+6/Math.sqrt(3), .005,
         "Draw half the point cone. Which angle lies between the axis and the cutting edge?", [
           text("The point half-angle is 60°. The extra axial distance from the full-radius edge to the tip is 6/tan 60° ≈ 3.464 mm."),
-          text("The tip must reach 20 + 3.464 = 23.464 mm below the face."),
-        ], "A tip stopped at 20 mm would leave only about 16.536 mm of cylindrical depth.",
+          text("For exactly 20 mm of cylindrical depth the tip depth is 20 + 6/tan 60° ≈ 23.4641 mm."),
+        ], "A tip depth of 23.464 mm is just short. If a deeper bore is allowed, the first sufficient tip depth on a 0.001 mm grid would be 23.465 mm.",
         [[20, "This reaches the required depth with only the tip. Full diameter occurs above it by the axial point height."]]),
       decide("A blind hole is programmed to a fixed tip depth. The replacement drill has the same diameter but a larger included angle, still below 180°. Ignore any tip flat. What happens to the full-diameter depth and the minimum remaining floor under the point?", [
           ["Both depths decrease.","The deepest point remains fixed by the program. The new cone is shorter."],
@@ -147,14 +159,14 @@ export default [
   {
     week:"08", anchor:4, objective:"Estimate the average wall thickness of a stretched sheet from a local material-volume balance.",
     checks:[
-      numerical("A marked patch on a 2.4 mm thick thermoforming sheet covers 250 cm² before forming and 600 cm² afterward. Assume no mass crosses the marked boundary, density is constant and thickness is measured normal to the formed surface. Find its final area-average thickness.",
+      numerical("A marked patch on a 2.4 mm thick thermoforming sheet covers 250 cm² before forming and 600 cm² afterward. Use the thin-sheet approximation, neglecting area variation through the thickness. Assume no mass crosses the marked boundary, density is constant and thickness is measured normal to the formed surface. Find its final area-average thickness.",
         "Mean thickness", "mm", 1, .001,
         "Follow the same material patch and use its actual surface area.", [
           text("With retained volume, initial area times thickness equals final area times average thickness."),
           text("The average is 2.4 × 250/600 = 1.00 mm. The common area units cancel in the ratio."),
         ], "A locally thinned corner might fall below this average even if the patch as a whole meets a mean requirement.",
         [[5.76, "Thickness falls when the same volume spreads over more area. Reverse the area ratio."]]),
-      decide("A marked region of a uniform sheet doubles its developed surface area during forming. Its density and mass stay fixed. What does this establish without a local strain map?", [
+      decide("Use the thin-sheet approximation. A marked region of a uniform sheet doubles its developed surface area during forming. Its density and mass stay fixed. What does this establish without a local strain map?", [
           ["The area-average thickness halves.","The same material volume now occupies twice the actual surface area."],
           ["The minimum thickness equals half the original.","A highly stretched corner can be thinner than the area average."],
           ["Every local thickness decreases by exactly half.","Uniform initial thickness does not require uniform local stretch during the draw."],
@@ -207,14 +219,15 @@ export default [
   {
     week:"11", anchor:2, objective:"Separate short-term instrument scatter from the variation introduced by reseating.",
     checks:[
-      decide("A gauge repeats to within a few micrometers while one part stays clamped. Independent reclamping produces noticeably wider variation on the same feature. Which follow-up best isolates the added source?", [
-          ["Take several readings within each of several independent reseatings.","Within-seat and between-seat scatter can then be compared separately."],
-          ["Run many more readings without unloading the gauge.","This refines the within-seat estimate but never repeats the locating operation."],
-          ["Measure a different feature after each reseating.","Feature differences would be mixed with seating effects."],
-        ], 0, "Which operation must be repeated to assess its variation?", [
-          text("Keep the part, feature and measurement method fixed. Record several readings per seating and then repeat the locating cycle."),
-          text("The within-seat scatter estimates short-term reading variation. Variation among seat means can include a locating contribution beyond the averaged reading noise."),
-        ], "A drifting reference could imitate a seating effect. Interleaved check readings help test that explanation."),
+      decide("A part is seated twice on a fixture. The same feature is read three times per seating. A reseating offset stays fixed within each set of three, and each reading adds independent noise with common variance. Which operation isolates reading noise from the offset?", [
+          ["Subtract two readings made in the same seating.", "The fixed contribution cancels within that seating. Only the two reading errors remain in the difference."],
+          ["Subtract the two seating means.", "Both offsets remain. Averaging reduces reading noise but does not eliminate it."],
+          ["Take the range across all six readings.", "The extreme readings may belong to different seatings, so the range can include both effects."],
+        ], 0, "Give the two seating offsets separate symbols. Which comparison puts the same offset on both sides?", [
+          text("Write each reading as the feature value plus a seating offset plus reading noise. Within one seating the first two terms are common to every reading."),
+          text("Subtracting two readings from that set removes both common terms. With independent reading errors of common variance, the difference has twice the variance of one reading."),
+        ],
+        "If the gauge added no reading noise, every within-seat difference would vanish. The two seating means could still disagree."),
       numerical("A fixture has independent reseating error with standard deviation 7 µm. Each reading adds independent noise with standard deviation 6 µm. Four readings are averaged without disturbing a single seating. What is the standard deviation of that average across independently repeated seat-and-read trials?",
         "Standard deviation", "µm", Math.sqrt(58), .005,
         "What part of the error is shared by all four readings?", [
@@ -245,15 +258,21 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:1, objective:"Translate stage capacity and yield to a common good-output rate before locating the bottleneck.",
     checks:[
-      withWords(numerical("Station A can start 100 blanks per hour and passes 80% to B. Station B can start 70 received pieces per hour and accepts 90%. Assume steady average yields, independent capacity limits, no rework and adequate buffering. What is the maximum sustainable average number of accepted parts per hour?",
-        "Accepted output", "parts/h", 63, .005,
+      {...withWords(numerical("Station A can start 100 blanks per hour and passes 80% to B. Station B can start 70 received pieces per hour and accepts 90%. Assume steady average yields, independent capacity limits, no rework and adequate buffering. What is the maximum sustainable average number of accepted parts per hour?",
+        "Accepted output", "parts/h", 63, 0,
         "Determine how many starts at B the first station could supply.", [
           text("A can supply 80 acceptable inputs per hour. B can process only 70 of those each hour, so upstream starts must be paced accordingly."),
           text("B accepts 90% of its 70 starts. Maximum average output is 63 good parts per hour."),
-        ], "Sustaining 70 starts at B requires 87.5 starts per hour at A, within A’s capacity.",
-        [[72, "Multiplying A’s full capacity by both yields assumes B can process 80 inputs per hour. Its capacity is only 70."]])),
+        ],
+        "Sustaining 70 starts at B requires 87.5 starts per hour at A, within A’s capacity.",
+        [[72, "Multiplying A’s full capacity by both yields assumes B can process 80 inputs per hour. Its capacity is only 70."]])),context:"specified limit",
+        limitFeedback:{
+          below:"A can keep B supplied at a higher average rate. Check each station’s good-output capacity before choosing the smaller limit.",
+          above:"Divide this accepted output by B’s yield. The resulting required starts exceed the second station’s capacity.",
+        }},
       decide("Two serial stations run at steady average rates. A supplies at most 60 good inputs per hour to B, which can process 90 per hour and accepts every input. No rework occurs. Which change alone raises the line’s maximum output?", [
           ["Raise B’s capacity to 100 per hour.","B already has idle capacity when A runs at its limit."],
           ["Add a larger buffer without changing either rate.","A buffer can smooth variability but cannot create a higher long-run supply from A."],
@@ -279,7 +298,7 @@ export default [
         "Sample count", "", 99, .001,
         "Write the probability that all n parts are free of defects.", [
           text("Under p = 0.03 the chance of observing no defects is 0.97ⁿ. Require 0.97ⁿ ≤ 0.05."),
-          text("Taking logs and dividing by the negative log of 0.97 gives n ≥ 98.35. The smallest sufficient count is 99."),
+          text("Dividing by the negative log of 0.97 reverses the inequality. The count must be at least ln(0.05)/ln(0.97) ≈ 98.3523. The smallest sufficient whole count is 99."),
         ], "At 98 parts the probability is about 0.05054. At 99 it falls to about 0.04902. This bound relies on the stated sampling and inspection model.",
         [[98, "Rounding down still gives a no-defect probability above 0.05. Test the integer against the inequality."]]),{count:['sample','samples','carrier','carriers']}),
     ]

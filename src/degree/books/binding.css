@@ -98,32 +98,32 @@
 .degree .opening-pair>.head-rule{border:0;padding-top:0;gap:.75rem}
 .opening-pair .volume-spine{display:block;width:100%;height:.55rem;border:none;border-inline-start:4.3rem solid var(--binding);box-shadow:none}
 
-main[data-volume]{
+:is(main,article)[data-volume]{
   --oxide:var(--print);--accent:var(--vivid);
   --wash:color-mix(in srgb,var(--print) 5%,var(--paper));
   --rule:color-mix(in srgb,var(--ink) 34%,var(--paper));
   --note-ink:var(--note)
 }
 main[data-volume]>.page{padding-top:clamp(1.5rem,2.5vw,3.25rem)}
-:root[data-theme=dark] main[data-volume]{
+:root[data-theme=dark] :is(main,article)[data-volume]{
   --print:var(--light);--note-ink:var(--light);--accent:var(--light);
   --panel:color-mix(in srgb,var(--light) 7%,var(--paper));
   --band:color-mix(in srgb,var(--light) 14%,var(--paper))
 }
-:root:not([data-theme=dark]):has(main[data-volume]){--paper:#fffefa;--ink:#161919;--gray:#525857}
-main[data-volume] :is(h1,h2,h3,h4){
+:root:not([data-theme=dark]):has(main[data-volume],main article[data-volume]){--paper:#fffefa;--ink:#161919;--gray:#525857}
+:is(main,article)[data-volume] :is(h1,h2,h3,h4){
   font-family:var(--heading);font-weight:var(--strong);letter-spacing:var(--heading-gap);
   overflow-wrap:anywhere;hyphens:manual;line-height:1.13
 }
-main[data-volume] h1{font-size:clamp(2.1rem,5vw,4.8rem);max-width:25ch}
-main[data-volume] h2{font-size:clamp(1.65rem,2.5vw,2.45rem)}
-main[data-volume] h3{font-size:clamp(1.35rem,2.14vw,2rem)}
+:is(main,article)[data-volume] h1{font-size:clamp(2.1rem,5vw,4.8rem);max-width:25ch}
+:is(main,article)[data-volume] h2{font-size:clamp(1.65rem,2.5vw,2.45rem)}
+:is(main,article)[data-volume] h3{font-size:clamp(1.35rem,2.14vw,2rem)}
 main[data-volume] :is(.term-line,.ruled-row) strong{font-family:var(--heading);font-size:1.28em;font-weight:max(590,var(--strong));line-height:1.25}
 main[data-volume] .term-list .mono{color:var(--print)}
-main[data-volume] :is(.head-rule,.ruled-row){border-top-color:var(--rule)}
+:is(main,article)[data-volume] :is(.head-rule,.ruled-row){border-top-color:var(--rule)}
 main[data-volume] .degree-spread>aside.head-rule{border-top:3px solid var(--print)}
 main[data-volume] :is(.degree-spread>.head-rule,.degree-spread>.flow>.head-rule:first-child){border-top-color:var(--print)}
-main[data-volume] .actions{row-gap:.34rem}
+:is(main,article)[data-volume] .actions{row-gap:.34rem}
 /* Set the question in the book's reading face. The running head, folio
    and question index can be found without scanning a long prompt. */
 main[data-volume] .degree.problem .answer-body{gap:clamp(1rem,1.55vw,1.4rem);min-width:0}
@@ -182,16 +182,16 @@ main[data-volume] .exam-reading{
 main[data-volume] .exam-reading .mini{color:var(--print)}
 main[data-volume] .exam-reading cite{font:610 italic 1.08rem/1.4 var(--serif)}
 main[data-volume] .exam-reading a{justify-self:start;min-height:2.75rem;padding-block:.5rem}
-main[data-volume] .eyebrow{color:var(--print);font:650 .83rem/1.4 var(--sans);letter-spacing:.075em}
-main[data-volume] .primary{background:var(--print);border-color:var(--print);color:var(--paper)}
-main[data-volume] .primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+:is(main,article)[data-volume] .eyebrow{color:var(--print);font:650 .83rem/1.4 var(--sans);letter-spacing:.075em}
+:is(main,article)[data-volume] .primary{background:var(--print);border-color:var(--print);color:var(--paper)}
+:is(main,article)[data-volume] .primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--paper)}
 main[data-volume] .reader .week-contents a[aria-current],
 main[data-volume] .degree-spread>aside .mini{color:var(--print)}
 /* A red applied load and an open teal reaction always mean the same thing. */
-main[data-volume] .engineering-plate{--oxide:#ac3019}
-:root[data-theme=dark] main[data-volume] .engineering-plate{--oxide:#ff9a81}
-main[data-volume] .engineering-plate figcaption .mini{color:var(--print);font:700 .85rem/1.45 var(--sans)}
-main[data-volume] .engineering-plate figcaption strong{font-family:var(--heading);font-weight:max(620,var(--strong))}
+:is(main,article)[data-volume] .engineering-plate{--oxide:#ac3019}
+:root[data-theme=dark] :is(main,article)[data-volume] .engineering-plate{--oxide:#ff9a81}
+:is(main,article)[data-volume] .engineering-plate figcaption .mini{color:var(--print);font:700 .85rem/1.45 var(--sans)}
+:is(main,article)[data-volume] .engineering-plate figcaption strong{font-family:var(--heading);font-weight:max(620,var(--strong))}
 main[data-volume] .volume-cover{
   display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);
   grid-template-areas:'name plate' 'credit credit';color:var(--title);background:var(--jacket);
@@ -299,7 +299,7 @@ main[data-volume=dowling] .volume-name .volume-question{font-style:italic}
   main[data-volume] .volume-plate{margin:0;padding:.63rem}
   .volume-plate svg{width:min(95%,20rem);max-width:100%;max-height:12rem}
   .volume-name{border-bottom:0}
-  main[data-volume] h1{font-size:clamp(1.95rem,7.65vw,3.2rem)}
+  :is(main,article)[data-volume] h1{font-size:clamp(1.95rem,7.65vw,3.2rem)}
 }
 @media(forced-colors:active){
   main[data-volume] .volume-plate svg *{stroke:CanvasText;fill:none}

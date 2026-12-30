@@ -1,8 +1,10 @@
+import figuresE1 from '../figures/returns/energy/E1'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Close a steady-flow energy balance',
     repair: {
       title: 'Convert energy per unit mass into stream power',
@@ -69,11 +71,18 @@ export default [
       ]
     },
     checks: [
-      numerical('A passive, insulated two-stream exchanger has inlet temperatures of 95 and 35 °C. Its constant heat capacity rates are 1.2 kW/K hot and 0.8 kW/K cold. Neither stream changes phase. Find the ideal upper bound on the heat transfer rate.',
-        'Upper bound', 'kW', 48, 0.001, 'Allow the smaller-capacity stream to approach the opposite inlet temperature.',
-        [text('The largest available temperature span is 60 K.'),text('The smaller rate, 0.8 kW/K, gives the bound 0.8 × 60 = 48 kW.')],
-        'At that limit the cold outlet would reach 95 °C. The hot stream would fall by 40 K to 55 °C.',
-        [[72, '72 kW uses the larger rate and would require the cold stream to exceed the hot inlet temperature.'], [60, '60 K is the available temperature difference.']]),
+      {...numerical("A passive, insulated two-stream exchanger has inlet temperatures of 95 and 35 °C. Its constant heat capacity rates are 1.2 kW/K hot and 0.8 kW/K cold. Neither stream changes phase. Find the ideal upper bound on the heat transfer rate.",
+        "Upper bound", "kW", 48, 0,
+        "Allow the smaller-capacity stream to approach the opposite inlet temperature.", [
+          text("The largest available temperature span is 60 K."),
+          text("The smaller rate, 0.8 kW/K, gives the bound 0.8 × 60 = 48 kW."),
+        ],
+        "At that limit the cold outlet would reach 95 °C. The hot stream would fall by 40 K to 55 °C.",
+        [[72, "72 kW uses the larger rate and would require the cold stream to exceed the hot inlet temperature."], [60, "60 K is the available temperature difference."]]),context:"specified limit",
+        limitFeedback:{
+          below:"This is below the ideal bound. Check how far the stream with the smaller heat-capacity rate can move toward the opposite inlet temperature.",
+          above:"The cold stream would have to leave hotter than the hot inlet. Compute both capacity-rate bounds and use the smaller one.",
+        }},
       decide('An insulated exchanger transfers 24 kW between two single-phase streams with no external work. The cold stream has constant heat capacity rate 3 kW/K and enters at 28 °C. Which cold outlet temperature follows?',
         [['36 °C', 'The stream gains 8 K because each kelvin of rise requires 3 kW.'],
          ['20 °C', 'The receiving stream warms as heat enters it.'],

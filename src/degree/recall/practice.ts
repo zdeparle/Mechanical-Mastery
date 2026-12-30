@@ -1,3 +1,4 @@
+import figures12 from '../figures/returns/practice/12'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -26,13 +27,14 @@ export default [
   {
     week:"02", anchor:2, objective:"Convert an effective annual rate to a consistent subperiod factor before moving a cash flow.",
     checks:[
-      numerical("A classroom contract specifies 10.25% effective annually and identical compound factors for each half-year. What is the equivalent effective half-year rate as a percentage?",
-        "Half-year rate", "%", 5, .001,
-        "Two equal half-year growth factors must reproduce one annual growth factor.", [
-          text("The annual growth factor is 1.1025. Each half-year factor must therefore be √1.1025 = 1.05."),
-          text("Subtract one and convert to percent to get 5.00%."),
-        ], "Compounding twice gives 1.05 × 1.05 = 1.1025. The extra quarter percentage point comes from compounding.",
-        [[5.125, "Dividing the effective annual percentage by two neglects the second half-year’s growth on the first half-year’s earnings."]]),
+      numerical("A classroom equipment contract specifies a 12.4864% effective annual rate. Each four-month interval uses the same positive growth factor. What equivalent effective percentage applies from delivery to a payment eight months later?",
+        "Eight-month rate", "%", 8.16, 0.0005,
+        "How many four-month periods reproduce the annual factor, and how many occur before payment?", [
+          text("Three equal periods make a year. Their common growth factor is the cube root of 1.124864, which is 1.04."),
+          text("The payment falls two periods after delivery. Its growth factor is 1.04² = 1.0816. Subtracting one gives an eight-month rate of 8.16%."),
+        ],
+        "Another four months gives 1.0816 × 1.04 = 1.124864, exactly the annual growth factor.",
+        [[8.324266666666666, "Prorating an effective annual rate treats accumulation as linear. The given contract compounds equal four-month factors."]]),
       decide("A supplier offers the same future service under two payment plans. A constant positive effective annual rate applies to both. A valid comparison at year zero favors plan A on cost. What happens if every payment is instead moved consistently to year four?", [
           ["The ranking reverses because all payments grow.","Growth multiplies the equivalent costs of both plans by the same positive factor."],
           ["A tie is inevitable because service is identical.","Equal physical service allows a cost comparison. It does not force equal cash-flow worth."],
@@ -46,14 +48,15 @@ export default [
   {
     week:"03", anchor:2, objective:"Locate the date represented by a level-series factor before discounting a deferred set of payments.",
     checks:[
-      decide("Three equal maintenance charges are payable at the ends of years 4, 5 and 6. An ordinary three-payment present-worth factor is multiplied by one charge. At which year-end does that product sit?", [
-          ["Year 3","The ordinary factor discounts the first payment by one period, placing the equivalent just before year 4."],
-          ["Year 4","This would leave the first payment undiscounted. The ordinary factor starts at one full period."],
-          ["Year 6","Accumulating the series to its last date calls for a future-worth factor."],
-        ], 0, "Expand the ordinary factor into three individual discount factors.", [
-          text("From year 3 the payments are one, two and three years away. Those are exactly the exponents in the ordinary three-payment factor."),
-          text("The product must then be moved back three more years for a year-zero comparison."),
-        ], "If the first payment were at year 1 the same product would sit at year zero."),
+      decide("A service contract has five equal annual charges at the ends of years 4 through 8. A student multiplies one charge by the ordinary five-payment present-worth factor and then discounts that product four more years to year zero. The rate is positive. What correction gives the present cost?", [
+          ["Multiply the reported cost by one annual growth factor.", "The five-payment equivalent belongs at year 3. Discounting four additional periods moves it one period too far back."],
+          ["Leave the reported cost unchanged.", "The ordinary series factor already discounts the first charge by one period."],
+          ["Divide the reported cost by one annual growth factor.", "The reported cost is too small. One more discount moves it farther from the correct value."],
+        ], 0, "Check the total discount exponent applied to the first charge.", [
+          text("The ordinary factor attaches one through five periods of discount to the charges. Four extra periods give total exponents 5, 6, 7, 8 and 9."),
+          text("The actual dates require 4, 5, 6, 7 and 8. Multiplying the result by 1 + i removes one discount from every term."),
+        ],
+        "At a positive rate a payment at year 4 has greater present cost than the same payment at year 5."),
       numerical("An inspection program costs USD 1331 at year 2 and another USD 1331 at year 3. At 10% effective annually, what positive present cost is equivalent at year zero? Assume no other payments.",
         "Present cost", "USD", 2100, .01,
         "Write the discount exponent under each payment separately.", [
@@ -86,13 +89,19 @@ export default [
   {
     week:"05", anchor:3, objective:"Compare mutually exclusive choices using the return on their difference over the same service horizon.",
     checks:[
-      numerical("In a one-year classroom comparison, option A costs USD 3600 now and pays USD 4410 after a year. Option B costs USD 5100 now and pays USD 6090 after a year. No other flows differ. At which effective annual discount rate do their present worths tie? Report a percentage.",
-        "Crossover rate", "%", 12, .005,
-        "Construct a schedule for B minus A before computing a rate.", [
-          text("B requires an extra USD 1500 now and yields an extra USD 1680 after a year."),
-          text("The extra outlay breaks even when 1500(1 + i) = 1680. Solving gives i = 0.12 or 12%."),
-        ], "Below 12% the extra receipt is worth more than the extra outlay. Above 12% the ranking reverses.",
-        [[22.5, "This is A’s standalone return. The crossover depends on the cash-flow difference between B and A."]]),
+      {...numerical("Two demonstration fixtures provide the same service for one year. The larger costs USD 2400 more today. At year-end it saves USD 2160 in labor and brings USD 648 more on resale. No other cash flows differ. At what effective annual discount rate do the fixtures have equal present cost? Report a percentage.",
+        "Crossover rate", "%", 17, 0,
+        "Take the larger fixture minus the smaller one at each date. Include the difference in disposal proceeds.", [
+          text("The extra investment is USD 2400. At year-end both the labor saving and the additional sale receipt favor the larger fixture."),
+          text("Their sum is USD 2808. At the crossover, accumulating USD 2400 for one year must give that same amount."),
+          text("The growth factor is 2808/2400 = 1.17, so the crossover rate is 17%."),
+        ],
+        "At a rate below 17%, the extra investment grows to less than the combined year-end benefit. The larger fixture then has the lower equivalent cost.",
+        [[-10, "That comparison uses only the labor saving. The larger fixture also leaves additional resale proceeds at the same date."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The extra labor and resale benefits would outweigh the accumulated investment. Increase the rate until both amounts agree at year-end.",
+          above:"The accumulated investment would outweigh the extra labor and resale benefits. Recheck their sum against the grown investment.",
+        }},
       decide("Two optional, mutually exclusive upgrades have positive present worths of USD 1800 and USD 2600 respectively at the stipulated rate. The first has the higher standalone percentage return. Both satisfy all constraints and have the same service horizon. Which best maximizes net present worth?", [
           ["Keep the baseline.","The baseline has zero incremental worth and both upgrades exceed it."],
           ["Take the first upgrade.","The higher percentage return does not overcome a lower total present worth under this stated goal."],
@@ -154,25 +163,32 @@ export default [
           text("The repeatable replacement stream is equivalent to USD 3200 at each year-end. Waiting substitutes USD 2900 for its first payment."),
           text("All subsequent equivalent annual charges are the same. The deferred start saves USD 300 at the first year-end."),
         ], "A known change in future availability or transition costs would require including those dated differences."),
-      numerical("A machine could sell for USD 8000 today. Keeping it for one more year requires USD 1700 of year-end operation. An alternative provides that year of service at an equivalent USD 3500 year-end cost. Use 5% annual interest. What net sale value one year from now makes retention break even?",
-        "Required future sale", "USD", 6600, .02,
+      {...numerical("A machine could sell for USD 8000 today. Keeping it for one more year requires USD 1700 of year-end operation. An alternative provides that year of service at an equivalent USD 3500 year-end cost. Use 5% annual interest. What net sale value one year from now makes retention break even?",
+        "Required future sale", "USD", 6600, 0,
         "Include the interest on today’s forgone sale before solving for next year’s proceeds.", [
           text("Selling now would place USD 8400 at year-end. The cost of retaining equals that amount plus USD 1700 of operation minus the year-end sale value."),
           text("Setting this cost to USD 3500 gives required proceeds of USD 6600."),
-        ], "At a higher future sale price the cost of keeping falls below USD 3500, all other assumptions fixed.",
-        [[6200, "This ignores the USD 400 of interest on today’s forgone sale. The comparison uses year-end values."]]),
+        ],
+        "At a higher future sale price the cost of keeping falls below USD 3500, all other assumptions fixed.",
+        [[6200, "This ignores the USD 400 of interest on today’s forgone sale. The comparison uses year-end values."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Retention would still cost more. Carry the forgone sale to year-end and add operating cost before subtracting your resale proceeds.",
+          above:"Retention would cost less than replacement. Reduce the proceeds to the point where both options have equal year-end cost.",
+        }},
     ]
   },
   {
     week:"09", anchor:4, objective:"Place a ceiling on the value of a forecast by comparing expected decisions with and without perfect information.",
     checks:[
-      numerical("Two tooling options must be chosen before demand is known. Demand is low or high with equal probability. Tool A costs USD 4000 or 9000 in those states. Tool B costs USD 5500 or 7000 respectively. For a risk-neutral minimum expected cost, what is the maximum fee worth paying to know demand perfectly before choosing?",
-        "Value of perfect information", "USD", 750, .01,
-        "Find the best single tool first. Then let the tool depend on the observed state.", [
-          text("Without information the expected costs are USD 6500 for A and USD 6250 for B. The best fixed choice is B."),
-          text("Perfect knowledge uses A at low demand and B at high demand. Their expected cost is USD 5500. The saving is USD 750."),
-        ], "Information changes the original decision only in the low state, where it saves USD 1500 half the time.",
-        [[1000, "This uses A as the no-information baseline. The decision maker can already choose B and reduce expected cost without a forecast."]]),
+      numerical("A teaching shop must choose exactly one tooling plan before a single job. The stock is equally likely to be soft or hard. Costs in USD for soft and hard stock are (900, 2100) with plan A, (1900, 1100) with B and (1340, 1340) with C. All meet the same requirements. Under minimum expected cost, how much would perfect advance knowledge of stock type save on average, before any fee?",
+        "Expected saving", "USD", 340, 0.01,
+        "Compare all three fixed choices before allowing the plan to depend on the stock type.", [
+          text("Expected costs are USD 1500 for A, USD 1500 for B and USD 1340 for C. Without a test the shop chooses C."),
+          text("With perfect information it would choose A on soft stock and B on hard stock. Expected cost becomes (900 + 1100)/2 = USD 1000."),
+          text("The expected saving is USD 1340 − USD 1000 = USD 340."),
+        ],
+        "Compared with C, the informed plan saves USD 440 or USD 240. Each occurs half the time. A fee equal to the expected saving leaves the shop indifferent.",
+        [[500, "This benchmarks against A or B before the test. The shop can already choose C without buying any information."]]),
       decide("A survey predicts which of two fabrication routes will have lower costs. After every possible survey result, the same route remains the unique choice under minimum expected cost. The survey changes no process or price. What is its gross expected decision value?", [
           ["Zero","The decision never changes. The expected cost of that same action averages back to its original value."],
           ["The reduction in uncertainty about costs","Information can refine a forecast without changing any action. A variance reduction is not itself a monetary saving."],
@@ -224,6 +240,7 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:5, objective:"Recompute the critical path after a change and distinguish local compression from total project gain.",
     checks:[
       decide("A six-day qualification and a five-day fabrication task could run in parallel by precedence alone. Both require exclusive use of the same test cell for their entire durations. The cell is available immediately, neither task can pause, and both must finish. What earliest elapsed completion is possible?", [
@@ -237,8 +254,8 @@ export default [
       numerical("Three independent branches start together, last 24, 21 and 17 days, and must all finish before a final five-day test. Sufficient resources are available. Only the longest branch is shortened by six days. How much sooner does the final test finish?",
         "Completion gain", "days", 3, .01,
         "Find the latest branch finish again after the reduction.", [
-          text("Originally the final test occupies days 24 through 29 in elapsed time. The revised branch lengths are 18, 21 and 17 days."),
-          text("The new controlling branch finishes at day 21. The final test finishes at day 26, saving three days overall."),
+          text("Originally the final test starts after 24 elapsed days and ends after 29. The revised branch lengths are 18, 21 and 17 days."),
+          text("The new controlling branch finishes at day 21. The final test finishes at day 26, saving 3 days overall."),
         ], "The original longest branch had only a three-day lead over the next branch. Further compression of it alone cannot improve this revised finish.",
         [[6, "All six days are saved on the modified branch. A different branch now controls the shared test."]]),
     ]
@@ -254,13 +271,18 @@ export default [
           text("The record establishes survival through 74000 cycles. It contains no observation of the remaining 16000."),
           text("The endpoint cannot be assigned to either confirmed category. Report the observation cutoff and its cause along with the incomplete count."),
         ], "Assumptions for statistical treatment of incomplete records require their own justification."),
-      numerical("A cohort of 50 distinct specimens includes 41 confirmed endpoint successes, 5 confirmed failures and 4 with unknown final outcome. No probability model is assumed. What is the greatest possible percentage of successes in this original cohort?",
-        "Upper endpoint", "%", 90, .01,
+      {...numerical("A cohort of 50 distinct specimens includes 41 confirmed endpoint successes, 5 confirmed failures and 4 with unknown final outcome. No probability model is assumed. What is the greatest possible percentage of successes in this original cohort?",
+        "Upper endpoint", "%", 90, 0,
         "Assign unresolved outcomes only when constructing an explicit extreme.", [
           text("At most 41 + 4 = 45 specimens could have succeeded. The five confirmed failures cannot change categories."),
           text("Use the original 50 as denominator. The upper endpoint is 45/50 = 0.90, or 90%."),
-        ], "The lower endpoint is 82%. This is a range of possible cohort results, not a population confidence interval.",
-        [[100*41/46, "This drops unresolved specimens and measures success among completed records. It gives neither endpoint for the original cohort."]]),
+        ],
+        "The lower endpoint is 82%. This is a range of possible cohort results, not a population confidence interval.",
+        [[89.1304347826087, "This drops unresolved specimens and measures success among completed records. It gives neither endpoint for the original cohort."]]),context:"specified limit",
+        limitFeedback:{
+          below:"More successes are possible. For the greatest fraction assign every unknown outcome to success and keep the entire cohort in the denominator.",
+          above:"Confirmed failures rule out that share. Even the most favorable assignment of all unresolved outcomes must leave those failures in the cohort.",
+        }},
     ]
   },
   {
@@ -273,14 +295,15 @@ export default [
           text("Solving gives n ≥ 921.333… . The first feasible whole annual count is 922."),
         ], "At 921 parts the annual net is USD 4435. At 922 it is USD 4440. Those values straddle the requirement.",
         [[804, "This spreads the initial cost evenly over two years without discounting. Positive interest raises the required annual saving."]]),{count:['part','parts','parts/year','parts/yr','parts per year','accepted part','accepted parts','accepted parts per year','accepted parts/year','accepted parts/yr']}),
-      decide("Two analysts reproduce the same positive present worth for a fixture. Both use the same contested estimate of accepted output. Which next test addresses the remaining decision uncertainty most directly?", [
-          ["Find the output that makes net worth zero and compare with independent demand evidence.","The threshold identifies when the decision reverses. Independent evidence tests the common input."],
-          ["Repeat the arithmetic with more decimal places using the same output forecast.","Extra precision can check rounding. It leaves the disputed sales assumption unchanged."],
-          ["Average the two matching present-worth estimates and retain the existing forecast.","Averaging identical results cannot reduce their shared input error."],
-        ], 0, "Separate verification of the calculation from validation of the forecast.", [
-          text("Both analysts have used a common assumption. Their agreement tests implementation while leaving the plausibility of that assumption open."),
-          text("Solving for the break-even output locates the decision boundary. Compare it with a supported range of accepted sales before relying on the case."),
-        ], "A range crossing the threshold can make a decision sensitive even when the arithmetic agrees to the cent."),
+      decide("A project has zero net present worth at 940 accepted units per year and worth rises strictly with annual accepted output. Both analysts forecast 990. A binding service contract caps starts at 970 per year and at most 95% of starts can be accepted. No rework or outside supply is available. Which conclusion follows for the stated project?", [
+          ["The supported output cannot reach the break-even quantity.", "Even the physical upper bound gives fewer than 940 accepted units. The forecast exceeds the feasible range."],
+          ["The starts cap exceeds break-even, so positive worth is feasible.", "The threshold applies to accepted units. Rejects consume part of the starts cap."],
+          ["The forecast supports positive worth because both analysts agree.", "Agreement does not remove the conflict between the forecast and the service contract."],
+        ], 0, "Put the capacity bound and the break-even threshold on the same output basis.", [
+          text("The maximum accepted quantity cannot exceed 970 × 0.95 = 921.5 units per year. A whole-unit count could reach at most 921."),
+          text("Either bound lies below 940. Since worth increases with accepted output, every feasible output gives negative worth under this model."),
+        ],
+        "Even 940 accepted units would require more than 989 starts at the stated yield ceiling."),
     ]
   },
 ] satisfies RecallPair[]

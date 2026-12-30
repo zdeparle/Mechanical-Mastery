@@ -15,12 +15,14 @@ export default [
       ]
     },
     checks: [
-      numerical('A model uses h(t,y) = t² + 3y with dimensionless variables. At t = 2 the state has y = 5 and dy/dt = −2. Find dh/dt along the state trajectory.',
-        'Total derivative', '', -2, 0.001, 'What changes if time advances while y is held fixed? Then include the motion in y.',
-        [text('Explicit time dependence contributes 2t = 4. The change in y contributes 3(dy/dt) = −6.'),
-         text('Adding the two rates gives dh/dt = 4 − 6 = −2.')],
-        'A small positive step ε raises t² by about 4ε and lowers 3y by about 6ε. The net change has negative sign.',
-        [[4, 'The partial derivative at fixed y is 4. Here y also changes.'], [-6, 'The term in y contributes −6, while t² continues to rise.']]),
+      numerical("A model uses h(t,y) = t² + 3y with dimensionless variables. At t = 2 a sensor reports a state y = 5 and a rate dy/dt = −3. Find dh/dt along this trajectory.",
+        "Total derivative", "", -5, 0.001,
+        "Trace the change through t² and then through the moving state. Which quantity has the reported rate?", [
+          text("With y fixed the explicit time derivative is 2t = 4. Motion of the state changes the second term at 3(dy/dt) = −9."),
+          text("Both changes occur together. The total derivative is 4 − 9 = −5."),
+        ],
+        "For a small positive increment ε the square rises by about 4ε. The state term falls by about 9ε, leaving a net decrease of about 5ε.",
+        [[4, "This derivative holds the state fixed. The state changes at the reported rate during the same time interval."], [-9, "This includes the state motion alone. The model also depends on the clock through t²."]]),
       decide('Let z(t) = exp(−2x(t)) with dimensionless inputs. At one instant x = 0 and dx/dt = −3. Which value is dz/dt there?',
         [['−2', 'That is the slope with respect to x at zero. The state is moving through that point.'],
          ['+6', 'The inner argument increases at 6 and the exponential has slope 1 at zero.'],

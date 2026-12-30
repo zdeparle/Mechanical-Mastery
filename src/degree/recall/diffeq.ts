@@ -1,3 +1,9 @@
+import figures03 from '../figures/returns/diffeq/03'
+import figures07 from '../figures/returns/diffeq/07'
+import figures11 from '../figures/returns/diffeq/11'
+import figures12 from '../figures/returns/diffeq/12'
+import figures13 from '../figures/returns/diffeq/13'
+import figures14 from '../figures/returns/diffeq/14'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -43,6 +49,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Balance incoming and outgoing solute at fixed volume and identify the approach to a new equilibrium.",
     checks:[
       numerical("A perfectly mixed 30 L tank initially contains 1.2 kg of dissolved material. Solution enters at 3 L/min and 0.10 kg/L. Mixture leaves at 3 L/min with no reaction. How much material is present after 10 min?",
@@ -52,7 +59,7 @@ export default [
           text("The initial deficit 1.8 kg decays by exp(−0.10t). At 10 min the mass is 3 − 1.8/e ≈ 2.338 kg."),
         ], "The equilibrium value exceeds the prediction. A constant inlet concentration is approached gradually.",
         [[4.2, "Adding 3 kg to the initial inventory ignores dissolved material leaving the stirred tank."]]),
-      decide("A full, stirred vessel receives and discharges equal volume flows. The inlet concentration steps up to a new constant value. With no reaction, what changes if both flows are doubled at fixed volume?", [
+      decide("A perfectly mixed vessel of fixed volume receives and discharges equal positive flow rates. Its feed concentration steps up to a new constant value. No reaction occurs. How does doubling both flows affect the response?", [
           ["The final concentration doubles and settling time stays fixed.","The steady inlet and outlet concentrations must still match."],
           ["The final concentration is unchanged and the time constant halves.","The new feed replaces a given fraction of the inventory twice as quickly."],
           ["The final concentration and time constant both halve.","The final concentration is set by the feed concentration, independent of common flow."],
@@ -73,7 +80,7 @@ export default [
           text("The polynomial is (r + 3)². The general form is x = (A + Bt) exp(−3t)."),
           text("The initial displacement gives A = 0. The velocity condition gives B − 3A = 2, so B = 2."),
         ], "The stage moves outward at first and reaches a maximum at t = 1/3 s before returning toward zero."),
-      numerical("A critically damped sensor displacement in millimeters is x = (A + Bt) exp(−4t) for t in seconds. It starts 3 mm above equilibrium with zero velocity. What is x at 0.25 s?",
+      numerical("A critically damped sensor displacement in millimeters is x = (A + Bt) exp(−4t) for t in seconds, with x positive upward. It starts 3 mm above equilibrium with zero velocity. What is x at 0.25 s?",
         "Displacement", "mm", 6/Math.E, .005,
         "Differentiate both factors before setting t to zero.", [
           text("The starting displacement fixes A = 3 mm. From x′(0) = B − 4A = 0, obtain B = 12 mm/s."),
@@ -123,9 +130,10 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:4, objective:"Evaluate causal convolution over the actual overlap between an input and the impulse response.",
     checks:[
-      decide("A normalized causal system is initially at rest and has an impulse response supported on ages from 0 to 3. Its input is supported on times from 2 to 4. At observation time 5, which input times can contribute to the output integral?", [
+      decide("A normalized linear time-invariant system is causal and initially at rest. Its impulse response is supported on ages from 0 to 3. The input is supported on times from 2 to 4. Which input interval contributes at time 5?", [
           ["0 to 3","This is the age range of the response, not the input time range."],
           ["2 to 4","Those inputs have ages between 1 and 3, inside the response window."],
           ["3 to 5","This includes input after the drive has stopped and discards part of the pulse."],
@@ -133,11 +141,11 @@ export default [
           text("The kernel is evaluated at 5 − τ. It can contribute for 0 ≤ 5 − τ ≤ 3, giving 2 ≤ τ ≤ 5."),
           text("Intersect this with the input support [2, 4] to get [2, 4]."),
         ], "At observation times later than 7 even the last input is too old to contribute."),
-      numerical("A dimensionless causal system at rest has impulse response h(a) = 2 − a for ages 0 ≤ a ≤ 2 and zero elsewhere. The input rises as u(t) = t for 0 ≤ t ≤ 3 and is zero outside that interval. What is the output at time 4?",
+      numerical("A dimensionless, causal, linear time-invariant system initially at rest has impulse response h(a) = 2 − a for ages 0 ≤ a ≤ 2 and zero elsewhere. The input rises as u(t) = t for 0 ≤ t ≤ 3 and is zero outside that interval. What is the output at time 4?",
         "Output", "", 4/3, .0005,
         "Only inputs still inside the response’s two-unit memory can contribute.", [
           text("At time 4 the age of input at τ is 4 − τ. The response admits τ from 2 to 4, while the input ends at 3. Their common interval is [2, 3]."),
-          text("On this interval the response is τ − 2. Integrate its product with the input.", String.raw`y(4)=\int_2^3 \tau(\tau-2)\,d\tau=\frac43`),
+          text("On this interval the response is τ − 2. Integrate its product with the input.", String.raw`y(4)=\int_2^3 \tau(\tau-2)\,d\tau=\frac43\approx1.3333`),
         ], "Throughout the interval the input lies between 2 and 3. Multiplying those limits by the triangular response area 1/2 brackets the result between 1 and 1.5.",
         [[2/3, "Using age a itself as the input during the overlap gives the wrong weighting. At age a the input was applied at time 4 − a."]]),
     ]
@@ -152,7 +160,7 @@ export default [
           text("After 0.5 time units its value is 4/e. Returning to the original variable gives 3 + 4/e ≈ 4.472."),
         ], "The sum must approach 3 from above, and it starts at 7.",
         [[4/Math.E, "This is the deviation from equilibrium. Add the equilibrium value to recover the original reading."]]),
-      decide("A constant matrix A and vector b define z′ = Az + b. Two trajectories begin at different states under exactly this same drive. What law governs their difference d?", [
+      decide("Two trajectories of z′ = Az + b begin at different states under the same drive. Which equation for their difference d holds for every constant matrix A and constant vector b?", [
           ["d′ = Ad","The identical forcing cancels on subtraction."],
           ["d′ = Ad + b","This would keep the drive on just one of the two trajectories."],
           ["d′ = b","The difference still evolves through the state matrix even with a shared drive."],
@@ -165,14 +173,15 @@ export default [
   {
     week:"09", anchor:2, objective:"Evaluate the Jacobian at the stated equilibrium and use its eigenvalues only where the local test is decisive.",
     checks:[
-      decide("A smooth planar nonlinear system has Jacobian eigenvalues −2 and 0 at an equilibrium. What does this linear test establish by itself?", [
-          ["Asymptotic stability in both directions","A zero eigenvalue gives no strict decay of its linear mode."],
-          ["Instability in the zero-eigenvalue direction","Higher-order terms can also drive that direction toward equilibrium."],
-          ["Further terms are needed to classify the equilibrium.","One contracting mode does not decide the behavior of the zero mode."],
-        ], 2, "Compare a cubic restoring term with a cubic term of the opposite sign.", [
-          text("The negative eigenvalue gives a contracting linear mode. The zero eigenvalue leaves the other direction unresolved."),
-          text("For x′ = −2x, either y′ = −y³ or y′ = y³ gives the same linearization at zero. The first attracts, while the second repels along y."),
-        ], "Strictly negative real parts in both modes would justify local asymptotic stability."),
+      decide("The response in x follows x′ = −2x in two models. Their other equations are y′ = −y³ for P and y′ = y³ for Q. How do their equilibria at the origin compare?", [
+          ["Both attract nearby states because x contracts.", "The x component decays in both models, but a small positive y grows in Q."],
+          ["Neither attracts nearby states because the Jacobian has a zero eigenvalue.", "The zero eigenvalue makes the linear test inconclusive. It does not rule out slower nonlinear decay."],
+          ["P attracts nearby states, while Q is unstable.", "The sign of y′ opposes y in P and reinforces y in Q."],
+        ], 2, "Compare the derivative of y² in the two systems. The linearized y equation is identical.", [
+          text("Both Jacobians at the origin have eigenvalues −2 and 0. The x component decays in both. The linear test leaves y unresolved."),
+          text("In P the derivative of y² is −2y⁴, so every nonzero y moves toward zero. In Q it is +2y⁴. A small positive y grows and eventually leaves any small neighborhood."),
+        ],
+        "For nonzero initial y the reciprocal 1/y² grows at rate 2 in P and shrinks at rate 2 in Q. This distinguishes decay from growth."),
       numerical("A normalized model follows x′ = y and y′ = 4 − x² − 5y. At the equilibrium (2, 0), find the larger of the two real eigenvalues of the linearization.",
         "Larger eigenvalue", "", -1, .001,
         "Differentiate −x² before inserting x = 2.", [
@@ -203,6 +212,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:4, objective:"Select allowed modes by imposing both value and derivative conditions at their proper endpoints.",
     checks:[
       decide("On 0 ≤ x ≤ L a mode satisfies X′(0) = 0 and X(L) = 0. Which nonzero shape satisfies both?", [
@@ -223,6 +233,7 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:1, objective:"Identify the constant Fourier contribution by integrating a periodic signal over a complete period.",
     checks:[
       numerical("A periodic force rises linearly from −2 N to +10 N over the first 3 s of a 5 s cycle. It then holds at −2 N for 2 s before the cycle repeats. In the convention with constant term a₀/2 plus harmonics, find a₀.",
@@ -243,9 +254,10 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:3, objective:"Use the squared spatial wavenumber in the decay rate of a diffusion mode.",
     checks:[
-      decide("An initially nonuniform rod with both ends held at zero contains its first and third sine modes. The material is uniform and the heat equation is linear. Compare the times for each initial modal amplitude to fall to half.", [
+      decide("A uniform rod follows the one-dimensional heat equation with both ends held at zero, no internal sources and no lateral loss. Its first and third sine modes initially have nonzero amplitudes. How do their half-times compare?", [
           ["The third mode takes one ninth as long.","The decay exponent scales with the square of the mode number."],
           ["The third mode takes one third as long.","This would use the wavenumber to the first power instead of its square."],
           ["The two half-times are identical.","The material is the same, but the two temperature shapes have different curvature."],
@@ -253,7 +265,7 @@ export default [
           text("A mode of index n has wavenumber nπ/L. Its temperature amplitude falls as exp[−α(nπ/L)²t]."),
           text("The third mode decays at nine times the rate, so its half-time is one ninth of the first mode’s."),
         ], "High spatial frequencies smooth out faster, eventually leaving the lowest excited mode dominant."),
-      numerical("A 0.40 m rod with both ends fixed at the same temperature has diffusivity 2.0 × 10⁻⁵ m²/s. The excess temperature is initially a pure second sine mode. How long until its amplitude is 1/e of its starting value?",
+      numerical("A 0.40 m rod with both ends fixed at the same temperature has diffusivity 2.0 × 10⁻⁵ m²/s. Assume one-dimensional diffusion with no heat sources or lateral loss. The initial excess temperature is a nonzero second sine mode alone. How long until its amplitude is 1/e of its starting value?",
         "Decay time", "s", 2000/Math.PI**2, .1,
         "The second sine mode spans one full wavelength in the rod.", [
           text("Its wavenumber is 2π/0.40 = 5π per meter. The heat equation gives the amplitude derivative as −αk² times the amplitude."),
@@ -263,16 +275,18 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Translate a standing mode’s initial velocity into its sine-in-time amplitude with the correct sign.",
     checks:[
-      numerical("At a chosen antinode, a single undamped mode starts at zero displacement and moves at −120 mm/s. The mode has angular frequency 30 rad/s. Find the signed sine coefficient B for the displacement there, measured in millimeters.",
-        "Sine coefficient", "mm", -4, .001,
-        "Differentiate the displacement before applying the velocity datum.", [
-          text("Zero displacement gives A = 0. The velocity at zero is 30B in mm/s."),
-          text("Thus B = −120/30 = −4 mm. The physical amplitude is positive 4 mm, but the signed coefficient is negative."),
-        ], "After one quarter cycle the sine equals one and the antinode has reached −4 mm.",
-        [[4, "The amplitude magnitude is 4 mm. A positive sine coefficient would start the point in the opposite direction."]], String.raw`y(t)=A\cos(30t)+B\sin(30t)`),
-      decide("A fixed string starts perfectly straight at its equilibrium position. Its initial transverse velocity is nonzero and exactly proportional to the second spatial sine mode. In a linear undamped model, which response follows?", [
+      numerical("A string of length L vibrates in the single mode shown. Displacement is in millimeters and time in seconds. At release t = 0 the signed transverse velocity at x = 7L/12 is +75 mm/s. What is the signed coefficient B?",
+        "Mode coefficient", "mm", -7.5, 0.001,
+        "Evaluate the spatial sine at the sensor before converting a local velocity to a modal coefficient.", [
+          text("The spatial factor is sin(7π/6) = −1/2. Differentiate the time factor to obtain 20 cos(20t), which equals 20 at release."),
+          text("At the sensor the release velocity is therefore −10B in mm/s with B in millimeters. Solving −10B = 75 gives B = −7.5 mm."),
+        ],
+        "At x = L/4 the spatial factor is +1, so the initial velocity is −150 mm/s. The sensor in the opposite lobe moves the other way at half that speed.",
+        [[3.75, "This divides the observed speed by angular frequency. It gives the local time-sine coefficient before correcting for the spatial factor."]], String.raw`y(x,t)=B\sin(2\pi x/L)\sin(20t)`),
+      decide("A uniform ideal string with fixed ends starts straight at equilibrium. Its nonzero initial transverse velocity is proportional to the second spatial sine mode. Assume small unforced motion, constant tension and no damping. Which response satisfies these data?", [
           ["A second spatial mode with cosine time dependence only","A nonzero cosine coefficient gives nonzero displacement at release."],
           ["A second spatial mode with sine time dependence only","Sine starts at zero and its derivative supplies the prescribed initial velocity."],
           ["Equal first and second spatial mode amplitudes","The initial data contain no first-mode displacement or velocity."],

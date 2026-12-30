@@ -5,8 +5,9 @@ import {Action,Back,Fold,Loader,Tag} from '../../ui/base'
 import {go,Link,useRoute} from '../../core/route'
 import {findCourse,href,type Course} from '../catalog'
 import {PaperProblems,PrintBlank} from '../Worksheet'
+import {assignmentFor} from './assignment'
 import {EarlierCheck} from './archive/Archive'
-import {Question,Refresher} from './Question'
+import {AssignedReading,Question,Refresher} from './Question'
 import {descriptions,entryLink,entryKey,entryPath,report,studyPlan,
   type Response,type SubjectCheck,type Report,type Stage} from './record'
 import type {Entry} from './types'
@@ -19,14 +20,15 @@ function Worksheet({course,entries}:{course:Course,entries:Entry[]}){
       <p className="study-print-course">{course.title}</p>
       <h1>{j?'Follow-up questions':'Prerequisite check'}</h1>
       <p>{j?'Put the examples away. Show how your reasoning changes in each new situation.':'Show the steps, include units and mark any answers you’re unsure about.'}</p>
-      <PaperProblems tasks={entries.map(r=>r.checks[j])}/>
+      <PaperProblems tasks={entries.map(r=>r.checks[j])}
+        figures={Object.fromEntries(entries.map((r,i)=>['problem-'+(i+1),r.drawings?.[j?'b':'a']]))}/>
       <p className="study-print-return">Review your answers in Mechanical Mastery · {entryPath(course.id)}</p>
     </div>)}
   </article></PrintBlank>
 }
 
 function planFile(course:Course,rows:Report[]){
-  const url=URL.createObjectURL(new Blob([studyPlan(course.title,rows)],{type:'text/plain;charset=utf-8'}))
+  const url=URL.createObjectURL(new Blob([studyPlan(course.title,rows,assignmentFor)],{type:'text/plain;charset=utf-8'}))
   const link=document.createElement('a')
   link.href=url
   link.download='prerequisites-'+course.id+'.txt'
@@ -45,7 +47,10 @@ function ReviewList({course,rows}:{course:Course,rows:Report[]}){
         <Link href={entryLink(course.id,i)}>First question · {descriptions[initial]}</Link>
         {initial!=='open'&&<Link href={entryLink(course.id,i,'followup')}>Follow-up · {descriptions[followup]}</Link>}
       </div>
-      {initial!=='open'&&<Link href={entry.repair.url}>Review · {entry.repair.title}</Link>}
+      {initial!=='open'&&<>
+        <Link href={entry.repair.url}>Review · {entry.repair.title}</Link>
+        <AssignedReading url={entry.repair.url}/>
+      </>}
     </section>)}
     <div className="actions">
       <Action href={href(course.id,'01')}>Open week 1</Action>

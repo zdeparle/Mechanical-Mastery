@@ -126,7 +126,7 @@ export function App(){
       {db.setAside===1?'One saved entry needs attention.':db.setAside+' saved entries need attention.'} Your other work is available. <Link href="/settings#data">Review saved data</Link>
     </p>}
     {db.problem&&<p className="sheet" role="alert">{db.problem} <Link href="/settings">Data controls</Link></p>}
-    <main id="content" data-volume={section==='courses'?volumeFor(id):undefined} ref={main} tabIndex={-1}>
+    <main id="content" data-volume={section==='courses'?volumeFor(id==='recall'?query.get('subject')??'':id):undefined} ref={main} tabIndex={-1}>
       <PageBoundary key={db.scope+url.split('#')[0]}><Suspense fallback={<Loader/>}><Page/></Suspense></PageBoundary>
     </main><Footer/>
   </>

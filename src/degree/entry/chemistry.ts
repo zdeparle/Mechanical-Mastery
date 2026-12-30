@@ -1,3 +1,4 @@
+import figuresE2 from '../figures/returns/chemistry/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -30,6 +31,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Recover a quantity from a calibration table',
     repair: {
       title: 'Bracket the reading before taking a fraction',
@@ -70,12 +72,18 @@ export default [
       ]
     },
     checks: [
-      numerical('Two displayed masses are 24.815 g before drying and 24.789 g afterwards. Each reading can differ independently from the true mass by up to 0.002 g. What is the smallest possible mass lost?',
-        'Minimum loss', 'mg', 22, 0.001, 'Minimize the starting mass and maximize the finishing mass.',
-        [text('The smallest permitted initial mass is 24.813 g. The largest final mass is 24.791 g.'),
-         text('Subtracting gives a loss of at least 0.022 g = 22 mg.')],
-        'The displayed loss is 26 mg. A worst-case 4 mg deviation gives the interval from 22 to 30 mg.',
-        [[26, '26 mg is the central estimate. The two independent errors may act in opposite directions.'], [24, 'A 2 mg allowance covers a single reading. Both have independent bounds.']]),
+      {...numerical("Two displayed masses are 24.815 g before drying and 24.789 g afterwards. Each reading can differ independently from the true mass by up to 0.002 g. What is the smallest possible mass lost?",
+        "Minimum loss", "mg", 22, 0,
+        "Minimize the starting mass and maximize the finishing mass.", [
+          text("The smallest permitted initial mass is 24.813 g. The largest final mass is 24.791 g."),
+          text("Subtracting gives a loss of at least 0.022 g = 22 mg."),
+        ],
+        "The displayed loss is 26 mg. A worst-case 4 mg deviation gives the interval from 22 to 30 mg.",
+        [[26, "26 mg is the central estimate. The two independent errors may act in opposite directions."], [24, "A 2 mg allowance covers a single reading. Both have independent bounds."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The loss would require a reading beyond its allowed error. Use the smallest starting mass and the largest final mass.",
+          above:"The true loss could be smaller. The two displays can err in opposite directions. Try that extreme combination.",
+        }},
       decide('A balance adds the same unknown constant in grams to every reading. Assume exact scale and no rounding. Which quantity can be found exactly by weighing an empty cup and then the same cup plus liquid?',
         [['The mass of the empty cup', 'Its display contains the unknown offset. A zero reference would be needed.'],
          ['The mass of liquid added', 'The difference cancels the common shift in the two displays.'],

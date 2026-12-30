@@ -1,3 +1,5 @@
+import figures03 from '../figures/returns/statistics/03'
+import figures14 from '../figures/returns/statistics/14'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -29,7 +31,7 @@ export default [
       numerical("Only 4% of bearings in a shipment are from line A. A mark appears on 75% of A’s bearings and on 5% of bearings from the other lines. For a randomly selected bearing with the mark, what is the probability it came from A? Give a percentage.",
         "Conditional probability", "%", 100*30/78, .01,
         "Count marked bearings from both groups in an imaginary shipment of 1000.", [
-          text("Of 40 expected A bearings, 30 are marked. Of the other 960, 48 are marked."),
+          text("Use expected counts per 1000 bearings. Of 40 from A, about 30 carry the mark. Of 960 from elsewhere, about 48 carry it."),
           text("Among 78 marked bearings, 30 come from A. The conditional probability is 30/78 ≈ 38.46%."),
         ], "More marked bearings come from the other lines because they supply most of the shipment.",
         [[75, "This is the probability of the mark given A. The requested probability conditions on already seeing the mark."]]),
@@ -44,6 +46,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:4, objective:"Condition parallel-channel reliability on a shared component and avoid counting common failures twice.",
     checks:[
       decide("A logger works if its power supply works and at least one of two sensors works. The supply succeeds with probability p. Given supply success the sensors independently succeed with probability q each. Which expression gives logger success for all 0 < p, q < 1?", [
@@ -54,7 +57,7 @@ export default [
           text("Given adequate power, both sensors fail with probability (1 − q)²."),
           text("The complement gives conditional success. Multiply that by p since the logger cannot work without power."),
         ], "At q = 1 the logger succeeds with probability p. Redundant sensors cannot compensate for absent power."),
-      numerical("A data recorder needs one shared controller and at least one of two communication paths. Controller reliability over the run is 0.90. Given controller success, path failure probabilities are 0.10 and 0.20 and are independent. What is recorder success probability as a percentage?",
+      numerical("A recorder succeeds exactly when its shared controller and at least one of its two communication paths work. Controller reliability over the run is 0.90. Given controller success, path failure probabilities are 0.10 and 0.20 and are independent. What is recorder success probability as a percentage?",
         "Success probability", "%", 88.2, .01,
         "Calculate the chance that both paths fail when the controller works.", [
           text("Conditional joint path failure has probability 0.10 × 0.20 = 0.02. One or both paths work with probability 0.98."),
@@ -86,7 +89,7 @@ export default [
   {
     week:"05", anchor:3, objective:"Include covariance when propagating uncertainty through a sum or difference.",
     checks:[
-      decide("Two simultaneous sensor readings include the same unknown random zero drift plus independent zero-mean noise. Drift has positive variance and is independent of both noises. What happens when the second reading is subtracted from the first?", [
+      decide("Two simultaneous readings of the same fixed quantity include the same additive random zero drift plus independent zero-mean noise of positive variance. Drift has positive variance and is independent of both noises. What terms remain when the second reading is subtracted from the first?", [
           ["The common drift cancels, leaving the two noise contributions.","The shared term has coefficient +1 in one reading and −1 in the difference’s other term."],
           ["The common drift variance doubles.","That would treat identical drift realizations as independent draws."],
           ["Both independent noises cancel with the drift.","Independent fluctuations generally do not have the same realized value."],
@@ -198,7 +201,7 @@ export default [
           ["They contribute equally.","The numerator matches, while the denominators differ."],
           ["The smaller category contributes four times as much.","The common squared residual 25 is divided by 25 and 100, respectively."],
         ], 2, "Compare the discrepancies in units of the square root of the expected count.", [
-          text("The standardized residuals are 5/√25 = 1 and 5/√100 = 0.5."),
+          text("The Pearson residuals are 5/√25 = 1 and 5/√100 = 0.5."),
           text("Squaring gives 1 and 0.25. The first contribution is four times as large."),
         ], "These are contributions to one overall statistic. A total test would need all categories."),
     ]
@@ -232,7 +235,7 @@ export default [
           text("The conditional slope in x is 4 − 2z. At z = −1 that slope is 6 N per unit of x."),
           text("The step in x is 1.5. The predicted change is 6 × 1.5 = +9 N."),
         ], "The two fitted values are 12 and 21 N. Their difference gives the same result.",
-        [[6, "This is the conditional change per unit x. The requested x step is 1.5 units."]], String.raw`\hat F=12+4x+3z-2xz`),
+        [[6, "At this z, the slope is 6 N per unit x. The main term alone also adds 6 N across this step. Include the interaction and use the full 1.5-unit change."]], String.raw`\hat F=12+4x+3z-2xz`),
       decide("A fitted response is 20 + 3u − 2v + 5uv in coded variables. A reviewer says increasing u by one always adds three. In which slice is that claim correct?", [
           ["At v = 0","The conditional slope 3 + 5v equals three only at this setting."],
           ["At u = 0 for any v","A step from zero still changes the product uv by v."],
@@ -254,7 +257,7 @@ export default [
           text("Treatment degrees of freedom are 3 − 1 = 2. The residual uses 15 − 3 = 12."),
           text("The ratio (60/2)/(60/12) is 6. Its significance would require the reference distribution and a decision rule."),
         ], "For equal sums the F ratio reduces to residual degrees of freedom divided by treatment degrees of freedom."),
-      numerical("A one-way fixed-effects analysis has five groups and 25 independent observations. The between-group sum of squares is 48. The reported F statistic is 3.0. Find the residual sum of squares. The measured response is dimensionless.",
+      numerical("A one-way fixed-effects analysis has five groups and 25 independent observations. The between-group sum of squares is 48. Use F = 3 exactly. Find the residual sum of squares. The measured response is dimensionless.",
         "Residual sum of squares", "", 80, .005,
         "Recover the residual mean square before multiplying by its degrees of freedom.", [
           text("Four group degrees of freedom give between-group mean square 48/4 = 12. The F ratio is that quantity divided by the residual mean square."),
@@ -264,6 +267,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:3, objective:"Separate a marginal factorial effect from a change in the conditional effect across settings.",
     checks:[
       numerical("In a balanced two-level experiment the mean response rises by 14 N when A changes from low to high at low B. The same A change lowers the response by 6 N at high B. Define the AB effect as half the high-B simple effect minus half the low-B simple effect. Find that signed AB effect.",

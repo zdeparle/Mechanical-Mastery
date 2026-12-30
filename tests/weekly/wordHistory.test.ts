@@ -19,6 +19,7 @@ import {evaluate,fresh,problemKey,record} from '../../src/degree/mark'
 import {syntax} from '../../src/degree/paper'
 import type {Exercise} from '../../src/degree/types'
 import changes from './unit-word-editions.json'
+import revised from '../recall/return-editions.json'
 
 type Change={before:string,after:string,unitInPrompt:string}
 const stubs:Record<string,EarlierPrompt>=earlier
@@ -78,13 +79,24 @@ async function lookup(key:string,{before,after}:Change):Promise<Exercise>{
     const row=recallSets.find(w=>w.course===course)!
     const topic=row.items.find(t=>t.week===place)!
     const old=priorRecall.find(t=>t.course===course&&t.week===place&&t.edition===before)!
-    assert.equal(topic.edition,after)
+    const amendment=(revised as Record<string,{old:string,next:string}>)[course+'/'+place]
+    if(amendment){
+      assert.equal(amendment.old,after,key)
+      assert.equal(amendment.next,topic.edition,key)
+      assert(topic.prior?.includes(after),key)
+    }else assert.equal(topic.edition,after)
     assert.equal(topic.anchor,old.anchor)
     assert(topic.prior?.includes(before),key)
     const task=(await row.read()).find(t=>t.week===place)!.checks[i]
     const prior=old.checks[i]
-    assert.equal(task.prompt,prior.prompt,key)
-    assert.equal(task.math,'math' in prior?prior.math:undefined,key)
+    // A second change to this pair can update the premise. Compare the
+    // original and first written-unit editions before testing today's reader.
+    const target=amendment?
+      priorRecall.find(t=>t.course===course&&t.week===place&&t.edition===after)!.checks[i]:task
+    assert.equal(target.prompt,prior.prompt,key)
+    assert.equal('math' in target?target.math:undefined,'math' in prior?prior.math:undefined,key)
+    assert('unit' in target&&target.unit&&task.kind==='number',key)
+    assert.equal(target.unit.normalize('NFKC'),task.unit.normalize('NFKC'),key)
     return task
   }
   if(kind==='paired'){

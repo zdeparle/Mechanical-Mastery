@@ -1,6 +1,7 @@
 import katex from 'katex'
 import {SheetCitation} from '../src/degree/review/SheetCitation'
 import {readingAddress} from '../src/degree/books/readingLink'
+import {assignmentFor} from '../src/degree/entry/assignment'
 import {Measured} from '../src/degree/Measured'
 import {Diagram} from '../src/degree/figures/Ink'
 import {DesignReading as DriveReading,ReviewMemo} from '../src/degree/project/drive/Reading'
@@ -523,9 +524,10 @@ export function DesignReading(){
   </article>
 }
 
-function EntryProblem({q}:{q:Entry['checks'][number]}){
+function EntryProblem({q,drawing}:{q:Entry['checks'][number],drawing?:import('../src/degree/figures/Ink').Drawing}){
   return <div className="stack">
-    <p>{q.prompt}</p>
+    <p><Measured text={q.prompt}/></p>
+    <Diagram item={drawing} folio="Problem"/>
     {q.math&&<Formula value={q.math}/>}
     {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:
       <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
@@ -546,22 +548,28 @@ export function ReadinessReading({course,entries}:{course:Course,entries:Entry[]
       <p>Try these questions from memory. Mark any answers you’re unsure about. Open a refresher when you need it, then close the example before trying the follow-up.</p>
       <a href={href(course.id,'01')}>Go straight to week 1</a>
     </div>
-    <div id="check" className="flow">{entries.map(({checks,repair,skill},i)=>
+    <div id="check" className="flow">{entries.map(({checks,repair,skill,drawings},i)=>
       <section id={'skill-'+(i+1)} key={i} className="head-rule stack">
         <p className="mini">Skill {i+1} of 3</p><h2>{skill}</h2>
-        <EntryProblem q={checks[0]}/>
+        <EntryProblem q={checks[0]} drawing={drawings?.a}/>
         <details><summary>Worked refresher</summary>
           <h3>{repair.title}</h3>
           <p>{repair.why}</p>
           <Steps rows={repair.steps}/>
           <a href={repair.url}>Study the underlying idea</a>
+          <EarlierReading url={repair.url}/>
         </details>
-        <details><summary>Try the follow-up</summary><EntryProblem q={checks[1]}/></details>
+        <details><summary>Try the follow-up</summary><EntryProblem q={checks[1]} drawing={drawings?.b}/></details>
       </section>)}
     </div>
     <p id="review">A short check can miss gaps. Revisit any uncertain or missed skills with a fresh problem after a few days.</p>
     <a href={href(course.id,'01')}>Open week 1</a>
   </article>
+}
+
+function EarlierReading({url}:{url:string}){
+  const reading=assignmentFor(url)
+  return reading?<p>{reading.week}<br/><a href={reading.href}>{reading.text}</a> · {reading.pdf}</p>:null
 }
 
 export function RecallReading(){
@@ -583,6 +591,7 @@ export function RecallReading(){
         <summary>{findCourse(course)!.title}</summary>
         <ol>{items.map(t=><li key={t.week}>
           <a href={href(course,t.week)+'#problem-'+t.anchor}>Week {Number(t.week)} · Problem {t.anchor}</a>
+          <details><summary>Check the reading</summary><EarlierReading url={href(course,t.week)}/></details>
         </li>)}</ol>
       </details>)}
     </section>

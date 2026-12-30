@@ -175,6 +175,21 @@ function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
     }
     case 'quadratic head loss coefficient':
     case 'specific energy':return [factor(scale),0n]
+    case 'frequency':
+      // One millihertz is 18 cycles in five hours. One cycle per hour
+      // is 5 cycles in the same interval. Multiply large prefixes as integers.
+      return [scale>=1?factor(scale)*18000n:factor(scale*18000),0n]
+    case 'amount of substance':return [factor(scale*1e9),0n]
+    case 'angular impulse':return [factor(scale*1e6),0n]
+    case 'force per length':{
+      // A pound force is 0.45359237 × 9.80665 N. Divide by 0.3048 m
+      // or 0.0254 m before comparing spring rates in the two systems.
+      const foot=45359237n*980665n
+      if(u.key==='lbf/ft')return [foot,0n]
+      if(u.key==='lbf/in')return [12n*foot,0n]
+      return [factor(scale)*3048n*10n**9n,0n]
+    }
+    case 'teaching cost':return [factor(scale),0n]
     case 'part rate':
     case 'inverse time squared':return [factor(scale*3600),0n]
     case 'mass flow':return [factor(scale*3600e8),0n]

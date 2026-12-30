@@ -250,3 +250,11 @@ The clean build passed 2,515 tests. The hosted sweep verified 1,074 responses. T
 The clean build passed 2,538 tests. Python reproduced 219 current results and 293 earlier ones. The hosted sweep verified 1,074 responses. A single uninterrupted browser run checked both guest and account use. It looked up a section, followed a scan page to Senior Design I and recovered the two reading entries, a design note and a guided draft across browsers. The account test also exercised offline reload, separate profiles, submission and grade sync. It deleted the temporary account and verified guest access in both browsers. Registration returned in 761 ms and sign-in in 747 ms on that run.
 
 [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52650553289) passed 772 browser checks and skipped 62. Three runs of the same test counted the cross-course index alongside the 14 weekly links. The revised check verifies the index address and counts the weekly links separately. A WebKit retest also exposed a race between opening the syllabus and its first keystroke. The test now checks that the reading list has focus before using it. Two local runs of the reading and index suites passed all 30 checks across Chromium, Firefox and WebKit.
+
+### Exam limits and worked study sheets · 30 December 2026, 01:53 UTC
+
+[Commit faa3a5cc](https://github.com/zdeparle/Mechanical-Mastery/commit/faa3a5cc536bf076efcdcc954cdbd531c46ae0e4) reached the protected workshop preview. The review changed 270 questions across 96 exam forms and revised 163 weekly study sheets. An earlier exam stays open in its issued form. The calibration rehearsal reopened a marked question and both editions of the student’s notes offline.
+
+The clean build passed 2,542 tests. The print check covered 136 current midterms and finals, plus 136 Letter and A4 study sheets. The hosted sweep verified 1,074 responses. The guest and account checks confirmed the build, local work and recovery in another browser. The public address stayed on its original deployment.
+
+The [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52658064238) passed with 781 browser checks completed and 62 skipped. The protected branch excludes the production release check.

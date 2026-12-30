@@ -4,13 +4,13 @@ import {integral} from './common'
 export default [
   {answer:(.04*(36/.04-650)), slip:650*.04, pick:1,
     reason:"The volume-integrated heat equation with zero normal flux gives dU/dt equal to total generation. A positive source rules out steady storage."},
-  {answer:30/integral(r=>1/(2*Math.PI*r*.2*.5),.01,.02), slip:.2*2*Math.PI*.01*.5*30/.01, pick:2,
+  {answer:45/(integral(r=>1/(2*Math.PI*.08*r),.008,.016)+integral(r=>1/(2*Math.PI*.04*r),.016,.032)), slip:45/integral(r=>1/(2*Math.PI*.08*r),.008,.016), pick:2,
     reason:"The two integrals of dr/r from 5 to 10 and 10 to 20 are equal under the substitution r=2u. Neither layer has a larger drop."},
   {answer:45+integral(x=>4e6*x/15,0,.015), slip:45+4e6*.03**2/30, pick:0,
     reason:"Integrating −kT″=q with zero center slope gives outward flux qx at positive distance x. Evaluating at L yields qL on each side."},
   {answer:(.65*25*.012*20)/(25*.00060*20), slip:65/100, pick:1,
     reason:"The statements are Qfin<Qideal and Qfin>Qbare simultaneously. Choosing 1,1.5,2 for bare, actual and ideal satisfies both."},
-  {answer:integral(t=>600/(50-5*(t-25)),25,32), slip:7*600/50, pick:2,
+  {answer:45*integral(t=>1/(4*(t-20)-40),35,55)/integral(t=>1/(4*(t-20)-40),45,55), slip:45*(55-35)/(55-45), pick:2,
     reason:"The net powers at 20, 35 and 25 °C are +15, −30 and 0 W. The unique equilibrium is 25 °C with negative derivative of net power."},
   {answer:.03**2/(4*6.25e-6), slip:.03**2/6.25e-6, pick:0,
     reason:"The missing boundary influences a dimensionless solution through αt/L². A large value signals possible influence. A surface step rescaling and a spatial gradient do not supply that evidence."},
@@ -28,6 +28,6 @@ export default [
     reason:"Assign hot and cold capacity rates 2 and 1. The common duty is 60 and the inlet bound 70. Using 30 drops a factor of two and using 30 in the denominator exceeds unity."},
   {answer:(11*120+3*40)/(120+40), slip:(11*40+3*120)/160, pick:2,
     reason:"Taking a unit flux, unit thickness and unit diffusivity gives a first drop of one. The second gives 2/2, again one. Neither layer takes twice the other drop."},
-  {answer:61+12*(.4+.55)/2+1.5+12*(.55-.4)/2, slip:61+6.6-1.5, pick:0,
+  {answer:(6100+150+12*55)/100, slip:61+6.6-1.5, pick:0,
     reason:"Constant 83 °C and a continuous curve with 83 °C observations and an isolated 86 °C pulse both fit. The common implication is compliance at sample times only."},
 ] satisfies Proof[]

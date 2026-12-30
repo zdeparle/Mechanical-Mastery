@@ -1,3 +1,5 @@
+import figures09 from '../figures/returns/capstone2/09'
+import figures11 from '../figures/returns/capstone2/11'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -26,13 +28,18 @@ export default [
   {
     week:"02", anchor:1, objective:"Distinguish common measurement error from independent contributions in a matched-part inspection.",
     checks:[
-      numerical("Two support pads read +11 and +2 μm relative to one reference. Each indication includes the same unknown additive reference shift bounded by ±5 μm and its own independent residual bounded by ±2 μm. What largest absolute height mismatch fits these readings?",
-        "Mismatch bound", "μm", 13, .01,
+      {...numerical("Two support pads read +11 and +2 μm relative to one reference. Each indication includes the same unknown additive reference shift bounded by ±5 μm and its own independent residual bounded by ±2 μm. What largest absolute height mismatch fits these readings?",
+        "Mismatch bound", "μm", 13, 0,
         "Write each indication as true deviation plus the same shift plus its own error.", [
           text("Subtract the two readings. The 9 μm indicated mismatch contains no common shift, since it enters both measurements equally."),
           text("The separate residuals can differ by as much as 4 μm. The largest true absolute mismatch is 9 + 4 = 13 μm."),
-        ], "Opposite residuals of −2 and +2 μm attain the upper bound. The reference shift can still matter for individual heights.",
-        [[23, "This charges the same additive reference shift twice with opposite signs. The difference cancels it exactly."]]),
+        ],
+        "Opposite residuals of −2 and +2 μm attain the upper bound. The reference shift can still matter for individual heights.",
+        [[23, "This charges the same additive reference shift twice with opposite signs. The difference cancels it exactly."]]),context:"length limit",
+        limitFeedback:{
+          below:"A larger mismatch is possible. Assign the independent residuals opposite signs while keeping the common reference shift identical.",
+          above:"Those readings cannot support such a large mismatch. Cancel the shared shift before combining independent residual bounds.",
+        }},
       decide("Two supports give an acceptable difference on a common gauge, but the gauge’s absolute zero has shifted by an unknown amount. Both individual support heights also have mandatory absolute limits. Which conclusion survives a common additive shift?", [
           ["The height difference can remain valid.","A common zero error cancels in the difference, while individual height decisions may still change."],
           ["Both individual heights must pass if they match.","Two equally high supports can match each other while exceeding an absolute limit."],
@@ -58,7 +65,7 @@ export default [
         "Missing identities", "", 6, .01,
         "A repeated identity occupies one valid slot and some extra slots.", [
           text("Each of the four double occurrences takes one extra slot. The triple occurrence takes two extra slots."),
-          text("The six extra slots leave room for only 2394 distinct identities, so six required ones are absent."),
+          text("The six extra slots leave room for only 2394 distinct identities, so 6 required identities are absent."),
         ], "Replacing just one excess copy from the triple group would still leave a duplicate behind.",
         [[5, "Five different identities repeat, but the triple occurrence contributes two extra copies."]]),{count:['identity','identities','identifier','identifiers']}),
     ]
@@ -114,13 +121,18 @@ export default [
           text("The four qualifying samples arrive at 0, 5, 10 and 15 ms on this clock."),
           text("The fourth sample sets the latch 15 ms after the first. A clock started at physical fault onset could include another partial interval."),
         ], "For a rule requiring just one detection, this particular delay would be zero."),
-      numerical("A simulated persistent fault begins at an unknown phase of a 3 ms polling schedule. Two consecutive detections are required. After the second detection, command dispatch takes at most 4 ms and modeled actuator response a further 7 ms. Find the least uniform upper bound on total delay from onset, allowing worst cases together.",
-        "Delay bound", "ms", 17, .01,
+      {...numerical("A simulated persistent fault begins at an unknown phase of a 3 ms polling schedule. Two consecutive detections are required. After the second detection, command dispatch takes at most 4 ms and modeled actuator response a further 7 ms. Find the least uniform upper bound on total delay from onset, allowing worst cases together.",
+        "Delay bound", "ms", 17, 0,
         "A fault can appear just after a poll. Include that initial wait.", [
           text("The first detection can take nearly 3 ms. The next needs another 3 ms. The two downstream delays total at most 11 ms."),
           text("The sum gives a 17 ms bound on this modeled response."),
-        ], "A fault arriving just before a poll may need only about 14 ms with the same downstream delays. The bound covers both phases.",
-        [[14, "This starts the clock at first detection. The physical event may occur almost a full polling period earlier."]]),
+        ],
+        "A fault arriving just before a poll may need only about 14 ms with the same downstream delays. The bound covers both phases.",
+        [[14, "This starts the clock at first detection. The physical event may occur almost a full polling period earlier."]]),context:"specified limit",
+        limitFeedback:{
+          below:"A fault just after a poll can take longer than this. Reserve time for both detections, then add dispatch and response.",
+          above:"This covers more delay than the model allows. Start just after a poll and count the intervals to the second detection.",
+        }},
     ]
   },
   {
@@ -133,14 +145,15 @@ export default [
           text("Twelve runs are quarantined, leaving 48 − 12 = 36 outside that interval."),
         ], "The 24 earlier runs and 12 later runs add to 36. They still need their ordinary test criteria checked.",
         [[12, "This counts the suspect runs. The requested number is the complement in the 48-run record."]]),{count:['run','runs']}),
-      decide("A calibration check after a qualification block fails. No evidence locates the onset of drift inside the block. Recalibration restores agreement before the next block. Which treatment preserves the integrity of the earlier evidence?", [
-          ["Apply the final observed error uniformly to the whole earlier block.","The end error does not establish when drift began or how it varied."],
-          ["Accept the earlier block because the next calibration passes.","The repaired condition applies to the later measurements. It cannot reconstruct earlier instrument behavior."],
-          ["Flag the affected block and plan independent resolution.","Retain the original records and the failed reference. Seek a defensible correction history or repeat the affected work."],
-        ], 2, "Consider two different drift histories that end at the same failed reference value.", [
-          text("Drift might have begun at the start or near the end. Those histories assign different errors to earlier runs despite the same final check."),
-          text("Keep the affected results separate from accepted evidence until independent information or a controlled repeat resolves them."),
-        ], "A successful restoration validates the starting condition for later testing, subject to its own limits."),
+      decide("A position gauge fails its closing reference check after a qualification block. There is no evidence of when the drift began. An independent clock passed its own checks. It timed each cycle between hardware pulses generated without the position gauge. The plan qualifies duration and position separately. Which use of the block is defensible?", [
+          ["Apply the closing gauge offset to each position and retain both claims.", "The closing error alone cannot establish the offset during each earlier run."],
+          ["Invalidate the timing results because they share the same run numbers.", "A shared run number links records. The timing chain has separate triggers, a clock and its own reference evidence."],
+          ["Retain the timing evidence and hold the position claim for resolution.", "The failed check affects only one measurement chain under the stated plan. The timing data retain independent support."],
+        ], 2, "Trace each claim to its sensor, trigger and reference checks.", [
+          text("The position history can include measurements affected by drift. Bracketing checks cannot recover the error at each instant."),
+          text("The clock and trigger records have no dependency on the suspect gauge. Preserve them for the duration review while withholding the position conclusion."),
+        ],
+        "If the clock stopped on a threshold from the drifting gauge, the timing evidence would also need review."),
     ]
   },
   {
@@ -154,16 +167,19 @@ export default [
           text("The two means are +33 and 0 μm. Relative to those means each sample has deviations −1, 0 and +1 μm."),
           text("Both sample standard deviations are 1 μm. The first location has a substantial observed offset that a repeatability metric alone would miss."),
         ], "A software correction for that offset would need a defined fitting method and independent verification."),
-      numerical("Four independent repeated residuals at one fiducial are +9, +13, +13 and +17 μm. Find the sample standard deviation using the estimated mean and divisor n − 1.",
-        "Sample spread", "μm", Math.sqrt(32/3), .005,
-        "Center the readings before squaring the deviations.", [
-          text("The sample mean is +13 μm. The centered values are −4, 0, 0 and +4 μm. Their squared sum is 32 μm²."),
-          text("Divide by three and take the square root. The sample standard deviation is approximately 3.266 μm."),
-        ], "Subtracting the same 13 μm from every reading changes the mean to zero while preserving this spread.",
-        [[Math.sqrt(8), "Using four in the denominator produces the root mean square about the observed mean. The requested sample variance uses three."]]),
+      numerical("A scanner repeats a fiducial check. Five independent forward passes give signed residuals of +3, +6, +8, +10 and +13 μm. One reverse pass gives +20 μm. Estimate forward-pass repeatability as the sample standard deviation about the forward mean, using divisor n − 1.",
+        "Forward standard deviation", "μm", 3.8078865529319543, 0.005,
+        "Which passes reproduce the direction named in the repeatability claim?", [
+          text("Keep the five forward passes. Their mean is +8 μm. The reverse pass samples a different operating condition."),
+          text("The forward deviations are −5, −2, 0, +2 and +5 μm. Their squared sum is 58 μm²."),
+          text("Divide by the four remaining degrees of freedom before taking the square root.", String.raw`s=\sqrt{58/4}\ \mathrm{\mu m}\approx 3.808\ \mathrm{\mu m}`),
+        ],
+        "Subtracting a common zero correction would move the mean but preserve this spread. A separate set of reverse passes could test for a direction effect.",
+        [[5.966573556070519, "Including the reverse pass changes both the mean and the spread. The requested population consists only of forward passes."]]),
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:3, objective:"Distinguish exposure motion from signed end-to-end displacement during a transient.",
     checks:[
       numerical("An optical head moves at +40 mm/s for the first 0.30 ms of an exposure and −20 mm/s for the final 0.20 ms in an idealized trace. The review metric is the span between the largest and smallest positions reached while open. Find that span.",
@@ -173,7 +189,7 @@ export default [
           text("The smallest position is zero and the largest is +12 μm. The full span is 12 μm."),
         ], "Net displacement is 8 μm and total path length is 16 μm. Neither equals the position span for this reversal.",
         [[8, "The closing coordinate misses the earlier turning point. The metric compares the two extreme positions."]]),
-      decide("Two samples give the same opening and closing position of a moving head. During the 0.50 ms interval an independent bound limits speed magnitude to 60 mm/s. No acceleration bound is given. What is the greatest possible absolute excursion from the starting position?", [
+      decide("Two samples give the same opening and closing position of a moving head. During the 0.50 ms interval an independent bound limits speed magnitude to 60 mm/s. Assume a velocity jump is permitted at a reversal. What is the greatest possible absolute excursion from the starting position?", [
           ["15 μm","Any excursion must be followed by a return. Half the available path length is the largest one-sided reach."],
           ["30 μm","Using the entire time to move away leaves no time to return to the original position."],
           ["Zero","Equal endpoints permit an out-and-back path."],
@@ -204,6 +220,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:1, objective:"Separate a uniform alignment shift from a small rotation using changes at two distinct offsets.",
     checks:[
       numerical("For a fixture revision, signed lateral change in μm follows d = t + bθ, where t is a uniform shift in μm, b is offset in millimeters and θ is small rotation in milliradians. Measurements give +5 μm at 20 mm and +17 μm at 100 mm. Estimate the uniform shift t.",
@@ -274,13 +291,18 @@ export default [
           text("The duration lies between 17.93 and 18.03 s. The upper endpoint prevents approval under the stated decision rule."),
           text("The lower endpoint still allows physical compliance. Resolve the uncertainty without rewriting the original result."),
         ], "An independently justified error bound of 0.02 s would put the upper endpoint exactly on the inclusive limit."),
-      numerical("A release review requires the guarded upper bound on peak rise to stay at or below 2.00 K on every pass. Pass A reports 1.83 K with comparison allowance 0.09 K. Pass B reports 1.78 K with comparison allowance 0.17 K. Each also needs a common additive allowance for missing a local peak. What is the largest common missed-peak allowance that leaves both passes inside the rule?",
-        "Allowable missed peak", "ΔK", .05, .0005,
+      {...numerical("A release review requires the guarded upper bound on peak rise to stay at or below 2.00 K on every pass. Pass A reports 1.83 K with comparison allowance 0.09 K. Pass B reports 1.78 K with comparison allowance 0.17 K. Each also needs a common additive allowance for missing a local peak. What is the largest common missed-peak allowance that leaves both passes inside the rule?",
+        "Allowable missed peak", "ΔK", 0.05, 0,
         "The highest reading may have a smaller uncertainty than another reading. Compute each guarded margin first.", [
           text("Before the local-peak term, A has 2.00 − 1.83 − 0.09 = 0.08 K left. B has 2.00 − 1.78 − 0.17 = 0.05 K left."),
           text("The shared allowance must fit the tighter margin. At 0.05 K, B reaches 2.00 K and A reaches 1.97 K."),
-        ], "A larger allowance would leave B unverified. This calculation sets a target for the measurement method. Its actual peak error still needs evidence.",
-        [[.08, "This uses only the highest indicated rise. The other run has a larger comparison allowance and controls the common bound."]]),
+        ],
+        "A larger allowance would leave B unverified. This calculation sets a target for the measurement method. Its actual peak error still needs evidence.",
+        [[0.08, "This uses only the highest indicated rise. The other run has a larger comparison allowance and controls the common bound."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Both passes still have thermal reserve. Subtract each guarded result from the cap and inspect the smaller remainder.",
+          above:"One guarded result would exceed the cap. Apply the proposed allowance to each pass individually and check both.",
+        }},
     ]
   },
 ] satisfies RecallPair[]

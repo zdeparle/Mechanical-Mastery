@@ -56,6 +56,14 @@ The [reading index](src/degree/books/BookFinder.tsx) should read like an index i
 
 Leave room for a student to make a prediction before the solution. Place the first margin field above the comparison and the revision below it. Keep the same type, line spacing and scale when a reader returns to their notes. A blank worksheet leaves room to reason on paper and omits personal writing.
 
+### Studying from memory
+
+Keep the companion book visible throughout practice in one course. In mixed practice, keep the question, controls and drawing in the neutral workshop style until the learner responds. The typeface or color alone could identify the subject. Show the book’s style with the response and with any archived answer. A prerequisite refresher belongs to the course being studied. Its reference names the book from the earlier lesson, and following it opens that lesson in its own type and color.
+
+Draw the givens for a single variant. If a learner needs to infer a reaction, place a section cut or sketch a response, stop before that step. Never use the other question’s diagram to fill an empty slot. Preserve labels and the equivalent description when printing or reading without scripts.
+
+On a printed prerequisite check, put the question and its drawing beside each other. Check the longest label at actual size. Keep three first questions together and start their follow-ups on a new page. Preserve the course typeface, source of a dimension, writing space and path back to the course.
+
 ### Reading an exam
 
 Keep the subject’s chapter type, paper, rules and ink. Put the paper title and current question number in one running head. Separate a long setup, trial evidence and the decision at sentence boundaries. Keep a measurement and unit together. When two complete equations share a line, let them stack on a narrow page while the reader receives one mathematical expression.

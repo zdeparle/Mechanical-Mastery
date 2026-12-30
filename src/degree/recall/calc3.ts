@@ -1,8 +1,18 @@
+import figures01 from '../figures/returns/calc3/01'
+import figures03 from '../figures/returns/calc3/03'
+import figures05 from '../figures/returns/calc3/05'
+import figures07 from '../figures/returns/calc3/07'
+import figures10 from '../figures/returns/calc3/10'
+import figures11 from '../figures/returns/calc3/11'
+import figures12 from '../figures/returns/calc3/12'
+import figures13 from '../figures/returns/calc3/13'
+import figures14 from '../figures/returns/calc3/14'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:1, objective:"Project onto a unit direction while retaining the sign of the chosen axis.",
     checks:[
       numerical("A load cell’s positive axis points from A = (2, 1, 4) to B = (4, 0, 6) in a common Cartesian frame. A force (−8, 5, 3) N acts on the cell. What signed axial component should it report?",
@@ -12,14 +22,15 @@ export default [
           text("Dot the force with that direction to obtain (−16 − 5 + 6)/3 = −5 N."),
         ], "The magnitude is smaller than the total force. Reversing the axis would give +5 N.",
         [[-15, "The dot product with the unnormalized direction is −15. Divide by the direction length to get a component."]]),
-      decide("A camera reports a nonzero signed component of a displacement along a line and the corresponding vector projection in space. The engineer reverses the positive direction of that line. What changes for the same physical displacement?", [
-          ["The scalar stays fixed and the projection reverses.","The dot product contains the unit direction once. Reversal negates that nonzero component."],
-          ["Both the scalar and vector reverse.","The scalar changes sign, but multiplying it by the reversed unit direction restores the original vector."],
-          ["The scalar changes sign and the vector stays fixed.","The two sign changes cancel when reconstructing the vector."],
-        ], 2, "Write the vector projection as a scalar times the unit direction.", [
-          text("If u is the unit direction, the signed component is d · u. Replacing u by −u negates that number."),
-          text("The projected vector (d · u)u has two sign changes and is unchanged."),
-        ], "A displacement already on the line must project back onto itself under either convention."),
+      decide("Two channels observe the same planar displacement in perpendicular x and y coordinates. One reads +6 mm along +x. The other reads +2.4 mm along the unit direction (0.8, 0.6). What displacement along +y fits the readings?", [
+          ["−2.4 mm", "That is the missing contribution along the second channel. Only 0.6 of the vertical displacement enters its reading."],
+          ["+4 mm", "At this sign the x and y contributions reinforce one another, giving an oblique reading above 4.8 mm."],
+          ["−4 mm", "The x contribution alone is +4.8 mm. The vertical component must lower it by 2.4 mm."],
+        ], 2, "Project the horizontal and vertical motions onto the oblique channel. The horizontal motion is known.", [
+          text("Write the motion as (6, y) in millimeters. The oblique channel reads 0.8 × 6 + 0.6y = 2.4."),
+          text("Thus 0.6y = −2.4, giving y = −4 mm. The second channel measures a mixture of x and y because it points obliquely."),
+        ],
+        "Project (6, −4) onto the unit direction. Its components give 4.8 − 2.4 = 2.4 mm, while the x channel still reads 6 mm."),
     ]
   },
   {
@@ -43,15 +54,17 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Separate a change in speed from the normal acceleration that determines curvature.",
     checks:[
-      numerical("A marker’s instantaneous velocity is (0, 6, 0) m/s and acceleration is (−4, 3, 0) m/s². What is the local radius of curvature of its smooth path?",
-        "Radius", "m", 9, .005,
-        "The component parallel to the velocity changes speed alone.", [
-          text("Velocity points along positive y. Its perpendicular acceleration has magnitude 4 m/s², while the 3 m/s² component changes speed."),
-          text("Use the normal component in the radius formula.", String.raw`R=\frac{v^2}{a_n}=\frac{36}4=9\,\mathrm m`),
-        ], "Using the full acceleration would imply a sharper bend because it also counts the forward acceleration.",
-        [[7.2, "The full acceleration has magnitude 5 m/s². Only its normal projection turns the velocity."]]),
+      numerical("At one point on a smooth planar path a marker has velocity (4, −3) m/s and acceleration (5, 0) m/s² in fixed perpendicular axes. Find the local radius of curvature.",
+        "Radius", "m", 8.333333333333334, 0.005,
+        "Use a unit normal to the velocity to separate turning from speeding up.", [
+          text("Speed is 5 m/s. A unit vector normal to velocity is (3, 4)/5. Its dot product with acceleration is 3 m/s²."),
+          text("Only the normal part bends the path.", String.raw`R=\frac{v^2}{a_n}=\frac{25}{3}\,\mathrm m\approx8.33\ \mathrm m`),
+        ],
+        "The tangential acceleration is 4 m/s². Its square plus 3² recovers the square of the full acceleration magnitude.",
+        [[5, "This treats the full acceleration as normal. A nonzero projection along the velocity changes speed too."]]),
       decide("A cutter follows the same smooth track twice. On the second pass the speed at a particular bend doubles. What happens to the curvature and required normal acceleration at that point?", [
           ["Both double.","The curve itself is unchanged. Normal acceleration depends on squared speed."],
           ["Curvature stays fixed and normal acceleration quadruples.","The radius is geometric, and the speed enters twice."],
@@ -83,6 +96,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:4, objective:"Combine local time variation with the spatial change experienced by a moving probe.",
     checks:[
       decide("A small temperature probe travels along a contour of constant temperature in a steady spatial field. It has no sensor lag. A second probe waits at the same location. Which instantaneous temperature rates do they report?", [
@@ -93,25 +107,31 @@ export default [
           text("In a steady field the reading rate equals the gradient dotted with probe velocity."),
           text("A tangent vector is perpendicular to a nonzero gradient. The stationary probe has zero velocity, so both dot products vanish."),
         ], "Moving across the contours toward warmer points would change the moving reading even in a steady field."),
-      numerical("At one instant a pressure field has gradient (−6, 8) Pa/m and rises at 5 Pa/s at fixed position. A sensor moves at (2, −1) m/s through that point without lag. Find its signed reading rate.",
-        "Reading rate", "Pa/s", -15, .01,
-        "Start with the local time change and add a spatial rate for each coordinate.", [
-          text("The sensor moves down the spatial gradient at a rate contribution of −6 × 2 + 8 × (−1) = −20 Pa/s."),
-          text("Add the local +5 Pa/s. The moving reading falls at a signed rate of −15 Pa/s."),
-        ], "A fixed sensor at that point would still record a rise. The motion reverses the observed trend.",
-        [[-20, "This accounts for spatial motion alone. The pressure is also changing in time at fixed position."]]),
+      numerical("Two ideal probes pass the same point at the same instant. They move at constant velocities (+2, 0) and (−1, 0) m/s. The first reads a pressure rate of −7 Pa/s. At this point and time the pressure gradient is (−4, +3) Pa/m. What signed rate should the second probe read? Assume differentiable pressure and no sensor lag.",
+        "Second reading rate", "Pa/s", 5, 0.01,
+        "Subtract the two chain rules. Which term is common to both observations?", [
+          text("The local time derivative is shared. The second velocity minus the first is (−3, 0) m/s, giving a difference in measured rates of +12 Pa/s."),
+          text("Add the difference to the first probe’s reading. The second reports −7 + 12 = +5 Pa/s."),
+        ],
+        "The first spatial contribution is −8 Pa/s, so a stationary probe reads +1 Pa/s. The second adds +4 Pa/s.",
+        [[4, "This is the second probe’s spatial contribution. Use the first reading to recover the local time rate too."]]),
     ]
   },
   {
     week:"06", anchor:3, objective:"Minimize squared distance subject to an equality and verify that the stationary point is a minimum.",
     checks:[
-      numerical("A dimensionless setting must satisfy x + 2y = 15. Find the minimum possible value of x² + y² over all real settings on this line.",
-        "Minimum value", "", 45, .01,
-        "At the nearest point, the position vector is parallel to the line normal.", [
-          text("Write (x, y) = λ(1, 2). The constraint gives 5λ = 15, so the candidate is (3, 6)."),
-          text("The squared distance is 9 + 36 = 45. Every other feasible point adds a nonzero vector perpendicular to (3, 6), increasing the square."),
-        ], "Substitution gives 5(y − 6)² + 45, which can never fall below 45.",
-        [[Math.sqrt(45), "This is the distance. The specified objective is its square."]]),
+      {...numerical("A dimensionless calibration starts at (x, y) = (2, −1). Choose any real setting on 3x + 4y = 17. What is the least possible squared change (x − 2)² + (y + 1)²?",
+        "Minimum squared change", "", 9, 0,
+        "Write a constraint on the adjustment from the original setting before minimizing.", [
+          text("For the changes u = x − 2 and v = y + 1 the constraint is 3u + 4v = 15. Any feasible change must project to 15/5 = 3 along the unit normal."),
+          text("Adding a tangential component only increases the squared length. The least squared change is 3² = 9, attained by (u, v) = (1.8, 2.4)."),
+        ],
+        "The new setting is (3.8, 1.4). It gives 3 × 3.8 + 4 × 1.4 = 17 and 1.8² + 2.4² = 9.",
+        [[3, "That is the distance from the original setting to the line. Square it for the requested cost."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Even a change parallel to the line normal needs a larger squared length. Project the required correction onto the unit normal.",
+          above:"A smaller change can meet the constraint. Remove the component of your adjustment parallel to the feasible line.",
+        }},
       decide("An actuator must deliver a positive target force F with two nonnegative force components u and v satisfying u + v = F. The cost is u² + 4v². Which allocation minimizes it?", [
           ["u = v","The second channel carries a higher penalty at the same force."],
           ["u = 4v","The marginal penalties 2u and 8v then match within the feasible interval."],
@@ -123,6 +143,7 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:3, objective:"Weight a radial field by physical ring area when averaging over a disk or annulus.",
     checks:[
       decide("A flat circular heater of radius R delivers uniform heat flux per unit area. How much of its total power comes from the outer half of the radius, from R/2 to R?", [
@@ -183,15 +204,17 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:1, objective:"Measure perpendicular distance to the specified axis when evaluating mass moment of inertia.",
     checks:[
-      numerical("Two point sensors have masses 1 kg at (2, 0, 5) m and 3 kg at (−1, 1, 2) m. What is their combined moment of inertia about the z axis?",
-        "Mass moment", "kg·m²", 10, .005,
-        "Which coordinates measure distance from an entire vertical line?", [
-          text("The squared perpendicular distances are 2² + 0² = 4 and (−1)² + 1² = 2 m²."),
-          text("Weight by mass and add. The total is 1 × 4 + 3 × 2 = 10 kg·m²."),
-        ], "Sliding either point parallel to z leaves the inertia unchanged.",
-        [[47, "Using distance from the origin includes axial heights that do not change the radius of rotation."]]),
+      numerical("A test stand carries point sensors of mass 1 kg at (2, 0, 5) m and 3 kg at (−1, 1, 2) m. The vertical rotation axis passes through (1, −2, 0) m and is parallel to z. Find their combined mass moment of inertia about that line.",
+        "Mass moment", "kg·m²", 44, 0.005,
+        "Translate horizontal coordinates so the rotation line passes through the new origin.", [
+          text("Subtract (1, −2) from each horizontal position. The offsets are (1, 2) and (−2, 3) m, with squared lengths 5 and 13 m²."),
+          text("The heights do not affect perpendicular distance. Weighting the squared lengths gives 1 × 5 + 3 × 13 = 44 kg·m²."),
+        ],
+        "The heavier sensor contributes 39 kg·m² on its own. The combined moment must exceed that value.",
+        [[10, "This uses the original z axis. The spin line runs parallel to it through a different horizontal position."]]),
       decide("A uniform thin circular hoop spins about its central normal axis. The hoop is translated along that same axis without tilt or change of shape. How does inertia about the original axis change?", [
           ["It increases with the square of the axial shift.","The parallel-axis offset is the perpendicular distance between axes, which is zero."],
           ["It decreases because the center is farther from the reference plane.","Distance from a reference plane does not set rotational radius."],
@@ -203,6 +226,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:5, objective:"Use a potential difference for signed work and distinguish a force potential from potential energy.",
     checks:[
       decide("A conservative force equals minus the gradient of potential energy U. A body travels from A to B on a long curved path, with U(B) exactly 12 J lower than U(A). What work does this force do?", [
@@ -223,15 +247,17 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:2, objective:"Relate planar circulation to scalar curl, including traversal orientation.",
     checks:[
-      numerical("A planar field is F = (−3y, 2x). A rectangle of width 4 and height 3 is traversed once clockwise. In dimensionless coordinates, find the signed circulation.",
-        "Circulation", "", -60, .005,
-        "Compute the scalar curl for a counterclockwise boundary first.", [
-          text("The curl is the x derivative of 2x minus the y derivative of −3y, giving 5."),
-          text("A positive traversal gives 5 × 12 = 60. Clockwise traversal reverses the sign, giving −60."),
-        ], "Along a rectangle starting at the origin and rising first, the top and right edges contribute −36 and −24.",
-        [[60, "This is the counterclockwise circulation. Reversing the traversal negates a vector line integral."]]),
+      numerical("A planar probe traces the rectangle 0 ≤ x ≤ 3, 0 ≤ y ≤ 4 once clockwise. In dimensionless coordinates, find the signed circulation of the field below.",
+        "Circulation", "", -12, 0.005,
+        "Compute scalar curl as a function of height. Keep track of which orientation Green’s theorem uses.", [
+          text("The scalar curl is ∂(xy)/∂x − ∂y/∂y = y − 1. The part below y = 1 contributes with the opposite sign from the part above."),
+          text("Green’s theorem uses a counterclockwise boundary. Reverse its sign for this trace.", String.raw`\oint_{\rm CW}\mathbf F\cdot d\mathbf r=-3\int_0^4(y-1)\,dy=-12`),
+        ],
+        "Clockwise, the top edge contributes +12 and the right edge contributes −24. The other edges contribute zero.",
+        [[12, "This is the circulation in the opposite direction. Check the sense of traversal before applying Green’s theorem."]], String.raw`\mathbf F(x,y)=(y,xy)`),
       decide("A smooth planar field is defined on and near a closed annulus. A probe records circulation once clockwise around each circle, giving −19 on the outer circle and −4 on the inner one. Using dimensionless coordinates and positive curl for counterclockwise rotation, what is the area integral of scalar curl over the annulus?", [
           ["+23","Reversing both records counts the hole with the wrong orientation. The inner record already leaves the annulus on the left."],
           ["+15","Reverse the outer record alone. The positively oriented circulation is 19 − 4."],
@@ -243,9 +269,10 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:3, objective:"Use the oriented area projected along a uniform flow to calculate signed flux.",
     checks:[
-      decide("A planar screen is tilted while its horizontal projection stays fixed. Uniform flow points vertically upward everywhere. The screen normal always has a positive upward component. How does the signed volume flux change?", [
+      decide("A planar screen changes tilt and size while keeping the same horizontal projection. The uniform upward flow velocity stays fixed, and the chosen normal has a positive upward component throughout. How does the signed volume flux change?", [
           ["It grows in proportion to the true screen area.","The normal component of velocity decreases as the screen area increases."],
           ["It decreases with the cosine of the tilt.","That would describe a fixed true area. This projection stays fixed instead."],
           ["It stays constant.","The true area times the upward component of the unit normal equals the fixed projected area."],
@@ -263,15 +290,17 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:2, objective:"Recover missing outward flux by closing the boundary and balancing integrated divergence.",
     checks:[
-      numerical("A smooth flow has divergence 0.8 s⁻¹ throughout a 15 m³ volume. The outward flux through all faces except a removable lid totals −3 m³/s. Find the outward flux through the lid.",
-        "Lid flux", "m³/s", 15, .005,
-        "First compute the net outward rate through the whole closed boundary.", [
-          text("The volume integral gives 0.8 × 15 = 12 m³/s through all faces combined."),
-          text("The lid must satisfy Q − 3 = 12, so Q = +15 m³/s."),
-        ], "Inward flow of 3 offsets part of the lid outflow, leaving 12 m³/s net.",
-        [[9, "The other faces carry net inward flow. Subtract their signed flux when isolating the lid."]]),
+      numerical("A conical volume has its apex at z = 0 and its circular lid at z = 3 m. Its horizontal slice area is 2z² m² with z entered numerically in meters. A smooth velocity field has divergence (0.2z) s⁻¹. Net outward flux across the curved side is +2.1 m³/s. Find the signed outward flux through the lid.",
+        "Lid flux", "m³/s", 6, 0.005,
+        "Weight each local divergence by the slice volume, then close the surface with the lid.", [
+          text("A slice of thickness dz contributes local divergence times area times thickness. Using numerical meter coordinates gives the net outward rate.", String.raw`Q_{\rm total}=\int_0^3 (0.2z)(2z^2)\,dz\ \mathrm{m^3/s}=8.1\ \mathrm{m^3/s}`),
+          text("The side already carries 2.1 m³/s outward. Subtract it to get +6.0 m³/s through the lid."),
+        ],
+        "The cone holds 18 m³ and its volume centroid is at z = 2.25 m. The linear divergence there is 0.45 s⁻¹, which gives the same total outflow.",
+        [[3.3, "This uses the unweighted height average of divergence. Near the lid both the slice area and the divergence are larger."]]),
       decide("A smooth vector field has zero divergence everywhere inside and on a closed box. The outward flux through its top face is positive. What follows about the other five faces?", [
           ["Their combined outward flux is equally negative.","The whole closed surface has zero net flux."],
           ["Each face must have a negative outward flux.","The total is constrained, but individual faces may have zero or positive flux."],

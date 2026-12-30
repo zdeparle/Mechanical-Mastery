@@ -1,8 +1,12 @@
+import figuresE1 from '../figures/returns/mechanisms/E1'
+import figuresE2 from '../figures/returns/mechanisms/E2'
+import figuresE3 from '../figures/returns/mechanisms/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Check whether a pair of links can close',
     repair: {
       title: 'Compare joint distance with the extreme reaches',
@@ -22,42 +26,55 @@ export default [
         0, 'The two circles centered at the fixed pivots can cross, touch or miss one another.',
         [text('The extreme spacings are 55 − 35 = 20 mm and 55 + 35 = 90 mm.'),text('Only 20 mm among the candidates is an extreme. The free pin is then collinear with the pivots.')],
         'At 20 mm separation, the distance along the pivot line from the first pivot to the free pin is 55 mm, leaving 35 mm to the second pivot.'),
-      numerical('A 95 mm link and a 62 mm link join two adjustable mounting pivots through one free pin. The pivots are initially 40 mm apart. Ignoring interference, how much farther can the pivots move toward each other before the links become fully folded?',
-        'Available approach', 'mm', 7, 0.001, 'Compute the smallest permitted separation, then compare it with the current one.',
-        [text('The folded spacing is the difference of the lengths, 95 − 62 = 33 mm.'),text('The remaining approach is 40 − 33 = 7 mm.')],
-        'Another 1 mm of approach beyond that would require the 95 mm link to span more than 62 + 32 mm.',
-        [[33, '33 mm is the final separation. The requested value is the change in separation.'], [117, '117 mm is the motion available toward full extension.']])
+      {...numerical("A 95 mm link and a 62 mm link join two adjustable mounting pivots through one free pin. The pivots are initially 40 mm apart. Ignoring interference, by how much does the pivot spacing decrease when the linkage reaches its fully folded pose?",
+        "Available approach", "mm", 7, 0,
+        "Compute the smallest permitted separation, then compare it with the current one.", [
+          text("The folded spacing is the difference of the lengths, 95 − 62 = 33 mm."),
+          text("The remaining approach is 40 − 33 = 7 mm."),
+        ],
+        "Another 1 mm of approach beyond that would require the 95 mm link to span more than 62 + 32 mm.",
+        [[33, "33 mm is the final separation. The requested value is the change in separation."], [117, "117 mm is the motion available toward full extension."]]),context:"length limit",
+        limitFeedback:{
+          below:"Subtract this approach from the initial spacing. The pivots are still farther apart than at the fully folded pose.",
+          above:"This would take the spacing below the link-length difference. Check the last pose where the two pin circles can still touch.",
+        }}
     ]
   },
   {
-    skill: 'Combine translation and rotation of a rigid link',
+    drawings:figuresE2,
+    skill: "Check a tie driven through a fixed stroke",
     repair: {
-      title: 'Rotate the displacement from the moving reference point',
-      why: 'A coupler rarely has a fixed pin. The rigid-body velocity relation from Dynamics gives a second point’s motion even while the first moves.',
-      url: '/courses/dynamics/06',
+      title: "Distinguish imposed motion from imposed force",
+      why: "Materials gives the modulus and permissible stress different jobs. A mechanism can prescribe a tie’s motion and leave the force to be determined.",
+      url: "/courses/materials/01",
       steps: [
-        text('Point A moves right at 0.5 m/s. Point B is 0.2 m above A on a link rotating counterclockwise at 3 rad/s.'),
-        text('The rotational velocity of B relative to A points left with magnitude 3 × 0.2 = 0.6 m/s. Adding the translation gives 0.1 m/s left.'),
-        text('The difference in velocities has no component along the straight link. A component along it would change the length.')
+        text("A 500 mm tie extends 0.10 mm. Its modulus is 100 GPa. Under linear axial elasticity the strain is 0.0002 and the stress is 20 MPa."),
+        text("A 30 mm² section then carries 600 N. Replacing it with 60 mm² doubles the force required for the same travel and leaves stress at 20 MPa."),
+        text("Under a fixed 600 N force the larger section would instead see just 10 MPa. Identify what the linkage actually controls before using the material data.")
       ]
     },
     checks: [
-      numerical('An instant finds B 150 mm to the right of A on a rigid link. A moves down at 0.4 m/s. The link rotates counterclockwise at 6 rad/s. Taking upward as positive, find the vertical velocity of B.',
-        'Vertical velocity', 'm/s', 0.5, 0.0001, 'The right end rises relative to A for counterclockwise rotation.',
-        [text('The relative vertical speed is 6 × 0.150 = 0.9 m/s upward.'),text('Add the reference motion to get −0.4 + 0.9 = +0.5 m/s.')],
-        'The difference between the two vertical velocities is 0.9 m/s. Dividing by the spacing recovers 6 rad/s.',
-        [[0.9, '0.9 m/s is relative to A, which itself moves downward.'], [1.3, 'The two vertical contributions have opposite signs.']]),
-      decide('Two distinct points on a rigid link have exactly the same velocity vector at one instant in planar motion. What follows at that instant?',
-        [['The link must be stationary.', 'A common nonzero translation gives equal velocities.'],
-         ['Its angular velocity is zero.', 'The relative speed equals the magnitude of angular velocity times their nonzero separation.'],
-         ['Its angular acceleration is zero.', 'An instant of zero angular velocity can occur at a reversal with finite angular acceleration.']],
-        1, 'Subtract the two point velocities. What multiplies the nonzero distance between the points?',
-        [text('The rigid-link relative velocity is perpendicular to the link and has magnitude |ω| times the point spacing.'),
-         text('The difference vanishes, so ω = 0 at this instant. Its derivative remains undetermined.')],
-        'A link moving in translation while starting to rotate can meet these conditions.')
+      numerical("Two straight tie links run perpendicular to the same pair of parallel rigid plates. Both start unstressed at 400 mm length. One has area 20 mm² and modulus 70 GPa, the other 12 mm² and 180 GPa. The plates move apart by 0.20 mm without tilting. Assuming uniform linear elastic tension, what total force do the links exert on one plate in magnitude?",
+        "Combined tension", "N", 1780, 0.01,
+        "The plate travel sets a common strain. Work out the stress and then the force in each link.", [
+          text("Each strain is 0.20/400 = 0.0005. The moduli are 70,000 and 180,000 MPa. The stresses are therefore 35 and 90 MPa."),
+          text("The two forces on the same plate point the same way. Their sum is 35 × 20 + 90 × 12 = 1780 N, since 1 MPa = 1 N/mm²."),
+        ],
+        "The two axial stiffnesses add to 3500 + 5400 = 8900 N/mm. Multiplying by the imposed travel recovers the force.",
+        [[700, "The first link supplies this force by itself. The same extension also loads the second link."], [2000, "Using the simple mean modulus for the full area gives this value. The stiffer material occupies a smaller share of that area."]]),
+      decide("A linkage imposes a 0.18 mm extension on a single 300 mm tie. Compare two uniform elastic candidates. X has modulus 80 GPa and permissible tensile stress 45 MPa. Y has modulus 120 GPa and permissible stress 80 MPa. Check nominal axial stress alone. Which ties meet their limits?", [
+          ["Only X meets its limit.", "X develops less stress, but its allowable stress is lower still. Compare each material to its own limit."],
+          ["Only Y meets its limit.", "At the same strain Y develops more stress, yet it is the only one with positive stress margin."],
+          ["Both can pass with larger areas.", "The imposed extension determines strain. Changing area changes the reaction force but leaves nominal stress unchanged."],
+        ], 1, "Decide whether this mechanism prescribes the force or the strain. Convert each modulus to MPa.", [
+          text("The common strain is 0.18/300 = 0.0006. In X the stress is 80,000 × 0.0006 = 48 MPa, above its 45 MPa limit."),
+          text("In Y the stress is 120,000 × 0.0006 = 72 MPa, below its 80 MPa limit. Only Y satisfies the stated criterion."),
+        ],
+        "The permissible extensions are 0.16875 mm for X and 0.20 mm for Y. The imposed travel lies between them.")
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Track torque through a stepped load path',
     repair: {
       title: 'Cut a shaft between torque inputs and outputs',

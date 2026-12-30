@@ -1,3 +1,7 @@
+import figures03 from '../figures/returns/machine/03'
+import figures07 from '../figures/returns/machine/07'
+import figures08 from '../figures/returns/machine/08'
+import figures14 from '../figures/returns/machine/14'
 import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -26,13 +30,18 @@ export default [
   {
     week:"02", anchor:1, objective:"Keep fixed and adjustable loads separate when a calculated margin applies to just one part of the demand.",
     checks:[
-      numerical("Assembly leaves a tensile stress of 32 MPa in a link. A reversible test load adds ±55 MPa at unit load factor. For linear superposition and equal tensile and compressive allowable magnitudes of 120 MPa, find the largest nonnegative factor multiplying only the test load.",
-        "Load factor", "", 1.6, .002,
+      {...numerical("Assembly leaves a tensile stress of 32 MPa in a link. A reversible test load adds ±55 MPa at unit load factor. For linear superposition and equal tensile and compressive allowable magnitudes of 120 MPa, find the largest nonnegative factor multiplying only the test load.",
+        "Load factor", "", 1.6, 0,
         "Apply the allowable to both ends of the stress cycle.", [
           text("At factor λ the endpoints are 32 + 55λ and 32 − 55λ MPa. The tensile endpoint reaches +120 MPa first."),
           text("The governing bound is (120 − 32)/55 = 1.60. The other bound is (120 + 32)/55, which is larger."),
-        ], "At the selected factor the other endpoint is −56 MPa, well within the assumed compressive limit.",
-        [[120/87, "This ratio scales the assembly stress with the test load. Assembly stress stays fixed here."]]),
+        ],
+        "At the selected factor the other endpoint is −56 MPa, well within the assumed compressive limit.",
+        [[1.3793103448275863, "This ratio scales the assembly stress with the test load. Assembly stress stays fixed here."]]),context:"specified limit",
+        limitFeedback:{
+          below:"There is tensile reserve at the positive load peak. Check whether both load signs allow a larger multiplier.",
+          above:"The positive peak exceeds the allowable stress. Keep the assembly stress fixed and scale only the reversible term.",
+        }},
       decide("At nominal duty a bonded tie section has −80 MPa from assembly and +60 MPa from the drive, using tension positive. The clamp contribution stays fixed while the drive effort doubles. Under linear superposition, how does the section stress change?", [
           ["It becomes −40 MPa.","Doubling the combined initial result doubles the clamp contribution as well."],
           ["It stays in compression at −20 MPa.","The new drive demand increases the tensile component by 60 MPa."],
@@ -44,6 +53,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:1, objective:"Distinguish mean coil diameter from envelope dimensions when comparing compression spring rates.",
     checks:[
       numerical("Two close-coiled linear springs share wire diameter 3 mm, active turn count and shear modulus. Spring A has outside diameter 27 mm and B has outside diameter 33 mm. Find the rate ratio kB/kA using the round-wire torsion model.",
@@ -74,13 +84,18 @@ export default [
           text("Adding a constant to both extrema cancels in their difference and adds that constant to their average."),
           text("The alternating term stays fixed. The mean term increases by the added stress divided by B."),
         ], "If the rule considered amplitude alone, this shift would have no effect under the fixed-stroke assumptions."),
-      numerical("A compression spring cycles between corrected shear stresses of 60 and 180 MPa. A shim increases both endpoints by the same amount. The screening rule is τₐ/(150 MPa) + τₘ/(300 MPa) ≤ 1. Assuming contact is maintained with ample travel, what maximum equal increase passes this screen?",
-        "Allowable stress increase", "MPa", 60, .02,
+      {...numerical("A compression spring cycles between corrected shear stresses of 60 and 180 MPa. A shim increases both endpoints by the same amount. The screening rule is τₐ/(150 MPa) + τₘ/(300 MPa) ≤ 1. Assuming contact is maintained with ample travel, what maximum equal increase passes this screen?",
+        "Allowable stress increase", "MPa", 60, 0,
         "Hold the half-range fixed as you move the midpoint.", [
           text("The initial amplitude is 60 MPa and the midpoint is 120 MPa. The initial utilization is 0.40 + 0.40 = 0.80."),
           text("Only the mean term grows. A budget of 0.20 on the 300 MPa scale permits another 60 MPa."),
-        ], "The revised cycle from 120 to 240 MPa has unchanged amplitude and a mean of 180 MPa. Utilization is one.",
-        [[30, "The 150 MPa divisor belongs to alternating stress. An equal shift at both ends increases only the mean."]]),
+        ],
+        "The revised cycle from 120 to 240 MPa has unchanged amplitude and a mean of 180 MPa. Utilization is one.",
+        [[30, "The 150 MPa divisor belongs to alternating stress. An equal shift at both ends increases only the mean."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The criterion still leaves space for a larger mean stress. Recheck what a common endpoint shift does to the amplitude.",
+          above:"That shift pushes the screening sum above one. Rebuild the mean from the shifted endpoints and leave the range fixed.",
+        }},
     ]
   },
   {
@@ -114,19 +129,22 @@ export default [
           text("With contact lost, no member compression force crosses that cut. The bolt alone balances the applied pull."),
           text("An extra 1 kN of applied pull therefore adds a full 1 kN to bolt force."),
         ], "In the closed state some of that increment could instead reduce compression."),
-      numerical("One centered bolt retains 9 kN preload. While closed, each applied kilonewton of separating pull raises bolt tension by 0.25 kN. The pull cycles quasistatically from 4 to 18 kN. Only the bolt bridges an open gap. Assuming elastic behavior and no prying, find bolt-force amplitude.",
-        "Bolt amplitude", "kN", 4, .001,
-        "Check the load at which the remaining member compression reaches zero.", [
-          text("The member compression falls by 0.75 kN per applied kilonewton. Contact ends at 9/0.75 = 12 kN."),
-          text("Bolt force is 10 kN at the low end and 18 kN at the open high end. Half the range is 4 kN."),
-        ], "The two branches meet at 12 kN. Extending the closed branch to 18 kN would require the clamped interface to carry tension.",
-        [[1.75, "Using one quarter of the entire load range assumes the joint stays closed above 12 kN."]]),
+      numerical("A centered bolt sees a quasistatic separating pull between 5 and 23 kN. The faces remain compressed at the low end. At the high end they are apart and only the bolt bridges the gap. The measured bolt-force amplitude is 4.25 kN. In the closed branch each added kilonewton of pull adds 0.30 kN to bolt tension. With elastic response and no prying, recover the bolt preload at zero pull.",
+        "Retained preload", "kN", 13, 0.002,
+        "Which end of the cycle determines bolt force directly from equilibrium? Convert the amplitude into a full range.", [
+          text("At 23 kN of pull the separated joint has no contact force. The bolt carries 23 kN."),
+          text("The bolt-force range is twice 4.25 kN. At the low end the bolt carries 23 − 8.50 = 14.50 kN."),
+          text("At 5 kN of pull the closed branch adds 0.30 × 5 = 1.50 kN to the preload. The retained preload is 14.50 − 1.50 = 13 kN."),
+        ],
+        "The inferred separation load is 13/0.70 ≈ 18.57 kN, between the two imposed loads as observed.",
+        [[17.25, "This treats 4.25 kN as the full range. Amplitude measures the distance from the midpoint to one extreme."]]),
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:2, objective:"Add direct and torsional fastener loads as signed vectors at each engaged location.",
     checks:[
-      numerical("An ideal rigid plate transmits a +600 N horizontal force and a +48 N·m counterclockwise couple to two identical engaged bolts at (0, ±60) mm. Neglect friction. With right positive, find the signed horizontal force the plate transmits to the upper bolt.",
+      numerical("An ideal rigid plate transmits a +600 N horizontal force through the origin and a +48 N·m counterclockwise couple to two identical engaged bolts at (0, ±60) mm. Neglect friction. With right positive, find the signed horizontal force the plate transmits to the upper bolt.",
         "Upper force", "N", -100, .05,
         "A positive couple needs a leftward force at the upper bolt.", [
           text("Direct force contributes +300 N per bolt. The couple alone requires opposite forces of 48/0.120 = 400 N each."),
@@ -144,6 +162,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:4, objective:"Convert total transverse slot clearance into one-sided angular play and remote point error.",
     checks:[
       decide("A planar cover can only rotate about a zero-play pivot. A second pin runs in a radial slot without end contact. Total cross-slot clearance stays fixed. The designer doubles the distance from pivot to second pin. What happens to the small angular play from the centered position?", [
@@ -190,7 +209,7 @@ export default [
         "Maximum braking time", "s", 10/36, .0005,
         "Convert the RMS limit into an integral of torque squared over a full cycle.", [
           text("The total squared-torque budget is 3² × 2 = 18 in squared newton meters times seconds. The first interval takes 4² × 0.50 = 8."),
-          text("The remaining 10 allows 10/6² = 0.278 s at braking torque."),
+          text("The remaining 10 permits at most 10/6² = 5/18 s of braking, approximately 0.27778 s."),
         ], "The braking duration is less than the available 1.50 s. Reversing its sign would leave the heating estimate unchanged.",
         [[.5, "This spends the entire squared-torque budget on braking alone. The driving interval already uses part of it."]]),
       decide("Two ideal motor cycles have identical torque and current magnitudes at corresponding instants. One returns energy to the drive during braking and the other dissipates it externally while the motor carries the same braking current magnitude. With identical winding resistance, what happens to predicted winding heat per cycle?", [
@@ -234,13 +253,13 @@ export default [
           text("Replace both appearances of A by the same nominal value plus the same deviation. Both nominal and deviation terms cancel."),
           text("The gap follows B alone in this idealized model. Changes in A affect neither limiting value."),
         ], "Two distinct parts called A₁ and A₂ would generally require separate tolerances."),
-      reported(numerical("A gap is nominally 0.34 mm and must stay between 0.20 and 0.44 mm. Other contributors together can shift it by ±0.040 mm. A spacer deviation appears with coefficient −1.5. All extreme combinations are possible. What largest symmetric spacer half-width preserves the limits?",
+      {...reported(numerical("A gap is nominally 0.34 mm and must stay between 0.20 and 0.44 mm. Other contributors together can shift it by ±0.040 mm. A spacer deviation appears with coefficient −1.5. All extreme combinations are possible. What largest symmetric spacer half-width preserves the limits?",
         "Spacer half-width", "μm", 40, 0,
         "Which side of the gap interval has less room for error?", [
           text("The upper side has only 0.10 mm of headroom while the lower has 0.14 mm. Other deviations spend 0.040 mm of either allowance."),
           text("The spacer receives 0.060 mm of gap contribution, so its half-width can be 0.060/1.5 = 0.040 mm or 40 μm."),
         ], "The resulting extreme gaps are 0.24 and 0.44 mm. The upper side just binds.",
-        [[80/1.5, "This reserves half the entire interval about its center. The actual nominal gap sits closer to the upper limit."]]), 'length limit'),
+        [[80/1.5, "This reserves half the entire interval about its center. The actual nominal gap sits closer to the upper limit."]]), 'length limit'),limitFeedback:{"below": "The high-gap corner still has room. Include the deviation multiplier when converting remaining gap allowance back to spacer variation.", "above": "A small spacer and positive contributions from the other terms can open the gap too far. Check that corner against the upper limit."}},
     ]
   },
   {
@@ -264,6 +283,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:1, objective:"Check both belt spans under torque reversal while preserving the specified tension sum.",
     checks:[
       decide("A reversing carriage uses two belt spans with fixed tension sum. The required signed tension difference changes from +80 to −80 N without loss of engagement. Which quantity changes sign between these two steady load cases?", [
@@ -274,13 +294,18 @@ export default [
           text("At equal absolute difference and fixed sum, solving for the two span tensions gives the same pair in opposite order."),
           text("With unchanged radius and axis convention the torque changes sign. A tensile span need never carry compression."),
         ], "At zero torque the two tensions are equal under the same model."),
-      numerical("A pulley of pitch radius 25 mm must transmit either sign of 4.5 N·m without slip in an ideal belt calculation. During either case the lighter span must retain at least 35 N. What minimum constant sum of the two tensions satisfies this stated force requirement?",
-        "Minimum tension sum", "N", 250, .05,
+      {...numerical("A pulley of pitch radius 25 mm must transmit either sign of 4.5 N·m without slip in an ideal belt calculation. During either case the lighter span must retain at least 35 N. What minimum constant sum of the two tensions satisfies this stated force requirement?",
+        "Minimum tension sum", "N", 250, 0,
         "Moment fixes a difference. The minimum lower tension fixes the offset common to both sides.", [
           text("The required difference magnitude is 4.5/0.025 = 180 N. At the limiting case the lighter span is 35 N."),
           text("The other span is 215 N, so the minimum sum is 250 N."),
-        ], "Reversal swaps 35 and 215 N. This check alone does not establish traction or tensile capacity.",
-        [[215, "This is the larger tension. The specified sum includes the retained 35 N in the other span too."]]),
+        ],
+        "Reversal swaps 35 and 215 N. This check alone does not establish traction or tensile capacity.",
+        [[215, "This is the larger tension. The specified sum includes the retained 35 N in the other span too."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The lighter span can fall below its required tension. Recover that span from the proposed sum and the torque-driven difference.",
+          above:"This leaves extra tension in the lighter span. For the least sum set that span at its floor and satisfy the torque difference.",
+        }},
     ]
   },
 ] satisfies RecallPair[]

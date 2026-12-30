@@ -1,3 +1,7 @@
+import figures08 from '../figures/returns/numerical/08'
+import figures09 from '../figures/returns/numerical/09'
+import figures10 from '../figures/returns/numerical/10'
+import figures12 from '../figures/returns/numerical/12'
 import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -6,14 +10,15 @@ export default [
   {
     week:"01", anchor:5, objective:"Avoid subtracting nearly equal rounded quantities by rewriting the expression before evaluation.",
     checks:[
-      numerical("A geometric correction is √(1 + x) − 1, where x = 0.000004. A display rounds both terms to four decimal places before subtraction and reports zero. What is the true correction multiplied by one million, to three decimal places?",
-        "Scaled correction", "", 1e6*4e-6/(Math.sqrt(1+4e-6)+1), .0005,
-        "Multiply numerator and denominator by the conjugate sum.", [
-          text("The difference equals x divided by √(1 + x) + 1. This form keeps the small numerator directly."),
-          text("After scaling, evaluate 4/(√1.000004 + 1) ≈ 1.999998, which rounds to 2.000."),
-        ], "The small-x estimate x/2 gives a scaled result of two. A displayed zero lost the entire correction.",
-        [[0, "Both rounded operands equal 1.0000, so subtracting them loses all information about their small difference."]]),
-      decide("A machine computes the area between circles of radii R and R + t, with positive t much smaller than R supplied separately. Which expression preserves the small thickness most directly in finite precision?", [
+      numerical("A geometric fit predicts a fractional increase x/2 when the squared length rises by a fraction x. The exact increase is √(1 + x) − 1. At x = 0.000009 the two increases look identical to nine decimal places. Find the signed excess of the prediction over the exact value, multiplied by 10¹². Report three decimal places.",
+        "Scaled excess", "", 10.124954437756287, 0.0005,
+        "Set s = √(1 + x). Start with s − 1 = x/(s + 1). The same small difference appears again when subtracting from x/2.", [
+          text("Bring the two terms over a common denominator. With s = √(1 + x), the numerator still contains a subtraction of close numbers.", String.raw`\frac{x}{2} - \frac{x}{s+1}=\frac{x(s-1)}{2(s+1)}`),
+          text("Replace that difference once more. No subtraction remains.", String.raw`10^{12}\frac{x^2}{2(s+1)^2}=\frac{81}{2(s+1)^2}\approx 10.125`),
+        ],
+        "Since s is slightly larger than one, the unrounded result is positive and just below 81/8 = 10.125. Early rounding would lose the whole discrepancy.",
+        [[0, "Rounding both fractional increases first makes them look equal. Keep the supplied fraction x separate from the rounded length ratio."]]),
+      decide("A machine computes the area between circles of radii R and R + t, with positive t much smaller than R supplied separately. Which expression gives the exact area before rounding while avoiding subtraction of nearly equal computed quantities?", [
           ["π[(R + t)² − R²]","Nearly equal squared terms can round to the same value."],
           ["πt(2R + t)","The thickness stays explicit and no nearly equal areas are subtracted."],
           ["2πRt","This is a useful thin-ring approximation but omits the exact πt² term."],
@@ -26,7 +31,7 @@ export default [
   {
     week:"02", anchor:4, objective:"Distinguish a small residual from an accurate solution using an inverse sensitivity or condition estimate.",
     checks:[
-      decide("A solver reports relative residual 10⁻⁸ and a consistent norm condition number of 10⁷ for a nonsingular system. Only the load vector is perturbed. Which conclusion follows from the usual norm bound?", [
+      decide("For a nonsingular system with exact matrix and nonzero load, the residual norm divided by the load norm is 10⁻⁸. The corresponding condition number is 10⁷. Measure relative solution error against the exact solution. Which conclusion follows from the usual norm bound?", [
           ["The relative solution error is exactly 0.1.","The product is an upper bound. The actual direction of perturbation matters."],
           ["The relative solution error cannot exceed 10⁻⁸.","The inverse can amplify some residual directions strongly."],
           ["The relative solution error is bounded by 0.1.","Multiplying residual by the condition number gives this worst-case ceiling."],
@@ -46,13 +51,18 @@ export default [
   {
     week:"03", anchor:3, objective:"Bound the remaining error of a convergent iteration from consecutive changes and a verified contraction factor.",
     checks:[
-      numerical("A temperature iteration is a contraction with factor at most 0.6 on its invariant range. The last two predictions differ by 0.20 K. Using only this factor and change, what geometric-tail upper bound applies to the latest prediction’s remaining error?",
-        "Error ceiling", "ΔK", .3, .0005,
+      {...numerical("A temperature iteration is a contraction with factor at most 0.6 on a closed invariant interval. The last two predictions both lie in that interval and differ by 0.20 K. Using only this factor and change, what smallest geometric-tail upper bound applies to the latest prediction’s remaining error?",
+        "Error ceiling", "ΔK", 0.3, 0,
         "The last observed change is already included in the latest prediction.", [
           text("The next change is at most 0.6 × 0.20 = 0.12 K. Each later change is at most 60% of its predecessor in magnitude."),
           text("Sum the possible future changes as 0.12/(1 − 0.6) = 0.30 K."),
-        ], "The corresponding bound before taking the latest step would be 0.50 K.",
-        [[.5, "This includes the last observed 0.20 K again and bounds the earlier iterate."]]),
+        ],
+        "The bound can be attained. If every step closes 40% of the gap to 295 K, then 295.50 K becomes 295.30 K. The latest change is 0.20 K and the remaining gap is 0.30 K.",
+        [[0.5, "This includes the last observed 0.20 K again and bounds the earlier iterate."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Same-sign increments at the largest allowed ratio can leave more error than that. Sum every future increment starting with the next one.",
+          above:"A looser bound is possible, but this exceeds the smallest guarantee. The most recent observed change is already in the latest iterate.",
+        }},
       decide("A solver update has a verified contraction factor at most 0.9 on a closed invariant interval. The newest displacement differs from the previous one by 0.010 mm. The requested error ceiling is 0.020 mm. Can this information alone certify the newest displacement?", [
           ["No, the remaining error can still reach 0.090 mm.","A sequence of shrinking same-sign changes can attain the geometric bound."],
           ["Yes, the latest step is below 0.020 mm.","A small step can be followed by many smaller changes in the same direction."],
@@ -74,13 +84,18 @@ export default [
           text("Continuity and opposite endpoint signs guarantee at least one crossing."),
           text("The slope can be arbitrarily small near a crossing. A force mismatch alone does not fix the horizontal distance to it."),
         ], "At 0.001 N/mm a 0.03 N residual could occur 30 mm from a linear model’s root."),
-      withWords(numerical("A smooth monotone force residual has a root in a known interval. Its slope magnitude is at least 15 N/mm everywhere there. An estimate in the same interval has residual −0.09 N. What distance error ceiling in micrometers follows from the slope bound?",
-        "Error ceiling", "µm", 6, .005,
+      {...withWords(numerical("A smooth monotone force residual has a root in a known interval. Its slope magnitude is at least 15 N/mm everywhere there. An estimate in the same interval has residual −0.09 N. Using only this residual and slope bound, what is the tightest guaranteed upper bound on the distance to the root in micrometers?",
+        "Error ceiling", "μm", 6, 0,
         "A distance of one millimeter would have to change the residual by at least 15 N.", [
           text("The mean value theorem gives an error ceiling of residual magnitude divided by the minimum slope magnitude."),
-          text("The bound is 0.09/15 = 0.006 mm, or 6 µm."),
-        ], "A straight residual line with slope magnitude 15 N/mm would attain this bound exactly.",
-        [[.006, "The distance 0.006 is in millimeters. Multiply by 1000 for micrometers."]])),
+          text("The bound is 0.09/15 = 0.006 mm, or 6 μm."),
+        ],
+        "A straight residual line with slope magnitude 15 N/mm would attain this bound exactly.",
+        [[0.006, "The distance 0.006 is in millimeters. Multiply by 1000 for micrometers."]])),context:"length limit",
+        limitFeedback:{
+          below:"A straight residual line at the minimum permitted slope can put the root farther away. Divide the force error by that slope and check the length unit.",
+          above:"The slope cannot be shallow enough for this distance at the given residual. Use the minimum slope magnitude to find the tightest ceiling.",
+        }},
     ]
   },
   {
@@ -93,7 +108,7 @@ export default [
           text("The starting error is 3. After two steps the error is 3 × (2/3)² = 4/3 ≈ 1.333."),
         ], "The first estimate is 4 and the second is 10/3. Both remain above the root.",
         [[10/3, "This is the new estimate itself. The question asks for its distance from 2."]]),
-      decide("For the dimensionless residual f(x) = (x + 1)² a solver reports linear convergence even with an exact derivative. Why?", [
+      decide("For the dimensionless residual f(x) = (x + 1)², ordinary Newton iteration from x = 3 converges only linearly even with an exact derivative. Why?", [
           ["The root is absent because f never becomes negative.","A repeated root may touch zero without changing sign."],
           ["An exact derivative always gives quadratic convergence, so there is a coding error.","Quadratic local convergence normally requires a simple root, which this residual lacks."],
           ["The update halves the error at this double root.","The quotient f/f′ equals half the signed distance from −1 away from the root."],
@@ -126,13 +141,18 @@ export default [
   {
     week:"07", anchor:3, objective:"Select spacing using a curvature bound for piecewise linear interpolation.",
     checks:[
-      numerical("A force lookup table uses linear interpolation. On every interval the force curvature magnitude is at most 0.80 N/mm². Using the usual sharp second-derivative bound, what largest uniform knot spacing guarantees an interpolation error no greater than 0.025 N?",
-        "Spacing", "mm", .5, .0005,
+      {...numerical("A force lookup table uses linear interpolation. The knot values are exact. On every interval the magnitude of the second derivative of force with respect to displacement is at most 0.80 N/mm². Using the usual sharp second-derivative bound, what largest uniform knot spacing guarantees an interpolation error no greater than 0.025 N?",
+        "Spacing", "mm", 0.5, 0,
         "The maximum product of distances to two knots occurs halfway between them.", [
-          text("For a curvature bound M on a span h, the linear interpolation error is at most Mh²/8."),
+          text("For a bound M on the absolute second derivative, the linear interpolation error over spacing h is at most Mh²/8."),
           text("Require 0.80h²/8 ≤ 0.025. The largest spacing is √0.25 = 0.500 mm."),
-        ], "A quadratic of constant curvature 0.80 N/mm² reaches this error at the midpoint.",
-        [[.25, "This is the numerical value of the squared spacing in mm². Solve for the length itself."]]),
+        ],
+        "Take F = 0.40x² in newtons for x in mm. On [0, 0.50] the interpolated midpoint value is 0.050 N and the actual value is 0.025 N. This quadratic uses the entire error allowance.",
+        [[0.25, "This is the numerical value of the squared spacing in mm². Solve for the length itself."]]),context:"length limit",
+        limitFeedback:{
+          below:"A smaller spacing keeps the bound inside the budget. To find the largest spacing, use the whole error allowance at the midpoint.",
+          above:"A quadratic with the stated second derivative reaches the midpoint bound. Squaring this spacing would put that bound above the budget.",
+        }},
       decide("A smooth calibration’s piecewise linear interpolation error ceiling is based solely on the same uniform second-derivative bound throughout. Midpoints are added to every interval. What happens to that ceiling from spacing alone?", [
           ["It halves.","That scaling would be first order in spacing."],
           ["It becomes one quarter as large.","Halving interval length quarters the squared-length factor."],
@@ -144,6 +164,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:5, objective:"Eliminate a known leading discretization term while recognizing when noise or a corner invalidates the estimate.",
     checks:[
       decide("Two centered velocity estimates on nested steps are taken exactly at a sharp position-curve corner with distinct left and right slopes. They agree to many digits. What conclusion is warranted?", [
@@ -164,6 +185,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:3, objective:"Use the correct quadrature weights only when sample spacing and the fitted shape support them.",
     checks:[
       numerical("A load record over 0.8 s follows a single quadratic exactly. At 0, 0.4 and 0.8 s the signed forces are −3, 9 and 3 N. Find the signed impulse.",
@@ -184,9 +206,10 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:3, objective:"Estimate a refined Runge–Kutta step error from full-step and half-step results with a common start.",
     checks:[
-      decide("A smooth initial-value problem is advanced over one interval by classical fourth-order Runge–Kutta. One full step and two half steps start from identical exact data. Neglect higher-order terms. How does the combined leading error of the two half steps compare to the full step?", [
+      decide("A smooth initial-value problem is advanced over one interval by classical fourth-order Runge–Kutta. One full step and two half steps start from identical exact data. Assume the usual leading local error is nonzero and neglect higher-order terms. How large is the combined error of the two half steps compared with that of the full step?", [
           ["One thirty-second as large","That accounts for one local half-step error. The refined run contains two such steps."],
           ["One sixteenth as large","Two leading local contributions, each scaled by the fifth power of one half, give 1/16."],
           ["One eighth as large","The local error of this fourth-order method starts at fifth power."],
@@ -199,20 +222,22 @@ export default [
         "The coarse error over the interval is about sixteen times the refined error.", [
           text("The two predictions differ by 0.0030 mm, or 3.0 µm. This difference represents about fifteen times the refined error."),
           text("Divide by 15 to get 0.20 µm. This estimates the local error introduced on this interval."),
-        ], "A leading-order correction would move the refined value downward to 1.2428 mm. This estimate depends on the assumed leading error law.",
+        ], "A refined error of 0.20 µm implies about 3.20 µm on the coarse run. The two errors differ by the observed 3.00 µm under the assumed leading-term model.",
         [[3, "The two predictions differ by 3 µm. That difference contains the larger coarse-step error as well."]])),
     ]
   },
   {
     week:"11", anchor:3, objective:"Compare a time step’s amplification with the exact decay before interpreting a stable result.",
     checks:[
-      numerical("A thermal excess obeys y′ = −40y with t in seconds. Its initial value is 15 K. Advance one 0.10 s step using backward Euler, evaluating the slope at the end. Find the predicted positive temperature excess.",
-        "Excess", "ΔK", 3, .005,
-        "The unknown final value appears on both sides of the update.", [
-          text("The implicit relation is y₁ = 15 − 4y₁. Collecting terms gives 5y₁ = 15."),
-          text("The prediction is 3 K above ambient. It retains the sign and decreases in magnitude."),
-        ], "The exact excess is 15 exp(−4) ≈ 0.275 K. The large step is stable but inaccurate.",
-        [[-45, "This uses the initial slope through the full step. Backward Euler uses the new value to evaluate the slope."]]),
+      numerical("The excess temperature of a block obeys y′ = −6y with time in seconds. Initially the excess is 8 K. Two backward Euler runs start from this same state and end after 0.50 s. One uses a single step and the other two equal steps. Find the signed difference, one-step result minus two-step result, in kelvins.",
+        "Difference in excess", "ΔK", 0.72, 0.0005,
+        "Evaluate the slope at the end of each step. In the refined run the second step starts from the result of the first.", [
+          text("Backward Euler gives y_new = y_old/(1 + 6h), with h in seconds. One 0.50 s step divides 8 K by four, leaving 2 K."),
+          text("With h = 0.25 s, divide by 2.5 twice. The excess falls to 3.20 K and then to 1.28 K."),
+          text("The signed difference is 2.00 − 1.28 = +0.72 K. Both runs decay without changing sign."),
+        ],
+        "The exact excess is 8 exp(−3) ≈ 0.398 K. Both stable calculations leave too much heat. Their difference alone is no error guarantee.",
+        [[2, "That is the coarse endpoint. Continue both smaller steps to the same elapsed time before subtracting."]]),
       decide("A decaying real mode has exact amplification +0.14 over one interval. A numerical method uses amplification −0.75. Which behavior follows under repeated identical steps?", [
           ["The computed magnitude grows without bound.","A multiplier of magnitude below one shrinks the envelope."],
           ["The method reproduces monotone decay.","Negative amplification changes sign each step despite the shrinking envelope."],
@@ -224,6 +249,7 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:2, objective:"Check boundary compatibility separately from uniqueness in a steady conduction problem.",
     checks:[
       decide("A rod’s steady one-dimensional temperature model has zero generation, positive constant conductivity, and both ends insulated. No temperature reference or initial mean is given. What is the solution status?", [
@@ -252,7 +278,7 @@ export default [
           text("The first cell gains 30 × 2.5 = 75 J. The common face must debit the second cell by the same 75 J."),
           text("Divide by 50 J/K. The second temperature falls by 1.50 K, a signed change of −1.50 K."),
         ], "The ordinary mean temperature can change. The heat-capacity-weighted mean stays fixed.",
-        [[-2.5, "Equal and opposite temperatures would balance only if the cell heat capacities matched."]]),
+        [[-2.5, "Equal and opposite temperature changes would balance only if the cell heat capacities matched."]]),
       decide("A source-free insulated mesh stores energy in cells. Two neighboring cells compute their shared face transfer independently and round differently. What change directly enforces internal cancellation?", [
           ["Average the two resulting temperatures after each step.","A simple temperature average can change energy when capacities differ."],
           ["Compute one face transfer and apply it with opposite signs.","The same joule amount then leaves one cell and enters its neighbor."],
@@ -274,13 +300,18 @@ export default [
           text("The intervals are [50.9, 51.5] and [51.3, 51.9]. Both rankings are consistent with these limits."),
           text("A finer calculation or an error bound on the difference itself could resolve the order."),
         ], "The numerical issue concerns ranking. Feasibility was already stipulated separately."),
-      numerical("Two feasible layouts have estimated masses 28.4 and 29.1 kg. The first has a hard absolute error bound of 0.20 kg and the second 0.15 kg. Either error may take either sign. What is the smallest possible mass advantage of the first layout, defined as second minus first?",
-        "Minimum advantage", "kg", .35, .0005,
+      {...numerical("Two feasible layouts have estimated masses 28.4 and 29.1 kg. The first has a hard absolute error bound of 0.20 kg and the second 0.15 kg. Any combination within the two bounds can occur. What is the smallest possible mass advantage of the first layout, defined as second minus first?",
+        "Minimum advantage", "kg", 0.35, 0,
         "Compare the lightest second layout with the heaviest first layout.", [
           text("The first can weigh up to 28.60 kg. The second can weigh as little as 28.95 kg."),
           text("The smallest difference is 28.95 − 28.60 = +0.35 kg. The first is lighter for every allowed combination."),
-        ], "The nominal difference is 0.70 kg. The two limits together consume half of that advantage.",
-        [[.7, "The nominal difference ignores the two model error allowances. Both can reduce the true advantage."]]),
+        ],
+        "The nominal difference is 0.70 kg. The two limits together consume half of that advantage.",
+        [[0.7, "The nominal difference ignores the two model error allowances. Both can reduce the true advantage."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Even the lightest second design and heaviest first design leave a larger advantage. Pair those two endpoints and subtract again.",
+          above:"This advantage need not survive both errors acting together. Raise the first mass and lower the second before comparing them.",
+        }},
     ]
   },
 ] satisfies RecallPair[]

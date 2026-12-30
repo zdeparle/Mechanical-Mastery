@@ -1,8 +1,11 @@
+import figuresE1 from '../figures/returns/circuits/E1'
+import figuresE2 from '../figures/returns/circuits/E2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
 export default [
   {
+    drawings:figuresE1,
     skill: 'Use a signed voltage between two points',
     repair: {
       title: 'Name the positive lead before subtracting',
@@ -31,6 +34,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE2,
     skill: 'Accumulate charge from a current record',
     repair: {
       title: 'Use a single current arrow for the whole record',

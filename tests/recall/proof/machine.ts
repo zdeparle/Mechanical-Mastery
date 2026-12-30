@@ -11,7 +11,7 @@ export default [
     reason:"Differentiating the specified utilization along an equal translation of both extrema gives 1/B, strictly positive. The alternating term has zero derivative."},
   {answer:(18-15.3)/(120*360/(120+360))*1e3, slip:2.7*1e3/120, pick:1,
     reason:"For a fixed settlement δ and member compliance cm, lost preload δ/(cb+cm) has strictly negative derivative in cb. The change therefore cannot be positive or zero."},
-  {answer:(.25*(12-4)+(18-12))/2, slip:.25*(18-4)/2, pick:0,
+  {answer:Array.from({length:23},(_,i)=>i).find(f=>f>.7*5&&f<.7*23&&23-(f+1.5)===8.5)!, slip:23-4.25-1.5, pick:0,
     reason:"Equilibrium gives Fb=P throughout the open interval. Its differential slope is unity, excluding both a partial share and a force plateau."},
   {answer:(600*.06-48)/.12, slip:(48+600*.06)/.12, pick:2,
     reason:"The symmetric rotational displacement field is θ(−y,x). It sums to zero over the square but yields a nonzero summed moment. Uniform parallel loading violates force balance and radial loading violates moment balance."},

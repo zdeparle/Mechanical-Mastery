@@ -59,31 +59,35 @@ export default [
     ]
   },
   {
-    skill: 'Convert mechanical work to a power requirement',
+    skill: "Predict storage under continuous drainage",
     repair: {
-      title: 'Track the moving boundary over a timed interval',
-      why: 'A moving wall can supply mechanical energy to a fluid. The work convention used in Thermodynamics helps keep the direction of transfer explicit.',
-      url: '/courses/thermo/04',
+      title: "Shift the volume balance to equilibrium",
+      why: "A changing discharge makes stored volume a first-order balance. Differential Equations shows how the steady volume and the transient contribute separately.",
+      url: "/courses/diffeq/03",
       steps: [
-        text('A belt drives a fluid layer with a steady tangential force of 30 N along its motion. In 4 s the belt travels 6 m.'),
-        text('The belt supplies 30 × 6 = 180 J, averaging 45 W. The equal and opposite load on the belt removes power from it.'),
-        text('The same answer follows by multiplying 30 N by the belt speed of 1.5 m/s.')
+        text("Consider an 80 L tank holding 18 L initially. Liquid enters at 6 L/s and drains at one tenth of the stored volume per second."),
+        text("The flows balance at 60 L. For time t in seconds the gap D = 60 − V in liters obeys dD/dt = −D/10, with D(0) = 42."),
+        text("Thus V = 60 − 42 exp(−t/10) in liters. Every 10 s the remaining gap shrinks by a factor of e. The volume rises more slowly as the outlet catches up.")
       ]
     },
     checks: [
-      numerical('A piston steadily displaces 8 L in 4 s against a constant pressure difference of 60 kPa. Ignoring friction, what mean mechanical power is required to overcome this pressure difference?',
-        'Required power', 'W', 120, 0.01, 'Integrate the pressure difference over the displaced volume, then divide by time.',
-        [text('The work is 60 000 Pa × 0.008 m³ = 480 J.'),text('The required mean power is 480/4 = 120 W.')],
-        'A 0.010 m² piston would need 600 N and move 0.80 m in 4 s, giving 600 × 0.20 = 120 W.',
-        [[480, '480 J is the total work. The stroke lasts four seconds.'], [0.12, '0.12 kW represents this same power in kilowatts.']]),
-      decide('Fluid pressure exerts a finite normal force on a stationary, impermeable flat wall. What mechanical power does that pressure force deliver through motion of the wall?',
-        [['Zero', 'The wall has zero normal velocity, so the pressure force does no boundary work.'],
-         ['Pressure times wall area', 'Pressure times area is a force. Motion in the force direction is also needed.'],
-         ['Pressure times the fluid speed parallel to the wall', 'Parallel motion has no component along the normal pressure force.']],
-        0, 'Identify the velocity of the material on which the force acts.',
-        [text('Power is the dot product of the applied force and the velocity of its point of application.'),
-         text('The wall remains fixed, so this dot product vanishes regardless of the pressure magnitude.')],
-        'If the wall were a moving piston, its normal speed would enter the power calculation.')
+      numerical("A buffer starts with 110 L of liquid. The inlet supplies 4 L/s and the only outlet discharges V/(12 s), where V is the stored volume. Assume constant density and no overflow. How much liquid remains after 12 s?",
+        "Stored volume", "L", 70.80852535262943, 0.00055,
+        "Use inflow minus outflow. Find the steady volume before solving for how the excess changes.", [
+          text("In liters and seconds the balance is dV/dt = 4 − V/12. The steady volume is 48 L, so the excess starts at 62 L."),
+          text("The excess falls by the same fraction in equal times. At 12 s the volume is about 70.809 L.", String.raw`V(t)=48+62e^{-t/12},\qquad V(12)=48+62/e`),
+        ],
+        "The volume falls toward 48 L. Replacing the decreasing outlet rate by its initial value would predict too much drainage.",
+        [[40.466738528858656, "That volume follows from an empty inlet. Account for the 4 L/s that continues to enter throughout the test."], [48, "At that volume the outlet would exactly match the inlet. The initial excess only partly decays in 12 s."]]),
+      decide("A tank receives a constant positive inflow. The discharge is proportional to the stored volume with a fixed positive coefficient. At three equally spaced times the exact volumes are 91 L, 67 L and 55 L. What steady volume do these readings imply?", [
+          ["43 L", "The successive drops halve. The remaining decrease after the last reading is a geometric sum of 12 L."],
+          ["49 L", "The next reading is halfway from 55 L to equilibrium. The outflow still exceeds inflow there."],
+          ["31 L", "That would require another 24 L drop after the third reading. The observed rate of approach leaves only half that much."],
+        ], 0, "A linear balance with constant forcing makes the distance to equilibrium shrink by a fixed factor over equal intervals. Look at the two observed drops.", [
+          text("The drops are 24 L and 12 L. If the excess is multiplied by r each interval, consecutive drops have the same ratio r. Here r = 1/2."),
+          text("The 12 L drop from 67 L to 55 L removed half the previous excess. Another 12 L remains above equilibrium, placing it at 43 L."),
+        ],
+        "Subtracting 43 L gives excesses of 48, 24 and 12 L. Each is half its predecessor.")
     ]
   }
 ] satisfies Entry[]

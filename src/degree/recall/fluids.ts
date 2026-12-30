@@ -1,18 +1,28 @@
+import figures01 from '../figures/returns/fluids/01'
+import figures02 from '../figures/returns/fluids/02'
+import figures03 from '../figures/returns/fluids/03'
+import figures05 from '../figures/returns/fluids/05'
+import figures06 from '../figures/returns/fluids/06'
+import figures07 from '../figures/returns/fluids/07'
+import figures11 from '../figures/returns/fluids/11'
+import figures13 from '../figures/returns/fluids/13'
+import figures14 from '../figures/returns/fluids/14'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:3, objective:"Infer shear traction from relative wall motion across a Newtonian film.",
     checks:[
-      numerical("A Newtonian oil film 0.40 mm thick separates two large parallel plates moving to the right at 1.1 and 0.30 m/s. Dynamic viscosity is 0.050 Pa·s. Assume steady no-slip flow with no pressure gradient. Find the magnitude of the shear stress on the faster plate.",
+      numerical("A Newtonian oil film 0.40 mm thick separates two large parallel plates moving to the right at 1.1 and 0.30 m/s. Dynamic viscosity is 0.050 Pa·s. Assume steady, fully developed laminar flow with no slip, pressure gradient or body force along the plates. Find the magnitude of the shear stress on the faster plate.",
         "Shear stress", "Pa", 100, .05,
         "Move to a frame traveling with the slower plate.", [
           text("The velocity difference is 0.80 m/s. The linear profile has gradient magnitude 0.80/0.00040 = 2000 s⁻¹."),
           text("The shear magnitude is 0.050 × 2000 = 100 Pa. The oil’s traction on the faster plate acts to the left."),
         ], "Adding the same speed to both walls would not change the velocity gradient.",
         [[137.5, "This treats the slower plate as stationary while keeping the faster plate’s laboratory speed."]]),
-      decide("A steady viscous film lies between parallel plates with no pressure gradient or slip. Both plates are now driven at the same nonzero velocity. For a Newtonian film after transients, what happens to shear?", [
+      decide("A Newtonian film fills the gap between parallel plates. The lower plate starts at rest, then matches the upper plate’s constant nonzero speed and direction. Compare the two steady, fully developed laminar flows with no slip, pressure gradient or body force along the plates. What is the final shear stress throughout the film?", [
           ["It doubles because both plates move.","The two boundaries impose the same velocity rather than opposing velocities."],
           ["It equals the value for one stationary wall.","That case has a velocity difference across the gap."],
           ["It vanishes throughout the gap.","The steady linear profile connecting identical wall velocities is uniform."],
@@ -23,6 +33,7 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:4, objective:"Walk a connected static liquid column with separate density and elevation changes.",
     checks:[
       decide("Two taps at the same elevation connect through a differential U-tube. The lines above the interfaces contain the same light liquid. A denser manometer liquid stands higher on the right. Neglect capillarity. Which tap has higher pressure?", [
@@ -43,9 +54,10 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:2, objective:"Locate a hydrostatic resultant from the actual wetted pressure profile and its moment.",
     checks:[
-      numerical("A vertical gate extends from 1 m to 3 m below a free water surface, with constant width and atmospheric pressure on its dry side. What is the depth of the hydrostatic resultant below the free surface? Assume constant density.",
+      numerical("A vertical gate extends from 1 m to 3 m below a free water surface, with constant width. The water surface and the dry side of the gate are both at atmospheric pressure. What is the depth of the hydrostatic resultant below the free surface? Assume constant density.",
         "Depth", "m", 13/6, .0005,
         "The pressure is already positive at the gate’s upper edge. Use a trapezoid.", [
           text("With common density, gravity and width canceled, the first moment is the integral of z² and the force is the integral of z.", String.raw`z_R=\frac{\int_1^3 z^2\,dz}{\int_1^3 z\,dz}`),
@@ -83,6 +95,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:4, objective:"Use velocity relative to a moving control surface to calculate mass crossing it.",
     checks:[
       numerical("A flat sampling plane of area 0.030 m² moves downstream at 2 m/s through a uniform 5 m/s liquid stream. The plane normal points downstream. Density is 900 kg/m³. Find the signed mass rate crossing the plane, positive in the normal direction.",
@@ -103,9 +116,10 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:2, objective:"Separate the force on a turning stream from its reaction on the hardware.",
     checks:[
-      decide("A free jet travels along +x into a fixed splitter. Half the mass exits along +y and half along −y at equal speeds. Outlet and inlet pressures are ambient. Neglect weight. Which direction must the support force on the splitter point?", [
+      decide("A steady free jet travels along +x into a fixed splitter. Half the mass exits along +y and half along −y at equal speeds. Outlet and inlet pressures are ambient. Neglect weight. What is the direction of the support force on the splitter?", [
           ["Positive x","The fluid pushes the splitter this way. Its support must oppose that load."],
           ["Negative x","The outgoing y momenta cancel. The support removes the entering positive x momentum from the combined system."],
           ["Zero support force","The opposing outlets cancel each other’s momentum flux but do not cancel the entering x momentum."],
@@ -113,7 +127,7 @@ export default [
           text("The two outlet momentum fluxes add to zero. The single incoming jet brings positive x momentum into the control volume."),
           text("The required external force equals outgoing minus incoming momentum flux. It points toward negative x and is supplied by the support."),
         ], "Isolating the splitter gives the same conclusion. The jet pushes it forward while the anchor holds it back."),
-      numerical("A fixed deflector receives a free jet at 2.5 kg/s with velocity (+12, 0) m/s. It discharges the whole jet at (−8, +6) m/s. All exposed jet boundaries are atmospheric and weight is negligible. Find the signed x force of water on the deflector.",
+      numerical("A fixed deflector receives a steady free jet at 2.5 kg/s with velocity (+12, 0) m/s. It discharges the whole jet at (−8, +6) m/s. All exposed jet boundaries are atmospheric and weight is negligible. Find the signed x force of water on the deflector.",
         "Horizontal reaction", "N", 50, .005,
         "The outlet’s horizontal velocity reverses. Preserve its sign in the momentum balance.", [
           text("The force on the water is 2.5[−8 − 12] = −50 N along x."),
@@ -123,6 +137,7 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:2, objective:"Balance changes in elevation and pressure with pump head and irreversible loss.",
     checks:[
       numerical("Water passes between equal-diameter stations in steady flow with equal kinetic-energy correction factors. The outlet is 5 m higher and its pressure is 39.24 kPa higher. The line loses 2 m of head. Find the pump head required, taking ρ = 1000 kg/m³ and g = 9.81 m/s².",
@@ -153,7 +168,7 @@ export default [
           text("Under the stated assumptions the volumetric flow varies as diameter to the fourth power."),
           text("Area scales as diameter squared. Dividing gives mean speed proportional to diameter squared and a factor of four."),
         ], "A diameter change can alter Reynolds number enough to invalidate the laminar assumption. Both states were specified here."),
-      numerical("A straight circular passage carries a fully developed laminar Newtonian liquid at fixed volumetric flow. A uniform deposit reduces the remaining diameter from 5.0 to 4.0 mm. Length and viscosity are unchanged, and both states remain laminar. The original pressure drop is 8.0 kPa. Find the new drop.",
+      numerical("A straight horizontal circular passage carries a Newtonian liquid at fixed volumetric flow. Assume steady, fully developed laminar flow without slip and negligible end losses. A uniform deposit reduces the remaining diameter from 5.0 to 4.0 mm. Length and viscosity are unchanged. The original pressure drop is 8.0 kPa. Find the new drop.",
         "Pressure drop", "kPa", 19.53125, .005,
         "At fixed flow, resistance increases as inverse diameter to the fourth power.", [
           text("The diameter ratio entering the pressure-drop multiplier is 5/4."),
@@ -165,21 +180,22 @@ export default [
   {
     week:"09", anchor:3, objective:"Test whether gravity and viscosity can both be scaled in a reduced free-surface model.",
     checks:[
-      numerical("A free-surface model is one ninth of prototype length. Both operate under the same gravity. To match both Froude and Reynolds numbers, what ratio of model to prototype kinematic viscosity is required? Assume a common characteristic speed and length for both similarity conditions.",
+      numerical("A free-surface model is one ninth of prototype length. Both operate under the same gravity. To match both Froude and Reynolds numbers, what ratio of model to prototype kinematic viscosity is required? Within each flow, use the same speed and length in both similarity groups.",
         "Viscosity ratio", "", 1/27, .00005,
         "Find the model speed from gravity scaling before matching viscous scaling.", [
           text("Matching V/√(gL) requires one third the prototype speed. Matching VL/ν requires viscosity proportional to the speed-length product."),
           text("The required ratio is (1/3)(1/9) = 1/27 ≈ 0.03704."),
         ], "Using the same fluid at the same conditions instead would leave the model Reynolds number at one twenty-seventh of full scale.",
         [[1/3, "This is the speed ratio. Viscosity must also account for the reduced length in the Reynolds number."]]),
-      decide("A geometrically similar flume model is built at one quarter length under the same gravity. The same liquid at the same temperature is used, and speed is set to match Froude number. What is the model’s Reynolds number relative to full scale?", [
-          ["One half","That is the speed ratio. Reynolds number also contains the model length."],
-          ["One eighth","The speed ratio of one half multiplies a length ratio of one quarter with unchanged viscosity."],
-          ["Exactly equal","Gravity scaling alone leaves the viscous ratio unmatched with this fluid."],
-        ], 1, "Apply the two similarity definitions sequentially.", [
-          text("Gravity similarity requires model speed to scale as the square root of length, giving a speed factor of 1/2."),
-          text("Multiplying by 1/4 for length gives a Reynolds number ratio of 1/8. The kinematic viscosities cancel."),
-        ], "Choosing a model liquid with one eighth the kinematic viscosity would match both ratios under this simplified scaling."),
+      decide("A geometrically similar open-channel model uses one quarter of every prototype length, the same liquid at the same temperature and the same gravity. The operator matches Reynolds number using the channel depth and nonzero mean speed. How does the model Froude number compare with the prototype’s, using that same depth and speed convention?", [
+          ["It is four times as large.", "This is the speed ratio. The gravity-wave speed scale also changes with depth."],
+          ["It is eight times as large.", "Mean speed must quadruple while the square root of depth halves."],
+          ["It is one eighth as large.", "That factor would describe the Reynolds ratio if the operator had matched Froude number instead."],
+        ], 1, "For unchanged kinematic viscosity, which product of speed and depth remains fixed?", [
+          text("Equal Reynolds numbers require the same speed times depth. The model depth is one quarter as large, so the operator needs four times the speed."),
+          text("The denominator in Froude number is the square root of gravity times depth. It halves, so the Froude number ratio is 4/(1/2) = 8."),
+        ],
+        "Matching gravity effects alone would require half the prototype speed. The two target speeds differ by a factor of eight."),
     ]
   },
   {
@@ -193,16 +209,18 @@ export default [
           text("The force on either shape equals dynamic pressure times its own coefficient and reference area."),
           text("The second product is 0.24 m² versus 0.30 m². It has 20% lower drag at the stated test condition."),
         ], "If both coefficients were reported on the same reference area, coefficient ranking alone would work."),
-      numerical("A wind tunnel measures 27 N of drag at air density 1.20 kg/m³ and speed 15 m/s. The published coefficient must use a 0.50 m² frontal area rather than the 2.0 m² wetted area. Find that coefficient.",
-        "Drag coefficient", "", .4, .0005,
-        "Calculate dynamic pressure and use the requested area convention.", [
-          text("The dynamic pressure is 0.5 × 1.20 × 15² = 135 Pa. The frontal reference force is 135 × 0.50 = 67.5 N."),
-          text("The coefficient is 27/67.5 = 0.400. It is dimensionless."),
-        ], "Using the larger wetted area would divide the reported coefficient by four while leaving the measured force unchanged.",
-        [[.1, "This uses the wetted-area convention. The report requests the smaller frontal reference area."]]),
+      numerical("A wind tunnel holds the dynamic pressure at 250 Pa. A housing on a support produces a total drag reading of 36 N. The support alone contributes 6 N at that setting. Assume the two drags add without interaction. The housing has 0.20 m² frontal area and 0.50 m² wetted area. Find its drag coefficient based on frontal area.",
+        "Housing drag coefficient", "", 0.6, 0.0005,
+        "Isolate the force on the housing before selecting the reference area for normalization.", [
+          text("Subtract the support measurement. Housing drag is 36 − 6 = 30 N."),
+          text("The chosen area gives 250 Pa × 0.20 m² = 50 N. The coefficient is 30/50 = 0.60."),
+        ],
+        "With wetted area as the reference the coefficient would be 30/125 = 0.24. Both values imply a coefficient times area of 0.12 m².",
+        [[0.72, "That includes the support in the numerator. Subtract its contribution at the same dynamic pressure."]]),
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:3, objective:"Sum local losses using the speed assigned to each fitting’s coefficient.",
     checks:[
       numerical("Water of density 1000 kg/m³ flows through two fittings in series. The first loss coefficient is 1.5 based on 2 m/s. The second is 0.5 based on 4 m/s. Find the combined irreversible mechanical loss expressed as pressure, excluding straight-pipe losses.",
@@ -228,30 +246,36 @@ export default [
       decide("A pump can deliver at most 14 m of head at zero flow and its head decreases strictly for positive flow. At the required delivery level the system needs 16 m of static head plus nonnegative flow losses. Which steady forward flow is predicted?", [
           ["A small positive flow, limited by static head","Even at shutoff the pump falls short of the elevation requirement."],
           ["No positive intersection exists for these curves","As forward flow increases the available head stays below the static requirement."],
-          ["Exactly zero as a balanced intersection","At zero flow the two heads are still 2 m apart. A closed check valve would be a separate condition."],
+          ["Exactly zero as a balanced intersection","At zero flow the two heads are at least 2 m apart. A closed check valve would be a separate condition."],
         ], 1, "Compare the largest available and smallest required head.", [
           text("For every nonnegative flow the pump head is at most 14 m. The system curve needs at least 16 m."),
           text("The two stated curves never meet. A real installation’s behavior could depend on check valves or reverse flow outside the forward model."),
         ], "A zero-flow report would need a separate constraint balancing the head mismatch."),
-      numerical("At a measured forward flow of 2 L/s a pump delivers 16 m of head. The system curve is static lift plus bq², where q is the flow in L/s. The static lift is 4 m. With the same pipe resistance, what system head is required at 3 L/s?",
+      numerical("At the measured steady operating point of a single-pump circuit, a forward flow of 2 L/s requires 16 m of pump head. The system curve is static lift plus bq², where q is the flow in L/s. The static lift is 4 m. With the same pipe resistance, what system head is required at 3 L/s?",
         "Required head", "m", 31, .005,
         "Scale only the loss above the static requirement.", [
-          text("At 2 L/s the flow-dependent part is 16 − 4 = 12 m, so b = 12/4 = 3 in the stated units."),
+          text("At 2 L/s the flow-dependent part is 16 − 4 = 12 m, so b = 12/4 = 3 m/(L/s)²."),
           text("At 3 L/s the required head is 4 + 3 × 9 = 31 m. Pump data at that flow would be needed to claim it can be reached."),
         ], "At zero flow this fitted curve returns 4 m. Scaling the entire measured head would incorrectly erase the static lift.",
         [[36, "This scales the whole 16 m by the squared flow ratio. The static 4 m stays fixed."]]),
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:3, objective:"Compare absolute back pressure with a critical ratio and identify when ideal nozzle flow is choked.",
     checks:[
-      numerical("An ideal converging nozzle discharges from a large reservoir at 200 kPa absolute. Take its critical back-to-stagnation pressure ratio as 0.528. A downstream gauge reads relative to 96 kPa atmospheric pressure. At what gauge pressure does choking first occur as back pressure falls?",
-        "Gauge pressure", "kPa", 9.6, .005,
+      {...numerical("An ideal converging nozzle discharges from a large reservoir at 200 kPa absolute. Use exactly 0.528 for the critical back-to-stagnation pressure ratio in this model. A downstream gauge reads relative to 96 kPa atmospheric pressure. At what gauge pressure does choking first occur as back pressure falls?",
+        "Gauge pressure", "kPa", 9.6, 0,
         "Apply the ratio to absolute pressures, then change the reference.", [
           text("The threshold absolute back pressure is 0.528 × 200 = 105.6 kPa."),
           text("Subtract the 96 kPa reference to get +9.60 kPa gauge. The gauge can still read positive at choking."),
-        ], "Converting back to absolute pressure recovers the ratio 105.6/200 = 0.528.",
-        [[105.6, "This is the absolute pressure at onset. The stated gauge subtracts local atmospheric pressure."]]),
+        ],
+        "Converting back to absolute pressure recovers the ratio 105.6/200 = 0.528.",
+        [[105.6, "This is the absolute pressure at onset. The stated gauge subtracts local atmospheric pressure."]]),context:"specified limit",
+        limitFeedback:{
+          below:"That positive gauge value is already on the choked side. Find the first crossing as back pressure falls by comparing absolute pressures.",
+          above:"The back pressure is still too high for sonic onset. Convert the gauge reading to absolute pressure before taking the pressure ratio.",
+        }},
       decide("An ideal converging nozzle is already choked. Reservoir stagnation pressure and temperature, throat area and gas properties stay fixed. Back pressure is reduced further. What happens to mass flow in this model?", [
           ["It stays at its choked value.","The sonic section and fixed upstream state determine the limiting mass flux."],
           ["It increases in proportion to pressure difference.","A subsonic pressure-difference rule cannot be continued through sonic limitation."],
@@ -263,6 +287,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Inspect branch cooling capacity rather than relying on the total flow indication.",
     checks:[
       decide("Two parallel cold plates share the same pressure drop. Plate A has four times plate B’s resistance coefficient under Δp = Kq². Total flow is 3 L/s. Each plate requires at least 1.2 L/s. Which flow check holds?", [

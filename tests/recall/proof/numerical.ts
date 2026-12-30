@@ -2,7 +2,7 @@ import type {Proof} from './common'
 import {integral} from './common'
 
 export default [
-  {answer:1e6*(Math.sqrt(1+4e-6)-1), slip:1e6*(Number(Math.sqrt(1+4e-6).toFixed(4))-1), pick:1,
+  {answer:1e12*(9e-6/2-Math.expm1(.5*Math.log1p(9e-6))), slip:1e12*(9e-6/2-Number(Math.expm1(.5*Math.log1p(9e-6)).toFixed(9))), pick:1,
     reason:"At R=10¹⁶ and t=1 in binary64, the first result is zero. The third omits πt² symbolically. Only the second is both exact algebraically and avoids cancellation."},
   {answer:(-6e-3)/(20/1000), slip:.006/.02, pick:2,
     reason:"For diag(1,10⁻⁷), load e₁ and residual 10⁻⁸e₂ attain the error bound .1, while a residual of the same length parallel to e₁ gives 10⁻⁸. Equality is possible but unnecessary."},
@@ -22,12 +22,12 @@ export default [
     reason:"For samples at 0,1,4 the proposed weights fail integration of t, whose endpoint values already differ. The count of samples is adequate for interpolation."},
   {answer:1000*Math.abs((16*1.243-1.246)/15-1.243), slip:1000*(1.246-1.243), pick:1,
     reason:"On y′=y the RK4 stability polynomial misses the fifth exponential coefficient by 1/120. Squaring the half-step polynomial leaves a fifth-order discrepancy of 1/1920, one sixteenth as large."},
-  {answer:15/(1+40*.1), slip:15*(1-40*.1), pick:2,
+  {answer:8/(1+.50*6)-8/(1+.25*6)**2, slip:8/(1+.50*6), pick:2,
     reason:"Starting at one gives −.75, +.5625, −.421875. This excludes both growth and monotone decay and is much slower than repeated multiplication by .14."},
   {answer:-(25-18), slip:25-18, pick:0,
     reason:"Any two distinct positive constants meet the same zero-gradient equations. Existence and nonuniqueness follow without solving a discrete matrix."},
   {answer:-(30/50)*2.5, slip:-2.5, pick:1,
     reason:"For unequal cell capacities, applying flux amount q as −q,+q contributes zero. A plain temperature mean changes the weighted sum in general. A smaller unequal pair can still leave a residual."},
-  {answer:29.1-28.4-(.2+.15), slip:29.1-28.4, pick:2,
+  {answer:(2910-2840-20-15)/100, slip:29.1-28.4, pick:2,
     reason:"The allowed second-minus-first differences range from −.2 to +1.0. Both signs are feasible, precluding a guaranteed winner or tie."},
 ] satisfies Proof[]

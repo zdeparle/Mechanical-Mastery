@@ -1,3 +1,10 @@
+import figures02 from '../figures/returns/heat/02'
+import figures03 from '../figures/returns/heat/03'
+import figures04 from '../figures/returns/heat/04'
+import figures08 from '../figures/returns/heat/08'
+import figures12 from '../figures/returns/heat/12'
+import figures13 from '../figures/returns/heat/13'
+import figures14 from '../figures/returns/heat/14'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -23,15 +30,18 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:4, objective:"Use the changing conduction area of a cylinder when comparing thermal resistances.",
     checks:[
-      numerical("A long cylindrical insulation layer has inner radius 10 mm, outer radius 20 mm, length 0.50 m and conductivity 0.20 W/(m·K). With steady radial conduction only and a 30 K inner-to-outer temperature drop, find the outward heat rate.",
-        "Heat rate", "W", 30*2*Math.PI*.2*.5/Math.log(2), .01,
-        "At radius r the conducting area is 2πr times the length.", [
-          text("Integrating the radial resistance gives ln(20/10)/(2π × 0.20 × 0.50) ≈ 1.103 K/W."),
-          text("Divide the 30 K drop by this resistance to obtain about 27.19 W."),
-        ], "A constant inner-area model gives 18.85 W and a constant outer-area model gives 37.70 W. The radial answer lies between.",
-        [[6*Math.PI, "Using the inner circumference over the whole thickness underestimates flow because area grows with radius."]]),
+      numerical("A 1.0 m pipe section has two concentric insulation layers. The inner layer spans radii 8 to 16 mm and has conductivity 0.08 W/(m·K). The outer spans 16 to 32 mm at 0.04 W/(m·K). The innermost surface is 45 K hotter than the outermost. Assume steady radial conduction, perfect contact, no generation and insulated ends. Find the outward heat rate.",
+        "Heat rate", "W", 10.877664340385266, 0.01,
+        "The same heat rate passes through both layers. Compare their radius ratios before deciding where the given temperature drop occurs.", [
+          text("Each layer doubles the radius. The logarithms match, but the outer conductivity is half the inner value.", String.raw`R_1=\frac{\ln 2}{2\pi(1.0)(0.08)},\qquad R_2=2R_1`),
+          text("The same rate passes through both layers, so the outer drop is twice the inner drop. The 45 K total splits into 15 K inside and 30 K outside."),
+          text("Use the inner layer alone with its 15 K drop. The rate is 2π × 1.0 × 0.08 × 15/ln 2 ≈ 10.878 W."),
+        ],
+        "Across the outer layer, 2π × 1.0 × 0.04 × 30/ln 2 gives the same heat rate. A different result would imply storage or an unmodeled heat path.",
+        [[32.6329930211558, "That gives the inner layer the entire temperature drop. The outer layer also has a finite resistance."]]),
       decide("Two concentric layers have equal conductivity and length. One spans radii 5 to 10 mm and the other 10 to 20 mm. Under steady outward radial heat flow with no generation or contact resistance, which layer has the larger temperature drop?", [
           ["The outer layer, because it is twice as thick","The area available to conduction also increases outward."],
           ["The inner layer, because its area is smaller","The inner layer is also thinner. The radius ratio controls the integrated resistance."],
@@ -43,6 +53,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:2, objective:"Identify the correct conduction length and surface heat flux in a symmetric heat-generating wall.",
     checks:[
       decide("A very wide slab of full thickness 2L has constant thermal conductivity and generates heat uniformly at rate q per unit volume. Both faces are at the same fixed temperature. In steady one-dimensional conduction, what heat flux leaves each face?", [
@@ -63,6 +74,7 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:3, objective:"Separate a fin’s efficiency from its effectiveness relative to the bare base area it replaces.",
     checks:[
       numerical("A straight insulated-tip fin has 0.012 m² of active surface, occupies 0.00060 m² of base and operates at efficiency 0.65. Use the same convection coefficient and base-to-air temperature difference for the original bare patch. Find fin effectiveness, the ratio of actual fin heat rate to that of the replaced patch.",
@@ -93,13 +105,15 @@ export default [
           text("At equilibrium the loss 3(T − 20) watts must balance 15 W. That places equilibrium at 25 °C."),
           text("The initial temperature is higher, so the body cools toward 25 °C. Positive heat capacity makes that equilibrium attracting."),
         ], "At the initial 40 °C, loss is 60 W and storage is −45 W, consistent with cooling."),
-      numerical("A lumped component of heat capacity 600 J/K exchanges heat with 25 °C air through constant conductance 5 W/K. Starting at 25 °C, it receives a constant 50 W. How long until it reaches 32 °C?",
-        "Time", "s", -120*Math.log(.3), .05,
-        "Find the final temperature with power applied, then the fraction of rise remaining.", [
-          text("The equilibrium is 25 + 50/5 = 35 °C and the time constant is 600/5 = 120 s. The remaining gap at 32 °C is 3 K out of 10 K."),
-          text("Solve exp(−t/120) = 0.30 to obtain about 144.48 s."),
-        ], "With no heat loss the same rise would take 84 s. The warming time must be larger here.",
-        [[84, "This assumes all 50 W enters storage throughout. Loss grows as the component warms."]]),
+      numerical("A lumped controller with constant heat capacity loses heat to 20 °C air through a fixed 4 W/K conductance. At 55 °C its internal dissipation drops to 40 W and stays there. After 45 s its temperature is 45 °C. With no other heat paths, how long from the power change does it take to cool to 35 °C?",
+        "Elapsed time", "s", 141.77970463892055, 0.05,
+        "Find the temperature at which the reduced source balances heat loss. What fraction of the initial excess remains after 45 s?", [
+          text("The controller settles 40/4 = 10 K above the room, at 30 °C. Its initial 25 K excess above equilibrium falls to 15 K in 45 s."),
+          text("Use the observed decay ratio to determine the time constant. The target leaves 5 K of the original 25 K excess.", String.raw`e^{-45\,\mathrm{s}/\tau}=\frac{15}{25},\qquad \tau=\frac{45\,\mathrm{s}}{\ln(25/15)}`),
+          text("The total elapsed time is τ ln 5 ≈ 141.78 s."),
+        ],
+        "Over two intervals of 45 s the excess falls to 25 × 0.6² = 9 K. A third leaves 5.4 K. The target should be reached shortly after 135 s.",
+        [[90, "That assumes a constant cooling rate. The reduced loss as temperature falls makes the next 10 K drop take longer."]]),
     ]
   },
   {
@@ -125,7 +139,7 @@ export default [
   {
     week:"07", anchor:3, objective:"Integrate a spatially varying convective coefficient over the actual heated area.",
     checks:[
-      decide("A theoretical flat-plate correlation gives local h proportional to 1/√x from the leading edge to L. Width and wall-to-stream temperature difference are constant. Which half of the length transfers more heat?", [
+      decide("A theoretical flat-plate correlation gives local h proportional to 1/√x from the leading edge to L. The width is constant and the wall is warmer than the stream by a fixed amount. Which half transfers more heat to the stream?", [
           ["The downstream half because more flow has contacted the wall","The local heat flux is lower over that entire half."],
           ["The two halves transfer equal heat because their areas match","Their local coefficients differ, so equal areas do not imply equal heat rates."],
           ["The upstream half because the local coefficient is larger","The integrable leading-edge peak gives the first half about 71% of the total."],
@@ -143,6 +157,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:3, objective:"Use the exponential bulk-temperature approach to a constant wall, including the diminishing return of added area.",
     checks:[
       numerical("A single-phase stream enters an isothermal tube at 20 °C. The wall is at 80 °C. At steady operation the outlet is 50 °C. A second identical tube in series has the same wall temperature, mass flow, heat capacity and constant heat-transfer coefficient. Find the second outlet temperature, neglecting losses.",
@@ -185,7 +200,7 @@ export default [
   {
     week:"10", anchor:2, objective:"Apply view-factor reciprocity to the areas actually exchanging diffuse radiation.",
     checks:[
-      numerical("A convex probe of total surface area 0.018 m² hangs alone inside a closed diffuse chamber with 2.4 m² of inner wall. What fraction of radiation leaving the wall reaches the probe directly, averaged over uniformly emitting wall area?",
+      numerical("A convex probe of total surface area 0.018 m² hangs alone inside a closed diffuse chamber with 2.4 m² of inner wall. Take the space between them as transparent and free of obstructions. What fraction of radiation leaving the wall reaches the probe directly, averaged over uniformly emitting wall area?",
         "Direct fraction", "", .0075, .00002,
         "Ask what fraction reaches the wall when leaving the convex probe.", [
           text("The probe sees no part of itself. All radiation leaving it reaches the wall on the first pass."),
@@ -223,6 +238,7 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:1, objective:"Find the smaller heat-capacity rate and distinguish thermal effectiveness from a single stream’s temperature fraction.",
     checks:[
       decide("A steady insulated counterflow unit cools a stream from 90 to 60 °C. The cold stream warms from 20 to 80 °C. Both heat-capacity rates are constant. What thermal effectiveness follows?", [
@@ -243,9 +259,10 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:4, objective:"Determine an interface concentration by requiring one steady flux through resistances in series.",
     checks:[
-      decide("Two plane layers transmit a dilute species at steady state. There is no reaction, no partition jump and no accumulation. The second layer is twice as thick with twice the constant diffusivity. How is the total concentration drop divided?", [
+      decide("Two plane layers in series carry the same nonzero steady diffusive flux of a dilute species. Assume one-dimensional diffusion alone. There is no reaction, no partition jump and no accumulation. The second layer is twice as thick with twice the constant diffusivity. How does the concentration drop split across the layers?", [
           ["Twice as much across the first","The lower diffusivity in the first layer increases its gradient, but its shorter length compensates."],
           ["Twice as much across the second","This would follow from thickness alone if both diffusivities were equal."],
           ["Equal drops across the two layers","Each layer has the same thickness-to-diffusivity ratio and carries the same flux."],
@@ -263,15 +280,21 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Carry bounded measurement and thermal-path errors through to the hottest component before judging a limit.",
     checks:[
-      numerical("A sealed case reads 61 °C with an absolute error bounded by 1.5 K. A component sends its full 12 W through a steady component-to-case resistance between 0.40 and 0.55 K/W. The case reading refers to the cold end of this path. If all bounds can coincide, find the smallest upper bound on component temperature.",
-        "Upper bound", "°C", 69.1, .01,
+      {...numerical("A sealed case reads 61 °C with an absolute error bounded by 1.5 K. A component sends its full 12 W through a steady component-to-case resistance between 0.40 and 0.55 K/W. The case reading refers to the cold end of this path. If all bounds can coincide, find the smallest upper bound on component temperature.",
+        "Upper bound", "°C", 69.1, 0,
         "Consider a thermometer reading low and a path with the greatest temperature drop.", [
           text("The warmest case consistent with the reading is 62.5 °C. The largest component rise is 12 × 0.55 = 6.60 K."),
           text("Add the rise to the case temperature. The largest allowed component value is 69.1 °C."),
-        ], "At zero dissipation this bound would collapse to 62.5 °C. Resistance uncertainty contributes only under load.",
-        [[66.1, "This uses the coolest possible case with the largest path resistance. A low-reading sensor allows a warmer case."]]),
+        ],
+        "At zero dissipation this bound would collapse to 62.5 °C. Resistance uncertainty contributes only under load.",
+        [[66.1, "This uses the coolest possible case with the largest path resistance. A low-reading sensor allows a warmer case."]]),context:"specified limit",
+        limitFeedback:{
+          below:"This would miss the warmest permitted combination. Start from the highest case temperature the reading allows and add the largest possible thermal rise.",
+          above:"This bound goes above the warmest possible component temperature. Combine the warm case endpoint and the largest resistance once each.",
+        }},
       decide("A test rule requires a chip to stay at or below 85 °C throughout a loaded run. The hottest sample consistent with the logged readings and all stated thermal corrections lies between 81 and 84 °C. Samples are 30 s apart and short power bursts can fall between them. What does the record establish?", [
           ["The sampled points meet the limit.","The bounds cover samples. Without a bound on the intervening peaks they leave the full run unresolved."],
           ["The whole run meets the limit.","A burst between samples might produce a peak beyond the largest recorded value."],

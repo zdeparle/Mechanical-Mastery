@@ -1,3 +1,6 @@
+import figures03 from '../figures/returns/controls/03'
+import figures10 from '../figures/returns/controls/10'
+import figures13 from '../figures/returns/controls/13'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -43,13 +46,14 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:5, objective:"Trace an additive disturbance from its injection point through a stable feedback loop.",
     checks:[
       numerical("A linear stage obeys x = P(u + d) at steady state, with P = 0.75 mm/N and u = K(r − x), K = 4 N/mm. The constant command stays fixed. After a +8 N disturbance is added at the plant input, what signed change in x remains once the stable loop settles?",
         "Position change", "mm", 1.5, .003,
         "Write the change in controller force as a response to the position change.", [
           text("At fixed reference the controller changes its force by −4Δx. The plant sees this plus the 8 N disturbance."),
-          text("Collect terms in millimeters.", String.raw`\Delta x=0.75(8-4\Delta x),\qquad 4\Delta x=6`),
+          text("Collect terms in millimeters.", String.raw`\Delta x=0.75(8-4\Delta x),\qquad 4\Delta x=6,\qquad\Delta x=+1.50\,\mathrm{mm}`),
         ], "At Δx = 1.50 mm the controller removes 6 N, leaving a net 2 N that produces precisely 1.50 mm.",
         [[6, "The plant alone would move 6 mm. Feedback produces a counteracting force as x changes."]]),
       decide("A stable negative unity loop has plant P and controller C. A displacement d is added to the plant output before measurement. With zero command and accurate sensing, which expression gives the transfer from d to the disturbed physical output?", [
@@ -85,13 +89,18 @@ export default [
   {
     week:"05", anchor:4, objective:"Translate a required decay rate into a shifted stability test, keeping strict boundaries open.",
     checks:[
-      numerical("In normalized time a feedback family has characteristic polynomial s³ + 6s² + 14s + K. Every root must lie strictly left of −1. Find the excluded upper gain boundary for this requirement.",
-        "Upper boundary", "", 24, .002,
+      {...numerical("In normalized time a feedback family has characteristic polynomial s³ + 6s² + 14s + K. Every root must lie strictly left of −1. Find the excluded upper gain boundary for this requirement.",
+        "Upper boundary", "", 24, 0,
         "Map the line Re(s) = −1 onto the imaginary axis before testing the cubic.", [
           text("Set s = z − 1. Expanding gives z³ + 3z² + 5z + K − 9."),
           text("For this monic cubic the Routh first column requires 0 < K − 9 < 3 × 5. Thus 9 < K < 24."),
-        ], "At 24 the shifted polynomial factors as (z + 3)(z² + 5). The pair on the shifted axis violates strict decay.",
-        [[84, "The unshifted cubic allows K up to 6 × 14 for ordinary stability. The decay target moves that boundary inward."]]),
+        ],
+        "At 24 the shifted polynomial factors as (z + 3)(z² + 5). The pair on the shifted axis violates strict decay.",
+        [[84, "The unshifted cubic allows K up to 6 × 14 for ordinary stability. The decay target moves that boundary inward."]]),context:"specified limit",
+        limitFeedback:{
+          below:"This is below the upper boundary. Shift the root line to the imaginary axis and check when the first entry in the linear row of the Routh table vanishes.",
+          above:"The gain is beyond the requested boundary. Trace the shifted cubic to where the conjugate pair first reaches the prescribed line.",
+        }},
       decide("A mechanism’s characteristic polynomial p(s) is tested for all roots strictly left of −3 s⁻¹. For p(z − 3), all roots are strictly stable except one simple root at z = 0. What follows for the original model?", [
           ["An original root is at zero.","The zero occurs after shifting the coordinates. Undo the substitution to locate the original root."],
           ["An original root is at +3 s⁻¹.","This reverses the substitution. The original coordinate is z minus three."],
@@ -125,13 +134,14 @@ export default [
   {
     week:"07", anchor:5, objective:"Budget pure-delay phase at the limiting gain crossover without moving its magnitude.",
     checks:[
-      numerical("A nominally stable loop has one gain crossover at 15 rad/s and phase margin 50°. A pure measurement delay of 20 ms is added. Assuming no other changes, find the new phase margin in degrees at that crossover.",
-        "Phase margin", "°", 50-.3*180/Math.PI, .015,
-        "A pure delay has unit magnitude and introduces a negative phase in radians.", [
-          text("The new lag is 15 × 0.020 = 0.30 radians at the same gain crossover. Convert this to 17.19°."),
-          text("Subtract the added lag from the original margin to get 32.81°."),
-        ], "A zero delay returns the original 50°. An equal additional delay would cost another 17.19° at this frequency.",
-        [[49.7, "The product of angular frequency and seconds is in radians. Convert it to degrees before subtracting from 50°."]]),
+      numerical("At a loop’s only gain crossover the measured phase is −166°. An extra 11 ms of pure delay changes the displayed phase there to +172°. The display wraps to the interval (−180°, +180°]. No other dynamics change. The added lag is less than 90°. Find the gain crossover angular frequency.",
+        "Crossover frequency", "rad/s", 34.906585039886586, 0.002,
+        "A delay rotates the frequency response clockwise. Which representative of the second phase is within 90° below the first?", [
+          text("A pure delay has unit magnitude. The second reading is at the same gain crossover. Subtract one turn from +172° to get −188° on the continuous phase branch."),
+          text("The added lag is 22°. Convert to radians before dividing by the added delay.", String.raw`\omega_c=\frac{22\pi/180}{0.011}\approx34.907\ \mathrm{rad/s}`),
+        ],
+        "At this rate the extra delay consumes 22/360 of a period. Subtracting 22° from −166° and adding one turn recovers the displayed +172°.",
+        [[536.2920792491667, "This takes the absolute difference of two wrapped readings. A lag of that size violates the given phase bound."]]),
       decide("Two continuous loops each have a single relevant gain crossover and 45° phase margin. The second crosses at twice the angular frequency of the first. For an added pure delay alone, how does the delay consuming that margin compare?", [
           ["Twice as long for the second loop","At higher frequency the same time delay causes more lag, so less time is available."],
           ["Half as long for the second loop","At fixed angle, doubling angular frequency halves the permitted time."],
@@ -153,13 +163,15 @@ export default [
           text("At 12 rad/s the numerator and denominator have imaginary parts 3 and 1/3 respectively. Their magnitude ratio is three."),
           text("The earlier unity magnitude therefore becomes three. Check the actual crossover again before reporting phase margin."),
         ], "Retuning the scalar gain by one third restores unit magnitude at the old frequency."),
-      numerical("A unit-DC lead stage is to contribute maximum phase at 30 rad/s. The pole break must be 25 times the zero break. Find the positive angular break frequency of the zero.",
-        "Zero break", "rad/s", 6, .004,
-        "The two break frequencies are equally far from the phase maximum on a logarithmic axis.", [
-          text("The peak lies at the geometric mean of the two breaks. Calling the zero break a gives 30² = 25a²."),
-          text("Use the positive root a = 6 rad/s. The pole break is then 150 rad/s."),
-        ], "The ratios 30/6 and 150/30 are both five.",
-        [[30/25, "The full factor of 25 separates zero from pole. Only its square root separates either break from the phase maximum."]]),
+      numerical("A first-order lead stage has unit DC gain and real breaks at a zero and a higher-frequency pole. A sweep shows the greatest phase lead at 18 rad/s, where the magnitude of this stage alone is 2.50. Find the positive pole break frequency.",
+        "Pole break", "rad/s", 45, 0.005,
+        "At the geometric mean of the two breaks, relate the measured magnitude to the pole-to-zero frequency ratio.", [
+          text("Let z and p be positive break frequencies. At maximum phase lead the angular frequency is √(zp)."),
+          text("The squared magnitude at this point reduces to the break ratio.", String.raw`|C|^2=\frac{1+p/z}{1+z/p}=\frac pz`),
+          text("Hence the pole break is 2.50 times the center frequency, or 45 rad/s."),
+        ],
+        "The inferred zero is 7.2 rad/s. The two breaks have product 324 (rad/s)² and place the center at 18 rad/s.",
+        [[112.5, "The squared magnitude compares pole to zero. The center lies a factor of the magnitude itself below the pole."]]),
     ]
   },
   {
@@ -183,6 +195,7 @@ export default [
     ]
   },
   {
+    drawings:figures10,
     week:"10", anchor:3, objective:"Match both pole coefficients to the physical spring and damper already present before adding feedback.",
     checks:[
       decide("A force-controlled cart has mass m, spring k and physical viscous damping c. The law u = −kₓ x − kᵥ v acts along the cart axis with ideal state sensing. What changes if only the positive velocity gain is raised?", [
@@ -205,7 +218,7 @@ export default [
   {
     week:"11", anchor:4, objective:"Use the actual applied effort in a state estimator and predict the signed consequence of actuator mismatch.",
     checks:[
-      numerical("A 4 kg frictionless cart and its predictor start with the same velocity. A limiter delivers +6 N for 80 ms while the predictor uses the +10 N request. No observer correction arrives in this interval. Find true velocity minus predicted velocity at its end.",
+      numerical("A frictionless cart and its predictor both use a mass of 4 kg and start with the same velocity. The drive provides the only force along the track. A limiter delivers +6 N for 80 ms while the predictor uses the +10 N request. No observer correction arrives in this interval. Find true velocity minus predicted velocity at its end.",
         "Velocity error", "m/s", -.08, .0002,
         "Compute the difference in momentum increments using the same time window.", [
           text("True acceleration is 1.5 m/s² and the model uses 2.5 m/s². Their signed difference is −1.0 m/s²."),
@@ -243,6 +256,7 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:2, objective:"Distinguish the physical response to sensor noise from the small residual visible in the feedback signal.",
     checks:[
       numerical("At a test frequency a stable negative unity loop has real loop gain L = 9. Command is zero. A 0.050 mm peak sinusoid n is added to the position reading, so the controller sees error −(x + n). Find the peak magnitude of actual position motion x.",
@@ -273,13 +287,18 @@ export default [
           text("The 100 ms deadline leaves 60 ms after the fixed delay. The maximum possible displacement is 25 × 0.060 = 1.50 mm."),
           text("The closest accepted position is 1.90 mm. Any realistic acceleration restriction could only reduce the reachable distance."),
         ], "Reaching the near edge at full speed already takes 76 ms of travel, giving a total of 116 ms with delay."),
-      numerical("An ideal velocity-controlled slide starts at 1.0 mm. Its position must first enter 5.0 ± 0.20 mm within 0.25 s. It can jump instantly to a maximum speed of 20 mm/s after an initial hold at rest. What is the longest initial hold that still permits entry by the deadline?",
-        "Maximum hold", "ms", 60, .05,
-        "Entry occurs at the nearer edge of the accepted interval.", [
-          text("The nearest allowed position is 4.8 mm. Travel of 3.8 mm takes at least 0.19 s at 20 mm/s."),
-          text("Subtracting that time from 0.25 s leaves 0.060 s or 60 ms for the initial hold."),
-        ], "A 60 ms hold followed by constant maximum speed touches the boundary at the deadline. This calculation says nothing about staying in band.",
-        [[50, "This reaches the center of the band. The stated rule asks only for first entry."]]),
+      {...numerical("An ideal slide starts at x = +3.2 mm and must be inside −1.8 ± 0.10 mm for at least the last 32 ms of a 282 ms test. It can hold at rest, then move at any speed up to 35 mm/s in either direction and stop instantly. Find the longest initial hold that permits the required dwell. Both position limits are inclusive.",
+        "Maximum hold", "ms", 110, 0,
+        "Locate the nearer edge when approaching from positive X. Identify the latest time the full dwell could begin.", [
+          text("The nearer edge is −1.70 mm. Reaching it from +3.2 mm takes at least 4.90/35 = 0.140 s."),
+          text("The slide must arrive by 282 − 32 = 250 ms. After reserving 140 ms of travel, the longest initial hold is 110 ms."),
+        ],
+        "Hold for 110 ms, move at −35 mm/s for 140 ms and stop at −1.70 mm for the remaining 32 ms. This path attains the bound in the stated ideal model.",
+        [[142, "This permits arrival only at the test deadline. The slide must spend the final 32 ms inside the band."]]),context:"specified limit",
+        limitFeedback:{
+          below:"A longer hold still permits the dwell. Work back from its latest start using the nearest acceptable position.",
+          above:"The slide cannot arrive in time for the full dwell. Remove the dwell from the test window before allocating travel time.",
+        }},
     ]
   },
 ] satisfies RecallPair[]

@@ -1,3 +1,4 @@
+import figuresE3 from '../figures/returns/measure/E3'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -59,6 +60,7 @@ export default [
     ]
   },
   {
+    drawings:figuresE3,
     skill: 'Estimate the signed difference of two divider outputs',
     repair: {
       title: 'Find each midpoint against the same return',

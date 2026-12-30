@@ -1,3 +1,7 @@
+import figures05 from '../figures/returns/capstone1/05'
+import figures08 from '../figures/returns/capstone1/08'
+import figures09 from '../figures/returns/capstone1/09'
+import figures14 from '../figures/returns/capstone1/14'
 import {discrete,reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -6,13 +10,18 @@ export default [
   {
     week:"01", anchor:4, objective:"Translate a service need into a budget per accepted, correctly linked record, including the effort spent on retries.",
     checks:[
-      numerical("A drawing desk has a 75 min block to deliver 45 distinct checked records. Initial setup consumes 6 min. A trial plan budgets one 30 s retry for every five accepted records, exactly nine retries here. Everything is serial. What largest average time is available for the first pass on each record, including its initial check?",
-        "First-pass allowance", "s", 86, .05,
+      {...numerical("A drawing desk has a 75 min block to deliver 45 distinct checked records. Initial setup consumes 6 min. A trial plan budgets one 30 s retry for every five accepted records, exactly nine retries here. Everything is serial. What largest average time is available for the first pass on each record, including its initial check?",
+        "First-pass allowance", "s", 86, 0,
         "Reserve the setup and all planned retry time before dividing by the number of first passes.", [
           text("The block contains 4500 s. After 360 s of setup and 270 s of retries, 3870 s remain for 45 initial attempts."),
           text("Dividing gives 86 s per first pass. This is a planning allowance under the given retry count."),
-        ], "Forty-five times 86 plus 270 and 360 recovers the entire 4500 s block.",
-        [[92, "This removes setup but allocates all remaining time to first passes. The nine planned retries still share the block."]]),
+        ],
+        "Forty-five times 86 plus 270 and 360 recovers the entire 4500 s block.",
+        [[92, "This removes setup but allocates all remaining time to first passes. The nine planned retries still share the block."]]),context:"specified limit",
+        limitFeedback:{
+          below:"That schedule leaves some time unassigned. Reserve setup and the full retry block before sharing the rest among first passes.",
+          above:"The block would run over. Multiply by the number of records, add setup and all retries, and compare with the block length.",
+        }},
       decide("A digitizing pilot records more images per hour after a software change. Operators now spend longer correcting links between images and drawing revisions. Which outcome best tests whether the archive actually receives more usable work?", [
           ["The raw image rate during camera operation","This omits handling, review and the cost of fixing an incorrect link."],
           ["The percent of images that need no crop","Crop quality matters, but it cannot establish revision identity or total service time."],
@@ -53,14 +62,15 @@ export default [
           text("The total is +19 s over three sheets. The mean is about +6.33 s per sheet."),
         ], "The new process takes 290 s in total against 309 s previously. This small sample does not establish a general improvement.",
         [[31/3, "Using absolute differences counts the slower job as another saving. Preserve the direction of each paired comparison."]]),
-      decide("An operator must search for a hard-to-find revision mark each time a record is checked. The same operator remembers the mark on a second pass. Which pilot most directly reduces the bias from always giving one method that second pass?", [
-          ["Always run the proposed method second and test more records.","More records improve precision around a comparison still confounded with practice."],
-          ["Randomize and balance method order across matched records.","Both methods receive first and second positions. Record order so residual carryover can be examined."],
-          ["Keep only the fastest pass on each record.","Selecting the minimum removes the paired method comparison and favors chance short times."],
-        ], 1, "Make the second-pass benefit available to both methods in comparable cases.", [
-          text("Using the proposed method second every time mixes its effect with what the operator learned from the first method."),
-          text("Balance and randomize the sequence. Retain record identity and sequence in the analysis, and examine whether order interacts with the method."),
-        ], "If seeing a mark permanently changes the task, fresh comparable records may be needed to estimate first-use performance."),
+      decide("A matched crossover pilot compares two drawing checks. The second pass on a sheet always saves the same number of seconds through familiarity, whichever method goes second. Assume the same underlying method saving in both groups and no other order effect. Mean savings, defined as old time minus new time, are +11 s when the new method goes second and +3 s when it goes first. How much time does the new method itself save?", [
+          ["4 s", "Half the difference between order groups measures the benefit of going second. It is distinct from the method saving."],
+          ["7 s", "The second-pass benefit enters the two comparisons with opposite signs. Averaging the two means cancels it."],
+          ["8 s", "The difference of the group means counts the familiarity benefit twice and removes the method effect."],
+        ], 1, "Write the two observed savings as a common method effect plus or minus an order effect.", [
+          text("Let the method saving be m and the second-pass benefit be b. Giving the new method the second pass gives m + b = 11 s. Giving the old method that benefit gives m − b = 3 s."),
+          text("Adding the comparisons leaves 2m = 14 s. The estimated method saving is 7 s."),
+        ],
+        "A 4 s familiarity benefit reconstructs both group means. Unequal carryover across methods would require another model."),
     ]
   },
   {
@@ -74,25 +84,31 @@ export default [
           text("The source sends 60 MB each period. The sink accepts at most 54 MB during that period."),
           text("The remaining 6 MB accumulates on each repeat. Any finite buffer eventually fills under this schedule."),
         ], "To recover the pause in nine seconds the active receiver would need at least 60/9 MB/s, before any extra overhead."),
-      numerical("A line receiver normally clears queued data between slowdowns. For one 0.30 s slowdown it drains 2.0 MB/s while the head sends 800 lines/s with 3000 samples per line stored in two bytes each. Initially empty, what minimum payload buffer covers this interval? Use decimal MB and continuous rates without overhead.",
-        "Buffer size", "MB", .84, .0005,
+      {...numerical("A line receiver normally clears queued data between slowdowns. For one 0.30 s slowdown it drains 2.0 MB/s while the head sends 800 lines/s with 3000 samples per line stored in two bytes each. Initially empty, what minimum payload buffer covers this interval? Use decimal MB and continuous rates without overhead.",
+        "Buffer size", "MB", 0.84, 0,
         "Subtract the simultaneous drain rate before integrating the deficit.", [
           text("Each line contributes 6000 bytes, so arrival rate is 4.8 MB/s. The backlog grows at 4.8 − 2.0 = 2.8 MB/s."),
           text("Over 0.30 s the backlog reaches 0.84 MB, the maximum during the slowdown."),
-        ], "Of 1.44 MB received, 0.60 MB has already left. Packet granularity and timing jitter would need separate allowances.",
-        [[1.44, "That is the entire incoming volume. This receiver continues to drain while the slowdown lasts."]]),
+        ],
+        "Of 1.44 MB received, 0.60 MB has already left. Packet granularity and timing jitter would need separate allowances.",
+        [[1.44, "That is the entire incoming volume. This receiver continues to drain while the slowdown lasts."]]),context:"specified limit",
+        limitFeedback:{
+          below:"The queue would outgrow that capacity before normal service resumes. Integrate arrivals minus departures during the slowdown.",
+          above:"The buffer covers more than the maximum backlog. Keep subtracting the receiver’s continued drain through the slowdown.",
+        }},
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:3, objective:"Check mosaic coverage after deducting shared overlaps and distinguish coverage from reliable registration.",
     checks:[
-      reported(numerical("A proposed document mosaic uses four aligned image tiles, each 175 mm wide along X. Adjacent tiles share the same overlap and there is no cropping. What largest overlap per join still covers a continuous 610 mm width?",
+      {...reported(numerical("A proposed document mosaic uses four aligned image tiles, each 175 mm wide along X. Adjacent tiles share the same overlap and there is no cropping. What largest overlap per join still covers a continuous 610 mm width?",
         "Overlap", "mm", 30, 0,
         "Four tiles share three internal joins.", [
           text("Before overlaps their widths sum to 700 mm. Only 90 mm can be counted twice while preserving a 610 mm union."),
           text("Divide that allowance among three joins. Each can share 30 mm."),
         ], "One full tile plus three advances of 145 mm gives exactly 610 mm. This verifies coverage alone.",
-        [[22.5, "This divides by the tile count. The first tile covers its full width before any join is made."]]), 'length limit'),
+        [[22.5, "This divides by the tile count. The first tile covers its full width before any join is made."]]), 'length limit'),limitFeedback:{"below": "That overlap gives more width than required. Count the joins and divide the excess tile width among them.", "above": "The repeated overlaps leave too little unique width. Subtract one shared strip for every adjacent pair."}},
       decide("A tiled image includes overlap bands containing perfectly periodic marks every 5 mm in X. There are several indistinguishable shifts by whole periods inside the search interval. Which addition would most directly resolve the X ambiguity?", [
           ["A unique fiducial shared by the two tiles","Its correspondence can distinguish shifts that place every repeated mark in the same relative position."],
           ["More pixels per period on the same pattern","Finer sampling can refine each candidate shift without telling one identical period from another."],
@@ -114,13 +130,18 @@ export default [
           text("The gap changes by 12 × 0.05 on service and −8 × (−0.05) on installation."),
           text("These contributions add to +1.0 point. Starting from a tie that places A ahead."),
         ], "The total weight is unchanged. Moving the same amount in the opposite direction would favor B by one point."),
-      numerical("Concept B trails A by 3.0 total points in a weighted sum. In the two criteria under discussion, B minus A equals +25 points for throughput and −15 for service access. At least 0.20 weight is available on access. What fraction of total weight must move from access to throughput to produce a tie? All scores remain fixed.",
-        "Weight transferred", "", .075, .0002,
+      {...numerical("Concept B trails A by 3.0 total points in a weighted sum. In the two criteria under discussion, B minus A equals +25 points for throughput and −15 for service access. At least 0.20 weight is available on access. What fraction of total weight must move from access to throughput to produce a tie? All scores remain fixed.",
+        "Weight transferred", "", 0.075, 0,
         "The transferred share affects two differences in opposite directions.", [
           text("Call the weight transfer δ. The throughput contribution increases by 25δ. Reducing the access weight removes 15δ of disadvantage."),
           text("The gap closes at 40δ = 3, giving δ = 0.075. This fits inside the available weight."),
-        ], "The two changes add 1.875 and 1.125 points, exactly removing the original deficit.",
-        [[.12, "This uses only the throughput improvement. Reducing the weight on access also moves the total toward B."]]),
+        ],
+        "The two changes add 1.875 and 1.125 points, exactly removing the original deficit.",
+        [[0.12, "This uses only the throughput improvement. Reducing the weight on access also moves the total toward B."]]),context:"specified limit",
+        limitFeedback:{
+          below:"B still trails A. Add the benefit of moving weight away from the criterion that favors A to the gain in throughput.",
+          above:"B would lead A. Set the combined change from both shifted weights equal to the original shortfall.",
+        }},
     ]
   },
   {
@@ -144,6 +165,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:2, objective:"Project angular motion into signed optical error about the measured reference point.",
     checks:[
       decide("A carriage translates with an unknown common X shift and a small in-plane yaw. Two ideal probes read X at equal transverse offsets +b and −b from its center. Which quantity isolates the center’s X translation to first order?", [
@@ -164,6 +186,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:3, objective:"Schedule a trigger for the spatial midpoint of exposure while reserving enough travel at constant speed.",
     checks:[
       numerical("A scan moves at a constant +80 mm/s. From the trigger edge, integration begins after 0.35 ms and lasts 0.50 ms with uniform illumination. The optical midpoint should be at x = 24.000 mm. What coordinate should initiate the trigger on this constant-speed segment?",
@@ -173,20 +196,21 @@ export default [
           text("Issue the trigger at 24.000 − 0.048 = 23.952 mm."),
         ], "The exposure spans x = 23.980 to 24.020 mm. Those endpoints average to the requested midpoint.",
         [[23.972, "This places the start of integration at the target. Half the exposure still separates its start from its midpoint."]]),
-      decide("A new timing calculation requires the first line trigger 0.08 mm before the field edge for a constant-speed scan. The carriage reaches cruise exactly at that edge. Which revision preserves the constant-speed derivation?", [
-          ["Keep the trigger at the edge and discard its delay.","The physical latency remains even if software treats it as zero."],
-          ["Place the trigger 0.08 mm back within the ramp.","The carriage is still changing speed there. Distance over a fixed latency need not equal cruise speed times latency."],
-          ["Reach cruise earlier and provide verified constant-speed lead-in.","This lets both the trigger and its exposure occur in the modeled speed regime."],
-        ], 2, "Locate the earliest event used in deriving the trigger correction.", [
-          text("The compensation assumes the speed is constant from the trigger through the relevant exposure interval."),
-          text("A lead-in of at least the advance distance, with allowance for settling, puts the proposed event after the ramp. Confirm that the mechanism has travel for it."),
-        ], "A validated time-varying trajectory could support a different trigger rule if extra travel were unavailable."),
+      decide("A reverse pass moves toward smaller X at 50 mm/s. Cruise starts at x = 80.025 mm. The first exposure midpoint should fall at 80.000 mm. From the trigger to that midpoint takes 0.60 ms. Which revision places the midpoint at the target with the entire delay at cruise speed?", [
+          ["Trigger at 79.970 mm after the carriage reaches cruise.", "This places the trigger after the target on a decreasing-X pass. The exposure midpoint lies farther along that direction."],
+          ["Trigger at 80.025 mm as the carriage reaches cruise.", "Travel during the delay is 0.030 mm. Starting at 80.025 mm would put the midpoint at 79.995 mm."],
+          ["Reach cruise by 80.030 mm and trigger at that coordinate.", "The stage must move 0.030 mm toward smaller X after triggering. The original cruise segment begins 0.005 mm too late."],
+        ], 2, "Work backward from the desired midpoint along a decreasing coordinate.", [
+          text("The signed travel from trigger to midpoint is −50 × 0.00060 = −0.030 mm. The trigger belongs at 80.030 mm."),
+          text("That position is reached before the original cruise start at 80.025 mm. Extend cruise toward larger X by at least 0.005 mm."),
+        ],
+        "At the revised trigger, adding the negative travel recovers the target of 80.000 mm."),
     ]
   },
   {
     week:"10", anchor:4, objective:"Use the thermal mass and time interval that can actually participate in a short exposure.",
     checks:[
-      decide("A light pulse deposits energy in one narrow region of a test sheet. During the pulse, thermal spreading outside that region is negligible. An analysis divides the pulse energy by the heat capacity of the whole sheet. What does that result establish for a sheet with uniform specific heat and no losses?", [
+      decide("A light pulse deposits energy in one narrow region of a test sheet. During the pulse, thermal spreading outside that region is negligible. An analysis divides the pulse energy by the heat capacity of the whole sheet. With constant specific heat everywhere and all absorbed energy retained, what does this give?", [
           ["The peak rise inside the illuminated spot","The local peak depends on energy distribution and the much smaller participating mass."],
           ["The sheet’s mass-averaged rise","Total stored energy fixes the mass average. A concentrated deposit can produce a much larger local rise."],
           ["No thermal quantity at all","Energy and constant specific heat do constrain the average, even when the field is nonuniform."],
@@ -234,13 +258,13 @@ export default [
           text("The reported value allows true sizes from 10.015 to 10.035 mm. The upper specification cuts through this range."),
           text("The measurement cannot verify compliance or prove oversize. A tighter independently justified bound could change the result."),
         ], "A reading of exactly 10.020 mm with the same error bound would meet the inclusive upper guard."),
-      reported(numerical("The allowed feature deviation is −25 to +35 μm. A gauge’s signed error, defined as reading minus true value, lies between −4 and +7 μm. What is the greatest indicated deviation whose entire true interval stays inside specification?",
+      {...reported(numerical("The allowed feature deviation is −25 to +35 μm. A gauge’s signed error, defined as reading minus true value, lies between −4 and +7 μm. What is the greatest indicated deviation whose entire true interval stays inside specification?",
         "Maximum indicated deviation", "μm", 31, 0,
         "At what gauge error is the true value largest for a fixed reading?", [
           text("True deviation equals reading minus error. The highest possible true value is the reading plus 4 μm when the gauge reads low."),
           text("Require reading + 4 ≤ 35. At the largest allowed indication of +31 μm the true interval runs from +24 to +35 μm."),
         ], "The +7 μm high-reading error governs the opposite specification edge, where true size may be lower than indicated.",
-        [[28, "Subtracting seven protects against a low-reading error of seven. The actual low-reading magnitude is bounded by four."]]), 'length limit'),
+        [[28, "Subtracting seven protects against a low-reading error of seven. The actual low-reading magnitude is bounded by four."]]), 'length limit'),limitFeedback:{"below": "A larger reading can still guarantee the true upper limit. For the highest feasible reading check the sign of the error that hides a large true deviation.", "above": "The gauge may underread enough to hide an excessive true deviation. Reconstruct the true upper endpoint before accepting the reading."}},
     ]
   },
   {
@@ -264,17 +288,19 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Reopen the verification rows whose physical input changes when a design revision replaces a qualified part.",
     checks:[
-      decide("A mount revision doubles the distance between the optical center and the encoder line. A prior load test measured angular motion of the old assembly. What evidence should accompany the new design review?", [
-          ["An updated geometry calculation and a justified angular bound for the new assembly","Both the lever arm and the possible angular response affect the new optical error."],
-          ["A new lever-arm calculation using the old trace without further checks","The mount revision can change stiffness and load paths as well as geometry. The old angular bound needs a transfer argument."],
-          ["A repeat of the file-link test with the old mount","That test addresses a different requirement and supplies no bound for the new geometry."],
-        ], 0, "List every factor in the translation caused by angular motion.", [
-          text("To first order, the error magnitude is the offset times yaw magnitude. The new offset changes one multiplier directly."),
-          text("Establish whether the old yaw data apply to the revised assembly. If transfer is unsupported, obtain evidence for the new configuration and recompute its margin."),
-        ], "An unchanged rotation bound would double this error term. It would leave unrelated software evidence unchanged if its assumptions still hold."),
-      numerical("A revised scan head has a 210 mm optical offset. A new configuration test supports an absolute yaw bound of 80 μrad. The total X allowance is 55 μm. Other distinct budget entries already consume 31 μm plus a separate 5 μm measurement reserve. Using worst-case addition and small angles, find the signed remaining margin.",
+      decide("A camera mount changes only the transverse distance between encoder and optical center. Independent tests confirm the same yaw bound. A checksum test uses a fixed archived bit stream with unchanged software and no mechanical inputs. Which part of the earlier evidence must be recomputed for this revision?", [
+          ["The yaw contribution to optical position error.", "The lever arm multiplying the yaw bound changed, so the optical error budget needs a new entry."],
+          ["The checksum for the archived stream.", "Software and every input used by that test remain identical. Its recorded result still applies to that stream."],
+          ["The measured yaw bound alone.", "The bound is already confirmed. The revision changes how a given rotation shifts the optical center."],
+        ], 0, "Follow the changed dimension into each calculation and identify the first quantity that depends on it.", [
+          text("For small yaw the transverse offset multiplies the rotation to give the longitudinal error. A new offset changes that prediction at unchanged yaw."),
+          text("The archived checksum evaluates a fixed digital input. Its evidence is transferable for that test. It cannot establish the new optical error."),
+        ],
+        "Halving the transverse offset would halve the modeled yaw contribution for a fixed nonzero yaw."),
+      numerical("A revised scan head has an optical point offset 210 mm in Y from the vertical yaw axis. A new configuration test supports an absolute yaw bound of 80 μrad. The total X allowance is 55 μm. Other distinct budget entries already consume 31 μm plus a separate 5 μm measurement reserve. Using worst-case addition and small angles, find the signed remaining margin.",
         "Remaining allowance", "μm", 2.2, .005,
         "Convert the revised lever arm times the yaw angle into micrometers before adding the budget entries.", [
           text("The yaw contribution is 210 mm × 80 × 10⁻⁶ = 0.0168 mm or 16.8 μm."),

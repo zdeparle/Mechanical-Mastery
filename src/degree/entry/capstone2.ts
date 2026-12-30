@@ -1,3 +1,4 @@
+import figuresE2 from '../figures/returns/capstone2/E2'
 import {discrete} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
@@ -32,58 +33,68 @@ export default [
     ]
   },
   {
-    skill: 'Account for motion during a sensor exposure',
+    drawings:figuresE2,
+    skill: "Recover position at the time of use",
     repair: {
-      title: 'Track the start, midpoint and end of integration',
-      why: 'The drive and sensor budget in Senior Design I separates motion during exposure from spacing between triggers. Integration tests must check both against the actual timing.',
-      url: '/courses/capstone1/09',
+      title: "Track a measurement across clocks",
+      why: "Mechatronics follows a sample from acquisition to use. During integration, a correct coordinate at the sensor can be stale by the time it is assigned to a scan.",
+      url: "/courses/mechatronics/05",
       steps: [
-        text('At constant velocity +20 mm/s an exposure opens at x = 8.000 mm and lasts 4 ms. The sensor moves 0.080 mm during that time.'),
-        text('With uniform time weighting, the mean exposure position is halfway along that motion, at 8.040 mm.'),
-        text('The next frame may start much later. Its trigger interval cannot replace exposure duration in the calculation of travel during one exposure.')
+        text("One clock timestamps acquisition at 20.0 ms. Another records use at 23.0 ms. The receiving clock reads 0.5 ms ahead at each physical instant."),
+        text("Convert the time of use to the first clock. It reads 22.5 ms, so the sample is 2.5 ms old."),
+        text("At constant velocity +60 mm/s the position has changed by +0.15 mm. A packet arrival time only tells you how much of that delay preceded receipt.")
       ]
     },
     checks: [
-      numerical('A sensor moves at 32 mm/s throughout a run. Exposures begin 5 ms apart and each lasts 1.5 ms. How far does the sensor travel during a single exposure?',
-        'Exposure travel', 'μm', 48, 0.001, 'Use only the time during which the sensor integrates.',
-        [text('During 0.0015 s the sensor travels 32 × 0.0015 = 0.048 mm.'),text('Multiplying by 1000 gives 48 μm.')],
-        'Successive starts are 160 μm apart. The sensor integrates for 30% of each interval and travels 30% of that spacing during exposure.',
-        [[160, '160 μm separates consecutive triggers.'], [24, '24 μm is the displacement from the start to the midpoint of one exposure.']]),
-      decide('A sensor integrates uniformly while moving at constant signed velocity −40 mm/s for 2 ms. It starts integrating at x = 15.000 mm. What coordinate represents the mean position during that exposure?',
-        [['14.920 mm', 'That is the position when integration ends.'],
-         ['15.040 mm', 'The negative velocity shifts the mean toward smaller coordinates.'],
-         ['14.960 mm', 'The average coordinate lies 0.040 mm below the starting value.']],
-        2, 'Under constant velocity and uniform weighting, average the endpoint positions.',
-        [text('The full displacement is −40 × 0.002 = −0.080 mm.'),text('Half this displacement added to 15.000 mm gives 14.960 mm.')],
-        'The same result follows by evaluating the position 1 ms after integration begins.')
+      numerical("A carriage moves at a constant −240 mm/s. On one common clock a position is sampled at 10.0 ms, received at 10.6 ms and used at 10.8 ms. What signed correction in micrometers must be added to the sampled position to get the position at use?",
+        "Position correction", "μm", -192, 0.01,
+        "Choose the timestamps that define the coordinate you have and the coordinate you need.", [
+          text("The sample age at use is 10.8 − 10.0 = 0.8 ms. This includes both transmission and waiting in the receiver."),
+          text("Multiplying −240 mm/s by 0.0008 s gives −0.192 mm, or −192 μm."),
+        ],
+        "Motion before receipt contributes −144 μm. The additional −48 μm before use brings the total to −192 μm.",
+        [[-48, "This counts only the wait after receipt. The reported position was measured before transmission."], [192, "The correction advances the reported position in time. At negative velocity the new coordinate is smaller."]]),
+      decide("A source records acquisition at 15.00 ms on its own clock. The controller records use at 16.50 ms on a second clock, known to read between 0.20 and 0.40 ms ahead of the source clock. Rates match. What interval gives the full range of sample ages at use?", [
+          ["1.70 to 1.90 ms", "Adding the offset treats the receiving clock as behind. Its reading already includes the positive offset."],
+          ["1.30 to 1.70 ms", "This centers the uncertainty on simultaneous clock readings, which are ruled out by the stated offset interval."],
+          ["1.10 to 1.30 ms", "Subtract the positive clock offset from the apparent age. The largest offset gives the smallest age."],
+        ], 2, "Imagine the two clocks viewed at the instant of acquisition. What would the controller have read?", [
+          text("At acquisition the controller would read between 15.20 and 15.40 ms. Its reading at use is 16.50 ms."),
+          text("Both times are now on one clock. The shortest age is 16.50 − 15.40 = 1.10 ms. The longest is 16.50 − 15.20 = 1.30 ms."),
+        ],
+        "An intermediate offset of +0.30 ms gives an age of 1.20 ms, inside the derived interval.")
     ]
   },
   {
-    skill: 'Separate development evidence from a verification result',
+    skill: "Distinguish development records from qualification evidence",
     repair: {
-      title: 'Check which data influenced the chosen settings',
-      why: 'The independent verification plan from Senior Design I protects a release claim from reuse of the same data that selected the design.',
-      url: '/courses/capstone1/13',
+      title: "Preserve the observation and its role",
+      why: "Engineering Practice separates a trial’s outcome from the claim it supports. A project team needs both to state accurately what the released configuration has demonstrated.",
+      url: "/courses/practice/13",
       steps: [
-        text('A team tunes a correction using six reference positions, then reports the residuals at those same six positions. Those residuals describe the fit.'),
-        text('Freeze the correction and use reserved positions under the required load for an independent check. Keep their identities with the configuration and criterion.'),
-        text('If the team changes the correction after viewing a reserved result, that observation has become development evidence for the new setting.')
+        text("An instrument fails a drift check. A technician adjusts the correction against that same record until the recomputed error falls inside the tolerance."),
+        text("The record establishes that the earlier setting failed and explains the change. The recomputed result tells the team how the new correction fits that record."),
+        text("Keep both results with their settings. A new run on a reserved specimen under the agreed protocol can give an independent test of the revised setting.")
       ]
     },
     checks: [
-      decide('A team chooses a correction using runs A and B. Run C reveals an error, so the team adjusts the correction using C and then freezes it. Run D uses an independent specimen and is evaluated once against a predeclared limit. Which run is independent evidence for the frozen correction?',
-        [['Run C, since it first exposed the error', 'C influenced the revised setting and therefore belongs to its development history.'],
-         ['Run D, performed after the final adjustment', 'D played no role in selecting the frozen correction and follows the stated evaluation rule.'],
-         ['Run B, since it predates the adjustment', 'B already contributed to selection of the correction.']],
-        1, 'Trace which results were available when each design choice was made.',
-        [text('The final correction depends on A, B and C. None of those runs was reserved from the full selection process.'),
-         text('D alone supplies a fresh check of the frozen setting under the stated conditions.')],
-        'One independent run supports a statement about that run. It does not by itself establish performance across every future job.'),
-      discrete(numerical('A plan reserves 36 distinct specimens for a final check. Eight of them are later used to tune the hardware and seven to tune the software. Exactly three are used for both. How many remain unused by either tuning step?',
-        'Reserved specimens left', 'count', 24, 0, 'Subtract the number of distinct specimens used for tuning, counting shared specimens once.',
-        [text('The tuning sets contain 8 + 7 − 3 = 12 distinct specimens.'),text('The remaining untouched set contains 36 − 12 = 24 specimens.')],
-        'The groups contain five hardware-only, four software-only, three shared and 24 untouched specimens. Together they total 36.',
-        [[21, 'Subtracting the two set sizes independently removes each shared specimen twice.'], [12, '12 specimens entered tuning. The question asks for the rest.']]),{count:['specimen','specimens']})
+      decide("A draft states that every validation run of a revised bracket passed. The team then discovers a failed run of the same revision missing from the draft. Its measured load is available, but the loading fixture may have slipped. The protocol allows exclusion only for a documented setup fault. How should the reviewer handle this record?", [
+          ["Exclude the run provisionally and issue the passing summary while checking the fixture.", "An unverified possibility does not meet the exclusion rule. The draft would hide contrary evidence."],
+          ["Include the failure and its open setup question, then resolve eligibility under the protocol.", "The report needs the observed outcome and its uncertainty. A later exclusion must follow the declared rule and leave a record."],
+          ["Replace the run with a successful repeat on the bracket and retain the passing summary.", "A later pass cannot establish the cause of the earlier failure or authorize its removal."],
+        ], 1, "Separate the recorded observation from the rule that determines whether a test is valid.", [
+          text("The load result exists and conflicts with the draft. The suspected fault is a hypothesis. Preserve the record and identify which conclusion depends on it."),
+          text("Review fixture evidence against the written exclusion rule. Correct the summary to show the disposition and its basis before making a qualification claim."),
+        ],
+        "If a setup fault is documented, the run can leave the qualification count while remaining visible in the test history."),
+      discrete(numerical("A validation report lists 46 distinct specimens. Seven passed during tuning and cannot count toward independent validation. Each of the other specimens was tested independently after the design was frozen. Among these, 4 failed, 8 were stopped intact before the required duration, and the rest completed the full test intact. How many independent completed successes can be reported?",
+        "Independent successes", "count", 27, 0,
+        "Check separately which units influenced the design and which demonstrated the full required duration.", [
+          text("Remove the 7 development specimens. The independent group contains 46 − 7 = 39 specimens."),
+          text("Failures and interrupted tests are disjoint and neither qualifies as a complete success. The count is 39 − 4 − 8 = 27 specimens."),
+        ],
+        "The four groups account for 7 + 4 + 8 + 27 = 46 distinct specimens. The eight shortened runs still belong in the report.",
+        [[35, "This includes runs stopped before the required duration. Their survival to the target remains unknown."], [34, "This includes the seven tuning results. A full-duration run used to select the design lacks independence."]]),{"count": ["specimen", "specimens"]})
     ]
   }
 ] satisfies Entry[]

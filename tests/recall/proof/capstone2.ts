@@ -14,8 +14,8 @@ export default [
   {answer:(3+4+7)+3, slip:3+4+7, pick:1,
     reason:"The last of n consecutive samples on a uniform grid is at (n−1)h relative to the first. Here 3×5=15 ms, excluding 10 or 20 ms."},
   {answer:24+(48-36), slip:36-24, pick:2,
-    reason:"Immediate drift and a late jump fit the same endpoint observations but disagree on earlier corrections. Neither uniform offset nor retrospective acceptance follows from the next successful check."},
-  {answer:Math.sqrt(((9-13)**2*2+(17-13)**2*2+(17-9)**2)/(4*3)), slip:Math.sqrt((4**2+4**2)/4), pick:1,
+    reason:"Only the position comparison depends on the failed instrument. A timing change cannot be inferred from run identity, and the terminal gauge reading cannot reconstruct a complete drift history."},
+  {answer:Math.sqrt((3**2+6**2+8**2+10**2+13**2-40**2/5)/4), slip:Math.sqrt((378+20**2-60**2/6)/5), pick:1,
     reason:"A constant shift leaves every pairwise difference identical, so both sample variances coincide. The first mean increases by 33 μm and the absolute residuals do not coincide."},
   {answer:Math.max(0,40*.30,40*.30-20*.20)-Math.min(0,40*.30,40*.30-20*.20), slip:40*.30-20*.20, pick:0,
     reason:"The bound min(Vt,V(T−t)) peaks at VT/2=15 μm. Equal endpoints preclude 30 μm while allowing many nonzero paths."},
@@ -27,6 +27,6 @@ export default [
     reason:"The first-pass cohort consists of 18 successes and 6 misses. A 30-attempt denominator measures attempts and 24 final successes erase the retry history."},
   {answer:100*(50+(360-92-12))/360, slip:100*(360-(78-50)-(92-68)-12)/360, pick:2,
     reason:"The readiness indicator is zero throughout the wait while the requirement indicator stays one. Relabeling the window or using only labor time would alter the stated ratio."},
-  {answer:2-Math.max(1.83+.09,1.78+.17), slip:2-1.83-.09, pick:1,
+  {answer:Math.min(200-183-9,200-178-17)/100, slip:2-1.83-.09, pick:1,
     reason:"True durations of 17.96 and 18.02 s both fit the measurement interval but lie on opposite sides of the requirement. The containment rule rejects approval without proving an exceedance."},
 ] satisfies Proof[]

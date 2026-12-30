@@ -1,3 +1,8 @@
+import figures03 from '../figures/returns/linear/03'
+import figures08 from '../figures/returns/linear/08'
+import figures09 from '../figures/returns/linear/09'
+import figures11 from '../figures/returns/linear/11'
+import figures12 from '../figures/returns/linear/12'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -44,6 +49,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:3, objective:"Apply linear transformations in the physical order and test when the order matters.",
     checks:[
       decide("A display first doubles horizontal coordinates and then rotates points 90° counterclockwise about the origin, using column vectors. Let S be the stretch and R the rotation. Which single map implements this?", [
@@ -54,33 +60,35 @@ export default [
           text("Starting with p, the stretch gives Sp. Rotation acts on that result, giving R(Sp)."),
           text("Associativity gives (RS)p. Reversing the order changes the stretched direction."),
         ], "Starting at (1, 0) gives (0, 2). Rotating first would give (0, 1)."),
-      numerical("A planar controller first maps (x, y) to (x + 2y, y), then reflects the result across the vertical axis. Starting at (3, −4) mm, what final horizontal coordinate does it produce?",
-        "Horizontal coordinate", "mm", 5, .001,
-        "Only the horizontal coordinate changes sign in the reflection.", [
-          text("The first map gives (3 − 8, −4) = (−5, −4) mm."),
-          text("The reflection sends the horizontal coordinate to its opposite, so the final point is (5, −4) mm."),
-        ], "The combined first row is (−1, −2). Dotted with the original coordinates it gives +5 mm.",
-        [[-11, "Reflecting first would send 3 to −3 before the shear contributes −8. The specified order reflects the sheared point."]]),
+      numerical("A controller first maps (x, y) to (x + 2y, y), then reflects the result about the vertical axis. A commanded point ends at (−7, 2) mm on the display. What horizontal coordinate did the controller receive?",
+        "Input coordinate", "mm", 3, 0.001,
+        "Start at the display and undo the last transformation first.", [
+          text("Reflection is its own inverse. The point just before reflection was (7, 2) mm."),
+          text("The vertical coordinate passed unchanged through the shear. With y = 2 mm, solve x + 2 × 2 = 7 for the input x = 3 mm."),
+        ],
+        "Send (3, 2) through the original maps. It becomes (7, 2) before reaching (−7, 2) mm.",
+        [[11, "Undoing the shear on the displayed point first reverses the order incorrectly. Undo the reflection before subtracting twice the height."]]),
     ]
   },
   {
     week:"04", anchor:1, objective:"Solve a pivoted linear system with the row permutation on the right-hand side.",
     checks:[
-      numerical("A two-channel calibration uses PA = LU, with P swapping the two rows. For the data below, what first coordinate solves Ax = b?",
-        "First coordinate", "", 1, .001,
-        "Apply the row swap to the observations before forward substitution.", [
-          text("The permuted vector is (5, 6.5). Solving Ly = Pb gives y = (5, 4)."),
-          text("Solve Ux = y from the bottom. The second coordinate is 2 and the first is (5 − 2)/3 = 1."),
-        ], "The original matrix has rows (1.5, 2.5) and (3, 1). Multiplying by (1, 2) gives (6.5, 5).",
-        [[1.875, "Using the original observation order in Ly = b solves a system with swapped readings."]], String.raw`L=\begin{pmatrix}1&0\\0.5&1\end{pmatrix},\quad U=\begin{pmatrix}3&1\\0&2\end{pmatrix},\quad b=\begin{pmatrix}6.5\\5\end{pmatrix}`),
-      decide("A fixed nonsingular matrix has a pivoted factorization PA = LU. A new load vector arrives with the same row convention as the original. What can the solver reuse?", [
-          ["Keep U but recompute L for the new load.","The elimination multipliers were determined by the coefficient matrix alone."],
+      numerical("A two-channel sensor reports scaled readings r = Ax + c. Its zero offset c is known. The stored factorization satisfies PA = LU, with P swapping the two channels. Find the first input coordinate in x.",
+        "First coordinate", "", 4, 0.001,
+        "Remove the offset in the recorded order. Which corrected reading reaches the top row of L?", [
+          text("Subtract the offset first. The corrected readings are (1, 10), which become (10, 1) after the swap."),
+          text("Solve downward for the intermediate vector y, then upward for x.", String.raw`y_1=10,\quad y_2=1-0.5(10)=-4,\quad x_2=-4/2=-2,\quad x_1=(10+2)/3=4`),
+        ],
+        "The rows of A are (1.5, 2.5) and (3, 1). Acting on (4, −2) gives (1, 10), and restoring the offset recovers (2, 9).",
+        [[-1.25, "The corrected readings still have to swap positions. Using them in their original order solves for the wrong channels."]], String.raw`L=\begin{pmatrix}1&0\\0.5&1\end{pmatrix},\quad U=\begin{pmatrix}3&1\\0&2\end{pmatrix},\quad r=\begin{pmatrix}2\\9\end{pmatrix},\quad c=\begin{pmatrix}1\\-1\end{pmatrix}`),
+      decide("For a fixed nonsingular matrix a solver stores PA = LU with a nonidentity row permutation P. Every new load vector uses the original row order. What procedure works for arbitrary new loads?", [
+          ["Keep U and change the multipliers in L to match each new load.","The elimination multipliers were determined by the coefficient matrix alone."],
           ["Reuse P, L and U with the new permuted load.","The row swaps and triangular factors all belong to the unchanged matrix."],
           ["Reuse L and U but drop P for later loads.","The factors still describe PA, so each new right side needs the same permutation."],
         ], 1, "Multiply the new equation by P.", [
           text("For a new right side c, the known factors give LUx = Pc."),
           text("Permute c and solve the two triangular systems. No new factorization is required."),
-        ], "When P is the identity the permutation has no visible effect. A nontrivial swap exposes an omitted step."),
+        ], "Choose a load with all entries different. A nontrivial row swap must change this vector, so solving with unpermuted data gives the wrong state."),
     ]
   },
   {
@@ -144,6 +152,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:3, objective:"Recover the closest point on a plane by correcting only the normal component.",
     checks:[
       numerical("A fixture reads a tip at (4, −2, 8) mm. The reference plane obeys 2x − y + 2z = 8 with coordinates in millimeters. Of all points on this plane, take the one closest to the reading in Euclidean distance. What is its signed y coordinate?",
@@ -164,6 +173,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:2, objective:"Check a least-squares fit using residual orthogonality to each design column.",
     checks:[
       decide("A least-squares fit uses a straight line with an intercept and a slope. The inputs, in order, are 0, 1 and 3. All observations have equal weight. Which residual vector could remain after fitting?", [
@@ -186,24 +196,27 @@ export default [
   {
     week:"10", anchor:2, objective:"Test a proposed eigenvector by checking a common signed multiplier on every coordinate.",
     checks:[
-      numerical("A linear update maps (2, −3, 1) to (−5, 7.5, −2.5). What signed eigenvalue belongs to that input direction?",
-        "Eigenvalue", "", -2.5, .001,
-        "Compare each signed output with the corresponding input component.", [
-          text("The ratios are −5/2, 7.5/(−3) and −2.5/1. Each equals −2.5."),
-          text("The common value is the eigenvalue. Each application reverses the vector and multiplies its length by 2.5."),
-        ], "Two successive applications give a positive multiple of 6.25 of the original vector.",
-        [[2.5, "The ratio of lengths gives the magnitude alone. Here the output points in the opposite direction."]]),
-      decide("A nonzero vector q is mapped to zero by a real square matrix A. Which conclusion is forced?", [
-          ["q cannot be an eigenvector because the output vanishes.","Only the input eigenvector must be nonzero. Its eigenvalue may vanish."],
-          ["A has no other eigenvalues.","A different direction may be stretched or reversed by a nonzero factor."],
-          ["q is an eigenvector with eigenvalue zero.","The defining equality holds with Aq = 0q."],
-        ], 2, "Substitute a possible multiplier directly in Aq = λq.", [
-          text("A nonzero q with Aq equal to the zero vector is a null direction. The multiplier zero reproduces that output."),
-          text("It therefore supplies an eigenpair and shows A cannot be invertible."),
-        ], "A diagonal matrix with entries 0 and 3 kills the first coordinate and stretches the second."),
+      numerical("Let v = (2, −3, 4). A linear update A receives 2v and returns (−10, 15, −20). What signed eigenvalue does A have along v?",
+        "Eigenvalue", "", -2.5, 0.001,
+        "Recover the output for v alone. Test the same signed multiplier in every component.", [
+          text("Linearity gives Av = (−5, 7.5, −10) after halving the observed output."),
+          text("The ratios −5/2, 7.5/(−3) and −10/4 agree. The eigenvalue is −2.5."),
+        ],
+        "One application reverses the vector. Two applications give the original direction with a length factor of 6.25.",
+        [[2.5, "The ratio of lengths retains only the magnitude. A vector reversed by the update needs a negative eigenvalue."]]),
+      decide("A real square matrix A sends both p = (2, 1) and q = (−1, 3) to the same nonzero output. Which claim must hold?", [
+          ["The sum p + q has eigenvalue zero.", "Its image is twice the shared output, which is nonzero."],
+          ["The difference p − q has eigenvalue one.", "That would reproduce the difference unchanged. The matching outputs instead cancel."],
+          ["The difference p − q has eigenvalue zero.", "The distinct inputs have identical images. By linearity their nonzero difference is sent to zero."],
+        ], 2, "Apply A to the sum and to the difference, keeping the shared output symbolic.", [
+          text("Call the common output b. Linearity gives A(p − q) = b − b = 0."),
+          text("The vector p − q = (3, −2) is nonzero, so it is an eigenvector with eigenvalue zero."),
+        ],
+        "Adding any multiple of (3, −2) to p still produces b. That is the ambiguity a sensor with this matrix would have."),
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:1, objective:"Propagate each excited eigenmode by its own multiplier before recombining the state.",
     checks:[
       decide("A two-state discrete update has independent eigenvectors u and v with eigenvalues 1.2 and −0.4 respectively. The initial state is exactly 3v. With exact arithmetic and no further inputs, what happens?", [
@@ -224,15 +237,17 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:1, objective:"Recover a symmetric quadratic form and decide whether it has a free or unstable direction.",
     checks:[
-      numerical("A scaled quadratic calibration law is E = x² + 2bxy + 5y². For the trial (x, y) = (2, −1) its value is 13. In the symmetric matrix representation on (x, y), what is the signed off-diagonal entry b?",
-        "Off-diagonal entry", "", -1, .0002,
-        "Find the part of the measured response left after the diagonal terms.", [
-          text("The known terms contribute 4 + 5 = 9. The cross term must supply 13 − 9 = 4."),
-          text("Both off-diagonal entries contribute, so 2b(2)(−1) = 4 gives b = −1."),
-        ], "Using the matrix with rows (1, −1) and (−1, 5) gives a product vector of (3, −7). Its dot product with the trial is 13.",
-        [[-2, "This would assign the entire cross term to one matrix entry. A symmetric pair contributes twice bxy."]]),
+      numerical("A dimensionless quadratic response is E = qᵀSq for q = (x, y) and a fixed real symmetric matrix S. A test gives E = 41 at (2, 3) and E = 59 at (2, −3). What signed off-diagonal entry S₁₂ do the two readings imply?",
+        "Off-diagonal entry", "", -0.75, 0.0002,
+        "Which term changes sign if y alone reverses? Compare the tests before solving for the unknown.", [
+          text("The diagonal terms add to the same number D in both tests. If b = S₁₂, the mixed term is 2bxy because S₂₁ = b."),
+          text("The two equations are D + 12b = 41 and D − 12b = 59. Subtraction gives 24b = −18 and b = −0.75."),
+        ],
+        "The mean of the two readings is 50. The mixed term contributes −9 or +9, reproducing the observed pair. The separate diagonal entries remain unknown.",
+        [[-1.5, "This assigns the change to only one matrix entry. Both S₁₂ and S₂₁ contribute to the mixed term."]]),
       decide("A normalized elastic energy is E = 4x² + 4xy + y². What does the model predict away from the origin?", [
           ["Positive energy for every nonzero displacement.","The two square terms can be exactly canceled by the mixed term."],
           ["A negative-energy direction exists.","The full expression is a perfect square."],
@@ -254,7 +269,7 @@ export default [
           text("For this direction Av = 0. Multiplying v by any real number leaves the output unchanged."),
           text("The instrument loses this component completely. A second measurement sensitive to v could make it observable."),
         ], "A small positive singular value would allow exact inversion in ideal data, with sensitivity to noise."),
-      numerical("A normalized full-rank instrument has singular values 3 and 0.025. Its reading error has magnitude 0.004 and lies entirely along the left singular vector for 0.025. Find the input error magnitude when the map is inverted exactly.",
+      numerical("A normalized, invertible two-input, two-output instrument has singular values 3 and 0.025. Its reading error has Euclidean magnitude 0.004 and lies entirely along the left singular vector for 0.025. Find the input error magnitude when the map is inverted exactly.",
         "Input error", "", .16, .0001,
         "The forward gain acts on the input error to produce the observed output error.", [
           text("The channel gain 0.025 sends a unit input direction to an output of length 0.025."),

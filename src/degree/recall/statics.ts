@@ -1,9 +1,23 @@
+import figures01 from '../figures/returns/statics/01'
+import figures02 from '../figures/returns/statics/02'
+import figures03 from '../figures/returns/statics/03'
+import figures04 from '../figures/returns/statics/04'
+import figures05 from '../figures/returns/statics/05'
+import figures06 from '../figures/returns/statics/06'
+import figures07 from '../figures/returns/statics/07'
+import figures08 from '../figures/returns/statics/08'
+import figures09 from '../figures/returns/statics/09'
+import figures11 from '../figures/returns/statics/11'
+import figures12 from '../figures/returns/statics/12'
+import figures13 from '../figures/returns/statics/13'
+import figures14 from '../figures/returns/statics/14'
 import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:3, objective:"Decide whether changing a force’s point of application preserves the line of action on a rigid body.",
     checks:[
       decide("A rigid casting carries a force in direction (2, −1, 2). Its magnitude and direction must stay fixed. Which shift of the application point in millimeters preserves every external moment without adding a couple?", [
@@ -14,25 +28,28 @@ export default [
           text("The moment change is the displacement crossed with the force. It vanishes for any displacement parallel or antiparallel to that force."),
           text("The vector (−6, 3, −6) is −3 times the direction. Every external moment is therefore unchanged."),
         ], "The new point could still change local stresses. This equivalence concerns only the rigid-body result."),
-      numerical("A straight cable attaches at (40, 20, 50) mm and pulls toward (100, 50, 30) mm. At x = 70 mm, what is the z coordinate of its line of action?",
-        "Height coordinate", "mm", 40, .005,
-        "Use one common fraction of the segment in every coordinate.", [
-          text("The x coordinate changes by 60 mm from end to end. The requested plane lies 30 mm along that change."),
-          text("Halfway through the −20 mm height change, the line is at 50 − 10 = 40 mm."),
-        ], "The corresponding y coordinate is 35 mm, so the three coordinates agree with one midpoint.",
-        [[-10, "This is the change in height from the attachment. The requested value is the absolute coordinate."]]),
+      numerical("A taut straight cable pulls on a rigid frame at A = (45, 10, 56) mm toward B = (105, 70, 20) mm. Extend the force line beyond B to the plane x = 125 mm. What is the z coordinate of the intersection?",
+        "Height coordinate", "mm", 8, 0.005,
+        "Write the line as A plus a multiple of B − A. A point beyond B needs a multiple greater than one.", [
+          text("The x coordinate increases by 60 mm through the cable segment. Reaching the plane takes a total change of 80 mm, so the line parameter is 4/3."),
+          text("From A to B the height falls by 36 mm. At the plane it is 56 − 36 × 4/3 = 8 mm."),
+        ],
+        "From B to the plane, x increases by another 20 mm. At a slope of −36/60 this lowers z by 12 mm from the 20 mm height at B.",
+        [[-48, "The signed change in z is measured from A. Restore the starting coordinate to report the height at the plane."]]),
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:2, objective:"Check whether a proposed equilibrium can be sustained by tension-only cables.",
     checks:[
-      numerical("A weightless ring is held by a horizontal cord pulling left and a second cord rising to the right by 4 units for 3 units across. A 240 N load hangs vertically from the ring. What is the tension in the horizontal cord at equilibrium?",
-        "Tension", "N", 180, .05,
-        "The sloping cord supplies the entire upward component.", [
-          text("The inclined cord’s vertical component must be 240 N. Its horizontal component is 3/4 of this, or 180 N."),
-          text("Horizontal force balance requires the left cord to carry 180 N in tension."),
-        ], "The inclined tension is √(240² + 180²) = 300 N. Both cords can pull in the specified directions.",
-        [[300, "The sloping cable carries both components. The horizontal cord needs only its horizontal component."]]),
+      numerical("A weightless ring supports 312 N downward. A cord runs up to the right, rising 12 units for every 5 across. A horizontal tie runs left. An actuator pushes the ring 45 N to the left. With no other loads, find the tie tension at equilibrium.",
+        "Tie tension", "N", 85, 0.05,
+        "Balance vertically first. The actuator and the tie then share the balancing horizontal force.", [
+          text("The inclined cord carries 312 N vertically and 312 × 5/12 = 130 N horizontally to the right."),
+          text("The 45 N actuator already opposes part of this pull. The tie supplies 130 − 45 = 85 N to the left."),
+        ],
+        "The inclined tension is 338 N. Its horizontal component balances 45 + 85 N, and the tie can supply its share in tension.",
+        [[130, "That is the entire horizontal component of the inclined cord. The actuator already supplies part of the opposing force."]]),
       decide("A weightless ring supports a downward load. Both of its only two supporting cables run upward and strictly to the right toward fixed anchors. Is static equilibrium possible at this position?", [
           ["Yes, if the steeper cable carries more tension.","Its rightward force remains positive for any positive tension."],
           ["Yes, if one cable becomes slack.","The other still pulls right while supporting the weight."],
@@ -44,6 +61,7 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:2, objective:"Transfer a force to another line with the compensating couple of the correct sign.",
     checks:[
       decide("A downward force acts to the right of a mounting bolt. Replace it by the same force applied at the bolt plus a couple. Viewed in the plane with up drawn upward, what sense must the couple have?", [
@@ -54,7 +72,7 @@ export default [
           text("The original moment is negative for a counterclockwise-positive convention. Moving the force to the bolt removes its arm."),
           text("The added couple must carry the entire original clockwise moment."),
         ], "If the displacement were vertical along the force line, no couple would be necessary."),
-      numerical("A horizontal +x force of 420 N originally acts at y = +60 mm. A revised planar model applies it at y = −20 mm. What signed free couple must the model add to preserve external effects? Use counterclockwise positive.",
+      numerical("Take x right and y up. A horizontal +x force of 420 N originally acts at y = +60 mm. A revised planar model applies it at y = −20 mm. What signed free couple must the model add to preserve external effects? Use counterclockwise positive.",
         "Added couple", "N·m", -33.6, .005,
         "Find the difference between the original moment and the moment of the relocated force.", [
           text("About the origin the original moment is −0.060 × 420 = −25.2 N·m. The new force alone gives +0.020 × 420 = +8.4 N·m."),
@@ -64,29 +82,32 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:4, objective:"Test one-sided support reactions against equilibrium when a load acts outside the span.",
     checks:[
-      reported(numerical("A horizontal bench rests freely on pads at x = 0 and x = 1.2 m. The bench weighs 240 N acting at x = 0.50 m. A downward point load P is added at x = 1.50 m. The pads can push upward only. Find the largest P admitting static equilibrium, including a just-unloaded pad.",
+      {...reported(numerical("A horizontal bench rests freely on pads at x = 0 and x = 1.2 m. The bench weighs 240 N acting at x = 0.50 m. A downward point load P is added at x = 1.50 m. The pads can push upward only. Find the largest P admitting static equilibrium, including a just-unloaded pad.",
         "Limiting load", "N", 560, 0,
         "About the right pad the bench weight and the added load create opposite moments.", [
           text("At the limit the left reaction reaches zero. The bench weight acts 0.70 m to the left of the right pad, while P acts 0.30 m to its right."),
           text("Moment balance gives P = 240 × 0.70/0.30 = 560 N. The right pad alone then carries 800 N."),
         ], "The combined load acts at x = 1.2 m. A larger P would move it beyond the right pad and demand a downward force at the left.",
-        [[400, "This uses the weight’s distance from the left pad while taking moments about the right. Both lever arms must refer to the same point."]]),'specified limit'),
-      decide("A rigid plank rests freely on two narrow pads beneath it. After including its own weight, the combined downward load acts strictly to the left of both pads. No other support or couple acts. Can both contacts sustain a static rest?", [
-          ["Yes, with greater compression at the right pad.","That shifts the upward resultant farther to the right."],
-          ["No, the right pad would have to pull down.","About the left pad both the load and any upward force on the right give the same turning sense."],
-          ["Yes, if the right reaction is exactly zero.","The remaining load moment about the left pad would be nonzero."],
-        ], 1, "Draw the moments about the left contact.", [
-          text("The load left of that contact turns the plank counterclockwise. An upward force on the right adds another counterclockwise moment."),
-          text("Equilibrium would need a downward right reaction. An unbonded lower pad cannot provide it."),
-        ], "If the load moved directly above the left pad, a zero right reaction could balance that limiting case."),
+        [[400, "This uses the weight’s distance from the left pad while taking moments about the right. Both lever arms must refer to the same point."]]),'specified limit'),limitFeedback:{"below": "The left pad still carries an upward reaction. Increase the load until the two opposing moments about the right pad balance.", "above": "The left pad would need to pull downward. Compare the moments at the right pad when the left reaction first reaches zero."}},
+      decide("A horizontal plank rests on two unbonded, upward-only pads 0.80 m apart. Its 80 N weight acts midway between them. A 40 N·m counterclockwise couple is applied, with no other loading. Can the plank remain at rest on both pads?", [
+          ["Yes, the reactions stay equal because the couple adds no force.", "The sum of the reactions stays fixed. Their difference must also account for the applied couple."],
+          ["No, the right pad would have to pull downward.", "About the left pad the weight supplies too little clockwise moment, even with the right pad unloaded."],
+          ["No, the left pad would have to pull downward.", "An upward left reaction produces the clockwise moment needed about the right pad. It must increase."],
+        ], 1, "Compare the applied couple with the moment of the weight about the left pad.", [
+          text("The weight supplies 80 × 0.40 = 32 N·m clockwise about the left pad. The applied couple leaves 8 N·m counterclockwise to balance."),
+          text("This calls for 8/0.80 = 10 N downward at the right pad. Contact there can only push upward, so the two-pad state cannot persist."),
+        ],
+        "At an applied couple of exactly 32 N·m the right reaction first reaches zero and the left pad carries 80 N."),
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:4, objective:"Project moments onto a free hinge axis to determine what the support cannot balance.",
     checks:[
-      decide("An ideal spatial hinge along x permits free rotation about x. Its support restrains the other rigid-body motions. An applied couple has components (8, −3, 2) N·m. Which addition would let the hinge hold static equilibrium under these couples alone?", [
+      decide("An ideal spatial hinge permits rotation only about x and restrains the other rigid-body motions. The only applied load is a couple (8, −3, 2) N·m. Which addition makes equilibrium possible?", [
           ["A couple of (0, 3, −2) N·m","This cancels the transverse terms while leaving the free-axis couple unchanged."],
           ["A force applied on the hinge axis","A force through any point on that line has no moment component along it."],
           ["A couple of (−8, 0, 0) N·m","This cancels the x component and leaves only couples the hinge can react."],
@@ -104,6 +125,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:3, objective:"Use both force and first moment to reconstruct a linearly varying distributed load.",
     checks:[
       numerical("A rail rests on simple supports 0.60 m apart. After tare, the left reaction is 90 N and the right reaction 150 N, both upward. The only applied load is a downward line load varying linearly over exactly that span. What is its intensity at the right end?",
@@ -113,7 +135,7 @@ export default [
           text("Subtracting gives b = 700 N/m and a = 100 N/m. A uniform average alone would miss the measured imbalance."),
         ], "A 60 N rectangle at 0.30 m plus a 180 N triangle at 0.40 m gives 90 N·m, exactly the moment of the right reaction.",
         [[400, "Dividing the total load by the span gives the average intensity. A uniform load of that intensity would produce equal reactions."]]),
-      decide("A tray on two simple end supports has a downward load varying linearly along its span. A clamp also supplies an unknown pure couple and no force. Both vertical reactions are measured. Which load information is uniquely fixed by those readings alone?", [
+      decide("A tray spans two simple end supports a known distance apart. A downward load varies linearly across this span. A clamp applies an unknown pure couple. Ignore tray weight and any other loading. You measure both vertical reactions. Which property of the distributed load is fixed by the readings?", [
           ["The average intensity, with the end-to-end gradient undetermined","The couple affects the moment balance but adds no vertical force."],
           ["Both endpoint intensities","The unknown couple can offset changes in the load’s first moment."],
           ["The gradient alone, with the total unknown","Vertical balance still gives the sum of the applied forces."],
@@ -124,6 +146,7 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:2, objective:"Use transverse equilibrium at a truss joint to distinguish a zero-force member from a loaded one.",
     checks:[
       decide("Three ideal two-force bars meet at a pin. Two lie on the same straight line and a third is oblique to it. A nonzero external force at the pin acts exactly along the straight pair. No support reaction acts there. Which statement follows?", [
@@ -144,6 +167,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:4, objective:"Isolate the pin itself to distinguish a two-member hinge from a joint carrying several forces.",
     checks:[
       numerical("At a massless planar pin, link A exerts (+240, −80) N on the pin and link B exerts (−90, +160) N. Only one other link C acts. Find the signed horizontal force of the pin on C, with right positive.",
@@ -164,6 +188,7 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:2, objective:"Carry signed section resultants across a concentrated force and couple.",
     checks:[
       decide("At one beam station a bracket applies a clockwise couple with no point force. Positive internal moment acts counterclockwise on a retained left segment and positive shear acts downward there. Crossing to the right, what happens?", [
@@ -186,13 +211,19 @@ export default [
   {
     week:"10", anchor:2, objective:"Find the largest absolute bending moment by comparing interior candidates with endpoints.",
     checks:[
-      numerical("On a 4 m interval with no point actions, dM/dx = V. The shear in kN is 6 − 3x, with x measured in meters from the left. The initial moment is −5 kN·m. Find the largest absolute moment anywhere on this interval.",
-        "Largest magnitude", "kN·m", 5, .005,
-        "Find where the slope changes sign and keep both boundary values.", [
-          text("Shear vanishes at x = 2 m. The positive triangular shear area over the first half is 6 kN·m. The peak signed moment is −5 + 6 = +1 kN·m."),
-          text("The second half removes 6 kN·m, so the end moments are both −5 kN·m. Their magnitude 5 kN·m governs."),
-        ], "Comparing magnitudes reverses the conclusion based only on the highest signed value.",
-        [[1, "This is the greatest signed moment. Both negative endpoint moments have larger magnitude."]]),
+      {...numerical("On a 5 m beam interval with no concentrated actions, dM/dx = V. The shear in kN is 8 − 4x, with x measured in meters from the left. The left moment is −5 kN·m. Find the largest absolute moment on the interval.",
+        "Largest magnitude", "kN·m", 15, 0,
+        "Compare both endpoints with the station where moment stops rising.", [
+          text("Shear vanishes at x = 2 m. The first triangular shear area adds 8 kN·m, so the largest signed moment is +3 kN·m."),
+          text("At x = 5 m the shear is −12 kN. The second triangle subtracts 3 × 12/2 = 18 kN·m. The right moment is −15 kN·m."),
+          text("The three candidate magnitudes are 5, 3 and 15 kN·m. The largest is 15 kN·m at the right end."),
+        ],
+        "Over the full span, mean shear is (8 − 12)/2 = −2 kN. Multiplying by 5 m reproduces the net moment change of −10 kN·m.",
+        [[3, "This is the highest signed moment. A negative endpoint can have a larger absolute value."]]),context:"specified limit",
+        limitFeedback:{
+          below:"At least one section has a larger moment magnitude. Include both end stations after adding the signed shear areas.",
+          above:"No section attains this magnitude. Compare the two end moments with the moment where shear changes sign. Keep the sign of the shear area.",
+        }},
       decide("A beam segment has positive shear immediately before a downward point force and negative shear immediately after it. There is no applied couple or hinge there. With dM/dx = V on either side, what happens at the force?", [
           ["The moment must jump downward.","A point force jumps shear. A moment jump would require a concentrated couple."],
           ["The moment has a local maximum even if neither one-sided shear is zero.","The moment rises into the station and falls away from it while remaining continuous."],
@@ -204,6 +235,7 @@ export default [
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:4, objective:"Compare the thresholds for frictional sliding and loss of contact at a base edge.",
     checks:[
       decide("A rigid crate on a level floor has centered weight W, half-width 0.30 m in the push direction and static friction coefficient 0.40. A horizontal force increases slowly at height 1.00 m. What occurs first?", [
@@ -214,24 +246,30 @@ export default [
           text("The tipping threshold balances the applied moment with the weight moment, giving F = 0.30W."),
           text("Sliding requires 0.40W. At the lower threshold static friction is sufficient, so tipping controls."),
         ], "Lowering the push toward the base increases the force needed to tip while leaving the sliding limit unchanged."),
-      numerical("A rectangular cabinet has a centered weight of 640 N and a footprint 0.60 m wide along a horizontal push. Its dry level floor has static friction coefficient 0.50. At what push height above the floor would ideal sliding and tipping thresholds coincide?",
-        "Height", "m", .6, .001,
-        "Use the distance from the weight line to the edge.", [
-          text("The sliding threshold is 0.50 × 640 = 320 N. The restoring moment about the edge is 640 × 0.30 = 192 N·m."),
-          text("Equate 320h to 192. The simultaneous threshold occurs at h = 0.600 m."),
-        ], "A push higher than 0.60 m would reach the tipping limit at less than 320 N.",
-        [[1.2, "The weight acts at the center. Its moment arm about the edge is only half the footprint width."]]),
+      {...numerical("In side view a rigid cabinet stands 1.4 m tall on a 0.60 m base. Its 640 N weight acts 100 mm to the right of the base midpoint. The level floor has a static friction coefficient of 0.50. A horizontal push to the right increases slowly. At what height above the floor would sliding and tipping both be impending?",
+        "Height", "m", 0.4, 0,
+        "Locate the loaded edge and the weight line. Their horizontal separation sets the restoring moment.", [
+          text("The weight acts 0.300 − 0.100 = 0.200 m from the right edge. Its restoring moment is 640 × 0.200 = 128 N·m."),
+          text("The sliding threshold is 0.50 × 640 = 320 N. Simultaneous tipping requires 320h = 128 in N·m, giving h = 0.400 m."),
+        ],
+        "At a height of 0.50 m, tipping would require 128/0.50 = 256 N, less than the sliding threshold. Raising the push favors tipping.",
+        [[0.6, "This treats the cabinet as centered. Its weight line has shifted toward the tipping edge, reducing the restoring moment."]]),context:"length limit",
+        limitFeedback:{
+          below:"At this height the limiting friction force cannot yet shift the normal force to the edge. Compare its moment with the restoring moment.",
+          above:"A push this high would reach the tipping threshold before friction runs out. Equate the two thresholds for the same applied force.",
+        }},
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:4, objective:"Use the belt friction inequality as a capacity bound and convert wrap angles to radians.",
     checks:[
-      numerical("A flexible belt rests on a fixed drum through 120°. End tensions are 90 and 180 N. Neglect belt weight and bending stiffness. What minimum uniform static friction coefficient permits equilibrium?",
+      numerical("A flexible belt rests on a fixed drum through 120°. End tensions are 90 and 180 N. Neglect belt weight and bending stiffness. Estimate the uniform static friction coefficient at impending slip.",
         "Friction coefficient", "", 3*Math.log(2)/(2*Math.PI), .0005,
         "At the minimum required coefficient, the tension ratio just reaches the slip limit.", [
           text("The tension ratio is 2 and the wrap is 2π/3 rad. At the limiting ratio the belt obeys", String.raw`T_{\rm high}/T_{\rm low}=e^{\mu\theta}`),
           text("Solve for μ = ln 2/(2π/3) ≈ 0.331."),
-        ], "Increasing the wrap while keeping the same loads would reduce the required coefficient.",
+        ], "Equilibrium requires μ ≥ ln 2/(2π/3). A rounded estimate below that boundary does not guarantee grip. Increasing wrap would lower the required coefficient.",
         [[Math.log(2)/120, "The angle in the exponential must be in radians. Using the degree count understates the required coefficient."]]),
       decide("A stationary belt on a fixed drum can support a maximum tight-to-slack tension ratio of 3 before slip. The slack side carries 80 N and the tight side carries 180 N. Which conclusion follows under the ideal flexible-belt model?", [
           ["The tensions must redistribute to 240 and 80 N.","The maximum ratio describes impending slip. Actual static friction can be smaller."],
@@ -244,6 +282,7 @@ export default [
     ]
   },
   {
+    drawings:figures13,
     week:"13", anchor:2, objective:"Transfer an area moment from the centroid using a perpendicular axis offset.",
     checks:[
       decide("Two parallel axes are 4 and 7 mm from a section’s centroid on the same side. Its area is A mm². What is the increase in second moment of area from the nearer to the farther axis, in mm⁴?", [
@@ -264,15 +303,17 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:1, objective:"Use compatible signed displacements to balance ideal mechanism work.",
     checks:[
-      numerical("A frictionless linkage in static equilibrium has one degree of freedom. For a small virtual motion its input point moves 6 mm horizontally right and the load rises 1.5 mm. A 720 N weight acts downward. With no other working forces, find the rightward input force.",
-        "Input force", "N", 180, .05,
-        "One force does positive work and the weight does negative work.", [
-          text("The compatible motion gives signed virtual work F × 6 − 720 × 1.5 in N·mm."),
-          text("Set the sum to zero. The required input is 720 × 1.5/6 = 180 N."),
-        ], "The input point moves four times as far as the load, so a quarter of the load force suffices.",
-        [[2880, "Multiplying by the travel ratio reverses the leverage. A larger input displacement requires a smaller input force."]]),
+      numerical("A frictionless linkage at rest has one degree of freedom. In a compatible virtual motion the input moves 5 mm right, a 600 N weight rises 2 mm and a 150 N counterweight drops 1 mm. No other forces do work. Find the horizontal input force, rightward positive.",
+        "Input force", "N", 210, 0.05,
+        "For each weight, decide whether its force and compatible motion point in the same direction.", [
+          text("The rising weight contributes −600 × 2 = −1200 N·mm. The descending counterweight adds +150 N·mm."),
+          text("Zero total virtual work requires 5F − 1200 + 150 = 0, using newtons and millimeters. The input is +210 N."),
+        ],
+        "Without the counterweight the input would be 240 N. Its downward motion helps lift the main weight, saving 30 N at the input.",
+        [[270, "This treats both weights as opposing the motion. The descending counterweight does positive virtual work."]]),
       decide("A smooth fixed guide constrains a slider. A proposed virtual displacement is tangent to the guide, and its normal reaction is nonzero. How does the guide reaction enter a virtual-work balance?", [
           ["Its work is zero because the permitted motion is perpendicular to the reaction.","The dot product with the compatible displacement vanishes."],
           ["Its work is negative because a constraint resists motion.","A frictionless normal reaction does not oppose the allowed tangent displacement."],

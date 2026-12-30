@@ -1,3 +1,15 @@
+import figures01 from '../figures/returns/solids/01'
+import figures02 from '../figures/returns/solids/02'
+import figures03 from '../figures/returns/solids/03'
+import figures04 from '../figures/returns/solids/04'
+import figures05 from '../figures/returns/solids/05'
+import figures06 from '../figures/returns/solids/06'
+import figures07 from '../figures/returns/solids/07'
+import figures08 from '../figures/returns/solids/08'
+import figures09 from '../figures/returns/solids/09'
+import figures11 from '../figures/returns/solids/11'
+import figures12 from '../figures/returns/solids/12'
+import figures14 from '../figures/returns/solids/14'
 import {withWords} from '../unitWords'
 import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
@@ -5,15 +17,17 @@ import type {RecallPair} from './types'
 
 export default [
   {
+    drawings:figures01,
     week:"01", anchor:2, objective:"Infer average shear stress from the load crossing each physical shear plane.",
     checks:[
-      numerical("A symmetric fork joint transmits 12 kN through one 8 mm circular pin in two equal shear planes. Ignore bending and local contact concentrations. What is the nominal average shear stress on either plane?",
-        "Average shear stress", "MPa", 375/Math.PI, .05,
-        "Cut the pin where one outer lug meets the center tongue.", [
-          text("Each outer lug carries 6000 N. A transverse section has area π × 8²/4 = 16π mm²."),
-          text("The nominal shear stress is 6000/(16π) ≈ 119.37 N/mm², or 119.37 MPa."),
-        ], "Twice the area times this stress recovers the 12 kN joint load. The check does not predict peak stress.",
-        [[750/Math.PI, "Using all 12 kN on one plane models single shear. The two specified cuts share the load."]]),
+      numerical("A hollow circular pin of outside diameter 12 mm and concentric bore diameter 6 mm carries 15 kN in double shear. Two planes normal to the pin axis share the transverse load equally. Ignore bending and bearing concentrations. What nominal average shear stress acts on each plane?",
+        "Average shear", "MPa", 88.41941282883074, 0.05,
+        "Remove the bore area from each resisting section, then use the force crossing that section.", [
+          text("Each plane carries 7500 N. One annular area is π(12² − 6²)/4 = 27π mm²."),
+          text("Dividing the force by this area gives 7500/(27π) N/mm², about 88.42 MPa."),
+        ],
+        "A solid 12 mm pin has 36π mm² per plane. Removing one quarter of that area increases nominal shear stress by a factor of four thirds.",
+        [[66.31455962162306, "This counts the bore as load-bearing material. Use the annular area at the cut."]]),
       decide("A single pin carries the same transverse force in two redesigns. Design A has one shear plane and diameter d. Design B has two equally loaded shear planes and diameter d/2. Under uniform average shear, how does B compare with A?", [
           ["Its nominal stress is twice as large.","Each plane has a quarter of the previous area. Two planes recover only half of it."],
           ["Its nominal stress is half as large.","That would require retaining the original pin diameter in both planes."],
@@ -25,9 +39,10 @@ export default [
     ]
   },
   {
+    drawings:figures02,
     week:"02", anchor:2, objective:"Infer lateral distortion from an axial test only when the stress state allows it.",
     checks:[
-      decide("A metal specimen extends under axial tension, but a rigid sleeve completely prevents transverse contraction. Can a lateral strain of zero establish that the material’s Poisson ratio is zero?", [
+      decide("A metal coupon extends under axial tension. A rigid sleeve bonded to its sides enforces zero transverse strain while allowing axial extension. Does that reading establish that the material’s Poisson ratio is zero?", [
           ["Yes, the strain ratio is zero for any load path.","A strain ratio from a multiaxial test depends on the constraints."],
           ["No, the sleeve can sustain transverse reactions.","The strain ratio used to infer Poisson’s ratio requires uniaxial stress with free sides."],
           ["Yes, provided the axial response is elastic.","Elastic behavior alone does not remove the side reactions."],
@@ -35,7 +50,7 @@ export default [
           text("The familiar negative transverse-to-axial strain ratio measures Poisson’s ratio in a uniaxial stress test."),
           text("Here a constraint enforces zero transverse strain. The resulting transverse stresses can suppress contraction even for a positive Poisson ratio."),
         ], "Removing the sleeve and repeating a small elastic test with free sides would expose the lateral response."),
-      withWords(numerical("An isotropic round coupon under small uniaxial compression has axial strain −0.0012 and Poisson ratio 0.30. The unloaded diameter is 25 mm and the sides are free. What is the signed diameter change in micrometers? Take growth as positive.",
+      withWords(numerical("An isotropic round coupon in small, linearly elastic uniaxial compression has axial strain −0.0012 and Poisson ratio 0.30. The unloaded diameter is 25 mm and the sides are free. What is the signed diameter change in micrometers? Take growth as positive.",
         "Diameter change", "µm", 9, .005,
         "Use the negative ratio of lateral strain to axial strain.", [
           text("The transverse strain is −0.30(−0.0012) = +0.00036. Compression makes the coupon wider here."),
@@ -45,15 +60,17 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:4, objective:"Calculate restraint force only after subtracting the thermal expansion allowed by a gap.",
     checks:[
-      numerical("A straight rod fixed at one end would expand 0.42 mm if heated freely. A rigid stop is 0.18 mm beyond its initially unloaded free end. Axial stiffness is 75 kN/mm. With elastic response, no buckling and no other loads, find the final signed axial force, tension positive.",
-        "Axial force", "kN", -18, .01,
-        "Which part of the free expansion can occur before the stop engages?", [
-          text("The stop allows +0.18 mm total extension. Thermal extension alone would be +0.42 mm, so elastic deformation is −0.24 mm."),
-          text("Multiply by 75 kN/mm to get −18 kN, a compression."),
-        ], "The thermal and elastic contributions add to +0.18 mm, exactly closing the gap.",
-        [[-31.5, "This uses complete restraint from the start. The initial gap relieves part of the thermal load."]]),
+      numerical("A rod fixed at the left would grow 0.52 mm to the right if heated freely. The initial gap to a rigid stop on the right is 0.14 mm. During heating the stop moves 0.08 mm left toward the rod. The rod starts stress free and has linear axial stiffness 60 kN/mm. Neglect buckling and all other loads. Find its final axial force, tension positive.",
+        "Axial force", "kN", -27.6, 0.01,
+        "Find the final position of the stop relative to the initial end of the unloaded rod.", [
+          text("The permitted extension shrinks to 0.14 − 0.08 = 0.06 mm. Free growth would be larger, so the stop engages."),
+          text("Elastic shortening must offset the excess growth. Its signed value is 0.06 − 0.52 = −0.46 mm. Multiplication by the stiffness gives −27.6 kN."),
+        ],
+        "The rod extends 0.52 − 27.6/60 = 0.06 mm in total. Its compressive reaction is consistent with a stop that can push only.",
+        [[-22.8, "This holds the stop at its starting position. Moving the stop inward blocks more of the free growth."]]),
       decide("A bar fixed at its left end touches an unbonded stop at its right end at zero initial stress. It cools uniformly and has positive thermal expansion coefficient. No preload or other restraint acts. What follows?", [
           ["A tensile force develops to prevent shrinkage.","The right stop can push but cannot pull the contracting end."],
           ["Compression increases as the bar cools.","Cooling shortens the bar and moves its end away from the stop."],
@@ -65,9 +82,10 @@ export default [
     ]
   },
   {
+    drawings:figures04,
     week:"04", anchor:1, objective:"Use displacement compatibility and a free-length mismatch to distribute a common load.",
     checks:[
-      decide("Two elastic ties suspend a rigid plate kept horizontal by a guide carrying no vertical force. Both upper ends are fixed. The first tie is taut at zero load and the second initially has 0.5 mm of slack. The plate settles by 0.3 mm under a downward load. How is the load shared?", [
+      decide("Two vertical elastic ties with fixed upper ends suspend a rigid plate. A guide allows vertical translation only and carries no vertical force. The first tie is taut at zero load. The second has 0.5 mm slack. The plate settles by 0.3 mm under a downward load. How is the load shared?", [
           ["The first tie carries the entire load.","The drop is smaller than the second tie’s initial slack."],
           ["The ties share in proportion to stiffness.","That rule needs both ties engaged and equal elastic elongations."],
           ["The second tie carries a compressive share.","A slack tie cannot push the plate."],
@@ -85,6 +103,7 @@ export default [
     ]
   },
   {
+    drawings:figures05,
     week:"05", anchor:4, objective:"Combine signed twists of shaft segments without assuming zero net twist means zero internal stress.",
     checks:[
       numerical("Two uniform circular shaft segments meet at a rigid coupling. From left to right their internal torques are +60 and −72 N·m, where a positive torque produces increasing rotation to the right. The lengths are 0.30 and 0.40 m and the respective torsional rigidities GJ are 900 and 1600 N·m². In linear elastic torsion, find the signed rotation of the right end relative to the left.",
@@ -105,6 +124,7 @@ export default [
     ]
   },
   {
+    drawings:figures06,
     week:"06", anchor:2, objective:"Locate the elastic neutral axis of a bonded composite section from axial-force balance.",
     checks:[
       decide("A rectangular section has equal-thickness upper and lower layers bonded without slip. The upper layer has a larger elastic modulus. Under pure bending with zero axial resultant and plane sections, where is the neutral axis?", [
@@ -125,6 +145,7 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:3, objective:"Translate a distributed interface shear flow into the load carried by one connector.",
     checks:[
       numerical("A built-up beam requires 180 N/mm of longitudinal shear transfer across one joint. Two rows of identical connectors share that flow equally. Both rows have a 25 mm pitch. Assume uniform flow and equal sharing. Find the force per connector.",
@@ -145,6 +166,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:1, objective:"Accumulate signed curvature to find the change in slope and separate it from absolute displacement.",
     checks:[
       decide("A slender elastic beam has equal lengths of constant curvature +κ and −κ in succession, with κ positive. The first end is horizontal. Under small slopes with upward displacement v and v″ equal to curvature, what holds at the other end?", [
@@ -155,7 +177,7 @@ export default [
           text("The first interval raises slope from zero to κL for segment length L. The second lowers it back to zero."),
           text("The slope record is a positive triangle of area κL². Thus the final height is greater although the final slope vanishes."),
         ], "Replacing each curvature by its negative would reverse the height change without altering the zero end slope."),
-      numerical("A beam interval is 0.8 m long with constant flexural rigidity EI = 50 kN·m². Bending moment rises linearly from −1 to +3 kN·m. With positive curvature M/EI, find the signed change of slope from left to right in milliradians.",
+      numerical("In the small-slope model a beam interval is 0.8 m long with constant flexural rigidity EI = 50 kN·m². Bending moment rises linearly from −1 to +3 kN·m. With positive curvature M/EI, find the signed change of slope from left to right in milliradians.",
         "Slope change", "mrad", 16, .01,
         "Use the signed integral of the moment diagram.", [
           text("A linear variation has mean moment (−1 + 3)/2 = +1 kN·m. Integrating gives +0.8 kN·m²."),
@@ -165,15 +187,17 @@ export default [
     ]
   },
   {
+    drawings:figures09,
     week:"09", anchor:4, objective:"Enforce displacement compatibility with a flexible support using the released structure’s compliance.",
     checks:[
-      numerical("A beam’s support point would move down 3.0 mm if its vertical spring were removed. The released beam moves 0.40 mm per kN applied upward there. The initially unstressed support spring has stiffness 5 kN/mm and touches the beam from the start. Find the upward reaction magnitude in the linear elastic model.",
-        "Reaction", "kN", 5, .005,
-        "The spring can deflect under the very force that corrects the beam’s displacement.", [
-          text("For reaction R in kN, the beam moves down 3.0 − 0.40R mm. The spring compresses R/5 mm."),
-          text("Set these movements equal. Thus 3.0 = 0.60R and R = 5.0 kN."),
-        ], "The beam point moves 1.0 mm down and the spring compresses 1.0 mm. Their interface remains closed.",
-        [[7.5, "This forces zero beam movement, as a perfectly rigid prop would. The spring here compresses."]]),
+      numerical("Without the prop a loaded beam point would move 3.2 mm down. Its released compliance is 0.40 mm/kN there. A spring prop of stiffness 5 kN/mm initially touches the point without preload. Under load the prop base settles 0.50 mm down. In the linear elastic model, find the upward force exerted by the prop.",
+        "Reaction", "kN", 4.5, 0.005,
+        "The beam displacement includes the base settlement and spring compression. The two distances need not be equal.", [
+          text("Call the upward force R in kN. The beam moves down 3.2 − 0.40R mm. The top of the prop moves down 0.50 + R/5 mm."),
+          text("At contact these displacements agree. Thus 3.2 − 0.50 = 0.60R and R = 4.5 kN."),
+        ],
+        "The beam moves down 1.4 mm while the base drops 0.50 mm. The 0.90 mm compression reproduces the force and keeps the spring in contact.",
+        [[6.75, "This locks the beam to the settling base as if the prop were rigid. Include the extra movement of the top as the spring compresses."]]),
       decide("A downward load deflects a beam onto an initially touching elastic prop. In a linear model, the released beam compliance is positive. If only the prop stiffness increases, how does the upward prop force change?", [
           ["It decreases as the prop moves less.","Less travel occurs under a stiffer spring, but its force increases."],
           ["It stays fixed by vertical equilibrium.","The other supports can redistribute load as the redundant reaction changes."],
@@ -195,25 +219,32 @@ export default [
           text("Plane stress supplies the third principal value zero. The full ordered set is 70, 40 and 0 MPa."),
           text("The absolute maximum shear is half the largest difference, or 35 MPa, from 70 and 0."),
         ], "Restricting rotation to the original plane gives only 15 MPa and misses the governing planes."),
-      numerical("The in-plane principal stresses in a thin plate are −125 and −50 MPa, with plane stress at the point of interest. Find the absolute maximum shear stress over all planes.",
-        "Maximum shear stress", "MPa", 62.5, .005,
+      {...numerical("The in-plane principal stresses in a thin plate are −125 and −50 MPa, with plane stress at the point of interest. Find the absolute maximum shear stress over all planes.",
+        "Maximum shear stress", "MPa", 62.5, 0,
         "The absent normal stress is itself a principal value.", [
           text("The ordered principal stresses are 0, −50 and −125 MPa. Zero is the largest signed value here."),
           text("Half the spread from 0 to −125 gives 62.5 MPa."),
-        ], "The three principal pairs produce shear radii 25, 37.5 and 62.5 MPa. Only the last spans the entire range.",
-        [[37.5, "This is the in-plane maximum. The stress-free direction extends the three-dimensional range."]]),
+        ],
+        "The three principal pairs produce shear radii 25, 37.5 and 62.5 MPa. Only the last spans the entire range.",
+        [[37.5, "This is the in-plane maximum. The stress-free direction extends the three-dimensional range."]]),context:"specified limit",
+        limitFeedback:{
+          below:"There is a plane with larger shear. Include the stress-free direction when choosing the two most widely separated principal stresses.",
+          above:"This exceeds the radius of the outermost Mohr circle. Check whether you used the full principal difference in place of its half.",
+        }},
     ]
   },
   {
+    drawings:figures11,
     week:"11", anchor:1, objective:"Recover engineering shear from three normal strain readings and keep its factor of two distinct.",
     checks:[
-      reported(numerical("A small-strain rectangular rosette reports +160, +290 and −40 microstrain along 0°, +45° and +90° from positive x toward positive y. Find the signed engineering shear strain γ in microstrain.",
-        "Engineering shear", "με", 460, .05,
-        "Subtract the average of the two axial readings from the diagonal reading.", [
-          text("The axial average is (160 − 40)/2 = 60 microstrain. The +45° reading exceeds that by 230 microstrain."),
-          text("The diagonal excess equals half the engineering shear. Doubling gives γ = +460 microstrain."),
-        ], "A grid at −45° would report 60 − 230 = −170 microstrain. The difference of diagonal readings recovers +460.",
-        [[230, "The excess is the tensor shear component. Engineering shear is twice that value."]]),'length ratio'),
+      {...numerical("Three grids in a uniform small in-plane strain field read +40, +100 and −80 microstrain along 0°, +30° and +90° respectively. Positive angle runs from x toward y. Find the signed engineering shear strain γxy in microstrain.",
+        "Engineering shear", "με", 207.84609690826528, 0.05,
+        "Use the directional normal-strain formula. Weight the two axial terms by the squared direction cosines.", [
+          text("For engineering shear, the coefficient of γxy at 30° is the product of the two direction cosines.", String.raw`\varepsilon_{30}=\tfrac34\varepsilon_x+\tfrac14\varepsilon_y+\tfrac{\sqrt3}{4}\gamma_{xy}`),
+          text("The axial terms contribute 30 − 20 = 10 microstrain. The remaining 90 gives γxy = 360/√3 ≈ +207.85 microstrain."),
+        ],
+        "A grid at −30° would reverse only the shear contribution. It would read 10 − 90 = −80 microstrain.",
+        [[103.92304845413264, "That is the tensor shear component. The engineering shear is twice that value."]]),context:"length ratio"},
       decide("A rosette’s two axial grids report equal strain. Its +45° grid reads less than either axial grid. With positive angles from x toward y and small strains, what follows?", [
           ["Engineering shear is zero.","Equal axial readings make the cosine contribution vanish, leaving the diagonal reading sensitive to shear."],
           ["Engineering shear is negative.","At +45° the signed half-shear adds to the axial mean, which is above the measured value."],
@@ -225,16 +256,18 @@ export default [
     ]
   },
   {
+    drawings:figures12,
     week:"12", anchor:2, objective:"Separate hoop loading from axial membrane stress by tracing where pressure thrust is carried.",
     checks:[
-      decide("A thin circular tube contains positive gauge pressure. External ties carry all axial end-cap thrust directly between the caps. The wall is free of imposed axial strain and axial friction. Far from the ends, what membrane stresses does pressure produce in the wall?", [
-          ["Both hoop and axial tension at the usual closed-end values.","The axial thrust bypasses the wall through the ties."],
-          ["Neither hoop nor axial tension.","The ties do not balance the pressure resultant on a longitudinal split."],
-          ["Hoop tension with zero axial membrane stress.","The wall still resists diameter expansion while the ties close the axial load path."],
-        ], 2, "Cut the tube across its axis and then along its axis. Which cut includes the ties?", [
-          text("A transverse cut balances cap thrust through the ties, leaving no axial force required in the wall."),
-          text("A longitudinal split still needs circumferential wall force to balance the pressure across the projected diameter."),
-        ], "Zero axial stress can coexist with axial contraction from the hoop stress through Poisson coupling."),
+      decide("A thin circular cylinder with closed ends holds positive gauge pressure. In this loaded state external ties pull each cap inward with a total force equal to 120% of the outward pressure thrust on that cap. There is no other external support. Assume uniform membrane action away from the ends and ignore buckling. Which wall stresses result?", [
+          ["Hoop tension and axial tension.", "Axial wall tension would pull a cap inward, adding to a tie force already larger than the pressure thrust."],
+          ["Hoop compression and axial compression.", "Axial ties act along the cylinder. A longitudinal split still needs circumferential tension to balance the pressure."],
+          ["Hoop tension and axial compression.", "The wall pushes the caps outward to make up the axial imbalance. It still holds the diameter against expansion."],
+        ], 2, "Draw the forces on one end cap first. Then split the barrel along its length and ask which forces cross that cut.", [
+          text("If pressure pushes a cap out with force P, the ties pull inward with 1.20P. The wall must push outward with 0.20P, so the axial wall force is compressive."),
+          text("The ties do not oppose the pressure force on a longitudinal split. Hoop tension is still required."),
+        ],
+        "A tie force of precisely P on each cap would give zero axial membrane force. Extra tension in the ties takes the wall into compression."),
       numerical("A thin closed cylinder has mean radius 90 mm and wall thickness 1.5 mm. Internal gauge pressure is 0.80 MPa. External supports carry 25% of the end thrust and the wall carries the remainder uniformly. Using the mean-radius membrane approximation, find the axial wall stress from pressure.",
         "Axial stress", "MPa", 18, .005,
         "Divide the wall’s share of the cap thrust by the axial wall area.", [
@@ -265,6 +298,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:4, objective:"Compare elastic buckling loads using both directional stiffness and effective length.",
     checks:[
       decide("An ideal slender column can buckle in two independent planes. Plane B has four times the bending stiffness of A and twice its effective length. Both follow elastic Euler behavior. Which critical load is lower?", [
@@ -275,12 +309,12 @@ export default [
           text("Euler’s critical load scales directly with bending stiffness and inversely with the square of effective length."),
           text("The ratio B/A is 4/2² = 1. The thresholds coincide, so this comparison cannot select a unique buckling direction."),
         ], "A small change in either end restraint could separate these equal ideal loads."),
-      numerical("For an ideal slender column, the effective length in one plane is 1.50 m with bending stiffness EI = 1350 N·m². In the other principal plane, effective length is 2.00 m and EI = 2200 N·m². Find the smaller elastic Euler load. Ignore imperfections and material yielding.",
+      numerical("For an ideal slender column, the effective length in one plane is 1.50 m with bending stiffness EI = 1350 N·m². In the other principal plane, effective length is 2.00 m and EI = 2200 N·m². Estimate the smaller elastic Euler load. Ignore imperfections and material yielding.",
         "Lower critical load", "kN", .55*Math.PI**2, .005,
         "Form each ratio EI/Lₑ² before comparing the two planes.", [
           text("The first ratio is 1350/1.50² = 600 N. The second is 2200/2.00² = 550 N."),
           text("The second plane governs. Multiplying by π² gives about 5428 N, or 5.428 kN."),
-        ], "The larger EI cannot offset the longer effective length. The other plane would reach about 5.922 kN. A service load rating would also require checking the assumptions and other failure modes.",
+        ], "The other plane reaches about 5.922 kN. The smaller exact threshold is 550π² N. In the ideal linear stability test the straight state loses strict stability at equality. Rounding does not establish a permissible load.",
         [[.6*Math.PI**2, "This is the first plane’s load. The second has a larger EI but a still larger squared effective length penalty."]]),
     ]
   },

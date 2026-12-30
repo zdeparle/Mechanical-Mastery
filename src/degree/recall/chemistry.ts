@@ -1,3 +1,7 @@
+import figures03 from '../figures/returns/chemistry/03'
+import figures07 from '../figures/returns/chemistry/07'
+import figures08 from '../figures/returns/chemistry/08'
+import figures14 from '../figures/returns/chemistry/14'
 import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -44,15 +48,17 @@ export default [
     ]
   },
   {
+    drawings:figures03,
     week:"03", anchor:4, objective:"Combine equal bond dipoles as vectors using the molecular geometry.",
     checks:[
-      numerical("A bent molecule has two identical bond dipoles each 1.8 times a reference dipole magnitude D. They point from a common center toward the outer atoms, at an angle of 120° to each other. With no other contributions, find the ratio of the resultant magnitude to D.",
-        "Magnitude ratio", "", 1.8, .001,
-        "Resolve each bond along the angle bisector.", [
-          text("The angle from each bond to the bisector is 60°. Their transverse components cancel by symmetry."),
-          text("Each contributes 1.8D cos 60° = 0.9D along the bisector. The total magnitude is 1.8D, so the ratio is 1.8."),
-        ], "The resultant lies between zero for opposite directions and 3.6D for parallel directions.",
-        [[3.6, "Adding magnitudes assumes parallel bond dipoles. These two directions differ by 120°."]]),
+      numerical("In a planar dipole model two equal vectors of magnitude 2D point at +60° and −60° from +x. A third vector of magnitude 2.6D points along −x. Here D is a positive reference magnitude. What is the magnitude of the total dipole divided by D?",
+        "Relative magnitude", "", 0.6, 0.001,
+        "Combine the mirror pair first. Does the third vector reinforce their sum or oppose it?", [
+          text("The vertical parts cancel. Each of the first two vectors contributes 2D cos 60° = D along +x."),
+          text("The horizontal sum is 2D − 2.6D = −0.6D. It points left, so its magnitude divided by D is 0.6."),
+        ],
+        "If the third vector had magnitude 2D, all three would cancel. The extra 0.6D is the residual.",
+        [[-0.6, "The negative sign describes the horizontal component. A magnitude is nonnegative."]]),
       decide("Four equal bond dipoles point from a center toward the corners of a square in one plane. If only one dipole doubles in magnitude, what is the direction of the net dipole?", [
           ["Along the strengthened bond","The original four cancel. Only the added contribution survives."],
           ["Opposite the strengthened bond","The opposite bond still cancels just the original part of that dipole."],
@@ -74,25 +80,31 @@ export default [
           text("A permits 1.5/3 = 0.5 mol of reaction extent. B permits 0.8 mol, so A is limiting."),
           text("The reaction consumes 0.5 mol B. The remaining B is 0.8 − 0.5 = 0.3 mol."),
         ], "The 1.0 mol C produced equals twice the reaction extent."),
-      numerical("A conversion follows A + 3B → 4C. Begin with 0.90 mol A and 1.80 mol B. No C is initially present. What maximum amount of C can be produced with this reaction alone?",
-        "Product amount", "mol", 2.4, .001,
+      {...numerical("In an ideal closed batch the only conversion is A + 3B → 4C. Begin with 0.90 mol A and 1.80 mol B. No C is initially present. What maximum amount of C can be produced with this reaction alone?",
+        "Product amount", "mol", 2.4, 0,
         "Find how many reaction units each starting material could support.", [
           text("A permits 0.90 mol of extent. B permits 1.80/3 = 0.60 mol. The smaller amount controls."),
           text("Multiply 0.60 mol by the product coefficient four. The maximum output is 2.40 mol C."),
-        ], "Producing that amount leaves 0.30 mol A and no B. Any extra C would require more B.",
-        [[3.6, "The supply of A alone could produce 3.60 mol C, but that would demand 2.70 mol B."]]),
+        ],
+        "Producing that amount leaves 0.30 mol A and no B. Any extra C would require more B.",
+        [[3.6, "The supply of A alone could produce 3.60 mol C, but that would demand 2.70 mol B."]]),context:"specified limit",
+        limitFeedback:{
+          below:"Some of both reactants could still be consumed. Divide the available amounts by their coefficients to find the first one to run out.",
+          above:"This output would use more reactant than the batch holds. Back-calculate the required moles of B from the proposed moles of C.",
+        }},
     ]
   },
   {
     week:"05", anchor:4, objective:"Recover a gas component’s partial pressure using absolute pressure and a clearly specified composition basis.",
     checks:[
-      numerical("An ideal gas sample is at 124 kPa absolute, including 4 kPa of water vapor. Component A is 25% of the dry gas by mole. What is A’s partial pressure in the original wet sample?",
-        "Partial pressure", "kPa", 30, .01,
-        "Which gases belong in the denominator of the stated mole fraction?", [
-          text("The dry components contribute 124 − 4 = 120 kPa. For an ideal mixture their relative partial pressures equal their dry mole fractions."),
-          text("A supplies one quarter of 120 kPa, or 30 kPa."),
-        ], "A contributes slightly less than 25% of the wet pressure because water adds to the total.",
-        [[31, "This would be correct for a 25% mole fraction including water. The given fraction excludes water."]]),
+      numerical("An ideal sample contains only water vapor, argon and nitrogen at 160 kPa absolute. Argon accounts for 20% of the dry gas by mole and has partial pressure 29 kPa. Find the nitrogen partial pressure.",
+        "Nitrogen pressure", "kPa", 116, 0.01,
+        "Compare the amounts of the two dry gases. Their ratio also gives the ratio of their partial pressures.", [
+          text("The dry gas contains four times as much nitrogen as argon. Their partial pressures are in the same 80 to 20 ratio."),
+          text("The nitrogen contributes 4 × 29 = 116 kPa. The wet total would give the wrong basis for the dry fraction."),
+        ],
+        "The two dry pressures sum to 145 kPa. Water accounts for the 15 kPa difference from the full sample.",
+        [[128, "This assigns 80% of the wet pressure to nitrogen. Water vapor contributes to the wet total but is excluded from the dry basis."]]),
       decide("A rigid vessel holds two nonreacting ideal gases at fixed temperature. Extra gas B is then introduced without removing gas A. The final volume and temperature equal their starting values. How does A’s partial pressure change?", [
           ["It rises with total pressure.","The rise belongs to the additional B molecules. The amount of A is unchanged."],
           ["It falls with A’s mole fraction.","The total pressure also changes, offsetting that decrease in fraction."],
@@ -124,15 +136,17 @@ export default [
     ]
   },
   {
+    drawings:figures07,
     week:"07", anchor:3, objective:"Track sensible heating separately from energy available for a phase change.",
     checks:[
-      numerical("A 0.50 kg sample of a pure solid starts 10 K below its melting point. Its specific heat is 2 kJ/(kg·K) and latent heat of fusion is 160 kJ/kg. At constant pressure it receives 38 kJ with no loss. Assume equilibrium and no other transitions. What percentage of the original mass melts?",
-        "Melted fraction", "%", 35, .01,
-        "First reach the melting temperature.", [
-          text("The initial warming needs 0.50 × 2 × 10 = 10 kJ. The remaining 28 kJ can melt solid."),
-          text("Melting the entire sample would require 80 kJ at the melting point. The fraction melted is 28/80 = 0.35, or 35%."),
-        ], "The melted mass is 0.175 kg. Multiplying by 160 kJ/kg recovers the 28 kJ.",
-        [[47.5, "Using all 38 kJ for fusion skips the initial warming stage."]]),
+      numerical("A sealed movable-piston cell holds 0.80 kg of a pure substance at its melting temperature. Initially 20% of its mass is liquid. At fixed pressure the cell receives 52 kJ as heat and loses 12 kJ to the room. Use a latent heat of fusion of 125 kJ/kg. Assume equilibrium, no other transitions, negligible container heat capacity and only pressure–volume work. What percentage of the mass is liquid at the end?",
+        "Final liquid fraction", "%", 60, 0.01,
+        "Count liquid already present, then find how much more the net heat could melt.", [
+          text("The net heating is 52 − 12 = 40 kJ. It melts 40/125 = 0.32 kg, less than the 0.64 kg of solid available."),
+          text("Initially 0.16 kg was liquid. The final fraction is (0.16 + 0.32)/0.80 = 0.60, or 60%."),
+        ],
+        "Both phases remain, so the temperature stays fixed. The remaining 0.32 kg of solid would require another 40 kJ to melt.",
+        [[40, "This gives the share newly melted. Some liquid was present before heating began."]]),
       decide("A pure substance is part liquid and part solid in equilibrium at fixed pressure. A small amount of heat is removed, leaving both phases present. Which change follows for positive latent heat of fusion?", [
           ["The liquid fraction increases at constant temperature.","Melting would require added heat."],
           ["The solid fraction increases at constant temperature.","Freezing releases heat while both phases remain at their common transition temperature."],
@@ -144,6 +158,7 @@ export default [
     ]
   },
   {
+    drawings:figures08,
     week:"08", anchor:3, objective:"Update dissolved amount and total volume independently through withdrawal and replacement.",
     checks:[
       decide("A well-mixed tank contains a dissolved nonvolatile salt. Only solvent evaporates until the measured solution volume is three quarters of its initial value. No salt reacts or precipitates. How does the concentration in mol/L change?", [
@@ -213,7 +228,7 @@ export default [
           text("Thus s³ = 8 × 10⁻⁹ and s = 0.0020 mol/L."),
         ], "The X⁻ concentration is 0.0040 mol/L. Multiplying its square by 0.0020 recovers the stated constant.",
         [[.004, "This is the anion concentration. Each mole of dissolved salt gives two moles of that ion."]]),
-      decide("An ideal dilute solution is saturated with a 1-to-1 salt MX and contains excess solid. Add a small amount of X⁻ from a fully soluble salt at fixed temperature and negligible volume change. No complexes form. What happens as equilibrium returns?", [
+      decide("A 1-to-1 salt MX dissolves as M⁺ and X⁻ in pure water. Excess solid is present at equilibrium. Add a small amount of fully soluble NaX at fixed temperature and negligible volume change. Treat M⁺ and Na⁺ as distinct. Assume ideal dilute behavior and no other reactions. What happens as the system settles?", [
           ["More MX dissolves to restore the old ion ratio.","The equilibrium condition fixes a product, so the ion concentrations need not remain equal."],
           ["Some MX precipitates and dissolved M⁺ decreases.","The added common ion initially raises the ion product above its equilibrium value."],
           ["The original M⁺ level stays fixed because Ksp is fixed.","With more X⁻ in solution, the same product requires less M⁺."],
@@ -234,13 +249,18 @@ export default [
           text("In consistent units, ΔG° = ΔH° − TΔS°. The stated inequality makes this difference negative."),
           text("For a particular mixture ΔG = ΔG° + RT ln Q. A sufficiently large Q can reverse the sign."),
         ], "At equilibrium ΔG is zero even when ΔG° is negative."),
-      numerical("Use constant values ΔH° = +27.0 kJ/mol and ΔS° = +75.0 J/(mol·K) for a reaction from 290 to 420 K. At what temperature in that range does the standard reaction Gibbs energy vanish?",
-        "Crossover temperature", "K", 360, .01,
+      {...numerical("Use constant values ΔH° = +27.0 kJ/mol and ΔS° = +75.0 J/(mol·K) for a reaction from 290 to 420 K. At what temperature in that range does the standard reaction Gibbs energy vanish?",
+        "Crossover temperature", "K", 360, 0,
         "Convert both energy terms to the same units. At the crossing, which two terms balance?", [
           text("Setting ΔG° = ΔH° − TΔS° to zero gives TΔS° = ΔH°. The positive entropy term grows with temperature."),
           text("Use 27,000 J/mol for ΔH°. Dividing by 75.0 J/(mol·K) gives 360 K."),
-        ], "At 290 K the standard change is +5.25 kJ/mol. At 420 K it is −4.50 kJ/mol, placing the crossing inside the stated range.",
-        [[.36, "The enthalpy uses kilojoules and the entropy uses joules. Reconcile the factor of 1000 before dividing."]]),
+        ],
+        "At 290 K the standard change is +5.25 kJ/mol. At 420 K it is −4.50 kJ/mol, placing the crossing inside the stated range.",
+        [[0.36, "The enthalpy uses kilojoules and the entropy uses joules. Reconcile the factor of 1000 before dividing."]]),context:"specified limit",
+        limitFeedback:{
+          below:"At this lower temperature the standard entropy term is too small. Check that enthalpy and entropy use the same energy unit.",
+          above:"Here the standard entropy term already exceeds the enthalpy. Locate their balance on the absolute temperature scale.",
+        }},
     ]
   },
   {
@@ -264,6 +284,7 @@ export default [
     ]
   },
   {
+    drawings:figures14,
     week:"14", anchor:2, objective:"Count fractional sites in a cubic cell and use the actual material content to calculate density.",
     checks:[
       decide("A crystal repeats a cubic cell with an A atom at every corner and a B atom at every face center. All these sites are fully occupied and there are no other atoms. What is the bulk ratio of A atoms to B atoms?", [
@@ -274,13 +295,14 @@ export default [
           text("Each of the eight corner sites contributes one eighth of an A atom to a cell. Together they give one A."),
           text("Each of the six face sites contributes one half of a B atom. The cell contains three B on average for every one A."),
         ], "Count the sites of one cell with periodic boundaries. Only one corner is distinct, and the three pairs of opposite faces supply three distinct centers."),
-      numerical("A model cubic crystal has one atom at each corner and one at the body center. Its edge is 0.300 nm. Use molar mass 48.6 g/mol and 6.00 × 10²³ atoms/mol. Find the ideal density in g/cm³.",
-        "Density", "g/cm³", 6, .005,
-        "Count shared corners and convert the edge to centimeters before cubing.", [
-          text("Eight corner fractions plus the full center give two atoms. Their combined mass is 2 × 48.6/(6.00 × 10²³) = 1.62 × 10⁻²² g."),
-          text("The edge is 3.00 × 10⁻⁸ cm, giving 2.70 × 10⁻²³ cm³. Dividing mass by volume gives 6.00 g/cm³."),
-        ], "Doubling the edge at the same site count would reduce density by eight.",
-        [[3, "The center supplies one full atom, and the shared corners supply another. Both belong in the mass."]]),
+      numerical("In a model cubic crystal every corner site is occupied. There is one interior site per cell, vacant in 25% of the cells. All atoms are identical and no other sites exist. Use edge 0.250 nm, molar mass 30.0 g/mol and 6.00 × 10²³ atoms/mol. Neglect surface effects and changes of edge with occupancy. Find the bulk density in g/cm³.",
+        "Density", "g/cm³", 5.6, 0.005,
+        "Average the interior count over many cells. Fractional sharing at corners has a different cause.", [
+          text("Eight shared corners supply one atom per cell. The interior contributes another 0.75 on average, giving 1.75 atoms."),
+          text("The edge is 2.50 × 10⁻⁸ cm. Use the mass per cell and cube the edge.", String.raw`\rho=\frac{1.75(30.0)/(6.00\times10^{23})}{(2.50\times10^{-8})^3}\ \mathrm{g/cm^3}=5.60\ \mathrm{g/cm^3}`),
+        ],
+        "Four cells contain seven atoms on average. Fully occupied cells would contain eight at the same volume, giving 6.40 g/cm³.",
+        [[6.4, "That value counts an atom at every interior site. A quarter of those sites are vacant."]]),
     ]
   },
 ] satisfies RecallPair[]

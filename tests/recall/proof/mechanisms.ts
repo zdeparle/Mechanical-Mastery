@@ -27,6 +27,6 @@ export default [
     reason:"For positive growth increments s>h, the free-end relative coordinate changes by (L+s)−(L+h)=s−h>0. Neither reversal nor the sum matches."},
   {answer:Math.cbrt((600*2**3+2*100*4**3)/800), slip:Math.cbrt((8+2*64)/3), pick:2,
     reason:"The ratio of damage fractions is (2t)(n/2)P³ divided by tnP³, equal to one for nonzero speed and load."},
-  {answer:Math.sqrt(Math.sqrt(.162*20**4/.032)), slip:20*Math.sqrt(.162/.032), pick:1,
-    reason:"Only diameter changes EI under the retained conditions. A 10% diameter increase would multiply compliance by 1/1.1⁴, while the two other choices give unity."},
+  {answer:Array.from({length:25},(_,i)=>i+1).find(d=>Math.abs(44+256*(18/d)**4-125)<1e-9)!, slip:18*Math.sqrt(Math.sqrt(.300/.125)), pick:1,
+    reason:"For a circular annulus, I divided by area equals (D²+d²)/16. Here the ratios are 850/16 and 400/16 at equal area. The hollow shaft is 2.125 times as stiff in bending."},
 ] satisfies Proof[]

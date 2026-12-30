@@ -82,6 +82,9 @@ test('independent calculations cover every prerequisite, targeted error, earlier
       }
     }
     assert.equal(new Set(links).size,3,id+' '+links.join(', '))
+    for(const source of course.prerequisites){
+      assert(links.some(url=>url.startsWith('/courses/'+source+'/')),id+' needs a check from '+source)
+    }
   }
   assert.equal(subjects,courses.length)
   assert.equal(choices,3*subjects)
