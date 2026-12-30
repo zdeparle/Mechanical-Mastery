@@ -13,8 +13,8 @@ export default [
   },
   {
     week: '03',
-    rationale: 'The derivative decreases monotonically with depth. At the boundary case the temperature curve is a parabola with its vertex on the hotter face. Its height above the cooler face gives the critical difference.',
-    quantities: [[500000*.012**2/(2*6),6],[500000*.012,6000],[6*(6/.012-500000*.012/(2*6)),0]],
+    rationale: 'Integrate the linearly varying flux. At the critical contrast the hot surface supplies no heat. Each further kelvin increases the magnitude conducted from hot to cold by k/L.',
+    quantities: [[400e3*.015,6000],[6000*.015/(2*5),9],[5*12/.015-3000,1000],[5*12/.015+3000,7000],[7000-1000,6000]],
   },
   {
     week: '04',
@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'Write the incremental energy balance C times the temperature rate equals minus the sum of removal slopes times the temperature departure. Positive total slope gives an exponentially decaying perturbation.',
-    quantities: [[.5*(9-6),1.5],[90/(9-6),30],[-1.5/90,-.5/30]],
+    rationale: 'Over a square metre the heat flows of equal patches are the common temperature drop times the sum of their conductances. The thinner patch gains more than the thicker one loses.',
+    quantities: [[.6*6/.4,9],[.6*6/.3,12],[.6*6/.5,7.2],[(12+7.2)/2,9.6],[9.6/9,16/15]],
   },
   {
     week: '12',

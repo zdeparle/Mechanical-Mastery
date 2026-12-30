@@ -68,7 +68,7 @@ export default [
   {
     week: '09', reading: 1, title: 'Directional shrinkage from a density change',
     question: 'A rectangular compact densifies at fixed solid mass and composition. Its longitudinal and transverse length ratios are known. Can the thickness ratio be recovered without assuming isotropic shrinkage?',
-    answer: 'Yes. Solid volume stays constant. Relative density times bulk volume is therefore constant. Divide the implied bulk volume ratio by the product of the measured in-plane ratios.',
+    answer: 'Only if you also know the bulk volume ratio, for example from the two relative densities. Divide that ratio by the two in-plane ratios. Knowing only that density rises leaves the thickness ratio undetermined.',
     math: String.raw`\frac{t_f}{t_i}=\frac{q_i}{q_f}\frac1{\lambda_x\lambda_y}`,
     conditions: 'Take q as relative density at states i and f. Each λ is final length divided by initial length. Assume unchanged fully dense material density and a rectangular prism at both stages, with no designed voids or separate binder loss.',
     check: 'Relative density rises from 0.68 to 0.85. If measured length ratios are 0.98 and 0.94, the thickness ratio must be about 0.8684. The product of all three ratios gives the required volume ratio 0.80.',
@@ -82,12 +82,12 @@ export default [
     check: 'For path stiffnesses 4 and 8 kN/mm and total force 0.6 kN, common displacement is 0.05 mm. With 100 mm² per joint, the mean shear stresses are 2 and 4 MPa.',
   },
   {
-    week: '11', reading: 1, title: 'Two side locators and one missed rotation',
-    question: 'In a fixture, two side locators have parallel normals and sit one above the other at the same station. A base already constrains height, roll and pitch. Why might yaw remain free?',
-    answer: 'After the base constraints act, each side reading combines lateral translation with yaw times longitudinal position. Equal longitudinal positions duplicate that equation. Height separation alone adds no yaw information.',
-    math: String.raw`d_i=u_y+x_i\psi,\qquad d_2-d_1=(x_2-x_1)\psi`,
-    conditions: 'Take the side normal along +y, longitudinal position x and small yaw ψ about vertical +z. The lateral displacement at each contact is dᵢ. Keep rigid, frictionless contacts seated. No other stop is assumed to resist yaw.',
-    check: 'With stations 120 mm apart, a yaw of 0.25 mrad creates 0.030 mm differential displacement. At equal stations both readings shift together and their difference is zero.',
+    week: '11', reading: 1, title: 'A straight edge against three side stops',
+    question: 'A rigid straight edge must seat against side stops at x = 0, 40 and 120 mm. Their lateral offsets are +2, +11 and +8 µm in order. Can translation and yaw seat all three without deformation?',
+    answer: 'No. A straight edge has to interpolate linearly between the outer contacts. At one third of the span their line gives +4 µm. The middle stop stands 7 µm beyond that line. No rigid adjustment removes this mismatch.',
+    math: String.raw`y(40)=2+\frac{40}{120}(8-2)=4\ \mathrm{\mu m},\qquad 11-4=7\ \mathrm{\mu m}`,
+    conditions: 'Use three point contacts on the same side at exact longitudinal stations. Measure all offsets toward the part from one reference line. The edge can move in its own plane. Ignore compliance and other constraints.',
+    check: 'Instead seat the two stops at 40 and 120 mm. Their line rises by 1.5 µm when extended back to x = 0. It passes that station at +12.5 µm, leaving 10.5 µm to the first stop.',
   },
   {
     week: '12', reading: 3, title: 'The centering penalty in process capability',
@@ -102,7 +102,7 @@ export default [
     question: 'A cell’s eventual rejects spend longer inside than its accepted units. Why can their share of average inventory exceed their share of departures?',
     answer: 'Each unit contributes time to inventory. Multiply each exit rate by its own mean residence time before forming the inventory fraction. The slow class can account for substantial work in process even at a low exit rate.',
     math: String.raw`f_s=\frac{\lambda_s W_s}{\lambda_s W_s+\lambda_g W_g}`,
-    conditions: 'Classify each entering unit by eventual exit as scrap s or accepted g. Use positive long-run departure rates λ and finite mean residence times W across common boundaries. The fraction fₛ is a ratio of time-averaged inventories.',
+    conditions: 'Use stable flow through common boundaries. Classify units by eventual exit as scrap s or accepted g, with positive long-run departure rates λ and finite mean residence times W. The fraction fₛ is a ratio of time-averaged inventories.',
     check: 'Suppose rejects are 10% of departures and average 27 minutes inside, compared with 9 minutes for accepted units. Of 100 departures, 10 rejects contribute 270 of 1,080 unit-minutes, or 25%.',
   },
   {

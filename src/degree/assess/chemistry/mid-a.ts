@@ -168,7 +168,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A closed model system releases 2.60 kJ as heat while its volume shrinks from 4.2 to 1.2 L under constant external pressure of 150 kPa. There is no other work. Find the change in internal energy of the system.',
+      prompt:'A closed model system releases 2.60 kJ as heat while its volume shrinks from 4.2 to 1.2 L under constant external pressure of 150 kPa. There is no other work. Neglect changes in the kinetic and potential energy of the system as a whole. Find its change in internal energy.',
       label:'Internal-energy change', unit:'kJ', value:-2.15, abs:0.004,
       slips:[
         {value:-3.05,feedback:'Compression transfers work into the system. It offsets part of the heat loss.'},
@@ -183,7 +183,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A phase-change block of mass 0.60 kg starts as liquid at 333 K. At constant pressure it freezes at 313 K with latent heat 120 kJ/kg. Use constant heat capacities 2.50 kJ/(kg·K) in the liquid and 1.50 kJ/(kg·K) in the solid. In an equilibrium cooling calculation exactly 111 kJ leaves the block. Find its final temperature.',
+      prompt:'A 0.60 kg block starts as liquid at 333 K. At constant pressure it freezes at 313 K with latent heat 120 kJ/kg. Use constant heat capacities 2.50 kJ/(kg·K) in the liquid and 1.50 kJ/(kg·K) in the solid. The block releases 111 kJ as heat during equilibrium cooling. Only pressure–volume work occurs. Find the final temperature.',
       label:'Final temperature', unit:'K', value:303, abs:0.18,
       slips:[
         {value:313,feedback:'Check whether the withdrawn energy exceeds the sum required to cool to freezing and finish freezing.'},

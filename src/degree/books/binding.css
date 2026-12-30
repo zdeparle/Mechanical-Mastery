@@ -144,6 +144,9 @@ main[data-volume] .exam-stem{display:grid;gap:.61em;font:clamp(1.1rem,1.54vw,1.3
 main[data-volume] .exam-stem p{max-width:64ch;font:inherit;overflow-wrap:anywhere;text-wrap:pretty}
 main[data-volume] :is(.exam-stem,.reader,.static-course) .quantity,.study-print .quantity{white-space:nowrap}
 main[data-volume] .reader .exam-stem{font-size:1.14rem}
+main[data-volume] .static-course .review-lead{
+  font:clamp(1.14rem,1.48vw,1.36rem)/1.5 var(--body);max-width:62ch;text-wrap:pretty;overflow-wrap:anywhere
+}
 main[data-volume] .degree .paper-index{align-self:start;min-width:0;border-top:3px solid var(--print);padding-top:1rem}
 main[data-volume] .degree .paper-index .marker-grid{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:.16rem 0 .4rem;gap:.4rem

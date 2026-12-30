@@ -1,0 +1,332 @@
+import type {Assessment} from '../../types'
+
+export default {
+  id:'final-b', title:'Physics I · Cumulative final B', minutes:160,
+  description:'Use a fixed laboratory frame unless another frame is named. Keep the geometry, signs and system boundary on your scratch paper. Use a scientific calculator and report numerical results with units.',
+  questions:[
+    {week:'08',task:{
+      kind:'number',
+      prompt:'A uniform annular disk of mass 2.00 kg rotates about its fixed symmetry axis. Its inner and outer radii are 0.100 m and 0.300 m. Starting at +4.00 rad/s, the disk turns through 6.00 rad under the indicated net torque. Find the final angular speed. The angle is counted from the start of the drive program.',
+      math:String.raw`\tau(\theta)=0.800\left(1-\frac{\theta}{6.00}\right)\,\mathrm{N\,m},\qquad 0\le\theta\le6.00`,
+      label:'Angular speed', unit:'rad/s', value:8, abs:0.012,
+      slips:[
+        {value:Math.sqrt(112),feedback:'Holding the initial torque over all six radians doubles the work.'},
+        {value:Math.sqrt(48),feedback:'This accounts for the added rotational work alone. The disk is already spinning.'},
+      ],
+      hint:'The torque is specified against angle. Integrate its work before using the rotational kinetic energy.',
+      solution:[
+        {text:'The annulus contains no material inside the inner radius. Uniform area density gives a mean squared radius halfway between the two squared radii.',math:String.raw`I=\frac M2(R_o^2+R_i^2)=0.100\,\mathrm{kg\,m^2}`},
+        {text:'The work is the triangular area under the torque–angle record.',math:String.raw`W=\int_0^6\tau\,d\theta=\tfrac12(6)(0.800)=2.40\,\mathrm J`},
+        {text:'The initial energy is 0.800 J. The final energy is 3.20 J.',math:String.raw`\omega_f=\sqrt{\omega_0^2+2W/I}=8.00\,\mathrm{rad/s}`},
+      ],
+      check:'The kinetic energy quadruples. With the inertia fixed, the angular speed doubles.',
+    }},
+    {week:'10',task:{
+      kind:'choice',
+      prompt:'A temporary horizontal platform is supported from below at x = 0 and 3.00 m. Both contacts can push up only. The platform’s 240 N weight acts at x = 1.50 m. A test load P acts downward at x = 4.50 m. As the test load increases slowly from zero, what happens at the boundary of static support? Ignore horizontal loads.',
+      correct:3,
+      options:[
+        {text:'The left support unloads at P = 120 N.',feedback:'The platform weight acts halfway between the supports. Compare its moment arm against that of P about the right support.'},
+        {text:'The right support unloads at P = 240 N.',feedback:'An overhanging downward force increases the reaction at the adjacent support.'},
+        {text:'Both reactions increase without unloading.',feedback:'A positive sum can hide a negative individual reaction. A simple seat cannot pull the platform down.'},
+        {text:'The left support unloads at P = 240 N.',feedback:'Moments about the right support balance at equal loads with equal lever arms.'},
+      ],
+      hint:'At impending loss of contact, remove the reaction that would have to become tensile. Take moments around the contact that remains loaded.',
+      solution:[
+        {text:'The weight and the test load lie on opposite sides of the right support at equal distances. Let A be the upward left reaction.',math:String.raw`1.50(240)-1.50P-3A=0,\qquad A=\frac{240-P}{2}`},
+        {text:'At 240 N the left support just unloads. Above that value equilibrium would require A to be negative. The platform can tip about the right support.'},
+      ],
+      check:'At the threshold the right support carries 480 N upward. Its moment about the left support balances both downward loads.',
+    }},
+    {week:'01',task:{
+      kind:'number',
+      prompt:'A motion controller specifies acceleration as a function of position. The mover passes x = 0 at +4.00 m/s. Find its signed velocity the first time it reaches x = 2.00 m, assuming it follows the law exactly.',
+      math:String.raw`a(x)=-(1.50\,\mathrm{s^{-2}})x`,
+      label:'Velocity', unit:'m/s', value:Math.sqrt(10), abs:0.005,
+      slips:[
+        {value:2,feedback:'This uses the final acceleration as a constant throughout the travel. The acceleration begins at zero.'},
+        {value:-Math.sqrt(10),feedback:'The mover reaches this coordinate twice in a cycle. Which direction corresponds to the first crossing?'},
+      ],
+      hint:'Apply the chain rule to write dv/dt in terms of dv/dx. Use the initial velocity to choose a branch.',
+      solution:[
+        {text:'While the position increases, use v dv/dx for the acceleration.',math:String.raw`\int_4^v u\,du=\int_0^2-1.50x\,dx=-3\,\mathrm{m^2/s^2}`},
+        {text:'The speed squared is ten. No stop occurs before this crossing because the squared speed remains positive on the whole interval.',math:String.raw`v^2=16-1.50(2)^2=10,\qquad v=+\sqrt{10}\,\mathrm{m/s}`},
+      ],
+      check:'The first turning point is at x = 4/√1.5 m, beyond the specified coordinate. An incoming negative velocity would describe a later crossing.',
+    }},
+    {week:'11',task:{
+      kind:'choice',
+      prompt:'Two isolated stars with masses m and 2m move on circular orbits about their common center of mass. Their separation stays constant. Which comparison of the lighter star with the heavier star is correct? Treat each as a point mass.',
+      correct:2,
+      options:[
+        {text:'Twice the orbital radius, the same speed and twice the period.',feedback:'The line joining the stars rotates as one line. Different periods would change the separation.'},
+        {text:'Half the orbital radius, half the speed and the same period.',feedback:'The lighter mass must be farther from the common center to balance the mass-weighted positions.'},
+        {text:'Twice the orbital radius, twice the speed and the same period.',feedback:'The center-of-mass condition gives the radius ratio. A common angular speed then gives the same speed ratio.'},
+        {text:'Twice the orbital radius, twice the speed and half the period.',feedback:'Its path is twice as long as well. Compare circumference divided by speed.'},
+      ],
+      hint:'Write the equation locating the center of mass. The two stars stay on opposite ends of a rotating line.',
+      solution:[
+        {text:'Taking distances from the common center gives the radius ratio.',math:String.raw`m r_1=2m r_2\quad\Rightarrow\quad r_1=2r_2`},
+        {text:'Both stars complete a revolution together. Radius and speed are proportional at fixed angular speed.',math:String.raw`\frac{v_1}{v_2}=\frac{\omega r_1}{\omega r_2}=2,\qquad T_1=T_2`},
+      ],
+      check:'The force magnitudes mω²r₁ and 2mω²r₂ match. This agrees with the mutual gravitational force pair.',
+    }},
+    {week:'09',task:{
+      kind:'number',
+      prompt:'A rigid wheel rolls without slipping up a stationary ramp. Its center enters at 3.00 m/s and gains 0.700 m of height before it momentarily stops. Neglect rolling resistance and other losses. Take g = 10.0 m/s². Infer the dimensionless inertia factor about the center.',
+      math:String.raw`\beta=\frac{I_{\rm cm}}{mR^2}`,
+      label:'Inertia factor', unit:'', value:5/9, abs:0.0008,
+      slips:[
+        {value:14/9,feedback:'The full energy factor includes translational motion. Remove its contribution before reporting β.'},
+        {value:5/14,feedback:'This gives the fraction of total kinetic energy stored in rotation. The definition compares I with mR².'},
+      ],
+      hint:'Pure rolling fixes the angular speed from the center speed. Compare the total initial kinetic energy with the gravitational energy increase.',
+      solution:[
+        {text:'The contact point is at rest relative to the ramp. Static friction transfers no energy through that contact.',math:String.raw`mgh=\tfrac12mv^2+\tfrac12I_{\rm cm}(v/R)^2=\tfrac12mv^2(1+\beta)`},
+        {text:'Divide out the translational kinetic energy and isolate β.',math:String.raw`\beta=\frac{2gh}{v^2}-1=\frac{14}9-1=\frac59`},
+      ],
+      check:'For the same entry speed a uniform disk would climb 0.675 m and a thin hoop 0.900 m. The measured rise falls between them.',
+    }},
+    {week:'12',task:{
+      kind:'number',
+      prompt:'A 2.00 kg mass on a horizontal spring of stiffness 128 N/m is 30.0 mm to the right of equilibrium and moving left at 0.100 m/s. A brief rightward impulse of 0.840 N·s acts before the position changes appreciably. Find the amplitude of the ensuing undamped oscillation.',
+      label:'Amplitude', unit:'mm', value:50, abs:0.06,
+      slips:[
+        {value:40,feedback:'This is the oscillation amplitude from the new speed alone. The spring is already displaced.'},
+        {value:Math.hypot(30,65),feedback:'The incoming velocity points left. Include its negative sign in the impulse balance.'},
+      ],
+      hint:'Treat the impulse as a change of momentum at essentially fixed position. Then use conservation of mechanical energy in the free motion.',
+      solution:[
+        {text:'With right positive, the post-impulse velocity and natural angular frequency are',math:String.raw`v^+=-0.100+\frac{0.840}{2}=0.320\,\mathrm{m/s},\qquad \omega_n=\sqrt{128/2}=8\,\mathrm{rad/s}`},
+        {text:'The peak spring energy equals the sum of kinetic and spring energies just after impact.',math:String.raw`A=\sqrt{x_0^2+(v^+/\omega_n)^2}=\sqrt{0.030^2+0.040^2}=0.050\,\mathrm m`},
+        {text:'The oscillation amplitude is 50.0 mm.'},
+      ],
+      check:'At the turning point the spring holds 0.160 J. The initial post-impact kinetic and spring energies are 0.1024 J and 0.0576 J, respectively.',
+    }},
+    {week:'02',task:{
+      kind:'number',
+      prompt:'A ball leaves the foot of a long straight incline with a horizontal velocity of 10.0 m/s and upward velocity of 20.0 m/s. The incline rises 1 m for every 2 m of horizontal advance. Ignoring air resistance, how far along the incline from launch does the ball first land? Use g = 10.0 m/s².',
+      label:'Distance along incline', unit:'m', value:15*Math.sqrt(5), abs:0.05,
+      slips:[
+        {value:30,feedback:'The trajectory meets the slope at this horizontal coordinate. Measure distance along the incline.'},
+        {value:40,feedback:'This is the horizontal range for a return to launch height. The inclined surface intercepts the ball earlier.'},
+      ],
+      hint:'Use the incline equation as the landing condition. One mathematical root represents launch itself.',
+      solution:[
+        {text:'In SI coordinates the projectile and slope have the following heights.',math:String.raw`x=10t,\qquad y=20t-5t^2,\qquad y_{\rm slope}=x/2`},
+        {text:'Solve for the nonzero intersection and recover both coordinates.',math:String.raw`5t(3-t)=0,\qquad (x,y)=(30,15)\,\mathrm m`},
+        {text:'Use the straight sloped distance between the launch point and the impact point.',math:String.raw`s=\sqrt{30^2+15^2}=15\sqrt5\,\mathrm m`},
+      ],
+      check:'The vertical impact velocity is −10 m/s. The ball is descending while the slope rises, and it has stayed above the incline for 0 < t < 3 s.',
+    }},
+    {week:'13',task:{
+      kind:'choice',
+      prompt:'An isolated upward displacement pulse travels along a uniform taut string toward a rigidly clamped end. Assume small slopes and no losses. Which reflected pulse enforces the boundary condition?',
+      correct:1,
+      options:[
+        {text:'An upright pulse returns at the incident speed.',feedback:'An upright reflected pulse adds to the incident displacement at the end. The clamp requires zero displacement.'},
+        {text:'An inverted pulse returns at the incident speed.',feedback:'At the clamp the two instantaneous transverse displacements must cancel. String tension and density still determine speed.'},
+        {text:'An inverted pulse returns at twice the incident speed.',feedback:'Superposition can change the instantaneous slope at the end. It does not double the medium’s wave speed.'},
+        {text:'The pulse ends at the clamp without a returning wave.',feedback:'An immovable ideal clamp can exert a force, but its point of application has zero velocity.'},
+      ],
+      hint:'Write the displacement at the end as the sum of the two traveling contributions. What must that sum equal at every instant?',
+      solution:[
+        {text:'At the fixed coordinate L the transverse displacement is constrained to zero.',math:String.raw`y_i(L,t)+y_r(L,t)=0\quad\Longrightarrow\quad y_r(L,t)=-y_i(L,t)`},
+        {text:'The reflected wave travels away from the end through the same material, with the same tension and linear mass density.',math:String.raw`|c_r|=|c_i|=\sqrt{T/\mu}`},
+      ],
+      check:'Force at a stationary clamp does no work. In the lossless model the full pulse energy therefore returns along the string.',
+    }},
+    {week:'03',task:{
+      kind:'number',
+      prompt:'A uniform flexible chain of mass 8.00 kg lies partly on a smooth horizontal table. One quarter of its length hangs vertically over a smooth guide of negligible radius. It is released from rest. Use g = 9.80 m/s². Find the tension just before the chain passes over the edge at the instant of release. Neglect extension and the mass located in the bend.',
+      label:'Tension', unit:'N', value:14.7, abs:0.02,
+      slips:[
+        {value:19.6,feedback:'This is the weight of the hanging portion. The hanging links accelerate downward.'},
+        {value:4.9,feedback:'This is the net force on the hanging portion. The tension lies between its weight and the net force.'},
+      ],
+      hint:'Resolve each straight segment along its own motion. At the release instant no links carry momentum through the edge, and both parts share the same tangential acceleration.',
+      solution:[
+        {text:'The hanging mass is 2 kg. The table supports the remaining 6 kg. Tension has a common magnitude across the ideal bend.',math:String.raw`T=6a,\qquad 2g-T=2a`},
+        {text:'Add the equations, then use the horizontal portion to find the tension.',math:String.raw`a=\frac{2g}{8}=2.45\,\mathrm{m/s^2},\qquad T=6(2.45)=14.7\,\mathrm N`},
+      ],
+      check:'The hanging portion has net force 19.6 − 14.7 = 4.9 N. Dividing by 2 kg gives the same 2.45 m/s² acceleration.',
+    }},
+    {week:'14',task:{
+      kind:'number',
+      prompt:'A tone source moves along a straight line through still air at a constant subsonic speed. A stationary microphone directly ahead measures 720 Hz on approach and 600 Hz as the source recedes along the same line. The emitted tone stays constant. With sound speed 330 m/s, find the source speed.',
+      label:'Source speed', unit:'m/s', value:30, abs:0.04,
+      slips:[
+        {value:60,feedback:'The frequency shift occurs on both approach and departure. Eliminate the common emitted frequency using the ratio of the readings.'},
+        {value:55,feedback:'Using 600 Hz as the emitted frequency ignores the shift on departure. Combine both shifted readings.'},
+      ],
+      hint:'For a moving source the wavelength changes in front and behind. Divide the two observed frequencies to remove the unknown source frequency.',
+      solution:[
+        {text:'During one emission period each crest advances by c/f₀ while the source advances by u/f₀. The spacing shrinks ahead and grows behind. The stationary microphone sees each spacing pass at sound speed c.',math:String.raw`\lambda_{\rm ahead}=\frac{c-u}{f_0},\qquad\lambda_{\rm behind}=\frac{c+u}{f_0},\quad f_{\rm heard}=\frac c\lambda`},
+        {text:'Let u denote the source speed and c the sound speed. The received frequencies have opposite signs of u in the denominators.',math:String.raw`\frac{720}{600}=\frac{f_0c/(c-u)}{f_0c/(c+u)}=\frac{c+u}{c-u}`},
+        {text:'Solve for the speed in terms of the sum and difference of the measurements.',math:String.raw`u=c\frac{720-600}{720+600}=330\frac{120}{1320}=30\,\mathrm{m/s}`},
+      ],
+      check:'Both branches give an emitted frequency of about 654.55 Hz. This lies between the two observed frequencies.',
+    }},
+    {week:'04',task:{
+      kind:'number',
+      prompt:'A 10.0 kg block is pressed against a vertical wall by a force aimed 30° above horizontal toward the wall. The static friction coefficient is 0.400. Treat the block as a particle. What is the smallest applied force magnitude that can keep it at rest? Use g = 9.80 m/s².',
+      label:'Applied force', unit:'N', value:98/(.5+.4*Math.cos(Math.PI/6)), abs:0.15,
+      slips:[
+        {value:196,feedback:'The vertical component alone would support the weight at this setting. Upward friction can share the load.'},
+        {value:98/.9,feedback:'The normal force is only the horizontal component of the applied push. Use that component in the friction limit.'},
+      ],
+      hint:'At the smallest possible push the block is about to slip downward. Combine the upward push component with the largest available upward friction.',
+      solution:[
+        {text:'Horizontal balance sets the wall reaction. The friction at the lower threshold points upward.',math:String.raw`N=F\cos30^\circ,\qquad F\sin30^\circ+\mu_s N=mg`},
+        {text:'Eliminate N and solve for the force magnitude.',math:String.raw`F_{\min}=\frac{98}{\sin30^\circ+0.400\cos30^\circ}\approx115.8\,\mathrm N`},
+      ],
+      check:'At this setting the vertical component is about 57.9 N and friction supplies about 40.1 N. Together they support 98 N.',
+    }},
+    {week:'08',task:{
+      kind:'choice',
+      prompt:'A wheel turns counterclockwise about a fixed horizontal axle as viewed from its end. Its angular speed is 6 rad/s and is decreasing at 4 rad/s². A mark is at the rightmost point of the rim, 0.250 m from the axis. Which acceleration vector describes the mark? Use right and up as positive directions in the wheel’s plane.',
+      correct:0,
+      options:[
+        {text:'(−9, −1) m/s²',feedback:'The inward component points left. The tangential acceleration opposes the upward velocity.'},
+        {text:'(−9, +1) m/s²',feedback:'The tangential velocity points up at this instant. Slowing requires tangential acceleration in the opposite direction.'},
+        {text:'(0, −1) m/s²',feedback:'Tangential slowing does not remove the inward acceleration required to turn the velocity vector.'},
+        {text:'(9, −1) m/s²',feedback:'The fixed axle keeps the mark on a circle. Its radial acceleration must point toward the axle.'},
+      ],
+      hint:'Resolve acceleration along the radius and the tangent. Use angular speed for curvature and angular acceleration for the tangential part.',
+      solution:[
+        {text:'At the rightmost point, inward is left. The radial acceleration magnitude is angular speed squared times radius.',math:String.raw`a_x=-\omega^2R=-6^2(0.250)=-9\,\mathrm{m/s^2}`},
+        {text:'At that point positive rotation carries the mark upward. The angular acceleration is negative.',math:String.raw`a_y=\alpha R=-4(0.250)=-1\,\mathrm{m/s^2}`},
+      ],
+      check:'The velocity is vertical and upward. Its dot product with the acceleration is negative, consistent with a decrease in speed.',
+    }},
+    {week:'05',task:{
+      kind:'number',
+      prompt:'A winch lifts a 20.0 kg load slowly through 8.00 m. A uniform cable of mass 0.500 kg/m hangs vertically between the load and a fixed-height drum. The hanging length shrinks from 12.0 to 4.00 m. Cable wound onto the drum stays at drum height. Neglect friction, cable stretch and changes in kinetic energy. Take g = 9.80 m/s². Find the work supplied.',
+      label:'Work', unit:'J', value:1881.6, abs:2,
+      slips:[
+        {value:1568,feedback:'This lifts only the payload. The hanging cable also gains gravitational energy.'},
+        {value:2038.4,feedback:'The entire initial hanging length contributes to the lift force only at the beginning. That length decreases during winding.'},
+      ],
+      hint:'Use the distance the payload has risen as the integration variable. At each position, how much cable is still below the drum?',
+      solution:[
+        {text:'After rising x meters, the hanging cable has mass 0.500(12 − x) kg. The drive balances the total hanging weight.',math:String.raw`F(x)=9.80[20+0.500(12-x)]\,\mathrm N`},
+        {text:'Integrate over the lift distance.',math:String.raw`W=9.80\left[26x-\frac{x^2}{4}\right]_0^8=1881.6\,\mathrm J`},
+      ],
+      check:'Initially the cable is 6 kg with its center 6 m below the drum. Finally 2 kg remains at a mean depth of 2 m. The cable energy rise is 313.6 J, in addition to the payload’s 1568 J.',
+    }},
+    {week:'09',task:{
+      kind:'choice',
+      prompt:'A puck on a horizontal frictionless table is tied to a light string through a fixed hole. The string is pulled downward, reducing the puck’s radius while it moves. The tension is positive, and the puck has an inward radial velocity. Which statement holds for the puck alone about the vertical axis through the hole?',
+      correct:1,
+      options:[
+        {text:'Angular momentum stays constant. Kinetic energy stays constant.',feedback:'The inward force has a component along the instantaneous velocity while the radius decreases.'},
+        {text:'Angular momentum stays constant. Kinetic energy increases.',feedback:'Tension has zero moment about the hole and positive power during inward motion.'},
+        {text:'Angular momentum increases. Kinetic energy increases.',feedback:'The radius also decreases. A central force supplies no torque about the hole.'},
+        {text:'Angular momentum stays constant. Kinetic energy decreases.',feedback:'The stated radial motion is inward. Tension and the radial component of velocity have the same direction.'},
+      ],
+      hint:'Compare the cross product used for torque with the dot product used for power. The puck is changing radius.',
+      solution:[
+        {text:'Tension lies along the position vector toward the hole. The other forces have no axial torque.',math:String.raw`\tau_z=0\quad\Longrightarrow\quad L_z=mr^2\dot\theta=\text{constant}`},
+        {text:'With outward positive the radial velocity is negative. Tension therefore supplies positive power.',math:String.raw`\dot K=\mathbf T\cdot\mathbf v=-T\dot r>0`},
+      ],
+      check:'If the string length were held fixed, radial velocity would vanish. The tension would then supply neither axial torque nor power.',
+    }},
+    {week:'11',task:{
+      kind:'number',
+      prompt:'A probe departs radially from the surface of an airless, nonrotating spherical moon. After the initial push the only force is lunar gravity. The moon has radius 1200 km and gravitational parameter 5.40 × 10¹² m³/s². What launch speed leaves the probe with a limiting speed of 1.50 km/s at infinity?',
+      label:'Launch speed', unit:'m/s', value:Math.sqrt(1500**2+9e6), abs:4,
+      slips:[
+        {value:3000,feedback:'This launch speed would leave zero limiting speed at infinity. The probe must retain kinetic energy there.'},
+        {value:4500,feedback:'Escape and residual speeds enter the energy equation as squares. Adding the speed magnitudes overestimates the required energy.'},
+      ],
+      hint:'Take the gravitational potential to vanish at infinity. Preserve the final kinetic energy in the balance.',
+      solution:[
+        {text:'Divide the conservative energy equation by the constant probe mass.',math:String.raw`\frac12v_0^2-\frac\mu R=\frac12v_\infty^2`},
+        {text:'Use 1.20 × 10⁶ m for the radius and 1500 m/s for the limiting speed.',math:String.raw`v_0=\sqrt{1500^2+2\frac{5.40\times10^{12}}{1.20\times10^6}}\approx3354\,\mathrm{m/s}`},
+      ],
+      check:'The launch energy per kilogram is 5.625 MJ/kg. Removing 4.500 MJ/kg to escape leaves 1.125 MJ/kg, exactly the stated residual kinetic energy.',
+    }},
+    {week:'10',task:{
+      kind:'number',
+      prompt:'Two vertical wires hang from fixed supports at one height. Their equal unloaded lengths place a rigid bar horizontally before strain. The left and right wire stiffnesses are 6.00 and 4.00 MN/m. The bar spans 2.00 m between the wires and weighs 100 N at midspan. Where should a 400 N carriage sit so the loaded bar stays horizontal in static equilibrium? Treat the wires as massless linear springs. Measure from the left end.',
+      label:'Carriage position', unit:'m', value:0.75, abs:0.002,
+      slips:[
+        {value:1,feedback:'At midspan the reactions would match. Check whether equal force stretches these unequal wires by the same amount.'},
+        {value:1.25,feedback:'The stiffer wire needs the larger force for the same stretch. Check which end you measured from.'},
+      ],
+      hint:'Use the condition on the two end heights before balancing moments.',
+      solution:[
+        {text:'A horizontal bar requires equal extension. The common extension follows from vertical force balance.',math:String.raw`\delta=\frac{100+400}{6.00\times10^6+4.00\times10^6}=50.0\ \mathrm{\mu m}`},
+        {text:'The right wire carries 200 N. Take moments about the left end using the carriage coordinate x.',math:String.raw`200(2)-100(1)-400x=0\quad\Rightarrow\quad x=0.750\ \mathrm m`},
+      ],
+      check:'The carriage sits closer to the stiffer wire. Its 300 N reaction stretches that wire by the same 50 μm.',
+    }},
+    {week:'13',task:{
+      kind:'number',
+      prompt:'A small transverse sinusoidal wave travels in one direction along a uniform string. The tension is 100 N, the linear mass density is 0.0100 kg/m, the frequency is 25.0 Hz and the displacement amplitude is 4.00 mm. How much total wave energy does a piece of string one wavelength long contain?',
+      label:'Wave energy', unit:'J', value:0.5*0.04*(2*Math.PI*25*.004)**2, abs:0.00001,
+      slips:[
+        {value:0.25*0.04*(2*Math.PI*25*.004)**2,feedback:'That gives the kinetic energy alone. Include the energy stored in the stretched string.'},
+        {value:0.0002,feedback:'Displacement amplitude times frequency in hertz omits the angular factor in the particle speed.'},
+      ],
+      hint:'Find the length containing one cycle. Average both kinetic and elastic energy over that length.',
+      solution:[
+        {text:'The tension and mass per length set the wave speed. The period sets the length of one cycle.',math:String.raw`c=\sqrt{T/\mu}=100\ \mathrm{m/s},\qquad \lambda=c/f=4.00\ \mathrm m`},
+        {text:'Particle speeds have amplitude ωA. The average of the squared sinusoid is one half. A traveling wave stores as much elastic as kinetic energy.',math:String.raw`E=2\left[\tfrac14\mu\lambda (2\pi f A)^2\right]=0.0078957\ \mathrm J`},
+      ],
+      check:'The mean energy flux should replenish the energy in one wavelength every period. Here the implied power is about 0.197 W.',
+    }},
+    {week:'07',task:{
+      kind:'choice',
+      prompt:'A shell in free flight splits explosively into several pieces. Ignore air resistance, assume uniform gravity and include all expelled mass in the system. Until any fragment hits the ground, which prediction follows without knowing the details of the explosion?',
+      correct:3,
+      options:[
+        {text:'The system’s total momentum vector stays fixed throughout the flight.',feedback:'Gravity supplies a vertical impulse over any finite stretch of the flight.'},
+        {text:'The center of mass accelerates more rapidly as the pieces separate.',feedback:'In a uniform field each kilogram receives the same gravitational acceleration.'},
+        {text:'The sum of the fragments’ kinetic energies is unchanged by the explosion.',feedback:'Chemical energy can become energy of motion relative to the center of mass.'},
+        {text:'The center of mass traces the path that the intact shell would have followed.',feedback:'All internal impulses cancel in the total momentum balance. The external force remains the total weight.'},
+      ],
+      hint:'Draw a boundary around every fragment and keep track of which impulses cross it.',
+      solution:[
+        {text:'The gravitational force adds over every fragment. The internal forces have zero sum.',math:String.raw`M\ddot{\mathbf r}_{\mathrm{cm}}=\sum_i m_i\mathbf g=M\mathbf g`},
+        {text:'The explosion leaves the center of mass position and velocity continuous in the impulse limit. With the same acceleration thereafter, its motion matches the intact trajectory.'},
+      ],
+      check:'At first contact, a ground reaction supplies another external force and can bend the center of mass path away from free fall.',
+    }},
+    {week:'12',task:{
+      kind:'choice',
+      prompt:'An undamped cart on a horizontal linear spring starts at rest at its unloaded equilibrium. A constant force of magnitude F > 0 is switched on abruptly and then switched off. One trial lasts half the natural period, the other exactly one period. What are the free oscillation amplitudes after removal? Let k denote spring stiffness.',
+      correct:0,
+      options:[
+        {text:'Half a period gives 2F/k. One period gives zero.',feedback:'The motion is symmetric about the forced equilibrium until removal. The two switch times select opposite turning points.'},
+        {text:'Half a period gives F/k. One period gives 2F/k.',feedback:'F/k is a static shift. Track both velocity and position when the load is removed.'},
+        {text:'Half a period gives F/k. One period gives F/k.',feedback:'A sudden load excites motion about the displaced equilibrium, so its duration matters.'},
+        {text:'Half a period gives zero. One period gives 2F/k.',feedback:'At half a period the cart is on the opposite side of its shifted equilibrium from where it began.'},
+      ],
+      hint:'While the force acts, measure displacement relative to the new equilibrium. Locate each turning point in the original coordinate.',
+      solution:[
+        {text:'The load shifts equilibrium by F/k and leaves the frequency unchanged. Apply the initial conditions at switch-on.',math:String.raw`x(t)=\frac Fk(1-\cos\omega t),\qquad \omega=\sqrt{k/m}`},
+        {text:'Removal happens at zero velocity in each trial. The free amplitude is the distance then measured from the unloaded equilibrium.',math:String.raw`x(\pi/\omega)=2F/k,\qquad x(2\pi/\omega)=0`},
+      ],
+      check:'Only the half-period load delivers positive net work. In the full-period trial the return stroke cancels the outgoing work.',
+    }},
+    {week:'06',task:{
+      kind:'number',
+      prompt:'A bead of mass 0.500 kg moves without losses on a straight guide in the potential shown. From x = 1.00 m it is launched toward increasing x. Find the critical initial speed separating return from passage over the next potential maximum. Report the threshold value, even if crossing requires a speed strictly above it.',
+      math:String.raw`U(x)=(3x^2-x^3)\ \mathrm J\quad (x\ \text{entered in metres})`,
+      label:'Threshold speed', unit:'m/s', value:Math.sqrt(8), abs:0.003,
+      slips:[
+        {value:4,feedback:'That speed supplies the entire peak potential as launch energy. Subtract the initial potential first.'},
+        {value:2,feedback:'Equate the energy increase to one half the mass times the speed squared. Check the factor of two.'},
+      ],
+      hint:'Find the first stationary point ahead and decide whether it is a maximum. Compare the total launch energy with its height.',
+      solution:[
+        {text:'Differentiate the potential. The stationary point ahead has negative curvature, so it is the barrier.',math:String.raw`U'=6x-3x^2,\qquad U''(2)=-6,\qquad U(2)-U(1)=4-2=2\ \mathrm J`},
+        {text:'The threshold orbit has zero limiting speed at the top. Energy conservation gives the critical launch speed.',math:String.raw`v_c=\sqrt{2[U(2)-U(1)]/m}=\sqrt{8}\ \mathrm{m/s}`},
+        {text:'Write x = 2 − h close to the maximum. The energy gap shrinks quadratically, so at the threshold the speed falls in proportion to h. Traversing the last distance would require an unbounded time.',math:String.raw`U(2)-U(2-h)=3h^2-h^3,\qquad \int_{0}^{\epsilon}\frac{dh}{h}=\infty`},
+        {text:'At equality the bead approaches the peak asymptotically. A faster launch leaves positive kinetic energy at the crest.'},
+      ],
+      check:'The launch energy is 2 J of potential plus 2 J of kinetic energy. A slower launch has a turning point before the crest.',
+    }},
+  ],
+} satisfies Assessment

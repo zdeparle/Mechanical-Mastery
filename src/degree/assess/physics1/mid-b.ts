@@ -23,7 +23,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'At the instant a target at (12 m, 8 m) is released with horizontal velocity 4.00 m/s to the left, a point projectile leaves the origin at 45° above the positive horizontal axis. Both then fall freely with g = 9.80 m/s². Ignore drag and seek an interception above the floor y = 0. Find the required launch speed.',
+      prompt:'At the instant a target at (12 m, 8 m) is released moving horizontally to the left at 4.00 m/s, a point projectile leaves the origin at 45° above the positive horizontal axis. Both then fall freely with g = 9.80 m/s². Ignore drag and seek an interception above the floor y = 0. Find the required launch speed.',
       label:'Launch speed', unit:'m/s', value:8*Math.SQRT2, abs:0.02,
       slips:[
         {value:8,feedback:'This is the speed in each coordinate direction. Combine the orthogonal components.'},
@@ -34,7 +34,7 @@ export default {
         {text:'Imagine a frame falling with the target. Gravity accelerates both bodies equally, so relative acceleration vanishes. At 45° the projectile’s horizontal and vertical launch components are equal.',math:String.raw`\mathbf r_{\rm target}-\mathbf r_{\rm projectile}=(12-(4+u)t,\ 8-ut)`},
         {text:'Let u be either launch component. Equal vertical positions require the projectile to close the original vertical gap.',math:String.raw`ut-\tfrac12gt^2=8-\tfrac12gt^2\quad\Longrightarrow\quad ut=8`},
         {text:'At that instant the two horizontal positions also match.',math:String.raw`ut=12-4t\quad\Longrightarrow\quad t=1\,\mathrm s,\quad u=8\,\mathrm{m/s}`},
-        {text:'The requested magnitude uses both components.',math:String.raw`v_0=\sqrt{u^2+u^2}=8\sqrt2\,\mathrm{m/s}`},
+        {text:'The requested magnitude uses both components.',math:String.raw`v_0=\sqrt{u^2+u^2}=8\sqrt2\,\mathrm{m/s}\approx 11.314\,\mathrm{m/s}`},
       ],
       check:'Both objects reach x = 8 m and y = 3.10 m at one second. The mathematical intersection occurs above the floor.',
     }},
@@ -67,7 +67,7 @@ export default {
       solution:[
         {text:'Use downward as positive. The terminal speed is 3 m/s, and the time constant is 2 s.',math:String.raw`0.120\dot v=0.180-0.0600v,\qquad v=3+6e^{-t/2}`},
         {text:'The excess speed falls from 6 to 1.5 m/s, a factor of four.',math:String.raw`t_*=2\ln4\ \mathrm s`},
-        {text:'Integrate the constant drift and the transient over the same time.',math:String.raw`D=3t_*+12(1-e^{-t_*/2})=6\ln4+9\ \mathrm m`},
+        {text:'Integrate the constant drift and the transient over the same time.',math:String.raw`D=3t_*+12(1-e^{-t_*/2})=(6\ln4+9)\,\mathrm m\approx 17.318\,\mathrm{m}`},
       ],
       check:'The average speed is about 6.25 m/s, between the two readings and below their arithmetic mean. The bead decelerates most rapidly near entry.',
     }},
@@ -75,7 +75,11 @@ export default {
       kind:'number',
       prompt:'A 4 kg trolley enters an 8 s test with positive velocity. Its net mechanical power follows the program shown, with t in seconds. It must keep moving forward at 2.00 m/s or faster for the entire interval. What minimum entry speed achieves this?',
       math:String.raw`P_{\rm net}(t)=(8t-32)\,\mathrm W,\qquad 0\le t\le8`,
-      label:'Entry speed', unit:'m/s', value:6, abs:0.006,
+      label:'Entry speed', unit:'m/s', value:6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The trolley spends energy until the power crosses zero. Subtract the area of that first triangle from the entry kinetic energy. Too little remains to maintain the speed floor.",
+        above:"A faster start leaves excess kinetic energy at the low point. Set the kinetic energy there equal to the amount needed at the speed floor and work back to entry."
+      },
       slips:[
         {value:2,feedback:'The total work over the run is zero, but some energy leaves the trolley before it returns. Check the lowest speed.'},
         {value:Math.sqrt(32),feedback:'This would leave zero kinetic energy at the minimum. The trolley must still travel at 2 m/s.'},
@@ -169,7 +173,7 @@ export default {
         {text:'Only the horizontal tension acts inward. Substitute the radius before eliminating the angle.',math:String.raw`T\sin\theta=\frac{mv^2}{L\sin\theta},\qquad v^2=\frac{TL}{m}(1-\cos^2\theta)`},
         {text:'Use the positive square root.',math:String.raw`v=\sqrt{25(1-0.49^2)}\approx4.36\,\mathrm{m/s}`},
       ],
-      check:'As tension approaches the weight the horizontal radius shrinks to zero. This expression also gives zero speed in that limit.',
+      check:'The bob slows to rest as the tension approaches its weight. At the upper end, 4.36 m/s is a rounded estimate of the boundary. Compare squared speeds before choosing a setting. The model allows 4.358 m/s but 4.359 m/s would exceed the tension limit.',
     }},
     {week:'05',task:{
       kind:'choice',

@@ -149,7 +149,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'An ideal voltage source of 5 V is connected through a finite resistor to a capacitor initially at 2 V to ground. The capacitor’s second terminal remains at ground. Which statement about the instant immediately after connection is valid for all positive finite resistance and capacitance?',
+      prompt:'A capacitor has one terminal at ground. Its other terminal starts at +2 V relative to ground and is connected through a resistor to a node held at +5 V relative to the same ground. Which statement about the instant immediately after connection is valid for all positive finite resistance and capacitance?',
       correct:2,
       options:[
         {text:'The source sets capacitor voltage to 5 V upon connection.',feedback:'The series resistor limits current. An instantaneous finite voltage change would require an impulse of charge.'},

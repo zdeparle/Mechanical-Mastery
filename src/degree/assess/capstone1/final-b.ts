@@ -102,7 +102,11 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A star mask of thickness 1.20 ± 0.03 mm seats between two spacers of thickness 0.40 ± 0.02 mm each. The housing depth is 2.18 ± 0.04 mm. The total axial gap must not exceed 0.25 mm. Allow independent dimensional extremes. Find the largest gap allowed by the drawing dimensions.',
-      label:'Maximum gap', unit:'mm', value:0.29, abs:0.001,
+      label:'Maximum gap', unit:'mm', value:0.29, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The drawing permits more axial gap than this. Try the deepest permitted housing with the thinnest mask and both spacers at minimum thickness.",
+        above:"Even the thinnest permitted stack cannot leave that much space. Add your gap to that stack and compare the required depth with the deepest allowed housing."
+      },
       slips:[
         {value:0.18,feedback:'This is the nominal gap. Use the largest housing and thinnest possible stack for the maximum.'},
         {value:0.27,feedback:'Both spacers can approach their minimum thickness. Include the second tolerance as well.'},

@@ -30,8 +30,8 @@ export default [
     quantities: [[.05+.02*6,.17],[.05+.02*3,.11],[.05+.02*0,.05]],
   },
   {
-    week: "08", rationale: "A signed endpoint mean is the linear interpolant at equal spacing. Assign opposite error signs at the middle versus both ends to attain each extreme.",
-    quantities: [[12-(-17+29)/2,6],[(12-2)-((-17+2)+(29+2))/2,2],[(12+2)-((-17-2)+(29-2))/2,10]],
+    week: "08", rationale: "The correction cannot change the separation of the two extremes. Check their magnitudes at the centered solution and on either side of it. Interior readings cannot exceed the larger endpoint magnitude.",
+    quantities: [[55-(-29),84],[-29-13,-42],[55-13,42],[Math.max(Math.abs(-29-12),Math.abs(55-12)),43],[Math.max(Math.abs(-29-14),Math.abs(55-14)),43]],
   },
   {
     week: "09", rationale: "Integrate the signed linear velocity first. Recover the absolute path by adding twice the magnitude of the negative triangle.",

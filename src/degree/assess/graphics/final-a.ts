@@ -8,7 +8,11 @@ export default {
     {week:'08',task:{
       kind:'number',
       prompt:'Two ideal vertical holes have separate basic locations in a fixed frame. Each has diameter limits 8.000 to 8.080 mm and a diametral position tolerance of 0.100 mm at maximum material condition. Hole A measures 8.024 mm and its axis offset is (0.030, 0.040) mm. Hole B measures 8.048 mm with offset (−0.060, 0.045) mm. Compute the smaller signed diametral margin across the two holes, defined as available position tolerance minus required position diameter.',
-      label:'Governing diametral margin', unit:'mm', value:-0.002, abs:0.000015,
+      label:'Governing diametral margin', unit:'mm', value:-0.002, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This reports a larger shortfall than either hole requires. For each hole, add its own size departure to the tolerance before subtracting twice the axis offset.",
+        above:"One hole has less margin. Compare the length of each offset vector with half its available tolerance, then express the smaller signed margin on a diameter basis."
+      },
       slips:[
         {value:0.024,feedback:'This is hole A’s margin only. Each feature must satisfy its own available tolerance.'},
         {value:-0.001,feedback:'This is the radial miss at the governing hole. The requested margin is diametral.'},
@@ -58,6 +62,10 @@ export default {
       kind:'number',
       prompt:'A round pin slides along the centerline of a straight slot with semicircular ends. The specified slot length is 48.00 ± 0.15 mm overall from extreme end to extreme end. The pin diameter ranges from 9.90 to 10.05 mm and the slot is at least 10.40 mm wide. Allow 0.60 mm axial clearance from the pin surface to each end at its respective travel limit. What minimum end-to-end center travel is guaranteed? Ignore tilt and form error.',
       label:'Guaranteed center travel', unit:'mm', value:36.6, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The pin can travel farther even in the shortest slot. Measure between the two limiting center positions, using one radius at each end.",
+        above:"Check the shortest slot with the largest pin. Leave a full surface clearance at each end of the center travel."
+      },
       slips:[
         {value:37.8,feedback:'This permits contact at both slot ends. Reserve the specified axial gap at each end.'},
         {value:37.2,feedback:'A single 0.60 mm margin protects only one end of the stroke. Both travel limits need it.'},
@@ -122,6 +130,10 @@ export default {
       kind:'number',
       prompt:'Two opposing surfaces define a clearance C = B − A. The instruments read B = 30.080 mm and A = 30.000 mm. Both use the same additive zero shift, unknown within ±0.010 mm. After that common shift, the remaining individual reading errors can independently reach ±0.004 mm on B and ±0.006 mm on A. Assume exact geometry and a simultaneous setup. Find the smallest true clearance consistent with these hard bounds.',
       label:'Lower clearance bound', unit:'mm', value:0.07, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The same zero shift occurs in both readings and disappears on subtraction. Use only the two independent errors to reduce the difference.",
+        above:"Try a smaller true B and a larger true A at the same time. Their individual errors can both reduce the gap."
+      },
       slips:[
         {value:0.05,feedback:'This applies opposite extremes of a single common offset to the two readings. The given zero shift is identical and cancels.'},
         {value:0.078,feedback:'The independent remaining errors can oppose one another in sign and reinforce in the difference. Add their magnitudes.'},
@@ -137,6 +149,10 @@ export default {
       kind:'number',
       prompt:'An axial section of a part shows two concentric blind cylindrical recesses cut from opposite faces. Each ends at a full-diameter flat floor and has no drill point. The part thickness is 24.0 ± 0.1 mm. The upper depth is 9.0 ± 0.2 mm. The lower recess has nominal depth d and independent ±0.15 mm variation. A solid web at least 2.50 mm thick must remain wherever the recesses overlap in plan. Find the largest possible d.',
       label:'Maximum lower depth', unit:'mm', value:12.05, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Test a deeper nominal recess in the thinnest plate. Reserve the upper tolerances of both depths and check how much web is still available.",
+        above:"Both cutters can reach their deepest positions on the thinnest part. Subtract both depths there and compare the remaining web with the minimum."
+      },
       slips:[
         {value:12.5,feedback:'That uses nominal dimensions. Check the thinnest stock and the two deepest permitted recesses.'},
         {value:12.2,feedback:'This is the permitted upper limit on the actual lower depth. Subtract its positive deviation before choosing nominal d.'},
@@ -169,6 +185,10 @@ export default {
       kind:'number',
       prompt:'A spacer stack establishes a working gap G between two faces. The gap equals a fixed cavity height H minus a removable spacer S. H ranges from 6.98 to 7.04 mm. A seal of free thickness 3.00 to 3.08 mm must compress by at least 0.30 mm and at most 0.52 mm. Model compression as free thickness minus G. For a spacer specified with ±0.02 mm variation, what is the greatest nominal S meeting both limits in every combination?',
       label:'Maximum nominal spacer', unit:'mm', value:4.4, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"A thinner spacer reduces compression. Solve for the nominal spacer interval from both compression limits and use its upper end.",
+        above:"Check for too much squeeze with the thickest seal in the shallowest cavity. Use the upper tolerance on the spacer as well."
+      },
       slips:[
         {value:4.42,feedback:'This is the greatest permissible actual spacer. Allow separately for its +0.02 mm deviation.'},
         {value:4.36,feedback:'This is the smallest viable nominal spacer, driven by minimum compression. Check the upper compression limit as well.'},
@@ -250,7 +270,11 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'The center of a round tool pad follows a 45 mm radius arc about the origin, with angle from 0° to 90° measured from +x. The pad has radius 4 mm. A fixed circular post of radius 3 mm is centered at (30, 40) mm in the same plane. Other parts have ample clearance. Find the minimum signed surface gap over the entire motion. A negative result denotes overlap.',
-      label:'Minimum signed gap', unit:'mm', value:-2, abs:0.003,
+      label:'Minimum signed gap', unit:'mm', value:-2, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This would require the centers to approach more closely than the difference of their distances from the pivot. Recheck the signed gap on the common radial line.",
+        above:"The pad passes closer than this during the sweep. Check whether the radial line to the post lies between the stops, then subtract both radii at alignment."
+      },
       slips:[
         {value:5,feedback:'This is the least center distance. Subtract both solid radii to obtain the surface gap.'},
         {value:2,feedback:'The minimum center distance is smaller than the sum of radii. A penetration has a negative signed gap.'},
@@ -266,7 +290,11 @@ export default {
     {week:'06',task:{
       kind:'number',unitWords:'v1',
       prompt:'At the worst permissible sizes an ideal straight round pin has diameter 14.980 mm and a parallel round bore has diameter 15.036 mm. Their axes are displaced laterally by 0.015 mm in x and 0.020 mm in y. Find the smallest local radial gap. Assume both axes remain parallel along the mating length. Report micrometers.',
-      label:'Minimum local gap', unit:'μm', value:3, abs:0.004,
+      label:'Minimum local gap', unit:'μm', value:3, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Even the near side retains more gap in this model. Start with half the diameter difference and subtract the length of the two-component offset vector.",
+        above:"The axes are not concentric. Measure the near-side gap along the line joining their centers, using the entire lateral offset there."
+      },
       slips:[
         {value:28,feedback:'This is the concentric gap. The center displacement reduces the local gap in its own direction.'},
         {value:31,feedback:'Subtract the offset from the radial gap. A diameter difference is twice the centered wall-to-wall gap on one side.'},
@@ -299,6 +327,10 @@ export default {
       kind:'number',unitWords:'v1',
       prompt:'A gap must lie between 0.180 and 0.240 mm inclusive. The inspection rule permits acceptance only when the entire interval formed by the reading plus or minus a documented absolute error bound lies within the specification. Two parts read 0.194 and 0.231 mm. With one common bound applied separately to each result, what is the largest bound that permits both to be accepted? Give micrometers.',
       label:'Largest admissible error bound', unit:'μm', value:9, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Measure the distance from each reading to each acceptance edge. All four distances exceed this proposed uncertainty.",
+        above:"The higher reading can extend past the upper limit. Compare its remaining margin with the margin at the lower reading before converting to micrometers."
+      },
       slips:[
         {value:14,feedback:'This protects the lower edge for the 0.194 mm part. The second reading is closer to its upper edge.'},
         {value:30,feedback:'Half the tolerance width would work only for a reading exactly at the center. Test the observed values individually.'},
@@ -314,6 +346,10 @@ export default {
       kind:'number',
       prompt:'A removable gauge head must meet two independent static requirements. The moment magnitude at its seat may not exceed 4.80 N·m. The probe’s vertical shift relative to the rigid base may not exceed 0.100 mm. Fixed hardware contributes 1.20 N·m and 0.028 mm respectively. An added downward service load P acts 90 mm from the seat and adds 0.0020 mm of shift per newton. Assume linear response and that both contributions act in the adverse direction. Find the largest P satisfying both requirements.',
       label:'Allowable added load', unit:'N', value:36, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Some capacity remains under both requirements. Subtract the fixed contributions first and find the added load each remaining allowance permits.",
+        above:"The shift limit is already exceeded at this load. Satisfying the moment limit alone cannot protect the probe position."
+      },
       slips:[
         {value:40,feedback:'This reaches the moment limit. Check the shift requirement with 40 N added.'},
         {value:50,feedback:'The probe already uses part of its shift allowance under the fixed hardware. Reserve that contribution first.'},

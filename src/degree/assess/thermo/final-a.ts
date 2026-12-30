@@ -275,9 +275,9 @@ export default {
       hint:'At fixed exit temperature, increasing pressure reduces outlet entropy. Locate the limiting case of zero generation.',
       solution:[
         {text:'With no heat transfer the outlet entropy cannot be lower than the inlet entropy.',math:String.raw`0\le c_p\ln(540/300)-R\ln(p_2/100)`},
-        {text:'The reversible boundary gives the highest compatible pressure.',math:String.raw`p_{2,\max}=100(1.8)^{1.005/0.287}=783.25\ \mathrm{kPa}`},
+        {text:'The reversible boundary gives the highest compatible pressure.',math:String.raw`p_{2,\max}=100(1.8)^{1.005/0.287}\ \mathrm{kPa}\approx783.25\ \mathrm{kPa}`},
       ],
-      check:'At the same temperatures an irreversible adiabatic compressor would produce less pressure. A rating would need measured performance.',
+      check:'At these temperatures an irreversible adiabatic compressor gives a lower pressure. Treat 783.25 kPa as a rounded report. For a ceiling stated in hundredths of a kilopascal, round down to 783.24 kPa.',
     }},
     {week:'11',task:{
       kind:'number',
@@ -314,7 +314,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A steady heat-driven plant reports 1500 ± 20 kW of external heat input, 420 ± 5 kW of net electric output, 650 ± 10 kW of delivered process heat and 360 ± 8 kW of accounted rejection. Treat the errors as independent hard bounds. Suppose the only missing crossing is another outward heat loss. What is its smallest magnitude consistent with the readings?',
-      label:'Minimum missing loss', unit:'kW', value:27, abs:0.05,
+      label:'Minimum missing loss', unit:'kW', value:27, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Even at minimum input and maximum known outputs, this loss leaves energy unaccounted for. Include every outward crossing in the balance.",
+        above:"A smaller loss can close the balance. Minimize the incoming heat while maximizing each known output within its own bounds."
+      },
       slips:[
         {value:70,feedback:'This is the nominal residual. Choose error endpoints that make the missing outward term as small as possible.'},
         {value:113,feedback:'These endpoints maximize the missing loss. Use the lowest input and highest measured outputs for the minimum.'},

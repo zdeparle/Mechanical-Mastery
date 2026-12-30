@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {isDeepStrictEqual} from 'node:util'
-import {beforeRevision,revisions} from './issueHistory'
+import {beforeLimits,beforeRevision,revisions} from './issueHistory'
 import {papers} from '../../src/degree/papers'
 import {resolvePaper,resultFor,begin,sealedAt,syntax} from '../../src/degree/paper'
 import {evaluate} from '../../src/degree/mark'
@@ -12,9 +12,11 @@ test('the public list and a saved sitting resolve different editions of every re
   let replacements=0,limits=0,choices=0
   for(const {id,before,after,slots} of revisions){
     const [course,form]=id.split('/')
-    const today=resolvePaper(papers,course,form,null)
-    assert(today&&today.current&&today.edition===after,id)
-    const previous=beforeRevision(today)
+    const live=resolvePaper(papers,course,form,null)
+    assert(live?.current,id)
+    const today=beforeLimits(live)
+    assert.equal(today.edition,after,id)
+    const previous=beforeRevision(live)
     assert(previous&&!previous.current&&previous.edition===before,id)
     const {questions:old,...a}=await previous.read()
     const {questions:fresh,...b}=await today.read()

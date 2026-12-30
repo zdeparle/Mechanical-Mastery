@@ -72,7 +72,11 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'A sensor with open-circuit output 3.0 V and Thevenin resistance 2.5 kΩ drives a purely resistive voltmeter. Choose the minimum meter input resistance that keeps the DC loading error at or below 0.50% of the open-circuit reading. Ignore meter gain error.',
-      label:'Minimum input resistance', unit:'kΩ', value:497.5, abs:0.1,
+      label:'Minimum input resistance', unit:'kΩ', value:497.5, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The meter draws enough current to exceed the allowed voltage drop. Express the sensor’s internal drop as a fraction of the open-circuit voltage.",
+        above:"The voltage error is smaller than allowed. Reduce the input resistance until the voltage divider uses the full error allowance."
+      },
       slips:[
         {value:500,feedback:'That uses the large-resistance approximation. Solve the exact divider at the limiting ratio.'},
         {value:2.5,feedback:'Equal resistances would halve the open-circuit indication.'},
@@ -176,9 +180,9 @@ export default {
       hint:'Eliminate the time constant by comparing the gain relation at the two frequencies.',
       solution:[
         {text:'The measured gain fixes the ratio of frequency to pole frequency.',math:String.raw`15/f_c=\sqrt{0.80^{-2}-1}=0.75,\qquad f_c=20\ \mathrm{Hz}`},
-        {text:'A first-order low-pass response decreases monotonically with frequency.',math:String.raw`f_{\max}=20\sqrt{0.95^{-2}-1}=6.574\ \mathrm{Hz}`},
+        {text:'A first-order low-pass response decreases monotonically with frequency.',math:String.raw`f_{\max}=20\sqrt{0.95^{-2}-1}\ \mathrm{Hz}\approx6.57368\ \mathrm{Hz}`},
       ],
-      check:'A stricter gain limit reduces the permitted frequency below the 15 Hz test point.',
+      check:'The stricter gain target lowers the upper frequency below 15 Hz. At 6.574 Hz the gain is already below 0.95. In millihertz steps the highest passing frequency is 6.573 Hz.',
     }},
     {week:'07',task:{
       kind:'number',

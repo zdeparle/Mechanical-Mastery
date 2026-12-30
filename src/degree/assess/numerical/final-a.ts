@@ -142,7 +142,11 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A force residual F varies differentiably with displacement x on [1, 3] mm and has a root inside. Its derivative satisfies 16 ≤ F′ ≤ 28 N/mm everywhere there. At 2 mm the reported residual is +0.064 N. The evaluator can err by up to 0.016 N in either direction. What is the tightest guaranteed upper bound in micrometers on the distance from 2 mm to the root, using only these data?',
-      label:'Location error limit', unit:'μm', value:5, abs:0.005,
+      label:'Location error limit', unit:'μm', value:5, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The true residual could be larger than reported. Pair the largest allowed residual with the gentlest slope and check how far away the root can lie.",
+        above:"Even the gentlest allowed slope forces a crossing closer than this. Divide the largest possible residual by that slope, then convert the distance to micrometres."
+      },
       slips:[
         {value:4, feedback:'This uses the central reading alone. The true residual could be higher.'},
         {value:3, feedback:'That result uses the low end of the residual interval. The largest distance requires the high end.'},
@@ -158,7 +162,11 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'Two thermal cells advance together by forward Euler. Cell A stores 24 J/K and connects to three neighbors through 3, 5 and 4 W/K. Cell B stores 18 J/K and connects to two neighbors through 7 and 8 W/K. All fluxes use old temperatures and there are no other heat paths or sources. Find the largest common step that keeps every weight in both temperature averages nonnegative.',
-      label:'Common time step limit', unit:'s', value:Math.min(24/(3+5+4),18/(7+8)), abs:0.002,
+      label:'Common time step limit', unit:'s', value:Math.min(24/(3+5+4),18/(7+8)), abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both cells still give positive weight to their old temperatures. Increase the common step until the first of those weights reaches zero.",
+        above:"At least one cell has a negative weight on its old temperature. For each cell, compare the step times its total conductance with its heat capacity."
+      },
       slips:[
         {value:2,feedback:'That step puts cell A exactly at its limit. Apply it to cell B and check the weight left on B’s own temperature.'},
         {value:42/27,feedback:'Pooling the capacities and conductances treats the cells as one uniform body. Each temperature has its own update.'},
@@ -202,7 +210,7 @@ export default {
       hint:'Find the unconstrained stationary point, then inspect the sign of the derivative on the feasible interval.',
       solution:[
         {text:'The positive stationary point is below the feasible lower endpoint.',math:String.raw`J^\prime=1-4/r^2,\quad J^\prime(2)=0,\quad J^\prime(r)>0\ \text{for }3\le r\le6`},
-        {text:'The cost therefore increases across the entire feasible interval. Evaluate it at the left endpoint.',math:String.raw`J_{\min}=J(3)=3+4/3=13/3`},
+        {text:'The cost therefore increases across the entire feasible interval. Evaluate it at the left endpoint.',math:String.raw`J_{\min}=J(3)=3+4/3=13/3\approx 4.33333`},
       ],
       check:'At r = 6 the cost is about 6.667. A nonzero gradient at r = 3 is consistent with an optimum on an active constraint.',
     }},
@@ -227,7 +235,11 @@ export default {
       kind:'number',
       prompt:'At times 0, 0.020 and 0.040 s, measured positions each have independent bounded errors of ±0.010 mm. A three-point one-sided derivative is used at the first time. Find the worst possible velocity error due only to the measurement bounds. Exclude truncation error.',
       math:String.raw`D=\frac{-3x_0+4x_1-x_2}{2h}`,
-      label:'Velocity error limit', unit:'mm/s', value:2, abs:0.002,
+      label:'Velocity error limit', unit:'mm/s', value:2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"All three terms can reinforce each other. Give the two end readings errors of the same sign and the middle reading the opposite sign.",
+        above:"That error exceeds what the readings can produce. Multiply the sum of absolute coefficients by the per-reading bound and divide by twice the sample spacing."
+      },
       slips:[
         {value:0,feedback:'A common offset would cancel, but independent errors can have different signs.'},
         {value:Math.sqrt(26)*.01/.04,feedback:'A sum of squared weights is useful for uncorrelated random errors. Independent hard intervals permit simultaneous extremes.'},
@@ -243,7 +255,11 @@ export default {
       kind:'number',
       prompt:'A lookup table uses linear interpolation of force against displacement. Across its usable range the magnitude of the second derivative is at most 4.0 N/mm². Each tabulated force can also have error up to 0.020 N independently. For an interior query the total worst-case error budget is 0.100 N. Using the supplied curvature bound, find the largest uniform spacing that certifies the budget.',
       math:String.raw`|f(x)-L_{\rm exact}(x)|\le M_2h^2/8`,
-      label:'Certified spacing', unit:'mm', value:0.4, abs:0.0006,
+      label:'Certified spacing', unit:'mm', value:0.4, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This spacing leaves some error budget unused. Reserve the tabulated force uncertainty once, then let curvature use the rest.",
+        above:"This grid cannot certify the force budget. At a midpoint, curvature error and equal shifts of both tabulated forces can reinforce one another."
+      },
       slips:[
         {value:Math.sqrt(.2),feedback:'This allocates the whole budget to curvature and ignores errors at the nodes.'},
         {value:Math.sqrt(.12),feedback:'This subtracts two full node error allowances. Interior linear interpolation uses nonnegative weights summing to one.'},

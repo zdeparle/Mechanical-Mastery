@@ -68,7 +68,7 @@ export default {
       hint:'Decompose the starting state into the two specified vectors, then identify the multiplier whose powers do not decay.',
       solution:[
         {text:'The initial second component cancels between two modal terms.',math:String.raw`(1,0)^T=\tfrac13(1,2)^T+\tfrac23(1,-1)^T`},
-        {text:'The term scaled by −1/3 vanishes in the limit. The term scaled by one remains.',math:String.raw`\lim_{n\to\infty}A^n(1,0)^T=(1/3,2/3)^T`},
+        {text:'The term scaled by −1/3 vanishes in the limit. The term scaled by one remains.',math:String.raw`\lim_{n\to\infty}A^n(1,0)^T=(1/3,2/3)^T,\qquad y_\infty=2/3\approx 0.66667`},
       ],
       check:'The coordinate sum starts at one and remains one. The limiting state also lies along the fixed direction (1, 2), providing two checks.',
     }},
@@ -111,7 +111,11 @@ export default {
       kind:'number',
       prompt:'A dosing model assigns nonnegative real commands s, t and u to three actuators with effect vectors a, b and c in scaled units. The desired total effect is d. Each unit of any command has the same cost. Find the minimum total command s + t + u that exactly produces d.',
       math:String.raw`a=(1,1,0),\qquad b=(0,1,2),\qquad c=(1,2,2),\qquad d=(8,13,10)`,
-      label:'Minimum total command', unit:'', value:8, abs:0.009,
+      label:'Minimum total command', unit:'', value:8, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Look at the first coordinate of the target. Even assigning every available command unit to the actuators that contribute there would leave a deficit.",
+        above:"The same target can cost less. One unit of c replaces one unit each of a and b. Keep making that exchange until a command reaches zero."
+      },
       slips:[
         {value:13,feedback:'This is the cost when only the first two actuators operate. The third can supply both effects in one unit.'},
         {value:5,feedback:'This is the greatest admissible third command. Include the separate first command still needed to meet the target.'},
@@ -186,7 +190,7 @@ export default {
       hint:'Express the new right side as a linear combination of the two previous right sides. Then use linearity of the inverse.',
       solution:[
         {text:'The recorded loads form a basis. Solve for their coefficients in the new load.',math:String.raw`\alpha+2\beta=7,\quad2\alpha-\beta=1\quad\Rightarrow\quad \alpha=9/5,\ \beta=13/5`},
-        {text:'Apply these same coefficients to the two saved solutions.',math:String.raw`x_1=3(9/5)-2(13/5)=1/5`},
+        {text:'Apply these same coefficients to the two saved solutions.',math:String.raw`x_1=3(9/5)-2(13/5)=1/5=0.2`},
       ],
       check:'The same calculation gives x₂ = 43/5. Applying the known solution combinations reproduces the new right side.',
     }},
@@ -322,7 +326,7 @@ export default {
         {text:'A unit input along a right singular direction creates output of length σ. The pseudoinverse reverses that mapping. Along the weakest observed direction even a small output disturbance has a large inverse gain.',math:String.raw`Av_i=\sigma_i u_i,\qquad A^+u_i=v_i/\sigma_i`},
         {text:'The largest gain of the pseudoinverse is the reciprocal of the least positive singular value. A disturbance along its paired left singular vector attains the bound.',math:String.raw`\max\|\Delta x\|=0.120/\sqrt8\approx0.042426`},
       ],
-      check:'Any component perpendicular to the column space produces zero reconstructed change. Concentrating the full disturbance along the weak channel is feasible under the stated norm bound.',
+      check:'A disturbance orthogonal to the column space produces no change in the estimate. A disturbance entirely along the weakest left singular vector attains the exact maximum. To enclose every error at six decimal places, round this maximum upward to 0.042427.',
     }},
     {week:'14',task:{
       kind:'number',

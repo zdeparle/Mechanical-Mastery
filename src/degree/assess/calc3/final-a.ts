@@ -16,7 +16,7 @@ export default {
       hint:'Use a horizontal slice at height z. Its radius changes with z while its concentration is uniform.',
       solution:[
         {text:'The cross-sectional disk at height z has area π(9 − z²). A cylindrical integral includes the factor r in the volume element.',math:String.raw`m=\int_1^3\int_0^{2\pi}\int_0^{\sqrt{9-z^2}}2zr\,dr\,d\theta\,dz`},
-        {text:'Integrate the disk first, then accumulate its mass through the cap.',math:String.raw`m=\pi\int_1^3(18z-2z^3)\,dz=\pi[9z^2-z^4/2]_1^3=32\pi\ \mathrm{kg}`},
+        {text:'Integrate the disk first, then accumulate its mass through the cap.',math:String.raw`m=\pi\int_1^3(18z-2z^3)\,dz=\pi[9z^2-z^4/2]_1^3=32\pi\ \mathrm{kg}\approx 100.53\,\mathrm{kg}`},
       ],
       check:'The volume is 28π/3 m³. The implied mean concentration is 24/7 kg/m³, between the bottom and top values of 2 and 6 kg/m³.',
     }},
@@ -52,7 +52,7 @@ export default {
         {text:'The displacement magnitude is √0.96 m. The force’s component along the displacement supplies all the work.',math:String.raw`36=\mathbf F\cdot\Delta\mathbf r\le|\mathbf F|\sqrt{0.96}`},
         {text:'Align the force with the displacement to reach the lower bound.',math:String.raw`|\mathbf F|_{\min}=36/\sqrt{0.96}\approx36.742\ \mathrm N`},
       ],
-      check:'The force (15, −30, 15) N gives 6 + 24 + 6 = 36 J exactly. Any perpendicular force component would increase the magnitude without adding work.',
+      check:'The aligned force (15, −30, 15) N gives 6 + 24 + 6 = 36 J. A magnitude of 36.742 N falls just short even with perfect alignment. At 36.743 N a slight tilt can give exactly 36 J.',
     }},
     {week:'10',task:{
       kind:'number',
@@ -100,7 +100,7 @@ export default {
       hint:'Take the difference of the cross partials and mark the sign required by the stated orientation.',
       solution:[
         {text:'The field is smooth on the entire region. Its scalar curl is x² + x. Clockwise traversal reverses the standard Green orientation.',math:String.raw`\oint_C\mathbf F\cdot d\mathbf r=-\int_0^1\int_{x^2}^x(x^2+x)\,dy\,dx`},
-        {text:'Multiply by the vertical width and integrate.',math:String.raw`-\int_0^1(x^2-x^4)\,dx=-\frac13+\frac15=-\frac{2}{15}`},
+        {text:'Multiply by the vertical width and integrate.',math:String.raw`-\int_0^1(x^2-x^4)\,dx=-\frac13+\frac15=-\frac{2}{15}\approx -0.13333`},
       ],
       check:'The scalar curl is positive inside the region. A clockwise traversal must therefore yield a negative circulation.',
     }},
@@ -136,7 +136,7 @@ export default {
         {text:'Place the wall at radial distance z. Differentiate the parametrization in the order giving an outward radial part.',math:String.raw`\mathbf r=(z\cos\theta,z\sin\theta,z),\quad\mathbf r_\theta\times\mathbf r_z=(z\cos\theta,z\sin\theta,-z)`},
         {text:'The radial component of the chosen vector points outward. Its vertical component points down because the wall widens upward. The vector already carries the surface area scale, so no extra normalization is needed.',math:String.raw`(\mathbf r_\theta\times\mathbf r_z)\cdot\hat e_r=z>0,\qquad(\mathbf r_\theta\times\mathbf r_z)\cdot\hat e_z=-z`},
         {text:'The azimuthal averages of the squared sine and cosine are both one half.',math:String.raw`\iint_S\mathbf F\cdot d\mathbf S=\int_1^3\int_0^{2\pi}z^2(\cos^2\theta+2\sin^2\theta-3)\,d\theta\,dz`},
-        {text:'The axial term dominates.',math:String.raw`\Phi=-3\pi\int_1^3z^2\,dz=-26\pi`},
+        {text:'The axial term dominates.',math:String.raw`\Phi=-3\pi\int_1^3z^2\,dz=-26\pi\approx -81.681`},
       ],
       check:'The closed flux is 52π by the divergence theorem. The cap fluxes are 81π at the top and −3π at the bottom, leaving −26π on the side.',
     }},
@@ -152,7 +152,7 @@ export default {
       hint:'Find the magnitude of the velocity before differentiating again. Squared sine and cosine terms simplify.',
       solution:[
         {text:'The first derivative includes both a changing scale and rotation.',math:String.raw`\mathbf v=e^t(\cos t-\sin t,\sin t+\cos t,1),\qquad |\mathbf v|=\sqrt3e^t\ \mathrm{m/s}`},
-        {text:'The rate of change of speed is the tangential acceleration.',math:String.raw`a_t=\frac{d|\mathbf v|}{dt}=\sqrt3 e^t,\qquad a_t(\ln2)=2\sqrt3\ \mathrm{m/s^2}`},
+        {text:'Differentiate the speed to get tangential acceleration. At the specified time it is about 3.4641 m/s².',math:String.raw`a_t=\frac{d|\mathbf v|}{dt}=\sqrt3 e^t,\qquad a_t(\ln2)=2\sqrt3\ \mathrm{m/s^2}`},
       ],
       check:'The speed grows, so the tangential acceleration is positive. The total acceleration is larger because the tangent direction also changes.',
     }},
@@ -219,7 +219,7 @@ export default {
       hint:'Write the total differential in both variables. Express the length change in terms of the radius change.',
       solution:[
         {text:'The change in length is −0.150 mm. The two first-order contributions have different geometric multipliers.',math:String.raw`dV=2\pi rL\,dr+\pi r^2\,dL`},
-        {text:'Evaluate both at the original dimensions.',math:String.raw`dV=\pi[2(20)(80)(0.0500)+400(-0.150)]=100\pi\ \mathrm{mm^3}`},
+        {text:'Evaluate both at the original dimensions.',math:String.raw`dV=\pi[2(20)(80)(0.0500)+400(-0.150)]=100\pi\ \mathrm{mm^3}\approx 314.16\,\mathrm{mm^3}`},
       ],
       check:'The relative change is approximately twice 0.0500/20 minus 0.150/80. Multiplying that fraction by the original volume reproduces 100π mm³.',
     }},
@@ -235,7 +235,7 @@ export default {
       hint:'Express x and y in terms of u and v. Use the absolute determinant of that inverse map to recover physical area.',
       solution:[
         {text:'The sum gives a scale and v gives the vertical fraction. The inverse is one-to-one on the given rectangle.',math:String.raw`x=u(1-v),\quad y=uv,\quad \left|\frac{\partial(x,y)}{\partial(u,v)}\right|=|(1-v)u+uv|=u`},
-        {text:'The integrand changes to u². Include another factor of u for area.',math:String.raw`I=\int_1^3\int_{1/3}^{1/2}u^3\,dv\,du=\frac16\frac{3^4-1}{4}=\frac{10}{3}`},
+        {text:'The integrand changes to u². Include another factor of u for area.',math:String.raw`I=\int_1^3\int_{1/3}^{1/2}u^3\,dv\,du=\frac16\frac{3^4-1}{4}=\frac{10}{3}\approx 3.3333`},
       ],
       check:'The area of D is 2/3. Dividing by it gives a mean squared sum of 5, between the possible values 1 and 9.',
     }},
@@ -251,7 +251,7 @@ export default {
       hint:'Isolate the gradient of xyz. The remaining terms give two short one-dimensional integrals along the stated path.',
       solution:[
         {text:'Split the work form into a total differential and one term that depends on how y changes.',math:String.raw`\mathbf F\cdot d\mathbf r=d(xyz+x^2/2)+x\,dy`},
-        {text:'The endpoint difference contributes 2.50 J. Since y = t², the last term integrates with dy = 2t dt.',math:String.raw`W=2+\frac12+\int_0^1 2t^2\,dt=\frac{19}{6}\ \mathrm J`},
+        {text:'The endpoint difference contributes 2.50 J. Since y = t², the last term integrates with dy = 2t dt.',math:String.raw`W=2+\frac12+\int_0^1 2t^2\,dt=\frac{19}{6}\ \mathrm J\approx 3.1667\,\mathrm{J}`},
       ],
       check:'Direct substitution gives a power with respect to the parameter of 8t³ + 2t² + t. Its integral is 2 + 2/3 + 1/2 J.',
     }},

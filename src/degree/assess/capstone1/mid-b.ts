@@ -8,7 +8,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A museum demonstration must serve 72 visitors in 36 minutes using one illuminated mask carousel. Exactly three visitors form a group and use the window together. The educator needs 4 minutes total for introduction and closure and 10 s per group for a separate reset. There is no overlap. What is the largest uniform viewing interval available to each group?',
-      label:'Viewing interval', unit:'s', value:70, abs:0.02,
+      label:'Viewing interval', unit:'s', value:70, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Each group could view the mask longer. After the introduction and closing, divide the remaining seconds among groups and reserve one reset per group.",
+        above:"The demonstration would overrun its slot. Add reset time to each viewing interval and count one cycle for every group of visitors."
+      },
       slips:[
         {value:80,feedback:'This allocates all available group time to viewing. Remove the 10 s reset from each cycle.'},
         {value:20,feedback:'The station serves three people together, so the number of cycles is 24. Check both the group count and reserved time.'},
@@ -183,7 +187,11 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'The maximum admitted angular mismatch at a constellation mask edge is 0.42°. The preliminary design bounds the mechanical indexing term by 0.17° and the removable cassette offset by 0.09°. The independent verification comparison needs a further 0.06° allowance. Treat terms as distinct and potentially aligned. What maximum bound is left for all encoder and controller errors combined?',
-      label:'Remaining angle budget', unit:'°', value:0.1, abs:0.0002,
+      label:'Remaining angle budget', unit:'°', value:0.1, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Part of the angle budget remains. Set aside indexing, cassette offset and verification once each, then give the balance to combined control error.",
+        above:"Aligned errors could exceed the mask limit. Add your proposed bound to the indexing, cassette and verification allowances and compare the sum with the edge requirement."
+      },
       slips:[
         {value:0.16,feedback:'This allocates the entire remaining physical budget and leaves nothing for the verification comparison.'},
         {value:0.25,feedback:'The cassette offset and independent comparison allowance remain to be reserved after mechanical indexing.'},

@@ -33,7 +33,7 @@ export default {
       hint:'Use the sum and difference of the two frequencies. Keep the window length separate from the antiderivative.',
       solution:[
         {text:'The product contains two sine terms.',math:String.raw`2\sin(5\theta)\cos(2\theta)=\sin(7\theta)+\sin(3\theta)`},
-        {text:'At π/2 both cosines vanish. At zero both equal one.',math:String.raw`R=\frac1\pi\left[-\frac{\cos7\theta}{7}-\frac{\cos3\theta}{3}\right]_0^{\pi/2}=\frac{10}{21\pi}`},
+        {text:'At π/2 both cosines vanish. At zero both equal one, so the two terms add to give about 0.15158 after normalization.',math:String.raw`R=\frac1\pi\left[-\frac{\cos7\theta}{7}-\frac{\cos3\theta}{3}\right]_0^{\pi/2}=\frac{10}{21\pi}`},
       ],
       check:'Both odd harmonics leave a positive area on this interval. Extending the record to 2π makes each integral zero.',
     }},
@@ -49,7 +49,7 @@ export default {
       hint:'Shift the coordinate first. A tangent substitution turns the radical into a positive secant on this interval.',
       solution:[
         {text:'Set x − 1 equal to three times a tangent. At the upper limit the opposite and adjacent legs have lengths four and three.',math:String.raw`x-1=3\tan u,\qquad I=\int_0^{\arctan(4/3)}\frac{\sin^2 u}{\cos u}\,du`},
-        {text:'Rewrite the integrand as sec u − cos u. The upper triangle has hypotenuse five.',math:String.raw`I=[\ln(\sec u+\tan u)-\sin u]_0^{\arctan(4/3)}=\ln3-\frac45`},
+        {text:'Rewrite the integrand as sec u − cos u. The upper triangle has hypotenuse five.',math:String.raw`I=[\ln(\sec u+\tan u)-\sin u]_0^{\arctan(4/3)}=\ln3-\frac45\approx 0.29861`},
       ],
       check:'The integrand is positive. Writing it as a difference of the reciprocal radical and nine times its reciprocal cube gives the same two contributions.',
     }},
@@ -84,7 +84,7 @@ export default {
       solution:[
         {text:'Four derivatives leave a positive increasing function. The largest value occurs at x = 2.',math:String.raw`M_4=e/16,\qquad |E_S|\le\frac{2^5M_4}{180n^4}=\frac{e}{90n^4}`},
         {text:'The lower bound lies between eight and nine. Eight subintervals leave too large a bound and nine cannot be paired.',math:String.raw`n\ge\left(\frac{e}{90(5\times10^{-6})}\right)^{1/4}\approx8.82`},
-        {text:'Use ten subintervals and eleven samples including the endpoints.'},
+        {text:'Use 10 subintervals. Sampling at both endpoints and every interior grid point requires 11 readings.'},
       ],
       check:'The bound at n = 10 is about 0.00000302. At n = 8 it is about 0.00000737.',
     },{count:['subinterval','subintervals','interval','intervals']})},
@@ -99,7 +99,7 @@ export default {
       hint:'Take a vertical strip and track a point on it through one turn. Multiply the circumference by strip height and thickness.',
       solution:[
         {text:'A strip at x has radius x + 1 about the offset axis. Its height equals the parabola value.',math:String.raw`V=2\pi\int_0^2(x+1)(2x-x^2)\,dx`},
-        {text:'Expand the product before integrating.',math:String.raw`V=2\pi\left[x^2+\frac{x^3}3-\frac{x^4}4\right]_0^2=\frac{16\pi}3\,\mathrm{cm^3}`},
+        {text:'Expand the product before integrating. Restoring the factor of 2π gives a volume of about 16.755 cm³.',math:String.raw`V=2\pi\left[x^2+\frac{x^3}3-\frac{x^4}4\right]_0^2=\frac{16\pi}3\,\mathrm{cm^3}`},
       ],
       check:'The flat area is 4/3 cm². Symmetry puts its center 2 cm from the axis. Sweeping that center through a circumference of 4π cm reproduces the volume.',
     }},
@@ -116,7 +116,7 @@ export default {
         {text:'At height y the tank radius is y/2. Only the water between y = 2 and y = 4 leaves the tank.',math:String.raw`dV=\frac{\pi y^2}{4}\,dy,\qquad \text{lift}=5-y`},
         {text:'The tank widens in proportion to height. Each slice weighs ρg times its volume, but slices near the rim rise less than slices at the final waterline. Multiply each slice’s weight by its own travel.',math:String.raw`\frac{r(y)}y=\frac24,\qquad dW=\rho g\,dV(5-y)`},
         {text:'Use a weight density of 9.81 kN/m³ to obtain work in kilojoules.',math:String.raw`W=\frac{9.81\pi}4\int_2^4 y^2(5-y)\,dy`},
-        {text:'Evaluate the two endpoint contributions.',math:String.raw`W=\frac{9.81\pi}4\left[\frac53 y^3-\frac{y^4}{4}\right]_2^4=\frac{9.81(25)\pi}{3}\,\mathrm{kJ}`},
+        {text:'Subtract the lower endpoint contribution from the upper. The pump supplies about 256.83 kJ of ideal work.',math:String.raw`W=\frac{9.81\pi}4\left[\frac53 y^3-\frac{y^4}{4}\right]_2^4=\frac{9.81(25)\pi}{3}\,\mathrm{kJ}`},
       ],
       check:'The removed volume is 14π/3 m³. Dividing the work by its weight gives a mean lift of 25/14 m, between 1 and 3 m.',
     }},
@@ -186,7 +186,7 @@ export default {
       hint:'Differentiate the logarithm, then simplify the square root in the arc-length integrand. Check the sign of the cosine over the interval.',
       solution:[
         {text:'The derivative is −tan x. The positive length factor reduces to sec x on this domain.',math:String.raw`L=\int_0^{\pi/3}\sqrt{1+\tan^2x}\,dx=\int_0^{\pi/3}\sec x\,dx`},
-        {text:'Multiply by (sec x + tan x) over itself. The new numerator is the derivative of the denominator.',math:String.raw`L=[\ln(\sec x+\tan x)]_0^{\pi/3}=\ln(2+\sqrt3)\,\mathrm{cm}`},
+        {text:'Multiply by (sec x + tan x) over itself. The new numerator is the derivative of the denominator.',math:String.raw`L=[\ln(\sec x+\tan x)]_0^{\pi/3}=\ln(2+\sqrt3)\,\mathrm{cm}\approx 1.317\,\mathrm{cm}`},
       ],
       check:'The slope magnitude rises from zero to √3. A path length of about 1.317 cm exceeds the horizontal run and stays below twice that run.',
     }},

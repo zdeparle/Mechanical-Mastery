@@ -21,7 +21,7 @@ export default [
   },
   {
     week: "03", title: "A clock check between the fitted markers",
-    question: "Two markers define a linear clock conversion. For an event halfway between them on an exact master clock, how large can the timing residual be if each secondary timestamp has error bounded by b?",
+    question: "Three events are equally spaced in master time. On a clock running at a constant relative rate, each stamp has error at most b. How far can its middle stamp lie from the mean of the other two?",
     answer: "A constant relative clock rate predicts the average of the outer timestamps at the middle event. The average can be off by b, and the middle timestamp by b in the opposite direction. This leaves a total allowance of 2b.",
     math: String.raw`\left|t_2-\tfrac12(t_1+t_3)\right|\le 2b`,
     conditions: "Read t₁, t₂ and t₃ on the same secondary clock for three equally spaced master events. Bound marker latency in b as well. Exceeding the limit challenges the timing model. Staying inside cannot rule out drift between markers.",
@@ -65,12 +65,12 @@ export default [
     reading: 1,
   },
   {
-    week: "08", title: "A three-mark test for curvature",
-    question: "Three reference marks are equally spaced on one scan. Which contrast of their signed position errors removes both a common translation and a uniform scale error?",
-    answer: "Subtract the mean of the two outer errors from the middle error. Any straight line through error versus position predicts that mean at the midpoint. A resolved departure challenges the straight-line model.",
-    math: String.raw`B=e_M-\frac{e_L+e_R}{2}`,
-    conditions: "Use reported minus reference position at left, middle and right. Assume the same placement and correction throughout. With a separate bound u per error, allow up to 2u in B. The original absolute limits still apply at all marks.",
-    check: "Errors −17, +12 and +29 µm give B = +6 µm. With 2 µm bounds, B lies between +2 and +10 µm. Translation and uniform scale alone cannot explain all three readings under those bounds.",
+    week: "08", title: "Recenter a fixed calibration record",
+    question: "At one scanner target, signed errors across twelve runs range from −29 to +55 µm. What fixed correction added to every reading minimizes the worst absolute error on these runs?",
+    answer: "Move the midpoint of the two extremes to zero. This balances the largest positive and negative errors. Subtract 13 µm from every reading. The corrected extremes are −42 and +42 µm.",
+    math: String.raw`c=-\frac{e_{\min}+e_{\max}}{2},\qquad \min_c\max_i|e_i+c|=\frac{e_{\max}-e_{\min}}2`,
+    conditions: "Treat this as a calibration calculation on the recorded errors. Before claiming improvement, freeze the correction, apply it in the actual procedure and check it with independent runs at every required location.",
+    check: "A common shift preserves the 84 µm range. An interval from −41 to +41 µm is only 82 µm wide, so no shift can put the entire record inside it.",
     reading: 1,
   },
   {

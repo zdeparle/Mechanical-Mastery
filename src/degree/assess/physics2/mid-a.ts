@@ -55,7 +55,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'Two ideal capacitors are initially isolated. A 4.0 μF unit has 12 V from its marked terminal to its unmarked terminal. A 2.0 μF unit has −6 V by the same convention. The marked terminals are joined to one another, and so are the unmarked terminals, through a resistance that permits equilibration. No external source is present. Find the final common voltage from marked to unmarked.',
+      prompt:'Two isolated ideal capacitors have voltages +12 V for the 4.0 μF unit and −6 V for the 2.0 μF unit. Read each voltage as the potential of the marked terminal minus that of the unmarked terminal. Join marked terminals together and unmarked terminals together, with enough resistance for equilibration. No external source is present. Find the final voltage with that same polarity.',
       label:'Final voltage', unit:'V', value:6, abs:0.009,
       slips:[
         {value:10,feedback:'The second capacitor has negative charge on its marked plate. Its initial contribution subtracts from the first.'},
@@ -184,7 +184,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'At t = 0 a capacitor of 20 μF initially at −2.0 V is connected to the junction of two resistors. One 6 kΩ resistor leads to an ideal +12 V node and one 3 kΩ resistor leads to ground. The capacitor’s other plate is grounded. Find the first time the junction reaches +2.0 V.',
+      prompt:'A 20 μF capacitor has one plate grounded. The other plate starts at −2.0 V relative to ground. At t = 0 this second plate connects to the junction of two resistors. One 6 kΩ resistor leads to an ideal +12 V node and one 3 kΩ resistor leads to ground. Find the first time the junction reaches +2.0 V.',
       label:'Crossing time', unit:'ms', value:40*Math.log(3), abs:0.07,
       slips:[
         {value:120*Math.log(3),feedback:'The capacitor sees both resistors in parallel when the ideal independent supply is set to zero.'},

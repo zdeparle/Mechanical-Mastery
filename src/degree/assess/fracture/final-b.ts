@@ -40,7 +40,7 @@ export default {
     }},
     {week:'01',task:discrete({
       kind:'number',
-      prompt:'A simulated test runs for 900 s at 12 complete cycles per second, with the following fault in the exposure record. During one 150 s interval the apparatus continuously cycles but the specimen may have been unloaded for between 35 and 65 s. All remaining cycles were loaded. Take the timing bounds as exact whole-second values. Find the maximum possible number of loaded cycles.',
+      prompt:'A simulated test runs for 900 s at 12 complete cycles per second, with the following fault in the exposure record. During one 150 s interval the apparatus keeps cycling while the specimen is unloaded for at least 35 s and at most 65 s. Disengagement and re-engagement occur at cycle boundaries. All other cycles are loaded. Find the maximum possible number of loaded cycles.',
       label:'Maximum exposure', unit:'cycles', value:10380, abs:0,
       slips:[
         {value:10020,feedback:'The maximum unloaded time gives the minimum loaded exposure. Use the smallest interruption for the upper bound.'},
@@ -89,7 +89,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A laboratory coupon is believed to have reached a uniform remaining-ligament stress between 300 and 360 MPa at final separation. A synchronized force reading is 9.0 kN and thickness is 5.0 mm. Treat both measured values as exact and the intact region as rectangular. Find the smallest ligament width consistent with this average-stress interval.',
-      label:'Minimum intact width', unit:'mm', value:5, abs:0.005,
+      label:'Minimum intact width', unit:'mm', value:5, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The inferred stress exceeds the top of the stated range. Multiply your width by the ligament thickness and divide the measured force by that area.",
+        above:"The ligament could be narrower. At fixed force the highest allowed stress gives the smallest intact area. Divide that area by thickness to find the width."
+      },
       slips:[
         {value:6,feedback:'The lower stress bound gives the largest compatible area. Use the upper stress bound for minimum width.'},
         {value:25,feedback:'This is the smallest intact area in mm². Divide by the measured thickness to obtain width.'},

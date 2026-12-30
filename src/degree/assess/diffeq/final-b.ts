@@ -319,7 +319,7 @@ export default {
       hint:'First bound the eigenvalues by integrating the equation times X. For a positive value of λ − 2, examine the sine and cosine basis under the two boundary conditions.',
       solution:[
         {text:'The energy quotient is 2 plus the ratio of the squared-gradient integral to the squared-mode integral. Equality to 2 would require a constant mode, which the right endpoint excludes.',math:String.raw`\lambda=2+\frac{\int_0^3(X')^2\,dx}{\int_0^3 X^2\,dx}>2`},
-        {text:'Set k = √(λ − 2). The zero slope at the left leaves X = A cos(kx), so cos(3k) must vanish. The second admissible wave number is π/2.',math:String.raw`k_n=(2n+1)\pi/6,\quad n=0,1,\ldots,\qquad\lambda_2=2+\pi^2/4\approx4.46740`},
+        {text:'Set k = √(λ − 2). The zero slope at the left leaves X = A cos(kx), so cos(3k) must vanish. The second admissible wave number is π/2.',math:String.raw`k_n=(2n-1)\pi/6,\quad n=1,2,\ldots,\qquad\lambda_2=2+\pi^2/4\approx4.46740`},
       ],
       check:'The second shape cos(πx/2) has one interior zero, at x = 1, and vanishes again at the endpoint x = 3.',
     }},
@@ -336,7 +336,7 @@ export default {
       solution:[
         {text:'A mode with initial displacement starts as a cosine in time. A mode with only initial velocity starts as a sine whose derivative must reproduce that velocity. Divide by its own angular frequency to set the displacement amplitude.',math:String.raw`q_n(t)=q_n(0)\cos(\omega_nt)+\frac{\dot q_n(0)}{\omega_n}\sin(\omega_nt),\qquad\omega_n=cn\pi/L`},
         {text:'The first and third angular frequencies are 2π and 6π rad/s. In mm the third modal sine coefficient is 24π divided by 6π.',math:String.raw`1000u=6\sin(\pi x/2)\cos(2\pi t)+4\sin(3\pi x/2)\sin(6\pi t)`},
-        {text:'At x = 1 the spatial factors are +1 and −1. At t = 1/8 the time factors both equal √2/2.',math:String.raw`1000u(1,1/8)=6/\sqrt2-4/\sqrt2=\sqrt2\ \mathrm{mm}`},
+        {text:'At x = 1 the spatial factors are +1 and −1. At t = 1/8 the time factors both equal √2/2.',math:String.raw`1000u(1,1/8)=6/\sqrt2-4/\sqrt2=\sqrt2\ \mathrm{mm}\approx 1.4142\,\mathrm{mm}`},
       ],
       check:'At zero time the third mode contributes no displacement. Differentiating that term at zero restores the specified modal velocity of 24π mm/s.',
     }},

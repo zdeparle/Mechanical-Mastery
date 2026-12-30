@@ -57,6 +57,10 @@ export default {
       kind:'number',
       prompt:'A through bolt clamps a rigid stack consisting of a base 16.00 ± 0.10 mm thick, a cap 8.00 ± 0.08 mm thick and two washers each 1.50 ± 0.05 mm thick. A nut seated on the stack has height 6.00 ± 0.10 mm. The bolt’s under-head length is L ± 0.20 mm. What is the smallest nominal L that guarantees at least 2.00 mm projection beyond the nut? Ignore compression, thread runout and chamfers.',
       label:'Minimum nominal bolt length', unit:'mm', value:35.58, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"A short bolt through the tallest stack and tallest nut can leave too little projection. Include both washers and the bolt’s length variation.",
+        above:"Even the shortest allowed bolt extends farther than required. Set its projection equal to the minimum for the tallest stack and nut."
+      },
       slips:[
         {value:35,feedback:'This is the nominal stack plus the desired projection, with all tolerances omitted.'},
         {value:35.38,feedback:'This is the shortest acceptable actual bolt at the largest stack. The nominal length must also absorb the bolt’s own negative deviation.'},
@@ -72,6 +76,10 @@ export default {
       kind:'number',
       prompt:'An ideal inspection setup establishes its side reference with two pads separated by L along x. The first pad is fixed at the intended line while the second can be misplaced by up to 0.015 mm normal to it. A critical point is 240 mm along x from the first pad. A separate origin-setting error can add up to 0.020 mm at that point in either direction. Find the least L to keep the combined transverse offset at or below 0.050 mm in the small-angle model.',
       label:'Required pad spacing', unit:'mm', value:120, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Shorter spacing increases the reference angle. Subtract the origin error from the allowed offset before using the critical point’s distance from the first pad.",
+        above:"The wider pad spacing leaves extra allowance for angular error. Solve for the spacing where angular and origin offsets together just reach the limit."
+      },
       slips:[
         {value:72,feedback:'This spends the full 0.050 mm on angular displacement and leaves no room for the origin error.'},
         {value:240*.015/.07,feedback:'The two unknown errors may have the same sign and reinforce. Add their magnitudes in a worst-case budget.'},
@@ -87,7 +95,11 @@ export default {
     {week:'06',task:{
       kind:'number',unitWords:'v1',
       prompt:'A cylindrical shaft has diameter limits 40.018 to 40.032 mm at the specified assembly temperature. A ring has bore limits 39.992 to 40.006 mm at that temperature. For an ideal concentric pair before elastic deformation, what is the greatest radial overlap? Give a positive magnitude in micrometers.',
-      label:'Maximum radial overlap', unit:'μm', value:20, abs:0.02,
+      label:'Maximum radial overlap', unit:'μm', value:20, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The widest shaft and narrowest bore can overlap more than this. Compare their radii before any elastic change.",
+        above:"Even the widest shaft paired with the narrowest bore cannot give this radial overlap. A diametral mismatch is shared between the two sides."
+      },
       slips:[
         {value:40,feedback:'That is the greatest difference of diameters. Radial overlap is one half of it.'},
         {value:6,feedback:'That is the smallest radial overlap, using the smallest shaft and the largest bore.'},
@@ -119,7 +131,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A stylus tip must stay within 0.090 mm of its unloaded vertical coordinate under a specified static load. Two upstream joints can each shift down by as much as 0.018 mm. The remaining displacement comes from small rotation of the stylus arm, whose tip is 180 mm horizontally from the pivot. Use the first-order model with all worst-case shifts downward. What is the greatest allowable angular magnitude in radians?',
-      label:'Rotation allowance', unit:'rad', value:0.0003, abs:4e-7,
+      label:'Rotation allowance', unit:'rad', value:0.0003, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The first-order model leaves some of the tip allowance unused at a smaller nonnegative rotation. Subtract the two worst joint shifts before dividing by the arm length.",
+        above:"Convert your rotation into a tip shift using the horizontal arm length. With both joints down, the combined shift exceeds the stated limit."
+      },
       slips:[
         {value:0.0005,feedback:'This allocates the whole displacement to rotation. Reserve the two joint contributions first.'},
         {value:0.0004,feedback:'This subtracts the displacement from just one joint. Both upstream joints can reach their limits together.'},
@@ -150,6 +166,10 @@ export default {
       kind:'number',
       prompt:'A blind drilled hole has a 12.0 mm finished diameter and a conical bottom with included point angle 120°. The drawing specifies a full-diameter cylindrical depth of 16.0 mm from the entry face. At least 2.00 mm of material must remain on the axis beneath the drill tip. Choose the thinnest plate that meets the requirement. Thickness is available in increments of 0.001 mm. Use exact ideal geometry.',
       label:'Required plate thickness', unit:'mm', value:21.465, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The tip extends beyond the cylindrical depth. Use the half angle to find that extra height and round the total required thickness up to an available size.",
+        above:"The plate can be thinner. Reconstruct the cone from the hole radius and half angle, add the required web and choose the first available thickness."
+      },
       slips:[
         {value:21.464,feedback:'At that setting the web is just under 2 mm. Subtract the unrounded tip depth from your plate thickness.'},
         {value:18,feedback:'This distance leaves material below the end of the cylindrical portion. Include the additional penetration of the point.'},
@@ -183,7 +203,11 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'Four corners of a rectangular pad have exact heights 0, 12, −3 and 17 μm in the order (0,0), (1,0), (0,1), (1,1) using normalized in-plane coordinates. Under the vertical residual model, find the minimum possible range of the four residuals after subtracting a plane. Consider only these points. The opposite corner sums of any plane must agree.',
-      label:'Minimum sampled range', unit:'μm', value:4, abs:0.006,
+      label:'Minimum sampled range', unit:'μm', value:4, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Both diagonal means must fall within the residual range. Subtracting any plane shifts the two means equally, so a range this small cannot contain both.",
+        above:"The lower bound can be attained. Put the two residuals on each diagonal at the same level, then check that the remaining heights have equal opposite-corner sums."
+      },
       slips:[
         {value:8,feedback:'This is the discrepancy between opposite pair sums. Compare their averages to obtain a lower bound on the residual range.'},
         {value:2,feedback:'A centered optimal plane can leave extreme residuals of ±2 μm. The full zone must span both signs.'},

@@ -43,8 +43,8 @@ export default [
   },
   {
     week: '09',
-    rationale: 'With constant solid density and composition, multiplying the relative density by bulk volume gives a fixed solid volume. Recover the third stretch and recombine the rounded values to check closure.',
-    quantities: [[.68/.85,.8],[.8/(.98*.94),.8684,.00005],[.98*.94*.8684,.80,.00005]],
+    rationale: 'Normalize original volume to one. The final area is common to both trials. The final volume varies with measured density and hence predicts different thicknesses.',
+    quantities: [[.68/.85,.8],[.8/(.98*.94),.8684324793747287],[.68/.80,.85],[.85/(.98*.94),.9227095093356484]],
   },
   {
     week: '10',
@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'For side-normal contact the yaw term comes from the cross product of vertical rotation with position. Translation cancels from the two-contact difference.',
-    quantities: [[120*.00025,.03],[(.01+60*.00025)-(.01+60*.00025),0]],
+    rationale: 'A line through the outer pair requires a uniform slope. The middle discrepancy is positive into the workpiece. A separate line through the right pair leaves a gap at the left stop.',
+    quantities: [[(8-2)/120,.05],[2+40*.05,4],[11-4,7],[(11-8)*40/(120-40),1.5],[11+1.5,12.5],[12.5-2,10.5]],
   },
   {
     week: '12',

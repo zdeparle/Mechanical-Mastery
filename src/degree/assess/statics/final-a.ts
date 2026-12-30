@@ -99,7 +99,7 @@ export default {
         {text:'Opposite tangential tensions create the resisting torque.',math:String.raw`(T_{\rm tight}-140)(0.160)=64\quad\Rightarrow\quad T_{\rm tight}=540\ \mathrm N`},
         {text:'At the minimum coefficient the tension ratio equals the limiting ratio.',math:String.raw`\mu_{\min}=\frac{\ln(540/140)}{220\pi/180}\approx0.3516`},
       ],
-      check:'The ratio is greater than one. Increasing wrap at fixed required torque and slack tension lowers the friction coefficient required.',
+      check:'Compare the available tension ratio with 540/140. At a coefficient of 0.3516 the ratio suffices, while at 0.3515 it falls short. More wrap would reduce the minimum coefficient.',
     }},
     {week:'02',task:{
       kind:'number',
@@ -309,9 +309,9 @@ export default {
       hint:'Find the maximum wall reaction from floor friction. Then use the foot as a moment center and the horizontal projections of both weights.',
       solution:[
         {text:'The wall supplies only a horizontal force. The floor supports both weights and supplies the opposing horizontal force.',math:String.raw`N_{\rm floor}=800\ \mathrm N,\qquad H_{\max}=0.400(800)=320\ \mathrm N`},
-        {text:'The wall contact lies 4 m above the floor. A distance s along the ladder has horizontal projection 3s/5.',math:String.raw`4(320)=200(1.5)+600(3s/5)\quad\Rightarrow\quad s=2.7222\ \mathrm m`},
+        {text:'The wall contact lies 4 m above the floor. A distance s along the ladder has horizontal projection 3s/5.',math:String.raw`4(320)=200(1.5)+600(3s/5)\quad\Rightarrow\quad s=\frac{49}{18}\ \mathrm m\approx2.7222\ \mathrm m`},
       ],
-      check:'At the midpoint the wall needs 300 N. Another 0.222 m along the ladder adds the remaining 20 N of horizontal force.',
+      check:'At midspan the wall force is 300 N. At 2.7222 m it is just below 320 N, and at 2.7223 m it exceeds 320 N. The calculation gives an ideal equilibrium boundary with no allowance for movement.',
     }},
     {week:'14',task:{
       kind:'number',

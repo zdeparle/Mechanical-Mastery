@@ -16,7 +16,7 @@ test('long prompts keep every character when displayed in separate paragraphs',a
       assert.equal(parts.join(' '),task.prompt,label)
       const preserved=parts.map(s=>typesetQuantities(s).map(p=>typeof p==='string'?p:p.quantity).join('')).join(' ')
       assert.equal(preserved,task.prompt,label)
-      if(pub.current)assert(parts.every(r=>r.length<=390),label+' needs another paragraph')
+      if(pub.current)assert(parts.every(r=>r.length<=300),label+' needs another paragraph')
       if(parts.length<2)continue
       assert(expected.delete(pub.edition+'/'+(i+1)),label)
       assert(parts.every(r=>r.length>40&&r===r.trim()),label)
@@ -29,7 +29,7 @@ test('long prompts keep every character when displayed in separate paragraphs',a
     }
   }
   assert.deepEqual([...expected],[])
-  assert(count>=207)
+  assert(count>=950)
   t.diagnostic(count+' marked-up prompts, '+blocks+' paragraphs, '+longest+' characters in the longest revised paragraph')
 })
 

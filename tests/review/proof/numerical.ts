@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'The constant fixed point satisfies e = ge + d. For the alternating particular solution, ±a follows ∓a under the corresponding disturbance, so a = −ga + d. All initial-condition differences decay as powers of g.',
-    quantities: [[.09/(1-.8),.45],[.09/(1+.8),.05],[.8*(-.05)+.09,.05],[.8*.05-.09,-.05],[.8*.45+.09,.45]],
+    rationale: 'A negative multiplier changes the sign of the old error. Substituting one constant and one sign-alternating orbit for each sign of g checks both limits. At zero the error equals the last input.',
+    quantities: [[.8*.45+.09,.45],[.8*(-.05)+.09,.05],[.8*.05-.09,-.05],[-.8*.05+.09,.05],[-.8*(-.45)+.09,.45],[-.8*.45-.09,-.45],[0*.45+.09,.09]],
   },
   {
     week: '12',

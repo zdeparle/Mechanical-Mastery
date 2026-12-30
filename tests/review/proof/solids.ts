@@ -31,6 +31,8 @@ export default [
     quantities: [[(1-2*.3)/(2-.3),4/17],[4/17,.235,.0005],[(1-2*.5)/(2-.5),0]]},
   {week: '13', rationale: 'For normalized axial and shear stress each one half at yield, find both in-plane eigenvalues and include the zero principal stress in the distortion-energy expression.',
     quantities: [[Math.sqrt(((Math.sqrt(5)/2)**2+((1+Math.sqrt(5))/4)**2+((1-Math.sqrt(5))/4)**2)/2),1],[Math.sqrt((1-.5**2)/3),.5]]},
-  {week: '14', rationale: 'Equate the elastic stress to the proportional limit using MPa throughout and substitute twice the resulting slenderness into the stress formula.',
-    quantities: [[Math.PI*Math.sqrt(180000/200),30*Math.PI],[30*Math.PI,94.2,.05],[Math.PI**2*180000/(60*Math.PI)**2,50]]},
+  {
+    week: '14', rationale: "Use MPa throughout, evaluate either side of the one-decimal boundary and check the inverse-square drop.",
+    quantities: [[Math.PI*Math.sqrt(180000/200),30*Math.PI],[Math.floor(300*Math.PI)/10,94.2],[Math.ceil(300*Math.PI)/10,94.3],[Math.sign(180000*Math.PI**2/94.2**2-200),1],[Math.sign(180000*Math.PI**2/94.3**2-200),-1],[180000*Math.PI**2/(60*Math.PI)**2,50]],
+  },
 ] satisfies Review[]

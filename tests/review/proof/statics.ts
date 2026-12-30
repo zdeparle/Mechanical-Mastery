@@ -16,15 +16,22 @@ export default [
     quantities: [[270*.19,51.3],[(51.3-33.3)/.45,40],[270-40,230],[270*(.45-.19)+33.3-230*.45,0]],
   },
   {week: '05', rationale: 'Bearing stations have no transverse offsets. Cross products of their station vectors with radial forces have no x component.'},
-  {week: '06', rationale: 'About the left end subtract the downward load’s quarter-span moment from the upward load’s three-quarter-span moment.',
-    quantities: [[8*3/2,12],[3*.5,1.5],[12*(2.25-.75),18]]},
   {
-    week: "07", rationale: "Add the signed components directly in both candidate states. Its direction vector before normalization has length five. It supplies three and four kilonewtons in the trial with positive tension.",
-    quantities: [[Math.hypot(3,4),5],[-3+5*3/5,0],[9+5*4/5-13,0],[0+13-13,0]],
+    week: '06', rationale: "Integrate each half into its midpoint and compare moments about midspan and about the left end.",
+    quantities: [[4*5/2,10],[3.75-1.25,2.5],[10*1.25,12.5],[10*3.75-10*1.25,25],[4*5**2/4,25]],
   },
-  {week: '08', rationale: 'Choose the origin halfway between contacts and sum the signed moments. Taking moments at the lower contact gives the same clockwise result.',
-    quantities: [[-2*240*.0035,-1.68],[-240*.007,-1.68],[240-240,0]]},
-  {week: '09', rationale: 'The one-sided balances differ only by the concentrated actions. Integrating a bounded intensity over a vanishing interval cannot contribute a jump.'},
+  {
+    week: "07", rationale: "Normalize the diagonal, then add horizontal components at two side loads and at the zero-force boundary.",
+    quantities: [[Math.hypot(5,12),13],[10*13/5,26],[26*12/13,24],[24-8-16,0],[24+8-32,0],[24-24,0]],
+  },
+  {
+    week: '08', rationale: "Recover the resultant from the two perpendicular loads and reverse the third-arm force to close the pin balance.",
+    quantities: [[Math.hypot(63,84),105],[63-105*3/5,0],[84-105*4/5,0]],
+  },
+  {
+    week: '09', rationale: "Convert the offset to meters and compare signed moments about both points.",
+    quantities: [[25/1000,.025],[0-(-.025)*600,15],[-600*.025+15,0]],
+  },
   {week: '10', rationale: 'Equal end moments require symmetric shear ordinates of opposite signs. Integrating the positive triangular half gives the midspan rise.',
     quantities: [[7*4/2,14],[.5*2*14,14],[7*4**2/8,14]]},
   {

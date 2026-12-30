@@ -28,7 +28,7 @@ export default [
   {
     week: '04', reading: 2, title: 'Damping from the first overshoot',
     question: 'A delayed step response first overshoots by fraction M. Can you infer damping ratio from that peak if the pure delay ahead of the system is unknown?',
-    answer: 'Yes. The delay shifts the whole waveform in time without changing peak height. The overshoot fixes the ratio of decay rate to damped frequency. Elapsed time from command to peak alone no longer gives either rate.',
+    answer: 'Only with a known response model. For an underdamped second-order system with no finite zero, the peak fixes the ratio of decay rate to damped frequency. Pure delay shifts the peak in time without changing its height.',
     math: String.raw`M=e^{-\pi\zeta/\sqrt{1-\zeta^2}},\qquad \zeta=\frac{-\ln M}{\sqrt{\pi^2+(\ln M)^2}}`,
     conditions: 'Assume initial rest, an underdamped second-order system with no finite zero, positive static gain and one pure input delay. Use 0 < M < 1 relative to the achieved positive step change. Extra dynamics may change the peak.',
     check: 'For M = exp(−π/2), the decay rate is half the damped frequency and ζ = 1/√5 ≈ 0.447. Adding 0.12 s of input delay moves every peak 0.12 s later without changing those ratios.',
@@ -82,9 +82,9 @@ export default [
     check: 'For m = 1.5 kg and poles −2 and −7 s⁻¹, a 30 mm step initially needs 0.63 N. Poles −4 and −14 s⁻¹ require 2.52 N. Halving only the new step size would still leave twice the old initial force.',
   },
   {
-    week: '11', reading: 1, title: 'An observer with zero innovation and biased position',
+    week: '11', reading: 1, title: 'A constant bias in a position sensor',
     question: 'A double-integrator observer gets the true applied acceleration but measures position with a constant additive bias n. Can innovation vanish while the estimated position remains wrong?',
-    answer: 'Yes. At steady estimation error, the velocity correction must vanish. That forces the position innovation to zero. The observer then follows true velocity but estimates position high by the bias.',
+    answer: 'Yes. At steady estimation error, the velocity correction must vanish. This forces zero position innovation. The velocity estimate follows the true velocity, while estimated position equals true position plus the signed bias.',
     math: String.raw`\dot{\tilde x}=\tilde v-h_1(\tilde x+n),\quad \dot{\tilde v}=-h_2(\tilde x+n)`,
     conditions: 'Use true minus estimated position and velocity errors, measurement y = x + n and positive observer gains h₁ and h₂. Assume an exact plant model and no other disturbances. The plant itself can still be moving.',
     check: 'At true position 14 mm and n = 0.6 mm, an estimate of 14.6 mm leaves zero innovation. With matching velocities both error derivatives vanish, even if the gains double.',
@@ -98,7 +98,7 @@ export default [
     check: 'For b = 1, h = 0.1 s and K = 8 s⁻¹, consecutive positions 2 and 1 mm imply commands −16 and −8 mm/s. The next position is −0.2 mm. Immediate feedback would have left +0.2 mm.',
   },
   {
-    week: '13', reading: 3, title: 'A disturbance concealed by a second signal',
+    week: '13', reading: 3, title: 'Two signals at one frequency',
     question: 'A physical disturbance adds d at the output of a unity negative feedback loop. At the same frequency the sensor adds n = −d. With zero reference, what reaches the controller and the true output?',
     answer: 'The two additions cancel at the measurement. The actuator request stays zero in the forced response while the physical output retains the whole disturbance. The measurement alone misses that motion.',
     math: String.raw`Y=PU+d,\qquad U=-C(Y+n),\qquad n=-d\ \Rightarrow\ (1+CP)U=0`,

@@ -303,7 +303,11 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A simulated indexing stage loses position on 6.0% of runs. Its monitor detects 80% of those events. Each missed event spoils the part. A detected event spoils the part unless the recovery step succeeds. No other runs produce a spoiled part. If at most 2.1% of all runs may produce a spoiled part in this model, what minimum percentage of detected events must recovery handle successfully?',
-      label:'Required recovery success', unit:'%', value:81.25, abs:0.005,
+      label:'Required recovery success', unit:'%', value:81.25, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Too many runs would end with a spoiled part. Count the missed losses first, then add the detected losses that your recovery rate leaves unresolved.",
+        above:"The minimum recovery rate is lower. Deduct all missed events from the spoilage allowance. How many detected events can still end in a failed recovery?"
+      },
       slips:[
         {value:65, feedback:'This is the fraction of all position losses that must be controlled. Only detected losses can reach the recovery step.'},
         {value:56.25, feedback:'Allocating all 21 spoiled parts to the 48 detected losses overlooks the 12 missed events that already consume part of the allowance.'},

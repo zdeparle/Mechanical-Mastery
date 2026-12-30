@@ -58,7 +58,11 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A rest-to-rest move spans 280 mm. Assume symmetric constant acceleration and deceleration of magnitude 800 mm/s², a maximum speed of 400 mm/s and no jerk constraint. Find the shortest travel time under this profile family.',
-      label:'Move time', unit:'s', value:1.2, abs:0.001,
+      label:'Move time', unit:'s', value:1.2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The axis cannot cover the stroke and come to rest that quickly. Check the area under the two speed ramps and allow time for any distance still to travel.",
+        above:"A shorter move can cover the stroke. Run the ramps to and from the speed cap, then use only enough cruise time to cover the remaining distance."
+      },
       slips:[
         {value:0.7,feedback:'That is the distance divided by full speed with no time spent accelerating.'},
         {value:2*Math.sqrt(280/800),feedback:'The unconstrained triangle would exceed the allowed speed. Check the cruise distance.'},
@@ -121,7 +125,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'A monitor trips after three consecutive valid residual magnitudes strictly above 0.15 mm. Invalid data clear the run and raise a separate data warning. The following samples are listed from index 0. When is the first residual trip?',
+      prompt:'A monitor trips after three consecutive valid residual magnitudes strictly above 0.15 mm. Invalid data clear the run and raise a separate data warning. The monitor starts with a zero count just before sample 0. When is the first residual trip?',
       math:String.raw`0.16,\ 0.20,\ \text{invalid},\ 0.18,\ 0.15,\ 0.16,\ 0.19,\ 0.21\quad\mathrm{mm}`,
       correct:1,
       options:[
@@ -276,7 +280,7 @@ export default {
       hint:'Integrate the inductive voltage over a full switching cycle.',
       solution:[
         {text:'The mean terminal voltage must support both back emf and resistance.',math:String.raw`\bar V=9.0+0.9(2)=10.8\ \mathrm V`},
-        {text:'Solve for the fraction at zero voltage.',math:String.raw`18(1-D_0)=10.8,\qquad D_0=0.40`},
+        {text:'Solve for the fraction at zero voltage.',math:String.raw`18(1-D_0)=10.8,\qquad D_0=0.40=40\%`},
       ],
       check:'The mean voltage above back emf is 1.8 V, which gives the requested current.',
     }},
@@ -316,7 +320,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A linear drive requires +18 N at +1.40 m/s at one instant and +6 N at +2.00 m/s at another. Take a force constant of 6 N/A, induced voltage of 6 V per m/s, resistance 1.50 Ω and inductance 4.00 mH. The terminal supply allows 18.0 V. Ignore other demands. At what common positive current ramp does the smaller of the two remaining voltage reserves equal 1.00 V?',
-      label:'Common current ramp', unit:'A/s', value:875, abs:0.1,
+      label:'Common current ramp', unit:'A/s', value:875, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both instants leave more voltage in reserve than required. Find the voltage available for inductance at each instant and use the smaller allowance.",
+        above:"The faster operating point would lose the required reserve. At that point add the inductive voltage to the resistive drop and the voltage due to motion."
+      },
       slips:[
         {value:125, feedback:'That combines 18 N from one instant and 2.00 m/s from the other. No specified point requires both together.'},
         {value:1025, feedback:'This is the limit at the higher-thrust point. The higher-speed point has less room left for the inductive drop.'},
@@ -327,7 +335,7 @@ export default {
         {text:'Thrust divided by the force constant gives 3.00 A and 1.00 A. At each point subtract resistance drop and induced voltage from the 17.0 V budget after reserve.', math:'\\begin{aligned}V_{L,1}&=17-1.50(3)-6(1.40)=4.10\\ \\mathrm V\\\\V_{L,2}&=17-1.50(1)-6(2.00)=3.50\\ \\mathrm V\\end{aligned}'},
         {text:'The smaller voltage allowance governs the common ramp. Divide by inductance in henries.', math:'\\dot i_{\\max}=\\frac{\\min(4.10,3.50)}{0.00400}=875\\ \\mathrm{A/s}'},
       ],
-      check:'At 875 A/s, total demands are 16.40 and 17.00 V. The second point uses exactly the allowed voltage, despite its smaller thrust.',
+      check:'At 875 A/s the drive requires 16.40 V and 17.00 V at the two operating points. The faster point leaves exactly 1.00 V of the 18.00 V supply in reserve, despite its smaller thrust.',
     }},
   ],
 } satisfies Assessment

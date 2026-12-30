@@ -33,7 +33,7 @@ export default {
       hint:'Follow the row permutation on the loads before solving the two triangular systems.',
       solution:[
         {text:'Permute b and solve Ly = Pb.',math:String.raw`Pb=(12,-7)^T,\qquad y=(12,-7-12/4)^T=(12,-10)^T`},
-        {text:'Use the second row of U first, then its first row.',math:String.raw`x_2=10/3,\qquad x_1=(12-4x_2)/8=-1/6`},
+        {text:'Use the second row of U first, then its first row.',math:String.raw`x_2=10/3,\qquad x_1=(12-4x_2)/8=-1/6\approx -0.166667`},
         {text:'Check the solution against the unpermuted equations.',program:{source:'x, y = -1/6, 10/3\nprint(round(2*x - 2*y, 5), round(8*x + 4*y, 5))',output:'-7.0 12.0',explain:'The reconstructed matrix is PᵀLU. Verifying against the original right-hand side catches an omitted row swap.'}},
       ],
       check:'The reconstructed first row of A is (2, −2). Its product with the result is −7, which checks the original load order.',
@@ -58,7 +58,11 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A fixed-point map carries a closed interval into itself and has a contraction constant no greater than 0.70 there. Two successive iterates in the interval differ by 0.018 mm. Using only this information, find the standard geometric-tail upper bound on the distance from the newer iterate to the fixed point.',
-      label:'Error bound', unit:'mm', value:0.042, abs:0.00005,
+      label:'Error bound', unit:'mm', value:0.042, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The remaining distance can be larger. Let successive steps point the same way, each 70% as long as the last. Sum all future travel.",
+        above:"This is looser than the geometric bound. The newer iterate has already taken the measured step. Begin the tail with the next possible step."
+      },
       slips:[
         {value:0.06,feedback:'This includes the step already taken and bounds the older iterate. The newer point has one less term in its tail.'},
         {value:0.0126,feedback:'This is the bound on the next step only. Sum every remaining step.'},
@@ -84,7 +88,7 @@ export default {
       solution:[
         {text:'Use one row per residual and one column per unknown. The Newton correction cancels the present residual to first order. Both derivatives must be evaluated at the same original point.',math:String.raw`J=\begin{bmatrix}2x&1\\1&2y\end{bmatrix},\quad F(x+\Delta x,y+\Delta y)\approx F+J\Delta`},
         {text:'The current residual is (−1, 0). The Newton system uses its negative.',math:String.raw`\begin{bmatrix}2&1\\1&4\end{bmatrix}\begin{bmatrix}\Delta x\\\Delta y\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}`},
-        {text:'The second equation gives Δx = −4Δy. Substitution gives both updates.',math:String.raw`\Delta x=4/7,\quad\Delta y=-1/7,\quad x_{\rm new}=11/7`},
+        {text:'The second equation gives Δx = −4Δy. Substitution gives both updates.',math:String.raw`\Delta x=4/7,\quad\Delta y=-1/7,\quad x_{\rm new}=11/7\approx 1.57143`},
         {text:'Verify both residuals at the updated point.',program:{source:'x, y = 1 + 4/7, 2 - 1/7\nprint(round(x*x + y - 4, 6), round(x + y*y - 5, 6))',output:'0.326531 0.020408',explain:'The residual vector shrank but has not vanished. One full Newton step solves only the linearized system.'}},
       ],
       check:'The new residual is (16/49, 1/49). Those are exactly the quadratic terms left after canceling the linearized residual.',
@@ -126,7 +130,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A nonsingular linear system has a supplied infinity-norm condition bound of 240. The load vector has infinity norm 150 N. Its computed residual has infinity norm 0.0015 N. Use the normwise condition bound based on relative residual to give the upper bound on relative solution error as a percentage of the exact solution norm.',
-      label:'Relative error bound', unit:'%', value:0.24, abs:0.0004,
+      label:'Relative error bound', unit:'%', value:0.24, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The specified condition estimate cannot certify such a small error. Normalize the residual by the load norm before applying the condition bound.",
+        above:"This exceeds the requested estimate. Divide the norms in matching units, apply the condition bound and convert the resulting fraction to percent once."
+      },
       slips:[
         {value:0.001,feedback:'This is the percentage relative residual. The condition bound can amplify it.'},
         {value:0.0024,feedback:'That is the dimensionless bound before expressing it as a percentage.'},
@@ -192,7 +200,11 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A quadratic interpolant uses measured heights at the dimensionless settings 0, 1 and 3. One reference offset of magnitude at most 0.030 mm affects all three equally. On top of that the individual reading errors have bounds 0.012, 0.024 and 0.036 mm in that order. All local signs may vary independently of one another and the reference. Find the largest possible magnitude of the height error at setting 2 due to measurement alone.',
-      label:'Worst measurement error', unit:'mm', value:0.07, abs:0.00008,
+      label:'Worst measurement error', unit:'mm', value:0.07, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The local errors can reinforce each other. Choose each error sign to match its interpolation weight, then shift the common reference in the same direction.",
+        above:"That much shift is unattainable. Sum the signed weights for the common offset first. Use absolute weights only for the separate reading errors."
+      },
       slips:[
         {value:0.04, feedback:'The local errors can contribute this much by themselves. Include the shift common to the three heights.'},
         {value:0.09, feedback:'Applying absolute weights to the reference separately assigns it opposite signs on different readings. There is just one reference.'},

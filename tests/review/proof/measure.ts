@@ -18,8 +18,8 @@ export default [
   },
   {
     week: '04',
-    rationale: 'Eliminate ωτ to get M² = cos² φ. The admissible phase range fixes the positive square root. Independently use a 3–4–5 right triangle to recover the phase magnitude.',
-    quantities: [[Math.acos(.6)*180/Math.PI,53.1,.05],[Math.atan(4/3)*180/Math.PI,53.1,.05],[1/Math.hypot(1,4/3),.6]],
+    rationale: 'A first-order lag with unit static gain has a complex reciprocal with real part one. A numerator zero instead gives 0.75 − j0.25 at ωτ = 1 in the counterexample, breaking the identity.',
+    quantities: [[Math.acos(.60)*180/Math.PI,53.13010235415598],[Math.cos(70*Math.PI/180),.3420201433256688],[Math.hypot(.75,.25),Math.sqrt(5/8)],[.75/Math.hypot(.75,.25),3/Math.sqrt(10)]],
   },
   {
     week: '05',
@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'Write each indicated amplitude as the product of the channel gain, squared angular frequency and displacement amplitude. Equal measured peaks determine the gain ratio even when the absolute gains are unknown.',
-    quantities: [[9/5,1.8],[50/90,5/9],[.5*90,45],[.9*50,45],[.9*90,81]],
+    rationale: 'For a constant angular acceleration integrate a trajectory with angular speed 20 rad/s at the trigger. Divide the swept angle by the actual time interval. A symmetric window agrees with the central value.',
+    quantities: [[300*(-.004),-1.2],[300*.008,2.4],[(20*.012+150*(.008**2-.004**2))/.012-20,.6],[(20*.012+150*(.006**2-.006**2))/.012-20,0]],
   },
   {
     week: '12',
@@ -63,8 +63,8 @@ export default [
   },
   {
     week: '13',
-    rationale: 'Enumerate the two measurement orders with the second reading shifted upward in each. Averaging the observed differences reproduces the count-weighted bias.',
-    quantities: [[5-2,3],[5+2,7],[(3*3+7)/4,4],[(2*3+2*7)/4,5]],
+    rationale: 'One extra A-first block costs one warm-up shift distributed over five blocks. A sixth block in the reverse order removes that signed imbalance.',
+    quantities: [[8-3,5],[8+3,11],[(3*5+2*11)/5,7.4],[8-3/5,7.4],[(3*5+3*11)/6,8]],
   },
   {
     week: '14',

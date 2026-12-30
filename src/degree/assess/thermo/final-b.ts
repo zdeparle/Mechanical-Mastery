@@ -24,7 +24,11 @@ export default {
     {week:'09',task:{
       kind:'number',
       prompt:'A heat pump draws 8.0 kW of work and supplies 40.0 kW to a reservoir at 330 K. It draws heat from just one colder reservoir and operates cyclically. From the reversible limit, find the lowest cold-reservoir temperature consistent with these transfers.',
-      label:'Lowest temperature', unit:'K', value:264, abs:0.25,
+      label:'Lowest temperature', unit:'K', value:264, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This source is too cold. The entropy it would lose exceeds the entropy gained by the hot reservoir. Recheck the cold-side heat rate using the work input.",
+        above:"The source must be colder than the delivery reservoir. Within that range, lower the source temperature until the two reservoir entropy changes cancel."
+      },
       slips:[
         {value:66,feedback:'This is the largest allowed temperature lift. Subtract it from the hot-side temperature.'},
         {value:275,feedback:'This treats 40 kW as heat absorbed on the cold side. It is the delivered heat.'},

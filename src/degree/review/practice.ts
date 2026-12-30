@@ -38,7 +38,7 @@ export default [
     reading: 2,
   },
   {
-    week: "05", title: "A zero that never changes sign",
+    week: "05", title: "A project with a final outflow",
     question: "A hypothetical project has cash flows of −625, +1350 and −729 USD at consecutive dates starting today. A search for sign changes in net worth finds none. Can a return still exist?",
     answer: "Yes. Multiply worth by the square of the positive growth factor x. The result is the negative of a perfect square. It touches zero at x = 27/25, giving an 8% return, and stays negative on both sides.",
     math: String.raw`x=1+r,\qquad x^2PW=-(25x-27)^2`,
@@ -58,7 +58,7 @@ export default [
   {
     week: "07", title: "A final deduction on the sale date",
     question: "In a classroom tax model, a larger final depreciation deduction lowers taxable operating income. If the machine sells on that same date at a fixed price, what happens to total cash on the date?",
-    answer: "Operating cash rises by the tax rate times the extra deduction. Closing book value falls by the deduction, raising taxable disposal gain by the same amount. The two cash effects cancel.",
+    answer: "With one tax rate and immediate loss offsets, total cash stays fixed. The larger deduction reduces taxable operations and lowers book value, raising the taxable sale gain equally. Different rates can break this cancellation.",
     math: String.raw`\Delta F_{\rm op}=\tau\Delta D,\qquad\Delta F_{\rm sale}=-\tau\Delta D`,
     conditions: "Use the same constant tax rate τ on operating margin after depreciation and net sale less closing book value. Allow immediate use of all losses. Increase only the deduction D on the disposal date. Real tax rules can differ.",
     check: "At 18%, another USD 750 of deduction adds USD 135 in operating cash. A former USD 200 sale loss becomes a USD 550 gain. A USD 36 offset gives way to USD 99 of tax. This uses up the entire USD 135.",
@@ -79,13 +79,13 @@ export default [
     answer: "Compare the two conditional cost differences. Choose B on expected cost alone if the chance-weighted saving exceeds the chance-weighted premium. A forecast matters here only if it can affect the preferred action.",
     math: String.raw`pH>(1-p)L\quad\Longleftrightarrow\quad p>\frac{L}{H+L}`,
     conditions: "p is probability of busy demand given the forecast. Use positive H and L in one cost basis, two exhaustive states, risk neutrality and both actions feasible. Price the study separately before purchasing it.",
-    check: "For H = USD 340 and L = USD 510 the tie is 60%. At 55%, busy demand is still more likely, yet the expected saving of USD 187 falls short of the USD 229.50 weighted premium.",
+    check: "With H = USD 340 and L = USD 460 the two options tie at 57.5%. At 55%, busy demand is more likely than quiet demand. The expected saving is USD 187, still short of the USD 207 weighted premium.",
     reading: 3,
   },
   {
     week: "10", title: "Moving a resource saving across the ledger",
     question: "A design’s avoided resource cost appears in benefits. What happens to net benefit and the benefit-cost ratio if the same amount is moved to a reduction in cost?",
-    answer: "Both reported totals fall by the saving. Their difference stays fixed. The ratio moves farther above one for a positive net benefit because that same surplus now sits over a smaller cost base.",
+    answer: "Benefits and costs fall equally, so net benefit stays fixed. The ratio now measures the same surplus or deficit against a smaller cost. A ratio above one rises, a ratio below one falls and a tie stays a tie.",
     math: String.raw`\frac{B-S}{C-S}-1=\frac{B-C}{C-S}`,
     conditions: "B and C are the original present benefits and costs. Move saving S once, with 0 < S < C. Preserve the societal boundary, beneficiaries and valuation date. This is a change of accounting convention only.",
     check: "If original benefit is 144 and cost 120 in thousands of USD, moving 24 gives 120 and 96. The ratio rises from 1.20 to 1.25 while net benefit remains 24 thousand USD.",
@@ -102,11 +102,11 @@ export default [
   },
   {
     week: "12", title: "Float shared by a chain of tasks",
-    question: "Two tasks in series each show the same positive total float before a merge. Both need extra work. How much of that float can be used without delaying the merge?",
+    question: "Two tasks in series feed a merge. Using the earliest merge date as the backward-pass target gives both the same positive total float. How much extra time can they use together before the merge slips?",
     answer: "Count the combined extensions against the one gap to the controlling branch. Both reported floats describe that same gap. The merge slips by the excess once their sum consumes it.",
     math: String.raw`\Delta t_{\rm merge}=\max(0,d_1+d_2-F)`,
     conditions: "d₁ and d₂ are nonnegative duration increases, F the common float. Assume the tasks form a single branch with no intervening dependencies, no lag or resource conflicts and an unchanged parallel path setting the original merge.",
-    check: "An inspection chain ending on day 13 waits for drawings until day 17. Adding three days to the first task and two to the second pushes the chain to day 18 and the merge back one day.",
+    check: "Inspection finishes on day 21 and waits for drawings until day 26. Adding four days to the first inspection task and three to the second moves the chain to day 28. The merge slips by two days.",
     reading: 1,
   },
   {

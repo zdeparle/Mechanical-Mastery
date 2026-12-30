@@ -16,7 +16,7 @@ export default {
       hint:'The constraint fixes one component of the correction. Ask what adding any perpendicular component would do to its length.',
       solution:[
         {text:'Project the command onto the unit sensor direction. The correction must have the opposite component.',math:String.raw`\mathbf d\cdot\frac{\mathbf n}{|\mathbf n|}=\frac{16+6+4}{3}=\frac{26}{3}\ \mathrm{mm}`},
-        {text:'Any perpendicular correction adds a nonnegative square to the length. Use just the negative projection.',math:String.raw`\mathbf c=-\frac{26}{9}\mathbf n,\qquad |\mathbf c|=\frac{26}3\ \mathrm{mm}`},
+        {text:'Any perpendicular correction would add a nonnegative square to the length. The negative projection alone is sufficient and has length about 8.6667 mm.',math:String.raw`\mathbf c=-\frac{26}{9}\mathbf n,\qquad |\mathbf c|=\frac{26}3\ \mathrm{mm}`},
       ],
       check:'The corrected command is (20, 25, 10)/9 mm. Its scalar product with n vanishes.',
     }},
@@ -53,7 +53,7 @@ export default {
         {text:'A change in path timing can change tangential acceleration. The normal part comes from turning the velocity direction and depends on physical speed and curvature. Use the speed limit at equality.',math:String.raw`v=|\mathbf r'|\dot u,\qquad a_n=v^2\kappa\le2.00\ \mathrm{m/s^2}`},
         {text:'Curvature depends on path geometry. The normal acceleration also depends on traversal speed.',math:String.raw`\kappa=\frac{\sqrt{21}}{6^{3/2}}\ \mathrm{m^{-1}},\qquad v_{\max}=\sqrt{\frac{2}{\kappa}}\approx2.533\ \mathrm{m/s}`},
       ],
-      check:'The inferred radius of curvature is about 3.21 m. Squaring the speed and dividing by that radius should recover 2.00 m/s².',
+      check:'Use the unrounded curvature to test a speed command. At 2.533 m/s the normal acceleration slightly exceeds 2.00 m/s². A command of 2.532 m/s meets the limit. Changing tangential acceleration cannot remove the excess at a fixed speed.',
     }},
     {week:'04',task:{
       kind:'choice',
@@ -170,7 +170,7 @@ export default {
       hint:'Compute the x sensitivity before fixing either input. At the second step differentiate every term that still depends on y.',
       solution:[
         {text:'The logarithm has positive argument near (1, 2), so the surface is smooth there.',math:String.raw`f_x=2x\ln(1+xy)+\frac{x^2 y}{1+xy}`},
-        {text:'Differentiate with respect to y and evaluate.',math:String.raw`\partial_y f_x=\frac{2x^2}{1+xy}+\frac{x^2}{(1+xy)^2}\quad\Rightarrow\quad \frac23+\frac19=\frac79`},
+        {text:'Differentiate with respect to y before substituting the coordinates. The two contributions add to about 0.77778.',math:String.raw`\partial_y f_x=\frac{2x^2}{1+xy}+\frac{x^2}{(1+xy)^2}\quad\Rightarrow\quad \frac23+\frac19=\frac79`},
       ],
       check:'Differentiating in the opposite order starts with fᵧ = x³/(1+xy). Its x derivative at (1, 2) also equals 7/9.',
     }},
@@ -205,7 +205,7 @@ export default {
       solution:[
         {text:'The two disks meet at the origin and at (1, 1). Each radial ray must stop at the first circle it reaches. The ray through the second intersection marks the switch in which circle is closer.',math:String.raw`r^2\le2r\cos\theta,\quad r^2\le2r\sin\theta,\quad\sin\theta=\cos\theta\ \text{at}\ \pi/4`},
         {text:'For positive radius both inequalities bound r. The smaller bound is 2 sin θ up to π/4 and 2 cos θ thereafter.',math:String.raw`0\le r\le\min(2\cos\theta,2\sin\theta),\qquad 0\le\theta\le\pi/2`},
-        {text:'Use symmetry across y = x, with the polar area element.',math:String.raw`A=2\int_0^{\pi/4}\int_0^{2\sin\theta} r\,dr\,d\theta=4\int_0^{\pi/4}\sin^2\theta\,d\theta=\frac\pi2-1\ \mathrm{m^2}`},
+        {text:'Use symmetry across y = x, with the polar area element.',math:String.raw`\begin{aligned}A&=2\int_0^{\pi/4}\int_0^{2\sin\theta}r\,dr\,d\theta\\&=4\int_0^{\pi/4}\sin^2\theta\,d\theta\\&=\left(\frac\pi2-1\right)\,\mathrm{m^2}\approx 0.5708\,\mathrm{m^2}\end{aligned}`},
       ],
       check:'The overlap consists of two identical circular segments. Each is a quarter disk less a right triangle of area 1/2 m².',
     }},

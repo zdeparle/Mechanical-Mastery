@@ -44,7 +44,7 @@ export default [
   {
     week: '06', reading: 2, title: 'Counter-rotation in a planetary set',
     question: 'A planetary sun and ring turn in opposite directions. Their signed speeds and the carrier speed are known. Given the sun tooth count, how can speed data rule out a proposed standard gearset?',
-    answer: 'Subtract carrier speed from both shaft speeds. The external and internal contacts then give opposite signs. Infer the ring tooth count. The difference between ring and sun counts must equal twice an integer planet count.',
+    answer: 'Subtract carrier speed from both shaft speeds and infer the ring tooth count from their ratio. The ring must have more teeth than the sun. Half the difference must be a positive integer, the tooth count of one planet.',
     math: String.raw`z_R=-z_S\frac{\omega_S-\omega_C}{\omega_R-\omega_C},\qquad z_P=(z_R-z_S)/2`,
     conditions: 'Use standard unshifted gears of common module and one representative planet P. All signed speeds use one viewing direction. Treat them as exact and require unequal ring and carrier speeds. Passing this check alone cannot establish clearance.',
     check: 'With a 25-tooth sun at +310 rpm, carrier at +60 rpm and ring at −65 rpm, the inferred ring has 50 teeth. The model then calls for 12.5 teeth on the planet, which rules out this geometry.',
@@ -67,7 +67,7 @@ export default [
   },
   {
     week: '09', reading: 3, title: 'Two shaft intervals under the same torque',
-    question: 'Two equal-diameter shafts of different materials carry the same torque in series. The shorter is half as long but contributes 60% of the total twist. How do their shear moduli compare?',
+    question: 'Two uniform solid circular shafts of equal diameter carry the same torque in series. The shorter shaft is half as long but contributes 60% of total elastic twist. How do the shear moduli compare?',
     answer: 'The shorter segment twists 1.5 times as far as the longer one. Divide twist by length before comparing materials. Three times the twist per metre under equal torque and section means one third the shear modulus.',
     math: String.raw`\phi_i=\frac{T L_i}{G_iJ},\qquad \frac{G_1}{G_2}=\frac{L_1}{L_2}\frac{\phi_2}{\phi_1}`,
     conditions: 'Take segment 1 as the shorter one. Both are uniform solid round shafts with common polar moment J, nonzero constant torque T and a rigid joint. Use elastic twist φ over length L and constant shear modulus G within each segment.',
@@ -92,7 +92,7 @@ export default [
   {
     week: '12', reading: 1, title: 'Common heating at a floating support',
     question: 'A shaft and its housing see the same uniform temperature rise. The housing span has two materials in series. How can the length split remove relative growth at the floating bearing?',
-    answer: 'Match the length-weighted expansion coefficient of the housing to the shaft coefficient. A feasible split exists only if the shaft value lies between the two housing values or matches one of them.',
+    answer: 'Match the length-weighted housing expansion coefficient to the shaft coefficient. With both materials present, the shaft value must lie strictly between theirs. At an endpoint, only one material can occupy the span.',
     math: String.raw`\alpha_s=f\alpha_1+(1-f)\alpha_2,\qquad f=\frac{\alpha_2-\alpha_s}{\alpha_2-\alpha_1}`,
     conditions: 'Let f be the fraction of the span in material 1. Use distinct constant housing coefficients α₁ and α₂ and shaft coefficient αₛ. Assume equal initial spans and free expansion from one locator. Unequal heating can spoil this cancellation.',
     check: 'For coefficients 8 and 20 µm/(m·K) and a shaft at 13 µm/(m·K), choose 7/12 of the span in material 1. Over 360 mm and 25 K, housing growth of 42 plus 75 µm matches the shaft’s 117 µm.',

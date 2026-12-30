@@ -64,7 +64,7 @@ export default {
       hint:'Subtract adjacent values so that the unknown limit disappears.',
       solution:[
         {text:'The difference ratio is independent of c and the unknown limit.',math:String.raw`\frac{116-108}{108-107}=3^p=8`},
-        {text:'Take logarithms using the actual refinement ratio.',math:String.raw`p=\ln 8/\ln 3=1.893`},
+        {text:'Take logarithms using the actual refinement ratio.',math:String.raw`p=\frac{\ln 8}{\ln 3}=1.892789\ldots\approx1.89`},
       ],
       check:'The extrapolated result is about 106.857 kN. Another refinement can test whether the ratio persists.',
     }},

@@ -3,6 +3,7 @@ import {begin,handInKey,paperKey,resume,sealedAt,type Script} from '../../src/de
 import {papers} from '../../src/degree/papers'
 import updates from '../assessment/new-editions.json' with {type:'json'}
 import changes from '../assessment/rotations.json' with {type:'json'}
+import limits from '../assessment/limit-editions.json' with {type:'json'}
 
 const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true})
 const enter=(page:Page,name:string)=>button(page,name).press('Enter')
@@ -182,6 +183,38 @@ test('the new slide drawing follows its edition through a sitting and a marked p
   await p.goto(resume(pastResult))
   await expect(p.locator('#answers .engineering-plate')).toHaveCount(0)
   await expect(p.locator('main .lead')).toHaveText('1 of 20 correct · 19 unanswered')
+})
+
+test('the aperture result uses its own marking rule and names the right side of the limit',async({page:p})=>{
+  await p.setViewportSize({width:320,height:760})
+  const {before,after}=limits.find(row=>row.id==='physics2/final-b')!
+  const set=[
+    [before,'3.17 mm',1,'Under the small-angle Rayleigh criterion'],
+    [after,'3.17 mm',0,'A smaller positive aperture broadens'],
+    [after,'3173 μm',0,'A larger aperture gives a narrower spot'],
+    [after,'0.003172 m',1,'first-minimum coefficient of 1.22']
+  ] as const
+  const submitted=set.map(([edition,value],i)=>{
+    const when=Date.now()-(6-i)*30000
+    const form=papers.find(pub=>pub.edition===edition)!
+    const paper=begin(form,'aperture-review-'+i,false,when)
+    paper.rows[19].entry=value
+    paper.rows[19].flag=true
+    return sealedAt(paper,when+10000)
+  })
+  await restore(p,...submitted)
+  for(const [i,paper] of submitted.entries()){
+    const [edition,,points,feedback]=set[i]
+    await p.goto(resume(paper))
+    await expect(p.locator('main .lead')).toHaveText(points+' of 20 correct · 19 unanswered')
+    await p.getByRole('combobox',{name:'Show answers'}).selectOption('flag')
+    const report=p.locator('#answers')
+    await expect(report).toContainText(feedback)
+    await expect(report.locator('.engineering-plate')).toContainText('Two sources and a circular aperture')
+    await report.locator('summary').filter({hasText:'Worked solution'}).press('Enter')
+    await expect(report.locator('.exam-reading')).toHaveCount(edition===after?1:0)
+    await width(p)
+  }
 })
 
 test('a long senior design question separates the rules from the signed observations',async({page:p})=>{

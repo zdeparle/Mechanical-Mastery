@@ -6,8 +6,8 @@ export default [
     quantities: [[(11.6-8)/18/(8/120),3],[120+3*18,174],[8*174/120,11.6]],
   },
   {
-    week: "02", rationale: "Normalize the reciprocal wavelengths by their sum and independently solve for the count ratio needed to balance energies.",
-    quantities: [[615/410,1.5],[(1/410)/(1/410+1/615),.6],[1.5/615,1/410]],
+    week: "02", rationale: "Check the energy ratio at equal counts and recover equal total energy with unequal integer counts.",
+    quantities: [[615/410,1.5],[2/410,3/615],[3/2-1,.5]],
   },
   {week: '03', rationale: 'The transverse components at plus and minus 120 degrees cancel, while the two parallel components remove the original third vector.',
     quantities: [[Math.cos(2*Math.PI/3),-.5],[Math.sin(2*Math.PI/3)+Math.sin(4*Math.PI/3),0]]},
@@ -18,8 +18,8 @@ export default [
     quantities: [[95+19,114],[95+38,133],[288*133/114,336],[2*114-95,133]],
   },
   {
-    week: "06", rationale: "Work on the gas sums to a negative amount. The first law therefore requires an equal positive heat transfer, with one kilopascal liter equal to one joule.",
-    quantities: [[165*.45,74.25],[105*.45,47.25],[74.25-47.25,27],[(105-165)*.45,-27]],
+    week: "06", rationale: "Calculate the two total capacities and check the reconstructed heat split for each fill.",
+    quantities: [[720/3,240],[720/1.5,480],[(480-240)/(140-60),3],[240-60*3,60],[140*3*1.5,630],[60*1.5,90],[60*3,180],[(60*3+60)*3,720]],
   },
   {
     week: "07", rationale: "Calculate net powers by removing the common 21 W and recover identical latent energies before converting grams to kilograms.",
@@ -35,10 +35,14 @@ export default [
     quantities: [[(3/(1*2))*(5/(3*4)),5/(1*2*4)],[(3/2)/(5/12),3**2*4/(2*5)]]},
   {week: '11', rationale: 'Scale one equilibrium activity by three, then substitute back into the solubility product to recover the inverse change of the other activity.',
     quantities: [[(.006/.09)/(.006/.03),1/3]]},
-  {week: '12', rationale: 'Dimensionless logarithms of reciprocal arguments differ only by sign. At unity their limit is zero.',
-    quantities: [[Math.log(7)+Math.log(1/7),0],[Math.log(1),0]]},
+  {
+    week: '12', rationale: "Compare successive differences of natural logarithms with the combined change over both steps.",
+    quantities: [[.45/.15,3],[1.35/.45,3],[1.35/.15,9],[Math.log(.45)-Math.log(.15),Math.log(3)],[Math.log(1.35)-Math.log(.15),2*Math.log(3)]],
+  },
   {week: '13', rationale: 'Electrical work per charge is unchanged when both quantities scale together. The kilo prefixes cancel.',
     quantities: [[180/120,1.5],[360/240,1.5]]},
-  {week: '14', rationale: 'The derivative of inverse cubed length at unit scale is minus three. Compare the finite cubic relation against its first-order approximation.',
-    quantities: [[1/1.01**3,.9706,.00005],[1-3*.01,.9700],[1.01**3*(1/1.01**3),1]]},
+  {
+    week: '14', rationale: "Use the new 2% dilation on all three axes. Compare the exact density change with its linear estimate and close the mass balance.",
+    quantities: [[1/1.02**3,.9423,.00005],[1-3*.02,.94],[1.02**3*(1/1.02**3),1]],
+  },
 ] satisfies Review[]

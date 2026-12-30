@@ -318,7 +318,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'At a steady pump test point the hydraulic power estimate is 1.80 kW and the independently measured shaft input is 2.40 kW. Their relative standard uncertainties are 1.2% and 1.6% with zero correlation. The review uses hydraulic power divided by shaft input and the lower guard η − 2uη. With first-order propagation find that guard in percent.',
-      label:'Guarded efficiency', unit:'%', value:72, abs:0.01,
+      label:'Guarded efficiency', unit:'%', value:72, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This guard deducts too much from the estimated efficiency. Combine the relative uncertainties in quadrature and scale by efficiency before doubling.",
+        above:"This guard leaves too little margin. The two variance contributions add even in a ratio. Subtract twice the absolute uncertainty from the estimated efficiency."
+      },
       slips:[
         {value:75,feedback:'That is the central efficiency before the review guard.'},
         {value:71,feedback:'The 2% combined relative uncertainty acts on 75% efficiency. Convert it to percentage points first.'},

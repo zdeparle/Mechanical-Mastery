@@ -88,7 +88,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A sampled input monitor requires four consecutive high readings spaced by exactly 500 μs. The edge can occur at any phase after a low sample and remains high. The final accepted sample triggers a task that may take up to 140 μs more to publish. Find the tight upper bound on edge-to-publication delay including phase uncertainty.',
-      label:'Delay bound', unit:'ms', value:2.14, abs:0.0005,
+      label:'Delay bound', unit:'ms', value:2.14, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"An edge just after a low sample can delay publication beyond your bound. Include the first wait, the gaps between high readings and the final task delay.",
+        above:"The bound is wider than needed. Let the first wait approach one period, count the gaps between high readings, then add publication time once."
+      },
       slips:[
         {value:1.64,feedback:'Three intervals separate four high samples, but the first sample may itself be almost one period after the edge.'},
         {value:2,feedback:'This omits the task delay after the last required sample.'},
@@ -135,7 +139,11 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A simulated axis reports the motor-based coordinate at time t and an independent scale at a nominally matching time. The maximum residual due to their hard measurement bounds is 20 μm plus 12 μm in the adverse direction. Sample skew may be as large as 0.40 ms and speed magnitude is bounded by 75 mm/s. Find the smallest inclusive residual envelope covering all these effects, with no actual mechanical mismatch.',
-      label:'Residual envelope', unit:'μm', value:62, abs:0.05,
+      label:'Residual envelope', unit:'μm', value:62, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"A healthy axis could trigger this threshold. Add the largest travel during the sample skew to both measurement allowances with their adverse signs.",
+        above:"This envelope admits more discrepancy than those effects can explain. Convert the maximum skew to travel and add each position allowance once."
+      },
       slips:[
         {value:32,feedback:'The two measurement errors are only part of the bound. Include travel during clock skew.'},
         {value:30,feedback:'That is the skew contribution alone. The two coordinate uncertainties can enlarge it.'},

@@ -73,7 +73,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'An external involute mesh has a 24-tooth pinion and a 72-tooth gear at working center distance 124 mm. The working pressure angle is 25°. A steady measurement gives a radial separating force of 420 N at the pinion. Neglect friction and dynamic effects. Infer the magnitude of transmitted pinion torque.',
+      prompt:'An external involute spur gear mesh has a 24-tooth pinion and a 72-tooth gear at working center distance 124 mm. The working pressure angle is 25°. A steady measurement gives a radial separating force of 420 N at the pinion. Neglect friction and dynamic effects. Infer the magnitude of transmitted pinion torque.',
       label:'Pinion torque', unit:'N·m', value:420*.031/Math.tan(25*Math.PI/180), abs:0.035,
       slips:[
         {value:13.02,feedback:'This treats separating force as tangential force. A force directed radially produces no moment about the pinion axis.'},
@@ -109,7 +109,11 @@ export default {
       kind:'number',
       prompt:'A spur pair at standard centers has module 2.50 mm and a 24-tooth pinion. The effective face width is 22 mm. For root bending use the formula shown with a single load factor 1.40. Pinion and wheel have respective form factors 0.30 and 0.38 and illustrative stress limits 150 and 105 MPa. What maximum pinion torque magnitude satisfies both root inequalities? Ignore contact pressure for this calculation.',
       math:String.raw`\sigma_F=\frac{K F_t}{b mY}`,
-      label:'Torque limit', unit:'N·m', value:.03*22*2.5*.38*105/1.4, abs:0.055,
+      label:'Torque limit', unit:'N·m', value:.03*22*2.5*.38*105/1.4, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both tooth roots are below their bending limits. Compare the force each root permits and use the smaller force at the pinion pitch radius.",
+        above:"At least one gear exceeds its root stress limit. Convert pinion torque to mesh force and apply the load factor once when checking each gear."
+      },
       slips:[
         {value:.03*22*2.5*.30*150/1.4,feedback:'This checks only the pinion. The other member has a lower product of allowable stress and form factor.'},
         {value:.06*22*2.5*.38*105/1.4,feedback:'Use the pinion radius as the torque arm. The 60 mm value is its diameter.'},

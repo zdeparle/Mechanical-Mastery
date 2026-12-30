@@ -2,6 +2,7 @@ import {readdirSync,readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import katex from 'katex'
+import {bookPlan} from '../src/degree/books/library'
 import {courses,weeksInTerm,weekId,terms,openingWeeks} from '../src/degree/catalog'
 import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
@@ -65,8 +66,9 @@ function exercise(q:Exercise,archived=false){
   if(q.kind==='number'){
     checkWordRule(q)
     if(q.context){
-      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['cm','mm','μm'],
-        'specified limit':['','°C','L/min','L/s','mm²','N','kN','m/s','s','kg','kPa','V/V']}
+      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['m','cm','mm','μm'],
+        'specified limit':['','%','K','°C','L/min','L/s','mm²','N','kN','m/s','mm/s','s','ms','μs','h','kg','kPa','V/V',
+          '°','rad','MPa','J','USD','ΔK','mF','mA','MB','m/s²','A/s','N·m','s⁻²','kg/s','kJ/kg','kW·h','kW','kΩ','K/W','parts/h','m/(L/s)²']}
       assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
       if(q.context==='length limit'||q.context==='specified limit')assert(q.abs===0&&!q.rel,q.label)
     }
@@ -533,6 +535,7 @@ for(const {id:course} of courses){
     changedSheets[place]={active,past:ids.filter(id=>id!==active)}
     earlier[n.week]=history.filter(s=>s!==n.question)
   }
+  const readings=await bookPlan(course)
   const refs=await Promise.all(notes.map(async(n,i)=>{
     const place=course+'/'+n.week
     assert.equal(n.week,weekId(i),place)
@@ -551,7 +554,9 @@ for(const {id:course} of courses){
       reviewEquations++
     }
     promptsForReview++
-    return {lesson:week.title,title:source.title,url:source.url,lookFor:source.lookFor}
+    const {book,section,page,end,week:assigned}=readings[i]
+    assert.equal(assigned,n.week,place)
+    return {lesson:week.title,title:source.title,url:source.url,lookFor:source.lookFor,passage:{book,section,page,end}}
   }))
   const body="// Generated reading pointers for this course’s review sheet.\nimport notes from '../"+course+"'\nimport {withReadings} from '../schema'\nexport default withReadings(notes,[\n"+refs.map(r=>'  '+text(r)+',').join('\n')+'\n]'+(Object.keys(earlier).length?','+text(earlier):'')+')\n'
   refreshSheet('src/degree/review/sources/'+course+'.ts',body)

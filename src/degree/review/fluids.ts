@@ -3,7 +3,7 @@ import type {Note} from './schema'
 export default [
   {
     week: '01', reading: 3, title: 'Two moving walls',
-    question: 'A Newtonian film lies between parallel walls at unequal velocities U₁ and U₂. Add a common nonzero velocity along the walls. What changes in the shear and net rate of work supplied by the walls?',
+    question: 'A Newtonian film has a steady linear profile between walls moving at unequal velocities. Add a common velocity along the walls. What changes in the shear stress and net wall power?',
     answer: 'The linear profile shifts by a constant. Its gradient and the two opposing tractions stay fixed. The individual wall powers change, but their sum depends only on relative speed.',
     math: String.raw`\tau=\mu\frac{U_2-U_1}{h},\qquad \frac{\dot W}{A}=\tau(U_2-U_1)`,
     conditions: 'Use signed velocities along one axis and measure across gap h from wall 1 to 2. Assume common area A, constant viscosity μ, steady fully developed laminar flow, no slip, negligible edges, zero axial pressure gradient and no axial body force.',
@@ -26,12 +26,12 @@ export default [
     check: 'For b = 0.50 m, H = 1.2 m and ρg = 10 kN/m³, each half carries 0.9 kN at 0.40 m from the hinge. The couple is 0.72 kN·m. No single resultant force can replace it.',
   },
   {
-    week: '04', reading: 2, title: 'A steady turn at constant speed',
-    question: 'Fluid circles an axis in an ideal steady vortex with tangential speed inversely proportional to radius. Can a parcel turn continuously even where local vorticity is zero?',
-    answer: 'Yes. Each parcel follows a circle at constant speed and accelerates toward the axis. The local spin of a tiny fluid element depends on the radial change of circulation, which vanishes away from the axis.',
-    math: String.raw`v_\theta=C/r,\quad a_r=-C^2/r^3,\quad \omega_z=\frac1r\frac{d(rv_\theta)}{dr}=0`,
-    conditions: 'Use an inertial frame with r measured outward in the plane. C is a positive constant and ω_z is axial vorticity. Assume axisymmetric flow with no radial or axial motion. Exclude the singular center.',
-    check: 'With C = 0.60 m²/s at r = 0.30 m, the speed is 2 m/s and inward acceleration is about 13.3 m/s². At twice the radius, speed halves and the inward acceleration drops to one eighth.',
+    week: '04', reading: 2, title: 'Two tracers in a changing planar flow',
+    question: 'In the plane flow u = a(t)x and v = −a(t)y, a tracer on the positive x-axis has zero acceleration at an instant when a > 0. At that instant, is a second tracer with y > 0 also unaccelerated?',
+    answer: 'No. Follow each tracer. In the x component, local slowing cancels the effect of moving to larger x. This sets the rate of change of a. In the y component the two contributions add, giving positive acceleration.',
+    math: String.raw`\ddot x=(\dot a+a^2)x=0\ \Rightarrow\ \dot a=-a^2,\qquad \ddot y=(-\dot a+a^2)y=2a^2 y`,
+    conditions: 'Take x and y in metres along fixed Cartesian axes. Tracers follow the fluid exactly. The imposed rate a in s⁻¹ is differentiable and uniform in space. The cancellation need hold only at this instant.',
+    check: 'At a = 1.2 s⁻¹ and y = 0.25 m the second tracer moves downward at 0.30 m/s. The local and convective terms each contribute +0.36 m/s² vertically. The upward acceleration of 0.72 m/s² slows its descent.',
   },
   {
     week: '05', reading: 1, title: 'Zero net volume across a section',
@@ -52,13 +52,13 @@ export default [
   {
     week: '07', reading: 2, title: 'Hidden loss in a descending pipe',
     question: 'A steady flow passes between equal-area stations in a descending pipe. The recorded static pressures are equal. What became of the elevation head?',
-    answer: 'Continuity fixes equal mean speeds for constant density. With the same kinetic correction at both stations and no machine, the loss head equals the entire drop in elevation.',
+    answer: 'Equal static pressures alone leave the split open. For incompressible flow, equal areas give equal mean speeds. If the kinetic corrections also match and no machine exchanges work, the whole elevation drop is lost.',
     math: String.raw`h_L=z_1-z_2,\qquad \dot E_{\rm loss}=\rho gQh_L`,
-    conditions: 'Use steady incompressible flow with one inlet and one outlet, positive flow rate Q from 1 to 2 and comparable pressure references. A changed velocity profile or shaft work modifies the result.',
+    conditions: 'Use the same pressure reference at both stations, steady incompressible flow and positive volume rate Q from 1 to 2. A turbine could extract part of the drop. A changing velocity profile could change the kinetic head.',
     check: 'For a 1.8 m descent at 0.004 m³/s, density 900 kg/m³ and g = 9.8 m/s², 3.6 kg passes each second. Losing 17.64 J/kg accounts for 63.504 W.',
   },
   {
-    week: '08', reading: 2, title: 'A wall faster than the adjacent flow',
+    week: '08', reading: 2, title: 'When the fluid starts to drive the moving wall',
     question: 'The top wall of a horizontal slot moves at U while the lower wall is fixed. How strong must a favorable pressure gradient be before the fluid starts driving the top wall forward?',
     answer: 'Differentiate the sum of linear wall motion and parabolic pressure flow. At the top wall, the fluid traction reverses when the velocity gradient there passes through zero.',
     math: String.raw`u'(h)=\frac{U}{h}-\frac{Gh}{2\mu},\qquad G=-\frac{dp}{dx}>\frac{2\mu U}{h^2}`,
@@ -79,7 +79,7 @@ export default [
     answer: 'Local shear varies with distance to the power −1/2. Integrating from the front gives a square-root accumulation, so half the drag occurs within the first quarter of the plate.',
     math: String.raw`\frac{D(0,x)}{D(0,L)}=\frac{\int_0^x s^{-1/2}\,ds}{\int_0^L s^{-1/2}\,ds}=\sqrt{\frac{x}{L}}`,
     conditions: 'Use one constant-width face of length L, with laminar flow throughout and negligible pressure gradient. D(0,x) is drag over the first x of length. Treat the leading-edge law as an integrable approximation. Transition changes the scaling.',
-    check: 'For L = 0.8 m the first 0.2 m and the remaining 0.6 m contribute equally. Average shear over the forward interval is therefore three times that over the remaining interval.',
+    check: 'If a 0.80 m plate carries 24 N of drag on one face, the first 0.20 m carries 12 N and the first 0.05 m carries 6 N. A uniform shear estimate gives only 1.5 N over that shorter length.',
   },
   {
     week: '11', reading: 2, title: 'A changed velocity basis for a fitting',
@@ -108,9 +108,9 @@ export default [
   {
     week: '14', reading: 1, title: 'A return thermometer after two branches mix',
     question: 'A cooler logs both branch outlet temperatures and the temperature after the streams mix. When do those three readings determine the fraction of flow in the first branch?',
-    answer: 'With distinct outlet temperatures, the mixed temperature locates a point between them. Its distance from the second temperature as a fraction of their separation gives the first branch’s share.',
+    answer: 'For distinct outlet temperatures, subtract the second branch’s temperature from the mixed temperature. Divide this signed difference by the first outlet temperature minus the second to get branch 1’s mass fraction.',
     math: String.raw`\frac{\dot m_1}{\dot m_1+\dot m_2}=\frac{T_{\rm mix}-T_2}{T_1-T_2}`,
     conditions: 'Use steady positive mass rates of the same liquid at effectively constant specific heat. Assume full mixing, no heat transfer or work in the junction and negligible mechanical energy changes. Nearly equal temperatures make the estimate sensitive to error.',
-    check: 'With branch outlets at 32 and 24 °C and return at 26 °C, the first branch carries one quarter of the flow. Raising only the return reading by 0.4 K shifts that estimate to 30%.',
+    check: 'Outlets at 32 and 24 °C and a mixed return at 26 °C give branch 1 a quarter of the mass flow. For equal densities this is also its volume share. Compare it with the split predicted from equal branch head drops.',
   },
 ] satisfies Note[]

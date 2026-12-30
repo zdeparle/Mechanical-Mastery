@@ -262,7 +262,7 @@ export default {
       hint:'Multiply local shear by the width and integrate between the stated stations.',
       solution:[
         {text:'The dynamic pressure is 60 Pa. Factor out the constant terms from the shear integral.',math:String.raw`D=60(0.50)(0.664)\sqrt{\nu/U}\int_{0.10}^{0.40}x^{-1/2}\,dx`},
-        {text:'Use the difference in square roots and convert to millinewtons.',math:String.raw`D=30(1.328)\sqrt{1.5\times10^{-6}}(\sqrt{0.40}-\sqrt{0.10})=15.43\ \mathrm{mN}`},
+        {text:'Use the difference in square roots and convert to millinewtons.',math:String.raw`D=30(1.328)\sqrt{1.5\times10^{-6}}(\sqrt{0.40}-\sqrt{0.10})\approx0.01543\ \mathrm{N}=15.43\ \mathrm{mN}`},
       ],
       check:'The strip drag lies between the forces obtained by applying the downstream and upstream shear stresses uniformly over 0.15 m².',
     }},
@@ -312,15 +312,19 @@ export default {
       solution:[
         {text:'At the onset of choking, the exit is just sonic and its static pressure still equals the chamber pressure. Use absolute pressure on both sides of the critical ratio. Only after solving for the reservoir pressure can you subtract the local atmosphere.',math:String.raw`p^*=p_b=165\ \mathrm{kPa\ absolute},\qquad p_{0,g}=p_0-p_{\rm atm}`},
         {text:'The critical absolute pressure ratio is approximately 0.52828.',math:String.raw`p_{0,\min}=p_b/(p^*/p_0)=165(1.20)^{3.5}\ \mathrm{kPa}`},
-        {text:'Convert the resulting total pressure to a gauge reading.',math:String.raw`p_{0,g}=312.33-98=214.33\ \mathrm{kPa}`},
+        {text:'Convert the resulting total pressure to a gauge reading.',math:String.raw`p_{0,g}=\big[165(1.20)^{3.5}-98\big]\ \mathrm{kPa}\approx214.3333\ \mathrm{kPa}`},
       ],
-      check:'A reservoir at this threshold would just choke. A further decrease of chamber pressure at fixed reservoir conditions would not increase ideal mass flow.',
+      check:'At the exact threshold the exit is sonic. With a pressure setting in hundredths of a kilopascal, 214.34 kPa gauge reaches the threshold and 214.33 kPa gauge falls short. Lowering the chamber pressure further at fixed reservoir conditions leaves the ideal mass flow unchanged.',
     }},
     {week:'14',task:{
       kind:'number',
       prompt:'A cooling loop must reject 33.6 kW into liquid water with a permitted temperature rise of 5.0 K. Use density 1 kg/L and specific heat 4.20 kJ/(kg·K). The steady pump and clean system curves below use q in L/s and H in meters. An added filter introduces loss Kq². The curves apply across the operating range. Find the largest K in m/(L/s)² for which the thermal limit is met.',
       math:String.raw`H_p=20-2q^2,\qquad H_{\rm clean}=4+1.5q^2`,
-      label:'Added loss coefficient', unit:'m/(L/s)²', value:2.75, abs:0.003,
+      label:'Added loss coefficient', unit:'m/(L/s)²', value:2.75, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"At the required cooling flow, the pump has head to spare after the clean loop and filter. How much can the filter coefficient rise before that reserve vanishes?",
+        above:"At the minimum cooling flow the system now needs more head than the pump supplies. Subtract the clean system head before assigning the remainder to the filter."
+      },
       slips:[
         {value:6.25,feedback:'That is the total quadratic coefficient budget after the constant head. Deduct both existing quadratic terms.'},
         {value:4.25,feedback:'The system already has 1.5q² of clean losses. The new filter receives only the remaining margin.'},

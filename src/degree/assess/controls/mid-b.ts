@@ -74,7 +74,11 @@ export default {
       kind:'number',
       prompt:'For the gain-dependent cubic below, find the positive gain at which a complex conjugate pair first lies on the line Re(s) = −1 as gain increases from zero. All poles start strictly left of that line. Report the boundary gain, not an operating value.',
       math:String.raw`p(s)=(s+2)(s+3)(s+5)+K`,
-      label:'Boundary gain', unit:'', value:90, abs:0.02,
+      label:'Boundary gain', unit:'', value:90, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"All poles are still left of the requested line. Shift the line to the imaginary axis. Which gain first makes a row of the shifted Routh array vanish?",
+        above:"The pair has crossed the requested line. Put a pole on that line and set the imaginary part of the cubic to zero to find the crossing frequency."
+      },
       slips:[
         {value:8,feedback:'The constant term after translating the pole boundary includes both 8 and K. The crossing condition also uses the other coefficients.'},
         {value:280,feedback:'This tests the imaginary axis of the original polynomial. The required boundary is shifted one unit to the left.'},
@@ -123,7 +127,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A controlled translation must deliver a constant 18 mm/s against a load requiring 14 N at that speed. A motor driver gives 4.0 N/V up to a hard +5.0 V limit in the positive direction. An acceptance rule reserves at least 20% of the driver’s full positive force capability for disturbance rejection. What additional opposing force can be tolerated at that speed while retaining the full required reserve? Treat the force calibration as exact.',
-      label:'Added opposing force', unit:'N', value:2, abs:0.002,
+      label:'Added opposing force', unit:'N', value:2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The driver would retain more disturbance reserve than required. Find the force left for steady duty after reserving the specified share of full output.",
+        above:"The added load would leave too little force in reserve. Compare the baseline plus your added force with the permitted fraction of full driver output."
+      },
       slips:[
         {value:6,feedback:'That is the available force before reserving the specified fraction of full-scale capability.'},
         {value:4,feedback:'This is the force reserved for rejection. Subtract it and the baseline load from total capability.'},

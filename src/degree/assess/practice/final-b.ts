@@ -114,7 +114,7 @@ export default {
         {text:'With A first, A ends at day 3 and B at day 8. C and D end at days 8 and 9.',math:String.raw`T_{AB}=\max(3+5,3+5+1)+2=11`},
         {text:'With B first the long C branch ends at 13.',math:String.raw`T_{BA}=\max(5+1,5+3+5)+2=15`},
       ],
-      check:'These two sequences exhaust the permitted specialist orders. Waiting voluntarily cannot improve either finish time.',
+      check:'The two possible orders give 11 and 15 days. Starting with A releases C early enough to finish in 11 days. Deliberate waiting cannot advance either finish.',
     }},
     {week:'03',task:{
       kind:'choice',
@@ -315,7 +315,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A tested ventilation retrofit saves 3.2 kW during verified active hours. Purchased energy is valued at an assigned 0.15 USD per kW·h and added annual service costs 480 USD. The approved annual equivalent capital cost is 1200 USD. Assume constant prices, no other changes and technically eligible performance. Find the annual active hours at which annual savings just cover all added costs.',
-      label:'Active time in one year', unit:'h', value:3500, abs:0.5,
+      label:'Active time in one year', unit:'h', value:3500, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"These operating hours save too little to cover both annual costs. Value the energy saved in one active hour, then multiply by your hours.",
+        above:"The retrofit breaks even sooner. Add both annual costs, then divide by the value saved in one verified hour of operation."
+      },
       slips:[
         {value:2500,feedback:'This covers capital alone. Include the added annual service cost.'},
         {value:1500,feedback:'The annual service expense increases the required saving. It cannot be subtracted from the capital charge.'},
@@ -323,7 +327,7 @@ export default {
       hint:'Convert the measured power difference into dollars saved per active hour. Then set annual net benefit to zero.',
       solution:[
         {text:'Each active hour avoids 3.2 kW·h at 0.15 USD per kW·h.',math:String.raw`0.48h-480-1200=0`},
-        {text:'Solve for verified duty.',math:String.raw`h=1680/0.48=3500\ \mathrm{h/yr}`},
+        {text:'Solve for verified duty.',math:String.raw`h=\frac{1680\ \mathrm{USD}}{0.48\ \mathrm{USD/h}}=3500\ \mathrm h\ \text{in one year}`},
       ],
       check:'At the crossing, annual energy savings total 11 200 kW·h and their assigned value is 1680 USD. The decision depends on actual duty.',
     }},

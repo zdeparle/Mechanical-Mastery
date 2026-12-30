@@ -7,7 +7,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A geography teacher needs 48 accepted route maps on reusable boards in a 40-minute lesson. A single serial station takes 180 s total for setup and cleanup. The service plan reserves two extra complete plotting attempts for rejected maps. Every attempt includes loading, plotting, checking and unloading. What is the largest uniform attempt time compatible with this plan?',
-      label:'Time per attempt', unit:'s', value:44.4, abs:0.02,
+      label:'Time per attempt', unit:'s', value:44.4, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The lesson would end with time to spare. Subtract setup and cleanup once, then share all remaining seconds equally across accepted and replacement attempts.",
+        above:"The full plan would run past the bell. Count each replacement as a complete visit to the station and add setup and cleanup once for the class."
+      },
       slips:[
         {value:46.25,feedback:'That budget covers only the 48 passing boards. Include the two reserved full attempts.'},
         {value:48,feedback:'This divides the whole lesson by 50 but leaves no time for setup or cleanup.'},
@@ -136,6 +140,10 @@ export default {
       kind:'number',
       prompt:'For one marker cartridge the specified deposited line width is 0.80 to 1.20 mm inclusive at each test point. An optical width estimate has a hard error bound of ±0.06 mm. What is the smallest measured width that can be accepted under the rule that all compatible true widths must lie within the specified window?',
       label:'Lower measured limit', unit:'mm', value:0.86, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The true line can be narrower than the optical reading. Subtract the entire error allowance before comparing it with the lower specification.",
+        above:"To find the first acceptable reading, put its lower uncertainty bound on the lower specification. Then check that the upper bound also fits."
+      },
       slips:[
         {value:0.74,feedback:'That value permits a possible true width below the lower specification. Move the acceptance limit inward.'},
         {value:0.8,feedback:'At a reading of 0.80 mm, the true width could be as small as 0.74 mm.'},

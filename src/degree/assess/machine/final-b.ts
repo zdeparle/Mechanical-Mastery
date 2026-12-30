@@ -34,14 +34,18 @@ export default {
       solution:[
         {text:'A thin ring has area 2πr dr. The inverse-radius pressure cancels the circumference factor. Averaging the lever arm then gives the midpoint of the radial interval.',math:String.raw`dF=2\pi r p(r)\,dr,\qquad R_m=\frac{\int r\,dF}{\int dF}`},
         {text:'Under uniform wear p(r)r is constant. Equal radial increments carry equal normal force, giving the midpoint radius.',math:String.raw`R_m=(45+85)/2=65\ \mathrm{mm}`},
-        {text:'All three faces contribute friction torque.',math:String.raw`F=63/[3(0.24)(0.065)]=1346.15\ \mathrm N`},
+        {text:'All three faces contribute friction torque.',math:String.raw`F=63/[3(0.24)(0.065)]\approx 1346.15\ \mathrm N`},
       ],
-      check:'Each interface contributes 21 N·m in this comparison. The model has no reserve for friction variation or thermal effects.',
+      check:'Each interface must contribute 21 N·m. The force threshold lies just above 1346.15 N. A whole-newton specification would need at least 1347 N before allowing for friction variation or thermal effects.',
     }},
     {week:'01',task:{
       kind:'number',
       prompt:'A scanning axis travels 0.30 m from rest to rest using symmetric constant-magnitude acceleration and deceleration with no speed plateau. The acceleration magnitude is limited to 4.8 m/s². Assume the profile can reverse acceleration instantaneously and there is no active speed limit. What is the minimum motion time in this model?',
-      label:'Motion time', unit:'s', value:0.5, abs:0.0002,
+      label:'Motion time', unit:'s', value:0.5, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The axis falls short even at its acceleration limit. Find the speed at half your proposed time and check the area under the full speed triangle.",
+        above:"This duration allows a gentler move. For the shortest one, use the acceleration limit for half the time and the same braking magnitude for the other half."
+      },
       slips:[
         {value:0.25,feedback:'That is the duration of either half. Include the equal deceleration interval.'},
         {value:Math.sqrt(.60/4.8),feedback:'That covers the entire travel under positive acceleration alone and ends at nonzero speed.'},
@@ -88,7 +92,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A candidate spindle sees a steady axial stress of 45 MPa from a fixed preload. A transverse service load produces a nominal bending stress component of ±80λ MPa at one outer material point, where λ scales only that transverse load. For the illustrative limit |σ| ≤ 165 MPa at both extrema, find the maximum nonnegative λ. Assume simple normal stress superposition.',
-      label:'Maximum service multiplier', unit:'', value:1.5, abs:0.001,
+      label:'Maximum service multiplier', unit:'', value:1.5, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both stress extremes have room to spare. Increase only the bending amplitude and check which end of the cycle first reaches the absolute limit.",
+        above:"Bending adds to preload at the tensile peak, so the total stress exceeds the limit. Keep the preload fixed when calculating the available bending stress."
+      },
       slips:[
         {value:2.625,feedback:'That reaches the negative extreme limit. The positive preload makes the tensile extreme govern sooner.'},
         {value:1.32,feedback:'This scales both the preload and bending. The preload remains fixed as λ changes.'},
@@ -253,6 +261,10 @@ export default {
       kind:'number',
       prompt:'A housing clearance is g = D − d − 2t. With nominal dimensions centered in the required interval, the functional gap can vary by at most ±0.10 mm. Initially each of D, d and t is specified with half-tolerance 0.030 mm. Only the half-tolerance of t may be changed. Under a worst-case interval stack, find the smallest reduction in its half-tolerance that restores compliance.',
       label:'Required reduction', unit:'μm', value:10, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The total spread still exceeds the allowance. Recalculate the stack after applying the proposed reduction to both occurrences of the wall thickness.",
+        above:"The required reduction is smaller. Each increment removed from the wall half-tolerance removes twice that increment from the clearance half-range."
+      },
       slips:[
         {value:20,feedback:'That is the required final half-tolerance of t. Report the reduction from its original value.'},
         {value:5,feedback:'The initial functional half-width exceeds the limit by 20 μm and responds twice as much as the t tolerance.'},
@@ -309,14 +321,18 @@ export default {
       hint:'Find total running revolutions over the elapsed service interval before applying the life law.',
       solution:[
         {text:'The bearing runs 6000 hours, producing 324 million revolutions.',math:String.raw`N=12000(0.50)(60)(900)=324\times10^6`},
-        {text:'Use the inverse cubic relation for constant equivalent load.',math:String.raw`C_{\min}=2.8\sqrt[3]{324}=19.23\ \mathrm{kN}`},
+        {text:'Use the inverse cubic relation for constant equivalent load.',math:String.raw`C_{\min}=2.8\sqrt[3]{324}\approx 19.23\ \mathrm{kN}`},
       ],
-      check:'This is an individual basic rating estimate under the supplied running and stop assumptions. Assembly reliability and static load require separate treatment.',
+      check:'Select a rating at or above the unrounded threshold. Exactly 19.23 kN predicts about 11,998 elapsed hours under the stated duty, just short of the target. Assembly reliability and static loading require separate checks.',
     }},
     {week:'14',task:{
       kind:'number',
       prompt:'A belt-driven translating scanner has constant sum of tight and slack span tensions of 520 N in its specified model. The no-slip traction screen is Ttight/Tslack ≤ 2.25, and both tensions must stay positive. The sled mass is 25 kg, and it experiences 50 N of constant opposing drag during a positive acceleration. Neglect pulley inertia and other resistance. What maximum acceleration passes the traction screen?',
-      label:'Maximum acceleration', unit:'m/s²', value:6, abs:0.005,
+      label:'Maximum acceleration', unit:'m/s²', value:6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The belt could still provide more traction. With total tension fixed, increase the tension difference until the ratio reaches its limit, then allow for drag.",
+        above:"The drive needs more force than the belt can transmit. Find the largest allowed tension difference and compare it with mass times acceleration plus drag."
+      },
       slips:[
         {value:8,feedback:'That uses the full allowable tension difference to accelerate the mass. The belt also overcomes drag.'},
         {value:12.4,feedback:'The tight span force alone is not the useful belt drive. The slack span acts oppositely.'},

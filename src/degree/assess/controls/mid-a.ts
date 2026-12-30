@@ -56,7 +56,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'An identified first-order closed loop has unity DC gain and time constant 0.25 s. A unit step is applied from rest. A separate pure delay of 0.080 s affects the entire output. Find the first time the output enters and stays inside the inclusive ±2% band about its final value.',
+      prompt:'An identified first-order closed loop has unity DC gain, a time constant of 0.25 s and no direct feedthrough. A unit step is applied from rest. A separate pure delay of 0.080 s affects the entire output. Find the first time the output enters and stays inside the inclusive ±2% band about its final value.',
       label:'Settling time', unit:'s', value:.080+.25*Math.log(50), abs:0.0008,
       slips:[
         {value:.25*Math.log(50),feedback:'This is elapsed response time after the delay. Include the initial period when the output has not moved.'},

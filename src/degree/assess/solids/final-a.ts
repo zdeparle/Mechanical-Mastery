@@ -308,10 +308,10 @@ export default {
       ],
       hint:'Write total intensity as a multiple of the applied contribution plus a fixed offset. Take crack depth in meters.',
       solution:[
-        {text:'The applied intensity at the stated peak is proportional to the remote stress.',math:String.raw`K_P=1.12(140)\sqrt{\pi(0.0025)}=13.896\ \mathrm{MPa}\sqrt{\mathrm m}`},
+        {text:'The applied intensity at the stated peak is proportional to the remote stress.',math:String.raw`K_P=1.12(140)\sqrt{\pi(0.0025)}\approx13.896\ \mathrm{MPa}\sqrt{\mathrm m}`},
         {text:'Only this term changes with the multiplier λ. Solve for equality with the stated toughness.',math:String.raw`\lambda K_P+4=24,\qquad\lambda=20/K_P\approx1.439`},
       ],
-      check:'The result applies to the given crack and residual field. It cannot establish a cyclic lifetime or a permissible operating load.',
+      check:'At a multiplier of 1.439 the total intensity is just below the toughness. At 1.440 it is above. This fixed-crack calculation gives a fracture threshold. It cannot establish a permissible operating load or a cyclic lifetime.',
     }},
     {week:'14',task:{
       kind:'number',

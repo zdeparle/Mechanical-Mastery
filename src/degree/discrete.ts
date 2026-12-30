@@ -61,7 +61,7 @@ function native(literal:string,by:Scale){
 }
 
 /** A drawing limit has a finite decimal representation in its native unit.
- * Convert both lengths to nanometers without rounding the typed value.
+ * Convert both lengths to picometers without rounding the typed value.
  * An equivalent reading in a unit such as inches can be a repeating
  * decimal. Only that conversion gets room for 12 significant digits. */
 export function drawingLimit(answer:string,key:number,unit:string){
@@ -69,11 +69,11 @@ export function drawingLimit(answer:string,key:number,unit:string){
   if('error' in parts)return false
   const from=unitDetails(parts.suffix||unit)
   if(from?.dimension!=='length')return false
-  const scale=Math.round(from.scale*1e9)
-  const targetScale=unit==='cm'?1e7:unit==='mm'?1e6:unit==='μm'?1e3:0
+  const scale=Math.round(from.scale*1e12)
+  const targetScale=unit==='m'?1e12:unit==='cm'?1e10:unit==='mm'?1e9:unit==='μm'?1e6:0
   if(!targetScale)throw RangeError('Unsupported drawing unit.')
   const limit=native(String(key),{numerator:targetScale,denominator:1})
-  if(limit===null||!Number.isSafeInteger(scale)||scale<=0||scale/1e9!==from.scale)
+  if(limit===null||!Number.isSafeInteger(scale)||scale<=0||scale/1e12!==from.scale)
     throw RangeError('Check the precision of the length conversion.')
   const [n,d]=fraction(parts.literal,{numerator:scale,denominator:1})
   const target=d*limit
@@ -113,6 +113,41 @@ function pressureTicks(key:string,scale:number){
     default:return factor(scale*1000)*(perPascal/1000n)
   }
 }
+// Use common integer units for power, work and moments. The number
+// of ticks represents an electronvolt exactly, including its SI exponent.
+// The extra factor of nine also accommodates conversion from Btu/h.
+// The dimension check in specifiedLimit still separates torque and energy.
+const perSI=9n*10n**28n
+const inchPound=45359237n*980665n*254n*(perSI/10n**17n)
+const footPound=inchPound*12n
+const btu=41868n*45359237n*5n*(perSI/(9n*10n**9n))
+const derived=new Map<number,bigint>()
+function exactScale(name:string,ticks:bigint){
+  // Aliases share a conversion factor in the closed unit registry.
+  const unit=unitDetails(name)!
+  if(Math.abs(Number(ticks)/Number(perSI)-unit.scale)>unit.scale*8*Number.EPSILON)
+    throw RangeError('Conversion disagrees with the unit table for '+name+'.')
+  derived.set(unit.scale,ticks)
+}
+exactScale('in·lbf',inchPound)
+exactScale('ft·lbf',footPound)
+exactScale('kip·ft',footPound*1000n)
+exactScale('hp',footPound*550n)
+exactScale('PS',75n*980665n*(perSI/100000n))
+exactScale('Btu',btu)
+exactScale('Btu/h',btu/3600n)
+function mechanicalScale(scale:number){
+  const mapped=derived.get(scale)
+  if(mapped!==undefined)return mapped
+  // The remaining SI, calorie and electronvolt scales are given as
+  // literal decimals. Keep them in base 10 even at sub-picojoule scales.
+  const [n,d]=fraction(String(scale),{numerator:1,denominator:1})
+  if(perSI%d)throw RangeError('Check the precision of the mechanical conversion.')
+  return n*(perSI/d)
+}
+
+function inRadians(scale:number){return scale===1||scale===.001||scale===1e-6}
+
 function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
   const {scale,dimension,offset}=u
   switch(dimension){
@@ -120,6 +155,32 @@ function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
       // 900 ticks per kelvin accommodates both 5/9 and hundredth-degree offsets.
       return [factor(scale*900),factor(offset*900)]
     case 'time':return [factor(scale*1e9),0n]
+    case 'US currency':return [factor(scale*100),0n]
+    case 'data size':return [factor(scale),0n]
+    case 'temperature difference':return [factor(scale*9),0n]
+    case 'electric current':return [factor(scale*1e9),0n]
+    case 'capacitance':return [factor(scale*1e12),0n]
+    case 'angle':
+      // The two angle families use microradians or arcseconds. A conversion
+      // between families takes the separate pi branch below.
+      return [factor(inRadians(scale)?scale*1e6:scale*648000/Math.PI),0n]
+    case 'acceleration':return [factor(scale*1e5),0n]
+    case 'change in current per time':
+    case 'electrical resistance':return [factor(scale*1e3),0n]
+    case 'thermal resistance':{
+      // An hour-degree Fahrenheit per Btu is 3600 / (4186.8 × 0.45359237)
+      // K/W. The temperature and heat-unit factors of 5/9 cancel.
+      const perKW=41868n*45359237n
+      return [scale===1||scale===.001?factor(1000*scale)*perKW:3600n*10n**12n,0n]
+    }
+    case 'quadratic head loss coefficient':
+    case 'specific energy':return [factor(scale),0n]
+    case 'part rate':
+    case 'inverse time squared':return [factor(scale*3600),0n]
+    case 'mass flow':return [factor(scale*3600e8),0n]
+    case 'moment':
+    case 'power':
+    case 'energy':return [mechanicalScale(scale),0n]
     case 'voltage gain':
     case 'ratio':return [factor(scale*1e6),0n]
     case 'pressure or stress':return [pressureTicks(u.key,scale),0n]
@@ -146,12 +207,23 @@ function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
 }
 
 export function specifiedLimit(answer:string,key:number,unit:string){
-  const input=quantityParts(answer)
+  const input=quantityParts(answer,unit)
   if('error' in input)return false
-  const from=unitDetails(input.suffix||unit),to=unitDetails(unit)
-  if(!from||!to)return false
+  const original=unitDetails(input.suffix||unit,unit,'specified limit'),to=unitDetails(unit)
+  if(!original||!to)return false
+  // A question about a temperature change also accepts plain degrees.
+  // Apply the unit scale, with no absolute-zero offset, as in parseQuantity.
+  const from=to.dimension==='temperature difference'&&original.dimension==='temperature'
+    ?{...original,dimension:to.dimension,offset:0}:original
   const gain=to.dimension==='voltage gain'&&from.dimension==='ratio'&&['%','percent','ratio'].includes(input.suffix)
-  if(from.dimension!==to.dimension&&!gain)return false
+  const energy=to.dimension==='energy'&&from.dimension==='moment'
+  if(from.dimension!==to.dimension&&!gain&&!energy)return false
+  if(to.dimension==='angle'&&inRadians(from.scale)!==inRadians(to.scale)){
+    // A nonzero degree value is irrational in radians. Only a conversion
+    // through pi gets rounding room. A radian prefix stays exact.
+    const target=key*to.scale/from.scale
+    return Number.isFinite(target)&&Math.abs(input.given-target)<=Math.abs(target)*5e-12
+  }
   const [mult,zero]=ticks(from)
   const [scale,offset]=ticks(to)
   const [n,d]=fraction(input.literal,{numerator:1,denominator:1})

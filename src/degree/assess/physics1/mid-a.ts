@@ -69,11 +69,11 @@ export default {
         {text:'Divide the equations to eliminate the normal force. Divide numerator and denominator by cos θ.',math:String.raw`v^2=rg\frac{\tan\theta+\mu}{1-\mu\tan\theta}=\frac{392(0.60)}{0.9125}\,\mathrm{m^2/s^2}`},
         {text:'Take the positive root for speed.',math:String.raw`v\approx16.05\,\mathrm{m/s}`},
       ],
-      check:'Setting friction to zero gives 9.90 m/s. The bank and inward friction together allow a higher speed.',
+      check:'Without friction the bank alone allows 9.90 m/s. With friction, substitute each candidate speed in the inward force balance. At 16.05 m/s the required friction is available. At 16.06 m/s it exceeds the limit.',
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'A 2 kg shuttle enters a horizontal guide at 1 m/s moving in the positive direction. The actuator force decreases with position as shown. Sliding friction has constant magnitude 4 N. The guide extends from x = 0 to x = 4 m. Find the highest speed the shuttle reaches on this interval.',
+      prompt:'A 2 kg shuttle enters a horizontal guide at x = 0 with velocity +1 m/s. The actuator force decreases with position as shown. Sliding friction has constant magnitude 4 N. Find the highest speed the shuttle reaches as it travels from x = 0 to x = 4 m.',
       math:String.raw`F(x)=20\,\mathrm N-(5\,\mathrm{N/m})x`,
       label:'Maximum speed', unit:'m/s', value:Math.sqrt(26.6), abs:0.008,
       slips:[

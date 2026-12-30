@@ -1,4 +1,6 @@
 import katex from 'katex'
+import {SheetCitation} from '../src/degree/review/SheetCitation'
+import {readingAddress} from '../src/degree/books/readingLink'
 import {Measured} from '../src/degree/Measured'
 import {Diagram} from '../src/degree/figures/Ink'
 import {DesignReading as DriveReading,ReviewMemo} from '../src/degree/project/drive/Reading'
@@ -600,16 +602,17 @@ export function SheetReading({course,pages}:{course:Course,pages:ReviewPage[]}){
     </nav>
     {pages.map(n=><section className="stack head-rule" id={'week-'+n.week} key={n.week}>
       <h2>{n.week} · {n.title}</h2>
-      <p>{n.question}</p>
+      <p className="review-lead"><Measured text={n.question}/></p>
       <details className="fold">
         <summary>Show explanation</summary>
         <div className="stack">
-          <p>{n.answer}</p>
+          <p><Measured text={n.answer}/></p>
           {n.math&&<Formula value={n.math}/>}
-          <h3>When it applies</h3><p>{n.conditions}</p>
-          <h3>A check</h3><p>{n.check}</p>
+          <h3>When it applies</h3><p><Measured text={n.conditions}/></p>
+          <h3>A check</h3><p><Measured text={n.check}/></p>
           <a href={n.reference.url}>{n.reference.title}</a>
           <p>{n.reference.lookFor}</p>
+          <p>Week {n.week} textbook assignment · <a href={readingAddress(course.id,n.week)}><SheetCitation entry={n.reference.passage}/></a></p>
         </div>
       </details>
       <a href={href(course.id,n.week)}>Week {n.week} · {n.reference.lesson}</a>

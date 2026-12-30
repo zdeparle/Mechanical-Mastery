@@ -40,7 +40,7 @@ export default {
     }},
     {week:'01',task:discrete({
       kind:'number',
-      prompt:'Two identical conducting spheres are widely separated and initially carry +6.4 nC and −1.6 nC. A temporary conducting connection allows charge redistribution without loss. Assume equal final charge by symmetry before disconnection. Treat these charges as exact within this model. With elementary charge magnitude 1.60 × 10⁻¹⁹ C, how many electrons pass into the initially positive sphere?',
+      prompt:'Two identical conducting spheres are widely separated and initially carry +6.4 nC and −1.6 nC. Connect them temporarily with no charge loss. By symmetry their final charges are equal. Treat the charges as exact within this model and use 1.60 × 10⁻¹⁹ C for the elementary charge magnitude. Find the net number of electrons transferred into the initially positive sphere.',
       label:'Electrons transferred', unit:'count', value:25000000000, abs:10000000,
       slips:[
         {value:15000000000,feedback:'This counts the final charge magnitude on one sphere in elementary units. Transfer is determined by its change of charge.'},
@@ -314,8 +314,12 @@ export default {
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'Two incoherent point emitters separated laterally by 0.80 mm are 4.0 m from a diffraction-limited circular aperture. The wavelength in air is 520 nm. Under the small-angle Rayleigh criterion, find the minimum clear aperture diameter to just resolve the pair. Ignore aberrations and detector sampling.',
-      label:'Minimum diameter', unit:'mm', value:1.22*520e-9*4/.0008*1000, abs:0.004,
+      prompt:'Two incoherent point emitters separated laterally by 0.80 mm are 4.0 m from a diffraction-limited circular aperture. The wavelength in air is 520 nm. Find the minimum clear diameter that just resolves the pair. Use the small-angle Rayleigh criterion with a first-minimum coefficient of 1.22. Ignore aberrations and detector sampling.',
+      label:'Minimum diameter', unit:'mm', value:3.172, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"A smaller positive aperture broadens the central diffraction spot. Compare the angle to its first dark ring with the separation of the two emitters.",
+        above:"A larger aperture gives a narrower spot than required in this model. Set the first-minimum angle equal to the angular separation for the limiting diameter."
+      },
       slips:[
         {value:2.6,feedback:'The coefficient for a circular aperture’s first diffraction zero is 1.22. Include it in the angular criterion.'},
         {value:6.344,feedback:'Rayleigh separation compares one peak with the other pattern’s first minimum, using the angular radius rather than full diameter.'},

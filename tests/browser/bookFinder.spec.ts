@@ -4,7 +4,10 @@ import {AxeBuilder} from '@axe-core/playwright'
 test('an assigned printed page, the scan and the Back button preserve a reading across courses',async({page,browserName})=>{
   await page.setViewportSize({width:390,height:844})
   await page.goto('/courses/calc2#books')
-  await page.locator('#books').getByRole('link',{name:/Find readings from this textbook/}).press('Enter')
+  const readingList=page.locator('article.degree #books')
+  await expect(readingList).toBeFocused()
+  await readingList.getByRole('link',{name:/Find readings from this textbook/}).press('Enter')
+  await expect(page).toHaveURL(/courses\?book=stewart#book-index$/)
   const index=page.locator('.book-finder')
   const book=index.getByRole('combobox',{name:'Textbook',exact:true})
   await expect(book).toHaveValue('stewart')

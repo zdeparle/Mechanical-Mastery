@@ -251,7 +251,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A fitted crack-growth law in its intermediate regime is proportional to the cube of the intensity range. A reference tensile cycle with range 80 MPa gives growth of 0.012 μm/cycle at depth 0.50 mm. A second cycle has range 60 MPa and depth 1.125 mm. Assume unchanged material coefficient and geometry factor, negligible closure and both points in the fitted regime. Find the second growth rate.',
+      prompt:'A crack-growth rate is proportional to the cube of the stress-intensity range. A tensile cycle with stress range 80 MPa produces growth of 0.012 μm/cycle at depth 0.50 mm. A second cycle has stress range 60 MPa at depth 1.125 mm. Both are in the fitted regime with unchanged material coefficient and geometry factor. Neglect closure. Find the second growth rate.',
       math:String.raw`\Delta K=Y\Delta\sigma\sqrt{\pi a}`,
       label:'Growth rate', unit:'μm/cycle', value:.012*(.75*1.5)**3, abs:0.00003,
       slips:[
@@ -317,13 +317,17 @@ export default {
       kind:'number',
       prompt:'A straight tension member of length 0.60 m must fit within a total mass budget of 0.320 kg. Fittings account for 0.050 kg. The member has density 2500 kg/m³, modulus 80 GPa and nominal stress limit 120 MPa. The fittings add 0.015 mm/kN of elastic compliance. Size the member continuously up to the mass limit. What maximum tensile force satisfies both the stress limit and total extension limit of 0.85 mm?',
       label:'Force', unit:'kN', value:15, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Use the largest area allowed after removing the fittings’ mass. Check the force limits from stress and total stretch before choosing the smaller one.",
+        above:"Even the largest allowed section cannot hold the assembly within the extension limit. Add the fittings’ displacement to the member’s elastic extension."
+      },
       slips:[
         {value:21.6,feedback:'This is the stress limit at the largest permitted area. Check total extension.'},
         {value:20.4,feedback:'That uses the compliance of the member alone. Add the fittings in series.'},
       ],
       hint:'The largest allowed area improves both limits. After finding it, compare the stress capacity with the force allowed by the combined compliance.',
       solution:[
-        {text:'Subtract fitting mass before sizing. The maximum area gives the highest allowable load.',math:String.raw`A=\frac{0.320-0.050}{2500(0.60)}=180\ \mathrm{mm^2},\quad F_\sigma=120(180)=21600\ \mathrm N`},
+        {text:'Subtract fitting mass before sizing. The maximum area gives the highest allowable load.',math:String.raw`\begin{aligned}A&=\frac{0.320-0.050}{2500(0.60)}\ \mathrm{m^2}=180\ \mathrm{mm^2}\\F_\sigma&=(120\ \mathrm{N/mm^2})(180\ \mathrm{mm^2})=21600\ \mathrm N\end{aligned}`},
         {text:'Express both displacements per kN on the same basis. The extension limit governs.',math:String.raw`F_\delta=\frac{0.85}{0.015+1000(600)/(80000\cdot180)}=15.0\ \mathrm{kN}`},
       ],
       check:'At 15 kN the bar extends 0.625 mm and fittings extend 0.225 mm. The nominal stress is 83.33 MPa, below the stated limit.',

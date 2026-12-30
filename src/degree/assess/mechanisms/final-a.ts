@@ -7,7 +7,11 @@ export default {
     {week:'08',task:{
       kind:'number',
       prompt:'The two straight spans of a flat belt pull a pulley in parallel in the same transverse direction. Pulley radius is 80 mm. The allowed resultant shaft force from the belt is 720 N. The friction and wrap model gives T₁/T₂ ≤ 2.60 for tight and slack tensions. Neglect centrifugal effects. What maximum torque magnitude can this model transmit without exceeding either limit?',
-      label:'Torque limit', unit:'N·m', value:25.6, abs:0.035,
+      label:'Torque limit', unit:'N·m', value:25.6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"At the limiting tension ratio, this torque still leaves room under the shaft load cap. Increase both tensions in proportion until the cap binds.",
+        above:"This torque needs too much shaft load or too large a tension ratio. Use the tension sum for shaft load and the difference for torque."
+      },
       slips:[
         {value:57.6,feedback:'That uses the sum of the tensions as the torque-producing force. The belt torques oppose each other.'},
         {value:.08*720*(1-1/2.6),feedback:'This assigns the entire shaft force allowance to the tight side. The slack side also pulls the shaft.'},
@@ -48,10 +52,10 @@ export default {
       ],
       hint:'Evaluate the part of u that stays constant as bending amplitude changes. Only the remaining budget is available to bending.',
       solution:[
-        {text:'The steady term is independent of B.',math:String.raw`u_m=\sqrt3(1.25)(28)/600=0.10104`},
-        {text:'At the maximum B the inequality is active.',math:String.raw`B_{\max}=\frac{180}{1.50}(0.60-u_m)=59.876\ \mathrm{MPa}`},
+        {text:'The steady term is independent of B.',math:String.raw`u_m=\sqrt3(1.25)(28)/600\approx0.10104`},
+        {text:'At the maximum B the inequality is active.',math:String.raw`B_{\max}=\frac{180}{1.50}(0.60-u_m)\approx59.87564\ \mathrm{MPa}`},
       ],
-      check:'The bending term at this limit is about 0.499. The sum recovers 0.60. A common multiplier on both loads would answer a different loading question.',
+      check:'Only bending changes here. At 59.876 MPa the utilization slightly exceeds 0.60. If bending amplitude is specified to 0.001 MPa, the highest admissible value is 59.875 MPa.',
     }},
     {week:'11',task:{
       kind:'number',
@@ -105,7 +109,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'At a measured four-bar pose the output rocker DB is 80 mm long and the coupler AB is 60 mm. The measured distance AD is 100 mm. A load applies a resisting moment of 18 N·m about D to the rocker. In a frictionless quasistatic model with a massless two-force coupler, find the magnitude of axial coupler force.',
+      prompt:'At a measured four-bar pose the output rocker DB is 80 mm long and the coupler AB is 60 mm. The measured distance AD is 100 mm. A load applies a resisting moment of 18 N·m about D to the rocker. Ignore link weights. In a frictionless quasistatic model with a massless two-force coupler, find the magnitude of axial coupler force.',
       label:'Coupler force', unit:'N', value:225, abs:0.25,
       slips:[
         {value:300,feedback:'This divides by the coupler length. The force acts at B on the rocker, whose moment arm is measured from D.'},
@@ -162,9 +166,9 @@ export default {
       hint:'Convert each measured margin into a limit on the same torque multiplier. The most restrictive one controls.',
       solution:[
         {text:'The linear screens permit the stress and displacement ratios respectively.',math:String.raw`\lambda_F\le100/80=1.25,\qquad\lambda_\delta\le0.21/0.16=1.3125`},
-        {text:'Square the pressure ratio when converting it to a torque multiplier.',math:String.raw`\lambda_H\le(600/540)^2=1.234568,\quad\lambda_{\max}=1.234568`},
+        {text:'Square the pressure ratio when converting it to a torque multiplier.',math:String.raw`\lambda_H\le(600/540)^2=\frac{100}{81},\quad\lambda_{\max}=\frac{100}{81}\approx1.234568`},
       ],
-      check:'At the selected limit the root stress is about 98.77 MPa and displacement 0.1975 mm. The pressure screen is active. The result assumes unchanged load distribution.',
+      check:'At 100/81 the contact pressure reaches 600 MPa, while root stress and displacement stay below their limits. On a scale with six decimal places use at most 1.234567.',
     }},
     {week:'04',task:{
       kind:'choice',
@@ -268,7 +272,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'An ideal elastic line contact has peak pressure 640 MPa and contact half-width 0.080 mm. The usable face length is 18 mm and the working pressure angle is 22°. A single tooth pair carries the load. The pressure measurement already includes the operating load, with no extra multiplier required. Infer the magnitude of tangential tooth force. Assume pressure is uniform along the face and follows the supplied transverse distribution.',
+      prompt:'One pair of frictionless spur gear teeth carries the load at a working pressure angle of 22°. The contact strip is 18 mm long, with half-width 0.080 mm and peak pressure 640 MPa. Pressure is uniform along the strip and varies across it as shown. The readings include the full operating load. Find the magnitude of the tooth force along the pitch tangent.',
       math:String.raw`p(x)=p_0\sqrt{1-(x/a)^2}\quad (|x|\le a)`,
       label:'Tangential force', unit:'N', value:640*.080*Math.PI/2*18*Math.cos(22*Math.PI/180), abs:1.3,
       slips:[

@@ -55,7 +55,11 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'A uniform disk of mass 3 kg and radius 0.15 m rests on a horizontal belt. The belt accelerates rightward at 1.8 m/s². The disk is free to translate and rotate, with no applied horizontal force except friction. What minimum coefficient of static friction permits no slip at the onset? Use g = 10 m/s².',
-      label:'Minimum coefficient', unit:'', value:0.06, abs:0.00012,
+      label:'Minimum coefficient', unit:'', value:0.06, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"At this coefficient the disk would slip at startup. Include both translation and spin when matching the contact acceleration to the belt.",
+        above:"This coefficient allows rolling with traction to spare. Reduce it until the friction needed for rolling just equals the available static friction."
+      },
       slips:[
         {value:0.18,feedback:'That accelerates the center with the belt as though rotation were blocked. Spin also supplies contact acceleration.'},
         {value:0.12,feedback:'Use the translation equation to obtain the friction force. The rotational contribution to tangential acceleration is twice the translation here.'},

@@ -144,6 +144,10 @@ export default {
       kind:'number',
       prompt:'A quality screen accepts a flow ratio q_out/q_in only when every value consistent with the hard error bounds is at least 0.92. The inlet reads 50.0 L/min with error bounded by ±0.50 L/min. The outlet reading has error bounded by ±0.25 L/min. Both rates are positive and the errors may vary independently. What is the least indicated outlet reading that guarantees acceptance? Treat readings as continuous.',
       label:'Required outlet reading', unit:'L/min', value:46.71, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The actual outlet could be below its indication while the inlet exceeds its own. Check the ratio at that corner of the error bounds.",
+        above:"This indication leaves margin even for the lowest outlet and highest inlet. Reduce it until the worst ratio just meets the criterion."
+      },
       slips:[
         {value:46,feedback:'This ratio uses only the indicated values and leaves no allowance for either error.'},
         {value:46.21,feedback:'This subtracts the outlet error when solving for the required indication. Ensure its lowest possible true value meets the ratio.'},
@@ -260,7 +264,11 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A centered difference uses positions at t − h and t + h. Each position can be wrong by 0.008 mm, with no assumed cancellation. For the smooth underlying motion, assume a truncation error bounded by Mh²/6 with M = 3000 mm/s³. The available half-spacings are 10, 20 and 40 ms. Find the smallest combined absolute error bound among them, in mm/s.',
-      label:'Smallest speed error bound', unit:'mm/s', value:0.6, abs:0.0007,
+      label:'Smallest speed error bound', unit:'mm/s', value:0.6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"No offered half-spacing has a combined bound this small. Opposite position errors reinforce in the difference. Add that allowance to the truncation term at each spacing.",
+        above:"A smaller bound is available. Compare the sum of both error terms for each permitted spacing, using seconds in the truncation calculation."
+      },
       slips:[
         {value:0.4,feedback:'This is only the measurement term at h = 20 ms. Add the truncation allowance at that same spacing.'},
         {value:0.2,feedback:'The smallest single contribution is insufficient. The two errors can reinforce each other.'},

@@ -18,8 +18,8 @@ export default [
   },
   {
     week: '04',
-    rationale: 'In Cartesian form the velocity is C times (−y, x) divided by the squared radius. Taking the planar curl gives zero away from the origin. Dividing speed squared by the turn radius gives the nonzero normal acceleration.',
-    quantities: [[.60/.30,2],[2**2/.30,13.3,.05],[(.60/.60)**2/.60/(2**2/.30),1/8]],
+    rationale: 'Take a = 1/(t+d) with d = 5/6 s. A material trajectory is x proportional to t+d and y proportional to its reciprocal. It has constant horizontal speed and the specified vertical acceleration at time zero.',
+    quantities: [[1/(5/6),1.2],[-.25/(5/6),-.30],[1.2**2*.25,.36],[2*.25/(5/6)**2,.72]],
   },
   {
     week: '05',
@@ -48,8 +48,8 @@ export default [
   },
   {
     week: '10',
-    rationale: 'Equal accumulated forces act on areas in a one-to-three ratio. The second interval integral is the difference of two square roots times two.',
-    quantities: [[Math.sqrt(.2/.8),.5],[Math.sqrt(.8)-Math.sqrt(.2),Math.sqrt(.2)],[.6/.2,3]],
+    rationale: 'Compare the fraction of the plate reached at two fixed fractions of the integrated surface drag and then check an incorrectly assumed uniform shear.',
+    quantities: [[.80*(12/24)**2,.20],[.80*(6/24)**2,.05],[24*.05/.80,1.5]],
   },
   {
     week: '11',
@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'Set the total sensible enthalpy rate into the junction equal to that out. Eliminate the total flow by introducing one mass fraction. Reproduce both return temperatures by weighted means.',
-    quantities: [[(26-24)/(32-24),.25],[.25*32+.75*24,26],[(26.4-24)/(32-24),.30],[.3*32+.7*24,26.4]],
+    rationale: 'Mix one mass unit at 32 °C with three at 24 °C. Equal densities recover the same volume split. For different densities the volume fraction changes even at fixed mass fraction.',
+    quantities: [[(32+3*24)/4,26],[1/4,.25],[(1/2)/(1/2+3),1/7]],
   },
 ] satisfies Review[]

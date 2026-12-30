@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'Integrating C times one minus T₀/T from the lower to the upper stream temperature gives the logarithm. The integrand increases monotonically, giving the two rectangle bounds.',
-    quantities: [[450-360,90],[90-300*Math.log(450/360),23.05693,.00001],[90*(1-300/360),15],[90*(1-300/450),30]],
+    rationale: 'Compute the entropy delivered to both receivers and multiply it by the reference temperature. The remaining delivered rate is 74 kW, equal to the sacrificed electric output. A higher hot fraction breaks the tie upward.',
+    quantities: [[172.8+147.2,320],[172.8/320,.54],[172.8*(1-300/480),64.8],[147.2*(1-300/320),9.2],[320-300*(172.8/480+147.2/320),74],[300*(1/320-1/480),.3125]],
   },
 ] satisfies Review[]

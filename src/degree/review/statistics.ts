@@ -44,7 +44,7 @@ export default [
   {
     week: '06', reading: 2, title: 'A precision floor from shared variation',
     question: 'A lab reports variance of individual readings about their run means and variance of run means across independent runs. How can you estimate the precision floor for a single very long run?',
-    answer: 'Subtract the contribution expected from independent reading noise from the variance of the run means. The remainder estimates the shared shift variance. Its square root limits precision even with many readings in one run.',
+    answer: 'Subtract the reading-noise contribution from the variance of the run means. For a nonnegative result, take its square root. A negative result leaves the shared shift unresolved. More independent runs may help.',
     math: String.raw`\operatorname{Var}(\bar X)=\sigma_B^2+\sigma_e^2/n,\quad \hat\sigma_B^2=s_{\bar X}^2-s_e^2/n`,
     conditions: 'Use n > 1 readings of one fixed quantity per run. Assume a random offset B shared within each run and independent errors e of common variance, independent of B. Pool within-run sample variances. Finite samples can give a negative variance estimate.',
     check: 'With 9 readings per run, a pooled within-run variance of 36 µm² contributes 4 µm² to the variance of each mean. An observed run-mean variance of 13 µm² leaves 9 µm², giving a 3 µm floor.',
@@ -86,13 +86,13 @@ export default [
     question: 'A calibration line was fitted at n fixed inputs. You will predict the average of m new readings at the original input mean. Can increasing m alone drive prediction uncertainty to zero?',
     answer: 'No. Averaging future readings reduces their random scatter. It leaves uncertainty in the fitted line unchanged. At the original input mean the line predicts the original sample mean, based on n readings.',
     math: String.raw`\operatorname{Var}(\bar Y_{\rm new}-\hat y(\bar x))=\sigma^2(1/m+1/n)`,
-    conditions: 'Use a correct straight-line model with fitted slope and intercept, distinct input levels and independent errors with the same variance σ² in both datasets. All m future readings use the same input. Ignore drift.',
+    conditions: 'Use ordinary least squares with a correct linear mean, free intercept and distinct input levels. All errors are independent with the same positive variance σ². The m future readings share the original mean input. Ignore drift.',
     check: 'For n = 25 and σ = 3 mV, the standard deviation of prediction error approaches 0.60 mV. At m = 25 it is still about 0.85 mV because both samples contribute equally.',
   },
   {
     week: '12', reading: 1, title: 'A shifted origin in an interaction model',
     question: 'The fitted response is a + bx + cz + dxz. If z is replaced by distance from a reference z₀, how do the apparent x coefficient and the interaction change?',
-    answer: 'Substitute z = z′ + z₀ and collect terms. The new x coefficient describes the slope at z₀. The interaction still measures how that slope changes per unit of z.',
+    answer: 'Use the signed coordinate z′ = z − z₀. Substitute z = z′ + z₀ and collect terms. The new x coefficient is the slope at z₀. The interaction coefficient stays d. Absolute distance would merge opposite sides of the reference.',
     math: String.raw`\hat y=(a+cz_0)+(b+dz_0)x+cz'+dxz'`,
     conditions: 'Keep the intercept, both main effects and their product. Shift the origin without changing units. These are fitted conditional changes at fixed values of the other predictor. A slope outside the data range needs extra justification.',
     check: 'With b = 7 and d = −2, shifting the origin to z₀ = 3 makes the x coefficient 1. At z = 5 the original slope is −3. The shifted model gives 1 − 2(5 − 3) = −3 as well.',
@@ -106,7 +106,7 @@ export default [
     check: 'For 24 observations and variance 16, counts (12, 6, 6) give contrast variance 8/3. Equal counts give 3. Balancing counts would make sense for a different goal such as equal precision of the three means.',
   },
   {
-    week: '14', reading: 3, title: 'Curvature hidden at the corners',
+    week: '14', reading: 3, title: 'A quadratic fit at five settings',
     question: 'A two-factor experiment measures all four ±1 corners and the center. Can it distinguish curvature in A from curvature in B?',
     answer: 'No. The squared columns coincide at all five settings. The center can reveal combined curvature. Add settings with unequal squared coordinates to distinguish the individual quadratic terms.',
     math: String.raw`\hat y=b_0+b_A A+b_B B+b_{AB}AB+c_A A^2+c_B B^2`,

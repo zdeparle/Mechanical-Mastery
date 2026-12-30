@@ -6,11 +6,11 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'choice',
-      prompt:'A project needs 900 accepted castings this term. Route A costs 12 USD per start with 75% accepted and capacity of 1100 starts. Route B costs 16 USD per start with 90% accepted and capacity of 1050 starts. Use these yields as deterministic planning ratios. No supplemental supply, rework or overtime is available. Which decision respects the requirement?',
+      prompt:'One route alone must supply 900 accepted castings this term. Route A costs 12 USD per start with 75% accepted and capacity of 1100 starts. Route B costs 16 USD per start with 90% accepted and capacity of 1050 starts. Use these yields as deterministic planning ratios. No supplemental supply, rework or overtime is available. Which decision respects the requirement?',
       correct:3,
       options:[
         {text:'Select A for its lower cost per start.',feedback:'An inexpensive start is useful only if enough starts can produce the required accepted quantity.'},
-        {text:'Retain both routes using their available start slots.',feedback:'Accepted quantity is lower than start capacity on both routes.'},
+        {text:'Retain both routes using their available start slots.',feedback:'Each route has more than 900 start slots. Apply each yield before comparing its accepted output with the order. Route A can supply at most 825 accepted castings.'},
         {text:'Reject both routes against a requirement of 1200 starts.',feedback:'The required starts depend on route yield. B needs fewer starts than A.'},
         {text:'Select B using the yield-adjusted requirement for starts.',feedback:'B needs 1000 starts. A would need 1200, exceeding its available 1100.'},
       ],
@@ -80,7 +80,7 @@ export default {
       solution:[
         {text:'Compare the extra outlay against the two extra savings on a single date. The required return makes that difference zero. The identical residual values cancel from the incremental comparison.',math:String.raw`0=-10\,000+\frac{4000}{1+i}+\frac{7700}{(1+i)^2}`},
         {text:'Let x = 1 + i and clear denominators.',math:String.raw`10000x^2-4000x-7700=0`},
-        {text:'The positive accumulation factor is 1.10. The other root is −0.70 and lies outside the required domain.',math:String.raw`i=1.10-1=0.10`},
+        {text:'The positive accumulation factor is 1.10. The other root is −0.70 and lies outside the required domain.',math:String.raw`i=1.10-1=0.10=10\%`},
       ],
       check:'At 10%, 4000 grown for one more year plus 7700 is 12 100 USD, equal to the two-year value of the added investment.',
     }},

@@ -325,9 +325,9 @@ export default {
       hint:'At exact frequency equality only the damping contribution remains in the modal dynamic stiffness.',
       solution:[
         {text:'The mode is normalized to the sensor, so its amplitude limit is 0.00040 m.',math:String.raw`X=\frac{F_j}{2\zeta M_j\omega_j^2},\qquad\omega_j=2\pi(48)`},
-        {text:'Invert at the travel limit.',math:String.raw`\zeta_{\min}=\frac{18}{2(4)(96\pi)^2(0.00040)}=0.06184`},
+        {text:'Invert at the travel limit.',math:String.raw`\zeta_{\min}=\frac{18}{2(4)(96\pi)^2(0.00040)}\approx0.06184154`},
       ],
-      check:'A full operating assessment would also check nearby speeds, mode overlap and passage through the resonance during run-up.',
+      check:'At exact coincidence a damping ratio of 0.06184 gives just over 0.40 mm. If only five decimal places are available, use at least 0.06185. Nearby speeds and transient crossings need separate checks.',
     }},
   ],
 } satisfies Assessment

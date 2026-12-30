@@ -34,8 +34,8 @@ export default [
     quantities: [[36/(1+.2),30],[.2*30,6],[36+(6-36)*.2,30]],
   },
   {
-    week: "09", rationale: "The two unknowns have identical unit coefficients in each equation. Adding equal and opposite shifts to them is a null direction of the parameter fit.",
-    quantities: [[(17+7)+(11-7),28],[17+11,28]],
+    week: "09", rationale: "At a change in acceleration of 50 rad/s² the measured changes in current would be 2 A bare and 3 A loaded. The torque increment for the disk alone fixes the common torque constant.",
+    quantities: [[50*.040,2],[50*.060,3],[.006*50/(3-2),.30],[2*.30/50,.012],[3*.30/50,.018]],
   },
   {
     week: "10", rationale: "Both amplitude saturation and a slew limit create a signed discrepancy. The sign of its product with the state change tells whether the proposed update points farther into the active constraint.",

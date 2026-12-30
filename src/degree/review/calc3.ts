@@ -20,13 +20,13 @@ export default [
     reading: 1,
   },
   {
-    week: '03', title: 'A speed limit imposed by curvature',
-    question: 'A tool point follows a smooth spatial curve. Its acceleration magnitude may not exceed A. At curvature κ > 0, what speed is compatible with a prescribed tangential acceleration aₜ?',
-    answer: 'The tangential and normal accelerations are perpendicular. The normal part is κv². Its available magnitude is the square root of the remaining squared acceleration.',
-    math: String.raw`v\le\left(\frac{A^2-a_t^2}{\kappa^2}\right)^{1/4}`,
-    conditions: 'v is positive speed along the curve. Require the magnitude of aₜ to be below A. This is a local bound. Reaching that speed requires a feasible speed history.',
-    check: 'At constant speed, quadrupling curvature halves the allowed speed. On a straight segment this normal constraint disappears.',
-    reading: 4,
+    week: '03', title: 'The cutter center and its contact path',
+    question: 'A cutter center stays a fixed distance d to the left of a smooth planar contact path. At a left turn, how does center travel per unit contact travel change as the turn radius decreases toward d?',
+    answer: 'Write the center as contact point plus d times the left unit normal. The normal turns with the tangent, so its derivative points backward along the tangent. The center travels less per unit contact travel, approaching zero.',
+    math: String.raw`\mathbf r_c=\mathbf r+d\mathbf N,\quad \frac{d\mathbf N}{ds}=-\frac{\mathbf T}{R},\quad\left\|\frac{d\mathbf r_c}{ds}\right\|=\left|1-\frac dR\right|`,
+    conditions: 'Use contact arc length s, unit tangent T and left unit normal N. The turn radius is R > d > 0. Differentiate T · N = 0 and N · N = 1, using dT/ds = N/R. This local geometry does not check interference elsewhere.',
+    check: 'On a circular arc of radius 30 mm the center of a 12 mm radius cutter follows an 18 mm radius. Its travel ratio is 18/30. On a straight segment both paths have equal length.',
+    reading: 3,
   },
   {
     week: "04", title: "A shrinking circle with a steady average",
@@ -43,7 +43,7 @@ export default [
     answer: 'Apply the chain rule to each trajectory. Add the two measured rates to cancel motion through the gradient. Subtract them to cancel warming at a fixed location.',
     math: String.raw`R_\pm=T_t\pm vT_x,\qquad T_t=\tfrac12(R_++R_-),\qquad T_x=\frac{R_+-R_-}{2v}`,
     conditions: 'Use v > 0 and a differentiable field T. R₊ and R₋ are the signed time rates from the rightward and leftward probes. Assume negligible sensor lag and no other velocity components.',
-    check: 'At 0.4 m/s, rates of +7 and −1 K/s imply local warming of 3 K/s and a gradient of 10 K/m. A stationary sensor there would read +3 K/s.',
+    check: 'At 0.8 m/s, rates of +9 and −3 K/s imply local warming of 3 K/s and a gradient of 7.5 K/m. A stationary sensor there would read +3 K/s. At half speed to the left a probe would read zero.',
     reading: 2,
   },
   {
@@ -84,7 +84,7 @@ export default [
   },
   {
     week: '10', title: 'Recovering a mass-center offset',
-    question: 'A body’s moments of inertia are known about parallel axes at x = +a and x = −a. How can their difference locate the center of mass along x?',
+    question: 'A body of known mass m has measured inertias about two lines parallel to z through (a, 0, 0) and (−a, 0, 0), where a > 0. How can their difference locate its mass center along x?',
     answer: 'Subtract the squared distances of each mass element to the axes. Terms independent of the axis cancel, leaving the first moment of mass in x.',
     math: String.raw`I_{-a}-I_{+a}=\int 4ax\,dm=4am\bar x`,
     conditions: 'Take both axes parallel to z and crossing the x-axis. Use a > 0, total mass m and one coordinate frame. The result cannot locate the mass center along the other axes.',
@@ -97,7 +97,7 @@ export default [
     answer: 'No. Reversing any path reverses its vector line integral. To challenge path independence, compare two genuinely different routes between the same endpoints.',
     math: String.raw`W_{-C}=-W_C,\qquad \int_{-C}f\,ds=\int_C f\,ds`,
     conditions: 'Assume the force depends only on position and is continuous along each route. C is the directed curve. A scalar density f integrated against positive arc length behaves differently.',
-    check: 'In the field (y, 0), travel from (0,0) to (1,1) along the edges of a unit square. Going right before climbing gives zero work. Climbing first gives one.',
+    check: 'Use F = (0, x²) from (0,0) to (2,4). Along y = x² the work is ∫2x³ dx = 8. Retracing gives −8. Taking the chord y = 2x outward gives ∫2x² dx = 16/3, confirming path dependence.',
     reading: 2,
   },
   {
@@ -119,7 +119,7 @@ export default [
     reading: 1,
   },
   {
-    week: "14", title: "A flux that disappears when two cells merge",
+    week: "14", title: "Two neighboring control volumes",
     question: "A code stores outward face fluxes for two neighboring volume cells. Both cell balances close separately. What additional check makes their sum a valid balance over the combined volume?",
     answer: "The shared face must have equal and opposite signed fluxes. Both cells include this face, but it lies inside the merged volume. Any mismatch introduces a spurious contribution when their balances are added.",
     math: String.raw`\Phi_{\rm exterior}=\int_{V_1\cup V_2}\nabla\!\cdot\!\mathbf F\,dV`,

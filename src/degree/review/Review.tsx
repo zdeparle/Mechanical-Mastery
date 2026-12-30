@@ -3,20 +3,24 @@ import {ArrowUpRight,Bookmark,Check,ChevronDown} from 'lucide-react'
 import {Link,go,useRoute} from '../../core/route'
 import {useSaved,useVault} from '../../core/vault'
 import {Back,Fold,Loader,Tag} from '../../ui/base'
+import {Measured} from '../Measured'
 import {Equation} from '../../ui/formula'
 import {href,type Course} from '../catalog'
 import {recordPath} from '../record/path'
+import {readingAddress} from '../books/readingLink'
+import {SheetCitation} from './SheetCitation'
 import {PrintReview} from './PrintReview'
 import type {ReviewSet,ReviewPage} from './schema'
 import {earlierSheetKeys,sheetKey,sheetPath,selectPages,selectRange,type Range} from './plan'
 import './review.css'
 
-function FormerNote({slot,question,week}:{slot:string,question:string,week:string}){
+function FormerNote({slot,question,week,edition}:{slot:string,question:string,week:string,edition?:number}){
+  const suffix=edition?' · Edition '+edition:''
   const [note,save]=useSaved(slot,'')
   return <div className="review-note">
-    <Fold title="Earlier question and notes">
-      <p>{question}</p>
-      <label className="field">Earlier notes for week {week}
+    <Fold title={'Earlier question and notes'+suffix}>
+      <p className="former-question"><Measured text={question}/></p>
+      <label className="field"><span className="sr">Earlier notes for week {week}{suffix}</span>
         <textarea rows={4} maxLength={2400} value={note} onChange={e=>save(e.target.value)}/>
       </label>
       <small>Your current answer has a separate space above.</small>
@@ -44,11 +48,11 @@ function Question({course,row,marked,remove}:{course:string,row:ReviewPage,marke
     </div>
     <div className="stack-tight">
       <h2 id={id+'-heading'}>{title}</h2>
-      <p className="review-lead">{question}</p>
+      <p className="review-lead"><Measured text={question}/></p>
     </div>
     <div className="review-note">
       <Fold title={note.trim()?'Your notes for week '+week:'Write out your reasoning'}>
-        <label className="field">Notes for week {week}
+        <label className="field"><span className="sr">Notes for week {week}</span>
           <textarea rows={4} value={note} maxLength={2400} onChange={e=>save(e.target.value)}
             placeholder="Sketch the calculation in words or list the assumptions you used."/>
         </label>
@@ -56,7 +60,8 @@ function Question({course,row,marked,remove}:{course:string,row:ReviewPage,marke
       </Fold>
     </div>
     {earlierSheetKeys(course,week).map((slot,i)=>db.entry(slot)&&row.earlier?.[i]?
-      <FormerNote key={slot} slot={slot} question={row.earlier[i]} week={week}/>:null)}
+      <FormerNote key={slot} slot={slot} question={row.earlier[i]} week={week}
+        edition={row.earlier.length>1?i+1:undefined}/>:null).reverse()}
     <div>
       <button className="primary check-review" type="button" aria-controls={id+'-answer'} aria-expanded={open} onClick={()=>show(!open)}>
         {open?'Hide explanation':'Show explanation'} <ChevronDown size={17} aria-hidden/>
@@ -64,20 +69,22 @@ function Question({course,row,marked,remove}:{course:string,row:ReviewPage,marke
     </div>
     <div id={id+'-answer'} hidden={!open}>
       {open&&<div className="review-answer stack">
-        <p>{answer}</p>
-        {math&&<Equation value={math}/>}
+        <p><Measured text={answer}/></p>
+        {math&&<Equation value={math} wrap/>}
         <div className="stack-tight">
           <h3>When it applies</h3>
-          <p>{conditions}</p>
+          <p><Measured text={conditions}/></p>
         </div>
         <div className="stack-tight">
           <h3>A check</h3>
-          <p>{check}</p>
+          <p><Measured text={check}/></p>
         </div>
         <div className="stack-tight head-rule review-source">
           <span className="mini">Further reading</span>
           <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title} <ArrowUpRight size={14} aria-hidden/></a>
           <p>{reference.lookFor}</p>
+          <span className="mini review-supplement">Week {week} textbook assignment</span>
+          <Link href={readingAddress(course,week)}><SheetCitation entry={reference.passage}/></Link>
         </div>
       </div>}
     </div>

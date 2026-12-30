@@ -54,7 +54,7 @@ export default {
       solution:[
         {text:'Scale x by the radius 3 before taking the inverse sine. This sends the upper limit to π/6. The positive square root initially gives an absolute value, which the chosen angle range resolves.',math:String.raw`u=\arcsin(x/3),\quad dx=3\cos u\,du,\quad\sqrt{9-x^2}=3|\cos u|`},
         {text:'On this interval the cosine stays positive. The differential cancels the radical.',math:String.raw`x=3\sin u,\qquad I=9\int_0^{\pi/6}\sin^2 u\,du`},
-        {text:'The doubled angle at the upper endpoint is π/3.',math:String.raw`I=9\left[\frac u2-\frac{\sin2u}{4}\right]_0^{\pi/6}=\frac{3\pi}{4}-\frac{9\sqrt3}{8}`},
+        {text:'The doubled angle at the upper endpoint is π/3. Subtract the two terms before rounding to get about 0.40764.',math:String.raw`I=9\left[\frac u2-\frac{\sin2u}{4}\right]_0^{\pi/6}=\frac{3\pi}{4}-\frac{9\sqrt3}{8}`},
       ],
       check:'On the given interval the denominator lies between 3√3/2 and 3. Integrating x² with those two constant denominators brackets I between 0.375 and 0.434.',
     }},
@@ -107,7 +107,7 @@ export default {
         {text:'For interior x, the line lies below the square root. The outer radius reaches the line.',math:String.raw`R=3-x,\qquad r=3-\sqrt{x}`},
         {text:'A vertical slice sweeps an annulus. Its hole is the empty space between the rotation axis and the nearer curve. Subtract the two disk areas before simplifying.',math:String.raw`dV=\pi[(3-x)^2-(3-\sqrt x)^2]\,dx`},
         {text:'Integrate the difference of disk areas. The constant terms cancel.',math:String.raw`V=\pi\int_0^1(6\sqrt{x}-7x+x^2)\,dx`},
-        {text:'Evaluate all three terms with the same horizontal limits.',math:String.raw`V=\pi\left(4-\frac72+\frac13\right)=\frac{5\pi}{6}\,\mathrm{m^3}`},
+        {text:'Evaluate all three terms with the same horizontal limits.',math:String.raw`V=\pi\left(4-\frac72+\frac13\right)=\frac{5\pi}{6}\,\mathrm{m^3}\approx 2.618\,\mathrm{m^3}`},
       ],
       check:'The region has area 1/6 m² and stays between radii 2 m and 3 m. The volume must lie between 2π/3 and π m³.',
     }},
@@ -158,7 +158,7 @@ export default {
       solution:[
         {text:'Clear the denominator using one term for each power of the repeated factor. Substituting −1 and −2 into this polynomial identity isolates B and C even though the original fraction is undefined there.',math:String.raw`3x+5=A(x+1)(x+2)+B(x+2)+C(x+1)^2`},
         {text:'The double-pole coefficient is 2. The coefficient at the pole −2 is −1. Matching the quadratic terms gives the last coefficient.',math:String.raw`\frac{3x+5}{(x+1)^2(x+2)}=\frac1{x+1}+\frac2{(x+1)^2}-\frac1{x+2}`},
-        {text:'The middle term integrates to a reciprocal. Combine the other terms as a log ratio.',math:String.raw`A=\left[\ln\frac{x+1}{x+2}-\frac2{x+1}\right]_0^1=1+\ln\frac43`},
+        {text:'The middle term integrates to a reciprocal. Combine the other terms as a log ratio.',math:String.raw`A=\left[\ln\frac{x+1}{x+2}-\frac2{x+1}\right]_0^1=1+\ln\frac43\approx 1.2877`},
       ],
       check:'Differentiating the reciprocal term restores 2/(x+1)². The answer is positive and lies between the endpoint heights 2/3 and 5/2 on this unit interval.',
     }},
@@ -193,7 +193,7 @@ export default {
       hint:'Square the derivative, add one, and look for the square of a sum. Both powers of x are positive on this interval.',
       solution:[
         {text:'The derivative contains two terms whose product is one quarter.',math:String.raw`y'=\frac{x^2}{2}-\frac{1}{2x^2},\qquad 1+(y')^2=\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)^2`},
-        {text:'The positive square root is the speed per unit advance in x.',math:String.raw`L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx=\left[\frac{x^3}{6}-\frac1{2x}\right]_1^2=\frac{17}{12}\,\mathrm m`},
+        {text:'On the positive branch the square root gives arc length per unit advance in x. The wire length is about 1.4167 m.',math:String.raw`L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx=\left[\frac{x^3}{6}-\frac1{2x}\right]_1^2=\frac{17}{12}\,\mathrm m`},
       ],
       check:'The straight-line chord is about 1.357 m. The curved path is longer, yet shorter than walking the horizontal and vertical distances separately.',
     }},

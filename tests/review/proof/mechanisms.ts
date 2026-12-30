@@ -58,8 +58,8 @@ export default [
   },
   {
     week: '12',
-    rationale: 'The two housing segments have lengths 210 and 150 mm. Add their free expansions and compare with a single span having the shaft coefficient to check both the split and units.',
-    quantities: [[(20-13)/(20-8),7/12],[.210*8*25,42],[.150*20*25,75],[.36*13*25,117],[42+75,117]],
+    rationale: 'The short interval expands at the higher rate. Sum both actual increments and compare with the target. The two endpoints force one material out of the span.',
+    quantities: [[360*7/12,210],[.21*25*8,42],[.15*25*20,75],[.36*25*13,117],[(20-8)/(20-8),1],[(20-20)/(20-8),0]],
   },
   {
     week: '13',

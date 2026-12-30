@@ -6,6 +6,9 @@ import assert from 'node:assert/strict'
 import {mkdirSync} from 'node:fs'
 import {chromium,type Page} from '@playwright/test'
 import {reviews} from '../src/degree/reviews'
+import {books,pages} from '../src/degree/books/editions'
+import {citations} from '../src/degree/books/citations'
+import {readingAddress} from '../src/degree/books/readingLink'
 import {sheetPath} from '../src/degree/review/plan'
 
 const port=Number(process.argv[2]??5275)
@@ -24,7 +27,7 @@ async function measure(p:Page,course:string,scope:string,width:number){
     const findings=[]
     if(document.documentElement.scrollWidth>innerWidth+1)findings.push('page width '+document.documentElement.scrollWidth)
     const root=document.querySelector(selector)!
-    for(const el of root.querySelectorAll('h1,h2,h3,button,summary,label,input,select,textarea,.equation,p,.katex-error,a')){
+    for(const el of root.querySelectorAll('h1,h2,h3,button,summary,label,input,select,textarea,.equation,p,.katex-error,.quantity,a')){
       const rect=el.getBoundingClientRect()
       if(!rect.width)continue
       if(rect.left< -1||rect.right>innerWidth+1||el.classList.contains('katex-error'))
@@ -51,12 +54,19 @@ try{
     await p.locator('.check-review').evaluateAll(nodes=>nodes.forEach(n=>(n as HTMLElement).click()))
     await p.locator('.review-answer').nth(size-1).waitFor()
     assert.equal(await p.locator('.review-answer a[href^="https://"]').count(),size)
+    const texts=citations.filter(row=>row[0]===course).map(([,week,id,section,page,end])=>{
+      const [title,,edition]=books[id]
+      return {href:readingAddress(course,week),text:title+' · '+edition+' edition · Section '+section+' · '+pages({page,end})}
+    })
+    assert.equal(texts.length,size)
+    const refs=p.locator('.review-source a[href^="/courses/"]')
+    assert.deepEqual(await refs.evaluateAll(nodes=>nodes.map(n=>({href:n.getAttribute('href'),text:n.textContent}))),texts)
     await measure(p,course,'.subject-review',1440)
-    if(course==='calc2'||course==='physics1')await p.screenshot({path:directory+'/'+course+'.png'})
+    if(['calc2','physics1','capstone2'].includes(course))await p.screenshot({path:directory+'/'+course+'.png'})
     await p.setViewportSize({width:320,height:760})
     await p.locator('.review-note summary').evaluateAll(nodes=>nodes.forEach(n=>(n as HTMLElement).click()))
     await measure(p,course,'.subject-review',320)
-    if(course==='physics1')await p.locator('#week-01').screenshot({path:directory+'/'+course+'-phone.png'})
+    if(course==='physics1'||course==='capstone2')await p.locator(course==='physics1'?'#week-01':'#week-08').screenshot({path:directory+'/'+course+'-phone.png'})
     await p.setViewportSize({width:746,height:990})
     await p.locator('.review-note textarea').first().fill('private scratch text')
     for(const answers of [false,true])for(const format of ['Letter','A4'] as const){
@@ -67,10 +77,12 @@ try{
       await paper.waitFor()
       assert.equal(await paper.locator('section').count(),size)
       assert.equal(await paper.locator('.review-paper-answer').count(),answers?size:0)
+      const printedSources=await paper.locator('.study-print-return:has(cite)').allTextContents()
+      assert.deepEqual(printedSources,answers?texts.map(({text},i)=>'Week '+String(i+1).padStart(2,'0')+' text · '+text):[])
       assert(!(await paper.innerText()).includes('private scratch text'))
       await measure(p,course,'.review-paper',746)
       {
-        const keep=['calc2','physics1'].includes(course)&&format==='Letter'
+        const keep=['calc2','physics1','capstone2'].includes(course)&&format==='Letter'
         const path=keep?directory+'/'+course+(answers?'-answers':'-prompts')+'.pdf':undefined
         const bytes=await p.pdf({format,path,margin:{top:'0.4in',bottom:'0.4in',left:'0.38in',right:'0.38in'}})
         const pages=bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length

@@ -51,7 +51,7 @@ export default {
       solution:[
         {text:'Collect coefficients of the same power. Multiplication by x puts the derivative term back at the original index, whereas the unmultiplied derivative shifts it by one.',math:String.raw`[x^n]\,y'=(n+1)a_{n+1},\quad [x^n]\,xy'=na_n,\quad [x^n]\,y''=(n+2)(n+1)a_{n+2}`},
         {text:'The coefficient recurrence holds from n = 0, since the x times derivative term contributes zero there.',math:String.raw`(n+2)(n+1)a_{n+2}+(n+1)a_{n+1}+(n+2)a_n=0`},
-        {text:'Substitute the initial coefficients 1 and −1 and advance through n = 3.',math:String.raw`a_2=-\tfrac12,\qquad a_3=\tfrac23,\qquad a_4=0,\qquad a_5=-\tfrac16`},
+        {text:'Substitute the initial coefficients 1 and −1 and advance through n = 3.',math:String.raw`a_2=-\tfrac12,\qquad a_3=\tfrac23,\qquad a_4=0,\qquad a_5=-\tfrac16\approx -0.16667`},
       ],
       check:'The cubic residual coefficient must vanish. It consists of 20a₅ + 4a₄ + 5a₃.',
     }},
@@ -269,7 +269,7 @@ export default {
       hint:'The operator x²y″ + xy′ multiplies x to the power r + n by (r + n)². The x times y term brings in the preceding coefficient.',
       solution:[
         {text:'The lowest power gives r² − 4 = 0, so the larger root is 2. For positive n the recurrence uses the preceding coefficient.',math:String.raw`[(n+2)^2-4]a_n=-a_{n-1}`},
-        {text:'At n = 1 the denominator is 5, and at n = 2 it is 12.',math:String.raw`a_1=-1/5,\qquad a_2=-a_1/12=1/60`},
+        {text:'At n = 1 the denominator is 5, and at n = 2 it is 12.',math:String.raw`a_1=-1/5,\qquad a_2=-a_1/12=1/60\approx 0.016667`},
       ],
       check:'The truncated series begins with x² − x³/5 + x⁴/60. The x⁴ residual coefficient is 12/60 − 1/5 = 0.',
     }},

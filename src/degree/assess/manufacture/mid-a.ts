@@ -9,6 +9,10 @@ export default {
       kind:'number',
       prompt:'A cylindrical forging will be turned to a fixed axis defined by two pilot holes. The finished outside diameter can reach 64.10 mm. The raw cylindrical surface axis can be offset up to 0.45 mm from the pilot axis. The team requires at least 0.80 mm radial stock at every circumferential location before turning. Ignore tilt and form error. Find the minimum actual forging diameter guaranteeing the stock.',
       label:'Minimum raw diameter', unit:'mm', value:66.6, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"On the thin side the axis offset subtracts directly from the available radius. Provide the required radial stock on top of that loss before doubling to a diameter.",
+        above:"This forging leaves excess stock even at the closest approach. Set the thin-side stock equal to its minimum and distinguish radius from diameter."
+      },
       slips:[
         {value:65.7,feedback:'A raw axis offset uses some of the radial stock on one side. Budget for that loss.'},
         {value:65.35,feedback:'The two allowances are radial. Convert their sum to a diameter difference.'},
@@ -140,7 +144,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A casting model uses freezing time t = C(V/A)². A cylindrical reservoir has height equal to diameter D. Its entire side and top cool through the mold, and its bottom face is excluded where it joins the casting. The junction has V/A = 10 mm. The same C applies to both. What minimum reservoir diameter gives a predicted time at least 1.44 times the junction time?',
-      label:'Minimum diameter', unit:'mm', value:60, abs:0.02,
+      label:'Minimum diameter', unit:'mm', value:60, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This reservoir freezes too soon in the model. Derive its volume-to-area ratio with only the cylindrical side and top exposed to the mold.",
+        above:"The model predicts a longer freeze than required. Reduce the diameter until the squared reservoir-to-junction modulus ratio meets the time ratio."
+      },
       slips:[
         {value:72,feedback:'That treats the entire bottom as an additional cooling face. The attachment face is excluded.'},
         {value:50,feedback:'Matching the freezing times falls short of the required time ratio.'},

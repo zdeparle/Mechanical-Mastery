@@ -88,7 +88,11 @@ export default {
       kind:'number',
       prompt:'A point-tip Jacobian in m/rad is given at a fixed pose. Each actuator is limited by |q̇₁| ≤ 0.6 rad/s and |q̇₂| ≤ 1.5 rad/s. Find the maximum positive x speed with exactly zero y speed.',
       math:String.raw`J=\begin{bmatrix}0.2&0.1\\0.3&-0.1\end{bmatrix}`,
-      label:'Maximum x speed', unit:'m/s', value:0.25, abs:0.0005,
+      label:'Maximum x speed', unit:'m/s', value:0.25, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both joints could turn faster without moving the tip vertically. Use the vertical row to fix their rate ratio and scale until one joint reaches its limit.",
+        above:"Holding vertical speed at zero would force the second joint past its speed limit. Express both joint rates in terms of your horizontal speed and check each cap."
+      },
       slips:[
         {value:0.27,feedback:'Using both positive rate limits simultaneously leaves nonzero y motion. Enforce the directional constraint.'},
         {value:0.3,feedback:'This uses the full first rate and a second rate of 1.8 rad/s, outside its limit.'},

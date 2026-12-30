@@ -26,7 +26,7 @@ export default {
       correct:3,
       options:[
         {text:'Approximately 1204 N',feedback:'The two maximum components occur in different states. Their combination would be an added hypothetical load case.'},
-        {text:'Approximately 894 N',feedback:'Use the vector norm at each state. The sum of magnitudes is not a resultant.'},
+        {text:'Approximately 894 N',feedback:'That is the resultant in state B. The simultaneous 900 N and 200 N components in state A give a larger magnitude.'},
         {text:'Approximately 900 N',feedback:'The vertical component in state A also contributes.'},
         {text:'Approximately 922 N',feedback:'The vector norm for A is slightly larger than the norm for B.'},
       ],
@@ -90,7 +90,11 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'A joint has one centered bolt with initial clamp 18 kN and load fraction C = 0.25 while closed. A separating load P in kN also produces a transverse shear demand V = 0.30P. The compressed interface provides friction capacity 0.20 times remaining clamp. Assume no other load path until slip. At what positive P does incipient slip first occur?',
-      label:'Separating load at slip', unit:'kN', value:8, abs:0.005,
+      label:'Separating load at slip', unit:'kN', value:8, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Shear demand is still below available friction. Find the share of separating load that unloads the joint and apply the friction coefficient to the remaining clamp.",
+        above:"The first slip would have occurred earlier. Find where rising shear demand meets the falling friction capacity while the interface is still compressed."
+      },
       slips:[
         {value:12,feedback:'That uses the initial clamp throughout loading. The interface unloads as P rises.'},
         {value:24,feedback:'That is the ideal separation load. Compare the growing shear demand with friction capacity while contact remains.'},
@@ -140,7 +144,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A tension member under a common positive service-load multiplier λ has total force 2.0 + 3.0λ kN. The 2.0 kN term is a fixed bias. Allowable force for this classroom comparison is 8.0 kN. Find the largest multiplier on the variable service load.',
-      label:'Variable-load multiplier', unit:'', value:2, abs:0.001,
+      label:'Variable-load multiplier', unit:'', value:2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Total tension stays below the allowance. Subtract the fixed bias from the allowable force and use the entire remainder for the scaled service load.",
+        above:"Total tension exceeds the allowance. Multiply just the service component by your factor and add the unchanged bias before checking the force limit."
+      },
       slips:[
         {value:1.6,feedback:'That multiplies the fixed bias as well as the service increment. Keep the 2.0 kN term unchanged.'},
         {value:8/3,feedback:'Part of the force budget is already consumed by the fixed bias.'},

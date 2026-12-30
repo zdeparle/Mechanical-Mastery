@@ -30,13 +30,18 @@ export function verify(title:string,p:Assessment,refs:({value:number}|{index:num
     if('value'in r){
       assert.ok(q.kind==='number',label)
       let answer=r.value
+      if(q.context==='specified limit'){
+        assert(abs(q.value-r.value)<=128*Number.EPSILON*Math.max(Math.abs(q.value),Math.abs(r.value)),label+' reference drifts beyond roundoff')
+        answer=Number(r.value.toPrecision(13))
+        assert.equal(answer,q.value,label+' finite reference disagrees with the stored literal')
+      }
       if(q.context==='length limit'){
         // Bisection can straddle a finite decimal by a few ulps. Recover
-        // the exact nanometer tick and verify the unrounded result too.
-        const scale=q.unit==='μm'?1e3:1e6
-        const nm=Math.round(r.value*scale)
-        assert(abs(nm-r.value*scale)<1e-5,label+' reference is off the nanometer grid')
-        answer=nm/scale
+        // the exact picometer tick and verify the unrounded result too.
+        const scale=q.unit==='μm'?1e6:q.unit==='cm'?1e10:q.unit==='m'?1e12:1e9
+        const pm=Math.round(r.value*scale)
+        assert(Number.isSafeInteger(pm)&&abs(pm-r.value*scale)<.01,label+' reference is off the picometer grid')
+        answer=pm/scale
         assert.equal(answer,q.value,label)
       }
       assert.equal(evaluate(q,String(answer)).state,'correct',label+' reference must earn credit')

@@ -144,9 +144,9 @@ export default {
       hint:'Construct the plane-stress equivalent stress. Under proportional loading every component scales by the same factor.',
       solution:[
         {text:'Use consistent stress units in the quadratic invariant.',math:String.raw`\sigma_{\rm v}^2=150^2-150(50)+50^2+3(50)^2=25000\ \mathrm{MPa^2}`},
-        {text:'The positive square root scales linearly with applied load.',math:String.raw`\lambda=300/\sqrt{25000}=1.8974`},
+        {text:'The positive square root scales linearly with applied load.',math:String.raw`\lambda=300/\sqrt{25000}\approx1.8974`},
       ],
-      check:'This is a local prediction for the stated proportional path. A different point or load sequence could govern the member.',
+      check:'A multiplier of 1.8973 gives a local von Mises stress just under 300 MPa. At 1.8974 it is already above yield. A different point or load sequence could govern the member.',
     }},
     {week:'14',task:{
       kind:'choice',
@@ -167,7 +167,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'Two bars support a translating rigid plate from a fixed frame. A guide suppresses rotation and supplies no axial force. Bar A has stiffness 18 kN/mm and an initial tensile preload of 2.5 kN. Bar B has stiffness 42 kN/mm and an initial compressive force of 2.5 kN. Starting from this self-equilibrated state, apply a 12 kN force that increases bar length. Find the final signed force in B, positive in tension. Assume both bars remain connected and stable.',
+      prompt:'Two parallel linear elastic bars run from a fixed wall to a rigid plate. A guide allows only axial translation and carries no axial force. Bar A has stiffness 18 kN/mm and tensile preload 2.5 kN. Bar B has stiffness 42 kN/mm and compressive preload 2.5 kN. Pull the plate away from the wall with 12 kN. Both bars remain attached and stable. Find the final force in B, positive in tension.',
       label:'Final force in B', unit:'kN', value:5.9, abs:0.008,
       slips:[
         {value:8.4,feedback:'That is the tensile increment in B. Its initial compressive force still enters the final resultant.'},
@@ -182,7 +182,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'number',
-      prompt:'A beam occupies the span from x = 0 to 1.2 m between a pin and a roller. The right support settles 2 mm below the left, with upward displacement positive. A pure bending load then maintains constant positive curvature 0.012 m⁻¹ over the entire span. In small-deflection theory, find the signed height of the midpoint relative to the original horizontal support line.',
+      prompt:'A beam spans 1.2 m from a fixed-height pin on the left to a roller on the right. Both supports start level. The roller settles 2 mm. Pure bending then maintains constant positive curvature 0.012 m⁻¹ along the beam. In small-deflection theory, find the signed height of the midpoint relative to the original support line. Take upward as positive.',
       label:'Midpoint displacement', unit:'mm', value:-3.16, abs:0.005,
       slips:[
         {value:-2.16,feedback:'This gives the midpoint displacement relative to the settled chord. Include the movement of that chord.'},
@@ -294,7 +294,11 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A smooth component cycles in uniaxial tension with minimum stress fixed at 30 MPa. The exercise gives fully reversed strength 150 MPa at the target life and ultimate strength 600 MPa. Under the linear Goodman rule, what peak stress gives utilization exactly one?',
-      label:'Peak stress', unit:'MPa', value:258, abs:0.3,
+      label:'Peak stress', unit:'MPa', value:258, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"A lower admissible peak leaves unused Goodman margin. Hold the minimum fixed and change both the amplitude and mean stress until their weighted sum reaches unity.",
+        above:"This peak pushes the Goodman sum above unity. Form the amplitude from half the range and the mean from half the sum, then check each strength denominator."
+      },
       slips:[
         {value:240,feedback:'This result corresponds to zero minimum stress. The specified minimum changes both the mean and the amplitude.'},
         {value:330,feedback:'This uses the alternating strength alone and ignores the tensile mean penalty.'},

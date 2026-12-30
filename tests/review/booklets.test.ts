@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {weeks} from '../../src/degree/editions'
+import {bookPlan} from '../../src/degree/books/library'
 import {courses} from '../../src/degree/catalog'
 import {reviews} from '../../src/degree/reviews'
 import {studyProgress} from '../../src/degree/StudyRecord'
@@ -15,13 +16,18 @@ test('each study question maps to one real week and the exact reading in its les
   const prompts=new Set<string>()
   for(const b of reviews){
     const pages=await b.read()
+    const plan=await bookPlan(b.course)
     assert.equal(pages.length,14)
     for(const [i,page] of pages.entries()){
       const spot=b.course+'/'+page.week
       const w=weeks.find(s=>s.course===b.course&&s.id===page.week)!
       const lesson=await w.read()
       assert.equal(Number(page.week),i+1)
-      assert.deepEqual(page.reference,{...lesson.readings[page.reading-1],lesson:lesson.title},spot)
+      const {passage,...extra}=page.reference
+      assert.deepEqual(extra,{...lesson.readings[page.reading-1],lesson:lesson.title},spot)
+      const {book,section,page:start,end,week}=plan[i]
+      assert.equal(week,page.week)
+      assert.deepEqual(passage,{book,section,page:start,end},spot)
       assert(!prompts.has(page.question),spot)
       assert(!lesson.practice.some(p=>p.prompt===page.question),spot)
       prompts.add(page.question)

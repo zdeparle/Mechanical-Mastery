@@ -115,7 +115,7 @@ export default {
       hint:'Apply impulse–momentum first. The displacement stays continuous through a finite impulse.',
       solution:[
         {text:'The velocity change is +0.21 m/s, so the outgoing velocity is +0.16 m/s. Natural frequency is 20 rad/s.',math:String.raw`v^+=-0.050+0.84/4=0.160\ \mathrm{m/s}`},
-        {text:'Use the energy or quadrature amplitude of undamped motion.',math:String.raw`X=\sqrt{0.006^2+(0.160/20)^2}=0.010\ \mathrm m`},
+        {text:'Use the energy or quadrature amplitude of undamped motion.',math:String.raw`X=\sqrt{0.006^2+(0.160/20)^2}=0.010\ \mathrm m=10.0\ \mathrm{mm}`},
       ],
       check:'The total energy after the impulse is 0.080 J, equal to ½kX² at the subsequent extreme.',
     }},

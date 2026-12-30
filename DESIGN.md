@@ -44,6 +44,12 @@ The [course opening](src/degree/books/Opening.tsx) carries one original [subject
 
 The [companion](src/degree/books/volumes.ts) stays with the course through the syllabus, reading, practice, investigations, exams and record. Open a week with its actual reference even if a second text supplies that lesson. Use the order on the page for section numbers. Preserve existing fragment addresses when the order changes. In [binding](src/degree/books/binding.css), [chapter openings](src/degree/books/chapter.css) and [examples](src/degree/books/examples.css), keep readable contrast on paper and in dark mode. Check enlarged text, grayscale print, keyboard focus on a repeated link and the first page before scripts run.
 
+### Reading a problem
+
+Give the physical arrangement, observations and task their own paragraphs when the change of subject warrants a pause. [Exam paragraph breaks](src/degree/paragraphs.ts) belong to a specific edition. Keep a number and its unit on the same line, preserve the original words for reading aloud and let a long equation break at a relation. A change of reading order or of physical meaning calls for a new question.
+
+On a study sheet, keep the student's argument above the explanation. A worked answer should show the reasoning, say when the method applies and give an independent check. Distinguish the source for that example from the book assigned to the week. In print, put both references alongside the solution. Keep the blank version free of hints, answers and personal notes.
+
 ### Following the reader’s book
 
 The [reading index](src/degree/books/BookFinder.tsx) should read like an index inside a cover. Keep the title, authors and edition together. Set each reference in the selected book’s accent and align the printed page with its PDF counterpart. A student should recognize the same section on the page, in the lookup and at the top of the lesson.

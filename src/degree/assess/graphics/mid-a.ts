@@ -57,6 +57,10 @@ export default {
       kind:'number',
       prompt:'A cassette fits between two stops separated by 120.00 ± 0.10 mm. It contains a block 116.40 ± 0.06 mm wide and two identical liners, each of nominal width t with independent ±0.04 mm variation. A total axial free space of at least 0.40 mm is required. Find the greatest permitted nominal width of each liner using worst-case limits. Neglect deformation.',
       label:'Maximum nominal liner width', unit:'mm', value:1.48, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The two liners can use more space. Reserve the total free space once, then distribute the remaining width equally and allow for both tolerances.",
+        above:"The widest block and both thickest liners can occur between the closest stops. Include both liner variations before checking the free space."
+      },
       slips:[
         {value:1.6,feedback:'This budgets only nominal dimensions. Include the shortest stop spacing and all material upper limits.'},
         {value:1.52,feedback:'This is the largest actual width each liner may reach under the equal allocation. Back off the positive thickness tolerance.'},
@@ -89,7 +93,11 @@ export default {
       kind:'number',unitWords:'v1',
       prompt:'A circular aluminum bore has its smallest reference diameter 25.020 mm at 20 °C. A matching steel shaft has its largest reference diameter 25.000 mm there. In operation the bore reaches 40 °C and the shaft 100 °C. Use free linear expansion with the given coefficients and exact temperatures. Find the minimum signed operating diametral clearance in micrometers. Ignore form and alignment error.',
       math:String.raw`\alpha_b=23\times10^{-6}\ \mathrm{K^{-1}},\qquad\alpha_s=12\times10^{-6}\ \mathrm{K^{-1}}`,
-      label:'Operating diametral clearance', unit:'μm', value:7.5092, abs:0.01,
+      label:'Operating diametral clearance', unit:'μm', value:7.5092, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This understates the minimum gap in the stated free-expansion model. Start from the smallest bore and largest shaft, then give each its own temperature rise.",
+        above:"A shaft at its upper size limit and bore at its lower one leave less clearance. Keep both expanded diameters unrounded until after the subtraction."
+      },
       slips:[
         {value:3.7546,feedback:'This is the concentric radial gap. The question asks for the difference of diameters.'},
         {value:-4,feedback:'This assumes a cold bore. The operating temperature also expands the aluminum opening.'},
@@ -104,7 +112,11 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A profile trace records heights of 2, 22 and 26 μm at x = 0, 20 and 60 mm. In this fixture the reference line may be translated freely but its slope b may range from −0.20 to +0.30 μm/mm, including both endpoints. For each allowed line, subtract its height from every measured height. Find the smallest possible vertical range of the three residuals. Use the small-slope vertical model with exact inputs.',
-      label:'Minimum vertical range', unit:'μm', value:14, abs:0.02,
+      label:'Minimum vertical range', unit:'μm', value:14, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Subtracting a common height cannot change the separation of the first two residuals. Even the steepest permitted positive slope leaves that pair farther apart.",
+        above:"Try the steepest permitted positive slope. Compare the third residual with the interval between the first two before deciding how wide a band is needed."
+      },
       slips:[
         {value:12, feedback:'This uses the 0.40 μm/mm slope that levels the endpoints. The fixture cannot reach that slope.'},
         {value:24, feedback:'That is the raw range. A positive allowed tilt can reduce it.'},

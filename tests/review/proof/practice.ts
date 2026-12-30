@@ -34,8 +34,8 @@ export default [
     quantities: [[380*1.09,414.2],[-380/1.09+414.2/1.09**2,0]],
   },
   {
-    week: "09", rationale: "At equality evaluate conditional cost differences with both probability weights summing to one. Check that an apparently favorable forecast can still leave B costlier.",
-    quantities: [[510/(340+510),.6],[.6*340,.4*510],[.55*340,187],[.45*510,229.5]],
+    week: "09", rationale: "Enumerate forty equally weighted seasons. At 23 busy seasons the two contributions cancel. At 22 seasons the conditional policy would cost 20 USD extra per season on average.",
+    quantities: [[23*340,17*460],[23/40,.575],[22*340/40,187],[18*460/40,207],[(18*460-22*340)/40,20]],
   },
   {
     week: "10", rationale: "Subtract one from each ratio to compare the unchanged surplus against the corresponding cost. A negative surplus would move the ratio downward instead.",
@@ -46,8 +46,8 @@ export default [
     quantities: [[(14*2+.4*14)/14,2.4],[(14*3+.4*15)/15,3.2],[Math.ceil(15/7),3]],
   },
   {
-    week: "12", rationale: "Recompute the maximum of the original two completion times and compare with the maximum after extending both tasks. The two increases add because they lie on one path.",
-    quantities: [[17-13,4],[13+3+2,18],[Math.max(13+3+2,17)-Math.max(13,17),1]],
+    week: "12", rationale: "Recompute the date of the merge. The first increase fits, then only one day of float remains for the second task. A downstream deadline could give both tasks more total float at the project level.",
+    quantities: [[26-21,5],[Math.max(26,21+4),26],[Math.max(26,21+4+3),28],[28-26,2]],
   },
   {
     week: "13", rationale: "Given correct classifications the pair of reports for one unit agrees by construction. Both reporting success has probability p. Multiplication across specimens yields the ninth power in the example.",

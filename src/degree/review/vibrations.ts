@@ -11,8 +11,8 @@ export default [
   },
   {
     week: '02', reading: 1, title: 'One crossing under critical damping',
-    question: 'At an observed equilibrium crossing of a critically damped oscillator, displacement is zero but velocity is nonzero. Which acceleration should a simultaneous measurement show?',
-    answer: 'The spring force vanishes at the crossing. The damper still opposes motion. Dividing its force by mass gives the acceleration, and critical damping fixes the coefficient per unit mass.',
+    question: 'An unforced, critically damped oscillator crosses equilibrium at nonzero velocity. What acceleration should a simultaneous measurement show?',
+    answer: 'At the crossing, the spring force returns to its equilibrium value. Any static loads still balance it. The damper opposes motion. Divide its force by mass and use the critical damping coefficient to get acceleration.',
     math: String.raw`c=2m\omega_n,\qquad a=-\frac cm v=-2\omega_n v\quad(x=0)`,
     conditions: 'Use displacement x from equilibrium, signed velocity v and acceleration a in the same direction, with mass m, linear viscous damping c and natural angular frequency ωₙ. Assume free motion with no additional forces or impulses at the crossing.',
     check: 'For ωₙ = 12 rad/s and v = −35 mm/s the acceleration should be +840 mm/s². With mass 2.5 kg, the predicted 2.1 N resisting force gives the same acceleration.',
@@ -20,7 +20,7 @@ export default [
   {
     week: '03', reading: 1, title: 'An uncorrected offset in a ring-down',
     question: 'Three consecutive extrema alternate above, below and above the unknown rest position. Can their signed readings reveal a decay rate without first measuring that position?',
-    answer: 'Subtract adjacent readings to remove the common offset. The ratio of successive peak-to-trough distances is the decay factor over half a cycle. Use the time between adjacent extrema when taking the logarithm.',
+    answer: 'Subtract adjacent readings to remove the offset. The ratio of successive peak-to-trough distances gives the half-cycle decay factor. For a rate per second you also need the time between extrema. Divide the negative log by it.',
     math: String.raw`a=-\frac1{\Delta t}\ln\left|\frac{y_2-y_1}{y_1-y_0}\right|`,
     conditions: 'Use one freely decaying, viscously underdamped mode with a constant recording offset. The signed readings y₀, y₁, y₂ are equally spaced by Δt at successive extrema. Require nonzero differences above the noise floor.',
     check: 'Readings 14, −4 and 5 mm spaced by 0.20 s give differences −18 and +9 mm. The half-cycle factor is 0.5, giving a ≈ 3.47 s⁻¹. Subtracting 2 mm from each reveals amplitudes 12, −6 and 3 mm.',
@@ -106,7 +106,7 @@ export default [
     check: 'A numerical error sequence starting from 0 and 0.01 mm continues −0.02, 0.03 and −0.04 mm. Its magnitude at step 100 is 1 mm even without further forcing.',
   },
   {
-    week: '14', reading: 2, title: 'A ground damper that couples two modes',
+    week: '14', reading: 2, title: 'Two supports with identical ground dampers',
     question: 'Two supports of masses 3 kg and 1 kg have modes (1, 1) and (1, −3). Does connecting each support to ground through an identical viscous damper preserve independent modal equations?',
     answer: 'No. In the cross term, one damper multiplies two unit components while the other multiplies 1 and −3. The heavier support needs three times the damping coefficient of the lighter one to cancel that coupling.',
     math: String.raw`\phi_1^{\mathsf T}C\phi_2=c_1-3c_2`,

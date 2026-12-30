@@ -48,7 +48,7 @@ export default {
       hint:'Integrate the equation for temperature twice, imposing both face temperatures before setting the slope to zero.',
       solution:[
         {text:'For length L the generated parabola adds to the linear boundary interpolation.',math:String.raw`T=30+20x/L+\frac{\dot q'''}{2k}x(L-x)`},
-        {text:'Differentiate the temperature field. Net heat flux vanishes where the heat leaving to the left changes direction and begins flowing right. The 20 K face difference adds a positive slope, shifting this point toward the warmer side.',math:String.raw`0=T'(x)=\frac{20}{L}+\frac{\dot q'''}{2k}(L-2x)`},
+        {text:'Differentiate the temperature field. Net heat flux vanishes where the heat leaving to the left changes direction and begins flowing right. The 20 K face difference adds a positive slope, shifting this point toward the warmer side.',math:String.raw`x_{\max}=\frac L2+\frac{k(20)}{\dot q'''L}=0.012\ \mathrm m=12\ \mathrm{mm}`},
         {text:'The curvature is negative. The zero of its first derivative lies inside the wall.',math:String.raw`x_{\max}=\frac L2+\frac{k(20)}{\dot q'''L}=0.012\ \mathrm m`},
       ],
       check:'The maximum lies 12 mm from the cooler face and 8 mm from the warmer one. Each side discharges the heat generated on its side of that point, giving 24 and 16 kW/m², respectively.',
@@ -74,7 +74,11 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'A solid spherical sensor has conductivity 0.60 W/(m·K) and uniform external coefficient 75 W/(m²·K). A screening rule permits a lumped model only if Bi = h(V/A)/k is at most 0.050. What maximum sphere diameter passes this rule? Use the entire outer surface area.',
-      label:'Maximum diameter', unit:'mm', value:2.4, abs:0.003,
+      label:'Maximum diameter', unit:'mm', value:2.4, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This sphere passes the Biot screen with room to spare. Increase its diameter until the ratio of volume to outer area reaches the allowed length.",
+        above:"This diameter fails the Biot screen. Divide the sphere’s volume by its entire outer area. Express that length in metres with the given conductivity."
+      },
       slips:[
         {value:1.2,feedback:'This is the limiting sphere radius. The question asks for diameter.'},
         {value:0.4,feedback:'That is the limiting ratio V/A. For a sphere this equals one sixth of diameter.'},
@@ -82,7 +86,7 @@ export default {
       hint:'Use volume and external area of the same sphere to construct its characteristic length.',
       solution:[
         {text:'The volume-to-area ratio is smaller than the sphere radius.',math:String.raw`L_c=\frac{\pi D^3/6}{\pi D^2}=D/6`},
-        {text:'At the threshold the Biot number fixes D.',math:String.raw`D_{\max}=6k(0.050)/h=0.00240\ \mathrm m`},
+        {text:'At the threshold the Biot number fixes D.',math:String.raw`D_{\max}=6k(0.050)/h=0.00240\ \mathrm m=2.40\ \mathrm{mm}`},
       ],
       check:'The result is a model-selection screen under the given coefficient. It does not set the sensor time constant without heat capacity.',
     }},
@@ -148,13 +152,13 @@ export default {
       hint:'Form a heat-rate ratio and invert the monotonic fin solution.',
       solution:[
         {text:'The requested fraction of the long-fin limit is 0.90.',math:String.raw`mL=\operatorname{atanh}(0.90)=\tfrac12\ln(1.90/0.10)`},
-        {text:'Divide by m and convert to millimeters.',math:String.raw`L_{\min}=\ln(19)/(2\cdot38)=0.03874\ \mathrm m`},
+        {text:'Divide by m and convert to millimeters.',math:String.raw`L_{\min}=\frac{\ln 19}{2(38)}\ \mathrm m\approx38.74262\ \mathrm{mm}`},
       ],
-      check:'This is a fraction of the infinite-fin heat rate. It is distinct from the efficiency relative to an isothermal fin of this length.',
+      check:'The target is 90% of the infinite-fin rate. A 38.74 mm fin falls slightly short of 8.10 W. If length is specified in 0.01 mm steps, 38.75 mm is the first length that meets the model target.',
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'Two geometrically similar solid walls have the same dimensionless initial and boundary conditions including Biot number. The half-thickness of wall B is 1.5 times that of A, and its thermal diffusivity is 60% of A’s. Wall A reaches a specified center temperature ratio in 40 s. At what time does B reach that same ratio?',
+      prompt:'Two plane walls cool by one-dimensional diffusion with constant properties and no generation. Dimensionless initial and boundary conditions, including Biot number, match. The half-thickness of wall B is 1.5 times that of A, and its thermal diffusivity is 60% of A’s. Wall A reaches a specified center temperature ratio in 40 s. At what time does B reach that same ratio?',
       label:'Time for B', unit:'s', value:150, abs:0.03,
       slips:[
         {value:90,feedback:'That includes the thickness change only. The lower diffusivity also delays the response.'},

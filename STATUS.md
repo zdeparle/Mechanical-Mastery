@@ -12,7 +12,11 @@ The [textbook index](https://mechanical-mastery-git-rebuild-785528-zachary-depar
 
 The [written-answer check](tests/weekly/written-results.test.ts) locates all 1,461 weekly numerical results in the worked solutions and submits them with their units. Eleven settings use exact decimal limits with a separate explanation for each side. Fifteen weekly problems and seventeen guided examples retain their previous wording for students who began with an earlier edition. The [two-release test](scripts/check-reading-upgrade.ts) recovered an offline mark, an original answer, an unfinished decision and both reading notes.
 
-The next assessment pass checks model assumptions and exact settings against independent calculations. Preserve original paper identities, diagrams and questions when changing a grade or explanation. Check all earlier and current forms before publishing.
+The [assessment review](tests/assessment/limit-editions.test.ts) examined 2,176 questions and changed 270 across 96 papers. It checks 115 limits, 230 distinct comments for low and high answers, 242 diagnoses of specific mistakes and 851 conversions. Longer questions use [separate paragraphs](src/degree/paragraphs.ts) for the setup, measurements and decision. There are 136 current papers and 723 earlier editions. Python replays 219 current exercises and 337 earlier ones.
+
+The [study sheets](src/degree/review) have revised explanations, questions or checks in 163 weeks. In 68 of those weeks the question itself changed. Both notes survive the revision. The screen and print check matched the assigned book, section and page numbers for all 476 weeks. The 136 print jobs produced 816 pages across the two page formats and two editions. [Upgrade checks](docs/continuity.md#an-exam-that-crosses-a-release) recovered a marked question, private notes and an exam grade during offline use.
+
+Next, compare every named prerequisite with the skills sampled at entry. Recheck follow-up questions for repeated exam answers. Keep the earlier answer visible on its original pair and the new attempt separate.
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.
 

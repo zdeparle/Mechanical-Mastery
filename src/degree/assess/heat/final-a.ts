@@ -34,9 +34,9 @@ export default {
       solution:[
         {text:'Richardson number compares buoyancy to imposed flow inertia. With panel temperature fixed, only the denominator changes. Multiply the inequality by the positive speed squared before solving for the threshold.',math:String.raw`Ri\le0.10\quad\Longleftrightarrow\quad V^2\ge\frac{g\beta|\Delta T|L}{0.10}`},
         {text:'The buoyancy velocity scale squared is fixed by the panel and thermal conditions.',math:String.raw`g\beta\Delta T L=0.565056\ \mathrm{m^2/s^2}`},
-        {text:'For positive speed Ri falls monotonically as V grows.',math:String.raw`V_{\min}=\sqrt{0.565056/0.10}=2.377\ \mathrm{m/s}`},
+        {text:'For positive speed Ri falls monotonically as V grows.',math:String.raw`V_{\min}=\sqrt{0.565056/0.10}\ \mathrm{m/s}\approx2.37709\ \mathrm{m/s}`},
       ],
-      check:'Doubling speed at the threshold would reduce Ri to 0.025. This screen classifies the regime without quantifying the error of a particular correlation.',
+      check:'Doubling speed divides Ri by four. At 2.377 m/s the screen gives Ri slightly above 0.10. In 0.001 m/s increments choose at least 2.378 m/s. This criterion alone gives no error estimate for a correlation.',
     }},
     {week:'01',task:{
       kind:'number',
@@ -250,7 +250,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A steady low-pressure boiler receives liquid 15 K below saturation. The stream leaves as a saturated mixture with vapor mass fraction 0.65 at the same pressure. Flow is 0.080 kg/s. Use liquid specific heat 4.2 kJ/(kg·K) and latent heat 2200 kJ/kg, ignoring losses and kinetic energy changes. Find the heat rate delivered to the stream.',
+      prompt:'A steady low-pressure boiler receives liquid 15 K below saturation. The stream leaves as a saturated mixture with vapor mass fraction 0.65 at the same pressure. Flow is 0.080 kg/s. Use liquid specific heat 4.2 kJ/(kg·K) and latent heat 2200 kJ/kg, neglecting losses, shaft work and changes in kinetic and potential energy. Find the heat rate delivered to the stream.',
       label:'Heat rate', unit:'kW', value:119.44, abs:0.03,
       slips:[
         {value:114.4,feedback:'That is the latent contribution only. Heat all inlet liquid to saturation first.'},
@@ -323,10 +323,10 @@ export default {
       hint:'Convert the junction limit into a case limit before evaluating external heat rejection.',
       solution:[
         {text:'The source, case and surroundings have three distinct temperatures. The full source power crosses the internal resistance first. At the exposed surface that same power splits between radiation and convection.',math:String.raw`T_c=T_j-P R_{jc},\qquad \frac P A=h(T_c-T_\infty)+\epsilon\sigma(T_c^4-T_{\rm sur}^4)`},
-        {text:'The case can reach at most 330 K because the internal path adds 20 K. Its radiative flux at that limit is fixed.',math:String.raw`q''_r=0.75\sigma(330^4-300^4)=159.86\ \mathrm{W/m^2}`},
-        {text:'External rejection rises with case temperature. At the minimum h, rejection just equals the source at the limiting case temperature.',math:String.raw`h_{\min}=\frac{40/0.12-q''_r}{330-300}=5.782\ \mathrm{W/(m^2 K)}`},
+        {text:'The case can reach at most 330 K because the internal path adds 20 K. Its radiative flux at that limit is fixed.',math:String.raw`q''_r=0.75\sigma(330^4-300^4)\approx159.86\ \mathrm{W/m^2}`},
+        {text:'External rejection rises with case temperature. At the minimum h, rejection just equals the source at the limiting case temperature.',math:String.raw`h_{\min}=\frac{40/0.12-q''_r}{330-300}\approx5.78243\ \mathrm{W/(m^2\,K)}`},
       ],
-      check:'At the limit the surface radiates about 19.2 W. Convection must reject the remaining 20.8 W.',
+      check:'At 330 K radiation removes about 19.2 W. With h = 5.782 W/(m²·K) total rejection is slightly below 40 W. At three decimal places the first coefficient meeting the limit is 5.783 W/(m²·K).',
     }},
   ],
 } satisfies Assessment

@@ -215,7 +215,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A 60-turn sensing coil moves through a fixed field gradient. Flux per turn has local derivative −0.0040 Wb/m along increasing x. The leads follow the sign convention e = −N dΦ/dt. Coil resistance is 12 Ω and the connected input resistance is 48 Ω. With negligible inductance the input reads +0.144 V in the emf polarity. Determine the signed instantaneous velocity component along x.',
+      prompt:'A rigid 60-turn sensing coil translates along x in a static field. The flux per turn has local derivative −0.0040 Wb/m along increasing x. Use e = −N dΦ/dt. The coil resistance is 12 Ω and the connected input resistance is 48 Ω. With negligible inductance the input reads +0.144 V in the emf polarity. Determine the signed instantaneous velocity along x.',
       label:'Velocity along x', unit:'m/s', value:0.75, abs:0.0012,
       slips:[
         {value:0.6,feedback:'This treats the input reading as the open-circuit emf. Include the loss across the coil resistance.'},
@@ -312,6 +312,10 @@ export default {
       kind:'number',
       prompt:'An encoder produces one complete A/B quadrature cycle per 32 μm of travel. Electronics count every rising and falling transition of both channels. A processing budget permits at most 180,000 counted transitions per second across two axes during uniform travel. The other axis continuously uses 30,000 of those transitions per second. What is the maximum steady speed from that rate bound alone, assuming perfect signals?',
       label:'Rate-limited speed', unit:'m/s', value:1.2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Some transition capacity remains. Subtract the other axis’s demand and multiply the remaining rate by the distance between successive edges.",
+        above:"Count rising and falling edges on both channels. A full encoder cycle consumes several counts, and the other axis is already using part of the budget."
+      },
       slips:[
         {value:1.44,feedback:'The first axis cannot use the full transition capacity. The other axis is consuming part of the shared budget.'},
         {value:4.8,feedback:'This counts only one event per scale period. Both edges of both channels are included.'},

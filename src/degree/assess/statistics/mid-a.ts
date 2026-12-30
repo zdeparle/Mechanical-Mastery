@@ -50,7 +50,7 @@ export default {
       hint:'Divide the runs into two groups. Apply independence inside each group before combining them.',
       solution:[
         {text:'Conditional loss probabilities are 0.015 and 0.20.', math:'P(L\\mid Q)=0.10(0.15),\\qquad P(L\\mid V)=0.40(0.50)'},
-        {text:'Weight each by the probability of its mounting condition.', math:'P(L)=0.94(0.015)+0.06(0.20)=0.0261'},
+        {text:'Weight each by the probability of its mounting condition.', math:'P(L)=0.94(0.015)+0.06(0.20)=0.0261=2.61\\%'},
       ],
       check:'In a model of 10,000 runs, the expected lost counts are 141 among quiet runs and 120 among vibrating runs. Together they account for 2.61%.',
     }},

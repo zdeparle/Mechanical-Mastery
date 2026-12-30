@@ -50,8 +50,8 @@ export default [
     quantities: [[1-.2**3-3*.8*.2**2,.896],[.88*.896,.78848],[.95*.896,.8512],[.5*(3-2*.5),1]],
   },
   {
-    week: "13", rationale: "At perfect detection only unsuccessful responses lead to loss. Rearrange the ceiling and substitute the hypothetical probability to recover it algebraically.",
-    quantities: [[100*.04*(1-.70),1.2],[(1-.01/.04)/.70,1.071,.0005],[.04*(1-.70*(15/14)),.01]],
+    week: "13", rationale: "Count all possible numbers of failures among the nine unknown outcomes. Compare both endpoints, the equal-count case and the denominator under a complete-record restriction.",
+    quantities: [[Math.min(...Array.from({length:10},(_,j)=>100*(11-5-j)/800)),-.375],[Math.max(...Array.from({length:10},(_,j)=>100*(11-5-j)/800)),.75],[5+6,11],[800-9,791]],
   },
   {
     week: "14", rationale: "At the predicted opening force, recompute the nominal stress on the reduced section and compare it with the given yield strength. The intensity ratio at unchanged size equals the force ratio.",

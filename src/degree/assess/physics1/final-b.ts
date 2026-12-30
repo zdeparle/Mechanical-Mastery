@@ -50,7 +50,7 @@ export default {
       hint:'Apply the chain rule to write dv/dt in terms of dv/dx. Use the initial velocity to choose a branch.',
       solution:[
         {text:'While the position increases, use v dv/dx for the acceleration.',math:String.raw`\int_4^v u\,du=\int_0^2-1.50x\,dx=-3\,\mathrm{m^2/s^2}`},
-        {text:'The speed squared is ten. No stop occurs before this crossing because the squared speed remains positive on the whole interval.',math:String.raw`v^2=16-1.50(2)^2=10,\qquad v=+\sqrt{10}\,\mathrm{m/s}`},
+        {text:'The speed squared is ten. No stop occurs before this crossing because the squared speed remains positive on the whole interval.',math:String.raw`v^2=16-1.50(2)^2=10,\qquad v=+\sqrt{10}\,\mathrm{m/s}\approx 3.1623\,\mathrm{m/s}`},
       ],
       check:'The first turning point is at x = 4/√1.5 m, beyond the specified coordinate. An incoming negative velocity would describe a later crossing.',
     }},
@@ -83,7 +83,7 @@ export default {
       hint:'Pure rolling fixes the angular speed from the center speed. Compare the total initial kinetic energy with the gravitational energy increase.',
       solution:[
         {text:'The contact point is at rest relative to the ramp. Static friction transfers no energy through that contact.',math:String.raw`mgh=\tfrac12mv^2+\tfrac12I_{\rm cm}(v/R)^2=\tfrac12mv^2(1+\beta)`},
-        {text:'Divide out the translational kinetic energy and isolate β.',math:String.raw`\beta=\frac{2gh}{v^2}-1=\frac{14}9-1=\frac59`},
+        {text:'Divide out the translational kinetic energy and isolate β.',math:String.raw`\beta=\frac{2gh}{v^2}-1=\frac{14}9-1=\frac59\approx 0.55556`},
       ],
       check:'For the same entry speed a uniform disk would climb 0.675 m and a thin hoop 0.900 m. The measured rise falls between them.',
     }},
@@ -115,7 +115,7 @@ export default {
       solution:[
         {text:'In SI coordinates the projectile and slope have the following heights.',math:String.raw`x=10t,\qquad y=20t-5t^2,\qquad y_{\rm slope}=x/2`},
         {text:'Solve for the nonzero intersection and recover both coordinates.',math:String.raw`5t(3-t)=0,\qquad (x,y)=(30,15)\,\mathrm m`},
-        {text:'Use the straight sloped distance between the launch point and the impact point.',math:String.raw`s=\sqrt{30^2+15^2}=15\sqrt5\,\mathrm m`},
+        {text:'Use the straight sloped distance between the launch point and the impact point.',math:String.raw`s=\sqrt{30^2+15^2}=15\sqrt5\,\mathrm m\approx 33.541\,\mathrm{m}`},
       ],
       check:'The vertical impact velocity is −10 m/s. The ball is descending while the slope rises, and it has stayed above the incline for 0 < t < 3 s.',
     }},
@@ -180,7 +180,7 @@ export default {
         {text:'Horizontal balance sets the wall reaction. The friction at the lower threshold points upward.',math:String.raw`N=F\cos30^\circ,\qquad F\sin30^\circ+\mu_s N=mg`},
         {text:'Eliminate N and solve for the force magnitude.',math:String.raw`F_{\min}=\frac{98}{\sin30^\circ+0.400\cos30^\circ}\approx115.8\,\mathrm N`},
       ],
-      check:'At this setting the vertical component is about 57.9 N and friction supplies about 40.1 N. Together they support 98 N.',
+      check:'At 115.8 N the applied force supports 57.9 N vertically and friction supplies the remaining 40.1 N. At 115.7 N even the largest upward friction falls short. Much larger forces can reverse the required friction.',
     }},
     {week:'08',task:{
       kind:'choice',
@@ -248,7 +248,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'Two vertical wires hang from fixed supports at one height. Their equal unloaded lengths place a rigid bar horizontally before strain. The left and right wire stiffnesses are 6.00 and 4.00 MN/m. The bar spans 2.00 m between the wires and weighs 100 N at midspan. Where should a 400 N carriage sit so the loaded bar stays horizontal in static equilibrium? Treat the wires as massless linear springs. Measure from the left end.',
+      prompt:'Two vertical wires suspend the ends of a rigid 2.00 m bar from fixed supports at the same height. The wires have equal unloaded lengths. Treat them as massless linear springs with stiffnesses 6.00 MN/m on the left and 4.00 MN/m on the right. The bar weighs 100 N at midspan. How far from the left end should a 400 N carriage sit for horizontal static equilibrium?',
       label:'Carriage position', unit:'m', value:0.75, abs:0.002,
       slips:[
         {value:1,feedback:'At midspan the reactions would match. Check whether equal force stretches these unequal wires by the same amount.'},
@@ -324,7 +324,7 @@ export default {
         {text:'Differentiate the potential. The stationary point ahead has negative curvature, so it is the barrier.',math:String.raw`U'=6x-3x^2,\qquad U''(2)=-6,\qquad U(2)-U(1)=4-2=2\ \mathrm J`},
         {text:'The threshold orbit has zero limiting speed at the top. Energy conservation gives the critical launch speed.',math:String.raw`v_c=\sqrt{2[U(2)-U(1)]/m}=\sqrt{8}\ \mathrm{m/s}`},
         {text:'Write x = 2 − h close to the maximum. The energy gap shrinks quadratically, so at the threshold the speed falls in proportion to h. Traversing the last distance would require an unbounded time.',math:String.raw`U(2)-U(2-h)=3h^2-h^3,\qquad \int_{0}^{\epsilon}\frac{dh}{h}=\infty`},
-        {text:'At equality the bead approaches the peak asymptotically. A faster launch leaves positive kinetic energy at the crest.'},
+        {text:'At the exact threshold the bead approaches the peak asymptotically. The rounded estimate 2.8284 m/s falls just below the threshold and leads to a turn. At 2.8285 m/s the bead passes the crest with positive speed.'},
       ],
       check:'The launch energy is 2 J of potential plus 2 J of kinetic energy. A slower launch has a turning point before the crest.',
     }},

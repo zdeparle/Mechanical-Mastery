@@ -13,7 +13,7 @@ export default [
   {
     week: "02", title: "Changing a force on a fixed coordinate",
     question: "A solver holds a node at a specified displacement. An extra force acts along that same constrained coordinate. What changes at free nodes and at the support?",
-    answer: "Free displacements stay fixed. The added force appears only in the original constrained row, where the total holding force is unchanged. The support reaction changes by the negative of the added force.",
+    answer: "The free equations and displacements stay fixed. The sum of applied force and reaction at the constrained coordinate must still equal the original row of Ku. The reaction therefore changes by the negative of the added force.",
     math: String.raw`R_c=(K u)_c-f_c,\qquad\Delta R_c=-\Delta f_c`,
     conditions: "Use a stable linear system K with unchanged prescribed displacements and all other loads fixed. Here u is the complete displacement vector, c the selected coordinate, f the applied load and R the support force on the model.",
     check: "A node requiring 78 N to hold its position already carries 90 N in the positive direction. The support supplies −12 N. Zero displacement of a support never implies zero reaction by itself.",
@@ -47,7 +47,7 @@ export default [
     reading: 1,
   },
   {
-    week: "06", title: "The load a virtual rotation detects",
+    week: "06", title: "A cubic element under uniform load",
     question: "Why do equal end forces alone miss part of a uniform transverse load on a cubic beam element, even when they reproduce its total force and moment?",
     answer: "A virtual left-end rotation can bend the interpolated field while both endpoint translations remain zero. The end forces then do no work, yet the distributed load does. Consistent end moments supply the missing work.",
     math: String.raw`M_1=\frac{qL^2}{12},\qquad M_2=-M_1`,
@@ -110,12 +110,12 @@ export default [
     reading: 1,
   },
   {
-    week: "13", title: "A contact force below the rigid value",
+    week: "13", title: "A slider against a penalty stop",
     question: "A slider on a linear support has just passed its modeled rigid stop because a finite penalty is used. Can the amount of numerical penetration predict the error in the stop reaction?",
     answer: "Yes. The support carries an extra force equal to its stiffness times penetration. Equilibrium leaves exactly that much less for the penalty reaction than for an ideal rigid stop.",
     math: String.raw`R_{\rm rigid}-R_{\rm penalty}=k(u-g)`,
     conditions: "k is the support rate. Motion u is positive toward the stop at g. Compare static solutions under the same force beyond closure, with no friction, adhesion or other load paths. R denotes the magnitude opposing motion.",
-    check: "A support of 320 N/mm with 6 µm penetration carries 1.92 N too much compared with rigid contact. Both solutions can have zero equilibrium residual. Only the geometric check exposes that discrepancy.",
+    check: "A 320 N/mm support with 6 µm penetration carries 1.92 N too much. Both equilibrium residuals can be zero. Compare the stop force with the rigid solution or inspect the penetration itself.",
     reading: 2,
   },
   {

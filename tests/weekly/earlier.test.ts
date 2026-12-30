@@ -1,5 +1,5 @@
 import {test} from 'node:test'
-import {beforeRevision} from '../assessment/issueHistory'
+import {beforeLimits,beforeRevision} from '../assessment/issueHistory'
 import assert from 'node:assert/strict'
 import type {Entry} from '../../src/core/records'
 import {transferable} from '../../src/core/records'
@@ -62,9 +62,11 @@ test('issued papers retain their original numerical keys and choice indices acro
   assert.equal(current.length,136)
   assert(old.length>=135)
   for(const pub of old){
-    const reference=beforeRevision(current.find(r=>r.course===pub.course&&r.id===pub.id)!)
-    // The next transition has its own per-slot checks in new-editions.test.ts.
-    if(pub===reference)continue
+    const active=current.find(r=>r.course===pub.course&&r.id===pub.id)!
+    const reference=beforeRevision(active)
+    // The two later transitions have their own per-slot checks in
+    // new-editions.test.ts and limit-editions.test.ts.
+    if(pub===reference||pub===beforeLimits(active))continue
     const prior=await pub.read()
     // The paper after the question rotation can itself be archived for written units.
     const rotation=rotations.find(r=>r.id===pub.course+'/'+pub.id&&r.after!==pub.edition)

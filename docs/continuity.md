@@ -167,6 +167,12 @@ For the next change use the same command with `--slide` after the two directorie
 
 A missing drawing or a failed reading request does not prevent a student from viewing the question, answering, submitting or reopening the report. The timer runs independently of optional figures.
 
+To check the revised optics problem, build commit `9fd7c0ff` and run `node --import tsx scripts/check-exam-upgrade.ts /path/to/earlier/dist dist --aperture`. In the earlier Physics II paper, the marker accepts 3.17 mm. The new question specifies a coefficient and asks for the exact threshold under that model. The old submission keeps its score. Entering 3.17 mm on a fresh paper elicits a comment on diffraction. The equivalent 0.003172 m meets the stated limit.
+
+### Two versions of a study question
+
+Use the same two builds with `node --import tsx scripts/check-sheet-upgrade.ts /path/to/earlier/dist dist`. Start a note on three reference marks in Senior Design II, week 8. The new version asks about a set of calibration errors. The review mark stays on the week. A new note belongs to the new question. Open the earlier version to read the first draft. The test repeats the transition offline, checks the two open tabs and inspects a worked printout for private material.
+
 ### A textbook in the same browser
 
 A local textbook stays outside the account. The [file selector](../src/degree/books/Locator.tsx) checks the PDF header, creates a browser object URL and keeps that URL in the page’s memory by book. The link can follow the same book from week to week inside the app. **Forget this PDF** revokes the URL. Changing profiles, clearing the desk or leaving the page revokes the links, including a selection still being opened. Reloading starts with no book connected. An open viewer may retain a copy until closed.

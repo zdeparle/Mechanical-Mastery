@@ -1,6 +1,8 @@
 import {test,expect,type Page} from '@playwright/test'
 import {AxeBuilder} from '@axe-core/playwright'
 import {reviews} from '../../src/degree/reviews'
+import {books,pages} from '../../src/degree/books/editions'
+import {readingAddress} from '../../src/degree/books/readingLink'
 
 const subject='/courses/calc2'
 const url=subject+'/review'
@@ -28,7 +30,8 @@ test('week notes and marked topics return privately without changing first attem
   await expect(first.locator('.mark-again')).toHaveAttribute('aria-pressed','true')
   await first.locator('.check-review').press('Enter')
   await expect(first.locator('.equation .katex')).toBeVisible()
-  await expect(first.locator('.review-source a')).toHaveAttribute('href',/^https:\/\/openstax.org/)
+  await expect(first.locator('.review-source a[href^="/courses/"]')).toHaveAttribute('href','/courses/calc2/01#textbook')
+  await expect(first.locator('.review-source a[target=_blank]')).toHaveAttribute('href',/^https:\/\/openstax.org/)
   await fit(p)
   if(browserName==='chromium'){
     const a=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
@@ -102,6 +105,40 @@ test('a former question returns with its own editable note and stays out of the 
   await expect(paper.locator('textarea')).toHaveCount(0)
 })
 
+test('a twice-revised question identifies the right note for each version, most recent first',async({page:p})=>{
+  await p.setViewportSize({width:320,height:740})
+  const notes=['Find the intersection of the constraints.','Use the change in kinetic energy after crossover.']
+  const entries=['sheet-note','sheet-note-ed5f29bad4f2'].map((key,i)=>({
+    key:'coursework:dynamics:04:'+key,value:notes[i],at:4800+i,rev:'previous-'+i
+  }))
+  await p.goto('/settings')
+  await p.getByLabel('Progress export').setInputFiles({
+    name:'previous.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({app:'mechanical-mastery',schema:2,entries}))
+  })
+  await button(p,'Merge work').click()
+  await expect(p.locator('#data')).toContainText('2 records updated.')
+  await p.goto('/courses/dynamics/review#week-04')
+  const item=p.locator('#week-04')
+  const labels=item.locator('summary').filter({hasText:'Earlier question'})
+  await expect(labels).toHaveText(['Earlier question and notes · Edition 2','Earlier question and notes · Edition 1'])
+  for(const index of [1,0]){
+    await labels.nth(1-index).press('Enter')
+    const text=p.getByRole('textbox',{name:'Earlier notes for week 04 · Edition '+(index+1),exact:true})
+    await expect(text).toHaveValue(notes[index])
+    await expect(item.locator('details').filter({has:text})).toContainText(index?'next doubling of speed':'mechanical power ceiling')
+    await text.fill(notes[index]+' Rechecked.')
+  }
+  await item.locator('summary').filter({hasText:'Write out your reasoning'}).press('Enter')
+  await expect(item.getByLabel('Notes for week 04',{exact:true})).toBeEmpty()
+  await fit(p)
+  await p.reload()
+  for(const index of [1,0]){
+    await labels.nth(1-index).press('Enter')
+    await expect(item.getByRole('textbox',{name:'Earlier notes for week 04 · Edition '+(index+1),exact:true})).toHaveValue(notes[index]+' Rechecked.')
+  }
+})
+
 test('printing a selected range omits notes, optionally omits all solutions and restores the reader',async({page:p})=>{
   await p.goto(url+'?set=midterm')
   await p.evaluate(()=>{window.print=()=>{}})
@@ -139,6 +176,10 @@ test.describe('study without JavaScript',()=>{
       for(const n of await row.read()){
         expect(html).toContain(n.reference.url.replaceAll('&','&amp;'))
         expect(html).toContain('href="/courses/'+row.course+'/'+n.week+'"')
+        const {passage}=n.reference
+        const [title,,edition]=books[passage.book]
+        const citation='<cite>'+title+'</cite> · '+edition+' edition · Section '+passage.section+' · '+pages(passage)
+        expect(html).toContain('href="'+readingAddress(row.course,n.week)+'">'+citation+'</a>')
       }
     }
     await p.setViewportSize({width:320,height:760})

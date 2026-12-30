@@ -25,7 +25,11 @@ export default {
       kind:'number',
       prompt:'In a simulated scheduler an event may wait behind a nonpreemptible section for 12 μs. Its handler then needs 33 μs of processor time. A higher-priority periodic task can run for 8 μs at the event instant and again every 25 μs. Use the supplied worst-case response recurrence, including all interference during the response. Find the smallest fixed point.',
       math:String.raw`R_0=12+33,\qquad R_{j+1}=12+33+8\lceil R_j/25\rceil\quad [\mu\mathrm s]`,
-      label:'Response time', unit:'μs', value:69, abs:0.01,
+      label:'Response time', unit:'μs', value:69, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The handler could still be waiting or running at this time. Include the release at the event and count arrivals again whenever interference extends the response.",
+        above:"A shorter window already satisfies the recurrence. Start with blocking plus handler time and stop at the first unchanged result. A later fixed point can exist."
+      },
       slips:[
         {value:53,feedback:'A single interference period is shorter than the initial response. Count all arrivals before completion.'},
         {value:61,feedback:'This is the first update. Its longer interval crosses another release time.'},
@@ -89,7 +93,11 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'At 240 rad/s a DC motor has back-emf and torque constants of 0.060 in coherent SI units, resistance 1.6 Ω, maximum terminal voltage 20 V and a current ceiling of 5 A. At steady current find the maximum positive torque available to an external load after 0.030 N·m of opposing shaft friction.',
-      label:'Load torque', unit:'N·m', value:0.18, abs:0.0005,
+      label:'Load torque', unit:'N·m', value:0.18, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The motor can deliver more load torque here. Find the tighter current bound from supply voltage and the current ceiling, then deduct friction from motor torque.",
+        above:"The winding would need more than the supply voltage. Add friction to your load torque, convert to current and check the resistive drop plus back emf."
+      },
       slips:[
         {value:0.27,feedback:'This applies the current ceiling alone. Check whether the winding can draw 5 A at the given speed.'},
         {value:0.21,feedback:'That is electromagnetic torque before subtracting shaft friction.'},
@@ -122,7 +130,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'Two carriages move steadily on one axis, the left at +50 mm/s and the right at −30 mm/s. A recorder samples both together and reports right position minus left position. Both readings contain the same additive datum error within ±5 μm. Separate errors can take any values within ±12 μm on the left and ±9 μm on the right. At what sample age does the worst possible absolute gap error first reach 65 μm? Use the uncorrected reading and ignore other errors.',
-      label:'Threshold sample age', unit:'ms', value:0.55, abs:0.001,
+      label:'Threshold sample age', unit:'ms', value:0.55, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Even the largest separate reading errors and the travel during this delay leave room. Find when gap closure uses the rest of the error allowance.",
+        above:"An adverse pair of readings could cross the threshold earlier. Cancel the shared datum shift, then add both error bounds to the distance the gap closes."
+      },
       slips:[
         {value:0.425, feedback:'This charges the datum uncertainty twice. The same shift is present in both coordinates and cancels when they are subtracted.'},
         {value:2.2, feedback:'Subtracting the speed magnitudes gives 20 mm/s. With opposite signed velocities the two carriages close the gap at 80 mm/s.'},
@@ -155,7 +167,11 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A signed transducer gives −0.20 to +0.35 V. An amplifier produces 1.40 V plus gain times the input. The permitted output interval is 0.10 to 3.15 V. Find the largest nonnegative gain in V/V that keeps both extremes inside the permitted interval.',
-      label:'Maximum gain', unit:'V/V', value:5, abs:0.001,
+      label:'Maximum gain', unit:'V/V', value:5, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both output extremes still fit with room to spare. Increase gain around the fixed offset and check which output limit is reached first.",
+        above:"The largest positive input drives the output above the permitted range. Compare its amplified swing with the voltage available above the fixed offset."
+      },
       slips:[
         {value:6.5,feedback:'This gain just meets the low-end limit but exceeds the permitted positive output.'},
         {value:3.05/.55,feedback:'A span ratio would apply if you could recenter the amplifier. The offset is fixed.'},

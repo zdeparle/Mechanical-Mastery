@@ -23,7 +23,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A through crack in a wide plate is reported to have total length 2a = 5.0 ± 0.4 mm. The nominal tensile stress is 160 ± 10 MPa. For the largest possible intensity under these independent bounds use an opening geometry factor of 1.08 throughout. Assume linear elasticity.',
+      prompt:'A through crack in a wide plate has total length 2a = 5.0 ± 0.4 mm. The nominal tensile stress is 160 ± 10 MPa. Treat the bounds as independent. Use an opening geometry factor of 1.08 throughout and assume linear elasticity. Find the largest possible mode I stress intensity.',
       math:String.raw`K_I=Y\sigma\sqrt{\pi a}`,
       label:'Largest intensity', unit:'MPa·√m', value:1.08*170*Math.sqrt(Math.PI*.0027), abs:0.025,
       slips:[
@@ -33,9 +33,9 @@ export default {
       hint:'Check monotonicity in stress and size, then identify exactly how the report defines crack length.',
       solution:[
         {text:'Intensity increases with both positive inputs. The largest half-length and stress can occur together.',math:String.raw`a_{\max}=(5.0+0.4)/2=2.7\ \mathrm{mm},\quad \sigma_{\max}=170\ \mathrm{MPa}`},
-        {text:'Convert size to meters for the requested intensity unit.',math:String.raw`K_{\max}=1.08(170)\sqrt{\pi(0.0027)}=16.91\ \mathrm{MPa}\sqrt{\mathrm m}`},
+        {text:'Convert size to meters for the requested intensity unit.',math:String.raw`K_{\max}=1.08(170)\sqrt{\pi(0.0027)}\approx16.91\ \mathrm{MPa}\sqrt{\mathrm m}`},
       ],
-      check:'The nominal value is about 15.31 MPa·√m. The upper estimate exceeds it without mixing the width and half-width conventions.',
+      check:'The nominal case gives about 15.31 MPa·√m. In the upper case, 16.90 MPa·√m would understate the maximum. A two-place upper bound is 16.91 MPa·√m. The input length spans both crack tips.',
     }},
     {week:'01',task:{
       kind:'number',

@@ -76,7 +76,11 @@ export default {
     {week:'11',task:{
       kind:'number',unitWords:'v1',
       prompt:'Two uncoupled positive amplitudes satisfy y₁′ = −8y₁ and y₂′ = −160y₂ with time in seconds. One fixed forward Euler step is used for both. Find the largest common time increment that keeps both new amplitudes nonnegative and no larger than their previous values for every positive initial state. Give milliseconds.',
-      label:'Time increment', unit:'ms', value:6.25, abs:0.008,
+      label:'Time increment', unit:'ms', value:6.25, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both modes still retain part of their old amplitude. Increase the step until the faster mode reaches zero in one update.",
+        above:"The faster mode changes sign in one step. Check each Euler multiplier for nonnegativity with the step expressed in seconds."
+      },
       slips:[
         {value:12.5,feedback:'That is the magnitude-stability limit for the fast component. At that step its sign flips.'},
         {value:125,feedback:'This is the sign-preserving limit of the slow component. The fast component imposes a smaller interval.'},
@@ -116,7 +120,7 @@ export default {
       hint:'Write the terminal response as an intercept plus a multiple of the initial slope. The two integrations determine those coefficients.',
       solution:[
         {text:'The two trial solutions differ by one in initial slope and by 2.25 at the endpoint.',math:String.raw`u_{\rm end}(s)=2.50+2.25s`},
-        {text:'Match the target boundary value.',math:String.raw`s=(3.50-2.50)/2.25=4/9`},
+        {text:'Match the target boundary value.',math:String.raw`s=(3.50-2.50)/2.25=4/9\approx 0.444444`},
       ],
       check:'The resulting shooting residual is zero for this discretization. Repeating at finer steps is necessary to estimate the continuous boundary error.',
     }},

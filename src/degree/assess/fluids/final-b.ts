@@ -47,7 +47,7 @@ export default {
       hint:'Compute density in SI and convert square millimeters to square meters before multiplying.',
       solution:[
         {text:'The liquid mass and volume give its density.',math:String.raw`\rho=0.204/(240\times10^{-6})=850\ \mathrm{kg/m^3}`},
-        {text:'Apply the dynamic–kinematic viscosity relation.',math:String.raw`\mu=\rho\nu=850(46\times10^{-6})=0.0391\ \mathrm{Pa\,s}`},
+        {text:'Apply the dynamic–kinematic viscosity relation.',math:String.raw`\mu=850(46\times10^{-6})=0.0391\ \mathrm{Pa\,s}=39.1\ \mathrm{mPa\,s}`},
       ],
       check:'The density is below that of water at ordinary room conditions, so the value in mPa·s is lower than the value in mm²/s.',
     }},
@@ -112,9 +112,9 @@ export default {
       solution:[
         {text:'At the suction flange subtract vapor-pressure head from the total absolute pressure head. Between the surface and the flange, elevation and pipe friction consume available head. The kinetic term stays in the flange total.',math:String.raw`\frac{p_f}{\rho g}+\frac{V_f^2}{2g}=\frac{p_{\rm atm}}{\rho g}-z-h_L,\qquad \mathrm{NPSH}_a=\frac{p_f-p_v}{\rho g}+\frac{V_f^2}{2g}`},
         {text:'Apply the energy balance from the slow free surface to the flange at lift z.',math:String.raw`NPSH_a=\frac{91000-12000}{980(9.81)}-z-1.60`},
-        {text:'At the limiting elevation the available head is 4.00 m.',math:String.raw`z_{\max}=\frac{79000}{980(9.81)}-1.60-4.00=2.62\ \mathrm m`},
+        {text:'At the limiting elevation the available head is 4.00 m.',math:String.raw`z_{\max}=\left[\frac{79000}{980(9.81)}-1.60-4.00\right]\ \mathrm m\approx2.61735\ \mathrm m`},
       ],
-      check:'The flange velocity head already belongs to the total head. Subtracting it again would understate the allowable lift.',
+      check:'The total head already includes velocity head. At 2.62 m of lift the available head is only 3.99735 m. With lift adjustable in millimeters, 2.617 m is the highest setting that meets this model’s margin.',
     }},
     {week:'03',task:{
       kind:'choice',
@@ -296,7 +296,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'Two straight pipes in series have diameters 60 and 30 mm. Their lengths are 6 and 3 m and their fixed Darcy factors are 0.020 and 0.025 respectively. A junction loss coefficient 0.50 uses the smaller-pipe speed. At the stated flow the larger-pipe speed is 0.80 m/s. Take g = 9.81 m/s². Find total dissipative head loss, excluding reversible kinetic head changes.',
+      prompt:'Two straight pipes in series carry steady incompressible flow. Their diameters are 60 and 30 mm, lengths 6 and 3 m, and Darcy factors 0.020 and 0.025, respectively. A junction loss coefficient 0.50 uses the smaller-pipe speed. At the stated flow the larger-pipe speed is 0.80 m/s. Take g = 9.81 m/s². Find total dissipative head loss, excluding reversible kinetic head changes.',
       label:'Head loss', unit:'m', value:(2*.8**2+3*3.2**2)/(2*9.81), abs:0.003,
       slips:[
         {value:5*.8**2/(2*9.81),feedback:'The smaller pipe carries the same flow through one quarter of the area. Its speed is higher.'},
@@ -312,7 +312,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A cooler has two parallel branches with head loss 8q₁² and 18q₂² respectively. Branch 1 must carry at least 0.90 L/s, and branch 2 at least 0.70 L/s. Common piping consumes 2Q², where Q is total flow. The pump delivers H₀ − Q². All heads are in meters and all flows in L/s. Neglect static lift. Find the smallest shutoff head H₀ meeting both minima with no balancing valves.',
-      label:'Minimum shutoff head', unit:'m', value:18.0075, abs:0.005,
+      label:'Minimum shutoff head', unit:'m', value:18.0075, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"At least one branch would run short. Match the branch head drops, check both flow minima and then add the loss in the common pipe.",
+        above:"The pump has excess head at the smallest feasible flow split. Use total flow for the common pipe and pump, then include the drop through just one parallel branch."
+      },
       slips:[
         {value:8.82,feedback:'That is the necessary head across the parallel paths. Add the common resistance and compensate for pump curve droop.'},
         {value:16.5,feedback:'Using the sum of the two minima as total flow would require a different split than the resistances allow.'},

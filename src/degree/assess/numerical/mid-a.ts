@@ -28,7 +28,11 @@ export default {
       kind:'number',
       prompt:'A numerical displacement solve uses the matrix below. The residual r = b − A x̂ is also given. Use the strict diagonal-dominance certificate with the infinity norm. Find the numerical upper bound supplied by this certificate for the largest absolute component error.',
       math:String.raw`A=\begin{bmatrix}8&-3&1\\2&5&-1\\-1&1&7\end{bmatrix},\quad r=\begin{bmatrix}-0.012\\0.006\\0.002\end{bmatrix}`,
-      label:'Error bound', unit:'', value:0.006, abs:0.000008,
+      label:'Error bound', unit:'', value:0.006, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This is tighter than the dominance estimate allows. Use the largest absolute residual and the smallest row margin, even if they occur in different rows.",
+        above:"This gives a looser bound than the prescribed calculation. For each row subtract the sum of absolute off-diagonal entries from the absolute diagonal entry."
+      },
       slips:[
         {value:0.003,feedback:'The first row has a margin of four, but a different row has the smaller margin. The bound must cover any possible component of maximum error.'},
         {value:0.0024,feedback:'This divides by the smallest diagonal entry alone. Include the possible cancellation from off-diagonal terms.'},
@@ -127,7 +131,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A load estimate uses F = kx³ with positive k. An exact instrument model gives displacements from 0.98x₀ through 1.02x₀, including both endpoints, for a positive nominal displacement x₀. Use the nonlinear expression to find the largest absolute relative deviation of F from kx₀³, as a percentage of that nominal force.',
-      label:'Largest relative deviation', unit:'%', value:100*(1.02**3-1), abs:0.007,
+      label:'Largest relative deviation', unit:'%', value:6.1208, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"An allowed endpoint gives a larger change. Cube both displacement ratios before measuring their distances from one and converting to percent.",
+        above:"Neither endpoint gives this much change. Compare each force with the nominal force and use that same nominal value in both denominators."
+      },
       slips:[
         {value:6,feedback:'This is the first-order sensitivity estimate. Retain the higher powers of the finite perturbation.'},
         {value:100*(1-.98**3),feedback:'This checks only the lower endpoint. The two force deviations differ because the function is convex.'},

@@ -400,9 +400,22 @@ export function unitChoices(unit:string):string[] {
 
 /** The handbook can recognize aliases without owning another conversion table.
  * Return a copy so callers can never modify the shared grading vocabulary. */
-export function unitDetails(unit:string) {
+// The ordinary parser and the exact comparison must read an ambiguous
+// symbol alike. Resolve C and F using the requested electrical quantity
+// before using the table's Celsius or Fahrenheit aliases.
+function reportedUnit(key:string,target:string,context?:ReportingContext):Unit|undefined{
+  if(key==='C'&&convert.get(normalize(target))?.dimension==='electric charge')return convert.get('coulomb')
+  if(key==='F'&&convert.get(normalize(target))?.dimension==='capacitance')return convert.get('farad')
+  // Micrometres per second express the encoder pitch directly. Keep the
+  // accepted spellings on older questions which lack this convention.
+  if(context==='specified limit'&&target==='mm/s'&&(key==='um/s'||key==='um·s-1'))
+    return {dimension:'velocity',scale:1e-6,offset:0}
+  return convert.get(key)
+}
+
+export function unitDetails(unit:string,target='',context?:ReportingContext) {
   const key=normalize(unit)
-  const entry=convert.get(key)
+  const entry=reportedUnit(key,target,context)
   return entry ? {key,...entry} : undefined
 }
 
@@ -465,7 +478,16 @@ const formatError=()=>({error:'Enter one finite decimal or scientific notation v
 
 /** Split one reading before resolving its unit in the context of a problem.
  * The original coefficient is retained for editable handbook fields. */
-export function quantityParts(raw:string) {
+export function quantityParts(raw:string,unit='') {
+  // Only US currency prompts accept leading currency notation. Keep the
+  // same decimal, range and separator rules as every engineering value.
+  if(unit.startsWith('USD')&&typeof raw==='string'&&raw.length<=100){
+    const money=/^([+−-]?)(?:US\$|USD|\$)\s*([+−-]?)([0-9.][0-9.eE+−-]*)(?:\s*(?:\/\s*|per\s+)(yr|year|day))?$/u.exec(raw.trim())
+    if(money){
+      if(money[1]&&money[2])return formatError()
+      raw=(money[1]||money[2])+money[3]+(money[4]?' USD/'+money[4]:' USD')
+    }
+  }
   if (typeof raw !== 'string' || !raw.trim() || raw.length>100) return formatError()
   const text = raw.trim().replace(/−/gu,'-')
   // An integer thousands separator is deliberately ambiguous. Never silently
@@ -482,23 +504,14 @@ export function quantityParts(raw:string) {
 export type ReportingContext='length ratio'|'revolutions'|'nonperiodic rate'|'length limit'|'specified limit'
 
 export function parseQuantity(raw: string, unit: string,context?: ReportingContext): Parsed {
-  // Only US currency prompts accept leading currency notation. Keep the
-  // same decimal, range and separator rules as every engineering value.
-  if(unit.startsWith('USD')&&typeof raw==='string'&&raw.length<=100){
-    const money=/^([+−-]?)(?:US\$|USD|\$)\s*([+−-]?)([0-9.][0-9.eE+−-]*)(?:\s*(?:\/\s*|per\s+)(yr|year|day))?$/u.exec(raw.trim())
-    if(money){
-      if(money[1]&&money[2])return formatError()
-      raw=(money[1]||money[2])+money[3]+(money[4]?' USD/'+money[4]:' USD')
-    }
-  }
-  const parts=quantityParts(raw)
+  const parts=quantityParts(raw,unit)
   if ('error' in parts) return parts
   const {given,suffix}=parts
   const target = convert.get(normalize(unit))
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
   if (!suffix) return { value: given }
   const key=normalize(suffix)
-  let from = convert.get(key)
+  let from = reportedUnit(key,unit,context)
   if(context==='length ratio'&&target.dimension==='ratio'&&from?.dimension==='length slope')
     from={...from,dimension:'ratio'}
   if(context==='revolutions'&&unit==='rev'&&/^(revolution|revolutions)$/i.test(key))
@@ -515,8 +528,6 @@ export function parseQuantity(raw: string, unit: string,context?: ReportingConte
   if((target.dimension==='expected units'||target.dimension==='missed flaws')&&['count','counts'].includes(suffix))from=target
   if(target.dimension==='accepted production'&&suffix==='parts')from=target
   if(target.dimension==='load cycles'&&['cycles','count','counts'].includes(suffix))from=target
-  if(target.dimension==='electric charge'&&suffix==='C')from=convert.get('coulomb')
-  if(target.dimension==='capacitance'&&suffix==='F')from=convert.get('farad')
   if ((target.dimension==='bolt count'||target.dimension==='encoder count') && /^counts?$/u.test(suffix)) from=target
   if (target.dimension==='count' && suffix==='teeth') from=target // legacy generic count
   if (from && (target.dimension==='fraction of rated speed'||target.dimension==='fraction of movement')

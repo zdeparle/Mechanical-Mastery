@@ -136,7 +136,11 @@ export default {
       kind:'number',
       prompt:'Corrected mass flow is defined below using inlet stagnation values. A map permits a maximum corrected flow of 12 kg/s at the operating corrected speed. At inlet temperature 363 K and absolute inlet pressure 88 kPa, find the largest actual flow on that part of the map. Reference values are 300 K and 100 kPa.',
       math:String.raw`\dot m_c=\dot m\,\frac{\sqrt{T/T_r}}{p/p_r}`,
-      label:'Actual flow', unit:'kg/s', value:9.6, abs:0.005,
+      label:'Actual flow', unit:'kg/s', value:9.6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Your corrected flow falls below the map ceiling. Apply the inlet correction to your actual flow and check how much more flow the map allows.",
+        above:"Your flow would place the corrected point beyond the map ceiling. Starting at the corrected limit, undo both the pressure and temperature factors."
+      },
       slips:[
         {value:15,feedback:'The correction maps actual flow to the reference axis. Invert it to obtain actual flow from the map.'},
         {value:10.56,feedback:'The pressure ratio alone is insufficient at the warmer inlet temperature.'},
@@ -168,7 +172,11 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'A steam turbine must discharge with equilibrium vapor mass fraction at least 0.90. At the fixed outlet pressure use h_f = 180 kJ/kg and h_fg = 2350 kJ/kg. Inlet enthalpy is 3300 kJ/kg. Find the largest adiabatic specific work out permitted by this quality constraint alone. Ignore kinetic and potential effects.',
-      label:'Work bound', unit:'kJ/kg', value:1005, abs:0.2,
+      label:'Work bound', unit:'kJ/kg', value:1005, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The outlet would retain more enthalpy than the moisture limit requires. Find the enthalpy at the minimum vapor fraction and use the entire permitted drop.",
+        above:"That much work would leave too little outlet enthalpy. Compare inlet enthalpy minus work with the liquid enthalpy plus the required share of latent heat."
+      },
       slips:[
         {value:1185,feedback:'The liquid reference enthalpy must be added to the latent contribution when finding mixture enthalpy.'},
         {value:2295,feedback:'That is the minimum permissible outlet enthalpy. Turbine work is the inlet-to-outlet drop.'},

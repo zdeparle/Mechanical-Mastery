@@ -67,7 +67,7 @@ export default {
       hint:'Differentiate the square root while holding the x contribution fixed. Evaluate the radicand at the requested point.',
       solution:[
         {text:'The point lies in the interior of the domain with radicand one half.',math:String.raw`g(2,3)=1-4/16-9/36=1/2,\qquad \partial_y g=-y/18`},
-        {text:'Apply the chain rule with h = 12√g.',math:String.raw`h_y(2,3)=\frac{6}{\sqrt{1/2}}\left(-\frac{3}{18}\right)=-\sqrt2\ \mathrm{\mu m/mm}`},
+        {text:'Apply the chain rule with h = 12√g. The height falls locally by about 1.4142 μm per millimeter of y. The signed rate is −1.4142 μm/mm to five significant figures.',math:String.raw`h_y(2,3)=\frac{6}{\sqrt{1/2}}\left(-\frac{3}{18}\right)=-\sqrt2\ \mathrm{\mu m/mm}`},
       ],
       check:'Symmetry about y = 0 reverses this slope at y = −3 mm. The slope must be negative on the positive-y flank.',
     }},

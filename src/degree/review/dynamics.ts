@@ -27,8 +27,8 @@ export default [
   },
   {
     week: '04', reading: 1, title: 'A drive with two limits',
-    question: 'A drive reaches the speed where it changes from force-limited to power-limited. How long does the next doubling of speed take compared with the trip from rest to that crossing?',
-    answer: 'From rest to the crossing, use constant acceleration. From the crossing to twice that speed, divide the kinetic energy increase by the power limit. This second interval takes one and a half times as long as the first.',
+    question: 'An unresisted mass accelerates at the maximum drive allowed by fixed force and power limits. Compare the time from rest to the crossover with the time from there to twice the crossover speed.',
+    answer: 'Assume maximum drive and no resistance. The first interval uses constant acceleration. In the next, divide the kinetic energy increase by the power limit. The second interval takes 1.5 times as long as the first.',
     math: String.raw`v_*=\frac{P}{F},\quad t_1=\frac{mv_*}{F},\quad t_2=\frac{3mv_*^2}{2P}`,
     conditions: 'Use the largest allowed forward drive on mass m with no resistance. F and P are positive limits at the translating load. Compare the two successive speed increments of size v*. Their combined time is t₁ + t₂.',
     check: 'With m = 8 kg, F = 32 N and P = 96 W the crossing is at 3 m/s after 0.75 s. Raising speed from 3 to 6 m/s takes another 108 J, or 1.125 s.',
@@ -51,15 +51,15 @@ export default [
   },
   {
     week: '07', reading: 1, title: 'Acceleration across a rotating slot',
-    question: 'In two runs a sleeve passes the same radius in a rotating radial slot, once outward and once inward at equal slide speeds. Which acceleration difference isolates the effect of sliding?',
-    answer: 'Subtract the transverse accelerations. The contribution from the slot’s angular acceleration cancels. The term due to sliding reverses sign because the radial speed reverses.',
+    question: 'A radial slot on a fixed pivot repeats its angular motion. At matching times, a sleeve crosses radius r at slide speed u, outward then inward. Which acceleration difference isolates sliding?',
+    answer: 'Match the slot’s angular velocity and angular acceleration in both runs. Subtract the inward run’s transverse acceleration from the outward run’s. The angular-acceleration terms cancel and the sliding terms reinforce.',
     math: String.raw`a_{\theta,\pm}=r\alpha\pm2\Omega u,\qquad a_{\theta,+}-a_{\theta,-}=4\Omega u`,
     conditions: 'Use a fixed pivot and compare at equal radius r, angular velocity Ω and angular acceleration α. Positive transverse is counterclockwise from outward. Slide speed u is positive, with + labeling the outward run.',
     check: 'At r = 0.25 m, Ω = 3 rad/s and α = 4 rad/s², a slide speed of 0.20 m/s gives transverse accelerations of 2.2 and −0.2 m/s². Their mean recovers the 1 m/s² common term.',
   },
   {
     week: '08', reading: 1, title: 'Shifting a mass moment of inertia',
-    question: 'A sealed body has known mass. Its inertias are measured about parallel axes at x = +a and x = −a. How can you locate its mass center along x without knowing its central inertia?',
+    question: 'Two parallel test axes differ only in x position, one at +a and one at −a. How can the measured inertias and known body mass locate the mass center along x without its central inertia?',
     answer: 'Subtract the readings. Each squared offset contains a term linear in the center coordinate. These terms have opposite signs. The common central inertia and both remaining terms cancel.',
     math: String.raw`I_+-I_-=m[(a-d)^2-(a+d)^2]=-4mad`,
     conditions: 'Let d be the signed x coordinate of the mass center of the same body of mass m. The two axes are perpendicular to x and differ only in x position, with a > 0. Any common transverse offset cancels.',
@@ -108,9 +108,9 @@ export default [
   {
     week: '14', reading: 2, title: 'Torque records over a nonuniform turn',
     question: 'A shaft torque record is sampled at equal angles through a turn with varying positive speed. How should you weight the samples for work and for an RMS heating estimate?',
-    answer: 'Work weights torque by angular travel. RMS weights torque squared by elapsed time, so slow sectors count more per degree. Convert an angular increment to time by dividing by the local speed.',
+    answer: 'Weight signed torque by angle for work. For RMS, weight squared torque by elapsed time, so slow sectors count more per degree. You need timestamps or a speed record to turn each angular interval into a duration.',
     math: String.raw`W=\int T\,d\theta,\qquad T_{\rm rms}^2=\frac{\int T^2\,dt}{\int dt}`,
     conditions: 'T is signed shaft torque, θ the angle in radians and t time over one turn. For a copper-loss estimate assume current proportional to torque and constant resistance. Avoid dividing by speed at a dwell.',
-    check: 'Two half-turns at +3 and −3 N·m do zero net work, yet RMS torque is 3 N·m whatever their durations. Returning energy during one sector leaves the heating contribution positive.',
+    check: 'A +4 N·m half-turn in 1 s followed by a −2 N·m half-turn in 3 s gives 2π J of work. RMS torque is √[(16 + 3 × 4)/4] = √7 N·m. Giving both sectors equal time would give √10 N·m.',
   },
 ] satisfies Note[]

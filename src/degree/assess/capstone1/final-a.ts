@@ -105,7 +105,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'The controlled mark-start requirement permits at most 0.45 mm of absolute position error. The release test reserves a hard 0.05 mm measurement allowance. A separate mechanical registration term can contribute up to 0.16 mm. At 80 mm/s constant drawing speed, find the largest allowed magnitude of residual pen-actuation timing error if this is the only remaining term and all signs can align.',
-      label:'Timing allowance', unit:'ms', value:3, abs:0.002,
+      label:'Timing allowance', unit:'ms', value:3, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Some of the position allowance remains unused. Set aside both fixed error terms and convert the remaining distance to a time at drawing speed.",
+        above:"The mark could start outside its allowed band. Convert the delay to seconds, multiply by drawing speed and add both other errors in the same direction."
+      },
       slips:[
         {value:3.625,feedback:'The physical allocation alone leaves 0.29 mm, but the comparison also needs its measurement allowance.'},
         {value:5.625,feedback:'This spends all allowed error on timing. Reserve the two stated non-timing terms first.'},
@@ -210,9 +214,9 @@ export default {
       hint:'Divide extra stroke between the two ramps and apply the constant-acceleration distance law.',
       solution:[
         {text:'Only 28 mm remains outside the marked span, giving 14 mm per ramp.',math:String.raw`v^2/(2a)\le14\ \mathrm{mm}`},
-        {text:'Invert at the geometric limit.',math:String.raw`v_{\max}=\sqrt{2(350)(14)}=98.995\ \mathrm{mm/s}`},
+        {text:'Invert at the geometric limit.',math:String.raw`v_{\max}=\sqrt{2(350)(14)}\approx 98.995\ \mathrm{mm/s}`},
       ],
-      check:'A 100 mm/s choice would require 28.57 mm of ramp travel, exceeding the stated available stroke.',
+      check:'Check a commanded speed against √9800 mm/s before rounding. For example, 98.99 mm/s fits the stroke. At 99.00 mm/s the two ramps need 28.003 mm in total.',
     }},
     {week:'09',task:{
       kind:'number',
@@ -316,7 +320,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'At the plotter’s design review a 480 mm stroke must fit within 7.2 s including fixed serial overhead of 1.2 s. Physical pen-onset uncertainty after calibration is at most 2.5 ms. Its allowed spatial contribution is 0.21 mm. A separate motion controller permits speeds up to 90 mm/s. With constant drawing speed, find the highest feasible common speed in mm/s.',
-      label:'Upper feasible speed', unit:'mm/s', value:84, abs:0.01,
+      label:'Upper feasible speed', unit:'mm/s', value:84, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"A faster stroke is possible. The deadline sets a minimum speed. Compare the upper speed allowed by pen timing with the controller cap.",
+        above:"A late pen can shift the mark too far. Multiply your speed by the onset uncertainty in seconds and compare the result with the distance allocated to the pen."
+      },
       slips:[
         {value:80,feedback:'This is the lower speed needed for timing. The question asks for the upper edge of the common interval.'},
         {value:90,feedback:'At this rate the residual pen-onset displacement could reach 0.225 mm, exceeding its allocation.'},

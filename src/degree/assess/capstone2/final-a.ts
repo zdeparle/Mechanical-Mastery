@@ -105,7 +105,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A sorter guide uses two replaceable liners inside a 36.10 mm channel. Each liner is nominally 1.20 mm thick with independent bounded variation of ±0.04 mm. Channel width varies by ±0.06 mm. The largest block is 33.45 mm wide. Find the least total free play across the block.',
-      label:'Minimum total play', unit:'mm', value:0.11, abs:0.001,
+      label:'Minimum total play', unit:'mm', value:0.11, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Even the tightest fit leaves more total play. Start with the narrowest channel and subtract the maximum thickness of each liner and the widest block.",
+        above:"That much play is not guaranteed. Place the widest block between two maximum-thickness liners and compare their combined width with the minimum channel width."
+      },
       slips:[
         {value:0.25,feedback:'Nominal dimensions omit the limiting channel and liner sizes.'},
         {value:0.15,feedback:'Both liners may simultaneously be at their upper thickness limit.'},
@@ -225,7 +229,7 @@ export default {
       solution:[
         {text:'Sum time spent on the entire batch.',math:String.raw`T=180(1.3)+12(2.1)+38+20=317.2\ \mathrm s`},
         {text:'Count delivered blocks and attempts in different columns. Of 180 blocks, 168 pass immediately and nine more pass on retry. Three rejected blocks still consume service time. Their failed attempts stay in the denominator.',math:String.raw`N_{\rm accepted}=(180-12)+(12-3)=177`},
-        {text:'Convert the accepted count to a rate.',math:String.raw`q=60(180-3)/317.2=33.48\ \mathrm{min}^{-1}`},
+        {text:'Convert the accepted count to a rate.',math:String.raw`q=\frac{60(180-3)}{317.2}\approx33.48\ \text{blocks/min}`},
       ],
       check:'A successful retry restores a block to the accepted set. It never creates a second accepted block.',
     }},

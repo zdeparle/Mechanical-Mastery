@@ -14,10 +14,10 @@ export default {
       ],
       hint:'Calculate the area needed for strength and the area needed to limit the link’s own displacement. Both lower bounds must hold.',
       solution:[
-        {text:'The fitting travel leaves 0.72 mm available. Use the modulus in N/mm².',math:String.raw`A_\sigma=12000/160=75.0\ \mathrm{mm^2},\qquad A_\delta=\frac{12000(800)}{125000(0.90-0.18)}=106.67\ \mathrm{mm^2}`},
-        {text:'Select the larger lower bound. The minimum area in the continuous model is 106.67 mm².'},
+        {text:'The fitting travel leaves 0.72 mm available. Use the modulus in N/mm².',math:String.raw`\begin{aligned}A_\sigma&=12000/160=75.0\ \mathrm{mm^2}\\A_\delta&=\frac{12000(800)}{125000(0.90-0.18)}\ \mathrm{mm^2}=\frac{320}{3}\ \mathrm{mm^2}\end{aligned}`},
+        {text:'The travel constraint governs. At a resolution of 0.01 mm² the first area to meet it is 106.67 mm². An area of 106.66 mm² would exceed the available travel.'},
       ],
-      check:'The nominal stress at that area is 112.5 MPa, below the stated limit. Its link travel of 0.72 mm plus the fitting travel reaches the budget.',
+      check:'At the continuous limit, the nominal stress is 112.5 MPa. The link uses exactly 0.72 mm of travel and the fittings take the remaining 0.18 mm.',
     }},
     {week:'02',task:{
       kind:'number',
@@ -104,6 +104,10 @@ export default {
       kind:'number',
       prompt:'A supplied end-quench hardness record has 52 HRC at 8 mm from the cooled end and 40 HRC at 20 mm. Interpolate linearly in distance. At each location the reported hardness can overstate actual hardness by at most 2 HRC. What is the greatest equivalent distance in this interval whose lower-bound hardness is at least 44 HRC?',
       label:'Limiting equivalent distance', unit:'mm', value:14, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Check whether the lower hardness bound still passes farther from the cooled end. Interpolate between the measured points and allow for an overstatement.",
+        above:"Hardness falls with distance in this interval. At the limiting location the indicated hardness must exceed the requirement by the full possible overstatement."
+      },
       slips:[
         {value:16,feedback:'This uses the nominal curve at 44 HRC. The required lower bound must include the possible overstatement.'},
         {value:18,feedback:'If a reading overstates true hardness, the required nominal value must be higher than the target.'},
@@ -145,7 +149,7 @@ export default {
       hint:'Divide the hotter fraction by the colder fraction and take the natural logarithm. The common prefactor cancels.',
       solution:[
         {text:'The vacant-site fraction increases tenfold. The reciprocal-temperature form gives a positive formation enthalpy.',math:String.raw`\ln10=\frac Q{8.314}\left(\frac1{750}-\frac1{900}\right)`},
-        {text:'The temperature difference in the denominator is 1/4500 K⁻¹. Convert the result from J/mol.',math:String.raw`Q=8.314(4500)\ln10=86.15\ \mathrm{kJ/mol}`},
+        {text:'The difference of the reciprocal temperatures is 1/4500 K⁻¹. Multiplying by the gas constant on its J/(mol·K) basis gives energy per mole in joules. Convert to kilojoules.',math:String.raw`Q=8.314(4500)\ln10\ \mathrm{J/mol}\approx86.15\ \mathrm{kJ/mol}`},
       ],
       check:'Inserting the fitted Q into the two-temperature ratio reproduces ten. A quenched specimen could retain a different vacancy population than this equilibrium prediction.',
     }},

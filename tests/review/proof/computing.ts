@@ -17,8 +17,10 @@ export default [
     week: "05", rationale: "Calculate separate maxima, then emulate the faulty second call by retaining a peak across lists. Reversing the two calls yields the correct second result even with the bug.",
     quantities: [[Math.max(Math.abs(-19),2),19],[Math.max(Math.abs(-4),7),7],[Math.max(19,4,7),19],[Math.max(7,19,2),19]],
   },
-  {week: '06', rationale: 'Invert each slope locally. The two separated roots arise on segments of opposite slope.',
-    quantities: [[(5.5-4)/(7-4),.5],[1+(5.5-7)/(4-7),1.5]]},
+  {
+    week: '06', rationale: "Compute the separate inverse fractions and substitute both recovered inputs into their distinct forward segments.",
+    quantities: [[(17-5)/(21-5),.75],[1+(17-21)/(9-21),4/3],[5+16*.75,17],[21-12*(4/3-1),17]],
+  },
   {
     week: "07", rationale: "Reclassify the blanks at both extremes and compare each endpoint with the fraction conditional on a readable result.",
     quantities: [[17+3+5,25],[100*17/25,68],[100*22/25,88],[100*17/20,85],[Number(17/25<4/5&&22/25>4/5),1]],
@@ -33,8 +35,12 @@ export default [
     quantities: [[.7*.5+.7*2+.7*3.5,4.2],[(8+3)-(5+3),3]]},
   {week: '12', rationale: 'At one time constant the coarse multiplier vanishes, two half multipliers compound to one quarter, and the exact solution is larger.',
     quantities: [[1-1,0],[(1-.5)**2,.25],[Math.exp(-1),.368,.0005]]},
-  {week: '13', rationale: 'Both normal-equation sums vanish for the listed residuals while the sum of their squares remains positive.',
-    quantities: [[1-2+1,0],[-1+0+1,0],[1+4+1,6]]},
-  {week: '14', rationale: 'Halving both energy columns of one record leaves their sums unchanged but gives its efficiency two votes in an unweighted mean.',
-    quantities: [[(8+1.5+1.5)/(10+3+3),11/16],[(.8+.5)/2,.65],[(.8+.5+.5)/3,.60]]},
+  {
+    week: '13', rationale: "The origin shift changes only the constant term. Preserve a force and its residual on either side of the new zero. A stale coefficient changes the fitted force by a fixed amount.",
+    quantities: [[11+2*6,23],[11+2*4,19],[19+2*(6-4),23],[11+2*(6-4),15],[(26-23)-(26-(19+2*2)),0],[(13-(11+2*1))-(13-(19+2*(-3))),0]],
+  },
+  {
+    week: '14', rationale: "Sum energies before dividing. Equal splitting leaves the totals alone but doubles the weight of the less efficient interval in an unweighted mean.",
+    quantities: [[(7+2)/(10+5),.6],[(7+1+1)/(10+2.5+2.5),.6],[(.7+.4)/2,.55],[(.7+.4+.4)/3,.5]],
+  },
 ] satisfies Review[]

@@ -135,7 +135,11 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A forming station can start 84 pieces per hour. Exactly 90% advance to finishing. Every arriving piece needs one finishing visit, 20% of arrivals require a second visit, and one quarter of those second visits lead to a third and last visit. No pieces are lost in finishing. The finisher can perform 78 equal visits per hour. Assume steady fractional rates with enough space between stations. What is the maximum sustained output of good pieces per hour?',
-      label:'Good part rate', unit:'parts/h', value:62.4, abs:0.01,
+      label:'Good part rate', unit:'parts/h', value:62.4, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Both stations can support more good parts per hour. Compare the arrival limit from forming with finishing capacity after counting all repeat visits.",
+        above:"Finishing would need more visits per hour than it can supply. Count the third visits only among pieces that already needed a second."
+      },
       slips:[
         {value:75.6, feedback:'The forming station could feed this many good pieces per hour. Check whether the finisher can handle all repeat visits.'},
         {value:65, feedback:'This allows for second visits only. The third visits also use finishing time.'},
@@ -144,7 +148,7 @@ export default {
       hint:'Count required finishing visits for a group of one hundred arriving pieces. Compare both stations in units of good output per hour.',
       solution:[
         {text:'Out of 100 arrivals, 20 need a second visit and five of those need a third. Each good piece uses 1.25 visits on average.', math:'v=1+0.20+0.20(0.25)=1.25'},
-        {text:'The forming station supplies at most 75.6 pieces per hour. The finishing constraint is tighter.', math:'\\dot N_{\\rm good}=\\min(84(0.90),78/1.25)=62.4\\ \\mathrm{h^{-1}}'},
+        {text:'The forming station supplies at most 75.6 pieces per hour. The finishing constraint is tighter.', math:'\\dot N_{\\rm good}=\\min(84(0.90),78/1.25)=62.4\\ \\mathrm{parts/h}'},
       ],
       check:'At 62.4 pieces per hour the first, second and third visits consume 62.4, 12.48 and 3.12 slots per hour. Those add to 78.',
     }},
@@ -176,7 +180,7 @@ export default {
       hint:'Calculate both active shear perimeters and take the larger one.',
       solution:[
         {text:'The outer perimeter is 200 mm and the total hole perimeter is about 100.53 mm.',math:String.raw`P_1=2(60+40),\qquad P_2=4\pi(8)`},
-        {text:'Peak stage force uses the greater perimeter under equal stress and thickness.',math:String.raw`F_{\max}=200(1.5)(240)=72000\ \mathrm N`},
+        {text:'Peak stage force uses the greater perimeter under equal stress and thickness.',math:String.raw`F_{\max}=200(1.5)(240)=72000\ \mathrm N=72\ \mathrm{kN}`},
       ],
       check:'If the stages acted simultaneously, this simplified model would instead predict a peak just over 108 kN.',
     }},
@@ -312,6 +316,10 @@ export default {
       kind:'number',
       prompt:'A qualification lot uses a cast internal passage as a pilot for boring to a finished diameter between 42.00 and 42.04 mm. At least 0.50 mm radial stock must remain everywhere before boring. The raw hole can be as large as 40.70 mm. Model both circular axes as parallel with offset e. What is the largest allowable axis offset that guarantees cleanup for every permitted diameter combination?',
       label:'Maximum axis offset', unit:'mm', value:0.15, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"There is room for a larger offset. Find the smallest radial stock with both axes centered and reserve the required cleanup before shifting the raw hole.",
+        above:"The raw bore can extend too far toward the finished wall. Use the largest raw radius, the smallest finished radius and the full axis offset on the thin side."
+      },
       slips:[
         {value:0.17,feedback:'For an internal bore the smallest finished diameter gives the least enlargement. Use the lower finished limit.'},
         {value:0.65,feedback:'That is the radial enlargement before reserving the required cleanup stock.'},

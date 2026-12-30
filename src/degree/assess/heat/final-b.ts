@@ -180,7 +180,7 @@ export default {
       hint:'Evaluate the supplied profile at x = L. What remains in its numerator?',
       solution:[
         {text:'The measured tip-to-base excess ratio is one half.',math:String.raw`\frac{60-20}{100-20}=\frac1{\cosh(25L)}=0.50`},
-        {text:'The positive length requires the positive inverse hyperbolic cosine.',math:String.raw`L=\frac{\ln(2+\sqrt3)}{25}=0.05268\ \mathrm m`},
+        {text:'The positive length requires the positive inverse hyperbolic cosine.',math:String.raw`L=\frac{\ln(2+\sqrt3)}{25}\ \mathrm m\approx52.678\ \mathrm{mm}`},
       ],
       check:'The inferred profile falls monotonically from 100 to 60 °C while its slope reaches zero at the tip.',
     }},
@@ -285,7 +285,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'number',
-      prompt:'A tube is heated uniformly around a 25 mm inner diameter over 1.20 m. The heat flux entering the liquid at the wall is 12 kW/m². Mass flow is 0.040 kg/s and heat capacity is 3.6 kJ/(kg·K). Inlet bulk temperature is 18 °C. The local outlet coefficient is 1500 W/(m²·K). Neglect losses and axial conduction. Find the outlet inner-wall temperature.',
+      prompt:'A 1.20 m tube of inner diameter 25 mm heats a steady liquid stream. The inner wall supplies 12 kW/m² uniformly. Mass flow is 0.040 kg/s and specific heat is 3.6 kJ/(kg·K). Inlet bulk temperature is 18 °C. The local outlet coefficient is 1500 W/(m²·K). Neglect losses and axial conduction. Find the outlet inner-wall temperature.',
       label:'Outlet wall temperature', unit:'°C', value:18+12000*Math.PI*.025*1.20/(.040*3600)+8, abs:0.01,
       slips:[
         {value:18+12000*Math.PI*.025*1.20/(.040*3600),feedback:'That is the outlet bulk temperature. A positive inward heat flux requires the wall to be warmer.'},
@@ -316,7 +316,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A sealed module has a measured steady case temperature of 61.0 °C with bounded error ±1.0 K. The entire source power, indicated as 30.0 W with bounded error ±2.0 W, passes through an internal junction-to-case thermal path. The junction must not exceed 85 °C. Treat the error bounds as simultaneously attainable. Find the largest nonnegative path resistance consistent with guaranteed compliance under this model.',
-      label:'Maximum path resistance', unit:'K/W', value:23/32, abs:0.0003,
+      label:'Maximum path resistance', unit:'K/W', value:23/32, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Even the hottest allowed case and highest allowed power leave thermal margin. Raise the resistance until that combination reaches the junction limit.",
+        above:"The junction could run too hot. Test the highest allowed power and case temperature together before dividing the available temperature rise by power."
+      },
       slips:[
         {value:0.8,feedback:'That uses nominal temperature and power. The rule must cover both adverse errors.'},
         {value:23/30,feedback:'Include the highest admissible power as well as the hottest admissible case reading.'},

@@ -41,7 +41,11 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A virtual elbow arm has unrestricted planar links of 0.45 and 0.35 m with the shoulder at the origin. A circular drawing guide has fixed center (0.50,0) m. Find the largest radius of a complete guide circle a point tip can reach everywhere. Ignore joint rates, collisions and heading. Boundary points are allowed.',
-      label:'Guide radius', unit:'m', value:0.3, abs:0.0005,
+      label:'Guide radius', unit:'m', value:0.3, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The whole circle still has room inside the reachable ring. Grow the radius while checking the nearest and farthest points from the shoulder.",
+        above:"The far side of the guide lies beyond full extension. Add your radius to the center offset and compare that distance with the sum of the link lengths."
+      },
       slips:[
         {value:0.4,feedback:'The folded boundary would permit that radius near the shoulder, but the farthest point then exceeds total reach.'},
         {value:0.8,feedback:'This is the outer workspace radius measured from the shoulder. The drawing circle has an offset center.'},
@@ -57,7 +61,11 @@ export default {
       kind:'number',
       prompt:'At one point on a parameterized trajectory two required actuator torques are given as functions of progress acceleration a, in s⁻². The torque magnitudes must stay at or below 6 and 4 N·m respectively. Find the largest feasible nonnegative progress acceleration at this state.',
       math:String.raw`\tau_1=2a+1,\qquad \tau_2=-3a+2\qquad [\tau]=\mathrm{N\,m}`,
-      label:'Progress acceleration', unit:'s⁻²', value:2, abs:0.001,
+      label:'Progress acceleration', unit:'s⁻²', value:2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"There is room to increase progress acceleration. Check how far the second torque can fall below zero before its magnitude reaches the permitted value.",
+        above:"The second actuator would need too much torque in the negative direction. Set its signed torque to its lower limit and check the first actuator there."
+      },
       slips:[
         {value:2.5,feedback:'This uses only the first actuator. At this acceleration the second torque is −5.5 N·m.'},
         {value:2/3,feedback:'This value makes the second torque vanish. The allowed interval extends into negative torque.'},
@@ -219,7 +227,11 @@ export default {
       kind:'number',
       prompt:'Two joints move by +0.80 and −1.50 rad. Each follows qᵢ = qᵢ₀ + Δqᵢ s with the same progress law below. The joint speed limits are 1.00 and 2.50 rad/s in magnitude. A belt coordinate x = 0.30q₁ − 0.20q₂ has coefficients in m/rad and a speed limit of 0.50 m/s in magnitude. With no other limits, find the shortest common duration T.',
       math:String.raw`s=10u^3-15u^4+6u^5,\qquad u=t/T,\quad 0\le u\le1`,
-      label:'Common duration', unit:'s', value:1.875*(.30*.80+.20*1.50)/.50, abs:0.001,
+      label:'Common duration', unit:'s', value:2.025, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The belt would exceed its speed cap at midstroke. Keep both signs when combining joint travel, then use the peak rate of the common progress law.",
+        above:"The belt and both joints have speed to spare. Find the minimum duration for each coordinate from its peak speed and keep the longest requirement."
+      },
       slips:[
         {value:1.5,feedback:'This duration meets the two joint limits in isolation. Find the belt speed at midstroke as well.'},
         {value:1.08,feedback:'The belt covers 0.54 m. Its peak speed exceeds its mean speed because this motion starts and ends at rest.'},
@@ -300,7 +312,11 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A simulated arm moves by linear interpolation of two revolute coordinates. The total angle changes are 0.06 and −0.08 rad. Every downstream point remains within 0.60 m of joint one and 0.25 m of joint two. The minimum separation from a fixed obstacle is 46 mm at each endpoint. Using only the sum-of-arcs bound and the nearer endpoint in parameter space, find the guaranteed lower bound on clearance anywhere along this edge. Ignore self-collision.',
-      label:'Clearance bound', unit:'mm', value:18, abs:0.01,
+      label:'Clearance bound', unit:'mm', value:18, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The stated method guarantees more clearance. At midpath the nearer endpoint is only half an interval away. Apply that fraction to the sum of both arcs.",
+        above:"The arc estimate cannot guarantee that much clearance. Add the two arc lengths before using the nearer endpoint. Actual clearance may be larger."
+      },
       slips:[
         {value:-10,feedback:'A full-edge travel bound is valid from one endpoint. Use the nearer endpoint and linear interpolation to sharpen it.'},
         {value:28,feedback:'This includes only the first joint’s half-arc. The second rotation can move a point toward the same obstacle.'},

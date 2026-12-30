@@ -249,7 +249,11 @@ export default {
       kind:'number',
       prompt:'A single display axis follows a cubic progress law from rest to rest through +1.20 rad in duration T, with u = t/T. The speed magnitude may not exceed 1.5 rad/s and acceleration magnitude may not exceed 3.2 rad/s². Find the shortest T allowed by both limits.',
       math:String.raw`q(t)=q_0+1.20(3u^2-2u^3)`,
-      label:'Minimum time', unit:'s', value:1.5, abs:0.001,
+      label:'Minimum time', unit:'s', value:1.5, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The cubic move would demand too much acceleration at the ends. Differentiate twice in physical time, including the duration factor on each derivative.",
+        above:"Both peak rates would stay below their limits. Compare the time required by midstroke speed with the time required by endpoint acceleration and use the longer one."
+      },
       slips:[
         {value:1.2,feedback:'The speed condition alone gives this value. Check acceleration at both endpoints.'},
         {value:0.8,feedback:'This uses average angular speed, below the peak of the cubic.'},
@@ -297,7 +301,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'number',
-      prompt:'A virtual differential-drive base has a 0.50 m wheel separation. During one constant-curvature, no-slip interval its right wheel travels 0.60 m and its left 0.30 m. The starting body x axis points forward and y points left. Find the axle midpoint’s lateral displacement along the initial +y axis.',
+      prompt:'A virtual differential-drive base has a 0.50 m wheel separation. During one constant-curvature, no-slip interval both wheels roll forward. The right wheel travels 0.60 m and the left 0.30 m. The starting body x axis points forward and y points left. Find the axle midpoint’s lateral displacement along the initial +y axis.',
       label:'Lateral displacement', unit:'m', value:.75*(1-Math.cos(.6)), abs:0.0002,
       slips:[
         {value:0,feedback:'The body has no instantaneous lateral velocity, but the body heading rotates throughout the interval.'},
@@ -322,9 +326,9 @@ export default {
       hint:'Find the effort left for dynamic terms after reserving the gravitational contribution.',
       solution:[
         {text:'Let k be the duration multiplier.',math:String.raw`4.8+6.0/k^2\le7.2\quad\Rightarrow\quad k^2\ge6/2.4`},
-        {text:'Use the smallest positive solution.',math:String.raw`k_{\min}=\sqrt{2.5}=1.5811`},
+        {text:'Use the smallest positive solution.',math:String.raw`k_{\min}=\sqrt{2.5}\approx 1.5811`},
       ],
-      check:'This factor limits the specified pose only. Other poses and any rate-dependent losses need their own checks.',
+      check:'Use the unrounded factor when checking torque. On a four-decimal grid, 1.5811 asks for slightly more than 7.2 N·m. The first passing factor is 1.5812. Other poses and rate-dependent losses need their own checks.',
     }},
   ],
 } satisfies Assessment

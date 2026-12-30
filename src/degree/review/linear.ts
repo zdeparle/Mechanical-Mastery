@@ -16,7 +16,7 @@ export default [
     answer: 'Every linear combination of the columns has zero projection on n. A nonzero dot product between n and b therefore rules out the target.',
     math: String.raw`n^TA=0,\quad Ax=b\ \Longrightarrow\ n^Tb=0`,
     conditions: 'Use one coordinate frame. Passing a single test may leave other missing directions. Command limits can further restrict which targets are physically reachable.',
-    check: 'If all columns have equal first and second components, n = (1, −1) detects every target with unequal components. The command amplitudes cannot change that equality.',
+    check: 'For two outputs, if every column has equal entries, n = (1, −1) detects any target whose entries differ. Changing the command amplitudes cannot remove that restriction.',
     reading: 1,
   },
   {
@@ -25,7 +25,7 @@ export default [
     answer: 'Average the two outputs to recover the bias. Subtract them and divide by two to recover the linear response. Repeating for the coordinate directions gives the columns of A.',
     math: String.raw`b=\frac{T(x)+T(-x)}2,\qquad Ax=\frac{T(x)-T(-x)}2`,
     conditions: 'The inputs must be exact opposites in the same coordinates. Assume a fixed affine law, with no drift or saturation. One pair alone cannot verify that assumption.',
-    check: 'If the outputs are 17 and −9 in the same units, the offset is 4 and the response is 13. An independent zero-input trial should return 4.',
+    check: 'Suppose T(x) = 26 and T(−x) = −8 in one channel. The bias is 9 and the linear contribution from x is 17. Reversing that contribution gives 9 − 17 = −8. A zero-input trial should return 9.',
     reading: 1,
   },
   {
@@ -48,11 +48,11 @@ export default [
   },
   {
     week: '06', title: 'Distance from consistent readings',
-    question: 'A sensor matrix has a one-dimensional left nullspace spanned by y. Which smallest change to the readings b makes the system consistent?',
+    question: 'A sensor matrix has a one-dimensional left nullspace spanned by y. If all readings in b may change, which correction of least Euclidean length makes the system consistent?',
     answer: 'The valid readings fill the hyperplane perpendicular to y in output space. Remove the projection of b along y. Any extra change inside that plane would increase the correction length.',
     math: String.raw`\Delta b=-\frac{y^Tb}{y^Ty}y,\qquad y^T(b+\Delta b)=0`,
     conditions: 'Use the ordinary Euclidean norm and comparable reading scales. For two outputs this hyperplane is a line. A weighted correction needs the measurement weights.',
-    check: 'A pair of channels that must agree reads (8, 14). With y = (1, −1) the correction (+3, −3) gives (11, 11). Forcing only one channel to move would require six units.',
+    check: 'Two channels required to agree read (7, 16). With y = (1, −1), adding (+4.5, −4.5) gives (11.5, 11.5). Changing only one reading requires a step of 9, with twice the squared correction length.',
     reading: 2,
   },
   {
@@ -67,7 +67,7 @@ export default [
   {
     week: "08", title: "Changing the units of one coordinate",
     question: "Two length sensors must agree. A fitting routine minimizes the sum of squared numerical changes. Does converting just the second sensor from millimeters to micrometers preserve the corrected length?",
-    answer: "No. That channel’s numerical error grows by a factor of a thousand, so its squared contribution grows a millionfold. Convert both to a common unit or divide the second squared term by a million.",
+    answer: "Only if the readings agree. Expressing the second error in micrometers multiplies its squared contribution by a million. Use common units or divide that squared term by a million to recover the equal-weight fit.",
     math: String.raw`S(x)=(x-a)^2+10^6(x-b)^2`,
     conditions: "a and b are readings in millimeters. x is their fitted common value in millimeters. S shows the uncorrected mixed-unit objective. Assume equal physical weights. Different sensor precision could justify deliberate weighting.",
     check: "For 8 and 10 mm the equal-weight fit is 9 mm. Leaving the units mixed gives about 9.999998 mm. Converting both readings to micrometers without changing relative weights gives 9000 µm.",
@@ -92,7 +92,7 @@ export default [
     reading: 1,
   },
   {
-    week: '11', title: 'The mode absent from a record',
+    week: '11', title: 'One decaying trajectory of an unstable update',
     question: 'A diagonalizable update has an eigenvalue larger than one, but one observed trajectory decays. How could both observations be correct?',
     answer: 'The starting state may have zero coefficient along every growing or persistent mode. Powers amplify only coefficients present initially. An omitted unstable direction can reappear under perturbation.',
     math: String.raw`A^kx_0=\sum_j c_j\lambda_j^kv_j`,
@@ -101,7 +101,7 @@ export default [
     reading: 1,
   },
   {
-    week: '12', title: 'Why a stiffness calculation has one minimum',
+    week: '12', title: 'Moving away from elastic equilibrium',
     question: 'A symmetric positive definite stiffness K gives equilibrium Kq = f. What happens to total potential if you perturb that equilibrium by an arbitrary nonzero vector h?',
     answer: 'Expand the quadratic strain energy and subtract the work potential of the fixed load. The first-order terms cancel by equilibrium. The remaining quadratic term is strictly positive.',
     math: String.raw`\Pi(q)=\tfrac12 q^TKq-f^Tq,\qquad\Delta\Pi=\tfrac12 h^TKh`,
@@ -122,8 +122,8 @@ export default [
     week: "14", title: "A null vector at a straight joint",
     question: "A pin at the origin is joined to fixed anchors at (−a, 0) and (+a, 0) by two inextensible bars of length a. Does a vertical vector in the linearized nullspace imply a finite vertical move?",
     answer: "No. Each extension row sees only horizontal motion at this pose. A finite vertical step would lengthen both bars. Their two exact reach circles touch only at the starting pin, so even a sideways correction cannot help.",
-    math: String.raw`\Delta L=\sqrt{a^2+h^2}-a=\frac{h^2}{\sqrt{a^2+h^2}+a}`,
-    conditions: "Take a positive half-span a, a purely vertical trial step h, ideal planar pins and no initial stretch. Each change in length has zero first derivative at h = 0. Exact geometric compatibility is a separate test.",
+    math: String.raw`(x+a)^2+y^2=a^2,\quad(x-a)^2+y^2=a^2\quad\Longrightarrow\quad 4ax=0,\quad y^2=0`,
+    conditions: "Use half-span a > 0 and planar pin coordinates (x,y). Linearizing at the origin removes y². For a vertical test step y = h, each length has zero first derivative at h = 0. Exact compatibility still requires both circle equations.",
     check: "At a = 240 mm and h = 6 mm, each bar would need about 0.075 mm of extension. Reversing the step leaves the same change. Halving it cuts that change to about a quarter.",
     reading: 1,
   },

@@ -22,6 +22,14 @@ const cases:[number,string,string[],string[],string][]=[
     ['74.9','74.999999999999999','0.0000749999999999999999 m²'],'75 m'],
   [103.3,'°C',['376.45 K','217.94 °F','677.61 °R','103.30 Celsius'],
     ['103.4','217.94000000000000007 °F','376.450000000000001 K'],'103.3 ΔK'],
+  [.375,'mm/s',['375 μm/s','375 µm·s⁻¹','375 um / s'],['375.000000000000001 µm/s','374.999999999999999 μm/s'],'375 μm/s²'],
+  [12.5,'mF',['0.0125 F','0.0125 farad','12.5e-3 C/V'],['0.0125000000000000001 F'],'0.0125 °F'],
+  [.12,'mF',['120 μF'],['120.0000000000000001 μF'],'0.12 K'],
+  [2.1,'mA',['0.0021 A'],['2099.99999999999999999 μA'],'2.1 K'],
+  [200,'USD',['$200','USD 200'],['USD 200.00000000000000001'],'200 USD/yr'],
+  [.3,'ΔK',['0.54 Δ°F','0.3 K','0.3 °C','0.54 °F','0.54 F','0.54 °R'],['0.540000000000000001 Δ°F'],'0.3 K/s'],
+  [.25,'MB',['250000 bytes'],['249999.99999999999999 bytes'],'0.25 Mb/s'],
+  [.0003,'rad',['300 μrad','0.0171887338539247°'],['0.300000000000000001 mrad','0.01718873384°'],'0.3 rad/s'],
   [.015811,'',['1.5811%','15811 ppm','0.015811 ratio'],
     ['.015813','1.58110000000000001%','15811.000000000000001 ppm'],'0.015811 m'],
 ]
@@ -46,6 +54,18 @@ test('a finite setting must be exact, including in alternative units',()=>{
   assert.equal(evaluate(boundary(0,'°C'),'0e9999999').state,'correct')
   assert.equal(evaluate(boundary(-40,'°C'),'−40 °F').state,'correct')
   assert.equal(evaluate(boundary(-273.15,'°C'),'0 K').state,'correct')
+})
+test('earlier speed questions keep their accepted unit spellings',()=>{
+  const saved={...boundary(.375,'mm/s'),context:undefined}
+  assert.equal(evaluate(saved,'375 μm/s').state,'invalid')
+  assert.equal(evaluate(boundary(1.2,'m/s'),'1200000 μm/s').state,'invalid')
+  assert.equal(evaluate(boundary(.375,'mm/s'),'375 μs⁻¹').state,'invalid')
+})
+test('a clearance expressed in micrometres can resolve a fraction of a nanometre',()=>{
+  const q={...boundary(7.5092,'μm'),context:'length limit'} as const
+  assert.equal(evaluate(q,'7509.2 nm').state,'correct')
+  assert.equal(evaluate(q,'7509.199999999999999 nm').state,'miss')
+  assert.equal(evaluate(q,'7.5092 μm²').state,'invalid')
 })
 test('only repeating conversions have room for the final digit',()=>{
   const pound=.45359237*9.80665

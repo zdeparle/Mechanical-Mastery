@@ -19,6 +19,15 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'When does rounding change the decision?',
+    changes:[
+      ['/courses/capstone2/review#week-08','Recenter a scanner after twelve runs','Choose one correction for all twelve readings. Then test whether it could bring both extremes within the same tolerance.'],
+      ['/courses/physics2/final-b','Can the aperture resolve both points?','Open question 20. Use the source spacing and distance in the side view to find the smallest aperture that resolves both points.'],
+      ['/courses/dynamics/final-b','Will the disk slip?','In question 4, a belt starts moving under a disk. Find the least friction that keeps the contact point moving with the belt.'],
+      ['/courses/dynamics/review#week-04','How long does the next doubling take?','A drive reaches its power limit. Compare the time to get there with the time to double the speed.']
+    ]
+  },
+  {
     title:'Take a note beside the reading',
     changes:[
       ['/courses?book=shigley&by=section&at=8.2#book-index','Find a lesson from a textbook page','Look up section 8–2 in Shigley’s. Compare how Statics and Mechanisms use the same passage.'],

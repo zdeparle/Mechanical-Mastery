@@ -97,7 +97,7 @@ export default {
       hint:'To get the first column, apply the map to the first basis vector. Resolve the resulting vector in the same basis.',
       solution:[
         {text:'The first basis vector maps to (4, 5). The two basis vectors are orthogonal and each has squared norm five.',math:String.raw`A(1,2)^T=(4,5)^T,\qquad (1,2)\cdot(2,-1)=0`},
-        {text:'The second coordinate is the projection coefficient along the second basis vector.',math:String.raw`c_2=\frac{(4,5)\cdot(2,-1)}{5}=\frac35`},
+        {text:'The second coordinate is the projection coefficient along the second basis vector.',math:String.raw`c_2=\frac{(4,5)\cdot(2,-1)}{5}=\frac35=0.6`},
       ],
       check:'The first coefficient is 14/5. The combination (14/5)(1, 2) + (3/5)(2, −1) recovers the image (4, 5).',
     }},
@@ -136,7 +136,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'Three actuators generate planar forces along a = (1, 0), b = (0, 1) and c = (0.6, 0.8). Each coefficient is a nonnegative force in newtons. The required resultant is (9, 8) N. No actuator has a separate upper limit. What is the greatest admissible command on c?',
-      label:'Third command', unit:'N', value:10, abs:0.012,
+      label:'Third command', unit:'N', value:10, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Check the residual components after subtracting a smaller nonnegative command along c. Both other actuators can still push. Increase the command until one residual reaches zero.",
+        above:"The vertical projection of that command exceeds the requested y force. The other actuators cannot undo it. Compute the separate x and y ceilings."
+      },
       slips:[
         {value:15,feedback:'This makes the x command zero. Check whether the y command could still stay nonnegative.'},
         {value:8,feedback:'This is the full vertical demand. Only 0.8 of each newton from the third actuator contributes vertically.'},

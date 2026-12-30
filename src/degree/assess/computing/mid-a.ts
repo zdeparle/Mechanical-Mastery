@@ -111,7 +111,11 @@ export default {
       kind:'number',
       prompt:'A motor test logs four consecutive constant-power intervals, one average power per interval. The middle logger reports one missing value. Each interval duration is exact. The missing value is known only to lie from −30 to +80 W, inclusive. Find the smallest net energy compatible with the file. A negative power means energy returned to the source.',
       math:String.raw`\begin{array}{c|rrrr}\Delta t\ (\mathrm{ms})&100&200&50&150\\P\ (\mathrm W)&40&\text{missing}&-20&60\end{array}`,
-      label:'Lower bound on energy', unit:'J', value:6, abs:0.007,
+      label:'Lower bound on energy', unit:'J', value:6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Even the strongest allowed return of energy leaves a larger net total. Use the missing interval’s lowest power and its own duration in seconds.",
+        above:"This lower bound excludes a possible file. Put the missing power at its most negative allowed value and keep the signed contributions of all other intervals."
+      },
       slips:[
         {value:12,feedback:'This is the verified subtotal. The missing interval can return energy and lower the net result.'},
         {value:28,feedback:'This uses the largest possible power during the missing interval. The question asks for the lower bound.'},
@@ -195,7 +199,11 @@ export default {
       kind:'number',
       prompt:'A lookup interpolates a pressure at flow 3 L/min from adjacent rows at 2 and 6 L/min. Every recorded endpoint pressure can be wrong by at most 0.30 kPa. The true pressure curve is twice differentiable with second derivative bounded in magnitude by 0.400 kPa per (L/min)². Using the pointwise linear interpolation bound shown, find the combined worst-case error allowance for this prediction. Flow coordinates are exact.',
       math:String.raw`|p(q)-p_{\rm exact\ line}(q)|\le\tfrac12M|(q-a)(q-b)|`,
-      label:'Pressure allowance', unit:'kPa', value:0.9, abs:0.001,
+      label:'Pressure allowance', unit:'kPa', value:0.9, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The endpoint errors can point the same way as the curvature error. Add the weighted data allowance to the curvature term at the requested flow.",
+        above:"This is more allowance than the stated bound requires. Use the two actual distances from the query to the endpoints and check that the endpoint weights add to one."
+      },
       slips:[
         {value:0.6,feedback:'This is the pointwise curvature allowance. Also account for movement of the interpolated line due to measurement error.'},
         {value:1.1,feedback:'That uses the midpoint curvature allowance. Here the query is only one quarter of the way across the interval.'},

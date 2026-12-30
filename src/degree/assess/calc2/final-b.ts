@@ -53,7 +53,7 @@ export default {
       solution:[
         {text:'The polynomial vanishes at zero. The cosine at the upper endpoint equals one.',math:String.raw`J=\left[-\frac{x^2}{2}\cos 2x\right]_0^\pi+\int_0^\pi x\cos 2x\,dx`},
         {text:'A second integration by parts leaves equal endpoint values for its cosine term.',math:String.raw`\left[\frac x2\sin 2x+\frac14\cos 2x\right]_0^\pi=0`},
-        {text:'Only the first boundary contribution remains.',math:String.raw`J=-\frac{\pi^2}{2}`},
+        {text:'Only the first boundary contribution remains.',math:String.raw`J=-\frac{\pi^2}{2}\approx -4.9348`},
       ],
       check:'Pair positions x and π − x in the first and second half-cycles. The sines are opposite and the later weight is larger, confirming a negative result.',
     }},
@@ -88,7 +88,7 @@ export default {
       solution:[
         {text:'The radial derivative is two. Pythagorean addition gives the length per radian.',math:String.raw`L=\int_0^{\sqrt3}\sqrt{(r')^2+r^2}\,d\theta=2\int_0^{\sqrt3}\sqrt{1+\theta^2}\,d\theta`},
         {text:'Substitute θ = tan u. The integral becomes twice the integral of sec³ u from zero to π/3.',math:String.raw`L=\left[\sec u\tan u+\ln(\sec u+\tan u)\right]_0^{\pi/3}`},
-        {text:'Use the upper endpoint values of two and √3.',math:String.raw`L=\left(2\sqrt3+\ln(2+\sqrt3)\right)\,\mathrm{mm}`},
+        {text:'Use the upper endpoint values of two and √3.',math:String.raw`L=\left(2\sqrt3+\ln(2+\sqrt3)\right)\,\mathrm{mm}\approx 4.7811\,\mathrm{mm}`},
       ],
       check:'The radial change alone is 3.46 mm. Adding radial and tangential distances separately gives 6.46 mm. The path length lies between them.',
     }},
@@ -120,7 +120,7 @@ export default {
       hint:'Reserve one factor of sec θ tan θ as a differential. Express the remaining tangent power in terms of secant.',
       solution:[
         {text:'Both angular endpoints lie where secant is positive. Set u = sec θ, so the new endpoints are one and two.',math:String.raw`I=\int_1^2 u^4(u^2-1)\,du`},
-        {text:'The integrand is now a polynomial.',math:String.raw`I=\left[\frac{u^7}{7}-\frac{u^5}{5}\right]_1^2=\frac{127}7-\frac{31}5`},
+        {text:'The integrand is now a polynomial.',math:String.raw`I=\left[\frac{u^7}{7}-\frac{u^5}{5}\right]_1^2=\frac{127}7-\frac{31}5\approx 11.943`},
       ],
       check:'The transformed integrand is nonnegative. Removing the subtraction would increase the answer to 127/7.',
     }},
@@ -154,7 +154,7 @@ export default {
       hint:'Complete the square. Shift the variable before replacing it with a tangent, and keep the negative lower angle.',
       solution:[
         {text:'Set x − 1 equal to tan u. The denominator becomes sec⁴ u and the differential contributes sec² u.',math:String.raw`x^2-2x+2=(x-1)^2+1,\qquad I=\int_{-\pi/4}^0\cos^2u\,du`},
-        {text:'The lower sine term is negative, so subtracting it increases the result.',math:String.raw`I=\left[\frac u2+\frac{\sin2u}4\right]_{-\pi/4}^0=\frac\pi8+\frac14`},
+        {text:'The lower sine term is negative, so subtracting it increases the result.',math:String.raw`I=\left[\frac u2+\frac{\sin2u}4\right]_{-\pi/4}^0=\frac\pi8+\frac14\approx 0.6427`},
       ],
       check:'The original function increases from 1/4 to one on an interval of width one. The area lies within those limits.',
     }},
@@ -187,7 +187,7 @@ export default {
       hint:'Divide first. Of the two terms left in the numerator, one fits the denominator derivative and one fits an inverse tangent.',
       solution:[
         {text:'The leading term of the quotient is 2x. Subtraction leaves 3 − 2x.',math:String.raw`\frac{2x^3+3}{x^2+1}=2x-\frac{2x}{x^2+1}+\frac3{x^2+1}`},
-        {text:'The log and the arctangent both vanish at the lower limit.',math:String.raw`J=[x^2-\ln(x^2+1)+3\arctan x]_0^1=1-\ln2+\frac{3\pi}4`},
+        {text:'The log and the arctangent both vanish at the lower limit.',math:String.raw`J=[x^2-\ln(x^2+1)+3\arctan x]_0^1=1-\ln2+\frac{3\pi}4\approx 2.663`},
       ],
       check:'The numerator minus twice the denominator equals 1 − 2x²(1 − x), which stays positive. An integral above two is consistent with this pointwise bound.',
     }},
@@ -293,7 +293,7 @@ export default {
       solution:[
         {text:'For |x| < 1, integrating the geometric series from zero to x gives the logarithmic series.',math:String.raw`L(x)=\sum_{n=1}^{\infty}\frac{x^n}{n}=-\ln(1-x)`},
         {text:'The second part starts with index two after shifting. Remove the first term before dividing by x.',math:String.raw`\sum_{n=1}^\infty\frac{x^n}{n+1}=\frac{L(x)-x}{x}`},
-        {text:'At x = 1/2, subtract the shifted series.',math:String.raw`S=\ln2-(2\ln2-1)=1-\ln2`},
+        {text:'At x = 1/2, subtract the shifted series.',math:String.raw`S=\ln2-(2\ln2-1)=1-\ln2\approx 0.30685`},
       ],
       check:'The first two terms sum to 7/24. Every omitted denominator n(n + 1) is at least 12, so the tail is at most 1/48. The answer lies inside that interval.',
     }},
@@ -338,6 +338,10 @@ export default {
       prompt:'A sensor estimates f′(0) by the central difference shown. Assume f has three continuous derivatives and |f‴(x)| ≤ 12 on [−1, 1]. Ignore measurement error and roundoff. The sensor takes steps in multiples of 0.000001. What is the largest positive step h that the third-derivative Taylor bound certifies for absolute derivative error at most 0.0005? Both coordinates are dimensionless.',
       math:String.raw`D_h=\frac{f(h)-f(-h)}{2h}`,
       label:'Maximum step', unit:'', value:0.015811, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Test the next larger grid step. Use the sum of the two Taylor remainder bounds divided by the full spacing between the sensor readings.",
+        above:"This step uses more than the permitted error budget. Check the square of the step and round down to a setting on the sensor grid."
+      },
       slips:[
         {value:.015812,feedback:'A step above the root makes the bound too large. Evaluate twice your squared step before rounding the error.'},
         {value:Math.sqrt(.0005/4),feedback:'The two remainders add in the worst case, but the denominator is twice the step. Check both factors.'},

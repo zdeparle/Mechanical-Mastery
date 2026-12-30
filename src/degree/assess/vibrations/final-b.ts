@@ -141,13 +141,13 @@ export default {
       label:'Next displacement', unit:'mm', value:4, abs:0.003,
       slips:[
         {value:4.08,feedback:'This drops the centered damping term. It depends on the next unknown as well as the previous displacement.'},
-        {value:3.88,feedback:'The current force is nonzero. Retain both excitation and damping.'},
+        {value:3.88,feedback:'A step with both damping and applied force omitted gives 3.88 mm. Keep the 2.0 N input and use both the previous and next displacements in the damping term.'},
       ],
       hint:'Collect all terms containing the unknown next displacement on one side and express lengths in meters.',
       solution:[
         {text:'Collect the unknown next position from the inertia and damping terms together. The damping contribution changes sign on the previous position because the centered velocity is a difference. The spring force uses the current position.',math:String.raw`(m+ch/2)x_{j+1}=(2m-kh^2)x_j-(m-ch/2)x_{j-1}+h^2F_j`},
         {text:'Multiplying by h² gives next and previous coefficients 1.04 and 0.96.',math:String.raw`1.04x_{j+1}=(2-0.040)(0.003)-0.96(0.002)+0.00020`},
-        {text:'The right-hand side equals 0.00416 m in this mass-normalized substitution.',math:String.raw`x_{j+1}=0.00416/1.04=0.00400\ \mathrm m`},
+        {text:'The right-hand side equals 0.00416 m in this mass-normalized substitution.',math:String.raw`x_{j+1}=0.00416/1.04=0.00400\ \mathrm m=4.00\ \mathrm{mm}`},
       ],
       check:'The answer is 4.00 mm. With positions 2, 3 and 4 mm, centered acceleration is zero and centered velocity is 0.10 m/s. The 0.8 N damping term and 1.2 N spring term balance the applied 2.0 N.',
     }},
@@ -244,9 +244,9 @@ export default {
       hint:'Recover the harmonic force through dynamic stiffness, then undo its speed-squared and radius factors.',
       solution:[
         {text:'The real stiffness is −11,000 N/m and the quadrature term is 6000 N/m.',math:String.raw`F=0.00030\sqrt{11000^2+6000^2}=3.759\ \mathrm N`},
-        {text:'Divide by radius times angular speed squared.',math:String.raw`m_e=F/[0.020(60)^2]=0.05221\ \mathrm{kg}`},
+        {text:'Divide by radius times angular speed squared.',math:String.raw`m_e=\frac{F}{r\omega^2}\approx0.052208\ \mathrm{kg}=52.208\ \mathrm g`},
       ],
-      check:'The implied unbalance is about 1.044 × 10⁻³ kg·m. Multiplying by 3600 s⁻² returns the measured force scale.',
+      check:'The implied unbalance is about 1.044 × 10⁻³ kg·m. Multiplying by 3600 s⁻² returns the force inferred from the measured displacement.',
     }},
     {week:'12',task:{
       kind:'number',

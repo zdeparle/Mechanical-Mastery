@@ -104,7 +104,11 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'An insulated water tank must deliver 240 kW·h of useful heat over one cycle. The usable temperature swing is 30 K. A discharge exchanger delivers 90% of the stored sensible heat. Assume uniform temperature, cₚ = 4.0 kJ/(kg·K) and no other losses. What minimum water mass is needed?',
-      label:'Water mass', unit:'kg', value:8000, abs:1,
+      label:'Water mass', unit:'kg', value:8000, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This much water falls short of the heat demand. Find the useful heat delivered by each kilogram after exchanger losses and compare in common energy units.",
+        above:"The full temperature swing would deliver heat beyond the target. Divide the required useful heat by the useful heat from one kilogram."
+      },
       slips:[
         {value:7200,feedback:'This assumes the full change in water energy reaches the load. Include the transfer efficiency.'},
         {value:6480,feedback:'The store needs extra internal energy to overcome losses. Divide the required useful energy by efficiency.'},
@@ -232,7 +236,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A regenerative steam cycle sends 25% of the main steam to a heater after the first turbine stage. Stage enthalpy drops are 430 and 720 kJ per kg through each stage. A condensate pump before the heater uses 4 kJ per kg of returning condensate. The boiler-feed pump after the heater uses 12 kJ per kg of main flow. Find net specific shaft work out per kg of main steam.',
+      prompt:'In a steady steam cycle, 25% of the flow leaves after stage 1 and mixes with returning condensate in an open feedwater heater. The stages deliver 430 and 720 kJ of shaft work, respectively, per kilogram through each stage. A condensate pump before the heater uses 4 kJ per kg of returning condensate. The boiler-feed pump after the heater uses 12 kJ per kg of main flow. Find net specific shaft work out per kg of main steam.',
       label:'Net specific work', unit:'kJ/kg', value:955, abs:0.1,
       slips:[
         {value:954,feedback:'The condensate pump handles only the fraction that went through the second turbine stage.'},

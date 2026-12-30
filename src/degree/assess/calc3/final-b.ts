@@ -18,7 +18,7 @@ export default {
       solution:[
         {text:'The bore removes the axis and everything within 1 cm of it, including both polar caps. At fixed radius the sphere sets both remaining heights. The bore sets a lower radial limit, independent of angle.',math:String.raw`r\ge1,\qquad z^2\le5-r^2,\qquad 5-r^2\ge0`},
         {text:'The radial interval starts at the bore and ends at the sphere’s equator. At radius r the height is twice the positive square root.',math:String.raw`V=\int_0^{2\pi}\int_1^{\sqrt5}\int_{-\sqrt{5-r^2}}^{\sqrt{5-r^2}}r\,dz\,dr\,d\theta`},
-        {text:'With u = 5 − r² the radial integral reduces to a square root.',math:String.raw`V=4\pi\int_1^{\sqrt5} r\sqrt{5-r^2}\,dr=2\pi\int_0^4\sqrt u\,du=\frac{32\pi}3\ \mathrm{cm^3}`},
+        {text:'With u = 5 − r² the radial integral reduces to a square root. Reversing the limits cancels the minus sign, leaving about 33.51 cm³.',math:String.raw`V=4\pi\int_1^{\sqrt5} r\sqrt{5-r^2}\,dr=2\pi\int_0^4\sqrt u\,du=\frac{32\pi}3\ \mathrm{cm^3}`},
       ],
       check:'A horizontal slice has remaining area π(4 − z²) for |z| ≤ 2. Integrating those slices yields the same volume.',
     }},
@@ -52,7 +52,7 @@ export default {
       solution:[
         {text:'Both direction vectors have length 3 and their dot product is zero. The signed scalar readings are therefore independent orthogonal components.',math:String.raw`F_a=(10-10+4)/3=4/3,\qquad F_b=(20-5-4)/3=11/3`},
         {text:'The leftover vector is perpendicular to both measured directions. Decompose the force into three mutually perpendicular vectors, so their squared lengths add even when one signed reading is negative.',math:String.raw`\mathbf F=F_a\hat a+F_b\hat b+\mathbf F_\perp,\qquad |\mathbf F|^2=F_a^2+F_b^2+|\mathbf F_\perp|^2`},
-        {text:'Subtract both squared readings from the squared force magnitude.',math:String.raw`|\mathbf F_\perp|=\sqrt{129-(4/3)^2-(11/3)^2}=\frac{32}3\ \mathrm N`},
+        {text:'Subtract both squared readings from the squared force magnitude.',math:String.raw`|\mathbf F_\perp|=\sqrt{129-(4/3)^2-(11/3)^2}=\frac{32}3\ \mathrm N\approx 10.667\,\mathrm{N}`},
       ],
       check:'The unit vector (−2, 2, −1)/3 is perpendicular to both axes. Its force reading has magnitude 32/3 N.',
     }},
@@ -186,7 +186,7 @@ export default {
       hint:'Differentiate the two first partials separately. Keep the common exponential factor symbolic until the end.',
       solution:[
         {text:'Each first derivative is a linear multiplier times the original function.',math:String.raw`T_x=-2xT,\qquad T_y=-4yT`},
-        {text:'Differentiate again before fixing the coordinates.',math:String.raw`T_{xx}=(4x^2-2)T,\quad T_{yy}=(16y^2-4)T,\quad (T_{xx}+T_{yy})(1,0)=-2/e`},
+        {text:'Differentiate twice before fixing the coordinates. The y term is twice as large in magnitude as the x term and negative. Their sum is about −0.73576.',math:String.raw`T_{xx}=(4x^2-2)T,\quad T_{yy}=(16y^2-4)T,\quad (T_{xx}+T_{yy})(1,0)=-2/e`},
       ],
       check:'The x trace is convex near x = 1, while the y trace is at its peak. The sharper negative y curvature dominates the sum.',
     }},
@@ -237,7 +237,7 @@ export default {
       solution:[
         {text:'The affine shift cancels in the exponent. The linear part controls the area change.',math:String.raw`3x+y-1=7u,\qquad \left|\frac{\partial(x,y)}{\partial(u,v)}\right|=|2(3)-(-1)(1)|=7`},
         {text:'A small rectangle in the parameter triangle maps to a parallelogram spanned by (2, 1) and (−1, 3) times the side lengths. Its area is seven times larger. Keep the original triangle for the new bounds.',math:String.raw`I=\int_0^1\int_0^{1-u}7e^u\,dv\,du`},
-        {text:'At fixed u the v interval has length 1 − u. Integrate by parts or differentiate the indicated antiderivative.',math:String.raw`I=7\int_0^1(1-u)e^u\,du=7[(2-u)e^u]_0^1=7(e-2)`},
+        {text:'At fixed u the v interval has length 1 − u. Integrate by parts or differentiate the indicated antiderivative.',math:String.raw`I=7\int_0^1(1-u)e^u\,du=7[(2-u)e^u]_0^1=7(e-2)\approx 5.028`},
       ],
       check:'The physical triangle has area 7/2. The mean field is 2(e − 2), between the endpoint field values 1 and e.',
     }},
@@ -254,7 +254,7 @@ export default {
       solution:[
         {text:'Build a potential by integrating the first component with respect to x. The integration constant may depend on both remaining coordinates. Differentiate the result in those two directions to identify that function.',math:String.raw`\phi(x,y,z)=\int(1/x+ye^{xy})\,dx=\ln x+e^{xy}+g(y,z)`},
         {text:'For x positive the logarithm is single-valued. The x integration supplies ln x + exp(xy), leaving a function g.',math:String.raw`g_y=2z,\quad g_z=2y+z\quad\Rightarrow\quad \phi=\ln x+e^{xy}+2yz+z^2/2`},
-        {text:'The field equals the gradient of this potential. Subtract endpoint values.',math:String.raw`\int_A^B\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A)=\ln2+2+3\ln2+9/2-1=\tfrac{11}2+4\ln2`},
+        {text:'The field equals the gradient of this potential. Subtract its starting value from its ending value. The logarithmic terms add, giving a total of about 8.2726.',math:String.raw`\int_A^B\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A)=\ln2+2+3\ln2+9/2-1=\tfrac{11}2+4\ln2`},
       ],
       check:'Moving first in x, then in y and finally in z gives contributions ln 2, 1 and 3 ln 2 + 9/2. Their sum is path independent.',
     }},
@@ -305,7 +305,7 @@ export default {
       hint:'At height y the left edge moves right while the right edge moves left. Express both in terms of y.',
       solution:[
         {text:'The lower and upper limits for x are y and 2 − y. The height ranges from zero to one.',math:String.raw`I=\int_0^1\int_y^{2-y}e^x\,dx\,dy=\int_0^1(e^{2-y}-e^y)\,dy`},
-        {text:'Evaluate the two exponentials with their correct derivative signs.',math:String.raw`I=(e^2-e)-(e-1)=(e-1)^2`},
+        {text:'Evaluate the two exponentials with their correct derivative signs.',math:String.raw`I=(e^2-e)-(e-1)=(e-1)^2\approx 2.9525`},
       ],
       check:'The triangle has area one and mean x equal to one. Since the exponential is strictly convex, its area average should exceed e.',
     }},
@@ -320,7 +320,7 @@ export default {
       hint:'Map the unit triangle along AB and AC. The area factor is constant, and the density is linear across the triangle.',
       solution:[
         {text:'The edge cross product provides the area scale. Parameterize with u and v nonnegative and u + v ≤ 1.',math:String.raw`\mathbf r=u(2,0,1)+v(0,3,2),\quad |\mathbf r_u\times\mathbf r_v|=|(-3,-4,6)|=\sqrt{61}`},
-        {text:'The height is u + 2v. Integrate on one triangular face.',math:String.raw`m=\sqrt{61}\int_0^1\int_0^{1-u}(2+u+2v)\,dv\,du=\frac{3\sqrt{61}}2\ \mathrm{kg}`},
+        {text:'The height is u + 2v. Integrate once over the triangular parameter domain. The area factor √61 brings the mass to about 11.715 kg.',math:String.raw`m=\sqrt{61}\int_0^1\int_0^{1-u}(2+u+2v)\,dv\,du=\frac{3\sqrt{61}}2\ \mathrm{kg}`},
       ],
       check:'The linear density has mean equal to the average at the vertices, (2 + 3 + 4)/3 = 3 kg/m². Multiply by the actual area √61/2 m².',
     }},

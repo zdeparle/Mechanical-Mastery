@@ -89,7 +89,11 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A store starts empty. Charging takes 100 kW of thermal input for two hours at 90% charge efficiency. A 150 kW·h stored-energy limit clips excess input. During a subsequent idle interval it retains 96% of stored energy. Discharge efficiency is 80% with no rate limit. What is the maximum useful heat available after that interval?',
-      label:'Useful discharged energy', unit:'kW·h', value:115.2, abs:0.05,
+      label:'Useful discharged energy', unit:'kW·h', value:115.2, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"More heat is available after the hold. First check whether charging fills the store. Apply the retention and discharge factors once each to the stored amount.",
+        above:"The store cannot deliver that much heat. Undo the discharge and idle losses in reverse order, then compare the inventory you need with the tank capacity."
+      },
       slips:[
         {value:138.24,feedback:'This ignores the storage capacity that clips the charging result.'},
         {value:144,feedback:'This is the stored energy after holding. Include the loss between the store and service.'},
@@ -249,7 +253,11 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'At the cold design point a heat pump can deliver 24 kW at COP 2.4, including its fan. It runs at full capacity. A resistance heater of unit efficiency supplies any additional heat. A shared electrical limit of 18 kW includes 3 kW of unrelated concurrent demand. Find the maximum total heating rate this arrangement can deliver at that point.',
-      label:'Heating rate', unit:'kW', value:29, abs:0.01,
+      label:'Heating rate', unit:'kW', value:29, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"More heat is available. Subtract other demand and pump input from the electrical limit, then use all remaining power for resistance heating.",
+        above:"The proposed heating rate needs too much backup power. Add the pump’s electrical input and other demand to the heater draw, then check the shared limit."
+      },
       slips:[
         {value:32,feedback:'The full 18 kW service is not available to heating. Subtract the concurrent load.'},
         {value:36,feedback:'This treats all available electricity as if the heat pump had unlimited capacity at COP 2.4.'},

@@ -106,11 +106,11 @@ export default [
     check: 'A +7 kJ/kg error at discharge changes reported 32 kJ/kg input to 39 and 166 kJ/kg rejection to 173. Both pairs leave 134 kJ/kg of cooling despite different implied performance ratios.',
   },
   {
-    week: '14', reading: 2, title: 'The value of heat across a temperature range',
-    question: 'A process stream cools while remaining above ambient. Why does valuing every kilojoule at the inlet temperature overstate the available work?',
-    answer: 'The reversible work fraction falls as the stream cools. Weight each increment of released heat by its own temperature factor and integrate. The inlet factor sets an upper bound.',
-    math: String.raw`\dot B=C\left[T_1-T_2-T_0\ln(T_1/T_2)\right]`,
-    conditions: 'C is constant heat-capacity rate. Use absolute inlet T₁, outlet T₂ and ambient T₀ with T₁ > T₂ > T₀. The expression gives reversible thermal work rate from this cooling alone. Pressure or composition changes would need separate terms.',
-    check: 'With 1 kW/K cooling from 450 to 360 K above a 300 K environment, 90 kW of heat yields about 23.1 kW of work potential. Endpoint factors bound it between 15 and 30 kW.',
+    week: '14', reading: 2, title: 'How much heat must reach the hotter load?',
+    question: 'A retrofit trades 74 kW of net electric output for 320 kW of useful heat split between fixed 480 K and 320 K loads. At 300 K ambient, what hot-load share of heat preserves delivered work potential?',
+    answer: 'Let f be the share delivered at 480 K. Each kilowatt there carries 0.375 kW of work potential, against 0.0625 kW at 320 K. Set the weighted total equal to the electricity given up. The required share is 54%.',
+    math: String.raw`320\left[f\left(1-\frac{300}{480}\right)+(1-f)\left(1-\frac{300}{320}\right)\right]=74`,
+    conditions: 'Count net electricity at its full work value and each useful heat flow at its delivery temperature. Assume steady operation, isothermal loads, no distribution losses and no other changes in useful outputs. All rates are in kW.',
+    check: 'At the tie, 172.8 kW goes to the hotter load and 147.2 kW to the cooler one. Their work potentials are 64.8 and 9.2 kW. Shifting 1 kW of heat to the hotter load adds 0.3125 kW of work potential.',
   },
 ] satisfies Note[]

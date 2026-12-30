@@ -97,9 +97,9 @@ export default {
       hint:'At fixed Reynolds number, a higher speed permits a smaller chord. Find the maximum admissible speed first.',
       solution:[
         {text:'The Mach bound caps the stream at 51 m/s.',math:String.raw`U_{\max}=0.15(340)=51\ \mathrm{m/s}`},
-        {text:'Solve the Reynolds definition for length.',math:String.raw`c_{\min}=600000(1.5\cdot10^{-5})/51=0.17647\ \mathrm m`},
+        {text:'Solve the Reynolds definition for length.',math:String.raw`c_{\min}=\frac{600000(1.5\cdot10^{-5})}{51}\ \mathrm m=\frac{3000}{17}\ \mathrm{mm}\approx176.4706\ \mathrm{mm}`},
       ],
-      check:'A 176.47 mm chord at 51 m/s meets both modeled constraints at equality, before practical margins.',
+      check:'With the exact chord and a speed of 51 m/s, Re = 600000 and M = 0.15. A chord of exactly 176.47 mm gives Re = 599998 at that speed. On a 0.01 mm grid, choose at least 176.48 mm and reduce the speed slightly to match the target.',
     }},
     {week:'12',task:{
       kind:'number',
@@ -231,19 +231,19 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A thin section’s camber slope in the usual mapped coordinate is m(θ) = 0.040 cos θ + 0.020 cos 2θ. At incidence α = 0.050 rad, find the attached linear lift coefficient using the relations below. Assume the ideal two-dimensional model.',
+      prompt:'A thin section’s camber slope in the usual mapped coordinate is m(θ) = 0.040 cos θ + 0.020 cos 3θ. At incidence α = 0.050 rad, find the attached linear lift coefficient using the relations below. Assume the ideal two-dimensional model.',
       math:String.raw`A_0=\alpha-\pi^{-1}\int_0^\pi m\,d\theta,\qquad A_1=\frac{2}{\pi}\int_0^\pi m\cos\theta\,d\theta,\qquad c_l=2\pi(A_0+A_1/2)`,
       label:'Lift coefficient', unit:'', value:2*Math.PI*.07, abs:0.0005,
       slips:[
         {value:2*Math.PI*.05,feedback:'The mean camber slope vanishes but its first cosine coefficient still contributes to lift.'},
-        {value:2*Math.PI*.08,feedback:'The second harmonic is orthogonal to the first under this projection. Do not add it to A₁.'},
+        {value:2*Math.PI*.08,feedback:'The third harmonic is orthogonal to the first. Its coefficient contributes nothing to A₁.'},
       ],
       hint:'Use the integral of a cosine over 0 to π and the orthogonality of distinct cosine harmonics.',
       solution:[
         {text:'Both cosine terms have zero mean. Only the first survives the projection onto cos θ.',math:String.raw`A_0=0.050,\qquad A_1=0.040`},
         {text:'Compute lift from the two retained terms.',math:String.raw`c_l=2\pi(0.050+0.040/2)=0.43982`},
       ],
-      check:'The second harmonic can still affect the quarter-chord moment. Its absence from this lift expression does not make it physically irrelevant.',
+      check:'The third harmonic changes the camber shape without changing lift in this model. Check the end heights using dx/c = ½ sin θ dθ. Each odd cosine has opposite values at θ and π − θ, so the net height change across the chord is zero.',
     }},
     {week:'12',task:{
       kind:'choice',

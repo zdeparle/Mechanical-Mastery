@@ -246,7 +246,7 @@ export default {
         {text:'The smallest allowable slack tension is a fixed fraction of the tight tension.',math:String.raw`T_s\ge T_t e^{-\mu\beta},\qquad \mu\beta=0.250\pi`},
         {text:'The maximum difference increases with the tight tension. Use the 1200 N limit and the lower bound on slack tension.',math:String.raw`M_{\max}=0.100(1200)(1-e^{-\pi/4})\approx65.29\ \mathrm{N\,m}`},
       ],
-      check:'The answer must fall between zero and 120 N·m. It approaches zero as friction disappears and the two tensions become equal.',
+      check:'The calculated maximum rounds to 65.29 N·m. That exact torque would require a larger tension difference than the belt can sustain. At hundredth increments, 65.28 N·m is attainable. With no friction the limiting torque falls to zero.',
     }},
     {week:'13',task:{
       kind:'number',
@@ -301,7 +301,11 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A compact sled of weight 800 N rests on level ground. A rope pulls it at any angle θ from 0° up to but below 90° above horizontal. The coefficient of static friction is 0.750. Treat the sled as a particle and require positive normal force. Find the least rope tension, optimized over θ, that brings it to impending forward sliding.',
-      label:'Minimum tension', unit:'N', value:480, abs:0.5,
+      label:'Minimum tension', unit:'N', value:480, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Even at the best pull angle, a smaller tension falls short. Combine the forward pull and the friction reduction from lifting, then maximize their sum per newton.",
+        above:"This exceeds the least required pull. Find the direction that maximizes forward drive plus friction relief per newton and check for positive normal force there."
+      },
       slips:[
         {value:600,feedback:'This is the pull for a horizontal rope. An upward component can reduce the required friction.'},
         {value:384,feedback:'This is the forward component at the best angle. Include the upward pull when reporting the total rope tension.'},

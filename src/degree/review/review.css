@@ -13,13 +13,26 @@
 .review-question .mark-again{min-height:44px;font-size:.95em}
 .review-question .review-lead{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.54;max-width:58ch;text-wrap:pretty}
 .review-question .review-note .fold{margin:0}
+.review-note .fold[open]>summary{margin-bottom:.7rem}
 .review-question .review-note textarea{resize:vertical;min-height:5em}
+.review-question .former-question{margin-bottom:.8rem}
+main[data-volume] .subject-review .review-question{border-top:1.5px solid var(--print)}
+main[data-volume] .subject-review .review-question>.between>.eyebrow{color:var(--print)}
+main[data-volume] .subject-review :is(.review-lead,.former-question,.review-answer>p,.review-answer>.stack-tight:not(.review-source)>p){
+  font-family:var(--body);line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere
+}
+main[data-volume] .subject-review .review-lead{font-size:clamp(1.14rem,1.48vw,1.36rem);max-width:62ch}
+main[data-volume] .subject-review .former-question{border-inline-start:2px solid var(--print);padding-inline-start:.85rem}
+main[data-volume] .review-answer{border-inline-start:.19rem solid var(--print)}
+main[data-volume] .review-answer h3{font:650 1rem/1.35 var(--sans);color:var(--note-ink);letter-spacing:0}
+main[data-volume] .review-answer :is(p,.equation){max-width:100%}
 .review-question .review-note small{display:block;margin-top:.4rem}
 .review-question .check-review[aria-expanded=true] svg{transform:rotate(180deg)}
 .review-question>div[hidden]{display:none}
 .review-answer{padding:clamp(1rem,3.5vw,2.3rem);background:var(--wash);min-width:0}
 .review-answer .equation{background:var(--paper);padding:.55rem}
 .review-source{overflow-wrap:anywhere;font-size:.96em}
+.review-question .review-source .review-supplement{margin-top:.75rem}
 .review-lesson{width:fit-content;max-width:100%}
 @media(min-width:881px) and (min-height:800px){
   .review-controls{position:sticky;top:1.2rem;max-height:calc(100dvh - 2.4rem);overflow-y:auto;padding:1rem 3px .25rem}
@@ -34,6 +47,10 @@
 @media print{
   .review-paper-page+.review-paper-page{break-before:page}
   .review-paper{font-size:10pt;line-height:1.32}
+  body:has(main[data-volume])>.review-paper{font-family:var(--body)}
+  body:has(main[data-volume])>.review-paper :is(h1,h2){font-family:var(--heading);font-weight:var(--strong)}
+  body:has(main[data-volume])>.review-paper section{border-top-color:var(--print)}
+  body:has(main[data-volume])>.review-paper .review-paper-answer strong{font:700 9pt/1.32 var(--sans);color:var(--print)}
   .review-paper h1{font-size:18pt}
   .review-paper p{max-width:none}
   .review-paper h2{font-size:13pt}

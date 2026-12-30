@@ -33,8 +33,8 @@ export default [
   },
   {
     week: '07',
-    rationale: 'Complete the square in the normalized characteristic polynomial. The squared rates are 100000 − 10000 and 50000 − 10000 respectively.',
-    quantities: [[2*.1/20,.01],[Math.sqrt(1/(.1*.0001)-100**2),300],[Math.sqrt(1/(.1*.0002)-100**2),200],[300/200,1.5]],
+    rationale: 'Recover the polynomial coefficients from the sum and product of the two pole pairs. The envelope decay rate is fixed, while the oscillation frequency decreases and the period increases.',
+    quantities: [[2*250,50/.1],[250**2+750**2,1/(.1*16e-6)],[250**2+500**2,1/(.1*32e-6)],[1000/250,4],[(2*Math.PI/500)/(2*Math.PI/750),1.5]],
   },
   {
     week: '08',
@@ -48,8 +48,8 @@ export default [
   },
   {
     week: '10',
-    rationale: 'Add I²R times the interval length separately for each order. Subtraction factors into two differences. When either resistance or current stays fixed the order has no effect.',
-    quantities: [[3*(.20+.10*4),1.8],[3*(.10+.20*4),2.7],[3*(.20-.10)*(4-1),.9]],
+    rationale: 'Conduction heating at a prescribed current is quadratic in that current. Swapping a pair of resistances across equal time windows changes the ranking if the order of the squared currents reverses.',
+    quantities: [[3*(.2*1**2+.1*2**2),1.8],[3*(.1*1**2+.2*2**2),2.7],[3*(.2*(-2)**2+.1*(-1)**2),2.7],[3*(.1*(-2)**2+.2*(-1)**2),1.8]],
   },
   {
     week: '11',

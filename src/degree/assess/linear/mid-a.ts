@@ -151,7 +151,7 @@ export default {
       solution:[
         {text:'Solve once for the original data and once for the perturbed data in symbols. Subtract the equations. Because the same matrix acts on both states, only one right-side entry survives.',math:String.raw`A(x+h)-Ax=(b+e_2)-b=e_2`},
         {text:'The measurement change is (0, 1, 0). Denote the corresponding input change by h.',math:String.raw`Ah=e_2,\qquad h_1=-h_2/2,\quad h_3=-h_2/3`},
-        {text:'The middle equation fixes h₂ and hence h₁.',math:String.raw`(-1/2+2-1/3)h_2=1\quad\Rightarrow\quad h_2=6/7,\quad h_1=-3/7`},
+        {text:'The middle equation fixes h₂ and hence h₁.',math:String.raw`(-1/2+2-1/3)h_2=1\quad\Rightarrow\quad h_2=6/7,\quad h_1=-3/7\approx -0.42857`},
       ],
       check:'The full change vector (−3, 6, −2)/7 produces exactly (0, 1, 0) when multiplied by A.',
     }},

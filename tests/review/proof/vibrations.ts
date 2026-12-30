@@ -13,8 +13,8 @@ export default [
   },
   {
     week: '03',
-    rationale: 'Consecutive extrema of this mode are offset plus A, offset minus rA and offset plus r²A. Their adjacent differences have ratio −r independent of the baseline. Reconstruct the three observations at the inferred ratio.',
-    quantities: [[(-4-14),-18],[5-(-4),9],[-Math.log(9/18)/.2,3.47,.005],[2+12,14],[2-.5*12,-4],[2+.25*12,5]],
+    rationale: 'The two peak differences differ by a factor of −0.5. At fixed amplitudes, doubling the time spacing halves the logarithmic decay rate.',
+    quantities: [[(5+4)/(-4-14),-.5],[Math.log(2)/.20,3.4657359027997265],[Math.log(2)/.4,1.7328679513998633],[(14+2*(-4))/3,2]],
   },
   {
     week: '04',

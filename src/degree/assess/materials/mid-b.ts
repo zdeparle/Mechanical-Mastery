@@ -129,7 +129,7 @@ export default {
       ],
       hint:'Work out the required area in mm², compare the disk areas and convert to m² only for the mass calculation.',
       solution:[
-        {text:'The required stiffness sets the area threshold.',math:String.raw`A\ge \frac{kL}{E}=\frac{(14\times10^6)(0.55)}{70\times10^9}=110\ \mathrm{mm^2}`},
+        {text:'The required stiffness sets the area threshold.',math:String.raw`A\ge \frac{kL}{E}=\frac{(14\times10^6)(0.55)}{70\times10^9}\ \mathrm{m^2}=1.10\times10^{-4}\ \mathrm{m^2}=110\ \mathrm{mm^2}`},
         {text:'Ten millimeters gives 78.54 mm². Twelve gives 113.10 mm² and is the lightest feasible diameter.',math:String.raw`m=\rho L\pi r^2=2600(0.55)\pi(0.006)^2=0.16173\ \mathrm{kg}`},
       ],
       check:'The selected stiffness is 14.39 MN/m. The slightly heavier mass than the continuous bound is the cost of the available size increments.',

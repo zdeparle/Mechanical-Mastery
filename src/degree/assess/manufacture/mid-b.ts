@@ -65,7 +65,7 @@ export default {
       hint:'Unroll the sheared perimeter into a narrow strip whose width equals sheet thickness.',
       solution:[
         {text:'The arc lengths together equal a circle of radius 5 mm.',math:String.raw`P=2(24)+2\pi(5)=79.416\ \mathrm{mm}`},
-        {text:'Multiply the full sheared area by the effective shear stress.',math:String.raw`F=280(1.8)P=40025.6\ \mathrm N`},
+        {text:'Multiply the full sheared area by the effective shear stress.',math:String.raw`F=280(1.8)P\approx40025.6\ \mathrm N=40.0256\ \mathrm{kN}`},
       ],
       check:'The straight edges alone account for 24.192 kN. The semicircular ends supply the balance.',
     }},

@@ -17,7 +17,7 @@ export default {
       hint:'First form the tangent slope as a function of t. Convert the derivative of that new function to a derivative with respect to x.',
       solution:[
         {text:'The horizontal parameter rate is nonzero at the requested point.',math:String.raw`\frac{dy}{dx}=\frac{3t^2-3}{2t}=\frac32(t-t^{-1})`},
-        {text:'A unit of t advances x by 2t locally. Divide the derivative of the slope by that factor.',math:String.raw`\frac{d^2y}{dx^2}=\frac{3(1+t^{-2})}{4t},\qquad \left.\frac{d^2y}{dx^2}\right|_{t=2}=\frac{15}{32}`},
+        {text:'The local rate dx/dt is 2t. Divide the rate of change of the slope with respect to t by this rate.',math:String.raw`\frac{d^2y}{dx^2}=\frac{3(1+t^{-2})}{4t},\qquad \left.\frac{d^2y}{dx^2}\right|_{t=2}=\frac{15}{32}=0.46875`},
       ],
       check:'On this branch y = (x − 4)√(x − 1). Ordinary differentiation at x = 5 gives the same positive result.',
     }},
@@ -89,7 +89,7 @@ export default {
         {text:'Use rays with nonnegative radius so each chosen point is counted once. A ray contributes only if the scanning disk reaches past the mask. Inside those angles subtract the inner sector from the outer one.',math:String.raw`2\le r\le4\cos\theta,\qquad 4\cos\theta\ge2`},
         {text:'At a crossing, cos θ = 1/2. Each ray between the two symmetric crossing angles contributes only beyond radius 2.',math:String.raw`A=\frac12\int_{-\pi/3}^{\pi/3}\left(16\cos^2\theta-4\right)d\theta`},
         {text:'Use even symmetry and reduce the squared cosine.',math:String.raw`A=\int_0^{\pi/3}(4+8\cos2\theta)\,d\theta=\left[4\theta+4\sin2\theta\right]_0^{\pi/3}`},
-        {text:'Evaluate the endpoints.',math:String.raw`A=\left(\frac{4\pi}{3}+2\sqrt3\right)\mathrm{m^2}`},
+        {text:'Evaluate the endpoints.',math:String.raw`A=\left(\frac{4\pi}{3}+2\sqrt3\right)\mathrm{m^2}\approx 7.6529\,\mathrm{m^2}`},
       ],
       check:'The shifted disk has radius 2 m and area 4π m². The unmasked region occupies about 61% of it, consistent with the disk centers being one radius apart.',
     }},
@@ -122,7 +122,7 @@ export default {
       hint:'Solve the triple-angle identity for the cubic term. Separate the product of distinct harmonics from the squared harmonic.',
       solution:[
         {text:'The cubic contains both the original frequency and the third harmonic.',math:String.raw`\sin^3\theta=\tfrac34\sin\theta-\tfrac14\sin3\theta`},
-        {text:'The cross product has zero integral by product-to-sum. The squared third harmonic has integral π/2.',math:String.raw`b_3=\frac2\pi\left(\frac34\cdot0-\frac14\cdot\frac\pi2\right)=-\frac14`},
+        {text:'Twice the product of the first and third harmonics equals cos(2θ) − cos(4θ). Each cosine integrates to zero on this interval. The squared third harmonic integrates to π/2.',math:String.raw`b_3=\frac2\pi\left(\frac34\cdot0-\frac14\cdot\frac\pi2\right)=-\frac14=-0.25`},
       ],
       check:'At θ = π/2 the two contributions are 3/4 and 1/4 because sin(3π/2) = −1. Their sum restores the unit peak.',
     }},
@@ -156,7 +156,7 @@ export default {
       hint:'Let x be twice a secant and keep its angle in the first quadrant. Track the sign of the tangent when taking the square root.',
       solution:[
         {text:'At the endpoints the secant takes values one and two. The transformed radical equals twice the tangent.',math:String.raw`x=2\sec u,\qquad A=2\int_0^{\pi/3}\tan^2u\,du`},
-        {text:'Replace tangent squared by secant squared minus one.',math:String.raw`A=2[\tan u-u]_0^{\pi/3}=2\sqrt3-\frac{2\pi}3`},
+        {text:'Replace tangent squared by secant squared minus one.',math:String.raw`A=2[\tan u-u]_0^{\pi/3}=2\sqrt3-\frac{2\pi}3\approx 1.3697`},
       ],
       check:'The original integrand increases from zero to √3/2 over a width of two. The computed area is positive and below √3.',
     }},
@@ -188,7 +188,7 @@ export default {
       hint:'Integrate the reciprocal of the position-dependent rate. Divide the numerator by the denominator before splitting the remaining proper fraction.',
       solution:[
         {text:'Since the position increases monotonically, use x as the integration variable.',math:String.raw`T=\int_1^3\left(1+\frac{2}{x(x+2)}\right)dx\ \mathrm s`},
-        {text:'The remaining fraction equals 1/x minus 1/(x + 2).',math:String.raw`T=\left[x+\ln\frac{x}{x+2}\right]_1^3\,\mathrm s=\left(2+\ln\frac95\right)\mathrm s`},
+        {text:'The remaining fraction equals 1/x minus 1/(x + 2). Its integral adds a logarithmic delay to the two seconds of baseline travel, for about 2.5878 s in all.',math:String.raw`T=\left[x+\ln\frac{x}{x+2}\right]_1^3\,\mathrm s=\left(2+\ln\frac95\right)\mathrm s`},
       ],
       check:'The rate rises from 3/5 to 15/17 per second. The time must lie between 34/15 and 10/3 seconds.',
     }},
@@ -222,7 +222,7 @@ export default {
       hint:'Let u = ln x and keep an upper cutoff finite until the range of convergent exponents is known.',
       solution:[
         {text:'The lower limit becomes one. The transformed integral converges only when p exceeds one.',math:String.raw`\int_1^\infty u^{-p}\,du=\lim_{b\to\infty}\frac{1-b^{1-p}}{p-1}=\frac{1}{p-1}\quad(p>1)`},
-        {text:'Set this finite area equal to three.',math:String.raw`p=1+\frac13=\frac43`},
+        {text:'Set this finite area equal to three.',math:String.raw`p=1+\frac13=\frac43\approx 1.3333`},
       ],
       check:'At p = 2 the same area would be one. Reducing the exponent toward the divergence threshold increases the weight, as required.',
     }},
@@ -292,7 +292,7 @@ export default {
         {text:'To attach one factor of n to a power-series term, differentiate and restore the lost power by multiplying by x. Doing this twice gives n squared while leaving the evaluation point unchanged.',math:String.raw`x\frac{d}{dx}x^n=nx^n,\qquad x\frac{d}{dx}(nx^n)=n^2x^n`},
         {text:'Termwise differentiation is valid inside the radius. Multiply by x to keep the original powers.',math:String.raw`G(x)=\frac1{1-x},\qquad xG'(x)=\frac{x}{(1-x)^2}`},
         {text:'Apply the same operation once more.',math:String.raw`\sum_{n=1}^\infty n^2x^n=x\frac d{dx}\frac{x}{(1-x)^2}=\frac{x(1+x)}{(1-x)^3}`},
-        {text:'At x = 1/3 the numerator is 4/9 and the denominator is 8/27.',math:String.raw`S=\frac32`},
+        {text:'At x = 1/3 the numerator is 4/9 and the denominator is 8/27.',math:String.raw`S=\frac32=1.5`},
       ],
       check:'The first three terms add to 10/9. Later terms are positive, so a smaller proposed sum cannot be correct.',
     }},
@@ -309,7 +309,7 @@ export default {
       solution:[
         {text:'The uniform surface density cancels. The total area is the integral of the arch height.',math:String.raw`A=\int_0^\pi\sin x\,dx=2\,\mathrm{m^2}`},
         {text:'A strip of height sin x has its center at half that height.',math:String.raw`M_x=\frac12\int_0^\pi\sin^2x\,dx=\frac\pi4\,\mathrm{m^3}`},
-        {text:'Divide the first moment of area by the plate area.',math:String.raw`\bar y=\frac{M_x}{A}=\frac\pi8\,\mathrm m`},
+        {text:'Divide the first moment of area by the plate area.',math:String.raw`\bar y=\frac{M_x}{A}=\frac\pi8\,\mathrm m\approx 0.3927\,\mathrm{m}`},
       ],
       check:'Every strip center lies between 0 and 0.5 m. The result is above the unweighted average strip-center height of 1/π m, since taller strips carry more mass.',
     }},

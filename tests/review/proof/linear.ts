@@ -5,16 +5,20 @@ export default [
     quantities: [[(15+6)+(30-6)-(15+30),0],[(15+6)-(30-6)-(15-30),12]]},
   {week: '02', rationale: 'The dot product distributes across the column combination. A perpendicular witness annihilates every reachable output.',
     quantities: [[3*1+3*(-1),0],[4*1+6*(-1),-2]]},
-  {week: '03', rationale: 'Adding and subtracting opposite affine trials isolates the even and odd contributions. Recompose both measured outputs.',
-    quantities: [[(17-9)/2,4],[(17+9)/2,13],[4-13,-9]]},
+  {
+    week: '03', rationale: "Use known gain times the command to reconstruct the signed trials and check their mean and half-difference.",
+    quantities: [[(26-8)/2,9],[(26+8)/2,17],[9-17,-8],[9+17,26]],
+  },
   {week: '04', rationale: 'From PA = LU obtain Aᵀ = UᵀLᵀP. A three-cycle has order three and its inverse rotates in the opposite direction.',
     quantities: [[[7,9,4].map((_,i,a)=>a[(i+1)%3]).map((_,i,a)=>a[(i+2)%3])[0],7],[[7,9,4].map((_,i,a)=>a[(i+2)%3])[0],4]]},
   {
     week: "05", rationale: "One scalar multiple violating the nonnegativity rule disproves closure. Without bounds, increments are all linear combinations of the first two differences with the last coordinate.",
     quantities: [[.2+.3+.5,1],[.2-.15,.05],[.3+.15,.45],[.2-2*.15,-.1],[-.1+.6+.5,1]],
   },
-  {week: '06', rationale: 'The normal projection equalizes both channels at their mean. Splitting the disagreement reduces squared correction norm from 36 to 18.',
-    quantities: [[(8+14)/2,11],[(14-8)/2,3],[3**2+3**2,18],[6**2,36]]},
+  {
+    week: '06', rationale: "Change both readings by opposite half-differences. Verify feasibility and compare the Euclidean cost with moving only one reading.",
+    quantities: [[7+4.5,11.5],[16-4.5,11.5],[2*4.5**2,40.5],[9**2,81]],
+  },
   {week: '07', rationale: 'Changing both coordinate systems introduces reciprocal orientation factors. A transposition on either side alone has determinant minus one.',
     quantities: [[(-1)*(-3)*(-1),-3]]},
   {

@@ -232,7 +232,9 @@ Open **Study sheet** on the syllabus or follow the link in a lesson’s contents
 
 Every sheet has 14 different questions. Try one on paper or write a note. **Show explanation** gives the reasoning, a relationship when it helps, its assumptions, a check and a specific reading. **Mark for review** adds the question to a personal selection. Work through the first seven weeks, second half, whole course or just those marked. The questions are for study. Notes, marks and opened explanations never raise a score.
 
-**Print questions only** leaves space to work. **Print worked notes** includes the explanations and source titles. Both use the selected weeks and omit personal notes. When scripting is unavailable, the public page still provides all 14 questions and expandable solutions.
+On the [Senior Design II sheet](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/review#week-08), a scanner repeats a measurement twelve times. Choose one correction for all twelve readings. Check whether your proposal changes the span between the largest and smallest errors. The supporting reference covers measurement bias. The weekly textbook link opens the shaft design reading in Shigley’s. Those readings serve different purposes.
+
+**Print questions only** leaves space to work. **Print worked notes** includes the explanations, supporting references and assigned textbook sections with printed page numbers. Both use the selected weeks and omit personal notes. When scripting is unavailable, the public page still provides all 14 questions and expandable solutions.
 
 The [review source](../src/degree/review) stores a one-based reading number in each authored note. Rebuilding the course index resolves it against the current week. The [independent review](../tests/review/proof) records a rationale and checks numerical examples. After a build, run `node --import tsx scripts/check-sheets.ts 5275` against the local preview for narrow layouts, hidden notes and pagination in Letter and A4.
 
@@ -327,6 +329,8 @@ Open **Worked solution** on a submitted current paper to find the assigned secti
 **Returning to a saved paper.** The link in the course record goes to the paper you opened. If it says **Earlier edition**, you can finish it or review the score with its original questions. The clock on a timed attempt keeps running. A new attempt uses the current edition. A revised form can still contain familiar problems. Choose the other form for a different set.
 
 In [Statics Final A](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/final-a), consider whether a drive can supply both a force and a couple. In [Controls Final A](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/final-a), decide what can happen between measured frequencies. For each, identify the information needed to defend a decision before working through the arithmetic.
+
+In [Physics II Final B](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics2/final-b), question 20 asks for a minimum aperture. Use the supplied optical model and its stated coefficient. A diameter below the calculated threshold misses the requirement. One above the threshold resolves the sources but is larger than the requested minimum. A real design would also require tolerances and evidence that the model fits the instrument.
 
 **Reporting a limiting size.** The instructions beside a drawing field distinguish an exact limit from an estimate with a tolerance. A millimeter reading of 4.50 and a micrometer reading of 4500 describe the same length. If a conversion would repeat indefinitely, keep at least 12 significant digits or enter the exact value in the original units. A nearby value on the wrong side of a clearance boundary can violate the drawing.
 

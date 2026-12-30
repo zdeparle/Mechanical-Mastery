@@ -311,6 +311,10 @@ export default {
       kind:'number',
       prompt:'A one-dimensional model for a ceramic spacer gives area 0.0060 m², conductivity 30 W/(m·K) and density 3000 kg/m³. Both interfaces together contribute 0.010 K/W. The paper design limits are mass at most 90 g and temperature drop at most 3.0 K at steady 120 W. What is the greatest thickness satisfying both conditions? Ignore other constraints.',
       label:'Maximum thickness', unit:'mm', value:2.7, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"More thickness is available under both constraints. Find a separate ceiling from mass and from the temperature budget left after the interfaces.",
+        above:"The allowable temperature drop is exceeded. Remove the drop across both interfaces before solving for the maximum thickness of ceramic."
+      },
       slips:[
         {value:5,feedback:'This is the largest thickness allowed by mass alone. The thermal constraint also applies.'},
         {value:4.5,feedback:'That permits the whole temperature drop in the ceramic. The two interfaces already consume part of it.'},

@@ -268,7 +268,7 @@ export default {
       hint:'At equilibrium set both derivatives to zero and retain the output equation as a separate constraint.',
       solution:[
         {text:'The first row links the two equilibrium states. Together with the output requirement it fixes both.', math:'x_2=2x_1,\\qquad x_1+x_2=r\\quad\\Longrightarrow\\quad(x_1,x_2)=(r/3,2r/3)'},
-        {text:'Substitute into the second row and divide by the nonzero reference.', math:'2Nr=5x_1+3x_2=11r/3,\\qquad N=11/6'},
+        {text:'Substitute into the second row and divide by the nonzero reference.', math:'2Nr=5x_1+3x_2=11r/3,\\qquad N=\\frac{11}{6}\\approx1.8333'},
       ],
       check:'At equilibrium y/r = 6N/11. Exact tracking requires N = 11/6. A larger value puts the ratio above one and a smaller value puts it below one.',
     }},

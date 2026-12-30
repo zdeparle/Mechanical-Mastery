@@ -135,7 +135,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A bidirectional load transducer has an indication slope of 0.040 mV/N on both branches. At a fixed load the ascending and descending means are 11.75 and 11.51 mV. A reduction uses the midpoint curve because approach direction was not logged. Assuming the two curves remain parallel, find the maximum absolute force bias due to this directional ambiguity alone.',
-      label:'Maximum directional bias', unit:'N', value:3, abs:0.005,
+      label:'Maximum directional bias', unit:'N', value:3, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Either direction can give a larger absolute bias. Find the distance from one branch to the midpoint in millivolts and divide by the slope.",
+        above:"The midpoint curve shares the discrepancy between the branches. Use just one branch’s distance from that curve before converting millivolts to newtons."
+      },
       slips:[
         {value:6,feedback:'That is the branch-to-branch separation. The midpoint is halfway between the two curves.'},
         {value:0.12,feedback:'That is the voltage offset of either branch. Convert using sensitivity in mV/N.'},
@@ -177,9 +181,9 @@ export default {
       hint:'Express the permitted angle as a fraction of one signal period.',
       solution:[
         {text:'A delay translates into phase in proportion to frequency.',math:String.raw`|\Delta\phi|=360^\circ f|\Delta t|`},
-        {text:'Use the specified angular bound.',math:String.raw`|\Delta t|_{\max}=3/(360\cdot125)=66.67\ \mathrm{\mu s}`},
+        {text:'Use the specified angular bound.',math:String.raw`|\Delta t|_{\max}=\frac{3}{360(125)}\ \mathrm s=\frac{200}{3}\ \mathrm{\mu s}\approx66.6667\ \mathrm{\mu s}`},
       ],
-      check:'Doubling the vibration frequency would halve the allowed skew for the same phase budget.',
+      check:'Doubling the vibration frequency halves the permissible delay. At 125 Hz a delay of 66.67 μs gives 3.00015°. In steps of 0.01 μs the largest allowed delay is 66.66 μs.',
     }},
     {week:'06',task:{
       kind:'number',

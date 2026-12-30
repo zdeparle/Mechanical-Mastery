@@ -50,7 +50,7 @@ export default [
     check: 'At inputs 2 and 10 with weights 3 and 1 the center is 4. If responses are 5 and 21 the weighted mean is 9. The unique line through both points gives the same value at 4.',
   },
   {
-    week: '07', reading: 1, title: 'Interpolation just outside a table',
+    week: '07', reading: 1, title: 'Extrapolation just outside a table',
     question: 'Extend the final straight segment of a table one quarter of its length beyond the last sample. How much can bounded errors in the two ordinates affect this prediction?',
     answer: 'The last value now has weight 1.25 and the earlier value has weight −0.25. Opposite errors can reinforce, giving a worst-case change of 1.5 times the individual error bound.',
     math: String.raw`|\delta P|\le(|1-s|+|s|)\varepsilon,\qquad s=1.25`,
@@ -84,10 +84,10 @@ export default [
   {
     week: '11', reading: 3, title: 'An oscillatory error in a decaying mode',
     question: 'A decaying mode has numerical error recurrence eₙ₊₁ = g eₙ + dₙ. How does the long-run error from equal alternating disturbances compare with a constant bias of the same magnitude?',
-    answer: 'A positive step multiplier preserves some previous error. A constant bias accumulates, while each alternating disturbance partly cancels the previous one. Solve for a fixed value and for an orbit that reverses sign each step.',
+    answer: 'Solve for a fixed point under constant input and a sign-reversing error under alternating input. Alternation gives a smaller limiting magnitude for positive g, a larger one for negative g and the same for g = 0.',
     math: String.raw`e_{\rm bias}=\frac{d}{1-g},\qquad |e_{\rm alt}|=\frac{d}{1+g}`,
-    conditions: 'Take a fixed stable multiplier 0 < g < 1 and additive disturbances of magnitude d > 0 in the state units. Use +d throughout or alternate +d and −d. Ignore startup transients only after the homogeneous term has decayed.',
-    check: 'For g = 0.8 and d = 0.09 K the persistent bias is 0.45 K. The alternating error oscillates between ±0.05 K. One step from −0.05 K with a positive disturbance returns +0.05 K.',
+    conditions: 'Use a real, fixed multiplier with |g| < 1. Let d > 0 be a disturbance in the state units. Use +d throughout or alternate +d and −d. Compare magnitudes after the homogeneous term decays. At |g| ≥ 1 the initial error need not decay.',
+    check: 'With g = 0.8 and d = 0.09 K, the steady bias is 0.45 K and the alternating error reaches ±0.05 K. With g = −0.8 these magnitudes swap. From −0.45 K, the next +0.09 K disturbance gives +0.45 K.',
   },
   {
     week: '12', reading: 2, title: 'A two-shot boundary solve',
@@ -98,7 +98,7 @@ export default [
     check: 'For u″ + u = 0 with u(0) = 0, the solution is s sin x. At x = π every slope gives zero. Moving the endpoint to π/2 restores a unique slope for any target.',
   },
   {
-    week: '13', reading: 2, title: 'A stricter step at the edge',
+    week: '13', reading: 2, title: 'The time step at a coated boundary',
     question: 'An explicit thermal end cell sees one neighbor and a wall through a coating. As coating resistance falls, how does the largest time step with nonnegative weights change?',
     answer: 'Add the coating resistance to the solid resistance between the center and the wall. Invert to get the wall conductance. A thinner resistive barrier increases the total conductance and shortens the allowed step.',
     math: String.raw`G_w=\frac1{R_s+R_c},\qquad\Delta t_{\max}=\frac{C}{G_n+G_w}`,

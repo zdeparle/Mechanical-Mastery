@@ -50,7 +50,7 @@ export default {
       hint:'Integrate the acceleration to recover the velocity, keeping its constant of integration. Repeat the process for position.',
       solution:[
         {text:'The acceleration changes sign at two seconds. Its integral gives the velocity in m/s.',math:String.raw`v(t)=5+t^2-4t`},
-        {text:'Anchor the next integral at the recorded initial position.',math:String.raw`x(t)=3+5t+\frac{t^3}{3}-2t^2,\qquad x(4)=\frac{37}3\,\mathrm m`},
+        {text:'Anchor the next integral at the recorded initial position.',math:String.raw`x(t)=3+5t+\frac{t^3}{3}-2t^2,\qquad x(4)=\frac{37}3\,\mathrm m\approx 12.333\,\mathrm{m}`},
       ],
       check:'The minimum velocity is 1 m/s at t = 2 s. A total advance between 4 m and 20 m is consistent with the velocity history.',
     }},
@@ -87,7 +87,7 @@ export default {
         {text:'Eliminating a gives one third of the downslope weight component as the required friction.',math:String.raw`a=\tfrac23g\sin\theta,\qquad f=\tfrac13mg\sin\theta`},
         {text:'Divide by the normal reaction at impending slip.',math:String.raw`\mu_{\min}=\frac{f}{mg\cos\theta}=\frac{\tan30^\circ}3\approx0.19245`},
       ],
-      check:'The answer is independent of mass and radius. Increasing the tilt raises the required friction relative to the normal force.',
+      check:'Mass and radius cancel. Compare three times the candidate coefficient with tan 30°. The displayed 0.19245 estimates the minimum but falls just below it. At five decimal places, 0.19246 is the smallest coefficient that permits rolling in this model.',
     }},
     {week:'12',task:{
       kind:'number',
@@ -182,7 +182,7 @@ export default {
         {text:'Compute the radial requirement at this instant.',math:String.raw`a_n=\frac{v^2}{R}=\frac{12^2}{24}=6.00\,\mathrm{m/s^2}`},
         {text:'The tangential deceleration is perpendicular to this component. The ground normal equals the weight.',math:String.raw`\mu_{\min}=\frac{\sqrt{a_n^2+a_t^2}}g=\frac{7.50}{9.80}\approx0.7653`},
       ],
-      check:'The required coefficient exceeds either single-component demand but is less than the sum of the two demands.',
+      check:'Friction must supply the vector sum of radial and braking accelerations. At 0.7653 the model supplies just under 7.50 m/s². A coefficient of 0.7654 meets the requirement. Keep the unrounded ratio when comparing tires.',
     }},
     {week:'08',task:{
       kind:'choice',
@@ -214,7 +214,7 @@ export default {
       hint:'Express both dy and the force components in terms of x. Integrate the dot product along the specified curve.',
       solution:[
         {text:'On the guide, dy = (x/2)dx. The two components contribute different weights.',math:String.raw`dW=3y\,dx+2x\,dy=\left(\frac34x^2+x^2\right)dx`},
-        {text:'Use x from zero to two.',math:String.raw`W=\frac74\int_0^2x^2\,dx=\frac{14}{3}\,\mathrm J`},
+        {text:'Use x from zero to two.',math:String.raw`W=\frac74\int_0^2x^2\,dx=\frac{14}{3}\,\mathrm J\approx 4.6667\,\mathrm{J}`},
       ],
       check:'A horizontal leg followed by a vertical leg would give 4 J, while the direct chord gives 5 J. The work depends on how the probe traverses the field.',
     }},
@@ -258,7 +258,7 @@ export default {
       label:'Extension', unit:'μm', value:19.11, abs:0.03,
       slips:[
         {value:38.22,feedback:'This treats every section as if it carried the entire wire. A cut near the lower end has very little weight beneath it.'},
-        {value:1.911,feedback:'The strain at the top is dimensionless. Find how that strain varies down the full length before converting length units.'},
+        {value:1.911,feedback:'The mean strain is 1.911 microstrain. To get an extension, multiply this dimensionless ratio by the original length of 10.0 m.'},
       ],
       hint:'Cut the wire at a distance measured upward from the free end. Which length of wire hangs below that cut?',
       solution:[

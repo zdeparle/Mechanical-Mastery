@@ -178,7 +178,7 @@ export default {
       hint:'Apply the momentum balance to the changing mass. The specified relative ejection velocity is constant even though the ground-frame release velocity changes.',
       solution:[
         {text:'Take the cart and a small departing mass as a closed system over one short interval. The departing mass leaves at ground speed v − 2. Cancel the common translation and discard the product of small increments.',math:String.raw`mv=(m-\Delta m)(v+\Delta v)+\Delta m(v-2),\quad\Delta m>0\text{ released}`},
-        {text:'For a positive release rate q, the ejected speed relative to the cart is −2 m/s. Its momentum transfer accelerates the cart forward.',math:String.raw`m\dot v=2q,\qquad \dot m=-q\quad\Rightarrow\quad dv=-2\,dm/m`},
+        {text:'For a positive release rate q, the horizontal velocity of the pellets relative to the cart is −2 m/s. Its momentum transfer accelerates the cart forward.',math:String.raw`m\dot v=2q,\qquad \dot m=-q\quad\Rightarrow\quad dv=-2\,dm/m`},
         {text:'Integrate over the actual mass range.',math:String.raw`v_f=3+2\ln(24/18)=3.575\ \mathrm{m/s}`},
       ],
       check:'Released pellets still travel right in the ground frame. They carry part of the original momentum away, leaving the cart slower than 4 m/s.',

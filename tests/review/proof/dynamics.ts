@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'Mechanical power integrates as torque times signed angle. Squared torque has equal constant magnitude on both halves, so unequal residence times leave this RMS unchanged.',
-    quantities: [[3*Math.PI-3*Math.PI,0],[Math.sqrt((3**2*2+(-3)**2*5)/(2+5)),3]],
+    rationale: 'The two sectors each travel π radians, but the second takes three times longer. Integrate torque by angle and copper loss by time. The unweighted mean square is a useful counterexample.',
+    quantities: [[4*Math.PI-2*Math.PI,2*Math.PI],[(16+4+4+4)/4,7],[(16+4)/2,10]],
   },
 ] satisfies Review[]

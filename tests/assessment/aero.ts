@@ -85,7 +85,8 @@ verify('aero',c,[
  N(R(h=>-.54+(h-.20)*4.50,0,1)),N((1.45-(2*.08+.20)/3)/35),
 ])
 const [C0,k]=solve([1,.3**2,.0245],[1,.7**2,.0445])
-const m=(x:number)=>.04*cos(x)+.02*cos(2*x)
+const m=(x:number)=>.04*cos(x)+.02*cos(3*x)
+if(Math.abs(I(t=>.5*m(t)*sin(t),0,PI))>1e-11)throw Error('The active camber line must close at the chord.')
 const worst=Math.max(...[-1,1].flatMap(i=>[-1,1].flatMap(j=>[-1,1].map(l=>(1.44+.03*i+.24*.05*j)/((300+4*l)*.1)))))
 verify('aero',d,[
  C(3,'In the coordinate equal to the square root of x/L, force per unit coordinate is constant. The strip runs from 0.4 to 0.7.'),

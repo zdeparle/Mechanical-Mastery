@@ -101,7 +101,7 @@ export default [
     reading: 1,
   },
   {
-    week: "12", title: "A store that never fills",
+    week: "12", title: "Repeated charging with hourly loss",
     question: "A store retains fraction r each hour, then gains C kWh internally at the hour boundary. Starting empty, could it miss a desired inventory forever even with no discharge?",
     answer: "Yes. Each earlier charge suffers one more retention loss. The unrestricted inventory is a geometric sum that approaches a ceiling from below. A target at that ceiling takes infinitely many intervals.",
     math: String.raw`E_n=C\,\frac{1-r^n}{1-r},\qquad E_\infty=\frac C{1-r}`,

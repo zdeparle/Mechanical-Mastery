@@ -3,8 +3,10 @@ import type { Review } from '../../../src/degree/review/schema'
 export default [
   {week: '01', rationale: 'A rigid planar motion gives the same first-order displacement gradient between any two reference locations. Compare a tip at twice the probe spacing.',
     quantities: [[(.06-.02)/40,.001],[2*.06,.12]]},
-  {week: '02', rationale: 'For a displacement with components two, three and six the projected squared lengths are thirteen, forty and forty-five. Half their sum gives the true squared length.',
-    quantities: [[Math.sqrt((13+40+45)/2),7],[Math.sqrt((0+9+9)/2),3]]},
+  {
+    week: '02', rationale: "List the two depth assignments. They yield identical projections onto xz and xy. Their yz slopes have opposite signs and their squared separations agree.",
+    quantities: [[(28-8)/(36-12),5/6],[(8-28)/(36-12),-5/6],[(28-8)**2+24**2,(8-28)**2+24**2]],
+  },
   {
     week: "03", rationale: "Give the crossing a normal component of seven and a tangential component of seven times root three. Their Euclidean norm and dot product recover the stated angle and wall thickness.",
     quantities: [[Math.hypot(7,7*Math.sqrt(3)),14],[Math.acos(7/14)*180/Math.PI,60],[14*Math.cos(Math.PI/3),7]],
@@ -14,14 +16,14 @@ export default [
     quantities: [[28-.03,27.97],[28+3*.03,28.09],[28.16-28.09,.07],[28.16-27.97,.19],[28.09-27.97,.12],[.19-.07,.12]],
   },
   {
-    week: "05", rationale: "Cross-sections perpendicular to the baseline form similar right triangles. Check both lever ratios and the zero lever at the reference line.",
-    quantities: [[12*150/90,20],[12*150/45,40],[12*0/45,0]],
+    week: "05", rationale: "Use barycentric weights with respect to the three support points. Negative weight denotes extrapolation of the seating plane past the triangle.",
+    quantities: [[(1-.6-.5)*0+.6*10-.5*8,2],[.4*10-.5*8,0],[10-8,2],[.6*50,30],[.5*80,40]],
   },
   {week: '06', rationale: 'Expand both diameters independently for a 20 mm shaft and 20.05 mm bore. Their difference in micrometers gives the check.',
     quantities: [[(20.05*1.002-20*1.002)*1000,50.1],[20*1.002-20*1.002,0]]},
   {
-    week: "07", rationale: "At the four corners with coordinates ±1 use trial plane slopes of seven and three and an intercept of five in micrometers. Averaging its four corner residuals recovers the center relation.",
-    quantities: [[(21-5)-(-15-9-1+5)/4,21],[Number(21>19),1],[Math.max(21,0)-Math.min(21,0),21]],
+    week: "07", rationale: "At a 2 mm base thickness use opposite 12 μm bows. Both midpoint heights are zero, and the changes in thickness and in individual heights differ by a factor of two.",
+    quantities: [[(1012-1012)/2,0],[1012-1000,12],[-1012+1000,-12],[1012-(-1012)-2000,24]],
   },
   {week: '08', rationale: 'A cylinder is convex. Interpolating equal and opposite signed offsets at half length gives zero even for two outlying endpoints.',
     quantities: [[(.19-.19)/2,0]]},

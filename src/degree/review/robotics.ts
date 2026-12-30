@@ -21,7 +21,7 @@ export default [
   },
   {
     week: "03", title: "Screw pitch from a point velocity",
-    question: "A rigid body has nonzero angular velocity ω. Can the velocity of a single known material point identify instantaneous screw pitch without knowing the axis location?",
+    question: "The angular velocity vector ω of a rigid body is known and nonzero. Can the measured velocity of one material point identify instantaneous screw pitch without locating the axis?",
     answer: "Yes. Project that point’s velocity along the angular velocity. Moving to any other point adds a cross product perpendicular to ω. The shared axial speed divided by angular speed gives the pitch.",
     math: String.raw`h=\frac{\omega\cdot v_P}{\omega\cdot\omega}`,
     conditions: "Express ω and the actual point velocity vₚ in the same axes relative to a fixed frame. h is signed distance per radian, positive for advance along ω. A pure translation needs a separate representation.",
@@ -29,7 +29,7 @@ export default [
     reading: 1,
   },
   {
-    week: "04", title: "A tool offset hidden in the link length",
+    week: "04", title: "A tool on the last link",
     question: "A planar robot has a tool centered on the last link’s axis. Can tip positions at many joint settings distinguish a longer final link from an equal extra forward tool offset?",
     answer: "No. Both lengths multiply the same rotating unit vector. Their sum determines the tip contribution at every heading. A separate observation of the flange or a known replacement tool can break the ambiguity.",
     math: String.raw`p_{\rm tip}-p_{\rm elbow}=(b+d)(\cos\psi,\sin\psi)`,
@@ -56,7 +56,7 @@ export default [
     reading: 3,
   },
   {
-    week: "07", title: "When secondary motion changes the primary task",
+    week: "07", title: "A secondary step with damping",
     question: "A solver subtracts a damped inverse correction from a proposed secondary joint step to preserve a primary task. Along one nonzero singular direction, does the resulting step leave the task fixed?",
     answer: "No. The proposed step z would move the task by σz. Damped inversion removes only part of z. The remaining fraction is positive for any positive damping, so a nonzero proposal still changes the linearized task.",
     math: String.raw`d=z-\frac{\sigma^2z}{\sigma^2+\lambda^2},\qquad \Delta x=\sigma d`,
@@ -69,12 +69,12 @@ export default [
     question: "A rigid tool spins around a stationary wrist. Its tip pushes a moving workpiece and transfers power. How can the same wrench transfer power when referred to a point with zero linear speed?",
     answer: "Moving the wrench to the wrist introduces a moment. Its product with angular velocity accounts for the force power at the tip. Ignoring this moment loses power even when there is no independent tip couple.",
     math: String.raw`\mathbf F\cdot(\boldsymbol\omega\times\mathbf r)=(\mathbf r\times\mathbf F)\cdot\boldsymbol\omega`,
-    conditions: "F is the tool force on the workpiece, r points from wrist to tip and ω is angular velocity. Use one frame and sticking contact. Take positive power as delivery to the workpiece. Add any independent couple at either reference.",
+    conditions: "F is the force on the workpiece, r points from wrist to tip and ω is tool angular velocity. Assume sticking point contact with no applied tip couple. Use one frame and take delivery to the workpiece as positive.",
     check: "At 0.14 m radius and 1.8 rad/s, a 15 N tangential push along tip motion delivers 3.78 W. The wrist moment is 2.10 N·m in the rotation direction. A radial push alone would deliver zero.",
     reading: 1,
   },
   {
-    week: "09", title: "A singular tip and a nonsingular mass matrix",
+    week: "09", title: "Joint inertia at full extension",
     question: "A two-link arm straightens, losing one direction of tip velocity. With massless links and positive point masses at the elbow and tip, does the joint inertia matrix have to lose rank too?",
     answer: "No. Joint rates that keep the tip still can move the elbow. Zero kinetic energy requires the elbow still, which forces zero shoulder rate. The tip can then stay still only at zero elbow rate.",
     math: String.raw`\det M=m_2 a^2 b^2(m_1+m_2\sin^2 q_2)`,
@@ -83,7 +83,7 @@ export default [
     reading: 2,
   },
   {
-    week: "10", title: "A slowing move that needs more torque",
+    week: "10", title: "Joint torque along a slower move",
     question: "Could uniformly stretching a robot’s traversal time increase the magnitude of joint torque at one point on a fixed path, even as acceleration magnitude falls?",
     answer: "Yes. Acceleration and quadratic velocity terms both shrink with inverse duration squared. If they oppose gravity, the cancellation weakens. The total can rise toward the static demand at that pose.",
     math: String.raw`\tau(k)=G+\frac{D}{k^2}`,

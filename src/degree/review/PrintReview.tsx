@@ -1,3 +1,5 @@
+import {SheetCitation} from './SheetCitation'
+import {Measured} from '../Measured'
 import {Equation} from '../../ui/formula'
 import {PrintBlank} from '../Worksheet'
 import type {Course} from '../catalog'
@@ -16,13 +18,14 @@ export function PrintReview({course,pages,answers}:{course:Course,pages:ReviewPa
         <h1>{course.title}</h1>
         {rows.map(row=><section key={row.week}>
           <h2>{row.week} {row.title}</h2>
-          <p>{row.question}</p>
+          <p><Measured text={row.question}/></p>
           {answers?<div className="review-paper-answer">
-            <p><strong>Reasoning. </strong>{row.answer}</p>
+            <p><strong>Reasoning. </strong><Measured text={row.answer}/></p>
             {row.math&&<Equation value={row.math}/>}
-            <p><strong>Conditions. </strong>{row.conditions}</p>
-            <p><strong>Check. </strong>{row.check}</p>
-            <p className="study-print-return">Week {row.week} · Reading {row.reading} · {row.reference.title}</p>
+            <p><strong>Conditions. </strong><Measured text={row.conditions}/></p>
+            <p><strong>Check. </strong><Measured text={row.check}/></p>
+            <p className="study-print-return">Reading {row.reading} · {row.reference.title}</p>
+            <p className="study-print-return">Week {row.week} text · <SheetCitation entry={row.reference.passage}/></p>
           </div>:<div className="study-print-lines" aria-hidden>{Array.from({length:5},(_,i)=><i key={i}/>)}</div>}
         </section>)}
       </div>)}

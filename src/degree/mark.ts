@@ -35,8 +35,8 @@ export function printedResult(q:Exercise,significant=10){
 export function answerGuide(q:Extract<Exercise,{kind:'number'}>){
   const words=wordHint(q)
   if(q.discrete)return instruction(q)+words
-  if(q.context==='specified limit')return 'Give the exact value'+(q.unit?' in '+q.unit:' as a ratio')+'. If the unit conversion repeats, keep at least 12 significant digits.'+words
-  if(q.context==='length limit')return 'Give the exact limit in '+q.unit+'. If the conversion repeats, keep at least 12 significant digits.'+words
+  if(q.context==='specified limit')return 'Use the stated inputs to give the exact value'+(q.unit?' in '+q.unit:' as a ratio')+'. For a repeating unit conversion, keep at least 12 significant digits.'+words
+  if(q.context==='length limit')return 'Use the stated inputs to give the exact limit in '+q.unit+'. For a repeating unit conversion, keep at least 12 significant digits.'+words
   const unit=q.unit?' '+q.unit:''
   const rel=q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''
   const note=q.context==='nonperiodic rate'?' Use reciprocal time units such as 1/s or 1/min.':
@@ -92,7 +92,8 @@ export function evaluate(task:Exercise,answer:string):Check{
     // Two different decimals can round to the same binary value. Never
     // infer a physical direction when they cannot be distinguished here.
     if(close(parsed.value,task.value,{abs:0,rel:0}))return {state:'miss',note:'Check the last digit you entered. Use the exact decimal in the requested unit. For a repeating conversion, keep at least twelve significant digits.'}
-    if(parsed.value>0)return {state:'miss',note:parsed.value<task.value?task.limitFeedback.below:task.limitFeedback.above}
+    // A signed clearance may itself be negative. Compare in the signed coordinate.
+    if(parsed.value>0||task.value<=0)return {state:'miss',note:parsed.value<task.value?task.limitFeedback.below:task.limitFeedback.above}
     if(task.value>0)return {state:'miss',note:'Check whether zero or a negative value can meet the stated conditions. Start with a positive trial value and test the limiting case.'}
   }
   if(parsed.whole===null&&!slip)return {state:'miss',note:instruction(task)+' Check the last complete increment before rounding.'}

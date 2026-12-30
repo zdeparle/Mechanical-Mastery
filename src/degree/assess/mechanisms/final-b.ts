@@ -55,7 +55,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A shoulder is modeled with elastic normal concentration Kt = 1.80 and torsional concentration Kts = 1.40. Nominal bending stress amplitude is 75 MPa and steady torsional shear is 40 MPa. The illustrative yield strength is 350 MPa. Find the common load multiplier for first yield under the stated elastic von Mises model. Both loads scale together.',
+      prompt:'A shoulder is modeled with elastic normal concentration Kt = 1.80 and torsional concentration Kts = 1.40. Nominal bending stress reverses fully with amplitude 75 MPa and steady torsional shear is 40 MPa. The illustrative yield strength is 350 MPa. Find the common load multiplier for first yield under the stated elastic von Mises model. Both loads scale together.',
       math:String.raw`\sigma_{v,\max}=\sqrt{(K_t B)^2+3(K_{ts}S)^2}`,
       label:'Yield multiplier', unit:'', value:350/Math.hypot(135,56*Math.sqrt(3)), abs:0.003,
       slips:[
@@ -97,9 +97,9 @@ export default {
       hint:'Use the perpendicular moment arm of the coupler force. For an acute angle the available torque rises with angle.',
       solution:[
         {text:'The largest torque at angle μ is 640 times the perpendicular arm.',math:String.raw`30\le640(0.075)\sin\mu\quad\Rightarrow\quad\sin\mu\ge0.625`},
-        {text:'Take the lower acute solution.',math:String.raw`\mu_{\min}=\sin^{-1}(0.625)=38.682^\circ`},
+        {text:'Take the lower acute solution.',math:String.raw`\mu_{\min}=\sin^{-1}(0.625)\approx38.68219^\circ`},
       ],
-      check:'The perpendicular configuration could provide 48 N·m in this idealization. The required moment is below that maximum, so the inverse sine is feasible.',
+      check:'The perpendicular pose can transmit 48 N·m in this model. At 38.682° the moment capacity is just below 30 N·m. The first passing setting in steps of 0.001° is 38.683°.',
     }},
     {week:'12',task:{
       kind:'number',unitWords:'v1',
@@ -119,7 +119,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'At a certain slider-crank pose dx/dθ = −0.035 m/rad and the crank rotates at +20 rad/s. A massless rod applies a +200 N horizontal force to the slider. Joints are ideal. Crank and rod inertia changes are negligible. Which statement gives the signed drive power for the crank–rod transmission?',
+      prompt:'At a certain slider-crank pose dx/dθ = −0.035 m/rad and the crank rotates at +20 rad/s. A massless rod applies a +200 N horizontal force to the slider. The joints are ideal. Neither the crank nor the rod stores or releases energy at this instant. Take power into the transmission from the drive as positive. Which statement gives the signed drive power?',
       correct:0,
       options:[
         {text:'−140 W because power returns from the slider to the drive.',feedback:'The slider velocity is negative. The force exerted by the transmission on the slider therefore does negative work.'},
@@ -301,7 +301,11 @@ export default {
       kind:'number',
       prompt:'A ball bearing with dynamic rating 24 kN has already accumulated usage index 0.35 in a specified linear damage model. Future running is at a constant 600 rpm and equivalent load 6.0 kN. The review caps total model usage at 0.80. Find the additional running hours available to that marker. Use the basic life relation below, with N in revolutions.',
       math:String.raw`N_{10}=10^6(C/P)^3,\qquad D_{\rm additional}=N_{\rm run}/N_{10}`,
-      label:'Additional hours', unit:'h', value:800, abs:0.9,
+      label:'Additional hours', unit:'h', value:800, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This duration leaves part of the allowed usage unspent. Convert the remaining usage fraction into revolutions and then into running hours.",
+        above:"This duration exceeds the review marker. Subtract past usage from the cap before converting to turns. The marker alone cannot predict failure."
+      },
       slips:[
         {value:.65*64e6/(600*60),feedback:'This runs to a total usage of one. The specified marker is 0.80.'},
         {value:.80*64e6/(600*60),feedback:'This assumes no previous usage. Deduct the 0.35 already accumulated.'},

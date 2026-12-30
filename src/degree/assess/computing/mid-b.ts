@@ -137,7 +137,7 @@ export default {
       hint:'Convert each speed to radians per second and evaluate both states independently. The release is the decrease in stored energy.',
       solution:[
         {text:'Divide the rpm readings by 60 to obtain 30 and 20 turns per second. Convert both angular speeds.',math:String.raw`\omega_1=60\pi,\qquad \omega_2=40\pi\quad(\mathrm{rad/s})`},
-        {text:'The released energy is positive for this speed reduction.',math:String.raw`\Delta E_{\rm released}=0.0400[(60\pi)^2-(40\pi)^2]=80\pi^2\ \mathrm J`},
+        {text:'The decrease in kinetic energy releases about 789.57 J. Keeping π in both angular speeds avoids rounding two large terms before subtracting.',math:String.raw`\Delta E_{\rm released}=0.0400[(60\pi)^2-(40\pi)^2]=80\pi^2\ \mathrm J`},
       ],
       check:'The speed ratio is 2/3, so the rotor retains 4/9 of its original kinetic energy. The released amount is the remaining 5/9.',
     }},
@@ -194,7 +194,11 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A position file has valid readings of 2 mm at 100 ms and 8 mm at 140 ms. All intermediate samples are missing. The stage is known to satisfy |v| ≤ 250 mm/s on every motion segment. There is no acceleration limit and motion may reverse. Find the greatest possible total travel over the gap, consistent with the two endpoints. Allow piecewise constant velocity with instantaneous reversals.',
-      label:'Maximum gap travel', unit:'mm', value:10, abs:0.01,
+      label:'Maximum gap travel', unit:'mm', value:10, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"A reversal can cover more distance. At the speed cap throughout, solve for two nonnegative leg lengths whose difference is the recorded displacement.",
+        above:"Divide this distance by the speed cap. Even without time lost to reversals, the required duration exceeds the timestamp gap."
+      },
       slips:[
         {value:6,feedback:'Six millimeters is the observed displacement and the minimum possible travel. A reversal could add travel.'},
         {value:16,feedback:'The speed bound limits total travel for the whole gap. It cannot be added on top of the displacement.'},

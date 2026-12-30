@@ -88,6 +88,10 @@ export default {
       kind:'number',
       prompt:'A slide has gap g = A − 2B − C. A and C measure 50.00 ± 0.05 mm and 25.64 ± 0.03 mm on the drawing. The same dimension B enters twice, with nominal 12.00 mm and symmetric half-tolerance b. All extreme values of A, B and C can occur together. What is the largest b that guarantees 0.25 mm ≤ g ≤ 0.55 mm?',
       label:'Half-tolerance for B', unit:'μm', value:15, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Calculate the nominal gap and find the smaller margin to a limit. Subtract the contributions of A and C, then share the remaining budget between the two B terms.",
+        above:"The smallest A and largest C can coincide with both B terms at their upper value. Test the lower gap limit with all four contributions included."
+      },
       slips:[
         {value:35,feedback:'This allocation assumes the nominal gap is centered in its permitted interval. Compare the actual nominal with each boundary.'},
         {value:30,feedback:'A single change of B appears twice in the stack. The remaining gap allowance must cover both contributions.'},
@@ -169,7 +173,11 @@ export default {
       kind:'number',
       prompt:'A compression spring has rate 10 N/mm and produces 2.5 MPa of corrected shear per newton of force. It cycles between installed compression x₀ and x₀ + 6 mm. Under the illustrative fatigue inequality below, find the greatest installed compression x₀ allowed by fatigue alone. Mean and amplitude use the two endpoint stresses. Assume linear response and positive compression throughout.',
       math:String.raw`\tau_a/180+\tau_m/540\le1\qquad(\mathrm{MPa})`,
-      label:'Installed compression', unit:'mm', value:9.6, abs:0.005,
+      label:'Installed compression', unit:'mm', value:9.6, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The fatigue screen still has room. Keep the stress amplitude fixed by the stroke and increase the mean until the two utilization terms fill the allowance.",
+        above:"Both endpoint stresses rise with installed compression. Their average pushes the fatigue sum over its limit. Recheck the mean using the midpoint of the stroke."
+      },
       slips:[
         {value:12.6,feedback:'The mean compression includes half the stroke in addition to preload compression.'},
         {value:6.6,feedback:'The mean includes half the stroke, not its full amount. The amplitude also uses a half-range.'},
@@ -265,7 +273,11 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A symmetric group of two equal fasteners lies on the y axis at y = ±60 mm. An in-plane horizontal force of 3.6 kN acts to the right, at height e above the centroid. Resolve it into equal direct shares and a horizontal force couple. If the larger fastener load magnitude must not exceed 3.0 kN in this ideal model, find the largest nonnegative e.',
-      label:'Maximum offset', unit:'mm', value:40, abs:0.02,
+      label:'Maximum offset', unit:'mm', value:40, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The more heavily loaded fastener still has capacity. Add its direct share to the couple force and increase the offset until that sum reaches the limit.",
+        above:"The upper fastener would carry too much. Subtract its direct share from the limit and use the full spacing between the fasteners to recover the allowable moment."
+      },
       slips:[
         {value:100,feedback:'That allocates the entire fastener limit to the couple, leaving no reserve for the direct share.'},
         {value:20,feedback:'The couple arm is the separation between the fasteners, twice the radius to either fastener.'},

@@ -33,7 +33,7 @@ export default {
       solution:[
         {text:'Convert clock cycles to counter ticks.',math:String.raw`f_t=48\,000\,000/12=4\,000\,000\ \mathrm{Hz}`},
         {text:'A 2.5 kHz restart period lasts 400 μs. At four ticks per microsecond, that permits 1600 timer states. Count state zero as one of them, just as a short timer visiting 0, 1, 2 would spend three ticks per cycle.'},
-        {text:'Allow one interval per displayed state.',math:String.raw`\mathrm{TOP}+1=4\,000\,000/2500=1600`},
+        {text:'Allow one interval per displayed state.',math:String.raw`\mathrm{TOP}+1=4\,000\,000/2500=1600,\qquad\mathrm{TOP}=1599`},
       ],
       check:'The divided tick lasts 0.25 microseconds and 1600 intervals last 400 microseconds.',
     },{count:['code','register value','TOP']})},
@@ -113,7 +113,7 @@ export default {
       hint:'Average the complete motor equation over one period. The net change in periodic current vanishes.',
       solution:[
         {text:'The motor requires a mean terminal voltage of 12 V.',math:String.raw`\bar v=9+1.5(2)=12\ \mathrm V`},
-        {text:'Average the two signed bridge states.',math:String.raw`24D-24(1-D)=12,\qquad D=0.75`},
+        {text:'Average the two signed bridge states.',math:String.raw`24D-24(1-D)=12,\qquad D=0.75=75\%`},
       ],
       check:'A 75% positive interval contributes 18 V and the negative interval subtracts 6 V.',
     }},
@@ -153,7 +153,11 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'A one-way link runs at 250 000 bits/s. Each report contains 19 payload bytes and 5 framing bytes. Each byte consumes 10 wire bits. Reports share the link with other traffic and may occupy at most 60% of wire time. What is the smallest recurring report period that meets this limit? Ignore gaps and scheduling jitter.',
-      label:'Minimum period', unit:'ms', value:1.6, abs:0.001,
+      label:'Minimum period', unit:'ms', value:1.6, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"The reports would need more than their share of the link. Divide the wire time of a complete framed report by your proposed period.",
+        above:"That period leaves part of the permitted wire time unused. Shorten it until the full report, including framing, occupies the allowed fraction."
+      },
       slips:[
         {value:0.96,feedback:'This is wire duration at continuous use. Reserve the unallocated portion of each period.'},
         {value:190/.6/250,feedback:'Framing bytes occupy the same wire time as payload.'},

@@ -10,6 +10,10 @@ export default {
       prompt:'An ideal straight bore axis has the given offsets from its basic line at depth z into a plate. Position is controlled by a cylindrical zone of diameter 0.200 mm regardless of feature size. The plate starts at z = 0. The thickness can be set in increments of 0.001 mm. What is the greatest setting that keeps the axis inside the zone at every depth? The bore’s size already passes. Use the numerical depths and offsets in millimeters.',
       math:String.raw`\Delta x=0.030+0.002z,\qquad \Delta y=0.040`,
       label:'Maximum allowable depth', unit:'mm', value:30.825, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Check the radial offset at both ends of a slightly thicker plate. A straight axis between two points in the cylindrical zone stays in the zone.",
+        above:"The exit point falls outside the radial allowance. Compare both offset components together against half the zone diameter and choose the last passing depth."
+      },
       slips:[
         {value:30.826,feedback:'That rounds the boundary to the nearest increment. Substitute your value into the squared radius and compare it with 0.010000 mm².'},
         {value:35,feedback:'This spends the full radial allowance on x. The nonzero y displacement already uses some of the available radius.'},
@@ -60,7 +64,11 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A thin rectangular operating handle rotates in a plane about its center. The half-length is 40 mm and the half-width is 30 mm. The long axis sweeps from horizontal to vertical through positive angles. A fixed vertical barrier spans the whole height at x = 52 mm measured from the pivot. Find the smallest horizontal clearance over the complete 0° to 90° motion. Ignore all other parts.',
-      label:'Minimum swept gap', unit:'mm', value:2, abs:0.003,
+      label:'Minimum swept gap', unit:'mm', value:2, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This gap would require a point beyond the corner radius. Compute that radius from the two perpendicular half-dimensions.",
+        above:"Check the intermediate pose where a corner lies directly to the right of the pivot. Its horizontal reach exceeds both end-pose projections."
+      },
       slips:[
         {value:12,feedback:'This is the clearance in the horizontal starting pose. Check when a corner points most directly toward the wall.'},
         {value:22,feedback:'This is the clearance in the vertical final pose. The rectangular corner can extend farther at an intermediate angle.'},
@@ -126,6 +134,10 @@ export default {
       kind:'number',
       prompt:'An inspection chain measures a distance from the face against a stop. The known measurement model is indicated value = true value + fixed bias + remaining error. The indication is 15.028 mm. A reference artifact establishes a +0.012 mm bias in the same setup. The remaining error has a hard bound of ±0.005 mm including the uncertainty of that correction. Find the largest true distance compatible with the reading.',
       label:'Largest true distance', unit:'mm', value:15.021, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The remaining error can be negative. Subtract the known bias first, then choose the sign that makes the true distance largest.",
+        above:"This distance would require an error beyond the documented bound. The known positive bias makes the indication larger than the corrected distance."
+      },
       slips:[
         {value:15.045,feedback:'This adds a positive readout bias to the reported value. An instrument that reads high needs a subtraction.'},
         {value:15.016,feedback:'This is the bias-corrected center. The unknown remaining error can still move the true value upward.'},
@@ -140,7 +152,11 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'A transverse section through the constant part of a hollow round boss shows an outer circle of diameter 36 mm and an interior polished bore of diameter 20 mm. The bore center lies 3 mm to the right and 4 mm above the outer-circle center. Find the least remaining material thickness between the circles. Use ideal circles and ignore all end features.',
-      label:'Minimum wall', unit:'mm', value:3, abs:0.004,
+      label:'Minimum wall', unit:'mm', value:3, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This wall would require more bore offset than the two perpendicular center shifts produce. Combine them by the distance formula before subtracting from the centered thickness.",
+        above:"Follow the line from the outer center through the bore center. The bore reaches its own radius plus the center separation along that line."
+      },
       slips:[
         {value:8,feedback:'This is the centered wall thickness. The offset brings the bore closer to one side.'},
         {value:1,feedback:'The two offset components are perpendicular. Use the distance formula to combine them.'},
@@ -174,6 +190,10 @@ export default {
       kind:'number',unitWords:'v1',
       prompt:'An external dimension H is the sum of three separately made lengths. The assembly target is 100.00 ± 0.20 mm. The first two lengths are 20.00 ± 0.035 and 30.00 ± 0.055 mm. The third has nominal 50.04 mm with a symmetric ±t tolerance. What is the greatest t that guarantees the assembly target in all independent combinations? Give micrometers.',
       label:'Maximum symmetric half-tolerance', unit:'μm', value:70, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"There is still room for a wider tolerance. Compute the distances from the nominal stack to both assembly limits before allocating the remaining margin.",
+        above:"The nominal stack already sits above center. Assemble all three upper limits together to test for an oversized part."
+      },
       slips:[
         {value:110,feedback:'This allocates the remaining half-width as if the nominal sum were centered. The stack is already 0.04 mm high.'},
         {value:140,feedback:'This is the entire permitted tolerance width. The question asks for the ± value on the third length.'},
@@ -255,6 +275,10 @@ export default {
       kind:'number',
       prompt:'A guided slide carries a straight insertion pin. Before engagement, the full pin and an axial driver must fit between the bore entrance and a parallel wall. Their aligned lengths are 42.0 ± 0.2 mm and 15.0 ± 0.4 mm. They sit end to end during insertion. A bracket projecting from the wall occupies 3.0 ± 0.3 mm of that space. Maintain at least 1.50 mm additional axial clearance. Find the smallest actual wall-to-entrance distance guaranteeing this motion. No tilting, overlap or compression is possible.',
       label:'Minimum actual access distance', unit:'mm', value:62.4, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Line up the longest pin and driver with the largest bracket projection. The remaining opening falls short of the required extra clearance.",
+        above:"More room is available than the motion requires. Add just the maximum occupied lengths and the specified free space to find the minimum opening."
+      },
       slips:[
         {value:61.5,feedback:'This adds the nominal stack and clearance. All three lengths can reach their upper limits.'},
         {value:59.1,feedback:'This allows the driver and pin but omits the wall bracket projection.'},
@@ -270,6 +294,10 @@ export default {
       kind:'number',unitWords:'v1',
       prompt:'A pin at 20 °C has maximum diameter 20.000 mm, and its mating bore has minimum diameter 20.030 mm. The bore remains at 20 °C. The pin expands freely at a constant linear coefficient of 12 × 10⁻⁶ per kelvin. At least 0.010 mm diametral clearance must remain. An ideal controller holds the pin at its set temperature in steps of 0.1 °C. What is the highest setting that meets the requirement?',
       label:'Maximum pin temperature', unit:'°C', value:103.3, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"Convert the allowable increase in pin diameter to a temperature rise. Add the reference temperature, then find the last passing controller setting.",
+        above:"Check the controller grid as well as the clearance. The next setting above the continuous temperature bound closes too much of the gap."
+      },
       slips:[
         {value:103.4,feedback:'This uses the first setting above the threshold. Calculate the diameter growth at that temperature and compare it with the available 0.020 mm.'},
         {value:.020/(20*12e-6),feedback:'This is the allowable temperature rise. The requested reading starts from 20 °C.'},
@@ -321,6 +349,10 @@ export default {
       kind:'number',
       prompt:'A fixture uses a single replacement key for all base variants. At reference temperature the narrowest slot is 18.060 mm and the widest is 18.120 mm. The key will be specified at nominal width W with a symmetric ±0.010 mm manufacturing tolerance. During use each slot remains at its reference width and the key may grow by any amount from 0 to 0.020 mm. Total transverse clearance must always be at least 0.030 mm and at most 0.140 mm. Find the largest feasible nominal W. Ignore angular and form errors.',
       label:'Largest common key width', unit:'mm', value:18, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"The narrow slot limits the largest key. Check that end with maximum growth, then test the cold, narrowest key for excess play in the wide slot.",
+        above:"The hot key at its upper manufacturing limit leaves too little clearance in the narrow slot. Count thermal growth and the width tolerance together."
+      },
       slips:[
         {value:18.02,feedback:'At this width the reference fit covers the lower clearance, but key growth can consume part of that margin.'},
         {value:17.99,feedback:'This is the smallest feasible nominal width from the maximum-clearance requirement. The requested limit is the other end of the range.'},

@@ -49,9 +49,9 @@ export default {
       hint:'Set corrected stress equal to the specified illustrative limit, retaining wire and coil diameters in their distinct roles.',
       solution:[
         {text:'The stress coefficient is proportional to mean coil diameter and inversely proportional to the cube of wire diameter.',math:String.raw`F_{\max}=\frac{\tau_{\lim}\pi d^3}{8KD}`},
-        {text:'Use N/mm² for MPa and millimeters throughout.',math:String.raw`F_{\max}=\frac{520\pi(4.0)^3}{8(1.16)(36)}=312.96\ \mathrm N`},
+        {text:'Use N/mm² for MPa and millimeters throughout.',math:String.raw`F_{\max}=\frac{520\pi(4.0)^3}{8(1.16)(36)}\approx 312.96\ \mathrm N`},
       ],
-      check:'The corresponding nominal stress is 520/1.16 MPa. A complete spring review would also consider fatigue, seating and available travel.',
+      check:'Compare proposed loads with the unrounded limit. At a resolution of 0.01 N, 312.95 N passes this stress check and 312.96 N just exceeds 520 MPa. Fatigue, seating and travel require separate checks.',
     }},
     {week:'04',task:{
       kind:'choice',
@@ -81,9 +81,9 @@ export default {
       hint:'Find the smallest delivered torque and largest conversion factor in the preload expression.',
       solution:[
         {text:'The lowest modeled preload at setpoint S uses 0.95S and K = 0.20.',math:String.raw`F_{\min}=0.95S/(0.20\cdot0.010)`},
-        {text:'Impose the lower preload requirement and solve for the limiting setpoint.',math:String.raw`S_{\min}=8000(0.20)(0.010)/0.95=16.842\ \mathrm{N\,m}`},
+        {text:'Impose the lower preload requirement and solve for the limiting setpoint.',math:String.raw`S_{\min}=8000(0.20)(0.010)/0.95\approx 16.842\ \mathrm{N\,m}`},
       ],
-      check:'At this setpoint the largest modeled preload is about 11.05 kN. A separate upper limit is needed before the setting can be assessed for use.',
+      check:'Use 16/0.95 N·m for the comparison. A setting of 16.842 N·m gives only 7999.95 N in the limiting case. On a 0.001 N·m grid the first qualifying setting would be 16.843 N·m. A separate upper preload check is still needed.',
     }},
     {week:'06',task:{
       kind:'choice',
@@ -171,6 +171,10 @@ export default {
       kind:'number',
       prompt:'A return spring has free length 75 mm, solid height 39 mm and rate 6.0 N/mm. A mechanism compresses it a further 14 mm from its installed rest length. The design requires at least 4 mm of remaining clearance to solid at full stroke and at least 60 N at rest. If the installation length is centered halfway within the feasible interval, what largest symmetric length tolerance preserves both requirements?',
       label:'Symmetric half-tolerance', unit:'mm', value:4, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"Determine the shortest permitted installation from clearance at full stroke and the longest from preload at rest. Use half the distance between them.",
+        above:"A wider tolerance reaches beyond the feasible interval. Check solid clearance at the short end and spring force at the long end."
+      },
       slips:[
         {value:8,feedback:'The feasible interval is eight millimeters wide. A symmetric ± tolerance is the half-width.'},
         {value:2,feedback:'The full-stroke clearance is already included in the lower length bound. Use the full remaining feasible interval.'},

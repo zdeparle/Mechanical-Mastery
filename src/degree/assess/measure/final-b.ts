@@ -86,11 +86,11 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A load sensor has separate calibrations for increasing and decreasing force, as shown in millivolts and kilonewtons. After a sustained unload from 8 kN, it reads 9.80 mV. The motion is still decreasing monotonically. A recorder used the increasing branch. Find the signed correction to the recorder’s force, defined as the decreasing-branch estimate minus the recorder estimate.',
+      prompt:'A load sensor has separate calibrations for increasing and decreasing force, as shown in millivolts and kilonewtons. After a sustained unload from 8 kN, it reads 9.80 mV. The force is still decreasing. A recorder used the increasing branch. Find the signed correction to the recorder’s force, defined as the decreasing-branch estimate minus the recorder estimate.',
       math:String.raw`V_{\uparrow}=0.20+2.00F,\qquad V_{\downarrow}=0.44+1.95F`,
       label:'Signed correction', unit:'kN', value:0, abs:0.0002,
       slips:[
-        {value:0.12,feedback:'Correcting only the difference in offset omits the different slope of the unloading branch.'},
+        {value:0.12,feedback:'The intercept difference divided by the loading slope has magnitude 0.12 kN. Correcting for that shift alone would give −0.12 kN. The slopes differ too. Invert both curves at 9.80 mV.'},
         {value:4.8,feedback:'This is the force estimate. The requested quantity is the difference between the two estimates.'},
       ],
       hint:'Invert both calibration lines at the same recorded voltage and compare the inferred forces.',
@@ -182,7 +182,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'Two vertical reaction cells 0.60 m apart fully support a platform. After taring, one downward force is applied between them at a variable position. Neglect other loads. Which reduction gives force and distance from the left cell?',
+      prompt:'Two vertical reaction cells 0.60 m apart fully support a platform. After taring, a single downward force acts between the cells. Record the reactions at static equilibrium at each load position. Neglect other loads. Which reduction gives force and distance from the left cell?',
       correct:2,
       options:[
         {text:'Double the higher reading and locate the load over that cell.',feedback:'The more heavily loaded cell can carry less than the full force. Doubling it overestimates an off-center load.'},

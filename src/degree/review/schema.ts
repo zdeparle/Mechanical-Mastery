@@ -1,3 +1,5 @@
+import type {Passage} from '../books/editions'
+
 export type Note={
   week:string
   title:string
@@ -15,6 +17,7 @@ export type Review={
 }
 
 export type Reference={
+  passage:Pick<Passage,'book'|'section'|'page'|'end'>
   lesson:string
   title:string
   url:string

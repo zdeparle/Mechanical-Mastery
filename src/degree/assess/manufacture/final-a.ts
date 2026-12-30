@@ -42,7 +42,7 @@ export default {
       prompt:'In an idealized bonded bracket, two equal adhesive strips share a centered in-plane force of 12.0 kN equally. Each strip is 18 mm wide. Two end zones totaling 8 mm per strip are excluded from effective bonded length. The supplied permissible uniform average shear for this classroom calculation is 5.0 MPa. Find the minimum physical length of each strip. Ignore peel and edge concentrations in this model.',
       label:'Minimum strip length', unit:'mm', value:6000/(18*5)+8, abs:0.01,
       slips:[
-        {value:6000/(18*5),feedback:'The effective length excludes the two end zones. Add their combined length to the physical dimension.'},
+        {value:6000/(18*5),feedback:'That is the effective bonded length. Add the 8 mm of excluded end zones to recover the physical strip length.'},
         {value:12000/(18*5)+8,feedback:'Under the stated symmetry each strip carries half the total force.'},
       ],
       hint:'Find the required effective area per strip before accounting for unusable ends.',
@@ -88,7 +88,11 @@ export default {
     {week:'12',task:{
       kind:'number',unitWords:'v1',
       prompt:'For a stable process producing normally distributed dimensions, specification limits are 49.85 and 50.15 mm. Within-subgroup standard deviation is 0.025 mm. Assume it stays fixed. How far may the process mean move in either direction from 50.00 mm while keeping Cpk at least 1.40? Report the magnitude in micrometers.',
-      label:'Maximum mean offset', unit:'μm', value:45, abs:0.02,
+      label:'Maximum mean offset', unit:'μm', value:45, abs:0, context:'length limit',
+      limitFeedback:{
+        below:"This offset leaves more than the required margin to the nearer limit. Move the mean farther until that margin sets the minimum capability index.",
+        above:"The nearer limit lacks the required clearance. Subtract the offset from half the tolerance span and check the resulting capability index."
+      },
       slips:[
         {value:105,feedback:'That is the required distance to the nearer specification limit. The question asks for the remaining room for mean offset.'},
         {value:150,feedback:'A mean at a specification limit gives zero capability to that side. Reserve the required dispersion margin.'},
@@ -104,7 +108,11 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A feed reservoir initially contains 1.80 kg of liquid. In the supplied mass model, only 65% of this amount can reach the casting before the path closes. The freezing region requires additional feed equal to 4.5% of its own initial mass. Neglect all other sources. What is the largest region mass supportable by this budget?',
-      label:'Maximum region mass', unit:'kg', value:26, abs:0.02,
+      label:'Maximum region mass', unit:'kg', value:26, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This region would leave some reachable liquid unused. Increase its mass until the feed demand equals the usable part of the reservoir.",
+        above:"The region demands more feed than can reach it. Apply the usable fraction to the reservoir and the feed fraction to the region, then compare the two masses."
+      },
       slips:[
         {value:40,feedback:'The full reservoir is not transferable before the feed path closes. Use its deliverable fraction.'},
         {value:14,feedback:'This corresponds to the fraction trapped in the reservoir. Use the 65% available for feeding.'},

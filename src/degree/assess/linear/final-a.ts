@@ -17,7 +17,7 @@ export default {
       hint:'Find a vector perpendicular to both feasible directions. All feasible displacements have zero component along it.',
       solution:[
         {text:'A normal is n = (1, −1, 1). The attainable set is a plane through the origin.',math:String.raw`n^Tu=n^Tv=0,\qquad \|n\|=\sqrt3`},
-        {text:'The unavoidable distance is the magnitude of the normal projection.',math:String.raw`d=\frac{|n^Tb|}{\|n\|}=\frac6{\sqrt3}=2\sqrt3\ \mathrm{mm}`},
+        {text:'The unavoidable distance is the magnitude of the normal projection.',math:String.raw`d=\frac{|n^Tb|}{\|n\|}=\frac6{\sqrt3}=2\sqrt3\ \mathrm{mm}\approx 3.4641\,\mathrm{mm}`},
       ],
       check:'The nearest point is 2u = (2, 2, 0) mm. Subtracting it leaves (2, −2, 2) mm perpendicular to both columns.',
     }},
@@ -238,7 +238,7 @@ export default {
       solution:[
         {text:'The fitted vector is in the span of Q. At the minimum the residual is perpendicular to that span. Multiplying by the transpose of Q collapses the fit to a triangular system.',math:String.raw`Q^T(b-QRx)=0,\quad Q^TQ=I\quad\Rightarrow\quad Rx=Q^Tb`},
         {text:'The transformed observation uses the dot product with each normalized column.',math:String.raw`Q^Tb=(2/\sqrt2,\ 16/\sqrt6)^T`},
-        {text:'The last row gives x₂. The first row then determines x₁.',math:String.raw`x_2=16/6=8/3,\qquad x_1+x_2=1\quad\Rightarrow\quad x_1=-5/3`},
+        {text:'The last row gives x₂. The first row then determines x₁.',math:String.raw`x_2=16/6=8/3,\qquad x_1+x_2=1\quad\Rightarrow\quad x_1=-5/3\approx -1.6667`},
       ],
       check:'The resulting residual is (1, −1, −1)/3. Both columns of Q have zero dot product with it.',
     }},
@@ -287,7 +287,7 @@ export default {
       hint:'Reconstruct the vector before taking its length, or use the Gram matrix of the basis.',
       solution:[
         {text:'Each coefficient multiplies a full basis column.',math:String.raw`v=Bc=2(3,1)^T-(2,4)^T=(4,-2)^T\ \mathrm{mm}`},
-        {text:'Use the ordinary norm of the reconstructed vector.',math:String.raw`\|v\|=\sqrt{4^2+(-2)^2}=\sqrt{20}\ \mathrm{mm}`},
+        {text:'Use the ordinary norm of the reconstructed vector.',math:String.raw`\|v\|=\sqrt{4^2+(-2)^2}=\sqrt{20}\ \mathrm{mm}\approx 4.4721\,\mathrm{mm}`},
       ],
       check:'The Gram matrix BᵀB has rows (10, 10) and (10, 20). Evaluating cᵀBᵀBc gives the same squared length of 20 mm².',
     }},
@@ -321,7 +321,7 @@ export default {
       hint:'Parameterize all exact solutions by the middle entry. Minimize the squared Euclidean norm or require orthogonality to the null direction.',
       solution:[
         {text:'Let x₂ = t. The two constraints give x = (4 − t, t, 2 − t).',math:String.raw`\|x\|^2=(4-t)^2+t^2+(2-t)^2=3(t-2)^2+8`},
-        {text:'At t = 2 the squared norm is smallest.',math:String.raw`x_*=(2,2,0)^T,\qquad\|x_*\|=2\sqrt2`},
+        {text:'At t = 2 the squared norm is smallest.',math:String.raw`x_*=(2,2,0)^T,\qquad\|x_*\|=2\sqrt2\approx 2.8284`},
       ],
       check:'The vector (−1, 1, −1) spans the nullspace. Its dot product with (2, 2, 0) is zero, so any other exact command increases squared norm.',
     }},

@@ -323,7 +323,11 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'An acceptance rule requires physical tracking error magnitude at most 0.45 mm throughout a steady segment. Samples include both endpoints and are evenly spaced. The largest recorded absolute error is 0.32 mm. Each reading has bounded error ±0.040 mm. Independent analysis gives |de/dt| ≤ 6.0 mm/s for true tracking error throughout. Using the nearest-sample bound, find the largest uniform sample interval that certifies the requirement.',
-      label:'Maximum interval', unit:'ms', value:30, abs:0.01,
+      label:'Maximum interval', unit:'ms', value:30, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:"This spacing leaves a margin. Let the error grow at its rate bound from a sample to the midpoint. Find the spacing that uses the full allowance.",
+        above:"This spacing cannot certify the entire gap. Add measurement uncertainty to the worst reading, then allow for error growth from the nearest sample to the midpoint."
+      },
       slips:[
         {value:15,feedback:'Every point lies within half the sample interval of a measured endpoint. A full interval would be needed for a past-sample-only bound.'},
         {value:1000*2*(.45-.32)/6,feedback:'Reserve the reading error before allocating the remaining margin to intersample motion.'},
