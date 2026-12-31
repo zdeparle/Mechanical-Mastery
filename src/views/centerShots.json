@@ -1,0 +1,302 @@
+[
+  {
+    "key": "first-wide",
+    "src": "/covers/take-first-wide-917809917e88.webp",
+    "width": 2331,
+    "height": 900,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": false,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 3.1249999999999996,
+    "cut": [
+      0.5,
+      0.6509109892249191
+    ],
+    "hash": "917809917e880e6a891110da6fe4b1d42d33621c4e5b74a6bf5fcf28ce30d752"
+  },
+  {
+    "key": "upright-wide",
+    "src": "/covers/take-upright-wide-0f3018d0e7af.webp",
+    "width": 2331,
+    "height": 900,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": true,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 0.19531249999999997,
+    "cut": [
+      0.5,
+      0.6435962484498784
+    ],
+    "hash": "0f3018d0e7af7c9a8acb00917b61aa8a0d63360ad5b8db150a22328fcc54a90a"
+  },
+  {
+    "key": "comparison-wide",
+    "src": "/covers/take-comparison-wide-3c9113ef812f.webp",
+    "width": 2331,
+    "height": 900,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": true,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": true,
+      "zoom": 0.97
+    },
+    "sag": 0.19531249999999997,
+    "cut": [
+      0.5,
+      0.6435962484498784
+    ],
+    "hash": "3c9113ef812f165ea0fd6e0fe96932ef190ca46170162ca8c7c5a3f651ee806e"
+  },
+  {
+    "key": "reversed-wide",
+    "src": "/covers/take-reversed-wide-ccb567a3ecb5.webp",
+    "width": 2331,
+    "height": 900,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": false,
+      "flip": true,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": true,
+      "zoom": 0.97
+    },
+    "sag": 3.1249999999999996,
+    "cut": [
+      0.5,
+      0.6509109892249191
+    ],
+    "hash": "ccb567a3ecb537b6d2cce4117063604866ddbcf1b2e8799154df090e4a4d65cc"
+  },
+  {
+    "key": "enlarged-wide",
+    "src": "/covers/take-enlarged-wide-f408e0141c77.webp",
+    "width": 2331,
+    "height": 900,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": false,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 10,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 3.1249999999999996,
+    "cut": [
+      0.5,
+      0.6976731185688934
+    ],
+    "hash": "f408e0141c779755066a41f1718db3c918b575d3807058fb37502ea5d99dfe5c"
+  },
+  {
+    "key": "raised-wide",
+    "src": "/covers/take-raised-wide-a1dc35134e87.webp",
+    "width": 2331,
+    "height": 900,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": true,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 10,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 0.19531249999999997,
+    "cut": [
+      0.5,
+      0.6465070745077415
+    ],
+    "hash": "a1dc35134e874d656b335a8db2e8d455ac20eb11ddabf2376fcf307202f95d72"
+  },
+  {
+    "key": "first-narrow",
+    "src": "/covers/take-first-narrow-2c28340fccb9.webp",
+    "width": 1260,
+    "height": 1000,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": false,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 3.1249999999999996,
+    "cut": [
+      0.5,
+      0.5835005907669184
+    ],
+    "hash": "2c28340fccb9d83aabde708dc4628a9721a6a7f57e639531695db0bb625a25a9"
+  },
+  {
+    "key": "upright-narrow",
+    "src": "/covers/take-upright-narrow-c63a65093298.webp",
+    "width": 1260,
+    "height": 1000,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": true,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 0.19531249999999997,
+    "cut": [
+      0.5,
+      0.5796214069613749
+    ],
+    "hash": "c63a65093298db28f4d0984a6bc827a2e6aea2b725706e81761bda00cdf3812b"
+  },
+  {
+    "key": "comparison-narrow",
+    "src": "/covers/take-comparison-narrow-d83f0831fe17.webp",
+    "width": 1260,
+    "height": 1000,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": true,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": true,
+      "zoom": 0.97
+    },
+    "sag": 0.19531249999999997,
+    "cut": [
+      0.5,
+      0.5796214069613749
+    ],
+    "hash": "d83f0831fe171cb51beafaac3535aa76eeb9423f62e5a2576e5d90bdfafbf3d2"
+  },
+  {
+    "key": "reversed-narrow",
+    "src": "/covers/take-reversed-narrow-a9e335b4ce8c.webp",
+    "width": 1260,
+    "height": 1000,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": false,
+      "flip": true,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 1,
+      "neutral": false,
+      "ghost": true,
+      "zoom": 0.97
+    },
+    "sag": 3.1249999999999996,
+    "cut": [
+      0.5,
+      0.5835005907669184
+    ],
+    "hash": "a9e335b4ce8cab1339f2ba8353dbbd73d6a4bf27ac16f39fab626b2cdacc8f07"
+  },
+  {
+    "key": "enlarged-narrow",
+    "src": "/covers/take-enlarged-narrow-b8b6207e2b55.webp",
+    "width": 1260,
+    "height": 1000,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": false,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 10,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 3.1249999999999996,
+    "cut": [
+      0.5,
+      0.6094053913305795
+    ],
+    "hash": "b8b6207e2b55edd701ea1acadb35660e58c21dd60438082f4888b1eedd3e152a"
+  },
+  {
+    "key": "raised-narrow",
+    "src": "/covers/take-raised-narrow-a604a98713b2.webp",
+    "width": 1260,
+    "height": 1000,
+    "pose": {
+      "style": "night",
+      "profile": true,
+      "position": 0.5,
+      "edge": true,
+      "flip": false,
+      "azimuth": 0,
+      "elevation": 4,
+      "magnification": 10,
+      "neutral": false,
+      "ghost": false,
+      "zoom": 0.97
+    },
+    "sag": 0.19531249999999997,
+    "cut": [
+      0.5,
+      0.5812368264530179
+    ],
+    "hash": "a604a98713b253f9183e950c60210800700f18d41e779250a9d9f1ccbe6cd2d4"
+  }
+]

@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {ArrowRight,Copy,Pause,Play,Save} from 'lucide-react'
 import {Link,useRoute,shortDate,readable,safeRoute} from '../core/route'
 import {beamPath,surfaceFor,readingRun,savedRunPath} from '../core/surfaces'
@@ -12,6 +12,7 @@ import type {Rig} from '../rigs'
 import {Action,Back,Fold,Mark,Journal,Tag,saveRun} from '../ui/base'
 import {Inputs,Instrument,ModelNote,TableReadout,useBench,type Bench} from '../ui/rig'
 import {WithLesson} from '../ui/load'
+import {focusWorkshop} from '../ui/workshopFocus'
 import {useAsync} from '../ui/controls'
 
 export function Lab({id,challenge=false}:{id:string,challenge?:boolean}){
@@ -84,6 +85,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
     r.controls.some(c=>v[c.key]!== (reading.values[c.key]??r.defaults[c.key])))
   const [name,setName]=useState(''),[alert,say]=useState('')
   const [inspect,showInspection]=useState(false)
+  const baseline=useRef<HTMLButtonElement>(null)
   const open=(run:SavedRun,replay=false)=>{
     b.apply(run.values,replay?0:typeof run.time==='number'?run.time:1)
     say('Loaded '+run.title)
@@ -137,8 +139,8 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
         <div className="stack">
           <p className="inkline">{result.feedback}</p>
           <div className="actions">
-            <button className="secondary" onClick={()=>b.patch({baseline:v,baselineTitle:name.trim()||'Current setup'})}>{s.baseline?'Replace baseline':'Keep as baseline'}</button>
-            {s.baseline&&<button className="link" onClick={()=>b.patch({baseline:null,baselineTitle:''})}>Clear comparison</button>}
+            <button ref={baseline} className="secondary" onClick={()=>b.patch({baseline:v,baselineTitle:name.trim()||'Current setup'})}>{s.baseline?'Replace baseline':'Keep as baseline'}</button>
+            {s.baseline&&<button className="link" onClick={()=>{b.patch({baseline:null,baselineTitle:''});focusWorkshop(baseline.current)}}>Clear comparison</button>}
           </div>
           {s.baseline&&<div><small>Comparing with {s.baselineTitle} at the same run position</small><p className="caption">{settings(r,s.baseline)}</p></div>}
         </div>

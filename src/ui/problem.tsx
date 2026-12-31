@@ -8,6 +8,8 @@ import {readable,Link} from '../core/route'
 import {wrenchDrawing} from '../rigs/stand'
 import {Plate,accent,ink,mint} from '../rigs/plate'
 import {Canvas,Fold,Slider} from './base'
+import {workshopSources} from './workshopSources'
+import {AnswerFigure} from './answerFigures'
 import './problem.css'
 
 export const statusText=(a:Attempt)=>a.reveal?'Solution shown':a.unsure?'Marked unsure':a.grade.status==='invalid'?'Incomplete entry':a.grade.status==='unanswered'?'Unanswered':a.grade.status==='partial'?'Partly correct':a.grade.correct?a.confidence==='guess'?'Correct guess':'Correct':'Incorrect'
@@ -37,13 +39,18 @@ export function EvidenceFigure({figure:f,after=false}:{figure?:Figure,after?:boo
     <tbody>{lines.map((row,i)=><tr key={i}>{row.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>
   </table></div></figure>
 }
-function Quantity({field:f,value,set,label,problem}:{field:Field,value:string,set:(s:string)=>void,label?:string,problem?:string}){
-  const id=useId()
-  return <label className="field">{label??f.label}{f.unit?' ('+f.unit+')':''}
-    {problem&&<small className="oxide" id={id}>{problem}</small>}
-    <input aria-invalid={problem?true:undefined} aria-describedby={problem?id:undefined} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={value} onChange={e=>set(e.currentTarget.value)} placeholder={f.unit?'Value or value with unit':'Enter a value'}/>
-    <small>Tolerance ±{f.abs} {f.unit}{f.rel?' or '+readable(f.rel*100,5)+'%, whichever is larger':''}</small>
-  </label>
+function Tolerance({field:f,id}:{field:Field,id:string}){
+  return <small id={id}>Tolerance ±{f.abs} {f.unit}{f.rel?' or '+readable(f.rel*100,5)+'%, whichever is larger':''}</small>
+}
+function Quantity({field:f,value,set,label,problem,station}:{field:Field,value:string,set:(s:string)=>void,label?:string,problem?:string,station?:{x:number,note:string}}){
+  const id=useId(),note=station?.note??id+'-tolerance',error=problem?id+'-error':undefined
+  const name=(label??f.label)+(f.unit?' ('+f.unit+')':'')
+  return <div className="field">
+    <label htmlFor={id}>{station?<><span aria-hidden="true">{station.x}</span><span className="sr">{name}</span></>:name}</label>
+    {problem&&<small className="oxide" role="alert" id={error}>{problem}</small>}
+    <input id={id} aria-invalid={error?true:undefined} aria-describedby={error?error+' '+note:note} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={value} onChange={e=>set(e.currentTarget.value)} placeholder={station?'Value':f.unit?'Value or value with unit':'Enter a value'}/>
+    {!station&&<Tolerance field={f} id={note}/>}
+  </div>
 }
 export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:(a:Answer)=>void,issues?:EntryIssue[]}){
   const issue=(i:number)=>issues.find(r=>r.index===i)?.message
@@ -54,9 +61,13 @@ export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:
   }
   if(m.kind==='number')return <Quantity problem={issue(0)} field={m.field} value={String(value)} set={set}/>
   if(m.kind==='vector')return <div className="stack">{m.fields.map((f,i)=><Quantity key={i} problem={issue(i)} field={f} value={list[i]??''} set={s=>update(m.fields.length,i,s)}/>)}</div>
-  if(m.kind==='sketch')return <fieldset className="stack">
-    <legend>Sketch by sampling {m.field.label.toLowerCase()} at each position.</legend>
-    {m.xs.map((x,i)=><Quantity key={i} problem={issue(i)} field={m.field} label={m.xLabel+' = '+x+' · '+m.field.label} value={list[i]??''} set={s=>update(m.xs.length,i,s)}/>)}
+  if(m.kind==='sketch')return <fieldset className="stack-tight sample-entry">
+    <legend>Enter a value at each mark to draw your sketch.</legend>
+    <div className="sample-head" aria-hidden="true"><span>{m.xLabel}</span><span>{m.field.label} {m.field.unit?'('+m.field.unit+')':''}</span></div>
+    {m.xs.map((x,i)=><Quantity key={i} problem={issue(i)} field={m.field} station={{x,note:group}}
+      label={m.xLabel+' = '+x+' · '+m.field.label} value={list[i]??''} set={s=>update(m.xs.length,i,s)}/>)}
+    <Tolerance field={m.field} id={group}/>
+    <AnswerFigure item={m} value={value}/>
   </fieldset>
   if(m.kind==='design'){
     const current=list.length?list:m.controls.map(c=>String(c.initial))
@@ -77,7 +88,7 @@ export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:
           </div>
           <div id={id} className="stack-tight">
             <small>{active!==undefined&&<strong>{readable(active,8)} {c.unit} · </strong>}Range {c.min}–{c.max} {c.unit} in steps of {c.step} {c.unit}</small>
-            {active===undefined&&<small className="oxide">{issue(i)??'Check the value and units.'} The slider shows its starting position. Your entry is saved. Edit it or move the slider.</small>}
+            {active===undefined&&<small className="oxide" role={issue(i)?'alert':undefined}>{issue(i)??'Check the value and units.'} The slider shows its starting position. Your entry is saved. Edit it or move the slider.</small>}
           </div>
         </div>
       })}
@@ -86,39 +97,42 @@ export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:
         <dl className="ledger">{values.map((m,i)=><div key={i}><dt>{m.label}</dt><dd>{readable(m.value,6)} {m.unit}</dd></div>)}</dl>
         {!values.length&&<p>Check your setting against the allowed increments.</p>}
       </div>
-      {!list.length&&<button type="button" className="link" onClick={()=>set(current)}>Use these starting values</button>}
+      {!list.length&&<>
+        {issue(0)&&<small className="oxide" role="alert" id={group}>{issue(0)}</small>}
+        <button type="button" className="link" aria-describedby={issue(0)?group:undefined} onClick={()=>set(current)}>Use these starting values</button>
+      </>}
     </div>
   }
   if(m.kind==='order'||m.kind==='match'){
     const labels='left' in m?m.left:m.choices.map((_,i)=>'Step '+(i+1))
     return <fieldset className="stack"><legend>{m.kind==='order'?'Put each step in its place.':'Use each answer once.'}</legend>
-      {labels.map((s,i)=><label key={i} className="field">{s}
-        <select aria-invalid={issue(i)?true:undefined} aria-describedby={issue(i)?group+i:undefined} value={list[i]??''} onChange={e=>update(labels.length,i,e.target.value)}>
+      {labels.map((s,i)=><div key={i} className="field"><label htmlFor={group+'-pick-'+i}>{s}</label>
+        <select id={group+'-pick-'+i} aria-invalid={issue(i)?true:undefined} aria-describedby={issue(i)?group+i:undefined} value={list[i]??''} onChange={e=>update(labels.length,i,e.target.value)}>
           <option value="">Choose…</option>{m.choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}
         </select>
-        {issue(i)&&<small className="oxide" id={group+i}>{issue(i)}</small>}
+        {issue(i)&&<small className="oxide" role="alert" id={group+i}>{issue(i)}</small>}
         {list[i]&&<small>{m.choices.find(c=>c.id===list[i])?.label}</small>}
-      </label>)}
+      </div>)}
     </fieldset>
   }
   const single=m.kind==='single'
   return <fieldset>
     <legend className="caption step-note">{single?'Choose one.':m.kind==='fbd'?'Isolate the '+m.body+'. Include each external force once.':'Select all that apply.'}</legend>
-    <div className="choices">{m.choices.map(c=><label key={c.id}>
-      <input type={single?'radio':'checkbox'} name={group} value={c.id} checked={single?value===c.id:list.includes(c.id)} onChange={e=>set(single?c.id:e.target.checked?[...list,c.id]:list.filter(x=>x!==c.id))}/>
-      <span>{c.label}</span>
+    {issue(0)&&<small className="oxide" role="alert" id={group}>{issue(0)}</small>}
+    <div className="choices">{m.choices.map((c,i)=><label key={c.id}>
+      <input type={single?'radio':'checkbox'} aria-invalid={issue(i)?true:undefined} aria-describedby={issue(i)?group:undefined} name={group} value={c.id} checked={single?value===c.id:list.includes(c.id)} onChange={e=>set(single?c.id:e.target.checked?[...list,c.id]:list.filter(x=>x!==c.id))}/>
+      <span>{m.kind==='fbd'&&<span className="force-index" aria-hidden="true">{i+1} </span>}{c.label}</span>
     </label>)}</div>
-    {m.kind==='fbd'&&<div className="sheet stack-tight"><strong>Forces on {m.body}</strong>
-      <small role="status">{list.length} {list.length===1?'force selected':'forces selected'}</small>
-      {list.length?m.choices.filter(c=>list.includes(c.id)).map(c=><span key={c.id}>{c.label}</span>):<small>No forces placed.</small>}
-    </div>}
+    {m.kind==='fbd'&&(list.length?<AnswerFigure item={m} value={value}/>:<small className="force-note">Select a force to draw its arrow.</small>)}
   </fieldset>
 }
 export function Solution({item:m}:{item:Item}){
-  return <div className="stack-tight">
+  const title=workshopSources.get(m.source)
+  return <div className="stack-tight break-word">
     <p><strong>{m.kind==='design'?'One design that works':'Worked answer'}</strong></p>
     <p>{answerText(m,m.key)}</p>
-    <p>{m.solution}</p><small>{m.source}</small>
+    <p>{m.solution}</p>
+    <small>{title?<a href={m.source} target="_blank" rel="noreferrer">{title}<span className="sr"> (opens in a new tab)</span></a>:m.source}</small>
   </div>
 }
 export function ReviewItem({a,withStem=true}:{a:Attempt,withStem?:boolean}){
@@ -126,6 +140,7 @@ export function ReviewItem({a,withStem=true}:{a:Attempt,withStem?:boolean}){
   return <div className="stack">
     {withStem&&<><p className="lead">{it.stem}</p><p className="caption">{it.assumptions}</p><EvidenceFigure figure={it.figure} after/></>}
     <p><strong>Your answer</strong> · {answerText(it,a.answer)}</p>
+    <AnswerFigure item={it} value={a.answer}/>
     <p className="inkline">{statusText(a)} · {readable(a.grade.score,2)}/1{a.hints||a.try>1||a.reveal?' · supported':''}{a.confidence==='sure'&&!a.grade.correct?' · marked certain':''}</p>
     {!a.grade.correct&&<p>{a.grade.feedback}</p>}
     <Solution item={it}/>

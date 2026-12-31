@@ -122,6 +122,10 @@ Start the film with the observation that the learner can repeat. In the rail les
 
 Keep the lower strip free of dimensions for captions. A missing recording opens the corresponding written scene with the same controls. Following a chapter back to the film should leave the playhead there on reload. Neither a viewing nor a saved clip counts as an independent solution.
 
+A diagram that a learner is still drawing should show precisely the choices made so far. Mark each force with the same number as its control. Leave a gap between unconnected observations. Preserve contradictions until the learner revises them. Keep the graph and the editable table together on a narrow page.
+
+When the carriage is still, use the studio frame for that exact position, orientation, lens and magnification. Reuse its projected measurement point too. Keep the numerical reading tied to the load and section as the displayed bend grows. An unavailable image should reveal the readable drawing and a retry control.
+
 ### Comparing conditions on paper
 
 When the learner predicts a reading, withhold that value from axes, dimension labels, accessible descriptions and printed tables alike. After the check, show the measurements next to the original forecast. A changed design has a second plate with the same datum. In a two-course problem, present the references for each method beside its own solution.

@@ -2,6 +2,14 @@
 
 Each of the 48 lesson IDs resolves through `loadRig` to a pure solver, unit-labelled controls, presets, signed quantities, plot samples, a text description, feedback, references and a statement of model limits. Every fourth lesson has two design briefs with independent feasibility checks, example answers and a written review. The [integrative projects](projects.md) reuse the same force, beam, vibration, thermal and operating-point models.
 
+## Handling a measurement
+
+A typed setting can lie between slider marks. Press Enter to apply a valid edit or Escape to return to the current reading. When the entry is outside the instrument’s range, the live model holds the last usable setting. A reset or preset cancels the unfinished change. The [keyboard checks](../tests/browser/workshop-access.spec.ts) include a rejected entry, a reset, a reversal of motion and a return from an enlarged view.
+
+**Enlarge** opens a separate, pannable sheet. Use the pan buttons, the arrow keys or a touch gesture. **Fit drawing** restores a view of the whole instrument. Closing the sheet returns to the opener. On a narrow screen the expanded drawing uses at least 720 pixels of drawing space.
+
+A local check at 320 pixels with large text and reduced motion covered 48 labs, 156 presets and 157 trials. All 202 invalid numerical entries retained focus and remained in view. The comparison included 199 settings between marks. These are browser measurements with synthetic input.
+
 ## Contract and scope
 
 A playback fraction of 0–1 maps to physical time or to a quasi-static sweep as specified on the model card. A five-second replay can therefore represent a different physical duration. All calculations use raw numbers through grading. Display precision is a separate decision. The entry boundary checks every declared range, selector and discrete count. A missing field uses its authored default. A supplied invalid value raises a range error. Every trace and table is simulated. None claims independent experimental validation.

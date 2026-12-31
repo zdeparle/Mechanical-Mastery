@@ -8,9 +8,15 @@ On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` 
 
 ## Content and code checkpoint · 31 December 2026
 
+The [updated workshop](docs/rigs.md#handling-a-measurement) lets a learner enlarge a drawing, set a value between slider marks, and recover from entering a value outside the instrument’s range. [Answer drawings](docs/bank.md#drawing-an-answer) use only the selected forces and entered values. A review of the 48 workshops covered 384 guided states, 846 numerical comparisons with the solver, and 432 quiz states. The narrow-screen pass covered 24 force and graph layouts in light and dark themes.
+
+The [course reading comparison](docs/performance.md#opening-a-problem-in-webkit--31-december-2026) checked 8,624 positions and sizes in two browser engines. Both slow question paths now open faster under WebKit. The local follow-up covered 35 reader and accessibility checks in three engines with four platform-specific skips.
+
+[The camera’s first measurement](docs/rail.md#holding-a-frame) uses one of twelve frames from the studio at the exact center mark. The reading stays at 3.125 mm when a learner enlarges the displacement. Local browser checks covered the change of view, the keyboard retry after a missing frame, the first repair and the return from a course to the workshop.
+
 The [course return page](src/degree/StudyCover.tsx) shows the book and problem the reader was working on, or the running paper. A switch between a course and the workshop leaves both routes available. The public cover loads smaller plates and face subsets. The phone check now measures when both pictures have decoded.
 
-The [previous hosted preview](docs/preview-history.md) passed the online and account checks. Two automated offline reader tests failed after film publication. The [new offline bundle](scripts/text-edition.ts) puts each film’s chapter times alongside its written edition. Keep [both refresh checks](tests/browser/offline.spec.ts) in the release run.
+An [earlier hosted preview](docs/preview-history.md) passed the online and account checks. Two automated offline reader tests failed after film publication. The [new offline bundle](scripts/text-edition.ts) puts each film’s chapter times alongside its written edition. Keep [both refresh checks](tests/browser/offline.spec.ts) in the release run.
 
 A first visitor can move between the engraving and the dusk render of one motorcycle. The [cover sources](media/covers) include the paired geometry, pen work, night waterfront, gear train, carriage, piston and pump. The returning spread resumes Night shoot at the learner’s own decision. The focused browser run passed 81 checks including keyboard control, a missing image, first visit, returning visit, saved camera position and notebook evidence.
 

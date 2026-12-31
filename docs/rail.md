@@ -2,6 +2,14 @@
 
 These are optional experiments in lesson 06.03. Each starts with a different question about the same bar. They share the camera’s physical model and have separate saved settings. No experiment here adds a test score.
 
+## Holding a frame
+
+At the center mark the first and second exposures can open without waiting for a graphics context. The [studio run](../media/covers/center.ts) records both the image and the projected position of the measurement point. It uses the same beam calculation, lens, lighting and model as a live shot. Six states for each of two aspect ratios cover the usual comparisons. The largest file is 236,038 bytes. The browser requests just the matching view.
+
+[Frame selection](../src/views/firstExposure.ts) requires a stationary carriage exactly 500 mm from A. The orientation, reversal, scale, reference overlay, viewing angles and framing must match. A whole-pixel rounding allowance applies to the viewport alone. Movement, another framing or a different setting uses the live model. Losing the image leaves the engineering drawing and a keyboard retry. Changing the display scale moves the mark on the screen and preserves the measured displacement.
+
+Use `node --import tsx media/covers/center.ts --check` to verify the 12 poses, recorded projections, file sizes and hashes. Omit `--check` to photograph the studio again. Review both frames at each setting after a change. The [narrow-screen test](../tests/browser/filmExposure.spec.ts) switches from the side view to the view through the lens and back, then repeats the measurement with the rail on edge.
+
 ## What the measurements describe
 
 Take a straight, uniform beam. A single 100 N force moves slowly between level supports A and B, 1,000 mm apart. The original support pair is a pin and roller. The third-support experiment changes the contact rules explicitly. Use 200,000 N/mm² for the elastic modulus. Ignore self-weight, local contact deformation, shear distortion, twisting and vibration. The experiments predict bending under these assumptions. A real overhead mounting would also require appropriate strength, stability, joint, fatigue and dynamic checks.

@@ -42,6 +42,12 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .degree.reader{max-width:1330px}
 .reader :is(p,li,label){line-height:1.6}
 .reader .steps-reading,.steps-reading>div{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1em}
+/* Each step already fills a single minmax(0,1fr) column. Its equations
+   scroll within that width. Let WebKit skip the repeated intrinsic-width
+   pass through the nested grids, while still measuring every line's height. */
+@media screen{
+  .reader .steps-reading>div{contain:inline-size}
+}
 .reader .steps-reading p,.reader li,.reader section>p{max-width:68ch;text-wrap:pretty}
 /* Both lines retain their own relation and the author's punctuation. */
 .equation .relation-line{

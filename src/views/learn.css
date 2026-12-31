@@ -25,3 +25,17 @@
 .reading .term-list .ruled-row{display:grid;grid-template-columns:minmax(8rem,.45fr) 1fr;align-items:baseline}
 @media(max-width:850px){.guide .sticky,.learn .controls-info{position:static}.sequence{gap:.22em 1rem}.guide .split{grid-template-columns:100%}}
 @media(max-width:500px){.reading .term-list .ruled-row{grid-template-columns:100%;gap:.25rem}.guide .sequence{display:grid;grid-template-columns:1fr 1fr 1fr}.sequence a{line-height:1.26;gap:.26em;font-size:.79rem}.course-link{gap:.6em}}
+
+.guide .guide-question .choices label:has(:focus-visible){outline:2px solid var(--oxide);outline-offset:2px}
+.guide .guide-question .choices input:focus-visible{outline:0}
+.guide .guide-question .choices label:has(:checked){font-weight:570}
+.guide #calculation-result:empty{display:none}
+.guide :is(#calculation-format,#calculation-result){font-weight:400}
+.guide .field #calculation-entry[aria-invalid=true]{border-color:var(--oxide)}
+[data-read=true] .guide :is(.guide-question .choices,#calculation-entry){font-size:1.1rem}
+[data-read=true] .guide #calculation-format{font-size:.95rem;line-height:1.55}
+.guide .inkline[data-correct=true]{border-left-color:var(--teal)}
+.guide .guide-question .choices label:has(:checked:disabled){background:var(--wash)}
+@media(forced-colors:active){
+  .guide .segmented button[aria-pressed=true],.guide .reading button[aria-pressed=true]{text-decoration:underline .15em;text-underline-offset:.2em}
+}

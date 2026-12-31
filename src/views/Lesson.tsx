@@ -1,4 +1,4 @@
-import {useEffect,useLayoutEffect,useState} from 'react'
+import {useEffect,useLayoutEffect,useState,useRef,useId} from 'react'
 import {ArrowRight,BookOpen} from 'lucide-react'
 import {Link,useRoute,go,readable} from '../core/route'
 import {vault,useSaved} from '../core/vault'
@@ -15,6 +15,7 @@ import {checkStep} from '../course/stepFeedback'
 import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
 import {WithLesson} from '../ui/load'
 import {ConfidenceSelect} from '../ui/controls'
+import {focusWorkshop} from '../ui/workshopFocus'
 import {Instrument,ModelNote,TableReadout,useBench,Inputs,ValueInput} from '../ui/rig'
 import {Preparation} from './Learn'
 import {Reading} from './Reading'
@@ -38,23 +39,39 @@ export const label=(d:Decision,k:string)=>k==='a'?d.right:k==='b'?d.other:k==='?
 export function Pick({data,value,set,predict=false}:{data:Decision,value:PickState,set:(v:PickState)=>void,predict?:boolean}){
   const order=Array.from(data.prompt).reduce((n,c)=>n+c.charCodeAt(0),0)%2?['a','b','?']:['b','a','?']
   const good=value.answer==='a'
-  return <div className="guide-question stack">
+  const [hidden,hide]=useState(false),group=useId()
+  const area=useRef<HTMLDivElement>(null),handoff=useRef(false)
+  useLayoutEffect(()=>{
+    if(!handoff.current)return
+    handoff.current=false
+    focusWorkshop(area.current?.querySelector(value.locked?'[role=status]':'input'))
+  },[value.locked])
+  return <div ref={area} className="guide-question stack">
     <fieldset><legend>{data.prompt}</legend>
       <div className="choices">{order.map(k=><label key={k}>
-        <input name={data.prompt} type="radio" checked={value.answer===k} disabled={value.locked} onChange={()=>set({...value,answer:k})}/>
+        <input name={group} type="radio" checked={value.answer===k} disabled={value.locked} onChange={()=>set({...value,answer:k})}/>
         <span>{label(data,k)}</span>
       </label>)}</div>
     </fieldset>
     {!predict&&<>
-      {!value.locked&&<div className="actions"><button className="secondary" disabled={!value.answer} onClick={()=>set({...value,locked:true,tries:value.tries+1,original:value.original||value.answer})}>Check reasoning</button>
-        {!value.hint&&<button className="link" onClick={()=>set({...value,hint:true})}>A clue</button>}
+      {!value.locked&&<div className="actions"><button className="secondary" disabled={!value.answer} onClick={()=>{
+        handoff.current=true
+        set({...value,locked:true,tries:value.tries+1,original:value.original||value.answer})
+      }}>Check reasoning</button>
+        <button className="link" aria-expanded={value.hint&&!hidden} onClick={()=>value.hint?hide(!hidden):set({...value,hint:true})}>
+          {value.hint&&!hidden?'Hide clue':'A clue'}
+        </button>
       </div>}
-      {value.locked?<div className="stack-tight inkline" role="status">
-        <strong>{good?'That fits.':value.answer==='?'?'Consider the opposite case.':'Try a different case.'}</strong>
-        <p>{good||value.tries>1?data.why:data.clue}</p>
-        {!good&&value.tries<2&&<button className="link" onClick={()=>set({...value,locked:false,answer:'',hint:true})}>Try again</button>}
+      {value.locked?<div className="stack-tight inkline" role="status" tabIndex={-1} data-correct={good} aria-labelledby={group+'-result'} aria-describedby={group+'-reason'}>
+        <strong id={group+'-result'}>{good?'That fits.':value.tries>1?'Compare your choice with the model.':value.answer==='?'?'Start with this clue.':'Check your reasoning.'}</strong>
+        <p id={group+'-reason'}>{good||value.tries>1?data.why:data.clue}</p>
+        {!good&&value.tries<2&&<button className="link" onClick={()=>{
+          handoff.current=true
+          hide(false)
+          set({...value,locked:false,answer:'',hint:true})
+        }}>Try again</button>}
         {!good&&value.tries>1&&<p>{data.right}</p>}
-      </div>:value.hint&&<p className="inkline">{data.clue}</p>}
+      </div>:value.hint&&!hidden&&<p className="inkline" role="status">{data.clue}</p>}
     </>}
   </div>
 }
@@ -75,10 +92,24 @@ export function Terms({guide:g}:{guide:Guide}){
 }
 function Finish({g,s,patch}:{g:Guide,s:StudyPage,patch:(d:Partial<StudyPage>)=>void}){
   const f=g.finish
-  const [error,warn]=useState('')
+  const [error,warn]=useState(''),[hideHint,toggleHint]=useState(false),[hideAnswer,toggleAnswer]=useState(false)
+  const input=useRef<HTMLInputElement>(null),feedback=useRef<HTMLDivElement>(null),handoff=useRef(false)
+  const answer=(s.revealed&&!hideAnswer)||s.correct,hint=s.finishHint&&!hideHint&&!answer
+  const checked=s.solution?checkStep(g,s.finish):null
+  const message=checked?.status==='retry'&&(hint||answer)?'That result falls outside the tolerance. Check the units and each step in your calculation.':checked?.message
+  useLayoutEffect(()=>{
+    if(!handoff.current)return
+    handoff.current=false
+    focusWorkshop(error?input.current:feedback.current)
+  })
   const grade=()=>{
     const result=checkStep(g,s.finish)
-    if(result.status==='invalid'){warn(result.message);return}
+    if(result.status==='invalid'){
+      if(error===result.message)focusWorkshop(input.current)
+      else{handoff.current=true;warn(result.message)}
+      return
+    }
+    handoff.current=true
     warn('')
     patch({correct:result.status==='correct',tries:s.tries+1,solution:true})
     see(g.id,'setup')
@@ -86,20 +117,27 @@ function Finish({g,s,patch}:{g:Guide,s:StudyPage,patch:(d:Partial<StudyPage>)=>v
   return <div className="stack">
     <h3>Finish the calculation</h3>
     <p id="calculation-givens">{f.prompt}</p>
-    <form className="stack" onSubmit={e=>{e.preventDefault();grade()}}>
-      <label className="field">Answer {f.unit?'in '+f.unit:''}<input type="text" maxLength={100} autoComplete="off" aria-invalid={!!error} aria-describedby="calculation-givens calculation-format calculation-result" value={s.finish} onChange={e=>{warn('');patch({finish:e.target.value,solution:false,correct:false})}}/></label>
-      <div className="actions">
-        <button type="submit" className="secondary" disabled={!s.finish.trim()||s.solution}>Check step</button>
-        {!s.finishHint&&<button type="button" className="link" onClick={()=>patch({finishHint:true})}>Hint</button>}
-        {!s.revealed&&<button type="button" className="link" onClick={()=>{patch({revealed:true});see(g.id,'worked')}}>Show solution</button>}
+    <form className="stack" onSubmit={e=>{e.preventDefault();if(!checked&&s.finish.trim())grade()}}>
+      <div className="field">
+        <label htmlFor="calculation-entry">Answer {f.unit?'in '+f.unit:''}</label>
+        <input id="calculation-entry" ref={input} type="text" maxLength={100} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={!!error} aria-describedby="calculation-givens calculation-format calculation-result" value={s.finish} onChange={e=>{warn('');patch({finish:e.target.value,solution:false,correct:false})}}/>
+        <div id="calculation-result" ref={feedback} tabIndex={-1} role={error?'alert':'status'} aria-atomic="true">
+          {error?<p className="oxide">{error}</p>:checked&&<p className="inkline" data-correct={s.correct}>{message}</p>}
+        </div>
+        <small id="calculation-format">{f.unit?'A number alone uses '+f.unit+'. You can also include an equivalent unit.':'Use a decimal ratio or include a percent sign.'} Tolerance ±{f.tolerance}{f.unit?' '+f.unit:''}.</small>
       </div>
-      <small id="calculation-format">{f.unit?'A number alone uses '+f.unit+'. You can also include an equivalent unit.':'Use a decimal ratio or include a percent sign.'} Tolerance ±{f.tolerance}{f.unit?' '+f.unit:''}.</small>
+      {!s.correct&&<div className="actions">
+        {checked?<button type="button" className="secondary" onClick={()=>{focusWorkshop(input.current);input.current?.select()}}>Edit answer</button>:
+          <button type="submit" className="secondary" disabled={!s.finish.trim()}>Check step</button>}
+        {!answer&&<button type="button" className="link" aria-expanded={hint} onClick={()=>s.finishHint?toggleHint(!hideHint):patch({finishHint:true})}>{hint?'Hide hint':'Hint'}</button>}
+        <button type="button" className="link" aria-expanded={answer} onClick={()=>{
+          if(s.revealed)toggleAnswer(!hideAnswer)
+          else{patch({revealed:true});see(g.id,'worked')}
+        }}>{answer?'Hide solution':'Show solution'}</button>
+      </div>}
     </form>
-    <div id="calculation-result" aria-live="polite" aria-atomic="true">
-      {error?<p role="alert">{error}</p>:s.solution&&<p role="status" className="inkline">{s.correct?'That result is within tolerance.':checkStep(g,s.finish).message}</p>}
-    </div>
-    {s.finishHint&&<p className="inkline">{f.hint}</p>}
-    {(s.revealed||s.correct)&&<p className="sheet">{f.solution}</p>}
+    {hint&&<p className="inkline" role="status">{f.hint}</p>}
+    {answer&&<p className="sheet" role={s.correct?undefined:'status'}>{f.solution}</p>}
     <hr/><h3>Choose the setup</h3>
     <Pick data={g.setup} value={s.setup} set={setup=>{patch({setup});if(setup.locked)see(g.id,'setup')}}/>
     <small>These examples are guided. The quiz gives you different problems to try independently.</small>
@@ -155,6 +193,14 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
   const surface=surfaceFor(id,read?new URLSearchParams():query,'lesson')
   const stepLink=(k:Stage)=>k==='quiz'?'/quiz/'+id:surface.guided(k)
   const b=useBench(r,surface.key)
+  const experiment=useRef<HTMLElement>(null),savedPrediction=useRef<HTMLElement>(null)
+  const request=useRef<'controls'|'prediction'|null>(null)
+  useLayoutEffect(()=>{
+    if(request.current==='controls'){
+      focusWorkshop(experiment.current?.querySelector('.inputs > :nth-child(2) :is(input[type=range],select)'))
+    }else if(request.current==='prediction')focusWorkshop(savedPrediction.current)
+    request.current=null
+  },[s.expanded,s.prediction.original])
   const chapter=chapterFor(id)
   const [showOpen,toggle]=useState(false)
   const [caseChoice,keepCase]=useSaved<PickState>('worked:'+id+':1',blank)
@@ -213,9 +259,11 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
       prediction={g&&<>
         <Pick data={g.prediction} value={s.prediction} set={prediction=>patch({prediction})} predict/>
         <ConfidenceSelect value={s.confidence} set={confidence=>patch({confidence})}/>
-        {!s.prediction.original&&<button type="button" className="secondary" disabled={!s.prediction.answer} onClick={()=>
-          patch({prediction:{...s.prediction,original:s.prediction.answer}})
-        }>Keep first prediction</button>}
+        {s.prediction.original?<small ref={savedPrediction} tabIndex={-1} role="status">We kept your first prediction for the reflection.</small>:
+          <button type="button" className="secondary" disabled={!s.prediction.answer} onClick={()=>{
+            request.current='prediction'
+            patch({prediction:{...s.prediction,original:s.prediction.answer}})
+          }}>Keep first prediction</button>}
       </>}
       reason={g&&<Pick data={g.reason} value={s.reason} set={reason=>patch({reason})}/>}
       practice={g&&<Finish g={g} s={s} patch={patch}/>}
@@ -231,11 +279,10 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
       </section>
     </div>:step==='try'?<div className="bench-layout">
       <div><Instrument b={b}/></div>
-      <section className="stack tutor">
+      <section ref={experiment} className="stack tutor">
         <h2>{r.question}</h2><p>{s.expanded?g.investigate:r.instruction}</p>
-        {s.expanded?<Inputs b={b}/>:<>
-          <Inputs b={b} first/><button className="secondary" onClick={()=>patch({expanded:true})}>Show all controls</button>
-        </>}
+        <Inputs b={b} first={!s.expanded}/>
+        {!s.expanded&&<button className="secondary" onClick={()=>{request.current='controls';patch({expanded:true})}}>Show all controls</button>}
         <button className="link" onClick={openLab}>Take this setup to the full lab</button>
         {s.expanded&&<><p>{b.result.feedback}</p>{comparison}</>}
         {next('explain','Keep this reading',()=>{patch({reading:b.result.description});see(id,'investigated')})}

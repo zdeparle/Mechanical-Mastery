@@ -1,10 +1,12 @@
-import {useEffect,useMemo,useState} from 'react'
-import {ArrowDown,ArrowRight,Check,ChevronDown,ChevronsLeft,ChevronsRight,Maximize2,Pause,Play,RotateCcw} from 'lucide-react'
+import {useEffect,useId,useMemo,useState} from 'react'
+import type {ReactNode} from 'react'
+import {ArrowDown,ArrowRight,Check,ChevronDown,ChevronLeft,ChevronRight,ChevronsLeft,ChevronsRight,Maximize2,Pause,Play,RotateCcw} from 'lucide-react'
 import type {Rig,Result,Control,Values,Plot} from '../rigs/types'
 import {drawCamera} from '../rigs/camera'
 import {Link,digits,readable} from '../core/route'
 import {useSaved,usePrefs} from '../core/vault'
-import {Canvas,Fold,Modal,Slider} from './base'
+import {Canvas,Fold,Modal,Slider,useSize} from './base'
+import {panAcross} from './pan'
 import {Equation} from './math'
 import {Select,useTransport} from './controls'
 import './rig.css'
@@ -14,24 +16,28 @@ export const benchKey=(id:string)=>'lab:'+id
 export function freshBench(r:Rig):BenchState{return {values:r.defaults,t:1,view:'machine',baseline:null,baselineTitle:'',explode:0,azimuth:24}}
 export function useBench(r:Rig,key=benchKey(r.id)){
   const [state,set]=useSaved<BenchState>(key,freshBench(r))
-  const [message,warn]=useState('')
+  const [message,warn]=useState(''),[revision,refresh]=useState(0)
   const patch=(delta:Partial<BenchState>)=>set(old=>({...old,...delta}))
   const playback=useTransport(state.t,r.duration,t=>patch({t}),key)
   const values=useMemo(()=>{try{return r.normalize(state.values)}catch{return r.defaults}},[r,state.values])
-  const apply=(next:Values,t=1,more:Partial<BenchState>={})=>{
+  const commit=(next:Values,t:number,more?:Partial<BenchState>)=>{
     try{
       const v=r.normalize(next);r.solve(v,t)
       if(playback.playing)playback.pause()
       patch({values:v,t,...more});warn('')
-    }catch(e){warn(e instanceof Error?e.message:'This combination is outside the model. Try a preset.')}
+      return true
+    }catch(e){warn(e instanceof Error?e.message:'This combination is outside the model. Try a preset.');return false}
   }
-  const change=(key:string,value:number)=>apply({...values,[key]:value},playback.t)
-  const reset=()=>{playback.pause();playback.speed(1);set(freshBench(r));warn('')}
+  const apply=(next:Values,t=1,more?:Partial<BenchState>)=>{
+    if(commit(next,t,more))refresh(n=>n+1)
+  }
+  const change=(key:string,value:number)=>{commit({...values,[key]:value},playback.t)}
+  const reset=()=>{playback.pause();playback.speed(1);set(freshBench(r));warn('');refresh(n=>n+1)}
   const results=useMemo(()=>{
     try{return {result:r.solve(values,playback.t),reference:state.baseline?r.solve(state.baseline,playback.t):null}}
     catch(e){return {result:r.solve(r.defaults),reference:null,problem:e instanceof Error?e.message:'That run is outside the model.'}}
   },[r,values,state.baseline,playback.t])
-  return {rig:r,state,values,patch,playback,apply,change,reset,...results,message:message||results.problem}
+  return {rig:r,state,values,patch,playback,apply,change,reset,revision,...results,message:message||results.problem}
 }
 export type Bench=ReturnType<typeof useBench>
 export function MetricList({result,baseline}:{result:Result,baseline?:Result|null}){
@@ -43,18 +49,18 @@ export function MetricList({result,baseline}:{result:Result,baseline?:Result|nul
     })}
   </dl>
 }
-export function ValueInput({spec,value,change}:{spec:Control,value:number,change:(v:number)=>void}){
+export function ValueInput({spec,value,change,revision}:{spec:Control,value:number,change:(v:number)=>void,revision?:number}){
   if(spec.options)return <label className="field">{spec.label}
     <select value={value} onChange={e=>change(Number(e.target.value))}>
       {spec.options.map((o,i)=><option value={i} key={i}>{o}</option>)}
     </select>
   </label>
-  return <Slider edit label={spec.label} min={spec.min} max={spec.max} step={spec.step} value={value} unit={spec.unit} set={change}/>
+  return <Slider edit label={spec.label} min={spec.min} max={spec.max} step={spec.step} value={value} unit={spec.unit} set={change} workshop={revision===undefined?undefined:{revision,integer:spec.integer}}/>
 }
 export function Inputs({b,first=false,presets=true}:{b:Bench,first?:boolean,presets?:boolean}){
   const {rig:r,values,change,apply,reset}=b
   return <div className="stack inputs">
-    {r.controls.slice(0,first?1:undefined).map(c=><ValueInput key={c.key} spec={c} value={values[c.key]} change={v=>change(c.key,v)}/>)}
+    {r.controls.slice(0,first?1:undefined).map(c=><ValueInput key={c.key} spec={c} value={values[c.key]} revision={b.revision} change={v=>change(c.key,v)}/>)}
     {b.message&&<p role="alert">{b.message} Previous values kept.</p>}
     {!first&&presets&&r.presets.length>0&&<Fold title="Load a preset"><div className="actions">
       {r.presets.map(p=><button key={p.name} className="link" onClick={()=>apply(p.values)}>{p.name}</button>)}
@@ -64,12 +70,40 @@ export function Inputs({b,first=false,presets=true}:{b:Bench,first?:boolean,pres
 }
 export function RigPlayback({b}:{b:Bench}){
   const p=b.playback
+  const replay=p.rate<0?p.t<=.0001:p.t>=.9999
   return <div className="rigplay">
-    <div className="row"><button aria-label={p.playing?'Pause':p.t>=1?'Replay':'Play'} className="icon" onClick={p.toggle}>{p.playing?<Pause size={20}/>:p.t>=1?<RotateCcw size={20}/>:<Play size={20}/>}</button>
+    <div className="row"><button aria-label={p.playing?'Pause':replay?'Replay':'Play'} className="icon" onClick={p.toggle}>{p.playing?<Pause size={20}/>:replay?<RotateCcw size={20}/>:<Play size={20}/>}</button>
     <input type="range" min={0} max={1} step=".001" value={p.t} aria-label="Run position" aria-valuetext={digits(100*p.t,1)+' percent'} onChange={e=>p.seek(e.currentTarget.valueAsNumber)}/>
     <output aria-live="off">{readable(100*p.t,1)}%</output></div>
-    <div className="between"><button className="subtle" onClick={()=>{p.speed(-p.rate);if(!p.playing)p.seek(p.rate>0&&p.t===0?1:p.rate<0&&p.t===1?0:p.t)}}>{p.rate<0?<ChevronsLeft/>:<ChevronsRight/>}{p.rate<0?'Reverse':'Forward'}</button>
+    <div className="between"><button className="subtle" title={p.rate<0?'Switch to forward playback':'Switch to reverse playback'} onClick={()=>{p.speed(-p.rate);if(!p.playing)p.seek(p.rate>0&&p.t===0?1:p.rate<0&&p.t===1?0:p.t)}}>{p.rate<0?<ChevronsLeft/>:<ChevronsRight/>}{p.rate<0?'Reverse':'Forward'}</button>
       <Select label="Playback speed" value={Math.abs(p.rate)} set={v=>p.speed(Math.sign(p.rate)*v)} options={[[.25,'¼×'],[.5,'½×'],[1,'1×']]}/>
+    </div>
+  </div>
+}
+function FigureDetail({children}:{children:ReactNode}){
+  const [ref,{width}]=useSize<HTMLDivElement>()
+  const [fit,toggle]=useState(false),[offset,move]=useState(0)
+  const note=useId()
+  // The dialog loses space to its margin and padding. Give small displays
+  // a true enlarged drawing, plus a quick way to see the whole assembly.
+  const detail=Math.min(864,Math.max(720,Math.round(width*2.68)))
+  const narrow=width>0&&width<detail,pan=narrow&&!fit
+  const shift=(direction:number)=>{
+    if(ref.current)ref.current.scrollBy({left:direction*Math.floor(.72*width)})
+  }
+  return <div className="stack-tight">
+    {narrow&&<div className="between detail-bar">
+      <button className="link" type="button" onClick={()=>{toggle(!fit);move(0)}}>{fit?'Enlarge drawing':'Fit drawing'}</button>
+      {pan&&<div className="row tight">
+        <span id={note} className="sr">Swipe across the drawing or use the left and right arrow keys to pan.</span>
+        <button type="button" className="icon" aria-label="Pan drawing left" aria-disabled={offset<=0} onClick={()=>shift(-1)}><ChevronLeft/></button>
+        <span className="detail-track" aria-hidden="true"><i style={{width:(100*width/detail)+'%',left:(100*offset/detail)+'%'}}/></span>
+        <button type="button" className="icon" aria-label="Pan drawing right" aria-disabled={offset>=detail-width-1} onClick={()=>shift(1)}><ChevronRight/></button>
+      </div>}
+    </div>}
+    <div ref={ref} className="rig-inspection" role="region" aria-label="Figure detail" aria-describedby={pan?note:undefined}
+      tabIndex={pan?0:undefined} onKeyDown={panAcross} onScroll={e=>move(e.currentTarget.scrollLeft)}>
+      <div style={{minWidth:fit?undefined:detail}}>{children}</div>
     </div>
   </div>
 }
@@ -95,14 +129,17 @@ export function Instrument({b,only=false}:{b:Bench,only?:boolean}){
       if(r.id==='06-03'&&view==='machine')drawCamera(c,w,h,{edge:!!v.edge,position:v.position*playback.t,magnification:v.magnification,flip:!!v.flip,explode:s.explode,loupe:false})
       else r.draw(c,w,h,v,playback.t,{reduced:playback.reduced,view,baseline:s.baseline??undefined,explode:s.explode,azimuth:s.azimuth})
     }}/>
-    {!large&&<button className="icon enlarge-rig" aria-label="Enlarge figure" onClick={()=>enlarge(true)}><Maximize2 size={18}/></button>}
   </div>
   return <div className="stack instrument">
     <div>
-      {!only&&<div className="between">
-        <Select<View> label="View" value={table?'readings':view} set={changeView} options={options}/>
-        <span className="caption">Simulation{!table&&r.id==='06-03'?' · sag ×'+v.magnification:''}</span>
-      </div>}
+      <div className="between rig-heading">
+        {!only&&<Select<View> label="View" value={table?'readings':view} set={changeView} options={options}/>}
+        <div className="between">
+          <span className="caption">Simulation{!table&&r.id==='06-03'?' · sag ×'+v.magnification:''}</span>
+          {!table&&<button type="button" className="subtle enlarge-rig" aria-label="Enlarge figure" aria-haspopup="dialog"
+            onClick={e=>{e.currentTarget.focus({preventScroll:true});enlarge(true)}}><Maximize2 size={16}/> Enlarge</button>}
+        </div>
+      </div>
       {!table&&picture}
     </div>
     {result.warning&&<p className="inkline" role="status">{result.warning}</p>}
@@ -114,7 +151,7 @@ export function Instrument({b,only=false}:{b:Bench,only?:boolean}){
       </div>}
       <p>{result.description}</p>
     </>}
-    {large&&<Modal title={r.title} wide close={()=>enlarge(false)}><div className="stack">{picture}<RigPlayback b={b}/><p>{result.description}</p></div></Modal>}
+    {large&&<Modal title={r.title} wide close={()=>enlarge(false)}><div className="stack"><FigureDetail>{picture}</FigureDetail><RigPlayback b={b}/><p>{result.description}</p></div></Modal>}
   </div>
 }
 export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){

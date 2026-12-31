@@ -7,6 +7,8 @@ import {digits,readable} from '../core/route'
 import {lens,type Setup} from '../core/take'
 import {nightFrame} from '../rail/night'
 import {drawCamera} from '../rigs/camera'
+import {firstExposure} from './firstExposure'
+import {centerPose} from './railPose'
 import type {createRailStudio} from '../studio/rail'
 
 type Studio=ReturnType<typeof createRailStudio>
@@ -15,7 +17,46 @@ export function Roof({x,edge=false,label='Viewfinder'}:{x:number,edge?:boolean,l
   return <Canvas label={label+'. At '+digits(x,2)+' m the nearby roof appears '+digits(delta,3)+' mm above the registration line at the target plane.'}
     draw={(c,w,h)=>nightFrame(c,w,h,delta,x,10,false,true)}/>
 }
-function StudioCamera({x,edge,flip,mag,ghost,init}:{x:number,edge:boolean,flip:boolean,mag:number,ghost:boolean,init:boolean}){
+interface CameraView {
+  x:number
+  edge:boolean
+  flip:boolean
+  mag:number
+  ghost:boolean
+  init:boolean
+}
+function describe({init,x,edge,mag}:CameraView){
+  return init?'Side view of the carriage and two supports.':'Camera '+readable(x*1000,1)+' mm from the left support. Sag '+digits(lens(edge,x).sag,3)+' mm. '+(mag===1?'True scale.':'Deflection enlarged '+mag+' times.')
+}
+function Backup(view:CameraView){
+  const {x,edge,flip,ghost,mag,init}=view
+  const text=describe(view)
+  return <div className="drawing-backup surface"><Canvas label={text} draw={(ctx,w,h)=>drawCamera(ctx,w,h,{position:x,edge,flip,ghost,magnification:mag,dots:false,loupe:false})}/><span className="backup-caption">{init?'Drawing mode':text}</span></div>
+}
+function StudioCamera(view:CameraView&{playing:boolean,hidden:boolean}){
+  const [prefs]=usePrefs()
+  const [el,size]=useSize<HTMLDivElement>()
+  const {x,edge,flip,mag,ghost,playing,hidden}=view
+  const [loaded,show]=useState('')
+  const [broken,fail]=useState('')
+  const matched=!playing&&!view.init&&firstExposure(size.width,size.height,x,edge,flip,mag,ghost)
+  const measured=!!size.width&&!!size.height
+  const diagram=prefs.detail==='diagram'
+  return <div ref={el} className="camera-frame" aria-hidden={hidden} style={{visibility:hidden?'hidden':'visible'}}>
+    {measured&&!hidden&&(diagram?<Backup {...view}/>:matched&&broken===matched.src?
+      <><Backup {...view}/><button type="button" className="retry-center" onClick={event=>{
+        event.currentTarget.closest('.cinema')?.querySelector<HTMLButtonElement>('.cinema-head button')?.focus({preventScroll:true})
+        fail('')
+      }}>Retry film frame</button></>:matched?
+      <>
+        <img key={matched.src} className="center-shot" src={matched.src} fetchPriority="high" alt={describe(view)}
+          width={matched.width} height={matched.height} onLoad={()=>show(matched.src)} onError={()=>fail(matched.src)}/>
+        {loaded===matched.src?<span className="dial-pin" style={{left:(100*matched.cut[0])+'%',top:(100*matched.cut[1])+'%'}}><span>{digits(lens(edge,x).sag)} mm</span></span>:
+          <span className="studio-load" role="status">Setting the camera…</span>}
+      </>:<LiveCamera {...view}/>)}
+  </div>
+}
+function LiveCamera({x,edge,flip,mag,ghost,init}:CameraView){
   const [prefs]=usePrefs()
   const [canvas,size]=useSize<HTMLCanvasElement>()
   const model=useRef<Studio|null>(null)
@@ -45,16 +86,15 @@ function StudioCamera({x,edge,flip,mag,ghost,init}:{x:number,edge:boolean,flip:b
     const d=Math.min(low?1:1.7,Math.max(1,devicePixelRatio),2160/w)
     if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
     try{
-      const p=studio.render({style:'night',profile:true,position:x,edge,flip,azimuth:0,elevation:4,
-        magnification:mag,neutral:false,ghost,zoom:.97})
+      const p=studio.render(centerPose(x,edge,flip,mag,ghost))
       if(pin.current){
         pin.current.style.left=(p.cut[0]*100)+'%'
         pin.current.style.top=(p.cut[1]*100)+'%'
       }
     }catch{setError(true)}
   },[x,edge,mag,flip,ghost,canvas,size,ready])
-  const text=init?'Side view of the carriage and two supports.':'Camera '+readable(x*1000,1)+' mm from the left support. Sag '+digits(lens(edge,x).sag,3)+' mm. '+(mag===1?'True scale.':'Deflection enlarged '+mag+' times.')
-  if(fallback)return <div className="drawing-backup surface"><Canvas label={text} draw={(ctx,w,h)=>drawCamera(ctx,w,h,{position:x,edge,flip,ghost,magnification:mag,dots:false,loupe:false})}/><span className="backup-caption">{init?'Drawing mode':text}</span></div>
+  const text=describe({x,edge,flip,mag,ghost,init})
+  if(fallback)return <Backup {...{x,edge,flip,mag,ghost,init}}/>
   return <>
     <canvas ref={canvas} className="screen" role="img" aria-label={text}/>
     {!ready&&<span className="studio-load" role="status">Setting the camera…</span>}
@@ -70,7 +110,7 @@ export function Studio({s,playback,compare}:{s:Setup,playback:Transport,compare:
   const delta=lens(s.edge,x).sag
   const note=x<.09||x>.91?'The carriage is close to a support.':s.edge?'The two guide marks stay close together.':'Follow the top of the roof against the fixed guide.'
   return <div className="cinema" ref={box}>
-    {!initial&&<div className="camera-frame" aria-hidden={shot} style={{visibility:shot?'hidden':'visible'}}><StudioCamera x={x} edge={s.edge} mag={s.mag} flip={s.flip} ghost={compare} init={initial}/></div>}
+    {!initial&&<StudioCamera x={x} edge={s.edge} mag={s.mag} flip={s.flip} ghost={compare} init={initial} hidden={shot} playing={playback.playing}/>}
     {shot&&<Roof x={x} edge={s.edge}/>}
     <div className="cinema-head">
       <span>{shot?'100 mm field · target 300 mm away':s.mag===1?'True scale':'Deflection ×'+s.mag}</span>

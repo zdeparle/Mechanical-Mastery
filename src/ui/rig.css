@@ -3,7 +3,31 @@
 .inputs select{font-size:1rem}
 .rig-art{position:relative;aspect-ratio:16/9;overflow:hidden}
 .rig-art canvas{position:absolute;inset:0}
-.rig-art button{position:absolute;right:5px;bottom:3px;background:#faf7efdb;color:#191a18}
+.instrument .rig-heading{container:rig-heading / inline-size;gap:.2rem 1rem;padding-block:1px .42rem}
+.instrument .rig-heading>.between{margin-left:auto}
+.instrument .rig-heading>.between:only-child{flex:1}
+.instrument .rig-inspection{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--ink) var(--wash);border-block:1px solid var(--rule)}
+.instrument .rig-inspection .rig-art{border:0}
+.instrument .detail-bar{gap:.35rem}
+.instrument .detail-bar .link{min-height:44px}
+.instrument .detail-bar button[aria-disabled=true]{opacity:.4;cursor:default}
+.instrument .detail-track{display:block;width:48px;height:4px;position:relative;background:var(--wash);overflow:hidden}
+.instrument .detail-track i{display:block;position:absolute;top:0;height:100%;background:var(--ink)}
+@media(forced-colors:active){.instrument .detail-track{background:GrayText}.instrument .detail-track i{background:CanvasText}}
+@container rig-heading (max-width:32rem){
+  .instrument .rig-heading>.between{flex:1 0 100%}
+  .instrument .rig-heading>.segmented{width:100%}
+  .instrument .rig-heading>.segmented button{flex:1 1 auto;padding-inline:.45em}
+}
+.inputs .workshop-slider{display:flex;flex-wrap:wrap}
+.inputs .workshop-slider>label{flex:1 0 min-content}
+.inputs .workshop-slider>.manual{margin-left:auto}
+.inputs .workshop-slider>input[type=range],.inputs .workshop-slider>small{flex:0 0 100%}
+.inputs .workshop-slider .manual input[aria-invalid=true]{border-color:var(--oxide)}
+.inputs .workshop-slider small{color:var(--gray);font-family:Inter,system-ui,sans-serif;letter-spacing:normal;margin-bottom:.35rem}
+.inputs .workshop-slider [role=alert]{color:var(--oxide)}
+[data-read=true] .inputs .workshop-slider{font-size:1rem}
+[data-read=true] .instrument .ledger dt{font-size:.93rem}
 .rigplay .row{flex-wrap:nowrap}
 .rigplay .row input{flex:1}
 .rigplay output{min-width:3.5em;text-align:right}
@@ -21,7 +45,7 @@ table caption{text-align:left}
 .tools{gap:.4rem}
 .review-questions{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
 @media(max-width:960px){.controls-info{position:static}.instrument .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:736px){.review-questions{grid-template-columns:100%}.spread.controls-first .side-form{grid-row:2}.rig-art button{width:34px;height:34px}}
+@media(max-width:736px){.review-questions{grid-template-columns:100%}.spread.controls-first .side-form{grid-row:2}}
 
 .bench-layout{display:grid;grid-template-columns:minmax(0,1.73fr) minmax(300px,1fr);gap:var(--gap);align-items:start}
 .bench-layout>*{min-width:0}
@@ -32,3 +56,7 @@ table caption{text-align:left}
 .study-settings>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.12rem .85rem;padding:.46rem 0;border-top:1px solid var(--rule);font-size:.94rem}
 .study-settings dd{font-family:var(--mono);font-size:.91em;font-weight:500;margin:0;align-self:center;overflow-wrap:anywhere}
 .study-settings dt{color:var(--gray)}
+@media(forced-colors:active){
+  .instrument .segmented button[aria-pressed=true]{text-decoration:underline .15em;text-underline-offset:.2em}
+  .instrument .detail-bar button[aria-disabled=true]{color:GrayText;opacity:1}
+}

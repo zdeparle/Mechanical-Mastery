@@ -4,6 +4,14 @@ The public API lives in `src/bank/index.ts`. Call `await getItem('04-01','apply'
 
 Practice uses `concept`, `apply`, `debug` and a separate `exit`. The adaptive probe is `diagnostic`. Reserve `transfer` for a later unfamiliar application. `mixed` draws a different task. Each eight-item chapter test uses `test1` and `test2` across all four chapter skills with form A or B. Each cumulative test uses `exam`, skills 01 and 03 on form A and 02 and 04 on form B. Never count a changed seed or form as a new family.
 
+## Drawing an answer
+
+A force question starts with just the body. Choose forces to add arrows. The numbers correspond to the choices in the list. Arrowheads give the direction. The lengths carry no information about magnitude. On a beam, each force also appears at its point of application. You can draw two incompatible answers at once to think through a contact, then remove one before checking.
+
+In a graph question, enter a reading at a station to place the point. A value expressed in another unit is converted to the axis unit before plotting. A blank or a value with the wrong dimension leaves a gap. For a piecewise linear plot, a segment requires two adjacent entries. Separate pressure readings remain separate points. A plotted sample means the instrument could read it. The question has yet to judge whether it fits the problem.
+
+The [renderer](../src/ui/answerFigures.tsx) uses the prompt, labels, units and the learner’s response. The [drawing tests](../tests/bank/answer-figures.test.ts) check the separation from grading. Keep the list of directions and the table of readings available to a reader using a keyboard or a screen reader.
+
 ## Planning a practice set
 
 `src/bank/blueprint.ts` lets the planner inspect the available work without opening the chapters. For each skill, `practiceOptions` returns the five ordinary families, their purposes, their difficulty levels and the estimated seconds needed for a first response. The index has no answer keys. `practiceProfile` rejects placement, transfer and test slots.

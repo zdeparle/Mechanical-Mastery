@@ -73,7 +73,7 @@ export function Canvas({draw,label,className='',style,quality=2}:{draw:CanvasDra
   return <canvas ref={ref} className={className} role="img" aria-label={label} style={style}/>
 }
 
-export function Slider({label,value,min,max,step=1,unit='',set,hideValue=false,compact=false,edit=false,disabled=false,format,entryText}:{label:string,value:number,min:number,max:number,step?:number,unit?:string,set:(v:number)=>void,hideValue?:boolean,compact?:boolean,edit?:boolean,disabled?:boolean,format?:(n:number)=>string,entryText?:(v:number)=>string}){
+export function Slider({label,value,min,max,step=1,unit='',set,hideValue=false,compact=false,edit=false,disabled=false,format,entryText,workshop}:{label:string,value:number,min:number,max:number,step?:number,unit?:string,set:(v:number)=>void,hideValue?:boolean,compact?:boolean,edit?:boolean,disabled?:boolean,format?:(n:number)=>string,entryText?:(v:number)=>string,workshop?:{revision:number,integer?:boolean}}){
   const pct=(value-min)/(max-min)*100
   // Formatting an untouched control must never quantize the stored solution.
   const field=entryText?entryText(value):String(value)
@@ -81,18 +81,75 @@ export function Slider({label,value,min,max,step=1,unit='',set,hideValue=false,c
   const id=useId()
   const [draft,change]=useState<string>()
   const [error,fail]=useState('')
+  // A preset or reset replaces an unfinished manual entry, even when the
+  // numerical setting underneath it already equals its default.
+  useLayoutEffect(()=>{
+    if(workshop){change(undefined);fail('')}
+  },[workshop?.revision,value])
+  const guidance='Enter '+(workshop?.integer?'a whole number':'a number')+' from '+min+' to '+max+(unit?' '+unit:'')+'.'
+  const literal=draft?.trim().replace('−','-').replace(',','.')??''
+  const parsed=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(literal)?Number(literal):NaN
+  const valid=Number.isFinite(parsed)&&parsed>=min&&parsed<=max&&(!workshop?.integer||Number.isInteger(parsed))
+  // Show the range while an edit is incomplete. Adding a new line on blur
+  // would move the next control between pointer down and pointer up.
+  const note=workshop&&draft!==undefined&&!valid?guidance+' The run still uses '+output.trim()+'.':''
   const commit=()=>{
-    const literal=draft?.trim().replace('−','-').replace(',','.')??''
-    const parsed=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(literal)?Number(literal):NaN
-    if(draft!==undefined&&draft.trim()&&Number.isFinite(parsed)&&parsed>=min&&parsed<=max){set(parsed);fail('')}
-    else if(draft!==undefined)fail('Enter '+min+' to '+max+' '+unit+'.')
+    if(draft===undefined)return
+    if(valid){set(parsed);fail('')}
+    else if(note){fail(note);return}
+    else fail('Enter '+min+' to '+max+' '+unit+'.')
     change(undefined)
   }
-  return <div className={'slider'+(compact?' compact':'')}>
+  // A continuous control can take an exact typed value between ticks.
+  // Keep the native thumb at that value until the next slider adjustment.
+  const tick=(value-min)/step
+  const between=!!workshop&&Math.abs(tick-Math.round(tick))>1e-8
+  const adjust=(position:number)=>{
+    if(workshop)change(undefined)
+    fail('')
+    if(!between)return set(position)
+    const nearest=min+Math.round((position-min)/step)*step
+    set(Math.min(max,Math.max(min,Number(nearest.toPrecision(14)))))
+  }
+  return <div className={'slider'+(compact?' compact':'')+(workshop?' workshop-slider':'')}>
     <label htmlFor={id}>{label}</label>
-    {!hideValue&&(edit?<span className={entryText?'manual full-reading':'manual'}><input type="text" inputMode={min<0?'text':'decimal'} maxLength={64} aria-label={label+' value'} value={draft??field} disabled={disabled} onFocus={e=>e.target.select()} onChange={e=>{change(e.target.value);fail('')}} onBlur={commit} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/>{unit}</span>:<output htmlFor={id}>{output}</output>)}
-    <input type="range" id={id} disabled={disabled} min={min} max={max} step={step} value={value} aria-valuetext={output.trim()} style={{'--pct':pct+'%'} as CSSProperties} onChange={e=>{fail('');set(e.target.valueAsNumber)}}/>
-    {error&&<small role="alert">{error}</small>}
+    {!hideValue&&(edit?<span className={entryText||workshop&&field.length>7?'manual full-reading':'manual'}>
+      <input type="text" inputMode={min<0?'text':workshop?.integer?'numeric':'decimal'} maxLength={64} aria-label={label+' value'} value={draft??field} disabled={disabled}
+        aria-invalid={workshop&&error?true:undefined} aria-describedby={workshop?id+'-entry':undefined}
+        onFocus={e=>e.target.select()} onChange={e=>{change(e.target.value);fail('')}} onBlur={commit}
+        onKeyDown={e=>{
+          if(e.nativeEvent.isComposing)return
+          if(e.key==='Enter'){
+            if(!workshop){e.currentTarget.blur();return}
+            e.preventDefault()
+            commit()
+            if(note){
+              const {top,bottom}=e.currentTarget.getBoundingClientRect()
+              if(top<12||bottom>innerHeight-124)e.currentTarget.scrollIntoView({block:'center',inline:'nearest'})
+            }
+            e.currentTarget.select()
+          }else if(workshop&&e.key==='Escape'&&draft!==undefined){
+            e.preventDefault()
+            e.stopPropagation()
+            change(undefined)
+            fail('')
+          }
+        }}/>
+      {unit}
+    </span>:<output htmlFor={id}>{output}</output>)}
+    <input type="range" id={id} disabled={disabled} min={min} max={max} step={between?'any':step} value={value} aria-valuetext={output.trim()}
+      style={{'--pct':pct+'%'} as CSSProperties} onChange={e=>adjust(e.target.valueAsNumber)}
+      onKeyDown={between?e=>{
+        if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return
+        // With step="any", some engines jump by 1% of the span. Visit
+        // the adjacent marked setting instead, even on very fine scales.
+        const up=e.key==='ArrowUp'||e.key==='ArrowRight'
+        if(!up&&e.key!=='ArrowDown'&&e.key!=='ArrowLeft')return
+        e.preventDefault()
+        adjust(min+(up?Math.ceil(tick):Math.floor(tick))*step)
+      }:undefined}/>
+    {error||note?<small key={error?'invalid':'pending'} id={workshop?id+'-entry':undefined} role={error?'alert':undefined}>{error||note}</small>:
+      workshop&&<span id={id+'-entry'} className="sr">{guidance} Enter applies the value. Escape cancels your edit.</span>}
   </div>
 }
 

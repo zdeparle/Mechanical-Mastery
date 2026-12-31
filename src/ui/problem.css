@@ -33,3 +33,37 @@
 .design-entry input[type=text]{min-width:0;width:100%;font-variant-numeric:tabular-nums}
 .problem :is(input,select)[aria-invalid=true]{border-color:var(--oxide)}
 @media(max-width:500px){.design-entry{grid-template-columns:minmax(0,1fr);gap:.2rem}}
+
+.problem .answer-body,.problem .choices>label>span{overflow-wrap:anywhere}
+.problem .answer-body [data-step]{scroll-margin-block:1rem}
+.problem .answer-body .coach [aria-live]:empty{display:none}
+.problem .answer-body .choices>label:has(:focus-visible){outline:2px solid var(--oxide);outline-offset:2px}
+.problem .answer-body .choices input:focus-visible{outline:0}
+.problem .answer-body .choices>label:has(:checked){font-weight:570}
+[data-read=true] .problem .answer-body :is(.choices,.field){font-size:1.1rem;line-height:1.57}
+[data-read=true] .problem .answer-body :is(small,.caption){font-size:.95rem;line-height:1.55}
+.problem .answer-body .inkline[data-correct=true]{border-left-color:var(--teal)}
+.problem .answer-body fieldset>small[role=alert]{display:block;margin-bottom:.7rem}
+@media(forced-colors:active){
+  .problem :is(.segmented button[aria-pressed=true],.marker[aria-current]){text-decoration:underline .15em;text-underline-offset:.2em}
+}
+
+/* Numbered arrows and sampled traces are learner work, including on a sealed paper. */
+.problem .sample-entry legend{padding-bottom:.9rem}
+.problem .sample-entry :is(.sample-head,.field){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:.3rem .8rem;align-items:center}
+.problem .sample-entry .sample-head{font-weight:640;align-items:end;font-size:.96rem;border-bottom:1px solid var(--ink);padding-bottom:.5rem}
+.problem .sample-entry label{font-family:var(--mono);display:flex;align-items:center;height:100%}
+.problem .sample-entry input[type=text]{grid-column:2;grid-row:1;padding:.42rem .72rem;width:100%}
+.problem .sample-entry [role=alert]{grid-column:1/-1;grid-row:2}
+.problem .force-index{font-family:var(--mono);color:var(--gray);font-size:.94em;padding-right:.25rem}
+.problem .force-note{display:block;margin-top:.77rem}
+.answer-plate{display:grid;gap:.6rem;margin-top:.75rem;padding-block:.85rem;border-block:1px solid var(--rule);overflow-wrap:anywhere}
+.answer-plate figcaption{gap:.2rem .7rem}
+.answer-plate figcaption small{font-family:var(--mono);font-weight:500}
+.answer-plate svg{display:block;width:min(100%,31rem);height:auto;margin-inline:auto;overflow:visible;font:500 1rem var(--mono)}
+.answer-plate svg text{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.answer-plate .force-key{padding-left:1.9em;font-size:.94rem;line-height:1.42}
+.answer-plate .force-key li{padding-left:.22rem}
+.answer-plate .force-key li+li{margin-top:.38rem}
+.answer-plate .force-key li::marker{font-family:var(--mono);font-weight:500}
+[data-read=true] .answer-plate .force-key{font-size:1.08rem}

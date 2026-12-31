@@ -19,6 +19,16 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'See what your answer describes',
+    changes:[
+      ['/test/03?form=A','Draw the forces you chose','In the first problem on Form A, select a force and watch its arrow appear. Try a different direction. You can revise your diagram before handing in the paper.'],
+      ['/test/01?form=A','Plot your own readings','Open question 3 on Form A. Enter two readings, leave a gap and see what the graph can show with the points you supplied.'],
+      ['/lesson/02-03?step=practice','Where did the camera stop?','A distance and a position can both be measured in meters. Work through a reversal and decide which quantity locates the camera.'],
+      ['/lesson/06-03','The view from the camera','Predict where the rail bends most. Compare the drawing with the filmed view at the same point on the rail.'],
+      ['/courses/physics1/08#problem-2','Count turns in more than one unit','Enter the spindle’s angular travel in degrees. Check the conversion to revolutions, then try an equivalent answer.']
+    ]
+  },
+  {
     title:'Follow a change through the machine',
     changes:[
       ['/lab/07-03','Where did the ridges come from?','Change the stiffness and damping of the printer head. Compare the ripples behind a corner under the same raking light.'],
@@ -513,7 +523,7 @@ export function Status(){
   },[fresh])
   return <div className="page narrow flow">
     <Tag>Working edition / {__BUILD__}</Tag><h1>Build log</h1>
-    <p className="lead">All 48 workshop lessons now have a narrated film and an illustrated reading. Pause at a question, try the machine and compare your result with the recorded run.</p>
+    <p className="lead">A force pointing the wrong way can change the whole calculation. Draw your answer as you go, check the directions and decide what to keep.</p>
     <div className="between">
       <p className="caption" role="status">{v?.built?(fresh?'New build available':'Built')+' · '+new Date(v.built).toLocaleString()+' local time · '+v.version:!v&&!error?'Checking the latest edition…':''}</p>
       {fresh?<button className="primary" onClick={()=>location.reload()}>Open newer edition</button>:<button className="link" onClick={retry}>Check for updates</button>}

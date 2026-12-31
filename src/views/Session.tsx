@@ -1,4 +1,5 @@
-import {useState,useRef,useEffect,useLayoutEffect,useMemo} from 'react'
+import {useState,useRef,useEffect,useLayoutEffect,useMemo,useId} from 'react'
+import type {KeyboardEvent} from 'react'
 import {ArrowRight,Flag,Check} from 'lucide-react'
 import {vault,useVault,usePrefs,useReduced} from '../core/vault'
 import {Link,go,readable,safeRoute} from '../core/route'
@@ -18,6 +19,8 @@ import {titleFor,chapterFor} from '../course/catalog'
 import {Action,Back,Fold,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect,stamp} from '../ui/controls'
 import {EvidenceFigure,Fields,ReviewItem,Solution,statusText} from '../ui/problem'
+import {focusWorkshop} from '../ui/workshopFocus'
+import {AnswerFigure} from '../ui/answerFigures'
 import {RepairProbe} from './Coach'
 import {TransferOption} from './Transfer'
 import {PaperAnalysis,purposes} from './PaperAnalysis'
@@ -32,6 +35,14 @@ export function Session({id}:{id:string}){
   useVault()
   const s=openSheet(id)
   const report=getReport(id)
+  const done=!!(report||s?.finished),previous=useRef(done)
+  useLayoutEffect(()=>{
+    if(done&&!previous.current&&document.activeElement===document.body){
+      window.scrollTo(0,0)
+      focusWorkshop(document.querySelector('main .problem h1'))
+    }
+    previous.current=done
+  },[done])
   if(report)return <Report key={report.id} report={report} sheet={s}/>
   if(!s)return <div className="page narrow stack"><Tag>Personal work</Tag><h1>This sheet isn’t on this device.</h1>
     <p>Check the profile that opened it. A sheet link only works with the matching saved progress.</p>
@@ -39,28 +50,56 @@ export function Session({id}:{id:string}){
   if(s.finished)return <PracticeSummary s={s}/>
   return <Desk s={s}/>
 }
+function promptEntry(item:Response['item']){
+  switch(item.kind){
+    case 'number':return 'Enter a number'+(item.field.unit?' in '+item.field.unit:'')+' before checking.'
+    case 'vector':case 'sketch':return 'Fill in each quantity before checking.'
+    case 'order':case 'match':return 'Choose a different entry for each row.'
+    case 'fbd':return 'Select the forces acting on the '+item.body+'.'
+    case 'design':return 'Change a setting or accept the starting values before checking.'
+    case 'single':return 'Choose one answer before checking.'
+    case 'multi':return 'Select the answers that apply before checking.'
+  }
+}
+type Move='retry'|'feedback'|'solution'|'invalid'|'accepted'
 function Desk({s}:{s:Sheet}){
   const i=s.index,q=s.questions[i],it=q.item,n=s.questions.length
   const quiet=sealed(s.kind),placement=s.kind==='placement'
   const [time,now]=useState(()=>testClock(s)),[confirm,ask]=useState(false),[error,warn]=useState(''),[busy,wait]=useState(false)
-  const heading=useRef<HTMLHeadingElement>(null)
-  const initial=useRef(true)
+  const heading=useRef<HTMLHeadingElement>(null),entry=useRef<HTMLDivElement>(null)
+  const initial=useRef(true),move=useRef<Move|null>(null)
   const remaining=secondsLeft(s,time)
   const [reviewed,markReviewed]=useState<number>()
   const issues=useMemo(()=>s.review?s.questions.map(reviewEntry):[],[s.questions,s.review])
   const formatChecks=issues.flatMap((list,j)=>list.length?[j]:[])
-  const fieldIssues=reviewed===i&&!s.review?reviewEntry(q):[]
+  const fieldIssues=!quiet&&error?[{index:reviewEntry(q)[0]?.index??0,label:'',message:error}]:
+    reviewed===i&&!s.review?reviewEntry(q):[]
   useJourney({id:it.skill,route:address(s),name:s.title,detail:labels[s.kind]+' · Question '+(i+1)+(placement?'':' of '+n),minutes:s.deadline?Math.ceil(remaining/60):Math.max(2,(n-i)*2)})
   useLayoutEffect(()=>{
     warn('')
     if(initial.current){initial.current=false;return}
     if(!s.review&&reviewed===i){
       const invalid=heading.current?.closest('.answer-body')?.querySelector<HTMLElement>('[aria-invalid="true"]')
-      if(invalid){invalid.focus({preventScroll:true});invalid.scrollIntoView({block:'center'});return}
+      if(invalid){focusWorkshop(invalid);return}
     }
-    heading.current?.focus({preventScroll:true})
     window.scrollTo(0,0)
+    focusWorkshop(heading.current)
   },[i,s.review])
+  // The check and revise buttons unmount. Hand the keyboard to the result
+  // or the same answer, without moving it on a sync or clock tick.
+  useLayoutEffect(()=>{
+    const request=move.current
+    move.current=null
+    if(!request)return
+    const body=heading.current?.closest('.answer-body')
+    const field=(selector:string)=>entry.current?.querySelector<HTMLElement>(selector)
+    const target=request==='invalid'?field('[aria-invalid=true],button'):
+      request==='retry'?field('input:checked')??field('input:not([type=range]),select'):
+      request==='accepted'?body?.querySelector<HTMLElement>('[role=group] button,button.primary'):
+      body?.querySelector<HTMLElement>('[data-step="'+request+'"]')
+    focusWorkshop(target)
+    if(target instanceof HTMLInputElement&&target.type==='text')target.select()
+  })
   useEffect(()=>{
     if(!s.deadline)return
     const tick=()=>{const at=testClock(s);if(expired(s,at))submit(s.id,at);else now(at)}
@@ -85,8 +124,27 @@ function Desk({s}:{s:Sheet}){
     else amend(s.id,{finished:Date.now()})
   }
   const check=()=>{
+    move.current='feedback'
     const message=gradePractice(s)
-    if(message)warn(message)
+    if(message){
+      const issue=hasResponse(q)?message:promptEntry(it)
+      if(error===issue){
+        move.current=null
+        focusWorkshop(entry.current?.querySelector('[aria-invalid=true],button'))
+      }else{
+        move.current='invalid'
+        warn(issue)
+      }
+    }
+  }
+  const enterValue=(e:KeyboardEvent<HTMLDivElement>)=>{
+    if(quiet||e.key!=='Enter'||e.nativeEvent.isComposing||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    if(!(e.target instanceof HTMLInputElement)||e.target.type!=='text')return
+    e.preventDefault()
+    const fields=[...e.currentTarget.querySelectorAll<HTMLInputElement>('input[type=text]')]
+    const following=fields[fields.indexOf(e.target)+1]
+    // Accept a mobile keyboard's Next action without grading the attempt.
+    focusWorkshop(following??e.currentTarget.nextElementSibling?.querySelector('button'))
   }
   const nextText=i<n-1?i===2&&s.kind==='lesson'?'Try the exit task':'Next question':quiet?placement?'Continue':'Review answers':'See what changed'
   const graded=!!q.graded||q.reveal
@@ -122,11 +180,19 @@ function Desk({s}:{s:Sheet}){
         </div>
         <EvidenceFigure figure={it.figure} after={!quiet&&q.tries>0}/>
         <div className="stack">
-          {!graded?<><Fields item={it} issues={fieldIssues} value={q.answer} set={answer=>patch({answer,unsure:false})}/>
+          {!graded?<><div ref={entry} onKeyDown={enterValue}>
+            <Fields item={it} issues={fieldIssues} value={q.answer} set={answer=>{
+              if(it.kind==='design'&&document.activeElement?.matches('button')&&entry.current?.contains(document.activeElement))move.current='accepted'
+              patch({answer,unsure:false})
+            }}/>
+          </div>
             {placement&&<label className="row"><input type="checkbox" checked={q.unsure} onChange={e=>patch({unsure:e.target.checked,answer:initialAnswer(it),confidence:''})}/>I’m unsure</label>}
-            {!q.unsure&&<ConfidenceSelect value={q.confidence} set={confidence=>patch({confidence})}/>}</>:<p><b>Your answer</b> · {answerText(it,q.answer)}</p>}
-          {error&&<p role="alert">{error}</p>}
-          {!quiet&&<Coaching s={s} q={q} patch={patch}/>}
+            {!q.unsure&&<ConfidenceSelect value={q.confidence} set={confidence=>patch({confidence})}/>}</>:<>
+            <p><b>Your answer</b> · {answerText(it,q.answer)}</p>
+            <AnswerFigure item={it} value={q.answer}/>
+          </>}
+          {quiet&&error&&<p role="alert">{error}</p>}
+          {!quiet&&<Coaching s={s} q={q} patch={patch} focus={step=>{move.current=step}}/>}
           <div className="actions">
             {!quiet&&!graded&&<button className="primary" onClick={check}>Check answer</button>}
             {(graded||quiet)&&<button className="primary" disabled={busy} onClick={next}>{placement&&!hasResponse(q)?'Skip this question':nextText}<ArrowRight size={18}/></button>}
@@ -174,10 +240,14 @@ function Desk({s}:{s:Sheet}){
     </Modal>}
   </div>
 }
-function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>void}){
+function Coaching({s,q,patch,focus}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>void,focus:(step:Move)=>void}){
   const e=useBook()[q.item.skill]
+  const [hidden,hide]=useState(false),help=useId(),status=useId()
   const [prefs]=usePrefs(),reduced=useReduced()
   const a=q.graded
+  // An unclassified miss may already include the first hint. Preserve it
+  // for revision on request without printing the same clue twice.
+  const firstShown=a&&!a.grade.correct&&a.grade.feedback.endsWith(q.item.hints[0])
   const known=a&&e.firsts.some(r=>r.id===a.id)
   const repeated=known&&repeatedClue(a,e.firsts,true)
   const foundation=repeated&&q.item.prerequisites.length>0
@@ -191,24 +261,30 @@ function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>v
   return <div className="stack">
     {seen&&<small>This problem has appeared before. It can refresh your memory, but it can’t add fresh evidence.</small>}
     {familiar&&<small>You’ve worked on this decision in the same setup. Use this version for practice. It can’t add fresh evidence.</small>}
-    {a&&<div className="stack-tight inkline" role="status">
-      <h2 className="subhead">{a.grade.correct&&prefs.celebrate&&!reduced&&<Check className="success-check" aria-hidden/>}{statusText(a)}</h2><p>{a.grade.feedback}</p>
+    {a&&<div className="stack-tight inkline" role="status" data-step="feedback" data-correct={a.grade.correct} tabIndex={-1} aria-labelledby={status} aria-describedby={status+'-note'}>
+      <h2 className="subhead" id={status}>{a.grade.correct&&prefs.celebrate&&!reduced&&<Check className="success-check" aria-hidden/>}{statusText(a)}</h2><p id={status+'-note'}>{a.grade.feedback}</p>
       <small>{known&&a.confidence!=='guess'?'First try without help':a.confidence==='guess'?'Marked as a guess':'Practice with support or a repeated case'}</small>
       {a.grade.correct&&a.confidence==='guess'&&<label className="field">What decides which model fits here?<textarea rows={2} value={q.reasoning} onChange={e=>patch({reasoning:e.target.value})} maxLength={1200}/></label>}
     </div>}
     {a&&!a.grade.correct&&!q.reveal&&<div className="actions">
-      <button className="secondary" onClick={()=>patch({graded:null,confidence:''})}>Revise my answer</button>
+      <button className="secondary" onClick={()=>{focus('retry');patch({graded:null,confidence:''})}}>Revise my answer</button>
       <Link href={'/repair/'+a.item.skill+'?back='+encodeURIComponent(repairTarget(s))}>{foundation?'Check the prerequisite':'Try a short repair'}</Link>
     </div>}
     {repeated&&!q.reveal&&<p>This response and one on a different problem fit the same possible error. {foundation?'Try a prerequisite check or continue here.':'Compare the two responses in your mistake notebook or try a short repair.'}</p>}
     {!a?.grade.correct&&!q.reveal&&<div className="stack-tight coach">
-      {q.item.hints.slice(0,q.hints).map((h,i)=><p className="sheet" key={i}>{h}</p>)}
       <div className="actions">
-        {q.hints<2&&<button className="link" onClick={()=>assist(s,false)}>{q.hints?'Next hint':'Ask the coach'}</button>}
-        <button className="link" onClick={()=>assist(s,true)}>Show solution</button>
+        <button className="link" aria-controls={help} aria-expanded={q.hints>0&&!hidden}
+          onClick={()=>q.hints<2?assist(s,false):hide(!hidden)}>
+          {!q.hints?(firstShown?'Keep hint for revision':'Ask the coach'):q.hints===1?'Next hint':hidden?'Show hints':'Hide hints'}
+        </button>
+        <button className="link" onClick={()=>{focus('solution');assist(s,true)}}>Show solution</button>
+      </div>
+      <div className="stack-tight" id={help} aria-live="polite" aria-relevant="additions">
+        {!hidden&&firstShown&&q.hints===1&&<small>The hint above will stay with your answer when you revise.</small>}
+        {!hidden&&q.item.hints.slice(0,q.hints).map((h,i)=>i===0&&firstShown?null:<p className="sheet" key={i}>{h}</p>)}
       </div>
     </div>}
-    {q.reveal&&<Solution item={q.item}/>}
+    {q.reveal&&<div data-step="solution" role="group" aria-label="Solution" tabIndex={-1}><Solution item={q.item}/></div>}
     {a&&!a.grade.correct&&!sealed(s.kind)&&<RepairProbe attempt={a}/>}
   </div>
 }
@@ -232,7 +308,7 @@ function PracticeSummary({s}:{s:Sheet}){
     }catch{say('The fresh problem didn’t load. Your original question is still saved.')}
   }
   return <div className="page narrow flow problem">
-    <Tag>{s.title}</Tag><h1>What changed?</h1>
+    <Tag>{s.title}</Tag><h1 tabIndex={-1}>What changed?</h1>
     <p className="lead">{clean.length} of {s.questions.length} correct on a fresh, unaided first attempt. {result.partial?result.partial+' with partial credit. ':''}{s.questions.some(q=>q.hints||q.reveal)?'You also used the coach. Keep those cases for another try.':''}</p>
     {postponed.map(({skill,day,due})=><p key={skill} className="inkline">
       {multiple&&<><strong>{titleFor(skill)}</strong> · </>}Your review stays at the same interval. {due?
@@ -312,7 +388,7 @@ export function Report({report:t,sheet}:{report:Submission,sheet?:Sheet}){
   const summary=(items:Attempt[])=>items.map(a=>titleFor(a.item.skill)).join(' · ')
   return <div className="page narrow flow problem">
     <Back href="/practice">Practice</Back><Tag>{placement?'Placement report':'Test report / Form '+t.form}</Tag>
-    <h1>{placement?'Where to begin':t.title}</h1>
+    <h1 tabIndex={-1}>{placement?'Where to begin':t.title}</h1>
     {t.reason==='expired'&&<p className="inkline">Time ran out. We scored the last answers saved before the deadline.</p>}
     {placement?<section className="stack">
       <p className="lead">{tried.length?'You answered '+tried.length+' of '+rows.length+' questions. '+showed.length+' correct on fresh questions without guessing.':'There’s no placement evidence from this check yet.'}</p>

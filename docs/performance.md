@@ -26,6 +26,22 @@ The initial HTML uses local system faces until the interactive document replaces
 
 In an earlier comparison using the same first-frame method, moving the entry script and base stylesheet ahead of chapter preloads and raising script fetch priority changed the camera median from 2,550 to 2,317 ms and the motion median from 2,878 to 2,371 ms. The home median was effectively unchanged. One of the three pre-change motion runs had an 8.96 s main-thread stall. It is retained in the three-run sample. Short local tests cannot establish typical field behavior.
 
+## Opening a problem in WebKit · 31 December 2026
+
+A direct link opens a specific exercise inside a long reading. WebKit was measuring the width of each equation repeatedly as it fitted the inner steps to the outer page. Each step already has a single column of known width. Screen layout now [contains that measurement](../src/degree/course.css) at the step. Its height can still grow, and a long equation keeps its own horizontal scroll control.
+
+Each cell below reports the median of three local 320 × 740 WebKit visits, two with the offline worker enabled and one without. The first interval runs from navigation through filling the requested field. For senior design it includes opening the timetable and selecting the first problem. The second measures the longest interval between successive animation frames while opening the problem. It includes scheduling and rendering delays.
+
+| Question | Earlier time to entry | Revised time to entry | Earlier frame gap | Revised frame gap |
+| --- | ---: | ---: | ---: | ---: |
+| Controls, week 3, problem 3 | 4,459 ms | 1,035 ms | 3,058 ms | 200 ms |
+| Physics I, week 8, problem 2 | 4,017 ms | 938 ms | 2,899 ms | 222 ms |
+| Senior design II, week 14, problem 1 | 4,871 ms | 1,683 ms | 2,758 ms | 120 ms |
+
+The field timing includes browser automation overhead. None of these readings measures field INP. For the repeatable workflow, run `npm run e2e -- tests/browser/reporting.spec.ts tests/browser/timetable.spec.ts --project=webkit --workers=2 --repeat-each=5`. All 30 trials passed before and after the change with the original deadlines. The complete sets took 2.7 minutes and 54.2 seconds, respectively. The two affected journeys fell from 12.4 to 2.3 seconds and from 8.9 to 2.8 seconds at the median.
+
+For layout comparisons, one reading per subject opened the examples and waited for guided questions and fonts. The 34 Chromium readings were measured at widths of 320, 768 and 1,440 CSS pixels, including enlarged reading text at 768. Five WebKit readings were measured at 320 and 1,280. Across 7,734 Chromium and 890 WebKit comparisons the step, equation and problem boxes matched within a quarter pixel. The check included internal scroll widths, keyboard order and a separate print-media check that containment is off.
+
 ## Monthly scenarios
 
 Assume ten cold visits per learner at the largest measured transfer of 838,710 bytes. This gives 8.39 MB per learner before later interactions. A learner who also watches ten minutes at the measured library rate of 493.12 kb/s consumes 36.98 MB of video. The web player requests films on demand. The [release files](https://github.com/zdeparle/Mechanical-Mastery/releases/tag/workshop-v2) travel from GitHub separately from the application and private accounts.
