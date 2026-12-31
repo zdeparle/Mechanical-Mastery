@@ -1,20 +1,19 @@
 import {ArrowLeftRight,ArrowRight,ArrowUpRight,Check} from 'lucide-react'
-import {lazy,Suspense,useEffect,useState,type CSSProperties} from 'react'
-import {Link,useRoute,go} from '../core/route'
-import {uid,useSaved,useVault,usePrefs} from '../core/vault'
-import {lastVisit,useBook,remember} from '../core/shelf'
-import {dayLink,dayPlan,makeDay,ongoing,selectedTrial,suggestedRoute,taskName,todayKey,todayRoute,type Today} from '../core/daily'
-import {reviewList,schedule,dayAt,attempted,calendarLabel,gaps,type Mode,type Submission} from '../core/study'
-import {reviewLabel} from '../core/transfer'
-import {experiments} from '../course/experiments'
-import {chapters,chapterFor,titleFor} from '../course/catalog'
+import {lazy,Suspense,useEffect,useRef,useState,type CSSProperties} from 'react'
+import {Link,useRoute} from '../core/route'
+import {useVault,usePrefs} from '../core/vault'
+import {lastVisit,useBook} from '../core/shelf'
+import {selectedTrial,todayKey,type Today} from '../core/daily'
+import type {Submission} from '../core/study'
+import {chapterFor,titleFor} from '../course/catalog'
+import {hasStudies,studyFirst} from '../core/studyReturn'
 import {drawCamera} from '../rigs/camera'
-import {Action,Canvas,Slider,Tag} from '../ui/base'
-import {Select} from '../ui/controls'
+import {Canvas,Slider,Tag} from '../ui/base'
 import type {Setup} from '../core/take'
 import type {Sheet} from '../core/sheets'
 import './home.css'
 const CourseDesk=lazy(()=>import('../degree/CourseDesk'))
+const SessionPlan=lazy(()=>import('./SessionPlan'))
 const lessons=[['08-01','Why shift gears?'],['06-03','Why does the rail bend?'],['09-02','What drives a piston?']]
 const builds=[['08-01','Gear trains'],['09-02','Piston motion'],['10-04','Inside a pump']]
 type Plate='roadster-ink'|'roadster-dusk'|'harbor'|'rail-three-quarter'|'gears'|'piston'|'pump'|'carriage'
@@ -23,20 +22,21 @@ const originals:Record<Plate,[number,number]>={
   gears:[1024,792],piston:[1024,1069],pump:[1024,944],carriage:[1024,755]
 }
 const gallery:Record<string,Plate>={'08-01':'gears','06-03':'carriage','09-02':'piston','10-04':'pump'}
-function PlateImage({name,alt='',fail}:{name:Plate,alt?:string,fail?:()=>void}){
+function PlateImage({name,alt='',fail,wait,ready}:{name:Plate,alt?:string,fail?:()=>void,wait?:boolean,ready?:()=>void}){
   const [w,h]=originals[name]
   const [settings]=usePrefs()
+  if(wait)return <img alt="" width={w} height={h} className={'plate-'+name} style={{visibility:'hidden'}}/>
   const small=w===1024,light=settings.detail!=='auto'
-  const widths=small?[240,440,660]:name==='harbor'?[560,920]:[560,920,1500]
+  const widths=small?[240,288,440,660]:name==='harbor'?[560,920]:name==='rail-three-quarter'?[560,920,1500]:[560,784,920,1500]
   const base='/covers/'+name
   const path=(width:number)=>base+(width===w?'':'-'+width)+'.webp'
   const sizes=small?'(max-width:736px) 36vw, (max-width:1980px) 17vw, 340px':
     name.startsWith('roadster')?'(max-width:736px) 100vw, (max-width:1980px) 73.54vw, 1456px':
     '(max-width:736px) 96vw, (max-width:1980px) 65.4vw, 1296px'
   return <img alt={alt} draggable={false} width={w} height={h} className={'plate-'+name}
-    sizes={sizes} src={path(widths[1])} onError={fail}
+    sizes={sizes} src={path(widths[1])} onError={fail} onLoad={ready}
     srcSet={(light?widths.slice(0,1):[...widths,w]).map(v=>path(v)+' '+v+'w').join(', ')}
-    fetchPriority={small?'low':'auto'} loading={small?'lazy':'eager'} decoding="async"/>
+    fetchPriority={small?'low':'high'} loading={small?'lazy':'eager'} decoding="async"/>
 }
 
 /** Both plates use the same axle centers, tread diameter and chain pitch.
@@ -44,17 +44,21 @@ function PlateImage({name,alt='',fail}:{name:Plate,alt?:string,fail?:()=>void}){
 function Roadster(){
   const [ink,move]=useState(48.8)
   const [missing,miss]=useState({ink:false,dusk:false})
+  const [ready,show]=useState({ink:false,dusk:false})
   const split=missing.ink?0:missing.dusk?100:ink
   const value=Math.round(split)
   const both=!missing.ink&&!missing.dusk
+  // If only one file has arrived it can fill the entire page. Keep the
+  // learner’s chosen position ready for the moment its companion loads.
+  const reveal=both&&ready.ink!==ready.dusk?ready.ink?100:0:split
   if(missing.ink&&missing.dusk)return <div className="roadster-retry">
     <p>The motorcycle plates couldn’t load. You can still open any lesson.</p>
-    <button className="link" onClick={()=>miss({ink:false,dusk:false})}>Retry the illustrations</button>
+    <button className="link" onClick={()=>{show({ink:false,dusk:false});miss({ink:false,dusk:false})}}>Retry the illustrations</button>
   </div>
-  return <figure className="roadster" style={{'--reveal':split+'%'} as CSSProperties}>
+  return <figure className="roadster" style={{'--reveal':reveal+'%'} as CSSProperties}>
     <figcaption className="sr">A single-cylinder motorcycle in side view. Compare the spokes, coil spring and chain in the ink drawing and the same machine at dusk.</figcaption>
-    {!missing.ink&&<PlateImage name="roadster-ink" fail={()=>miss(m=>({...m,ink:true}))}/>}
-    {!missing.dusk&&<PlateImage name="roadster-dusk" fail={()=>miss(m=>({...m,dusk:true}))}/>}
+    {!missing.ink&&<PlateImage name="roadster-ink" ready={()=>show(r=>({...r,ink:true}))} fail={()=>miss(m=>({...m,ink:true}))}/>}
+    {!missing.dusk&&<PlateImage name="roadster-dusk" ready={()=>show(r=>({...r,dusk:true}))} fail={()=>miss(m=>({...m,dusk:true}))}/>}
     {both&&<>
       <input type="range" min={0} max={100} step={.1} value={ink}
         aria-label="Reveal the motorcycle drawing" aria-describedby="move-divider"
@@ -87,44 +91,33 @@ function NightPlate({href,open}:{href:string,open:()=>void}){
 export function Home(){
   const {section,hash}=useRoute()
   const db=useVault(),book=useBook()
+  const lead=useRef<HTMLDivElement>(null)
+  const [shelf,showShelf]=useState(false)
+  // The vignette boxes reserve their space immediately. Let the plates of the
+  // main instrument share the connection first. Never wait on a stalled image.
+  useEffect(()=>{
+    const images=Array.from(lead.current?.querySelectorAll('img')??[])
+    if(images.every(i=>i.complete)){showShelf(true);return}
+    let active=true
+    const show=()=>{if(active)showShelf(true)}
+    const timer=window.setTimeout(show,1850)
+    Promise.allSettled(images.map(i=>i.decode())).then(show)
+    return ()=>{active=false;window.clearTimeout(timer)}
+  },[])
   const last=lastVisit()
-  const studying=section!=='welcome'&&(db.hasPrefix('coursework:')||db.hasPrefix('coursepaper:')||db.hasPrefix('coursegrade:'))
-  const returning=(!!last||section==='today')&&section!=='welcome'
-  const [minutes,duration]=useSaved('minutes',15)
-  const [goal]=useSaved<Mode>('goal','build')
+  const studying=section!=='welcome'&&hasStudies(db)
+  const academic=studying&&!selectedTrial(hash)&&hash!=='#plan'&&studyFirst(db,last)
+  const returning=(!!last||academic||section==='today')&&section!=='welcome'
   const rail=db.get<Setup>('rail-v2')
   const [prefs]=usePrefs()
-  const plan=schedule(book,minutes,goal,last)
-  const {start}=plan,reviews=prefs.reminders?plan.reviews:[]
-  const plans=returning?db.list<Today>('agenda:').map(r=>r.value!):[]
-  const open=plans.filter(a=>!a.finished&&ongoing(a)>=0)
-  const active=open.find(a=>last?.route===todayRoute(a.id))??open[0]
-  const dueCount=reviewList(book,48).length
-  const nextReview=Object.values(book).filter(e=>!e.due&&e.dueDay!==undefined).sort((a,b)=>a.dueDay!-b.dueDay!)[0]
+  const start=last??{id:'06-03',route:'/lesson/06-03',minutes:11,name:'Night shoot',detail:''}
   const latest=last?.route.startsWith('/session/')?db.get<Submission>('submit:'+last.route.slice(9)):undefined
-  const experiment=selectedTrial(hash)
-  const automatic=dayPlan(book,minutes,goal,last,prefs.reminders,latest,{plans})
-  const proposal=experiment?dayPlan(book,minutes,goal,last,prefs.reminders,latest,{plans,experiment}):automatic
-  const suggested=automatic.find(t=>t.kind==='trial')!.skills[0]
-  const trial=proposal.find(t=>t.kind==='trial')!
-  const subject=trial.skills[0]
-  const groundwork=gaps(book,subject)[0]
-  const begin=()=>{
-    const a=makeDay(uid(),proposal,goal)
-    db.put(todayKey(a.id),a)
-    remember(dayLink(a))
-    go(todayRoute(a.id))
-  }
-  const days=new Set(Object.values(book).flatMap(e=>e.rows.filter(attempted).map(a=>a.day)))
-  const today=dayAt(Date.now())
-  let streak=0
-  while(days.has(today-streak))streak++
   const night=!returning||start.id==='06-03'&&['Night shoot','Bending stress and deflection'].includes(start.name)
   const [position,set]=useState(rail?.position??.5)
   const [adjusting,interact]=useState(false)
   useEffect(()=>{if(!adjusting)set(rail?.position??.5)},[rail?.position,adjusting])
   const visit=returning&&!!last
-  const nightCover=returning&&(night||!visit)
+  const nightCover=!academic&&returning&&(night||!visit)
   const title=nightCover?<>Night <em>shoot</em></>:returning?start.name:<>How machines <em>work.</em></>
   const desc=visit?night&&(rail?.stage??1)===1?'The camera dips halfway through the shot. Can you steady it without adding weight?':start.detail:returning?'The camera dips halfway through the shot. Can you steady it without adding weight?':'Take a machine apart. Predict what happens when you change one thing. Then put it to the test.'
   const target=visit?start.route:'/lesson/06-03'
@@ -150,7 +143,9 @@ export function Home(){
     }
   }
   return <div className={returning?nightCover?'returning night-home':'returning':'welcome'}>
-    <div className="home-lead">
+    {academic?<Suspense fallback={<section className="page stack"><h1>Your coursework</h1><Link href="/courses">Open courses</Link></section>}>
+      <CourseDesk opening reminders={prefs.reminders} workshop={last&&{href:last.route,title:titleFor(last.id)}}/>
+    </Suspense>:<div className="home-lead" ref={lead}>
       <div className="home-copy">
         {returning&&<Tag>{visit?'Continue learning':'Today'}</Tag>}
         <h1>{title}</h1><p>{checked?submitted?'See how you answered and choose a problem to revisit.':'Compare your first answers with the worked solutions.':desc}</p>
@@ -166,16 +161,16 @@ export function Home(){
         <Tag>{chapter.machine}</Tag><h2>{chapter.build}</h2>
         <div className="stack-tight">{chapter.lessons.map(s=><Link key={s.id} className="ruled-row" href={'/lesson/'+s.id}><span>{s.title}</span>{book[s.id].independent!==undefined?<Check/>:<ArrowUpRight/>}</Link>)}</div>
       </article>}
-    </div>
-    <section className="firsts">
+    </div>}
+    <section className="firsts" onFocus={()=>showShelf(true)} onPointerDown={()=>showShelf(true)}>
       <div className="between"><h2>{returning?'The workshop':'First lessons'}</h2><Link className="link mono" href={returning?'/lab':'/learn'}>{returning?'All projects':'View all'} <ArrowUpRight size={20}/></Link></div>
       <div className="first-row">{(returning?builds:lessons).map(([id,q])=><Link key={id} className="first-link" data-plate={gallery[id]} href={(returning?'/lab/':'/lesson/')+id}>
-        <PlateImage name={gallery[id]}/>
+        <PlateImage name={gallery[id]} wait={!shelf}/>
         <div><h3>{!returning&&id==='06-03'?<>Why does <span>the rail bend?</span></>:q}</h3><span className="underline"/></div>
       </Link>)}</div>
     </section>
     {nightCover&&!visit&&<section className="page head-rule"><Link href="/learn">Choose a path through the lessons</Link></section>}
-    {night&&<section className="page split head-rule try-rail">
+    {night&&!academic&&<section className="page split head-rule try-rail">
       <div className="stack">
         <Tag>06.03 / Camera rail</Tag>
         <h2>Set up the shot</h2>
@@ -189,46 +184,10 @@ export function Home(){
         <Slider compact hideValue label="Move the camera" min={0} max={1} step={.01} value={position} set={x=>{interact(true);set(x)}} format={n=>Math.round(n*1000)+' mm from A'}/>
       </div>
     </section>}
-    {returning&&<section className="page split head-rule">
-      <div className="stack">
-        {active&&<div className="sheet stack-tight">
-          <Tag>Session in progress</Tag>
-          <h2 className="subhead">{taskName(active.tasks[ongoing(active)])}</h2>
-          <p>Step {ongoing(active)+1} of {active.tasks.length} · About {dayLink(active).minutes} min left</p>
-          <Link className="link" href={todayRoute(active.id)}>Pick up here <ArrowRight size={17}/></Link>
-          {open.length>1&&<Link href="/notebook#sessions">All study sessions ({open.length} open)</Link>}
-        </div>}
-        <Tag>{active?'Make a separate plan':'Plan this session'}</Tag><h2 id="plan" tabIndex={-1}>How long do you have?</h2>
-        <Select label="Choose a session length" options={[[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']]} value={minutes} set={duration}/>
-        <label className="field">Choose an experiment
-          <select id={'experiment-'+(experiment??'auto')} value={experiment??''}
-            onChange={e=>go(suggestedRoute(e.target.value),true)}>
-            <option value="">Suggested · {titleFor(suggested)}</option>
-            {chapters.map(c=><optgroup key={c.id} label={c.id+' · '+c.machine}>
-              {c.lessons.map(s=><option key={s.id} value={s.id}>{s.id.replace('-','.')} · {s.title}</option>)}
-            </optgroup>)}
-          </select>
-        </label>
-        <div aria-live="polite" aria-atomic="true">{proposal.map((t,i)=><div key={i} className="ruled-row"><span>
-          {t.kind==='trial'?titleFor(subject):taskName(t)}
-          {t.kind==='trial'&&<small>{chapterFor(subject).machine} · {experiments[subject]}</small>}
-          {(t.kind!=='trial'||t.why!==experiments[subject])&&<small>{t.why}</small>}
-        </span><small className="mono counter">{t.minutes} min</small></div>)}</div>
-        <button className="primary" onClick={begin}>Start this session <ArrowRight size={18}/></button>
-        <small>Use the times as a guide. Pause or skip any step. Predictions and comparisons carry no score.</small>
-        {groundwork&&<small>For a refresher, try <Link href={'/lesson/'+groundwork}>{titleFor(groundwork).toLowerCase()}</Link>.</small>}
-      </div><div className="stack">
-        {prefs.streaks&&<p className="mini">Consecutive practice days · {streak}</p>}
-        {prefs.reminders&&<><Tag>{studying?'Workshop review':'Review queue'}</Tag>
-        <h2>{dueCount||'Nothing'} due today</h2>
-        {dueCount?<p>{reviews.length===dueCount?'Start the session to review these first, or pick a single question below.':'Your session includes the first '+(reviews.length===1?'review':reviews.length+' reviews')+'. The rest stay in the queue.'}</p>
-          :nextReview?<p>Next up on {calendarLabel(nextReview.dueDay!)} · <Link href={'/progress/'+nextReview.skill}>{titleFor(nextReview.skill)}</Link></p>
-          :<p>Answer two different kinds of question on your own, including an application, to start regular review. If you miss a practice question, we’ll offer another check the next day.</p>}
-        {reviews.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}><span>{titleFor(r.skill)}<small>{reviewLabel(r)} · {calendarLabel(r.dueDay!)}</small></span><ArrowUpRight/></Link>)}
-        </>}<div className="actions"><Link href="/practice">Choose practice</Link><Link href="/progress">See my evidence</Link></div>
-      </div>
-    </section>}
-    {studying?<Suspense fallback={<section className="page head-rule"><Link href="/courses">Your coursework</Link></section>}><CourseDesk reminders={prefs.reminders}/></Suspense>:
+    {returning&&<Suspense fallback={<section className="page head-rule" aria-busy="true">Preparing your practice questions…</section>}>
+      <SessionPlan book={book} studying={studying} last={last} latest={latest}/>
+    </Suspense>}
+    {academic?null:studying?<Suspense fallback={<section className="page head-rule"><Link href="/courses">Your coursework</Link></section>}><CourseDesk reminders={prefs.reminders}/></Suspense>:
     <section className="page split head-rule">
       <div className="stack"><Tag>Undergraduate coursework</Tag><h2>Start with calculus and physics</h2><Link href="/courses" className="link">See the eight terms <ArrowRight size={18}/></Link></div>
       <div className="stack"><p>Work through the math and the mechanics together. Each week includes worked examples, a problem set and a take-home engineering assignment.</p>

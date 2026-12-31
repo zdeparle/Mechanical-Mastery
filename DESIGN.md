@@ -39,6 +39,14 @@ node --import tsx media/covers/responsive.ts --check
 
 The original render used Blender 5.0.0 Alpha, revision `35d3f3f028c9`. Select `--device CPU` on machines without Metal. Review the lighting again when changing renderer or hardware. The last command checks the responsive sizes against the existing source plates.
 
+### Opening a book again
+
+When the most recent work is in a course, give its [frontispiece](src/degree/StudyCover.tsx) the same space as the returning camera. Set the course title in the companion book’s type, lead with the week or paper, then offer one primary action. A reader who has already written something needs a place to continue. Keep the text of the answer, grade and private notes on the page where they belong. Preserve a route to the workshop.
+
+The smaller cover files preserve the same wheel centers and bounding box. If the ink arrives first, fill the width with the drawing. If the evening view arrives first, show that machine. The divider picks up the last selected value when both are ready. Reserve the geometry of the three smaller figures and give the motorcycle priority on a slow connection.
+
+Use `python3 media/covers/cover-type.py --check` in the font authoring environment with FontTools 4.43.1 and WOFF2 support. This compares the opening faces with the installed Source Serif 4 and Inter outlines, weights and optical sizes. Update the list of headings in the script when changing a title. Omit `--check` to rebuild. Retain the [type licenses](public/licenses) with the work. The complete Latin faces remain available to other pages.
+
 ## Ink, type and motion
 
 - Paper #FAF7EF, ink #191A18, muted graphite #595B57, vermilion #EB4824 on the part under study. Use oxide #AC3019 for small accent copy or focus. Primary buttons use ink with ivory type. Reserve the saturated color for parts and marks. No lime.

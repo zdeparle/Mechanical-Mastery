@@ -1,5 +1,5 @@
 import {Fold} from '../../ui/base'
-import {Equation} from '../../ui/formula'
+import {Equation} from '../Equation'
 import {Measured} from '../Measured'
 import type {priorExamples} from './prior'
 

@@ -20,7 +20,7 @@ export async function buildOffline(source:string){
   }
   // Saved tests include their exact question snapshots, so the exam UI can
   // restart offline without prefetching all twelve banks or any movies.
-  for(const key of ['index.html','src/views/Practice.tsx','src/account/Panel.tsx','src/views/Settings.tsx'])include(key)
+  for(const key of ['index.html','src/views/SessionPlan.tsx','src/views/Practice.tsx','src/account/Panel.tsx','src/views/Settings.tsx'])include(key)
   const files=(await readdir('dist/assets')).filter(p=>/\.(js|css|woff2)$/.test(p)).map(s=>'/assets/'+s)
   const readers=(await readdir('dist/films')).filter(p=>/^\d\d-0[1-4]\.read\.json$/.test(p)).map(s=>'/films/'+s)
   // Keep only the sizes that this browser actually used. A revised

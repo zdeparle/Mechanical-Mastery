@@ -1,6 +1,6 @@
 import {Link,shortDate} from '../../../core/route'
 import {Back,Tag} from '../../../ui/base'
-import {Equation} from '../../../ui/formula'
+import {Equation} from '../../Equation'
 import {useVault} from '../../../core/vault'
 import {findCourse,href} from '../../catalog'
 import {volumeFor} from '../../books/volumes'

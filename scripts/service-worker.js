@@ -69,7 +69,7 @@ self.addEventListener('fetch',event=>{
   if(u.search)return
   if(staticPath(u.pathname)){event.respondWith(asset(r,u.pathname));return}
   if(/^\/assets\/[\w.-]+\.(js|css|woff2)$/.test(u.pathname)||
-    /^\/readings\/[a-f0-9]{16}\/(?:films\/(?:\d\d-\d\d\.read|manifest)\.json|handbook\.json)$/.test(u.pathname)){
+    /^\/readings\/[a-f0-9]{16}\/(?:films\/(?:(?:0[1-9]|1[0-2])-0[1-4](?:\.read)?|manifest)\.json|handbook\.json)$/.test(u.pathname)){
     event.respondWith((async()=>{
       for(const key of (await caches.keys()).filter(k=>k.startsWith(prefix))){
         const old=await (await caches.open(key)).match(u.pathname)

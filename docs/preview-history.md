@@ -278,3 +278,9 @@ The clean build passed 2,551 tests and 556 Python replays. The hosted check cove
 [Commit 9b76f481](https://github.com/zdeparle/Mechanical-Mastery/commit/9b76f481d33aae8b74d858375c37e4e83e42b54d) added 231 figures to the timetable, paired problems, lab worksheets and design reviews. The protected branch check retrieved 1,074 responses and 31,901,283 bytes. The guest and signed-in exercises covered offline work, synchronization between browsers and deletion of the test account.
 
 The clean build passed 2,569 tests and 556 Python replays. [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53026371788) passed with 794 browser checks completed and 67 skipped.
+
+### Paired motorcycle and all 48 films · 31 December 2026, 20:20 UTC
+
+[Commit f6c484b7](https://github.com/zdeparle/Mechanical-Mastery/commit/f6c484b711600f4df80f65b019bc395b6ff58020) published a registered drawing and dusk view of the motorcycle, the remaining live experiments and the complete [film library](https://github.com/zdeparle/Mechanical-Mastery/releases/tag/workshop-v2). The protected deployment passed the guest and private account checks. Verification retrieved 1,074 hosted responses totaling 31,954,832 bytes and matched the 31 cover files. Each of the 48 remote films passed a full digest and a seek request. The three browser engines completed 144 journeys with 315 handoffs.
+
+The clean build passed 2,584 checks and 556 Python replays. [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53032264256) recorded 807 browser passes, 67 skips and two failures. The written pulley lesson kept the student’s note after disconnection but attempted a second request for the film timings. This prevented an exact return to the reading. The next revision places the chapter metadata under the same versioned path as the text.

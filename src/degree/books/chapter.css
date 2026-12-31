@@ -25,7 +25,8 @@ main[data-volume] .chapter-name h1{font-size:clamp(2.1rem,4.14vw,4.14rem);max-wi
 }
 .chapter-running a{min-width:0;color:inherit;text-decoration-thickness:.065em}
 .chapter-running a::before{content:"";display:inline-block;width:.88rem;height:.39em;border-top:1px solid currentColor;margin-inline-end:.8rem}
-.chapter-running a:hover{text-decoration-thickness:.12em}
+.chapter-running a:is(:hover,:focus-visible){text-decoration-thickness:.12em}
+.chapter-running a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .chapter-running cite{font:605 italic 1.01rem/1.4 var(--serif)}
 main[data-volume] .chapter-leaf .lead{
   grid-area:question;min-width:0;max-width:none;text-wrap:pretty;overflow-wrap:anywhere;

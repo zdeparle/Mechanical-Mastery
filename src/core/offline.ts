@@ -6,7 +6,7 @@ function publicPath(name:string){
     if(url.origin!==location.origin||url.search||url.hash)return
     if(/^\/(?:assets\/[\w.-]+\.(?:js|css|woff2)|covers\/[a-z0-9-]+\.webp|mark\.svg)$/.test(url.pathname))return url.pathname
     if(url.pathname.startsWith('/readings/'+__READING_ID__+'/')&&
-      /^\/readings\/[a-f0-9]{16}\/(?:films\/(?:\d\d-\d\d\.read|manifest)\.json|handbook\.json)$/.test(url.pathname))return url.pathname
+      /^\/readings\/[a-f0-9]{16}\/(?:films\/(?:(?:0[1-9]|1[0-2])-0[1-4](?:\.read)?|manifest)\.json|handbook\.json)$/.test(url.pathname))return url.pathname
   }catch{/* Ignore non-URL timing entries. */}
 }
 

@@ -25,6 +25,28 @@ try{
       await page.addInitScript(()=>{
         const sample={lcp:0,cls:0,element:'',long:0,events:[],shifts:[]}
         window.study=sample
+        // LCP can represent the first full illustration. Measure the comparison
+        // separately, after both sources have decoded and the split has returned.
+        if(location.pathname==='/'){
+          let started=false
+          const paired=()=>{
+            const art=document.querySelector('.roadster')
+            const plates=art?.querySelectorAll('img')
+            if(started||plates?.length!==2)return
+            started=true
+            document.removeEventListener('load',paired,true)
+            Promise.all(Array.from(plates,i=>i.decode())).then(()=>{
+              function split(){
+                if(!art.isConnected)return
+                const fraction=parseFloat(art.style.getPropertyValue('--reveal'))
+                if(fraction>0&&fraction<100)sample.pair=Math.round(performance.now())
+                else requestAnimationFrame(split)
+              }
+              requestAnimationFrame(split)
+            },()=>{sample.pair='unavailable'})
+          }
+          document.addEventListener('load',paired,true)
+        }
         // Measure on the frame where the mounted control first has layout.
         // Playwright's locator polling can otherwise add several hundred ms.
         const selector=location.pathname==='/'?'main#content a.primary':'main#content input[type=radio]'
@@ -61,11 +83,20 @@ try{
       })))
       await page.evaluate(()=>document.fonts.ready)
       await page.waitForTimeout(650)
+      if(route==='/'){
+        await page.waitForFunction(()=>window.study.pair!==undefined,{},{timeout:10000})
+        // Include the first three links even if their low-priority images
+        // finish after the motorcycle or the font swap.
+        await page.waitForFunction(()=>{
+          const plates=document.querySelectorAll('.firsts img')
+          return plates.length===3&&Array.from(plates).every(i=>i.complete&&i.naturalWidth>0)
+        },{},{timeout:10000})
+      }
       const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((sum,x)=>sum+x.transferSize,0)+performance.getEntriesByType('navigation')[0].transferSize)
       await control.tap()
       await page.waitForTimeout(650)
       const sample=await page.evaluate(()=>window.study)
-      const data={route,pass:pass+1,ready:Math.round(sample.control??observed),observed,lcp:Math.round(sample.lcp),cls:Number(sample.cls.toFixed(3)),element:sample.element,long:Math.round(sample.long),
+      const data={route,pass:pass+1,ready:Math.round(sample.control??observed),observed,lcp:Math.round(sample.lcp),cls:Number(sample.cls.toFixed(3)),element:sample.element,pair:sample.pair,long:Math.round(sample.long),
         interaction:sample.events.length?Math.max(...sample.events):'<16 or unreported',bytes,shifts:sample.shifts}
       results.push({...data,resources})
       console.log(JSON.stringify(data))

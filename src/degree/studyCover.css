@@ -1,0 +1,52 @@
+/* The current book opens to the saved question. Its engraved plate uses
+   the inks of the same diagrams on the course cover. */
+.study-cover{
+  display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);
+  align-items:center;gap:clamp(28px,4cqw,92px);margin-inline:var(--pad);
+  padding-block:clamp(24px,3.1cqw,64px)
+}
+.study-title{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(17px,1.9cqw,36px)}
+.study-title h1{font-size:clamp(43px,5.7cqw,107px);letter-spacing:-.052em;line-height:.98;overflow-wrap:anywhere;max-width:100%}
+.study-title h1[data-long]{font-size:clamp(37px,4.4cqw,88px)}
+.study-title h1 em{display:block;letter-spacing:-.043em;font-size:.89em;margin-top:.07em;line-height:1.05}
+.study-title p{font-size:clamp(18px,1.5cqw,29px);line-height:1.34;max-width:33ch;overflow-wrap:anywhere}
+.study-title .actions{gap:.7rem 1.55rem}
+.study-title p strong{display:block;font-weight:510;line-height:1.22;text-wrap:balance}
+.study-title p .mono{display:block;font-size:clamp(14px,1.04cqw,21px);margin-top:.66em;line-height:1.45}
+.course-shortcuts{margin-inline:var(--pad);border-top:1px solid var(--rule);padding-block:.66rem}
+.study-tools,.study-tools>a{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .65rem}
+.study-tools{justify-content:space-between;gap:.34rem 1.5rem}
+.study-tools .actions{gap:.4rem 1.3rem}
+.study-tools a{padding-block:.45rem;font-weight:540;font-size:clamp(15px,1.11cqw,22px)}
+.course-shortcuts>.inkline{margin-block:1rem}
+.course-shortcuts>.ruled-row{margin-top:.75rem}
+.study-title .primary{font-size:clamp(16px,1.4cqw,26px);padding:.65em 1.02em}
+.study-drawing{background:var(--jacket);color:var(--title);min-width:0;border-block-start:.35rem solid var(--binding)}
+.study-sheet{color:var(--line);background:var(--plate);display:grid;place-items:center;padding:clamp(7px,1cqw,20px)}
+.study-sheet svg{width:100%;max-height:clamp(290px,26.75cqw,500px);height:auto}
+.study-drawing figcaption{
+  display:flex;align-items:baseline;gap:.55em 2.1em;padding:1em 1.35em;
+  font-size:clamp(15px,1.2cqw,22px);line-height:1.26;border-top:1px solid currentColor
+}
+.study-drawing .mono{white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;font-size:.81em;color:inherit}
+.study-drawing cite{font-family:var(--serif);font-size:1.13em;font-weight:550}
+.study-drawing small{display:block;font-size:.86em;margin-top:.32em;color:inherit}
+@media(max-width:1000px){
+ .study-title h1{font-size:clamp(38px,5.5cqw,55px)}
+ .study-drawing figcaption{display:grid;gap:.4em;padding:.9em 1.1em}
+ .study-cover{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+}
+@media(max-width:736px){
+ .study-cover{grid-template-columns:minmax(0,1fr);gap:1.15rem}
+ .study-title h1{font-size:clamp(42px,12cqw,66px)}
+ .study-title h1[data-long]{font-size:clamp(33px,9.6cqw,52px)}
+ .study-title .actions{gap:.7rem 1rem}
+ .study-sheet svg{max-height:min(52cqw,290px)}
+ .study-drawing figcaption{display:flex;gap:.35em .9em;flex-wrap:wrap;align-items:start}
+ .study-drawing .mono{margin-top:.2em}
+ .study-drawing figcaption span+span{flex:1 1 13em}
+}
+@media(forced-colors:active){
+ .study-sheet{--spot:CanvasText;--glint:LinkText;--plate:Canvas;--line:CanvasText}
+ .study-sheet svg{forced-color-adjust:none;background:Canvas;color:CanvasText}
+}

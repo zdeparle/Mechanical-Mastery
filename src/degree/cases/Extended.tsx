@@ -3,13 +3,14 @@ import {ArrowRight,Download} from 'lucide-react'
 import {Back,Fold,Loader,Tag} from '../../ui/base'
 import {useMedia,useSaved,useVault} from '../../core/vault'
 import {Link,useRoute} from '../../core/route'
-import {Equation} from '../../ui/formula'
+import {Equation} from '../Equation'
 import {findCourse,href,openingWeeks} from '../catalog'
 import {termUrl} from '../term'
 import {evaluate,printedResult,answerGuide} from '../mark'
 import {Conversion} from '../Conversion'
 import {Diagram} from '../figures/Ink'
 import {Measured} from '../Measured'
+import {useStudyHelp} from '../useStudyHelp'
 import type {Exercise} from '../types'
 import {displayed} from '../choices'
 import {Steps} from '../WeekReader'
@@ -68,6 +69,14 @@ function Answer({task:q,entry,edit,warning,id}:{task:Exercise,entry:string,edit:
       </label>)}
     </fieldset>}
     {warning&&<p className="oxide" id={error}>{warning}</p>}
+  </>
+}
+
+function CaseHint({item,recorded,record,text}:{item:string,recorded:boolean,record:()=>void,text:string}){
+  const hint=useStudyHelp(recorded,record)
+  return <>
+    <button className="link" {...hint.trigger}>{hint.open?'Hide hint for ':'Hint for '}{item}</button>
+    {hint.open&&<p className="inkline" id={hint.id} aria-live="polite"><b>Hint. </b><Measured text={text}/></p>}
   </>
 }
 
@@ -150,9 +159,8 @@ export function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false,a
       return <section key={i} className="stack case-item" id={item}>
         <h3>{item} <span>{q.kind==='number'?q.label:'Decision'}</span></h3>
         <Answer task={q} id={item} entry={w.entries[i]} edit={s=>edit(i,s)} warning={warnings[i]??''}/>
-        {!w.hints[i]&&!show&&result?.state!=='correct'&&<button type="button" className="link"
-          onClick={()=>save(current=>({...current,hints:replace(current.hints,i,true)}))}>Hint for {item}</button>}
-        {w.hints[i]&&<p className="inkline"><b>Hint. </b><Measured text={q.hint}/></p>}
+        {(w.hints[i]||!show&&result?.state!=='correct')&&<CaseHint item={item} text={q.hint}
+          recorded={w.hints[i]} record={()=>save(current=>({...current,hints:replace(current.hints,i,true)}))}/>}
         {result&&<div className="inkline stack-tight case-entry">
           <strong>{w.last[i]!==w.entries[i]?'Last check · ':''}{result.state==='correct'?'Correct':'Revisit '+item}</strong>
           {w.last[i]!==w.entries[i]&&<span>{answerText(q,w.last[i])}</span>}

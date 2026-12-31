@@ -1,7 +1,7 @@
 import {useId,useLayoutEffect,useRef} from 'react'
 import {useVault} from '../../core/vault'
 import {Fold} from '../../ui/base'
-import {Equation} from '../../ui/formula'
+import {Equation} from '../Equation'
 import {displayed} from '../choices'
 import {Steps} from '../WeekReader'
 import type {Week} from '../types'

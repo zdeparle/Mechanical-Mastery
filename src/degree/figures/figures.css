@@ -70,6 +70,11 @@
   .engineering-plate .plate-paper svg,.engineering-plate .magnify-plate[open]+.plate-paper svg{width:100%;max-width:300pt}
 }
 @media(forced-colors:active){
-  .engineering-plate{--ink:CanvasText;--paper:Canvas;--wash:Canvas;--oxide:LinkText;--gray:CanvasText;--teal:CanvasText;--section:CanvasText;--travel:LinkText}
-  .engineering-plate svg{forced-color-adjust:none}
+  /* Set the inks on the SVG itself. A course binding can set its own inks
+     on the parent, and currentColor must also follow the system canvas. */
+  .engineering-plate svg{
+    forced-color-adjust:none;color:CanvasText;
+    --ink:CanvasText;--paper:Canvas;--wash:Canvas;--gray:CanvasText;
+    --oxide:LinkText;--travel:LinkText;--teal:CanvasText;--section:CanvasText
+  }
 }

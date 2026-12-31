@@ -137,7 +137,7 @@ test('home resumes a saved lesson without projecting coursework onto workshop ma
   await desk.getByRole('link',{name:'Practice from memory'}).click()
   await expect(button(p,'Start question 1')).toBeVisible()
   await p.goto('/')
-  await desk.getByRole('link',{name:/Return to/}).click()
+  await p.locator('.study-cover').getByRole('link',{name:'Continue studying',exact:true}).click()
   await expect(p.locator('#problem-2')).toBeFocused()
   await expect(q.getByRole('textbox')).toHaveValue('8.500')
   await p.goto('/welcome')

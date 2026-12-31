@@ -37,7 +37,7 @@ async function filmFor(s:LessonRecord):Promise<VideoEdition|null>{
   const entry=index.films.find(row=>row.id===s.id)
   if(entry){
     const base=import.meta.env.VITE_FILM_BASE_URL||(import.meta.env.DEV?'/__films/':release)
-    return readEdition(await data(s.media.edition),s.id,base.replace(/\/?$/,'/'),entry)
+    return readEdition(await data(publicText(s.media.edition)),s.id,base.replace(/\/?$/,'/'),entry)
   }
   if(import.meta.env.DEV&&s.id==='06-03'){
     try{return readEdition(await data('/__proofs/06-03.json'),s.id,'/__proofs/')}

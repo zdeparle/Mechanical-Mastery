@@ -5,6 +5,7 @@ import {clock,uniqueAttempts,evidenceFor,dayAt} from './study'
 import type {Assessment} from '../design/schema'
 import type {Item,Answer,Grade} from '../bank/types'
 import {safeRoute} from './route'
+import {newerStudy} from './studyReturn'
 import {skillFor} from '../course/catalog'
 export type SavedRun={id:string,skill:string,title:string,values:Record<string,number>,note?:string,time?:number,route?:string,success?:boolean,failed?:string}
 export type BuildReview={id:string,title:string,skill:string,run:string,decision:string,evidence:string,assumption:string,test:string,passed:boolean,twist:boolean,checked?:boolean,assessment?:Assessment}
@@ -54,7 +55,9 @@ export function see(skill:string,kind:Exposure['kind']){
 }
 export function remember(j:Journey){
   if(!safeRoute(j.route)||!skillFor(j.id))return
-  if(JSON.stringify(j)!==JSON.stringify(vault.get('journey')))vault.put('journey',j)
+  // Returning to an unchanged setup after working in a course is still
+  // a new visit. Do not churn the saved clock on ordinary rerenders.
+  if(JSON.stringify(j)!==JSON.stringify(vault.get('journey'))||newerStudy(vault))vault.put('journey',j)
 }
 export function useJourney(j:Journey,active=true){
   const {id,name,detail,route,minutes}=j

@@ -9,7 +9,7 @@ import {useVault} from '../core/vault'
 import {testClock} from '../core/testTime'
 import {Action,Back,Fold,Loader,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect} from '../ui/controls'
-import {Equation} from '../ui/formula'
+import {Equation} from './Equation'
 import {Steps} from './WeekReader'
 import {examPlates,PaperDiagram,type Plates} from './figures/PaperDiagram'
 import {FurtherStudy,useReadingList} from './books/FurtherStudy'
@@ -147,7 +147,15 @@ function Sitting({p,exam,current,plates}:{p:Script,exam:Assessment,current:boole
     if(!p.review&&returnTo===i&&field){
       field.focus({preventScroll:true});field.scrollIntoView({block:'center'})
     }else{
-      target.focus({preventScroll:true});window.scrollTo(0,0)
+      target.focus({preventScroll:true})
+      window.scrollTo(0,0)
+      // At high zoom the masthead can push even the question number out
+      // of view. Keep room for the prompt without hiding a running timer.
+      if(target.getBoundingClientRect().bottom>window.innerHeight*.75){
+        const timer=target.closest('.degree.problem')?.querySelector('[role=timer]')
+        const start=timer??target
+        start.scrollIntoView({block:'start'})
+      }
     }
   },[i,p.review])
   const change=(delta:Parameters<typeof revise>[1])=>{
@@ -321,11 +329,11 @@ function Open({pub,paper}:{pub:Publication,paper?:Script}){
   return <Suspense fallback={<Loader label="Opening paper…"/>}><Screen attempt={paper} plates={plates} key={paper?.id}/></Suspense>
 }
 export default function Exam({course,form}:{course:string,form:string}){
-  const {query}=useRoute(),id=query.get('paper')
+  const {query,hash}=useRoute(),id=query.get('paper')
   const db=useVault()
   const p=id?db.get<Script>(handInKey(id))??db.get<Script>(paperKey(id)):undefined
   const pub=resolvePaper(papers,course,form,id,p)
-  useEffect(()=>{document.title=[pub?.title??'Course paper','Mechanical Mastery'].join(' · ')},[pub,id])
+  useEffect(()=>{document.title=[pub?.title??'Course paper','Mechanical Mastery'].join(' · ')},[pub,id,hash])
   if(!pub)return <MissingPaper course={course}/>
   return <Open key={pub.edition} pub={pub} paper={p}/>
 }

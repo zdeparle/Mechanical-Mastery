@@ -1,5 +1,5 @@
 import {shortDate} from '../core/route'
-import {Equation} from '../ui/formula'
+import {Equation} from './Equation'
 import {Fold} from '../ui/base'
 import {useVault} from '../core/vault'
 import {firstKey,type FirstAnswer} from './first'

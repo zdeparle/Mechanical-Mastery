@@ -21,6 +21,14 @@ Each of the eight terms leads toward an engineering decision. Some subjects that
 
 The [plan](../src/degree/catalog.ts) defines 34 subjects and the order in which they build on each other. The [published index](../src/degree/editions.ts) contains 14 weeks for each subject. Four investigations accompany each course. The build log reports the 48 workshop lessons separately. The last two terms include [a senior design project](senior-design.md) with a shared fictional client, drawing, revisions and test campaign. The plan concerns engineering and supporting sciences. General education choices and university-specific requirements vary.
 
+## Returning to your work
+
+Save a response in a problem set, a lab, an assignment or a term review, then open Today. The course cover shows the book or project and the place you left. Continue studying takes you to the original question. Private answers and notes stay inside it. The syllabus, record and study sheet are beside the course cover. A running course exam has priority over a later assignment. Choose Resume exam to open the same question with the same deadline.
+
+Course progress and workshop evidence stay separate. When both contain work, the latest activity normally determines which one opens on top. A link keeps the other within reach. The public cover remains available at `/welcome`.
+
+When a long equation extends beyond the edge of the paper, keyboard focus reaches it and the arrow keys move along it. Once it fits, the extra stop disappears. Larger reading type applies to the prompt, the choices and the space for written answers. Course search and the local textbook picker pass focus to the newly available control.
+
 ## Choosing a starting point
 
 Open **Check prerequisites** on any course syllabus. The [Calculus II check](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/readiness) samples differentiation, signed accumulation and angular phase. The [Physics I check](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/readiness) starts by distinguishing a velocity at an instant from an average over an interval. You can also go directly to week one or choose a later course.

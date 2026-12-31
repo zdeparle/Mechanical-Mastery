@@ -1,4 +1,4 @@
-import {useEffect,useId,useRef,useState} from 'react'
+import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react'
 import {go,Link,useRoute} from '../../core/route'
 import {findCourse} from '../catalog'
 import {weeks} from '../editions'
@@ -6,6 +6,7 @@ import {books,pages,type Book} from './editions'
 import {citedBooks,findReadings,indexAnchor,indexLink,indexQuery,lookupTarget,shortBook,type Address,type Reference} from './findReading'
 import './finder.css'
 
+const pageSize=6
 const labels={page:'Printed page',pdf:'PDF page',section:'Section'}
 const titles=new Map(weeks.map(w=>[w.course+'/'+w.id,w.title]))
 
@@ -21,10 +22,16 @@ function Finder({initial}:{initial:Reference}){
   const section=by==='section'
   const chapter=section&&target&&!target.includes('.')
   const printed=section&&(book==='shigley'||book==='giancoli')?target?.replaceAll('.','–'):target
-  const remaining=hits.length-6
+  const remaining=hits.length-pageSize
   const input=useRef<HTMLInputElement>(null)
   const id=useId()
   const results=useRef<HTMLHeadingElement>(null)
+  const readings=useRef<HTMLOListElement>(null)
+  // The button moves to the far end of the expanded list. Start reading
+  // at the first new passage instead of skipping it on the next Tab.
+  useLayoutEffect(()=>{
+    if(all)readings.current?.querySelectorAll('a')[pageSize]?.focus()
+  },[all])
   function show(){
     invalid(target===null)
     if(target===null){input.current?.focus();return}
@@ -51,7 +58,7 @@ function Finder({initial}:{initial:Reference}){
       </label>
       <label className="field">{labels[by]}
         <input value={at} inputMode={by==='section'?'text':'numeric'} ref={input} maxLength={18}
-          aria-describedby={id} aria-invalid={error||undefined} placeholder="All"
+          aria-describedby={error?id+'-error':id} aria-invalid={error||undefined} placeholder="All"
           onChange={e=>{enter(e.target.value);expand(false);invalid(false)}}/>
       </label>
       <button className="secondary" type="submit">Find lessons</button>
@@ -61,13 +68,13 @@ function Finder({initial}:{initial:Reference}){
         by==='pdf'?'Count the cover and front matter. If your copy differs, use the printed page.':
         'Use the number printed on the page. Leave it blank for all readings in this book.'}
     </small>
-    {error&&<p role="alert">{by==='section'?'Enter a chapter or section number from this book.':'Enter one page number, starting at 1.'}</p>}
+    {error&&<p role="alert" id={id+'-error'}>{by==='section'?'Enter a chapter or section number from this book.':'Enter one page number, starting at 1.'}</p>}
     <div className="lookup-results">
       <h4 id="book-matches" tabIndex={-1} ref={results} aria-live="polite">
         {hits.length===1?'1 lesson':hits.length+' lessons'}{target?' · '+(chapter?'Chapter':labels[by])+' '+printed:''}
       </h4>
       {!hits.length&&target!==null&&<p>No assigned reading covers this {chapter?'chapter':section?'section':'page'}. <button type="button" className="link" onClick={()=>{enter('');input.current?.focus()}}>See all readings</button></p>}
-      {hits.length>0&&<ol>{hits.slice(0,all?undefined:6).map(r=><li key={r.href}>
+      {hits.length>0&&<ol ref={readings}>{hits.slice(0,all?undefined:pageSize).map(r=><li key={r.href}>
         <Link href={r.href} onClick={e=>{
           // Preserve the lookup for the Back button, without serializing a
           // text field, PDF path or anything beyond the validated citation.

@@ -52,6 +52,12 @@ Each saved project has its own notes and bookmarks, separate from the current dr
 
 Trying a sensor position or replay control preserves an explanation. A change to a design variable can invalidate an earlier judgment. A revision shows the help used on the original submission and the support requested for the changed condition separately. Older reviews without a source identifier use their saved design and answers to check the original record.
 
+### A reading that belongs to a film
+
+A reader can follow the written explanation without fetching the video. The [edition builder](../scripts/text-edition.ts) groups the current text, film index and published chapter timings under the same content ID. An update to the film’s cut points therefore also changes the public path of the associated timings. Only visited resources are saved. The worker ignores unversioned timing requests, video ranges and account data.
+
+The [offline checks](../tests/browser/offline.spec.ts) start with a fresh browser, open the pulley reading, save a note and disconnect. After reloading, the chapter control still has its original timing information. An earlier unversioned paragraph cannot replace the lesson. Watching a remote film still requires a connection.
+
 ## Local persistence and replay
 
 `src/core/vault.ts` uses the `entries` store in version 2 of IndexedDB `mechanical-mastery-v2`. Keys have a guest or opaque account prefix. The synchronous `mm2:journal:` write protects an in-flight edit. The matching journal entry is removed after commit. Reload replays newer journal values. Browser storage events and BroadcastChannel relay edits and identity changes to adjacent tabs. A storage warning calls for an export before closing the tab. A private browsing session may discard all local data.

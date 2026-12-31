@@ -3,8 +3,9 @@ import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
-import {Equation} from '../ui/formula'
+import {Equation} from './Equation'
 import {Measured} from './Measured'
+import {useStudyHelp} from './useStudyHelp'
 import {WeekHeading} from './books/Opening'
 import {Seminar} from './books/Seminar'
 import type {ReadingCheck} from './books/editions'
@@ -73,14 +74,20 @@ export function Checkpoint({task,slot,index,guided=false,former,heading,diagram,
     if(current.tries===0&&next.tries===1)saveFirst(db,slot,next)
     rememberStart(db,slot)
   }
+  const hint=useStudyHelp(work.help,()=>save(w=>({...w,help:true})))
+  const solution=useStudyHelp(work.reveal,()=>save(w=>({...w,reveal:true})))
   const [warning,alert]=useState('')
   const id=useId()
   const result=work.submitted===work.entry&&work.tries?evaluate(task,work.entry):null
   const edit=(entry:string)=>{alert('');save(w=>({...w,entry}))}
-  const check=()=>{
+  const check=(form:HTMLFormElement)=>{
     const next=evaluate(task,work.entry)
     alert(next.state==='invalid'?next.note:'')
-    if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry),guided||seenHelp))
+    if(next.state==='invalid'){
+      form.querySelector<HTMLInputElement>('input')?.focus()
+      return
+    }
+    save(w=>record(w,evaluate(task,w.entry),guided||seenHelp))
   }
   return <section className="head-rule stack" id={'problem-'+(index+1)}>
     {heading?<div className="stack-tight"><Tag>Problem {index+1}</Tag><h2>{heading}</h2></div>:<h3>Problem {index+1}</h3>}
@@ -89,26 +96,30 @@ export function Checkpoint({task,slot,index,guided=false,former,heading,diagram,
     <p id={id}><Measured text={task.prompt}/></p>
     {task.math&&<Equation value={task.math} wrap/>}
     <Diagram item={diagram} folio={'Fig. P'+(index+1)}/>
-    <form className="stack" onSubmit={e=>{e.preventDefault();check()}}>
+    <form className="stack" onSubmit={e=>{e.preventDefault();check(e.currentTarget)}}>
       {task.kind==='number'?<div className="stack-tight">
         <label htmlFor={id+'-entry'}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
         <input id={id+'-entry'} type="text" maxLength={100} spellCheck={false} autoCapitalize="off"
           value={work.entry} onChange={e=>edit(e.target.value)} aria-invalid={warning?true:undefined}
-          aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
+          aria-describedby={id+' '+id+'-range'+(warning?' '+id+'-error':'')}/>
         <small id={id+'-range'}>{answerGuide(task)}</small>
-      </div>:<fieldset className="choices" aria-labelledby={id}>
+      </div>:<fieldset className="choices" aria-labelledby={id} aria-describedby={warning?id+'-error':undefined}>
         {displayed(task).map(({option:o,index:j})=><label key={j}><input type="radio" name={id} value={String(j)}
-          checked={work.entry===String(j)} onChange={()=>edit(String(j))}/><span>{o.text}</span></label>)}
+          aria-invalid={warning?true:undefined} aria-describedby={warning?id+'-error':undefined}
+          checked={work.entry===String(j)} onChange={()=>edit(String(j))}/><span><Measured text={o.text}/></span></label>)}
       </fieldset>}
       {warning&&<p role="alert" className="oxide" id={id+'-error'}>{warning}</p>}
       {warning&&task.kind==='number'&&<NumberEntryHelp field={task} text={work.entry} inputId={id+'-entry'} choose={edit}/>}
       <div className="actions">
         <button className="primary" type="submit">{work.tries?'Check again':'Check answer'}</button>
-        {!work.help&&!work.reveal&&result?.state!=='correct'&&<button className="link" type="button" onClick={()=>save(w=>({...w,help:true}))}>Get a hint</button>}
-        {!work.reveal&&<button className="link" type="button" onClick={()=>save(w=>({...w,reveal:true}))}>Show solution</button>}
+        {!solution.open&&(work.help||!work.reveal&&result?.state!=='correct')&&<button className="link" {...hint.trigger}>
+          {hint.open?'Hide hint':'Get a hint'}
+        </button>}
+        <button className="link" {...solution.trigger}>{solution.open?'Hide solution':'Show solution'}</button>
       </div>
+      {!guided&&!seenHelp&&(work.help||work.reveal)&&work.first==='open'&&<small>Your first answer will count as guided practice.</small>}
     </form>
-    {work.help&&!work.reveal&&<p className="inkline"><b>Hint. </b>{task.hint}</p>}
+    {hint.open&&!solution.open&&<p className="inkline" id={hint.id} aria-live="polite"><b>Hint. </b><Measured text={task.hint}/></p>}
     <div role="status">
       {result&&<div className="inkline stack-tight">
         <strong>{result.state==='correct'?'Correct':'Try again'}</strong>
@@ -125,7 +136,7 @@ export function Checkpoint({task,slot,index,guided=false,former,heading,diagram,
         <p>{evaluate(task,original.submitted).note}</p>
       </div>
     </Fold>}
-    {work.reveal&&<div className="sheet stack">
+    {solution.open&&<div className="sheet stack" id={solution.id}>
       {heading?<h3>Worked solution</h3>:<h4>Worked solution</h4>}
       <Diagram item={solutionDiagram} folio={'Solution P'+(index+1)}/><Steps rows={task.solution}/>
       <p className="caption">{task.check}</p>

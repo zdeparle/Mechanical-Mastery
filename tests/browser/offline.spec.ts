@@ -17,10 +17,11 @@ const cases=[
   ['/lab/06-03','input[aria-label="Final camera position value"]']
 ] as const
 
-test('a first visit can reopen the current text, handbook, reader and lab after disconnection',async({browser,baseURL,browserName})=>{
+// Each first visit has its own clock, context and cache. A slow device must
+// still exercise the reader even if an earlier course page fails to load.
+for(const [path,selector] of cases)test('a first visit reopens offline · '+path,async({browser,baseURL,browserName})=>{
   test.skip(browserName!=='chromium'||!!process.env.MM_TEST_URL,'Exercise the production service worker using a fresh first visit for each case.')
-  test.setTimeout(90000)
-  for(const [path,selector] of cases)await test.step(path,async()=>{
+  await test.step(path,async()=>{
     const context=await browser.newContext({baseURL,viewport:{width:390,height:844},serviceWorkers:'allow',reducedMotion:'reduce'})
     try{
       const page=await context.newPage()
@@ -29,6 +30,7 @@ test('a first visit can reopen the current text, handbook, reader and lab after 
       const loaded=root.locator(selector).first()
       await page.goto(path,{waitUntil:'domcontentloaded'})
       await expect(loaded).toBeAttached({timeout:11000})
+      if(path.startsWith('/watch/'))await expect(root.getByRole('button',{name:'Watch from here'})).toBeVisible()
       await page.waitForFunction(()=>document.documentElement.dataset.offline==='ready'&&!!navigator.serviceWorker?.controller)
       await page.evaluate(()=>document.fonts.ready)
       const heading=await root.locator('h1').first().textContent()
@@ -46,7 +48,14 @@ test('a first visit can reopen the current text, handbook, reader and lab after 
         return entries.flat().map(u=>u.pathname+u.search)
       })
       expect(cached.length).toBeGreaterThan(0)
-      expect(cached.filter(p=>!/^\/(?:assets\/[\w.-]+\.(?:css|js|woff2)|readings\/[a-f0-9]{16}\/(?:films\/(?:manifest|\d\d-\d\d\.read)\.json|handbook\.json)|mark\.svg)$/.test(p))).toEqual([])
+      if(path.startsWith('/watch/')){
+        const cueFile=cached.find(u=>/^\/readings\/[a-f0-9]{16}\/films\/07-02\.json$/.test(u))
+        expect(cueFile).toBeTruthy()
+        expect(cached).toContain(cueFile!.replace('.json','.read.json'))
+        await expect(root.getByRole('button',{name:'Watch from here'})).toBeVisible()
+        await expect(root.getByRole('alert')).toHaveCount(0)
+      }
+      expect(cached.filter(p=>!/^\/(?:assets\/[\w.-]+\.(?:css|js|woff2)|readings\/[a-f0-9]{16}\/(?:films\/(?:manifest|\d\d-\d\d\.read|07-02)\.json|handbook\.json)|mark\.svg)$/.test(p))).toEqual([])
     }finally{await context.close()}
   })
 })
@@ -93,7 +102,9 @@ test('a previously cached reading cannot substitute for the current text or disp
   const note='I need to compare torque and rotational inertia.'
   const older='An earlier edition of the pulley paragraph.'
   const ready=()=>page.waitForFunction(()=>!!navigator.serviceWorker.controller&&document.documentElement.dataset.offline==='ready')
+  const chapter=main.getByRole('button',{name:'Watch from here'})
   await answer.fill(note)
+  await expect(chapter).toBeVisible()
   await ready()
   const before=await main.innerText()
   await page.evaluate(async line=>{
@@ -109,6 +120,7 @@ test('a previously cached reading cannot substitute for the current text or disp
     try{
       await page.reload({waitUntil:'domcontentloaded'})
       await expect(answer).toHaveValue(note)
+      await expect(chapter).toBeVisible()
       await expect(main).not.toContainText(older)
       expect(await main.innerText()).toBe(before)
       if(!disconnected)await ready()

@@ -206,6 +206,14 @@ async function capture(p,slug){
   if(!screenshots)return
   await mkdir(screenshots,{recursive:true})
   await p.evaluate(()=>document.fonts.ready)
+  if(slug==='welcome'||slug==='returning'){
+    const images=p.locator('.home-lead img,.first-row img')
+    await images.nth(4).waitFor({state:'visible'})
+    await images.evaluateAll(async list=>{
+      await Promise.all(list.map(img=>img.decode()))
+      if(list.length!==5||list.some(img=>!img.naturalWidth))throw Error('Incomplete cover artwork')
+    })
+  }
   await p.waitForTimeout(220)
   await p.mouse.move(0,0)
   await p.screenshot({path:resolve(join(screenshots,slug+'.png'))})
@@ -320,7 +328,8 @@ async function checkGuest(a){
   await a.getByRole('heading',{name:'Equations & calculators',exact:true}).waitFor()
   await a.locator('article a[href="/reference/06-03"]').first().waitFor()
   await capture(a,'calculators')
-  await a.goto('/')
+  // The course exercise above can already have a saved place on this desk.
+  await a.goto('/welcome')
   await a.getByRole('link',{name:'Try a lesson',exact:true}).waitFor()
   await capture(a,'welcome')
   stage='camera prediction'

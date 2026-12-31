@@ -3,9 +3,10 @@ import {Link} from '../../core/route'
 import {useSaved,useVault} from '../../core/vault'
 import {Fold} from '../../ui/base'
 import {Measured} from '../Measured'
+import {useStudyHelp} from '../useStudyHelp'
 import {Diagram,type Drawing} from '../figures/Ink'
 import {assignmentFor} from './assignment'
-import {Equation} from '../../ui/formula'
+import {Equation} from '../Equation'
 import {Steps} from '../WeekReader'
 import {evaluate,answerGuide} from '../mark'
 import {Conversion} from '../Conversion'
@@ -46,6 +47,7 @@ export function FirstAttempt({task,reply,field:key,prepare,drawing}:{task:Exerci
   const id=useId(),db=useVault()
   const [draft,save]=useSaved<Draft>(key('draft'),blank)
   const [helped,hint]=useSaved(key('hint'),false)
+  const help=useStudyHelp(helped,()=>hint(true))
   const [warning,warn]=useState('')
   const move=useRef(false)
   useLayoutEffect(()=>{
@@ -60,7 +62,11 @@ export function FirstAttempt({task,reply,field:key,prepare,drawing}:{task:Exerci
   }
   function check(skip:boolean){
     const answer=recordResponse(task,draft,helped,skip)
-    if(!answer){warn(evaluate(task,draft.entry).note);return}
+    if(!answer){
+      warn(evaluate(task,draft.entry).note)
+      document.getElementById(id+'-value')?.focus()
+      return
+    }
     move.current=true
     if(!db.put(key('answer'),prepare?prepare(answer):answer)){
       move.current=false
@@ -77,10 +83,11 @@ export function FirstAttempt({task,reply,field:key,prepare,drawing}:{task:Exerci
         <label htmlFor={id+'-value'}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
         <input id={id+'-value'} type="text" maxLength={100} spellCheck={false} autoCapitalize="off"
           value={draft.entry} onChange={e=>change({entry:e.target.value})} autoComplete="off"
-          aria-invalid={warning?true:undefined} aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
+          aria-invalid={warning?true:undefined} aria-describedby={id+' '+id+'-range'+(warning?' '+id+'-error':'')}/>
         <small id={id+'-range'}>{answerGuide(task)}</small>
-      </div>:<fieldset className="choices" aria-labelledby={id}>
-        {displayed(task).map(({option,index})=><label key={index}><input type="radio" name={id} value={String(index)}
+      </div>:<fieldset className="choices" aria-labelledby={id} aria-describedby={warning?id+'-error':undefined}>
+        {displayed(task).map(({option,index},position)=><label key={index}><input type="radio" name={id} value={String(index)}
+          id={position===0?id+'-value':undefined} aria-invalid={warning?true:undefined} aria-describedby={warning?id+'-error':undefined}
           checked={draft.entry===String(index)} onChange={()=>change({entry:String(index)})}/><span><Measured text={option.text}/></span></label>)}
       </fieldset>}
       <label className="field entry-confidence">How sure are you?
@@ -88,14 +95,14 @@ export function FirstAttempt({task,reply,field:key,prepare,drawing}:{task:Exerci
           <option value="">Leave blank</option><option value="sure">I’m sure</option><option value="unsure">I’m unsure</option>
         </select>
       </label>
-      {helped&&<p className="inkline" role="status"><strong>Hint. </strong>{task.hint}</p>}
       <small>Checking or skipping saves your first response. A hint marks it as guided.</small>
       {warning&&<p role="alert" className="oxide" id={id+'-error'}>{warning}</p>}
       <div className="actions">
         <button type="submit" className="primary">Check answer</button>
-        {!helped&&<button type="button" className="link" onClick={()=>hint(true)}>Get a hint</button>}
+        <button className="link" {...help.trigger}>{help.open?'Hide hint':'Get a hint'}</button>
         <button type="button" className="link" onClick={()=>check(true)}>Skip and review</button>
       </div>
+      {help.open&&<p className="inkline" id={help.id} role="status"><strong>Hint. </strong><Measured text={task.hint}/></p>}
     </form>}
   </>
 }

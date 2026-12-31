@@ -18,6 +18,20 @@ import {WeekQuestion,WeekPrint} from './timetable/Question'
 import {recordPath} from './record/path'
 import {planPath} from './advising/path'
 
+// A query change mounts a new timetable. Keep the keyboard on the picker
+// that changed, unless the reader has already moved to another control.
+function choose(field:HTMLSelectElement,term:number,week:number){
+  const path=termUrl(term,week)
+  const id=field.id
+  const restore=document.activeElement===field
+  go(path)
+  if(restore)requestAnimationFrame(()=>{
+    if(location.pathname+location.search+location.hash!==path)return
+    if(document.activeElement!==document.body&&document.activeElement!==document.getElementById('content'))return
+    document.getElementById(id)?.focus()
+  })
+}
+
 export function TermPlan({term,week}:{term:number,week:number}){
   const db=useVault()
   const {active,finished}=history()
@@ -39,12 +53,12 @@ export function TermPlan({term,week}:{term:number,week:number}){
       <h1>Week <em>{weekId(week-1)}</em></h1>
       <div className="plan-controls">
         <label className="field">Term
-          <select value={term} onChange={e=>go(termUrl(Number(e.target.value),week))}>
+          <select id="plan-term" value={term} onChange={e=>choose(e.currentTarget,Number(e.target.value),week)}>
             {terms.map((label,i)=><option value={i+1} key={label}>{i+1} · {label}</option>)}
           </select>
         </label>
         <label className="field">Week
-          <select value={week} onChange={e=>go(termUrl(term,Number(e.target.value)))}>
+          <select id="plan-week" value={week} onChange={e=>choose(e.currentTarget,term,Number(e.target.value))}>
             {Array.from({length:weeksInTerm},(_,i)=><option value={i+1} key={i}>Week {i+1}</option>)}
           </select>
         </label>

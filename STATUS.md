@@ -8,6 +8,10 @@ On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` 
 
 ## Content and code checkpoint · 31 December 2026
 
+The [course return page](src/degree/StudyCover.tsx) shows the book and problem the reader was working on, or the running paper. A switch between a course and the workshop leaves both routes available. The public cover loads smaller plates and face subsets. The phone check now measures when both pictures have decoded.
+
+The [previous hosted preview](docs/preview-history.md) passed the online and account checks. Two automated offline reader tests failed after film publication. The [new offline bundle](scripts/text-edition.ts) puts each film’s chapter times alongside its written edition. Keep [both refresh checks](tests/browser/offline.spec.ts) in the release run.
+
 A first visitor can move between the engraving and the dusk render of one motorcycle. The [cover sources](media/covers) include the paired geometry, pen work, night waterfront, gear train, carriage, piston and pump. The returning spread resumes Night shoot at the learner’s own decision. The focused browser run passed 81 checks including keyboard control, a missing image, first visit, returning visit, saved camera position and notebook evidence.
 
 The [textbook index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?book=shigley&by=section&at=8.2#book-index) links readings to a book, chapter, section or page. The [lookup check](tests/weekly/find-reading.test.ts) paired 716 printed page references with scan coordinates across all 476 weeks. The student can write a first response and a revision, then reopen the notes on the course reading list. All 28 scanner readings include an original engineering comparison.

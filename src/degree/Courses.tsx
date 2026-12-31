@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
+import {lazy,Suspense,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Loader} from '../ui/base'
 import {useVault} from '../core/vault'
@@ -232,8 +232,19 @@ function Sequence(){
   const recent=recentSubject(useVault())
   const seed=(useRoute().query.get('find')??'').slice(0,120)
   const [term,search]=useState(seed)
-  const [limit,show]=useState(10)
-  useEffect(()=>{search(seed);show(10)},[seed])
+  const pageSize=10
+  const [limit,show]=useState(pageSize)
+  const field=useRef<HTMLInputElement>(null)
+  const readings=useRef<HTMLDivElement>(null)
+  useEffect(()=>{search(seed);show(pageSize)},[seed])
+  useLayoutEffect(()=>{
+    if(limit>pageSize)readings.current?.querySelectorAll('a')[limit-pageSize]?.focus()
+  },[limit])
+  function clear(){
+    search('')
+    show(pageSize)
+    field.current?.focus()
+  }
   const q=term.trim().toLowerCase()
   const results=useMemo(()=>findStudy(q),[q])
   const subjects=new Set(results.map(r=>r.course))
@@ -270,18 +281,18 @@ function Sequence(){
         <p>See how the courses come together in <Link href={href('capstone1','01')}>a scanner for engineering drawings</Link>. Develop the design, then <Link href={href('capstone2','01')}>test the assembled system</Link> using simulated records.</p>
         <Link href={scanner}>Senior design notebook</Link>
         <Link href="/courses#book-index">Look up a textbook page</Link>
-        <label className="field">Find a subject<input type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(10)}}/></label>
+        <label className="field">Find a subject<input ref={field} type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(pageSize)}}/></label>
         {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found · {passages.length} reading {passages.length===1?'match':'matches'}</small>}
-        {q&&<button type="button" className="link" onClick={()=>{search('');show(10)}}>Clear search</button>}
+        {q&&<button type="button" className="link" onClick={clear}>Clear search</button>}
         <p className="caption">An independent program for self-study. It carries no university credit. Physical lab work and supervised design reviews need equipment and an instructor.</p>
       </aside>
       <div className="flow">
         {passages.length>0&&<section className="stack head-rule" aria-label="Coursework results">
           <h2>In the lessons</h2>
-          <div>{passages.slice(0,limit).map(r=><Link href={r.href} key={r.href} className="ruled-row">
+          <div ref={readings}>{passages.slice(0,limit).map(r=><Link href={r.href} key={r.href} className="ruled-row">
             <span className="stack-tight"><small>{r.caption}</small><strong>{r.title}</strong></span><ArrowUpRight size={18}/>
           </Link>)}</div>
-          {passages.length>limit&&<button type="button" className="link" onClick={()=>show(limit+10)}>Show more readings</button>}
+          {passages.length>limit&&<button type="button" className="link" onClick={()=>show(limit+pageSize)}>Show more readings</button>}
         </section>}
         {terms.map((title,i)=>{
           const rows=found.filter(c=>c.term===i+1)
@@ -295,7 +306,7 @@ function Sequence(){
             {!q&&<TermLaunch term={i+1} compact/>}
           </section>
         })}
-        {!found.length&&<div className="head-rule stack"><p>No subject matches that search. Try a broader term such as “energy”.</p><button className="link" onClick={()=>search('')}>Show the full index</button></div>}
+        {!found.length&&<div className="head-rule stack"><p>No subject matches that search. Try a broader term such as “energy”.</p><button className="link" onClick={clear}>Show the full index</button></div>}
       </div>
     </div>
     <CaseList/>
@@ -311,7 +322,8 @@ function Reader({row}:{row:WeekEntry}){
   return <Suspense fallback={<Loader label="Opening coursework…"/>}><Article/></Suspense>
 }
 export function Courses({id,mode}:{id:string,mode:string}){
-  const {query}=useRoute()
+  const {query,hash}=useRoute()
+  const paper=!!mode&&papers.some(p=>p.course===id&&p.id===mode)
   const sheet=mode==='review'?reviews.find(r=>r.course===id):undefined
   const record=!!id&&!mode&&query.get('view')==='record'
   const plan=!!id&&!mode&&query.get('view')==='plan'
@@ -328,7 +340,12 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
   const connection=pairedProblems.find(r=>r.to===id&&mode==='from-'+r.from)
   const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
-  useEffect(()=>{document.title=[sheet?'Study sheet':plan&&c?'Study plan':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:field?.title??design?.title??connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet,plan,design,field])
+  // The app shell sets a generic title on every fragment navigation.
+  // Restore the exact reading when moving within a week. Exams name their own edition.
+  useEffect(()=>{
+    if(paper)return
+    document.title=[sheet?'Study sheet':plan&&c?'Study plan':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:field?.title??design?.title??connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')
+  },[check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet,plan,design,field,paper,hash])
   if(sheet&&c)return <Suspense fallback={<Loader label="Opening the study sheet…"/>}><StudySheet key={c.id} course={c} library={sheet}/></Suspense>
   if(plan&&c)return <Suspense fallback={<Loader label="Opening your study plan…"/>}><StudyPlan key={c.id} course={c} week={goal}/></Suspense>
   if(record&&c)return <Suspense fallback={<Loader label="Opening your course record…"/>}><RecordPage key={c.id} course={c}/></Suspense>
@@ -339,7 +356,7 @@ export function Courses({id,mode}:{id:string,mode:string}){
   if(timetable)return <Suspense fallback={<Loader label="Opening the weekly timetable…"/>}><TermPlan term={term} week={week}/></Suspense>
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
-  if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
+  if(c&&paper)return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
   if(check)return <Suspense fallback={<Loader label="Opening prerequisite check…"/>}><Readiness row={check}/></Suspense>
   if(connection)return <Suspense fallback={<Loader label="Opening both problems…"/>}><PairReader row={connection}/></Suspense>
   if(problem)return <Suspense fallback={<Loader label="Opening extended problem…"/>}><Extended row={problem}/></Suspense>

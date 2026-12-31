@@ -1,6 +1,7 @@
 import {lazy,Suspense,useMemo,useRef,useState} from 'react'
 import {useSaved,useVault} from '../../core/vault'
-import {Equation} from '../../ui/formula'
+import {Equation} from '../Equation'
+import {useStudyHelp} from '../useStudyHelp'
 import {Fold,Tag} from '../../ui/base'
 import {findCourse} from '../catalog'
 import {formerDerivations} from '../derivations'
@@ -97,6 +98,7 @@ export default function Derive({problem:q}:{problem:Application}){
   const revealed=db.get<boolean>(formulaKey(q,'solution'))
   const helped=db.get<boolean>(formulaKey(q,'hint'))
   const [showSteps,show]=useState(false)
+  const hint=useStudyHelp(!!helped,()=>review('hint'))
   const feedback=useMemo(()=>last?.entry===draft?compareFormula(q,draft):null,[q,draft,last])
   const preview=useMemo(()=>feedback?.tex??previewFormula(q,draft),[feedback,q,draft])
   const older=formerDerivations.filter(r=>r.course===q.course&&r.week===q.week)
@@ -155,13 +157,15 @@ export default function Derive({problem:q}:{problem:Application}){
       {warning&&<p id="formula-warning" role="alert" className="oxide">{warning}</p>}
       <div className="actions">
         <button type="submit" className="primary">{first?'Recheck formula':'Check formula'}</button>
-        {!helped&&!revealed&&feedback?.state!=='correct'&&<button type="button" className="link" onClick={()=>review('hint')}>Formula hint</button>}
+        {!showSteps&&(helped||!revealed&&feedback?.state!=='correct')&&<button className="link" {...hint.trigger}>
+          {hint.open?'Hide formula hint':'Formula hint'}
+        </button>}
         <button type="button" className="link" aria-expanded={showSteps} onClick={()=>review('solution')}>{showSteps?'Hide derivation':'Show derivation'}</button>
       </div>
       <small>{first?('First check · '+(first.correct?'Correct':'Incorrect')+(first.guided?' with help':' without help')):
         helped||revealed?'Your first check will count as guided because you opened help.':'If you open a hint or the derivation now, your first check will count as guided.'}</small>
     </form>
-    {helped&&!showSteps&&<p className="inkline">{q.hint}</p>}
+    {hint.open&&!showSteps&&<p className="inkline" id={hint.id} aria-live="polite">{q.hint}</p>}
     <div role="status">{feedback&&feedback.state!=='invalid'&&<Feedback q={q} result={feedback}/>}</div>
     {first&&draft!==first.entry&&<Fold title="Compare your first formula">
       <div className="stack">

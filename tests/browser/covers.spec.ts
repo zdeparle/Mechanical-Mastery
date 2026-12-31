@@ -85,3 +85,23 @@ test('A first visit to Today offers a lesson and a plan without claiming progres
   await expect(main(p).getByRole('link',{name:'Plan a session'})).toHaveAttribute('href','/today#plan')
   await fits(p)
 })
+
+test('A slow engraving never leaves half an empty frame or loses a change to the divider',async({page:p})=>{
+  let release!:()=>void
+  const pending=new Promise<void>(done=>{release=done})
+  await p.route('**/covers/roadster-ink*.webp',async r=>{
+    await pending
+    await r.continue()
+  })
+  try{
+    await p.goto('/welcome',{waitUntil:'domcontentloaded'})
+    const position=()=>p.locator('.roadster').evaluate(e=>getComputedStyle(e).getPropertyValue('--reveal').trim())
+    await expect.poll(position).toBe('0%')
+    await split(p).press('ArrowRight')
+    await expect(split(p)).toHaveValue('50.8')
+    await expect.poll(position).toBe('0%')
+    release()
+    await expect.poll(position).toBe('50.8%')
+    await expect(p.locator('.firsts img:visible')).toHaveCount(3)
+  }finally{release()}
+})

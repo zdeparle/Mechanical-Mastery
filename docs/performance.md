@@ -2,7 +2,7 @@
 
 ## Phone lab · 31 December 2026 · paired roadster plates
 
-Run `npm run build` followed by `npm run profile:mobile`. The command starts a local preview, makes three cold Chromium visits per page and writes a local report in `.cache/mobile-lab.json`. Adjust `MM_SAMPLES` from 1 to 10 for repeated measurements. The simulated phone has a 390 × 844 CSS pixel viewport, 2× pixel ratio, touch input, 4× CPU slowdown, 150 ms latency, 1.6 Mb/s down and 750 kb/s up. Cache and service workers are disabled. The results below are medians from one local run.
+Run `npm run build` followed by `npm run profile:mobile`. The command starts a local preview, makes three cold Chromium visits per page and writes a local report in `.cache/mobile-lab.json`. Adjust `MM_SAMPLES` from 1 to 10 for repeated measurements. The simulated phone has a 390 × 844 CSS pixel viewport, 2× pixel ratio, touch input, 4× CPU slowdown, 150 ms latency, 1.6 Mb/s down and 750 kb/s up. Cache and service workers are disabled. The results below are medians from three cold starts on the paired-cover version before the smaller images and font subsets.
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -11,6 +11,12 @@ Run `npm run build` followed by `npm run profile:mobile`. The command starts a l
 | Motion lesson | 608 ms | 2,046 ms | 0.001 | 32 ms | 443,251 |
 
 The largest paint on the homepage is the motorcycle. It missed the 2.5 s target in all three samples. Both lesson pages painted text first. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These local observations cannot establish a population percentile, field INP or performance on physical handsets. Network routing and compression can differ. A mutation observer records the first frame with a laid-out control. The report also includes the time at which the automation found it and a list of public resources.
+
+### Opening the paired cover on a phone
+
+A follow-up run on the same profile used a 784-pixel-wide pair, 288-pixel lower illustrations and subsets of the cover typefaces. The first control was visible at 1,323 ms, the main paint was at 2,216 ms, and layout shift was 0.004. The first tap took 40 ms. Transfer including the three smaller illustrations was 443,907 bytes. Both halves of the comparison were decoded and presented together at 2,587, 2,504 and 2,496 ms. The first complete illustration can fill the width before the second arrives. The paired time and the largest paint measure different events.
+
+These measurements came before the planner was split from the entry code. One earlier motion-lesson trial reported a 6,263 ms task between the control appearing and the test browser observing it. Nine immediate follow-up trials with animation-frame attribution found no task of that duration. The control appeared between 2,039 and 2,065 ms in those nine. Its cause remains undetermined.
 
 ### Earlier measurements · 29 December 2026
 

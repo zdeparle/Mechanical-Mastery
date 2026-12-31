@@ -1,3 +1,10 @@
+/* The cover uses two italic words. Keep weight and optical size, and
+   defer the remaining italic alphabet until a page actually needs it. */
+@font-face{font-family:Opening;src:url("./cover-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Opening;src:url("./cover-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:OpeningSans;src:url("./cover-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+#root:has(main .welcome){font-family:OpeningSans,Inter,system-ui,sans-serif}
+.mast:has(~ main .welcome) .brand,.welcome :is(h1,h2,h3),:is(.welcome,.night-home) .home-copy h1 em{font-family:Opening,var(--serif)}
 .welcome,.returning{container-type:inline-size}
 .home-lead{display:grid;align-items:center;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:1vw;margin:0 var(--pad);min-height:min(40vw,815px);padding-block:clamp(26px,3.6vw,73px)}
 .home-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(19px,2.14cqw,44px);z-index:1}
