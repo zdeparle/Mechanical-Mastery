@@ -54,7 +54,22 @@ export const answers: Record<string, () => number[]> = {
     const misses = x
       .filter((n) => low(floor, n) >= 3.892 - 1e-12)
       .map((n) => Math.max(0, high(ceil, n) - 3.938))
-    return [high(4.53, 1238), pass[0], ceil, Math.min(...misses)]
+    // Express these particular segment slopes as integer nanometres per count.
+    const at950 = 3_080_000, at2000 = 6_400_000, offset = 8_000
+    const knot = Math.min(at950 + 500 * 3600, at2000 - 550 * 2800)
+    const maxRise = (knot - at950) / 500
+    const minRise = Math.max(2800, (at2000 - 550 * 3600 - at950) / 500)
+    const steps = Math.ceil((3_892_000 + offset - at950) / minRise)
+    const least = at950 + steps * maxRise + offset - 3_938_000
+    const endpoint = at950 + (1238 - 950) * ((4_530_000 - at950) / 500) + offset
+    const exact = [endpoint, knot, least].map((n) => {
+      if (!Number.isInteger(n)) throw Error('Non-integral nanometres')
+      return n / 1e6
+    })
+    const scan = [high(4.53, 1238), ceil, Math.min(...misses)]
+    if (scan.some((v, i) => Math.abs(v - exact[i]) > 1e-12))
+      throw Error('Encoder extremum disagrees with all-count scan')
+    return [exact[0], pass[0], exact[1], exact[2]]
   },
   '14': () => [
     boundary(6, (t) => run(0, t, Infinity).high >= 150),

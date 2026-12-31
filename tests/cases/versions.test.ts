@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import edits from './edited.json' with {type:'json'}
 import assert from 'node:assert/strict'
 import {transferable,type Entry} from '../../src/core/records'
 import {earlierCases,extended} from '../../src/degree/extended'
@@ -35,6 +36,14 @@ test('all issued two-part exercises open in their own wording with the first che
     assert.equal(workingCopy(db,live,old.edition),live)
     assert.equal(caseHistory(db,live).main,false)
     const original=await old.read(),current=await live.read()
+    const id=old.course+'/'+old.week
+    const change=edits.scores[id as keyof typeof edits.scores]
+    // Preserve the original comparisons between older editions. Compare the
+    // most recent transition separately with its list of changed inputs.
+    const last=change&&change.before!==change.after?
+      earlierCases.find(e=>e.course===old.course&&e.week===old.week&&e.edition===change.before):undefined
+    if(change&&change.before!==change.after)assert(last,id)
+    const baseline=last?await last.read():current
     assert.equal(original.title,current.title)
     db.save(caseKey(old,'plan'),'First draw the free body.')
     assert.equal(workingCopy(db,live),old)
@@ -44,13 +53,26 @@ test('all issued two-part exercises open in their own wording with the first che
       const before=original[part],now=current[part]
       assert.equal(before.tasks.length,now.tasks.length)
       for(const [i,q] of before.tasks.entries()){
-        const t=now.tasks[i]
+        const t=baseline[part].tasks[i]
+        assert.equal(q.kind,now.tasks[i].kind)
         assert.equal(q.kind,t.kind)
         if(q.kind==='choice'&&t.kind==='choice')assert.equal(q.correct,t.correct)
-        if(q.kind==='number'&&t.kind==='number'){
+        if(old!==last&&q.kind==='number'&&t.kind==='number'){
           const {discrete,abs,rel,unit,...liveTask}=t
           const {discrete:prior,abs:a,rel:r,unit:u,...oldTask}=q
           const key=old.course+'/'+old.week+'/'+part+'/'+(i+1)
+          const notes=edits.continuity[key as keyof typeof edits.continuity]
+          // An editorial change can leave the score and edition identical.
+          // In those cases compare both full texts before ignoring the change.
+          if(notes){
+            for(const [name,diff] of Object.entries(notes)){
+              assert(['check','hint','solution','slips'].includes(name))
+              const field=name as 'check'|'hint'|'solution'|'slips'
+              if(field==='slips')assert.deepEqual(q.slips?.map(s=>s.value),t.slips?.map(s=>s.value))
+              assert.deepEqual(JSON.parse(JSON.stringify([oldTask[field],liveTask[field]])),diff,key)
+              Object.assign(oldTask,{[name]:liveTask[field]})
+            }
+          }
           const gain=key==='circuits/14/transfer/1'
           const width=key==='graphics/07/transfer/1'
           const failures=key==='capstone1/07/main/3'

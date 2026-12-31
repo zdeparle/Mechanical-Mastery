@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/calc2/07'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Where should a curved rail balance?',
   weeks: ['01', '03', '06', '07'],
   setup:
@@ -52,7 +54,7 @@ export default {
             String.raw`I_1=\left[\frac{(1+u^2)^{3/2}}{3}\right]_0^{1.5}=1.6196736\ldots`,
           ),
           t(
-            'The first moment is 0.53073465 kg·m. Dividing by mass gives x̄ = aI₁/I₀ = 0.53173152 m.',
+            'The first moment is 0.53073465 kg·m. Dividing by mass gives x̄ = aI₁/I₀ ≈ 0.53173152 m, or 531.73152 mm.',
           ),
         ],
         'The center lies to the right of midspan. The larger slope increases mass per horizontal metre.',
@@ -127,7 +129,7 @@ export default {
             'The new rail mass is 0.800a(I₀ − 0.28I₁) = 0.76592882 kg. Its first moment is 0.800a²(I₁ − 0.28I₂) = 0.37386284 kg·m.',
           ),
           t(
-            'At s = 0.548 m, the tip arm is 0.412 m. The remaining rail moment divided by this arm gives 0.11132561 kg.',
+            'At s = 0.548 m, the tip arm is 0.412 m. Divide the remaining first moment by this arm to obtain about 0.11132561 kg, or 111.32561 g.',
           ),
         ],
         'Adding mass to the right of the entire rail center moves the combined center monotonically toward the tip.',

@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/aero/07'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'An insert for a narrower tunnel',
   weeks:['03','05','06','07'],
   setup:'Sketch a wing seen from above. If every section has the same pressure difference at half chord, should every strip of the same spanwise width carry the same force?',
@@ -48,7 +50,7 @@ export default {
         ['Yes, the efficiency specifies one unique circulation distribution.','Several distributions can have the same integrated drag.'],
         ['No, because efficiency leaves local loading unresolved.','A single integrated drag factor does not supply a field of effective angles.']],2,'Compare the information in a span integral with that in a function of span.',[
           t('Uniform downwash followed from the first case’s loading. The new efficiency describes an integrated loss.')],
-        'Independent slope information would support an incidence prediction.')
+        'A measured lift curve for the complete insert, with its zero-lift angle and a monotonic working range, would let you infer a setting for the requested lift.')
     ],
     defend:'Explain why widening the chord again cannot by itself restore the old drag at fixed lift, speed, density, span and efficiency.',
     review:[

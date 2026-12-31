@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/mechatronics/07'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Which record belongs to the moving axis?',
   weeks:['02','03','06','07'],
   setup:'Sketch the chain from shaft angle to counts and to terminal voltage. Name two observations you could compare without relying on a programmed velocity.',
@@ -12,7 +14,7 @@ export default {
         t('A timer cycle is 65,536 µs. The first event leaves 4,336 ticks to zero. Another 8,164 ticks give 12,500 µs.')],
         'One additional period would violate the independent time bound.',[[12.499,'The counter includes zero and has 65,536 distinct states.']]),
       num('Find the axial velocity of the traveling nut.','Forward velocity','mm/s',64,.001,'Count decoded intervals per mechanical turn. The shaft and screw rotate together.',[
-        t('One turn gives 1,000 intervals. The two events span 0.10 turn or 0.80 mm. Divide by 0.0125 s.')],
+        t('One turn gives 1,000 intervals. The two events span 0.10 turn or 0.80 mm. Dividing by 0.0125 s gives +64 mm/s.')],
         'The implied screw rate is 8 turns per second.',[[256,'The encoder rating is cycles per turn. Each cycle produces four counted transitions.']]),
       num('Predict the mean motor terminal voltage for this run.','Terminal voltage','V',9.283185307,.0001,'Use angular speed in radians per second before evaluating back emf.',[
         t('The shaft turns at 16π rad/s, so induced voltage is 2π V. The resistive drop is +3 V.'),
@@ -39,7 +41,7 @@ export default {
         t('The passive input is VI = −4.9248 W. The export magnitude is 4.9248 W.')],
         'Mechanical conversion supplies about 9.425 W, of which copper loss consumes 4.5 W.',[[9.42477796,'Subtract winding loss before reporting terminal export.']]),
       decide('The terminal measurement is correct. Can it alone establish that a remote supply receives the same power?',[
-        ['Yes, since armature current is negative.','Terminal power can be routed to another element.'],['No, because the drive can absorb that energy internally.','A motor boundary and a remote supply boundary can enclose changing stored energy.'],['No, a motor cannot export energy.','The signed terminal product already shows export from this motor.']],1,'Move the energy balance from the motor terminals to the full drive.',[
+        ['Yes, since armature current is negative.','Terminal power can be routed to another element.'],['No, because the drive can absorb that energy internally.','An ideal drive can store energy temporarily in a capacitor. Zero conversion loss still allows less power to reach the remote supply during this interval.'],['No, a motor cannot export energy.','The signed terminal product already shows export from this motor.']],1,'Move the energy balance from the motor terminals to the full drive.',[
           t('An ideal conductor to a receiving bus would allow equality. Local storage could instead absorb energy during this interval.')],
         'A supply claim needs a defined electrical boundary.')
     ],

@@ -43,12 +43,12 @@ export default {
           ],
         ],
       ),
-      num(
-        'Holding the diagonals fixed, what is the largest nonnegative k that preserves acceptance for every starting state?',
+      {...num(
+        'Holding the diagonals fixed, what is the exact largest nonnegative k that keeps every initially accepted state inside the region at every step?',
         'Limiting gain',
         '',
         1.92,
-        0.000051,
+        0,
         'Require nonnegative loss of squared length in every scaled direction. Test the resulting symmetric matrix, allowing equality.',
         [
           t(
@@ -66,7 +66,10 @@ export default {
             'This is the coupling in the scaled coordinates. Convert back to the specified gain.',
           ],
         ],
-      ),
+      ),context:'specified limit',limitFeedback:{
+        below:'A larger coupling still preserves the region. Increase it to the first direction with zero loss in squared weighted length.',
+        above:'Some boundary direction grows on the first step. Check the sign of the determinant in scaled coordinates.',
+      }},
       decide(
         'What can be promised for the original repeated correction?',
         [

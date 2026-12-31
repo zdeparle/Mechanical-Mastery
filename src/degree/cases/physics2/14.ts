@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/physics2/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'A sliding bar at reversal',
   weeks:['07','08','09','10'],
   setup:'When a conducting bar reverses in a magnetic field, which electrical quantity can change abruptly and which one must remain continuous?',
@@ -10,7 +12,7 @@ export default {
     tasks:[
       num('What signed current flows just before the 27.0 ms mark?','Loop current','mA',-62.223818105745124,.04,
         'Positive loop area has normal +z. Determine the sign of the rate of external flux before solving the series circuit.',
-        [t('Area increases at ℓv. The motional emf is −Bℓv = −45.36 mV. For constant speed the current approaches −84.0 mA with time constant L/R = 20.0 ms.',String.raw`L\dot i+Ri=-B\ell v,\qquad i(27\ \mathrm{ms})=-84(1-e^{-27/20})\ \mathrm{mA}`)],
+        [t('Area increases at ℓv. The motional emf is −Bℓv = −45.36 mV. For constant speed the current approaches −84.0 mA with time constant L/R = 20.0 ms.',String.raw`L\dot i+Ri=-B\ell v,\qquad i(27\ \mathrm{ms})=-84(1-e^{-27/20})\ \mathrm{mA}\approx-62.224\ \mathrm{mA}`)],
         'A clockwise current produces a field into the page, opposing the increase in outward flux. Its magnitude must still be below 84 mA.',
         [[-84,'This is the long-time current at this speed. Check how many time constants have actually elapsed.'],[62.2238181057,'The assigned positive current increases outward flux. The induced current opposes the increase.']]),
       num('Find the signed x component of the magnetic force on the moving bar at that instant.','Magnetic force','mN',-3.9201005406619425,.004,
@@ -22,7 +24,7 @@ export default {
         ['They are equal because the imposed speed is constant.','Constant speed removes kinetic energy storage in the bar. The loop has another place to store energy.'],
         ['It is smaller because the current has a negative sign.','Negative current and negative emf give a positive electrical input. The sign of current alone cannot establish power.']
       ],0,'Multiply the loop equation by current and identify a time derivative of stored energy.',
-        [t('The magnetic reaction requires approximately 2.823 mW of mechanical input. Resistance absorbs about 2.091 mW. The difference increases field energy.',String.raw`-F_xv=Ri^2+\frac{d}{dt}\left(\tfrac12 Li^2\right)`)],
+        [t('The magnetic reaction requires approximately 2.8225 mW of mechanical input. Resistance absorbs about 2.091 mW. The difference increases field energy.',String.raw`-F_xv=Ri^2+\frac{d}{dt}\left(\tfrac12 Li^2\right)`)],
         'Many time constants later the storage term tends to zero and the two powers approach equality.')
     ],
     defend:'Can you determine the sign of the force from flux change alone throughout a general motion? Explain the distinction between the induced emf and the current in this loop.',

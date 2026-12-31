@@ -192,6 +192,14 @@ claim('cases/calc2/14#main2',strip(.5))
 claim('cases/calc2/14#transfer1',strip(.6))
 claim('cases/computing/07#main2',first(c=>{const x=3080+(4530-3080)*(c-950)/500;return x-8>=3892&&x+8<=3938},950))
 claim('cases/capstone1/07#main3',floor((540-9-8)/16)-30)
+// The measured interval fixes the proportionality in the integrated
+// growth law. Dividing two intervals cancels C, Y³ and π^(3/2).
+{
+  const end=(20/(1.12*220))**2/Math.PI
+  const interval=(a:number,b:number)=>1/sqrt(a)-1/sqrt(b)
+  const cycles=85000*interval(.0018,end)/interval(.0012,.0018)*(100/80)**3
+  claim('cases/fracture/07#main3',Math.round(cycles))
+}
 const dials=seq(13,4)
 const compliant=(k:number,loss:number)=>210+15*(k-4)-10>=270&&180+18*(k-4)-12-loss>=270
 claim('cases/capstone2/14#main1',dials.find(k=>compliant(k,0)))

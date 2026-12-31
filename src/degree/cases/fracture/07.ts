@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/fracture/07'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Two load histories with one high peak',
   weeks:['03','04','06','07'],
   setup:'Mark the largest stress and the stress range on two tensile load cycles. Can the cycle with the smaller range set a more restrictive crack size?',
@@ -16,9 +18,10 @@ export default {
         t('On A, integrate from 0.00120 to 0.00180 m. This gives C ≈ 1.5932566 × 10⁻¹¹ in the stated units.',String.raw`C=\frac{2(a_0^{-1/2}-a_1^{-1/2})}{85000(Y\Delta\sigma_A\sqrt\pi)^3}`),
         t('On B the initial range is 1.12(80)√(π × 0.00180) = 6.73782 MPa·√m. Its cube times C gives about 4.87353 nm/cycle.')],
         'At the same depth the B rate is 0.8³ of the A rate.',[[600000/85000,'An average over cycle A neither gives its endpoint rate nor accounts for the changed range.']]),
-      num('Starting at 1.80 mm, how many additional B cycles does the continuous model assign before reaching the cutoff depth? Give the nearest whole cycle.','Modeled count','load cycles',54330.40868,.51,'Reuse the integrated law with the B range and new endpoints. Retain precision in the cutoff depth.',[
-        t('Divide the drop in inverse square root of depth by half of C times (1.12 × 80 × √π)³. This yields about 54,330.41 cycles.')],
-        'The endpoint ΔK is (80/220) × 20 = 7.273 MPa·√m, still inside the assigned interval.',[[27817.16924,'This uses the larger A range to reach the B cutoff depth.'],[2612.43137,'The peak stress sets the cutoff, while the intensity range governs the rate.']]),
+      {...num('Starting at 1.80 mm, calculate the continuous B-cycle count at the cutoff depth. Report the result to the nearest whole cycle.','Modeled count','load cycles',54330,0,'Reuse the integrated law with the B range and new endpoints. Retain precision in the cutoff depth.',[
+        t('Divide the drop in inverse square root of depth by half of C times (1.12 × 80 × √π)³. The continuous model gives about 54,330.41 cycles. Report 54,330 load cycles to the nearest whole cycle.')],
+        'The endpoint ΔK is (80/220) × 20 = 7.273 MPa·√m, still inside the assigned interval.',[[27817,'This uses the larger A range to reach the B cutoff depth.'],[2612,'The peak stress sets the cutoff, while the intensity range governs the rate.'],[27817.16924,'This uses the larger A range to reach the B cutoff depth.'],[2612.43137,'The peak stress sets the cutoff, while the intensity range governs the rate.']]),
+        discrete:{count:['load cycle','load cycles','cycle','cycles','count','counts']}},
       decide('Which statement explains the effect of switching to B at 1.80 mm?',[
         ['The rate and peak intensity both decrease after switching.','The maximum stress rises from 120 to 220 MPa.'],
         ['Growth slows and allowable depth decreases.','The model treats range and peak as separate inputs.'],

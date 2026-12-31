@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/physics2/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Did the powder change sign?',
   weeks:['01','03','04','06'],
   setup:'Two powder packets deposit opposite charges. When would the voltage sign tell you the sign of their total dose?',
@@ -24,7 +26,7 @@ export default {
         ['The resistor current at the original sampling instant','At that instant the resistor current equals the measured voltage divided by the known resistance.']
       ],1,'Count the independent combinations of packet charges in the proposed data. A second number can duplicate the first.',
         [t('A reading before packet two fixes packet one by exponential back-calculation. Subtract its final contribution and reverse only the second waiting interval to obtain packet two.')],
-        'With one packet removed, its inferred charge must vanish when both samples lie on one decay curve.')
+        'If the second packet carries no charge, propagating the intermediate sample to the last sample should leave zero residual.')
     ],
     defend:'The nominal dose and the sample have the same sign. Does that agreement establish that CV measures the delivered dose? Account for the charge crossing the resistor.',
     review:[
@@ -46,7 +48,7 @@ export default {
         ['Adding the parallel resistance at the original capacitance','The resulting time constant is even shorter than with the complete recorder, so still less negative charge survives to the second arrival.']
       ],2,'The decisive event is the sign of the sum just after the second packet. Compare surviving negative charge with 144 pC.',
         [t('With only the extra resistor the time constant is 6.4 ms. The first packet retains a magnitude of 360 exp(−1.5) ≈ 80.3 pC at the second arrival, less than 144 pC.')],
-        'As the leakage resistance tends to infinity, the voltage sign must again follow the total dose.')
+        'If both resistive leakage paths were opened, the voltage sign would follow the total dose.')
     ],
     defend:'What two features of the voltage trace would distinguish recorder loading from a change in the powder, given a repeatable injection of known charge?',
     review:[

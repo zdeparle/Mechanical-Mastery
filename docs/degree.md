@@ -326,6 +326,10 @@ After weeks seven and fourteen, use an [extended problem](https://mechanical-mas
 2. Try Part B before reading the full solution. An earlier hint or solution counts as help on any part you have yet to check. The record preserves your first check after you revise an answer.
 3. Review the written argument against three criteria and identify what you would change. You can download your work or print a blank worksheet. The written review is self-assessed. The two parts are practice and stay separate from course exams.
 
+In [Robotics](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/robotics/case-14), a gripper lifts a block. The pads press equally hard. Does that mean they must carry equal shares of the weight? Mark the moment arms on the first sketch. In Part B, the same insert moves inside the block. Revisit your argument before trying to change the lift time.
+
+**Download my work** keeps your plan, entries and arguments together. It includes a description of any drawing you have reached. Once you have checked or opened both parts, **Read alongside your solution** lists the weeks behind the problem. Follow a section back to its textbook reading and identify an assumption the new situation tests. If you print before you begin, set the last page aside until you are ready to try Part B.
+
 Every subject includes both extended problems, two midterm forms and two cumulative final forms. The [project notebook](senior-design.md#keep-the-design-record) also spans both senior design courses.
 
 ## Taking a course paper

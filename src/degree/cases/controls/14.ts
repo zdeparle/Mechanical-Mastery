@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/controls/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'The stage looks still in the log',
   weeks: ['04', '12', '13', '14'],
   setup: 'A digital controller reports nearly constant position while an independent camera sees a repeating excursion. Sketch a disturbance that could move the stage between samples and return it to its starting point at every recording instant.',
@@ -42,7 +44,7 @@ export default {
     review: [
       t('The stage integrates velocity, so equal positive and negative areas erase the disturbance contribution over a full cycle. Every controller sample sees the same disturbance phase.'),
       t('Stability describes differences between trajectories under the same input.', String.raw`\delta x_{k+1}=-0.40\,\delta x_k`),
-      t('The forced motion survives. An independent high-rate position trace with a common clock should reach roughly 2.216 mm at 50 ms and return to 0.179 mm at 100 ms.'),
+      t('The forced motion survives. After the transient decays, a synchronized position trace should reach roughly 2.216 mm halfway between updates and return to 0.179 mm at each update.'),
     ],
   },
   transfer: {

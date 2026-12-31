@@ -22,7 +22,9 @@ export const answers:Record<string,()=>number[]>={
     const weak=search(p=>room(p)-load(-60))
     const strong=search(p=>p+.4+100*addedExtension-10.5)
     const y=search(y=>load(y)-room(strong))
-    return [load(-60),weak,y]
+    const hundredths=Math.round(100*y)
+    if(Math.abs(y-hundredths/100)>1e-10)throw Error('Offset root is not an exact hundredth of a millimetre')
+    return [load(-60),weak,hundredths/100]
   },
   '14':()=>{
     // Angular deceleration at the table. Calculate heat independently

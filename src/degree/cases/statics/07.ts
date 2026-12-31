@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/statics/07'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Which support limits the pull on a three-foot bed?',
   weeks: ['03', '04', '05', '06'],
   setup:
@@ -45,7 +47,7 @@ export default {
             String.raw`B_z=120,\quad A_z=200+P/3,\quad O_z=40-P/3.`,
           ),
           t(
-            'The first zero vertical reaction would occur at 120 N. The combined limit arrives earlier at the positive root of',
+            'The first foot would unload at 120 N. The combined force reaches its limit sooner at P ≈ 113.5255 N, the positive root of',
             String.raw`(200+P/3)^2+(5P/12)^2=242.5^2.`,
           ),
         ],
@@ -115,7 +117,7 @@ export default {
             'The load moves to x = 0.20 m. Upward forces at A and O become 100 + P/3 and 140 − P/3 N. B is unchanged. O unloads at P = 420 N.',
           ),
           t(
-            'A carries 240 N upward. Its remaining transverse allowance sets the offset in metres.',
+            'A carries 240 N upward. Its remaining transverse allowance limits the offset to about 59.53905 mm. In metres,',
             String.raw`|y|\le\frac{0.72}{420}\sqrt{242.5^2-240^2}\approx0.059539.`,
           ),
         ],

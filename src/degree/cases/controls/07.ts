@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/controls/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Can the pen keep up with the page?',
   weeks: ['03', '04', '05', '07'],
   setup: 'A drafting pen must follow a constant-speed page. A higher position gain should reduce tracking lag. Sketch what could prevent the highest available gain from being the best choice.',
@@ -9,8 +11,8 @@ export default {
     brief: 'A horizontal pen carriage of mass 2.00 kg has linear drag 12.0 N·s/m. The actuator force F follows a force request u through a first-order lag with rate 18 s⁻¹. Use unity negative position feedback with accurate sensing. Let x and r be actual and requested positions in metres, and K be the positive gain in N/m. The reference advances at 25.0 mm/s. Ignore saturation, travel limits and other loads. Require asymptotic closed-loop stability, a steady ramp error magnitude no greater than 2.00 mm and phase margin at least 13.0°. A bench controller allows continuous adjustment of K. The production controller offers 140, 160 and 190 N/m. The open-loop magnitude decreases strictly with positive frequency.',
     math: String.raw`2\ddot x+12\dot x=F,\qquad \dot F=18(u-F),\qquad u=K(r-x)`,
     tasks: [
-      num('Find the positive gain at the boundary where a complex pair first reaches the imaginary axis.',
-        'Stability boundary', 'N/m', 288, 0.03,
+      {...num('Find the positive gain at the boundary where a complex pair first reaches the imaginary axis.',
+        'Stability boundary', 'N/m', 288, 0,
         'For free motion set the reference to zero. Eliminate actuator force without dropping its derivative.', [
           t('Multiply the mechanical denominator by the actuator denominator and close the negative feedback loop.', String.raw`p(s)=2s^3+48s^2+216s+18K`),
           t('For positive K the cubic Routh inequality is strict below the crossing.', String.raw`48(216)>2(18K),\qquad K_{\rm crit}=288\ \mathrm{N/m}`),
@@ -18,6 +20,10 @@ export default {
           [576, 'The leading coefficient of the polynomial is 2. Keep it in the Routh cross product.'],
           [5184, 'The constant coefficient of the characteristic is 18K because the actuator has unity static gain.'],
         ]),
+        context:'specified limit',limitFeedback:{
+          below:'This gain is below the crossing. Substitute it into the characteristic equation and look for equality at nonzero frequency.',
+          above:'The root pair has already crossed at this gain. Keep the actuator lag and check both parts of the equation at an imaginary root.'
+        }},
       num('Calculate the phase margin at K = 166 N/m.',
         'Phase margin', '°', 14.353702677978106, 0.025,
         'Solve the unit-magnitude equation in angular frequency. Use the phase of the return ratio, including its integrator.', [
@@ -48,8 +54,8 @@ export default {
   transfer: {
     brief: 'A replaceable pen adds a constant opposing force d between 0.020 and 0.100 N, independent of speed over the specified motion. The controller adds a fixed 0.060 N to its force request outside the feedback term. A revised gain dial accepts every positive whole N/m. Keep the three original performance limits and require them at every permitted drag value.',
     tasks: [
-      num('What is the smallest gain allowed by the worst steady tracking error alone?',
-        'Minimum tracking gain', 'N/m', 170, 0.01,
+      {...num('What is the smallest gain allowed by the worst steady tracking error alone?',
+        'Minimum tracking gain', 'N/m', 170, 0,
         'Write the actuator force required at steady speed, subtract the fixed compensation and maximize the magnitude left for proportional action.', [
           t('The mechanical load now includes the pen resistance, while the command includes the offset.', String.raw`K e_\infty=0.300+d-0.060\in[0.260,0.340]\ \mathrm N`),
           t('The largest uncompensated force governs.', String.raw`K_{\min}=0.340/0.002=170\ \mathrm{N/m}`),
@@ -57,15 +63,19 @@ export default {
           [150, 'A nominal pen load hides the worst residual after fixed compensation.'],
           [200, 'The feedforward request supplies 0.060 N at steady speed before proportional correction.'],
         ]),
-      decide('Which set contains exactly the whole-number gains satisfying the revised specification?',
+        context:'specified limit',limitFeedback:{
+          below:'At the largest opposing load this gain leaves too much lag. Subtract the command bias before comparing forces.',
+          above:'A smaller gain would still meet tracking. Use the worst residual force and the full error allowance before testing other limits.'
+        }},
+      decide('What is the highest setting on the new dial that meets all three requirements?',
         [
-          ['170 through 287 N/m', 'Stability alone permits this upper end, but phase margin falls below its required minimum.'],
-          ['170 through 175 N/m', 'At 175 N/m the phase margin is already below 13°. Compare before rounding the phase.'],
-          ['170 through 174 N/m', 'The highest passing integer has about 13.076° margin. The next gives about 12.921°.'],
+          ['287 N/m', 'Stability alone permits this upper end, but phase margin falls below its required minimum.'],
+          ['175 N/m', 'At 175 N/m the phase margin is already below 13°. Compare before rounding the phase.'],
+          ['174 N/m', 'The highest passing integer has about 13.076° margin. The next gives about 12.921°.'],
         ], 2,
         'Constant external forces change the equilibrium error but leave the characteristic polynomial and return ratio unchanged.', [
           t('Crossover rises with gain because the loop magnitude falls with frequency. Each lag grows with frequency, so phase margin decreases continuously.'),
-          t('At 174 and 175 N/m the respective crossover frequencies are 7.9723 and 7.9977 rad/s. Their margins straddle 13°. Together with the tracking bound this leaves five settings.'),
+          t('At 174 and 175 N/m the respective crossover frequencies are 7.9723 and 7.9977 rad/s. The respective phase margins are 13.076° and 12.921° to three decimals. The last passing gain is 174 N/m. Every whole gain from 170 through 174 N/m meets all three requirements.'),
         ], 'Verify that both endpoints also lie strictly below the stability boundary.'),
     ],
     defend: 'Why does this narrow feasible range depend on the resistance being additive and constant? Give a mechanical change that would require a fresh crossover calculation.',

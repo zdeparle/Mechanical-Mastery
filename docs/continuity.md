@@ -40,6 +40,12 @@ The prerequisite check and scheduled exercise each keep both questions together 
 
 Run [the return rehearsal](../scripts/check-return-upgrade.ts) against the previous and current build folders. It keeps the earlier series question open while another tab submits the revised one. On reopening the old tab, the learner can still change the old draft without moving that edit into the new record. After disconnecting, reopen both questions and confirm that the new nine-term argument and the older estimate still have separate histories. The same rehearsal checks that a design refresher opens its heat-transfer reference only after the new response.
 
+## Returning to a two-part problem
+
+A numerical limit can change the result even when a printed solution looks the same. In the reaction problem, the largest amount left by the material and energy balances is 0.267 mol. An earlier edition accepted 0.2670255 mol. The current edition rejects that excess and accepts 267 mmol. The earlier correct mark belongs to the older question.
+
+Run [the case rehearsal](../scripts/check-case-upgrade.ts) with the older and newer build folders as the two arguments. It opens the former problem, checks both parts, saves the plan and disconnects. After the update, a second tab tries the new problem. Edit the plan in the old tab and disconnect again. Reopening each edition must restore its own inputs, marking rules and written work.
+
 ## Returning to a design review
 
 Each saved project has its own notes and bookmarks, separate from the current draft. A paused comparison keeps both submission identifiers even when two designs use the same settings. If the linked review is unavailable, open the project from the shelf. The broken link leaves the previous resume point intact.

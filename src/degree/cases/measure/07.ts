@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/measure/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Is the shaker motion within tolerance?',
   weeks: ['03', '04', '06', '07'],
   setup: 'A probe aimed at a vibrating table shows one strong spectral line. Sketch two different physical signals that could leave the same line in a sampled record. What change to the measurement would distinguish them?',
@@ -58,7 +60,7 @@ export default {
       decide('What statement is justified by the changed acquisition?',
         [
           ['The repeated trial passes the 70 Hz displacement limit under the two-tone model.', 'The identified mechanical line meets the limit even at its adverse voltage endpoint.'],
-          ['All physical motion above 320 Hz is absent.', 'An above-band tone still folds into the measured spectrum.'],
+          ['The converter now receives no input above 320 Hz.', 'An above-band tone still folds into the measured spectrum.'],
           ['The first trial can now be certified without an assumption about repeatability.', 'A new trial describes the new interval. Source stability across runs would require evidence.'],
         ], 0,
         'Separate the claim about the new 70 Hz line from any claim about other frequencies or trials.', [

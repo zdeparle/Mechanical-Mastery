@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/heat/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Should the mounting pad stay?',
   weeks: ['01', '02', '05'],
   setup: 'A heated platen cools between repeated impressions. Sketch its temperature over several cycles from a cold start. Could attaching it to a more conductive base ever increase the highest temperature?',

@@ -20,6 +20,7 @@ import {syntax} from '../../src/degree/paper'
 import type {Exercise} from '../../src/degree/types'
 import changes from './unit-word-editions.json'
 import revised from '../recall/return-editions.json'
+import editedCases from '../cases/edited.json'
 
 type Change={before:string,after:string,unitInPrompt:string}
 const stubs:Record<string,EarlierPrompt>=earlier
@@ -114,10 +115,22 @@ async function lookup(key:string,{before,after}:Change):Promise<Exercise>{
   const row=extended.find(r=>r.course===course&&r.week===week)!
   const old=earlierCases.find(r=>r.course===course&&r.week===week&&r.edition===before)!
   const earlier=await old.read(),now=await row.read()
-  assert.equal(row.edition,after)
+  const revision=(editedCases.scores as Record<string,{before:string,after:string}>)[course+'/'+week]
+  // The first written-unit edition may itself have become an archive.
+  // Check the complete change that introduced the spelling, then check
+  // the same question on the current sheet, including its feedback.
+  let written=now
+  if(row.edition!==after){
+    assert.equal(revision.before,after,key)
+    assert.equal(revision.after,row.edition,key)
+    const stored=earlierCases.find(r=>r.course===course&&r.week===week&&r.edition===after)
+    assert(stored,key)
+    written=await stored.read()
+  }
   const expected=structuredClone(earlier)
   Object.assign(expected[part].tasks[i],{unitWords:'v1'})
-  assert.deepEqual(now,expected)
+  assert.deepEqual(written,expected,key)
+  assert.deepEqual(now[part].tasks[i],written[part].tasks[i],key)
   return now[part].tasks[i]
 }
 

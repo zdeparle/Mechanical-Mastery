@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/graphics/14'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'How long should the spare loop be?',
   weeks: ['02', '11', '12', '13'],
   setup:
@@ -113,7 +115,7 @@ export default {
             'Alignment shifts to 53.1301° with unchanged 105 mm span. At 130° the distance is about 82.774876 mm, shorter than the 94.154129 mm starting span.',
           ),
           t(
-            'A true length must lie in [108.60, 109.274876] mm approximately. Indications from 108.75 to about 109.124876 mm guarantee that interval.',
+            'A true length must lie in [108.60, 109.274876] mm approximately. Indications from 108.75 to about 109.124876 mm guarantee that interval. The indication window is about 0.374876 mm wide.',
           ),
         ],
         'Subtract 0.30 mm from the true length band to recover the indication width.',

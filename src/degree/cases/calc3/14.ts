@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/calc3/14'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Does the height profile change the work per lap?',
   weeks: ['09', '11', '13', '14'],
   setup:
@@ -118,7 +120,7 @@ export default {
             String.raw`\int\!\big[q\,d(2x-y)+(x+2y)\,dq\big]=[q(2x-y)]_0^{2\pi}+\int(-x+3y)\,dq.`,
           ),
           t(
-            'At the endpoint 2x − y = 4.25 m. Since dq is uniform in angle, the remaining integral uses the angular mean −1.25 m. Thus the extra work is (4.25 − 1.25) × 0.28 J.',
+            'At the endpoint 2x − y = 4.25 m. Since dq is uniform in angle, the remaining integral uses the angular mean −1.25 m. The extra work on the rising segment is (4.25 − 1.25) × 0.28 = 0.84 J.',
           ),
         ],
         'The difference tends to zero linearly with rise.',

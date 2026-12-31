@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/computing/14'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Does the energy buffer ever fill?',
   weeks: ['08', '10', '11', '12'],
   setup:
@@ -47,7 +49,7 @@ export default {
             'The first crest spills 17.5 J. From 2.25 to 3.5 s the negative triangles remove 22.5 + 15 J. The following positive triangle adds 15 J through 4 s, leaving 127.5 J.',
           ),
           t(
-            'Next comes a gain of 60²/140 ≈ 25.714 J before reversal. Capacity binds again. The final withdrawal is 80²/140 ≈ 45.714 J from a full buffer.',
+            'Next comes a gain of 60²/140 ≈ 25.714 J before reversal. Capacity binds again. Subtract the final withdrawal of 80²/140 J from a full buffer. About 104.2857 J remains.',
           ),
         ],
         'The unconstrained total of 125 J less the two spills of 17.5 and about 3.214 J matches the final store.',

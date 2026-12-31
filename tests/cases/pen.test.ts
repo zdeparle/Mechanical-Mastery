@@ -1,5 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {evaluate} from '../../src/degree/mark'
 import {earlierCases, extended} from '../../src/degree/extended'
 
 test('the adjustable pen trial is independent of production choices and the specified dial has exactly one passing position',async()=>{
@@ -11,7 +12,23 @@ test('the adjustable pen trial is independent of production choices and the spec
   assert(before.kind==='choice'&&now.kind==='choice')
   assert.equal(before.options[before.correct].text,'166 N/m')
   assert.equal(now.options[now.correct].text,'160 N/m')
-  assert.deepEqual(a.tasks.slice(0,2),b.tasks.slice(0,2))
+  const prior=await earlierCases.find(c=>c.course==='controls'&&c.edition==='4bc249debbe9')!.read()
+  assert.deepEqual(prior.main.tasks.slice(0,2),b.tasks.slice(0,2))
+  assert.deepEqual(a.tasks[1],b.tasks[1])
+  for(const [stage,cutoff] of [['main',288],['transfer',170]] as const){
+    const issued=prior[stage].tasks[0],live=(await current.read())[stage].tasks[0]
+    assert(issued.kind==='number'&&live.kind==='number')
+    assert.equal(live.value,cutoff)
+    assert.equal(issued.value,live.value)
+    assert.equal(live.abs,0)
+    assert.equal(live.context,'specified limit')
+    for(const offset of [-.005,.005]){
+      const value=String(cutoff+offset)+' N/m'
+      assert.equal(evaluate(issued,value).state,'correct')
+      assert.equal(evaluate(live,value).state,'miss')
+    }
+    assert.equal(evaluate(live,String(cutoff/1000)+' N/mm').state,'correct')
+  }
   const dial=now.options.map(o=>parseFloat(o.text))
   assert.deepEqual(dial,[140,160,190])
   assert(a.brief.includes(dial.slice(0,-1).join(', ')+' and '+dial.at(-1)+' N/m'))

@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/vibrations/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'A quiet midpoint on a moving rail',
   weeks: ['09', '10', '12', '13'],
   setup: 'Two shakers push a slender rail in opposite directions while an optical probe watches the middle. Sketch a displacement pattern the probe could miss. Which second location would you inspect?',
@@ -61,7 +63,7 @@ export default {
         [
           ['Results at both points pass on the left reading alone.', 'One-sided added mass breaks the symmetry that made the two amplitudes equal.'],
           ['The right side retains the uninstrumented amplitude.', 'Both modal coordinates change when the mass matrix changes.'],
-          ['Only the left point falls below the limit.', 'The new first-mode contribution reduces one side and increases the other.'],
+          ['Only the left point falls below the limit.', 'Within the loaded case the first mode partly cancels the second on the left and reinforces it on the right. Both peaks are smaller than before the instrument was attached.'],
         ], 2,
         'At the right point reverse only the second shape value. Keep the complex first-mode contribution.', [
           t('The right observation is the signed combination of the same modal coordinates.', String.raw`X_R=q_1/\sqrt2-q_2,\qquad |X_R|=1.71859\ \mathrm{mm}`),

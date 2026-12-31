@@ -1,8 +1,10 @@
+import drawings from '../../figures/cases/chemistry/07'
 import {withWords} from '../../unitWords'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Which reaction did the gas volume miss?',
   weeks: ['04', '05', '06', '07'],
   setup:
@@ -51,7 +53,7 @@ export default {
             'The indicator absorbs 0.0650 × 0.900 × 180 = 10.53 kJ. The reacting mixture has an enthalpy change of −10.53 kJ.',
           ),
           t(
-            'D formation contributes −7.68 kJ. The remaining −2.85 kJ corresponds to 0.2375 mol of B. Divide by the original 0.900 mol and multiply by 100.',
+            'D formation contributes −7.68 kJ. The remaining −2.85 kJ corresponds to 0.2375 mol of B. Dividing by the original 0.900 mol and multiplying by 100 gives about 26.38889% of the feed.',
           ),
         ],
         'The remaining A is 0.900 − 0.480 − 0.2375 = 0.1825 mol.',
@@ -110,12 +112,12 @@ export default {
     brief:
       'A second simulation starts from the same feed but ends at 76.0% of its initial volume. A smaller 55.0 g indicator of the same material melts completely. Any further heat goes to an unmetered reservoir at the same temperature. Keep the original gas assumptions.',
     tasks: [
-      num(
-        'What is the largest remaining amount of A consistent with both records?',
+      {...num(
+        'Using the stated values exactly, what is the largest remaining amount of A consistent with both records?',
         'Upper bound on A',
         'mol',
         0.267,
-        0.000051,
+        0,
         'Complete melting establishes a minimum heat release. Use the smallest possible rearrangement consistent with that minimum.',
         [
           t(
@@ -127,7 +129,10 @@ export default {
         ],
         'The bound is attainable when melting finishes exactly as the gas changes stop.',
         [[0.324, 'D alone cannot complete the melting. Some of the remaining A must rearrange.']],
-      ),
+      ),context:'specified limit',limitFeedback:{
+        below:'More A could remain. Test the case in which melting just finishes and the reservoir absorbs no excess heat.',
+        above:'Leaving that much A would release too little heat to melt the indicator. Fix the contraction before assigning the heat to each reaction.',
+      }},
       decide(
         'Which extra reading would resolve the final composition in this second record?',
         [

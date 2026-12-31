@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/robotics/14'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'The insert shifts inside the gripper',
   weeks:['08','09','10','14'],
   setup:'Draw two upward forces on a part whose center of mass lies to the right of the jaw midpoint. Which local force is likely to set the limit right as the lift starts?',
@@ -34,14 +36,18 @@ export default {
       t('At one second 15.625 N is below the pooled 19.6 N, yet the right pad alone would exceed its limit. The shorter force-based duration also violates the speed bound.')
     ]},
   transfer:{
-    brief:'An insert is relocated inside the block, leaving total mass unchanged but moving the center to x = +26 mm in the original grasp. The block must remain stationary before the move. A horizontal shift in the grasp midpoint is permitted while preserving the 80 mm contact spacing. Use the same contact model.',
+    brief:'An insert is relocated inside the block, leaving total mass unchanged but moving the center to x = +26 mm in the original grasp. For this trial a rigid carrier of negligible mass provides the two opposed vertical contact faces. Adjust the carrier horizontally relative to the block and lock it before grasping. Its contacts remain level and 80 mm apart. Require a stationary hold before the move. Keep the same friction model.',
     tasks:[
       num('With the original jaw positions, find the required right contact force during the stationary hold.','Static demand','N',10.10625,.0001,'Place the vertical resultant under the new mass center.',[
         t('The right fraction is 66/80 and total weight is 12.25 N. Their product is 10.10625 N.')],
         'This already exceeds 9.80 N before any acceleration.'),
-      num('How far to the right must the grasp midpoint move at minimum to permit a static hold at the friction limit?','Minimum shift','mm',2,.0005,'Solve for the largest admissible mass offset first.',[
+      {...num('How far to the right must the grasp midpoint move at minimum to permit a static hold at the friction limit?','Minimum shift','mm',2,0,'Solve for the largest admissible mass offset first.',[
         t('The right fraction can be at most 9.80/12.25 = 0.80. This puts the mass center 0.80(80) − 40 = 24 mm from the midpoint. Reduce the offset by 2 mm.')],
         'At equality there is no reserve for upward acceleration.'),
+        context:'length limit',limitFeedback:{
+          below:'This shift still overloads the right contact at rest. Recheck the moment about the displaced mass center.',
+          above:'The required shift is smaller. Move the contact midpoint only until the heavier side first reaches its static limit.'
+        }},
       decide('At exactly the limiting static shift, can the axis execute the cubic by waiting longer?',[
         ['Yes, once the peak velocity is small enough.','Velocity alone does not set the pad forces.'],
         ['Yes, once peak acceleration falls below its old bound.','The fraction of weight on the right has changed.'],

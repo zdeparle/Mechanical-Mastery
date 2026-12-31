@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/fluids/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Will the fountain stay centered?',
   weeks: ['05', '06', '07'],
   setup: 'An open tank feeds two opposing fountain jets. Which way would the nozzle housing move if it could slide freely, and what would you measure to decide?',
@@ -26,7 +28,7 @@ export default {
           [1.308, 'This is the horizontal force the housing supplies to the water. Reverse the interacting bodies.'],
           [-30.084, 'The west and east outlets transport opposite horizontal momentum. Use their signed components.'],
         ]),
-      decide('The same mount can instead use a 1.40 N spring pulling the housing east. Which arrangement comes closest to zero net horizontal load while still meeting the stated tolerance?',
+      decide('An optional spring can pull the housing east or west with 1.40 N. Which arrangement leaves the smallest horizontal load for the centering mount to carry while meeting its tolerance?',
         [
           ['Keep only the original centering mount.', 'Its load lies in tolerance, but an opposing spring can reduce the residual further.'],
           ['Add the 1.40 N eastward spring.', 'Its pull opposes the hydraulic load. Just 0.092 N remains for the mount.'],
@@ -45,7 +47,7 @@ export default {
     ],
   },
   transfer: {
-    brief: 'A removable screen reduces the effective west jet area to 65% of its original value. Use the original exit-based K values and the same supply rate that held 3.50 m with the screen absent. Both jets respond quasi-steadily to the changing level. An overflow lip at 4.60 m above the exits can discharge any surplus. Assume no other losses or leaks.',
+    brief: 'A removable screen reduces the effective west jet area to 65% of its original value. Use the original exit-based K values and the same supply rate that held 3.50 m with the screen absent. Both jets respond quasi-steadily to the changing level. Model the overflow as an ideal level limiter at 4.60 m above the exits. It can discharge any surplus with no additional rise. Assume no other losses or leaks.',
     tasks: [
       num('If the tank were tall enough to prevent overflow, at what head above the exits would its level stabilize?',
         'Equilibrium head', 'm', 3.5*((.32/Math.sqrt(1.4)+.44/Math.sqrt(2.1))/(.32/Math.sqrt(1.4)+.286/Math.sqrt(2.1)))**2, 0.005,

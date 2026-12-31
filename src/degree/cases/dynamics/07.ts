@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/dynamics/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Will the marker stay on the arc?',
   weeks:['02','03','04','05'],
   setup:'A marker climbs the inside of a vertical circular guide that can only push. Which two conditions would have to hold for a calculation along the guide to remain valid all the way to the crest?',
@@ -9,7 +11,7 @@ export default {
     brief:'Model the marker as a 0.440 kg particle moving without friction along the inside of a vertical circular arc. Its centre follows radius 0.650 m while in contact. It starts at the bottom moving right at 4.60 m/s. The arc curves upward to the right and then toward the top. Measure angle θ from the downward radius in the direction of travel. Use g = 9.81 m/s² downward. The only other force is a normal reaction N directed inward, which must be nonnegative. There is no latch, no drag and no drive after launch. The guide specification calls for contact to the top and N no greater than 19.0 N anywhere on the climb. Stop the circular model when contact is lost.',
     tasks:[
       num('What normal force acts at the bottom immediately after launch?','Bottom reaction','N',18.640092307692306,.015,
-        'At the bottom the inward direction is upward. The net force must first overcome weight before accelerating the marker toward the centre.',
+        'At the bottom, take upward as inward. Which two vertical forces combine to give the required inward net force?',
         [t('The reaction supplies both the inward acceleration and the balance against weight.',String.raw`N_0=m(g+v_0^2/R)=0.440(9.81+4.60^2/0.650)=18.6401\ \mathrm{N}`)],
         'In the limit of zero launch speed the bottom reaction should approach the weight.',
         [[.44*4.6**2/.65,'This is the net inward force. Include weight to recover the force exerted by the guide.']]),

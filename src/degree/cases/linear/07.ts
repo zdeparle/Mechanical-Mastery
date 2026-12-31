@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/linear/07'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Which gauge disagrees with the straight bar?',
   weeks: ['01', '03', '05', '06'],
   setup:
@@ -96,12 +98,12 @@ export default {
     brief:
       'The same four readings might instead have come from a flexible bar. Its exact displacement is a + bs + cs² in μm with −2 ≤ c ≤ 6 in μm. Keep the one-fault bound. A fifth independent gauge can be placed at a chosen coordinate. It has a known absolute error bound of 2 μm.',
     tasks: [
-      num(
-        'Before adding the fifth gauge, what is the smallest true midpoint displacement compatible with the readings?',
+      {...num(
+        'Before adding the fifth gauge, what is the exact smallest true midpoint displacement compatible with the readings?',
         'Lowest midpoint',
         'μm',
         39.125,
-        0.000051,
+        0,
         'Curvature adds 2c to both differences. Subtract them to eliminate c. Try each fault location, then test its inferred curvature.',
         [
           t(
@@ -112,7 +114,10 @@ export default {
           ),
         ],
         'The curved bar passes through 41, 37, 44 and 62 μm. Adding 11 μm to its second value recreates the record.',
-      ),
+      ),context:'length limit',limitFeedback:{
+        below:'No admissible one-fault profile reaches that low. Recheck each reconstructed curvature against the bounds.',
+        above:'An allowed profile dips lower. Try omitting each suspect reading in turn and compare the compatible midpoint values.',
+      }},
       decide(
         'Which independent gauge location guarantees that its reading can distinguish the remaining explanations?',
         [

@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/circuits/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'A vibration channel that reads low',
   weeks:['08','09','11','13'],
   setup:'A sampled sine wave looks unexpectedly small. How could another frequency alter its amplitude without creating a separate peak?',
@@ -11,7 +13,7 @@ export default {
     tasks:[
       num('What is the largest possible analogue output voltage just before sampling, allowing the two phases to vary?','Upper excursion','V',3.018644637594902,.001,
         'Use the magnitude of the filter at each physical frequency before sampling. The offset experiences unity filter gain.',
-        [t('After the filter the two amplitudes are 13.616 mV and 8.897 mV. The output centre is 1.650 + 48 × 0.006 = 1.938 V.',String.raw`V_{\max}=1.938+48(0.013616+0.008897)\approx3.01864\ \mathrm V`),
+        [t('After the filter the two amplitudes are 13.616 mV and 8.897 mV. The output centre is 1.650 + 48 × 0.006 = 1.938 V.',String.raw`V_{\max}=1.938+48(0.01361610+0.00889733)\approx3.01864\ \mathrm V`),
          t('The phases can align at one instant. Even that limiting voltage is inside the amplifier range.')],
         'The lower extreme is 0.857 V, so the linear response assumed for the spectral analysis is consistent at both ends.',
         [[2.73064463759,'The DC sensor offset also gets multiplied by 48. The filter passes it.']]),
@@ -44,7 +46,7 @@ export default {
         [t('The input extremes are +115 mV and −103 mV. Both output directions have 1.550 V available, so the larger magnitude controls.',String.raw`G\le\min\left(\frac{1.550}{0.115},\frac{1.550}{0.103}\right)=\frac{310}{23}\approx13.47826`)],
         'At the exact bound the upper peak reaches 3.200 V. A setting of 13.478 V/V stays inside the range. At 13.479 V/V the upper peak clips.',
         [[1.55/.103,'This checks only the negative extreme. The positive DC offset consumes additional headroom on the other side.']]),
-      decide('Which configuration can now support separate amplitude estimates for both known tones?',[
+      decide('Which configuration lets a linear fit separate both tones without amplifier clipping?',[
         ['Fit 22 and 272 Hz at gain 12.','Both tones arrive through linear stages and occupy distinct sampled frequencies. Correct the filter response at the original physical frequencies.'],
         ['Fit 22 and 272 Hz at gain 48.','The later filter cannot repair clipping that occurs before it.'],
         ['Fit both components at 22 Hz using gain 12.','The new sampling clock folds 978 Hz to 1250 − 978 = 272 Hz.']

@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/diffeq/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'How long can the stamp keep printing?',
   weeks:['02','03','06','07'],
   setup:'A heated stamp prints, rests and repeats. What state carries between prints, and when would you check a temperature ceiling?',
@@ -35,7 +37,7 @@ export default {
     ]
   },
   transfer:{
-    brief:'A fan now blows only during each 36 s rest. It doubles the total conductance to 3.0 W/K during that interval, but its air comes from a 23 °C cabinet. At the start of each print the original 21 °C air and 1.5 W/K conductance return. Keep the original heater program, starting condition and ceiling. Measure every rise from the original 21 °C reference.',
+    brief:'A fan runs only during each 36 s rest. It replaces the room air with air from a 23 °C cabinet. During the rest the entire conductance of 3.0 W/K connects the stamp to this cabinet air. At the start of each print the original 21 °C air and 1.5 W/K conductance return. Keep the original heater program, starting condition and ceiling. Measure every rise from the original 21 °C reference.',
     tasks:[
       num('What limiting peak rise follows with the cabinet fan running on every rest?','Fan-assisted peak','ΔK',8.946840221397366,.004,
         'During the rest, decay toward a rise of 2 K. During the print, use the original equilibrium and time constant.',
@@ -44,11 +46,11 @@ export default {
         [[7.9392459673,'This gives the stronger cooling path air at 21 °C. The cabinet shifts the resting equilibrium.']]),
       decide('The rest timer accepts whole seconds. Which shortest option satisfies the ceiling for repeated operation with this fan?',[
         ['36 s','This is enough only under a colder inlet assumption.'],
-        ['40 s','The next print starting after this rest would still carry too much excess.'],
+        ['40 s','Start this rest at the ceiling. The next print ends above it, and the fixed peak of the repeating cycle is also too high.'],
         ['41 s','A rest of this length maps an 8.80 K peak to a slightly lower one.'],
         ['No finite rest suffices','A very long rest brings the stamp close to 23 °C. Start a print there to check feasibility.']
       ],2,'Propagate a peak exactly at the ceiling through one candidate rest and print. A smaller next peak bounds every later cycle.',
-        [t('At a peak of 8.80 K the next peak is at most 8.80 K when the following inequality holds. The rest must last at least 40.878 s.',String.raw`16(1-a)+a(2+6.8e^{-r/20})\le8.80`)],
+        [t('At a peak of 8.80 K the next peak is at most 8.80 K when the following inequality holds. Equality occurs at about 40.8782 s. The next peak decreases as rest length increases, so the shortest whole setting is 41 s.',String.raw`16(1-a)+a(2+6.8e^{-r/20})\le8.80`)],
         'At infinite rest the limiting peak approaches 16 − 14a ≈ 8.32 K. The finite threshold is plausible.')
     ],
     defend:'How would fitting one faster decay to the entire cycle distort the fan decision? Explain how you verified that the longer rest also protects the early prints.',

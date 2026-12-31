@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/physics1/07'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Will the sample stay on the shuttle?',
   weeks: ['01', '04', '05', '07'],
   setup:

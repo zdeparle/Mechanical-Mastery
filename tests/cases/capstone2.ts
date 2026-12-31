@@ -9,7 +9,12 @@ export const answers:Record<string,()=>number[]>={
     }
     const d=invert(stamp),speed=40e3
     const peak=(jump:number)=>speed*(d+.00015+jump)+3
-    return [((f(12)-f(0))/12-1)*1e6,1e3*d,peak(0),peak(.0004),(65-3)/(d+.00055)/1000]
+    const bound=(pause:number)=>{
+      const x=peak(pause)
+      if(Math.abs(x-Math.round(x))>1e-8)throw Error('Expected a whole micrometre after clock interpolation')
+      return Math.round(x)
+    }
+    return [((f(12)-f(0))/12-1)*1e6,1e3*d,bound(0),bound(.0004),(65-3)/(d+.00055)/1000]
   },
   '14':()=>{
     function trials(offset:number){

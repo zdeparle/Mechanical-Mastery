@@ -14,7 +14,7 @@ export const answers:Record<string,()=>number[]>={
     const critical=lo
     lo=start;hi=.004
     for(let j=0;j<60;j++){const m=(lo+hi)/2;if(integral(start,m,100)/C>50000)hi=m;else lo=m}
-    return [critical*1000,1e9*C*(Y*80*Math.sqrt(Math.PI*start))**3,integral(start,critical,80)/C,lo*1000,intensity(lo)]
+    return [critical*1000,1e9*C*(Y*80*Math.sqrt(Math.PI*start))**3,Math.round(integral(start,critical,80)/C),lo*1000,intensity(lo)]
   },
   '14':()=>{
     const prob=[.88,.12],negative=[.975,.4],fail=[.02,.75]

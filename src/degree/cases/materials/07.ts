@@ -11,7 +11,7 @@ export default {
     tasks:[
       num('What volume percentage of the candidate is β phase?','Candidate β volume','%',38.51351351351351,.03,
         'Begin with 100 g of alloy. Balance solute mass between the phases, then convert their masses to volumes with their separate densities.',
-        [t('The β mass fraction is (10 − 4)/(24 − 4) = 0.30. Its 30 g occupies more volume per gram than the remaining α.',String.raw`f=\frac{30/5.20}{30/5.20+70/7.60}=0.385135`)],
+        [t('The β mass fraction is (10 − 4)/(24 − 4) = 0.30. Its 30 g occupies more volume per gram than the remaining α.',String.raw`f=\frac{30/5.20}{30/5.20+70/7.60}\approx0.385135=38.5135\%`)],
         'Because β has the lower density, its volume share must exceed its mass share.',
         [[30,'The tie line gives a mass fraction because the composition axis is by mass. The strength law uses volume.'],[61.4864865,'This is the volume percentage of the denser phase.']]),
       num('Find the calibrated grain-size coefficient k in MPa times the square root of a metre.','Grain coefficient','MPa·√m',.336,.0004,

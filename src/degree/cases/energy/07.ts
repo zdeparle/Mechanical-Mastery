@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/energy/07'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Which end sets the steam flow?',
   weeks:['01','06','07'],
   setup:'Draw both streams against cumulative heat exchanged. Mark every location where a temperature difference could control the answer.',
@@ -18,7 +20,7 @@ export default {
         'The cold-end approach is more than 78 K.',[[250,'This is the gas temperature before liquid preheating.']]),
       num('Find the net electric efficiency of the combined plant at that operating point, expressed as a percentage of external fuel input.','Net efficiency','%',41.64444444,.001,'Recovered exhaust heat crosses an internal boundary. Check the additional electrical load.',[
         t('Bottoming output before recovery auxiliaries is 55.5556 × 560/1,000 ≈ 31.111 MW.'),
-        t('Net power is 75 + 31.111 − 2 = 104.111 MW. Divide by 250 MW and multiply by 100.')],
+        t('Net power is about 75 + 31.111 − 2 = 104.111 MW. Dividing by 250 MW of external fuel input gives about 41.644% efficiency.')],
         'The recovered heat is internal to the combined plant.',[[42.4444444,'The extra recovery-unit electrical demand has not yet been deducted.']]),
       decide('A proposal derives flow solely from cooling the gas to 150 °C. Why can the result violate the recovery specification?',[
         ['Meeting the exhaust target leaves too little temperature difference at the boiling exit.','The latent duty must be delivered at sufficiently high temperature.'],['No water can evaporate below the exhaust inlet temperature.','The hotter gas can supply boiling heat.'],['The cold-end difference establishes adequate approach throughout.','Stream slopes change at the phase boundary.']],0,'Check the temperature at each change of heat capacity behavior.',[

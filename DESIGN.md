@@ -64,6 +64,12 @@ Draw the givens for a single variant. If a learner needs to infer a reaction, pl
 
 On a printed prerequisite check, put the question and its drawing beside each other. Check the longest label at actual size. Keep three first questions together and start their follow-ups on a new page. Preserve the course typeface, source of a dimension, writing space and path back to the course.
 
+### When a condition changes
+
+Keep the coordinate origin, direction of force and units consistent from one drawing to the next. In the gripper problem the same two jaws hold the same block. Moving the insert changes the weight distribution. Show where the adjustable carrier touches the block and preserve the original midpoint as a datum. Holding the viewpoint fixed lets a reader see which moment arm changed and which distance stayed the same.
+
+Keep the first drawing, question and writing space together. Start the changed conditions on a fresh page so the second sketch stays out of sight during the first attempt. If a student must construct a free-body diagram, show the geometry and the applied loads. Leave the choice of body, cut and reaction directions to the student.
+
 ### Reading an exam
 
 Keep the subject’s chapter type, paper, rules and ink. Put the paper title and current question number in one running head. Separate a long setup, trial evidence and the decision at sentence boundaries. Keep a measurement and unit together. When two complete equations share a line, let them stack on a narrow page while the reader receives one mathematical expression.

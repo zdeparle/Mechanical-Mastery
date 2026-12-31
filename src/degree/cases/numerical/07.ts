@@ -45,7 +45,7 @@ export default {
         [[Math.sqrt(.19/.75),'This spends the full power margin on position and leaves nothing for the separate power error.']]),
       decide('The supplier offers ±0.25 mm. Could an offset from the peak rescue that offer under the same bounds?',[
         ['Yes, move toward the branch with the smaller local slope.','The two symmetric endpoints have equal slope magnitudes at the centred setting. An offset worsens the farther endpoint.'],
-        ['No, because even the centered interval misses at one end.','At the best centre the guaranteed power is about 13.6731 W. Moving the centre cannot raise its minimum.'],
+        ['No, either endpoint can miss the limit even at the best centre.','At the best centre the guaranteed power is about 13.6731 W. Moving the centre cannot raise its minimum.'],
         ['Yes, because the derivative vanishes at the peak.','First-order sensitivity vanishes at the peak. The quadratic term still matters over a finite travel interval.']
       ],1,'Consider the greater of the two endpoint distances to the stationary point.',
         [t('For nominal offset e the larger distance is |e| + 0.25 mm. Its smallest possible value occurs at zero offset.')],

@@ -3,6 +3,8 @@ import {SheetCitation} from '../src/degree/review/SheetCitation'
 import {readingAddress} from '../src/degree/books/readingLink'
 import {assignmentFor} from '../src/degree/entry/assignment'
 import {Measured} from '../src/degree/Measured'
+import {BriefText} from '../src/degree/cases/BriefText'
+import {Sources} from '../src/degree/cases/Sources'
 import {Diagram} from '../src/degree/figures/Ink'
 import {DesignReading as DriveReading,ReviewMemo} from '../src/degree/project/drive/Reading'
 import {readingId} from '../src/degree/reading-id'
@@ -416,18 +418,19 @@ export function ExtendedReading({course,row,problem:p}:{course:Course,row:CaseEn
       const stage=p[part],code=j?'B':'A'
       return <section className="flow head-rule" key={part} id={part}>
         <h2>{j?'B. Changed conditions':'A. Original problem'}</h2>
-        <p>{stage.brief}</p>
+        <BriefText edition={row.edition} part={part} text={stage.brief}/>
+        <Diagram item={p.drawings?.[part]} folio={'Fig. '+code}/>
         {stage.math&&<Formula value={stage.math}/>}
-        {!j&&<section id="plan" className="stack-tight"><h3>Before calculating</h3><p>{p.setup}</p></section>}
+        {!j&&<section id="plan" className="stack-tight"><h3>Before calculating</h3><p><Measured text={p.setup}/></p></section>}
         {stage.tasks.map((q,i)=><section className="head-rule stack" id={code+(i+1)} key={i}>
           <h3>{code}{i+1} · {q.kind==='number'?q.label:'Decision'}</h3>
-          <p>{q.prompt}</p>
+          <p><Measured text={q.prompt}/></p>
           {q.math&&<Formula value={q.math}/>}
           {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:
             <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
           <details><summary>Hint</summary><p>{q.hint}</p></details>
         </section>)}
-        <section className="stack" id={part+'-argument'}><h3>Defend your reasoning</h3><p>{stage.defend}</p></section>
+        <section className="stack" id={part+'-argument'}><h3>Defend your reasoning</h3><p><Measured text={stage.defend}/></p></section>
         <details><summary>Show solution for part {code}</summary>
           {stage.tasks.map((q,i)=><div className="stack head-rule" key={i}>
             <h4>{code}{i+1} · {q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</h4>
@@ -441,6 +444,7 @@ export function ExtendedReading({course,row,problem:p}:{course:Course,row:CaseEn
       <h2>Review your writing</h2>
       <details><summary>Show writing checklist</summary><ol>{p.rubric.map(s=><li key={s}>{s}</li>)}</ol></details>
     </section>
+    <Sources course={row.course} weeks={p.weeks}/>
     <a href={href(course.id)}>Course syllabus</a>
   </article>
 }

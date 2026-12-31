@@ -22,7 +22,13 @@ A [two-tab rehearsal](scripts/check-return-upgrade.ts) saves a draft, confidence
 
 The [diagram index](tests/recall/illustrated.json) identifies 53 opening questions and 279 scheduled questions by edition and variant. In Chromium, 34 Letter and 34 A4 copies each held three initial questions on the front and three follow-ups on the back. A second check read the text of all 136 printed pages. [Exam comparisons](tests/recall/exam-distance.test.ts) covered 1,632 reading and practice prompts and 2,176 current exam questions. None repeated an exam prompt after replacing only the numbers. The check cannot establish independence of reasoning.
 
-Next, compare the two parts of each extended case. Check each drawing and textbook reference against the information a student may see before and after the change of conditions. Recheck the printed space for the written defense.
+All [68 extended problems](docs/degree.md#extended-problems) now cite the readings for the weeks they draw on. The 265 references include the textbook edition, section, page range and PDF location. Fifty-three problems use 80 original figures. On screen, the second figure stays with the changed conditions. The first download leaves those conditions out.
+
+The [review record](tests/cases/edited.json) covers changes in 64 problems. Twenty-nine have a new edition. The older collection now holds 98, including three earlier versions of the reaction problem. For [22 numerical limits](tests/cases/thresholds.json), the tests accept 176 equivalent answers, distinguish 66 nearby values that used to pass, and flag 45 entries with the wrong dimensions.
+
+The browser check covered each stage of all 68 problems, the text download, a copy that works without JavaScript and 136 printed copies. Each Letter and A4 copy used three pages. The [update rehearsal](scripts/check-case-upgrade.ts) kept a marked answer, a second attempt and an older draft separate across an offline update.
+
+Next, review the 136 investigations. Check the setup, the observations still hidden and the report students take away. Compare each model with the assumptions in the assigned reading.
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.
 

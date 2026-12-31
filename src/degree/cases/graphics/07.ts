@@ -1,8 +1,10 @@
+import drawings from '../../figures/cases/graphics/07'
 import {reported} from '../../discrete'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Will both lips still catch the shoe?',
   weeks: ['03', '04', '05', '06'],
   setup:
@@ -11,12 +13,12 @@ export default {
     brief:
       'Look along the travel of a rigid T-shaped shoe in a straight rail. In this end section a rectangular foot of width W sits in a wider pocket B. A narrower upright stem N centered on the foot passes through a throat A above the pocket. Material on either side of the throat forms retaining lips. Throat and pocket centerlines coincide. The shoe can shift sideways until contact, without tilt. All edges are square. Axial insertion from an open end is possible. Vertical clearance is assured. Independent exact width ranges in mm are W = 24.00 ± 0.05, B = 24.60 ± 0.08, A = 22.20 ± 0.04 and N = 20.60 ± 0.06. Require at least 0.42 mm total pocket clearance and 0.45 mm horizontal overlap under each lip at every allowed position.',
     tasks: [
-      num(
-        'How far can the shoe center move from the pocket center on the loosest legal pair?',
+      {...num(
+        'On the loosest legal pair, how far can the shoe center move from the pocket center? Give the exact maximum.',
         'Maximum lateral shift',
         'mm',
         0.365,
-        0.000051,
+        0,
         'Compare the centered side gaps beside both the foot and the stem. The smaller gap stops translation.',
         [
           t(
@@ -32,13 +34,16 @@ export default {
           [0.73, 'This is the full wall-to-wall travel. Start from the centered foot.'],
           [0.3, 'This uses nominal rather than limiting widths.'],
         ],
-      ),
-      num(
-        'What is the least overlap remaining on either side anywhere in the specified range?',
+      ),context:'length limit',limitFeedback:{
+        below:'The loosest pair permits more travel. Use the widest pocket and narrowest foot, then check whether the stem touches first.',
+        above:'The shoe would already have reached a wall. Compare both side gaps from the centered position.',
+      }},
+      {...num(
+        'What is the exact least overlap remaining on either side anywhere in the specified range?',
         'Minimum overlap',
         'mm',
         0.49,
-        0.000051,
+        0,
         'Shift the foot right until contact. Trace the left edge of the foot relative to the left edge of the throat.',
         [
           t(
@@ -56,7 +61,10 @@ export default {
             'The shoe is centered in that calculation. Check what the foot loses on the side away from contact.',
           ],
         ],
-      ),
+      ),context:'length limit',limitFeedback:{
+        below:'Even at the least favorable corner more lip remains. Use the same foot width for both the starting overlap and the available shift.',
+        above:'This much overlap cannot be guaranteed. At wall contact, check the opposite lip with the widest throat and narrowest foot.',
+      }},
       decide(
         'Which conclusion belongs on this section review?',
         [

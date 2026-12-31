@@ -107,16 +107,19 @@ export function answerText(task:Exercise,answer:string){
 
 export type WritingReview={opened:boolean,checked:boolean[],reflection:string}
 export const initialReview:WritingReview={opened:false,checked:[false,false,false],reflection:''}
-export function myWork(row:CaseEntry,problem:StudyCase,plan:string,a:StageWork,b:StageWork,review:WritingReview){
+export function myWork(row:CaseEntry,problem:StudyCase,plan:string,a:StageWork,b:StageWork,review:WritingReview,
+  sources:{title:string,text:string,pdf:string,href:string}[]=[]){
   const lines=[problem.title,'Mechanical Mastery · '+caseUrl(row)+' · '+row.edition,'',problem.setup,plan,'']
   for(const part of ['main','transfer'] as const){
     if(part==='transfer'&&!available(a))break
     const s=problem[part],w=part==='main'?a:b
     lines.push(part==='main'?'A. Original problem':'B. Changed conditions',s.brief)
+    const figure=problem.drawings?.[part]
+    if(figure)lines.push(figure.name,figure.description)
     if(s.math)lines.push(s.math)
     lines.push('')
     for(const [i,q] of s.tasks.entries()){
-      lines.push((i+1)+'. '+q.prompt)
+      lines.push((part==='main'?'A':'B')+(i+1)+' · '+q.prompt)
       if(q.math)lines.push(q.math)
       if(q.kind==='number')lines.push(q.label+(q.unit?' ('+q.unit+')':''))
       if(w.first)lines.push('First check — '+answerText(q,w.first.entries[i]))
@@ -130,6 +133,10 @@ export function myWork(row:CaseEntry,problem:StudyCase,plan:string,a:StageWork,b
   }
   if(available(a)&&available(b)&&review.opened){
     lines.push('My writing review',...problem.rubric.map((question,i)=>(review.checked[i]?'[x] ':'[ ] ')+question),review.reflection,'')
+  }
+  if(available(a)&&available(b)&&sources.length){
+    lines.push('Textbook sections')
+    for(const s of sources)lines.push(s.title,s.text+' · '+s.pdf,s.href,'')
   }
   return lines.join('\n')+'\n'
 }

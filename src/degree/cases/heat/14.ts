@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/heat/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Does more airflow help a wet print dry?',
   weeks: ['01', '07', '10', '13'],
   setup: 'A wet print dries on a temperature-controlled platen. Before changing the fan, identify the power and mass balances. Could more airflow reduce the heater power needed for a specified water removal rate?',
@@ -15,7 +17,7 @@ export default {
           t('The target fixes the molar flow and the surface concentration.', String.raw`\dot n_*=\frac{0.800}{60000(0.0180)},\qquad c_s=0.600+\frac{\dot n_*}{0.0140(0.0750)}=1.30547\ \mathrm{mol/m^3}`),
           t('Invert the local equilibrium relation.', String.raw`T_*=25+(1.30547-1.280)/0.0720=25.354^\circ\mathrm C`),
         ], 'The local concentration increases with temperature, so colder surfaces remove less water here.', [
-          [17.02038, 'A bulk concentration of zero would describe perfectly dry air. Include the supplied water vapor concentration.'],
+          [17.02038, 'A dry-air assumption can give this value. It is below the 20 °C model limit. Include the specified bulk concentration and check the temperature range again.'],
         ]),
       num('What heater power is needed at exactly the target rate?',
         'Heater demand', 'W', 37.9005428151511, 0.02,
@@ -53,7 +55,7 @@ export default {
         'At the limiting humidity use both the full heater rating and the target evaporation. The remaining power sets a surface temperature before you solve for humidity.', [
           t('After evaporation, 1.4667 W remains for sensible losses. The balance has one root near 22 °C.', String.raw`1.46667=1.8(T-22)+0.90\sigma A[(T+273.15)^4-295.15^4]`),
           t('The root is 22.6682 °C. Use the larger mass coefficient to recover the allowed bulk concentration.', String.raw`c_{\infty,\max}=c_s(22.6682)-\dot n_*/(0.0210 A)=0.64180\ \mathrm{mol/m^3}`),
-        ], 'At a larger humidity the same mass flow would require a warmer surface and more than 34 W.', [
+        ], 'The displayed 0.64180 mol/m³ rounds slightly upward. To set a ceiling in steps of 0.0001 mol/m³, check the unrounded root. At 0.6417 the model needs just under 34 W. At 0.6418 it needs just over.', [
           [0.652355, 'Neglecting radiation allocates too much of the remaining power to convection and overestimates allowed humidity.'],
         ]),
       decide('A supply-air contract allows 0.600 to 0.650 mol/m³. Which assessment is supported for the new fan?',

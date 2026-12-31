@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/thermo/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Can those two outlet readings coexist?',
   weeks:['08','10','11','14'],
   setup:'A cold stream leaves a recuperator hotter than the hot stream leaves it. What determines whether that record is possible?',
@@ -38,7 +40,7 @@ export default {
     tasks:[
       num('Find the greatest bypass percentage allowed by the local temperature requirement.','Bypass ceiling','%',27.27272727272727,.03,
         'The useful heat duty is fixed. Only the fraction 1 − b receives this heat in the core. Bound that branch’s outlet temperature at the hot inlet end.',
-        [t('The heated stream must leave at 285 + 104/(1 − b) K. The highest permitted outlet is 440 − 12 = 428 K. The other end still has 92.75 K available.',String.raw`b\le1-\frac{104}{428-285}=0.272727`)],
+        [t('The heated stream must leave at 285 + 104/(1 − b) K. The highest permitted outlet is 440 − 12 = 428 K. The other end still has 92.75 K available. The maximum bypass is about 27.27% of total cold flow.',String.raw`b\le1-\frac{104}{428-285}=0.272727`)],
         'At the bound, mixing a 428 K stream with the bypass in the calculated proportions returns 389 K.',
         [[100*(1-104/155),'This permits the branch outlet to reach the hot inlet temperature. Retain the required 12 K approach.']]),
       decide('Operations requests 30% bypass. Would increasing hot flow alone make the same service feasible?',[

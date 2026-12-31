@@ -11,7 +11,7 @@ export default {
     math:String.raw`x=k-4,\qquad C=21+1.5x,\qquad B=18+1.8x,\qquad H=1.20+0.08x`,
     tasks:[
       discrete(num('What is the lowest integer setting meeting both contrast requirements with their bounds?','Minimum setting','',10,.001,'Use lower endpoints for required minimum scores. Round the more restrictive lower limit upward.',[
-        t('Cream needs 21 + 1.5x − 1 ≥ 27, so x ≥ 4.667. Charcoal needs 18 + 1.8x − 1.2 ≥ 27, so x ≥ 5.667.'),
+        t('Cream needs 21 + 1.5x − 1 ≥ 27, so x ≥ 14/3. Charcoal needs 18 + 1.8x − 1.2 ≥ 27, so x ≥ 17/3.'),
         t('The smallest common integer x is 6, corresponding to k = 10.')],
         'At k = 10 the lower scores are 29.0 and 27.6.',[[9,'Cream passes here, but the lower charcoal value is only 25.8.'],[6,'The fitted coordinate is offset from the physical dial by four divisions.']]),{count:['setting']}),
       discrete(num('What is the largest integer setting supported by the temperature comparison?','Maximum setting','',12,.001,'For a ceiling, use the upper endpoint and round toward the feasible side.',[
@@ -37,7 +37,7 @@ export default {
     brief:'Revision L3 uses a protective cover. A separate comparison now establishes that the charcoal score drops exactly 2.7 points throughout the range. For this exercise the other response models and all bounds transfer unchanged. The team proposes using the L2 temperature run at k = 12 and a new charcoal image at k = 13 to approve a fixed setting.',
     tasks:[
       discrete(num('What is the first integer setting on L3 that supports the charcoal minimum?','Revised lower setting','',12,.001,'Apply the loss before comparing the lower contrast endpoint to 27.',[
-        t('The revised requirement is 18 + 1.8x − 2.7 − 1.2 ≥ 27. This requires x ≥ 7.1667, giving k = 12.')],
+        t('The revised requirement is 18 + 1.8x − 2.7 − 1.2 ≥ 27. This requires x ≥ 43/6. The first admissible integer is x = 8, giving k = 12.')],
         'At k = 11 the new lower score is 26.7.'),{count:['setting']}),
       num('At k = 12, what is the signed guarded charcoal margin in score points?','Score points','score points',1.5,.0005,'Subtract the loss, then the bound, then the required minimum.',[
         t('The lower score is 18 + 14.4 − 2.7 − 1.2 = 28.5. Subtracting 27 leaves 1.5 points.')],

@@ -47,7 +47,16 @@ export const answers: Record<string, () => number[]> = {
       else high = m
     }
     if (limits(high, 0.09).room < 0.42 - 1e-10) throw Error('No feasible nominal')
-    return [original.travel, original.overlap, high]
+    // Verify each extreme against micrometre coordinates at its attainable corner.
+    const translation = (24680 - 23950) / 2
+    const capture = (23950 - 22240) / 2 - translation
+    const lower = (22240 + 24680) / 2 + 90 + 450 + 50
+    const upper = 24520 - 420 - 50
+    if (lower !== upper) throw Error('Nominal no longer unique')
+    const exact = [translation, capture, lower].map((n) => n / 1000)
+    if ([original.travel, original.overlap, high].some((v, i) => Math.abs(v - exact[i]) > 1e-12))
+      throw Error('Adverse corner disagrees with section search')
+    return exact
   },
   '14': () => {
     const a = chord(-36, -27, 110),

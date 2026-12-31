@@ -20,7 +20,7 @@ export default {
         t('The station has at most 540 − 9 − 8 = 523 s of available imaging. It can finish 32 complete 16 s cycles.'),
         t('After reserving 30 successful outcomes, that leaves two failed attempts.')],
         'A thirty-third attempt would finish at 545 s.'),{count:['failure','failures','failed attempt','failed attempts','unsuccessful attempt','unsuccessful attempts']}),
-      decide('Which operating evidence would most directly challenge the promised 529 s schedule under realistic conditions?',[
+      decide('Which observation would most directly challenge the proposed batch schedule?',[
         ['The old tray model weighs slightly more.','Weight matters only through its effect on time or validity in this service model.'],['Rejections arrive only after the batch ends.','The original model relies on repeat requests arriving while the queue still has work.'],['The customer requests a copy of the timing diagram.','That changes no stated operating condition.']],1,'Ask which event makes replacement work available.',[
           t('If the repeat list does not appear until the initial line is empty, a second fill and drain delay can enter the service clock.')],
         'A measured processing rate says little about delayed information.')
@@ -42,7 +42,7 @@ export default {
         t('Load 1 occupies 0–9 s. Load 2 occupies 16–25 s and check 1 occupies 25–32 s. Continue this pattern and include the final check after imaging finishes.')],
         'After the second load, the clerk can alternate service without overlap.'),
       decide('What can a preliminary review conclude about the original one-clerk proposal?',[
-        ['It fits because the scanner needs fewer than 540 s.','The clerk alone exceeds 540 s of work.'],['It fails only if the clerk cannot begin early.','The stated clock includes all loading. Moving it outside would change the promise.'],['No, because a buffer cannot add clerk time.','Waiting space cannot reduce the required labor.']],2,'Use a necessary condition independent of detailed ordering.',[
+        ['It fits because the scanner needs fewer than 540 s.','The clerk alone exceeds 540 s of work.'],['It fails only if the clerk cannot begin early.','The stated clock includes all loading. Moving it outside would change the promise.'],['It misses the deadline even with extra waiting space.','Waiting space cannot reduce the required labor.']],2,'Use a necessary condition independent of detailed ordering.',[
           t('No schedule can fit 544 s of nonoverlapping clerk work into a 540 s window.')],
         'Validate the revised check time before relying on the alternative.')
     ],

@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/mechanisms/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Can the labeler run faster?',
   weeks: ['04', '05', '06', '07'],
   setup: 'An external gear pair drives a label applicator cam. Before choosing a faster motor setting, sketch where the follower might lift off and where the teeth might carry their largest load.',
@@ -53,7 +55,7 @@ export default {
         'At the worst negative acceleration, the inward force must supply the deceleration while the cam still pushes outward.', [
           t('The new normalized rate is 18 per second. The inertial force amplitude grows with its square.', String.raw`A=2(0.024)(2\pi)18^2=97.716\ \mathrm N`),
           t('Impose the minimum allowed push at u = 0.75.', String.raw`P-A\ge8\ \mathrm N,\qquad P_{\min}=105.716\ \mathrm N`),
-        ], 'A return unit set only to the inertial amplitude would allow zero push.', [
+        ], 'A return force equal to the inertial amplitude would allow zero push. If specifying hundredths of a newton, round the minimum upward to 105.72 N to retain the full 8 N reserve.', [
           [97.7161, 'A zero contact force is below the stated 8 N reserve.'],
         ]),
       decide('What should be recommended for the 1080 rpm request?',

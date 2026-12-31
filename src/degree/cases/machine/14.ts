@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/machine/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Can a display turntable stop twice in quick succession?',
   weeks: ['02', '09', '10', '14'],
   setup: 'A display turntable stops between demonstrations. Increasing the reduction makes a motor-side brake more effective at the table. Sketch what happens to the motor rotor’s stored energy and the heat released at each stop.',

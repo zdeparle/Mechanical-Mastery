@@ -1,0 +1,1452 @@
+{
+  "scores": {
+    "calc2/07": {
+      "before": "95920be6c05d",
+      "after": "95920be6c05d",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ],
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "calc2/14": {
+      "before": "4ba630ab1b6c",
+      "after": "4ba630ab1b6c",
+      "drawings": [],
+      "edits": {
+        "main/2": [
+          "slips",
+          "solution"
+        ]
+      }
+    },
+    "physics1/07": {
+      "before": "155d6fa2c24a",
+      "after": "155d6fa2c24a",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "physics1/14": {
+      "before": "5dfa4053419e",
+      "after": "5b593ae7142f",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ],
+        "main/4": [
+          "options"
+        ]
+      }
+    },
+    "computing/07": {
+      "before": "6fb38f446e0a",
+      "after": "8753689608a9",
+      "drawings": [],
+      "edits": {
+        "main/1": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ],
+        "transfer/2": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ]
+      }
+    },
+    "computing/14": {
+      "before": "6bbc05603ffc",
+      "after": "6bbc05603ffc",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ]
+      }
+    },
+    "graphics/07": {
+      "before": "beecdc1a03b9",
+      "after": "263e6dc6dda4",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/1": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ],
+        "main/2": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ]
+      }
+    },
+    "graphics/14": {
+      "before": "20572dec5358",
+      "after": "20572dec5358",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "calc3/07": {
+      "before": "ab56977c9524",
+      "after": "95b3d1c27e00",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "calc3/14": {
+      "before": "a236fdac9e84",
+      "after": "a236fdac9e84",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "linear/07": {
+      "before": "91be43d37194",
+      "after": "7ada18618520",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ]
+      }
+    },
+    "linear/14": {
+      "before": "41ee3b01d853",
+      "after": "7435a2899cf9",
+      "drawings": [],
+      "edits": {
+        "main/2": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ]
+      }
+    },
+    "chemistry/07": {
+      "before": "847833699655",
+      "after": "62a8cefb1985",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ]
+      }
+    },
+    "chemistry/14": {
+      "before": "93b0d9e9004d",
+      "after": "93b0d9e9004d",
+      "drawings": [
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "solution"
+        ]
+      }
+    },
+    "statics/07": {
+      "before": "b6984acfb2bf",
+      "after": "b6984acfb2bf",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ],
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "statics/14": {
+      "before": "58d657def1fa",
+      "after": "4e3671620117",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/2": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt",
+          "solution"
+        ],
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "diffeq/07": {
+      "before": "e3983f718ec7",
+      "after": "65a8e76e72f8",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/2": [
+          "options",
+          "solution"
+        ]
+      }
+    },
+    "diffeq/14": {
+      "before": "90b14a861848",
+      "after": "90b14a861848",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "physics2/07": {
+      "before": "9a447a768b85",
+      "after": "9a447a768b85",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/3": [
+          "check"
+        ],
+        "transfer/2": [
+          "check"
+        ]
+      }
+    },
+    "physics2/14": {
+      "before": "fbe6ed6a9c35",
+      "after": "fbe6ed6a9c35",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "main/3": [
+          "solution"
+        ]
+      }
+    },
+    "solids/07": {
+      "before": "f5d2d8d70fa4",
+      "after": "60fd703e7a81",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "solids/14": {
+      "before": "94469ada4290",
+      "after": "94469ada4290",
+      "drawings": [
+        "main"
+      ],
+      "edits": {}
+    },
+    "materials/07": {
+      "before": "3ebfdd0839ee",
+      "after": "3ebfdd0839ee",
+      "drawings": [],
+      "edits": {
+        "main/1": [
+          "solution"
+        ]
+      }
+    },
+    "materials/14": {
+      "before": "dd6ec704f6bb",
+      "after": "6c2458259734",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/3": [
+          "options"
+        ]
+      }
+    },
+    "dynamics/07": {
+      "before": "0dab454aebf9",
+      "after": "0dab454aebf9",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "hint"
+        ]
+      }
+    },
+    "dynamics/14": {
+      "before": "acbfa73f935b",
+      "after": "acbfa73f935b",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "transfer/2": [
+          "slips"
+        ]
+      }
+    },
+    "thermo/07": {
+      "before": "28b9bd9d843c",
+      "after": "28b9bd9d843c",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "main/2": [
+          "solution"
+        ],
+        "main/3": [
+          "solution"
+        ]
+      }
+    },
+    "thermo/14": {
+      "before": "6c8090a74b96",
+      "after": "6c8090a74b96",
+      "drawings": [
+        "transfer"
+      ],
+      "edits": {
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    },
+    "numerical/07": {
+      "before": "762310dfe1a1",
+      "after": "fa928aba5774",
+      "drawings": [],
+      "edits": {
+        "transfer/2": [
+          "options"
+        ]
+      }
+    },
+    "numerical/14": {
+      "before": "30b13b564e37",
+      "after": "8e39f905e4a7",
+      "drawings": [],
+      "edits": {}
+    },
+    "circuits/07": {
+      "before": "b5bc10720ca1",
+      "after": "b5bc10720ca1",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/1": [
+          "hint"
+        ],
+        "transfer/2": [
+          "solution"
+        ]
+      }
+    },
+    "circuits/14": {
+      "before": "64cda89461a5",
+      "after": "8366ddfed9e7",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "transfer/2": [
+          "prompt"
+        ]
+      }
+    },
+    "fluids/07": {
+      "before": "ff22ce51180c",
+      "after": "a8d2dc331e1c",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/3": [
+          "prompt"
+        ]
+      }
+    },
+    "fluids/14": {
+      "before": "d75bfd573a74",
+      "after": "d75bfd573a74",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "transfer/1": [
+          "slips"
+        ]
+      }
+    },
+    "mechanisms/07": {
+      "before": "8106a952a3d4",
+      "after": "8106a952a3d4",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "transfer/1": [
+          "check"
+        ]
+      }
+    },
+    "mechanisms/14": {
+      "before": "7ec0782d99f6",
+      "after": "7ec0782d99f6",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "measure/07": {
+      "before": "42226365a5f3",
+      "after": "bb8faa57d2dc",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "transfer/2": [
+          "options"
+        ]
+      }
+    },
+    "measure/14": {
+      "before": "5f1dd568119a",
+      "after": "cd59d2c79c64",
+      "drawings": [
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "manufacture/07": {
+      "before": "25651bb00326",
+      "after": "25651bb00326",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/3": [
+          "solution"
+        ]
+      }
+    },
+    "manufacture/14": {
+      "before": "3ceb33b61148",
+      "after": "539a70a8d6ae",
+      "drawings": [],
+      "edits": {
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback",
+          "prompt"
+        ],
+        "transfer/2": [
+          "solution"
+        ]
+      }
+    },
+    "heat/07": {
+      "before": "f2a6373fa763",
+      "after": "f2a6373fa763",
+      "drawings": [
+        "main"
+      ],
+      "edits": {}
+    },
+    "heat/14": {
+      "before": "833b4c49e63f",
+      "after": "833b4c49e63f",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/1": [
+          "slips"
+        ],
+        "transfer/1": [
+          "check"
+        ]
+      }
+    },
+    "vibrations/07": {
+      "before": "d450ff6af1aa",
+      "after": "d450ff6af1aa",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/1": [
+          "check"
+        ]
+      }
+    },
+    "vibrations/14": {
+      "before": "8ecf7d50689d",
+      "after": "8ecf7d50689d",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/2": [
+          "options"
+        ]
+      }
+    },
+    "controls/07": {
+      "before": "4bc249debbe9",
+      "after": "d4ffca591b09",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/1": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ],
+        "transfer/2": [
+          "options",
+          "prompt",
+          "solution"
+        ]
+      }
+    },
+    "controls/14": {
+      "before": "d150ba0404e6",
+      "after": "d150ba0404e6",
+      "drawings": [
+        "main"
+      ],
+      "edits": {}
+    },
+    "machine/07": {
+      "before": "23f224af2125",
+      "after": "ccc37ced1383",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ],
+        "main/3": [
+          "options"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ]
+      }
+    },
+    "machine/14": {
+      "before": "503e50491020",
+      "after": "503e50491020",
+      "drawings": [
+        "main"
+      ],
+      "edits": {}
+    },
+    "fea/07": {
+      "before": "ebab83df88bd",
+      "after": "f69338e8d915",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/3": [
+          "solution"
+        ],
+        "transfer/3": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ]
+      }
+    },
+    "fea/14": {
+      "before": "2bbfe8ea3ff4",
+      "after": "2bbfe8ea3ff4",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/4": [
+          "solution"
+        ],
+        "transfer/1": [
+          "solution"
+        ],
+        "transfer/2": [
+          "solution"
+        ]
+      }
+    },
+    "mechatronics/07": {
+      "before": "3c7acfe5287a",
+      "after": "3c7acfe5287a",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "main/2": [
+          "solution"
+        ],
+        "transfer/3": [
+          "options"
+        ]
+      }
+    },
+    "mechatronics/14": {
+      "before": "842d7aebbb24",
+      "after": "842d7aebbb24",
+      "drawings": [],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "main/3": [
+          "solution"
+        ],
+        "main/4": [
+          "solution"
+        ]
+      }
+    },
+    "energy/07": {
+      "before": "33eba4b1ab8e",
+      "after": "33eba4b1ab8e",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/3": [
+          "solution"
+        ]
+      }
+    },
+    "energy/14": {
+      "before": "3c5f0177b1f5",
+      "after": "713cd2e338ba",
+      "drawings": [
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "practice/07": {
+      "before": "0ad115f883fe",
+      "after": "5089ea5bb220",
+      "drawings": [],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "main/4": [
+          "solution"
+        ],
+        "transfer/2": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ]
+      }
+    },
+    "capstone1/07": {
+      "before": "0d49879df0bb",
+      "after": "17bd87391756",
+      "drawings": [],
+      "edits": {
+        "main/4": [
+          "prompt"
+        ],
+        "transfer/3": [
+          "options"
+        ]
+      }
+    },
+    "capstone1/14": {
+      "before": "9d70bf57a3df",
+      "after": "cdf16ceadcf6",
+      "drawings": [
+        "transfer"
+      ],
+      "edits": {
+        "main/3": [
+          "solution"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ],
+        "transfer/3": [
+          "options"
+        ]
+      }
+    },
+    "robotics/07": {
+      "before": "08fdb611fe36",
+      "after": "76e9b2af5b1a",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/3": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ],
+        "main/4": [
+          "options",
+          "prompt"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ]
+      }
+    },
+    "robotics/14": {
+      "before": "f61c3dfea61a",
+      "after": "175b6dfb9a70",
+      "drawings": [
+        "main",
+        "transfer"
+      ],
+      "edits": {
+        "transfer/2": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ]
+      }
+    },
+    "aero/07": {
+      "before": "568e0072516e",
+      "after": "568e0072516e",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "transfer/3": [
+          "check"
+        ]
+      }
+    },
+    "aero/14": {
+      "before": "0ff8bea60114",
+      "after": "0ff8bea60114",
+      "drawings": [
+        "transfer"
+      ],
+      "edits": {}
+    },
+    "fracture/07": {
+      "before": "5bbe48f95e9a",
+      "after": "4e81c6f09d34",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/3": [
+          "abs",
+          "discrete",
+          "prompt",
+          "slips",
+          "solution",
+          "value"
+        ]
+      }
+    },
+    "capstone2/07": {
+      "before": "25f4423b2399",
+      "after": "7d3d0362683f",
+      "drawings": [
+        "main"
+      ],
+      "edits": {
+        "main/3": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ],
+        "main/4": [
+          "options"
+        ],
+        "transfer/1": [
+          "abs",
+          "context",
+          "limitFeedback"
+        ],
+        "transfer/2": [
+          "solution"
+        ]
+      }
+    },
+    "capstone2/14": {
+      "before": "855d9b60f65e",
+      "after": "855d9b60f65e",
+      "drawings": [],
+      "edits": {
+        "main/1": [
+          "solution"
+        ],
+        "transfer/1": [
+          "solution"
+        ]
+      }
+    }
+  },
+  "continuity": {
+    "calc2/07/main/2": {
+      "solution": [
+        [
+          {
+            "text": "The first moment is 0.800a² times the integral of u√(1 + u²). The inner derivative makes 1 + u² a useful substitution.",
+            "math": "I_1=\\left[\\frac{(1+u^2)^{3/2}}{3}\\right]_0^{1.5}=1.6196736\\ldots"
+          },
+          {
+            "text": "The first moment is 0.53073465 kg·m. Dividing by mass gives x̄ = aI₁/I₀ = 0.53173152 m."
+          }
+        ],
+        [
+          {
+            "text": "The first moment is 0.800a² times the integral of u√(1 + u²). The inner derivative makes 1 + u² a useful substitution.",
+            "math": "I_1=\\left[\\frac{(1+u^2)^{3/2}}{3}\\right]_0^{1.5}=1.6196736\\ldots"
+          },
+          {
+            "text": "The first moment is 0.53073465 kg·m. Dividing by mass gives x̄ = aI₁/I₀ ≈ 0.53173152 m, or 531.73152 mm."
+          }
+        ]
+      ]
+    },
+    "calc2/07/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "Write I₂ for the integral of u²√(1 + u²) over the same interval. The identity gives I₂ = [1.5(3.25)³ᐟ² − I₀]/4 ≈ 1.709767."
+          },
+          {
+            "text": "The new rail mass is 0.800a(I₀ − 0.28I₁) = 0.76592882 kg. Its first moment is 0.800a²(I₁ − 0.28I₂) = 0.37386284 kg·m."
+          },
+          {
+            "text": "At s = 0.548 m, the tip arm is 0.412 m. The remaining rail moment divided by this arm gives 0.11132561 kg."
+          }
+        ],
+        [
+          {
+            "text": "Write I₂ for the integral of u²√(1 + u²) over the same interval. The identity gives I₂ = [1.5(3.25)³ᐟ² − I₀]/4 ≈ 1.709767."
+          },
+          {
+            "text": "The new rail mass is 0.800a(I₀ − 0.28I₁) = 0.76592882 kg. Its first moment is 0.800a²(I₁ − 0.28I₂) = 0.37386284 kg·m."
+          },
+          {
+            "text": "At s = 0.548 m, the tip arm is 0.412 m. Divide the remaining first moment by this arm to obtain about 0.11132561 kg, or 111.32561 g."
+          }
+        ]
+      ]
+    },
+    "calc2/14/main/2": {
+      "slips": [
+        [
+          {
+            "value": 4,
+            "feedback": "The first omitted contribution already exceeds the budget at the longest setting."
+          },
+          {
+            "value": 9,
+            "feedback": "A polynomial degree and a count of nonzero terms differ when the expansion skips every other power."
+          }
+        ],
+        [
+          {
+            "value": 4,
+            "feedback": "The first omitted contribution already exceeds the budget at the longest setting."
+          },
+          {
+            "value": 9,
+            "feedback": "Nine is the degree of the integrated force polynomial at the first passing truncation. Count the density terms, starting with the constant and advancing in steps of two."
+          }
+        ]
+      ],
+      "solution": [
+        [
+          {
+            "text": "The positive geometric tail accumulates with length. Bound the reciprocal denominator using its endpoint values.",
+            "math": "\\frac{60a^{2N+1}}{2N+1}\\le\\frac{F-F_N}{\\mathrm N}\\le\\frac{60a^{2N+1}}{(2N+1)(1-a^2)}"
+          },
+          {
+            "text": "At a = 0.50, five terms give an upper bound 0.00355114 N. Four terms give a lower bound 0.0130208 N. Removing more positive terms increases the shortfall."
+          }
+        ],
+        [
+          {
+            "text": "The positive geometric tail accumulates with length. Bound the reciprocal denominator using its endpoint values.",
+            "math": "\\frac{60a^{2N+1}}{2N+1}\\le\\frac{F-F_N}{\\mathrm N}\\le\\frac{60a^{2N+1}}{(2N+1)(1-a^2)}"
+          },
+          {
+            "text": "At a = 0.50, an upper bound for N = 5 is about 0.00355114 N. For N = 4 even the lower bound is about 0.0130208 N. Removing more positive terms increases the shortfall."
+          }
+        ]
+      ]
+    },
+    "computing/14/main/2": {
+      "solution": [
+        [
+          {
+            "text": "The first crest spills 17.5 J. From 2.25 to 3.5 s the negative triangles remove 22.5 + 15 J. The following positive triangle adds 15 J through 4 s, leaving 127.5 J."
+          },
+          {
+            "text": "Next comes a gain of 60²/140 ≈ 25.714 J before reversal. Capacity binds again. The final withdrawal is 80²/140 ≈ 45.714 J from a full buffer."
+          }
+        ],
+        [
+          {
+            "text": "The first crest spills 17.5 J. From 2.25 to 3.5 s the negative triangles remove 22.5 + 15 J. The following positive triangle adds 15 J through 4 s, leaving 127.5 J."
+          },
+          {
+            "text": "Next comes a gain of 60²/140 ≈ 25.714 J before reversal. Capacity binds again. Subtract the final withdrawal of 80²/140 J from a full buffer. About 104.2857 J remains."
+          }
+        ]
+      ]
+    },
+    "graphics/14/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "Alignment shifts to 53.1301° with unchanged 105 mm span. At 130° the distance is about 82.774876 mm, shorter than the 94.154129 mm starting span."
+          },
+          {
+            "text": "A true length must lie in [108.60, 109.274876] mm approximately. Indications from 108.75 to about 109.124876 mm guarantee that interval."
+          }
+        ],
+        [
+          {
+            "text": "Alignment shifts to 53.1301° with unchanged 105 mm span. At 130° the distance is about 82.774876 mm, shorter than the 94.154129 mm starting span."
+          },
+          {
+            "text": "A true length must lie in [108.60, 109.274876] mm approximately. Indications from 108.75 to about 109.124876 mm guarantee that interval. The indication window is about 0.374876 mm wide."
+          }
+        ]
+      ]
+    },
+    "calc3/14/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "Subtract the original line integral at matching angles. The difference is",
+            "math": "\\int\\!\\big[q\\,d(2x-y)+(x+2y)\\,dq\\big]=[q(2x-y)]_0^{2\\pi}+\\int(-x+3y)\\,dq."
+          },
+          {
+            "text": "At the endpoint 2x − y = 4.25 m. Since dq is uniform in angle, the remaining integral uses the angular mean −1.25 m. Thus the extra work is (4.25 − 1.25) × 0.28 J."
+          }
+        ],
+        [
+          {
+            "text": "Subtract the original line integral at matching angles. The difference is",
+            "math": "\\int\\!\\big[q\\,d(2x-y)+(x+2y)\\,dq\\big]=[q(2x-y)]_0^{2\\pi}+\\int(-x+3y)\\,dq."
+          },
+          {
+            "text": "At the endpoint 2x − y = 4.25 m. Since dq is uniform in angle, the remaining integral uses the angular mean −1.25 m. The extra work on the rising segment is (4.25 − 1.25) × 0.28 = 0.84 J."
+          }
+        ]
+      ]
+    },
+    "chemistry/14/main/1": {
+      "solution": [
+        [
+          {
+            "text": "The calibration gives c/c° = 0.0125 and K = 1/0.0125 = 80. This ratio has no units."
+          },
+          {
+            "text": "At equilibrium the actual reaction Gibbs energy is zero. For the standard value use",
+            "math": "\\Delta_rG^\\circ=-RT\\ln K=-8.314(300)\\ln(80)\\ \\mathrm{J/mol}."
+          }
+        ],
+        [
+          {
+            "text": "The calibration gives c/c° = 0.0125 and K = 1/0.0125 = 80. This ratio has no units."
+          },
+          {
+            "text": "At equilibrium the actual reaction Gibbs energy is zero. For the standard value use",
+            "math": "\\Delta_rG^\\circ=-RT\\ln K=-8.314(300)\\ln(80)\\ \\mathrm{J/mol}\\approx-10.92965\\ \\mathrm{kJ/mol}."
+          }
+        ]
+      ]
+    },
+    "statics/07/main/2": {
+      "solution": [
+        [
+          {
+            "text": "The load is 360 N at (0.40, 0.16) m. Moments and vertical balance give the upward forces in N.",
+            "math": "B_z=120,\\quad A_z=200+P/3,\\quad O_z=40-P/3."
+          },
+          {
+            "text": "The first zero vertical reaction would occur at 120 N. The combined limit arrives earlier at the positive root of",
+            "math": "(200+P/3)^2+(5P/12)^2=242.5^2."
+          }
+        ],
+        [
+          {
+            "text": "The load is 360 N at (0.40, 0.16) m. Moments and vertical balance give the upward forces in N.",
+            "math": "B_z=120,\\quad A_z=200+P/3,\\quad O_z=40-P/3."
+          },
+          {
+            "text": "The first foot would unload at 120 N. The combined force reaches its limit sooner at P ≈ 113.5255 N, the positive root of",
+            "math": "(200+P/3)^2+(5P/12)^2=242.5^2."
+          }
+        ]
+      ]
+    },
+    "statics/07/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "The load moves to x = 0.20 m. Upward forces at A and O become 100 + P/3 and 140 − P/3 N. B is unchanged. O unloads at P = 420 N."
+          },
+          {
+            "text": "A carries 240 N upward. Its remaining transverse allowance sets the offset in metres.",
+            "math": "|y|\\le\\frac{0.72}{420}\\sqrt{242.5^2-240^2}\\approx0.059539."
+          }
+        ],
+        [
+          {
+            "text": "The load moves to x = 0.20 m. Upward forces at A and O become 100 + P/3 and 140 − P/3 N. B is unchanged. O unloads at P = 420 N."
+          },
+          {
+            "text": "A carries 240 N upward. Its remaining transverse allowance limits the offset to about 59.53905 mm. In metres,",
+            "math": "|y|\\le\\frac{0.72}{420}\\sqrt{242.5^2-240^2}\\approx0.059539."
+          }
+        ]
+      ]
+    },
+    "physics2/14/main/1": {
+      "solution": [
+        [
+          {
+            "text": "Area increases at ℓv. The motional emf is −Bℓv = −45.36 mV. For constant speed the current approaches −84.0 mA with time constant L/R = 20.0 ms.",
+            "math": "L\\dot i+Ri=-B\\ell v,\\qquad i(27\\ \\mathrm{ms})=-84(1-e^{-27/20})\\ \\mathrm{mA}"
+          }
+        ],
+        [
+          {
+            "text": "Area increases at ℓv. The motional emf is −Bℓv = −45.36 mV. For constant speed the current approaches −84.0 mA with time constant L/R = 20.0 ms.",
+            "math": "L\\dot i+Ri=-B\\ell v,\\qquad i(27\\ \\mathrm{ms})=-84(1-e^{-27/20})\\ \\mathrm{mA}\\approx-62.224\\ \\mathrm{mA}"
+          }
+        ]
+      ]
+    },
+    "materials/07/main/1": {
+      "solution": [
+        [
+          {
+            "text": "The β mass fraction is (10 − 4)/(24 − 4) = 0.30. Its 30 g occupies more volume per gram than the remaining α.",
+            "math": "f=\\frac{30/5.20}{30/5.20+70/7.60}=0.385135"
+          }
+        ],
+        [
+          {
+            "text": "The β mass fraction is (10 − 4)/(24 − 4) = 0.30. Its 30 g occupies more volume per gram than the remaining α.",
+            "math": "f=\\frac{30/5.20}{30/5.20+70/7.60}\\approx0.385135=38.5135\\%"
+          }
+        ]
+      ]
+    },
+    "dynamics/14/transfer/2": {
+      "slips": [
+        [
+          {
+            "value": -22.92332,
+            "feedback": "The old two-cord inertia still constrains A. Remove the compressive force that the cord cannot transmit."
+          }
+        ],
+        [
+          {
+            "value": -22.92332,
+            "feedback": "Keeping both cords taut gives this torque. Check the sign of the required tension at A before including that mass in the driven inertia."
+          }
+        ]
+      ]
+    },
+    "thermo/07/main/1": {
+      "solution": [
+        [
+          {
+            "text": "Acceleration takes 11.70 kJ/kg from static enthalpy. The remaining 430.30 kJ/kg lies between the saturation values.",
+            "math": "h_j=442+\\frac{25^2-155^2}{2000},\\qquad x_j=\\frac{430.30-315}{1180-315}=0.133295"
+          }
+        ],
+        [
+          {
+            "text": "Acceleration takes 11.70 kJ/kg from static enthalpy. The remaining 430.30 kJ/kg lies between the saturation values. The corresponding vapour mass fraction is 13.3295%.",
+            "math": "h_j=442+\\frac{25^2-155^2}{2000},\\qquad x_j=\\frac{430.30-315}{1180-315}=0.133295"
+          }
+        ]
+      ]
+    },
+    "thermo/07/main/2": {
+      "solution": [
+        [
+          {
+            "text": "Per kilogram of mixture, vapour occupies 0.02426 m³ and liquid 0.00102 m³.",
+            "math": "\\phi=\\frac{x_j v_g}{x_j v_g+(1-x_j)v_f}=0.95955"
+          }
+        ],
+        [
+          {
+            "text": "Per kilogram of mixture, vapour occupies about 0.02426 m³ and liquid 0.00102 m³. Using the unrounded volumes gives 95.955% vapour by volume.",
+            "math": "\\phi=\\frac{x_j v_g}{x_j v_g+(1-x_j)v_f}=0.95955"
+          }
+        ]
+      ]
+    },
+    "thermo/07/main/3": {
+      "solution": [
+        [
+          {
+            "text": "The slow outlets carry the full inlet energy. Subtract the enthalpy that would leave if all 0.720 kg/s were saturated liquid. Each kilogram per second converted to vapour then requires 865 kW.",
+            "math": "\\dot m_g=\\frac{0.720(442+25^2/2000-315)}{865}=0.105971\\ \\mathrm{kg/s}"
+          }
+        ],
+        [
+          {
+            "text": "The slow outlets carry the full inlet energy. Subtract the enthalpy that would leave if all 0.720 kg/s were saturated liquid. Each kilogram per second converted to vapour then requires 865 kW. Multiply the rate in kg/s by 1000 to obtain 105.971 g/s.",
+            "math": "\\dot m_g=\\frac{0.720(442+25^2/2000-315)}{865}=0.105971\\ \\mathrm{kg/s}"
+          }
+        ]
+      ]
+    },
+    "thermo/14/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "The heated stream must leave at 285 + 104/(1 − b) K. The highest permitted outlet is 440 − 12 = 428 K. The other end still has 92.75 K available.",
+            "math": "b\\le1-\\frac{104}{428-285}=0.272727"
+          }
+        ],
+        [
+          {
+            "text": "The heated stream must leave at 285 + 104/(1 − b) K. The highest permitted outlet is 440 − 12 = 428 K. The other end still has 92.75 K available. The maximum bypass is about 27.27% of total cold flow.",
+            "math": "b\\le1-\\frac{104}{428-285}=0.272727"
+          }
+        ]
+      ]
+    },
+    "fluids/14/transfer/1": {
+      "slips": [
+        [
+          {
+            "value": 34.37747,
+            "feedback": "The cold sample has twice the original flow resistance."
+          }
+        ],
+        [
+          {
+            "value": 34.37747,
+            "feedback": "Doubling viscosity doubles the sample resistance. Check whether the pressure calculation still uses the original viscosity."
+          }
+        ]
+      ]
+    },
+    "mechanisms/07/transfer/1": {
+      "check": [
+        "A return unit set only to the inertial amplitude would allow zero push.",
+        "A return force equal to the inertial amplitude would allow zero push. If specifying hundredths of a newton, round the minimum upward to 105.72 N to retain the full 8 N reserve."
+      ]
+    },
+    "manufacture/07/main/3": {
+      "solution": [
+        [
+          {
+            "text": "The rising area cancels the current height in the displacement differential.",
+            "math": "W=\\int_{h_f}^{h_0}1.12\\,\\sigma_f V\\,\\frac{dh}{h}=1.12V\\int_0^{\\varepsilon_f}420\\varepsilon^{0.18}d\\varepsilon"
+          },
+          {
+            "text": "Convert N·mm to joules after integrating.",
+            "math": "W=\\frac{1.12V(420)}{1000(1.18)}[\\ln(1.6)]^{1.18}=399.55\\ \\mathrm J"
+          }
+        ],
+        [
+          {
+            "text": "Write the current area as V/h. The factor 1/h combines with the positive compression increment −dh to give dε.",
+            "math": "W=\\int_{h_f}^{h_0}1.12\\,\\sigma_f V\\,\\frac{dh}{h}=1.12V\\int_0^{\\varepsilon_f}420\\varepsilon^{0.18}d\\varepsilon"
+          },
+          {
+            "text": "Convert N·mm to joules after integrating.",
+            "math": "W=\\frac{1.12V(420)}{1000(1.18)}[\\ln(1.6)]^{1.18}=399.55\\ \\mathrm J"
+          }
+        ]
+      ]
+    },
+    "heat/14/main/1": {
+      "slips": [
+        [
+          {
+            "value": 17.02038,
+            "feedback": "A bulk concentration of zero would describe perfectly dry air. Include the supplied water vapor concentration."
+          }
+        ],
+        [
+          {
+            "value": 17.02038,
+            "feedback": "A dry-air assumption can give this value. It is below the 20 °C model limit. Include the specified bulk concentration and check the temperature range again."
+          }
+        ]
+      ]
+    },
+    "heat/14/transfer/1": {
+      "check": [
+        "At a larger humidity the same mass flow would require a warmer surface and more than 34 W.",
+        "The displayed 0.64180 mol/m³ rounds slightly upward. To set a ceiling in steps of 0.0001 mol/m³, check the unrounded root. At 0.6417 the model needs just under 34 W. At 0.6418 it needs just over."
+      ]
+    },
+    "vibrations/07/transfer/1": {
+      "check": [
+        "A 25 g relocation removes the rotor unbalance completely. Somewhat less suffices for travel.",
+        "A 25 g relocation cancels the rotor unbalance. The travel limit allows roughly 21.111 to 28.889 g. Moving more than 25 g builds up residual unbalance on the opposite side."
+      ]
+    },
+    "fea/14/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "With rises u and v at the middle and end, 20u − 10v = 40 and −10u + 15v = 20. Both rises are 4 K."
+          }
+        ],
+        [
+          {
+            "text": "With rises u and v at the middle and end, 20u − 10v = 40 and −10u + 15v = 20. Both rises are 4 K. Adding the 30 °C base temperature gives 34 °C at the end."
+          }
+        ]
+      ]
+    },
+    "fea/14/transfer/2": {
+      "solution": [
+        [
+          {
+            "text": "With 20 W leaving at the far end, 60 W leaves at the base. Flow F = −60 + 200x vanishes at x = 0.300 m."
+          },
+          {
+            "text": "Integrating (60 − 200x)/2 up to x = 0.300 m gives 4.5 K rise."
+          }
+        ],
+        [
+          {
+            "text": "With 20 W leaving at the far end, 60 W leaves at the base. Flow F = −60 + 200x vanishes at x = 0.300 m."
+          },
+          {
+            "text": "Integrating (60 − 200x)/2 up to x = 0.300 m gives a 4.5 K rise. The peak is 34.5 °C."
+          }
+        ]
+      ]
+    },
+    "mechatronics/07/main/2": {
+      "solution": [
+        [
+          {
+            "text": "One turn gives 1,000 intervals. The two events span 0.10 turn or 0.80 mm. Divide by 0.0125 s."
+          }
+        ],
+        [
+          {
+            "text": "One turn gives 1,000 intervals. The two events span 0.10 turn or 0.80 mm. Dividing by 0.0125 s gives +64 mm/s."
+          }
+        ]
+      ]
+    },
+    "mechatronics/14/main/1": {
+      "solution": [
+        [
+          {
+            "text": "The first request is 80 mm/s and the second is 48 mm/s. Both clip to 40 mm/s. Positions at 10 and 20 ms are 0.4 and 0.8 mm."
+          },
+          {
+            "text": "From 0.8 mm the drive requests 16 mm/s. The third advance is 0.16 mm."
+          }
+        ],
+        [
+          {
+            "text": "The first request is 80 mm/s and the second is 48 mm/s. Both clip to 40 mm/s. Positions at 10 and 20 ms are 0.4 and 0.8 mm."
+          },
+          {
+            "text": "From 0.8 mm the drive requests 16 mm/s. The next 0.16 mm advance puts the slide at 0.96 mm at 30 ms."
+          }
+        ]
+      ]
+    },
+    "mechatronics/14/main/3": {
+      "solution": [
+        [
+          {
+            "text": "The fifth interval adds 0.8 × 0.008 = 0.0064 mm to 0.992 mm."
+          }
+        ],
+        [
+          {
+            "text": "The fifth interval adds 0.8 × 0.008 = 0.0064 mm to 0.992 mm. The 50 ms sample is 0.9984 mm."
+          }
+        ]
+      ]
+    },
+    "energy/07/main/3": {
+      "solution": [
+        [
+          {
+            "text": "Bottoming output before recovery auxiliaries is 55.5556 × 560/1,000 ≈ 31.111 MW."
+          },
+          {
+            "text": "Net power is 75 + 31.111 − 2 = 104.111 MW. Divide by 250 MW and multiply by 100."
+          }
+        ],
+        [
+          {
+            "text": "Bottoming output before recovery auxiliaries is 55.5556 × 560/1,000 ≈ 31.111 MW."
+          },
+          {
+            "text": "Net power is about 75 + 31.111 − 2 = 104.111 MW. Dividing by 250 MW of external fuel input gives about 41.644% efficiency."
+          }
+        ]
+      ]
+    },
+    "capstone2/14/main/1": {
+      "solution": [
+        [
+          {
+            "text": "Cream needs 21 + 1.5x − 1 ≥ 27, so x ≥ 4.667. Charcoal needs 18 + 1.8x − 1.2 ≥ 27, so x ≥ 5.667."
+          },
+          {
+            "text": "The smallest common integer x is 6, corresponding to k = 10."
+          }
+        ],
+        [
+          {
+            "text": "Cream needs 21 + 1.5x − 1 ≥ 27, so x ≥ 14/3. Charcoal needs 18 + 1.8x − 1.2 ≥ 27, so x ≥ 17/3."
+          },
+          {
+            "text": "The smallest common integer x is 6, corresponding to k = 10."
+          }
+        ]
+      ]
+    },
+    "capstone2/14/transfer/1": {
+      "solution": [
+        [
+          {
+            "text": "The revised requirement is 18 + 1.8x − 2.7 − 1.2 ≥ 27. This requires x ≥ 7.1667, giving k = 12."
+          }
+        ],
+        [
+          {
+            "text": "The revised requirement is 18 + 1.8x − 2.7 − 1.2 ≥ 27. This requires x ≥ 43/6. The first admissible integer is x = 8, giving k = 12."
+          }
+        ]
+      ]
+    }
+  }
+}

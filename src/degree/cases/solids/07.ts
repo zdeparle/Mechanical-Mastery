@@ -1,12 +1,14 @@
+import drawings from '../../figures/cases/solids/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Why did the index marks drift apart?',
   weeks:['01','02','04','05'],
   setup:'A drive transmits torque through two concentric members. What can the total torque tell you by itself, and what motion of the end fittings would you need to establish before dividing that torque?',
   main:{
-    brief:'A 600 mm long drive has a solid 24 mm diameter core with shear modulus 26 GPa. Around it is a separate tube with 26 mm inside diameter, 32 mm outside diameter and shear modulus 78 GPa. Both run the full length between rigid end plates. No shear crosses the radial gap. The left plate is fixed and the right plate turns under a slowly applied positive torque of 148 N·m. Each connection initially engages without play. Assume linear elasticity, small twist, circular sections and no axial force or bending. Ignore local end stresses. The exercise requires right-plate rotation no greater than 1.05° and peak shear stress no greater than 11 MPa in the core and 35 MPa in the tube.',
+    brief:'A 600 mm long drive has a solid 24 mm diameter core with shear modulus 26 GPa. Around it is a separate tube with 26 mm inside diameter, 32 mm outside diameter and shear modulus 78 GPa. Both run the full length between rigid end plates. No shear crosses the radial gap. The left plate is fixed and the right plate turns under a slowly applied positive torque of 148 N·m. All four connections initially engage without play and transmit torque without slip or added compliance. Assume linear elasticity, small twist, circular sections and no axial force or bending. Ignore local end stresses. The exercise requires right-plate rotation no greater than 1.05° and peak shear stress no greater than 11 MPa in the core and 35 MPa in the tube.',
     tasks:[
       num('How much of the applied torque does the tube carry? Give its positive resisting magnitude.','Tube torque','N·m',124.6906828901497,.06,
         'Make a cut across both members. After torque equilibrium, write one equation enforcing the plate rotation at each member.',

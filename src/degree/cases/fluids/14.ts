@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/fluids/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Which bypass keeps the sample moving?',
   weeks: ['05', '08', '11', '12'],
   setup: 'A pump feeds a narrow sample line and a parallel bypass. How could reducing total pump flow increase the sample flow? Sketch the pressures that would have to change.',
@@ -54,7 +56,7 @@ export default {
           t('Doubling viscosity doubles the tube resistance.', String.raw`R'=14.32394\ \mathrm{kPa/(mL/s)}`),
           t('The lowest feasible pressure occurs at the minimum sample flow.', String.raw`p_{\min}=R'(4.80)=68.755\ \mathrm{kPa}`),
         ], 'Only about 3.25 kPa separates this pressure from the upper limit.', [
-          [34.37747, 'The cold sample has twice the original flow resistance.'],
+          [34.37747, 'Doubling viscosity doubles the sample resistance. Check whether the pressure calculation still uses the original viscosity.'],
         ]),
       decide('Which bypass cartridge, if any, meets both revised limits?',
         [

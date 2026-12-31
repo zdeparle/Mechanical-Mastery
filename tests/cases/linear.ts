@@ -59,6 +59,10 @@ export const answers: Record<string, () => number[]> = {
       if (gain(k) <= 1) low = k
       else high = k
     }
-    return [75 * gain(1.8), low, gain(2.25, 0.25)]
+    // For B with equal diagonals 6/10, a unit singular gain requires
+    // |k/3| = 1 - (6/10)^2. Preserve integer coefficients to the last division.
+    const boundary = (3 * (100 - 6 ** 2)) / 100
+    if (Math.abs(low - boundary) > 1e-12) throw Error('Gain boundary disagrees with search')
+    return [75 * gain(1.8), boundary, gain(2.25, 0.25)]
   },
 }

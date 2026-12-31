@@ -33,7 +33,12 @@ export const answers: Record<string, () => number[]> = {
     const initial = gas(0.8, 65, 0.9)
     // Remaining A decreases as transferred heat rises. Bound at full melt.
     const threshold = gas(0.76, 55, 1)
-    return [initial.d, (initial.b / 0.9) * 100, threshold.a]
+    // Amounts in mmol, heat in J. At maximum leftover A there is no excess heat.
+    const dimers = ((900 + 300) * (100 - 76)) / 100
+    const rearranged = (55 * 180 - 32 * dimers) / 12
+    const remaining = (900 - 2 * dimers - rearranged) / 1000
+    if (Math.abs(remaining - threshold.a) > 1e-12) throw Error('Heat and amount balances disagree')
+    return [initial.d, (initial.b / 0.9) * 100, remaining]
   },
   '14': () => {
     const b = adsorbed(0.045, 1),

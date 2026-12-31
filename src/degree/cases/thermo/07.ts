@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/thermo/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'What reaches the vapour meter?',
   weeks:['02','04','06','07'],
   setup:'A window shows mostly vapour in a fast jet. What else determines the vapour mass rate after separation?',
@@ -10,17 +12,17 @@ export default {
     tasks:[
       num('What percentage of the jet mass is vapour just before it slows down?','Jet quality','%',13.329479768786129,.015,
         'Track specific enthalpy plus kinetic energy through the restriction. Convert joules per kilogram to kilojoules per kilogram before combining terms.',
-        [t('Acceleration takes 11.70 kJ/kg from static enthalpy. The remaining 430.30 kJ/kg lies between the saturation values.',String.raw`h_j=442+\frac{25^2-155^2}{2000},\qquad x_j=\frac{430.30-315}{1180-315}=0.133295`)],
+        [t('Acceleration takes 11.70 kJ/kg from static enthalpy. The remaining 430.30 kJ/kg lies between the saturation values. The corresponding vapour mass fraction is 13.3295%.',String.raw`h_j=442+\frac{25^2-155^2}{2000},\qquad x_j=\frac{430.30-315}{1180-315}=0.133295`)],
         'If both speeds were equal, the static enthalpy would stay at its inlet value. The faster exit reduces the vapour fraction.',
         [[14.6820809249,'Constant static enthalpy assumes a negligible change in kinetic energy. The jet speed matters here.']]),
       num('In the uniform jet model, what percentage of a small mixture volume is occupied by vapour?','Vapour volume','%',95.95483996110336,.025,
         'Take one kilogram of mixture. Multiply each phase mass by its own specific volume before forming the volume ratio.',
-        [t('Per kilogram of mixture, vapour occupies 0.02426 m³ and liquid 0.00102 m³.',String.raw`\phi=\frac{x_j v_g}{x_j v_g+(1-x_j)v_f}=0.95955`)],
+        [t('Per kilogram of mixture, vapour occupies about 0.02426 m³ and liquid 0.00102 m³. Using the unrounded volumes gives 95.955% vapour by volume.',String.raw`\phi=\frac{x_j v_g}{x_j v_g+(1-x_j)v_f}=0.95955`)],
         'The fractions would agree for equal specific volumes. Here the specific volumes differ by a factor of 154.',
         [[13.3294797688,'This is a mass percentage. The much larger vapour specific volume changes what occupies the viewing region.']]),
       num('Predict the steady vapour mass rate at the original separator outlet.','Vapour rate','g/s',105.97109826589594,.04,
         'Draw one boundary around both pieces of equipment. The high-speed internal stream then disappears from the external balance.',
-        [t('The slow outlets carry the full inlet energy. Subtract the enthalpy that would leave if all 0.720 kg/s were saturated liquid. Each kilogram per second converted to vapour then requires 865 kW.',String.raw`\dot m_g=\frac{0.720(442+25^2/2000-315)}{865}=0.105971\ \mathrm{kg/s}`)],
+        [t('The slow outlets carry the full inlet energy. Subtract the enthalpy that would leave if all 0.720 kg/s were saturated liquid. Each kilogram per second converted to vapour then requires 865 kW. Multiply the rate in kg/s by 1000 to obtain 105.971 g/s.',String.raw`\dot m_g=\frac{0.720(442+25^2/2000-315)}{865}=0.105971\ \mathrm{kg/s}`)],
         'The liquid rate of about 0.61403 kg/s restores the total inlet mass rate.',
         [[95.9722543353,'This is vapour crossing the jet section. The subsequent loss of directed kinetic energy changes the equilibrium split.']]),
       decide('How can the separator deliver more vapour than crosses the jet section with no external heater?',[

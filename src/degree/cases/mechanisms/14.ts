@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/mechanisms/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Where should the roller bearing go?',
   weeks: ['09', '12', '13', '14'],
   setup: 'A printing roller projects beyond the left bearing of a driven shaft. Sketch the reaction directions. If that bearing moves past the roller, must the right bearing benefit too?',

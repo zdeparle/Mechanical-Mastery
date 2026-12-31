@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/physics1/14'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'How much stroke does a capture carriage require?',
   weeks: ['05', '06', '07', '12'],
   setup:
@@ -44,7 +46,7 @@ export default {
             'Use metres for x. The spring stores 50x² joules and the resistance removes 2x joules. Their sum must equal the available 0.750 J.',
           ),
           t(
-            'The positive root is about 0.104097 m. The negative root is outside compression.',
+            'The positive root is about 0.104097 m, or 104.097 mm. The negative root is outside compression.',
             String.raw`x=\frac{-2+\sqrt{2^2+4(50)(0.750)}}{100}\ \mathrm m`,
           ),
         ],
@@ -73,14 +75,14 @@ export default {
         [
           [
             'No trial reaches the stop before turning.',
-            'A short event can produce a finite change in momentum.',
+            'The largest permitted capture impulse leaves more energy than the spring and resistance can absorb in 105 mm. Compare those two energies before ruling out contact.',
           ],
           [
             'Every trial reaches the stop and rebounds.',
             'Some trials stop earlier. No law for impact with the travel limit is supplied.',
           ],
           [
-            'Some trials reach the stop with speed left.',
+            'Some trials hit the limit while still moving.',
             'Compare available energy with all the work done before reaching the boundary.',
           ],
         ],
@@ -110,7 +112,7 @@ export default {
   },
   transfer: {
     brief:
-      'Use the zero-impulse trial again and start a new clock at maximum compression. The spring pushes only while compressed. A static holding element can supply any force up to 9.50 N in magnitude. If motion resumes, the 2.00 N resistance opposes sliding in either direction. Compare this element with an alternative rated at 11.0 N. Assume rest persists whenever static balance is possible.',
+      'Use the zero-impulse trial again and start a new clock at maximum compression. The spring pushes only while compressed. At rest only a holding element opposes the spring. It can supply any force up to 9.50 N in magnitude. If motion resumes, the element releases and the 2.00 N resistance opposes sliding in either direction. Compare this element with an alternative rated at 11.0 N. Assume rest persists whenever static balance is possible.',
     tasks: [
       num(
         'Find the least static holding capacity that can keep the pair at its nominal turning point.',

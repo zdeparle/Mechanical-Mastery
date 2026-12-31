@@ -258,3 +258,11 @@ The clean build passed 2,538 tests. Python reproduced 219 current results and 29
 The clean build passed 2,542 tests. The print check covered 136 current midterms and finals, plus 136 Letter and A4 study sheets. The hosted sweep verified 1,074 responses. The guest and account checks confirmed the build, local work and recovery in another browser. The public address stayed on its original deployment.
 
 The [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52658064238) passed with 781 browser checks completed and 62 skipped. The protected branch excludes the production release check.
+
+### Prerequisite checks and scheduled practice · 30 December 2026, 02:45 UTC
+
+[Commit c13c8fc5](https://github.com/zdeparle/Mechanical-Mastery/commit/c13c8fc5c68872a783be57f00efe2d74a82100bf) reached the protected workshop preview. The 34 opening checks and 476 practice pairs include 332 original diagrams. After an attempt, the course referral shows the relevant book, section, printed page and PDF page. The older series question and the revised test kept their separate histories through an offline update.
+
+The clean build passed 2,548 tests. Chromium printed all 34 checks on Letter and A4. The browser review covered all 1,904 phone views of scheduled practice. The hosted sweep checked 1,074 responses. Two isolated browser profiles verified the Shigley readings, the route from the design check to heat transfer, private progress, offline access and disposal of the test profile.
+
+The [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52665331404) passed with 784 browser checks completed and 62 skipped. The protected branch excludes the production release check.

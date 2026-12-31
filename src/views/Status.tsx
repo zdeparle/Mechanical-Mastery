@@ -19,6 +19,15 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'What changes the result?',
+    changes:[
+      ['/courses/robotics/case-14','Can the jaws still hold the part?','Shift an insert without changing the mass. Compare the forces at the two contacts and decide which side slips first.'],
+      ['/courses/calc2/case-07','Balance a curved rail','Find where a vertical support would balance a parabolic rail. Then check whether the same support can balance the tapered rail with its new tip.'],
+      ['/courses/energy/case-14','Can a shorter charge keep the shop warm?','Account for the heat lost on the way into and out of storage. Check what the site meter would read when the backup heater runs.'],
+      ['/courses/capstone2/case-14','One setting for two printed tags','Test the contrast and temperature limits together. Decide which measurements still apply after the team adds a protective cover.']
+    ]
+  },
+  {
     title:'Which measurement would settle it?',
     changes:[
       ['/courses/capstone1/readiness?skill=2#check','Can one probe rule out a hot spot?','A flash of light heats one small patch. Choose a measurement, then follow the heat transfer reading back to the design problem.'],

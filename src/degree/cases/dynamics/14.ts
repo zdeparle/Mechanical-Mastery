@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/dynamics/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Two cords on the same indexing drum',
   weeks:['06','09','11','14'],
   setup:'A drum lifts one mass and lowers another. Which forces affect motor torque and which affect the bearing?',
@@ -48,11 +50,11 @@ export default {
         'Retain the bare drum inertia in its moment equation. Include only the tensions actually transmitted to it.',
         [t('Cord B accelerates its mass upward at 8 m/s². With A slack, the motor must overcome the positive torque from B and decelerate the drum.',String.raw`M=0.102(-80)-0.100(124.67)=-20.627\ \mathrm{N\,m}`)],
         'The drum is still turning in the positive direction. A negative motor torque means it extracts mechanical power.',
-        [[-22.92332,'The old two-cord inertia still constrains A. Remove the compressive force that the cord cannot transmit.']])
+        [[-22.92332,'Keeping both cords taut gives this torque. Check the sign of the required tension at A before including that mass in the driven inertia.']])
     ],
     defend:'How can you verify that the released cord stays slack through the specified interval? Use the relative motion and state when this model would need revision.',
     review:[
-      t('The prescribed right-hand path accelerates downward at 12.8 m/s² while A falls at 9.81 m/s² from the same starting velocity. Excess cord length grows quadratically.'),
+      t('A starts upward at 0.544 m/s. A taut cord would require 12.8 m/s² downward, but gravity gives only 9.81 m/s². After 40 ms A is still rising at 0.152 m/s. The difference in accelerations makes the excess cord length grow quadratically.'),
       t('After 40 ms the excess is ½(12.8 − 9.81)(0.040)² = 2.392 mm. Recheck contact if the command changes. Retensioning at nonzero relative speed would require a model for the pickup event.')
     ]
   },

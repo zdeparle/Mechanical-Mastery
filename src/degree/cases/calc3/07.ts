@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/calc3/07'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Where should the thickness gauge stop?',
   weeks: ['04', '05', '06', '07'],
   setup:
@@ -24,7 +26,7 @@ export default {
             String.raw`\overline{u^2}=\overline{v^2}=\frac{1}{2\pi a^2}\int_0^{2\pi}\int_0^a r^3\,dr\,d\theta=\frac{a^2}{4}.`,
           ),
           t(
-            'The center thickness is 15.93 μm. The quadratic terms subtract (2 + 3) × 0.60²/4 = 0.45 μm.',
+            'The center thickness is 15.93 μm. The quadratic terms subtract (2 + 3) × 0.60²/4 = 0.45 μm, so the disk reads 15.48 μm.',
           ),
         ],
         'The disk mean approaches the center value as a tends to zero.',
@@ -100,7 +102,7 @@ export default {
   },
   transfer: {
     brief:
-      'A mask now blocks the half of each disk below its horizontal centerline. The gauge divides by visible area only. Keep the same map, radius, track and 15.82 μm threshold. Positive y is up.',
+      'A mask now blocks the half of each disk below its horizontal centerline. The gauge divides by visible area only. Keep the same map, radius, track and 15.82 μm threshold. Positive y is up. For the pass decision, compare just two stations under the mask, the original optimum and the new optimum.',
     tasks: [
       num(
         'Where is the maximum reading with this mask?',
@@ -115,7 +117,7 @@ export default {
             String.raw`\bar v=\frac{2}{\pi a^2}\int_0^\pi\int_0^a r^2\sin\theta\,dr\,d\theta=\frac{4a}{3\pi}.`,
           ),
           t(
-            'Add (5s − 6) times this mean to M. Its derivative becomes 9.2 − 8s + 4/π, giving s = 1.15 + 1/(2π) cm within the track.',
+            'Add (5s − 6) times this mean to M. Its derivative becomes 9.2 − 8s + 4/π, giving s = 1.15 + 1/(2π) ≈ 1.309155 cm within the track.',
           ),
         ],
         'The second derivative remains −8. The shift is toward greater y partial.',

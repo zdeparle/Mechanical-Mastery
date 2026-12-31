@@ -7,7 +7,11 @@ export const answers:Record<string,()=>number[]>={
     const solve=(slide:number)=>((-.15-slide)*-c+a*.08)/(a*d-b*c)
     const elbow=solve(0)
     const slide=(.24-elbow)/(solve(1)-elbow)
-    return [q2*180/Math.PI,elbow,Math.min(.28/Math.abs((-.15*d-.08*b)/(a*d-b*c)),.24/elbow)*100,slide*1000,solve(-.06)]
+    const whole=(n:number)=>{
+      if(Math.abs(n-Math.round(n))>1e-10)throw Error('Unexpected nonintegral limit')
+      return Math.round(n)
+    }
+    return [q2*180/Math.PI,elbow,whole(Math.min(.28/Math.abs((-.15*d-.08*b)/(a*d-b*c)),.24/elbow)*100),whole(slide*1000),solve(-.06)]
   },
   '14':()=>{
     const fraction=(e:number)=>(e+.04)/.08
@@ -26,6 +30,8 @@ export const answers:Record<string,()=>number[]>={
       else lo=t
     }
     const maxOffset=.08*.35*28/(1.25*9.8)-.04
-    return [right(.012,2.7),(.35*28-right(.012,0))/fraction(.012)/1.25,hi,right(.026,0),(.026-maxOffset)*1e3]
+    const shift=(.026-maxOffset)*1e3
+    if(Math.abs(shift-Math.round(shift))>1e-10)throw Error('Shift is not an exact millimetre value')
+    return [right(.012,2.7),(.35*28-right(.012,0))/fraction(.012)/1.25,hi,right(.026,0),Math.round(shift)]
   }
 }

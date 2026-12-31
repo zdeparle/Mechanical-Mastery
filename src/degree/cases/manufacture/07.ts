@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/manufacture/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Can a token fit the press cycle?',
   weeks: ['01', '03', '04'],
   setup: 'A token starts as a disk cut from sheet and then spreads between flat dies. Draw the two loading histories you expect. Which measurements would tell you whether either machine is too small?',
@@ -30,7 +32,7 @@ export default {
       num('What work must the forming press deliver over one continuous reduction?',
         'Forming work', 'J', 399.5497469011141, 0.1,
         'In the positive work integral use −dh/h = dε. Keep the loss multiplier inside the force model.', [
-          t('The rising area cancels the current height in the displacement differential.', String.raw`W=\int_{h_f}^{h_0}1.12\,\sigma_f V\,\frac{dh}{h}=1.12V\int_0^{\varepsilon_f}420\varepsilon^{0.18}d\varepsilon`),
+          t('Write the current area as V/h. The factor 1/h combines with the positive compression increment −dh to give dε.', String.raw`W=\int_{h_f}^{h_0}1.12\,\sigma_f V\,\frac{dh}{h}=1.12V\int_0^{\varepsilon_f}420\varepsilon^{0.18}d\varepsilon`),
           t('Convert N·mm to joules after integrating.', String.raw`W=\frac{1.12V(420)}{1000(1.18)}[\ln(1.6)]^{1.18}=399.55\ \mathrm J`),
         ], 'The result lies below the 601.87 J rectangle using peak force throughout.', [
           [601.87029, 'Peak force times travel would hold the final load over the entire stroke.'],

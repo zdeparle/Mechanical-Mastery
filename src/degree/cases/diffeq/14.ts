@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/diffeq/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'A warm strip with one silent sensor',
   weeks:['08','11','12','13'],
   setup:'A warm strip cools between two fixed-temperature clamps. How could two different starting profiles give identical readings at the centre, even if the sensor there were perfect?',

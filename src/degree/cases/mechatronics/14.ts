@@ -10,17 +10,17 @@ export default {
     tasks:[
       num('Find the position at 30 ms.','Position','mm',.96,.000001,'Write the velocity for each completed interval before updating position.',[
         t('The first request is 80 mm/s and the second is 48 mm/s. Both clip to 40 mm/s. Positions at 10 and 20 ms are 0.4 and 0.8 mm.'),
-        t('From 0.8 mm the drive requests 16 mm/s. The third advance is 0.16 mm.')],
+        t('From 0.8 mm the drive requests 16 mm/s. The next 0.16 mm advance puts the slide at 0.96 mm at 30 ms.')],
         'The velocity cap stops acting before the target is reached.',[[1.2,'Recompute the requested command after each sample. It can fall below the cap.'],[.992,'This is the result of three unsaturated updates.']]),
       num('What is the signed error, target minus position, at 40 ms?','Tracking error','μm',8,.00001,'Once unsaturated, determine what fraction of the current error remains one interval later.',[
         t('At 30 ms the remaining distance is 0.040 mm. The next advance is 0.8 times that distance. The error falls to 0.008 mm.')],
         'The signed error is still positive.',[[40,'That is the error before the fourth command takes effect.']]),
       num('Find the position just as the command at 50 ms is computed.','Position at sample five','mm',.9984,.000001,'A new command cannot change the state at the instant it is calculated.',[
-        t('The fifth interval adds 0.8 × 0.008 = 0.0064 mm to 0.992 mm.')],
+        t('The fifth interval adds 0.8 × 0.008 = 0.0064 mm to 0.992 mm. The 50 ms sample is 0.9984 mm.')],
         'The error continues to shrink without changing sign.'),
       decide('Which argument establishes the upper travel limit for the entire first run under this ideal model?',[
         ['The first two position samples are below the travel limit.','Later samples still need an argument.'],['Held motion shrinks the remaining error without overshoot.','After saturation ends the error multiplier is 0.2, so error stays positive and decreases. Motion at a held velocity is monotone within each interval.'],['The velocity cap bounds the total displacement for any run.','A bounded velocity could continue indefinitely.']],1,'Inspect the unsaturated error multiplier and the motion between sample instants.',[
-          t('Positive error is multiplied by 0.2. The request decreases, so saturation cannot return while this model holds.')],
+          t('The first two capped advances stop at 0.4 and 0.8 mm. From there each uncapped interval multiplies the error by 0.2. The request decreases, so saturation cannot return.')],
         'The result relies on the exact held-velocity assumption.')
     ],
     defend:'Derive the update and establish both requirements for this run. Identify a physical effect left out of the position model.',

@@ -50,7 +50,7 @@ export default {
             String.raw`\frac{60a^{2N+1}}{2N+1}\le\frac{F-F_N}{\mathrm N}\le\frac{60a^{2N+1}}{(2N+1)(1-a^2)}`,
           ),
           t(
-            'At a = 0.50, five terms give an upper bound 0.00355114 N. Four terms give a lower bound 0.0130208 N. Removing more positive terms increases the shortfall.',
+            'At a = 0.50, an upper bound for N = 5 is about 0.00355114 N. For N = 4 even the lower bound is about 0.0130208 N. Removing more positive terms increases the shortfall.',
           ),
         ],
         'The five-term integral is about 32.954985 N, roughly 0.003384 N below the exact reference.',
@@ -58,7 +58,7 @@ export default {
           [4, 'The first omitted contribution already exceeds the budget at the longest setting.'],
           [
             9,
-            'A polynomial degree and a count of nonzero terms differ when the expansion skips every other power.',
+            'Nine is the degree of the integrated force polynomial at the first passing truncation. Count the density terms, starting with the constant and advancing in steps of two.',
           ],
         ],
       ),{count:['term','terms']}),

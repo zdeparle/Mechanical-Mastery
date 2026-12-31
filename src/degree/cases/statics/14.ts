@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/statics/14'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'Can a band hold the drum in either direction?',
   weeks: ['03', '08', '11', '12'],
   setup:
@@ -36,19 +38,19 @@ export default {
           ],
         ],
       ),
-      num(
-        'Find the magnitude of the largest clockwise applied couple the system can hold.',
+      {...num(
+        'What is the exact magnitude of the largest clockwise applied couple this system can hold?',
         'Clockwise capacity',
         'N·m',
         22.5,
-        0.00051,
+        0,
         'Follow the same lever balance toward negative d. Which tension decreases faster?',
         [
           t(
             'As d decreases from zero, L decreases faster than R. Both fall below their equal-tension value, so the upper tension limit cannot bind.',
           ),
           t(
-            'At R = 2L the lever equation gives 0.36L = 54. Thus L = 150 N, R = 300 N and M = −22.5 N·m.',
+            'At R = 2L the lever equation gives 0.36L = 54. Thus L = 150 N, R = 300 N and M = −22.5 N·m. Its magnitude is 22.5 N·m.',
           ),
         ],
         'Both tensions remain positive.',
@@ -58,7 +60,10 @@ export default {
             'The applied couple is negative under the stated convention. Report the requested magnitude.',
           ],
         ],
-      ),
+      ),context:'specified limit',limitFeedback:{
+        below:'The band can hold a larger clockwise couple. Follow the lever balance to the largest allowed right-to-left tension ratio.',
+        above:'That clockwise couple needs a tension ratio beyond the allowed range. Check the lever balance with the right side tight.',
+      }},
       decide(
         'Why can assuming impending slip in both directions fail?',
         [
@@ -113,7 +118,7 @@ export default {
             'The lever now demands 0.08L = 0.22R, fixing L/R = 2.75. The drum requires L − R = 72/0.15 = 480 N.',
           ),
           t(
-            'Solving gives R ≈ 274.286 N and L ≈ 754.286 N. Both meet their ceilings. The ratio requires μ ≥ ln(2.75)/π.',
+            'Solving gives R ≈ 274.286 N and L ≈ 754.286 N. Both meet their ceilings. The ratio requires μ ≥ ln(2.75)/π ≈ 0.322003.',
           ),
         ],
         'At the threshold exp(μπ) equals 2.75.',

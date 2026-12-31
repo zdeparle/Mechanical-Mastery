@@ -47,7 +47,7 @@ export default {
     defend:'Compose a recommendation naming both dates for the new proposal. What further information is needed if the gallery offers to relax its deadline?',
     review:[
       t('The second specialist completes acceptance on day 11 but enables public use on day 12. Against the original service requirement it should remain outside the feasible set.'),
-      t('For a revised deadline compare the 70-unit saving with the impact of a day of lost access, changes to staff duties and the people bearing those consequences. Specify whether the gallery or a wider public boundary governs that comparison.')
+      t('If day 12 is acceptable, restore the ordinary one-specialist plan with B first. It also opens on day 12 and costs 180 less than the second specialist. Ask what a day of earlier access is worth and who benefits before paying 250 for the day-11 opening.')
     ]},
   rubric:['Did I account for the shared worker as well as the precedence arrows?','Can I demonstrate a feasible least-cost schedule with all handoffs?','Does my recommendation name the actual public milestone and disclose who must wait?']
 } satisfies StudyCase

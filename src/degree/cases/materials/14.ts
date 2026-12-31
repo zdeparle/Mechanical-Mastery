@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/materials/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'The strap that would not hold its pull',
   weeks:['08','11','12','13'],
   setup:'A stretched strap loses tension. What should the fixture hold constant to isolate unloading of one constituent?',
@@ -26,11 +28,11 @@ export default {
         'The threshold lies between the initial and final forces. Monotone decay makes the crossing unique.',
         [[60*Math.log(1198.8/1000),'A single exponential applied to the whole strap would predict that even the elastic fibres eventually unload.']])
     ],
-    defend:'Would you accept the 90 min pull requirement? Explain why neither the initial tensile modulus nor the final force alone determines that decision.',
+    defend:'Would you accept the 90 min pull requirement? Explain why neither the initial tensile modulus nor the long-time force as t tends to infinity determines that decision alone.',
     review:[
       t('A volume fraction also gives the area fraction here because both constituents run the full gauge length. The parallel force sum is valid at every instant.'),
       t('At 90 min the fibre force still contributes 933.12 N. The matrix adds 265.68 exp(−1.5) N, bringing the total to 992.40 N. The requirement fails during the final minutes.'),
-      t('A larger viscosity could delay the crossing without changing either endpoint. A stiffness test and a long-duration endpoint miss the time scale that controls this requirement.')
+      t('Raising viscosity delays the crossing without changing either the initial force or its long-time limit. The force at 90 min does change. Here it decides the test because the force falls monotonically.')
     ]
   },
   transfer:{
@@ -47,7 +49,7 @@ export default {
         [t('The initial extension is 0.840 mm. The final extension tends to 350 × 26.64/(0.18 × 48000) = 1.07917 mm. The remaining gap to that value decays on the new time scale.',String.raw`\delta(90)=1.07917+(0.840-1.07917)e^{-90/77.0833}\approx1.00476\ \mathrm{mm}`)],
         'Extension increases monotonically and cannot exceed its fibre-only asymptote.'),
       decide('What does this result support?',[
-        ['Only the timed hold meets the extension limit.','The extension stays inside the ceiling at 90 min and later approaches a larger value.'],
+        ['The 90 min hold passes, but a continuous hold eventually fails.','The extension stays inside the ceiling at 90 min and later approaches a larger value.'],
         ['The load step violates the extension limit at once.','The matrix has an elastic response before the dashpot moves.'],
         ['The extension remains bounded by 1.010 mm forever.','A finite asymptote can still lie beyond a specified bound.']
       ],0,'Compare the initial value, the scheduled endpoint and the long-time limit separately.',

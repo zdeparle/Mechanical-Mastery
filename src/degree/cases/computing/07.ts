@@ -11,12 +11,12 @@ export default {
     brief:
       'A simulated probe accepts only integer counts from 0 through 2000. Counts [0, 400, 950, 1450, 2000] indicate positions in mm of [0, 1.210, 3.080, 4.530, 6.400]. Use exact straight segments between adjacent entries. True position equals indicated position plus a single unknown offset b in [−0.008, +0.008] mm. Require true position between 3.892 and 3.938 mm inclusive for every b. Reject invalid inputs.',
     tasks: [
-      num(
-        'At command 1238 what is the largest possible true position?',
+      {...num(
+        'At command 1238, what is the exact upper bound on true position?',
         'Upper position',
         'mm',
         3.9232,
-        0.0000051,
+        0,
         'Interpolate between neighboring counts before applying the offset.',
         [
           t(
@@ -34,7 +34,10 @@ export default {
           ],
           [3.9312, 'The common shift applies once.'],
         ],
-      ),
+      ),context:'length limit',limitFeedback:{
+        below:'The probe can reach farther. Interpolate at the requested count, then apply the maximum positive shift.',
+        above:'A position this high is unattainable. Recheck the two adjacent indications and apply the common offset only once.',
+      }},
       discrete(num(
         'Find the smallest integer command meeting both limits for every permitted offset.',
         'First acceptable count',
@@ -105,12 +108,12 @@ export default {
     brief:
       'A second probe shares the same table except for an unknown indication at count 1450. All segment slopes lie between 0.0028 and 0.0036 mm per count inclusive. Keep linear interpolation, offset bound and target. Require one command for every legal table.',
     tasks: [
-      num(
-        'What is the largest possible indication at the missing knot?',
+      {...num(
+        'What is the exact largest indication allowed at the missing knot?',
         'Upper knot value',
         'mm',
         4.86,
-        0.000051,
+        0,
         'Work forward from 950 and backward from 2000.',
         [
           t(
@@ -127,13 +130,16 @@ export default {
             'This meets the left segment limit but leaves too little rise over the final 550 counts.',
           ],
         ],
-      ),
-      num(
-        'Among commands guaranteed to reach the lower target limit, minimize the worst overshoot of the upper target limit. Report that overshoot.',
+      ),context:'length limit',limitFeedback:{
+        below:'A higher knot is possible. Check the upper endpoint of the overlap between the two permitted ranges.',
+        above:'An indication this high leaves too little rise to the final calibration point. Test the minimum slope on that last segment.',
+      }},
+      {...num(
+        'Among commands guaranteed to reach the lower target limit, minimize the worst overshoot of the upper target limit. Give that exact minimum overshoot.',
         'Least worst overshoot',
         'mm',
         0.19308,
-        0.0000051,
+        0,
         'Reach the lower edge with the shallowest slope. Test that count with the steepest admissible slope.',
         [
           t(
@@ -144,7 +150,10 @@ export default {
           ),
         ],
         'The lowest possible position at this count is 3.8924 mm.',
-      ),
+      ),context:'length limit',limitFeedback:{
+        below:'The fastest legal rise can cause more overshoot. Use the first whole count guaranteed to reach the lower edge on the slowest table.',
+        above:'The least feasible count does better. Use the attainable missing knot when evaluating the worst upper position.',
+      }},
       decide(
         'How should the routine handle this new probe?',
         [

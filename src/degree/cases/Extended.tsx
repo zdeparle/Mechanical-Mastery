@@ -8,12 +8,16 @@ import {findCourse,href,openingWeeks} from '../catalog'
 import {termUrl} from '../term'
 import {evaluate,printedResult,answerGuide} from '../mark'
 import {Conversion} from '../Conversion'
+import {Diagram} from '../figures/Ink'
+import {Measured} from '../Measured'
 import type {Exercise} from '../types'
 import {displayed} from '../choices'
 import {Steps} from '../WeekReader'
 import {PrintBlank,PaperProblems} from '../Worksheet'
 import type {CaseEntry,CaseStage,Part,StudyCase} from './types'
 import {answerText,available,blankStage,caseFor,caseKey,caseUrl,caseHistory,copyUrl,workingCopy,changed,checkStage,helped,initialReview,marks,myWork,type StageWork,type WritingReview} from './record'
+import {BriefText} from './BriefText'
+import {Sources,caseReading} from './Sources'
 import './extended.css'
 
 type Props={row:CaseEntry,problem:StudyCase}
@@ -30,14 +34,15 @@ function CasePaper({row,problem:p}:Props){
     <p className="study-print-course">{course.title}</p>
     <h1>{row.title}</h1>
     <p>Show your assumptions and units. Check the first result before turning to the changed conditions.</p>
-    {(['main','transfer'] as const).map(part=><div className={'case-page case-'+part} key={part}>
+    {(['main','transfer'] as const).map(part=><div className={'case-page case-'+part+(part==='transfer'&&p.drawings?.transfer&&p.transfer.tasks.length>2?' case-compact':'')} key={part}>
       <section><h2>{labels[part]}. {titles[part]}</h2>
-        <p>{p[part].brief}</p>
+        <BriefText edition={row.edition} part={part} text={p[part].brief}/>
+        <Diagram print item={p.drawings?.[part]} folio={'Fig. '+labels[part]}/>
         {p[part].math&&<Equation value={p[part].math!}/>}
-        {part==='main'&&<><p>{p.setup}</p><div className="study-print-lines"><i/><i/></div></>}
+        {part==='main'&&<><p><Measured text={p.setup}/></p><div className="study-print-lines"><i/><i/></div></>}
       </section>
-      <PaperProblems tasks={p[part].tasks}/>
-      <section className="case-defense"><h2>Defend your reasoning</h2><p>{p[part].defend}</p>
+      <PaperProblems prefix={labels[part]} tasks={p[part].tasks}/>
+      <section className="case-defense"><h2>Defend your reasoning</h2><p><Measured text={p[part].defend}/></p>
         <div className="study-print-lines" aria-hidden="true">{Array.from({length:part==='main'?12:6},(_,i)=><i key={i}/>)}</div>
         <p className="study-print-return">Review part {labels[part]} in Mechanical Mastery · {caseUrl(row)}</p>
       </section>
@@ -48,8 +53,8 @@ function CasePaper({row,problem:p}:Props){
 function Answer({task:q,entry,edit,warning,id}:{task:Exercise,entry:string,edit:(s:string)=>void,warning:string,id:string}){
   const error=warning?id+'-error':undefined
   return <>
-    <p id={id+'-prompt'}>{q.prompt}</p>
-    {q.math&&<Equation value={q.math}/>}
+    <p id={id+'-prompt'}><Measured text={q.prompt}/></p>
+    {q.math&&<Equation value={q.math} wrap/>}
     {q.kind==='number'?<div className="stack-tight">
       <label htmlFor={id+'-entry'}>{q.label}{q.unit?' ('+q.unit+')':''}</label>
       <input id={id+'-entry'} type="text" value={entry} spellCheck={false} autoCapitalize="off" maxLength={100}
@@ -59,7 +64,7 @@ function Answer({task:q,entry,edit,warning,id}:{task:Exercise,entry:string,edit:
     </div>:<fieldset className="choices" aria-labelledby={id+'-prompt'} aria-describedby={error}>
       {displayed(q).map(({option:o,index:j})=><label key={j}>
         <input type="radio" name={id} value={j} checked={entry===String(j)} onChange={()=>edit(String(j))}
-          aria-invalid={!!warning||undefined} aria-describedby={error}/><span>{o.text}</span>
+          aria-invalid={!!warning||undefined} aria-describedby={error}/><span><Measured text={o.text}/></span>
       </label>)}
     </fieldset>}
     {warning&&<p className="oxide" id={error}>{warning}</p>}
@@ -147,7 +152,7 @@ export function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false,a
         <Answer task={q} id={item} entry={w.entries[i]} edit={s=>edit(i,s)} warning={warnings[i]??''}/>
         {!w.hints[i]&&!show&&result?.state!=='correct'&&<button type="button" className="link"
           onClick={()=>save(current=>({...current,hints:replace(current.hints,i,true)}))}>Hint for {item}</button>}
-        {w.hints[i]&&<p className="inkline"><b>Hint. </b>{q.hint}</p>}
+        {w.hints[i]&&<p className="inkline"><b>Hint. </b><Measured text={q.hint}/></p>}
         {result&&<div className="inkline stack-tight case-entry">
           <strong>{w.last[i]!==w.entries[i]?'Last check · ':''}{result.state==='correct'?'Correct':'Revisit '+item}</strong>
           {w.last[i]!==w.entries[i]&&<span>{answerText(q,w.last[i])}</span>}
@@ -158,7 +163,7 @@ export function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false,a
     })}
     <section className="stack head-rule" id={part+'-argument'}>
       <Tag>In writing / Self-assessed</Tag><h3>Defend your reasoning</h3>
-      <p id={part+'-defend'}>{stage.defend}</p>
+      <p id={part+'-defend'}><Measured text={stage.defend}/></p>
       <label className="field">Part {id} argument
         <textarea ref={writing} rows={5} maxLength={5000} aria-describedby={part+'-defend'+(missing?' '+part+'-error':'')}
           aria-invalid={missing||undefined} aria-required={argumentRequired||undefined} value={w.argument}
@@ -220,9 +225,12 @@ export function Review({problem:p,work,save}:{problem:Pick<StudyCase,'rubric'>,w
   </section>
 }
 
-function Brief({stage}:{stage:CaseStage}){
+function Brief({problem,part,edition}:{problem:StudyCase,part:Part,edition:string}){
+  const stage=problem[part]
   return <div className="stack case-brief">
-    <p>{stage.brief}</p>{stage.math&&<Equation value={stage.math}/>}
+    <BriefText edition={edition} part={part} text={stage.brief}/>
+    <Diagram item={problem.drawings?.[part]} folio={'Fig. '+labels[part]}/>
+    {stage.math&&<Equation value={stage.math} wrap/>}
   </div>
 }
 
@@ -238,7 +246,7 @@ function Reader({row,problem:p}:Props){
   const showB=available(a),showReview=showB&&available(b)
   const checked=Number(!!a.first)+Number(!!b.first)
   function download(){
-    const body=myWork(row,p,plan,a,b,review)
+    const body=myWork(row,p,plan,a,b,review,showReview?caseReading(row.course,p.weeks):[])
     const url=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}))
     const anchor=document.createElement('a')
     anchor.href=url
@@ -253,7 +261,7 @@ function Reader({row,problem:p}:Props){
       <Link href="#plan">Your plan</Link>
       <Link href="#main-argument">First argument</Link>
       {showB&&<Link href="#transfer">B · Changed conditions</Link>}
-      {showReview&&<Link href="#rubric">Writing checklist</Link>}
+      {showReview&&<><Link href="#rubric">Writing checklist</Link><Link href="#case-reading">Textbook sections</Link></>}
     </nav>
     <nav className="head-rule stack-tight" aria-label="Related lessons">
       <span className="mini">Review the lessons</span>
@@ -287,10 +295,10 @@ function Reader({row,problem:p}:Props){
       <div className="flow">
         <section className="stack head-rule" id="main">
           <h2><em>A.</em> Original problem</h2>
-          <Brief stage={p.main}/>
+          <Brief edition={row.edition} problem={p} part="main"/>
           <div className="stack-tight case-plan" id="plan">
             <h3>Before calculating</h3>
-            <p id="setup-question">{p.setup}</p>
+            <p id="setup-question"><Measured text={p.setup}/></p>
             <label className="field">Your plan (optional)
               <textarea rows={3} maxLength={2400} value={plan} aria-describedby="setup-question" onChange={e=>savePlan(e.target.value)}/>
             </label>
@@ -299,14 +307,14 @@ function Reader({row,problem:p}:Props){
         <Attempt part="main" stage={p.main} work={a} save={saveA} familiar={history.main}/>
         {showB?<section className="head-rule flow" id="transfer">
           <h2><em>B.</em> Changed conditions</h2>
-          <Brief stage={p.transfer}/>
-          <Fold title="Read the original givens"><Brief stage={p.main}/></Fold>
+          <Brief edition={row.edition} problem={p} part="transfer"/>
+          <Fold title="Read the original givens"><Brief edition={row.edition} problem={p} part="main"/></Fold>
           <Attempt part="transfer" stage={p.transfer} work={b} save={saveB} priorHelp={helped(a)} familiar={history.transfer}/>
         </section>:<section className="head-rule stack-tight">
           <h2><em>B.</em> Changed conditions</h2>
           <p>Check part A or open its worked solution to see what changes.</p>
         </section>}
-        {showReview&&<Review problem={p} work={review} save={saveReview}/>}
+        {showReview&&<><Review problem={p} work={review} save={saveReview}/><Sources course={row.course} weeks={p.weeks}/></>}
         <nav className="head-rule stack-tight" aria-label="Continue studying">
           <Link href={href(row.course,row.week)}>Week {row.week} · {openingWeeks[row.course][Number(row.week)-1]}</Link>
           {next&&<Link href={caseUrl(next)}>Week 14 extended problem · {next.title}</Link>}

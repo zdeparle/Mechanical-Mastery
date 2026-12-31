@@ -6,6 +6,10 @@
 .extended-reader .case-entry,.extended-reader .case-result{overflow-wrap:anywhere;white-space:pre-wrap}
 .extended-reader .case-result{padding:1rem 0;outline-offset:.3rem}
 .extended-reader .case-result .fold{margin-top:.5rem}
+.case-reading h3{font-size:1.2rem;letter-spacing:-.02em}
+.case-reading a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;max-width:62ch}
+.case-reading .stack-tight{gap:.18rem;padding-left:1rem;border-left:2px solid var(--oxide)}
+.case-brief-text p+p{margin-top:.72em}
 .extended-reader .case-brief{font-size:1.06rem}
 .extended-reader .case-solution :is(.head-rule,h4){margin-top:.5rem}
 .extended-reader .case-item .inkline{white-space:normal}
@@ -24,6 +28,7 @@
 }
 @media print{
   .case-paper :is(p,ol){max-width:none}
+  .study-print.case-paper :is(h1,h2){font-family:var(--heading);font-weight:var(--strong)}
   .case-paper h2{font-size:13pt}
   .case-paper .case-page section{margin-top:8pt;padding-top:6pt}
   .case-paper .case-main .case-defense{break-before:auto}
@@ -33,4 +38,12 @@
   .case-paper .case-transfer section:not(:last-child) .study-print-lines i+i{display:none}
   .case-paper .case-transfer .study-print-line{margin-bottom:4pt}
   .case-paper .case-transfer .study-print-return{margin-top:6pt}
+  /* On a third page with a drawing and three questions, use the answer fields
+     and choices themselves. Reserve the ruled space for written reasoning. */
+  .case-paper .case-compact section{margin-top:5pt;padding-top:4pt}
+  .case-paper .case-compact section:not(.case-defense) .study-print-lines{display:none}
+  .case-paper .case-compact .study-print-entry{margin-top:5pt}
+  .case-paper .case-compact .case-brief-text p+p{margin-top:3pt}
+  .case-paper .case-compact .engineering-plate{margin:3pt 0 5pt}
+  .case-paper .case-compact .case-defense .study-print-lines i:nth-child(n+6){display:none}
 }

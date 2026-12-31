@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/aero/14'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'How much work does a kilometer cost?',
   weeks:['02','07','12','14'],
   setup:'A model uses less power at one speed and crosses the course faster at another. What two quantities would you combine to rank settings by the energy spent over a marked distance?',

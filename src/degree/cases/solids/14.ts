@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/solids/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'One gauge on a loaded spindle',
   weeks:['10','11','12','13'],
   setup:'A strain rosette monitors the tensile side of a bending spindle. Which stresses can one surface patch reveal, and what additional symmetry would let you extend its reading to the rest of the section?',

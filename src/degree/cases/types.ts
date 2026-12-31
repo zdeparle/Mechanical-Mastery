@@ -9,6 +9,7 @@ export type CaseStage={
   review:Step[]
 }
 export type StudyCase={
+  drawings?:Partial<Record<Part,import('../figures/Ink').Drawing>>
   title:string
   // Two to four weeks whose material has already been taught.
   weeks:string[]

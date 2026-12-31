@@ -1,12 +1,14 @@
+import drawings from '../../figures/cases/machine/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Can the clamp pull from either side?',
   weeks: ['02', '05', '06', '07'],
-  setup: 'A removable tooling plate has three small friction pads. A cable pulls away from their centroid. How could one pad begin to slide even if the sum of the three friction capacities exceeds the pull?',
+  setup: 'A removable tooling plate has three small friction pads. A cable pulls along a line offset from the pad centroid. How could one pad begin to slide even if the sum of the three friction capacities exceeds the pull?',
   main: {
-    brief: 'In a virtual fixture, the three pads sit at (0, 48), (−36, −24) and (36, −24) mm about their centroid. A cable applies 2.10 kN in +x along y = −60 mm. Use counterclockwise positive moment. Until slip, assume equal isotropic shear stiffness and the rigid-plate rule shown for the load transmitted at each pad. Each pad has one bolt and one friction plane with coefficient 0.240. A simultaneous centered separating force of 9.00 kN divides equally among the three axial joints. Take bolt and member stiffnesses 100 and 300 kN/mm. Before service each installed preload can differ from its common target P by ±0.400 kN and each stack can then settle by 0 to 0.0080 mm. All combinations are possible. Require retained compression, no local slip and at most 10.50 kN tension per bolt in service.',
+    brief: 'In a virtual fixture, the three pads sit at (0, 48), (−36, −24) and (36, −24) mm about their centroid. A cable applies 2.10 kN in +x along y = −60 mm. Use counterclockwise positive moment. Until slip, assume equal isotropic shear stiffness and the rigid-plate rule shown for the load transmitted at each pad. Each pad has one bolt and one friction plane with coefficient 0.240. A simultaneous centered separating force of 9.00 kN divides equally among the three axial joints. Take bolt and member stiffnesses 100 and 300 kN/mm. Before service each installed preload can differ from its common target P by ±0.400 kN and each stack can then settle by 0 to 0.0080 mm. All combinations are possible. Require retained compression and at most 10.50 kN tension per bolt in service. For this model a pad holds when its demand is no greater than its available static friction.',
     math: String.raw`\mathbf f_i=\mathbf F/3+\frac{M_z}{\sum_j (x_j^2+y_j^2)}(-y_i,x_i)`,
     tasks: [
       num('Find the largest in-plane force magnitude demanded at any pad before slip.',
@@ -22,7 +24,7 @@ export default {
         'Minimum target', 'kN', 3.25+Math.hypot(1.2,.75)/.24, 0.002,
         'Settlement consumes preload through the bolt and member in series. External separation then reduces contact force according to the joint stiffness fraction.', [
           t('The series stiffness is 75 kN/mm. The largest preload loss is 0.600 kN. Bolt load fraction C is 0.25.', String.raw`Q_{\min}=P-0.400-0.600-(1-0.25)(3)=P-3.25`),
-          t('Require local friction to cover the largest vector magnitude.', String.raw`P_{\min}=3.25+1.415097/0.240=9.14624\ \mathrm{kN}`),
+          t('Require local friction to cover the largest vector magnitude.', String.raw`P_{\min}=3.25+\frac{\sqrt{1.20^2+0.75^2}}{0.240}\approx9.14624\ \mathrm{kN}`),
         ], 'The resulting minimum clamp is positive, consistent with using the closed-joint stiffness fraction.', [
           [8.54624, 'The minimum installed value can still lose preload during settlement.'],
           [6.16667, 'Equal direct shear alone cannot resist the applied couple. Use the largest local load.'],
@@ -30,7 +32,7 @@ export default {
       decide('Which proposed nominal preload passes every service screen?',
         [
           ['9.10 kN', 'The least retained local friction is slightly too small, despite ample total friction.'],
-          ['9.25 kN', 'Its small-installation extreme provides enough clamp and its large-installation extreme stays below the tensile limit.'],
+          ['9.25 kN', 'At the lowest installed preload the pads still hold after settlement. At the highest preload the bolt stays within its tension limit.'],
           ['9.40 kN', 'An upper preload error with no settlement gives a service tension of 10.55 kN.'],
         ], 1,
         'For the largest bolt tension, choose the assembly errors in the opposite direction from the slip check.', [
@@ -48,14 +50,18 @@ export default {
   transfer: {
     brief: 'The cable must now pull in +x along a line above the origin, with adjustable offset y between 0 and 60 mm. Keep the hardware, separation load and assembly bounds. The nominal preload may be set continuously to any value satisfying the service limits.',
     tasks: [
-      num('What is the greatest positive offset that any admissible preload can support?',
-        'Maximum offset', 'mm', 45.84, 0.01,
+      {...num('What is the greatest positive offset that any admissible preload can support?',
+        'Maximum offset', 'mm', 45.84, 0,
         'Use the highest target consistent with bolt tension. The reversed moment now adds directly to the top pad demand.', [
           t('At P = 9.35 kN the least available friction is 0.240(9.35 − 3.25) = 1.464 kN.', String.raw`f_{\rm top}=0.700+\frac{48(2.10)y}{6048}=0.700+y/60`),
           t('The lower pads have smaller rotational radii and a partly opposing direct component.', String.raw`y_{\max}=60(1.464-0.700)=45.84\ \mathrm{mm}`),
         ], 'The top demand rises monotonically on the entire positive offset interval.', [
           [44.4, 'That offset uses the earlier discrete preload. The revised setting can reach the continuous tensile bound.'],
         ]),
+        context:'length limit',limitFeedback:{
+          below:'A smaller offset leaves clamp reserve at the highest allowable preload. Increase the moment arm until the first pad reaches its limit.',
+          above:'At this offset the controlling pad needs more friction than the bolt limit permits. Recheck the moment about the centroid.'
+        }},
       decide('A proposed guide requires y = +60 mm. Which change is necessary?',
         [
           ['Raise the preload to the value needed for slip and leave the bolt specification unchanged.', 'That setting exceeds the upper bolt tension bound.'],

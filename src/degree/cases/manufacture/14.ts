@@ -56,14 +56,17 @@ export default {
   transfer: {
     brief: 'A new resin changes both means. An idealized pilot model gives μA = 59.904 + 0.008t and μB = 60.010 + 0.006t in mm, where t is extra hold time in seconds from 0 through 6. Use the original standard deviations and per-cavity Cpk rule. Each cycle now takes 30 + t seconds, including handling. Require gross production of at least 213 pieces per hour. Ignore stops and count both pieces before rejection. The controller accepts whole seconds.',
     tasks: [
-      num('Before rounding the control setting, how much extra hold time does cavity A need at minimum?',
-        'Minimum extra hold', 's', 2.985, 0.0005,
+      {...num('Before applying the whole-second setting, what exact minimum extra hold time does cavity A require?',
+        'Minimum extra hold', 's', 2.985, 0,
         'Turn the Cpk requirement into an allowed interval for each mean. Identify the active side for A.', [
           t('A’s lower mean boundary sits 3 × 1.33 standard deviations above the lower specification.', String.raw`\mu_A\ge59.880+3(1.33)(0.012)=59.92788\ \mathrm{mm}`),
           t('Solve for the first time A reaches that value.', String.raw`t_{\min}=(59.92788-59.904)/0.008=2.985\ \mathrm s`),
         ], 'A’s upper capability boundary is not reached anywhere in the pilot interval.', [
           [1.5, 'Three standard deviations correspond to Cpk = 1.00. The required index is larger.'],
-        ]),
+        ]),context:'specified limit',limitFeedback:{
+          below:'A shorter hold leaves the mean too close to the lower span limit. Compare the available margin with three standard deviations times the required index.',
+          above:'A longer time cannot be the first crossing of the lower capability boundary. Solve that equality before checking the whole-second controller and throughput.',
+        }},
       decide('Which controller setting satisfies both cavity checks and gross production?',
         [
           ['Four extra seconds', 'Both cavity indices pass at four seconds but the gross production rate falls below 213 pieces per hour.'],
@@ -72,7 +75,7 @@ export default {
         ], 1,
         'Restrict the setting by B’s upper capability boundary and by the allowed cycle length.', [
           t('B needs a mean no larger than 60.03616 mm. The rate constraint is tighter.', String.raw`t\le4.36,\qquad t\le7200/213-30=3.8028\ \mathrm s`),
-          t('Only three whole seconds falls between the combined continuous bounds.'),
+          t('Only the 3 s setting lies between the combined bounds.'),
         ], 'Gross output is a rate of parts before disposition. Final yield would be needed to predict accepted output.'),
     ],
     defend: 'Explain why the selected setting is sensitive to a small shift in one cavity. Specify a pilot observation that would matter before production release.',

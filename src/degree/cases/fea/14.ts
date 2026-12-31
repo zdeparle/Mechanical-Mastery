@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/fea/14'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Where is the hottest point on the sensing strip?',
   weeks:['01','04','10','11'],
   setup:'Sketch the expected slope of temperature at each end. Under what circumstances could the hottest point be missing from a list of nodal temperatures?',
@@ -21,7 +23,7 @@ export default {
         'A concave-down temperature curve lies above its chord.'),
       decide('An engineer cites exact global balance and exact nodal temperatures as proof that every calculated local heat flux is exact. How should you respond?',[
         ['Agree because the reaction fixes the flux everywhere.','Generation changes axial heat flow with position.'],['Reject it because the element gradients are piecewise constant.','The exact flow must change to remove heat produced inside the element.'],['Reject it because linear interpolation precludes exact nodal values.','This model does reproduce the nodal values.']],1,'Differentiate the two temperature fields within an element.',[
-          t('The first element gives −60 W in the positive X direction. The continuum ranges from −80 W at the base to −40 W at the middle.')],
+          t('Compare signed heat rates along +x. The first element gives −60 W throughout, while the continuum rises from −80 W at the base to −40 W at the middle. Dividing each rate by the same area gives the corresponding flux.')],
         'The first element gives the mean heat flow over that interval.')
     ],
     defend:'Derive the continuum field from conservation. Explain why the assembly can reproduce nodal temperatures without giving the correct gradient at either end of an element.',
@@ -34,11 +36,11 @@ export default {
     brief:'The distal end now rejects heat through a linear thermal connection of 5 W/K to a 30 °C reservoir. All other data stay fixed. The strip must stay at or below 34.3 °C everywhere. Keep the same mesh for comparison with an independent continuum calculation.',
     tasks:[
       num('Find the new distal temperature in the two-element model.','New end temperature','°C',34,.001,'Add the connection to the final equation and use temperature rise over 30 °C.',[
-        t('With rises u and v at the middle and end, 20u − 10v = 40 and −10u + 15v = 20. Both rises are 4 K.')],
+        t('With rises u and v at the middle and end, 20u − 10v = 40 and −10u + 15v = 20. Both rises are 4 K. Adding the 30 °C base temperature gives 34 °C at the end.')],
         'The end now loses 20 W to the reservoir.',[[38,'The new end no longer has zero outward heat flow.']]),
       num('Using the continuum balance, find the actual maximum temperature anywhere along the strip.','Maximum temperature','°C',34.5,.001,'The maximum is where axial heat flow crosses zero. Account for heat lost at both ends.',[
         t('With 20 W leaving at the far end, 60 W leaves at the base. Flow F = −60 + 200x vanishes at x = 0.300 m.'),
-        t('Integrating (60 − 200x)/2 up to x = 0.300 m gives 4.5 K rise.')],
+        t('Integrating (60 − 200x)/2 up to x = 0.300 m gives a 4.5 K rise. The peak is 34.5 °C.')],
         'Both ends of the second element are cooler than its true center.',[[34,'The mesh misses an interior maximum.']]),
       decide('What is the decision for the stated limit?',[
         ['Accept using the nodal maximum.','The required maximum is local.'],['Withhold any judgment even under this exact continuum model.','The exact bound can be evaluated here.'],['The strip fails the modeled limit even though all the nodes pass.','The interior extremum reaches 0.2 K above the criterion.']],2,'Compare the criterion with the spatial field the client specified.',[

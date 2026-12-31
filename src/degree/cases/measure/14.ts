@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/measure/14'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Does the fin revision cool enough?',
   weeks: ['03', '09', '12', '13'],
   setup: 'A revised cooling fin appears to lower temperature. Sketch how a temperature sensor could create part of the observed benefit and how you might change the experiment to expose it.',
@@ -46,7 +48,7 @@ export default {
     ],
   },
   transfer: {
-    brief: 'Repeat each module comparison after exchanging probes between designs. A stable differential offset now enters with the opposite sign. The reversed assignment gives zero-current contrasts of 2.49, 3.08, 2.22, 3.02, 2.67 and 3.32 K in the same module order, still original minus revised. Use both assignments equally within each module. Assume no other systematic effects, independent normal module averages and the same t rule.',
+    brief: 'Repeat each module comparison after exchanging probes between designs. A stable differential offset now enters with the opposite sign. Allow the physical contrast of module i on this repeat to differ from its first value Δᵢ by an independent, zero-mean run variation eᵢ. The reversed assignment gives zero-current contrasts of 2.49, 3.08, 2.22, 3.02, 2.67 and 3.32 K in the same module order, still original minus revised. Use both assignments equally within each module. Assume no other systematic effects, independent normal module averages and the same t rule.',
     tasks: [
       num('Find the new lower endpoint for mean improvement.',
         'Revised lower endpoint', 'ΔK', 2.519111342740379, 0.0005,
@@ -69,7 +71,7 @@ export default {
     ],
     defend: 'Explain algebraically which measurement effect the exchange removes. Propose a check for one violation of that assumption.',
     review: [
-      t('Within a matched pair the physical effect keeps its sign and the probe offset changes sign.', String.raw`\tfrac12[(\Delta_i+b)+(\Delta_i-b)]=\Delta_i`),
+      t('Exchanging probes reverses the offset. The repeat variation remains in the module average and contributes to the observed scatter.', String.raw`\tfrac12[(\Delta_i+b)+(\Delta_i+e_i-b)]=\Delta_i+\tfrac12 e_i`),
       t('The resulting six values support the stated mean requirement. Probe drift between assignments would leave a residual. Recheck both probes on a common standard before and after exchanging them.'),
     ],
   },

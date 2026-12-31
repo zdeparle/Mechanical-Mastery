@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/vibrations/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title: 'Why do the two displacement probes disagree?',
   weeks: ['04', '05', '06'],
   setup: 'A small rotor sits on a shaking table. One probe rides with the table and another references the laboratory floor. Can a rotor imbalance reduce the reading of either probe? Give a phase argument before calculating.',
@@ -52,7 +54,7 @@ export default {
         'For travel, combine the largest possible effective force with the permitted response. Express the remaining imbalance budget in g·mm.', [
           t('At worst alignment the base term and residual imbalance reinforce.', String.raw`|U_{\rm res}|\le\frac{0.000750|11400+\mathrm i8640|}{90^2}-6(0.0002)=1.24461\times10^{-4}\ \mathrm{kg\,m}`),
           t('Relocating mass reduces the initial unbalance toward zero.', String.raw`|800-32m_g|\le124.461,\qquad m_{g,\min}=21.111\ \mathrm g`),
-        ], 'A 25 g relocation removes the rotor unbalance completely. Somewhat less suffices for travel.', [
+        ], 'A 25 g relocation cancels the rotor unbalance. The travel limit allows roughly 21.111 to 28.889 g. Moving more than 25 g builds up residual unbalance on the opposite side.', [
           [25, 'This cancels all rotor unbalance. The travel criterion allows a finite residual.'],
         ]),
       decide('Can a permitted relocation guarantee both requirements for every phase?',

@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/capstone1/14'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Should the survey head move closer to the arm?',
   weeks:['08','11','12','14'],
   setup:'Draw the loaded beam and the rigid overhang. Which terms describe two effects of the same force, and which terms represent separate sources of error?',
@@ -16,7 +18,7 @@ export default {
         t('The reserved demand is 33.3333 + 8 + 5 = 46.3333 µm. Margin is about +3.667 µm.')],
         'The unreserved mechanical allowance is 37 µm.',[[8.6666667,'This omits the measurement reserve.']]),
       num('With the geometry and load fixed, find the minimum EI that meets the complete budget.','Flexural rigidity','N·m²',2252.252252,.01,'Both displacement and rotation vary inversely with EI.',[
-        t('At the limiting rigidity the mechanical movement is 37 µm. Multiply 2,500 by 33.333333/37 ≈ 0.900901.')],
+        t('At the limiting rigidity the read point drops 37 µm. Since the drop varies inversely with EI, multiply 2,500 N·m² by (100/3)/37. The minimum EI is about 2,252.25 N·m².')],
         'A rigidity below the current 2,500 is possible because the original margin was positive.'),
       decide('A review combines tip displacement and offset motion by the square root of the sum of their squares. Is that defensible here?',[
         ['Yes, the inputs use different units.','The offset converts rotation to a displacement before addition.'],['No, both motions follow the same load.','The same force produces both motions in the same direction at the read point. Add them with their physical signs.'],['Yes, the beam responds linearly.','Linearity permits signed superposition, not statistical independence.']],1,'Ask what happens to each contribution when the load doubles.',[
@@ -32,14 +34,18 @@ export default {
   transfer:{
     brief:'The proposed cable routing permits a load as high as 12.0 N at the same beam tip. The extension can be shortened while its read point must remain at least 75 mm beyond the tip. Keep the original EI and both reserves. Treat every extension in this range as otherwise feasible.',
     tasks:[
-      num('Find the greatest allowable extension at the highest load.','Maximum extension','mm',80,.001,'Subtract tip movement from the mechanical allowance, then divide by rotation.',[
+      {...num('Find the greatest allowable extension at the highest load.','Maximum extension','mm',80,0,'Subtract tip movement from the mechanical allowance, then divide by rotation.',[
         t('The 12 N load gives a 25 µm tip movement and a rotation of 150 µrad. The remaining 12 µm permits a lever arm of 12/150 m = 80 mm.')],
         'Only a narrow interval remains above the 75 mm minimum.',[[100,'Recheck both load-dependent terms at 12 N.']]),
+        context:'length limit',limitFeedback:{
+          below:'This is short of the maximum reach. Subtract the tip drop from the movement budget and assign the balance to rotation.',
+          above:'The rotation at this reach uses more than the remaining allowance. Keep both reserves and check the cable force.'
+        }},
       num('At the original 100 mm extension, find the revised signed design margin including both reserves.','Revised margin','μm',-3,.001,'Scale the force-dependent terms by the load ratio but leave the reserves unchanged.',[
         t('Mechanical demand is now 40 µm. The full budget requires 53 µm, leaving −3 µm.')],
         'This is a budget shortfall under the stated model.'),
       decide('The chosen new extension is specified at 78 ± 3 mm. What should the review record?',[
-        ['The nominal length below 80 mm clears the drawing.','The upper drawing limit reaches 81 mm.'],['No unit could qualify.','Lengths from 75 through 80 mm meet both bounds.'],['The drawing still permits an out-of-range unit.','The maximum permissible extension must be respected by each allowed unit.']],2,'Intersect the drawing interval with the functional interval.',[
+        ['The nominal length alone is enough to clear the drawing.','The upper drawing limit reaches 81 mm.'],['No unit could qualify.','Lengths from 75 through 80 mm meet both bounds.'],['The drawing still permits an out-of-range unit.','The maximum permissible extension must be respected by each allowed unit.']],2,'Intersect the drawing interval with the functional interval.',[
           t('At 81 mm the geometric term is 25 + 12.15 = 37.15 µm, beyond the allocation.')],
         'Review the full tolerance range before freezing the design.')
     ],

@@ -15,6 +15,8 @@ export const answers:Record<string,()=>number[]>={
     const head=1e6*(tip+h*slope)
     const remaining=50-8-5
     const scale=12/10
-    return [head,50-8-5-head,EI*head/remaining,1e3*(remaining*1e-6-scale*tip)/(scale*slope),50-8-5-scale*head]
+    const hmax=1e3*(remaining*1e-6-scale*tip)/(scale*slope)
+    if(Math.abs(hmax-Math.round(hmax))>1e-10)throw Error('Extension limit is not a whole millimetre')
+    return [head,50-8-5-head,EI*head/remaining,Math.round(hmax),50-8-5-scale*head]
   }
 }

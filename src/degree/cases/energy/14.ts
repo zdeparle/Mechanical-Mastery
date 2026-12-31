@@ -1,12 +1,14 @@
+import drawings from '../../figures/cases/energy/14'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Will the workshop stay warm through a short charge window?',
   weeks:['01','10','12','13'],
-  setup:'Draw three boundaries for the compressor, the store and the occupied shop. Mark the location at which every efficiency and rate is defined.',
+  setup:'Draw separate boundaries around the heat pump, the store and the occupied shop. Mark the location at which every efficiency and rate is defined.',
   main:{
-    brief:'In a fictional two-block day, a heat pump serves a 60 kW heating demand for five mild hours followed by a 120 kW demand for four cold hours. Maximum pump heat output is 120 kW mild and 70 kW cold. COP is 4.0 mild and 2.5 cold at every allowed output. Direct heating has priority. Excess mild output can charge a store at up to 56 kW measured before its 90% charge efficiency. The store holds 260 kW·h internally, starts empty and delivers 80% of withdrawn energy as useful heat at up to 60 kW delivered. No standing loss or simultaneous charge and discharge. Keep the cold pump at full output and finish empty. The only electrical loads in this model are the heat pump and any explicitly added backup. Electricity costs a hypothetical 0.10 cost units per kW·h mild and 0.25 cold.',
+    brief:'A shop needs 60 kW of heat for five mild hours, then 120 kW for four cold hours. The heat pump can supply up to 120 kW in mild weather and 70 kW in the cold. Its heating COP is 4.0 and 2.5, respectively, at every allowed output. Heat the shop first. During mild hours, send up to 56 kW of surplus heat to an empty 260 kW·h tank. The tank stores 90% of that input and delivers 80% of each withdrawal to the shop, up to 60 kW of useful heat. Assume no standing losses and never charge and discharge together. Run the heat pump at full output in the cold and finish with the tank empty. Only the pump and any backup heater draw electricity. Each kW·h of electricity costs 0.10 cost units in mild weather and 0.25 in the cold.',
     tasks:[
       num('What internal energy must the store contain when the cold block starts to meet demand without backup?','Stored energy','kW·h',250,.001,'Compute the cold deficit at the load side and work backward through the discharge efficiency.',[
         t('The load lacks 120 − 70 = 50 kW for four hours, totaling 200 kW·h useful heat.'),
@@ -31,7 +33,7 @@ export default {
       t('A shorter charge, lower COP coupled to an electrical cap, or standing loss can invalidate the plan. Compare the 56 kW input limit with the pump headroom of 60 kW to identify the active constraint.')
     ]},
   transfer:{
-    brief:'The mild period is shortened to four hours. All cold conditions remain unchanged. Permit an ideal electric resistance heater with one unit of useful heat per unit of electrical input during the cold period. The site caps total electrical draw at 36 kW throughout that block. Keep the cold pump at full capacity and charge as much as possible in the mild period.',
+    brief:'The mild period shrinks to four hours. The cold period still lasts four hours. Charge at the maximum rate while it is mild. In the cold, run the heat pump at full output and add a resistance heater that delivers 1 kW of heat per kW of electricity. The site limits their combined electrical draw to 36 kW at all times during the cold period.',
     tasks:[
       num('Ignoring the site cap for this calculation, what total useful backup energy is needed over the four cold hours?','Backup heat','kW·h',38.72,.001,'Apply both storage efficiencies to the maximum energy entering the store.',[
         t('The cold block receives at most 4 × 56 × 0.9 × 0.8 = 161.28 kW·h from storage.'),

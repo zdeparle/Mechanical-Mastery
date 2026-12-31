@@ -28,12 +28,10 @@ export const answers:Record<string,()=>number[]>={
     const points=[59.947-.012,59.947+.012,60.029-.016,60.029+.016]
     const mean=points.reduce((a,b)=>a+b,0)/4
     const sd=Math.hypot(...points.map(p=>p-mean))/2
-    let lo=0,hi=6
-    for(let i=0;i<60;i++){
-      const t=(lo+hi)/2
-      if(index(59.904+.008*t,.012)<1.33)lo=t
-      else hi=t
-    }
-    return [100*(1-59.947/60.7),Math.min(index(59.947,.012),index(60.029,.016)),index(mean,sd),(lo+hi)/2]
+    // Use whole hundredths of a micrometre for the specified margin.
+    // The process moves +8 micrometres per second from 24 above the lower limit.
+    const margin=3*133*12,initial=100*(59904-59880),rate=100*8
+    const first=(margin-initial)/rate
+    return [100*(1-59.947/60.7),Math.min(index(59.947,.012),index(60.029,.016)),index(mean,sd),first]
   }
 }

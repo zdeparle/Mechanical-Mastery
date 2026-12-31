@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/chemistry/14'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
 export default {
+  drawings,
   title: 'How much tracer will the film give back?',
   weeks: ['08', '10', '12'],
   setup:
@@ -22,7 +24,7 @@ export default {
           t('The calibration gives c/c° = 0.0125 and K = 1/0.0125 = 80. This ratio has no units.'),
           t(
             'At equilibrium the actual reaction Gibbs energy is zero. For the standard value use',
-            String.raw`\Delta_rG^\circ=-RT\ln K=-8.314(300)\ln(80)\ \mathrm{J/mol}.`,
+            String.raw`\Delta_rG^\circ=-RT\ln K=-8.314(300)\ln(80)\ \mathrm{J/mol}\approx-10.92965\ \mathrm{kJ/mol}.`,
           ),
         ],
         'For K above one the standard change is negative.',
@@ -101,7 +103,7 @@ export default {
         'The curves meet once, giving the interior solution. The larger algebraic root has no physical site interpretation.',
       ),
       t(
-        'At positive activities the driving force is RT ln(Q/K). Lowering the free concentration at fixed coverage raises Q and can favor release.',
+        'At positive activities the reaction Gibbs energy for binding is RT ln(Q/K). Lowering the free concentration at fixed coverage raises Q and can favor release.',
       ),
     ],
   },

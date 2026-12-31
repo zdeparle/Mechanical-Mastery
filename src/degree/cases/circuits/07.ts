@@ -1,7 +1,9 @@
+import drawings from '../../figures/cases/circuits/07'
 import type {StudyCase} from '../types'
 import {text as t, numerical as num, decide} from '../../instruction'
 
 export default {
+  drawings,
   title:'Does the logger mark a clean power loss?',
   weeks:['02','03','04','06'],
   setup:'A power monitor watches one capacitor while two supplies feed the same node. What must you know about the disconnected source before you can predict when a threshold will be crossed?',
@@ -37,7 +39,7 @@ export default {
     brief:'The source module is revised. Before the event the circuit is unchanged. At t = 0 the 9.60 V terminal now switches to an ideal 0 V clamp, leaving the 2.40 kΩ resistor connected. Retain the same delay window, threshold and backup supply. A common capacitor value must work with both module versions.',
     tasks:[
       num('How large must the capacitance be, at minimum, for the clamped version to delay the mark by 200 ms?','Minimum capacitance','µF',127.97497041210238,.06,
-        'Include all three resistors when determining the port resistance. Compute the new final voltage before solving for C.',
+        'Install each candidate C before the long steady interval. Which voltage is then independent of C? Use all three resistors to find the clamped port resistance and compute the new final voltage.',
         [t('The three resistors in parallel give 1.188145 kΩ. The 5 V branch supplies a Norton current of 5/8.20 mA, giving a final voltage of 0.72448 V.',String.raw`C_{\min}=\frac{0.200}{1188.145\ln[(5.47706-0.72448)/(2-0.72448)]}=127.975\ \mathrm{\mu F}`)],
         'For the original 47 µF capacitor this topology would cross in only 73.45 ms. The required capacitance is more than double.',
         [[43.20339032,'This lower bound belongs to the open branch. The clamped branch adds a discharge path.']]),
@@ -46,7 +48,7 @@ export default {
         ['Yes, any value between the two separate minimum capacitances works.','Both lower bounds must be met, and each version imposes an upper bound too.'],
         ['No, the permitted capacitance intervals are disjoint.','The open version can tolerate only about 50.76 µF before its mark becomes late.']
       ],2,'At fixed threshold the delay is proportional to capacitance in each topology. Check the upper timing limit for the slower one.',
-        [t('The open version requires 43.20 to 50.76 µF. The clamped version needs 127.97 to 150.37 µF. These windows cannot overlap.')],
+        [t('The open version allows at most about 50.764 µF. The clamp requires at least about 127.975 µF. These bounds alone rule out a common capacitor. For a setting rounded to hundredths, the open range is 43.21 to 50.76 µF and the clamped range is 127.98 to 150.37 µF.')],
         'Averaging the independent capacitor choices changes both delays but leaves their ratio fixed.')
     ],
     defend:'What information would you add to the module interface description so a future designer could reproduce the timing calculation?',
