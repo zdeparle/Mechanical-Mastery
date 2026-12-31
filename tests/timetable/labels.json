@@ -1,0 +1,763 @@
+{
+  "01-03": {
+    "name": "Axial tie and end view",
+    "anchors": [
+      [
+        "1.2 kN",
+        "1.2 kN"
+      ],
+      [
+        "8 mm",
+        "8 mm"
+      ]
+    ]
+  },
+  "01-09": {
+    "name": "Flywheel seen end-on",
+    "anchors": [
+      [
+        "hole",
+        "hole"
+      ],
+      [
+        "outer radius",
+        "outer radius"
+      ]
+    ]
+  },
+  "02-01": {
+    "name": "Brace and applied force",
+    "anchors": [
+      [
+        "brace",
+        "brace"
+      ],
+      [
+        "origin",
+        "origin"
+      ],
+      [
+        "(3, 4, 0)",
+        "(3, 4, 0)"
+      ],
+      [
+        "(80, 40, 0) N",
+        "(80, 40, 0) N"
+      ]
+    ]
+  },
+  "02-04": {
+    "name": "Fixture at the stated spacing",
+    "anchors": [
+      [
+        "100 N",
+        "100 N"
+      ],
+      [
+        "0.30 m",
+        "0.30 m"
+      ],
+      [
+        "L = 0.60 m",
+        "L = 0.60 m"
+      ]
+    ]
+  },
+  "02-06": {
+    "name": "Load along the beam",
+    "anchors": [
+      [
+        "300x N/m",
+        "300x N/m"
+      ],
+      [
+        "2 m",
+        "2 m"
+      ]
+    ]
+  },
+  "02-07": {
+    "name": "Truss bars and tip segment",
+    "anchors": [
+      [
+        "joint",
+        "joint"
+      ],
+      [
+        "(4, 1) m",
+        "(4, 1) m"
+      ],
+      [
+        "(1, 3) m",
+        "(1, 3) m"
+      ]
+    ]
+  },
+  "02-08": {
+    "name": "Tank through its centerline",
+    "anchors": [
+      [
+        "0.50 m",
+        "0.50 m"
+      ],
+      [
+        "2 m",
+        "2 m"
+      ],
+      [
+        "surface",
+        "surface"
+      ],
+      [
+        "bottom",
+        "bottom"
+      ]
+    ]
+  },
+  "02-10": {
+    "name": "Uniform load on the span",
+    "anchors": [
+      [
+        "4 m",
+        "4 m"
+      ],
+      [
+        "20 N/m",
+        "20 N/m"
+      ]
+    ]
+  },
+  "03-02": {
+    "name": "Reference lattice planes",
+    "anchors": [
+      [
+        "normal",
+        "normal"
+      ],
+      [
+        "0.200 nm",
+        "0.200 nm"
+      ],
+      [
+        "spacing",
+        "spacing"
+      ]
+    ]
+  },
+  "03-04": {
+    "name": "Starting gap at the sensor",
+    "anchors": [
+      [
+        "initial gap",
+        "initial gap"
+      ],
+      [
+        "1 mm",
+        "1 mm"
+      ],
+      [
+        "2 N",
+        "2 N"
+      ]
+    ]
+  },
+  "03-09": {
+    "name": "Magnet on a spring",
+    "anchors": [
+      [
+        "magnet",
+        "magnet"
+      ],
+      [
+        "spring",
+        "spring"
+      ],
+      [
+        "resistive coil",
+        "resistive coil"
+      ]
+    ]
+  },
+  "03-12": {
+    "name": "Cylinder and enlarged wall",
+    "anchors": [
+      [
+        "100 mm",
+        "100 mm"
+      ],
+      [
+        "2 mm",
+        "2 mm"
+      ]
+    ]
+  },
+  "04-02": {
+    "name": "Speed sensor with the meter connected",
+    "anchors": [
+      [
+        "speed sensor",
+        "Speed sensor"
+      ],
+      [
+        "1 kΩ",
+        "1 kΩ"
+      ],
+      [
+        "9 kΩ",
+        "9 kΩ"
+      ],
+      [
+        "9 V",
+        "9 V"
+      ]
+    ]
+  },
+  "04-04": {
+    "name": "Inside the insulated brake rig",
+    "anchors": [
+      [
+        "rotor",
+        "Rotor"
+      ],
+      [
+        "electrical brake",
+        "Brake"
+      ],
+      [
+        "2 Ω",
+        "2 Ω"
+      ],
+      [
+        "5 A",
+        "5 A"
+      ],
+      [
+        "4 s",
+        "4 s interval"
+      ]
+    ]
+  },
+  "04-10": {
+    "name": "Coil and clamp after disconnection",
+    "anchors": [
+      [
+        "10 mH",
+        "10 mH"
+      ],
+      [
+        "1 A",
+        "1 A initially"
+      ],
+      [
+        "10 V",
+        "10 V"
+      ],
+      [
+        "clamp",
+        "Clamp"
+      ]
+    ]
+  },
+  "05-02": {
+    "name": "Gauge below the original port",
+    "anchors": [
+      [
+        "original port",
+        "Original port"
+      ],
+      [
+        "0.50 m",
+        "0.50 m"
+      ],
+      [
+        "4.9 kPa higher",
+        "+4.9 kPa"
+      ]
+    ]
+  },
+  "05-03": {
+    "name": "Side view of the hinged gate",
+    "anchors": [
+      [
+        "free surface",
+        "Free surface"
+      ],
+      [
+        "top hinge",
+        "Top hinge"
+      ],
+      [
+        "1.20 m",
+        "1.20 m"
+      ],
+      [
+        "0.60 m",
+        "0.60 m"
+      ]
+    ]
+  },
+  "05-07": {
+    "name": "One drive and two shaft loads",
+    "anchors": [
+      [
+        "3 kW",
+        "3 kW"
+      ],
+      [
+        "cutter",
+        "Cutter"
+      ],
+      [
+        "pump",
+        "Pump"
+      ],
+      [
+        "75%",
+        "75%"
+      ],
+      [
+        "300 kPa",
+        "Rise 300 kPa"
+      ],
+      [
+        "0.002 m³/s",
+        "0.002 m³/s"
+      ]
+    ]
+  },
+  "05-08": {
+    "name": "Shear around a cylindrical surface",
+    "anchors": [
+      [
+        "oil film",
+        "Oil film"
+      ],
+      [
+        "100 Pa",
+        "100 Pa"
+      ],
+      [
+        "50 mm",
+        "50 mm"
+      ],
+      [
+        "0.020 m²",
+        "0.020 m²"
+      ]
+    ]
+  },
+  "05-14": {
+    "name": "Flowmeter before the bearing lines",
+    "anchors": [
+      [
+        "meter",
+        "Meter"
+      ],
+      [
+        "1.30 L/s",
+        "1.30 L/s"
+      ],
+      [
+        "0.75 L/s",
+        "Needs 0.75 L/s"
+      ],
+      [
+        "0.50 L/s",
+        "Needs 0.50 L/s"
+      ]
+    ]
+  },
+  "06-02": {
+    "name": "Heat across a clamped interface",
+    "anchors": [
+      [
+        "spring clamp",
+        "Spring clamp"
+      ],
+      [
+        "thermal interface",
+        "Interface"
+      ],
+      [
+        "0.20 K/W",
+        "0.20 K/W"
+      ],
+      [
+        "15 W",
+        "15 W"
+      ]
+    ]
+  },
+  "06-03": {
+    "name": "Probe attached to the moving stage",
+    "anchors": [
+      [
+        "2 kg",
+        "2 kg"
+      ],
+      [
+        "2000 N/m",
+        "2000 N/m"
+      ],
+      [
+        "500 N/m",
+        "500 N/m"
+      ],
+      [
+        "force probe",
+        "Probe"
+      ]
+    ]
+  },
+  "06-06": {
+    "name": "Offset mass seen along the axis",
+    "anchors": [
+      [
+        "0.010 kg",
+        "0.010 kg"
+      ],
+      [
+        "4 mm",
+        "4 mm"
+      ],
+      [
+        "100 to 200 rad/s",
+        "100 rad/s"
+      ],
+      [
+        "200 rad/s",
+        "to 200 rad/s"
+      ]
+    ]
+  },
+  "07-02": {
+    "name": "Bar during the dwell",
+    "anchors": [
+      [
+        "1 m",
+        "1 m"
+      ],
+      [
+        "0.95 m",
+        "0.95 m"
+      ],
+      [
+        "400 N",
+        "400 N"
+      ],
+      [
+        "left pad",
+        "Left pad"
+      ],
+      [
+        "3.1 ms",
+        "Dwell 3.1 ms"
+      ]
+    ]
+  },
+  "07-03": {
+    "name": "Tie in axial tension",
+    "anchors": [
+      [
+        "400 mm",
+        "400 mm"
+      ],
+      [
+        "1 kN",
+        "1 kN"
+      ],
+      [
+        "25 mm²",
+        "25 mm²"
+      ],
+      [
+        "200 GPa",
+        "200 GPa"
+      ],
+      [
+        "100 cycles per 8 mm",
+        "100 cycles per 8 mm"
+      ]
+    ]
+  },
+  "07-04": {
+    "name": "Probe arm before heating",
+    "anchors": [
+      [
+        "300 mm",
+        "300 mm"
+      ],
+      [
+        "23 µm/(m·K)",
+        "23 µm/(m·K)"
+      ],
+      [
+        "10 K",
+        "Rise 10 K"
+      ],
+      [
+        "fixed end",
+        "Fixed end"
+      ],
+      [
+        "part",
+        "Part"
+      ]
+    ]
+  },
+  "07-06": {
+    "name": "Single-line hoist",
+    "anchors": [
+      [
+        "0.30 m",
+        "0.30 m"
+      ],
+      [
+        "900 N·m²",
+        "EI = 900 N·m²"
+      ],
+      [
+        "60 N",
+        "60 N"
+      ],
+      [
+        "0.20 m/s",
+        "0.20 m/s"
+      ],
+      [
+        "motor",
+        "Motor"
+      ]
+    ]
+  },
+  "07-07": {
+    "name": "Bus during braking",
+    "anchors": [
+      [
+        "75 W",
+        "75 W"
+      ],
+      [
+        "16 W",
+        "16 W"
+      ],
+      [
+        "0.10 F",
+        "0.10 F"
+      ],
+      [
+        "24 V",
+        "Initially 24 V"
+      ],
+      [
+        "drive",
+        "Drive"
+      ],
+      [
+        "second load",
+        "Second load"
+      ]
+    ]
+  },
+  "07-13": {
+    "name": "Stop before contact",
+    "anchors": [
+      [
+        "0.12 mm",
+        "0.12 mm"
+      ],
+      [
+        "10 kN/mm",
+        "10 kN/mm"
+      ],
+      [
+        "5 mm/s",
+        "5 mm/s"
+      ],
+      [
+        "stop",
+        "Stop"
+      ]
+    ]
+  },
+  "08-01": {
+    "name": "Origins for the balance",
+    "anchors": [
+      [
+        "80 mm",
+        "80 mm"
+      ],
+      [
+        "50 mm",
+        "50 mm"
+      ],
+      [
+        "4 N",
+        "4 N"
+      ],
+      [
+        "300 mm and 180 mm",
+        "Links 300 mm and 180 mm"
+      ]
+    ]
+  },
+  "08-02": {
+    "name": "Top view of the two frames",
+    "anchors": [
+      [
+        "camera",
+        "Camera"
+      ],
+      [
+        "drawing",
+        "Drawing"
+      ],
+      [
+        "90° counterclockwise",
+        "90° counterclockwise"
+      ]
+    ]
+  },
+  "08-03": {
+    "name": "Panel loading and root section",
+    "anchors": [
+      [
+        "180 Pa",
+        "180 Pa"
+      ],
+      [
+        "0.12 m²",
+        "0.12 m²"
+      ],
+      [
+        "0.18 m",
+        "0.18 m"
+      ],
+      [
+        "240 mm³",
+        "240 mm³"
+      ],
+      [
+        "root",
+        "Root"
+      ]
+    ]
+  },
+  "08-04": {
+    "name": "Straight reference pose",
+    "anchors": [
+      [
+        "280 mm",
+        "280 mm"
+      ],
+      [
+        "120 mm",
+        "120 mm"
+      ],
+      [
+        "0.36 mm",
+        "0.36 mm"
+      ],
+      [
+        "+x",
+        "+x"
+      ],
+      [
+        "+y",
+        "+y"
+      ]
+    ]
+  },
+  "08-10": {
+    "name": "Survey plane in the wake",
+    "anchors": [
+      [
+        "8 m/s",
+        "8 m/s"
+      ],
+      [
+        "0.050 m²",
+        "0.050 m²"
+      ],
+      [
+        "10 m/s",
+        "10 m/s"
+      ],
+      [
+        "wake",
+        "Wake"
+      ]
+    ]
+  },
+  "08-12": {
+    "name": "Gripper power connections",
+    "anchors": [
+      [
+        "supply",
+        "Supply"
+      ],
+      [
+        "0.2%",
+        "0.2%"
+      ],
+      [
+        "1% each",
+        "1% each"
+      ],
+      [
+        "sensors",
+        "Sensor A"
+      ]
+    ]
+  },
+  "08-13": {
+    "name": "Mobile base viewed from above",
+    "anchors": [
+      [
+        "0.40 m",
+        "0.40 m"
+      ],
+      [
+        "2.00 m",
+        "Reported 2.00 m"
+      ],
+      [
+        "left",
+        "Left"
+      ],
+      [
+        "right",
+        "Right replacement"
+      ],
+      [
+        "1% farther per count",
+        "1% farther per count"
+      ]
+    ]
+  },
+  "08-14": {
+    "name": "Vane in the reference flow",
+    "anchors": [
+      [
+        "0.18 m",
+        "0.18 m"
+      ],
+      [
+        "6 m/s",
+        "6 m/s"
+      ],
+      [
+        "2.4 N",
+        "2.4 N"
+      ],
+      [
+        "vane",
+        "Vane"
+      ],
+      [
+        "joint",
+        "Joint"
+      ]
+    ]
+  }
+}

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/vibrations/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can two rotor planes be balanced independently?',
   question:'A simulated rotor has two correction planes and two displacement probes. Does correcting each probe with its nearest plane eliminate the synchronous response at both ends?',
   predict:'Predict what a trial in the first plane should do to the distant probe if the two ends are truly independent. Decide whether amplitude alone can reveal the direction of a correction.',

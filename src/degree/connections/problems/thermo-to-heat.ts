@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/thermo-to-heat'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'thermo', before:'02', to:'heat', after:'11',
   title:'How much vapor reaches the solvent condenser?',
   setup:'A recovery skid handles a pure working fluid at fixed pressure. Its saturated liquid and vapor have specific volumes 0.00100 and 0.0300 m³/kg. The latent heat is 200 kJ/kg. Use 1.50 kJ/(kg·K) for liquid heat capacity.',

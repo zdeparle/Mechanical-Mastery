@@ -1,0 +1,23 @@
+/* The timetable spans more than one text. Keep the exercise neutral,
+   and identify each source in the type and ink of its own volume. */
+.week-question,.week-comparison,.week-notes,.week-source{min-width:0;overflow-wrap:anywhere}
+.week-question .fold{margin:0}
+.week-question .fold>summary{padding-block:.65rem;min-height:44px}
+.week-question .fold[open]>.week-comparison,.week-question .fold[open]>.week-notes{padding-block:.6rem}
+.week-question .week-notes{display:grid;gap:.45rem}
+.week-notes textarea{min-width:0;width:100%;resize:vertical;min-height:7rem;line-height:1.5}
+.week-earlier{white-space:pre-wrap}
+.week-question .week-source .entry-source{border-color:var(--print);padding-left:.75rem}
+.week-source .week-passage{font-size:1.05rem;line-height:1.4;min-height:44px;display:flex;align-items:center;width:fit-content}
+.week-source .week-passage,.week-source .entry-source a{font-family:var(--heading);font-weight:var(--strong);color:var(--print)}
+.week-question>.link,.week-course-link{display:inline-flex;gap:.38rem;align-items:center;min-height:44px;text-align:left}
+.timetable .plan-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;justify-content:space-between}
+@media(min-width:841px){
+  .timetable .degree-spread{grid-template-columns:minmax(17.5rem,1fr) minmax(0,1.95fr)}
+}
+@media print{
+  .term-page h1{font-size:20pt}
+  .term-page .study-print-lines i{height:17pt}
+  .term-page .term-subject{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10pt;padding-block:5pt;border-bottom:.5pt solid #aaa;font-size:10pt}
+  .term-page .term-subject strong{font-family:var(--heading);font-weight:var(--strong);color:var(--print)}
+}

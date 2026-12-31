@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/physics1-to-physics2'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'physics1', before:'08', to:'physics2', after:'07',
   title:'Which way will the scanner mirror turn?',
   setup:'A scanner mirror and its coil pivot together about +z with combined inertia 1.60 × 10⁻⁶ kg·m². Each trial starts from rest at the same angle, where a spring exerts −48 μN·m about z. Use right-handed axes. Ignore friction and gravity.',

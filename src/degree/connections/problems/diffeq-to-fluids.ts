@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/diffeq-to-fluids'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'diffeq', before:'11', to:'fluids', after:'08',
   title:'Can a coating belt run without viscous drag?',
   setup:'Newtonian oil fills a wide 2.00 mm gap between a fixed bed at y = 0 and a coating belt at y = h. The belt moves along +x at 0.120 m/s. Assume steady fully developed laminar flow, no slip, constant viscosity 0.0600 Pa·s and no streamwise body force.',

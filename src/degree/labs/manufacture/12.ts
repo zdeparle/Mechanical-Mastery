@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/manufacture/12'
 import {discrete} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can two drifting cavities hide inside one stable average?',
   question:'A molding report pools equal counts from two cavities. Is the line still centered when each cavity is monitored separately?',
   predict:'Predict the path of the pooled mean if one cavity moves above target and the other moves below by the same amount. Choose a statistic that amplifies this particular change.',

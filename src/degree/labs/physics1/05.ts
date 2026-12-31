@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/physics1/05'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'How much work comes back from a compliant stop?',
   question:'A proposed stop is modeled as a lossless spring in a repeating mechanism. Can that model account for both directions of the force record?',
   predict:'Imagine a closed force-displacement cycle. Predict the sign of net external work if the force needed to compress the stop exceeds the force it returns at the same displacement.',
@@ -62,7 +64,7 @@ export default {
     'Keep the 1.90 W ceiling. Compare improving force measurement with lengthening the cycle without changing the force paths. Explain the different effect of a shared zero offset.',
     ['Find the maximum independent per-branch force error compatible with the current timing.', 'Find the shortest allowed cycle under the original ±0.5 N bounds.', 'Name one assumption to verify before relying on a slower cycle.'],[
       t('The current heat budget is 1.90 times 0.40, or 0.760 J per cycle. The 0.045 J reserve permits at most 0.045 divided by 0.160, or 0.28125 N of independent error per branch.'),
-      t('With the original worst-case loop, the period must be at least 0.795 divided by 1.90, or about 0.41843 s. Rounding up to 0.420 s clears the model screen.'),
+      t('The shortest modeled cycle lasts 0.795/1.90 s ≈ 0.41842105 s. At five decimal places, 0.41842 s falls just short and 0.41843 s clears the bound. A 0.420 s cycle also meets the requirement.'),
       t('A common constant force offset cancels from the closed-loop difference if it remains identical on both branches. Direction-dependent offsets survive.'),
       t('Repeat the force loop at the revised speed and temperature. A viscoelastic stop can change its hysteresis with both, invalidating simple time scaling.'),
     ]),

@@ -37,6 +37,8 @@ When the arrangement matters, a drawing appears with the problem, including the 
 
 The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups the subjects offered in the same week. Each of the 112 weeks also has a short question connecting at least two subjects. Try the question on paper, then expand the reasoning. In weeks seven and fourteen, each available midterm or final appears beside its subject. Select a running paper to resume it, or a submitted paper to inspect the latest review. Use the syllabus for earlier submissions.
 
+All 112 weekly questions have separate spaces for **Your reasoning** and **After comparing**. The 37 diagrams show the parts, axes or observations needed to decide. The 156 reading links identify where to revisit an argument. One leads to a later lesson and says so. **Print this week** gives a blank sheet. The download beside it collects only your notes for the term.
+
 The link stores only the term and week. Attempts, help and drafts come from the current profile. Opening a solution never counts as an independent success. An assignment with writing remains a draft for self-assessment.
 
 ### Choosing the next problem
@@ -48,6 +50,8 @@ The plan explains what prompted the suggestion. It considers question-level resu
 ### End-of-term design reviews
 
 Each of the eight terms ends with a design decision that uses all its subjects. In [the swinging sign](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/term-1/design), check the entire interval of possible latch angles before choosing a weight. A measured change in friction can upset a recommendation based on nominal conditions.
+
+There are two figures per review. A first drawing sets out the loads, constraints or signals. A second drawing belongs to the changed conditions. Follow the readings for each step after making a decision. The [reference checks](../scripts/check-term-reviews.ts) cover the current and earlier forms in both page sizes.
 
 Make a prediction, submit a calculation and defend your choice. The reader exposes the changed conditions after a first check or a deliberate look at the worked solution. You can compare your original decisions and revisions, check your argument against three criteria and attempt a further change. The 59 short answers across the eight reviews are checked. The written reasoning and the eight further problems are for self-review. In the interactive reader, print each part separately. Download your responses only on a device where you want to keep a copy.
 
@@ -140,6 +144,8 @@ A native disclosure keeps the answer closed until you choose to read it. No resp
 
 Choose **Across courses** on a syllabus to see how an earlier method will be used and where the current subject leads. The 68 links between prerequisites and later subjects each have two original problems about the same machine or experiment. Try either question first. After checking both answers or opening their solutions, explain which idea carries over and which assumption changed. You can also print both questions without solutions.
 
+The 68 pairs include 78 original figures. A section reference opens with each answer. Looking at the first method leaves the second question available for an independent attempt. A printed sheet keeps both prompts and their dimensions together.
+
 For example, [the dosing cylinder](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/thermo/from-calc2) connects the work integral in week 7 of Calculus II to a gas energy balance in week 4 of Thermodynamics. A spring-force integral accounts for one part of the work. The piston must also push air out of its way. The two questions use different strokes so an error on the first answer leaves the second solvable.
 
 Each question keeps its own draft, first check, corrections and use of hints. The destination course record shows the two results together. An early look at the answer counts as help. Checking the pair gives feedback on this application. It makes no claim about the rest of either course.
@@ -225,6 +231,8 @@ The [activity library](../src/degree/field/activities) keeps each protocol with 
 Run `npm run courses:index` when publishing a new activity. The [independent references](../tests/field/references.ts) reconstruct the examples from counts, geometry and governing equations. The [rig tests](../tests/field/rigs.ts) compare the printed simulation settings and readings against the working instruments. With the compiled site on port 5275, run `node --import tsx scripts/check-field-notes.ts 5275` to enter all 34 tables, inspect the script-free versions and check A4 and Letter output.
 
 ## Working with supplied data
+
+One hundred original diagrams support the 136 investigations. For example, in [the bead experiment](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/lab-02), observe the bead and a stripe fixed to the wall in the same frame. Predict what the camera contributes to the reading. The worksheet keeps unrevealed measurements out of the drawing and the table. Once you have checked the forecast, the report includes both the earlier prediction and the evidence you used to revise it.
 
 Start with [the heater pulse](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/lab-01) or [the moving camera](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/lab-02). Write an optional prediction before opening the record. Every table identifies its synthetic origin, the measurement convention and the assumptions behind the exercise. The academic work here is interpreting and testing a model. Hands-on laboratory experience also requires setting up instruments, collecting measurements and working under appropriate supervision.
 

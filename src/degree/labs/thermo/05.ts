@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/thermo/05'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a closed work loop hide a missing pressure reference?',
   question:'A piston simulation exports pressure without its absolute reference. The full-cycle heat and work agree anyway. Can one branch recover the missing pressure and test the other branch independently?',
   predict:'Predict the effect of adding a constant pressure to every sample on expansion work, compression work and net cycle work.',

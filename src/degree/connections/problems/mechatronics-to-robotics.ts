@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/mechatronics-to-robotics'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'mechatronics', before:'03', to:'robotics', after:'13',
   title:'A floor-marking cart corrects its heading',
   setup:'A two-wheel cart has a track width of 400 mm. Each wheel has an unsigned 8-bit count register wrapping at 256. A positive decoded count means 0.50 mm of forward rolling on that side. Assume no slip, no lost counts and positive yaw for a left turn.',

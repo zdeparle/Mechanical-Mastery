@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/controls/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Is the vibration in the stage or in its sensor?',
   question:
     'A metrology stage shows a persistent 6 Hz tone. The feedback encoder and an independent displacement probe disagree. Would reducing the mechanical disturbance alone bring both operating cases within tolerance?',

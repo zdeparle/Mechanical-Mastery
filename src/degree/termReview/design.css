@@ -1,3 +1,6 @@
+.review-books>div{border-inline-start:2px solid var(--print);padding-inline-start:1rem;overflow-wrap:anywhere;min-width:0}
+.review-books h3{font-family:var(--heading);font-weight:var(--strong);color:var(--print);line-height:1.2}
+.review-books a{color:var(--print);width:fit-content;font-family:var(--body,inherit)}
 .term-design .model-terms p+p{margin-top:.5rem}
 .term-design .model-terms{font-variant-numeric:tabular-nums}
 .term-design .case-entry{max-inline-size:100%}
@@ -13,4 +16,26 @@
   .term-paper .model-terms p+p{margin-top:4pt}
   .term-paper .case-brief+h2{margin-top:6pt}
   .term-paper section{margin-top:10pt;padding-top:7pt}
+}
+@media print{
+  :root:has(body>.term-paper){background:white;color-scheme:light}
+  .study-print.term-paper.case-paper :is(h1,h2){font-family:var(--serif);font-weight:670}
+  .term-paper p{line-height:1.36}
+  .term-paper .model-terms{gap:0}
+  .term-paper .model-terms p+p{margin-top:5pt}
+  /* Keep the shared conditions and the illustration on the same side
+     wherever possible. The two briefs on a revision occupy the left column. */
+  .term-paper section:has(>.engineering-plate){
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);
+    column-gap:14pt;align-content:center;align-items:start
+  }
+  .term-paper section:has(>.engineering-plate)>:is(h2,.case-brief){grid-column:1}
+  .term-paper section>.engineering-plate{
+    grid-column:2;grid-row:1 / span 4;align-self:center;
+    margin:0;padding:0;border:0
+  }
+  .term-paper section:has(>.engineering-plate) h2{margin-bottom:3pt}
+  .term-paper section{margin-top:7pt;padding-top:5pt}
+  .term-paper .study-print-entry{margin-top:8pt}
+  .term-paper section:not(:last-child) .study-print-lines i{height:15pt}
 }

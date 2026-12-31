@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/physics1-to-thermo'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'physics1', before:'05', to:'thermo', after:'07',
   title:'Can the air hoist maintain its lift speed?',
   setup:'A small air turbine drives a vertical test hoist through a lossless transmission. Neglect energy storage in the cable and drive. Take g = 9.81 m/s².',
@@ -24,7 +26,7 @@ export default {
   },
   apply:{
     kind:'choice',
-    prompt:'Compare the power required to lift 5.00 kg steadily at 1.20 m/s with output in a separate steady turbine test. Air flows through the turbine at 1.50 g/s with a specific enthalpy drop of 44.0 kJ/kg. Inlet and exit speeds are 10 and 60 m/s. The casing loses 4.00 W of heat. Ignore air elevation change. What is the signed margin, available shaft power minus required lift power?',
+    prompt:'Compare the power required to lift 5.00 kg steadily at 1.20 m/s with output in a separate steady turbine test. Air flows through the turbine at 1.50 g/s with a specific enthalpy drop of 44.0 kJ/kg. Inlet and exit speeds are 10 and 60 m/s. The casing loses 4.00 W of heat. Ignore air elevation change. Take the carrier’s weight as the only load opposing the steady lift. What is the signed margin, available shaft power minus required lift power?',
     options:[
       {text:'+3.140 W.', feedback:'This ignores the additional kinetic energy carried out in the faster exhaust.'},
       {text:'+0.515 W.', feedback:'Jet energy and casing loss leave just enough shaft power for the lift.'},

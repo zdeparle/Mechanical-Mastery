@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/circuits/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which pulse first reaches the logic thresholds?',
   question:
     'An RC input follows a square wave. The first pulse misses the high threshold, yet the same circuit later recognizes every pulse. Is that consistent with one fixed time constant?',

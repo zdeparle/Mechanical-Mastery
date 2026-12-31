@@ -1,0 +1,154 @@
+{
+  "physics1-to-statics/recall": {
+    "correct": [
+      "36",
+      "36 N",
+      "36000 mN",
+      "0.036 kN",
+      "8.09312195159 lbf"
+    ],
+    "currentlyCorrectThenMiss": [
+      "35.96 N",
+      "36.04 N",
+      "36.000000000000001 N",
+      "0.03601 kN"
+    ],
+    "notCorrect": [
+      "36 N·m",
+      "36 kg",
+      "0.0361 kN",
+      "36.1 N"
+    ]
+  },
+  "computing-to-numerical/recall": {
+    "correct": [
+      "1.5",
+      "1.5 mm",
+      "0.15 cm",
+      "1500 μm",
+      "0.0015 m",
+      "0.0590551181102 in"
+    ],
+    "currentlyCorrectThenMiss": [
+      "1.499 mm",
+      "1.501 mm",
+      "1500.1 μm",
+      "1.5000000000000001 mm"
+    ],
+    "notCorrect": [
+      "1.5 N",
+      "1.50 cm",
+      "−1.5 mm"
+    ]
+  },
+  "computing-to-measure/apply": {
+    "correct": [
+      "4",
+      "4.00 ms",
+      "0.004 s",
+      "4000 μs"
+    ],
+    "currentlyCorrectThenMiss": [
+      "3.994 ms",
+      "4.006 ms",
+      "4.000000000000001 ms",
+      "0.004002 s"
+    ],
+    "notCorrect": [
+      "4 s",
+      "4 N",
+      "0 ms"
+    ]
+  },
+  "graphics-to-manufacture/apply": {
+    "correct": [
+      "34",
+      "34 μm",
+      "0.034 mm",
+      "0.000034 m"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "33.99999 μm",
+      "34.00001 μm",
+      "0.03401 mm",
+      "34 μm²"
+    ]
+  },
+  "numerical-to-vibrations/recall": {
+    "correct": [
+      "0.1",
+      "0.100 mm/s",
+      "0.0001 m/s"
+    ],
+    "currentlyCorrectThenMiss": [
+      "0.0997 mm/s",
+      "0.1003 mm/s",
+      "0.10000000000000001 mm/s",
+      "0.0000998 m/s"
+    ],
+    "notCorrect": [
+      "−0.1 mm/s",
+      "0.1 mm",
+      "0 m/s"
+    ]
+  },
+  "manufacture-to-practice/apply": {
+    "correct": [
+      "2000",
+      "2e3 USD",
+      "USD 2000",
+      "$2000.00"
+    ],
+    "currentlyCorrectThenMiss": [
+      "2000.000000000001 USD",
+      "1999.999999999999 USD",
+      "2000.0000000000001 USD"
+    ],
+    "notCorrect": [
+      "2001 USD",
+      "1999.99 USD",
+      "2000 kg"
+    ]
+  },
+  "machine-to-capstone1/apply": {
+    "correct": [
+      "80",
+      "80 mm",
+      "8 cm",
+      "0.08 m",
+      "80000 μm",
+      "3.14960629921 in"
+    ],
+    "currentlyCorrectThenMiss": [
+      "79.99 mm",
+      "80.02 mm",
+      "0.08001 m",
+      "80.000000000000001 mm"
+    ],
+    "notCorrect": [
+      "80.1 mm",
+      "-80 mm",
+      "80 N"
+    ]
+  },
+  "machine-to-fracture/apply": {
+    "correct": [
+      "15.4",
+      "15.400 kN",
+      "15400 N",
+      "0.0154 MN"
+    ],
+    "currentlyCorrectThenMiss": [
+      "15.39 kN",
+      "15391 N",
+      "15.405 kN",
+      "15.400000000000001 kN"
+    ],
+    "notCorrect": [
+      "15.42 kN",
+      "-15.4 kN",
+      "15.4 MPa"
+    ]
+  }
+}

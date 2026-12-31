@@ -1,7 +1,9 @@
+import drawings from '../figures/term/03'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 3,
   title: 'Can a pull switch ignore a brief tug?',
   lead: 'Thread tension rises briefly at each splice. A jam starts with the same force and holds it. A polymer tie moves one plate of a capacitor. Select the trip setting that tells the two events apart.',
@@ -12,10 +14,10 @@ export default {
     {course:'materials', week:'11', method:'Use the way the elastic and viscous elements share load to predict creep.'},
   ],
   givens: [
-    'In the simulated switch each pull applies 20 N in tension as a step. The relaxed tie starts at length 50.0 mm and area 10.0 mm². Each event begins after full recovery. Neglect inertia.',
+    'In the simulated switch each pull applies 20 N in tension as a step. At release, tension drops to zero. The relaxed tie starts at length 50.0 mm and area 10.0 mm². Each event begins after full recovery. Neglect inertia.',
     'Creep tests support an elastic spring and a viscous element in parallel. Both experience the same strain ε. Their stresses add, with elastic modulus E = 500 MPa and viscosity η. Use the supplied law during loading and unloading.',
     'Tie extension closes an initially 0.400 mm gap one for one. Treat the plates as parallel with constant overlap and dielectric. Ignore fringing, electrical delay and attraction. C₀ is the unloaded capacitance.',
-    'Choose C/C₀ = 1.25 or 1.60. The switch trips on reaching the setting. It must ignore pulls lasting up to and including 0.200 s, and trip within 1.00 s on a sustained pull.',
+    'Choose C/C₀ = 1.25 or 1.60. The switch trips on reaching the setting, including at the instant of release. Tripping does not change the pull. It must ignore pulls lasting up to and including 0.200 s and trip by 1.00 s on a sustained pull.',
   ],
   model: String.raw`\sigma=E\varepsilon+\eta\,\frac{d\varepsilon}{dt},\qquad \varepsilon(0)=0`,
   first: {
@@ -30,15 +32,18 @@ export default {
           [.004,'That is the strain. Multiply by the relaxed length to get extension in millimetres.'],
           [0,'The viscous element delays the stretch. Once strain stops changing, the spring carries the full load.'],
         ]),
-      num('How far must the moving plate travel from rest to reach the 1.60 setting?',
-        'Travel to threshold','mm',.15,.0001,
+      {...num('At exactly what travel from rest does the moving plate first reach the 1.60 setting?',
+        'Travel to threshold','mm',.15,0,
         'The capacitance ratio gives the old gap divided by the new gap. Travel is the amount of gap removed.',[
           t('Let g denote the initial separation. The same permittivity and area multiply both capacitances.',String.raw`R=\frac{C}{C_0}=\frac{g}{g-x}`),
           t('At the higher threshold, 0.250 mm of separation remains.',String.raw`x=g(1-1/R)=0.400(1-1/1.60)=0.150\ \mathrm{mm}`),
         ],'Reinsert 0.150 mm into the gap formula. A 37.5% closure produces a 60% capacitance increase.',[
           [.25,'This is the separation at the trip point. Subtract it from the initial separation.'],
           [.24,'A linear fractional change would require a small motion. The gap changes appreciably at this setting.'],
-        ]),
+        ]), context:'length limit', limitFeedback: {
+        below:'The gap at that travel is still too wide to trip. Check the ratio of the original gap to the separation that remains.',
+        above:'That travel exceeds what the switch needs to trip. Distinguish plate travel from the gap that remains at the instant of switching.',
+      }},
       num('How long after the start of a sustained pull does the 1.25 setting trip?',
         'Trip delay','s',.5108256237659905,.001,
         'Find the required travel from the gap ratio, then ask what fraction of the initial extension deficit remains.',[
@@ -106,7 +111,7 @@ export default {
     'Did I use the remaining gap to convert travel into a capacitance ratio?',
     'Did I test the longest ordinary pull, the jam deadline and the assumed starting state?',
   ],
-  extension: 'For this test only, allow incomplete recovery. Two 0.200 s splices are separated by 0.100 s with no load. Starting relaxed, does the replacement switch trip during the second pull? Carry the remaining extension through both transitions.',
+  extension: 'Test the replacement tie at 1.60 with incomplete recovery. Two 0.200 s splices are separated by 0.100 s with no load. Starting relaxed, does the switch trip during the second pull? Carry the remaining extension through both transitions.',
   extensionNotes: [
     t('The replacement tie has time constant 0.250 s. Its equilibrium extension is 0.200 mm under load and zero during the rest. At a load change, the equilibrium value jumps but the actual extension is continuous.'),
     t('At each transition, decay the distance from the new equilibrium. Start the first pull with x = 0.',String.raw`x_{\rm end}=x_{\rm eq}+(x_{\rm start}-x_{\rm eq})e^{-\Delta t/0.250}`),

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/machine/09'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'How much clutch work becomes heat?',
   question:'A transient clutch test records torque and both shaft speeds. Does integrating drive power alone give the heat deposited during engagement?',
   predict:'Both shafts turn together in the positive direction while drive torque passes through the clutch. Predict the signs of power entering from the input, power delivered to the output and the ideal rate of frictional heating.',

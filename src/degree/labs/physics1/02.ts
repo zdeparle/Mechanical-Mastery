@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/physics1/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is the bead slowing down?',
   question:'A camera tracks a bead in flight. Could the camera’s own acceleration explain the apparent change in the bead’s horizontal speed?',
   predict:'Sketch the separation between the bead and a stationary wall mark if the bead has constant horizontal velocity but the camera accelerates to the right.',

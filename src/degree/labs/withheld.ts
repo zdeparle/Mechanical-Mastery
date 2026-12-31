@@ -317,7 +317,7 @@ export const withheld:Record<string,{prompt:string,cells:[number,number][],label
   },
   'mechanisms/03':{
     label:"Return stroke positions",
-    prompt:"Fit the outward stroke. For each return angle, identify its matching outward angle and predict the slider reading in mm.",
+    prompt:"Fit the readings from 0° through 180°. For each return angle, identify its matching angle in the first half-turn and predict the slider reading in mm.",
     cells:[[5,1],[6,1],[7,1]]
   },
   'mechanisms/06':{

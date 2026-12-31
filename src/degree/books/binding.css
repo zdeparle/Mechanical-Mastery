@@ -142,7 +142,7 @@ main[data-volume] .degree.problem .exam-index{
 main[data-volume] .exam-index b{font:700 1.72rem/1 var(--heading);letter-spacing:-.03em}
 main[data-volume] .exam-stem{display:grid;gap:.61em;font:clamp(1.1rem,1.54vw,1.35rem)/1.44 var(--body)}
 main[data-volume] .exam-stem p{max-width:64ch;font:inherit;overflow-wrap:anywhere;text-wrap:pretty}
-main[data-volume] :is(.exam-stem,.reader,.static-course) .quantity,.study-print .quantity{white-space:nowrap}
+main[data-volume] .exam-stem .quantity,.degree .quantity,.static-course .quantity,.study-print .quantity{white-space:nowrap}
 main[data-volume] .reader .exam-stem{font-size:1.14rem}
 main[data-volume] .static-course .review-lead{
   font:clamp(1.14rem,1.48vw,1.36rem)/1.5 var(--body);max-width:62ch;text-wrap:pretty;overflow-wrap:anywhere

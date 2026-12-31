@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/statics-to-solids'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'statics', before:'09', to:'solids', after:'03',
   title:'A polishing sleeve on a stepped mandrel',
   setup:'A horizontal steel mandrel is held axially at A. Segment AB is 360 mm long with area 180 mm². Segment BC is 300 mm long with area 100 mm². A moving sleeve drags uniformly to the left over BC only. An actuator pulls right at C. Assume static axial balance, linear elasticity with E = 200 GPa, constant temperature and guides that prevent buckling without carrying axial force.',

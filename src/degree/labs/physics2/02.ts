@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/physics2/02'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Did the film change charge at the second pass?',
   question:
     'A web of insulating film passes between two electric field probes. The upper reading changes when a nearby electrode moves. Should the operator change the charge correction?',

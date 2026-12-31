@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fracture/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which distances support a crack-tip intensity estimate?',
   question:'A stress export reports the largest tensile stress at the point nearest a crack. Does that point also provide the most consistent estimate of the mode-I intensity?',
   predict:'If the opening stress varies inversely with the square root of distance, predict what happens to stress and to stress times the square root of distance when distance quadruples.',

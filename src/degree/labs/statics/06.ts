@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/statics/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Why does the load total agree while the support moment misses?',
   question:'A spreadsheet integrates a line load and its moment with the same trapezoid formula. Can it reproduce both reactions on a supported strip?',
   predict:'A linearly varying load makes a trapezoid in a load-versus-position plot. Predict the degree of the polynomial obtained when you multiply that load by position.',

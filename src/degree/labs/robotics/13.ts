@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/robotics/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is the wheel spacing wrong or is one wheel slipping?',
   question:'A mobile base turns slightly during straight commands and over-rotates on spins. Can fixed wheel scale factors and a single effective track width account for both faults and predict the next turn?',
   predict:'Command equal and opposite nominal wheel travel. Which combination of wheel scales and track width can the measured yaw identify? What would measuring the travel of the axle midpoint during an equal forward command add?',

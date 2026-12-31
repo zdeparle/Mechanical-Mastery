@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/vibrations/10'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a quiet center sensor rule out vibration?',
   question:'A three-station carriage has one displacement sensor at its center. A proposed acceptance test uses this sensor to check two oscillation modes. Is that test observable?',
   predict:'Imagine the two outer masses moving by equal amounts in opposite directions. Predict the center reading and the response of a sensor that reports the difference between the two ends.',

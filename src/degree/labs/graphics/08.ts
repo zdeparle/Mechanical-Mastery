@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/graphics/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Does a centered hole pattern still match its datums?',
   question:'An inspection script translates a six-hole pattern to its own centroid before checking position. Would that result support a drawing whose datums already fix the coordinate frame?',
   predict:'Imagine every hole translated by exactly the same vector. Predict which part of the error an automatic centroid alignment would erase.',

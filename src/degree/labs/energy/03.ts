@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/energy/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'What does a mixing valve destroy without losing heat?',
   question:'An insulated thermal store contains six liquid parcels. One routing scheme mixes all six. A second mixes the upper and lower groups separately. Which leaves enough hot liquid for the next batch?',
   predict:'Predict whether equal stored energy guarantees equal ability to supply a process at a specified temperature. What should happen to entropy when unequal temperatures equilibrate?',

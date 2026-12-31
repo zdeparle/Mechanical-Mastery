@@ -1,11 +1,13 @@
+import drawings from '../../figures/connections/dynamics-to-mechanisms'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'dynamics', before:'01', to:'mechanisms', after:'03',
   title:'Power flow in a packaging ram',
   setup:'A slider-crank moves a 4.00 kg ram horizontally, positive to the right. At the pose of interest the crank pin lies to the left of the ram pin. A local fit for ram displacement in meters is x = x₀ + 0.025u − 0.009u² through second order, where u is crank angle in radians from that pose. Use ideal joints and a massless rod.',
-  compare:'Why can the rod switch from pushing to pulling before the ram reverses direction?',
-  reason:'At 30 rad/s the ram still travels right at 0.75 m/s, yet its path requires 64.8 N to the left. The package supplies just 45 N. The rod must pull left for the remaining 19.8 N. The change from pushing to pulling occurs when the force demand crosses that package load.',
+  compare:'At a given crank position, what determines whether the rod pushes the ram or pulls it?',
+  reason:'At 30 rad/s the ram still travels right at 0.75 m/s, yet its path requires 64.8 N to the left. The package supplies just 45 N. The rod must pull left for the remaining 19.8 N. At this pose a different speed or angular acceleration could change the required force enough to reverse the rod load.',
   recall:{
     kind:'number',
     prompt:'At u = 0 the crank speed is +20 rad/s and angular acceleration is +400 rad/s². Find the signed ram acceleration at that instant.',

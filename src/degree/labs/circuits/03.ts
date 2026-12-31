@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/circuits/03'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which branch changed when the recorder was attached?',
   question:
     'A two-node sensor emulator passes its bench check. With a recorder attached, the source currents no longer match the drawing. Can the extra current be represented by a resistor?',

@@ -94,7 +94,11 @@ The [68 extended problems](docs/degree.md#extended-problems) pair a design quest
 
 [Hosted workshop](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) · [Earlier checks and deploys](docs/preview-history.md) · [Coverage](docs/coverage.json)
 
-Keep publishing tested changes to the protected workshop branch each hour during development. Use the existing free Hobby allowance for private account sync. No paid service is authorized. Continue original technical diagrams for problems. New cinematic scenes, films and audio are paused. Preserve the local camera proof, the 16 existing drawings and the 32 experiments with numerical readouts. The separate production check still requires 48 published films. None has been published.
+The [first published film](docs/films.md) follows the carriage past a miniature skyline. The guide stays fixed as the roof rises through the frame. The explanation connects the change in image position to sag at midspan. The 2 minutes 12 seconds include ten chapters and four stops for predictions. The original web file passed a digest check and partial retrieval. Chromium, WebKit and Firefox each played it and sought to both ends.
+
+The [timetable](docs/degree.md#planning-a-term), [paired problems](docs/degree.md#across-courses), [lab reports](docs/degree.md#working-with-supplied-data) and [end-of-term decisions](docs/degree.md#end-of-term-design-reviews) have 231 additional figures. Print checks covered 224 weekly sheets, 136 paired sheets, 532 lab worksheets and 64 design worksheets across Letter and A4. The design reviews retain all eight preceding editions.
+
+During development, publish tested changes to the protected workshop branch each hour. Use the existing free Hobby allowance for private account sync. No paid service is authorized. The complete production check requires 48 published films. The working inventory is in [the film manifest](public/films/manifest.json).
 
 - [Five-minute sessions](docs/sessions.md) connect each prediction to two measured cases. The 48 comparisons and 48 follow-ups keep their own responses. An earlier agenda keeps its original question and row order.
 - [Fault investigations](docs/faults.md) now include 288 decisions about a missing instrument, across 48 rigs and three changes per rig. Check a second measurement when two settings fit.

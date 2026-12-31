@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/numerical-to-aero'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'numerical', before:'09', to:'aero', after:'03',
   title:'Can a hinge torque recover a missing pressure tap?',
   setup:'A thin movable flap has chord 0.400 m and span 0.600 m. Approximate the upward pressure jump, lower minus upper, by one quadratic in fractional chord ξ measured aft from the leading edge. The load is uniform along the span. Ignore shear and weight.',

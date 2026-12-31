@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/calc2-to-thermo'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'calc2', before:'07', to:'thermo', after:'04',
   title:'How much energy stays in a dosing cylinder?',
   setup:'Gas pushes a frictionless dosing piston of area 0.00300 m² outward against a spring and a 100 kPa atmosphere. At displacement x in meters the spring resists with 60 + 900x + 27000x² newtons. Assume slow motion and negligible piston weight.',

@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/graphics-to-manufacture'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'graphics', before:'05', to:'manufacture', after:'11',
   title:'Locating a guide plate for a fiber winding head',
   setup:'Two pads at x = 0 and 200 mm establish a rigid plate’s side reference. Both stay in contact. The reference is the straight line through their actual positions. A guide feature lies at x = 300 mm. Use signed transverse offsets from the nominal line, positive toward +y, and neglect other motions.',
@@ -35,5 +37,9 @@ export default {
       {text:'The reference can shift 20 μm. The probe can add another 6 μm in the same direction.', math:'|e_{\\rm indicated}|\\le60-(20+6)=34\\ \\mathrm{\\mu m}'},
     ],
     check:'An indication of +34 μm could represent +60 μm actual error if the reference and probe together contribute −26 μm. A larger indication loses that guarantee.',
+    limitFeedback:{
+      below:'This indication can still leave room for more error. Check the largest value after reserving the full reference and probe allowances.',
+      above:'A permitted combination of pad offsets and probe error can put the feature beyond tolerance. Extend the reference all the way to the guide.',
+    },
   },
 } satisfies Pair

@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/measure-to-mechatronics'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'measure', before:'06', to:'mechatronics', after:'04',
   title:'Why does a balancing spindle show a false vibration?',
   setup:'A balancing spindle’s recorder normally alternates between an accelerometer and a drive monitor. Each channel is then sampled uniformly. A separate diagnostic mode can read the same channel repeatedly. Ignore noise, clipping and quantization.',

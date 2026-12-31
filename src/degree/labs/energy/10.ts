@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/energy/10'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is the heat pump borrowing from the buffer tank?',
   question:'A building receives its required heat for a full hour. The plant log includes two defrost intervals and the buffer tank ends cooler. Can the same hour repeat indefinitely at the reported electrical input?',
   predict:'Predict whether a negative temperature rise during defrost belongs in the heat pump’s hourly output. What would a lower ending storage state imply about a performance ratio based on delivered heat?',

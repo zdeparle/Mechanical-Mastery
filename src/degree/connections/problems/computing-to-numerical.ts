@@ -8,8 +8,8 @@ export default {
   reason:'A bracket locates a balance point, while a check on the update map tells you whether an iterative adjustment stays in range and approaches it.',
   recall:{
     kind:'number',
-    prompt:'For the first spring, readings at x = 1, 2, 2.5 and 3.5 mm are −8, −3, +0.25 and +8.25 N. Each error has magnitude at most 0.50 N. What is the width of the narrowest guaranteed root bracket with two sampled endpoints?',
-    label:'Bracket width', unit:'mm', value:1.5, abs:0.001,
+    prompt:'For the first spring, readings at x = 1, 2, 2.5 and 3.5 mm are −8, −3, +0.25 and +8.25 N. Treat the seat positions as exact. Each force reading has an error of at most 0.50 N in magnitude. What is the width of the narrowest guaranteed root bracket with two sampled endpoints?',
+    label:'Bracket width', unit:'mm', value:1.5, abs:0,
     slips:[
       {value:0.5, feedback:'The small positive reading at 2.5 mm could correspond to a negative true residual.'},
       {value:2.5, feedback:'The outer pair works. The 2 mm sample also guarantees a negative residual and shortens the bracket.'},
@@ -20,6 +20,11 @@ export default {
       {text:'Use the closest guaranteed opposite signs. Continuity puts a root between them.', math:'3.5-2=1.5\\ \\mathrm{mm}'},
     ],
     check:'The residual at 2.5 mm could have either sign without contradicting the increasing order.',
+    context:'length limit',
+    limitFeedback:{
+      below:'No sampled pair that close guarantees a sign change. Check both extreme errors at each endpoint.',
+      above:'Check the spacing of the sampled positions. Look for a closer pair whose signs hold throughout the allowed errors.',
+    },
   },
   apply:{
     kind:'choice',

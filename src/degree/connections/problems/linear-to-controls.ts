@@ -4,7 +4,7 @@ export default {
   from:'linear', before:'05', to:'controls', after:'11',
   title:'A laminator monitors three heating zones',
   setup:'The three zone temperatures x₁, x₂ and x₃ are measured as signed departures from a fixed ambient temperature, in kelvins. Two ideal measurement channels return the sums y₁ = x₁ + x₂ and y₂ = x₂ + x₃.',
-  compare:'What extra information does the cooling rate reveal about the unmeasured zone?',
+  compare:'What does the rate of one channel add to the two simultaneous readings?',
   reason:'The two sums hide a shift of (+1, −1, +1) K across the zones. That same shift would increase the first channel’s signed slope by 2 K/s because zones 1 and 2 cool at different rates. The measured slope fixes zone 2 at +3 K and hence zone 3 at +4 K.',
   recall:{
     kind:'choice',

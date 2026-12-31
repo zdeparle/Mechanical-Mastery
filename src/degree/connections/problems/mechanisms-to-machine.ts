@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/mechanisms-to-machine'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'mechanisms', before:'13', to:'machine', after:'11',
   title:'Two bearings under a fruit grading brush',
   setup:'A grading brush turns on ball bearings A and B, 500 mm apart. Use the basic rating model L₁₀ = (C/P)³ in millions of revolutions, with dynamic rating C and equivalent load P in the same units. Treat each bearing separately, with linear accumulation of revolution-based usage.',

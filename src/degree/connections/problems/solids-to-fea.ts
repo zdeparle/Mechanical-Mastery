@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/solids-to-fea'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'solids', before:'10', to:'fea', after:'08',
   title:'A shear check across a triangular bracket mesh',
   setup:'Two constant-strain triangles in a thin bracket share a straight 50 mm edge. The bracket is 3 mm thick. The edge normal from element A toward B is n = (0.6, 0.8) in common x and y axes. Use symmetric in-plane stresses with tension positive.',
-  compare:'Why do the two elements need opposite normals when checking their shared edge?',
+  compare:'How does the role of the shared edge change from the stress reading to the mesh check?',
   reason:'The shared edge faces out of A along n and out of B along −n. A uniform stress on both sides would then give equal and opposite tractions. Here their sum is (12,9) MPa. That mismatch gives 1125 N at each endpoint from this edge alone.',
   recall:{
     kind:'number',

@@ -1,7 +1,9 @@
+import drawings from '../figures/term/04'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 4,
   title: 'When should the flywheel take over?',
   lead: 'A teaching press uses a spinning wheel to compress a sealed air pocket. A speed pickup tells the drive when to disconnect. Choose the lower trigger voltage that gives enough travel on at least 99% of strokes.',
@@ -13,17 +15,17 @@ export default {
     {course:'statistics', week:'04', method:'Use a tail quantile to test the fraction of successful strokes.'},
   ],
   givens: [
-    'The simulated press starts each stroke with the flywheel already spinning. After disconnection, its 0.0200 kg·m² inertia supplies all shaft work. A lossless linkage moves a piston of negligible mass. Ignore other energy stores and mechanical travel limits.',
+    'The simulated press starts each stroke with the flywheel already spinning. After disconnection, its 0.0200 kg·m² inertia supplies all shaft work. A lossless linkage moves a piston of negligible mass. Volume falls continuously as the shaft turns forward. Ignore other energy stores and mechanical travel limits.',
     'At disconnection the trapped ideal gas is at 100 kPa absolute. It compresses reversibly and adiabatically with constant heat-capacity ratio 1.40. A constant 100 kPa atmosphere pushes on an equal area of the other face. Neglect the rod area.',
     'A stroke succeeds if initial volume divided by minimum volume reaches at least 2.00 before or at the first stop. Consider only the forward stroke.',
     'The pickup generates 0.100 V per rad/s on open circuit. Its 1.00 kΩ source resistance feeds a 1.00 kΩ input. Available voltages at that input are 1.30 and 1.50 V. Assume negligible pickup torque during compression.',
-    'For each trigger the loaded conversion gives mean release speed. Use the fitted normal lower tail with known standard deviation 0.500 rad/s. Its first percentile is 2.32635 standard deviations below the mean. All release speeds in the physical model are positive.',
+    'The loaded pickup conversion gives the mean release speed at each trigger. Release speeds are positive and have a standard deviation of 0.500 rad/s. A normal fit near the first percentile puts it 2.32635 standard deviations below the mean. Use that factor as given.',
   ],
   model: String.raw`r=V_0/V,\qquad p(V)V^{1.40}=p_0V_0^{1.40}`,
   first: {
     brief: 'The starting volume is 0.200 L. Test the two settings against the required fraction of successful strokes.',
     tasks: [
-      num('At the 1.30 V input setting, find the first percentile of release speed.',
+      {...num('At the 1.30 V input setting, find the first percentile of release speed.',
         'Lower-tail speed','rad/s',24.836825,.001,
         'Undo the divider first. The scatter is already specified in angular-speed units.',[
           t('Equal resistances halve the voltage delivered to the instrument.',String.raw`\bar\omega=\frac{1.30}{0.100}\frac{1.00+1.00}{1.00}=26.0\ \mathrm{rad/s}`),
@@ -31,7 +33,7 @@ export default {
         ],'This is a percentile of individual releases. Dividing the standard deviation by a sample-size factor would describe a different quantity.',[
           [11.836825,'This treats the input reading as an unloaded generator voltage. The equal load halves what the input sees.'],
           [26,'This is the mean speed. The slowest releases set the short-stroke risk.'],
-        ]),
+        ]), unitWords:'v1'},
       num('How much energy must the flywheel give up to reach exactly half the starting volume?',
         'Shaft work required','J',5.97539553864471,.002,
         'Count the work delivered to the gas and the work delivered by the outside air. Both act on the same swept volume.',[
@@ -63,14 +65,14 @@ export default {
     ],
     defend: 'Explain to the test engineer why ignoring the outer face or using mean speed could give a misleading recommendation. Identify a check outside this calculation.',
     review: [
-      t('I would test 1.30 V first. Atmospheric pressure assists by 10.00 J at the target. The wheel must supply 5.975 J. Even its modeled first-percentile energy is 6.169 J. A mean-speed comparison would tell me nothing about the required tail coverage.'),
+      t('I would test 1.30 V first. The outside air supplies 10.00 J at the target. The wheel must supply the other 5.975 J. At the first percentile it carries 6.169 J. A check at the mean alone would leave the slow tail untested.'),
       t('I would check repeated releases with an independent encoder. If the mean actually drifted to 25.5 rad/s at the same scatter, the first percentile would be about 24.34 rad/s, below the required 24.445 rad/s.'),
     ],
   },
   revision: {
     brief: 'A spacer increases the starting volume to 0.240 L. Initial pressure, exterior pressure and pickup calibration are unchanged.',
     tasks: [
-      num('What actual release speed just reaches the required volume ratio with the spacer? Give the boundary speed, before any allowance for speed scatter.',
+      {...num('What actual release speed just reaches the required volume ratio with the spacer? Give the boundary speed, before any allowance for speed scatter.',
         'Boundary speed','rad/s',26.777741963006612,.001,
         'Use the energy equality for one stroke. The probability requirement comes later when choosing a trigger.',[
           t('At a fixed ratio, both pressure-work terms scale with starting volume.',String.raw`W_2=24[(2^{0.4}-1)/0.4-0.5]=7.17047\ \mathrm J`),
@@ -78,7 +80,7 @@ export default {
         ],'The starting volume rose by 20%. The boundary speed scales by the square root of 1.20.',[
           [24.444622186985647,'That speed reaches the target with the original volume. More volume now moves through the same pressure ratio.'],
           [27.94091696300661,'This adds a percentile allowance to a single-stroke boundary. Save it for a minimum mean-speed calculation.'],
-        ]),
+        ]), unitWords:'v1'},
       num('With the spacer, what stopping ratio does the first-percentile release achieve at the 1.50 V setting?',
         'Revised stopping ratio','ratio',2.115723216158454,.00055,
         'Restore the open-circuit voltage, take the slow tail and bracket the work root using the new volume.',[
@@ -101,7 +103,7 @@ export default {
     defend: 'Identify a measurement that separates a pressure-model error from a release-speed error. State what would invalidate the new selection.',
     review: [
       t('I would specify 1.50 V. The lower setting has insufficient energy for the larger volume. The higher one has about 1.145 J above the target work at the modeled first percentile.'),
-      t('Record independent release speed and both face pressures against volume. Integrating the difference through half volume tests shaft work. If repeatable losses and measured compression work together exceed 8.316 J at that tail speed, the modeled coverage fails.'),
+      t('I would record release speed independently and both face pressures against volume. Integrate the pressure difference through half volume. If that work plus repeatable losses exceeds the wheel’s energy at the measured first percentile, the new setting falls short. The predicted energy there is about 8.316 J.'),
     ],
   },
   rubric: [
@@ -109,10 +111,10 @@ export default {
     'Did I integrate net piston pressure and show a sign-changing bracket on the physical compression branch?',
     'Did I distinguish a single-stroke energy boundary from the 99% trigger decision?',
   ],
-  extension: 'Suppose the linkage consumes another 0.80 J per completed half-volume stroke. If the trigger were continuously adjustable, find the boundary mean speed and input voltage with the spacer. Hold scatter fixed. Which of the two available settings would still qualify?',
+  extension: 'Suppose the linkage dissipates a total of 0.80 J by the time the gas reaches half its starting volume. Assume cumulative loss increases continuously with compression. With the spacer and unchanged scatter, find the minimum mean speed and loaded voltage for a continuously adjustable trigger. Which available settings still qualify?',
   extensionNotes: [
     t('The spacer gives an initial pressure–volume product of 24 J. Subtract the work supplied by the atmosphere, then add the linkage loss.',String.raw`W=24\left(\frac{2^{0.4}-1}{0.4}-0.5\right)+0.80\approx 7.97047\ \mathrm J`),
     t('At the lower percentile the flywheel must still carry this much energy. Equate 0.0100 times the squared speed to W and add the lower-tail allowance to get the boundary mean.',String.raw`\bar\omega_{\min}=\sqrt{W/0.0100}+2.32635(0.500)\approx29.3952\ \mathrm{rad/s}`),
-    t('The loaded pickup gives 0.0500 V per rad/s. It needs at least about 1.46976 V. Of the two settings, only 1.50 V clears the boundary. Check against the lower percentile of about 28.2320 rad/s at the boundary.'),
+    t('The loaded pickup gives 0.0500 V per rad/s. Use the unrounded mean in this expression. At 1.46976 V the wheel falls just short. At 1.46977 V it clears the target. Of the two available settings, only 1.50 V qualifies.',String.raw`V_{\min}=0.0500\left[\sqrt{W/0.0100}+2.32635(0.500)\right]\ \mathrm V\approx 1.469760203\ \mathrm V`),
   ],
 } satisfies DesignReview

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/solids/05'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Where does the extra twist enter a split shaft?',
   question:'A shaft and its coupling rotate more than expected at high torque. Does the extra compliance lie in the metal spans, at the coupling or in the support?',
   predict:'Predict the angular record along a uniform circular shaft under constant internal torque. Sketch how a concentrated compliant coupling would change that record.',

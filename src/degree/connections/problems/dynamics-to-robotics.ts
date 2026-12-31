@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/dynamics-to-robotics'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'dynamics', before:'06', to:'robotics', after:'06',
   title:'A sealant nozzle rides a horizontal slide',
   setup:'A rotary joint on a horizontal slide carries a rigid 0.30 m arm with a nozzle at the tip. The slide moves along +x for positive speed. The y axis points up and joint angle θ increases counterclockwise from +x. Treat the rates as instantaneous and ignore acceleration limits.',

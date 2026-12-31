@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/capstone1/04'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Can a full line queue hide behind spare bandwidth?',
   question:
     'The file writer can accept more lines than the scanner produces over a short trial. Will a 512,000 byte buffer preserve every row of a drawing when the writer grants access in bursts?',

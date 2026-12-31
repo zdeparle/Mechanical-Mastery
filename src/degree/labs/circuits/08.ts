@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/circuits/08'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Can one capacitor correct the current in two operating modes?',
   question:
     'A fixture has a high-load mode and an idle mode. The same parallel capacitor reduces the current in one and increases it in the other. Can a fixed capacitance meet both requirements?',

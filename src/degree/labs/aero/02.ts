@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/aero/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Do two display models produce the same drag coefficient?',
   question:'A classroom wind tunnel compares two geometrically similar scale models of a small display housing. The balance reads the housing and support together. Can the two sizes share a single drag curve after subtracting support drag?',
   predict:'Predict how speed and frontal area must change when the reference length doubles at matched Reynolds number. What happens to the product of dynamic pressure and area?',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/materials/13'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How many plies should face the long axis?',
   question:
     'A ten-ply panel must meet two in-plane stiffness requirements. Does any symmetric 0° and 90° layup meet both, and how closely do the held coupons follow a scalar prediction?',

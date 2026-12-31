@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc3/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Reconcile a coating map with the scale',
   question:
     'A scanner reports an ordinary average coating density on a widening strip. Does giving each scan station equal weight reproduce the mass measured over the actual coating area?',

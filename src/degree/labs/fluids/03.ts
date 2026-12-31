@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fluids/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Why did the floating platform become easier to tilt?',
   question:'A floating sensor platform keeps the same draft after a payload change. A simulated inclining test shows a different response. Does raising the payload account for all the change in initial stability?',
   predict:'Predict how raising a mass can change heel under the same transverse test moment while leaving the displaced volume unchanged.',

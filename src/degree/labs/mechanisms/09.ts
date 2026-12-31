@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechanisms/09'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which shaft cut governs a two-plane load?',
   question:'A release note combines the largest bending components from different stations and applies them to the smallest shaft diameter. Is its predicted stress representative of any actual section?',
   predict:'Before reading the profile, decide whether a section carrying the largest resultant bending moment must also have the highest surface stress when diameter changes along the shaft.',

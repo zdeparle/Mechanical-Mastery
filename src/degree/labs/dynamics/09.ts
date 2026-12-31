@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/dynamics/09'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can one offset drive explain both accelerometers?',
   question:'A free planar carrier is claimed to receive all transverse force through a single attachment. Two separated acceleration records can test the force line without measuring drive current.',
   predict:'Imagine opposite points on a rotating bar. Predict which acceleration contributions cancel when the two readings are averaged and which remain in their difference.',

@@ -1,4 +1,5 @@
 import type {Exercise} from '../types'
+import type {PairDrawings} from '../figures/Ink'
 
 export type Pair={
   from:string
@@ -9,6 +10,7 @@ export type Pair={
   setup:string
   compare:string
   reason:string
+  drawings?:PairDrawings
   recall:Exercise
   apply:Exercise
 }

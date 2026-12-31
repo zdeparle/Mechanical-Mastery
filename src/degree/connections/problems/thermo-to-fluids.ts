@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/thermo-to-fluids'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'thermo', before:'06', to:'fluids', after:'07',
   title:'Where is power lost in the wash loop?',
   setup:'A test loop circulates water at 2.00 L/s with density 1000 kg/m³. Treat each trial as steady. Use g = 9.81 m/s² and uniform velocity at every measurement section.',
-  compare:'Which measurements separate loss of mechanical power in the pipe from heat leaving the system?',
+  compare:'Which measurements distinguish heat transfer in the pump from mechanical energy loss in the pipe?',
   reason:'Use flow rate, pressure drop, elevation and speed for the pipe. Of the 96 W released by pressure, 39.24 W raises the water and 15 W speeds it up, leaving 41.76 W dissipated. In the pump trial, shaft power exceeds the enthalpy gain by 100 W. That difference leaves as heat.',
   recall:{
     kind:'number',

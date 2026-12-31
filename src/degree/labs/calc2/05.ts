@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/calc2/05'
 import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Can a finer contact mesh settle the edge load?',
   question:
     'A contact model predicts an ever higher pressure near one edge. Can it still predict the total normal force, and how much force is lost if the analysis discards a narrow strip?',

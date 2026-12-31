@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/diffeq/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Identify a hidden shift in an insulated-bar record',
   question:
     'The end-to-end temperature difference decays exactly as the diffusion model predicts. Does the same model account for the stored heat inferred from all three probes?',
@@ -94,7 +96,7 @@ export default {
         ],
         [
           'Reject insulation because the mean changes despite matching shape decay.',
-          'The reserved records retain the modal rates while their shared level declines.',
+          'The shared level falls despite matching modal decay. The insulated model with stable probes fails this check. The readings alone cannot distinguish heat loss from a drifting reference.',
         ],
         [
           'The declining level proves a specific defect at the left end.',

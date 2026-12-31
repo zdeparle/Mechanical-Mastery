@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/numerical-to-fea'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'numerical', before:'09', to:'fea', after:'04',
   title:'Loading a strip in a magnetic pull tester',
   setup:'A test strip spans 0.80 m between axial nodes L and R. Its magnetic drive can pull different parts of the strip in opposite directions. Take x from L toward R, with distributed axial force q positive to the right.',
-  compare:'Besides preserving total force, what must a pair of equivalent nodal loads reproduce?',
+  compare:'What changes when the test strip becomes an element in an axial model?',
   reason:'A finite element load must reproduce the work of the distributed force, which requires integrating the force against each available displacement shape.',
   recall:{
     kind:'number',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fluids/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a flowmeter predict the force on a splash plate?',
   question:'A horizontal water jet hits a plate that turns the flow sideways. A scale reports 10.88 N while a uniform-velocity estimate gives less. How much of the discrepancy follows from the inlet velocity profile?',
   predict:'Compare two equal areas carrying the same total flow as a uniform jet. Predict how speeding up one area and slowing the other affects the incoming momentum.',
@@ -65,7 +67,7 @@ export default {
   report:assignment('Distinguish nominal agreement from a guarantee',
     'Treat the ring model as exact apart from velocity rounding. Consider the scale reading exact for this comparison. Must every profile compatible with the rounded velocities meet the 0.20 N tolerance?',
     ['Find minimum and maximum possible plate force.', 'Compare both limits to the scale.', 'Recommend a refinement to the traverse.'],[
-      t('All recorded velocities are positive. Subtracting 0.05 m/s from each gives the smallest force and adding it gives the largest. The force is monotonic in each velocity here.'),
+      t('Use a closed rounding allowance of ±0.05 m/s for each positive speed. The plate force increases with every speed, so the all-low and all-high profiles bound the force. Even a reduction of 0.049 m/s in every ring gives about 10.602 N, outside the gate without any halfway rounding.'),
       t('The resulting range is about 10.599 to 10.942 N. The low end differs from 10.88 N by about 0.281 N. Nominal agreement does not guarantee compliance over the rounding interval.'),
       t('Record velocities more precisely and split the fast-changing outer rings. Measure the axial component of the departing sheet before interpreting a residual as scale bias.'),
     ]),

@@ -1,7 +1,9 @@
+import drawings from '../figures/term/08'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 8,
   title: 'Which passage should carry the scenery panels?',
   lead: 'A mobile base carries a broad scenery panel between two exhibition halls. The short passage is exposed to a headwind. The longer one is sheltered. Route a full campaign and explain what the qualification team still has to demonstrate.',
@@ -12,7 +14,7 @@ export default {
     {course:'capstone2', week:'10', method:'Distinguish a combined-load check from separate component trials.'},
   ],
   givens: [
-    'Compare two straight, level cruise segments. The exposed route is 60 m long. The bypass is 80 m long in air at rest relative to the halls. Both drive wheels roll forward without slip at 20.0 rad/s, radius 0.100 m. Ignore acceleration and turns outside the timed segment.',
+    'Compare two straight, level cruise segments. The exposed route is 60 m long. The bypass is 80 m long in air at rest relative to the halls. All wind speeds are measured relative to the halls. Both drive wheels roll forward without slip at 20.0 rad/s, radius 0.100 m. Ignore acceleration and turns outside the timed segment.',
     'Each loaded passage has 6.00 N total rolling resistance. Panel drag acts on the centerline. The drives share all resistance equally. Use air density 1.20 kg/m³ and a constant drag coefficient times frontal area of 0.500 m² over the stated speeds.',
     'Choose the faster route meeting every model limit. Each cruise must take at most 41.0 s and demand at most 2.60 N·m at each wheel. The probability that both drives last through 1000 loaded passages must be at least 99.00%.',
     'Use a fresh pair for each candidate campaign. No replacements occur during a campaign. Only loaded cruising accumulates drive wear. Returns use a separate carrier. Hold one wind condition for the whole campaign.',
@@ -62,7 +64,7 @@ export default {
     defend: 'State the route and the evidence that would make you withdraw it. Explain why a short successful run cannot establish the campaign result.',
     review: [
       t('I would try the exposed passage. It clears the timing limit by 11 s and its predicted pair survival exceeds 99.00%. A single good passage exercises only 60 m of a 60 km duty.'),
-      t('I would record left and right wheel torques together under the full panel and headwind. A sustained wheel demand above 1.50 N·m would move that drive to another life band and force a new survival calculation even below the torque ceiling.'),
+      t('I would record both wheel torques together under the full panel and headwind. Suppose they held at 1.51 and 1.01 N·m. Their sum agrees with the prediction, yet the first drive has crossed into a different life band. The pair would fall below 99.00% survival. I would withdraw the recommendation.',String.raw`100R_{\rm pair}=100\exp\left[-(60/500)^2-(60/1000)^2\right]\approx98.22`),
     ],
   },
   revision: {
@@ -119,6 +121,6 @@ export default {
   extensionNotes: [
     t('Each bypass drive covers 80 km in a campaign. Given no common fault, both must last. Multiply their two conditional survival probabilities, then multiply once by the chance the common supply survives.',String.raw`(1-p)\exp[-2(80/1600)^2]\ge 0.9900`),
     t('Solving gives p ≤ 1 − 0.99 exp(0.005), about 0.50376%. This is a campaign probability. There is one supply event shared by the drives. Applying its survival factor twice would count the same exposure twice.'),
-    t('With p set to zero the expression returns the two-drive result. A full 1% supply risk would consume the entire allowance before accounting for drive failures.'),
+    t('With no supply fault, survival returns to the two-drive prediction. A common-fault probability of 0.50376% still meets the target. At 0.50377% the overall probability has fallen just below 99.00%. Keep the unrounded bound for the decision.'),
   ],
 } satisfies DesignReview

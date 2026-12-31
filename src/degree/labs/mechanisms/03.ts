@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechanisms/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a slider trace recover a hidden rod length?',
   question:'A supplier reports crank angle and slider position but omits the position sensor’s zero. Can the geometry be inferred without assuming that zero is the shaft center?',
   predict:'Predict how a fixed reading offset affects total stroke and midpoint position. Decide whether a sinusoidal slider approximation could identify the connecting-rod length.',

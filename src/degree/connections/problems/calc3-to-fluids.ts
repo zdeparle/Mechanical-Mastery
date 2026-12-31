@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/calc3-to-fluids'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'calc3', before:'09', to:'fluids', after:'05',
   title:'How much air misses the oval outlet?',
   setup:'A drying hood has an elliptical outlet with semiaxes a = 60 mm and b = 25 mm. Write s = (x/a)² + (y/b)², from zero at the center to one at the rim. Normal velocity is positive out of the hood.',

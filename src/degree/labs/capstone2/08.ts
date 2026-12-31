@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/capstone2/08'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Do two outer tracks predict the middle of the field?',
   question:
     'Two repeat images of a drawing agree closely along its outer fiducial tracks. Can a translation and a small yaw account for the X errors across the full width?',

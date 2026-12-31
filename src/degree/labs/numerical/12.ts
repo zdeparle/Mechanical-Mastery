@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/numerical/12'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Why does a converged temperature field miss the wall heat rate?',
   question:
     'A verification run reproduces every nodal temperature exactly, yet its boundary heat rate fails acceptance. Which reporting formula can meet the requirement with the smallest tested grid?',

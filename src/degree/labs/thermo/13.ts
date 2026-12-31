@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/thermo/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Does subcooling improve the refrigerator at the wall socket?',
   question:'A proposed refrigerator exchanges heat between the high-pressure liquid line and the compressor suction line. Its supplier reports a better cycle coefficient of performance. Does the complete package meet both cooling and electrical requirements?',
   predict:'Both refrigerant lines pass through an insulated exchanger outside the refrigerated space. Trace one joule from the liquid into the suction vapor. Does it count as cooling removed from the space at that exchanger?',

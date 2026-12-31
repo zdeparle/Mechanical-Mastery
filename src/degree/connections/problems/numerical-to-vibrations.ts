@@ -1,15 +1,17 @@
+import drawings from '../../figures/connections/numerical-to-vibrations'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'numerical', before:'08', to:'vibrations', after:'13',
   title:'A diaphragm test rebuilds the driving force',
   setup:'An acoustic diaphragm sensor supplies three signed displacement samples at times −h, 0 and +h with h = 2.00 ms. Each reading can err by up to 0.20 μm in either direction. All sign combinations are possible. Treat timing and model parameters as exact and isolate sample error from truncation.',
-  compare:'Why might adding separate error bounds overstate the uncertainty in the inferred force?',
+  compare:'How could you test whether a proposed force error is attainable with one set of three readings?',
   reason:'The same center reading enters twice. Its inertial coefficient is −2m/h² = −100,000 N/m and its spring coefficient is +100,000 N/m. They cancel exactly. Adding separate worst cases would require the same measurement error to have opposite signs.',
   recall:{
     kind:'number',
     prompt:'A two-point centered difference estimates the velocity at time zero. What is the largest absolute error this estimate can acquire from displacement errors alone?',
-    label:'Velocity error bound', unit:'mm/s', value:0.1, abs:0.0005,
+    label:'Velocity error bound', unit:'mm/s', value:0.1, abs:0,
     slips:[
       {value:0.2, feedback:'The outer samples are two steps apart. Divide their possible error difference by the full elapsed time.'},
       {value:0.07071067811865477, feedback:'A root-sum-square calculation assumes a statistical model. The largest permitted difference occurs for opposite signs.'},
@@ -20,6 +22,11 @@ export default {
       {text:'Errors of +0.20 and −0.20 μm change the numerator by 0.40 μm.', math:'|\\delta \\widehat v_0|_{\\max}=0.40\\ \\mathrm{\\mu m}/(4.00\\ \\mathrm{ms})=0.100\\ \\mathrm{mm/s}'},
     ],
     check:'A common offset in both readings cancels. Opposite offsets reinforce each other.',
+    context:'specified limit',
+    limitFeedback:{
+      below:'Test your bound with the two outer readings in error by their full allowances in opposite directions.',
+      above:'This would need a larger difference between the two errors than the sensor allows. Recheck the time between the outer readings.',
+    },
   },
   apply:{
     kind:'choice',

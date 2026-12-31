@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/graphics/06'
 import {discrete,reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can these six bores and pins be released as interchangeable parts?',
   question:'A kit supplier proposes selecting one pin for each bore after inspection. Would a successful assembly of every kit also establish that a spare pin fits every bore?',
   predict:'Predict the two unfavorable pairings for minimum and maximum diametral clearance. Then consider which pairing should minimize the spread of clearances.',

@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/measure-to-machine'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'measure', before:'03', to:'machine', after:'13',
   title:'Verifying grip force on a carton sealer',
   setup:'A carton sealer uses two load cells under one jaw. Their force readings add to the jaw force. A shared electronic reference can shift both readings in the same direction. The operating requirement concerns the force delivered to the carton during motion.',

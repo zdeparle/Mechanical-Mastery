@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/heat/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a mid-depth probe clear a hot core?',
   question:'A cooling plate has a sensor midway from center to face. It reports a temperature below the process limit before the center does. Can the two traces reveal how long to wait?',
   predict:'Predict which part of a temperature profile decays faster under diffusion, a broad central hump or a shorter-wavelength variation. Would a single exponential fitted to early center data capture both?',

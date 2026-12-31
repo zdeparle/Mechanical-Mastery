@@ -1,7 +1,9 @@
+import drawings from '../figures/term/02'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 2,
   title: 'Which end of the tray goes on the right?',
   lead: 'A mineral sample tray rocks on a central pivot. Its two ends look alike, but the cable pulls to one side. Use a pair of chemical records to decide how to mount it.',
@@ -13,7 +15,7 @@ export default {
   ],
   givens: [
     'In this simulated assay, a horizontal tray is 1.00 m long and 0.50 m wide. Its transverse pivot bisects the length. The empty tray balances. A cable fixed to the base adds −0.200 N·m, regardless of orientation. Positive moment lowers the right end.',
-    'Coordinates u and v run from 0 to 1 along length and width. The marked end is u = 1. When it faces right, increasing u points right. The areal loading of calcium ions has the form below with constant a and b. A complete assay gives 4.00 mol of calcium. A second record isolates the marked half, u ≥ 0.5.',
+    'Coordinates u and v run from 0 to 1 along length and width. In a plan view with the marked end (u = 1) at the top, v increases from left to right. Both axes turn with the tray. When the mark faces right, u increases to the right. The areal calcium loading has the form below with constant a and b. A complete assay gives 4.00 mol of calcium. A second record isolates the marked half, u ≥ 0.5.',
     'Carbonate ions are in excess everywhere. Assume complete local precipitation. Only dry calcium carbonate remains, exactly where it forms. Use molar masses Ca 40, C 12 and O 16 g/mol.',
     'Use g = 9.81 m/s². At the level position, the magnitude of the combined moment of cable and deposit must be at most 0.050 N·m. Mount the marked end on the left or the right.',
   ],
@@ -32,10 +34,10 @@ export default {
         ]),
       decide('A second laboratory offers one additional measurement. Which can replace the marked-half record and still identify both a and b?',[
         ['Repeat the dry mass on an independent calibrated scale.','The dry mass rescales the same whole-tray integral. It improves a total without measuring a second spatial combination.'],
-        ['Measure the calcium inventory over the unmarked half.','Subtract the unmarked inventory from the known total to recover the marked inventory. The two region weights on b are different.'],
+        ['Measure the calcium inventory over the unmarked half.','Subtract the unmarked inventory from the total to recover the marked inventory. Per unit area, the unmarked half and the whole tray weight the gradient differently.'],
         ['Measure the carbonate consumed over the complete tray.','The one-to-one mole balance makes total carbonate consumption another reading of total calcium.'],
       ],1,'Write each observation as a row acting on (a,b). Which row changes the relative weights?',[
-        t('The mean of uv over the whole tray is 1/4. On the unmarked half it is 1/8. Including the physical areas gives two independent rows.',String.raw`\begin{bmatrix}N\\N_L\end{bmatrix}=\begin{bmatrix}1/2&1/8\\1/4&1/32\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}`),
+        t('The mean of uv is 1/4 over the whole tray and 1/8 over the unmarked half. Multiply each region’s average loading by its area to find its inventory.',String.raw`\begin{bmatrix}N\\N_{u<1/2}\end{bmatrix}=\begin{bmatrix}1/2&1/8\\1/4&1/32\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}`),
         t('The determinant is −1/64 in the chosen units. A second total would give a multiple of the first row and a zero determinant.'),
       ],'Repeating the same integral with a better instrument cannot recover the missing spatial information.'),
       num('How far is the dry deposit’s center of mass from the pivot along the length? Use a positive sign toward the marked end.',
@@ -66,7 +68,7 @@ export default {
   revision: {
     brief: 'For a new tray from the same process, the marked-half assay reads 1.75 mol. The full assay still gives 4.00 mol.',
     tasks: [
-      num('The laboratory can test the corner u ≥ 0.5 and v ≥ 0.5 independently. What calcium inventory does the revised model predict in that corner?',
+      {...num('The laboratory can test the corner u ≥ 0.5 and v ≥ 0.5 independently. What calcium inventory does the revised model predict in that corner?',
         'Corner inventory','mol',.6875,.0006,
         'Recover the new field from both area averages. Over a rectangle the mean of uv factors into the two coordinate means.',[
           t('Divide the two inventories by their respective areas. The slope now has the opposite sign.',String.raw`a+b/4=8,\qquad a+3b/8=7\quad\Longrightarrow\quad a=10,\ b=-8`),
@@ -74,7 +76,7 @@ export default {
         ],'The smallest loading is still positive at the marked corner, where n = 2 mol/m².',[
           [.875,'This divides the marked half evenly across the width. The uv term also changes across that width.'],
           [1,'A quarter of total inventory would fit a uniform tray. The half assay rules that out.'],
-        ]),
+        ]), unitWords:'v1'},
       num('A technician mounts the new tray with its marked end on the right. Find the signed combined moment about the central pivot.',
         'Combined moment','N·m',-.3635,.00012,
         'Use the direction of increasing u to sign the first moment. Add the cable couple in the room frame.',[
@@ -85,7 +87,7 @@ export default {
           [-.0365,'That residual belongs to the opposite orientation of this new tray.'],
         ]),
       decide('Which mounting instruction belongs on the new tray’s record?',[
-        ['Place the mark left, so the denser unmarked half lowers the right.','The unmarked half now carries 2.25 mol. On the right it gives the needed positive moment.'],
+        ['Place the mark left, so the denser unmarked half lowers the right.','With the mark left, the deposit’s center lies to the right of the pivot. Its moment opposes the cable, leaving a residual of −0.0365 N·m.'],
         ['Place the mark right, keeping the original cable reference.','This keeps the new lighter half on the right. The cable and the deposit then reinforce each other.'],
         ['Reject both orientations, since the load gradient changed sign.','The changed gradient reverses the offset. Rotating the tray half a turn in its own plane restores the needed direction.'],
       ],0,'Carry the paint mark with the tray and leave the cable attached to the base.',[

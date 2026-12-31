@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/solids-to-mechanisms'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'solids', before:'08', to:'mechanisms', after:'09',
   title:'Alignment of an overhung label cutter',
   setup:'A cutter shaft is carried by radial bearings A and B, 300 mm apart. Both allow rotation and can react vertically in either direction. The blade center C is 100 mm beyond B. Use a uniform Euler–Bernoulli beam with EI = 3000 N·m², positive displacement upward and positive slope rising to the right. The only applied load is a downward radial force at C.',

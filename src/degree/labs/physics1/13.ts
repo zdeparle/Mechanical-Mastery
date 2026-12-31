@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/physics1/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can pulse timing separate tension from line density?',
   question:'A pulse crosses a stretched line with an unknown trigger lag. A second record adds a known mass per unit length. Can the pair identify both original line density and tension?',
   predict:'Predict which feature of a time-versus-distance record changes with trigger lag and which changes when the line becomes heavier at the same tension.',

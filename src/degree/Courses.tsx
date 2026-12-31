@@ -36,11 +36,11 @@ import {fieldNotes} from './field'
 import {FieldLink} from './field/Launch'
 import {PaperSet} from './PaperSet'
 import {TermLaunch} from './termReview/Launch'
-import {TermPlan} from './TermPlan'
 import {derivations,deriveAt} from './derivations'
 import {formulaPath} from './algebra/record'
 import './course.css'
 import './books/volumes.css'
+import './connections/pair.css'
 
 import {recallPath} from './recall/record'
 const FieldNotes=lazy(()=>import('./field/FieldNotes'))
@@ -50,6 +50,7 @@ const StudySheet=lazy(()=>import('./review/Review'))
 const RecordPage=lazy(()=>import('./record/Record'))
 const StudyPlan=lazy(()=>import('./advising/StudyPlan'))
 const Notebook=lazy(()=>import('./project/Notebook'))
+const TermPlan=lazy(()=>import('./TermPlan').then(m=>({default:m.TermPlan})))
 const PairReader=lazy(()=>import('./connections/PairReader'))
 const Readiness=lazy(()=>import('./entry/Readiness'))
 const Extended=lazy(()=>import('./cases/Extended'))
@@ -335,7 +336,7 @@ export function Courses({id,mode}:{id:string,mode:string}){
   if(field&&c)return <Suspense fallback={<Loader label="Opening field notes…"/>}><FieldNotes key={field.course} live={field}/></Suspense>
   if(design)return <Suspense fallback={<Loader label="Opening the design review…"/>}><TermDesign key={design.term} live={design}/></Suspense>
   if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>
-  if(timetable)return <TermPlan term={term} week={week}/>
+  if(timetable)return <Suspense fallback={<Loader label="Opening the weekly timetable…"/>}><TermPlan term={term} week={week}/></Suspense>
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
   if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>

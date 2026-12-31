@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/graphics/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
-  title:'A tilting fixture and an eighty-micrometer step',
+  drawing,
+  title:'A recessed pad on a tilting fixture',
   question:'An optical inspection estimates the height of a recessed pad relative to adjacent lands. Can a three-point reading remove fixture tilt without claiming the entire surface is flat?',
   predict:'Sketch a line through two points at equal distances from the center. Predict how its midpoint height changes when the fixture translates and when it tilts about that midpoint.',
   context:[

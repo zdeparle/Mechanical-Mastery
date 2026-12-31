@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/chemistry-to-materials'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'chemistry', before:'09', to:'materials', after:'05',
   title:'A diffusion window in a vapor sensor',
   setup:'A dense membrane separates a chamber from a sensor. A dilute tracer diffuses through it. Within 500 to 625 K, tests support a single Arrhenius law with constant prefactor and activation temperature Q/R = 4000 K. The diffusivity at 500 K is 1.20 × 10⁻⁹ m²/s.',
@@ -23,7 +25,7 @@ export default {
   },
   apply:{
     kind:'number',
-    prompt:'At 625 K the membrane is 0.80 mm thick with exposed area 2.40 cm². Tracer concentrations just inside the chamber and sensor faces are held at 18 and 8 mol/m³ respectively. How many mmol reach the sensor in one hour of steady one-dimensional diffusion? Take D uniform and neglect reaction and edge losses.',
+    prompt:'At 625 K the membrane is 0.80 mm thick with exposed area 2.40 cm². Within the membrane, tracer concentrations at the chamber and sensor faces are held at 18 and 8 mol/m³ respectively. How many mmol reach the sensor in one hour of steady one-dimensional diffusion? Take D uniform and neglect reaction and edge losses.',
     label:'Tracer amount', unit:'mmol', value:0.06419130022016066, abs:0.00004,
     slips:[
       {value:0.01296, feedback:'This amount follows from keeping D at its 500 K value. Use the temperature of this run.'},

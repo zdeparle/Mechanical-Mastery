@@ -13,7 +13,10 @@ import {Checkpoint,Steps} from '../WeekReader'
 import {PrintBlank,PaperProblems} from '../Worksheet'
 import {Observations,TableTools} from './Table'
 import {FieldLink} from '../field/Launch'
-import {labKey,labUrl} from './record'
+import {labKey,labUrl,type Selection} from './record'
+import {labReport,forecastText} from './report'
+import {Diagram} from '../figures/Ink'
+import {AssignedReading} from '../entry/Question'
 import {viewAt, type Trial,type Forecast} from './sequence'
 import type {Investigation,InvestigationEntry} from './types'
 import './lab.css'
@@ -22,8 +25,6 @@ type Props={row:InvestigationEntry,lab:Investigation}
 type TrialState=ReturnType<typeof viewAt>
 type History={replies:(Forecast|undefined)[],earlier:boolean}
 const answer=(index:number):1|2=>index===0?1:2
-const label=(f:Forecast|undefined)=>f?.text.trim()?f.text:f?'Opened without a written forecast.':'These results were already available in your earlier visit.'
-const formatTrial=(t:Trial,f:Forecast|undefined)=>[t.label,t.prompt,label(f),...(t.text?[t.text]:[]),'']
 
 function LabPaper({row,lab,view}:Props&{view:TrialState}){
   const trial=view.pending[0]
@@ -32,7 +33,9 @@ function LabPaper({row,lab,view}:Props&{view:TrialState}){
     <div className="study-print-line"><strong>Mechanical Mastery</strong><span>Investigation / Term {course.term} / Week {row.week}</span></div>
     <p className="study-print-course">{course.title}</p><h1>{row.title}</h1>
     <p>{lab.question}</p>
-    <section><h2>Before you look</h2><p>{lab.predict}</p><div className="study-print-lines" aria-hidden="true"><i/><i/></div></section>
+    <section><h2>Before you look</h2><p>{lab.predict}</p>
+      <Diagram print item={lab.drawing} folio="Fig. 1"/>
+      <div className="study-print-lines" aria-hidden="true"><i/><i/></div></section>
     <section><h2>Model and assumptions</h2>
       {lab.context.map((step,i)=><div key={i}>
         <p>{step.text}</p>{step.math&&<Equation value={step.math}/>}
@@ -94,16 +97,10 @@ function LabReport({row,lab,view,replies}:Props&{view:TrialState}&History){
   const db=useVault()
   const prediction=db.get<string>(labKey(row,'prediction'))
   function download(){
-    const lines=[findCourse(row.course)!.title+' · Week '+row.week,row.title,
-      'Synthetic data · Mechanical Mastery · '+labUrl(row),'',lab.question,'',lab.predict,prediction||'','']
-    for(const [i,t] of view.seen.entries())lines.push(...formatTrial(t,replies[i]))
-    for(const [i,q] of lab.tasks.entries()){
-      const a=practiceWork(db,labKey(row,`q${i+1}`))?.entry
-      const text=a&&q.kind==='choice'?q.options[Number(a)]?.text:a
-      lines.push(String(i+1)+'. '+q.prompt,q.kind==='number'?q.label+(q.unit?' ('+q.unit+')':''):'Decision',text??'','')
-    }
-    lines.push(lab.report.title,lab.report.brief,...lab.report.deliverables,'',report)
-    const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}))
+    const answers=lab.tasks.map((_,i)=>practiceWork(db,labKey(row,`q${i+1}`))?.entry)
+    const selection=db.get<Selection>(labKey(row,'analysis'))
+    const body=labReport(row,lab,view,{prediction,replies,answers,report,selection})
+    const url=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}))
     const a=document.createElement('a')
     a.download='my-report-'+row.course+'-'+row.week+'.txt'
     a.href=url
@@ -119,7 +116,7 @@ function LabReport({row,lab,view,replies}:Props&{view:TrialState}&History){
     <div className="field"><label htmlFor="lab-report">Your report</label>
       <textarea id="lab-report" rows={8} maxLength={12000} value={report} onChange={e=>save(e.target.value)}/>
     </div>
-    <small>Your work is saved as you type. The text file includes your predictions, current answers and report. It contains no answer key.</small>
+    <small>Your work saves as you type. Download a text copy of your predictions, answers and report with the assumptions, observations and any rows you selected. The solutions stay here.</small>
     <div className="actions">
       <button type="button" className="link" onClick={download}><Download size={16} aria-hidden/> Download my report</button>
       <button type="button" className="link" aria-expanded={review} onClick={()=>{if(!review)mark(true);show(!review)}}>{review?'Hide report review':'Review my reasoning'}</button>
@@ -168,7 +165,7 @@ function Comparisons({row,view,replies,earlier}:History&{row:InvestigationEntry,
       <Tag>Comparison {i+1} / {view.trials.length}</Tag><h3>{t.label}</h3>
       <p>{t.prompt}</p>
       {replies[i]?.text.trim()&&<small>Your forecast</small>}
-      <p className="inkline lab-entry">{label(replies[i])}</p>
+      <p className="inkline lab-entry">{forecastText(replies[i])}</p>
       {t.text&&<p>{t.text}</p>}
       {!!t.cells.length&&<div className="stack-tight">
         <strong>New readings</strong>
@@ -225,6 +222,7 @@ function LabReader({row,lab}:Props){
         <section className="stack head-rule" id="prediction">
           <h2>{visible?'Your prediction':'Before you look'}</h2>
           <p>{lab.predict}</p>
+          <Diagram item={lab.drawing} folio="Fig. 1"/>
           {visible?(prediction.trim()?<p className="inkline lab-entry">{prediction}</p>:<small>You opened the record without a written prediction.</small>):<>
             <div className="field"><label htmlFor="lab-prediction">Initial prediction (optional)</label><textarea id="lab-prediction" rows={3} maxLength={2400} value={prediction} onChange={e=>save(e.target.value)}/></div>
             <div className="lab-open"><button className="primary" type="button" onClick={()=>{open(true);go(labUrl(row)+'#model')}}>Open the record <ArrowRight size={18}/></button><small>Opening the data saves your prediction as written. You can explain any changes in your report.</small></div>
@@ -258,6 +256,7 @@ function LabReader({row,lab}:Props){
             </section>}
           <section className="stack head-rule" id="readings">
             <h2>Further reading</h2>
+            {view.reportReady&&<AssignedReading url={href(row.course,row.week)}/>}
             {lab.readings.map(r=><div key={r.url} className="stack-tight">
               <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title} <ArrowUpRight size={16}/></a><p>{r.lookFor}</p>
             </div>)}

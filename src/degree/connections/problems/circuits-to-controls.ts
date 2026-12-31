@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/circuits-to-controls'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'circuits', before:'09', to:'controls', after:'07',
   title:'A pottery wheel filters its speed signal',
   setup:'The speed sensor drives a series resistor and a grounded 8.0 μF capacitor through an ideal voltage source. An ideal buffer reads the capacitor voltage. Use sinusoidal steady state and phases measured relative to the input.',
-  compare:'What does the filter take away from the controller at crossover?',
+  compare:'How is the phase of the sensor voltage related to the loop’s phase margin?',
   reason:'The filter adds phase lag at crossover. That leaves less phase margin for the rest of the loop.',
   recall:{
     kind:'number',

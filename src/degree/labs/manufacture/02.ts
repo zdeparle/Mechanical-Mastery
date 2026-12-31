@@ -63,7 +63,7 @@ export default {
     'A junction has modulus 2 cm in finish 1. Its feeder has modulus 2.2 cm in finish 2. Require the feeder to remain liquid at least 10 percent longer than the junction, measured from local filling. Use only the fitted synthetic model.',
     ['Check both post-fill times.', 'Compute the minimum feeder modulus for the stated timing rule.', 'Name two independent conditions still required for feeding.'],[
       t('The junction freezes in 160 s. The feeder estimate is 32 times 2.2 squared, or 154.88 s. It freezes earlier despite having greater modulus.'),
-      t('The feeder needs at least 176 s. The minimum modulus is the square root of 176 divided by 32, or about 2.3453 cm.'),
+      t('The feeder needs at least 176 s. Its minimum modulus is √(176/32) ≈ 2.345208 cm. At four decimal places, 2.3452 cm gives only 175.99882 s. Use 2.3453 cm to reach 176.01383 s.'),
       t('Verify usable feed volume and the duration of an open connection to the last region. Neither condition is determined by the two reservoir times.'),
     ]),
   readings:[

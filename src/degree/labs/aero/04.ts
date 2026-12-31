@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/aero/04'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Where should a tunnel speed probe sit near a support?',
   question:'A round post in a classroom tunnel disturbs the speed seen by a nearby probe. An ideal flow model predicts identical readings ahead of the post and behind it. Which measurements can that model correct?',
   predict:'Predict the signs of the speed disturbances directly upstream and directly to one side of a circular obstacle. Should the upstream and downstream readings agree if a wake forms?',

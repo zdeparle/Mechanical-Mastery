@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/machine/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did a spring turn leave the active stack?',
   question:'A designer extrapolates the first few spring readings to size the drive for the full stroke. Can one spring rate explain the load record, or is there evidence of a change in active turns?',
   predict:'Predict what happens to spring rate if a closely wound turn touches its neighbor and stops contributing elastic travel. Would the spring force itself jump at first contact?',

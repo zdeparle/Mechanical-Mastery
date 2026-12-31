@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/heat-to-capstone1'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'heat', before:'05', to:'capstone1', after:'10',
   title:'Heat buildup in an optical label reader',
   setup:'An optical reader uses a pulsed light source on a small backing plate. Treat the plate as a single thermal mass with heat capacity 18 J/K. During each test the ambient temperature and the conductance from plate to ambient are constant. Ignore other heat paths.',

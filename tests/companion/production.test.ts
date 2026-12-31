@@ -2,11 +2,23 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {captions,ids,inputs,metadata,productionFiles,proofMetadata,readJson,screenplay} from '../../media/production'
 import {checkNarration} from '../../media/checks'
+import {createCanvas} from '@napi-rs/canvas'
+import {header,type Pen} from '../../media/art/pen'
 import {checkClaims} from '../../media/art/general'
 import {ask,diagram,fractionAtCut,type Episode,type Timeline} from '../../media/storyboard'
 import type {Film,Manuscript} from '../../media/types'
 import {readEdition} from '../../src/views/companionState'
 import {loadRig} from '../../src/rigs'
+
+test('typesetting a measurement preserves the case of each SI symbol',()=>{
+  const c=createCanvas(1280,720).getContext('2d') as unknown as Pen
+  const ink:string[]=[]
+  c.fillText=(s:string)=>{ink.push(s)}
+  for(const text of ['On edge   /   10 × 40 mm','Same 25 N·m moment   /   Common scales','Time marks every 0.10 s']){
+    header(c,text,'Compare the markings')
+    assert.equal(ink.at(-2),text)
+  }
+})
 
 /** Deliberately artificial in-memory clock. Never use it as a recording length. */
 function fixture(){

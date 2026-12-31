@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/capstone1-to-capstone2'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'capstone1', before:'02', to:'capstone2', after:'08',
   title:'A jig places raised marks on a tactile ruler',
   setup:'A teaching jig locates raised graduation marks along a ruler. In each test, a measured coordinate equals the true coordinate plus one common zero offset bounded by ±0.040 mm and a reading-specific error bounded by ±0.010 mm. The same zero offset holds through all reseatings in that test. The individual errors can take any allowed combination.',
-  compare:'Which measurement error can cancel in the spacing check and still affect absolute position?',
+  compare:'Why does a single instrument specification lead to different checks for a spacing and a position?',
   reason:'The common zero shift of up to 0.040 mm moves all readings together. It cancels from spacing and range, but the measured position of one mark can still be off by that full amount. Two reading-specific errors can enlarge a difference by 0.020 mm.',
   recall:{
     kind:'number',

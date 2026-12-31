@@ -6,6 +6,9 @@ import {useMedia,useSaved,useVault} from '../../core/vault'
 import {Equation} from '../../ui/formula'
 import {findCourse,href} from '../catalog'
 import {termUrl} from '../term'
+import {Diagram} from '../figures/Ink'
+import {Measured} from '../Measured'
+import {ReviewBooks} from './ReviewBooks'
 import {Steps} from '../WeekReader'
 import {PaperProblems,PrintBlank} from '../Worksheet'
 import {Attempt,Review} from '../cases/Extended'
@@ -23,14 +26,14 @@ function useWork(row:ReviewRow,part:Phase,stage:Round){
 
 function Givens({p}:{p:DesignReview}){
   return <div className="stack-tight model-terms">
-    {p.givens.map(g=><p key={g}>{g}</p>)}
+    {p.givens.map(g=><p key={g}><Measured text={g}/></p>)}
     {p.model&&<Equation value={p.model}/>}
   </div>
 }
 function Brief({s}:{s:Round}){
-  return <div className="stack-tight case-brief"><p>{s.brief}</p>{s.math&&<Equation value={s.math}/>}</div>
+  return <div className="stack-tight case-brief"><p><Measured text={s.brief}/></p>{s.math&&<Equation value={s.math}/>}</div>
 }
-function Sheet({p,part}:{p:DesignReview,part:Phase}){
+function Sheet({p,part,edition}:{p:DesignReview,part:Phase,edition:string}){
   const stage=p[part]
   return <article className="study-print case-paper term-paper">
     <div className="study-print-line"><strong>Mechanical Mastery</strong><span>Term {p.term} / Design review {part==='first'?'A':'B'}</span></div>
@@ -40,11 +43,12 @@ function Sheet({p,part}:{p:DesignReview,part:Phase}){
       {part==='revision'&&<><h2>Original conditions</h2><Brief s={p.first}/></>}
       <h2>{part==='first'?'A. First recommendation':'B. Changed conditions'}</h2>
       <Brief s={stage}/>
+      <Diagram print item={p.drawings?.[part==='first'?'a':'b']} folio={part==='first'?'Fig. A':'Fig. B'}/>
     </section>
     <PaperProblems tasks={stage.tasks} prefix={part==='first'?'A':'B'}/>
     <section><h2>Defend your recommendation</h2><p>{stage.defend}</p>
       <div className="study-print-lines" aria-hidden="true">{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
-      <p className="study-print-return">Term {p.term} · Part {part==='first'?'A':'B'} · {reviewUrl(p.term)}</p>
+      <p className="study-print-return">Term {p.term} · Part {part==='first'?'A':'B'} · {reviewUrl(p.term)}?edition={edition}</p>
     </section>
   </article>
 }
@@ -81,7 +85,8 @@ function Reader({p,live,row}:{p:DesignReview,live:Publication,row:ReviewRow}){
       {showB&&<Link href="#transfer">B · Changed conditions</Link>}
       {both&&<><Link href="#comparison">Compare recommendations</Link>
         <Link href="#rubric">Writing checklist</Link>
-        <Link href="#extension">One more change</Link></>}
+        <Link href="#extension">One more change</Link>
+        <Link href="#review-books">Textbook sections</Link></>}
     </nav>
     <nav aria-label="Methods in this review" className="stack head-rule">
       <span className="mini">Methods to draw on</span>
@@ -112,12 +117,12 @@ function Reader({p,live,row}:{p:DesignReview,live:Publication,row:ReviewRow}){
       {!!others.length&&<div className="inkline stack-tight">
         <b>{row===live?'Current edition':'Your earlier edition'}</b>
         <p>Each edition keeps its own conditions, choices and answers.</p>
-        {others.map((o,i)=><Link href={o.path} key={o.path}>{o.row===live?'Open current edition':'Open earlier copy '+(i+1)}</Link>)}
+        {others.map((o,i)=><Link href={reviewUrl(p.term)+'?edition='+o.row.edition} key={o.path}>{o.row===live?'Open current edition':'Open earlier copy '+(i+1)}</Link>)}
       </div>}
       <div className="actions">
         <Link href={both?'#comparison':showB?'#transfer':'#A1'}>{both?'Compare decisions':showB?'Go to part B':'Go to questions'}</Link>
-        <PrintBlank label="Print blank part A"><Sheet p={p} part="first"/></PrintBlank>
-        {showB&&<PrintBlank label="Print blank part B"><Sheet p={p} part="revision"/></PrintBlank>}
+        <PrintBlank label="Print blank part A"><Sheet p={p} edition={row.edition} part="first"/></PrintBlank>
+        {showB&&<PrintBlank label="Print blank part B"><Sheet p={p} edition={row.edition} part="revision"/></PrintBlank>}
         <button className="link" type="button" onClick={download}><Download size={16} aria-hidden/>Download my work</button>
       </div>
     </header>
@@ -131,6 +136,7 @@ function Reader({p,live,row}:{p:DesignReview,live:Publication,row:ReviewRow}){
         <section className="stack head-rule" id="main">
           <h2><em>A.</em> First recommendation</h2>
           <Brief s={p.first}/>
+          <Diagram item={p.drawings?.a} folio="Fig. A"/>
           <div className="case-plan stack-tight" id="plan">
             <h3>Before calculating</h3>
             <label className="field">Which limit do you expect to decide the outcome? (optional)
@@ -142,6 +148,7 @@ function Reader({p,live,row}:{p:DesignReview,live:Publication,row:ReviewRow}){
         <Attempt argumentRequired part="main" stage={p.first} work={a} save={saveA} priorHelp={helpedA} familiar={oldHelp}/>
         {showB&&<section id="transfer" className="head-rule flow">
           <h2><em>B.</em> Changed conditions</h2><Brief s={p.revision}/>
+          <Diagram item={p.drawings?.b} folio="Fig. B"/>
           <Fold title="Read the original conditions"><Givens p={p}/><Brief s={p.first}/></Fold>
           <Fold title="Your first recommendation"><Original stage={p.first} work={a}/></Fold>
           <Attempt argumentRequired part="transfer" stage={p.revision} work={b} save={saveB}
@@ -160,12 +167,13 @@ function Reader({p,live,row}:{p:DesignReview,live:Publication,row:ReviewRow}){
           <Review problem={p} work={review} save={saveReview}/>
           <section className="head-rule stack" id="extension">
             <Tag>Further study / Ungraded</Tag>
-            <h2>One more change</h2><p id="extension-question">{p.extension}</p>
+            <h2>One more change</h2><p id="extension-question"><Measured text={p.extension}/></p>
             <label className="field">Your reasoning
               <textarea rows={4} value={notes} maxLength={2400} aria-describedby="extension-question" onChange={e=>edit(e.target.value)}/>
             </label>
             <Fold title="Check your reasoning"><Steps rows={p.extensionNotes}/></Fold>
           </section>
+          <ReviewBooks subjects={p.subjects}/>
         </>}
         <nav className="actions head-rule" aria-label="After this review">
           <Link href={termUrl(p.term,14)}>Term {p.term} exams</Link>
@@ -176,10 +184,16 @@ function Reader({p,live,row}:{p:DesignReview,live:Publication,row:ReviewRow}){
   </article>
 }
 export default function DesignPage({live}:{live:Publication}){
-  const {active:{row}}=history(useVault(),live,useRoute().query.get('edition'))
+  const requested=useRoute().query.get('edition')
+  const {active:{row}}=history(useVault(),live,requested)
   const Article=useMemo(()=>lazy(async()=>{
     const p=await row.read()
     return {default:()=> <Reader p={p} live={live} row={row}/>}
   }),[row,live])
+  if(requested!==null&&row.edition!==requested)return <article className="page stack">
+    <h1>Edition unavailable</h1>
+    <p>This link names a version of the design review that isn’t in this copy of the course. Your saved answers are unchanged.</p>
+    <Link href={reviewUrl(live.term)+'?edition='+live.edition}>Open the current review</Link>
+  </article>
   return <Suspense fallback={<Loader label="Opening the design review…"/>}><Article/></Suspense>
 }

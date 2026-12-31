@@ -1,7 +1,9 @@
+import drawings from '../figures/term/05'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 5,
   title: 'Which gear pair keeps the dye dose in range?',
   lead: 'A printing line returns some liquid through a narrow clearance. A pump that meters correctly on the shop’s reference sample may underfill with the next cover. Select one drive for every cover the inspection station accepts.',
@@ -15,7 +17,7 @@ export default {
     'The simulation holds the motor at 1500 rpm. Two interchangeable drive modules use a 20- or 26-tooth pinion on the motor and a 30-tooth gear on the pump. Each module has its own matching center distance. Both turn the pump in the delivery direction.',
     'Each pump revolution moves 1.00 cm³ before leakage. The only return path is a straight fixed slot of width 60.0 mm, length 10.0 mm and uniform height h. The outlet pressure exceeds the inlet pressure by Δp.',
     'Treat the liquid as Newtonian with viscosity 0.0100 Pa·s and density 900 kg/m³. Assume steady developed laminar flow, no slip and negligible side effects. The model review requires a slot Reynolds number below 50, based on mean leakage speed and approximate hydraulic diameter 2h.',
-    'The shop seats every cover on the pump datum and checks the assembled gap. Accept readings from 99 to 101 μm inclusive. The absolute error of each assembled gap reading is at most 1 μm. Treat this as a bound with either sign.',
+    'The shop seats each cover on the pump datum and checks the assembled gap. Accept indications from 99 to 101 μm inclusive. Each reading can differ from the true gap by up to 1 μm in either direction. Allow every combination of reading and error within those bounds.',
     'Delivery to the line must lie between 0.660 and 0.740 L/min inclusive on every accepted assembly. Do not sort or adjust covers after inspection. In the slot law, y is distance across the gap and L is slot length.',
   ],
   model: String.raw`u(y)=\frac{\Delta p}{2\mu L}y(h-y),\qquad 0\le y\le h`,
@@ -30,7 +32,10 @@ export default {
         ],'The gauge checks the assembled gap directly. Its one error bound already covers the complete reading.',[
           [101,'A gauge reading 1 μm low can still pass a larger gap.'],
           [103,'This assigns one error to each face. One assembled reading has one error allowance.'],
-        ]),context:'length limit'},
+        ]),context:'length limit', unitWords:'v1', limitFeedback: {
+        below:'That bound excludes some possible covers. Try pairing the highest permitted indication with a gauge that reads low.',
+        above:'That gap would require the instrument to read too far below the true value. Check how the assembled gap is measured.',
+      }},
       num('For the 20-tooth module, what volume per minute does the pump displace before any liquid returns?',
         'Displaced flow','L/min',1,.0001,
         'The same number of teeth passes through the mesh each minute. Use the driven speed to count displacements.',[
@@ -40,8 +45,8 @@ export default {
           [2.25,'The driven gear has more teeth. Dividing its tooth count by the pinion count reverses the speed ratio.'],
           [1.5,'This uses the motor speed on the pump shaft. The two shafts turn at different speeds.'],
         ]),
-      num('Find the smallest delivery to the line with the 20-tooth module over all accepted assemblies.',
-        'Minimum delivery','L/min',.6816376,.00012,
+      {...num('For the 20-tooth module, what is the exact minimum delivery to the line over all accepted assemblies?',
+        'Minimum delivery','L/min',.6816376,0,
         'Integrate the slot velocity over height and width. The highest return rate leaves the least for printing.',[
           t('With slot width b, the leakage is proportional to the cube of the gap.',String.raw`Q_\ell=b\int_0^h u(y)\,dy=\frac{b\Delta p\,h^3}{12\mu L}`),
           t('A reading of 101 μm can hide 102 μm. Use metres and pascals, then multiply m³/s by 60 000 for L/min.',String.raw`Q_\ell=\frac{0.060(10^5)(102\times10^{-6})^3}{12(0.010)(0.010)}=5.30604\times10^{-6}\ \mathrm{m^3/s}`),
@@ -49,7 +54,10 @@ export default {
         ],'A 2% increase in gap above 100 μm raises leakage by more than 6%.',[
           [.6909097,'That is the result at 101 μm actual. A permitted underreading leaves another micrometre to include.'],
           [.7176424,'The narrowest slot returns the least dye. It gives the upper end of delivery.'],
-        ]),
+        ]), context:'specified limit', limitFeedback: {
+        below:'A flow this low would require more return flow than the inspection band permits. Check the widest possible true gap.',
+        above:'Some accepted covers can deliver less than that. Use the full gauge allowance and carry the cubic leakage term without rounding.',
+      }},
       decide('Which module should the shop fit at this pressure?',[
         ['Fit 26 teeth to cover the loss from the widest slot.','Even at maximum return flow that module sends about 0.982 L/min to the line, above the upper limit.'],
         ['Fit 20 teeth to meet the flow limits at both gap extremes.','The 98–102 μm interval gives 0.6816–0.7176 L/min and a maximum slot Reynolds number under 16.'],
@@ -62,31 +70,37 @@ export default {
     ],
     defend: 'Explain why a reference cover at exactly 100 μm cannot by itself qualify the manufacturing process. Name a check on the actual assembly.',
     review: [
-      t('I would fit 20 teeth. A reference cover would give 0.700 L/min, but it cannot show the effect of a low-reading gauge on a wide slot. Including that error gives a minimum of 0.6816 L/min. The opposite end delivers 0.7176 L/min.'),
+      t('I would fit 20 teeth. A reference cover would deliver 0.700 L/min. A gauge that reads low can admit a wider gap, increasing the leak. Accounting for both signs of the gauge error gives 0.6816376 to 0.7176424 L/min.'),
       t('I would remeasure the gap at both ends under the assembly clamp load. A taper or bow could change the return resistance even if the middle of the slot passes inspection.'),
     ],
   },
   revision: {
     brief: 'A new print head requires 200 kPa across the pump. The shop still uses the same cover inspection.',
     tasks: [
-      num('With the 26-tooth module at the new pressure, what is the greatest possible delivery among accepted covers?',
-        'Maximum delivery','L/min',.7352848,.00012,
+      {...num('At the new pressure, what is the exact maximum delivery from the 26-tooth module over all accepted covers?',
+        'Maximum delivery','L/min',.7352848,0,
         'Look for the assembly that loses the least flow. The new pressure acts only on the return-flow term.',[
           t('The pump runs at 1500 × 26/30 = 1300 rpm. The smallest true gap is 99 − 1 = 98 μm.',String.raw`Q_d=1.300\ \mathrm{L/min}`),
           t('Integrating the slot law gives 0.600 L/min at 100 μm and 200 kPa. Scale by the cube of the gap ratio.',String.raw`Q_{\max}=1.300-0.600(98/100)^3=0.7352848\ \mathrm{L/min}`),
         ],'This lies less than 0.005 L/min below the upper delivery limit. Retain the unrounded value for the decision.',[
           [.7178206,'Using the lower indicated limit directly misses a cover whose gauge reads high.'],
           [.6632752,'The largest gap causes maximum leakage and minimum delivery.'],
-        ]),
-      num('At 200 kPa, find the largest slot Reynolds number possible under the inspection rule. Use the stated 2h diameter approximation.',
-        'Maximum Reynolds number','ratio',31.83624,.01,
+        ]), context:'specified limit', limitFeedback: {
+        below:'Some accepted assemblies can deliver more. Check which true gap minimizes the return flow and keep all digits through subtraction.',
+        above:'The narrowest allowed slot still sends liquid back to the inlet. Check the gap needed to reach your proposed maximum.',
+      }},
+      {...num('At 200 kPa, find the exact maximum slot Reynolds number under the inspection rule. Use the stated diameter model of 2h.',
+        'Maximum Reynolds number','ratio',31.83624,0,
         'Use only the flow returning through the gap. The area for its mean speed is the slot width times the gap.',[
           t('The widest accepted slot is 102 μm. Its return flow follows from the velocity integral.',String.raw`Q_{\ell,\max}=\frac{b\Delta p\,h_{\max}^3}{12\mu L}=1.061208\times10^{-5}\ \mathrm{m^3/s}`),
           t('The explicit h cancels between the diameter and the area. Gap still enters through the leakage.',String.raw`Re_{\max}=\frac{2(900)(1.061208\times10^{-5})}{(0.010)(0.060)}=31.83624`),
         ],'The result is below the specified screen of 50. The separate assumption of developed flow still needs its own support.',[
           [15.91812,'That value follows from using h as the diameter at this pressure, or from retaining the old pressure with 2h.'],
           [30,'That is the nominal 100 μm slot. Apply the inspection and measurement bounds.'],
-        ]),
+        ]), context:'specified limit', limitFeedback: {
+        below:'That ceiling leaves out some accepted slots. Use the widest actual clearance and carry the leakage integral without rounding.',
+        above:'That value would need a return rate above the possible maximum. Check which stream passes through the slot and the diameter in the model.',
+      }},
       decide('What drive and inspection instruction should go to the line?',[
         ['Fit 20 teeth and retain the indicated gap band.','Even the narrowest permitted slot gives only 0.4353 L/min on the 20-tooth module.'],
         ['Sort to the nominal gap before fitting 26 teeth.','Nominal covers work, but both actual gap limits already clear the specification. Extra sorting would reject acceptable parts.'],
@@ -111,7 +125,7 @@ export default {
   extensionNotes: [
     t('In L/min the delivery is 1.300 minus the leakage. Solve for the actual gap at both delivery limits. Greater clearance always reduces delivery.',String.raw`h=100\sqrt[3]{(1.300-Q)/0.600}\ \mathrm{\mu m}`),
     t('The actual gap can run from about 97.72648 to 102.17459 μm. The greatest leakage is 0.640 L/min. Using 2ρQleak/(width × viscosity) in SI gives a slot Reynolds number of 32, still below 50.'),
-    t('Move both gap edges inward by 2 μm for the possible reading error. The indicated interval is about 99.72648 to 100.17459 μm. The upper edge leaves less room, so the widest symmetric band has half-width about 0.17459 μm.'),
+    t('Move each exact edge inward by 2 μm for the reading error. The upper edge is closer to the center. It fixes the greatest symmetric half-width. A half-width of 0.17459 μm works. Rounding up to 0.17460 μm admits a cover that underfills.',String.raw`d_{\max}=\left(100\sqrt[3]{\frac{1.300-0.660}{0.600}}-102\right)\,\mathrm{\mu m}\approx0.174590986\,\mathrm{\mu m}`),
     t('Only a whole-micrometre indication of 100 passes. Its possible actual values, 98 to 102 μm, fit inside both unrounded limits.'),
   ],
 } satisfies DesignReview

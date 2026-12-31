@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/dynamics-to-vibrations'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'dynamics', before:'13', to:'vibrations', after:'01',
   title:'A crimp press rests at dead center',
   setup:'A horizontal press converts crank rotation θ in radians to slider travel x = a(1 − cos θ), with a = 25 mm. The slider and links have negligible mass. Assume ideal constraints and no friction. Count motor torque as positive when it acts toward increasing θ.',
-  compare:'How can a preloaded spring affect the oscillation frequency at a position where it applies no torque?',
+  compare:'How does the relation between slider force and crank torque change as the press approaches dead center?',
   reason:'At dead center the spring has no moment arm. A small crank rotation creates an arm proportional to that rotation, so even the preload supplies a restoring torque to first order.',
   recall:{
     kind:'number',

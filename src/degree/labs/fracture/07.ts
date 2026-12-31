@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fracture/07'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a constant-range law survive an overload?',
   question:'A crack-growth fit works on coupons cycled at a fixed intensity range. Can the same fit predict a sequence that returns to that range immediately after a single overload?',
   predict:'Predict how the advance per cycle should compare across successive recovery blocks if growth depends only on the present intensity range.',

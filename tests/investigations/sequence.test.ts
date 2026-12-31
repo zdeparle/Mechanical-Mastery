@@ -75,7 +75,9 @@ test('reserved cells cannot influence row selection, CSV, a regression, its resi
     const lab=await row.read()
     for(let step=0;step<sequence(row).length;step++){
       const view=viewAt(row,lab,step)
-      const alternate=structuredClone(lab)
+      // Only the observations vary. Preserve the same setup figure and
+      // independent answers while replacing every unreleased measurement.
+      const alternate={...lab,record:structuredClone(lab.record)}
       for(const t of view.pending)for(const [i,j] of t.cells)alternate.record.rows[i][j]=987654321.001+i+j*100
       const other=viewAt(row,alternate,step)
       assert.deepEqual(other,view)

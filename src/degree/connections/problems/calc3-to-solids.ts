@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/calc3-to-solids'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'calc3', before:'07', to:'solids', after:'05',
   title:'The hollow spindle in a foil winder',
   setup:'A foil winder uses a straight circular spindle with a concentric bore. The outer radius is 10 mm and the inner radius is 6 mm. The material is homogeneous. Ignore end effects.',

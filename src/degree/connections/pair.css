@@ -1,0 +1,27 @@
+/* Keep the shared setup in the receiving course. The two problems retain
+   their own chapter headings and figure numbers, including on the sheet. */
+.paired-problem[data-volume]{min-width:0;overflow-wrap:anywhere}
+.paired-problem[data-volume].head-rule,.paired-problem[data-volume]>.head-rule{border-top:2px solid var(--print)}
+.paired-problem[data-volume] :is(h2,.mini){color:var(--print)}
+.paired-problem[data-volume] h2{font-family:var(--heading);font-weight:var(--strong)}
+.paired-problem .paired-week{padding-top:.75rem}
+.paired-problem .paired-week .link{justify-self:start;text-wrap:pretty}
+.paired-problem .pair-reading{
+  margin-top:.4rem;border-inline-start:2px solid var(--print);
+  padding:.25rem 0 .28rem 1rem;max-width:63ch;break-inside:avoid
+}
+.paired-problem .pair-reading>a{font:500 1.05rem/1.45 var(--body);text-wrap:pretty}
+@media print{
+  .study-print.pair-print :is(h1,h2){font-family:var(--heading);font-weight:var(--strong)}
+  .study-print.pair-print h2{font-size:12.5pt;color:var(--print)}
+  .pair-print :is(p,ol){max-width:none}
+  .pair-print section:has(.engineering-plate){
+    display:grid;grid-template-columns:minmax(0,1fr) 231pt;column-gap:13pt;
+    grid-template-rows:repeat(4,auto);align-items:start
+  }
+  .pair-print section:has(.engineering-plate)>:not(figure){grid-column:1}
+  .pair-print section .engineering-plate{grid-area:1 / 2 / span 5;align-self:center;margin:0;padding:0;border:none}
+  .pair-print section .engineering-plate figcaption{gap:0 6pt;justify-content:center}
+  .pair-print section:has(ol) .study-print-lines i+i{display:none}
+  .pair-print section .study-print-entry{margin-top:6pt}
+}

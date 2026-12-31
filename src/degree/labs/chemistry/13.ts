@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/chemistry/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How precisely can the cell compare two ion activities?',
   question:
     'A concentration cell compares a process stream with a reference. Does a reading near a fourfold activity ratio justify the narrow acceptance band in a proposed monitor?',

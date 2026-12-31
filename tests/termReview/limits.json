@@ -1,0 +1,419 @@
+[
+  {
+    "term": 1,
+    "phase": "first",
+    "index": 0,
+    "correct": [
+      "20",
+      "20.000 mrad",
+      "20 milliradians",
+      "0.020 rad",
+      "2e4 μrad",
+      "1.14591559026 deg",
+      "0.00318309886184 turns"
+    ],
+    "currentlyCorrectThenMiss": [
+      "19.999",
+      "20.001 mrad",
+      "0.020000000000000001 rad",
+      "19999.999999999999 μrad",
+      "20.000000000000001 mrad"
+    ],
+    "notCorrect": [
+      "1.1459 deg",
+      "0.02 mrad",
+      "40 mrad",
+      "10 mrad",
+      "20 mm",
+      "−20 mrad"
+    ]
+  },
+  {
+    "term": 1,
+    "phase": "first",
+    "index": 1,
+    "correct": [
+      "24.528 millijoules",
+      "0.02452822 J"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "24.528 MJ",
+      "24.528 W"
+    ]
+  },
+  {
+    "term": 1,
+    "phase": "first",
+    "index": 2,
+    "correct": [
+      "56.922 millijoules",
+      "56.92 mJ"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "56.922 MJ",
+      "56.922 W"
+    ]
+  },
+  {
+    "term": 1,
+    "phase": "revision",
+    "index": 1,
+    "correct": [
+      "22.706 millijoules",
+      "22.71 mJ"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "22.706 MJ",
+      "22.706 W"
+    ]
+  },
+  {
+    "term": 2,
+    "phase": "revision",
+    "index": 0,
+    "correct": [
+      "0.6875 moles",
+      "0.6875 mol",
+      "687.5 mmol"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "0.6875 mmol",
+      "0.6875 g"
+    ]
+  },
+  {
+    "term": 3,
+    "phase": "first",
+    "index": 1,
+    "correct": [
+      "0.15",
+      "0.1500 mm",
+      "150 μm",
+      "0.00015 m",
+      "150000 nm",
+      "0.00590551181102 in"
+    ],
+    "currentlyCorrectThenMiss": [
+      "0.1499 mm",
+      "0.1501",
+      "149.99999999999999 μm",
+      "0.15000000000000001 mm",
+      "0.000149999999999999999 m"
+    ],
+    "notCorrect": [
+      "0.00590551 in",
+      "0.25 mm",
+      "0.24 mm",
+      "0.15 μm",
+      "0.15 s",
+      "−0.15"
+    ]
+  },
+  {
+    "term": 4,
+    "phase": "first",
+    "index": 0,
+    "correct": [
+      "24.836825 radians per second",
+      "24.837 rad/s"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "24.836825 rpm",
+      "24.836825 rad"
+    ]
+  },
+  {
+    "term": 4,
+    "phase": "revision",
+    "index": 0,
+    "correct": [
+      "26.77774 radians per second",
+      "26.778 rad/s"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "26.77774 rpm",
+      "26.77774 rad"
+    ]
+  },
+  {
+    "term": 5,
+    "phase": "first",
+    "index": 0,
+    "correct": [
+      "102",
+      "102 μm",
+      "0.102 mm",
+      "102 micrometers",
+      "102 micrometres",
+      "0.00401574803150 in"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "101.999999999999999 μm",
+      "102.000000000000001 μm",
+      "101.999 micrometers",
+      "102.001 micrometres",
+      "0.10200000000000001 mm",
+      "102 ms",
+      "101 μm",
+      "103 μm"
+    ]
+  },
+  {
+    "term": 5,
+    "phase": "first",
+    "index": 2,
+    "correct": [
+      "0.6816376",
+      "0.681637600 L/min",
+      "0.040898256 m³/h",
+      "1.136062666667e-5 m³/s",
+      "11.3606266667 mL/s",
+      "0.18006960375648 US gal/min"
+    ],
+    "currentlyCorrectThenMiss": [
+      "0.6816 L/min",
+      "0.6817",
+      "0.68163760000000001",
+      "0.68163759999999999",
+      "0.040898256000000001 m³/h"
+    ],
+    "notCorrect": [
+      "0.681 L/min",
+      "0.6816376 L/s",
+      "0.6816376 L",
+      "0.6909097",
+      "0.7176424",
+      "11.36063 mL/s"
+    ]
+  },
+  {
+    "term": 5,
+    "phase": "revision",
+    "index": 0,
+    "correct": [
+      "0.7352848",
+      "0.735284800 L/min",
+      "0.044117088 m³/h",
+      "1.2254746666667e-5 m³/s",
+      "12.2547466667 mL/s"
+    ],
+    "currentlyCorrectThenMiss": [
+      "0.7352 L/min",
+      "0.7353",
+      "0.73528480000000001",
+      "0.73528479999999999",
+      "0.044117088000000001 m³/h"
+    ],
+    "notCorrect": [
+      "0.735 L/min",
+      "0.7352848 L/s",
+      "0.7352848 L",
+      "0.7178206",
+      "0.6632752",
+      "12.25475 mL/s"
+    ]
+  },
+  {
+    "term": 5,
+    "phase": "revision",
+    "index": 1,
+    "correct": [
+      "31.83624",
+      "31.836240 ratio",
+      "3183.624 %",
+      "3.183624e1"
+    ],
+    "currentlyCorrectThenMiss": [
+      "31.83",
+      "31.84",
+      "31.836239999999999 ratio",
+      "31.836240000000001",
+      "3183.6240000000001 %"
+    ],
+    "notCorrect": [
+      "31.83624 %",
+      "31.83624 m/s",
+      "15.91812",
+      "30",
+      "50"
+    ]
+  },
+  {
+    "term": 6,
+    "phase": "first",
+    "index": 0,
+    "correct": [
+      "77.08 degrees Celsius",
+      "77.08 °C",
+      "350.23 K"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "77.08 K",
+      "77.08 °F"
+    ]
+  },
+  {
+    "term": 6,
+    "phase": "revision",
+    "index": 0,
+    "correct": [
+      "0.15",
+      "0.1500 mm",
+      "150 μm",
+      "0.00015 m",
+      "150000 nm",
+      "0.00590551181102 in"
+    ],
+    "currentlyCorrectThenMiss": [
+      "0.1498 mm",
+      "0.1502",
+      "149.99999999999999 μm",
+      "0.15000000000000001 mm",
+      "0.000149999999999999999 m"
+    ],
+    "notCorrect": [
+      "0.00590551 in",
+      "0.25 mm",
+      "−0.35 mm",
+      "0.15 μm",
+      "0.15 s",
+      "−0.15"
+    ]
+  },
+  {
+    "term": 6,
+    "phase": "revision",
+    "index": 1,
+    "correct": [
+      "84.89 degrees Celsius",
+      "84.89 °C",
+      "358.04 K"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "84.89 K",
+      "84.89 °F"
+    ]
+  },
+  {
+    "term": 7,
+    "phase": "first",
+    "index": 1,
+    "correct": [
+      "0.15",
+      "0.1500 mm",
+      "150 μm",
+      "0.00015 m",
+      "150000 nm",
+      "0.00590551181102 in"
+    ],
+    "currentlyCorrectThenMiss": [
+      "0.1499 mm",
+      "0.1501",
+      "149.99999999999999 μm",
+      "0.15000000000000001 mm",
+      "0.000149999999999999999 m"
+    ],
+    "notCorrect": [
+      "0.00590551 in",
+      "0.30 mm",
+      "0.45 mm",
+      "0.15 μm",
+      "0.15 s",
+      "−0.15"
+    ]
+  },
+  {
+    "term": 7,
+    "phase": "first",
+    "index": 2,
+    "correct": [
+      "1.5 kilowatts",
+      "1.50 kW",
+      "1500 W"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "1.5 kWh",
+      "1.5 kw",
+      "1.5 W",
+      "1.6 kW",
+      "4.7 kW"
+    ]
+  },
+  {
+    "term": 7,
+    "phase": "revision",
+    "index": 0,
+    "correct": [
+      "13.75",
+      "13.750 ms",
+      "13.75 milliseconds",
+      "13750 microseconds",
+      "13750 μs",
+      "0.01375 s",
+      "0.000229166666667 min",
+      "0.00000381944444444 h"
+    ],
+    "currentlyCorrectThenMiss": [
+      "13.749999999999999",
+      "13.750000000000001 ms",
+      "13750.0000000000001 μs",
+      "0.01375000000000000000001 s"
+    ],
+    "notCorrect": [
+      "13.7499",
+      "13.7501",
+      "13.75 MS",
+      "13.75 s",
+      "13.75 m",
+      "13.750000000000001 milliseconds",
+      "0.000229167 min",
+      "17.5 ms",
+      "21.25 ms"
+    ]
+  },
+  {
+    "term": 8,
+    "phase": "first",
+    "index": 1,
+    "correct": [
+      "1.26 N·m",
+      "1.26 newton meters",
+      "1260 N mm"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "1.26 J",
+      "1.26 N",
+      "0.84 N·m",
+      "2.52 N·m"
+    ]
+  },
+  {
+    "term": 8,
+    "phase": "revision",
+    "index": 2,
+    "correct": [
+      "99.50 %",
+      "99.50125 percent",
+      "0.99501248 ratio"
+    ],
+    "currentlyCorrectThenMiss": [],
+    "notCorrect": [
+      "0.995%",
+      "99.51%",
+      "99.75%",
+      "99.50 ratio",
+      "99.50 m"
+    ]
+  }
+]

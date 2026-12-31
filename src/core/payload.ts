@@ -97,6 +97,11 @@ function validValue(key:string,value:unknown):boolean{
   const v=value
   if(type==='fieldnote')return validFieldNote(key,v)
   if(type==='termreview')return validTermReview(key,v)
+  if(type==='termnote'){
+    if(!/^termnote:0[1-8]-(?:0[1-9]|1[0-4]):[a-f0-9]{12}:(?:reason|revision)$/.test(key))return false
+    return v===null||(object(v)&&Object.keys(v).length===3&&text(v.title,140)&&!!v.title.trim()&&
+      text(v.prompt,1400)&&!!v.prompt.trim()&&text(v.text,2400))
+  }
   if(type==='project'||type==='portfolio')return validProjectRecord(key,v)
   if(type==='coursepaper'||type==='coursegrade'){
     if(!id||key!==type+':'+id||!/^[a-zA-Z0-9_-]{8,90}$/.test(id))return false

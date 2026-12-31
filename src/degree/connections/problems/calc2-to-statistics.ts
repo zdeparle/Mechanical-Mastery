@@ -12,7 +12,7 @@ export default {
     label:'Energy-weighted time', unit:'s', value:0.3434823572503344, abs:0.0005,
     slips:[
       {value:0.5, feedback:'The full exponential tail would give this mean time. The one-second cutoff removes late energy.'},
-      {value:0.29699707514508095, feedback:'Normalize the time moment by the energy inside the window. The complete exponential pulse extends beyond it.'},
+      {value:0.29699707514508095, feedback:'That denominator uses the energy of an exponential continued indefinitely. Normalize the time moment by the energy inside the measured window.'},
     ],
     hint:'Differentiate t and integrate the exponential. Keep the boundary term at one second.',
     solution:[

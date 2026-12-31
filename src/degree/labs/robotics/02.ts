@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/robotics/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which offset turns with the flange?',
   question:'A camera measures the difference between a tool mark and its intended location at several wrist angles. Can a fixed base offset and a single tool offset explain both directions of approach?',
   predict:'Predict which part of a measured error reverses at a half turn and which part survives averaging two opposite orientations.',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechatronics/12'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which home event should own the coordinate?',
   question:'A simulated axis logs a switch edge immediately, then waits for stable samples before accepting it. Can the position at confirmation serve as the home reference after one fixed time correction?',
   predict:'Predict whether reversing the direction of travel reverses the position error from a confirmation delay. Would the delay itself become negative?',

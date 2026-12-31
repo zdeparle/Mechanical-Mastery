@@ -1,0 +1,171 @@
+{
+  "01": {
+    "before": "c66855bb4eb6",
+    "after": "3c1a6cd917b7",
+    "fields": [
+      "first.tasks.0.prompt",
+      "first.tasks.0.abs",
+      "first.tasks.0.context",
+      "first.tasks.0.limitFeedback",
+      "first.tasks.0.check",
+      "givens.1",
+      "first.tasks.3.options.0.text",
+      "first.tasks.3.options.0.feedback",
+      "revision.review.1.text",
+      "first.tasks.1.unitWords",
+      "first.tasks.2.unitWords",
+      "revision.tasks.1.unitWords"
+    ],
+    "reason": [
+      "Keep the drawing envelope exact. The old tolerance admits both a missed assembly and an unattainable shift.",
+      "Using the torque zero to locate the peak speed assumes constant rotational inertia. Distinguish the weight’s own moment from the net moment.",
+      "Tie the stopping-angle check to the physical interval and show why a speed peak cannot count as a stop.",
+      "Accept written energy units on each contact reading."
+    ]
+  },
+  "02": {
+    "before": "82f583459551",
+    "after": "251c4fb854a4",
+    "fields": [
+      "givens.1",
+      "first.tasks.1.options.1.feedback",
+      "first.tasks.1.solution.0.text",
+      "first.tasks.1.solution.0.math",
+      "revision.tasks.2.options.0.feedback",
+      "revision.tasks.0.unitWords"
+    ],
+    "reason": [
+      "The normalized width coordinate needs a physical datum for the independent corner test. Keep tray coordinates separate from the room frame.",
+      "Different coefficients on b alone do not establish independent records. Compare their ratios to the area coefficients and name the unmarked region without a left/right convention.",
+      "A half’s total alone cannot locate its line of action. Tie the feedback to the fitted centroid since the extension challenges that distinction.",
+      "Allow the name of the SI unit on the corner assay."
+    ]
+  },
+  "03": {
+    "before": "4bb3fd205092",
+    "after": "76e49505075b",
+    "fields": [
+      "givens.0",
+      "givens.3",
+      "first.tasks.1.prompt",
+      "first.tasks.1.abs",
+      "first.tasks.1.context",
+      "first.tasks.1.limitFeedback",
+      "extension"
+    ],
+    "reason": [
+      "State the release event and both boundary rules. A readout must not truncate the applied pulse.",
+      "The displacement at first trip is a finite decision threshold. The former tolerance includes a position that cannot yet trip and a position that has already passed the threshold.",
+      "Tie the incomplete-recovery test to a stated switch setting. A learner’s earlier choice may differ from the worked recommendation."
+    ]
+  },
+  "04": {
+    "before": "5bd3dfaf033d",
+    "after": "f48c09278be5",
+    "fields": [
+      "givens.0",
+      "givens.4",
+      "first.review.0.text",
+      "revision.review.1.text",
+      "extension",
+      "extensionNotes.2.text",
+      "extensionNotes.2.math",
+      "first.tasks.0.unitWords",
+      "revision.tasks.0.unitWords"
+    ],
+    "reason": [
+      "Keep the piston on a forward compression branch and distinguish a fitted lower tail from the full release-speed distribution.",
+      "Place the comparison on the unrounded energy boundary and round a minimum voltage upward when quoting an implementable setting.",
+      "Accept a release speed written in radians per second."
+    ]
+  },
+  "05": {
+    "before": "5402dc495eeb",
+    "after": "2499297b5c50",
+    "fields": [
+      "givens.3",
+      "first.tasks.0.unitWords",
+      "first.tasks.0.limitFeedback",
+      "first.tasks.2.prompt",
+      "first.tasks.2.abs",
+      "first.tasks.2.context",
+      "first.tasks.2.limitFeedback",
+      "first.review.0.text",
+      "revision.tasks.0.prompt",
+      "revision.tasks.0.abs",
+      "revision.tasks.0.context",
+      "revision.tasks.0.limitFeedback",
+      "revision.tasks.1.prompt",
+      "revision.tasks.1.abs",
+      "revision.tasks.1.context",
+      "revision.tasks.1.limitFeedback",
+      "extensionNotes.2.text",
+      "extensionNotes.2.math"
+    ],
+    "reason": [
+      "Distinguish indicated gap from true clearance, allow the written unit and explain both directions of error.",
+      "Use the exact lower bound when guaranteeing delivery over the accepted population.",
+      "Use exact delivery and Reynolds ceilings for the revised screen. Each maximum occurs on a different assembly.",
+      "Make the inspection edge safe to use at finite display precision."
+    ]
+  },
+  "06": {
+    "before": "e48e4521fc6a",
+    "after": "8a3353fed876",
+    "fields": [
+      "givens.1",
+      "givens.4",
+      "first.review.1.text",
+      "revision.tasks.0.prompt",
+      "revision.tasks.0.abs",
+      "revision.tasks.0.context",
+      "revision.tasks.0.limitFeedback",
+      "first.tasks.0.unitWords",
+      "revision.tasks.1.unitWords"
+    ],
+    "reason": [
+      "Separate the signed linear motion from the spring’s positive mean compression and make the model-validity checks explicit.",
+      "Treat the smaller travel margin as an exact reserve at the given setting.",
+      "Accept degrees Celsius in words for both exit temperatures."
+    ]
+  },
+  "07": {
+    "before": "50c7f4a75c36",
+    "after": "04ea84053936",
+    "fields": [
+      "lead",
+      "givens.1",
+      "first.review.0.text",
+      "first.defend",
+      "first.tasks.1.prompt",
+      "first.tasks.1.abs",
+      "first.tasks.1.context",
+      "first.tasks.1.limitFeedback",
+      "revision.tasks.0.context",
+      "revision.tasks.0.unitWords",
+      "revision.tasks.0.limitFeedback",
+      "first.tasks.2.unitWords"
+    ],
+    "reason": [
+      "Make the permitted equality and the independent trial physically consistent.",
+      "State the loaded-frame reaction as part of the assigned work before asking about it in the writing checklist.",
+      "Use the exact remaining clearance at the maximum sample age. This value is the reserve before a violation.",
+      "Enforce the exact age requested and retain the original decimal through written time units.",
+      "Accept power expressed in kilowatts as well as the SI symbol."
+    ]
+  },
+  "08": {
+    "before": "9efa116f554f",
+    "after": "cd1f4448397d",
+    "fields": [
+      "givens.0",
+      "first.review.1.text",
+      "first.review.1.math",
+      "extensionNotes.2.text"
+    ],
+    "reason": [
+      "Fix the wind reference frame for the route comparison and make a failed equal-sharing assumption testable.",
+      "Show the feasible side of the common-fault boundary when the probability is reported as a percentage."
+    ]
+  }
+}

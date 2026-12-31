@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/controls/02'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How far can the fan controller trust one drag slope?',
   question:
     'A speed regulator uses a single local model near 60 rad/s. Which of two symmetric speed ranges can it cover while keeping its drag prediction within 0.010 N·m?',

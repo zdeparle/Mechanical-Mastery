@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/thermo/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Where did the inlet energy go during filling?',
   question:'A rigid receiver warms as several charges of gas enter at different temperatures. The gas alone appears to lose energy to its surroundings. Can the receiver wall account for the entire discrepancy?',
   predict:'Predict how moving the control surface from just inside the wall to just outside it changes the treatment of energy transferred from the gas to the wall.',

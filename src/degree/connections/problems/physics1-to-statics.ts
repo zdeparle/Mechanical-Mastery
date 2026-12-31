@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/physics1-to-statics'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'physics1', before:'04', to:'statics', after:'11',
   title:'Relocating the tow eye on a print stand',
   setup:'A 720 N screen-printing stand has two narrow feet 0.50 m apart on a level floor. Its weight acts midway between them. The front foot is on the right. Each foot has static friction coefficient 0.36. An adjustable overhead balancer pulls vertically upward. A separate tow line pulls horizontally to the right. Model the rigid stand in side view with no other loads.',
@@ -8,8 +10,8 @@ export default {
   reason:'The floor still carries 570 N, so the sliding threshold stays at 205.2 N. Moving the lift left lengthens its arm about the front foot. The pull needed for rear lift falls from 237.5 N to 200 N, putting lift ahead of sliding.',
   recall:{
     kind:'number',
-    prompt:'The balancer pulls with 120 N over the midpoint and the tow eye is 0.14 m above the floor. The stand is at rest on both feet under a steady 180 N pull. How much can the pull increase at this same height before static friction reaches its limit?',
-    label:'Unused friction capacity', unit:'N', value:36, abs:0.05,
+    prompt:'The balancer pulls with 120 N over the midpoint and the tow eye is 0.14 m above the floor. The stand is at rest on both feet under a steady 180 N pull. Treat the given data as exact and let the feet share friction as needed. At this height, what is the maximum increase in the pull before the stand begins to slide?',
+    label:'Unused friction capacity', unit:'N', value:36, abs:0,
     slips:[
       {value:216, feedback:'This is the total static capacity. Some of it is needed to balance the existing tow force.'},
       {value:79.2, feedback:'This reserve would apply with the full weight on the floor. The overhead support takes some of that load.'},
@@ -20,6 +22,11 @@ export default {
       {text:'The tow line requires 180 N of friction to the left. The two feet together can supply more.', math:'\\mu_s N-180=0.36(600)-180=36\\ \\mathrm N'},
     ],
     check:'At the sliding limit the tow moment about the floor midpoint would be 30.24 N·m. The normal force would shift only 50.4 mm, inside the 250 mm half-base.',
+    context:'specified limit',
+    limitFeedback:{
+      below:'A smaller increase leaves some friction available. Check how much of the combined capacity the existing tow already uses.',
+      above:'The proposed pull exceeds the friction the two feet can supply together. Check the load carried by the balancer before subtracting the existing tow.',
+    },
   },
   apply:{
     kind:'choice',

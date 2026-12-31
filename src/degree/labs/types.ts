@@ -3,6 +3,8 @@ import type {Step,Exercise,Week} from '../types'
 /** An analysis of supplied, synthetic engineering data. Each case stands
  * on its own, and uses the parent week for its prerequisites. */
 export type Investigation={
+  /** The setup must be safe to inspect before making the first prediction. */
+  drawing?:import('../figures/Ink').Drawing
   title:string
   question:string
   /** Name what the learner should predict or sketch before opening the record. */

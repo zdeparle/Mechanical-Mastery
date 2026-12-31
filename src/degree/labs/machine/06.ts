@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/machine/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which joint function is lost before separation?',
   question:'A bolt tension signal continues smoothly as axial load rises. Does that mean a transverse locating load can still be sustained by friction?',
   predict:'Predict how bolt tension and available clamping force can change in opposite directions. Decide which one enters the friction calculation.',

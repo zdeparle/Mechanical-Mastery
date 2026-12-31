@@ -106,7 +106,8 @@ export function label(c:Pen,s:string,x:number,y:number,size:number,color=colors.
 export function header(c:Pen,category:string,title:string){
   const text=colors.ink
   path(c,[[54,57],[100,57]],colors.action,4)
-  label(c,category.toUpperCase(),117,57,23,colors.grey,'left','mono',1107)
+  // Keep case-sensitive unit symbols intact in captions such as 25 N·m.
+  label(c,/\d/.test(category)?category:category.toUpperCase(),117,57,23,colors.grey,'left','mono',1107)
   label(c,title,50,119,54,text,'left','display',1176)
 }
 export function field(c:Pen) {

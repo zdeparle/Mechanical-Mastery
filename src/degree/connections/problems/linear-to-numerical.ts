@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/linear-to-numerical'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'linear', before:'09', to:'numerical', after:'06',
   title:'A lens centering gauge warms up',
   setup:'A lens centering gauge watches a fixed reference. Each signed deviation is the displayed center minus the true center in micrometers. Treat calibration times as exact.',

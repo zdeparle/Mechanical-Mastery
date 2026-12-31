@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/solids/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can the lowest point move when only the supports settle?',
   question:'A rail carries a centered vertical load. The support elevations differ after installation. Is the largest sag relative to the support chord also the largest displacement relative to the housing?',
   predict:'Sketch a symmetric sag curve, then add a straight line sloping downward to the right. Predict the sign of the slope at midspan and the direction in which the lowest point moves.',

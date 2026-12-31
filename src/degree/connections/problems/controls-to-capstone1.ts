@@ -4,7 +4,7 @@ export default {
   from:'controls', before:'14', to:'capstone1', after:'13',
   title:'Checking reversals of a motorized aperture',
   setup:'A servo positions an aperture blade on a light box. Increasing position opens the aperture. Define signed tracking error as commanded minus actual blade position. The design team records opening and closing moves separately.',
-  compare:'Which features of the error history could a single summary statistic conceal?',
+  compare:'How does the question about tracking change between simulation and review?',
   reason:'At sample 4 the delayed actuator has carried the blade 0.05 mm beyond its target. Signed errors on opposite moves can cancel. Even a mean of +0.04 mm can hide a +0.22 mm miss, so review each endpoint against ±0.16 mm.',
   recall:{
     kind:'number',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/aero/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Does a paper glider trim where the balance says it should?',
   question:'A virtual paper glider has a zero pitching moment at one support position. Can a second balance reference move that zero into the target loading range while preserving a restoring moment?',
   predict:'Predict what moving the moment reference aft along the chord does to the moment produced by a positive upward normal force. Would zero moment at one angle alone demonstrate stability?',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/graphics/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is the side view mirrored or is one center misplaced?',
   question:'Three view exports of a locating plate came from different drafting templates. Can a single change of the side view’s horizontal origin and direction reconcile all feature centers?',
   predict:'Sketch how two centers separated along positive depth would appear in a side view with its horizontal axis reversed. Predict a quantity that would then stay constant for all centers.',

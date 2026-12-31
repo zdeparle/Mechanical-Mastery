@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/diffeq/02'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Predict when a strip roll reaches its core',
   question:
     'An unwinding roll loses radius faster late in a run. Does a constant strip speed explain the change, and can the model support the scheduled operating interval?',

@@ -4,7 +4,7 @@ export default {
   from:'diffeq', before:'04', to:'numerical', after:'11',
   title:'A balance pointer advances one time step',
   setup:'A mechanical balance pointer returns freely after a tap. Its nonzero displacement response satisfies x″ + 8x′ + 100x = 0, with time in seconds and primes denoting time derivatives.',
-  compare:'How can a computed pointer swing grow when both physical modes decay?',
+  compare:'How do the two step rules change the amplitude over one time step compared with the physical pointer?',
   reason:'Both physical mode amplitudes shrink by the factor exp(−4h) each step. Forward Euler uses 1 + hλ, whose magnitude is √1.20 here. Repeated steps amplify the oscillation. Backward Euler gives magnitude 1/√2.80 and damps it.',
   recall:{
     kind:'number',
@@ -23,7 +23,7 @@ export default {
   },
   apply:{
     kind:'choice',
-    prompt:'Write the pointer equation as a first-order system in displacement and velocity. Apply forward Euler or backward Euler to the full system at h = 0.100 s. What happens to the magnitudes of the two numerical modes under repeated steps?',
+    prompt:'Write the pointer equation as a first-order system in displacement and velocity. Compare forward Euler and backward Euler to the full system at h = 0.100 s. What happens to the magnitudes of the two numerical modes under repeated steps?',
     options:[
       {text:'Both schemes give decay.', feedback:'A negative continuous real part does not ensure decay with a finite forward step. Check the imaginary part too.'},
       {text:'Forward grows. Backward decays.', feedback:'The forward multiplier lies outside the unit circle. The backward multiplier lies inside.'},
@@ -33,7 +33,7 @@ export default {
     correct:1,
     hint:'For each eigenvalue compare the full complex magnitudes of 1 + hλ and 1/(1 − hλ) with one.',
     solution:[
-      {text:'The state matrix has trace −8 and determinant 100. For either conjugate eigenvalue use λ + λ̄ = −8 and λλ̄ = 100.', math:'|1+h\\lambda|^2=1-8h+100h^2=1.20'},
+      {text:'Set v = x′. The two rates are x′ = v and v′ = −100x − 8v. The state matrix has trace −8 and determinant 100. For the conjugate roots, λ + λ̄ = −8 and λλ̄ = 100.', math:'|1+h\\lambda|^2=1-8h+100h^2=1.20'},
       {text:'The implicit multiplier has the reciprocal of a different squared magnitude.', math:'|1/(1-h\\lambda)|^2=\\frac1{1+8h+100h^2}=\\frac1{2.80}'},
     ],
     check:'The exact motion decays. The growing forward result is numerical, and decay alone cannot guarantee the phase accuracy of the backward result.',

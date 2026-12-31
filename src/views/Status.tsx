@@ -19,6 +19,51 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Watch the rail bend',
+    changes:[
+      ['/watch/06-03','Why does the shot drift?','Watch the roofline as the camera moves. Pause to predict where it will dip most, then try the same shot with the rail on edge.'],
+      ['/watch/06-03?chapter=6','Follow two strips of metal','Keep the curvature fixed. Watch how moving two equal strips away from the neutral axis changes the force in each strip and its lever arm.'],
+      ['/watch/06-03?chapter=10&mode=read','A bracket above the rail','Keep the same amount of metal under a 24 mm bracket. What is the smallest drop you can achieve?'],
+      ['/courses/physics1/lab-02','From a forecast to a lab report','Mark a forecast before you see the second set of observations. Take your readings, units and reasoning with you when you leave.']
+    ]
+  },
+  {
+    title:'A design decision at the end of each term',
+    changes:[
+      ['/courses/term-1/design','A sign that turns a quarter turn','Mark where the stop can meet the pawl. A weight that works at the nominal angle may fail at one end of the tolerance band.'],
+      ['/courses/term-4/design','A flywheel and a speed pickup','Choose when the flywheel takes over. Then check the same trigger after a spacer changes the starting volume.'],
+      ['/courses/term-5/design','A gap in the dye pump','Trace the return path and test the flow at the largest gap the inspector might accept. Decide what to do with the gauge uncertainty.'],
+      ['/courses/term-8/design','A panel in a headwind','Choose a route between two exhibition halls. When the forecast changes, check the loads on both drive wheels before making a second recommendation.']
+    ]
+  },
+  {
+    title:'A drawing for the week’s question',
+    changes:[
+      ['/courses?term=1&week=3#week-question','Check the section','A program treats a round tie as a square. Sketch the missing area and decide which way the stress estimate will move.'],
+      ['/courses?term=2&week=4#week-question','Move the supports closer','Keep the load fixed and slide one support. Use the moment balance to find how quickly the reaction changes.'],
+      ['/courses?term=4&week=2#week-question','A speed reading on a bend','The meter draws current from the speed sensor. How much does that change your estimate of the cart’s acceleration?'],
+      ['/courses?term=8&week=14#week-question','What remains open on the test arm?','Check the load limit at the higher speed. Record what the calculation tells you about the joint and what still needs investigation.']
+    ]
+  },
+  {
+    title:'One machine in two courses',
+    changes:[
+      ['/courses/statics/from-physics1','A tow eye on a print stand','Measure how much more force the floor can resist. Move the tow eye higher and decide whether the stand will slide or lift a foot first.'],
+      ['/courses/manufacture/from-graphics','Two locating pads and a probe','Extend the reference line past the pads to the winding guide. How much error can hide in a reading that looks acceptable?'],
+      ['/courses/fracture/from-machine','A cover bolt under load','The two faces of the joint begin to separate. Work out how the bolt carries the load before and after contact ends.'],
+      ['/courses/capstone2/from-capstone1','A ruler you can read by touch','First check the spacing between two raised marks. Then check where a fresh mark lands each time you put the jig back.']
+    ]
+  },
+  {
+    title:'What would you measure next?',
+    changes:[
+      ['/courses/physics1/lab-02','Is the bead slowing down?','Follow the bead and the stripe on the wall through the same camera. Use both readings to predict the bead’s position for two more frames.'],
+      ['/courses/calc2/lab-05','Pressure at a sharp edge','The pressure keeps rising as the mesh gets finer. Integrate over the first strip to see what happens to the total force.'],
+      ['/courses/machine/lab-06','Does the joint still hold?','A bolt carries more tension as you pull on the plates. Use the tension readings to check whether friction can keep the plates aligned.'],
+      ['/courses/capstone2/lab-05','During the first exposure','Use five vibration peaks to predict image travel while the shutter is open. Test a gentler start against the same 25 μm limit.']
+    ]
+  },
+  {
     title:'What changes the result?',
     changes:[
       ['/courses/robotics/case-14','Can the jaws still hold the part?','Shift an insert without changing the mass. Compare the forces at the two contacts and decide which side slips first.'],
@@ -457,7 +502,7 @@ export function Status(){
   },[fresh])
   return <div className="page narrow flow">
     <Tag>Working edition / {__BUILD__}</Tag><h1>Build log</h1>
-    <p className="lead">Find lessons by textbook page and keep a note beside the original question. All 48 workshop lessons have written guides. Video production is paused.</p>
+    <p className="lead">Find lessons by textbook page and keep a note beside the original question. All 48 workshop lessons have written guides. Watch the camera move along its rail, then pause the film to test your prediction.</p>
     <div className="between">
       <p className="caption" role="status">{v?.built?(fresh?'New build available':'Built')+' · '+new Date(v.built).toLocaleString()+' local time · '+v.version:!v&&!error?'Checking the latest edition…':''}</p>
       {fresh?<button className="primary" onClick={()=>location.reload()}>Open newer edition</button>:<button className="link" onClick={retry}>Check for updates</button>}
@@ -504,7 +549,7 @@ export function Status(){
       {!!v.counts.probes&&<p>After an error, the coach can choose from {v.counts.probes} short follow-up questions. Each includes a result from the relevant simulation.</p>}
       {!!v.counts.setups&&<p>The question bank covers {v.counts.setups} distinct setups. Changing a number alone still counts as the same setup.</p>}
       {!!v.counts.ambiguous&&<p>In {v.counts.ambiguous} fault investigations, two different changes can produce the same first pair of readings. Choose another measurement to separate them.</p>}
-      <p>Of the {v.counts.models} experiments, {v.counts.illustrated} include technical drawings. The others use controls, readings and data tables. The short camera demonstration runs in the browser.</p>
+      <p>Of the {v.counts.models} experiments, {v.counts.illustrated} include technical drawings. The others use controls, readings and data tables. The short camera demonstration runs in the browser. The <Link href="/watch/06-03">narrated rail lesson</Link> has ten chapters and four places to stop and try a setup.</p>
       <p className="caption">{v.counts.instances?'The build checker ran '+v.counts.instances.toLocaleString()+' sample questions, validated the prerequisite graph and exercised each model. ':''}The counts show what’s included. No design certification or independent expert review is implied.</p>
       </>}
     </section>

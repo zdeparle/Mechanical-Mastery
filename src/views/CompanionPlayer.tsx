@@ -248,9 +248,9 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
       <button className="link" onClick={()=>limit(undefined)}>Watch full film</button></div>}
     <div className="watch-stage" ref={area} role="group" aria-label="Film player">
       <div className="watch-frame">
-        <video aria-label={f.title} aria-describedby="watch-keys" ref={movie} playsInline preload="metadata" src={source} poster={f.poster}
+        <video aria-label={f.title} aria-describedby="watch-keys" ref={movie} playsInline preload="metadata" poster={f.poster}
           onClick={toggle} onKeyDown={keyboard} tabIndex={0}
-          onError={()=>onFail(ch)}
+          onError={e=>{if(e.target===e.currentTarget)onFail(ch)}}
           onLoadedMetadata={e=>{
             const el=e.currentTarget
             if(!Number.isFinite(el.duration)||Math.abs(el.duration-f.duration)>1){onFail(ch);return}
@@ -264,6 +264,9 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
           onEnded={()=>{callback.current();setPlaying(false);persist(at.current,true)}}
           onSeeking={e=>{hold.current=true;update(clamp(e.currentTarget.currentTime,f.duration))}}
           onSeeked={e=>{hold.current=false;update(clamp(e.currentTarget.currentTime,f.duration))}}>
+          {/* The release host redirects range requests to generic binary storage.
+              Declare the format before WebKit decides whether to start decoding. */}
+          <source type="video/mp4" src={source} onError={()=>onFail(ch)}/>
           <track kind="captions" src={f.captions} srcLang="en" label="English"/>
         </video>
         {!playing&&time===0&&<button className="watch-start" aria-label="Start playback" onClick={()=>void play()}><Play fill="currentColor" size={24}/> Play</button>}

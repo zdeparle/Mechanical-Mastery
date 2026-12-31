@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/dynamics/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which turn actually sets the planar force limit?',
   question:'A carriage path includes a tight slow bend and a wider fast bend. Is a force check at each segment midpoint sufficient?',
   predict:'Predict whether the highest curvature, largest speed or strongest braking alone will identify the largest total in-plane force. Consider what changes along one constant-curvature segment.',

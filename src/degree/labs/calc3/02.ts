@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc3/02'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Check clearance between two skew shafts',
   question:
     'Two shaft centerlines cross in the plan view. Does the shortest three-dimensional separation leave the specified running gap once the allowed location and radius changes are included?',

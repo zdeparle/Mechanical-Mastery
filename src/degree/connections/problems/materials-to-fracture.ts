@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/materials-to-fracture'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'materials', before:'09', to:'fracture', after:'04',
   title:'Interpreting a cracked fixture plate coupon',
   setup:'A laboratory team tests flat coupons cut from a fixture plate. A centered through crack has total tip-to-tip length 2a. Use tensile opening, symmetric geometry and SI crack lengths in the intensity formula. All reported intensity values are provisional model results.',

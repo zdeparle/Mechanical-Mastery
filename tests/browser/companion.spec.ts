@@ -1,15 +1,22 @@
 import {test,expect} from '@playwright/test'
 import type {Page} from '@playwright/test'
 
-async function hasLocalProof(page:Page){
+const release=process.env.MM_LIVE_FILMS==='1'
+const backToFilm=release?'Watch from here':'Watch local proof'
+const videoPath=release?'**/06-03-*.mp4':'**/__proofs/06-03.mp4'
+async function hasCamera(page:Page){
+ if(release)return true
  const response=await page.request.get('/__proofs/06-03.json')
  return response.ok()&&response.headers()['content-type']?.includes('json')
 }
 async function camera(page:Page){
- test.skip(!await hasLocalProof(page),'The private rail proof is deliberately absent from the public build.')
+ test.skip(!await hasCamera(page),'Set MM_LIVE_FILMS=1 to test the published recording in an H.264-capable browser.')
  await page.goto('/watch/06-03')
  const movie=page.locator('main video')
  await expect(movie).toBeAttached()
+ const source=movie.locator('source')
+ await expect(source).toHaveAttribute('type','video/mp4')
+ if(release)await expect(source).toHaveAttribute('src',/\/06-03-[0-9a-f]+\.mp4$/)
  await expect.poll(()=>movie.evaluate((el:HTMLVideoElement)=>el.readyState)).toBeGreaterThan(0)
  return movie
 }
@@ -117,15 +124,31 @@ test('A section bookmark in the notebook takes precedence over a later reading p
  await expect(main.getByText('Section 02 of 6')).toBeVisible()
  await expect(main.getByRole('button',{name:'Remove section bookmark'})).toBeVisible()
 })
-test('Unavailable movie retains the written explanation and offers a working retry',async({page})=>{
- test.skip(!await hasLocalProof(page),'Requires a local rail proof.')
- await page.route('**/__proofs/06-03.mp4',r=>r.abort())
+test.describe('Cold storage',()=>{
+ // A worker can satisfy these requests even after routing the page offline.
+ test.use({serviceWorkers:'block'})
+ test('Unavailable movie retains the written explanation and offers a working retry',async({page,browserName})=>{
+ test.skip(!await hasCamera(page),'Requires a local proof or MM_LIVE_FILMS=1.')
+ if(browserName==='webkit'){
+   // Native media requests on macOS can bypass Playwright routing.
+   // Feed the first player an invalid local movie, then retry the real URL.
+   await page.addInitScript(()=>{
+     document.addEventListener('loadstart',function first(e){
+       if(!(e.target instanceof HTMLVideoElement))return
+       document.removeEventListener('loadstart',first,true)
+       e.target.src=URL.createObjectURL(new Blob(['incomplete'],{type:'video/mp4'}))
+       e.target.addEventListener('error',()=>URL.revokeObjectURL((e.target as HTMLVideoElement).src),{once:true})
+     },true)
+   })
+ }else await page.route(videoPath,r=>r.abort())
  await page.goto('/watch/06-03')
  await expect(page.getByRole('button',{name:'Retry film'})).toBeVisible()
  await expect(page.getByRole('button',{name:'Try in the lab'})).toBeVisible()
- await page.unroute('**/__proofs/06-03.mp4')
+ if(browserName!=='webkit')await page.unroute(videoPath)
  await page.getByRole('button',{name:'Retry film'}).click()
  await expect(page.getByLabel('Play film',{exact:true})).toBeVisible()
+ await expect.poll(()=>page.locator('main video').evaluate((el:HTMLVideoElement)=>el.readyState)).toBeGreaterThan(0)
+})
 })
 
 test('Continuous mode, caption preferences, transcript navigation and skip to text work on a phone',async({page})=>{
@@ -151,7 +174,7 @@ test('Continuous mode, caption preferences, transcript navigation and skip to te
  await expect(transcript.getByRole('button').filter({hasText:/roof/}).first()).toBeFocused()
  await main.getByRole('button',{name:'Skip to text'}).click()
  await expect(main.locator('video')).toHaveCount(0)
- await expect(main.getByRole('button',{name:'Watch local proof'})).toBeVisible()
+ await expect(main.getByRole('button',{name:backToFilm})).toBeVisible()
  await compact(page)
 })
 test('The rail reveal is protected until a learner reaches the corresponding chapter',async({page})=>{
@@ -162,8 +185,10 @@ test('The rail reveal is protected until a learner reaches the corresponding cha
  await main.getByRole('button',{name:/The second take/}).click()
  await expect(main.getByRole('heading',{name:'The 90° Fix'})).toBeVisible()
 })
-test('When the separate reading file fails, the transcript still opens with its local questions',async({page})=>{
- test.skip(!await hasLocalProof(page),'Requires a local rail proof.')
+test.describe('Interrupted transcript request',()=>{
+ test.use({serviceWorkers:'block'})
+ test('When the separate reading file fails, the transcript still opens with its local questions',async({page})=>{
+ test.skip(!await hasCamera(page),'Requires a local proof or MM_LIVE_FILMS=1.')
  await page.route('**/films/06-03.read.json',r=>r.abort())
  const movie=await camera(page)
  await movie.press('Home')
@@ -173,8 +198,9 @@ test('When the separate reading file fails, the transcript still opens with its 
  await page.unroute('**/films/06-03.read.json')
  await page.getByRole('button',{name:'Retry reading file'}).click()
  await expect(page.getByRole('button',{name:'Retry reading file'})).toHaveCount(0)
- await page.getByRole('button',{name:'Watch local proof'}).click()
+ await page.getByRole('button',{name:backToFilm}).click()
  await expect(movie).toBeVisible()
+})
 })
 test('A written comparison opens both depicted bypass settings and compares a third trial',async({page})=>{
  await page.setViewportSize({width:360,height:790})
@@ -197,6 +223,21 @@ test('A written comparison opens both depicted bypass settings and compares a th
  await expect(total.getByRole('cell')).toHaveCount(3)
  await compact(page)
 })
+test('After a reader chooses Watch from here, refreshing returns to that part of the film',async({page})=>{
+ test.skip(!await hasCamera(page),'Requires a local proof or MM_LIVE_FILMS=1.')
+ await page.goto('/watch/06-03?mode=read&chapter=6#scene-6')
+ const main=page.locator('main')
+ await main.getByRole('button',{name:backToFilm,exact:true}).click()
+ await expect(page).toHaveURL(/\/watch\/06-03$/)
+ const clock=()=>main.locator('video').evaluate((v:HTMLVideoElement)=>v.currentTime)
+ await expect.poll(clock).toBeGreaterThan(30)
+ const cue=await clock()
+ await expect(main.getByRole('navigation',{name:'Film chapters'}).locator('[aria-current="step"]')).toContainText('What a strip of metal does')
+ await page.reload()
+ await expect.poll(clock).toBeCloseTo(cue,1)
+ await expect(main.getByRole('navigation',{name:'Film chapters'}).locator('[aria-current="step"]')).toContainText('What a strip of metal does')
+})
+
 test('The phone controls stay put between a caption and a silent pause',async({page})=>{
  await page.setViewportSize({width:360,height:790})
  const movie=await camera(page),main=page.locator('main')

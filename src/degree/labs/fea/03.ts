@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fea/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a balanced axial model fail virtual work?',
   question:'A finite-element result satisfies the global support reaction check. Is its displacement vector an equilibrium solution of the listed nodal loads?',
   predict:'Predict what happens to a global force sum if two equal and opposite load errors occur at different free nodes. Choose a virtual motion that could reveal them.',

@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/statics-to-dynamics'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'statics', before:'04', to:'dynamics', after:'09',
   title:'A sorting vane leaves its stop',
   setup:'A rigid 18 kg sorting vane pivots about a fixed frictionless pin in a vertical plane. In its horizontal starting position the mass center lies 0.400 m right of the pin. Use g = 10.0 m/s² and neglect air forces.',

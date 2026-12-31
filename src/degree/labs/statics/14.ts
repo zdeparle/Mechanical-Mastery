@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/statics/14'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which positions can a frictional lift hold without drive force?',
   question:'A translating cam carries a vertical weight. Its measured drive force depends on sweep direction. Does that difference mean the underlying equilibrium moved?',
   predict:'Near the lowest point of a smooth cam, predict how the weight’s contribution to required drive force changes sign. Compare it with a force that always opposes sliding.',

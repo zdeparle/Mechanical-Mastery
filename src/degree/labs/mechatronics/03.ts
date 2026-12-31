@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechatronics/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is the stage speed pulsing once per encoder cycle?',
   question:'A speed estimate oscillates even during a steady traverse. Can the timing pattern be explained by unequal distances between successive quadrature edges?',
   predict:'Suppose four transitions span one known pitch but the transitions are unevenly spaced. Predict what a fixed distance per edge would do to instantaneous speed and to speed over a full pitch.',

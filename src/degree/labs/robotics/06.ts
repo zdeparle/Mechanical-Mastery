@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/robotics/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'How fast can the tool move across its easy direction?',
   question:'A planar arm moves quickly during single-joint checks but misses a short lateral command. Is the local motion map singular, or is the command outside the joint speed limits?',
   predict:'Predict what happens to lateral speed if both joints move the tip almost along the same line. Would doubling either joint rate necessarily double useful lateral speed?',

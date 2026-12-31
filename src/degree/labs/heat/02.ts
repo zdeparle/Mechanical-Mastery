@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/heat/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did clamping improve the pad or its interfaces?',
   question:'A thermal pad shows a smaller temperature drop under a tighter clamp. Does the evidence support changing its bulk conductivity in the design model?',
   predict:'Predict how a thickness sweep could separate a resistance that grows with material thickness from a pair of contact resistances that remain approximately fixed.',

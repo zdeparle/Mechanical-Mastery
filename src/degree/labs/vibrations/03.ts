@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/vibrations/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Do equal first losses imply the same damper?',
   question:'Two carriages start with identical turning points and lose the same amplitude during their first half-cycle. Can one linear viscous law predict both later records?',
   predict:'Imagine two candidate rules for successive turning amplitudes. One removes the same fraction each half-cycle. The other removes the same distance. Predict when their separation should become easiest to detect.',

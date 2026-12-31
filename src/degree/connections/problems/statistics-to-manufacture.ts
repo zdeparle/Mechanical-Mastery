@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/statistics-to-manufacture'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'statistics', before:'06', to:'manufacture', after:'12',
   title:'Sampling ceramic spacers from kiln trays',
   setup:'Each spacer’s thickness deviation is the sum of a tray effect and an individual effect. Both have zero baseline mean. The tray effect has standard deviation 6 μm and is shared by every spacer on a tray. Individual effects have standard deviation 8 μm. Effects on different trays are independent. All individual effects are independent of one another and of the tray effects.',
@@ -26,7 +28,7 @@ export default {
     prompt:'A chart signals when the sample mean exceeds the baseline mean by more than three standard deviations of that mean. Compare two plans for 16 spacers, all from one tray or one from each of 16 independent trays. Under which plan would an observed mean deviation of +14 μm signal?',
     options:[
       {text:'Only the independent-tray plan signals.', feedback:'Sampling many trays narrows the distribution of the mean, putting +14 μm beyond its upper control limit.'},
-      {text:'Only the single-tray plan signals.', feedback:'The common tray term widens the single-tray limits. A given mean is less unusual under that plan.'},
+      {text:'Only the single-tray plan signals.', feedback:'A shared tray effect widens the single-tray limits. The same mean deviation then spans fewer standard deviations.'},
       {text:'Both sampling plans signal.', feedback:'Both plans would have equally tight limits if there were no tray variation. The common tray component remains in one plan.'},
       {text:'Neither sampling plan signals.', feedback:'The individual standard deviation is too large for this comparison. Sixteen independent trays give a much smaller standard error.'},
     ],
@@ -36,6 +38,6 @@ export default {
       {text:'From one tray, the full shared term survives. The observed deviation is below this limit.', math:'U_1=3\\sqrt{6^2+8^2/16}=18.97\\ \\mathrm{\\mu m}'},
       {text:'With independent trays both contributions average down. The same observed mean exceeds this limit.', math:'U_{16}=3\\sqrt{(6^2+8^2)/16}=7.50\\ \\mathrm{\\mu m}'},
     ],
-    check:'The observation is stronger evidence of a baseline shift when it spans many trays. A chart signal alone gives no verdict on an individual spacer’s specification.',
+    check:'The observed deviation spans more standard deviations when the sample covers independent trays. A chart signal alone gives no verdict on an individual spacer’s specification.',
   },
 } satisfies Pair

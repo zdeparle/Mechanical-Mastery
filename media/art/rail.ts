@@ -503,8 +503,9 @@ function inspection(c:Pen,t:number,still:StudioStill|undefined){
 
 function surfaceStress(c:Pen,t:number){
   field(c)
-  header(c,'Same 25 N·m moment   /   Common scales','Peak bending stress')
   const r=smooth(t,104.07,106.47)
+  const atSurface=t>=106.47
+  header(c,'Same 25 N·m moment   /   Common scales',atSurface?'Peak bending stress':'From the axis to the surface')
   for(const i of [0,1]){
     const m=i?edge:flat,h=i?40:10,w=400/h
     const x0=i*612
@@ -513,8 +514,8 @@ function surfaceStress(c:Pen,t:number){
     label(c,signed(sigma),317+x0,507,38,C.warm,'center','mono')
   }
   path(c,[[642,174],[642,536]],C.rule,2)
-  label(c,'|σ| = M c / I',58,591,43,C.ink,'left','display')
-  opacity(c,smooth(t,105.83,107.29),()=>{
+  label(c,atSurface?'|σ| = M c / I':'σ = −M y / I',58,591,43,C.ink,'left','display')
+  opacity(c,smooth(t,106.47,107.29),()=>{
     label(c,'c   5 → 20 mm',466,591,33,C.ink,'left','mono')
   })
   opacity(c,smooth(t,108.63,109.85),()=>{

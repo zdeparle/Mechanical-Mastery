@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/machine/12'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did a shared fixture hide an assembly tolerance problem?',
   question:'A supplier machines paired housing depths and spacer lengths in the same setup. The delivered gaps show very little scatter. Should that observed scatter also be used to predict future repairs with a separately sourced spacer?',
   predict:'Suppose both dimensions grow equally when their shared tool setting changes. Predict the effect on their difference and on the gap after one member is replaced.',

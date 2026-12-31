@@ -1,142 +1,127 @@
-// Run on the compiled local site. Render with and without scripts, then check
-// the actual submissions, printed problems and keyboard access to long math.
+/** Check both editions of every review with fresh student work. Staged
+ * solutions and printed sheets must never include an unissued condition. */
 import {chromium,expect,type Page} from '@playwright/test'
+import {mkdirSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {mkdirSync} from 'node:fs'
 import {termReviews} from '../src/degree/termReview'
 import {reviewUrl} from '../src/degree/termReview/record'
-import {displayed} from '../src/degree/choices'
+import {volumeFor} from '../src/degree/books/volumes'
+import {assignmentFor} from '../src/degree/entry/assignment'
+import {href} from '../src/degree/catalog'
 
-const port=Number(process.argv[2]??5275)
+const port=Number(process.argv[2]??5275),folder='.cache/term-papers'
 assert(Number.isInteger(port)&&port>0&&port<65536)
-const rows=termReviews.filter(r=>process.argv.length<=3||process.argv.slice(3).includes(String(r.term)))
-assert(rows.length>0)
-const folder='.cache/term-reviews'
-mkdirSync(folder,{recursive:true})
-const errors:string[]=[],sheets:Record<string,number>={}
-let entries=0,changes=0,prints=0,staticTasks=0
-async function inspect(p:Page,label:string,selector:string){
-  const issues=await p.evaluate(async group=>{
-    await document.fonts.ready
-    const root=document.querySelector(group)!
-    const faults=[]
-    if(document.documentElement.scrollWidth>innerWidth+1)faults.push('oversize page '+document.documentElement.scrollWidth)
-    if(root.querySelector('.katex-error'))faults.push('bad equation')
-    for(const el of root.querySelectorAll('p,a,button,summary,h1,h2,h3,textarea,input,.equation,label,li,dd,dt')){
-      const rect=el.getBoundingClientRect()
-      if(!rect.width)continue
-      if(rect.left< -1||rect.right>innerWidth+1)faults.push(el.tagName+' '+el.textContent?.slice(0,28)+' outside viewport')
-      if(el.matches('.equation')&&el.scrollWidth>el.clientWidth+2&&(!el.matches('.scroll[tabindex="0"]')||group==='.study-print'))
-        faults.push('clipped equation '+el.textContent?.slice(0,36))
-    }
-    return faults
-  },selector)
-  for(const issue of issues)errors.push(label+' '+issue)
-}
-
+const keep=process.env.MM_KEEP_PDFS==='1'
+if(keep)mkdirSync(folder,{recursive:true})
 const browser=await chromium.launch()
-try{
-  const baseURL='http://127.0.0.1:'+port
-  const open=(javaScriptEnabled:boolean)=>browser.newPage({baseURL,javaScriptEnabled,serviceWorkers:'block',viewport:{width:320,height:780},reducedMotion:'reduce'})
-  const p=await open(true),text=await open(false)
-  const button=(name:string)=>p.getByRole('button',{name,exact:true})
-  for(const page of [p,text])page.on('pageerror',e=>errors.push(String(e)))
-  await p.addInitScript(()=>{window.print=()=>{}})
-  for(const row of rows){
-    const data=await row.read()
-    const path=reviewUrl(row.term)
-    await Promise.all([p.goto(path),text.goto(path)])
-    await expect(p.locator('.term-design h1')).toHaveText(data.title)
-    await expect(p.locator('#transfer')).toHaveCount(0)
-    await expect(text.locator('#B1')).not.toBeVisible()
-    await inspect(p,path+' open','.term-design')
-    if(row.term===1||row.term===7){
-      await p.setViewportSize({width:1390,height:940})
-      await p.screenshot({path:folder+'/term-'+row.term+'.png'})
-      await p.setViewportSize({width:320,height:780})
+const baseURL='http://127.0.0.1:'+port
+const errors:string[]=[]
+const totals={reviews:0,plates:0,readings:0,sheets:0,views:0,reports:0}
+const pages:Record<number,number>={}
+const name=(term:number,s:string)=>folder+'/review-'+term+'-'+s
+const button=(p:Page,label:string)=>p.getByRole('button',{name:label,exact:true})
+async function inspect(p:Page,tag:string){
+  const issues=await p.evaluate(async()=>{
+    await document.fonts.ready
+    const issues=[]
+    if(document.documentElement.scrollWidth>innerWidth+1)issues.push('overwide document')
+    if(document.querySelector('.katex-error'))issues.push('math')
+    for(const el of document.querySelectorAll('main p,main a,main h1,main h2,main button,main summary,.case-plan label,.case-item label,main .quantity')){
+      if(!el.getBoundingClientRect().width)continue
+      if(el.matches('.quantity')&&el.getClientRects().length>1)issues.push('split '+el.textContent)
+      if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)issues.push('wide '+el.textContent?.slice(0,45))
     }
-    for(const [j,phase] of (['first','revision'] as const).entries()){
-      const letter=j?'B':'A'
-      const stage=data[phase]
-      if(j)await text.locator('summary').filter({hasText:'Read part B'}).press('Enter')
-      const group=p.getByRole('form',{name:'Part '+letter+' answers'})
-      await expect(group).toBeVisible()
-      for(const [i,q] of stage.tasks.entries()){
-        const item='#'+letter+(i+1),task=p.locator(item)
-        await expect(text.locator(item)).toBeVisible()
-        await expect(text.locator(item)).toContainText(q.prompt)
-        if(q.kind==='choice'){
-          const labels=displayed(q).map(r=>r.option.text)
-          await expect(task.locator('label span')).toHaveText(labels)
-          await expect(text.locator(item+' li')).toHaveText(labels)
-          await task.locator('input[value="'+((q.correct+1)%q.options.length)+'"]').check()
-        }else await task.locator('input').fill(q.slips![0].value+' '+q.unit)
-        entries++
+    return issues
+  })
+  totals.views++
+  errors.push(...issues.map(s=>tag+' · '+s))
+}
+try{
+  const paper=await browser.newPage({baseURL,javaScriptEnabled:false,serviceWorkers:'block',viewport:{width:320,height:812}})
+  for(const live of termReviews)for(const row of [live,...live.previous??[]]){
+    const x=await row.read(),current=live===row
+    const tag=x.term+'-'+row.edition,url=reviewUrl(row.term)+'?edition='+row.edition
+    const p=await browser.newPage({baseURL,viewport:{width:320,height:780},serviceWorkers:'block',colorScheme:'dark',reducedMotion:'reduce'})
+    p.setDefaultTimeout(34000)
+    p.on('pageerror',e=>errors.push(e.message.slice(0,110)))
+    await p.addInitScript(()=>{window.print=()=>{}})
+    await p.goto(url)
+    await expect(p.locator('main h1')).toHaveText(x.title)
+    await expect(p.locator('#transfer,#review-books')).toHaveCount(0)
+    await expect(p.locator('main')).not.toContainText(x.revision.brief)
+    await inspect(p,tag+' question')
+    await p.locator('#plan textarea').fill('PRIVATE '+tag)
+    totals.reviews++
+    if(current){
+      await paper.goto(reviewUrl(row.term))
+      await expect(paper.locator('#main figure.engineering-plate')).toBeVisible()
+      await expect(paper.locator('#transfer')).toBeHidden()
+      await paper.locator('summary').filter({hasText:'Read part B'}).press('Enter')
+      await expect(paper.locator('#transfer figure.engineering-plate')).toBeVisible()
+      await expect(paper.locator('#review-books')).toBeHidden()
+      await paper.locator('summary').filter({hasText:'Review both recommendations'}).press('Enter')
+      await expect(paper.locator('#review-books a')).toHaveCount(x.subjects.length)
+      await inspect(paper,tag+' no scripts')
+    }
+    for(const letter of ['A','B'] as const){
+      const plate=x.drawings?.[letter==='A'?'a':'b']
+      const selector=letter==='A'?'#main':'#transfer'
+      const figure=p.locator(selector+' figure.engineering-plate')
+      await expect(figure).toHaveCount(plate?1:0)
+      if(plate){
+        await expect(figure.locator('svg')).toHaveAccessibleName(plate.description)
+        if(keep)await figure.screenshot({path:name(x.term,letter+'.png')})
+        totals.plates++
       }
-      await group.locator('textarea').fill('Private recommendation '+row.term+' '+letter)
-      await button('Check part '+letter).press('Enter')
-      await expect(group.locator('.case-result')).toContainText('0 of '+stage.tasks.length+' correct')
-      for(const [i,q] of stage.tasks.entries()){
-        const item='#'+letter+(i+1),task=p.locator(item)
-        if(q.kind==='choice'){
-          await expect(task).toContainText(q.options[(q.correct+1)%q.options.length].feedback)
-          await task.locator('input[value="'+q.correct+'"]').check()
-        }else{
-          await expect(task).toContainText(q.slips![0].feedback)
-          await task.locator('input').fill(q.value+' '+q.unit)
-        }
-        changes++
-      }
-      await button('Recheck part '+letter).click()
-      await expect(group.locator('.case-result')).toContainText(stage.tasks.length+' of '+stage.tasks.length+' correct')
-      await button('Show part '+letter+' solution').click()
-      await text.locator('summary').filter({hasText:'Check part '+letter}).press('Enter')
-      for(const q of stage.tasks){
-        await expect(text.getByText(q.check,{exact:true})).toBeVisible()
-        await expect(group.locator('.case-solution').getByText(q.check,{exact:true})).toBeVisible()
-        staticTasks++
-      }
-      await inspect(p,path+' '+letter,'.term-design')
-      await inspect(text,path+' static '+letter,'.static-course')
-      await p.setViewportSize({width:1240,height:910})
-      for(const format of ['Letter','A4'] as const){
-        await button('Print blank part '+letter).click()
+      for(const format of ['A4','Letter'] as const){
+        await button(p,'Print blank part '+letter).press('Enter')
         await p.emulateMedia({media:'print'})
-        const sheet=p.locator('.study-print')
-        await expect(sheet).toBeVisible()
-        const output=await sheet.innerText()
-        assert(!output.includes('Private recommendation'))
-        if(!j)assert(!output.includes(data.revision.brief))
-        for(const q of stage.tasks){
-          assert(output.includes(q.prompt),path)
-          for(const excluded of [q.hint,q.check,q.solution[0].text])assert(!output.includes(excluded),path)
-        }
-        assert.equal(await sheet.locator('input,button,textarea,.inkline').count(),0)
-        await inspect(p,path+' '+letter+' '+format,'.study-print')
-        const name=row.term+letter+'-'+format
-        const dataPdf=await p.pdf({path:[1,7].includes(row.term)?folder+'/'+name+'.pdf':undefined,format,
-          margin:{top:'0.4in',bottom:'0.4in',left:'0.38in',right:'0.38in'}})
-        const pages=dataPdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length??0
-        sheets[name]=pages
-        if(pages<1||pages>3)errors.push(path+' '+name+' '+pages+' pages')
-        prints++
+        const sheet=p.locator('body>.term-paper')
+        await sheet.waitFor()
+        await expect(sheet).toContainText(url)
+        await expect(sheet).not.toContainText('PRIVATE')
+        await expect(sheet.locator('.engineering-plate')).toHaveCount(plate?1:0)
+        await expect(sheet.locator('input,textarea,button,summary,.case-result,.case-solution')).toHaveCount(0)
+        await expect(sheet.locator('section').last().locator('.study-print-lines i')).toHaveCount(6)
+        if(letter==='A')await expect(sheet).not.toContainText(x.revision.brief)
+        const pdf=await p.pdf({format,path:keep?name(x.term,row.edition+'-'+letter+'-'+format+'.pdf'):undefined,margin:{top:'.4in',bottom:'.4in',left:'.38in',right:'.38in'}})
+        const count=pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length??0
+        pages[count]=(pages[count]??0)+1
+        totals.sheets++
+        if(count!==2)errors.push(tag+' '+letter+' '+format+' pages '+count)
         if(await sheet.count())await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')))
         await sheet.waitFor({state:'detached'})
         await p.emulateMedia({media:'screen'})
       }
-      await p.setViewportSize({width:320,height:780})
+      const [file]=await Promise.all([p.waitForEvent('download'),button(p,'Download my work').press('Enter')])
+      const report=readFileSync(await file.path(),'utf8')
+      await file.delete()
+      assert(report.includes(url)&&report.includes('PRIVATE '+tag),tag)
+      if(plate)assert(report.includes(plate.description),tag)
+      assert.equal(report.includes(x.revision.brief),letter==='B',tag)
+      if(letter==='A'&&x.drawings?.b)assert(!report.includes(x.drawings.b.name),tag)
+      assert(!report.includes(x.extension),tag)
+      totals.reports++
+      if(letter==='A')await expect(p.locator('#review-books')).toHaveCount(0)
+      await button(p,'Show part '+letter+' solution').press('Enter')
+      await p.locator(selector+'-solution').waitFor()
+      await inspect(p,tag+' '+letter)
     }
-    await button('Show writing checklist').click()
-    await p.locator('#extension summary').press('Enter')
-    await text.locator('summary').filter({hasText:'Review both recommendations'}).press('Enter')
-    await text.locator('summary').filter({hasText:'Check your reasoning'}).press('Enter')
-    for(const page of [text,p])await expect(page.getByText(data.extensionNotes[0].text,{exact:true})).toBeVisible()
-    await inspect(p,path+' complete','.term-design')
-    await inspect(text,path+' complete static','.static-course')
-    console.log(path,entries,'checked',errors.length,'findings')
+    for(const {course,week} of x.subjects){
+      const book=assignmentFor(href(course,week))!
+      const entry=p.locator('#review-books>div').filter({has:p.locator('a[href="'+book.href+'"]')})
+      await expect(entry).toHaveAttribute('data-volume',volumeFor(course)!)
+      await expect(entry.locator('a')).toHaveText(book.text)
+      await expect(entry).toContainText(book.pdf)
+      totals.readings++
+    }
+    for(const width of [841,1440]){
+      await p.setViewportSize({width,height:920})
+      await inspect(p,tag+' '+width)
+    }
+    await p.close()
+    console.log('Review',tag,errors.length,'issues')
   }
-  console.log({entries,changes,staticTasks,prints,sheets})
-  assert.deepEqual(errors,[])
-}finally{
-  await browser.close()
-}
+}finally{await browser.close()}
+console.log({...totals,pages,issues:errors.length})
+if(errors.length){console.log(errors.slice(0,28));process.exitCode=1}

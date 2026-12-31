@@ -1,10 +1,12 @@
+import drawings from '../figures/term/07'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 7,
   title: 'Should the hall add a heat-recovery shutter?',
-  lead: 'A rehearsal hall can recover exhaust heat when the stage is occupied. Its new shutter must stop clear of a partition. Decide whether the proposed retrofit merits an independent trial and what evidence would justify buying it.',
+  lead: 'A rehearsal hall can recover exhaust heat when the stage is occupied. A partition limits how far the shutter may travel. Decide whether the proposed retrofit merits an independent trial and what evidence would justify buying it.',
   subjects: [
     {course:'fea', week:'02', method:'Assemble two axial elements and check the restrained reaction.'},
     {course:'mechatronics', week:'05', method:'Convert the age of the last position sample into unobserved travel.'},
@@ -14,7 +16,7 @@ export default {
   ],
   givens: [
     'The simulated frame has axial nodes 0, 1 and 2 in a line. Node 0 is fixed. Elements 0–1 and 1–2 have stiffnesses 300 and 600 N/mm. A 60 N load at node 2 points toward the partition. Node 1 has no external load. Use linear axial elements.',
-    'At the stop reference the unloaded clearance budget is 1.000 mm. Add frame deflection, travel at 40.0 mm/s during the full age of the position sample and 0.150 mm after the brake command. All act toward the partition. Total closure must be at most 1.000 mm.',
+    'Use an unobstructed test fixture with a reference plane at the partition location. At the stop reference the unloaded shutter edge is 1.000 mm from the plane. Add frame deflection, travel at 40.0 mm/s during the full age of the position sample and 0.150 mm after the brake command. All act toward the plane. Total closure must be at most 1.000 mm. Reaching the plane uses up the allowance. Crossing it fails the test.',
     'At the required airflow the exchanger effectiveness is 0.750. The smaller air-stream heat capacity rate is 0.400 kW/K and the inlet temperature difference is 16.0 K. Count only sensible heat. The full recovery displaces useful heat from a heat pump at heating COP 3.00.',
     'For 1800 h each year the streams and heating demand coincide. Include 0.100 kW extra fan electricity during these hours. Ignore all other operating changes. Electricity costs 0.150 USD/kWh.',
     'Installed cost is 1500 USD now. Use five equal year-end savings, a 5.00% effective annual rate, no taxes or residual value. Retaining the existing system has zero incremental present worth.',
@@ -32,16 +34,19 @@ export default {
           [.1,'This is the elongation of element 1–2. Its upstream node moves as well.'],
           [60/900,'Adding the two stiffnesses as parallel supports would require a common displacement across the elements.'],
         ]),
-      num('At the oldest permitted sample, what clearance remains after braking? Give a negative value for overtravel.',
-        'Remaining clearance','mm',.150,.0001,
+      {...num('At the oldest permitted sample, exactly how much clearance remains after braking? Give a negative value for overtravel.',
+        'Remaining clearance','mm',.150,0,
         'Use the time from observation to command for the unobserved motion. Braking distance starts at the command.',[
           t('The frame uses 60/300 + 60/600 = 0.300 mm. During 10.0 ms the actuator moves a further 0.400 mm.',String.raw`d_{\rm age}=40(0.0100)=0.400\ \mathrm{mm}`),
           t('Reserve another 0.150 mm for stopping after the command.',String.raw`1.000-(0.300+0.400+0.150)=0.150\ \mathrm{mm}`),
         ],'At this speed every additional millisecond would consume 0.040 mm.',[
           [.3,'That is the gap at the instant of the brake command. The shutter still travels while stopping.'],
           [.45,'That is the remaining clearance on a rigid frame. Include the loaded deflection.'],
-        ]),
-      num('How much net electrical input does the retrofit save during a coincident hour? Report the reduction in power.',
+        ]), context:'length limit', limitFeedback: {
+        below:'This leaves too little clearance for the stated motion. Check whether the sample age and the braking travel were each counted once.',
+        above:'This much extra motion would cross the reference plane. Include the frame displacement, travel before the command and travel during braking.',
+      }},
+      {...num('How much net electrical input does the retrofit save during a coincident hour? Report the reduction in power.',
         'Electric power saved','kW',1.5,.0005,
         'Apply effectiveness to the maximum useful heat rate. Then compare heat-pump input before and after recovery.',[
           t('The smaller capacity rate limits the sensible heat exchange.',String.raw`\dot Q=0.750(0.400)(16.0)=4.80\ \mathrm{kW}`),
@@ -49,7 +54,7 @@ export default {
         ],'Multiplying by the common operating hours gives 2700 kWh of avoided electricity per year.',[
           [4.7,'This subtracts fan electricity directly from recovered heat. Use the heating COP to put both on the electrical side.'],
           [1.6,'That is the avoided compressor input. Include the extra fan draw.'],
-        ]),
+        ]), unitWords:'v1'},
       num('Find the incremental present worth of the proposed installation, positive for a gain over retaining the current system.',
         'Net present worth','USD',253.43805160548322,.02,
         'Each year saves the value of the net electricity avoided. Discount each payment from its own year-end and count installation once.',[
@@ -68,16 +73,16 @@ export default {
         t('Plan a loaded trial at the oldest permitted sample. Record actual closure using a reference independent of the controller.'),
       ],'Reference the shutter edge to the partition so the measurement includes movement of the frame itself.'),
     ],
-    defend: 'Specify what you would measure, which conditions you would combine and how you would decide whether to buy.',
+    defend: 'Check the reaction at the restrained node. Then describe the independent trial. What would you measure, which conditions would you combine and how would you decide whether to buy?',
     review: [
-      t('I would test the proposed revision under the 60 N load, 40 mm/s motion and 10 ms sample age together. I would reference the shutter edge to the partition and use a separate clock to establish sample age.'),
+      t('I would test the proposed shutter under the 60 N load, 40 mm/s motion and 10 ms sample age together. I would measure shutter travel relative to the fixed partition reference and use a separate clock to establish sample age.'),
       t('The prediction leaves 0.150 mm. I would require the measured maximum plus its bounded error to stay at or below 1.000 mm. A larger value would stop procurement despite the predicted 253.44 USD gain.'),
     ],
   },
   revision: {
     brief: 'A shared data link increases the maximum sample age to 20.0 ms. The only offered fix restores the 10.0 ms bound for another 300 USD paid at installation. An independent trial on a loan unit with that fix at maximum load, speed and age records 0.985 mm closure with bounded error ±0.020 mm.',
     tasks: [
-      num('At the specified speed, what is the largest sample age the closure model permits? Give the exact boundary in milliseconds.',
+      {...num('At the specified speed, what is the largest sample age the closure model permits? Give the exact boundary in milliseconds.',
         'Permitted age','ms',13.75,0,
         'Reserve room for the loaded frame and braking before converting the remaining distance to time.',[
           t('Frame deflection uses 0.300 mm and braking uses 0.150 mm. The age term may use at most the balance.',String.raw`40t_{\rm age}\le1.000-0.300-0.150=0.550\ \mathrm{mm}`),
@@ -85,7 +90,10 @@ export default {
         ],'Every millisecond above this boundary predicts another 0.040 mm of excess closure.',[
           [17.5,'This allows the whole remaining gap up to the command. Braking still requires 0.150 mm.'],
           [21.25,'That time assumes no frame movement under the specified load.'],
-        ]),
+        ]), context:'specified limit', unitWords:'v1', limitFeedback: {
+        below:'That age would leave unused travel. Find the age that spends the entire allowance after reserving the frame and braking terms.',
+        above:'That sample is too old to stop within the allowance. Recheck the distance traveled during the full age before braking starts.',
+      }},
       decide('What can the independent loan-unit reading establish about compliance with the closure limit?',[
         ['Compliance is established because the measured peak is below the limit.','The measured peak is 0.015 mm below the limit, less than the allowed measurement error.'],
         ['A violation is established because the largest possible closure exceeds the limit.','A possible violation blocks acceptance. The lower end of the measurement interval is still within the limit.'],

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/computing/08'
 import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'How can two clocks appear to have zero jitter?',
   question:
     'Two loggers timestamp the same events with a large difference in clock origins. A report claims zero spread after subtracting two moments. Does the raw record support that claim?',

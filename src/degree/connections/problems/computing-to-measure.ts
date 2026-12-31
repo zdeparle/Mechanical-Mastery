@@ -24,7 +24,7 @@ export default {
   apply:{
     kind:'number',
     prompt:'In a new paired study, four heads take 50, 49, 53 and 51 ms with the old valve. The new valve takes 42, 40 and 45 ms on the first three. The recorder stops at 60 ms. The fourth event could occur at that instant or later. Find the upper endpoint for the mean saving across all four heads, old minus new.',
-    label:'Largest mean saving', unit:'ms', value:4, abs:0.01,
+    label:'Largest mean saving', unit:'ms', value:4, abs:0,
     slips:[
       {value:8.333333333333334, feedback:'Excluding the slow record changes which heads the mean describes. Its missing value carries a known bound.'},
       {value:6.25, feedback:'A zero saving would mean the last head takes 51 ms on both valves. The new valve takes at least 60 ms.'},
@@ -36,5 +36,10 @@ export default {
       {text:'The largest possible saving occurs at the 60 ms boundary.', math:'\\bar d_{\\max}=\\frac{8+9+8-9}{4}=4.00\\ \\mathrm{ms}'},
     ],
     check:'A claim of at least 5 ms mean improvement across these four heads fails even in the most favorable compatible case.',
+    context:'specified limit',
+    limitFeedback:{
+      below:'A larger saving is attainable. Recheck the four differences with the last event exactly at the recording cutoff.',
+      above:'This mean needs the fourth event before the cutoff. Solve for that delay from your total saving and check it against the stop time.',
+    },
   },
 } satisfies Pair

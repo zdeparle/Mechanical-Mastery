@@ -1,3 +1,4 @@
+import type {PairDrawings} from '../figures/Ink'
 import type { Exercise, Step } from '../types'
 
 /** The givens and model apply to both rounds. The revision changes only the facts it names. */
@@ -10,6 +11,7 @@ export type Round = {
 }
 
 export type DesignReview = {
+  drawings?:PairDrawings
   term: number
   title: string
   lead: string

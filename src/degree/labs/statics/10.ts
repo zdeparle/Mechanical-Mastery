@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/statics/10'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a bending record identify a missing couple?',
   question:'A beam inventory lists two downward point loads and no applied couples. Do the reported bending moments support that inventory?',
   predict:'Predict how a point force changes the slope of bending moment and how an applied couple changes the moment itself at a single section.',

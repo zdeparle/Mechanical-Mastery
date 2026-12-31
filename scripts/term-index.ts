@@ -30,7 +30,10 @@ export async function indexTermReviews(write:boolean,exercise:(q:Exercise,previo
       const p:DesignReview=(await import('../'+root+name+'.ts')).default
       assert.equal(p.term,term)
       const {title,subjects,givens,model,first,revision,rubric,extension,extensionNotes,lead}=p
-      const edition=createHash('sha256').update(JSON.stringify(p)).digest('hex').slice(0,12)
+      // Illustration and type changes leave saved decisions attached to the same questions.
+      const {drawings,...content}=p
+      if(!previous)assert(drawings?.a&&drawings.b,'A figure for both design decisions in '+base)
+      const edition=createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0,12)
       const id=base+'-'+edition
       if(previous)assert.equal(name,id,'An archived design review changed')
       assert(!issued.has(id),id)

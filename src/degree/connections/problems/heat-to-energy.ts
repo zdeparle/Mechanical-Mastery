@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/heat-to-energy'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'heat', before:'12', to:'energy', after:'07',
   title:'Can a bypass hide a cold spot in an exhaust boiler?',
   setup:'An unfired recovery train uses steady exhaust from a turbine. The full gas stream has heat capacity rate 10.0 kW/K. Ignore external heat loss and pressure changes. A damper can route some gas around the recovery section.',

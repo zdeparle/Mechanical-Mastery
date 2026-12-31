@@ -1,9 +1,11 @@
+import drawings from '../../figures/connections/circuits-to-measure'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'circuits', before:'04', to:'measure', after:'05',
   title:'How much does the recorder load a valve sensor?',
-  setup:'A valve stem moves the wiper of a 5.00 kΩ resistive track. An ideal source excites the top and the bottom is grounded. Neglect contact resistance. During each electrical test the stem stays fixed.',
+  setup:'A valve stem moves the wiper of a 5.00 kΩ resistive track. An ideal voltage source excites the top and the bottom is grounded. Neglect contact resistance. During each electrical test the stem stays fixed.',
   compare:'How does the wiper resistance affect the reading once the cable is attached?',
   reason:'The wiper and the recorder form a voltage divider that retains 80% at low frequency. As frequency rises, the cable draws more current through the wiper resistance. At 1 kHz only about 67.74% of the open-circuit amplitude remains.',
   recall:{

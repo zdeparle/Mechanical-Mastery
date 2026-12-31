@@ -14,7 +14,7 @@ import {ModelNote} from '../ui/rig'
 import {Player} from './CompanionPlayer'
 import {Recall,Workshop} from './CompanionLab'
 import {questionFor} from './companionQuestions'
-import {bookIndex,chapterIndex,indexTitle,order,readEdition,readingCue,readingIndex,readingRoute,readManuscript,transcriptOf} from './companionState'
+import {bookIndex,chapterIndex,indexTitle,order,positionKey,readEdition,readingCue,readingIndex,readingRoute,readManuscript,transcriptOf} from './companionState'
 import type {FilmPlace,VideoEdition} from './companionState'
 import type {FilmManifest,Manuscript} from '../../media/types'
 import './companion.css'
@@ -72,10 +72,20 @@ function Book({s}:{s:LessonRecord}){
     else choose('text')
     go(readingCue(url,i),true)
   }
+  function watch(n:number){
+    if(!video)return
+    // Opening a chapter from the reader is an explicit change of place.
+    // Save it before leaving a reading URL, which may remount the player.
+    vault.put(positionKey(id,video.film.version),{time:n,chapter:chapterIndex(video.film.chapters,n)})
+    begin(n)
+    choose('film')
+    go('/watch/'+id,true)
+  }
   function retry(){
     fail(false)
     choose('film')
     if(edition.error)edition.retry()
+    go(query.get('mode')==='read'?'/watch/'+id:url.split('#')[0],true)
   }
   if((!text.value&&!video&&!text.error)||(video===undefined&&!edition.error&&!wantsText))return <Issue retry={text.retry}/>
   return <article className="page stack watch">
@@ -94,7 +104,7 @@ function Book({s}:{s:LessonRecord}){
     {reader&&transcript&&<p role="status">The separate reading file couldn’t load. You can use the film transcript here.
       {' '}<button className="link" onClick={text.retry}>Retry reading file</button></p>}
     {reader?written?<Reader written={!transcript} s={s} text={written} video={!failure&&video?video:undefined} query={query} first={current}
-      watch={n=>{begin(n);choose('film')}}/>:<Issue error={text.error} retry={text.retry}/>:
+      watch={watch}/>:<Issue error={text.error} retry={text.retry}/>:
       <Player edition={video} query={query} begin={jump} r={s.rig} onRead={showText}
         onFail={i=>showText(i,true)}/>}
     <footer className="stack head-rule">

@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/linear/03'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Can a bracket’s combined deflection be predicted from two loads?',
   question:
     'Two test loads deflect a bracket in two measured directions. Can a single linear compliance map predict combined loading after the instrument baseline is removed?',

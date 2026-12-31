@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/statistics/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Should the coating study buy more batches or more coupons?',
   question:
     'A lab can measure 24 coupons next month. Which allocation estimates the long-run process mean more precisely when coupons from the same cure share a batch effect?',

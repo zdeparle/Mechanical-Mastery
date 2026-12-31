@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/materials-to-manufacture'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'materials', before:'08', to:'manufacture', after:'03',
   title:'Cold forming a rivet head',
   setup:'A cylindrical rivet blank starts 20.0 mm tall with area 75.0 mm². Model uniform uniaxial compression with constant material volume, negligible friction and no barreling. The following are simulated press records.',

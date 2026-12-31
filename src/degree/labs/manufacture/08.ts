@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/manufacture/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did the corner thin or did the inspection grid skew?',
   question:'A thermoformed tray carries a printed square grid. Can the measured lengths of two adjacent edges alone recover local sheet thickness after the grid becomes skewed?',
   predict:'Imagine sliding one edge of a rectangle sideways while keeping its base and perpendicular height fixed. Predict the changes in the sloping edge length, enclosed area and inferred thickness.',

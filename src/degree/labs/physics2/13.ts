@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/physics2/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Can a rotating analyzer set the camera exposure?',
   question:
     'An optical encoder reports a fixed polarization angle. Does a single polarization axis and an angle-independent light floor account for every planned exposure?',

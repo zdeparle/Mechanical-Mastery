@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/machine-to-capstone1'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'machine', before:'12', to:'capstone1', after:'08',
   title:'Placing the scale on a microscope carriage',
   setup:'A microscope carriage rides on two supports mounted on a common flat base. Work in the vertical plane of pitch. A scale reads vertical motion along a line parallel to the probing direction. The sample can lie horizontally away from that line. The project limits the absolute vertical positioning error at the sample.',
@@ -25,8 +27,8 @@ export default {
   },
   apply:{
     kind:'number',
-    prompt:'A loaded-carriage test bounds total pitch by ±0.35 mrad. Vertical error on the scale line is bounded by ±15 μm and a separate probe error by ±9 μm. These bounds include all effects and can combine with either sign. Using small rotations, estimate the horizontal distance from scale line to sample at which the worst-case error magnitude reaches 52 μm.',
-    label:'Maximum offset', unit:'mm', value:80, abs:0.02,
+    prompt:'A loaded-carriage test bounds total pitch by ±0.35 mrad. Vertical error on the scale line is bounded by ±15 μm and a separate probe error by ±9 μm. The three contributions can combine with either sign. Treat the first-order small-angle model as exact for this calculation. What is the largest horizontal distance from the scale line to the sample that keeps the worst-case vertical error at or below 52 μm?',
+    label:'Maximum offset', unit:'mm', value:80, abs:0,
     slips:[
       {value:148.57142857142858, feedback:'This spends the entire allowance on pitch. The scale and probe contributions can both add to that displacement.'},
       {value:105.71428571428572, feedback:'This allows for the scale error but omits the separate probe error.'},
@@ -37,5 +39,10 @@ export default {
       {text:'Divide the available motion by the largest permitted pitch.', math:'d_{\\max}=\\frac{28\\times10^{-6}}{0.35\\times10^{-3}}=0.080\\ \\mathrm m'},
     ],
     check:'At 80 mm all three terms can sum to exactly 52 μm. Any larger offset allows a combination outside the stated bound.',
+    context:'length limit',
+    limitFeedback:{
+      below:'A shorter nonnegative offset can leave room for more travel. Recheck the largest spacing after the scale and probe allowances.',
+      above:'At this separation the pitch contribution can push the sample beyond the limit. Check the milliradian conversion and both direct errors.',
+    },
   },
 } satisfies Pair

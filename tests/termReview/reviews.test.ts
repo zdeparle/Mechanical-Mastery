@@ -14,6 +14,14 @@ import {benchmarks} from './proof'
 function near(a:number,b:number){
   assert(Number.isFinite(a)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b)),a+' vs '+b)
 }
+// The independent calculation can land a few ULPs either side of an
+// exact decimal root. Check its distance before submitting the printed
+// value. Nearby decimal strings are exercised separately in limits.json.
+function printed(x:number){
+  const text=String(Number(x.toPrecision(12)))
+  assert(Math.abs(x-Number(text))<=Math.abs(x)*5.1e-12)
+  return text
+}
 test('independent models reproduce the decisions, diagnostic calculations and unit conversions in every term',async()=>{
   const solutions=benchmarks()
   let tasks=0,numbers=0,options=0,slips=0,alts=0
@@ -31,9 +39,12 @@ test('independent models reproduce the decisions, diagnostic calculations and un
           assert('unit' in ref)
           assert.equal(q.unit,ref.unit)
           near(q.value,ref.value)
-          assert.equal(evaluate(q,String(ref.value)).state,'correct',q.prompt)
+          const exact=q.context==='length limit'||q.context==='specified limit'
+          if(exact)assert.equal(Number(printed(ref.value)),q.value,q.prompt)
+          assert.equal(evaluate(q,exact?printed(ref.value):String(ref.value)).state,'correct',q.prompt)
           for(const unit of unitChoices(q.unit)){
-            const written:string=convertQuantity(q.value,q.unit,unit)+' '+unit
+            const converted=convertQuantity(q.value,q.unit,unit)
+            const written=(exact?printed(converted):converted)+' '+unit
             assert.equal(evaluate(q,written).state,'correct',q.prompt+' '+written)
             alts++
           }

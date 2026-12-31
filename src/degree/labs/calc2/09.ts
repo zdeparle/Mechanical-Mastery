@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc2/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Does a four-angle scan capture the opening?',
   question:
     'A supplier models a shaped port with four radius readings. Additional readings are available halfway between them. Can the coarse scan support a minimum open-area requirement?',

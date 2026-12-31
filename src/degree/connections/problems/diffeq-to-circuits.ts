@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/diffeq-to-circuits'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'diffeq', before:'03', to:'circuits', after:'06',
   title:'What voltage brings the label peeler’s current to zero?',
   setup:'A label peeler uses a linear solenoid held at a fixed gap. Model the winding by 0.400 H in series with 8.00 Ω. Current is positive from the drive into the winding. Neglect motion and temperature change.',

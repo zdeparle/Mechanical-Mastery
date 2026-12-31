@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc2/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which electrode limits the calibration series?',
   question:
     'A displacement pickup combines six small capacitor patches in parallel. Can a quadratic fit derived at zero travel replace the full model over the required approach?',

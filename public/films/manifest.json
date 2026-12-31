@@ -1,4 +1,29 @@
 {
   "schema": 1,
-  "films": []
+  "films": [
+    {
+      "id": "06-03",
+      "version": "9b4e97c68dc7c1ef",
+      "asset": "06-03-9b4e97c68dc7c1ef.mp4",
+      "duration": 132,
+      "chapters": 10,
+      "decisions": 4,
+      "cues": 42,
+      "bytes": 12037476,
+      "sha256": "9b4e97c68dc7c1ef7e86a0ffe0b8eb80795e7823677f2ff327b2abca6337437e",
+      "inputs": "43538e8d129211e6ae7c94bd2db4df5639efc8d0b5c21b878e5839ede2a28147",
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "frames": 3168,
+      "keyframes": 68,
+      "maxKeyframeInterval": 2,
+      "averageDb": -22.3,
+      "peakDb": -2.9,
+      "audioRate": 48000,
+      "webVttSha256": "0dc5fd142baa0c1d9a718d388c1299e08a10c6c87252f908bc5e1412192752e1",
+      "posterSha256": "bb3fc88873f74a9e2ff29cc6134a0ebf1e0201586fa5e0eee612de36f51b20b2",
+      "metadataSha256": "4a0d9d6026402c2ee2b76fba55329e9ffed148a797eaca71383fbec6e4989b59"
+    }
+  ]
 }

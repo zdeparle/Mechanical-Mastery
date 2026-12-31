@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/measure/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which thermometer error survives current reversal?',
   question:
     'A resistance thermometer reads warmer when its excitation changes. Can the log separate a fixed voltage offset from heating and identify a usable current setting?',

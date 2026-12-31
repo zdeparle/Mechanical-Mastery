@@ -1,7 +1,9 @@
+import drawings from '../figures/term/06'
 import type { DesignReview } from './design'
 import { text as t, numerical as num, decide } from '../instruction'
 
 export default {
+  drawings,
   term: 6,
   title: 'How fast can the embossing line run?',
   lead: 'A heated roller presses a raised pattern into a moving sheet. Each pitch excites the spring-loaded head. Choose the fastest setting that keeps the head engaged and leaves each patch at the right temperature.',
@@ -13,16 +15,16 @@ export default {
   ],
   givens: [
     'The simulated line offers 4, 6 or 8 pitches per second. One sinusoidal disturbance acts per pitch at frequency f in Hz. Consider steady running with negligible higher harmonics and a stable unsaturated controller.',
-    'With the roller engaged, use one linear mode with natural frequency 6.00 Hz, damping ratio 0.100 and stiffness k. The force amplitude F₀ would cause 0.500 mm of static deflection without feedback.',
+    'With the roller engaged, use one linear mode with natural frequency 6.00 Hz, damping ratio 0.100 and stiffness k. In the equation below, x is the change in compression from the mean. The force amplitude F₀ would cause 0.500 mm of static deflection without feedback.',
     'The closed-loop disturbance amplitude divided by the open-loop amplitude is 0.80 at 4 Hz, 0.50 at 6 Hz and 0.90 at 8 Hz. The measured ratios apply to the spring travel. The mean compression is set mechanically.',
     'Spring compression must stay within 0.100–3.000 mm inclusive. If the linear calculation predicts zero or negative compression, flag loss of contact. The linear model then cannot predict the actual separated motion.',
-    'A patch enters at 20.0 °C. While engaged, it sees a 100.0 °C roller for half a pitch period. Use a verified lumped time constant of 0.0500 s throughout the allowed compression band. Require 82.0–95.0 °C at exit.',
+    'A patch enters at 20.0 °C. While engaged, it sees a 100.0 °C roller for half a pitch period. Use a verified lumped time constant of 0.0500 s throughout the allowed compression band. The exit temperature must lie in 82.0–95.0 °C inclusive.',
   ],
   model: String.raw`m\ddot x+c\dot x+kx=F_0\cos(2\pi f t)\quad\text{with feedback disconnected}`,
   first: {
     brief: 'The spring seat gives 1.000 mm mean compression. Compare the offered speeds.',
     tasks: [
-      num('At 8 Hz, what exit temperature would a patch reach if contact were maintained?',
+      {...num('At 8 Hz, what exit temperature would a patch reach if contact were maintained?',
         'Exit temperature','°C',77.07961625118479,.02,
         'Track the temperature difference still left between patch and roller. A patch spends only half a period under the roller.',[
           t('At 8 Hz the contact duration is 0.0625 s. The temperature gap falls exponentially from 80 K.',String.raw`t_c=\frac{1}{2f},\qquad T_r-T_e=(T_r-T_i)e^{-t_c/\tau}`),
@@ -30,7 +32,7 @@ export default {
         ],'The patch remains cooler than the roller. A higher pitch rate shortens the heating interval.',[
           [93.4332001100881,'This gives a full period to heating. The patch spends only half that period under the roller.'],
           [42.92038374881521,'The exponential is the fraction of the temperature gap still left. Subtract the remaining gap from the roller temperature.'],
-        ]),
+        ]), unitWords:'v1'},
       num('What is the controlled spring travel amplitude at 4 Hz? Report the one-sided swing about the mean.',
         'Controlled amplitude','mm',.7001188574259726,.0006,
         'Normalize the complex dynamic stiffness by k. Then apply the measured amplitude ratio for the same frequency.',[
@@ -62,22 +64,25 @@ export default {
     defend: 'A colleague recommends the rate with the smallest feedback sensitivity. What independent record could settle the disagreement?',
     review: [
       t('I would run 4 Hz. The controller attenuates the 6 Hz disturbance most, but the open-loop response is much larger there. Its estimated 1.250 mm swing would unload a spring set to 1.000 mm.'),
-      t('I would record spring travel and contact force against pitch phase. Loss of normal force at 4 Hz or compression below 0.100 mm would invalidate the continuous-contact heating calculation.'),
+      t('I would record spring compression and normal force against pitch phase. Zero normal force would indicate lost contact. Even with positive force, travel outside 0.100–3.000 mm would take us outside the verified heating model.'),
     ],
   },
   revision: {
     brief: 'A seat adjustment sets mean compression to 1.500 mm. A repeat characterization confirms the same mode, force amplitude, controller ratios and heating time constant in the permitted travel band.',
     tasks: [
-      num('At 6 Hz, what is the smaller of the two clearances to the allowed spring-compression limits? Use a negative value for a violation.',
-        'Smaller travel margin','mm',.15,.0002,
+      {...num('At 6 Hz, give the exact smaller clearance to the two spring-compression limits. Use a negative value for a violation.',
+        'Smaller travel margin','mm',.15,0,
         'Work from the new mean to both extremes. Leave the specified 0.100 mm compression at the light end and check the 3.000 mm cap at the other.',[
           t('At resonance the corrected amplitude is 0.50 × 0.500/(2 × 0.100) = 1.250 mm.',String.raw`c_{\min}=1.500-1.250=0.250,\qquad c_{\max}=1.500+1.250=2.750\quad(\mathrm{mm})`),
           t('Subtract in the direction that gives a positive margin for acceptable compression.',String.raw`\min(0.250-0.100,\ 3.000-2.750)=0.150\ \mathrm{mm}`),
         ],'The lightly compressed part of the cycle governs even though the upper extreme is close to 3 mm.',[
           [.25,'This is the upper travel margin or the minimum compression itself. The lower allowed compression is 0.100 mm.'],
           [-.35,'That is the lower margin with the original 1.000 mm spring setting.'],
-        ]),
-      num('At 6 Hz with maintained contact, what temperature should the patch have on leaving the roller?',
+        ]), context:'length limit', limitFeedback: {
+        below:'This understates the remaining travel. Find each compression extreme at the new seat setting before subtracting the limits.',
+        above:'The spring would cross a limit if you used that much extra swing. Check the reserve at both ends with the new mean compression.',
+      }},
+      {...num('At 6 Hz with maintained contact, what temperature should the patch have on leaving the roller?',
         'Patch exit temperature','°C',84.88995177299506,.02,
         'Use the verified time constant at the new setting. Only the interval spent under the roller contributes.',[
           t('At six pitches per second, a half period lasts 1/12 s. This is 5/3 time constants.',String.raw`t_c/\tau=1/[2(6)(0.0500)]=5/3`),
@@ -85,7 +90,7 @@ export default {
         ],'The result lies between the 4 Hz and 8 Hz predictions under continuous contact.',[
           [97.14608053221981,'This uses a full pitch period. The patch leaves halfway through it.'],
           [35.110048227004945,'You have added the remaining gap to the starting temperature. Track the gap below the hot roller instead.'],
-        ]),
+        ]), unitWords:'v1'},
       decide('What is the fastest rate to qualify with the adjusted seat?',[
         ['8 Hz, since the extra mean force now guarantees enough heating.','The repeat characterization gives the same contact time constant. The added preload cannot lengthen an 8 Hz exposure.'],
         ['6 Hz, where spring travel and temperature both stay in range.','The compression spans 0.250–2.750 mm and the predicted exit is 84.89 °C. The faster rate remains too cold.'],

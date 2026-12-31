@@ -41,7 +41,11 @@ export async function indexConnections(write:boolean,exercise:(q:Exercise,archiv
       else assert.equal(q.options.length,4,title)
       exercise(q,earlier)
     }
-    const edition=createHash('sha256').update(JSON.stringify(pair)).digest('hex').slice(0,12)
+    // A diagram restates the givens. The setup and both questions determine
+    // the mark. Keep the printed figure titles and JSX out of that contract.
+    const {drawings,...issuedPair}=pair
+    if(drawings)assert(Object.keys(drawings).every(k=>k==='a'||k==='b'),name)
+    const edition=createHash('sha256').update(JSON.stringify(issuedPair)).digest('hex').slice(0,12)
     const key=from+'-to-'+to+'-'+edition
     if(earlier)assert.equal(name,key,'An archived case changed')
     assert(!issued.has(key),name)

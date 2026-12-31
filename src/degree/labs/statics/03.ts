@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/statics/03'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a single vertical ram reproduce this load?',
   question:'A test fixture combines four vertical contacts with two opposed lateral pads. Would one movable vertical ram reproduce the complete external loading on a rigid plate?',
   predict:'Predict which component of moment a vertical force can never produce, even when its application point moves anywhere in the plate.',

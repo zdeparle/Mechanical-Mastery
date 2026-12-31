@@ -68,6 +68,7 @@
   .lab-paper .lab-missing{color:#151615}
 }
 @media print{
+  .study-print.lab-paper :is(h1,h2){font-family:var(--heading);font-weight:var(--strong)}
   .lab-paper[data-long]{font-size:10pt;line-height:1.28}
   .lab-paper[data-long] .lab-table :is(th,td){padding:2.3pt}
 }

@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc3/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Divide flow between two coupled branches',
   question:
     'A process needs a fixed total flow. Does splitting the demand equally minimize loss, or should one branch operate at its permitted limit?',

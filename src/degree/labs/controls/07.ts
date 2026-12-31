@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/controls/07'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Which gain setting matches the sweep?',
   question:
     'Three controller gains are available for a scanning mirror. Which one places the loop crossover above 3 Hz while retaining the required phase and gain margins?',

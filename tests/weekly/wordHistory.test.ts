@@ -104,10 +104,13 @@ async function lookup(key:string,{before,after}:Change):Promise<Exercise>{
     const row=pairedProblems.find(r=>r.to===course&&'from-'+r.from===place)!
     const old=publishedPair(row,before)!
     const field=i?'apply':'recall'
-    const earlier=await old.read(),now=await row.read()
-    assert.equal(row.edition,after)
+    const earlier=await old.read(),introduced=publishedPair(row,after)!
+    const now={...await introduced.read()}
+    delete now.drawings
     assert.deepEqual(now,{...earlier,[field]:{...earlier[field],unitWords:'v1'}})
-    return now[field]
+    const active=(await row.read())[field]
+    assert(active.kind==='number'&&active.unitWords==='v1',key)
+    return active
   }
   assert.equal(kind,'extended')
   const [week,part]=place.split('-')

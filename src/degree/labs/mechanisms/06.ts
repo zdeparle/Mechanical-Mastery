@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechanisms/06'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can one speed offset explain a planetary gear log?',
   question:'A three-channel speed log appears to violate the planetary gear constraint. Can one constant offset on the carrier channel explain every operating point?',
   predict:'Predict how the carrier responds to a change in sun speed while ring speed stays fixed. Then predict what happens if all three physical speeds increase by the same amount.',

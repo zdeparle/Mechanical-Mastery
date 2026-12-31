@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/chemistry/05'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How much gas fits outside the marked volume?',
   question:
     'A sealed bellows shows an apparent loss of gas when its stroke changes. Can an unmarked connecting volume explain the calibration record and both warm checks?',

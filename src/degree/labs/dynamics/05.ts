@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/dynamics/05'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a force pulse account for the rebound speed?',
   question:'A falling puck rebounds from a horizontal pad. A force sensor and an independent motion track disagree when the raw pulse is integrated. Does that imply a missing contact force?',
   predict:'Take upward as positive. Integrate the raw pad reading over contact. What signed corrections turn that impulse into the change in momentum if the gauge reads high and gravity acts throughout? At fixed contact time, which correction depends on puck mass?',

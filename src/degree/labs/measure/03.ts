@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/measure/03'
 import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Would more thickness readings settle a flexure decision?',
   question:
     'An inspection report uses the mean thickness of a flexure to estimate its bending section property. Can repeated readings at one location support a lower limit of 13.210 mm⁴?',

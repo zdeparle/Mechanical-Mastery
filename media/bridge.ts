@@ -15,11 +15,27 @@ export interface Capture {
   close:()=>Promise<void>
 }
 
+// Bundle only the requested studio in memory. The headless browser can
+// import it through a local interception, with no server or open port.
+async function studioSource(path:string){
+  if(!/^\/src\/studio\/[\w-]+\.ts$/.test(path))throw Error('Choose a studio entry under src/studio.')
+  const {build}=await import('vite')
+  const output=await build({
+    configFile:false,publicDir:false,envFile:false,logLevel:'error',
+    build:{write:false,minify:false,lib:{entry:path.slice(1),formats:['es'],fileName:'studio'}}
+  })
+  const first=Array.isArray(output)?output[0]:output
+  if(!('output' in first)||first.output.length!==1||first.output[0].type!=='chunk')
+    throw Error('Studio must bundle to a single JavaScript entry.')
+  return first.output[0].code
+}
+
 export async function startCapture(modulePath='/src/studio/rail.ts', factory='createRailStudio'):Promise<Capture>{
   const base=new URL(process.env.MM_STUDIO_URL || 'http://127.0.0.1:5173')
   if(base.protocol!=='http:'||base.hostname!=='127.0.0.1'||base.username||base.password)
     throw Error('Use the local workshop Vite URL on 127.0.0.1')
   const url=base.origin+'/'
+  const local=process.env.MM_STUDIO_URL?null:await studioSource(modulePath)
   if(!process.env.PLAYWRIGHT_BROWSERS_PATH && existsSync('.cache/browsers'))process.env.PLAYWRIGHT_BROWSERS_PATH='.cache/browsers'
   const {chromium}=await import("playwright")
   const browser=await chromium.launch({
@@ -37,7 +53,8 @@ export async function startCapture(modulePath='/src/studio/rail.ts', factory='cr
     page=await browser.newPage({viewport:{width:1920,height:1080}})
     page.on('pageerror',err=>console.error('Stage error',err.message))
     page.on('console',msg=>{if(msg.type()==='error')console.error('Stage error',msg.text())})
-    await page.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort())
+    await page.route('**/*',r=>!local&&r.request().url().startsWith(url)?r.continue():r.abort())
+    if(local)await page.route(base.origin+modulePath,r=>r.fulfill({contentType:'application/javascript',body:local}))
     // Read the bridge as static markup to avoid injecting Vite hot reload while a chapter renders.
     await page.route(url+'media/bridge.html',r=>r.fulfill({contentType:'text/html',body:readFileSync('media/bridge.html','utf8')}))
     await page.goto(url+'media/bridge.html')

@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/fluids-to-aero'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'fluids', before:'06', to:'aero', after:'10',
   title:'What did the louver’s wake probe smooth away?',
   setup:'A tunnel balance measures the downstream force of air on a ventilation louver. Take +x downstream and air density 1.20 kg/m³. Treat the flow as steady with ambient static pressure on all control surfaces. Neglect gravity and shear on the outer control surfaces.',

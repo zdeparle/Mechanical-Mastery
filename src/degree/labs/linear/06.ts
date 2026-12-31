@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/linear/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Recover work in a skew motion basis',
   question:
     'A stage reports displacement along two nonperpendicular slides. Which force coefficients can software multiply by those readings to recover true work?',

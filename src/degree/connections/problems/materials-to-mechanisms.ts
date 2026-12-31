@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/materials-to-mechanisms'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'materials', before:'10', to:'mechanisms', after:'10',
   title:'A moving bending load on a burnishing spindle',
   setup:'A burnishing spindle runs inside a rotating pressure head. At one marked shaft surface point the bending stress varies sinusoidally with the angle between the mark and the head’s load direction. There is one stress cycle per relative revolution. Use steady rotation without vibration.',

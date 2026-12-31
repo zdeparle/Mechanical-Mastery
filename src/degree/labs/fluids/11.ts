@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fluids/11'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'How much pressure loss belongs to the fitting?',
   question:'Pressure taps on either side of a pipe fitting give different loss estimates depending on which pair is used. Can a straight-pipe correction explain the difference well enough to predict the next flow?',
   predict:'Predict how the apparent loss between two distant taps changes as the taps move farther from a fixed fitting. What can a no-flow reading remove?',

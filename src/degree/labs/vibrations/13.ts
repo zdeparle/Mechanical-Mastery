@@ -49,7 +49,7 @@ export default {
       'Sharp rounding bound','N',0.0975,0.0005,
       'The same center rounding error enters both the spring and inertia terms. It cannot have independent signs in those two terms.',[
       t('With position in mm the coefficients on the three rows are 5, −9.5 and 5 N per millimeter.'),
-      t('Their absolute sum of 19.5 times 0.005 mm bounds the force error by 0.0975 N. Opposing error signs can attain this bound for a single triple.'),
+      t('Their absolute sum of 19.5 times 0.005 mm bounds the force error by 0.0975 N. Under the closed error bounds, the two outer errors at +0.005 mm and the center error at −0.005 mm attain this value for one triple. A particular rounding convention may exclude a halfway case.'),
     ],'The 140 ms residual exceeds this threshold by more than 5.8 N even after allowing the most unfavorable rounding.',[
       [0.1025,'A separate bound on the two terms is conservative but overlooks their shared center reading.']
     ]),

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/capstone1/13'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Would an independent check catch a delayed exposure?',
   question:
     'A scanner log says every trigger occurred at its assigned position. An independent chart suggests that a fiducial moves in the file when cruise speed changes. Can both records be right?',

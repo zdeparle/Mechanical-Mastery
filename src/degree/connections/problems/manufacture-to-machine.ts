@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/manufacture-to-machine'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'manufacture', before:'10', to:'machine', after:'07',
   title:'Redesigning the joint on a guide shoe',
   setup:'A guide shoe transfers load through a flat plate. The initial design uses a bonded strip. A design study compares a welded alternative on the same plate. Treat all dimensions as effective dimensions and all forces as in-plane.',

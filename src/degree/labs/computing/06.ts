@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/computing/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Can the valve map ignore approach direction?',
   question:
     'A positioning program uses one lookup table regardless of whether the valve is opening or closing. Do independent records support that simplification near the target flow?',

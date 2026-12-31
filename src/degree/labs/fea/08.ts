@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/fea/08'
 import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is a factor of two a failed element or a mislabeled shear column?',
   question:'A constant-strain triangle export gives a shear entry of 1,000 με and a shear stress of 160 MPa. Can both values describe the same affine displacement test?',
   predict:'Predict the difference between the off-diagonal component of the small-strain tensor and the change in a right angle. Also identify a displacement gradient that rotates the body without straining it.',

@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/linear-to-vibrations'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'linear', before:'14', to:'vibrations', after:'10',
   title:'Two shakers drive a seam tester',
   setup:'A seam tester holds two sliding jaws on separate supports linked by an elastic specimen. Both jaw coordinates point right. Each fixture has its own mass matrix M in kg and stiffness matrix K in N/m. Use linear undamped motion.',

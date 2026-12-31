@@ -1,9 +1,11 @@
+import drawing from '../../figures/labs/capstone2/05'
 import {withWords} from '../../unitWords'
 import {reported} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Can the first exposure tolerate a ringing head?',
   question:
     'The encoder reaches a steady 50 mm/s at the field edge. The optical head still vibrates relative to it. Does the 25 μm travel limit hold during a 0.40 ms exposure for every possible vibration phase?',

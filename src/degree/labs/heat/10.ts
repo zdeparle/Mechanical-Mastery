@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/heat/10'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did the surface warm when the shutter opened?',
   question:'A radiometer reports more outgoing radiation after a hot panel enters view. Is a rise in surface temperature needed to explain the signal?',
   predict:'Predict how a perfectly black surface and a reflective surface would respond to a change in surrounding temperature while their own temperatures stayed fixed.',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fluids/09'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Does matching wave behavior also match drag?',
   question:'A family of geometrically similar floats is towed at matched Froude number. The smallest models give a different scaled force. Can changing viscosity separate a Reynolds-number effect from the size change?',
   predict:'Predict how speed and Reynolds number change if length quadruples while Froude number and liquid properties stay fixed.',

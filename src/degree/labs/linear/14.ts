@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/linear/14'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which way was the diagonal brace fitted?',
   question:
     'Two linear frame models reproduce every single-axis energy reading. Can combined displacement records identify the installed diagonal and establish whether the in-plane mechanism is removed?',
@@ -15,7 +17,7 @@ export default {
       String.raw`U_0=\frac{k}{2}\left[y_L^2+y_R^2+(x_R-x_L)^2\right]`,
     ),
     t(
-      'A fourth axial member connects the right top joint to an additional fixed anchor 4 m below and either 3 m to the left or 3 m to the right of that joint. Denote its stiffness by k_d. Its extension is e = ±0.6xᵣ + 0.8yᵣ. Require the predicted energy increment to agree with both combined checks within 0.5 mJ.',
+      'A fourth bar runs from the right top joint to a fixed anchor 4 m lower. The anchor lies 3 m to the left or 3 m to the right of that joint. The left location is the left base pin. Denote its stiffness by k_d. Its extension is e = ±0.6xᵣ + 0.8yᵣ. Require the predicted energy increment to agree with both combined checks within 0.5 mJ.',
     ),
   ],
   record: {

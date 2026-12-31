@@ -1,21 +1,23 @@
+import drawing from '../../figures/labs/diffeq/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Does a reverse pulse bring the carriage home?',
   question:
-    'Two equal and opposite force pulses have zero net impulse. Has the carriage returned to its starting position at the instant the second pulse ends?',
+    'A drive applies two force pulses with equal and opposite impulses. Has the carriage returned to its starting position at the instant the second pulse ends?',
   predict:
-    'Predict whether the velocity must change sign as soon as the command reverses. Then distinguish equal total impulse from equal forward and reverse distance by the end of the command.',
+    'Predict whether the velocity must change sign as soon as the command reverses. When the drive switches off, must the carriage have traveled equally far in each direction?',
   context: [
     t(
-      'A synthetic carriage starts at rest at x = 0. The drive model is m times acceleration plus cv equal to commanded force, with c = 3 N·s/m. The mass m is positive and constant. The force is +6 N from 0 to 1 s, zero until 2 s, −6 N from 2 to 3 s and zero thereafter.',
+      'A synthetic carriage starts at rest at x = 0. The drive model is m times acceleration plus cv equal to commanded force, with c = 3 N·s/m. The mass m is positive and constant. The drive applies +6 N from 0 to 1 s, zero until 2 s, −6 N from 2 to 3 s and zero thereafter.',
     ),
     t(
       'The printed force is the command immediately after each timestamp. A finite switch preserves position and velocity. With constant force F from time a, the shifted solution approaches F/c at rate λ = c/m.',
       String.raw`v(t)=\frac{F}{c}+\left[v(a)-\frac{F}{c}\right]e^{-\lambda(t-a)}`,
     ),
     t(
-      'Infer λ using the unforced interval from 1 to 2 s. Reserve all later velocities to check the switched model. Require deviations no larger than 0.005 m/s. The position request is to be within 0.05 m of the origin at exactly 3 s.',
+      'Infer λ during the coast from 1 to 2 s, when drag acts alone. Reserve all later velocities to check the switched model. Require deviations no larger than 0.005 m/s. The position request is to be within 0.05 m of the origin at exactly 3 s.',
     ),
   ],
   record: {
@@ -43,7 +45,7 @@ export default {
       0.00055,
       'During the coast, the ratio of final velocity to initial velocity equals exp(−λΔt).',
       [
-        t('The speed falls from 1 to 0.5 m/s in one second without force, so λ = ln 2 per second.'),
+        t('With the drive off, drag reduces the speed from 1 to 0.5 m/s in one second, so λ = ln 2 per second.'),
         t('From λ = c/m, the mass is 3/ln 2 ≈ 4.328 kg.'),
       ],
       'The first forced interval then predicts 2(1 − 1/2) = 1 m/s from rest.',
@@ -90,7 +92,7 @@ export default {
         ],
         [
           'It misses at 3 s and then stays at that offset.',
-          'At 3 s the force has ceased but the carriage has negative velocity. It continues moving during the decay.',
+          'At 3 s the drive switches off while the carriage still moves in the negative direction. Drag slows it over the next interval.',
         ],
         [
           'It misses at 3 s and tends to zero after release.',
@@ -98,7 +100,7 @@ export default {
         ],
       ],
       2,
-      'Check both the finite-time state and the limiting state after all force has been removed.',
+      'Compare the state at drive switch-off with the limiting state during the coast. Drag still acts while the carriage moves.',
       [
         t(
           'At 3 s the position magnitude exceeds 0.05 m. For later time the velocity is −0.75·2⁻⁽ᵗ⁻³⁾ m/s, with t entered in seconds.',
@@ -123,7 +125,10 @@ export default {
         'Predictions are approximately +0.10224, −0.23223, −0.750, −0.375 and −0.1875 m/s. The largest absolute discrepancy is below 0.002 m/s and still meets the 0.005 m/s screen after allowing half a display increment.',
       ),
       t(
-        'After 3 s the zero total force impulse gives x = −mv/c. The position decays from 0.75/ln 2 m by a factor of two each second. The 0.05 m entry occurs at 3 + ln[(0.75/ln 2)/0.05]/ln 2 ≈ 7.436 s.',
+        'At 3 s the two drive impulses cancel. The modeled velocity is −0.750 m/s, compared with a recorded −0.749 m/s. The model gives a drag impulse of −cx ≈ −3.246 N·s, equal to the change in momentum.',
+      ),
+      t(
+        'From switch-off onward mv = −cx, so x = −mv/c. The position decays from 0.75/ln 2 m by a factor of two each second. The 0.05 m entry occurs at 3 + ln[(0.75/ln 2)/0.05]/ln 2 ≈ 7.436 s.',
       ),
       t(
         'The model agrees with the reserved velocity record. It fails the requested return at 3 s. An independently referenced displacement record near switch-off and during the later coast would directly test this inference.',

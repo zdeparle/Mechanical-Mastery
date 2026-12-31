@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/capstone2/02'
 import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Can matched parts close the optical gap?',
   question:
     'A replacement head arrives as numbered mounts and sensor cassettes. Every part in the first lot has its own dimensional record. Can the team issue a pairing list that protects the optical gap on every assembly?',

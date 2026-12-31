@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/energy/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can total flow alone set pump pressure?',
   question:'Two branches draw the same combined flow in two operating periods, yet a different terminal limits pressure reduction in each. Would a controller based only on total flow leave avoidable pump work?',
   predict:'Sketch how shifting flow from a short branch to a more restrictive branch could change the pressure needed at a fixed total flow. Predict which terminal reading controls a reduction.',

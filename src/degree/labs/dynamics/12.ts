@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/dynamics/12'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'What survives when both rotor and steering directions reverse?',
   question:'A torque sensor reports asymmetric values in a rotor steering test. Can direction reversals separate the gyroscopic term from a constant bias and two direction-dependent parasitic terms?',
   predict:'Write the signs of a product of two signed rates for the four possible direction combinations. Predict which averages cancel a contribution that depends on only one sign.',

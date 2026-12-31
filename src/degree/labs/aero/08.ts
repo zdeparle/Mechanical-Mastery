@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/aero/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Where does a plate stop following the laminar drag law?',
   question:'Two simulated runs use the same flat plate. One includes a disturbance to the approaching flow. A large shear force on the first strip looks suspicious. Does it identify where the two runs begin to differ?',
   predict:'Predict how much of the total laminar drag accumulates over the first half of a plate when local wall shear decreases with the inverse square root of distance.',

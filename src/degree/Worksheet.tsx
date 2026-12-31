@@ -15,9 +15,11 @@ type Props={course:Course,week:Week}
 
 // Build the printable document from public prompts. Never copy the live form,
 // which may contain notes, selected answers, grading and revealed solutions.
-export function PaperProblems({tasks,prefix,figures}:{figures?:Figures,tasks:(Exercise|undefined)[],prefix?:string}){
-  return <>{tasks.map((task,i)=>task&&<section key={i}>
-    <h2>{prefix?prefix+(i+1)+' · '+(task.kind==='number'?task.label:'Decision'):'Problem '+(i+1)}</h2>
+type ProblemHeaders=readonly {subject:string,book?:string}[]
+export function PaperProblems({tasks,prefix,figures,headers}:{figures?:Figures,tasks:(Exercise|undefined)[],prefix?:string,headers?:ProblemHeaders}){
+  return <>{tasks.map((task,i)=>task&&<section key={i} data-binding={headers?.[i]?.book}>
+    <h2>{prefix?prefix+(i+1)+' · '+(task.kind==='number'?task.label:'Decision'):'Problem '+(i+1)}
+      {headers?.[i]&&' · '+headers[i].subject}</h2>
     <p><Measured text={task.prompt}/></p>
     <Diagram print item={figures?.[`problem-${i+1}`]} folio={'Fig. P'+(i+1)}/>
     {task.math&&<Equation value={task.math}/>}

@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/materials/05'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Can the barrier lose a tenth of a millimetre?',
   question:
     'A two-layer barrier carries a steady tracer flux. A supplier proposes thinning the second layer. Does the original profile support the new flux limit?',

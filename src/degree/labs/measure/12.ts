@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/measure/12'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Can a zero check miss a drifting scale?',
   question:
     'A length comparator repeats closely on two standards. Its operator proposes a single offset adjustment. Does the time-ordered record support that remedy?',

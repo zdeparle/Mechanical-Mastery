@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc3/12'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Why does the flux check pass when circulation fails?',
   question:
     'A velocity survey around a rectangular window agrees with the predicted outward flux. Is the same record consistent with the assumed local rotation?',

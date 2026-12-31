@@ -37,5 +37,10 @@ export default {
       {text:'The second year closes with both operating savings and the extra sale proceeds.', math:'P_{\\max}=\\frac{1100}{1.10}+\\frac{1100+110}{1.10^2}=2000\\ \\mathrm{USD}'},
     ],
     check:'At USD 2000, financing the balance at 10% leaves USD 1100 after the first saving. It grows to exactly USD 1210 by the last payment. A higher price would exceed the discounted benefit.',
+    context:'specified limit',
+    limitFeedback:{
+      below:'A lower purchase price would leave a surplus after the sale. Check the cash flows that make the two alternatives tie today.',
+      above:'The purchase price exceeds the discounted benefit. Recheck when each annual saving and the final resale receipt occur.',
+    },
   },
 } satisfies Pair

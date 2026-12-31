@@ -1,0 +1,192 @@
+{
+  "calc2-to-calc3": {
+    "before": "8a8753f2a67e",
+    "after": "211439b4db84",
+    "keys": [
+      "compare"
+    ]
+  },
+  "physics1-to-statics": {
+    "before": "1108e5c0056b",
+    "after": "306113cf7c2b",
+    "keys": [
+      "recall.prompt",
+      "recall.abs",
+      "recall.context",
+      "recall.limitFeedback"
+    ]
+  },
+  "chemistry-to-materials": {
+    "before": "470c54241fa1",
+    "after": "77103106185c",
+    "keys": [
+      "apply.prompt"
+    ]
+  },
+  "physics1-to-thermo": {
+    "before": "d876eec70f68",
+    "after": "7b604bf9e4c4",
+    "keys": [
+      "apply.prompt"
+    ]
+  },
+  "computing-to-numerical": {
+    "before": "ede3ec9e24be",
+    "after": "425142e70213",
+    "keys": [
+      "recall.prompt",
+      "recall.abs",
+      "recall.context",
+      "recall.limitFeedback"
+    ]
+  },
+  "diffeq-to-numerical": {
+    "before": "aba4633361e6",
+    "after": "f232d6c3e615",
+    "keys": [
+      "compare",
+      "apply.prompt",
+      "apply.solution.0.text"
+    ]
+  },
+  "calc2-to-statistics": {
+    "before": "6c172a7e3044",
+    "after": "d8b7d3d1efa3",
+    "keys": [
+      "recall.slips.1.feedback"
+    ]
+  },
+  "thermo-to-fluids": {
+    "before": "252e73e5e468",
+    "after": "18fd7cf9ccee",
+    "keys": [
+      "compare"
+    ]
+  },
+  "dynamics-to-mechanisms": {
+    "before": "80729b11d9b9",
+    "after": "4c8d66c9f77d",
+    "keys": [
+      "compare",
+      "reason"
+    ]
+  },
+  "circuits-to-measure": {
+    "before": "9ceb522fdf3f",
+    "after": "81e35ad028f9",
+    "keys": [
+      "setup"
+    ]
+  },
+  "computing-to-measure": {
+    "before": "1f03737d037f",
+    "after": "c91863e03c3d",
+    "keys": [
+      "apply.abs",
+      "apply.context",
+      "apply.limitFeedback"
+    ]
+  },
+  "graphics-to-manufacture": {
+    "before": "e2ff36899cf5",
+    "after": "51424f812609",
+    "keys": [
+      "apply.limitFeedback"
+    ]
+  },
+  "statistics-to-manufacture": {
+    "before": "f402ff9b79e3",
+    "after": "a3fcac540c2b",
+    "keys": [
+      "apply.options.1.feedback",
+      "apply.check"
+    ]
+  },
+  "dynamics-to-vibrations": {
+    "before": "ad7bf72c6935",
+    "after": "792ae72b6bbb",
+    "keys": [
+      "compare"
+    ]
+  },
+  "numerical-to-vibrations": {
+    "before": "20bd0d3e7411",
+    "after": "3ce6d0eae562",
+    "keys": [
+      "recall.abs",
+      "recall.context",
+      "recall.limitFeedback",
+      "compare"
+    ]
+  },
+  "circuits-to-controls": {
+    "before": "0db75a9be74b",
+    "after": "d0ed05e06c0b",
+    "keys": [
+      "compare"
+    ]
+  },
+  "linear-to-controls": {
+    "before": "76bf5f0b3997",
+    "after": "299e06981f74",
+    "keys": [
+      "compare"
+    ]
+  },
+  "numerical-to-fea": {
+    "before": "f22ddf429578",
+    "after": "debeeb12412b",
+    "keys": [
+      "compare"
+    ]
+  },
+  "solids-to-fea": {
+    "before": "0d75c2715e1f",
+    "after": "fd67cafb6c83",
+    "keys": [
+      "compare"
+    ]
+  },
+  "manufacture-to-practice": {
+    "before": "3dcea8e99198",
+    "after": "76a2e739e5a5",
+    "keys": [
+      "apply.context",
+      "apply.limitFeedback"
+    ]
+  },
+  "machine-to-capstone1": {
+    "before": "4cb5a455ec3d",
+    "after": "2d3bbc760eec",
+    "keys": [
+      "apply.prompt",
+      "apply.abs",
+      "apply.context",
+      "apply.limitFeedback"
+    ]
+  },
+  "controls-to-capstone1": {
+    "before": "e1cd7763aab0",
+    "after": "e78ea5b3c3e4",
+    "keys": [
+      "compare"
+    ]
+  },
+  "machine-to-fracture": {
+    "before": "125d423debe2",
+    "after": "d7dc7899be41",
+    "keys": [
+      "apply.prompt",
+      "apply.abs",
+      "apply.context",
+      "apply.limitFeedback"
+    ]
+  },
+  "capstone1-to-capstone2": {
+    "before": "9c3d42b496d5",
+    "after": "322cb9170001",
+    "keys": [
+      "compare"
+    ]
+  }
+}

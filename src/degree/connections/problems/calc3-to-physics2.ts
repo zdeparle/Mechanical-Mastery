@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/calc3-to-physics2'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'calc3', before:'13', to:'physics2', after:'09',
   title:'What does a pickup coil see across a magnet gap?',
   setup:'A stationary rectangular pickup winding has 120 identical turns in the xy plane. Each spans x = 0 to L = 30 mm and y = 0 to 20 mm. Use +z as the area normal and counterclockwise circulation viewed from +z as positive.',

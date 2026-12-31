@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/manufacture/05'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Why do thin cuts consume more energy per unit volume?',
   question:'A linear force fit at one chip width has a nonzero intercept. Is the whole intercept a sensor bias, or does some part scale with engaged edge length?',
   predict:'Compare two cuts of equal uncut area, one wide and shallow and one narrow and deep. Predict when the same removed volume per second could require different power.',

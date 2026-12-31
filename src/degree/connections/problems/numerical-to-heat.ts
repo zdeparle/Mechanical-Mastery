@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/numerical-to-heat'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'numerical', before:'11', to:'heat', after:'06',
   title:'Can a simulated brake block develop a cold spot?',
   setup:'A simulation tracks cooling of a brake test block after heating stops. Time updates use forward Euler. In each test the material properties stay constant and there is no internal heat source.',

@@ -7,7 +7,7 @@
  */
 import {createInterface} from 'node:readline'
 import {randomUUID} from 'node:crypto'
-import {mkdir} from 'node:fs/promises'
+import {mkdir,readFile} from 'node:fs/promises'
 import {resolve,join} from 'node:path'
 import {chromium} from '@playwright/test'
 
@@ -826,6 +826,28 @@ try{
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
   await capture(a,'log')
+  if(!signedOnly&&(!local||process.env.MM_SCREEN)){
+    const {publishedFilms,screenFilm}=await import('./screen-film.ts')
+    const set=publishedFilms()
+    const selected=process.env.MM_SCREEN||'06-03'
+    if(!set.length)throw Error('empty film list')
+    for(const id of selected==='all'?set.map(f=>f.id):selected.split(',')){
+      stage='film '+id
+      const film=set.find(f=>f.id===id)
+      if(!film)throw Error('missing film')
+      const screening=await page()
+      try{
+        const checked=await screenFilm(screening,film,true,async()=>{
+          await screening.locator('main video').scrollIntoViewIfNeeded()
+          await capture(screening,'screening-'+id)
+        })
+        console.log('Film check',checked)
+      }finally{
+        await screening.context().close()
+        accounts.splice(accounts.indexOf(screening),1)
+      }
+    }
+  }
   if(!signedOnly)await checkGuest(a)
   if(check){
     stage='script-free reading'
@@ -1023,6 +1045,19 @@ try{
     await a.locator('#argument textarea').fill('Three slopes give a length of 19 grid steps.')
     await a.locator('#set-b summary').first().click()
     await a.locator('#grid-b-0-0').fill('-')
+    stage='two margins in the timetable'
+    const weekSheet='/courses?term=1&week=3#week-question'
+    const before='The square contains material outside the circle.'
+    const after='The smaller round area gives a larger mean stress.'
+    await a.goto(weekSheet)
+    const journal=a.locator('#week-question')
+    await journal.locator('summary').filter({hasText:'Write your reasoning'}).press('Enter')
+    await journal.getByRole('textbox',{name:'Your reasoning',exact:true}).fill(before)
+    await journal.locator('summary').filter({hasText:'Compare your reasoning'}).press('Enter')
+    await journal.getByRole('textbox',{name:'After comparing',exact:true}).fill(after)
+    await journal.locator('.week-source .entry-source a').first().waitFor()
+    await journal.locator('h3').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'timetable-notes')
     stage='private term review'
     const signReview='/courses/term-1/design'
     const decisionA='Review the band of available kinetic energy.'
@@ -1043,14 +1078,25 @@ try{
     stage='private cross-course answers'
     const dosingPair='/courses/thermo/from-calc2'
     await a.goto(dosingPair)
+    const dosingSides=a.locator('article.paired-problem')
+    const springSide=dosingSides.locator('div.pair-reading a[href="/courses/calc2/07#textbook"]')
+    const heatSide=dosingSides.locator('div.pair-reading a[href="/courses/thermo/04#textbook"]')
+    await a.locator('.paired-problem[data-volume=stewart] #problem-1 .engineering-plate svg').waitFor()
+    await a.locator('.paired-problem[data-volume=moran] #problem-2 .engineering-plate svg').waitFor()
+    if(await dosingSides.locator('.pair-reading').count())throw Error('Early dosing reference')
+    if(screenshots)await dosingSides.first().locator('figure').screenshot({path:resolve(join(screenshots,'first-stroke.png'))})
     await a.locator('#problem-1 input').fill('99.6 N')
     await a.locator('#problem-1 input').press('Enter')
     await a.locator('#problem-1 [role=status]').filter({hasText:'Try again'}).waitFor()
+    await springSide.waitFor()
+    if(await heatSide.count())throw Error('A calculation revealed the other reading')
     await a.locator('#problem-1 input').fill('0.0924 kN')
     await a.locator('#problem-1 input').press('Enter')
     await a.locator('#problem-1 [role=status]').filter({hasText:'Correct'}).waitFor()
     await a.locator('#problem-2 input').fill('47.202 J')
     await a.locator('#problem-2 input').press('Enter')
+    await heatSide.waitFor()
+    console.log('Checked the two textbook themes and separate reveals for the dosing cylinder')
     await a.locator('#setup').filter({hasText:'2 of 2 checked · 1 correct'}).waitFor()
     await a.evaluate(()=>window.scrollTo(0,0))
     await capture(a,'dosing')
@@ -1108,6 +1154,9 @@ try{
     await a.goto('/courses/physics1/lab-02')
     const modelNote='A stripe fixed to the bench gives a reference for the translation.'
     const reportNote='Reserve the last two frames to check the model.'
+    const beadDrawing=a.locator('#prediction figure.engineering-plate')
+    await beadDrawing.locator('figcaption strong').filter({hasText:'One camera frame'}).waitFor()
+    if(screenshots)await beadDrawing.screenshot({path:resolve(join(screenshots,'camera-frame.png'))})
     await a.getByLabel('Initial prediction').fill(modelNote)
     await btn(a,'Open the record').click()
     await btn(a,'Analyze selected rows').click()
@@ -1117,6 +1166,7 @@ try{
     await caseAnswer.press('Enter')
     await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
     const cameraForecast='The final vertical position should be below its starting height.'
+    if(await btn(a,'Download my report').count()||await a.locator('#readings .entry-source').count())throw Error('Early report')
     await a.getByLabel('Your forecast').fill(cameraForecast)
     await btn(a,'Save forecast and reveal').click()
     await a.locator('#compared-1').getByText(cameraForecast,{exact:true}).waitFor()
@@ -1238,6 +1288,17 @@ try{
     await b.locator('#set-a').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
     await capture(b,'field-notes')
     console.log('Recovered the first prediction, revised calculation and a separate unfinished set of field readings')
+    stage='recovered weekly notes'
+    await b.goto(weekSheet)
+    const savedWeek=b.locator('#week-question')
+    await savedWeek.locator('summary').filter({hasText:'Edit your reasoning'}).press('Enter')
+    if(await savedWeek.getByRole('textbox',{name:'Your reasoning',exact:true}).inputValue()!==before)throw Error('timetable reasoning')
+    await savedWeek.locator('summary').filter({hasText:'Compare your reasoning'}).press('Enter')
+    if(await savedWeek.getByRole('textbox',{name:'After comparing',exact:true}).inputValue()!==after)throw Error('timetable revision')
+    await b.getByRole('combobox',{name:'Week',exact:true}).selectOption('4')
+    await savedWeek.locator('summary').filter({hasText:'Write your reasoning'}).waitFor()
+    if(await savedWeek.getByText('Compare your reasoning',{exact:true}).locator('..').getAttribute('open')!==null)throw Error('week carried an open solution')
+    console.log('Recovered both weekly notes and opened the next question with the comparison concealed')
     stage='verified term review'
     await b.goto(signReview)
     await b.locator('#main-argument .case-result').filter({hasText:'4 of 4'}).waitFor()
@@ -1321,6 +1382,18 @@ try{
        await b.getByRole('checkbox',{name:'Use row 1',exact:true}).isChecked())throw Error('investigation transfer')
     await b.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
     console.log('Recovered prediction, selected rows, independent calculation, report and review on another device')
+    stage='lab notes on a second device'
+    const recoveredReading=b.locator('#readings .entry-source a[href="/courses/physics1/02#textbook"]')
+    await recoveredReading.waitFor()
+    const [labDownload]=await Promise.all([b.waitForEvent('download'),btn(b,'Download my report').click()])
+    try{
+      const body=await readFile(await labDownload.path(),'utf8')
+      for(const phrase of [modelNote,cameraForecast,reportNote,'-800 mm/s²','Rows · 2','Synthetic observations','0.1,0.346,1.496,1.046','Textbook reading',await recoveredReading.textContent(),'/courses/physics1/02#textbook']){
+        if(!phrase||!body.includes(phrase))throw Error('Incomplete laboratory report')
+      }
+      if(body.includes('Compare your reasoning')||body.includes('Your prediction should place the bead'))throw Error('Review mixed into report')
+    }finally{await labDownload.delete()}
+    console.log('Verified the saved lab report with units, selected observations and book reference on the second device')
     stage='resumed project notebook'
     await b.goto(claimPage)
     await b.locator('#evidence [data-comparison=overlap]').filter({hasText:'1.71 to 2.03 K'}).waitFor()

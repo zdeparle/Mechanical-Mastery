@@ -43,7 +43,9 @@ test('every prerequisite connects two real lessons and has one searchable, indep
   for(const r of pairedProblems){
     const p=await r.read()
     const id=p.from+'/'+p.to
-    assert.equal(r.edition,createHash('sha256').update(JSON.stringify(p)).digest('hex').slice(0,12),id)
+    const record={...p}
+    delete record.drawings
+    assert.equal(r.edition,createHash('sha256').update(JSON.stringify(record)).digest('hex').slice(0,12),id)
     assert.equal(p.title,r.title)
     assert.equal(findStudy(p.title)[0]?.href,casePath(r),p.title)
     assert(weeks.some(w=>w.course===r.from&&w.id===r.before),id)

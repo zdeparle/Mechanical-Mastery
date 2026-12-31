@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/physics2-to-circuits'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'physics2', before:'04', to:'circuits', after:'05',
   title:'What changes first in a sheet gauge?',
   setup:'A sheet gauge uses an ideal parallel-plate air capacitor. The grounded plate is fixed. The sensing plate moves without tilting. Ignore fringing, leakage and stray capacitance. Voltages refer to the sensing plate relative to ground.',

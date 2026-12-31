@@ -2,6 +2,7 @@ import katex from 'katex'
 import {SheetCitation} from '../src/degree/review/SheetCitation'
 import {readingAddress} from '../src/degree/books/readingLink'
 import {assignmentFor} from '../src/degree/entry/assignment'
+import {volumeFor} from '../src/degree/books/volumes'
 import {Measured} from '../src/degree/Measured'
 import {BriefText} from '../src/degree/cases/BriefText'
 import {Sources} from '../src/degree/cases/Sources'
@@ -26,6 +27,7 @@ import type {ActivitySheet} from '../src/degree/field/analysis'
 import {fieldUrl,sources} from '../src/degree/field/progress'
 import {target} from '../src/degree/field/record'
 import {Conditions,Grid,Sample,Setup,defensePrompt,predictionPrompt,followPrompt} from '../src/degree/field/Content'
+import {ReviewBooks} from '../src/degree/termReview/ReviewBooks'
 import {termReviews} from '../src/degree/termReview'
 import type {DesignReview,Round} from '../src/degree/termReview/design'
 import {reviewUrl} from '../src/degree/termReview/record'
@@ -157,27 +159,29 @@ export function PairReading({pair}:{pair:Pair}){
     <header className="stack">
       <a href={href(pair.to)+'#connections'}>{findCourse(pair.to)!.title}</a>
       <p className="mini">Across courses</p><h1>{pair.title}</h1>
-      <strong>Use for both problems</strong><p>{pair.setup}</p>
+      <strong>Use for both problems</strong><p><Measured text={pair.setup}/></p>
     </header>
     {[pair.recall,pair.apply].map((q,i)=>{
       const [id,week]=lessons[i]
-      return <section className="head-rule stack" key={id} id={'problem-'+(i+1)}>
+      return <article className="head-rule stack paired-problem" data-volume={volumeFor(id)} key={id} id={'problem-'+(i+1)}>
         <p className="mini">Problem {i+1}</p><h2>{findCourse(id)!.title}</h2>
-        <p>{q.prompt}</p>
+        <p><Measured text={q.prompt}/></p>
+        <Diagram item={pair.drawings?.[i===0?'a':'b']} folio={'Fig. P'+(i+1)}/>
         {q.math&&<Formula value={q.math}/>}
         {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
         <details><summary>Hint</summary><p>{q.hint}</p></details>
         <details><summary>Show solution</summary>
           <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
           <Steps rows={q.solution}/><p>{q.check}</p>
+          <div className="pair-reading"><EarlierReading url={href(id,week)}/></div>
         </details>
         <a href={href(id,week)}>Read week {week} · {openingWeeks[id][Number(week)-1]}</a>
-      </section>
+      </article>
     })}
     <section className="head-rule stack">
       <h2>What carries over?</h2>
-      <p>{pair.compare}</p>
-      <details><summary>Compare the models</summary><p>{pair.reason}</p></details>
+      <p><Measured text={pair.compare}/></p>
+      <details><summary>Compare the models</summary><p><Measured text={pair.reason}/></p></details>
       <small>Work on paper and open each explanation when you are ready. This reader keeps no scores.</small>
     </section>
   </article>
@@ -378,6 +382,7 @@ function ReadingTrial({row,lab,n}:{row:InvestigationEntry,lab:Investigation,n:nu
       <h2>{lab.report.title}</h2><p>{lab.report.brief}</p>
       <ol>{lab.report.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
       <details><summary>Review my reasoning</summary><Steps rows={lab.report.review}/></details>
+      <EarlierReading url={href(row.course,row.week)}/>
     </section>}
   </>
 }
@@ -390,7 +395,10 @@ export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Cours
       <h1>{lab.title}</h1><p className="lead">{lab.question}</p>
       <FieldPath course={row.course} companion={row.week}/>
     </header>
-    <section className="stack head-rule" id="prediction"><h2>Before you look</h2><p>{lab.predict}</p></section>
+    <section className="stack head-rule" id="prediction">
+      <h2>Before you look</h2><p>{lab.predict}</p>
+      <Diagram item={lab.drawing} folio="Fig. 1"/>
+    </section>
     <details>
       <summary>Open the model and observations</summary>
       <div className="flow">
@@ -449,10 +457,11 @@ export function ExtendedReading({course,row,problem:p}:{course:Course,row:CaseEn
   </article>
 }
 
-function RoundReading({s,letter}:{s:Round,letter:'A'|'B'}){
+function RoundReading({s,letter,drawings}:{s:Round,letter:'A'|'B',drawings:DesignReview['drawings']}){
   return <section id={letter==='A'?'main':'transfer'} className="stack head-rule">
     <h2>{letter==='A'?'A. First recommendation':'B. Changed conditions'}</h2>
-    <p>{s.brief}</p>{s.math&&<Formula value={s.math}/>}
+    <p><Measured text={s.brief}/></p>{s.math&&<Formula value={s.math}/>}
+    <Diagram item={drawings?.[letter==='A'?'a':'b']} folio={'Fig. '+letter}/>
     {s.tasks.map((q,i)=><section id={letter+(i+1)} key={i} className="stack-tight head-rule">
       <h3>{letter}{i+1} · {q.kind==='number'?q.label:'Decision'}</h3>
       <p>{q.prompt}</p>{q.math&&<Formula value={q.math}/>}
@@ -478,13 +487,14 @@ export function TermReading({p}:{p:DesignReview}){
     <h2 id="conditions">Operating conditions</h2>
     {p.givens.map(g=><p key={g}>{g}</p>)}
     {p.model&&<Formula value={p.model}/>}
-    <RoundReading s={p.first} letter="A"/>
+    <RoundReading drawings={p.drawings} s={p.first} letter="A"/>
     <p>Write your recommendation on paper before you read the change.</p>
     <details className="stack"><summary>Read part B</summary>
-      <RoundReading s={p.revision} letter="B"/>
+      <RoundReading drawings={p.drawings} s={p.revision} letter="B"/>
       <details><summary>Review both recommendations</summary>
         <ul>{p.rubric.map(question=><li key={question}>{question}</li>)}</ul>
-        <h2>One more change</h2><p>{p.extension}</p>
+        <h2>One more change</h2><p><Measured text={p.extension}/></p>
+        <ReviewBooks subjects={p.subjects}/>
         <details><summary>Check your reasoning</summary><Steps rows={p.extensionNotes}/></details>
       </details>
     </details>

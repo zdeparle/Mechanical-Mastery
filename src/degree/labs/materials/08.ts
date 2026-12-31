@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/materials/08'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How much tensile work comes back on unloading?',
   question:
     'A coupon reaches its target load. The team needs a reusable elastic element. Can the measured extension and the work returned on unloading support that choice?',

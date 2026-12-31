@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/energy/07'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a mixed stack temperature hide a poor evaporator split?',
   question:'Two gas paths recover the same total thermal power at every test setting. A single stack sensor barely changes. Which allocation gives the largest local temperature margin before the streams reunite?',
   predict:'Predict how shifting boiling duty from one path to the other affects each gas outlet temperature and the mixed temperature if total recovery stays fixed.',

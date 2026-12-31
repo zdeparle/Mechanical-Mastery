@@ -1,0 +1,2096 @@
+{
+  "calc2-to-calc3": {
+    "edition": "211439b4db84",
+    "figures": {
+      "recall": {
+        "name": "The drum seen from above",
+        "anchors": [
+          [
+            "0.240 m",
+            "0.240 m"
+          ],
+          [
+            "θ",
+            "θ"
+          ],
+          [
+            "fixed mark",
+            "fixed mark"
+          ],
+          [
+            "probe",
+            "probe"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "A scan at changing height",
+        "anchors": [
+          [
+            "0.400 m/s",
+            "0.400 m/s"
+          ],
+          [
+            "0.240 m",
+            "0.240 m"
+          ],
+          [
+            "fixed mark",
+            "fixed mark"
+          ],
+          [
+            "probe",
+            "probe"
+          ]
+        ]
+      }
+    }
+  },
+  "physics1-to-statics": {
+    "edition": "306113cf7c2b",
+    "figures": {
+      "recall": {
+        "name": "Tow eye near the floor",
+        "anchors": [
+          [
+            "0.14 m",
+            "0.14 m"
+          ],
+          [
+            "180 N",
+            "180 N"
+          ],
+          [
+            "120 N",
+            "120 N"
+          ],
+          [
+            "720 N",
+            "720 N"
+          ],
+          [
+            "0.50 m",
+            "0.50 m"
+          ],
+          [
+            "front",
+            "front"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Offset lift and raised tow eye",
+        "anchors": [
+          [
+            "0.15 m",
+            "0.15 m"
+          ],
+          [
+            "0.60 m",
+            "0.60 m"
+          ],
+          [
+            "150 N",
+            "150 N"
+          ],
+          [
+            "720 N",
+            "720 N"
+          ],
+          [
+            "0.50 m",
+            "0.50 m"
+          ],
+          [
+            "front",
+            "front"
+          ]
+        ]
+      }
+    }
+  },
+  "physics1-to-physics2": {
+    "edition": "e78675460a68",
+    "figures": {
+      "recall": {
+        "name": "Mirror calibration viewed from +z",
+        "anchors": [
+          [
+            "x = +12 mm",
+            "x = +12 mm"
+          ],
+          [
+            "x = −12 mm",
+            "x = −12 mm"
+          ],
+          [
+            "12 mN",
+            "12 mN"
+          ],
+          [
+            "−48 μN·m",
+            "spring  −48 μN·m"
+          ],
+          [
+            "+z",
+            "+z"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Coil moment and field at switch-on",
+        "anchors": [
+          [
+            "0.250 T",
+            "0.250 T"
+          ],
+          [
+            "moment",
+            "moment"
+          ],
+          [
+            "+x",
+            "+x"
+          ],
+          [
+            "+z",
+            "+z"
+          ],
+          [
+            "−48 μN·m",
+            "spring  −48 μN·m"
+          ]
+        ]
+      }
+    }
+  },
+  "calc3-to-physics2": {
+    "edition": "91ccb50c3ae7",
+    "figures": {
+      "recall": {
+        "name": "Pickup face during the survey",
+        "anchors": [
+          [
+            "L = 30 mm",
+            "L = 30 mm"
+          ],
+          [
+            "20 mm",
+            "20 mm"
+          ],
+          [
+            "one turn",
+            "one turn"
+          ],
+          [
+            "x = 0",
+            "x = 0"
+          ],
+          [
+            "+z",
+            "+z"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Stationary winding during the field change",
+        "anchors": [
+          [
+            "120 identical turns",
+            "120 turns"
+          ],
+          [
+            "20 mm",
+            "20 mm"
+          ],
+          [
+            "L = 30 mm",
+            "L = 30 mm"
+          ],
+          [
+            "+z",
+            "+z"
+          ],
+          [
+            "positive",
+            "positive sense"
+          ]
+        ]
+      }
+    }
+  },
+  "statics-to-solids": {
+    "edition": "3405c9b4bcd4",
+    "figures": {
+      "recall": {
+        "name": "Sleeve drag and the requested section",
+        "anchors": [
+          [
+            "4.50 kN",
+            "4.50 kN"
+          ],
+          [
+            "18.0 kN/m",
+            "18.0 kN/m"
+          ],
+          [
+            "100 mm to the right of B",
+            "B + 100 mm"
+          ],
+          [
+            "360 mm",
+            "360 mm"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ],
+          [
+            "180 mm²",
+            "180 mm²"
+          ],
+          [
+            "100 mm²",
+            "100 mm²"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Mandrel during the second pass",
+        "anchors": [
+          [
+            "4.00 kN",
+            "4.00 kN"
+          ],
+          [
+            "20.0 kN/m",
+            "20.0 kN/m"
+          ],
+          [
+            "360 mm",
+            "360 mm"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ],
+          [
+            "180 mm²",
+            "180 mm²"
+          ],
+          [
+            "100 mm²",
+            "100 mm²"
+          ]
+        ]
+      }
+    }
+  },
+  "calc3-to-solids": {
+    "edition": "d361a597d497",
+    "figures": {
+      "recall": {
+        "name": "Layer at the spindle rim",
+        "anchors": [
+          [
+            "10 mm",
+            "10 mm"
+          ],
+          [
+            "6 mm",
+            "6 mm"
+          ],
+          [
+            "outermost 2 mm",
+            "outer 2 mm"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Hollow spindle in the foil winder",
+        "anchors": [
+          [
+            "10 mm",
+            "10 mm"
+          ],
+          [
+            "6 mm",
+            "6 mm"
+          ],
+          [
+            "400 mm",
+            "400 mm"
+          ],
+          [
+            "60 N·m",
+            "60 N·m"
+          ]
+        ]
+      }
+    }
+  },
+  "chemistry-to-materials": {
+    "edition": "77103106185c",
+    "figures": {
+      "apply": {
+        "name": "Two faces of the sensor window",
+        "anchors": [
+          [
+            "625 K",
+            "625 K"
+          ],
+          [
+            "0.80 mm",
+            "0.80 mm"
+          ],
+          [
+            "2.40 cm²",
+            "2.40 cm²"
+          ],
+          [
+            "18 and 8 mol/m³",
+            "18 mol/m³"
+          ],
+          [
+            "8 mol/m³",
+            "8 mol/m³"
+          ],
+          [
+            "sensor",
+            "sensor"
+          ]
+        ]
+      }
+    }
+  },
+  "statics-to-materials": {
+    "edition": "b58ba30e7fa1",
+    "figures": {
+      "recall": {
+        "name": "Test loads at the tray pin",
+        "anchors": [
+          [
+            "600 mm",
+            "600 mm"
+          ],
+          [
+            "450 mm",
+            "450 mm"
+          ],
+          [
+            "1.80 kN",
+            "1.80 kN"
+          ],
+          [
+            "0.35 kN",
+            "0.35 kN"
+          ],
+          [
+            "tie",
+            "tie"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "The service load at P",
+        "anchors": [
+          [
+            "600 mm",
+            "600 mm"
+          ],
+          [
+            "450 mm",
+            "450 mm"
+          ],
+          [
+            "2.40 kN",
+            "2.40 kN"
+          ],
+          [
+            "tie",
+            "tie"
+          ]
+        ]
+      }
+    }
+  },
+  "statics-to-dynamics": {
+    "edition": "f476f69fe367",
+    "figures": {
+      "recall": {
+        "name": "Vane held on its stop",
+        "anchors": [
+          [
+            "0.400 m",
+            "0.400 m"
+          ],
+          [
+            "0.600 m",
+            "0.600 m"
+          ],
+          [
+            "mass center",
+            "mass center"
+          ],
+          [
+            "stop",
+            "stop"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Drive at the instant of release",
+        "anchors": [
+          [
+            "0.400 m",
+            "0.400 m"
+          ],
+          [
+            "mass center",
+            "mass center"
+          ],
+          [
+            "18.0 N·m",
+            "18.0 N·m"
+          ],
+          [
+            "0.720 kg·m²",
+            "0.720 kg·m²"
+          ]
+        ]
+      }
+    }
+  },
+  "calc2-to-thermo": {
+    "edition": "92f559969566",
+    "figures": {
+      "recall": {
+        "name": "First stroke of the dosing piston",
+        "anchors": [
+          [
+            "x = 0",
+            "x = 0"
+          ],
+          [
+            "40 mm",
+            "40 mm"
+          ],
+          [
+            "spring",
+            "spring"
+          ],
+          [
+            "0.00300 m²",
+            "0.00300 m²"
+          ],
+          [
+            "100 kPa",
+            "100 kPa"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Expansion while the gas receives heat",
+        "anchors": [
+          [
+            "20 to 50 mm",
+            "20 mm"
+          ],
+          [
+            "50 mm",
+            "50 mm"
+          ],
+          [
+            "60.0 J",
+            "60.0 J"
+          ],
+          [
+            "0.00300 m²",
+            "0.00300 m²"
+          ],
+          [
+            "100 kPa",
+            "100 kPa"
+          ]
+        ]
+      }
+    }
+  },
+  "physics1-to-thermo": {
+    "edition": "7b604bf9e4c4",
+    "figures": {
+      "apply": {
+        "name": "Turbine test and steady lift",
+        "anchors": [
+          [
+            "10 and 60 m/s",
+            "10 m/s"
+          ],
+          [
+            "60 m/s",
+            "60 m/s"
+          ],
+          [
+            "4.00 W",
+            "4.00 W"
+          ],
+          [
+            "1.50 g/s",
+            "1.50 g/s"
+          ],
+          [
+            "1.20 m/s",
+            "1.20 m/s"
+          ],
+          [
+            "5.00 kg",
+            "5.00 kg"
+          ]
+        ]
+      }
+    }
+  },
+  "linear-to-numerical": {
+    "edition": "1e1f3744bd71",
+    "figures": {
+      "apply": {
+        "name": "Cold-start gauge observations",
+        "anchors": [
+          [
+            "deviations",
+            "deviation (μm)"
+          ],
+          [
+            "2 minutes",
+            "minutes"
+          ],
+          [
+            "weights 4",
+            "weight 4"
+          ],
+          [
+            "1 and 1 multiplying",
+            "weight 1"
+          ]
+        ]
+      }
+    }
+  },
+  "physics2-to-circuits": {
+    "edition": "1f5c3a684513",
+    "figures": {
+      "recall": {
+        "name": "Open lead as the gap closes",
+        "anchors": [
+          [
+            "0.45 mm",
+            "0.45 mm"
+          ],
+          [
+            "0.30 mm",
+            "0.30 mm"
+          ],
+          [
+            "+10.0 V",
+            "+10.0 V"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Fixed gap before connection",
+        "anchors": [
+          [
+            "+8.0 V",
+            "+8.0 V"
+          ],
+          [
+            "−2.0 V",
+            "−2.0 V"
+          ],
+          [
+            "100 kΩ",
+            "100 kΩ"
+          ],
+          [
+            "as positive",
+            "positive reference"
+          ],
+          [
+            "gap stays fixed",
+            "fixed gap"
+          ]
+        ]
+      }
+    }
+  },
+  "diffeq-to-circuits": {
+    "edition": "bea207e73db3",
+    "figures": {
+      "apply": {
+        "name": "Bidirectional drive and series resistor",
+        "anchors": [
+          [
+            "8.00 Ω",
+            "8.00 Ω"
+          ],
+          [
+            "0.400 H",
+            "0.400 H"
+          ],
+          [
+            "added",
+            "added"
+          ],
+          [
+            "winding",
+            "winding"
+          ],
+          [
+            "+0.500 A",
+            "initial +0.500 A"
+          ]
+        ]
+      }
+    }
+  },
+  "thermo-to-fluids": {
+    "edition": "18fd7cf9ccee",
+    "figures": {
+      "recall": {
+        "name": "Water through the driven pump",
+        "anchors": [
+          [
+            "through its shaft",
+            "Shaft"
+          ],
+          [
+            "400 W",
+            "400 W"
+          ],
+          [
+            "2.00 L/s",
+            "2.00 L/s"
+          ],
+          [
+            "rises by 150 J/kg",
+            "+150 J/kg"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Two sections of the rising pipe",
+        "anchors": [
+          [
+            "climbs 2.00 m",
+            "2.00 m"
+          ],
+          [
+            "1.00 to 4.00 m/s",
+            "1.00 m/s"
+          ],
+          [
+            "4.00 m/s",
+            "4.00 m/s"
+          ],
+          [
+            "Static pressure falls 48.0 kPa",
+            "Static pressure fall 48.0 kPa"
+          ]
+        ]
+      }
+    }
+  },
+  "calc3-to-fluids": {
+    "edition": "fe524dec277d",
+    "figures": {
+      "recall": {
+        "name": "Face of the oval outlet",
+        "anchors": [
+          [
+            "60 mm",
+            "60 mm"
+          ],
+          [
+            "25 mm",
+            "25 mm"
+          ],
+          [
+            "drying hood",
+            "Hood opening"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Air paths through the drying hood",
+        "anchors": [
+          [
+            "24.0 g/s",
+            "24.0 g/s"
+          ],
+          [
+            "side vent",
+            "Side vent"
+          ],
+          [
+            "through the oval",
+            "Oval outlet"
+          ]
+        ]
+      }
+    }
+  },
+  "diffeq-to-fluids": {
+    "edition": "1036e2270ed9",
+    "figures": {
+      "recall": {
+        "name": "Midgap in the coating oil",
+        "anchors": [
+          [
+            "halfway across the gap",
+            "Halfway"
+          ],
+          [
+            "2.00 mm",
+            "2.00 mm"
+          ],
+          [
+            "fixed bed",
+            "Fixed bed"
+          ],
+          [
+            "0.120 m/s",
+            "0.120 m/s"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Oil at the moving boundary",
+        "anchors": [
+          [
+            "zero shear on the belt",
+            "Zero shear"
+          ],
+          [
+            "fixed bed",
+            "Fixed bed"
+          ],
+          [
+            "0.120 m/s",
+            "0.120 m/s"
+          ],
+          [
+            "2.00 mm",
+            "2.00 mm"
+          ]
+        ]
+      }
+    }
+  },
+  "solids-to-mechanisms": {
+    "edition": "355ccc9159b4",
+    "figures": {
+      "recall": {
+        "name": "Cutter beyond the radial bearings",
+        "anchors": [
+          [
+            "bearings A and B",
+            "Radial bearings"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ],
+          [
+            "100 mm",
+            "100 mm"
+          ],
+          [
+            "600 N",
+            "600 N"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Indicator station on the shaft",
+        "anchors": [
+          [
+            "−1.50 mrad at B",
+            "−1.50 mrad at B"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ],
+          [
+            "100 mm",
+            "100 mm"
+          ],
+          [
+            "450 N",
+            "450 N"
+          ]
+        ]
+      }
+    }
+  },
+  "materials-to-mechanisms": {
+    "edition": "7a10ceec8399",
+    "figures": {
+      "apply": {
+        "name": "Spindle inside its pressure head",
+        "anchors": [
+          [
+            "1200 rpm",
+            "1200 rpm"
+          ],
+          [
+            "900 rpm",
+            "900 rpm"
+          ],
+          [
+            "pressure head",
+            "Head"
+          ],
+          [
+            "marked shaft surface point",
+            "Mark"
+          ],
+          [
+            "load direction",
+            "Load"
+          ]
+        ]
+      }
+    }
+  },
+  "dynamics-to-mechanisms": {
+    "edition": "4c8d66c9f77d",
+    "figures": {
+      "recall": {
+        "name": "Pins at the reference pose",
+        "anchors": [
+          [
+            "crank pin",
+            "Crank pin"
+          ],
+          [
+            "ram pin",
+            "Ram pin"
+          ],
+          [
+            "4.00 kg",
+            "4.00 kg"
+          ],
+          [
+            "+20 rad/s",
+            "+20 rad/s"
+          ],
+          [
+            "+400 rad/s²",
+            "+400 rad/s²"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "External load on the packaging ram",
+        "anchors": [
+          [
+            "crank pin",
+            "Crank pin"
+          ],
+          [
+            "ram pin",
+            "Ram pin"
+          ],
+          [
+            "4.00 kg",
+            "4.00 kg"
+          ],
+          [
+            "+30 rad/s",
+            "+30 rad/s"
+          ],
+          [
+            "45 N",
+            "45 N"
+          ]
+        ]
+      }
+    }
+  },
+  "circuits-to-measure": {
+    "edition": "81e35ad028f9",
+    "figures": {
+      "recall": {
+        "name": "Open recorder terminal",
+        "anchors": [
+          [
+            "source excites",
+            "Ideal source"
+          ],
+          [
+            "4.00 kΩ",
+            "4.00 kΩ"
+          ],
+          [
+            "1.00 kΩ",
+            "1.00 kΩ"
+          ],
+          [
+            "wiper",
+            "Wiper"
+          ],
+          [
+            "recorder disconnected",
+            "disconnected"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Recorder and cable at midtravel",
+        "anchors": [
+          [
+            "1.00 kHz",
+            "1.00 kHz"
+          ],
+          [
+            "segments are equal",
+            "Equal"
+          ],
+          [
+            "5.00 kΩ",
+            "5.00 kΩ"
+          ],
+          [
+            "100 nF",
+            "100 nF"
+          ],
+          [
+            "recorder",
+            "Recorder"
+          ]
+        ]
+      }
+    }
+  },
+  "statistics-to-measure": {
+    "edition": "c38636ca8b19",
+    "figures": {
+      "apply": {
+        "name": "Clamp channels after the readout change",
+        "anchors": [
+          [
+            "clamping jaw",
+            "Clamping jaw"
+          ],
+          [
+            "r + a",
+            "r + a"
+          ],
+          [
+            "2r + b",
+            "2r + b"
+          ],
+          [
+            "left and right errors",
+            "Left error"
+          ]
+        ]
+      }
+    }
+  },
+  "materials-to-manufacture": {
+    "edition": "f5b21fa4a459",
+    "figures": {
+      "recall": {
+        "name": "Rivet between the press platens",
+        "anchors": [
+          [
+            "16.5 kN",
+            "16.5 kN"
+          ],
+          [
+            "16.0 mm",
+            "16.0 mm"
+          ],
+          [
+            "blank",
+            "Blank"
+          ],
+          [
+            "starts 20.0 mm tall",
+            "Initial height 20.0 mm"
+          ]
+        ]
+      }
+    }
+  },
+  "graphics-to-manufacture": {
+    "edition": "51424f812609",
+    "figures": {
+      "recall": {
+        "name": "Nominal stations on the guide plate",
+        "anchors": [
+          [
+            "+10 μm",
+            "+10 μm"
+          ],
+          [
+            "+25 μm",
+            "+25 μm"
+          ],
+          [
+            "200 mm",
+            "200 mm"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "New fixture and probe allowances",
+        "anchors": [
+          [
+            "10 μm in either direction",
+            "±10 μm"
+          ],
+          [
+            "±6 μm",
+            "±6 μm probe"
+          ],
+          [
+            "200 mm",
+            "200 mm"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ]
+        ]
+      }
+    }
+  },
+  "statistics-to-manufacture": {
+    "edition": "a3fcac540c2b",
+    "figures": {
+      "recall": {
+        "name": "Spacers from a single kiln tray",
+        "anchors": [
+          [
+            "Four spacers",
+            "Four spacers"
+          ],
+          [
+            "one randomly chosen tray",
+            "One tray"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Two sampling plans for spacers",
+        "anchors": [
+          [
+            "all from one tray",
+            "One tray"
+          ],
+          [
+            "16 independent trays",
+            "16 trays"
+          ]
+        ]
+      }
+    }
+  },
+  "fluids-to-heat": {
+    "edition": "2aac1c83ce61",
+    "figures": {
+      "recall": {
+        "name": "Gas flow along each panel",
+        "anchors": [
+          [
+            "0.400 m",
+            "0.400 m"
+          ],
+          [
+            "8.00 m/s",
+            "8.00 m/s"
+          ],
+          [
+            "10.0 m/s",
+            "10.0 m/s"
+          ],
+          [
+            "0.600",
+            "0.600"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Two exposed panel faces",
+        "anchors": [
+          [
+            "80.0 W",
+            "80.0 W"
+          ],
+          [
+            "20 K",
+            "20 K above gas"
+          ],
+          [
+            "25 K",
+            "25 K above gas"
+          ],
+          [
+            "0.600",
+            "Scale 0.600"
+          ]
+        ]
+      }
+    }
+  },
+  "numerical-to-heat": {
+    "edition": "496184525b71",
+    "figures": {
+      "apply": {
+        "name": "Three nodes in the brake block",
+        "anchors": [
+          [
+            "1.00 mm",
+            "1.00 mm"
+          ],
+          [
+            "80 °C",
+            "80 °C"
+          ],
+          [
+            "30 and 40 °C",
+            "30 °C"
+          ]
+        ]
+      }
+    }
+  },
+  "thermo-to-heat": {
+    "edition": "d6378baef12f",
+    "figures": {
+      "apply": {
+        "name": "Thermal boundary of the condenser",
+        "anchors": [
+          [
+            "12.0 kW",
+            "12.0 kW"
+          ],
+          [
+            "0.100 kg/s",
+            "0.100 kg/s"
+          ],
+          [
+            "4.00 K",
+            "4.00 K"
+          ],
+          [
+            "below saturation",
+            "below saturation"
+          ]
+        ]
+      }
+    }
+  },
+  "dynamics-to-vibrations": {
+    "edition": "792ae72b6bbb",
+    "figures": {
+      "recall": {
+        "name": "Press crank at the holding angle",
+        "anchors": [
+          [
+            "30°",
+            "30°"
+          ],
+          [
+            "360 N",
+            "360 N"
+          ],
+          [
+            "a = 25 mm",
+            "a = 25 mm"
+          ],
+          [
+            "slider travel",
+            "Slider"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Unpowered press at the reference pose",
+        "anchors": [
+          [
+            "θ = 0",
+            "θ = 0"
+          ],
+          [
+            "0.080 kg·m²",
+            "0.080 kg·m²"
+          ],
+          [
+            "−(200 + 3000x) N",
+            "−(200 + 3000x) N"
+          ],
+          [
+            "x in meters",
+            "x in meters"
+          ]
+        ]
+      }
+    }
+  },
+  "linear-to-vibrations": {
+    "edition": "f5058d513f43",
+    "figures": {
+      "recall": {
+        "name": "Sliding jaws of the light fixture",
+        "anchors": [
+          [
+            "separate supports",
+            "Separate supports"
+          ],
+          [
+            "elastic specimen",
+            "Specimen"
+          ],
+          [
+            "point right",
+            "+x"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Drive inputs on the heavy fixture",
+        "anchors": [
+          [
+            "jaws 1 and 2",
+            "1"
+          ],
+          [
+            "jaws 1 and 2",
+            "2"
+          ],
+          [
+            "(8, −4) cos(20t) N",
+            "8 N"
+          ],
+          [
+            "(8, −4) cos(20t) N",
+            "−4 N"
+          ]
+        ]
+      }
+    }
+  },
+  "numerical-to-vibrations": {
+    "edition": "3ce6d0eae562",
+    "figures": {
+      "recall": {
+        "name": "Sample clock of the diaphragm sensor",
+        "anchors": [
+          [
+            "−h",
+            "−h"
+          ],
+          [
+            "+h",
+            "+h"
+          ],
+          [
+            "2.00 ms",
+            "2.00 ms"
+          ]
+        ]
+      }
+    }
+  },
+  "circuits-to-controls": {
+    "edition": "d0ed05e06c0b",
+    "figures": {
+      "recall": {
+        "name": "Pottery wheel sensor and buffer",
+        "anchors": [
+          [
+            "2.50 kΩ",
+            "2.50 kΩ"
+          ],
+          [
+            "8.0 μF",
+            "8.0 μF"
+          ],
+          [
+            "30 rad/s",
+            "30 rad/s"
+          ],
+          [
+            "ideal buffer",
+            "Ideal buffer"
+          ]
+        ]
+      }
+    }
+  },
+  "mechanisms-to-machine": {
+    "edition": "2a5bb8f7ce48",
+    "figures": {
+      "apply": {
+        "name": "Radial load on the brush shaft",
+        "anchors": [
+          [
+            "6.00 kN",
+            "6.00 kN"
+          ],
+          [
+            "300 mm",
+            "300 mm"
+          ],
+          [
+            "500 mm",
+            "500 mm"
+          ],
+          [
+            "12.0 kN",
+            "C = 12.0 kN"
+          ],
+          [
+            "21.6 kN",
+            "C = 21.6 kN"
+          ]
+        ]
+      }
+    }
+  },
+  "manufacture-to-machine": {
+    "edition": "90349da85918",
+    "figures": {
+      "apply": {
+        "name": "Line welds and offset load",
+        "anchors": [
+          [
+            "3600 N",
+            "3600 N"
+          ],
+          [
+            "x = +30 mm",
+            "x = +30 mm"
+          ],
+          [
+            "−30 to +30 mm",
+            "−30 mm"
+          ],
+          [
+            "x = ±20 mm",
+            "+20 mm"
+          ]
+        ]
+      }
+    }
+  },
+  "measure-to-machine": {
+    "edition": "6c406d052b65",
+    "figures": {
+      "recall": {
+        "name": "Common reference of the jaw cells",
+        "anchors": [
+          [
+            "load cells",
+            "Load cell"
+          ],
+          [
+            "0.50 N",
+            "0.50 N"
+          ],
+          [
+            "0.30 N",
+            "Common zero 0.30 N"
+          ],
+          [
+            "repeat noise",
+            "Repeat noise"
+          ]
+        ]
+      }
+    }
+  },
+  "numerical-to-fea": {
+    "edition": "debeeb12412b",
+    "figures": {
+      "recall": {
+        "name": "Magnetic strip calibration",
+        "anchors": [
+          [
+            "0.40",
+            "0.40"
+          ],
+          [
+            "−60",
+            "−60"
+          ],
+          [
+            "+140",
+            "+140"
+          ],
+          [
+            "−20",
+            "−20"
+          ],
+          [
+            "axial nodes L and R",
+            "L"
+          ],
+          [
+            "0.80 m",
+            "0.80"
+          ],
+          [
+            "N/m",
+            "q in N/m"
+          ],
+          [
+            "L and R",
+            "R"
+          ]
+        ]
+      }
+    }
+  },
+  "solids-to-fea": {
+    "edition": "fd67cafb6c83",
+    "figures": {
+      "recall": {
+        "name": "Calibration in element A",
+        "anchors": [
+          [
+            "50 MPa",
+            "σₓ = 50 MPa"
+          ],
+          [
+            "−10 MPa",
+            "σᵧ = −10 MPa"
+          ],
+          [
+            "+20 MPa",
+            "τₓᵧ = +20 MPa"
+          ],
+          [
+            "0.6, 0.8",
+            "n = (0.6, 0.8)"
+          ],
+          [
+            "3 mm",
+            "Thickness 3 mm"
+          ],
+          [
+            "50 mm",
+            "Edge 50 mm"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Shared edge in the second trial",
+        "anchors": [
+          [
+            "50 mm",
+            "50 mm"
+          ],
+          [
+            "3 mm",
+            "Bracket thickness 3 mm"
+          ],
+          [
+            "0.6, 0.8",
+            "n = (0.6, 0.8)"
+          ],
+          [
+            "element A",
+            "A"
+          ],
+          [
+            "toward B",
+            "B"
+          ]
+        ]
+      }
+    }
+  },
+  "measure-to-mechatronics": {
+    "edition": "96645e39a8bc",
+    "figures": {
+      "recall": {
+        "name": "Spindle recorder in alternating mode",
+        "anchors": [
+          [
+            "accelerometer",
+            "Accelerometer"
+          ],
+          [
+            "drive monitor",
+            "Drive monitor"
+          ],
+          [
+            "2550 Hz",
+            "2550 Hz"
+          ],
+          [
+            "3600 conversions",
+            "3600 conversions per second"
+          ],
+          [
+            "recorder",
+            "Recorder"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "The diagnostic connection",
+        "anchors": [
+          [
+            "1.20 V",
+            "1.20 V"
+          ],
+          [
+            "3.40 V or 0.20 V",
+            "starts at 3.40 V or 0.20 V"
+          ],
+          [
+            "sampling capacitor",
+            "Sampling capacitor"
+          ],
+          [
+            "accelerometer",
+            "Accelerometer"
+          ],
+          [
+            "monitor",
+            "Drive monitor"
+          ],
+          [
+            "twice in succession",
+            "Read twice"
+          ]
+        ]
+      }
+    }
+  },
+  "heat-to-energy": {
+    "edition": "08802415c57b",
+    "figures": {
+      "recall": {
+        "name": "Air preheater with bypass closed",
+        "anchors": [
+          [
+            "440 to 320 °C",
+            "440 °C"
+          ],
+          [
+            "320 °C",
+            "320 °C"
+          ],
+          [
+            "150 °C",
+            "150 °C"
+          ],
+          [
+            "bypass closed",
+            "Bypass closed"
+          ],
+          [
+            "10.0 kW/K",
+            "Gas 10.0 kW/K"
+          ],
+          [
+            "6.00 kW/K",
+            "Air 6.00 kW/K"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Boiler branch and bypass",
+        "anchors": [
+          [
+            "460 °C",
+            "460 °C"
+          ],
+          [
+            "1500 kW",
+            "1500 kW to water"
+          ],
+          [
+            "250 °C",
+            "Water 250 °C"
+          ],
+          [
+            "bypass",
+            "Bypass"
+          ],
+          [
+            "active branch",
+            "Active branch"
+          ]
+        ]
+      }
+    }
+  },
+  "machine-to-capstone1": {
+    "edition": "2d3bbc760eec",
+    "figures": {
+      "recall": {
+        "name": "Nominal support heights",
+        "anchors": [
+          [
+            "±30 μm",
+            "Thickness error ±30 μm"
+          ],
+          [
+            "±8 and ±12 μm",
+            "±8 μm"
+          ],
+          [
+            "±12 μm",
+            "±12 μm"
+          ],
+          [
+            "common flat base",
+            "Common flat base"
+          ],
+          [
+            "microscope carriage",
+            "Microscope carriage"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Loaded carriage and probe",
+        "anchors": [
+          [
+            "scale line",
+            "Scale line"
+          ],
+          [
+            "sample",
+            "Sample"
+          ],
+          [
+            "±15 μm",
+            "±15 μm"
+          ],
+          [
+            "±9 μm",
+            "Probe ±9 μm"
+          ],
+          [
+            "±0.35 mrad",
+            "Pitch ±0.35 mrad"
+          ],
+          [
+            "horizontal",
+            "Horizontal separation"
+          ]
+        ]
+      }
+    }
+  },
+  "heat-to-capstone1": {
+    "edition": "e5062981ff17",
+    "figures": {
+      "apply": {
+        "name": "Light source on the new mount",
+        "anchors": [
+          [
+            "18 W",
+            "18 W"
+          ],
+          [
+            "6 s",
+            "6 s"
+          ],
+          [
+            "14 s",
+            "14 s"
+          ],
+          [
+            "no input",
+            "No input"
+          ],
+          [
+            "plate",
+            "Power to plate"
+          ]
+        ]
+      }
+    }
+  },
+  "mechatronics-to-robotics": {
+    "edition": "2be18dd5a308",
+    "figures": {
+      "apply": {
+        "name": "Cart viewed from above",
+        "anchors": [
+          [
+            "400 mm",
+            "400 mm"
+          ],
+          [
+            "244 then 54",
+            "244 then 54"
+          ],
+          [
+            "41 then 18",
+            "41 then 18"
+          ],
+          [
+            "positive yaw",
+            "Positive yaw"
+          ],
+          [
+            "forward",
+            "Forward"
+          ],
+          [
+            "Left",
+            "Left"
+          ],
+          [
+            "right",
+            "Right"
+          ]
+        ]
+      }
+    }
+  },
+  "dynamics-to-robotics": {
+    "edition": "93d12dd29436",
+    "figures": {
+      "recall": {
+        "name": "Moving pivot and nozzle",
+        "anchors": [
+          [
+            "(0.18, 0.24) m",
+            "(0.18, 0.24) m"
+          ],
+          [
+            "+0.20 m/s",
+            "+0.20 m/s"
+          ],
+          [
+            "+2.0 rad/s",
+            "+2.0 rad/s"
+          ],
+          [
+            "0.30 m",
+            "0.30 m"
+          ],
+          [
+            "nozzle",
+            "Nozzle"
+          ],
+          [
+            "slide",
+            "Slide"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Requested motion at the upright pose",
+        "anchors": [
+          [
+            "(+0.30, 0) m/s",
+            "(+0.30, 0) m/s"
+          ],
+          [
+            "0.80 rad/s",
+            "Joint 0.80 rad/s"
+          ],
+          [
+            "0.10 m/s",
+            "Slide 0.10 m/s"
+          ],
+          [
+            "0.30 m",
+            "0.30 m"
+          ],
+          [
+            "nozzle",
+            "Nozzle"
+          ],
+          [
+            "slide",
+            "Slide"
+          ]
+        ]
+      }
+    }
+  },
+  "fluids-to-aero": {
+    "edition": "e5f46699e749",
+    "figures": {
+      "recall": {
+        "name": "Louver calibration",
+        "anchors": [
+          [
+            "24.0 m/s",
+            "24.0 m/s"
+          ],
+          [
+            "16.0 m/s",
+            "16.0 m/s"
+          ],
+          [
+            "+60°",
+            "+60°"
+          ],
+          [
+            "−60°",
+            "−60°"
+          ],
+          [
+            "0.450 kg/s",
+            "0.450 kg/s"
+          ],
+          [
+            "+x",
+            "+x"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Two wake strips in the tunnel",
+        "anchors": [
+          [
+            "22.0 m/s",
+            "22.0 m/s"
+          ],
+          [
+            "18.0 m/s",
+            "Mean 18.0 m/s"
+          ],
+          [
+            "0.0800 m",
+            "0.0800 m"
+          ],
+          [
+            "wake strips",
+            "Wake strips"
+          ],
+          [
+            "upstream",
+            "Upstream"
+          ],
+          [
+            "+x",
+            "+x"
+          ]
+        ]
+      }
+    }
+  },
+  "numerical-to-aero": {
+    "edition": "a1c8a3c302c8",
+    "figures": {
+      "recall": {
+        "name": "Pressure stations in plan",
+        "anchors": [
+          [
+            "0.400 m",
+            "0.400 m"
+          ],
+          [
+            "0.600 m",
+            "Span 0.600 m"
+          ],
+          [
+            "+36",
+            "+36"
+          ],
+          [
+            "+84",
+            "+84"
+          ],
+          [
+            "−12",
+            "−12"
+          ],
+          [
+            "0.5",
+            "0.5"
+          ],
+          [
+            "leading edge",
+            "Leading"
+          ],
+          [
+            "measured aft",
+            "Aft"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Hinge and taps in the static run",
+        "anchors": [
+          [
+            "+100",
+            "+100 Pa"
+          ],
+          [
+            "−30 Pa",
+            "−30 Pa"
+          ],
+          [
+            "0.50",
+            "ξ = 0.50"
+          ],
+          [
+            "0.25",
+            "ξ = 0.25"
+          ],
+          [
+            "+1.040 N·m",
+            "+1.040 N·m"
+          ],
+          [
+            "nose up",
+            "Nose up"
+          ],
+          [
+            "fails",
+            "Failed"
+          ],
+          [
+            "leading",
+            "Leading"
+          ],
+          [
+            "trailing",
+            "Trailing"
+          ]
+        ]
+      }
+    }
+  },
+  "machine-to-fracture": {
+    "edition": "d7dc7899be41",
+    "figures": {
+      "recall": {
+        "name": "Sieve cover before cycling",
+        "anchors": [
+          [
+            "8 kN",
+            "8 kN"
+          ],
+          [
+            "C = 0.25",
+            "C = 0.25"
+          ],
+          [
+            "4 to 14 kN",
+            "P from 4 to 14 kN"
+          ],
+          [
+            "sieve cover",
+            "Cover"
+          ],
+          [
+            "preload",
+            "Preload"
+          ],
+          [
+            "interface",
+            "Interface"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Damaged section at the peak",
+        "anchors": [
+          [
+            "40 and 44 mm²",
+            "40 to 44 mm²"
+          ],
+          [
+            "tensile ligament",
+            "Ligament"
+          ],
+          [
+            "symmetric defect",
+            "Symmetric defect"
+          ],
+          [
+            "faces were observed to open",
+            "Gap"
+          ]
+        ]
+      }
+    }
+  },
+  "materials-to-fracture": {
+    "edition": "a2bfb99f72ef",
+    "figures": {
+      "recall": {
+        "name": "Fixture coupon in opening tension",
+        "anchors": [
+          [
+            "12.0 mm",
+            "12.0 mm"
+          ],
+          [
+            "Y = 1.06",
+            "Y = 1.06"
+          ]
+        ]
+      },
+      "apply": {
+        "name": "Crack and edge ligaments",
+        "anchors": [
+          [
+            "20 mm",
+            "20 mm"
+          ],
+          [
+            "6 mm",
+            "6 mm"
+          ],
+          [
+            "tensile opening",
+            "Tension"
+          ]
+        ]
+      }
+    }
+  },
+  "capstone1-to-capstone2": {
+    "edition": "322cb9170001",
+    "figures": {
+      "recall": {
+        "name": "Adjacent marks on the tactile ruler",
+        "anchors": [
+          [
+            "10.000 ± 0.050 mm",
+            "10.000 ± 0.050 mm"
+          ],
+          [
+            "±0.040 mm",
+            "Common zero ±0.040 mm"
+          ],
+          [
+            "±0.010 mm",
+            "Reading-specific error ±0.010 mm"
+          ],
+          [
+            "first mark",
+            "First mark"
+          ],
+          [
+            "right-hand neighbor",
+            "Neighbor"
+          ]
+        ]
+      }
+    }
+  }
+}

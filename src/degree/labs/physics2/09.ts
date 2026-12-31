@@ -131,7 +131,10 @@ export default {
         'The allowed error in the linkage integral is 80 × 0.005 = 0.4 μWb. Over 10 ms that leaves 0.040 mV for a constant residual.',
       ),
       t(
-        'Rounding of the dwell mean by 0.05 mV alone could yield 0.00625 μWb per turn. Finer zero checks would help. Averaging two identically rounded readings cannot guarantee a tighter bound.',
+        'Holding the raw integral fixed, a separate 0.05 mV zero error would cause a flux error of 10 × 0.05/80 = 0.00625 μWb per turn.',
+      ),
+      t(
+        'The recorded dwell voltages also enter the integral. Their trapezoidal weights are 1.75 and 1.50 ms. Subtracting their mean over 10 ms takes 5 ms off each weight. Rounding just these samples by up to 0.05 mV contributes at most (3.25 + 3.50) × 0.05/80 ≈ 0.00422 μWb per turn. With rounding at every sample the bound rises to 0.00844 μWb per turn, above the limit. Check the zero independently and repeat at finer resolution.',
       ),
     ],
   ),

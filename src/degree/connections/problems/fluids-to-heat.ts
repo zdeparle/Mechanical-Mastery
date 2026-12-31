@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/fluids-to-heat'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'fluids', before:'09', to:'heat', after:'07',
   title:'How much cooling should the scale panel deliver?',
   setup:'A wind tunnel uses a geometrically similar model of a flat solar panel. Every model length is 0.600 times its full-scale counterpart. A gas stream flows from the leading edge along one exposed face. Assume smooth surfaces and laminar flow.',

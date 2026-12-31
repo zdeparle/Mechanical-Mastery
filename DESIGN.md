@@ -86,6 +86,16 @@ A drawing can enlarge within its own column. Keep the page at reading width. Sho
 
 Use a fixed scale inside an enlarged drawing. Give the title and keyboard focus outline separate space. When a dimension line continues off the edge, show a position bar and two directional controls. Move less than a viewport at a time to keep one feature in view. Hide the movement controls and instructions when the whole figure fits.
 
+### Moving from the drawing to a measurement
+
+Start the film with the observation that the learner can repeat. In the rail lesson the roofline crosses a fixed guide. Hold the field of view, load, origin and camera speed steady between takes. Trace the movement to its cause in the section drawing and carry the same sign convention back to the measurement. State when a displacement has been enlarged.
+
+Keep the lower strip free of dimensions for captions. A missing recording opens the corresponding written scene with the same controls. Following a chapter back to the film should leave the playhead there on reload. Neither a viewing nor a saved clip counts as an independent solution.
+
+### Comparing conditions on paper
+
+When the learner predicts a reading, withhold that value from axes, dimension labels, accessible descriptions and printed tables alike. After the check, show the measurements next to the original forecast. A changed design has a second plate with the same datum. In a two-course problem, present the references for each method beside its own solution.
+
 ## Review before release
 
 Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.

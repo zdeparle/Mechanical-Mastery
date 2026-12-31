@@ -266,3 +266,9 @@ The [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions
 The clean build passed 2,548 tests. Chromium printed all 34 checks on Letter and A4. The browser review covered all 1,904 phone views of scheduled practice. The hosted sweep checked 1,074 responses. Two isolated browser profiles verified the Shigley readings, the route from the design check to heat transfer, private progress, offline access and disposal of the test profile.
 
 The [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52665331404) passed with 784 browser checks completed and 62 skipped. The protected branch excludes the production release check.
+
+### Two-part engineering problems · 31 December 2026, 18:46 UTC
+
+[Commit eb37c431](https://github.com/zdeparle/Mechanical-Mastery/commit/eb37c431d778b269e22661e1f1dd41b608024dbe) reached the protected workshop. The 68 problems include 80 original figures and 265 links back to the required sections. The paper check covered 136 print jobs and 408 pages. Earlier attempts stayed with their original edition.
+
+The clean build passed 2,551 tests and 556 Python replays. The hosted check covered 1,074 responses and a two-browser account exercise, including offline work, synchronization and deletion. [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53019442730) passed with 784 browser checks completed and 62 skipped. The production-only release check was excluded.

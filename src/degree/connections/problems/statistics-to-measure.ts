@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/statistics-to-measure'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'statistics', before:'05', to:'measure', after:'03',
   title:'Do both sides of the clamp carry their share?',
   setup:'Two force buttons measure the left and right reactions of a clamping jaw. Their sum gives total grip. Their difference measures imbalance. Treat all listed uncertainties as standard deviations unless a multiplier is specified.',

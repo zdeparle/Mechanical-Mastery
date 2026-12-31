@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/physics2/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How long must the sampler wait after a channel switch?',
   question:
     'A multiplexed instrument reads a different voltage on each range. Can the 36 kΩ range give a settled reading within its 60 ms time slot?',

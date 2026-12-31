@@ -1,0 +1,338 @@
+{
+  "id": "06-03",
+  "title": "Why does the shot drift?",
+  "version": "9b4e97c68dc7c1ef",
+  "asset": "06-03-9b4e97c68dc7c1ef.mp4",
+  "duration": 132,
+  "poster": "/films/06-03.webp",
+  "captions": "/films/06-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Where will the camera dip?",
+      "description": "The level camera sits on a horizontal rail. A support carries each end. The rail drawing uses true-scale deflection. No comparison has run yet."
+    },
+    {
+      "time": 5,
+      "title": "A moving roofline",
+      "description": "The camera turns to face the model, then the carriage travels to the middle of the rail. In its camera view, a nearby model roof rises through a fixed guide as the level camera sinks. The distant skyline barely moves."
+    },
+    {
+      "time": 15,
+      "title": "Keep the center mark",
+      "description": "The camera drops 3.13 mm at the center, past a 0.50 mm limit. The rectangular cut end measures 40 mm across and 10 mm high. The same rail must carry the shot at the same center mark."
+    },
+    {
+      "time": 30,
+      "title": "Run the comparison",
+      "description": "In this demonstration the carriage lifts clear. The rail turns a quarter turn and settles into adjustable supports. The mount is adjusted to restore the starting lens height. On the second run the roof moves much less. Both supports still carry 50 N. The peak moment stays at 25 N·m."
+    },
+    {
+      "time": 50,
+      "title": "Where the stress changes sign",
+      "description": "The analytical bending model shows compression at the top and tension at the bottom. The red cursor moves through a hatched cut at midspan and follows the stress diagram to the right. The signed stress crosses zero halfway down, on the neutral axis."
+    },
+    {
+      "time": 62,
+      "title": "What a strip of metal does",
+      "description": "Two tiny equal areas move twice as far from the neutral axis at fixed curvature. Each carries twice the force on twice the lever arm. A stack of thin strips shows how the contributions build the second moment of area."
+    },
+    {
+      "time": 82,
+      "title": "Count both dimensions",
+      "description": "Dimension arrows turn with the unloaded part. Height increases fourfold and width falls to a quarter. The second moment of area and the bending stiffness increase sixteenfold. For the same span and center load, divide the original sag by sixteen."
+    },
+    {
+      "time": 100,
+      "title": "The 90° Fix",
+      "description": "The corrected run reaches 0.195 mm of sag. Rounded to a hundredth, the gauge reads 0.20 mm. The roof stays inside the tolerance guide. The first run remains visible for comparison."
+    },
+    {
+      "time": 109,
+      "title": "Stress at the surface",
+      "description": "On a common signed scale the surface stress magnitude falls from 37.5 to 9.375 MPa. Distance to the surface quadruples while the second moment of area increases sixteenfold. At a fixed bending moment the peak stress falls to a quarter."
+    },
+    {
+      "time": 119.5,
+      "title": "The clearance problem",
+      "description": "A bracket leaves only 24 mm of height. A solid rectangle must keep 400 mm² of area. Choose a height, calculate its width and compare the sag with the same 0.50 mm limit."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.16,
+      "end": 1.742,
+      "text": "Where will the camera dip most?"
+    },
+    {
+      "start": 1.942,
+      "end": 3.601,
+      "text": "Near a support, or in the middle?"
+    },
+    {
+      "start": 5.23,
+      "end": 6.962,
+      "text": "Watch the roof of the little building."
+    },
+    {
+      "start": 7.859999999999999,
+      "end": 9.7,
+      "text": "[Carriage motor slows to a stop.]"
+    },
+    {
+      "start": 9.98,
+      "end": 11.564,
+      "text": "It rises past the guide."
+    },
+    {
+      "start": 11.984,
+      "end": 14.044,
+      "text": "The camera stayed level, but dropped."
+    },
+    {
+      "start": 15.35,
+      "end": 19.887,
+      "text": "At the middle of this 1 m rail, the camera sinks 3.13 mm."
+    },
+    {
+      "start": 20.247,
+      "end": 22.51,
+      "text": "The shot allows just 0.50 mm."
+    },
+    {
+      "start": 22.75,
+      "end": 25.911,
+      "text": "Keep this same rail, and bring the camera back to the center mark."
+    },
+    {
+      "start": 26.351,
+      "end": 27.502,
+      "text": "What would you change?"
+    },
+    {
+      "start": 30.35,
+      "end": 32.757,
+      "text": "Here’s one way. Lift the carriage clear."
+    },
+    {
+      "start": 32.997,
+      "end": 33.916,
+      "text": "Turn the rail."
+    },
+    {
+      "start": 34.206,
+      "end": 36.158,
+      "text": "Reset the starting height of the lens."
+    },
+    {
+      "start": 36.9,
+      "end": 38.56,
+      "text": "[Carriage motor slows to a stop.]"
+    },
+    {
+      "start": 38.88,
+      "end": 40.222,
+      "text": "Watch that roof again."
+    },
+    {
+      "start": 40.792,
+      "end": 43.946,
+      "text": "The pin and roller still carry 50 N apiece."
+    },
+    {
+      "start": 44.186,
+      "end": 47.709,
+      "text": "The bending moment at the middle is still 25 N·m."
+    },
+    {
+      "start": 50.35,
+      "end": 52.46,
+      "text": "Look at a cut just under the camera."
+    },
+    {
+      "start": 52.96,
+      "end": 55.499,
+      "text": "The top shortens. The bottom stretches."
+    },
+    {
+      "start": 55.739,
+      "end": 58.277,
+      "text": "Right here, the bending stress changes sign."
+    },
+    {
+      "start": 58.517,
+      "end": 60.383,
+      "text": "This is the neutral axis."
+    },
+    {
+      "start": 62.35,
+      "end": 65.587,
+      "text": "Follow two tiny patches. Keep the bend just as tight."
+    },
+    {
+      "start": 65.827,
+      "end": 69.165,
+      "text": "Twice as far out, each stretches or squeezes twice as much."
+    },
+    {
+      "start": 69.485,
+      "end": 71.345,
+      "text": "That doubles the elastic force."
+    },
+    {
+      "start": 71.585,
+      "end": 73.47,
+      "text": "Its lever arm has doubled too."
+    },
+    {
+      "start": 73.71,
+      "end": 77.021,
+      "text": "Each patch now contributes four times as much moment."
+    },
+    {
+      "start": 77.261,
+      "end": 80.974,
+      "text": "Sum area times distance squared to get the second moment of area."
+    },
+    {
+      "start": 82.35,
+      "end": 85.598,
+      "text": "For a rectangle, that’s width times height cubed over twelve."
+    },
+    {
+      "start": 85.958,
+      "end": 89.116,
+      "text": "Height quadruples, but only a quarter of the width remains."
+    },
+    {
+      "start": 89.466,
+      "end": 91.893,
+      "text": "That gives sixteen times the bending stiffness."
+    },
+    {
+      "start": 92.133,
+      "end": 94.008,
+      "text": "How far should the camera drop now?"
+    },
+    {
+      "start": 96.9,
+      "end": 99.438,
+      "text": "Divide the original sag by sixteen."
+    },
+    {
+      "start": 100,
+      "end": 101.54,
+      "text": "[Carriage motor slows to a stop.]"
+    },
+    {
+      "start": 101.72,
+      "end": 103.831,
+      "text": "Just under 0.20 mm."
+    },
+    {
+      "start": 104.171,
+      "end": 106.029,
+      "text": "The roof stays inside the guide."
+    },
+    {
+      "start": 106.269,
+      "end": 108.727,
+      "text": "For peak stress, start with the bending moment."
+    },
+    {
+      "start": 109.35,
+      "end": 112.46,
+      "text": "Multiply by the distance from the axis to the surface."
+    },
+    {
+      "start": 112.77,
+      "end": 114.892,
+      "text": "Divide by the second moment of area."
+    },
+    {
+      "start": 115.262,
+      "end": 118.717,
+      "text": "The distance quadrupled. Four over sixteen leaves a quarter."
+    },
+    {
+      "start": 119.85,
+      "end": 122.439,
+      "text": "For the next shot, the rail must fit under a bracket."
+    },
+    {
+      "start": 122.679,
+      "end": 125.824,
+      "text": "Keep all 400 mm² of solid area."
+    },
+    {
+      "start": 126.064,
+      "end": 129.505,
+      "text": "With just 24 mm of height, can any rectangle pass?"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "06-03-predict-1",
+      "time": 4.8,
+      "resume": 5,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Will the camera dip most near a support or at the center?",
+      "preset": {
+        "position": 0.5,
+        "edge": 0,
+        "magnification": 1,
+        "flip": 0
+      },
+      "camera": "studio"
+    },
+    {
+      "id": "06-03-predict-3",
+      "time": 29.8,
+      "resume": 30,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "What can you change while keeping the same rail and the same camera position?",
+      "preset": {
+        "position": 0.5,
+        "edge": 0,
+        "magnification": 10,
+        "flip": 0
+      },
+      "camera": "studio"
+    },
+    {
+      "id": "06-03-calculate-7",
+      "time": 96.35,
+      "resume": 96.8,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Starting from 3.125 mm, how far will the camera drop on edge?",
+      "preset": {
+        "position": 0.5,
+        "edge": 1,
+        "magnification": 10,
+        "flip": 0
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "06-03-design-10",
+      "time": 130.85,
+      "resume": 131,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Keep 400 mm² of solid area under a 24 mm bracket. Can any rectangle meet the sag limit?",
+      "preset": {
+        "position": 0.5,
+        "edge": 0,
+        "magnification": 10,
+        "flip": 0,
+        "height": 24,
+        "width": 16.666666666666668
+      },
+      "camera": "studio"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

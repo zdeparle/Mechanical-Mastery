@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/heat/12'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Is the exchanger fouled or is cold flow bypassing the core?',
   question:'An exchanger appears to lose conductance when a bypass valve moves. Can the hot stream and two cold outlet measurements distinguish a change in the core from a change in mixing?',
   predict:'Predict how blending unheated bypass liquid into the cold outlet changes the apparent temperature difference at the hot inlet end. Would that difference still belong in the core calculation?',

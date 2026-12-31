@@ -1,6 +1,8 @@
+import drawings from '../../figures/connections/statics-to-materials'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'statics', before:'07', to:'materials', after:'14',
   title:'A removable tie for a weighing tray',
   setup:'A weighing tray hangs from a pin P, 600 mm to the right of a wall. Two pin-ended members meet at P. One runs horizontally back to the wall. A diagonal tie runs to an anchor 450 mm above the horizontal member on the wall. Model both as weightless two-force members. All applied loads act at P.',

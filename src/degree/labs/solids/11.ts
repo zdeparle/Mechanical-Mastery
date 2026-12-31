@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/solids/11'
 import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can four directional readings come from one strain tensor?',
   question:'A four-grid rosette adds a second diagonal as a check on a three-grid calculation. When should its principal-strain output be withheld?',
   predict:'Rotate two perpendicular material lines together. Predict whether the sum of their normal strains should depend on their common orientation in a uniform strain field.',

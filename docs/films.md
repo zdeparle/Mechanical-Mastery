@@ -4,7 +4,7 @@
 
 Each lesson has a written explanation at `/watch/XX-XX?mode=read`. Every chapter includes the action in words and a way to open the relevant model. The text edition is usable without media. The film inventory in `public/films/manifest.json` is the publication boundary. An empty array means zero released films.
 
-The content-first build has 48 manuscripts. Film production is paused. One earlier local 06-03 proof lasts 130 seconds. Its length, voice edit and final reference bar differ from the current script. Its 10 chapters, 40 cues and four decisions belong to that specific recording. The dev server can serve it from the ignored `.renders/proofs` folder. A production deployment cannot request it. No prototype, silent preview or text route counts toward the narrated-film target.
+All 48 workshop lessons have written editions. The [camera-rail film](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/watch/06-03) is the first published recording. Its ten chapters run for 132 seconds. Four questions stop the action, and 42 cues connect the spoken explanation to captions and the searchable transcript. The first cut of the same lesson ran for 130 seconds. Keep that cut separate from the published edition so its earlier timing cannot change a learner’s place.
 
 ## Editorial and engineering review
 
@@ -27,7 +27,7 @@ I reviewed each manuscript against its study objective, rig conventions and a de
 | 11 | 8 | 26 | Quantified the effect of better seating. Added a powered cooldown whose final equilibrium differs from the last recorded sample. |
 | 12 | 9 | 21 | Specified separate part tolerances, known gauge bias and residual error. Distinguished simulated checks from held-out trials on real parts. |
 
-The media review still needs actual listening and frame inspection after production resumes. In particular, verify the printer corner under the same light before and after retuning, compare every film handoff at its actual frame, and recheck caption legibility in a narrow browser.
+Review each recording against its actual timeline. Check the printer corner under the same light before and after retuning, compare every handoff at its actual frame and recheck caption legibility in a narrow browser. Listen for misplaced emphasis and units that are easy to mishear. Inspect the first and last frame of each transition. Count a film only after publication and a browser check.
 
 ## Following a written experiment
 
@@ -62,7 +62,7 @@ Reading, watching and running an experiment record exposure. Each response keeps
 
 ## Preparing a production workstation
 
-Use these steps only when media work resumes. Python 3.11 or newer is required for file digest checks. Use a Python interpreter compatible with the pinned packages. The renderer can use an existing local voice environment. To prepare a separate one, run the following commands.
+Use Python 3.11 or newer for file digest checks and a compatible interpreter for the pinned packages. The renderer can use an existing local voice environment. To prepare a separate one, run the following commands.
 
 ```sh
 python3 -m venv .renders/python
@@ -71,7 +71,7 @@ python3 -m venv .renders/python
 
 Point `MM_VOICE_MODEL` at the extracted [sherpa-onnx Kokoro multilingual int8 v1.0 bundle](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html). It must contain the English lexicon, tokens, voices, ONNX weights and eSpeak data directory. The audio tool checks the expected file hashes and the runtime version before synthesis. Set `MM_VOICE_PYTHON` to use a different interpreter and `MM_FFMPEG` to select an FFmpeg executable with libx264 and AAC.
 
-The opening rail uses the local studio. Start the project’s Vite development server and point `MM_STUDIO_URL` at its loopback address, such as `http://127.0.0.1:5274`. Use a local Chrome installation, Playwright Chromium, or set `MM_CHROMIUM` to the executable. The capture bridge blocks external requests. Keep model files, browser caches, audio and videos outside the public tree.
+The renderer builds the rail studio in memory and serves it inside an isolated browser tab. For an existing local Vite studio, point `MM_STUDIO_URL` at its loopback address, such as `http://127.0.0.1:5274`. Use a local Chrome installation, Playwright Chromium, or set `MM_CHROMIUM` to the executable. The capture bridge blocks external requests. Keep model files, browser caches, audio and videos outside the public tree.
 
 ## Editing and checking a film
 
@@ -91,22 +91,26 @@ The voice edit is checked against the manuscript before encoding. Checks include
 
 The full render streams 24 frames per second to FFmpeg. It produces a 1080p master and a progressive 720p web file with an early metadata index, 48 kHz mono audio and a maximum two-second keyframe gap. Both files use the versioned asset name in their respective local directories. The renderer validates the metadata, poster and WebVTT in the job directory before moving them to the public folder and updating the inventory. A local entry still requires verified hosting before deployment. The changed-assets command fingerprints inputs and keeps verified unchanged records. Use the single-film command to regenerate a missing local file.
 
-The verifier checks movie and caption timing, numerical handoffs, checksums, decode integrity, keyframe intervals and audio statistics. With no lesson IDs, the course audit deliberately requires all 48 records. The content-first build cannot pass that release gate.
+The verifier checks movie and caption timing, numerical handoffs, checksums, decode integrity, keyframe intervals and audio statistics. With no lesson IDs the course audit requires all 48 records.
 
 Private build storage is bounded. Each job checks for at least 9 GiB free and warns at 1.5 GiB of cache. The queue stops starting jobs at 4.7 GB. Only its temporary job directory is removed automatically. Verify remote checksums and archive masters before reclaiming any completed work.
 
 ## Hosting and browser checks
 
-A deployment uses the configured immutable release prefix or `VITE_FILM_BASE_URL`. Keep the final slash. A local development server looks in `.renders/web`. Playback obtains the timestamped transcript from local metadata and uses no credentialed media transport. Verify range responses and full file integrity before announcing a release.
+The public files live in the [project’s film release](https://github.com/zdeparle/Mechanical-Mastery/releases/tag/workshop-v2). Each file name contains the first 16 hexadecimal digits of its SHA-256 digest. Add new files to the release and retain earlier editions. Only the poster, chapters, captions and asset record ship with the reader. Development uses `.renders/web`. A deployment uses the GitHub release or the configured `VITE_FILM_BASE_URL`. Include the trailing slash.
+
+The host redirects byte requests to a generic binary download. Supply an explicit MP4 source type. Without it WebKit rejected the redirect before loading a frame. Serve the transcript and caption text from the same origin as the player. Send no account credentials to the movie host. Check the transfer and run the player tests against a clean preview server with a browser that decodes H.264.
 
 ```sh
-npm run films:verify -- 06-03 --remote "$VITE_FILM_BASE_URL"
-MM_TEST_URL=http://127.0.0.1:5274 node_modules/.bin/playwright test tests/browser/companion*.spec.ts tests/browser/reading-history.spec.ts
+npm run films:verify -- 06-03 --remote 'https://github.com/zdeparle/Mechanical-Mastery/releases/download/workshop-v2/'
+MM_LIVE_FILMS=1 MM_TEST_URL=http://127.0.0.1:5275 node_modules/.bin/playwright test tests/browser/companion*.spec.ts tests/browser/reading-history.spec.ts
 ```
 
-The browser tests cover reading without a movie, a 24 mm bracket constraint, chapter bookmarks and controls, response persistence, keyboard seeking, continuous viewing, clip boundaries, retry and text fallback. The private proof tests require the local proof. A hosted release additionally needs live browser checks against its final URL. A file hash cannot establish browser playback.
+The browser tests cover reading without a movie, a 24 mm bracket constraint, chapter bookmarks, response persistence, seeking, continuous viewing, clip boundaries and retry. A warm cache can supply a missing reading. Test the transcript fallback separately with the offline worker disabled. On macOS, WebKit may fetch media outside the browser test’s request handler. Give the first player an incomplete file, then load the actual film on retry.
 
-The first local rail proof is 11,816,587 bytes over 130 seconds, about 727 kb/s including audio. At that example rate, one complete viewing per learner is about 1.18 GB per 100 learners or 11.82 GB per 1,000. A scenario of 48 equally sized viewings per learner would transfer about 56.7 GB or 567 GB respectively, before retries and overhead. These are planning estimates based on one proof. Replace them with inventory measurements when available.
+Run `MM_LIVE_FILMS=1 npm run e2e -- tests/browser/library.spec.ts` for every available film in the three installed engines. Set `MM_SCREEN=06-03,11-01` to select specific published lessons for a local check. The main-branch workflow always checks the full inventory in Chrome. Each screening starts in an empty guest profile. It checks native caption timing, changes chapters from the transcript, opens each decision, compares the actual lab readings and returns to the film.
+
+The 132-second rail recording is 12,037,476 bytes. A full play averages about 730 kb/s including audio. One complete viewing by 100 learners transfers about 1.20 GB. For 1,000 it transfers about 12.04 GB. At the same file size for all 48 lessons, those groups would use about 57.8 GB and 578 GB respectively, before overhead and replay. Replace these projections with the sum of measured file sizes when the catalogue is complete.
 
 ## Attribution and limits
 

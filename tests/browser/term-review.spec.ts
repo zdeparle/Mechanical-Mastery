@@ -114,6 +114,44 @@ test('printing, exporting and restoring a guided attempt do not mix the two oper
     await expect(other.locator('.case-result')).toHaveCount(0)
   }finally{await ctx.close()}
 })
+test('a printed edition link opens exactly that review and never borrows a previous answer',async({page:p})=>{
+  const live=termReviews[0],earlier=live.previous![0]
+  const oldUrl=sign+'?edition='+earlier.edition
+  const currentUrl=sign+'?edition='+live.edition
+  await p.goto(oldUrl)
+  await expect(p.getByText('Your earlier edition')).toBeVisible()
+  await expect(p.locator('#main .engineering-plate')).toHaveCount(0)
+  await original(p,'19.999 mrad')
+  await p.getByLabel('Part A argument').fill('Original contact envelope.')
+  await button(p,'Check part A').click()
+  await expect(p.locator('#main-argument .case-result')).toContainText('4 of 4')
+  await p.getByRole('link',{name:'Open current edition'}).press('Enter')
+  await expect(p).toHaveURL(currentUrl)
+  await expect(p.locator('#A1 input')).toHaveValue('')
+  await expect(p.locator('#main figure.engineering-plate')).toHaveCount(1)
+  await expect(p.locator('#transfer,#review-books')).toHaveCount(0)
+  await p.locator('#main summary').filter({hasText:'Enlarge diagram'}).press('Enter')
+  await expect(p.locator('#main details[open]')).toBeVisible()
+  await original(p,'19.999 mrad')
+  await p.getByLabel('Part A argument').fill('This revision requires the exact boundary.')
+  await button(p,'Check part A').press('Enter')
+  await expect(p.locator('#main-argument .case-result')).toContainText('3 of 4')
+  await expect(p.locator('#transfer figure.engineering-plate')).toHaveCount(1)
+  await expect(p.locator('#review-books')).toHaveCount(0)
+  await button(p,'Show part B solution').press('Enter')
+  await expect(p.locator('#review-books a')).toHaveCount(4)
+  await p.getByRole('link',{name:'Open earlier copy 1'}).press('Enter')
+  await expect(p).toHaveURL(oldUrl)
+  await expect(p.locator('#main-argument textarea')).toHaveValue('Original contact envelope.')
+  await expect(p.locator('#main-argument .case-result')).toContainText('4 of 4')
+  await p.goto(sign+'?edition=not-published')
+  await expect(p.getByRole('heading',{name:'Edition unavailable'})).toBeVisible()
+  await expect(p.locator('#A1 input')).toHaveCount(0)
+  await p.getByRole('link',{name:'Open the current review'}).press('Enter')
+  await expect(p).toHaveURL(currentUrl)
+  await expect(p.locator('#main-argument textarea')).toHaveValue('This revision requires the exact boundary.')
+})
+
 test.describe('a printable course with no JavaScript',()=>{
   test.use({javaScriptEnabled:false})
   test('hides later conditions and answers until the reader chooses them',async({page:p})=>{

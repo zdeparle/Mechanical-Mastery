@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/statistics/05'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Can two noisy supports weigh a quiet load?',
   question:
     'A reference platform rests on two force cells. Individual readings swing by tens of newtons when the load shifts. Should the designer budget that same scatter for the total?',

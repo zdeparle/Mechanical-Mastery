@@ -1,6 +1,6 @@
 import {TermLaunch} from './termReview/Launch'
 import {ArrowLeft,ArrowRight} from 'lucide-react'
-import {Tag,Back,Fold} from '../ui/base'
+import {Tag,Back} from '../ui/base'
 import {Link,go} from '../core/route'
 import {useVault} from '../core/vault'
 import {terms,weeksInTerm,weekId,openingWeeks} from './catalog'
@@ -14,7 +14,7 @@ import {history} from './desk'
 import {editionNote,examLink,resume} from './paper'
 import {papers} from './papers'
 import {termUrl,blocks,progress} from './term'
-import {connections} from './connections'
+import {WeekQuestion,WeekPrint} from './timetable/Question'
 import {recordPath} from './record/path'
 import {planPath} from './advising/path'
 
@@ -30,7 +30,6 @@ export function TermPlan({term,week}:{term:number,week:number}){
   const open=rows.filter(r=>r.unit)
   const total=open.reduce((n,r)=>n+r.unit!.problems.length,0)
   const tried=open.reduce((n,r)=>n+r.attempted,0)
-  const exercise=connections[term]?.[week-1]
   const anyExams=rows.some(r=>r.exams.length)
   return <div className="page flow degree timetable">
     <header className="stack">
@@ -51,7 +50,10 @@ export function TermPlan({term,week}:{term:number,week:number}){
         </label>
       </div>
       </div>
-      <p role="status">{open.length} of {rows.length} subjects open this week{total?' · '+tried+' of '+total+' problems tried':''}</p>
+      <div className="plan-actions">
+        <p role="status">{open.length} of {rows.length} subjects open this week{total?' · '+tried+' of '+total+' problems tried':''}</p>
+        <WeekPrint term={term} week={week} rows={rows}/>
+      </div>
     </header>
     <div className="degree-spread">
       <aside className="head-rule stack">
@@ -59,12 +61,9 @@ export function TermPlan({term,week}:{term:number,week:number}){
         <p>Sketch a model before reading each solution. Try the problems on your own, then use the assignment to explain your decisions.</p>
         {anyExams&&<p>When you finish this week, choose {week===7?'Midterm':'Final'} A or B in any subject that offers it. Save the other paper for a second attempt after review.</p>}
         <p className="caption">Bookmark this week to return to the same subjects. Problem counts use your checked answers. You assess the written work yourself.</p>
-        {exercise&&<div className="head-rule stack-tight">
-          <span className="mini">Across subjects</span><h3>{exercise[0]}</h3><p>{exercise[1]}</p>
-          <Fold key={exercise[0]} title="Compare your reasoning"><p>{exercise[2]}</p></Fold>
-        </div>}
+        <WeekQuestion term={term} week={week}/>
       </aside>
-      <div className="flow">
+      <div className="flow" id="week-lessons">
         {rows.map(({course,unit,path,exams,study,extended,notes,next,revise,attempted,first})=>
           <section key={course.id} className="stack-tight head-rule" aria-label={course.title}>
             <span className="mini">{course.title}</span>

@@ -64,7 +64,7 @@ export function history(db:Book,live:Publication,requested?:string|null){
     return {row,at,count,path,returnTo:path+(anchor?'#'+anchor:''),startedB,both}
   }
   const current=inspect(live)
-  const saved=live.previous?.map(inspect).filter(c=>c.at>=0)??[]
+  const saved=live.previous?.map(inspect).filter(c=>c.at>=0||c.row.edition===requested)??[]
   const choices=[current,...saved]
   const recent=choices.reduce((a,b)=>a.at>=b.at?a:b)
   const active=choices.find(e=>e.row.edition===requested)??recent
@@ -79,6 +79,8 @@ export function report(row:ReviewRow,p:DesignReview,plan:string,a:StageWork,b:St
     const w=part==='first'?a:b
     const stage=p[part]
     text.push('',part==='first'?'A. Original decision':'B. Changed conditions',stage.brief,stage.math??'')
+    const plate=p.drawings?.[part==='first'?'a':'b']
+    if(plate)text.push(plate.name,plate.description)
     for(const [i,q] of stage.tasks.entries()){
       text.push((i+1)+'. '+q.prompt)
       if(q.math)text.push(q.math)

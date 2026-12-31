@@ -1,0 +1,346 @@
+[
+  {
+    "term": 1,
+    "first": {
+      "why": "Two arc tolerances belong to different contact features on a single radius. This view leaves both the relative error and the limiting contact angles to the learner.",
+      "name": "Sign at release and nominal pawl position",
+      "anchors": [
+        [
+          "50.0 mm",
+          "50.0 mm"
+        ],
+        [
+          "θ = 0",
+          "θ = 0"
+        ],
+        [
+          "0.50 mm",
+          "±0.50 mm"
+        ],
+        [
+          "pawl",
+          "pawl"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "The free run requires a withdrawn pawl and a new liner. An angular scale keeps the unknown stopping point open.",
+      "name": "Coast test with the new pivot liner",
+      "anchors": [
+        [
+          "0.080 N·m",
+          "0.080 N·m"
+        ],
+        [
+          "liner",
+          "liner"
+        ],
+        [
+          "θ = 0",
+          "θ = 0"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 2,
+    "first": {
+      "why": "A plan of the unmounted tray separates tray coordinates from room directions. The loading is left uniform in tone within the assay area, with no mass center or preferred mounting.",
+      "name": "Tray coordinates before mounting",
+      "anchors": [
+        [
+          "1.00 m",
+          "1.00 m"
+        ],
+        [
+          "0.50 m",
+          "0.50 m"
+        ],
+        [
+          "2.25 mol",
+          "2.25 mol"
+        ],
+        [
+          "u = 1",
+          "u = 1"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "A corner assay and a half-tray assay cover overlapping regions. The bracket spans the full measured region while the hatched corner has no assigned inventory.",
+      "name": "Sampling area on the replacement tray",
+      "anchors": [
+        [
+          "1.75 mol",
+          "1.75 mol"
+        ],
+        [
+          "u = 1",
+          "u = 1"
+        ],
+        [
+          "0.5",
+          "u = 0.5"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 3,
+    "first": {
+      "why": "The dimensions distinguish tie length from initial plate separation. Neither a threshold position nor a travel arrow is marked.",
+      "name": "Pull switch with the initial gap enlarged",
+      "anchors": [
+        [
+          "50.0 mm",
+          "50.0 mm"
+        ],
+        [
+          "10.0 mm²",
+          "10.0 mm²"
+        ],
+        [
+          "0.400 mm",
+          "0.400 mm"
+        ],
+        [
+          "20 N",
+          "20 N"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "The common end fitting makes the stated parallel rheology legible alongside the replacement viscosity without plotting a response.",
+      "name": "Replacement tie under a step load",
+      "anchors": [
+        [
+          "20 N",
+          "20 N"
+        ],
+        [
+          "E = 500 MPa",
+          "E = 500 MPa"
+        ],
+        [
+          "η = 125 MPa·s",
+          "η = 125 MPa·s"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 4,
+    "first": {
+      "why": "The loaded pickup has two distinct resistances and a specified measurement port. The circuit leaves the conversion from terminal voltage to speed for the learner.",
+      "name": "Speed pickup with the instrument connected",
+      "anchors": [
+        [
+          "0.100 V per rad/s",
+          "0.100 V per rad/s"
+        ],
+        [
+          "1.00 kΩ",
+          "1.00 kΩ"
+        ],
+        [
+          "1.30",
+          "1.30 V"
+        ],
+        [
+          "1.50 V",
+          "1.50 V"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "The initial chamber volume has changed. Drawing both pressure faces at release keeps the pressure reference clear without giving a force, energy or stroke ratio.",
+      "name": "Press at release with the spacer installed",
+      "anchors": [
+        [
+          "0.240 L",
+          "0.240 L"
+        ],
+        [
+          "100 kPa",
+          "100 kPa"
+        ],
+        [
+          "air pocket",
+          "air pocket"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 5,
+    "first": {
+      "why": "The two possible motor pinions share one driven tooth count. Separate pairs show different center distances without labeling the speed ratio or pump flow.",
+      "name": "Two drive options labeled by tooth count",
+      "anchors": [
+        [
+          "1500 rpm",
+          "1500 rpm"
+        ],
+        [
+          "20-",
+          "20"
+        ],
+        [
+          "26-tooth",
+          "26"
+        ],
+        [
+          "30-tooth",
+          "30"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "A cut along the return path distinguishes slot length, width into the page and assembled height without drawing the velocity or flow distribution.",
+      "name": "Return slot in section with gap enlarged",
+      "anchors": [
+        [
+          "200 kPa",
+          "Δp = 200 kPa"
+        ],
+        [
+          "10.0 mm",
+          "10.0 mm"
+        ],
+        [
+          "60.0 mm",
+          "60.0 mm into page"
+        ],
+        [
+          "height h",
+          "h"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 6,
+    "first": {
+      "why": "The sheet and hot roller have different temperatures. This view locates both bodies and the original spring setting without showing the exit condition or a limiting motion.",
+      "name": "Spring-loaded roller at the first setting",
+      "anchors": [
+        [
+          "1.000 mm",
+          "1.000 mm"
+        ],
+        [
+          "100.0 °C",
+          "100.0 °C"
+        ],
+        [
+          "20.0 °C",
+          "20.0 °C"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "The one-mode model defines displacement relative to the adjusted mean. Showing the uncorrected system keeps the controller ratio and travel decision separate.",
+      "name": "Adjusted head with feedback disconnected",
+      "anchors": [
+        [
+          "1.500 mm",
+          "Mean 1.500 mm"
+        ],
+        [
+          "stiffness k",
+          "k"
+        ],
+        [
+          "F₀",
+          "F₀ cos(2πft)"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 7,
+    "first": {
+      "why": "Numbered nodes, the common joint and partition reference show the axial load path. The sketch supplies neither displacements nor the restrained reaction.",
+      "name": "Axial frame in its unloaded position",
+      "anchors": [
+        [
+          "300 and 600 N/mm",
+          "300 N/mm"
+        ],
+        [
+          "600 N/mm",
+          "600 N/mm"
+        ],
+        [
+          "60 N",
+          "60 N"
+        ],
+        [
+          "1.000 mm",
+          "1.000 mm"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "An independently mounted gauge distinguishes shutter travel from a controller reading. The reported value and bounded error are separate and no interval is drawn against the limit.",
+      "name": "Independent gauge on the loan unit",
+      "anchors": [
+        [
+          "0.985 mm",
+          "0.985 mm"
+        ],
+        [
+          "±0.020 mm",
+          "±0.020 mm"
+        ],
+        [
+          "60 N",
+          "60 N"
+        ]
+      ]
+    }
+  },
+  {
+    "term": 8,
+    "first": {
+      "why": "The two timed paths share a length scale. The wind arrow belongs to the exposed segment only. Neither route has a calculated speed, duration or recommendation.",
+      "name": "Timed portions of the two routes",
+      "anchors": [
+        [
+          "60 m",
+          "60 m"
+        ],
+        [
+          "80 m",
+          "80 m"
+        ],
+        [
+          "6.00 m/s",
+          "6.00 m/s"
+        ],
+        [
+          "bypass",
+          "bypass"
+        ]
+      ]
+    },
+    "revision": {
+      "why": "The plan locates the panel and both drive wheels in the revised wind. No air-relative speed, drive load, torque split or survival result is supplied.",
+      "name": "Loaded base in the revised headwind",
+      "anchors": [
+        [
+          "10.0 m/s",
+          "10.0 m/s"
+        ],
+        [
+          "20.0 rad/s",
+          "20.0 rad/s"
+        ],
+        [
+          "panel",
+          "panel"
+        ]
+      ]
+    }
+  }
+]

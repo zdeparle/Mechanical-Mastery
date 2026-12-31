@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/solids/02'
 import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which strain gauge is telling the truth?',
   question:'Two longitudinal gauges on opposite faces of a tensile coupon report different strains. Can a single elastic modulus explain the data before and after reseating?',
   predict:'Predict what happens to the mean and half difference of two opposite-face readings when a small bending contribution reverses under the same tensile load.',

@@ -1,10 +1,12 @@
+import drawings from '../../figures/connections/calc2-to-calc3'
 import type {Pair} from '../types'
 
 export default {
+  drawings,
   from:'calc2', before:'08', to:'calc3', after:'03',
   title:'A probe scans a drum',
   setup:'A probe circles a vertical drum at radius 0.240 m. Its angle from a fixed mark is θ = 3t − t² radians for 0 ≤ t ≤ 2, with t entered in seconds.',
-  compare:'At the instant the probe stops turning, why can its path through space still curve?',
+  compare:'At 1.50 s in the new scan, how do the velocity and acceleration together account for the curvature of the path?',
   reason:'The angular velocity vanishes for an instant, but the axial velocity does not. The tangential acceleration on the drum is then perpendicular to the axial motion, so the path curves.',
   recall:{
     kind:'number',

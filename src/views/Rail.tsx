@@ -241,7 +241,7 @@ export function Rail(){
         <MathPanel id="06-03" onOpen={()=>{if(tr.playing)tr.pause()}}/>
         <div className="actions">
           <Link href="/lesson/06-03/text">Read the worked lesson</Link>
-          <Link href="/watch/06-03">Follow the demonstration</Link>
+          {!session&&<Link href="/watch/06-03" onClick={()=>tr.pause()}>Watch the film · 2:12</Link>}
           <Link href={labQuery} onClick={()=>{tr.pause();vault.put('take:06-03',{values:{edge:+s.edge,flip:+s.flip,position:x,magnification:s.mag},
             t:1,view:'machine',baseline:null,baselineTitle:'',explode:s.exploded,azimuth:24})}}>Open full workshop</Link>
           <Link href="/quiz/06-03">Take the quiz</Link>
