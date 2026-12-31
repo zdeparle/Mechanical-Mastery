@@ -75,8 +75,6 @@ export interface DrawOptions {
 }
 export interface Rig {
   id: string
-  /** Put computed data and interactive plots first for a numerical experiment. */
-  presentation?: 'readings'
   title: string
   question: string
   instruction: string

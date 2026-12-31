@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { strokeCuts } from '../art/film-cylinder'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const cool={process:0,ratio:2}
 const level={...cool,process:1}
 const insulated={...cool,process:2}
 const compression={...cool,ratio:.6}
 const episode:Episode={
+  illustrations:strokeCuts,
   id:'09-02',title:'One piston stroke, three amounts of work',poster:[0,.6],
   checks:[
     {set:cool,t:0,expect:{work:0,pressure:103.9307827,volume:1.2,temperature:300}},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'A narrow strip of work',
       description:'Gas force on a frictionless piston equals absolute pressure times face area. Face area times a small outward displacement is the volume increase. Work by the gas is positive in expansion.',
-      shots:[diagram(0,cool,0,.25),machine(2,cool,.25,.29),trace(4,0,cool,true,[0])],
+      shots:[diagram(0,cool,0,.25),detail(2,'strip',cool),trace(4,0,cool,true,[0])],
       lines:[
         'Focus on a short step of the piston.',
         'Multiply the gas pressure by the piston area to find the outward force.',
@@ -56,7 +58,7 @@ const episode:Episode={
     {
       title:'The temperature held fixed',
       description:'Constant pressure gives 124.72 J and a final temperature of 600 K. At fixed temperature the pressure is inversely proportional to volume, so the smaller area is nRT ln 2 or 86.45 J.',
-      shots:[diagram(0,level,1,1),trace(2,0,cool,true,[0]),trace(4,1,cool)],
+      shots:[diagram(0,level,1,1),detail(2,'logarithm',cool),trace(4,1,cool)],
       lines:[
         say('The rectangle gives about 125 joules.', 'The rectangle gives about a hundred and twenty five joules.'),
         say('Temperature doubles to 600 kelvin.', 'Temperature doubles to six hundred kelvin.'),
@@ -69,7 +71,7 @@ const episode:Episode={
     {
       title:'No heat enters',
       description:'For a reversible adiabatic expansion the gas supplies the work from stored energy. With heat capacity ratio 1.4 its temperature falls to 227.36 K. It delivers 75.50 J.',
-      shots:[machine(0,insulated),trace(2,1,insulated),trace(4,0,insulated,false,[0,1,2])],
+      shots:[detail(0,'insulated',insulated),trace(2,1,insulated),trace(4,0,insulated,false,[0,1,2])],
       lines:[
         'Finally, insulate the cylinder and let it expand reversibly.',
         'The work has to come from the gas’s internal energy.',
@@ -81,7 +83,7 @@ const episode:Episode={
     {
       title:'Reverse the stroke',
       description:'Isothermal compression to 60% of the original volume gives −63.71 J of work by the gas. A free expansion into a vacuum would require a different analysis.',
-      shots:[machine(0,compression),trace(2,1,compression),diagram(4,compression,1,1)],
+      shots:[machine(0,compression),trace(2,1,compression),diagram(3,compression,1,1),detail(4,'vacuum',compression)],
       lines:[
         'Reverse the motion and compress the gas at constant temperature.',
         'Volume decreases, so work by the gas changes sign.',

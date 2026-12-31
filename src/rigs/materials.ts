@@ -1,5 +1,7 @@
+import { couponPlate, cyclePlate } from './materials-tension'
+import { tiesPlate, shaftPlate } from './materials-drive'
 import { axial, nonnegative, positive, range, shaft, transitionGap } from './physics'
-import { control, eq, eventGrid, fmt, measurementRig, metric, plot, level, pointSeries, preset, series, source } from './factory'
+import { control, eq, eventGrid, fmt, rig, metric, plot, level, pointSeries, preset, series, source } from './factory'
 import type { Point, Values } from './types'
 
 const elasticity=source('OpenStax University Physics I §12.3, stress and strain','https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus')
@@ -11,8 +13,11 @@ const torsion=source('Engineering LibreTexts, Strength of Materials, torsion','h
 export function tensileReadings(force:number,area:number,delta:number,length:number) {
   return {stress:nonnegative(force)/positive(area),strain:nonnegative(delta)/positive(length)}
 }
-const coupon=measurementRig({
-  id:'05-01',title:'Marks on a tensile coupon',
+const channels=(v:Values,t:number)=>tensileReadings(v.force*1e3*t,v.area*1e-6,v.extension*1e-3*t,v.gauge*1e-3)
+const coupon=rig({
+  id:'05-01',assembly:true,
+  paint:(p,v,t,{baseline})=>couponPlate(p,v,t,channels(v,t),baseline),
+  title:'Marks on a tensile coupon',
   question:'Two coupons lengthen by the same 0.12 mm. Did the material stretch by the same fraction?',
   instruction:'Double the original gauge length from 100 to 200 mm. Read engineering strain and stress at both lengths with the same extension and pull.',
   controls:[control('gauge','Original gauge length','mm',50,250,5),control('extension','Gauge extension','mm',.01,.6,.01),control('area','Original area','mm²',20,200,5),control('force','Load cell','kN',1,12,.5)],
@@ -27,7 +32,7 @@ const coupon=measurementRig({
   derive:'Divide the axial force among equal patches of the original section. Each patch carries its share of the force. For extension, count how many short gauge lengths were laid end to end. A longer gauge accumulates more extension at the same local strain.',
   counterexample:'Widening a specimen and keeping the same load lowers its average stress. If the applied force doubles with the area, the stress instead stays fixed.',
   solve:(v,t)=>{
-    const q=tensileReadings(v.force*1e3*t,v.area*1e-6,v.extension*1e-3*t,v.gauge*1e-3)
+    const q=channels(v,t)
     return {
       metrics:[metric('stress','Engineering stress','MPa',q.stress/1e6,3),metric('strain','Engineering strain','%',100*q.strain,5),metric('microstrain','Microstrain','µε',q.strain*1e6,2),metric('length','Current gauge','mm',v.gauge+v.extension*t,4),metric('force','Force','N',v.force*1000*t)],
       plots:[plot('Same force, different cuts','Original area','mm²','Stress','MPa',[series('Load cell',20,200,a=>v.force*1000*t/a)],v.area),plot('Same extension, different spans','Gauge length','mm','Strain','%',[series('Gauge',50,250,l=>100*v.extension*t/l)],v.gauge)],
@@ -52,8 +57,11 @@ export function tensileCycle(E:number,yieldStress:number,peak:number,t:number) {
   return {strain,stress,loading,threshold,permanent,maxStress,elastic:stress/E,
     plastic:loading?Math.max(0,current):permanent}
 }
-const recovery=measurementRig({
-  id:'05-02',title:'Two marks after a proof pull',
+const pull=(v:Values,t:number)=>tensileCycle(v.modulus*1e9,v.yield*1e6,v.peak/100,t)
+const recovery=rig({
+  id:'05-02',assembly:true,
+  paint:(p,v,t,{baseline})=>cyclePlate(p,v,pull(v,t),baseline?{v:baseline,z:pull(baseline,t)}:undefined),
+  title:'Two marks after a proof pull',
   question:'The load cell reads zero again. Are the gauge marks back where they started?',
   instruction:'Set maximum strain to 0.08%, then to 0.25%. Replay each pull. At zero stress compare the remaining strain and final gauge length.',
   controls:[control('peak','Maximum strain','%',.01,.8,.005),control('yield','Yield stress','MPa',100,500,5),control('modulus','Young’s modulus','GPa',50,220,5),control('length','Original length','mm',50,300,10)],
@@ -68,7 +76,7 @@ const recovery=measurementRig({
   derive:'An elastic line of slope E reaches the yield stress at σᵧ/E. Further extension adds plastic strain without increasing stress in this model. On the way back only the elastic part returns. Subtract its length on the strain axis.',
   counterexample:'A spring with a low modulus can deflect farther than a stiffer spring yet fully recover. The yield strain decides whether a permanent set remains.',
   solve:(v,t)=>{
-    const z=tensileCycle(v.modulus*1e9,v.yield*1e6,v.peak/100,t)
+    const z=pull(v,t)
     const elasticEnd=Math.min(v.peak,z.threshold*100)
     const curve:Point[]=[[0,0],[elasticEnd,z.maxStress/1e6]]
     if(z.permanent)curve.push([v.peak,v.yield])
@@ -95,8 +103,10 @@ export function tiePair(v:Values,t=1) {
   const a=F-b,delta=a/kA
   return {kA,kB,threshold,engaged,excess,delta,a,b}
 }
-const pair=measurementRig({
-  id:'05-03',title:'The backup tie and its pin',
+const pair=rig({
+  id:'05-03',assembly:true,
+  paint:(p,v,t,{baseline})=>tiesPlate(p,v,tiePair(v,t),baseline?tiePair(baseline,t):undefined),
+  title:'The backup tie and its pin',
   question:'Two rods hold one guided end plate. When does the second rod start to carry load?',
   instruction:'Hold the total pull fixed. Reduce slack at B from 0.05 mm to zero. How much force moves from A to B when the free travel disappears?',
   controls:[control('slack','Slack at B','mm',0,.4,.01),control('load','Total pull','kN',0,10,.1),control('areaA','Area of A','mm²',60,200,5),control('areaB','Area of B','mm²',60,240,5),control('length','Active rod length','mm',300,800,10)],
@@ -142,8 +152,12 @@ export function driveShaft(v:Values,t=1) {
   return {J:solid.J*reduction,stress:solid.stress/reduction,twist,degrees:twist*180/Math.PI,
     mass:7800*L*A,inner:d*ratio,wall:d*(1-ratio)/2}
 }
-const twist=measurementRig({
-  id:'05-04',title:'The coupling misses its index',
+const twist=rig({
+  id:'05-04',assembly:true,
+  paint:(p,v,t,{baseline})=>shaftPlate(p,v,t,driveShaft(v,t),
+    Math.max(driveShaft(v).degrees,baseline?driveShaft(baseline).degrees:0),
+    baseline?{v:baseline,z:driveShaft(baseline,t)}:undefined),
+  title:'The coupling misses its index',
   question:'The shaft passes its shear check. Can the far coupling still lag the motor by more than 2°?',
   instruction:'Compare outside diameters of 20 and 24 mm. For each one, check peak shear against 65 MPa and angular lag against 2°.',
   controls:[control('outer','Outside diameter','mm',14,32,.5),control('bore','Bore as share of OD','%',0,80,5),control('torque','Applied torque','N·m',0,160,5),control('length','Shaft length','m',.4,1.2,.05),control('modulus','Shear modulus','GPa',60,90,1)],

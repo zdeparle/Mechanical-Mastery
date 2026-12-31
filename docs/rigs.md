@@ -8,7 +8,7 @@ A playback fraction of 0–1 maps to physical time or to a quasi-static sweep as
 
 The comparison keeps the saved controls and evaluates each setup at the same replay fraction. Different move durations consequently represent different physical times. The user can inspect both time readings, rewind, pause, jump to an instant and enter numeric settings without a drag gesture. The pressure and temperature models distinguish signed exchanges from displayed magnitudes. Column mode amplitude and exaggerated deflection remain schematic.
 
-Chapters 01, 04, 06 and 11 include machine and diagram views alongside the controls. Chapters 02, 03, 05, 07, 08, 09, 10 and 12 currently lead with measurements and data tables. The camera rail also has a dedicated lesson, an interactive studio and a [narrated demonstration](films.md). Check the full range of viewing angles, including the enclosure wall near 45° in 11-03.
+Each of the 48 experiments offers a picture of the machine, a diagram and a readings-only view. A change of view keeps the current settings, playback instant and comparison. Try the same switch on a narrow phone. Check the full range of viewing angles, particularly the enclosure wall near 45° in 11-03. Night shoot also has a dedicated [camera studio](../src/views) and a [narrated demonstration](films.md).
 
 The drawings and computational routines in `src/rigs/` are original work. The figures contain no copied product imagery or externally hosted assets. The links in the learner-facing model cards identify the textbook or lecture source for each underlying relationship. The authored fictional cases, limits and fixture readings are teaching data.
 

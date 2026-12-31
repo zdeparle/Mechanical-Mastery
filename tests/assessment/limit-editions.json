@@ -94,5 +94,7 @@
   {"id":"aero/final-b","before":"53fa32e69e92f9c1","after":"f4ce18582985894f","slots":[{"slot":6,"fields":["check","solution"]},{"slot":15,"fields":["check","prompt","slips"]}]},
   {"id":"fracture/final-a","before":"e44378a2a63a20e4","after":"697e712e9e11390e","slots":[{"slot":19,"fields":["abs","context","limitFeedback"]}]},
   {"id":"fracture/final-b","before":"f8c53df28f19c6eb","after":"fa8c2f6a734d92a4","slots":[{"slot":3,"fields":["prompt"]},{"slot":6,"fields":["abs","context","limitFeedback"]}]},
-  {"id":"capstone2/final-a","before":"770f08cd4f38e731","after":"ce9d04dc222f1c5a","slots":[{"slot":7,"fields":["abs","context","limitFeedback"]},{"slot":14,"fields":["solution"]}]}
+  {"id":"capstone2/final-a","before":"770f08cd4f38e731","after":"ce9d04dc222f1c5a","slots":[{"slot":7,"fields":["abs","context","limitFeedback"]},{"slot":14,"fields":["solution"]}]},
+  {"id":"capstone2/final-a","before":"ce9d04dc222f1c5a","after":"435f4f524b76de93","slots":[{"slot":6,"fields":["abs","context","limitFeedback"]}]},
+  {"id":"capstone2/mid-b","before":"46a6df8ff9b1135a","after":"c7131a6920a69ff6","slots":[{"slot":6,"fields":["abs","context","limitFeedback"]}]}
 ]

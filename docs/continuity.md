@@ -202,3 +202,9 @@ The estimate includes a first and a corrected check, both help events, an expres
 The [weekly notebook](../src/degree/timetable/Question.tsx) keeps the first argument and the revision under separate keys. Each key includes the term, week and edition. Clearing one margin leaves the other intact. The download includes earlier notes under their original question. Printing a blank worksheet includes neither entry.
 
 In the [paired problem check](../scripts/check-pair-upgrade.ts), begin with an earlier question, reconnect after an edit and compare both records. The [design review check](../scripts/check-review-upgrade.ts) also writes a late correction offline. Returning to an older review must retain its own drawings and limits, even if the newer review is already open elsewhere. A synchronized record must never reveal the second set of conditions on a fresh attempt.
+
+## More than one correction to a paper
+
+Senior Design II Final A has two successive corrections. [The history check](../tests/assessment/issueHistory.ts) steps back from the current edition through each recorded predecessor. A broken or circular chain fails verification. Each earlier form retains its own question wording, number formatting, diagrams and answer rules. A student returning to an open paper should see the same deadline and the exact problem they left. Opening a new sitting uses the current paper. The [assessment tests](../tests/assessment/limit-editions.test.ts) replay earlier entries that would now be outside the stated limit.
+
+The 16 [retained weekly questions](../src/degree/earlier.json) in this revision also keep earlier work readable. A correction to an exercise or its numerical boundary never earns a new independent attempt on the student's behalf.

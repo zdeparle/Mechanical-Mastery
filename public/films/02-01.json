@@ -1,0 +1,250 @@
+{
+  "id": "02-01",
+  "title": "Two marks on a dolly track",
+  "version": "eac30d9b10a61787",
+  "asset": "02-01-eac30d9b10a61787.mp4",
+  "duration": 130.833,
+  "poster": "/films/02-01.webp",
+  "captions": "/films/02-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A different strip of tape",
+      "description": "A camera dolly rolls from zero to the two-meter mark in four seconds. A second tape can be installed with its three-meter mark at the same starting point."
+    },
+    {
+      "time": 18.708,
+      "title": "Use two readings",
+      "description": "The same carriage motion now starts at 3 m and ends at 5 m. The position curve moves upward by 3 m. The difference between its endpoints stays at two meters."
+    },
+    {
+      "time": 49.292,
+      "title": "A straight line through two points",
+      "description": "The straight line through the two endpoint positions has the same average slope as the entire curved trace. Its slope need not equal the local slope of the trace at either endpoint."
+    },
+    {
+      "time": 68.292,
+      "title": "Only the middle of the shot",
+      "description": "A new measurement window starts one second into the take and ends at three seconds. The tape readings are 3.40 m and 4.80 m. The full take still lasts four seconds."
+    },
+    {
+      "time": 83.333,
+      "title": "Shorter windows",
+      "description": "The middle interval covers 1.40 m in 2 s, giving 0.70 m/s. The first and last quarters each last a second. The first covers 0.40 m and the last 0.20 m."
+    },
+    {
+      "time": 104.833,
+      "title": "An average can hide a reversal",
+      "description": "A different command returns the dolly to its original position. The endpoint line is horizontal while the position curve rises and falls. Average velocity is zero despite actual travel."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.219,
+      "text": "Watch the carriage come to rest."
+    },
+    {
+      "start": 2.459,
+      "end": 6.046,
+      "text": "The pointer moved from 0 to 2 m in 4 s."
+    },
+    {
+      "start": 6.406,
+      "end": 8.925,
+      "text": "Suppose we replace the tape along this track."
+    },
+    {
+      "start": 9.165,
+      "end": 12.018,
+      "text": "The new tape reads 3 m at the starting point."
+    },
+    {
+      "start": 12.258,
+      "end": 16.633,
+      "text": "If the motor repeats the same move, what happens to the average velocity?"
+    },
+    {
+      "start": 19.058,
+      "end": 24.519,
+      "text": "The final frame reads 5 m. Dividing that by 4 s would count extra travel."
+    },
+    {
+      "start": 24.879,
+      "end": 26.389,
+      "text": "Read the first frame too."
+    },
+    {
+      "start": 26.629,
+      "end": 29.734,
+      "text": "Subtract the earlier position from the later position."
+    },
+    {
+      "start": 29.974,
+      "end": 33.262,
+      "text": "Both tapes give a rise of 2 m over 4 s."
+    },
+    {
+      "start": 33.502,
+      "end": 37.663,
+      "text": "Either way, the average velocity is +0.50 m/s."
+    },
+    {
+      "start": 38.023,
+      "end": 41.891,
+      "text": "The tempting shortcut gives 1.25 m/s."
+    },
+    {
+      "start": 42.251,
+      "end": 44.527,
+      "text": "That would beat the fastest part of the move."
+    },
+    {
+      "start": 44.767,
+      "end": 48.513,
+      "text": "A common offset cancels as soon as we subtract the two readings."
+    },
+    {
+      "start": 49.642,
+      "end": 52.309,
+      "text": "Join the two endpoint marks with a straight line."
+    },
+    {
+      "start": 52.549,
+      "end": 55.863,
+      "text": "The slope of that line represents the average rate of change."
+    },
+    {
+      "start": 56.223,
+      "end": 60.375,
+      "text": "Follow the actual curve. It starts nearly horizontal, then steepens."
+    },
+    {
+      "start": 60.735,
+      "end": 62.879,
+      "text": "The velocity trace explains why."
+    },
+    {
+      "start": 63.119,
+      "end": 67.55,
+      "text": "The motor starts from rest, speeds up, then slows down again before stopping."
+    },
+    {
+      "start": 68.642,
+      "end": 71.283,
+      "text": "The editor only needs the middle half of the take."
+    },
+    {
+      "start": 71.523,
+      "end": 74.69,
+      "text": "At 1 s, the pointer reads 3.40 m."
+    },
+    {
+      "start": 74.93,
+      "end": 77.83,
+      "text": "At 3 s, it reads 4.80 m."
+    },
+    {
+      "start": 78.07,
+      "end": 81.278,
+      "text": "Which time interval belongs under that change in position?"
+    },
+    {
+      "start": 83.683,
+      "end": 87.066,
+      "text": "Use 2 s. That’s the difference between the two times."
+    },
+    {
+      "start": 87.426,
+      "end": 90.733,
+      "text": "The middle average is 0.70 m/s."
+    },
+    {
+      "start": 90.973,
+      "end": 92.927,
+      "text": "Compare the first second with the last."
+    },
+    {
+      "start": 93.167,
+      "end": 97.901,
+      "text": "Each window has the same width, but the last one covers only half as much ground."
+    },
+    {
+      "start": 98.261,
+      "end": 104.073,
+      "text": "In the first second we covered 0.40 m. In the last, just 0.20 m."
+    },
+    {
+      "start": 105.183,
+      "end": 108.363,
+      "text": "Here’s a loop that brings the dolly back to its first mark."
+    },
+    {
+      "start": 108.723,
+      "end": 110.184,
+      "text": "Join the endpoints again."
+    },
+    {
+      "start": 110.424,
+      "end": 113.99,
+      "text": "The line is horizontal. The average velocity is zero."
+    },
+    {
+      "start": 114.23,
+      "end": 116.99,
+      "text": "The wheels still covered ground in both directions."
+    },
+    {
+      "start": 117.23,
+      "end": 121.061,
+      "text": "If you were choosing the motor, what part of the trace would you inspect next?"
+    },
+    {
+      "start": 121.561,
+      "end": 125.386,
+      "text": "Read the highest speed in either direction, then check the steepest ramp."
+    },
+    {
+      "start": 125.746,
+      "end": 130.07,
+      "text": "To size the motor you also need the moving mass and resisting forces."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "02-01-predict-1",
+      "time": 18.088,
+      "resume": 18.708,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Will a three-meter shift in the tape change the slope between the first and last frames?",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": 0.4,
+        "origin": 0,
+        "window": 0
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "02-01-calculate-4",
+      "time": 82.713,
+      "resume": 83.333,
+      "fraction": 0.75,
+      "kind": "calculate",
+      "prompt": "Find the average velocity from 1 s to 3 s. Select the middle half to check.",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": 0.4,
+        "origin": 3,
+        "window": 0
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

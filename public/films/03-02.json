@@ -1,0 +1,251 @@
+{
+  "id": "03-02",
+  "title": "When the brake lets go",
+  "version": "4a1b483682152411",
+  "asset": "03-02-4a1b483682152411.mp4",
+  "duration": 129,
+  "poster": "/films/03-02.webp",
+  "captions": "/films/03-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "At the end of the run",
+      "description": "A sled moving to the right meets a constant brake. It comes to rest partway along the track and stays there for the rest of the two-second recording."
+    },
+    {
+      "time": 15.25,
+      "title": "The force points backward",
+      "description": "The level track supports the sled’s weight. The 36 N brake acts left on the 12 kg loaded sled. Other horizontal forces are neglected. Positive velocity points right."
+    },
+    {
+      "time": 37.458,
+      "title": "A finite line on a velocity graph",
+      "description": "The velocity ramp falls from 2 m/s to zero in two thirds of a second. The controller removes the force at rest, so the velocity trace then runs along the time axis."
+    },
+    {
+      "time": 64.042,
+      "title": "Track under the triangle",
+      "description": "The area under the velocity graph is a triangle with height 2 m/s and base 2/3 s. It represents 2/3 m of travel. The horizontal part at zero velocity adds no distance."
+    },
+    {
+      "time": 81.958,
+      "title": "Same height, twice the base",
+      "description": "The heavier sled slows at 1.5 m/s². Starting at 2 m/s, it takes 4/3 s to reach rest and travels 4/3 m. Doubling the brake force restores the original motion."
+    },
+    {
+      "time": 111.875,
+      "title": "A different way to double the time",
+      "description": "At the original mass and brake setting, increasing the starting speed to 4 m/s doubles both height and base. The stopping distance rises to 8/3 m."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.327,
+      "text": "Watch the space between the sled and the end of the track."
+    },
+    {
+      "start": 3.687,
+      "end": 5.715,
+      "text": "The sled stops well short of the end."
+    },
+    {
+      "start": 5.955,
+      "end": 8.333,
+      "text": "The next loaded sled has twice the mass."
+    },
+    {
+      "start": 8.573,
+      "end": 11.202,
+      "text": "Keep the same approach speed and braking force."
+    },
+    {
+      "start": 11.442,
+      "end": 13.172,
+      "text": "How much more track should we clear?"
+    },
+    {
+      "start": 15.6,
+      "end": 20.206,
+      "text": "Take the original loaded sled as one body. Count rightward as positive."
+    },
+    {
+      "start": 20.566,
+      "end": 23.937,
+      "text": "The track supports its weight. Neglect rolling resistance."
+    },
+    {
+      "start": 24.297,
+      "end": 28.955,
+      "text": "The brake supplies the only horizontal force, 36 N to the left."
+    },
+    {
+      "start": 29.315,
+      "end": 32.703,
+      "text": "Divide by 12 kg to find the acceleration."
+    },
+    {
+      "start": 32.943,
+      "end": 36.716,
+      "text": "It’s −3 m/s² while the brake is on."
+    },
+    {
+      "start": 37.808,
+      "end": 39.777,
+      "text": "We started at 2 m/s."
+    },
+    {
+      "start": 40.017,
+      "end": 42.643,
+      "text": "Divide that speed by the rate we’re losing it."
+    },
+    {
+      "start": 42.883,
+      "end": 45.918,
+      "text": "The slope takes us to zero in two thirds of a second."
+    },
+    {
+      "start": 46.158,
+      "end": 48.3,
+      "text": "At that instant the brake releases."
+    },
+    {
+      "start": 48.54,
+      "end": 53.685,
+      "text": "Extend the diagonal past zero and you’ve invented a force that drives us backward."
+    },
+    {
+      "start": 54.045,
+      "end": 59.706,
+      "text": "At 0.50 s, we’ve only covered 0.625 m and still have speed left."
+    },
+    {
+      "start": 60.066,
+      "end": 63.279,
+      "text": "End the recording here and you’d miss the last part of the stop."
+    },
+    {
+      "start": 64.392,
+      "end": 66.616,
+      "text": "Measure the area under the sloping part."
+    },
+    {
+      "start": 66.856,
+      "end": 70.538,
+      "text": "Half the starting speed times the stopping time gives the distance."
+    },
+    {
+      "start": 70.898,
+      "end": 73.277,
+      "text": "Here the sled travels two thirds of a meter."
+    },
+    {
+      "start": 73.517,
+      "end": 75.995,
+      "text": "That long tail at zero speed adds nothing."
+    },
+    {
+      "start": 76.235,
+      "end": 79.875,
+      "text": "Now double the mass. How does the velocity triangle change?"
+    },
+    {
+      "start": 82.308,
+      "end": 85.844,
+      "text": "At twice the mass, the same force gives half the deceleration."
+    },
+    {
+      "start": 86.204,
+      "end": 89.02,
+      "text": "The triangle has the same height and twice the base."
+    },
+    {
+      "start": 89.26,
+      "end": 92.075,
+      "text": "The stopping time doubles. So does the area."
+    },
+    {
+      "start": 92.315,
+      "end": 95.339,
+      "text": "We need a meter and a third of clear track in this model."
+    },
+    {
+      "start": 95.579,
+      "end": 99.417,
+      "text": "Doubling the brake force would restore the original acceleration."
+    },
+    {
+      "start": 99.777,
+      "end": 102.865,
+      "text": "What happens to a small instrument bolted to that sled?"
+    },
+    {
+      "start": 103.365,
+      "end": 107.152,
+      "text": "An instrument of mass 2 kg needs 6 N leftward."
+    },
+    {
+      "start": 107.512,
+      "end": 111.125,
+      "text": "The mount has to transmit that force for as long as the brake acts."
+    },
+    {
+      "start": 112.225,
+      "end": 115.556,
+      "text": "Put the original sled back. This time double its speed."
+    },
+    {
+      "start": 115.796,
+      "end": 118.878,
+      "text": "It takes just as long to stop as the heavy sled did."
+    },
+    {
+      "start": 119.118,
+      "end": 122.886,
+      "text": "But now both the base and the height have doubled from our first run."
+    },
+    {
+      "start": 123.246,
+      "end": 125.766,
+      "text": "That takes four times the original distance."
+    },
+    {
+      "start": 126.006,
+      "end": 128.361,
+      "text": "A stopwatch alone would miss the difference."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "03-02-predict-1",
+      "time": 14.63,
+      "resume": 15.25,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "If the loaded mass doubles, how will the stopping time and distance change at the same brake setting?",
+      "preset": {
+        "mass": 12,
+        "brake": 36,
+        "speed": 2,
+        "record": 2
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "03-02-calculate-4",
+      "time": 81.338,
+      "resume": 81.958,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Use 24 kg and keep the brake at 36 N. Calculate the new slope, time and distance to rest.",
+      "preset": {
+        "mass": 12,
+        "brake": 36,
+        "speed": 2,
+        "record": 2
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

@@ -35,11 +35,11 @@ export default {
   ],
   record:"Two pads at 0 and 150 mm locate a rigid bar. At the 400 mm mark, bound the effect of pad-height errors that can each independently reach ±1 μm. Compare that bound with a common +1 μm zero shift.",
   diagram:drawing("Overhung mark with tilt exaggerated",
-    "Pads A and B lie at 0 and 150 mm. The mark lies at 400 mm. Pad heights are plus 6 and plus 15 micrometers. The tilt is exaggerated.",214,<>
+    "Pads A and B lie at 0 and 150 mm. The mark lies at 400 mm. Pad heights are plus 6 and plus 15 micrometers above the dashed datum. All vertical departures are exaggerated by the same factor.",214,<>
     {path('M26 128H397',1.2,gray,'none','9 4 2 4')}
-    {path('M31 104L388 44L390 55L33 115Z',1.6,ink,wash)}
-    {path('M53 128V112L73 108V128 M173 128V92L193 88V128',1.45,ink,wash)}
-    {circle(63,110,3,red,red)}{circle(183,90,3,red,red)}{circle(383,56,4,red,red)}
+    {path('M31 108L388 43.74L390 54.74L33 119Z',1.6,ink,wash)}
+    {path('M53 128V115.4L73 111.8V128 M173 128V93.8L193 90.2V128',1.45,ink,wash)}
+    {circle(63,113.6,3,red,red)}{circle(183,92,3,red,red)}{circle(383,56,4,red,red)}
     {label(63,80,'A  +6 μm')}{label(183,59,'B  +15 μm')}{label(354,27,'Mark',red)}
     {span(63,183,162,132,'150 mm')}{span(63,383,203,132,'400 mm')}
     {path('M383 62V132',1,red,'none','4 3')}

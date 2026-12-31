@@ -50,7 +50,12 @@ export default {
     },
   ],
   practice:[
-    {kind:'number',label:'Variable load multiplier',unit:'',value:2.5,abs:0.002,slips:[
+    {kind:'number',label:'Variable load multiplier',unit:'',value:2.5,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:'The scaled drive stress plus the fixed assembly stress still leaves room under the allowable.',
+        above:'This multiplier takes the total tensile stress above the allowable. Keep the assembly contribution fixed.',
+      },
+      slips:[
         {value:1.81818,feedback:'This ratio would scale both the assembly force and the drive together.'},
       ],prompt:'A fixed assembly force contributes 40 MPa of tension. A drive adds 48 MPa of tension at nominal demand. With an allowable of 160 MPa and linear scaling of drive force alone, find the drive multiplier at the limit.',hint:'Subtract the stress already occupied by assembly before scaling the drive.',
       solution:[

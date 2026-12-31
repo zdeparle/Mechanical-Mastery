@@ -38,7 +38,7 @@ export default {
     {assumptions:'Closed systems, stationary rigid insulated walls, negligible lead losses and no other energy inputs or outputs.'}),
   '09-01-mixed':({b})=>one(
     'Two thermometers in a gas vessel report the listed readings. Which statement belongs in the record?',
-    b?'At each sample the two probes agree, but both indicate warming over time.':'The probes differ by 12 K at both samples. Neither probe changes over time.',
+    b?'The probes agree at each sample. Both read higher at the second sample.':'The probes differ by 12 K at both samples. Each probe gives the same reading at both sample times.',
     [['The average of all four readings gives a steady equilibrium temperature.','A mean can hide differences in space or time. Compare each row and each column first.','equilibrium'],
      ['Use only the first inlet reading to describe every location and time.','One reading cannot replace another recorded temperature that differs from it.','reference'],
      ['The two readings prove that no energy crosses the vessel wall.','The probes sample local temperatures. They do not measure all heat and work transfers at the boundary.','boundary'],

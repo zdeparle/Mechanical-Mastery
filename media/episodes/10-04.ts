@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { loopCuts } from '../art/film-fluid'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const closed={speed:100,bypass:0,lossA:.12,lossB:.27}
 const open={...closed,bypass:100}
 const mid={...closed,bypass:50}
 const slow={...open,speed:80}
 const episode:Episode={
+  illustrations:loopCuts,
   id:'10-04',title:'What does the pump meter miss?',poster:[0,.63],
   checks:[
     {set:closed,t:0,expect:{flow:0,head:0,power:0}},
@@ -17,7 +19,7 @@ const episode:Episode={
     {
       title:'The meter at the wrong place',
       description:'A pump circulates coolant through two parallel coolers. A third path can return water around both coolers. A single meter upstream of the split reads total pump flow.',
-      shots:[machine(0,closed),machine(3,closed,1,1)],
+      shots:[machine(0,closed,1,1),detail(1,'opening',closed),detail(2,'meter',closed)],
       lines:[
         'A pump supplies two coolers. The meter sits beside the pump.',
         'Open a bypass that sends some water straight back to the return.',
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'The pressure drop the coolers share',
       description:'Common piping takes 1.93 m of head. The parallel cooler paths share the remaining 5.56 m. For each branch, head in meters equals resistance times its flow in L/min squared.',
-      shots:[machine(0,closed,1,1),trace(2,1,closed,false,[0,1]),diagram(4,closed,1,1)],
+      shots:[diagram(0,closed,1,1),detail(1,'drops',closed)],
       lines:[
         'Subtract the loss in the common pipe.',
         'Both coolers connect to the same pair of junctions, so their head drops match.',
@@ -66,7 +68,7 @@ const episode:Episode={
     {
       title:'A new crossing',
       description:'The open bypass lowers the system curve. The operating point moves to 13.14 L/min at 5.95 m of pump head. The common line loss rises to 2.59 m, leaving 3.36 m for the parallel paths.',
-      shots:[machine(0,open),trace(1,0,open),pair(3,'branch','Bypass shut',closed,'Bypass open',open,'diagram')],
+      shots:[detail(0,'crossing',open),pair(3,'branch','Bypass shut',closed,'Bypass open',open,'diagram')],
       lines:[
         'Open the third path. The flow now has a way around the coolers.',
         'The system curve falls. Its crossing moves to higher flow and lower pump head.',
@@ -78,7 +80,7 @@ const episode:Episode={
     {
       title:'Check the missing water',
       description:'A receives 5.29 L/min and B receives 3.53 L/min. The bypass carries about 4.32 L/min. These sum to the observed total. Branch temperatures require a separate thermal model.',
-      shots:[trace(0,1,open),diagram(3,open,1,1),pair(4,'A','Bypass shut',closed,'Bypass open',open)],
+      shots:[detail(0,'account',open),diagram(3,open,1,1),pair(4,'A','Bypass shut',closed,'Bypass open',open)],
       lines:[
         say('A now gets 5.29 liters per minute. B gets 3.53.', 'A now gets five point two nine liters per minute. B gets three point five three.'),
         say('The remaining 4.32 liters per minute bypass both coolers.', 'The remaining four point three two liters per minute bypass both coolers.'),

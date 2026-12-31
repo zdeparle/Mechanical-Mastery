@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { tighteningCuts } from '../art/film-transmission'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const joint={torque:24,factor:.2,scatter:20,length:40}
 const exact={...joint,scatter:0}
@@ -6,6 +7,7 @@ const lowerK={...exact,factor:.16}
 const higherK={...exact,factor:.24}
 const longer={...joint,length:80}
 const episode:Episode={
+  illustrations:tighteningCuts,
   id:'08-02',title:'Two bolts at one wrench setting',poster:[0,.59],
   checks:[
     {set:exact,expect:{low:12,nominal:12,high:12,extension:41.37931034}},
@@ -17,19 +19,19 @@ const episode:Episode={
   scenes:[
     {
       title:'The same wrench setting',
-      description:'Two nominally identical mounting bolts receive the same torque in a simulated joint. Surface conditions alter the relationship between applied torque and tensile preload.',
-      shots:[machine(0,exact),machine(3,exact,1,1)],
+      description:'Two matching bolts hold a gearbox cover. At first, both receive the same torque with the same finish. Predict what changes if bolt 1 receives a lower-friction finish.',
+      shots:[machine(0,exact),machine(2,exact,1,1,'First trial shown   /   Predict a change to bolt 1')],
       lines:[
-        'The wrench clicks twice at the same setting.',
-        'One bolt in our model has a lower friction finish than the other.',
-        'Both hold down the same gearbox cover.',
-        'Would you expect them to pull equally hard on that cover?',
+        'Two bolts hold this gearbox cover in place.',
+        'With matching finishes and the same wrench setting, they stretch equally.',
+        'Now imagine a finish that reduces friction on bolt one.',
+        'Would the two bolts still pull equally hard?',
       ],decision:ask('predict','At the same tightening torque, which bolt would you expect to stretch more? Explain what friction changes.',exact),
     },
     {
       title:'A stretched bolt makes a clamp',
       description:'Tightening stretches the bolt and compresses the members. The tensile force remaining before an external load is applied is called preload.',
-      shots:[diagram(0,exact),machine(3,exact,1,1)],
+      shots:[diagram(0,exact),detail(3,'contacts',exact),machine(4,exact,1,1)],
       lines:[
         'Tightening draws the faces together and stretches the bolt.',
         'The elastic bolt tries to shorten again. That squeezes the joint.',
@@ -52,8 +54,8 @@ const episode:Episode={
     },
     {
       title:'A symmetric spread in one input',
-      description:'With a ±20% spread around 0.20, the nut factor ranges from 0.16 to 0.24. Both endpoints are possible in the model. No probabilities have been assigned.',
-      shots:[diagram(0,exact,1,1)],
+      description:'The marker stays at the nominal value, 0.20. Read either side of it on the curve. A ±20% spread in the nut factor reaches 0.16 and 0.24. No probabilities have been assigned.',
+      shots:[diagram(0,exact,1,1),detail(1,'spread',exact),diagram(3,exact,1,1,'Nominal K = 0.20   /   Look 20% to either side')],
       lines:[
         'Let the nut factor vary by twenty percent either way.',
         say('That puts it between 0.16 and 0.24.', 'That puts it between zero point one six and zero point two four.'),
@@ -64,7 +66,7 @@ const episode:Episode={
     {
       title:'Check the ends of the range',
       description:'The low nut factor produces 15 kN. The high factor produces 10 kN. Relative to a nominal 12 kN, those departures are +25% and about −16.7%.',
-      shots:[pair(0,'nominal','Lower factor',lowerK,'Higher factor',higherK),trace(3,0,joint)],
+      shots:[pair(0,'nominal','Lower factor',lowerK,'Higher factor',higherK),detail(1,'reciprocal',joint),trace(3,0,joint)],
       lines:[
         say('The smaller factor gives 15 kN. The larger gives 10.', 'The smaller factor gives fifteen kilonewtons. The larger gives ten.'),
         'That puts us three above nominal on one side and two below on the other.',
@@ -77,7 +79,7 @@ const episode:Episode={
     {
       title:'A second way to observe the load',
       description:'At 12 kN the elastic extension is 41.38 µm over an active length of 40 mm, using 58 mm² tensile area and 200 GPa modulus. Doubling active length doubles stretch at fixed preload.',
-      shots:[trace(0,1,joint),diagram(2,joint,1,1),pair(4,'extension','Short bolt',joint,'Long bolt',longer)],
+      shots:[trace(0,1,joint),detail(2,'extension',joint),pair(4,'extension','Short bolt',joint,'Long bolt',longer)],
       lines:[
         'An independent measurement of bolt stretch could narrow the estimate.',
         'Divide tension by tensile area for stress, then by modulus for strain.',

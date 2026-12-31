@@ -1,4 +1,6 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, diagram, machine, say, type Episode } from '../storyboard'
+
+import { weakDirection, offsetMoment, eulerBalance, fixedArea, mirrorMode, quarterLoad, arbitraryScale } from '../art/mastModes'
 
 const rail={height:10,length:2,load:3,ends:0}
 const turned={...rail,height:40}
@@ -6,6 +8,7 @@ const square={...rail,height:20}
 const mast={...square,ends:1}
 const episode:Episode={
   id:'06-04',title:'Stand the rail on end',poster:[0,.67],
+  illustrations:{weakDirection,offsetMoment,eulerBalance,fixedArea,mirrorMode,quarterLoad,arbitraryScale},
   checks:[
     {set:rail,expect:{critical:1.644934,force:3,I:3333.333333,width:40}},
     {set:turned,expect:{critical:1.644934,I:3333.333333,width:10}},
@@ -29,7 +32,7 @@ const episode:Episode={
     {
       title:'Either side is available',
       description:'Rotating the 40 × 10 mm section interchanges its two principal directions. The smaller second moment remains 3,333 mm⁴. The ideal elastic threshold stays at 1.645 kN.',
-      shots:[pair(0,'critical','40 × 10 mm',rail,'10 × 40 mm',turned),diagram(3,turned)],
+      shots:[detail(0,'weakDirection',turned),diagram(5,turned,1,1,'Both orientations     /     L = 2 m     /     E = 200 GPa')],
       lines:[
         'The camera bent the rail in one particular plane.',
         'An unbraced mast has another direction available.',
@@ -42,7 +45,7 @@ const episode:Episode={
     {
       title:'Where the threshold comes from',
       description:'For a pinned elastic column the first bending shape is a half sine wave. A sideways offset produces a moment from the compressive force. At the critical load this balances the elastic restoring moment.',
-      shots:[diagram(0,rail,0,.48),machine(2,rail,.48,.55),diagram(4,rail,.55,.55)],
+      shots:[detail(0,'offsetMoment',rail),detail(4,'eulerBalance',rail),diagram(7,rail,.55,.55,'EI has units of N·m². Divide by m² to obtain newtons.')],
       lines:[
         'Imagine a small sideways bow between the pins.',
         'The compressive load now acts at a distance from the bent centerline.',
@@ -57,7 +60,7 @@ const episode:Episode={
     {
       title:'Spend the same area twice?',
       description:'Solid rectangles share an area of 400 mm². Raising the section depth makes the width smaller. The lower of the two principal bending stiffnesses reaches its greatest value when they are equal.',
-      shots:[sweep(0,'height','critical',10,20,rail),trace(2,0,rail),machine(4,square)],
+      shots:[detail(0,'fixedArea',rail),machine(4,square)],
       lines:[
         say('Keep the same 400 mm² of solid area.', 'Keep the same four hundred square millimeters of solid area.'),
         'Add depth and the width has to shrink.',
@@ -69,7 +72,7 @@ const episode:Episode={
     {
       title:'Take away the top guide',
       description:'For the next comparison, replace the two pins with a fixed base and a free tip. The effective length of the same physical mast will double.',
-      shots:[machine(0,square,1,1),diagram(2,square,1,1)],
+      shots:[diagram(0,square,1,1,'Original restraint    /    both ends pinned'),detail(1,'mirrorMode',square)],
       lines:[
         'Keep the square and change the end restraints.',
         'Clamp the base and leave the top free to move sideways.',
@@ -80,7 +83,7 @@ const episode:Episode={
     {
       title:'What the bow can tell you',
       description:'The effective length is now four meters. The theoretical threshold falls to a quarter, below the three-kilonewton demand. The idealized mode cannot predict real deflection or certify a mast.',
-      shots:[pair(0,'effective','Two pins',square,'Free tip',mast),machine(2,mast),diagram(4,mast,.4,.55)],
+      shots:[detail(0,'quarterLoad',mast),machine(2,mast,1,1),detail(3,'arbitraryScale',mast),diagram(4,mast,.4,.55)],
       lines:[
         'Doubling effective length puts a factor of four in the denominator.',
         say('That brings the threshold down to about 1.64 kN.', 'That brings the threshold down to about one point six four kilonewtons.'),

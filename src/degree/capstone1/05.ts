@@ -47,8 +47,14 @@ export default withDrive({
   practice:[
     discrete(num('A concept table contains three carriage choices, two index methods and three identifier methods. Count all combinations before compatibility screening.','Candidate tuples','',18,0,'Pick one entry per function.',[
       t('The product is 3 × 2 × 3 = 18.')],'Test compatibility before calling these buildable options.'),{count:['tuple','tuples','combination','combinations']}),
-    num('A candidate integrates for 0.40 ms. Find its highest constant speed if travel in one exposure must be at most 25 µm.','Speed ceiling','mm/s',62.5,.001,'A micrometre per millisecond is a millimetre per second.',[
-      t('25/0.40 = 62.5 mm/s.')],'This calculation bounds motion alone.'),
+    {
+      ...num('A candidate integrates for 0.40 ms. Find its highest constant speed if travel in one exposure must be at most 25 µm.','Speed ceiling','mm/s',62.5,0,'A micrometre per millisecond is a millimetre per second.',[
+        t('25/0.40 = 62.5 mm/s.')],'This calculation bounds motion alone.'),
+      context:'specified limit',limitFeedback:{
+        below:'The head travels less than 25 µm in 0.40 ms. Find the speed at equality.',
+        above:'At this speed the head travels more than 25 µm during one exposure.',
+      },
+    },
     discrete(num('Tiles each span 220 mm in X with 20 mm overlap between neighbors. What is the fewest whole tiles that cover at least 600 mm?','Tile count','',3,0,'The first tile contributes its full width.',[
       t('The first tile covers 220 mm. Each added tile contributes 200 mm, so the span grows from 420 mm with two tiles to 620 mm with three. The minimum is 3 tiles.')],'Do not round a fractional requirement downward.'),{count:['tile','tiles']}),
     decide('The mosaic meets pitch on both axes, but the overlap crosses only unmarked paper. There is no independent stage scale. How should the alignment row read?',[

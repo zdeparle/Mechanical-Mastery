@@ -59,6 +59,20 @@ test('Navigation treats chapter boundaries and caption intervals independently',
  assert.equal(cueIndex(film,29.9),5);assert.equal(cueIndex(film,30),-1)
  assert.equal(replayAt(film,20.6),10);assert.equal(replayAt(film,24.9),20)
 })
+test('A one-microsecond seek error preserves the selected transcript line at WebVTT precision',()=>{
+ const probe={...film,cues:[
+   {start:7.859999999999999,end:8.25,text:'A'},
+   {start:132.052,end:135.406,text:'B'},
+   {start:135.406,end:139.248,text:'C'}
+ ]}
+ assert.equal(cueIndex(probe,7.859999),0)
+ assert.equal(cueIndex(probe,132.051),-1)
+ assert.equal(cueIndex(probe,132.051999),1)
+ assert.equal(cueIndex(probe,135.405),1)
+ assert.equal(cueIndex(probe,135.406),2)
+ assert.equal(cueIndex(probe,139.248),-1)
+})
+
 test('The newest explicit deep link overrides a saved time and never runs beyond the edition',()=>{
  const place={time:8,chapter:0}
  const lookup=(arg:string)=>enterFilm(new URLSearchParams(arg),film,place)

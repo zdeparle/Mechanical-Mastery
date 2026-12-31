@@ -1,5 +1,7 @@
 import { axial, gearPair, joint, preloadBounds, transitionGap } from './physics'
-import { control, count, eq, eventGrid, fmt, measurementRig, metric, plot, preset, select, series, source } from './factory'
+import { control, count, eq, eventGrid, fmt, rig, metric, plot, preset, select, series, source } from './factory'
+import { preloadDrawing, jointDrawing, fatigueDrawing } from './machine-joint'
+import { gearDrawing } from './machine-gears'
 import type { Values } from './types'
 
 export { gearPair, preloadBounds } from './physics'
@@ -13,7 +15,9 @@ const torque=control('torque','Tightening torque','N·m',10,36,.5)
 const scatter=control('scatter','Nut factor spread, ±','%',0,30,5)
 const tensileArea=58e-6
 
-const reduction=measurementRig({
+const reduction=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>gearDrawing(p,v,t,baseline),
   id:'08-01',title:'One more gear under the bench',
   question:'The output turns the wrong way. Can an idler reverse it without changing the speed ratio?',
   instruction:'Insert an idler. Read the new output speed with its sign and compare the delivered torque and total efficiency.',
@@ -41,7 +45,14 @@ const reduction=measurementRig({
   }
 })
 
-const preload=measurementRig({
+function tightening(v:Values,t:number){
+  const T=v.torque*t,z=preloadBounds(T,v.factor,.01*v.scatter)
+  const k=axial(200e9,tensileArea,v.length/1000)
+  return {T,z,k}
+}
+const preload=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>preloadDrawing(p,v,tightening(v,t),baseline&&tightening(baseline,t)),
   id:'08-02',title:'One wrench setting, two stretches',
   question:'Two bolts reach the same torque. Which stretches farther if one has a lower nut factor?',
   instruction:'Raise tightening torque from 12 to 24 N·m. Compare the lowest and highest preloads with nominal stretch. Which end of the interval changes most?',
@@ -57,20 +68,24 @@ const preload=measurementRig({
   derive:'Invert the torque estimate at each bound of K. The smallest nut factor gives the greatest preload. Divide each preload by axial stiffness to get the stretch. Diameter in the torque estimate and area in the stiffness expression play different roles.',
   counterexample:'With a ±20% variation in K, the high preload is 125% of nominal and the low preload is about 83.3%. The inverse relationship makes this interval asymmetric.',
   solve:(v,t)=>{
-    const T=v.torque*t,z=preloadBounds(T,v.factor,.01*v.scatter)
-    const k=axial(200e9,tensileArea,v.length/1000)
+    const {T,z,k}=tightening(v,t)
     const curves=[z.Klow,v.factor,z.Khigh].map((K,i)=>series(['Low K','Nominal','High K'][i],0,36,s=>preloadBounds(s,K,0).nominal/1000))
     return {
       metrics:[metric('nominal','Nominal preload','kN',z.nominal/1000,3),metric('low','Lowest preload','kN',z.low/1000,3),metric('high','Highest preload','kN',z.high/1000,3),metric('extension','Nominal stretch','µm',z.nominal/k*1e6,3),metric('lowStretch','Minimum stretch','µm',z.low/k*1e6,3),metric('highStretch','Maximum stretch','µm',z.high/k*1e6,3),metric('trial','High tensile stress','MPa',z.high/tensileArea/1e6,3)],
       plots:[plot('Torque and tension','Tightening torque','N·m','Preload','kN',curves,T),plot('Stretch at the current torque','Nut factor','', 'Stretch','µm',[series('Bolt',.1,.4,K=>preloadBounds(T,K,0).nominal/k*1e6)],v.factor)],
       description:`At ${fmt(T,3)} N·m the nut factor spans ${fmt(z.Klow,4)} to ${fmt(z.Khigh,4)}. The estimated bolt preload spans ${fmt(z.low/1000,3)} to ${fmt(z.high/1000,3)} kN.`,
-      feedback:!T?'Increase tightening torque to see how the spread in friction changes bolt stretch.':!v.scatter?'The interval has collapsed to one estimate. A repeatable wrench setting alone cannot guarantee a repeatable nut factor.':'The bolt with the lower nut factor takes more preload. Check that end for high tensile stress and the other end for low clamp.',
+      feedback:!T?'Increase tightening torque to see how the spread in friction changes bolt stretch.':!v.scatter?'With one nut factor, each torque gives one estimated preload. Introduce a spread in the nut factor to compare bolts at the same wrench setting.':'The bolt with the lower nut factor takes more preload. Check that end for high tensile stress and the other end for low clamp.',
       warning:transitionGap(z.high/tensileArea,360e6)>0?'The upper elastic trial exceeds the later mount exercise’s 360 MPa criterion even before external loading.':undefined
     }
   }
 })
 
-const opening=measurementRig({
+function clampState(v:Values,t:number){
+  const applied=v.load*t,q=joint(v.preload*1000,v.fraction,applied*1000)
+  return {applied,q}
+}
+const opening=rig({
+  paint:(p,v,t,{baseline})=>jointDrawing(p,clampState(v,t),v,baseline&&clampState(baseline,t)),
   id:'08-03',title:'The moment clamp disappears',
   question:'An external pull reaches 8 kN. How much of it adds to bolt tension while the joint is closed?',
   instruction:'Try an external pull of 8, 16 and 20 kN. At each setting read bolt tension and remaining clamp. How is the extra pull carried?',
@@ -86,7 +101,7 @@ const opening=measurementRig({
   derive:'While the faces touch, the bolt stretches by the same amount that member compression relaxes. Stiffness divides the load increment. At Fᵢ/(1−C) the clamp runs out. Further pull goes entirely into the bolt.',
   counterexample:'A bolt can carry more tension than the applied pull. The compressed faces still push in the same direction as that pull on the isolated half of the joint.',
   solve:(v,t)=>{
-    const applied=v.load*t,q=joint(v.preload*1000,v.fraction,applied*1000)
+    const {applied,q}=clampState(v,t)
     const threshold=transitionGap(q.threshold,32000)===0?32:q.threshold/1000
     const grid=eventGrid(0,32,1,threshold,'Separation')
     const curve=(name:string,key:'bolt'|'clamp')=>grid.trace(name,x=>joint(v.preload*1000,v.fraction,x*1000)[key]/1000)
@@ -148,7 +163,17 @@ function cycleFeedback(z:ReturnType<typeof mountSweep>,fraction:number) {
   return 'At the lowest preload, clamp reaches zero before peak pull. From there each additional newton goes into the bolt. At the highest preload the faces stay together.'
 }
 
-const fatigueRig=measurementRig({
+function cycleAt(v:Values){
+  const z=mountSweep(v)
+  const ext=(u:number)=>z.min+(z.max-z.min)*(1-Math.cos(2*Math.PI*u))/2
+  const stress=(pre:number,u:number)=>joint(pre,v.fraction,ext(u)).bolt/tensileArea/1e6
+  return {z,ext,stress}
+}
+const fatigueRig=rig({
+  paint:(p,v,t,{baseline})=>{
+    const {z,ext,stress}=cycleAt(v)
+    fatigueDrawing(p,v,t,z,ext(t),stress,baseline&&mountSweep(baseline))
+  },
   id:'08-04',title:'The bolt that sees every cycle',
   question:'Can more preload keep the mount shut and still make a fatigue check worse?',
   instruction:'Increase tightening torque from 20 to 24 and then 30 N·m. Compare minimum clamp and the worst fatigue index. Which reading first becomes a concern?',
@@ -164,9 +189,7 @@ const fatigueRig=measurementRig({
   derive:'Find both extreme bolt tensions at each tightening. If the joint opens, switch to the full external pull for that part of the cycle. While it stays shut, more preload raises the mean without changing the range. The index is linear between changes of contact state, so check both ends of the preload interval and each opening threshold inside it.',
   counterexample:'A more compliant bolt lowers C and can reduce alternating stress while closed. It also lets the members lose clamp faster. Early separation can erase the fatigue benefit.',
   solve:(v,t)=>{
-    const z=mountSweep(v),limits=mountLimits(z)
-    const ext=(u:number)=>z.min+(z.max-z.min)*(1-Math.cos(2*Math.PI*u))/2
-    const stress=(pre:number,u:number)=>joint(pre,v.fraction,ext(u)).bolt/tensileArea/1e6
+    const {z,ext,stress}=cycleAt(v),limits=mountLimits(z)
     const weak=series('Low preload',0,100,x=>stress(z.loads.low,x/100),100)
     const strong=series('High preload',0,100,x=>stress(z.loads.high,x/100),100)
     const c=(pre:number,x:number)=>joint(pre,v.fraction,ext(x/100)).clamp/1000

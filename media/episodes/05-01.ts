@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { couponCuts } from '../art/materials-coupon'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const coupon={gauge:100,extension:.12,area:50,force:6}
 const thick={...coupon,area:100}
@@ -6,6 +7,7 @@ const long={...coupon,gauge:200}
 const paired={...thick,gauge:200}
 const repeat={...paired,extension:.24,force:12}
 const episode:Episode={
+  illustrations:couponCuts,
   id:'05-01',title:'Two marks on a strip',poster:[0,.57],
   checks:[
     {set:coupon,expect:{force:6000,length:100.12,stress:120,strain:.12,microstrain:1200}},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'Imagine a cut across the middle',
       description:'The centered pull acts along a uniform region. A transverse cut with original area 50 mm² carries the 6,000 N axial load. Engineering stress averages the load over that area.',
-      shots:[diagram(0,coupon,1,1),machine(3,coupon,1,1)],
+      shots:[detail(0,'cut',coupon),machine(3,coupon,1,1)],
       lines:[
         'Start with the thinner strip. Imagine cutting across the middle.',
         'The material at the cut has to transmit the entire pull.',
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'Twice the metal at the cut',
       description:'Doubling the original area to 100 mm² at the same force halves the average stress to 60 MPa. The curve of stress against area falls as the area grows.',
-      shots:[trace(0,0,coupon),pair(2,'stress','Narrow section',coupon,'Double area',thick,'diagram')],
+      shots:[detail(0,'patches',coupon),pair(2,'stress','Narrow section',coupon,'Double area',thick,'diagram')],
       lines:[
         'Keep the load cell reading fixed.',
         'If the cut exposes twice the area, each square millimeter carries half as much.',
@@ -55,7 +57,7 @@ const episode:Episode={
     {
       title:'A change relative to the span',
       description:'Two marks begin 100 mm apart and end 100.12 mm apart. Engineering strain divides their 0.12 mm extension by the original spacing. The result is 0.0012 or 0.12%.',
-      shots:[machine(0,coupon),diagram(2,coupon,1,1)],
+      shots:[detail(0,'gauge',coupon),diagram(2,coupon,1,1)],
       lines:[
         'Use the original spacing between the marks as your gauge length.',
         say('Here the marks began 100 mm apart.', 'Here the marks began a hundred millimeters apart.'),

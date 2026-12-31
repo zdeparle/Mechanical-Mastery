@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { shaftCuts } from '../art/materials-drive'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const solid={outer:20,bore:0,torque:90,length:1,modulus:80}
 const half={...solid,length:.5}
@@ -6,6 +7,7 @@ const thick={...solid,outer:25}
 const tube={...thick,bore:60}
 const thin={...thick,bore:65}
 const episode:Episode={
+  illustrations:shaftCuts,
   id:'05-04',title:'Two shafts of equal mass',poster:[0,.78],
   checks:[
     {set:solid,expect:{stress:57.29577951,twist:4.103507938,mass:2.45044227,J:5000*Math.PI}},
@@ -31,7 +33,7 @@ const episode:Episode={
     {
       title:'A stress check passes',
       description:'The solid diameter is 20 mm. The elastic shear stress rises linearly from zero at the center to 57.3 MPa at the outside. The exercise limit is 65 MPa.',
-      shots:[diagram(0,solid,0,1),machine(3,solid,1,1),trace(4,0,solid)],
+      shots:[detail(0,'radius',solid),machine(3,solid,1,1),trace(4,0,solid)],
       lines:[
         'Imagine a radius drawn on each end of the shaft.',
         'As the ends twist, material near the rim travels farther than material near the axis.',
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'Add up the twist along the length',
       description:'For uniform torque the angular lag grows in direct proportion to length. Twist in radians equals torque times length divided by shear modulus and polar second moment of area.',
-      shots:[trace(0,1,solid),pair(2,'twist','Half a meter',half,'One meter',solid),diagram(4,solid,1,1)],
+      shots:[detail(0,'length',solid),pair(2,'twist','Half a meter',half,'One meter',solid),diagram(4,solid,1,1)],
       lines:[
         'Each short length adds a little more rotation.',
         'First multiply torque by length. Divide by shear modulus, then by polar moment.',
@@ -67,7 +69,7 @@ const episode:Episode={
     {
       title:'A gain from radius',
       description:'A 15 mm bore is 60% of the outside diameter. Both shafts have area 100π mm². The tube’s polar second moment is 10,625π mm⁴, compared with 5,000π mm⁴ for the original.',
-      shots:[diagram(0,tube,1,1),pair(2,'mass','Solid',solid,'Tube',tube),pair(4,'J','Solid',solid,'Tube',tube,'diagram')],
+      shots:[detail(0,'area',tube),pair(2,'mass','Solid',solid,'Tube',tube),pair(4,'J','Solid',solid,'Tube',tube,'diagram')],
       lines:[
         say('Subtract 20 squared from 25 squared. That leaves 225.', 'Subtract twenty squared from twenty five squared. That leaves two hundred and twenty five.'),
         say('The square root is 15 mm, or 60% of the outside diameter.', 'The square root is fifteen millimeters, or sixty percent of the outside diameter.'),
@@ -80,7 +82,7 @@ const episode:Episode={
     {
       title:'One more step on the dial',
       description:'The equal-mass tube twists 1.93° and reaches 33.7 MPa. Increasing the bore to 65% lowers mass but raises twist to 2.046°. This comparison assumes uniform sections without keyways.',
-      shots:[pair(0,'twist','Solid',solid,'Tube',tube),diagram(2,tube,1,1),sweep(3,'bore','twist',60,65,thick),machine(5,thin,1,1)],
+      shots:[pair(0,'twist','Solid',solid,'Tube',tube),diagram(2,tube,1,1),detail(3,'index',tube),machine(5,thin,1,1)],
       lines:[
         say('Twist falls to 1.93°.', 'Twist falls to one point nine three degrees.'),
         say('The surface shear is about 34 MPa.', 'The surface shear is about thirty four megapascals.'),

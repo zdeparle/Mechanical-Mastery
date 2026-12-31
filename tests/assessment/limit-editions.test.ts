@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {isDeepStrictEqual} from 'node:util'
-import {limits,beforeLimits} from './issueHistory'
+import {limits,beforeLimits,limitHistory} from './issueHistory'
 import entries from './limit-conversions.json'
 import {papers} from '../../src/degree/papers'
 import {begin,resolvePaper,resultFor,sealedAt,syntax} from '../../src/degree/paper'
@@ -14,11 +14,15 @@ test('a revised exam preserves questions outside the review, marking keys, displ
   const tracked=new Set<string>()
   for(const {id,before,after,slots} of limits){
     const [course,form]=id.split('/')
-    assert(!tracked.has(id))
-    tracked.add(id)
-    const live=resolvePaper(papers,course,form,null)
-    assert(live&&live.current&&live.edition===after,id)
-    const past=beforeLimits(live)
+    const link=id+'-'+after
+    assert(!tracked.has(link))
+    tracked.add(link)
+    const current=resolvePaper(papers,course,form,null)
+    assert(current?.current,id)
+    const history=limitHistory(current)
+    const position=history.findIndex(r=>r.edition===after)
+    assert(position>=0&&position<history.length-1,link)
+    const live=history[position],past=history[position+1]
     assert(!past.current&&past.edition===before,id)
     const {questions:old,...prior}=await past.read()
     const {questions:revised,...next}=await live.read()
@@ -74,7 +78,7 @@ test('a revised exam preserves questions outside the review, marking keys, displ
       assert.equal(resultFor(done,exam).right,exam.questions.length,id)
     }
   }
-  assert.deepEqual({count:tracked.size,amended,wording,placements},{count:96,amended:270,wording:33,placements:706})
+  assert.deepEqual({count:tracked.size,amended,wording,placements},{count:98,amended:272,wording:33,placements:715})
   t.diagnostic(questions+' questions checked in both editions')
 })
 
@@ -130,8 +134,31 @@ test('a decimal on the wrong side cannot earn credit from rounding or a change o
     }
   }
   assert.deepEqual(complete,new Set(Object.keys(cases)))
-  assert.equal(complete.size,87)
-  assert.equal(limitsChecked,115)
-  assert.equal(conversions,851)
+  assert.equal(complete.size,89)
+  assert.equal(limitsChecked,117)
+  assert.equal(conversions,865)
   t.diagnostic(notes.size+' responses and '+diagnostics+' existing diagnoses')
+})
+
+test('the two senior-design settings enforce the stated service and calibration equations',async()=>{
+  const saving=(x:number)=>((75-56)+(68-x))/2
+  const angle=(indicated:number)=>(indicated-1.8)*90/(88.2-1.8)
+  assert.equal(saving(59),14)
+  assert(saving(59.04)<14)
+  assert(Math.abs(angle(61.8)-62.5)<1e-12)
+  assert(angle(61.802)>62.5)
+  for(const [id,entry,correct] of [['final-a','59.04 s','59000 ms'],['mid-b','61.802°','3708 arcmin']]){
+    const active=resolvePaper(papers,'capstone2',id,null)!
+    const prior=limitHistory(active)[1]
+    assert(prior&&!prior.current)
+    const old=(await prior.read()).questions[5].task,q=(await active.read()).questions[5].task
+    assert.equal(evaluate(old,entry).state,'correct')
+    assert.equal(evaluate(q,entry).state,'miss')
+    assert.equal(evaluate(q,correct).state,'correct')
+    const work=begin(prior,'prior-capstone',true,1_800_000_000_000)
+    work.rows[5].entry=entry
+    const saved=sealedAt(work,work.deadline)
+    assert.equal(resolvePaper(papers,'capstone2',id,saved.id,saved),prior)
+    assert.equal(resultFor(saved,await prior.read()).right,1)
+  }
 })

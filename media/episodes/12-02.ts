@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { stackCuts } from '../art/film-tolerance'
+import { ask, detail, diagram, machine, pair, say, type Episode } from '../storyboard'
 
 const gauge={reading:.12,bias:.01,uncertainty:.02,frame:.04,strip:.02,width:39.74,tolerance:.08}
 const better={...gauge,uncertainty:.01}
@@ -6,6 +7,7 @@ const wide={...gauge,strip:.03}
 const inside={...wide,reading:.2}
 const conflict={...gauge,reading:.02}
 const episode:Episode={
+  illustrations:stackCuts,
   id:'12-02',title:'One reading and a drawing',poster:[0,.54],
   checks:[
     {set:gauge,t:0,expect:{min:.10,max:.42,sample:.10,corrected:.11,lower:.09,upper:.13}},
@@ -29,7 +31,7 @@ const episode:Episode={
     {
       title:'Follow the stack from left to right',
       description:'The frame datums are 52.00 mm apart. Each guide strip extends inward by 6.00 mm. Subtracting both strips and a 39.74 mm tongue leaves nominal clearance of 0.26 mm.',
-      shots:[diagram(0,gauge,.5,.5),machine(3,gauge,.5,.5)],
+      shots:[detail(0,'components',gauge),machine(7,gauge,.5,.5)],
       lines:[
         'Start with the drawing. Follow a line across the assembly.',
         say('The frame sets a span of 52 mm.', 'The frame sets a span of fifty two millimeters.'),
@@ -44,7 +46,7 @@ const episode:Episode={
     {
       title:'Every term can take away room',
       description:'Frame, strip and tongue bounds are ±0.04, ±0.02 each and ±0.08 mm. All unfavorable deviations may occur together. Their sum is 0.16 mm.',
-      shots:[machine(0,gauge,.5,0),diagram(2,gauge,0,1),trace(4,0,gauge,false,[0,1])],
+      shots:[machine(0,gauge,.5,0),detail(1,'consumed',gauge)],
       lines:[
         'For the tightest fit, shrink the frame and enlarge everything inside it.',
         'This time each of the two strips has its own tolerance.',
@@ -57,7 +59,7 @@ const episode:Episode={
     {
       title:'Which way does the bias go?',
       description:'The simulated gauge reads 0.01 mm high. After that known bias is removed, a residual error of up to 0.02 mm in either direction remains possible.',
-      shots:[diagram(0,gauge,.5,.5)],
+      shots:[machine(0,gauge,.5,.5),detail(1,'bias',gauge),diagram(4,gauge,.5,.5)],
       lines:[
         'Now look at the particular slide on the bench.',
         say('Our gauge reads 0.01 mm high.', 'Our gauge reads zero point zero one millimeters high.'),
@@ -69,7 +71,7 @@ const episode:Episode={
     {
       title:'What the instrument can establish',
       description:'The corrected estimate is 0.11 mm with a possible range of 0.09 to 0.13 mm. The measurement alone cannot establish compliance. A verified tighter error bound of ±0.01 mm would give 0.10 to 0.12 mm.',
-      shots:[trace(0,0,gauge),pair(3,'lower','Original gauge',gauge,'Tighter bound',better,'diagram')],
+      shots:[detail(0,'interval',gauge),pair(3,'lower','Original gauge',gauge,'Tighter bound',better,'diagram')],
       lines:[
         say('Our corrected estimate is 0.11 mm.', 'Our corrected estimate is zero point one one millimeters.'),
         say('The interval runs from 0.09 to 0.13 mm.', 'The interval runs from zero point zero nine to zero point one three millimeters.'),
@@ -82,7 +84,7 @@ const episode:Episode={
     {
       title:'The reverse can happen',
       description:'Use the original ±0.02 mm gauge bound. With strip bounds of ±0.03 mm, a 0.20 mm reading gives 0.17 to 0.21 mm, even though some assemblies can reach 0.08 mm. The final trial restores ±0.02 mm strips and a new 0.02 mm reading. Its interval, −0.01 to 0.03 mm, misses the whole drawing range of 0.10 to 0.42 mm.',
-      shots:[diagram(0,wide,0,1),trace(2,0,inside),trace(4,0,conflict)],
+      shots:[diagram(0,wide,0,1),detail(2,'comparison',inside),detail(3,'comparison',conflict)],
       lines:[
         'Relax the bound on each strip by ten micrometers.',
         'The drawing now allows some gaps below the limit.',

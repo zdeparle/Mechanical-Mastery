@@ -1,0 +1,240 @@
+{
+  "id": "07-02",
+  "title": "Which pulley wins a short sprint?",
+  "version": "05dea26fa4ede572",
+  "asset": "07-02-05dea26fa4ede572.mp4",
+  "duration": 140.167,
+  "poster": "/films/07-02.webp",
+  "captions": "/films/07-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The motor gets one pulse",
+      "description": "Three pulley sizes compete to accelerate a printer head from rest. Each receives 20 ms of the same torque. The moving head has mass 0.20 kg. Shaft inertia is held fixed for this comparison."
+    },
+    {
+      "time": 23.292,
+      "title": "The torque the belt takes back",
+      "description": "The motor supplies 0.08 N·m and drag consumes 0.02 N·m. The remaining 0.06 N·m must accelerate the rotating shaft and the translating head through the belt."
+    },
+    {
+      "time": 43.75,
+      "title": "Why radius enters twice",
+      "description": "The linear acceleration equals pitch radius times angular acceleration. Multiplying the head force by that radius again gives a load torque equal to mass times radius squared times angular acceleration."
+    },
+    {
+      "time": 67.583,
+      "title": "Convert before dividing",
+      "description": "At 10 mm the moving mass contributes 20 kg·mm². The shaft contributes another 20 kg·mm². This is 0.000040 kg·m² in total, giving 1,500 rad/s² angular acceleration."
+    },
+    {
+      "time": 93.875,
+      "title": "A tie on either side",
+      "description": "The 20 mm pulley gives four times the reflected load inertia. The 5 mm and 20 mm options both yield 12 m/s². The 10 mm option yields 15 m/s² and reaches 0.30 m/s."
+    },
+    {
+      "time": 120,
+      "title": "A heavier tool",
+      "description": "Maximum acceleration occurs when reflected load inertia matches fixed shaft inertia. Doubling the head mass shifts the optimum radius from 10 mm to about 7.07 mm."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.846,
+      "text": "The large pulley moves more belt per turn."
+    },
+    {
+      "start": 3.086,
+      "end": 6.335,
+      "text": "Now give the motor a fixed torque for just twenty milliseconds."
+    },
+    {
+      "start": 6.695,
+      "end": 9.887,
+      "text": "It has to accelerate the pulley and the printer head from rest."
+    },
+    {
+      "start": 10.247,
+      "end": 16.617,
+      "text": "The head is 0.20 kg. Hold motor and pulley inertia at 20 kg·mm²."
+    },
+    {
+      "start": 16.977,
+      "end": 21.233,
+      "text": "Does the largest pulley still give us the fastest head at the end of that pulse?"
+    },
+    {
+      "start": 23.642,
+      "end": 26.996,
+      "text": "The motor supplies 0.08 N·m."
+    },
+    {
+      "start": 27.236,
+      "end": 32.258,
+      "text": "Drag takes 0.02, leaving 0.06 N·m."
+    },
+    {
+      "start": 32.618,
+      "end": 34.836,
+      "text": "Some of that torque accelerates the shaft."
+    },
+    {
+      "start": 35.076,
+      "end": 38.656,
+      "text": "The rest appears as belt force acting through the pulley radius."
+    },
+    {
+      "start": 39.016,
+      "end": 42.984,
+      "text": "What sets that force? The mass of the head times its acceleration."
+    },
+    {
+      "start": 44.1,
+      "end": 49.681,
+      "text": "For every unit of angular acceleration, a larger radius gives more head acceleration."
+    },
+    {
+      "start": 50.041,
+      "end": 52.763,
+      "text": "So the force to achieve it grows with radius."
+    },
+    {
+      "start": 53.003,
+      "end": 55.595,
+      "text": "And that force acts through a longer lever arm."
+    },
+    {
+      "start": 55.835,
+      "end": 61.039,
+      "text": "The motor feels the head as an extra rotational inertia, mass times radius squared."
+    },
+    {
+      "start": 61.399,
+      "end": 65.504,
+      "text": "If the radius doubles, by what factor does this part of the inertia grow?"
+    },
+    {
+      "start": 67.933,
+      "end": 71.558,
+      "text": "At 10 mm, the head adds 20 kilogram square millimeters."
+    },
+    {
+      "start": 71.918,
+      "end": 74.727,
+      "text": "The motor and pulley contribute the same amount again."
+    },
+    {
+      "start": 74.967,
+      "end": 78.019,
+      "text": "Divide the sum by a million to use meters throughout."
+    },
+    {
+      "start": 78.259,
+      "end": 82.745,
+      "text": "Net torque over total inertia gives 1,500 rad/s²."
+    },
+    {
+      "start": 83.105,
+      "end": 88.068,
+      "text": "Multiply by radius in meters. The head gains 15 m/s²."
+    },
+    {
+      "start": 88.428,
+      "end": 93.117,
+      "text": "At 20 mm the head alone contributes 80 kg·mm²."
+    },
+    {
+      "start": 94.225,
+      "end": 97.118,
+      "text": "Doubling the radius quadruples the load inertia."
+    },
+    {
+      "start": 97.358,
+      "end": 102.285,
+      "text": "The motor spins up too slowly to recover the advantage of a larger circumference."
+    },
+    {
+      "start": 102.645,
+      "end": 105.746,
+      "text": "Halving the original radius wastes travel per turn."
+    },
+    {
+      "start": 105.986,
+      "end": 109.476,
+      "text": "Both alternatives give just 12 m/s²."
+    },
+    {
+      "start": 109.836,
+      "end": 111.717,
+      "text": "The middle pulley wins this sprint."
+    },
+    {
+      "start": 111.957,
+      "end": 119.239,
+      "text": "Over 20 ms, compare 0.24 m/s with the winner’s 0.30 m/s."
+    },
+    {
+      "start": 120.35,
+      "end": 124.822,
+      "text": "Look at the top of the curve. The two inertia contributions are equal there."
+    },
+    {
+      "start": 125.182,
+      "end": 127.652,
+      "text": "Fit a heavier tool and the balance point moves."
+    },
+    {
+      "start": 127.892,
+      "end": 131.209,
+      "text": "For twice the mass, try a radius near seven millimeters."
+    },
+    {
+      "start": 131.449,
+      "end": 134.187,
+      "text": "Our comparison kept the shaft inertia fixed."
+    },
+    {
+      "start": 134.427,
+      "end": 139.426,
+      "text": "A real swap changes the pulley’s own inertia. Recalculate that contribution too."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "07-02-predict-1",
+      "time": 22.672,
+      "resume": 23.292,
+      "fraction": 0,
+      "kind": "predict",
+      "prompt": "Compare 5, 10 and 20 mm pitch radii under equal torque. Which will give the greatest final head speed?",
+      "preset": {
+        "radius": 20,
+        "mass": 0.2,
+        "rotor": 20,
+        "torque": 0.08,
+        "drag": 0.02,
+        "duration": 20
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "07-02-calculate-3",
+      "time": 66.963,
+      "resume": 67.583,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "At a 10 mm radius, find the inertia contributed by a 0.20 kg head. What would it be at 20 mm?",
+      "preset": {
+        "radius": 10,
+        "mass": 0.2,
+        "rotor": 20,
+        "torque": 0.08,
+        "drag": 0.02,
+        "duration": 20
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

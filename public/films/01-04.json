@@ -1,0 +1,272 @@
+{
+  "id": "01-04",
+  "title": "Catch it on the way back",
+  "version": "78265e72b1319419",
+  "asset": "01-04-78265e72b1319419.mp4",
+  "duration": 132.125,
+  "poster": "/films/01-04.webp",
+  "captions": "/films/01-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A missed catch",
+      "description": "The tray reverses and passes under a waiting parcel. The gate opens at that instant. By the time the parcel reaches tray height, the tray center has moved 0.25 m left of the chute."
+    },
+    {
+      "time": 18.583,
+      "title": "The falling parcel",
+      "description": "The carton starts at rest. Ignoring air resistance, the downward speed grows in proportion to time after release. Its height above the tray follows a parabola."
+    },
+    {
+      "time": 51.917,
+      "title": "The time between release and arrival",
+      "description": "For a 1.22625 m gap and g = 9.81 m/s², twice the gap divided by g is 0.25 s². Taking the positive square root gives 0.50 s of flight."
+    },
+    {
+      "time": 68.042,
+      "title": "Find the return crossing",
+      "description": "The tray reaches 3 m at three seconds and returns at 0.50 m/s. The chute is fixed at 2.75 m. The return pass is required for this trial."
+    },
+    {
+      "time": 85.208,
+      "title": "A good catch and a bad reading",
+      "description": "Releasing at 3 s gives contact at 3.50 s. The path counter shows 3.25 m at contact while the actual position is 2.75 m. A signed encoder tracks the return correctly."
+    },
+    {
+      "time": 102.75,
+      "title": "Two ways through the same point",
+      "description": "An earlier opening at 2.25 s also centers the parcel, this time on the outward pass. A lower chute changes the flight time. The acceptance band is 0.10 m either side of center."
+    },
+    {
+      "time": 120.458,
+      "title": "A shorter drop",
+      "description": "The shorter fall takes about 0.25 s. Releasing at 3.25 s aligns the centers to within a millimeter in this ideal model. Alignment alone says nothing about rebound."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.471,
+      "text": "Here comes the tray on its way back."
+    },
+    {
+      "start": 2.711,
+      "end": 6.109,
+      "text": "Open the gate just as the center passes under the carton."
+    },
+    {
+      "start": 6.349,
+      "end": 7.696,
+      "text": "Watch the gap close."
+    },
+    {
+      "start": 8.626,
+      "end": 12.754,
+      "text": "We missed by 25 cm. The tray kept moving during the fall."
+    },
+    {
+      "start": 13.114,
+      "end": 16.526,
+      "text": "The gate delay is adjustable. Which way would you move it?"
+    },
+    {
+      "start": 18.933,
+      "end": 22.271,
+      "text": "Freeze the belt in your mind and look only at the vertical gap."
+    },
+    {
+      "start": 22.631,
+      "end": 25.858,
+      "text": "The carton starts from rest. Ignore air resistance."
+    },
+    {
+      "start": 26.098,
+      "end": 31.219,
+      "text": "Gravity adds 9.81 m/s of downward speed every second."
+    },
+    {
+      "start": 31.579,
+      "end": 34.71,
+      "text": "The average speed over the fall is half the final speed."
+    },
+    {
+      "start": 34.95,
+      "end": 37.542,
+      "text": "Multiply that average by the flight time."
+    },
+    {
+      "start": 37.782,
+      "end": 42.765,
+      "text": "The distance fallen is half the gravitational acceleration times time squared."
+    },
+    {
+      "start": 43.125,
+      "end": 46.731,
+      "text": "Since the gate is fixed, the carton starts with no sideways speed."
+    },
+    {
+      "start": 47.091,
+      "end": 51.151,
+      "text": "A moving gate would give it a sideways velocity to carry through the fall."
+    },
+    {
+      "start": 52.267,
+      "end": 55.125,
+      "text": "The gap is just over 1.22 m."
+    },
+    {
+      "start": 55.365,
+      "end": 59.545,
+      "text": "Use the full value on the dial. Double it and divide by gravity."
+    },
+    {
+      "start": 59.905,
+      "end": 62.764,
+      "text": "That gives 0.25 s²."
+    },
+    {
+      "start": 63.004,
+      "end": 64.778,
+      "text": "Take the positive square root."
+    },
+    {
+      "start": 65.018,
+      "end": 67.397,
+      "text": "The gate needs a 0.50 s head start."
+    },
+    {
+      "start": 68.392,
+      "end": 72.84,
+      "text": "The tray turns around at 3 m, exactly 3 s into the run."
+    },
+    {
+      "start": 73.2,
+      "end": 75.881,
+      "text": "The chute sits at 2.75 m."
+    },
+    {
+      "start": 76.121,
+      "end": 80.036,
+      "text": "Moving left at 0.50 m/s, when will the tray reach the chute?"
+    },
+    {
+      "start": 80.536,
+      "end": 83.39,
+      "text": "Work backward from that instant to set the release."
+    },
+    {
+      "start": 85.558,
+      "end": 87.929,
+      "text": "The centers meet at 3.50 s."
+    },
+    {
+      "start": 88.169,
+      "end": 91.061,
+      "text": "Open the gate at the reversal, half a second earlier."
+    },
+    {
+      "start": 91.301,
+      "end": 95.38,
+      "text": "But the panel reads 3.25 m. Where did that come from?"
+    },
+    {
+      "start": 95.88,
+      "end": 99.286,
+      "text": "It added the return travel. We need position at the chute."
+    },
+    {
+      "start": 99.646,
+      "end": 102.097,
+      "text": "Use the signed encoder and repeat the shot."
+    },
+    {
+      "start": 103.1,
+      "end": 106.95,
+      "text": "Opening at 2.25 s also centers the carton."
+    },
+    {
+      "start": 107.31,
+      "end": 111.282,
+      "text": "That catches it on the outward pass, so it misses our timing requirement."
+    },
+    {
+      "start": 111.642,
+      "end": 115.026,
+      "text": "Now lower the gate to about a quarter of its original height."
+    },
+    {
+      "start": 115.386,
+      "end": 118.663,
+      "text": "Find a new return catch within ten centimeters of center."
+    },
+    {
+      "start": 120.808,
+      "end": 123.531,
+      "text": "A quarter of the height gives about half the flight time."
+    },
+    {
+      "start": 123.771,
+      "end": 126.463,
+      "text": "Try 3.25 s for the release."
+    },
+    {
+      "start": 126.703,
+      "end": 131.377,
+      "text": "The centers nearly coincide. Whether the carton bounces out is another question."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "01-04-predict-1",
+      "time": 17.963,
+      "resume": 18.583,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Keep this height and return speed. Should the gate open earlier or later?",
+      "preset": {
+        "release": 3.5,
+        "height": 1.22625,
+        "reverse": 3,
+        "out": 1,
+        "back": 0.5,
+        "sensor": 0
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "01-04-calculate-4",
+      "time": 84.588,
+      "resume": 85.208,
+      "fraction": 0.875,
+      "kind": "calculate",
+      "prompt": "When should you open the gate to center the parcel on the return pass?",
+      "preset": {
+        "release": 3.5,
+        "height": 1.22625,
+        "reverse": 3,
+        "out": 1,
+        "back": 0.5,
+        "sensor": 0
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "01-04-design-6",
+      "time": 119.838,
+      "resume": 120.458,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "With the lower gate, set a new release. Keep the miss within 0.10 m on the return pass.",
+      "preset": {
+        "release": 3,
+        "height": 0.30625,
+        "reverse": 3,
+        "out": 1,
+        "back": 0.5,
+        "sensor": 1
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

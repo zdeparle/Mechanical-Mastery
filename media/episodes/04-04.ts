@@ -1,4 +1,6 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+
+import { stageLayout, frictionBudget, tippingMoment, lampAtEdge, lowerDeck } from '../art/stageBalance'
 
 const stage={position:3,push:100,mu:.4,height:2,load:600,prediction:0}
 const ramp={...stage,push:500}
@@ -7,6 +9,7 @@ const tie={...ramp,position:3.6}
 const short={...edge,height:1}
 const episode:Episode={
   id:'04-04',title:'The edge of the stage',poster:[0,.56],
+  illustrations:{stageLayout,frictionBudget,tippingMoment,lampAtEdge,lowerDeck},
   checks:[
     {set:stage,expect:{left:200,right:600,slide:320,tip:500,force:100}},
     {set:ramp,expect:{force:320,left:90,right:710}},
@@ -19,7 +22,7 @@ const episode:Episode={
     {
       title:'Watch the left foot',
       description:'A rightward push acts two meters above the floor. The stage stands on two unanchored feet four meters apart. A lamp sits one meter inboard of the right foot.',
-      shots:[machine(0,stage),machine(2,stage,1,1)],
+      shots:[machine(0,stage),machine(2,stage,1,1),detail(4,'stageLayout',stage)],
       lines:[
         'Watch the left foot while the deck takes a sideways push.',
         'The load on that foot falls.',
@@ -34,7 +37,7 @@ const episode:Episode={
     {
       title:'How much grip is available?',
       description:'The frame weighs 200 N and the lamp weighs 600 N. The feet share 800 N of normal force. Both have the same coefficient of static friction, 0.40.',
-      shots:[diagram(0,stage,0,1),diagram(3,stage,1,1)],
+      shots:[diagram(0,stage,1,1),detail(2,'frictionBudget',stage)],
       lines:[
         'Treat the whole braced frame as one rigid body.',
         say('Its weight is 200 N. The lamp adds 600 N.', 'Its weight is two hundred newtons. The lamp adds six hundred newtons.'),
@@ -47,7 +50,7 @@ const episode:Episode={
     {
       title:'A pivot at the right foot',
       description:'For impending lift, the left normal is zero. About the right foot, the frame contributes 400 N·m and the lamp 600 N·m in the stabilizing direction. A push at two meters would need 500 N to balance those moments.',
-      shots:[diagram(0,stage,1,1),machine(3,ramp)],
+      shots:[detail(0,'tippingMoment',stage),machine(5,ramp)],
       lines:[
         'For tipping, imagine the left foot just losing contact.',
         'Take moments about the right foot.',
@@ -60,7 +63,7 @@ const episode:Episode={
     {
       title:'Move the light to the edge',
       description:'The lamp can move directly above the right foot. This removes its stabilizing lever arm without reducing the total normal force. Only the frame weight then resists tipping about that foot.',
-      shots:[machine(0,stage),diagram(2,stage,1,1)],
+      shots:[diagram(0,stage,1,1),detail(1,'lampAtEdge',stage)],
       lines:[
         'Slide the lamp one meter to the right for the next test.',
         'The weight stays the same. The stabilizing arm of the lamp vanishes.',
@@ -92,7 +95,7 @@ const episode:Episode={
     {
       title:'A different push height',
       description:'The thresholds match at 3.60 m. Lowering the application height changes the moment from the push. At one meter above the floor even an edge lamp reaches sliding before lift.',
-      shots:[machine(0,tie),sweep(1,'height','tip',2,1,edge),trace(2,0,short,false,[0,1])],
+      shots:[machine(0,tie,1,1,'Lamp at 3.60 m   /   both limits at 320 N'),detail(1,'lowerDeck',short)],
       lines:[
         say('At 3.60 m, both thresholds are 320 N.', 'At three point six meters, both thresholds are three hundred twenty newtons.'),
         'Try the lamp at the edge again, this time pushing lower.',

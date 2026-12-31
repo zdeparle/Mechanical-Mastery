@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { hoseCuts } from '../art/film-fluid'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const hoses={boreA:8,boreB:16,share:50,flow:12}
 const matched={...hoses,share:20}
@@ -6,6 +7,7 @@ const same={...hoses,boreA:16}
 const reversed={...hoses,share:80}
 const closed={...hoses,share:0}
 const episode:Episode={
+  illustrations:hoseCuts,
   id:'10-02',title:'Two hoses and two buckets',poster:[0,.55],
   checks:[
     {set:hoses,expect:{mass:.2,A:6,B:6,a:1.989436789,b:.4973591972}},
@@ -18,7 +20,7 @@ const episode:Episode={
     {
       title:'Two buckets fill together',
       description:'Two flow controllers divide the incoming water equally. Hose A has an 8 mm bore. Hose B has a 16 mm bore. Each would fill an identical bucket in the same time.',
-      shots:[machine(0,hoses),machine(3,hoses,1,1)],
+      shots:[machine(0,hoses,1,1),detail(1,'buckets',hoses)],
       lines:[
         'Two hoses fill equal buckets in exactly the same time.',
         'One hose has twice the inside diameter of the other.',
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'Balance the junction',
       description:'The supply delivers 12 L/min of water at 1,000 kg/m³. This is 0.20 kg/s. With no leakage or accumulation, the mass leaving the junction matches the mass entering.',
-      shots:[diagram(0,hoses),machine(3,hoses,1,1)],
+      shots:[detail(0,'junction',hoses),machine(3,hoses,1,1)],
       lines:[
         'Start with conservation of mass at the junction.',
         'Water stays at the same density. Nothing collects in the fitting.',
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'One second of flow',
       description:'Each hose carries 6 L/min, or 0.0001 m³/s. The circular bore area is π times diameter squared divided by four. The larger hose has four times the area.',
-      shots:[diagram(0,hoses,1,1),machine(3,hoses)],
+      shots:[diagram(0,hoses,1,1),detail(3,'area',hoses),machine(6,hoses,1,1)],
       lines:[
         'Imagine the volume passing a section in one second.',
         'Spread it across the bore as a short cylinder.',
@@ -69,7 +71,7 @@ const episode:Episode={
     {
       title:'Set the two controllers',
       description:'Of five equal parts, A receives one and B receives four. At a 20% share to A, flows are 2.4 and 9.6 L/min. The two mean velocities are about 0.796 m/s.',
-      shots:[machine(0,matched),diagram(2,matched,1,1),trace(3,0,matched)],
+      shots:[detail(0,'fifths',matched),diagram(2,matched,1,1),trace(3,0,matched)],
       lines:[
         'Divide the supply into five equal parts.',
         'Send one part to the smaller bore and four to the larger one.',

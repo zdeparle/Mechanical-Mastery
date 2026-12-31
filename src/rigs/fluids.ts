@@ -1,5 +1,7 @@
 import { darcyFactor, finite, gravity as g, nonnegative, positive, pressure, pumpIntersection, range, transitionGap } from './physics'
-import { control, eq, fmt, measurementRig, metric, plot, level, eventGrid, pointSeries, preset, series, source } from './factory'
+import { control, eq, fmt, rig, metric, plot, level, eventGrid, pointSeries, preset, series, source } from './factory'
+import { drawPressure, drawFlow } from './fluids-bench'
+import { drawLift, drawLoop } from './fluids-pump'
 import type { Values } from './types'
 
 export { colebrook } from './physics'
@@ -23,7 +25,9 @@ export function depthProbe(v:Values,t=1){
   if(absolute<=0)throw new RangeError('The reservoir state would require nonpositive absolute pressure.')
   return {depth,column,gauge,absolute,head:gauge/(v.density*g)}
 }
-const reservoir=measurementRig({
+const reservoir=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>drawPressure(p,v,depthProbe(v,t),baseline&&depthProbe(baseline,t)),
   id:'10-01',title:'A pressure tap below the lid',
   question:'The tap reads 20 kPa above the room. Does that put it two meters below the surface?',
   instruction:'Lower the tap from 1 to 2 m below the surface. Compare gauge pressure and the liquid contribution at each depth.',
@@ -59,7 +63,9 @@ export function flowSplit(v:Values,t=1){
   const A=supply*range(v.share/100),B=supply-A
   return {supply,A,B,a:A/area(v.boreA),b:B/area(v.boreB),mass:rho*supply}
 }
-const manifold=measurementRig({
+const manifold=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>drawFlow(p,v,flowSplit(v,t),flowSplit(v),baseline&&flowSplit(baseline,t),baseline&&flowSplit(baseline)),
   id:'10-02',title:'Two hoses, one flow meter',
   question:'Two hoses receive equal flow. Must the coolant move at equal speed in each hose?',
   instruction:'Double the bore of hose A from 8 to 16 mm. Compare both flow rates and mean speeds before and after the change.',
@@ -96,7 +102,8 @@ export function pipeLeg(v:Values,t=1) {
   const head=nonnegative(v.lift)+major+minor
   return {Q,V,reynolds,f,transitional,major,minor,head,power:rho*g*Q*head}
 }
-const line=measurementRig({
+const line=rig({
+  paint:(p,v,t,{baseline})=>drawLift(p,v,pipeLeg(v,t),pipeLeg(v).head,baseline&&pipeLeg(baseline,t),baseline),
   id:'10-03',title:'The pipe to the rinse tank',
   question:'The upper tank sits 2 m above the lower one. Is 2 m of pump head enough to keep water moving?',
   instruction:'Try 0, 6 and 12 L/min of supply flow. Separate the head spent on straight pipe and fittings from the head needed to climb.',
@@ -148,7 +155,8 @@ export function coolant(v:Values,t=1) {
   const power=rho*g*flow*head/.65
   return {A,B,diverted,flow,head,splitHead,commonHead:common*flow**2,power,residual,system,shutoff,fall}
 }
-const network=measurementRig({
+const network=rig({
+  paint:(p,v,t,{baseline})=>drawLoop(p,v,coolant(v,t),t,baseline&&coolant(baseline,t)),
   id:'10-04',title:'A bypass for two coolers',
   question:'The pump meter rises when the bypass opens. Do the two cooling branches also get more flow?',
   instruction:'Raise bypass conductance from zero to 50%. Compare total flow and each cooler flow at the same pump speed.',

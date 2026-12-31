@@ -12,7 +12,7 @@ export default {
     'The pulley adds a third force and the motor adds a moment. A change of section alone leaves the two end actions. Reversing their directions also keeps that form.',
     {assumptions:'Planar rigid parts in equilibrium. Ignore member weight. End pins transmit forces only.'}),
   ()=>many(
-    'A lifting link hangs from free pins at its two ends. Which changes still leave only two external forces acting on the link? Evaluate each change separately.',
+    'A lifting link hangs from free pins at its two ends. Which changes leave a two-force member with no applied couple? Evaluate each change separately.',
     ['Move one end pin to change the link angle without adding another contact.','Double the forces at both ends along the pin line.'],
     [['Let a loaded guide roller bear against the middle of the link.','The guide supplies an additional reaction on the link.','boundary'],
      ['Fit a brake at a pin that applies a nonzero holding moment to the link.','The holding moment must appear separately in the free-body diagram. Two force arrows cannot account for all external actions.','couple']],

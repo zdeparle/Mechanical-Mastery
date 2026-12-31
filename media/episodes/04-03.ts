@@ -1,10 +1,13 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, machine, pair, say, sweep, type Episode } from '../storyboard'
+
+import { twoForce, topPin, correspondingTriangles, rollerPin, flatLimit, bowedBar } from '../art/roofJoints'
 
 const roof={span:4,height:1,load:600}
 const low={...roof,height:.5}
 const high={...roof,height:2}
 const episode:Episode={
   id:'04-03',title:'A shallow roof under load',poster:[0,.53],
+  illustrations:{twoForce,topPin,correspondingTriangles,rollerPin,flatLimit,bowedBar},
   checks:[
     {set:roof,expect:{support:300,rafter:-670.820393,chord:600,angle:26.565051}},
     {set:low,expect:{support:300,rafter:-1236.931688,chord:1200}},
@@ -27,7 +30,7 @@ const episode:Episode={
     {
       title:'Follow a single bar',
       description:'Each ideal bar has a force at each pin and no other load. Without an applied couple, the two forces must share one line through the pins. Each bar either pulls its pins together or pushes them apart.',
-      shots:[diagram(0,high,1,1),diagram(3,roof,1,1)],
+      shots:[detail(0,'twoForce',roof)],
       lines:[
         'Look at one sloping bar, the rafter.',
         'Ignore its weight and let each end turn freely on a pin.',
@@ -39,7 +42,7 @@ const episode:Episode={
     {
       title:'Balance the top pin',
       description:'The rise is now one meter. The left and right rafters push upward and inward on the top pin. Their horizontal components cancel. The two upward components together carry the lamp.',
-      shots:[machine(0,roof),diagram(1,roof,1,1),diagram(4,roof,.5,1)],
+      shots:[machine(0,roof,1,1),detail(1,'topPin',roof)],
       lines:[
         say('Try a 1 m rise over the same 4 m span.', 'Try a one meter rise over the same four meter span.'),
         'Isolate the pin at the top.',
@@ -52,7 +55,7 @@ const episode:Episode={
     {
       title:'The force triangle',
       description:'Each rafter runs two meters horizontally for one meter vertically. A vertical force component of 300 N therefore goes with a horizontal component of 600 N. The resultant magnitude is about 671 N.',
-      shots:[diagram(0,roof,1,1),pair(3,'rafter','Rise 2 m',high,'Rise 1 m',roof,'diagram')],
+      shots:[detail(0,'correspondingTriangles',roof),pair(6,'rafter','Rise 2 m',high,'Rise 1 m',roof,'diagram')],
       lines:[
         'Trace one rafter from a foot to the top.',
         'For every meter up, it runs two meters across.',
@@ -67,7 +70,7 @@ const episode:Episode={
     {
       title:'What keeps the feet together?',
       description:'At the roller joint the rafter pushes outward. The roller supplies no horizontal reaction. The horizontal tie must balance that outward push in tension.',
-      shots:[diagram(0,roof,1,1),machine(2,roof,1,1)],
+      shots:[detail(0,'rollerPin',roof),machine(2,roof,1,1)],
       lines:[
         'Move to the bottom joint on the roller.',
         'The rafter pushes that joint outward. The tie pulls it back in.',
@@ -78,7 +81,7 @@ const episode:Episode={
     {
       title:'The flat limit',
       description:'At 0.50 m rise, each rafter runs four times farther horizontally than vertically. Tie tension is 1,200 N and each rafter carries about 1,237 N of compression. A flat triangle would be unstable.',
-      shots:[sweep(0,'height','chord',1,.5,roof),diagram(2,low,1,1),trace(4,0,low)],
+      shots:[sweep(0,'height','chord',1,.5,roof),detail(2,'flatLimit',low),detail(4,'bowedBar',low)],
       lines:[
         'Now the horizontal run is four times the rise.',
         say('The tie carries 1,200 N. Each foot still carries 300 N.', 'The tie carries twelve hundred newtons. Each foot still carries three hundred newtons.'),

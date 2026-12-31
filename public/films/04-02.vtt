@@ -1,0 +1,126 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.591
+Watch the two supports as the
+lamp travels to the right.
+
+00:00:03.831 --> 00:00:06.590
+The pin on the left carries
+less and less of the weight.
+
+00:00:06.830 --> 00:00:09.382
+Stop with the lamp
+directly over the roller.
+
+00:00:09.622 --> 00:00:11.864
+The track continues past that support.
+
+00:00:12.434 --> 00:00:15.891
+If the lamp goes farther, which
+way must the pin act on the track?
+
+00:00:18.308 --> 00:00:21.078
+Bring the lamp back to
+3 m and park it there.
+
+00:00:21.318 --> 00:00:25.077
+Draw only the forces on the track.
+Neglect the track’s own weight.
+
+00:00:25.437 --> 00:00:28.178
+The lamp applies 600 N straight down.
+
+00:00:28.418 --> 00:00:31.782
+The pin can push or pull.
+The roller can only push up.
+
+00:00:32.022 --> 00:00:37.030
+There’s no other horizontal force to balance,
+so the pin’s horizontal force is zero.
+
+00:00:38.142 --> 00:00:41.844
+Take moments about the pin.
+Its own force passes through that point.
+
+00:00:42.204 --> 00:00:45.556
+The lamp gives 1,800 N·m clockwise.
+
+00:00:45.796 --> 00:00:49.288
+The roller produces the opposing
+moment with a four meter arm.
+
+00:00:49.648 --> 00:00:53.476
+Divide by 4 m to get 450 N upward.
+
+00:00:53.836 --> 00:00:56.534
+That leaves 150 N for the pin.
+
+00:00:56.774 --> 00:01:00.207
+Check about the roller.
+The lamp acts 1 m to its left.
+
+00:01:00.567 --> 00:01:06.239
+Its 600 N·m moment balances
+150 N at the pin, 4 m away.
+
+00:01:07.350 --> 00:01:11.470
+Move the light back over the roller.
+All the weight passes through that support.
+
+00:01:11.830 --> 00:01:13.914
+Now plan one more meter of travel.
+
+00:01:14.154 --> 00:01:18.348
+At 5 m, the lamp produces
+3,000 N·m clockwise.
+
+00:01:18.708 --> 00:01:22.319
+Use the same roller arm.
+What force does that leave at the pin?
+
+00:01:24.725 --> 00:01:27.863
+The roller supplies 750 N upward.
+
+00:01:28.103 --> 00:01:29.678
+That’s more than the lamp weighs.
+
+00:01:29.918 --> 00:01:33.050
+The remaining 150 N must point down.
+
+00:01:33.290 --> 00:01:36.057
+The minus sign tells us
+what the anchor has to do.
+
+00:01:36.297 --> 00:01:40.458
+A loose foot at that end would lose
+contact as the lamp crossed the roller.
+
+00:01:41.558 --> 00:01:45.265
+Leave the lamp at five meters.
+Move the roller to the far end.
+
+00:01:45.625 --> 00:01:47.561
+The roller now has a longer arm.
+
+00:01:47.801 --> 00:01:51.031
+The pin pushes up again,
+this time with 100 N.
+
+00:01:51.391 --> 00:01:53.651
+What if we kept both rollers and the pin?
+
+00:01:54.151 --> 00:01:57.111
+For three contacts, we’d need
+to know the support heights.
+
+00:01:57.471 --> 00:02:00.587
+We’d also need to know how
+the track and supports deform.
+
+00:02:00.827 --> 00:02:05.260
+Vertical force balance and one moment
+balance give only two equations.
+
+00:02:05.620 --> 00:02:09.622
+Taking moments about a different
+point just combines those equations.

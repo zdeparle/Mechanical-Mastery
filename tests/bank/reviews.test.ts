@@ -94,7 +94,8 @@ function check(q:Item) {
     case '09-01-mixed':{
       const uniform=data.every(([,l,r])=>l===r)
       const change=data[0][1]!==data[1][1]
-      assert.equal(answer.includes('warming'),change)
+      assert.equal(answer.includes('higher at the second sample'),change)
+      assert.equal(answer.includes('same reading at both sample times'),!change)
       assert.equal(answer.includes('differ by'),!uniform)
       break
     }

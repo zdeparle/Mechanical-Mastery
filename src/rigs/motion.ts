@@ -102,6 +102,16 @@ const units=rig({
   }
 })
 
+// Cardinal headings land exactly on an encoder axis. A very small
+// nonzero projection at a nearby typed angle still belongs in the data.
+function projectionText(n:number,digits=3){
+  return n!==0&&Math.abs(n)<.5*10**(-digits)?n.toExponential(2):fmt(n,digits)
+}
+function direction(angle:number){
+  const a=radians(angle)
+  return {a,u:Math.abs(angle)===90?0:Math.cos(a),v:angle%180===0?0:Math.sin(a)}
+}
+
 const vector=rig({
   id:'01-02',title:'The diagonal sorter',
   question:'A gate tracks only eastward motion. Which heading makes a moving parcel look stationary to that gate?',
@@ -118,16 +128,16 @@ const vector=rig({
   derive:'Project the arrow onto perpendicular axes. Measured from east, the eastward component uses cosine. The northward component uses sine. Square the two components and add to recover the squared speed.',
   counterexample:'Measuring from north swaps which component is adjacent. Copying the cosine into the east component without checking the angle reference gives the wrong answer.',
   solve:({angle,speed,seconds},t)=>{
-    const vx=speed*Math.cos(radians(angle)),vy=speed*Math.sin(radians(angle)),s=seconds*t
+    const {u,v}=direction(angle),vx=speed*u,vy=speed*v,s=seconds*t
     return {
       metrics:[metric('vx','East velocity','m/s',vx,3),metric('vy','North velocity','m/s',vy,3),metric('x','East offset','m',vx*s,3),metric('y','North offset','m',vy*s,3)],
       plots:[plot('What the two encoders see','Time','s','Displacement','m',[series('East',0,seconds,a=>vx*a,12),series('North',0,seconds,a=>vy*a,12)],s)],
-      description:`Seen from above, the belt runs at ${fmt(angle)}° from east. The parcel has moved ${fmt(Math.abs(vx*s))} m ${vx<0?'west':'east'} and ${fmt(Math.abs(vy*s))} m ${vy<0?'south':'north'}.`,
-      feedback:Math.abs(vx)<1e-9?`The east sensor stays at zero. The parcel moves ${vy>0?'north':'south'} at ${fmt(speed)} m/s.`:vx<0?`The parcel moves west. The east channel reads ${fmt(vx,3)} m/s because its positive direction points the other way.`:Math.abs(vy)<1e-9?'Point the belt north and watch which sensor picks up the motion.':`The horizontal component is ${fmt(vx,3)} m/s. Turn closer to north or south to shorten that leg.`
+      description:`Seen from above, the belt runs at ${fmt(angle)}° from east. The parcel has moved ${projectionText(Math.abs(vx*s))} m ${vx<0?'west':'east'} and ${projectionText(Math.abs(vy*s))} m ${vy<0?'south':'north'}.`,
+      feedback:vx===0?`The east sensor stays at zero. The parcel moves ${vy>0?'north':'south'} at ${fmt(speed)} m/s.`:vx<0?`The parcel moves west. The east channel reads ${projectionText(vx)} m/s because its positive direction points the other way.`:vy===0?'Point the belt north and watch which sensor picks up the motion.':`The horizontal component is ${projectionText(vx)} m/s. Turn closer to north or south to shorten that leg.`
     }
   },
   paint:(p,{angle,speed,seconds},t,{baseline})=>{
-    const a=radians(angle),u=Math.cos(a),v=Math.sin(a)
+    const {a,u,v}=direction(angle)
     const span=Math.max(.5,2**Math.ceil(Math.log2(seconds*speed))),length=366*speed*seconds/span
     const cx=337,cy=270,x=cx-183*u,y=cy+183*v,X=x+length*t*u,Y=y-length*t*v
     if(!p.diagram) p.at(x,y,-a,()=>{
@@ -144,9 +154,9 @@ const vector=rig({
     p.line(35,y,592,y,slate,2,[6,8])
     p.line(x,39,x,500,slate,2,[6,8])
     if(baseline) {
-      const a0=radians(baseline.angle),L0=366*baseline.speed*baseline.seconds*t/span
-      const x0=cx-183*Math.cos(a0),y0=cy+183*Math.sin(a0)
-      if(L0<=366)p.ghost([[x0,y0],[x0+L0*Math.cos(a0),y0-L0*Math.sin(a0)]])
+      const {u:u0,v:v0}=direction(baseline.angle),L0=366*baseline.speed*baseline.seconds*t/span
+      const x0=cx-183*u0,y0=cy+183*v0
+      if(L0<=366)p.ghost([[x0,y0],[x0+L0*u0,y0-L0*v0]])
     }
     if(Math.abs(X-x)>.1) p.line(x,y,X,y,mint,4)
     if(Math.abs(Y-y)>.1) p.line(X,y,X,Y,iris,4)
@@ -161,9 +171,9 @@ const vector=rig({
     p.arrow(59,111,114,111,'motion',3)
     p.text('E',137,111,light,26)
     p.value('EAST  /  x',653,96,mint,25,'left')
-    p.value(fmt(speed*u,3)+' m/s',653,145,ink,36,'left',275)
+    p.value(projectionText(speed*u)+' m/s',653,145,ink,36,'left',275)
     p.value('NORTH  /  y',653,224,iris,25,'left')
-    p.value(fmt(speed*v,3)+' m/s',653,273,ink,36,'left',275)
+    p.value(projectionText(speed*v)+' m/s',653,273,ink,36,'left',275)
     p.label('Speed',653,352,gold,25,'left')
     p.value(fmt(speed)+' m/s',653,401,ink,36,'left')
     p.label('Heading  '+fmt(angle)+'°',653,463,light,24,'left')

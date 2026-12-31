@@ -46,8 +46,14 @@ export default withDrive({
   practice:[
     num('At the slow limit a 600 mm field is scanned at 48 mm/s. Two ramps take 0.22 s each. Final file processing takes 4.8 s in series. Find the signed margin below the 18 s pass limit.','Timing margin','s',.26,.0001,'Subtract the whole serial duration from 18 s.',[
       t('Demand is 12.5 + 0.44 + 4.8 = 17.74 s. The margin is 0.26 s.')],'The result is a prediction for the stated combination.'),
-    num('An 80 µm X budget has distinct design bounds of 15, 12, 8, 18 and 10 µm. Reserve 6 µm for comparison uncertainty. Find the remaining allowance.','Unallocated margin','μm',11,.001,'Include the verification reserve once.',[
-      t('Design bounds sum to 63 µm. Subtracting another 6 leaves 11 µm.')],'Document any later use of this allowance.'),
+    {
+      ...num('An 80 µm X budget has distinct design bounds of 15, 12, 8, 18 and 10 µm. Reserve 6 µm for comparison uncertainty. Find the remaining allowance.','Unallocated margin','μm',11,0,'Include the verification reserve once.',[
+        t('Design bounds sum to 63 µm. Subtracting another 6 leaves 11 µm.')],'Document any later use of this allowance.'),
+      context:'length limit',limitFeedback:{
+        below:'This allocation leaves some of the 80 µm budget unassigned. Include the comparison reserve once.',
+        above:'Adding this much after the design contributions and comparison reserve exceeds the X limit.',
+      },
+    },
     num('At 52 mm/s and 0.45 ms exposure, how much positive margin remains below the 25 µm displacement ceiling?','Movement margin','μm',1.6,.001,'Multiply speed by exposure before subtracting.',[
       t('Travel is 23.4 µm, leaving 1.6 µm.')],'A longer integration time consumes this margin.'),
     decide('The X error analysis references the D1 mount. The parts list specifies a D2 mount with a different optical offset. How should the review close this row?',[

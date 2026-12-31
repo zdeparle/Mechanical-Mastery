@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { marks } from '../art/calculus-lens'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const dolly={duration:4,v1:.8,v2:.8,v3:.4,origin:0,window:0}
 const moved={...dolly,origin:3}
@@ -7,6 +8,7 @@ const first={...dolly,window:1}
 const last={...dolly,window:3}
 const loop={...dolly,v2:0,v3:-.8}
 const episode:Episode={
+  illustrations:marks,
   id:'02-01',title:'Two marks on a dolly track',poster:[0,.38],
   checks:[
     {set:dolly,expect:{first:0,last:2,width:4,average:.5}},
@@ -32,7 +34,7 @@ const episode:Episode={
     {
       title:'Use two readings',
       description:'The same carriage motion now starts at 3 m and ends at 5 m. The position curve moves upward by 3 m. The difference between its endpoints stays at two meters.',
-      shots:[sweep(0,'origin','last',0,3,dolly),pair(2,'average','Start at zero',dolly,'Start at 3 m',moved)],
+      shots:[detail(0,'registration',moved),pair(2,'average','Start at zero',dolly,'Start at 3 m',moved)],
       lines:[
         say('The final frame reads 5 m. Dividing that by 4 s would count extra travel.', 'The final frame reads five meters. Dividing that by four seconds would count extra travel.'),
         'Read the first frame too.',
@@ -47,7 +49,7 @@ const episode:Episode={
     {
       title:'A straight line through two points',
       description:'The straight line through the two endpoint positions has the same average slope as the entire curved trace. Its slope need not equal the local slope of the trace at either endpoint.',
-      shots:[trace(0,0,moved),trace(3,1,moved)],
+      shots:[detail(0,'straightedge',moved),trace(3,1,moved)],
       lines:[
         'Join the two endpoint marks with a straight line.',
         'The slope of that line represents the average rate of change.',
@@ -82,7 +84,7 @@ const episode:Episode={
     {
       title:'An average can hide a reversal',
       description:'A different command returns the dolly to its original position. The endpoint line is horizontal while the position curve rises and falls. Average velocity is zero despite actual travel.',
-      shots:[machine(0,loop),trace(2,0,loop),diagram(4,loop,1,1)],
+      shots:[machine(0,loop),detail(2,'odometer',loop),diagram(4,loop,1,1)],
       lines:[
         'Here’s a loop that brings the dolly back to its first mark.',
         'Join the endpoints again.',

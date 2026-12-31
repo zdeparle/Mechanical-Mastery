@@ -1,9 +1,11 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { signedAreas } from '../art/calculus-command'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const reversing={duration:4,v1:.8,v2:.8,v3:-.4}
 const forward={...reversing,v3:.4}
 const loop={...reversing,v2:0,v3:-.8}
 const episode:Episode={
+  illustrations:signedAreas,
   id:'02-03',title:'The area below zero',poster:[0,.76],
   checks:[
     {set:reversing,t:.5,expect:{time:2,displacement:1.2,distance:1.2}},
@@ -29,7 +31,7 @@ const episode:Episode={
     {
       title:'Build two seconds of travel',
       description:'The first velocity ramp rises from rest to 0.80 m/s in one second. Its triangular area contributes 0.40 m. The next second contributes a rectangle worth 0.80 m.',
-      shots:[diagram(0,reversing,0,.25),diagram(3,reversing,.25,.5)],
+      shots:[detail(0,'firstRamp',reversing),diagram(3,reversing,.25,.5)],
       lines:[
         'Read one second of the command at a time.',
         'The first second makes a triangle.',
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'Split the crossing',
       description:'Between two and three seconds the velocity changes linearly from +0.80 to −0.40 m/s. Zero occurs two thirds of the way through that interval, at about 2.67 s.',
-      shots:[trace(0,0,reversing,true),diagram(2,reversing,.5,2/3),diagram(4,reversing,2/3,.75)],
+      shots:[detail(0,'crossing',reversing),diagram(4,reversing,2/3,.75)],
       lines:[
         'The next ramp crosses zero between the programmed points.',
         say('Velocity falls from +0.80 to −0.40 m/s.', 'Velocity falls from positive zero point eight to negative zero point four meters per second.'),
@@ -56,7 +58,7 @@ const episode:Episode={
     {
       title:'The shortcut for signed area',
       description:'For a straight ramp, average the endpoint velocities and multiply by elapsed time. The final ramp starts at −0.40 m/s and ends at rest one second later.',
-      shots:[diagram(0,reversing,.5,.75),machine(3,reversing,.75,.75)],
+      shots:[detail(0,'balance',reversing),machine(3,reversing,.75,.75)],
       lines:[
         'For displacement alone there’s a shortcut.',
         'Average the signed velocities at the ends of each straight segment.',

@@ -17,6 +17,28 @@
 3. **Drawing.** Show the folio, Drawing / Film switch, short prediction question, shot inset and a large dotted drawing field. Start with no prediction. Connect a circular detail to the carriage wheel. A single position control scrubs the assembly. Keep the chapter, hint and step visible.
 4. **Film.** Keep the same header and show a wide, matched cinematic take with a label attached to the rail. Controls, elapsed time and captions remain available. Show the observed result before the explanation and offer a direct adjustment. Maintain the same camera parameters across the cut.
 
+## Building the opening plates
+
+The [roadster profile](media/covers/roadster-profile.ts) sets the wheel centres, suspension, shaft and body contours for the engraving and [Blender scene](media/covers/roadster.py). Align the hubs and contact patches before comparing smaller details. Each wheel carries 36 spokes. The chain has 86 links on 17 and 43 teeth. At the middle position of the slider, follow one line across the tank, then check the frame tube, seat and road. The divider never rescales either machine. At both ends leave the learner a control to come back. Test pointer, arrow keys, Home, End, reset, a missing plate and a 390 px viewport.
+
+The [returning cover](media/covers/rail-three-quarter.ts) uses a pen drawing of the same carriage, lens and stands as the lesson. The evening [harbour](media/covers/harbor.ts) is a separate painted backdrop. Keep the instrument, lens, skyline and controls on distinct layers. The saved position belongs to the lesson. The live slider beneath the shelf sets the opening measurement. Use descriptive text when the visitor has no saved work.
+
+The night render uses the 2K [Salt Rock Beach Dusk](https://polyhaven.com/a/salt_rock_beach_dusk) lighting probe under [CC0](https://polyhaven.com/license) for indirect light and reflections. The waterfront, lights and motorcycle are modelled in the scene. Put [the original HDR](https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/salt_rock_beach_dusk_2k.hdr) in `.cache/` for an art rebuild. The script verifies its SHA-256 digest before use. The web build uses the checked-in WebP plates. It needs neither Blender nor the probe.
+
+```sh
+node --import tsx media/covers/roadster-ink.ts
+blender -b --factory-startup --disable-autoexec --python-exit-code 17 \
+  --python media/covers/roadster.py -- --probe .cache/salt_rock_beach_dusk_2k.hdr \
+  --device METAL --resolution 3 --samples 165
+node --import tsx media/covers/rail-three-quarter.ts
+node --import tsx media/covers/harbor.ts
+node --import tsx media/covers/vignette-build.ts
+node --import tsx media/covers/responsive.ts
+node --import tsx media/covers/responsive.ts --check
+```
+
+The original render used Blender 5.0.0 Alpha, revision `35d3f3f028c9`. Select `--device CPU` on machines without Metal. Review the lighting again when changing renderer or hardware. The last command checks the responsive sizes against the existing source plates.
+
 ## Ink, type and motion
 
 - Paper #FAF7EF, ink #191A18, muted graphite #595B57, vermilion #EB4824 on the part under study. Use oxide #AC3019 for small accent copy or focus. Primary buttons use ink with ivory type. Reserve the saturated color for parts and marks. No lime.

@@ -48,8 +48,9 @@ export default withDrive({
       t('The on-time per second is 0.20 s, or 20%.')],'The remaining 80% need not be electrically idle.'),
     num('An initially equilibrated lump absorbs 6 W for 12 s. Heat capacity is 60 J/K and losses are neglected. Find the temperature rise.','Lossless rise','ΔK',1.2,.001,'Divide the absorbed energy by heat capacity.',[
       t('72 J divided by 60 J/K gives 1.2 K.')],'Use a temperature difference rather than an absolute temperature.'),
-    num('At a local peak speed of 55 mm/s, how long may an exposure last if the allowed travel is 25 µm? Give the limiting constant-speed duration.','Allowed duration','ms',.454545454545,.0001,'Divide allowed object-plane travel by speed.',[
-      t('25 µm divided by 55 mm/s gives about 0.45455 ms.')],'Round down if selecting a discrete setting near the limit.'),
+    num('At a constant 55 mm/s, how long does it take the head to travel 25 µm? Give a decimal approximation of this theoretical exposure limit.','Time to the travel limit','ms',.454545454545,.0001,'Divide allowed object-plane travel by speed.',[
+      t('At 55 µm per millisecond the exact limit is 25/55 = 5/11 ms, or about 0.45455 ms.'),
+      t('For a timer with 0.0001 ms increments, 0.4545 ms gives 24.9975 µm. The next setting, 0.4546 ms, gives 25.003 µm and exceeds the limit.')],'The decimal estimates the boundary. When choosing a timer setting, compare its travel with 25 µm before accepting it.'),
     decide('A large sensor averages the entire tray and reports a 0.4 K rise. A narrow strip passes under a bright lamp. What is missing for the local peak claim?',[
       ['Mean electrical input to the lamp during the pass.','An average electrical input does not say where or when the sheet absorbs energy.'],['A bound on peak temperature rise at each location.','The requirement applies locally throughout the cycle.'],['More digits in the reported mean tray temperature.','Extra precision cannot recover missing spatial information.']],1,'Consider two temperature fields with the same mean.',[
       t('With equal area weighting, a 4 K rise over 10% of the tray and no change elsewhere gives the same 0.4 K mean as uniform warming. Only the strip case exceeds 2 K.')],'Instrument placement is part of the verification model.')

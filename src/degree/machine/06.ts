@@ -71,7 +71,12 @@ export default {
         {text:'The transition is at 10/0.75 ≈ 13.33 kN. Force endpoints are 10 and 16 kN.'},
         {text:'The amplitude is 3000 N divided by 60 mm², or 50 MPa.'},
       ],check:'Mean stress is about 216.7 MPa. Adding the amplitude recovers 16 kN divided by area.'},
-    {kind:'number',label:'Shear capacity',unit:'kN',value:3.6,abs:0.005,slips:[
+    {kind:'number',label:'Shear capacity',unit:'kN',value:3.6,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:'This shear is below the limiting friction force on the single interface. Use the full residual compression.',
+        above:'This shear exceeds the available static friction after the axial load reduces the clamp.',
+      },
+      slips:[
         {value:4.8,feedback:'This is the initial threshold before applying the separating load.'},
       ],prompt:'Four bolts each retain 6 kN. A total centered axial separating load of 8 kN divides equally. Use C = 0.25 and one interface with μ = 0.20. Find the gross-slip threshold.',hint:'Apply the friction law to the residual normal force across the loaded plane.',
       solution:[

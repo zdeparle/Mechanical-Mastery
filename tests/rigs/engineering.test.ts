@@ -23,7 +23,12 @@ test('Motion • orthogonal components preserve magnitude through all quadrants'
   for(let angle=-180;angle<=180;angle+=5){
     const [x,y]=sorter.solve({angle,speed:1.3}).metrics
     near(Math.hypot(x.value,y.value),1.3)
-    if(angle===90)near(x.value,0)
+    if(Math.abs(angle)===90)assert.equal(x.value,0)
+    if(angle%180===0)assert.equal(y.value,0)
+    if(Math.abs(angle)===90||angle%180===0){
+      const s=sorter.solve({angle,speed:1.3}).plots[0].series[Math.abs(angle)===90?0:1]
+      assert.ok(s.points.every(([,d])=>d===0))
+    }
     if(Math.abs(angle)>90)assert.ok(x.value<0)
   }
 })

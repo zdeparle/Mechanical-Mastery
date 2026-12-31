@@ -1,4 +1,6 @@
-import { ask, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+
+import { coolingGap, coolingLaw, lastCoolingRate, oneTau, identifyFlow, poweredLimit } from '../art/cooldownCase'
 
 const first={h:20,fins:375,emissivity:0,power:0,ambient:20,start:80,duration:60,trace:0}
 const next={...first,duration:120}
@@ -8,6 +10,7 @@ const fit={...guess,h:24}
 const flat={...fit,start:20}
 const episode:Episode={
   id:'11-04',title:'The cooldown fingerprint',poster:[0,.41],
+  illustrations:{coolingGap,coolingLaw,oneTau,identifyFlow,poweredLimit},
   checks:[
     {set:first,t:0,expect:{T:80,air:60,tau:60,net:-60}},
     {set:first,expect:{T:42.07276647,net:-22.07276647,time:60}},
@@ -35,7 +38,7 @@ const episode:Episode={
     {
       title:'What drives the cooling?',
       description:'The graph extends to two minutes. A reference at 20 °C marks the air temperature. The vertical gap between the case temperature and the reference gets smaller.',
-      shots:[trace(0,0,next),machine(3,next,.5,1)],
+      shots:[detail(0,'coolingGap',next),machine(3,next,.5,1)],
       lines:[
         'Look at the gap between the two lines.',
         'That gap is the temperature difference driving convection.',
@@ -47,7 +50,7 @@ const episode:Episode={
     {
       title:'A rate that keeps changing',
       description:'The model treats the case as one uniform temperature. Its effective convecting area is 0.050 m². With h at 20 W/(m²·K), the case loses one watt for every kelvin above ambient.',
-      shots:[machine(0,first,0,0),machine(3,first,0,1)],
+      shots:[machine(0,first,0,0),detail(1,'coolingLaw',first),machine(5,first,1,1,lastCoolingRate(first))],
       lines:[
         'Treat the case as one temperature. For now, ignore radiation.',
         say('The fins and base give 0.050 m² of effective area.', 'The fins and base give five hundredths of a square meter of effective area.',.91),
@@ -60,7 +63,7 @@ const episode:Episode={
     {
       title:'One time constant',
       description:'Heat capacity divided by thermal conductance is 60 s. Every 60 s the excess above room temperature falls to about 37% of its previous value.',
-      shots:[machine(0,first),pair(2,'T','One minute',first,'Two minutes',next)],
+      shots:[detail(0,'oneTau',first),pair(4,'T','One minute',first,'Two minutes',next)],
       lines:[
         say('The case stores 60 J for each kelvin of temperature rise.', 'The case stores sixty joules for each kelvin of temperature rise.'),
         'Divide that heat capacity by the conductance.',
@@ -84,7 +87,7 @@ const episode:Episode={
     {
       title:'When the fit tells you nothing',
       description:'At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every coefficient predicts the same flat line. Returning to the initial conditions with 10 W input changes the eventual case temperature to 30 °C.',
-      shots:[sweep(0,'h','error',12,24,guess),machine(2,fit),sweep(3,'h','error',24,5,flat),machine(6,powered)],
+      shots:[sweep(0,'h','error',12,24,guess),machine(2,fit),detail(3,'identifyFlow',flat),detail(6,'poweredLimit',powered),machine(8,powered,1,1)],
       lines:[
         'Raise the coefficient and compare the error across the whole run.',
         say('Both curves coincide at 24 W/(m²·K).', 'Both curves coincide at twenty four watts per square meter per kelvin.'),

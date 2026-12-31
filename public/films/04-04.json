@@ -1,0 +1,282 @@
+{
+  "id": "04-04",
+  "title": "The edge of the stage",
+  "version": "2c461856b61f6c06",
+  "asset": "04-04-2c461856b61f6c06.mp4",
+  "duration": 144.042,
+  "poster": "/films/04-04.webp",
+  "captions": "/films/04-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Watch the left foot",
+      "description": "A rightward push acts two meters above the floor. The stage stands on two unanchored feet four meters apart. A lamp sits one meter inboard of the right foot."
+    },
+    {
+      "time": 31,
+      "title": "How much grip is available?",
+      "description": "The frame weighs 200 N and the lamp weighs 600 N. The feet share 800 N of normal force. Both have the same coefficient of static friction, 0.40."
+    },
+    {
+      "time": 55.875,
+      "title": "A pivot at the right foot",
+      "description": "For impending lift, the left normal is zero. About the right foot, the frame contributes 400 N·m and the lamp 600 N·m in the stabilizing direction. A push at two meters would need 500 N to balance those moments."
+    },
+    {
+      "time": 80.542,
+      "title": "Move the light to the edge",
+      "description": "The lamp can move directly above the right foot. This removes its stabilizing lever arm without reducing the total normal force. Only the frame weight then resists tipping about that foot."
+    },
+    {
+      "time": 96.125,
+      "title": "The order reverses",
+      "description": "With the lamp over the right foot, the lift threshold is 200 N. The slip threshold remains 320 N. The playback stops at first loss of static equilibrium."
+    },
+    {
+      "time": 112.458,
+      "title": "Find the changeover",
+      "description": "The slip limit is constant as the lamp moves. The lift threshold decreases along a straight line. Their crossing gives simultaneous onset in this model."
+    },
+    {
+      "time": 123.583,
+      "title": "A different push height",
+      "description": "The thresholds match at 3.60 m. Lowering the application height changes the moment from the push. At one meter above the floor even an edge lamp reaches sliding before lift."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.315,
+      "text": "Watch the left foot while the deck takes a sideways push."
+    },
+    {
+      "start": 3.555,
+      "end": 5.214,
+      "text": "The load on that foot falls."
+    },
+    {
+      "start": 5.454,
+      "end": 8.188,
+      "text": "On this stage the feet simply rest on the floor."
+    },
+    {
+      "start": 8.428,
+      "end": 11.244,
+      "text": "They can lose their grip, and either one can lift clear."
+    },
+    {
+      "start": 11.484,
+      "end": 15.926,
+      "text": "The frame weighs 200 N, centered between feet 4 m apart."
+    },
+    {
+      "start": 16.286,
+      "end": 19.886,
+      "text": "A 600 N lamp sits 1 m in from the right foot."
+    },
+    {
+      "start": 20.246,
+      "end": 25.303,
+      "text": "Push to the right at 2 m high. Static friction coefficient, 0.40."
+    },
+    {
+      "start": 25.663,
+      "end": 28.911,
+      "text": "As the push grows, which limit do you expect to reach first?"
+    },
+    {
+      "start": 31.35,
+      "end": 34.454,
+      "text": "Treat the whole braced frame as one rigid body."
+    },
+    {
+      "start": 34.694,
+      "end": 38.842,
+      "text": "Its weight is 200 N. The lamp adds 600 N."
+    },
+    {
+      "start": 39.202,
+      "end": 42.463,
+      "text": "The two upward forces must add to 800 N."
+    },
+    {
+      "start": 42.703,
+      "end": 46.692,
+      "text": "Both feet have a static friction coefficient of 0.40."
+    },
+    {
+      "start": 47.052,
+      "end": 50.643,
+      "text": "Their combined grip can oppose up to 320 N."
+    },
+    {
+      "start": 51.003,
+      "end": 55.127,
+      "text": "That’s the maximum. For a smaller push, friction only matches the push."
+    },
+    {
+      "start": 56.225,
+      "end": 59.515,
+      "text": "For tipping, imagine the left foot just losing contact."
+    },
+    {
+      "start": 59.755,
+      "end": 61.653,
+      "text": "Take moments about the right foot."
+    },
+    {
+      "start": 61.893,
+      "end": 65.843,
+      "text": "The frame weight acts 2 m away. The lamp is 1 m away."
+    },
+    {
+      "start": 66.203,
+      "end": 69.565,
+      "text": "Together they resist 1,000 N·m of turning."
+    },
+    {
+      "start": 69.805,
+      "end": 73.626,
+      "text": "A push 2 m up would need 500 N to match that."
+    },
+    {
+      "start": 73.986,
+      "end": 79.764,
+      "text": "Friction runs out first. At 320 N the left foot still carries 90 N."
+    },
+    {
+      "start": 80.892,
+      "end": 83.918,
+      "text": "Slide the lamp one meter to the right for the next test."
+    },
+    {
+      "start": 84.158,
+      "end": 88.281,
+      "text": "The weight stays the same. The stabilizing arm of the lamp vanishes."
+    },
+    {
+      "start": 88.641,
+      "end": 90.77,
+      "text": "What happens to the sliding threshold?"
+    },
+    {
+      "start": 91.27,
+      "end": 94.335,
+      "text": "Calculate the new push that would unload the left foot."
+    },
+    {
+      "start": 96.475,
+      "end": 100.277,
+      "text": "Only 400 N·m of stabilizing moment remain."
+    },
+    {
+      "start": 100.637,
+      "end": 103.053,
+      "text": "Now the foot lifts at 200 N."
+    },
+    {
+      "start": 103.293,
+      "end": 107.173,
+      "text": "The sliding limit stayed put. The order of the two events reversed."
+    },
+    {
+      "start": 107.533,
+      "end": 111.718,
+      "text": "The calculation stops there. It doesn’t tell us what happens during motion."
+    },
+    {
+      "start": 112.808,
+      "end": 115.419,
+      "text": "Plot the two thresholds against lamp position."
+    },
+    {
+      "start": 115.659,
+      "end": 119.053,
+      "text": "Follow the falling line to its crossing with the friction limit."
+    },
+    {
+      "start": 119.413,
+      "end": 121.505,
+      "text": "Can you make both limits occur together?"
+    },
+    {
+      "start": 123.933,
+      "end": 128.177,
+      "text": "At 3.60 m, both thresholds are 320 N."
+    },
+    {
+      "start": 128.537,
+      "end": 131.413,
+      "text": "Try the lamp at the edge again, this time pushing lower."
+    },
+    {
+      "start": 131.653,
+      "end": 135.782,
+      "text": "Which line on the graph moved? Explain it using the arm of the push."
+    },
+    {
+      "start": 136.142,
+      "end": 140.083,
+      "text": "Halving the push height doubles the lift threshold to 400 N."
+    },
+    {
+      "start": 140.443,
+      "end": 143.41,
+      "text": "Grip is unchanged, so sliding now comes first."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "04-04-predict-1",
+      "time": 30.38,
+      "resume": 31,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Will the stage slide first, or will the left foot lift while the right foot still grips?",
+      "preset": {
+        "position": 3,
+        "push": 100,
+        "mu": 0.4,
+        "height": 2,
+        "load": 600,
+        "prediction": 0
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "04-04-calculate-4",
+      "time": 95.505,
+      "resume": 96.125,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Move the lamp to 4 m. At what push will the first limit occur? Identify the limit too.",
+      "preset": {
+        "position": 3,
+        "push": 100,
+        "mu": 0.4,
+        "height": 2,
+        "load": 600,
+        "prediction": 0
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "04-04-design-6",
+      "time": 122.963,
+      "resume": 123.583,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Set the lamp position so both limits equal 320 N. Increase the commanded push to check.",
+      "preset": {
+        "position": 3,
+        "push": 100,
+        "mu": 0.4,
+        "height": 2,
+        "load": 600,
+        "prediction": 0
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

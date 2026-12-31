@@ -1,0 +1,239 @@
+{
+  "id": "09-03",
+  "title": "The price of moving the piston first",
+  "version": "830ab3565670eb86",
+  "asset": "09-03-830ab3565670eb86.mp4",
+  "duration": 134.75,
+  "poster": "/films/09-03.webp",
+  "captions": "/films/09-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Identical final readings",
+      "description": "A sealed piston reaches 450 K and 1.80 L by two routes from 300 K and 1.20 L. Each run uses the same 0.050 mol charge. The initial and final pressures happen to be equal."
+    },
+    {
+      "time": 21.292,
+      "title": "Heating against a stop",
+      "description": "At fixed volume the gas heats from 300 to 450 K. The pressure rises but the piston stays still. The internal energy change is nCᵥΔT with Cᵥ = 2.5R."
+    },
+    {
+      "time": 57.208,
+      "title": "An expansion at the higher temperature",
+      "description": "The piston now moves slowly at 450 K. Its volume grows by a factor of 1.5. Isothermal work is nRT ln 1.5, or 75.85 J, and requires the same heat input on this leg."
+    },
+    {
+      "time": 80.917,
+      "title": "Balance the whole journey",
+      "description": "For the sealed gas, ΔU = Q − W. Rearranging gives Q = ΔU + W. The first route requires 231.75 J of heat. Its final internal energy is 155.90 J above the starting value."
+    },
+    {
+      "time": 96.5,
+      "title": "Move while the gas is cooler",
+      "description": "Expanding at 300 K instead gives 50.57 J of work. Heating at fixed volume still adds 155.90 J of internal energy. The second route needs 206.46 J of heat in total."
+    },
+    {
+      "time": 116.917,
+      "title": "When the advantage changes sides",
+      "description": "If the volume ratio falls below one, the piston compresses the gas. Moving it at the hotter temperature requires more work input. At unity ratio the order has no effect."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.89,
+      "text": "I’ve hidden the heater reading on these two runs."
+    },
+    {
+      "start": 3.13,
+      "end": 6.644,
+      "text": "Check the final pressure. Check volume and temperature too."
+    },
+    {
+      "start": 7.004,
+      "end": 11.037,
+      "text": "All three readings match. We even started with the same sealed charge."
+    },
+    {
+      "start": 11.397,
+      "end": 15.939,
+      "text": "One run heats the gas before moving the piston. The other moves it first."
+    },
+    {
+      "start": 16.299,
+      "end": 19.209,
+      "text": "Would you expect the heater to supply the same energy?"
+    },
+    {
+      "start": 21.642,
+      "end": 24.48,
+      "text": "Hold the piston against a stop while we heat the gas."
+    },
+    {
+      "start": 24.72,
+      "end": 27.526,
+      "text": "The pressure rises. The piston goes nowhere."
+    },
+    {
+      "start": 27.766,
+      "end": 32.076,
+      "text": "That vertical line on the pressure plot has no width, so there’s no piston work."
+    },
+    {
+      "start": 32.436,
+      "end": 36.185,
+      "text": "All the heat entering the gas increases its internal energy."
+    },
+    {
+      "start": 36.545,
+      "end": 42.121,
+      "text": "Multiply the amount of gas by its constant volume heat capacity and temperature rise."
+    },
+    {
+      "start": 42.481,
+      "end": 45.456,
+      "text": "Here that gives about 156 joules."
+    },
+    {
+      "start": 45.696,
+      "end": 52.671,
+      "text": "We used 0.050 mol and a molar heat capacity of 2.5 times the gas constant."
+    },
+    {
+      "start": 53.031,
+      "end": 56.445,
+      "text": "The gas warmed from 300 to 450 K."
+    },
+    {
+      "start": 57.558,
+      "end": 62.169,
+      "text": "Keep the temperature at 450 kelvin while the volume grows by half."
+    },
+    {
+      "start": 62.529,
+      "end": 67.72,
+      "text": "For an ideal gas, internal energy depends only on temperature at fixed amount."
+    },
+    {
+      "start": 68.08,
+      "end": 71.208,
+      "text": "Heat entering during this leg replaces the work leaving."
+    },
+    {
+      "start": 71.448,
+      "end": 76.406,
+      "text": "The area under the expansion curve gives another 75.85 joules."
+    },
+    {
+      "start": 76.766,
+      "end": 78.851,
+      "text": "How much heat went in over both legs?"
+    },
+    {
+      "start": 81.267,
+      "end": 83.886,
+      "text": "Write the first law from the gas’s point of view."
+    },
+    {
+      "start": 84.126,
+      "end": 87.629,
+      "text": "Heat in minus work out equals the rise in stored energy."
+    },
+    {
+      "start": 87.869,
+      "end": 91.473,
+      "text": "Add the work back to the stored energy change to find heat input."
+    },
+    {
+      "start": 91.833,
+      "end": 95.755,
+      "text": "We supplied about 231.75 joules."
+    },
+    {
+      "start": 96.85,
+      "end": 100.288,
+      "text": "Swap the order. Move the piston while the gas is cooler."
+    },
+    {
+      "start": 100.528,
+      "end": 103.774,
+      "text": "At each volume, the lower temperature gives lower pressure."
+    },
+    {
+      "start": 104.134,
+      "end": 106.245,
+      "text": "That smaller area means less work."
+    },
+    {
+      "start": 106.485,
+      "end": 110.216,
+      "text": "The temperature rise still costs the same amount of stored energy."
+    },
+    {
+      "start": 110.576,
+      "end": 113.502,
+      "text": "The second route saves about 25 joules of heat."
+    },
+    {
+      "start": 113.742,
+      "end": 116.284,
+      "text": "Exactly that much less work comes out."
+    },
+    {
+      "start": 117.267,
+      "end": 119.283,
+      "text": "Try ending at a smaller volume."
+    },
+    {
+      "start": 119.523,
+      "end": 123.238,
+      "text": "Higher pressure now means the surroundings do more work on the gas."
+    },
+    {
+      "start": 123.598,
+      "end": 126.868,
+      "text": "Heating first can reduce the heat we need to supply."
+    },
+    {
+      "start": 127.108,
+      "end": 130.267,
+      "text": "The endpoint tells us the change in internal energy."
+    },
+    {
+      "start": 130.507,
+      "end": 133.999,
+      "text": "We need the route to divide the transfer between heat and work."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "09-03-predict-1",
+      "time": 20.672,
+      "resume": 21.292,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Both routes connect identical states. Must the heat added be equal? What else crosses the boundary?",
+      "preset": {
+        "order": 1,
+        "temperature": 450,
+        "ratio": 1.5
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "09-03-calculate-3",
+      "time": 80.297,
+      "resume": 80.917,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Heat into the gas and work by the gas count positive. Combine a 155.90 J energy rise with 75.85 J of work.",
+      "preset": {
+        "order": 0,
+        "temperature": 450,
+        "ratio": 1.5
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

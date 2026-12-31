@@ -1,0 +1,290 @@
+{
+  "id": "07-04",
+  "title": "A second command to quiet the corner",
+  "version": "20954b210937d5a2",
+  "asset": "07-04-20954b210937d5a2.mp4",
+  "duration": 148.833,
+  "poster": "/films/07-04.webp",
+  "captions": "/films/07-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The second nudge",
+      "description": "A heavier 0.30 kg head rings after a sudden 0.40 mm change in commanded position. The visible ripple represents sideways displacement at a fixed print speed."
+    },
+    {
+      "time": 14.375,
+      "title": "Let the first swing do the moving",
+      "description": "The first command moves the equilibrium position partway. The head passes it and momentarily stops at its first overshoot. The next command can place the new equilibrium at that turning point."
+    },
+    {
+      "time": 33.542,
+      "title": "Set the delay",
+      "description": "The damped frequency for this head is about 82.17 Hz. The period is the time per cycle. The programmable delay uses 0.01 ms steps."
+    },
+    {
+      "time": 47.125,
+      "title": "The small adjustment that matters",
+      "description": "Two equal steps 6.08 ms apart leave about 0.0122 mm of residual vibration. Damping has weakened the first swing. Putting about 51.57% of the move first leaves a bound below 0.0005 mm."
+    },
+    {
+      "time": 70.125,
+      "title": "A different test for the same filter",
+      "description": "A separate periodic force command has 2 N amplitude and 82 Hz frequency. Unfiltered, the steady amplitude is 0.622 mm. The compensated pair gives 0.0197 mm. The equal pair gives 0.00282 mm."
+    },
+    {
+      "time": 100.208,
+      "title": "Read the wall again",
+      "description": "The compensated command takes 86.08 ms instead of 80 ms. Changing to a 0.24 kg head at the old delay raises the residual bound to 0.0706 mm. A new delay is required."
+    },
+    {
+      "time": 120.292,
+      "title": "A fresh delay for the new head",
+      "description": "The new half-period rounds to 5.44 ms. The residual bound falls to 0.00028 mm while the 82 Hz steady amplitude rises to 0.0207 mm. Both fit the specified limits."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.589,
+      "text": "Turn the printed corner back into the light."
+    },
+    {
+      "start": 2.829,
+      "end": 5.432,
+      "text": "The heavier nozzle still leaves a row of ripples."
+    },
+    {
+      "start": 5.672,
+      "end": 9.248,
+      "text": "Instead of asking the head to move all at once, we can ask twice."
+    },
+    {
+      "start": 9.608,
+      "end": 12.294,
+      "text": "When would the second command quiet the first swing?"
+    },
+    {
+      "start": 14.725,
+      "end": 18.151,
+      "text": "Picture the new commanded position as the center of a spring."
+    },
+    {
+      "start": 18.511,
+      "end": 22.799,
+      "text": "Move that center partway. The head accelerates, passes it and overshoots."
+    },
+    {
+      "start": 23.159,
+      "end": 26.539,
+      "text": "Half a cycle later the head pauses at the top of its swing."
+    },
+    {
+      "start": 26.899,
+      "end": 28.788,
+      "text": "Move the spring center right there."
+    },
+    {
+      "start": 29.028,
+      "end": 32.779,
+      "text": "With zero speed and zero spring force, the head can stay still."
+    },
+    {
+      "start": 33.892,
+      "end": 36.857,
+      "text": "This head rings at 82.17 hertz."
+    },
+    {
+      "start": 37.097,
+      "end": 39.655,
+      "text": "Take the reciprocal for the period in seconds."
+    },
+    {
+      "start": 39.895,
+      "end": 42.509,
+      "text": "Halve the result and convert it to milliseconds."
+    },
+    {
+      "start": 42.749,
+      "end": 45.052,
+      "text": "What delay would you enter on the controller?"
+    },
+    {
+      "start": 47.475,
+      "end": 50.678,
+      "text": "The nearest delay is 6.08 milliseconds."
+    },
+    {
+      "start": 50.918,
+      "end": 55.348,
+      "text": "Equal steps leave a little vibration because the first swing loses energy."
+    },
+    {
+      "start": 55.708,
+      "end": 59.32,
+      "text": "Make the first step slightly larger and the second slightly smaller."
+    },
+    {
+      "start": 59.68,
+      "end": 62.254,
+      "text": "Together they must still give the full displacement."
+    },
+    {
+      "start": 62.494,
+      "end": 66.015,
+      "text": "Here about 51.6% goes into the first step."
+    },
+    {
+      "start": 66.375,
+      "end": 69.489,
+      "text": "That nearly erases the ripple in our single-mode model."
+    },
+    {
+      "start": 70.475,
+      "end": 74.67,
+      "text": "Now run a separate test. Command a force that repeats near resonance."
+    },
+    {
+      "start": 75.03,
+      "end": 77.743,
+      "text": "Each cycle can add energy in step with the head."
+    },
+    {
+      "start": 77.983,
+      "end": 83.487,
+      "text": "At 82 hertz the steady motion exceeds 0.60 mm in amplitude."
+    },
+    {
+      "start": 83.847,
+      "end": 87.094,
+      "text": "Delayed copies of this repeating force nearly cancel."
+    },
+    {
+      "start": 87.334,
+      "end": 90.953,
+      "text": "Here the equal split actually gives the smaller steady response."
+    },
+    {
+      "start": 91.313,
+      "end": 95.438,
+      "text": "Which split would you choose if both corner error and steady shaking mattered?"
+    },
+    {
+      "start": 95.938,
+      "end": 99.434,
+      "text": "We’d need separate limits on both readings to make that choice."
+    },
+    {
+      "start": 100.558,
+      "end": 103.524,
+      "text": "Under the same light, the tuned corner is much quieter."
+    },
+    {
+      "start": 103.764,
+      "end": 107.421,
+      "text": "We paid for it by adding the delay to our original command time."
+    },
+    {
+      "start": 107.781,
+      "end": 111.603,
+      "text": "Fit a lighter head. Its period changes and the ripples return."
+    },
+    {
+      "start": 111.963,
+      "end": 114.557,
+      "text": "Check the new period before adjusting the delay."
+    },
+    {
+      "start": 114.797,
+      "end": 118.208,
+      "text": "Can you quiet the corner and still meet a limit on steady motion?"
+    },
+    {
+      "start": 120.642,
+      "end": 124.406,
+      "text": "Our new half period rounds to 5.44 milliseconds."
+    },
+    {
+      "start": 124.766,
+      "end": 126.875,
+      "text": "That brings the corner error back down."
+    },
+    {
+      "start": 127.115,
+      "end": 130.188,
+      "text": "The steady motion increases, but it still fits the limit."
+    },
+    {
+      "start": 130.428,
+      "end": 139.998,
+      "text": "Here the corner bound is 0.00028 mm and the steady amplitude is 0.0207 mm."
+    },
+    {
+      "start": 140.358,
+      "end": 143.497,
+      "text": "A second vibration mode could spoil the cancellation."
+    },
+    {
+      "start": 143.737,
+      "end": 148.081,
+      "text": "And a shake coming from the table bypasses our command filter entirely."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "07-04-predict-1",
+      "time": 13.755,
+      "resume": 14.375,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Would you space two smaller steps a half cycle or a full cycle apart to cancel the ringing?",
+      "preset": {
+        "profile": 0,
+        "delay": 5,
+        "frequency": 82,
+        "force": 2,
+        "mass": 0.3,
+        "stiffness": 80,
+        "damping": 0.02
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "07-04-calculate-3",
+      "time": 46.505,
+      "resume": 47.125,
+      "fraction": 0.3,
+      "kind": "calculate",
+      "prompt": "Find the half-period delay to the nearest 0.01 ms. Try it with two equal steps.",
+      "preset": {
+        "profile": 0,
+        "delay": 5,
+        "frequency": 82,
+        "force": 2,
+        "mass": 0.3,
+        "stiffness": 80,
+        "damping": 0.02
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "07-04-design-6",
+      "time": 119.672,
+      "resume": 120.292,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Retune the delay for 0.24 kg. Keep the corner residual below 0.001 mm and the steady amplitude below 0.025 mm.",
+      "preset": {
+        "profile": 2,
+        "delay": 6.08,
+        "frequency": 82,
+        "force": 2,
+        "mass": 0.24,
+        "stiffness": 80,
+        "damping": 0.02
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

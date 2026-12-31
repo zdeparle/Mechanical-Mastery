@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { repeatedCuts } from '../art/film-transmission'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const tight={torque:20,scatter:0,fraction:.2,minimum:1,maximum:11}
 const spread={...tight,scatter:20}
@@ -6,6 +7,7 @@ const candidate={...spread,torque:22}
 const higher={...spread,torque:28}
 const loose={...spread,torque:14}
 const episode:Episode={
+  illustrations:repeatedCuts,
   id:'08-04',title:'A joint at the two ends of the wrench range',poster:[0,.6],
   checks:[
     {set:tight,expect:{clamp:1.2,amplitude:1000/58,mean:11200/58,index:12/29}},
@@ -41,7 +43,7 @@ const episode:Episode={
     {
       title:'Split the range in half',
       description:'The midpoint force is 11.2 kN. The alternating force is half the range. Both act on the same effective tensile area of 58 mm².',
-      shots:[trace(0,0,tight,false,[0]),diagram(2,tight,0,.5)],
+      shots:[detail(0,'range',tight),diagram(2,tight,0,.5)],
       lines:[
         'The midpoint tells us the mean tension.',
         'The distance from the midpoint to either extreme gives the amplitude.',
@@ -52,7 +54,7 @@ const episode:Episode={
     {
       title:'Two terms in a fatigue screen',
       description:'The amplitude is 17.24 MPa and the mean is 193.10 MPa. The example uses an endurance strength of 100 MPa and an ultimate strength of 800 MPa. The modified Goodman index is 0.414.',
-      shots:[diagram(0,tight),trace(3,0,tight,false,[0])],
+      shots:[diagram(0,tight),detail(1,'screen',tight),trace(5,0,tight,false,[0])],
       lines:[
         say('The amplitude is about 17 MPa. The mean is about 193.', 'The amplitude is about seventeen megapascals. The mean is about a hundred and ninety three.'),
         'In a modified Goodman check, divide amplitude by endurance strength.',
@@ -66,7 +68,7 @@ const episode:Episode={
     {
       title:'A loss of contact at one extreme',
       description:'A ±20% spread in the nut factor puts the lowest preload near 8.33 kN. At the top of the cycle the members could lose 8.80 kN of clamp, so this joint opens.',
-      shots:[trace(0,1,spread),machine(2,spread,0,.5),diagram(4,spread,.5,.5)],
+      shots:[detail(0,'unload',spread),machine(2,spread,0,.5),diagram(4,spread,.5,.5,'This exercise   /   clamp ≥ 0.30 kN   /   U < 0.50')],
       lines:[
         'Allow a twenty percent spread in the nut factor.',
         'At the lowest preload, the joint opens briefly near the top of the cycle.',
@@ -83,7 +85,7 @@ const episode:Episode={
         say('At 22 N·m, our weakest joint keeps a little clamping force.', 'At twenty two newton meters, our weakest joint keeps a little clamping force.'),
         'The strongest tightening gives the largest index, just under our limit.',
         'More torque pushes the mean too high for this exercise.',
-        'Go far enough the other way and separation makes the alternating stress jump.',
+        'At low torque the faces separate and the stress swing grows as preload falls.',
         'Now the weakest tightening governs both checks.',
         'This screen cannot tell us how many cycles a threaded bolt will survive.',
         'A real assessment also needs thread geometry and the loading history.',

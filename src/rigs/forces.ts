@@ -1,4 +1,5 @@
-import { control, eq, eventGrid, fmt, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { bodyPlate, brakePlate, energyPlate, pulsePlate } from './forces-plate'
+import { control, eq, eventGrid, fmt, rig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import { choiceIndex, gravity, nonnegative, positive, radians, range, transitionGap } from './physics'
 import type { Point, Values } from './types'
 
@@ -37,8 +38,10 @@ export function sledBoundary(v:Values,loadFraction=1) {
   const sumY=transitionGap(forces.reduce((s,[,,y])=>s+y,0),0,m*gravity)
   return {cableX,cableY,normal,acceleration,mount,bodyMass,forces,sumX,sumY}
 }
-const boundary=measurementRig({
-  id:'03-01',title:'Where the mount force goes',
+const boundary=rig({
+  id:'03-01',assembly:true,
+  paint:(p,v,t,{baseline})=>bodyPlate(p,v,t,sledBoundary(v,t),baseline?.boundary===v.boundary?sledBoundary(baseline,t):undefined),
+  title:'Where the mount force goes',
   question:'Pull the cart to the right. Does the cable pull directly on the instrument?',
   instruction:'Isolate the loaded sled, then the instrument alone. Compare the horizontal force sums and the accelerations. Finally isolate the sled without the instrument.',
   controls:[select('boundary','Isolate','Loaded sled','Instrument only','Sled without instrument'),control('pull','Cable tension','N',0,60,1),control('angle','Cable above horizontal','°',-30,60,1),control('drag','Floor resistance','N',0,25,1),mass],
@@ -75,8 +78,14 @@ export function constantStop(mass:number,speed:number,brake:number,seconds:numbe
   const x=(v+final)*u/2
   return {decel,stop,stopped,x,final,acceleration:stopped?0:-decel,stroke:v*stop/2}
 }
-const braking=measurementRig({
-  id:'03-02',title:'A brake that lets go',
+function brakeFrame(v:Values,t:number){
+  const time=t*v.record
+  return {...constantStop(v.mass,v.speed,v.brake,time),time,v}
+}
+const braking=rig({
+  id:'03-02',assembly:true,
+  paint:(p,v,t,{baseline})=>brakePlate(p,brakeFrame(v,t),baseline?brakeFrame(baseline,t):undefined),
+  title:'A brake that lets go',
   question:'The brake applies the same force to a heavier sled. Does the time to rest change?',
   instruction:'Take the loaded mass from 12 to 24 kg while the brake setting stays fixed. Compare time to rest and stopping distance.',
   controls:[mass,control('brake','Brake force','N',10,120,1),speed,control('record','Observation time','s',.5,10,.1)],
@@ -124,8 +133,14 @@ export function brakeWork(mass:number,speed:number,stroke:number,u:number) {
   const kinetic=mass*z.final**2/2
   return {E0,F,duration,kinetic,work:-F*z.x,power:-F*z.final,peak:F*speed,mean:E0/duration,x:z.x}
 }
-const work=measurementRig({
-  id:'03-03',title:'Where the kinetic energy goes',
+function energyFrame(v:Values,t:number){
+  const q=brakeWork(v.mass,v.speed,v.stroke,t)
+  return {...q,v,time:t*q.duration}
+}
+const work=rig({
+  id:'03-03',assembly:true,
+  paint:(p,v,t,{baseline})=>energyPlate(p,energyFrame(v,t),baseline?energyFrame(baseline,t):undefined),
+  title:'Where the kinetic energy goes',
   question:'Give the brake twice as much track. Will it need to absorb less energy?',
   instruction:'Increase stopping stroke from 0.80 to 1.60 m. At the end compare energy absorbed and peak absorption for the two stops.',
   controls:[control('stroke','Stopping stroke','m',.2,2,.05),speed,mass],
@@ -179,8 +194,13 @@ export function stopPulse(v:Values,u=1) {
     velocity:v.speed*(1-s.area),x:v.speed*v.duration*s.travel,
     stroke:v.speed*v.duration*pulse(v.profile,1).travel}
 }
-const impulse=measurementRig({
-  id:'03-04',title:'A fragile load at the stop',
+function pulseFrame(v:Values,t:number){
+  return {...stopPulse(v,t),v,time:t*v.duration,forceAt:(u:number)=>stopPulse(v,u).force}
+}
+const impulse=rig({
+  id:'03-04',assembly:true,
+  paint:(p,v,t,{baseline})=>pulsePlate(p,pulseFrame(v,t),baseline?pulseFrame(baseline,t):undefined),
+  title:'A fragile load at the stop',
   question:'The average force is within the instrument limit. Can the force peak still ruin the stop?',
   instruction:'Choose a triangle, then a half sine. Compare peak and mean forces. Try the front-loaded ramp and check how much track it uses.',
   controls:[select('profile','Force history','Constant','Triangle','Half sine','Front-loaded ramp'),control('duration','Stopping time','s',.1,1.5,.01),mass,speed],

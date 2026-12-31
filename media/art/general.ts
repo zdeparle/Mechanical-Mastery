@@ -1,9 +1,9 @@
-import type { Metric, Plot, Point, Rig, Series, Values } from '../../src/rigs/types'
+import type { Metric, Plot, Point, Rig, Values } from '../../src/rigs/types'
 import type { Episode, Shot, Timeline } from '../storyboard'
 import type { DrawFrame } from './canvas'
 import {
   type Pen, colors as C, W, H, field, header, mix, smooth, phase, sat,
-  box, shape, path, dot, label, opacity, withState, viewport, gradient, value
+  box, shape, path, dot, label, opacity, withState, viewport, value
 } from './pen'
 
 const tones = [C.warm,C.teal,C.violet,C.gold,C.ink,C.grey]
@@ -44,9 +44,36 @@ export function checkClaims(episode:Episode,rig:Rig){
       for(const k of Object.keys(a)){
         if(a[k]!==b[k])throw Error(episode.id+' checkpoint does not preserve '+k)
       }
-      if(!scene.shots.some(s=>s.cut.type===scene.decision?.camera))throw Error('A checkpoint must stop on a live rig')
+      // These two section views draw the live rail without its already solved
+      // shear and moment plots. Keep the regular view and input checks intact.
+      const camera=scene.decision.camera
+      const live=scene.shots.some(({cut,set})=>{
+        if(cut.type===camera)return true
+        if(episode.id!=='06-01'||cut.type!=='detail')return false
+        const masked=camera==='machine'&&cut.name==='cutBeforeWheel'&&scene===episode.scenes[0]||
+          camera==='diagram'&&cut.name==='leftOfWheel'&&scene!==episode.scenes[0]
+        if(!masked)return false
+        const actual=rig.normalize(set??{})
+        return Object.keys(a).every(k=>actual[k]===a[k])
+      })
+      if(!live)throw Error('A checkpoint must stop on a live rig')
     }
   }
+}
+
+/** Name the physical measurement on screen even when the lab's narrow
+ * instrument panel uses a shorter label. Keep the solver's units. */
+function quantity(m:Metric){
+  const names:Record<string,string>={
+    'Source':'Source temperature','Net outward':'Net heat flow out',
+    'Cooler A':'Flow through cooler A','Flow A':'Flow through hose A',
+    'Each rafter':'Force in each rafter','Tie':'Force in the tie',
+    'Pin A':'Vertical reaction at A','Horizontal sum':'Net horizontal force',
+    'Centroidal I':'Second moment about the centroidal axis',
+    'Peak absorption':'Peak power absorbed','Peak magnitude':'Peak force',
+    'Angular lag':'Angle of twist'
+  }
+  return names[m.label]??m.label
 }
 
 /** A thin lower edge leaves room for the selected caption track on wide and narrow screens. */
@@ -66,18 +93,18 @@ function split(c:Pen,rig:Rig,shot:Shot,p:number){
   field(c)
   const a=shot.set??{},b=shot.alternate??{}
   const m0=result(rig,a,cut.metric),m1=result(rig,b,cut.metric)
-  const baseValue=m0.label===m1.label?m0.label:'Compare the readings'
-  header(c,'Model comparison', baseValue)
+  const baseValue=m0.label===m1.label?quantity(m0):'Compare the readings'
+  header(c,rig.title,baseValue)
   const t=phase(p,.02,.76)
   for (let i=0; i<2; i++){
     const x=54+i*601, w=571, v=i?b:a
-    label(c,i?cut.b:cut.a,x,196,31,i?C.warm:C.grey,'left','mono',w)
+    label(c,i?cut.b:cut.a,x,190,34,i?C.warm:C.grey,'left','mono',w)
     viewport(c,x,238,w,w*9/16,()=>{
       rig.draw(c,w,w*9/16,v,t,{view:cut.view??'machine'})
     },12)
     path(c,[[x,560],[x+w,560]],C.rule,2)
     const m=result(rig,v,cut.metric,t)
-    label(c,fmt(m),x,597,41,i?C.warm:C.ink,'left','display',w)
+    label(c,fmt(m),x,595,46,i?C.warm:C.ink,'left','mono',w)
   }
 }
 
@@ -102,7 +129,7 @@ function progressive(points:Point[],t:number){
 
 /** Respect nonmonotonic p–V loops, vertical shear jumps and signed ordinates.
  * The tracer follows sample order. It is not a second time axis. */
-export function graph(c:Pen,plot:Plot,p:number,area=false){
+export function graph(c:Pen,plot:Plot,p:number,area=false,subject='Measured relationship'){
   field(c)
   const {series,xLabel,xUnit,yLabel,yUnit}=plot
   if(series.length>4)throw Error('Pick at most four traces for phone legibility')
@@ -112,7 +139,7 @@ export function graph(c:Pen,plot:Plot,p:number,area=false){
   const Y=(v:number)=>mix(bottom,top,(v-y0)/(y1-y0))
   const xy=([x,y]:Point):Point=>[X(x),Y(y)]
   const readout=(n:number,span:number)=>value(n,Math.min(5,Math.max(1,Math.ceil(-Math.log10(span))+2)))
-  header(c,'Model trace',plot.title)
+  header(c,subject,plot.title)
   label(c,u(yLabel,yUnit),l,174,27,C.grey,'left','mono',r-l)
   label(c,u(xLabel,xUnit),(l+r)/2,598,28,C.grey,'center','mono',r-l)
   for(let n=0;n<=4;n++){
@@ -155,7 +182,7 @@ function changing(c:Pen,rig:Rig,shot:Shot,p:number) {
   const m=result(rig,v,metric)
   const entryValue=value(amount,entry.step<.01?4:2)
   field(c)
-  header(c,'Parameter study',m.label)
+  header(c,rig.title,quantity(m))
   viewport(c,46,176,732,412,()=>rig.draw(c,732,412,v,1,{view:'machine'}),13)
   const x=813
   label(c,entry.label,x,239,30,C.grey,'left','text',403)
@@ -193,7 +220,7 @@ export function compose(e:Episode,timeline:Timeline,rig:Rig):{draw:DrawFrame} {
         const plot=rig.solve(v).plots[cut.plot]
         if(!plot)throw Error('Missing plot in '+e.id)
         const series=cut.series?.map(i=>plot.series[i])??plot.series
-        graph(c,{...plot,series},phase(p,.03,.83),cut.area);break
+        graph(c,{...plot,series},phase(p,.03,.83),cut.area,rig.title);break
       }
       case 'sweep':changing(c,rig,s,p);break
       case 'detail':withState(c,()=>e.illustrations![cut.name](c,p,rig,v));break

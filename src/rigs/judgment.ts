@@ -1,5 +1,7 @@
 import { choiceIndex, finite, fitLimits, nonnegative, positive, range, transitionGap } from './physics'
-import { control, count, eq, eventGrid, fmt, lerp, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { control, count, eq, eventGrid, fmt, lerp, rig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { drawFit, drawStack } from './judgment-inspection'
+import { drawBudget, drawTrial } from './judgment-production'
 import type { Point,Values } from './types'
 
 export { fitLimits } from './physics'
@@ -18,7 +20,17 @@ const gapConvention='Clearance is the full opening minus the outside width, befo
 const nominalSlot=40*mm,slotTol=.02*mm
 const toMM=(m:number)=>m/mm
 
-const fit=measurementRig({
+function fitState(v:Values,t:number){
+  const T=lerp(20,v.temperature,t)
+  const at=(u:number)=>fitLimits(v.slot*mm,v.slotTol*mm,v.width*mm,v.tolerance*mm,u)
+  const z=at(T),limits=[at(20),at(v.temperature)]
+  const extent=Math.max(...limits.flatMap(q=>[Math.abs(q.min),Math.abs(q.max)]))
+  return {...z,T,s:z.opening*v.slotTol/v.slot,d:z.width*v.tolerance/v.width,extent}
+}
+
+const fit=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>drawFit(p,fitState(v,t),baseline&&fitState(baseline,t)),
   id:'12-01',title:'A slide that binds after warm-up',
   question:'The printed carriage is narrower than the slot on the drawing. Does every allowed carriage fit?',
   instruction:'Reduce printed width from 39.95 to 39.85 mm. Compare the tightest and loosest gaps. How much play comes with the extra clearance?',
@@ -61,7 +73,9 @@ export function toleranceStack(v:Values,t=1){
   return {nominal,min,max,corrected,lower,upper,part:classify(lower,upper),lot:classify(min,max),consistent,
     sample:lerp(min,max,range(t))}
 }
-const stack=measurementRig({
+const stack=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>drawStack(p,v,toleranceStack(v,t),t,baseline&&toleranceStack(baseline,t),baseline),
   id:'12-02',title:'The one slide on the bench',
   question:'A gauge reads 0.12 mm against a 0.10 mm minimum. Is this slide ready for acceptance?',
   instruction:'Change the indicated gap from 0.12 to 0.14 mm. Compare the corrected reading and its lower bound with the 0.10 mm minimum.',
@@ -140,7 +154,9 @@ function printFeedback(v:Values,t:number,need:number,margin:number,badGap:boolea
     ` At this shrinkage, the slider settings from ${left} to ${right} mm meet both limits.`)
 }
 
-const fabrication=measurementRig({
+const fabrication=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>drawBudget(p,v,printBudget(v,t),t,baseline&&printBudget(baseline,t)),
   id:'12-03',title:'Room for four perimeter paths',
   question:'The outside width fits the frame. Can the printer still leave four paths beside the electronics pocket?',
   instruction:'Reduce the finished path pitch from 0.45 to 0.40 mm. Compare minimum wall, required wall and the new margin.',
@@ -222,7 +238,9 @@ export function carriageTrial(v:Values,t=1) {
   const wide={min:Math.min(cold.min,trialHot.min),max:Math.max(cold.max,trialHot.max)}
   return {evidence,min,max,cold,hot,current,at,wall,wide}
 }
-const validation=measurementRig({
+const validation=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>drawTrial(p,v,carriageTrial(v,t),baseline&&carriageTrial(baseline,t)),
   id:'12-04',title:'A simulator that predicts more room',
   question:'The model says the gap grows with heat. The comparison fixture loses clearance. Which input would you audit first?',
   instruction:'Switch from the frame coefficient for both parts to separate coefficients. Read the largest fixture residual and the smallest service gap. Do they tell the same story?',

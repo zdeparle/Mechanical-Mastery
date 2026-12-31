@@ -1,0 +1,243 @@
+{
+  "id": "12-01",
+  "title": "The slide that catches after warm-up",
+  "version": "83ad3cf7727bfd1e",
+  "asset": "12-01-83ad3cf7727bfd1e.mp4",
+  "duration": 134.083,
+  "poster": "/films/12-01.webp",
+  "captions": "/films/12-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The carriage sticks",
+      "description": "A printed tongue slides inside a machined slot. The nominal slot is 40.00 mm wide and the tongue is 39.95 mm. Those dimensions refer to 20 °C."
+    },
+    {
+      "time": 13,
+      "title": "Start with a whole gap",
+      "description": "Full clearance is the opening minus the width that enters it. At nominal size the total gap is 0.05 mm. A centered tongue would leave half that amount on each side."
+    },
+    {
+      "time": 29.792,
+      "title": "Try the worst pair",
+      "description": "The slot can differ from nominal by 0.02 mm either way. The printed width can differ by 0.08 mm. To minimize clearance, use the smallest opening and the widest tongue."
+    },
+    {
+      "time": 48.708,
+      "title": "A negative gap",
+      "description": "The tightest pair has a 39.98 mm opening and a 40.03 mm tongue. The gap is −0.05 mm. The loosest pair has +0.15 mm. The range crosses zero."
+    },
+    {
+      "time": 77,
+      "title": "The opening grows too",
+      "description": "For a 40 K rise, the nominal slot expands by 0.0368 mm at 23 µm/(m·K). The nominal tongue expands by 0.12784 mm at 80 µm/(m·K). The nominal gap becomes −0.04104 mm."
+    },
+    {
+      "time": 110.417,
+      "title": "Leave a margin for the hot end",
+      "description": "Reducing the nominal printed width to 39.80 mm gives 0.10 mm minimum clearance at 20 °C. At 60 °C that minimum falls to 0.00917 mm. The screen excludes form and alignment errors."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.837,
+      "text": "A sample carriage glides along its guide on a cool bench."
+    },
+    {
+      "start": 4.077,
+      "end": 6.483,
+      "text": "Warm the assembly and it begins to catch."
+    },
+    {
+      "start": 6.723,
+      "end": 8.767,
+      "text": "Both parts grow when they get warmer."
+    },
+    {
+      "start": 9.007,
+      "end": 10.921,
+      "text": "Why would the space between them shrink?"
+    },
+    {
+      "start": 13.35,
+      "end": 16.51,
+      "text": "First find the space available at the drawing temperature."
+    },
+    {
+      "start": 16.87,
+      "end": 20.59,
+      "text": "Subtract 39.95 mm from 40."
+    },
+    {
+      "start": 20.95,
+      "end": 24.201,
+      "text": "The full gap is 0.05 mm."
+    },
+    {
+      "start": 24.441,
+      "end": 27.513,
+      "text": "That space can move from one side of the tongue to the other."
+    },
+    {
+      "start": 27.873,
+      "end": 29.136,
+      "text": "Count it just once."
+    },
+    {
+      "start": 30.142,
+      "end": 33.738,
+      "text": "The dimensions on a drawing allow a range of actual parts."
+    },
+    {
+      "start": 34.098,
+      "end": 37.352,
+      "text": "The slot can be 0.02 mm smaller."
+    },
+    {
+      "start": 37.592,
+      "end": 41.383,
+      "text": "The printed tongue can be 0.08 mm wider."
+    },
+    {
+      "start": 41.743,
+      "end": 44.1,
+      "text": "Suppose those two parts arrive together."
+    },
+    {
+      "start": 44.34,
+      "end": 46.648,
+      "text": "What clearance remains at room temperature?"
+    },
+    {
+      "start": 49.058,
+      "end": 52.677,
+      "text": "The smallest opening is 39.98 mm."
+    },
+    {
+      "start": 53.037,
+      "end": 56.57,
+      "text": "The largest tongue reaches 40.03 mm."
+    },
+    {
+      "start": 56.93,
+      "end": 60.329,
+      "text": "Those ideal shapes overlap. We call that interference."
+    },
+    {
+      "start": 60.569,
+      "end": 62.821,
+      "text": "Other allowed pairs have room to slide."
+    },
+    {
+      "start": 63.061,
+      "end": 67.895,
+      "text": "A successful sample on the bench tells us very little about the tightest combination."
+    },
+    {
+      "start": 68.255,
+      "end": 76.229,
+      "text": "At the tight end, the gap is −0.05 mm. At the loose end we have +0.15 mm."
+    },
+    {
+      "start": 77.35,
+      "end": 80.295,
+      "text": "Now follow a nominal pair as both parts warm."
+    },
+    {
+      "start": 80.535,
+      "end": 86.347,
+      "text": "Multiply each original size by its own expansion coefficient and temperature rise."
+    },
+    {
+      "start": 86.707,
+      "end": 90.1,
+      "text": "Even the opening in a freely expanding frame gets wider."
+    },
+    {
+      "start": 90.34,
+      "end": 93.587,
+      "text": "But the printed tongue grows more than three times as much here."
+    },
+    {
+      "start": 93.947,
+      "end": 97.195,
+      "text": "Its extra growth consumes the starting gap and then some."
+    },
+    {
+      "start": 97.435,
+      "end": 103.834,
+      "text": "Take a 40 K rise. Frame and tongue expand by 23 and 80 parts per million per K."
+    },
+    {
+      "start": 104.194,
+      "end": 109.648,
+      "text": "The slot gains about 37 micrometers. The tongue gains about 128."
+    },
+    {
+      "start": 110.767,
+      "end": 114.524,
+      "text": "Reduce the nominal tongue to 39.80 mm."
+    },
+    {
+      "start": 114.884,
+      "end": 117.844,
+      "text": "Repeat the expansion with the tightest allowed pair."
+    },
+    {
+      "start": 118.084,
+      "end": 121.741,
+      "text": "At 60 degrees Celsius, barely 9 micrometers remain."
+    },
+    {
+      "start": 121.981,
+      "end": 125.844,
+      "text": "Surface texture or a slight alignment error could use up that margin."
+    },
+    {
+      "start": 126.204,
+      "end": 128.91,
+      "text": "What would you measure before promising a smooth slide?"
+    },
+    {
+      "start": 129.41,
+      "end": 133.323,
+      "text": "Check the tightest gap along the full guide at the intended temperature."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "12-01-predict-1",
+      "time": 12.38,
+      "resume": 13,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Both the slot and tongue expand freely. What determines whether the gap grows or shrinks?",
+      "preset": {
+        "width": 39.95,
+        "tolerance": 0.08,
+        "slot": 40,
+        "slotTol": 0.02,
+        "temperature": 20
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "12-01-calculate-3",
+      "time": 48.088,
+      "resume": 48.708,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Subtract the largest allowed tongue width from the smallest allowed opening. What would a negative gap mean?",
+      "preset": {
+        "width": 39.95,
+        "tolerance": 0.08,
+        "slot": 40,
+        "slotTol": 0.02,
+        "temperature": 20
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

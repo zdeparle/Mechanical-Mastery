@@ -6,13 +6,15 @@ The development branch is `rebuild/workshop` in `zdeparle/Mechanical-Mastery`. T
 
 On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` and verified against GitHub. The original site and 35 tests were checked before the rewrite. The working branch starts from the rollback point. The original storage keys remain intact.
 
-## Content and code checkpoint · 30 December 2026
+## Content and code checkpoint · 31 December 2026
+
+A first visitor can move between the engraving and the dusk render of one motorcycle. The [cover sources](media/covers) include the paired geometry, pen work, night waterfront, gear train, carriage, piston and pump. The returning spread resumes Night shoot at the learner’s own decision. The focused browser run passed 81 checks including keyboard control, a missing image, first visit, returning visit, saved camera position and notebook evidence.
 
 The [textbook index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?book=shigley&by=section&at=8.2#book-index) links readings to a book, chapter, section or page. The [lookup check](tests/weekly/find-reading.test.ts) paired 716 printed page references with scan coordinates across all 476 weeks. The student can write a first response and a revision, then reopen the notes on the course reading list. All 28 scanner readings include an original engineering comparison.
 
 The [written-answer check](tests/weekly/written-results.test.ts) locates all 1,461 weekly numerical results in the worked solutions and submits them with their units. Eleven settings use exact decimal limits with a separate explanation for each side. Fifteen weekly problems and seventeen guided examples retain their previous wording for students who began with an earlier edition. The [two-release test](scripts/check-reading-upgrade.ts) recovered an offline mark, an original answer, an unfinished decision and both reading notes.
 
-The [assessment review](tests/assessment/limit-editions.test.ts) examined 2,176 questions and changed 270 across 96 papers. It checks 115 limits, 230 distinct comments for low and high answers, 242 diagnoses of specific mistakes and 851 conversions. Longer questions use [separate paragraphs](src/degree/paragraphs.ts) for the setup, measurements and decision. There are 136 current papers and 723 earlier editions. Python replays 219 current exercises and 337 earlier ones.
+The [assessment review](tests/assessment/limit-editions.test.ts) examined 2,176 questions. Its 98 changes to papers cover 97 distinct forms and 272 question revisions. It checks 117 limits, 234 distinct comments for low and high answers, 247 diagnoses of specific mistakes and 865 conversions. Longer questions use [separate paragraphs](src/degree/paragraphs.ts) for the setup, measurements and decision. There are 136 current papers and 725 earlier editions. Python replays 219 current exercises and 337 earlier ones.
 
 The [study sheets](src/degree/review) have revised explanations, questions or checks in 163 weeks. In 68 of those weeks the question itself changed. Both notes survive the revision. The screen and print check matched the assigned book, section and page numbers for all 476 weeks. The 136 print jobs produced 816 pages across the two page formats and two editions. [Upgrade checks](docs/continuity.md#an-exam-that-crosses-a-release) recovered a marked question, private notes and an exam grade during offline use.
 
@@ -94,11 +96,11 @@ The [68 extended problems](docs/degree.md#extended-problems) pair a design quest
 
 [Hosted workshop](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) · [Earlier checks and deploys](docs/preview-history.md) · [Coverage](docs/coverage.json)
 
-The [first published film](docs/films.md) follows the carriage past a miniature skyline. The guide stays fixed as the roof rises through the frame. The explanation connects the change in image position to sag at midspan. The 2 minutes 12 seconds include ten chapters and four stops for predictions. The original web file passed a digest check and partial retrieval. Chromium, WebKit and Firefox each played it and sought to both ends.
+The [48 published films](docs/films.md) include 105 stops, 1,630 cues and 298 chapters. The web files run for 6,508.667 seconds and use 401,195,465 bytes. All passed remote digest and range checks. The player review completed 144 film journeys over Chromium, WebKit and Firefox. In the 132-second rail lesson, the guide stays fixed as the roof rises through the frame. Four stops connect the apparent rise to the camera’s position on the rail.
 
 The [timetable](docs/degree.md#planning-a-term), [paired problems](docs/degree.md#across-courses), [lab reports](docs/degree.md#working-with-supplied-data) and [end-of-term decisions](docs/degree.md#end-of-term-design-reviews) have 231 additional figures. Print checks covered 224 weekly sheets, 136 paired sheets, 532 lab worksheets and 64 design worksheets across Letter and A4. The design reviews retain all eight preceding editions.
 
-During development, publish tested changes to the protected workshop branch each hour. Use the existing free Hobby allowance for private account sync. No paid service is authorized. The complete production check requires 48 published films. The working inventory is in [the film manifest](public/films/manifest.json).
+During development publish verified updates to the protected workshop branch each hour. Check the hosted routes, guest save and account handoff, then inspect CI. The [release check](public/films/manifest.json) now passes with 48 current recordings. Continue the listening review and the comparison of the two Night shoot views before switching the production branch. Keep private progress within the free Hobby allowance. No paid service is authorized.
 
 - [Five-minute sessions](docs/sessions.md) connect each prediction to two measured cases. The 48 comparisons and 48 follow-ups keep their own responses. An earlier agenda keeps its original question and row order.
 - [Fault investigations](docs/faults.md) now include 288 decisions about a missing instrument, across 48 rigs and three changes per rig. Check a second measurement when two settings fit.

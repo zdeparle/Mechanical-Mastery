@@ -1,4 +1,5 @@
-import { cap, control, eq, fmt, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { dollyPlate } from './calculus-plate'
+import { cap, control, eq, fmt, rig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
 import { finite, positive, range, transitionGap } from './physics'
 import type { Point, Values } from './types'
 
@@ -61,8 +62,37 @@ function plots(q:ReturnType<typeof cameraPath>,time:number,offset=0,limits?:Valu
   ]
 }
 
-const average=measurementRig({
-  id:'02-01',title:'Two marks on a dolly track',
+// The moving pointer and the numerical measurements use the same observation window.
+function windowFrame(v:Values,t:number){
+  const q=cameraPath(v)
+  const [l,r]=[[0,4],[0,1],[1,3],[3,4]][v.window]
+  const a=l*q.h,b=r*q.h,time=a+(b-a)*t
+  const start=q.at(a),end=q.at(b),now=q.at(time)
+  const avg=(end.x-start.x)/(b-a),speed=(end.distance-start.distance)/(b-a)
+  return {kind:'marks' as const,q,time,a,b,start,end,now,avg,speed,origin:v.origin}
+}
+function shutterFrame(v:Values,t:number){
+  const q=cameraPath(v),h=v.interval/1000,time=q.T*(.1+(v.shutter/100-.1)*t)
+  const lo=Math.max(0,time-h),hi=Math.min(q.T,time+h)
+  const z=q.at(time),before=q.at(lo),after=q.at(hi)
+  const left=(z.x-before.x)/h,right=(after.x-z.x)/h,corner=Math.abs(z.aLeft-z.aRight)>1e-9
+  return {kind:'shutter' as const,q,time,lo,hi,h,z,before,after,left,right,corner}
+}
+function areaFrame(v:Values,t:number){
+  const q=cameraPath(v),time=q.T*t,z=q.at(time)
+  const forward=(z.distance+z.x)/2,reverse=(z.distance-z.x)/2
+  return {kind:'area' as const,q,time,z,forward,reverse}
+}
+function commandFrame(v:Values,t:number){
+  const check=moveCheck(v)
+  return {kind:'command' as const,...check,time:t*check.q.T,limit:v.limit,accel:v.accel}
+}
+export type DollyFrame=ReturnType<typeof windowFrame|typeof shutterFrame|typeof areaFrame|typeof commandFrame>
+
+const average=rig({
+  id:'02-01',assembly:true,
+  paint:(p,v,t,{baseline})=>dollyPlate(p,windowFrame(v,t),baseline?windowFrame(baseline,t):undefined),
+  title:'Two marks on a dolly track',
   question:'The operator resets the tape to start at 3 m. Does the carriage need a faster motor?',
   instruction:'Move the starting mark from 0 to 3 m. Compare both endpoint readings and the average velocity before and after the shift.',
   controls:[control('origin','Starting mark','m',-5,5,.1),select('window','Measure over','Whole move','First quarter','Middle half','Last quarter'),...path],
@@ -76,11 +106,7 @@ const average=measurementRig({
   counterexample:'A carriage returns to the first mark at the end of a take. The line joining its endpoint positions has zero slope even if the lens moved throughout most of the take.',
   sources:[rates],
   solve:(v,t)=>{
-    const q=cameraPath(v)
-    const [l,r]=[[0,4],[0,1],[1,3],[3,4]][v.window]
-    const a=l*q.h,b=r*q.h,time=a+(b-a)*t
-    const start=q.at(a),end=q.at(b),now=q.at(time)
-    const avg=(end.x-start.x)/(b-a),speed=(end.distance-start.distance)/(b-a)
+    const {q,a,b,time,start,end,now,avg,speed}=windowFrame(v,t)
     const charts=plots(q,time,v.origin)
     charts[0].series.push(pointSeries('Endpoint line',[[a,start.x+v.origin],[b,end.x+v.origin]],['Start of window','End of window']))
     charts[0].comparison={by:'trace',note:'The position trace covers the whole move. Select the two ends of the measurement window separately.'}
@@ -93,8 +119,10 @@ const average=measurementRig({
   }
 })
 
-const derivative=measurementRig({
-  id:'02-02',title:'How fast at the shutter click?',
+const derivative=rig({
+  id:'02-02',assembly:true,
+  paint:(p,v,t,{baseline})=>dollyPlate(p,shutterFrame(v,t),baseline?shutterFrame(baseline,t):undefined),
+  title:'How fast at the shutter click?',
   question:'Two frames span a change of acceleration. Which velocity should the shutter record at the join?',
   instruction:'Set the shutter to 25% of the move, then to 30%. Compare the earlier and later slope estimates with local velocity at each instant.',
   controls:[control('shutter','Shutter time','% of move',10,90,1),control('interval','Time to each frame','ms',1,200,1),...path],
@@ -109,10 +137,7 @@ const derivative=measurementRig({
   counterexample:'Replace a ramp by an instantaneous speed jump. The adjoining position curves then have different slopes at the join, so one derivative cannot describe both sides.',
   sources:[rates],
   solve:(v,t)=>{
-    const q=cameraPath(v),h=v.interval/1000,time=q.T*(.1+(v.shutter/100-.1)*t)
-    const lo=Math.max(0,time-h),hi=Math.min(q.T,time+h)
-    const z=q.at(time),before=q.at(lo),after=q.at(hi)
-    const left=(z.x-before.x)/h,right=(after.x-z.x)/h,corner=Math.abs(z.aLeft-z.aRight)>1e-9
+    const {q,time,lo,hi,z,before,after,left,right,corner}=shutterFrame(v,t)
     const charts=plots(q,time)
     charts[0].series.push(pointSeries('Two frame slopes',[[lo,before.x],[time,z.x],[hi,after.x]],['Earlier frame','Shutter','Later frame']))
     charts[0].comparison={by:'trace',note:'The three frame times follow the shutter. The position trace samples the entire move at regular intervals.'}
@@ -126,8 +151,10 @@ const derivative=measurementRig({
   }
 })
 
-const accumulation=measurementRig({
-  id:'02-03',title:'The area below zero',
+const accumulation=rig({
+  id:'02-03',assembly:true,
+  paint:(p,v,t,{baseline})=>dollyPlate(p,areaFrame(v,t),baseline?areaFrame(baseline,t):undefined),
+  title:'The area below zero',
   question:'The carriage crosses the same mark twice. Which area tells you where it stops?',
   instruction:'Reverse the first velocity marker from +0.80 to −0.80 m/s. Compare displacement with distance. How much of the trip now runs left?',
   controls:path,defaults:{...trace,v3:-.4},
@@ -141,8 +168,7 @@ const accumulation=measurementRig({
   counterexample:'A line from +1 to −1 m/s over one second encloses two triangles. Their signed areas cancel. The wheels still roll 0.50 m.',
   sources:[integrals],
   solve:(v,t)=>{
-    const q=cameraPath(v),time=q.T*t,z=q.at(time)
-    const forward=(z.distance+z.x)/2,reverse=(z.distance-z.x)/2
+    const {q,time,z,forward,reverse}=areaFrame(v,t)
     const charts=plots(q,time)
     charts[0].series.push(series('Distance rolled',0,q.T,x=>q.at(x).distance,80))
     return {
@@ -183,8 +209,10 @@ export function moveCheck(v:Values) {
     `The stop is at ${fmt(q.end.x,4)} m. Both speed and acceleration stay inside the drive limits.`
   return {q,capacity,error,pass,reason}
 }
-const optimum=measurementRig({
-  id:'02-04',title:'A move the motor can follow',
+const optimum=rig({
+  id:'02-04',assembly:true,
+  paint:(p,v,t,{baseline})=>dollyPlate(p,commandFrame(v,t),baseline?commandFrame(baseline,t):undefined),
+  title:'A move the motor can follow',
   question:'Can the lens travel 2 m in four seconds and still respect a 0.70 m/s speed limit?',
   instruction:'Lower the first marker from 0.80 to 0.65 m/s. Read peak speed and the new stopping error. Open all controls to adjust the remaining markers.',
   controls:[...path,control('limit','Speed limit','m/s',.2,1.5,.05),control('accel','Acceleration limit','m/s²',.2,2,.05)],
@@ -199,7 +227,7 @@ const optimum=measurementRig({
   counterexample:'An average of 0.50 m/s would cover 2 m in 4 s. A triangle with that area needs a 1 m/s peak, well above a 0.70 m/s cap.',
   sources:[optimizer,integrals],
   solve:(v,t)=>{
-    const {q,capacity,error,reason}=moveCheck(v),time=t*q.T
+    const {q,capacity,error,reason,time}=commandFrame(v,t)
     const charts=plots(q,time,0,v)
     return {
       metrics:[metric('stop','Final position','m',q.end.x,4),metric('peak','Peak speed','m/s',q.peak,4),metric('acceleration','Peak acceleration','m/s²',q.acceleration,4),metric('error','Final error','mm',1000*error,2),metric('capacity','Farthest stop','m',capacity,4),metric('current','Current position','m',q.at(time).x,4)],

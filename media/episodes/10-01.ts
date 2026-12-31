@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { depthCuts } from '../art/film-fluid'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const water={depth:2,cover:0,density:1000}
 const closed={...water,cover:10}
 const light={...water,density:800}
 const low={...water,depth:.5,cover:-10}
 const episode:Episode={
+  illustrations:depthCuts,
   id:'10-01',title:'How deep does the gauge think we are?',poster:[0,.6],
   checks:[
     {set:{...water,depth:0},expect:{gauge:0,absolute:101.325}},
@@ -18,7 +20,7 @@ const episode:Episode={
     {
       title:'The reading jumps',
       description:'A pressure tap sits two meters below a still water surface. The tank initially vents to the room. Closing the lid lets gas pressure above the surface change independently of water level.',
-      shots:[machine(0,water),machine(3,water,1,1)],
+      shots:[machine(0,water,1,1),detail(1,'lid',water),detail(2,'witness',water)],
       lines:[
         'Imagine a tank that uses one pressure gauge to report the water level.',
         'A technician closes the lid and adds a little air above the water.',
@@ -67,7 +69,7 @@ const episode:Episode={
     {
       title:'One extra meter that isn’t there',
       description:'The bottom gauge reads 29.62 kPa. This is about 3.02 m of water head. Subtracting the surface gauge reading of 10 kPa recovers the true 2 m depth.',
-      shots:[machine(0,closed,1,1),pair(2,'head','Vented',water,'Under pressure',closed),trace(4,0,closed)],
+      shots:[machine(0,closed,1,1),pair(2,'head','Vented',water,'Under pressure',closed),detail(3,'subtract',closed)],
       lines:[
         say('The gauge reads 29.62 kPa.', 'The gauge reads twenty nine point six two kilopascals.'),
         say('That represents 3.02 m of water head.', 'That represents three point zero two meters of water head.'),
@@ -79,7 +81,7 @@ const episode:Episode={
     {
       title:'Change the liquid',
       description:'A lighter coolant with density 800 kg/m³ adds only 15.696 kPa over two meters. A water-calibrated gauge would understate the depth. A changing density with depth would require a new calculation.',
-      shots:[pair(0,'gauge','Water',water,'Light coolant',light),diagram(2,light,1,1)],
+      shots:[pair(0,'gauge','Water',water,'Light coolant',light),diagram(2,light,1,1),detail(3,'layers',light)],
       lines:[
         'Replace the water with a lighter coolant.',
         'The two taps still remove the effect of the lid pressure.',

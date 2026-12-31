@@ -1,0 +1,252 @@
+{
+  "id": "12-02",
+  "title": "One reading and a drawing",
+  "version": "01bc3a4f70c77c3a",
+  "asset": "12-02-01bc3a4f70c77c3a.mp4",
+  "duration": 150.042,
+  "poster": "/films/12-02.webp",
+  "captions": "/films/12-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "One reading near the limit",
+      "description": "A gauge indicates 0.12 mm of total clearance on one slide at 20 °C. The permitted interval is 0.10 to 0.45 mm inclusive. Both the measurement and the dimensions have stated bounds."
+    },
+    {
+      "time": 15.333,
+      "title": "Follow the stack from left to right",
+      "description": "The frame datums are 52.00 mm apart. Each guide strip extends inward by 6.00 mm. Subtracting both strips and a 39.74 mm tongue leaves nominal clearance of 0.26 mm."
+    },
+    {
+      "time": 58.833,
+      "title": "Every term can take away room",
+      "description": "Frame, strip and tongue bounds are ±0.04, ±0.02 each and ±0.08 mm. All unfavorable deviations may occur together. Their sum is 0.16 mm."
+    },
+    {
+      "time": 82.042,
+      "title": "Which way does the bias go?",
+      "description": "The simulated gauge reads 0.01 mm high. After that known bias is removed, a residual error of up to 0.02 mm in either direction remains possible."
+    },
+    {
+      "time": 99.833,
+      "title": "What the instrument can establish",
+      "description": "The corrected estimate is 0.11 mm with a possible range of 0.09 to 0.13 mm. The measurement alone cannot establish compliance. A verified tighter error bound of ±0.01 mm would give 0.10 to 0.12 mm."
+    },
+    {
+      "time": 127.125,
+      "title": "The reverse can happen",
+      "description": "Use the original ±0.02 mm gauge bound. With strip bounds of ±0.03 mm, a 0.20 mm reading gives 0.17 to 0.21 mm, even though some assemblies can reach 0.08 mm. The final trial restores ±0.02 mm strips and a new 0.02 mm reading. Its interval, −0.01 to 0.03 mm, misses the whole drawing range of 0.10 to 0.42 mm."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 5.466,
+      "text": "A simulated gauge says this slide has 0.12 mm of clearance."
+    },
+    {
+      "start": 5.826,
+      "end": 8.453,
+      "text": "The lower limit is 0.10 mm."
+    },
+    {
+      "start": 8.693,
+      "end": 10.114,
+      "text": "Would you accept the slide?"
+    },
+    {
+      "start": 10.614,
+      "end": 13.262,
+      "text": "Would you accept every slide built to this drawing?"
+    },
+    {
+      "start": 15.683,
+      "end": 19.124,
+      "text": "Start with the drawing. Follow a line across the assembly."
+    },
+    {
+      "start": 19.484,
+      "end": 22.255,
+      "text": "The frame sets a span of 52 mm."
+    },
+    {
+      "start": 22.495,
+      "end": 25.793,
+      "text": "Two guide strips each take six millimeters from the opening."
+    },
+    {
+      "start": 26.153,
+      "end": 29.729,
+      "text": "Subtract both strips and the printed tongue from the frame span."
+    },
+    {
+      "start": 30.089,
+      "end": 34.34,
+      "text": "At nominal dimensions we have 0.26 mm of clearance."
+    },
+    {
+      "start": 34.7,
+      "end": 42.55,
+      "text": "The printed tongue is 39.74 mm wide. Its bound is ±0.08 mm."
+    },
+    {
+      "start": 42.91,
+      "end": 51.527,
+      "text": "Allow ±0.04 mm on the frame and ±0.02 mm on each strip."
+    },
+    {
+      "start": 51.887,
+      "end": 58.089,
+      "text": "Our allowed range is 0.10 to 0.45 mm, including both endpoints."
+    },
+    {
+      "start": 59.183,
+      "end": 63.029,
+      "text": "For the tightest fit, shrink the frame and enlarge everything inside it."
+    },
+    {
+      "start": 63.389,
+      "end": 66.71,
+      "text": "This time each of the two strips has its own tolerance."
+    },
+    {
+      "start": 66.95,
+      "end": 69.757,
+      "text": "Add their two bounds to the frame and tongue bounds."
+    },
+    {
+      "start": 69.997,
+      "end": 73.512,
+      "text": "Together they could consume 0.16 mm."
+    },
+    {
+      "start": 73.872,
+      "end": 78.714,
+      "text": "The drawing allows gaps from 0.10 to 0.42 mm."
+    },
+    {
+      "start": 79.074,
+      "end": 81.397,
+      "text": "Those limits fit inside the requirement."
+    },
+    {
+      "start": 82.392,
+      "end": 84.874,
+      "text": "Now look at the particular slide on the bench."
+    },
+    {
+      "start": 85.114,
+      "end": 88.541,
+      "text": "Our gauge reads 0.01 mm high."
+    },
+    {
+      "start": 88.781,
+      "end": 91.185,
+      "text": "Subtract that known bias from the reading."
+    },
+    {
+      "start": 91.425,
+      "end": 94.523,
+      "text": "Then allow for the remaining error in either direction."
+    },
+    {
+      "start": 94.763,
+      "end": 97.778,
+      "text": "What range of true gaps would explain this reading alone?"
+    },
+    {
+      "start": 100.183,
+      "end": 103.606,
+      "text": "Our corrected estimate is 0.11 mm."
+    },
+    {
+      "start": 103.846,
+      "end": 108.867,
+      "text": "The interval runs from 0.09 to 0.13 mm."
+    },
+    {
+      "start": 109.227,
+      "end": 114.077,
+      "text": "That range overlaps the drawing limits. The gauge alone leaves the decision open."
+    },
+    {
+      "start": 114.437,
+      "end": 118.037,
+      "text": "A better gauge with half the error bound could resolve this case."
+    },
+    {
+      "start": 118.397,
+      "end": 120.627,
+      "text": "We would need evidence for that smaller bound."
+    },
+    {
+      "start": 120.867,
+      "end": 126.352,
+      "text": "With the smaller bound, the interval becomes 0.10 to 0.12 mm."
+    },
+    {
+      "start": 127.475,
+      "end": 130.59,
+      "text": "Relax the bound on each strip by ten micrometers."
+    },
+    {
+      "start": 130.83,
+      "end": 133.483,
+      "text": "The drawing now allows some gaps below the limit."
+    },
+    {
+      "start": 133.723,
+      "end": 137.265,
+      "text": "One slide can still measure comfortably inside the requirement."
+    },
+    {
+      "start": 137.625,
+      "end": 143.234,
+      "text": "Restore the original strip tolerance and try a reading of 0.02 mm."
+    },
+    {
+      "start": 143.594,
+      "end": 149.301,
+      "text": "The intervals no longer overlap. Recheck the gauge, the datums and the actual part sizes."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "12-02-predict-1",
+      "time": 14.713,
+      "resume": 15.333,
+      "fraction": 0.5,
+      "kind": "predict",
+      "prompt": "What information would you need for the measured slide? What else would you need for every allowed assembly?",
+      "preset": {
+        "reading": 0.12,
+        "bias": 0.01,
+        "uncertainty": 0.02,
+        "frame": 0.04,
+        "strip": 0.02,
+        "width": 39.74,
+        "tolerance": 0.08
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "12-02-calculate-4",
+      "time": 99.213,
+      "resume": 99.833,
+      "fraction": 0.5,
+      "kind": "calculate",
+      "prompt": "Correct the 0.12 mm reading for a +0.01 mm bias and apply a ±0.02 mm residual error bound.",
+      "preset": {
+        "reading": 0.12,
+        "bias": 0.01,
+        "uncertainty": 0.02,
+        "frame": 0.04,
+        "strip": 0.02,
+        "width": 39.74,
+        "tolerance": 0.08
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

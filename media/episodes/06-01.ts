@@ -1,4 +1,6 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { ask, detail, diagram, pair, say, type Episode } from '../storyboard'
+
+import { cutBeforeWheel, leftOfWheel, moveCarriage, freeRail, momentBalance, slopeUnits, jumpAtLoad, contactPatch } from '../art/cutFace'
 
 const before={load:100,cut:.49,position:.5}
 const after={...before,cut:.51}
@@ -8,6 +10,7 @@ const shifted={...before,position:.85,cut:.8}
 const peak={...shifted,cut:.85}
 const episode:Episode={
   id:'06-01',title:'A cut through the track',poster:[0,.46],
+  illustrations:{cutBeforeWheel,leftOfWheel,moveCarriage,freeRail,momentBalance,slopeUnits,jumpAtLoad,contactPatch},
   checks:[
     {set:before,expect:{V:50,M:24.5,left:50,right:50}},
     {set:under,expect:{V:-50,M:25,peak:25}},
@@ -20,7 +23,7 @@ const episode:Episode={
     {
       title:'Just before the wheel',
       description:'A 100 N carriage rests halfway along a one-meter rail. A section line advances from the left support to one centimeter before the point load.',
-      shots:[machine(0,before),machine(2,before,1,1)],
+      shots:[detail(0,'cutBeforeWheel',before)],
       lines:[
         'Leave the carriage parked. Move the cut through the rail.',
         'We’re asking what the metal has to transmit across this line.',
@@ -32,7 +35,7 @@ const episode:Episode={
     {
       title:'Keep the left piece',
       description:'A pin and roller each push upward with 50 N. The cut exposes the right face of the left piece. On that face positive shear points downward and positive moment acts counterclockwise.',
-      shots:[diagram(0,before,.25,1),diagram(3,before,1,1)],
+      shots:[detail(0,'freeRail',before)],
       lines:[
         'Treat the rail as weightless, supported by a pin and a roller.',
         say('Each carries half of the centered 100 N load.', 'Each carries half of the centered hundred newton load.'),
@@ -44,7 +47,7 @@ const episode:Episode={
     {
       title:'Turn balance into a graph',
       description:'As the cut moves right the left reaction gets a longer arm. The required counterclockwise moment rises at 50 N·m per meter, reaching 24.5 N·m at the 0.49 m cut.',
-      shots:[diagram(0,before),trace(3,1,before)],
+      shots:[detail(0,'momentBalance',before),detail(5,'slopeUnits',before)],
       lines:[
         'Take moments about the cut itself.',
         'The shear force at the cut has no arm about that point.',
@@ -59,7 +62,7 @@ const episode:Episode={
     {
       title:'Cross the contact',
       description:'The point load enters the free body as the cut crosses the wheel. Shear drops from +50 N to −50 N. Moment remains continuous at 25 N·m. At the load the display reports the right-hand shear.',
-      shots:[pair(0,'V','Cut at 0.49 m',before,'Cut at 0.51 m',after,'diagram'),trace(2,0,under),diagram(4,under,1,1)],
+      shots:[pair(0,'V','Cut at 0.49 m',before,'Cut at 0.51 m',after,'diagram'),detail(2,'jumpAtLoad',under)],
       lines:[
         'Cross the wheel. Its whole downward force joins the left piece.',
         say('Shear falls from positive 50 to negative 50 N.', 'Shear falls from positive fifty to negative fifty newtons.'),
@@ -72,7 +75,7 @@ const episode:Episode={
     {
       title:'Shift the peak',
       description:'Moving the carriage to 0.85 m changes the pin and roller reactions. The cut approaches from the left, still short of the wheel.',
-      shots:[machine(0,shifted),diagram(2,shifted,1,1)],
+      shots:[detail(0,'moveCarriage',shifted),detail(2,'leftOfWheel',shifted)],
       lines:[
         'Roll the carriage toward the right support.',
         say('The left pin now carries only 15 N.', 'The left pin now carries only fifteen newtons.'),
@@ -83,7 +86,7 @@ const episode:Episode={
     {
       title:'Point load or contact patch?',
       description:'The off-center section reaches 12.75 N·m just under the wheel. A single, ideal force produces a shear jump. Distributed contact pressure would spread that change over a finite distance.',
-      shots:[diagram(0,peak,.8,1),pair(2,'peak','Centered',under,'Toward roller',peak),trace(3,0,peak)],
+      shots:[diagram(0,peak,.8,1),pair(2,'peak','Centered',under,'Toward roller',peak),detail(3,'contactPatch',peak)],
       lines:[
         say('Multiply 15 N by 0.85 m.', 'Multiply fifteen newtons by zero point eight five meters.'),
         say('The peak is 12.75 N·m, right under the wheel.', 'The peak is twelve point seven five newton meters, right under the wheel.'),

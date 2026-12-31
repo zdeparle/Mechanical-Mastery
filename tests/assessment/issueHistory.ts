@@ -22,9 +22,24 @@ function previous(current:Publication,changes:Revision[]){
   assert(earlier&&!earlier.current,row.id)
   return earlier
 }
-export function beforeLimits(current:Publication){
+/** A paper may be corrected more than once. Follow each recorded edition
+ * backwards from the public form so an orphaned or cyclic link fails. */
+export function limitHistory(current:Publication){
   assert(current.current)
-  return previous(current,limits)
+  const remaining=limits.filter(r=>r.id===current.course+'/'+current.id)
+  const history=[current]
+  while(remaining.length){
+    const head=history.at(-1)!
+    const index=remaining.findIndex(r=>r.after===head.edition)
+    assert(index>=0,'Missing predecessor for '+head.edition)
+    const prior=previous(head,remaining.splice(index,1))
+    assert(!history.includes(prior),'Repeated edition '+prior.edition)
+    history.push(prior)
+  }
+  return history
+}
+export function beforeLimits(current:Publication){
+  return limitHistory(current).at(-1)!
 }
 export function beforeRevision(current:Publication){
   return previous(beforeLimits(current),revisions)

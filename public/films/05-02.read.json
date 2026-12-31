@@ -1,11 +1,11 @@
 {
   "id": "05-02",
-  "version": "79fc5c869a9f6dcc",
+  "version": "6a7e8c48aaee9def",
   "title": "Will the marks come back together?",
   "chapters": [
     {
       "title": "Two marks on a tensile strip",
-      "description": "Two witness marks start 100 mm apart. A small pull and release returns the strip to its starting length. The next run stretches it further under displacement control.",
+      "description": "The strip has a 100 mm gauge length. Its right gauge mark lines up with a fixed mark on a scale. The two lines coincide again after a small stretch and release. The next pull takes the strip beyond yield.",
       "lines": [
         "Draw a fine line across a metal strip and a fixed scale beside it.",
         "Give the strip a small stretch. Release it. The lines meet again.",
@@ -70,7 +70,7 @@
     },
     {
       "title": "Release from twice the yield strain",
-      "description": "The maximum strain is 0.25%. Release begins at 250 MPa. The unloading line is parallel to the initial elastic line. Its horizontal travel gives the recoverable strain.",
+      "description": "Release begins at 0.25% strain and 250 MPa. The unloading line runs parallel to the initial elastic line. Its horizontal travel gives the recoverable strain. Compare the mark on the strip with the fixed mark on the scale.",
       "lines": [
         "Stop at 0.25% strain.",
         "Start releasing the grip. Stress falls with the original elastic slope.",
@@ -92,7 +92,7 @@
     },
     {
       "title": "Read the intercept",
-      "description": "A strain of 0.125% recovers. The remaining strain of 0.125% leaves a 0.125 mm permanent extension over the 100 mm gauge, even though the stress has returned to zero.",
+      "description": "Strain falls by 0.125 percentage points. A plastic strain of 0.125% remains at zero stress. The final gauge length is 100.125 mm, so the moving mark now lies 0.125 mm past its fixed reference.",
       "lines": [
         "We recover exactly the elastic part that brought us to yield.",
         "That’s half of the peak strain in this run.",

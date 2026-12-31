@@ -272,3 +272,9 @@ The [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions
 [Commit eb37c431](https://github.com/zdeparle/Mechanical-Mastery/commit/eb37c431d778b269e22661e1f1dd41b608024dbe) reached the protected workshop. The 68 problems include 80 original figures and 265 links back to the required sections. The paper check covered 136 print jobs and 408 pages. Earlier attempts stayed with their original edition.
 
 The clean build passed 2,551 tests and 556 Python replays. The hosted check covered 1,074 responses and a two-browser account exercise, including offline work, synchronization and deletion. [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53019442730) passed with 784 browser checks completed and 62 skipped. The production-only release check was excluded.
+
+### Figures across the degree · 31 December 2026, 19:36 UTC
+
+[Commit 9b76f481](https://github.com/zdeparle/Mechanical-Mastery/commit/9b76f481d33aae8b74d858375c37e4e83e42b54d) added 231 figures to the timetable, paired problems, lab worksheets and design reviews. The protected branch check retrieved 1,074 responses and 31,901,283 bytes. The guest and signed-in exercises covered offline work, synchronization between browsers and deletion of the test account.
+
+The clean build passed 2,569 tests and 556 Python replays. [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53026371788) passed with 794 browser checks completed and 67 skipped.

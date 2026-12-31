@@ -1,0 +1,251 @@
+{
+  "id": "05-01",
+  "title": "Two marks on a strip",
+  "version": "f2505f1d39a24dbd",
+  "asset": "05-01-f2505f1d39a24dbd.mp4",
+  "duration": 140,
+  "poster": "/films/05-01.webp",
+  "captions": "/films/05-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Two numbers on a test sheet",
+      "description": "A tensile test machine pulls on a narrow strip called a coupon. A simulated load cell reads force while the distance between two marks gives extension."
+    },
+    {
+      "time": 19.542,
+      "title": "Imagine a cut across the middle",
+      "description": "The centered pull acts along a uniform region. A transverse cut with original area 50 mm² carries the 6,000 N axial load. Engineering stress averages the load over that area."
+    },
+    {
+      "time": 42.833,
+      "title": "Twice the metal at the cut",
+      "description": "Doubling the original area to 100 mm² at the same force halves the average stress to 60 MPa. The curve of stress against area falls as the area grows."
+    },
+    {
+      "time": 59.833,
+      "title": "A change relative to the span",
+      "description": "Two marks begin 100 mm apart and end 100.12 mm apart. Engineering strain divides their 0.12 mm extension by the original spacing. The result is 0.0012 or 0.12%."
+    },
+    {
+      "time": 83,
+      "title": "Change the denominator",
+      "description": "At 200 mm original spacing, a 0.12 mm extension is a strain of 0.0006 or 600 microstrain. Doubling the cross section and gauge length halves both normalized readings."
+    },
+    {
+      "time": 110.542,
+      "title": "A matched comparison",
+      "description": "The second strip would require 12 kN and 0.24 mm extension to match both original values. The two readings are prescribed independently, with no assumed material law."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.201,
+      "text": "The simulated tensile test gives you two readings."
+    },
+    {
+      "start": 3.441,
+      "end": 5.203,
+      "text": "The pull was 6 kN."
+    },
+    {
+      "start": 5.443,
+      "end": 9.973,
+      "text": "Two marks on a metal strip moved 0.12 mm farther apart."
+    },
+    {
+      "start": 10.333,
+      "end": 14.346,
+      "text": "Another strip gives exactly those readings. It’s longer and thicker."
+    },
+    {
+      "start": 14.706,
+      "end": 17.478,
+      "text": "Which dimensions would you need to compare the tests?"
+    },
+    {
+      "start": 19.892,
+      "end": 23.329,
+      "text": "Start with the thinner strip. Imagine cutting across the middle."
+    },
+    {
+      "start": 23.689,
+      "end": 26.883,
+      "text": "The material at the cut has to transmit the entire pull."
+    },
+    {
+      "start": 27.123,
+      "end": 31.55,
+      "text": "Spread that force over the original cross section to get engineering stress."
+    },
+    {
+      "start": 31.91,
+      "end": 35.324,
+      "text": "Divide 6,000 N by 50 square millimeters."
+    },
+    {
+      "start": 35.564,
+      "end": 38.766,
+      "text": "That gives 120 N per square millimeter."
+    },
+    {
+      "start": 39.126,
+      "end": 42.183,
+      "text": "Each newton per square millimeter is one megapascal."
+    },
+    {
+      "start": 43.183,
+      "end": 45.008,
+      "text": "Keep the load cell reading fixed."
+    },
+    {
+      "start": 45.248,
+      "end": 49.82,
+      "text": "If the cut exposes twice the area, each square millimeter carries half as much."
+    },
+    {
+      "start": 50.18,
+      "end": 52.592,
+      "text": "Stress drops to 60 MPa."
+    },
+    {
+      "start": 52.832,
+      "end": 56.053,
+      "text": "That comparison tells us how to interpret the load cell."
+    },
+    {
+      "start": 56.293,
+      "end": 59.175,
+      "text": "The marks on the surface answer a different question."
+    },
+    {
+      "start": 60.183,
+      "end": 63.695,
+      "text": "Use the original spacing between the marks as your gauge length."
+    },
+    {
+      "start": 64.055,
+      "end": 66.902,
+      "text": "Here the marks began 100 mm apart."
+    },
+    {
+      "start": 67.142,
+      "end": 71.422,
+      "text": "Divide extension by that original spacing. The length units cancel."
+    },
+    {
+      "start": 71.782,
+      "end": 77.147,
+      "text": "That gives a strain of 0.0012, or 0.12%."
+    },
+    {
+      "start": 77.507,
+      "end": 80.942,
+      "text": "What if the same extension came from a span twice as long?"
+    },
+    {
+      "start": 83.35,
+      "end": 86.993,
+      "text": "Now the fraction is 0.0006."
+    },
+    {
+      "start": 87.233,
+      "end": 91.377,
+      "text": "That’s 0.06%, or 600 microstrain."
+    },
+    {
+      "start": 91.737,
+      "end": 94.469,
+      "text": "One microstrain means one part in a million."
+    },
+    {
+      "start": 94.709,
+      "end": 97.798,
+      "text": "Now double the area too and read both channels again."
+    },
+    {
+      "start": 98.038,
+      "end": 101.249,
+      "text": "Each normalized value is half its original size."
+    },
+    {
+      "start": 101.489,
+      "end": 106.657,
+      "text": "One check is to work backward. Take 600 parts per million of 200 mm."
+    },
+    {
+      "start": 107.017,
+      "end": 109.92,
+      "text": "That recovers the measured change between our marks."
+    },
+    {
+      "start": 110.892,
+      "end": 114.65,
+      "text": "To match the original stress, double the pull on the larger section."
+    },
+    {
+      "start": 115.01,
+      "end": 118.548,
+      "text": "To match the strain, double the extension over the longer gauge."
+    },
+    {
+      "start": 118.908,
+      "end": 121.686,
+      "text": "We can enter those readings independently here."
+    },
+    {
+      "start": 121.926,
+      "end": 126.675,
+      "text": "Whether a real coupon produces that pair depends on its material response."
+    },
+    {
+      "start": 127.035,
+      "end": 131.552,
+      "text": "And if the strip necks down, where might this average conceal a high local stress?"
+    },
+    {
+      "start": 132.052,
+      "end": 135.406,
+      "text": "The narrowest section carries the same force through less metal."
+    },
+    {
+      "start": 135.766,
+      "end": 139.248,
+      "text": "We’d need its current area to estimate the local average there."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "05-01-predict-1",
+      "time": 18.922,
+      "resume": 19.542,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Do identical force and extension readings imply equal stress and strain? Identify the missing dimensions.",
+      "preset": {
+        "gauge": 200,
+        "extension": 0.12,
+        "area": 100,
+        "force": 6
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "05-01-calculate-4",
+      "time": 82.38,
+      "resume": 83,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Hold extension at 0.12 mm. For a 200 mm gauge, find strain as a fraction and as a percentage.",
+      "preset": {
+        "gauge": 100,
+        "extension": 0.12,
+        "area": 50,
+        "force": 6
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

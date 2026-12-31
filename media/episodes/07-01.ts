@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { driveCuts } from '../art/vibration-drive'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const move={radius:10,speed:300,rate:600,duration:.25}
 const steady={...move,rate:0}
 const large={...move,radius:20}
 const reverse={...move,rate:-1200,duration:.5}
 const episode:Episode={
+  illustrations:driveCuts,
   id:'07-01',title:'A pulley turn becomes a line of print',poster:[0,.65],
   checks:[
     {set:move,t:0,expect:{travel:0,omega:10*Math.PI,speed:Math.PI/10,normal:Math.PI**2}},
@@ -29,7 +31,7 @@ const episode:Episode={
     {
       title:'Measure the arc at the belt',
       description:'At a pitch radius of 10 mm the belt advances 20π mm per positive revolution. The calculation assumes no slip and no belt extension.',
-      shots:[diagram(0,steady,0,.8),machine(4,steady,.8,.8)],
+      shots:[detail(0,'unwrap',steady),detail(5,'ticks',steady),machine(6,steady,.8,.8)],
       lines:[
         'Use the pitch radius, where the pulley drives the belt.',
         'With no slip, each full turn feeds one circumference onto the straight run.',
@@ -66,7 +68,7 @@ const episode:Episode={
     {
       title:'Which acceleration reaches the head?',
       description:'At a steady 300 rpm the tangential acceleration is zero. A point on the pulley still has inward acceleration of about 9.87 m/s². Only the first component drives the straight belt run.',
-      shots:[machine(0,steady),diagram(2,steady,.15,.8),trace(4,1,steady)],
+      shots:[machine(0,steady),detail(2,'turning',steady),trace(4,1,steady)],
       lines:[
         'Hold the shaft at a steady speed.',
         'The toolhead now moves at constant velocity.',
@@ -78,7 +80,7 @@ const episode:Episode={
     {
       title:'The mark comes home',
       description:'A new command ramps from +300 to −300 rpm in half a second. The head advances 39.27 mm before reversing. The net displacement is zero at the end, with velocity still negative.',
-      shots:[trace(0,1,reverse,true),machine(2,reverse,0,.5),machine(3,reverse,.5,1),trace(5,0,reverse)],
+      shots:[detail(0,'areas',reverse),machine(2,reverse,0,.5),machine(3,reverse,.5,1),trace(5,0,reverse)],
       lines:[
         'Try a ramp that crosses through zero to the same speed in reverse.',
         'The two signed areas cancel.',

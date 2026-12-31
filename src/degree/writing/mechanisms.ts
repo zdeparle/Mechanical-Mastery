@@ -69,7 +69,7 @@ export default [
     week: '07',
     criteria: [
       'Minimum effective widths are 18.75 and 16.67 mm at the roots and about 20.75 mm in contact. At full coverage choose 24 mm.',
-      'At 80% coverage the 24 mm face offers 19.2 mm, enough for both roots but giving about 676 MPa contact pressure. The 30 mm face retains 24 mm.',
+      'At 80% coverage the 24 mm face offers 19.2 mm, enough for both roots but giving about 676 MPa contact pressure. The 30 mm face retains 24 mm. For a continuous choice, a nominal width of 25.93 mm just misses the limit. Verify that 25.94 mm passes.',
       'Use factored tangential load 1800 N for tooth bending and normal load about 1916 N for contact. The two limits describe different stress fields.',
     ],
     excerpt: 'At 80% coverage I multiplied peak contact pressure by 1.25.',
@@ -101,8 +101,8 @@ export default [
   {
     week: '10',
     criteria: [
-      'At 24 mm check bending 92.10 MPa and shear 33.16 MPa against peak equivalent 186.83 MPa. Scale stresses by inverse diameter cubed. Yield factors rise from 1.93 to 3.76 and life factors from 0.930 to 1.817.',
-      'The original fatigue factor is 1.60 for bending. The 28 mm life multiplier 1.477 requires a continuous bound about 28.14 mm, hence 30 mm in the list.',
+      'At 24 mm check bending 92.10 MPa and shear 33.16 MPa against peak equivalent 186.83 MPa. Scale stresses by inverse diameter cubed. Yield load factors rise from 1.93 to 3.76 and fatigue load factors from 0.930 to 1.817.',
+      'The original bending notch factor is 1.60. At 28 mm the fatigue load multiplier is 1.477. The diameter must reach about 28.14231 mm, so 28.15 mm passes on a hundredth-millimetre grid and 30 mm passes in the list.',
       'At 28 mm with the new shoulder the equivalent peak is about 104 MPa and life utilization 0.6044. Both multipliers exceed 1.50. Verify actual geometry, finish and fatigue data.',
     ],
     excerpt: 'I reduced the elastic peak by applying the new fatigue factor of 1.40.',
@@ -112,7 +112,7 @@ export default [
   {
     week: '11',
     criteria: [
-      'Resolve torque into 6000 N. The key sees 23.44 MPa shear and 53.57 MPa flank pressure. The 28.57 mm flank bound governs length. Trace thrust through a retainer to a locating bearing.',
+      'Resolve torque into 6000 N. The key sees 23.44 MPa shear and 53.57 MPa flank pressure. The flank bound of 200/7 mm governs length. On a 0.01 mm grid use at least 28.58 mm. Trace thrust through a retainer to a locating bearing.',
       'A fit at 18 to 35 MPa must resist about 6139 N combined. The lower corner supplies only 5429 N and needs at least 20.36 µm diametral interference at μ = 0.08.',
       'Raising the lower bound leaves hub strength and removal unresolved. At 35 MPa and μ = 0.13, the zero-torque axial slip estimate approaches 17.15 kN.',
     ],
@@ -146,7 +146,7 @@ export default [
     week: '14',
     criteria: [
       'With the tooth-only factor, 30 mm passes the nominal contact screen at 649 MPa. Higher torque gives about 681 MPa there, so choose 36 mm and recheck both roots.',
-      'At higher load the 30 mm shaft misses both movement limits despite a life multiplier near 1.52. At 35 mm verify 0.04577 mm, 0.11847° and a multiplier near 2.41.',
+      'At higher load the 30 mm shaft misses both movement limits despite a fatigue load multiplier near 1.52. At 35 mm verify 0.04577 mm, 0.11847° and a multiplier near 2.41.',
       'Each bearing sees 480 million target turns. Required rating rises from 6.878 to 7.566 kN. Select 9.0 kN each. Verify torque, deflection, alignment, contact distribution and static loads.',
     ],
     excerpt: 'I used the tooth service factor again to estimate the bearing rating and shaft deflection.',

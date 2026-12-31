@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { transmissionCuts } from '../art/film-transmission'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const gears={idler:0,driver:18,driven:54,efficiency:.96,speed:1200,torque:4}
 const idler={...gears,idler:1}
@@ -6,6 +7,7 @@ const ideal={...gears,efficiency:1}
 const three={...idler,efficiency:1}
 const faster={...gears,driver:54,driven:18}
 const episode:Episode={
+  illustrations:transmissionCuts,
   id:'08-01',title:'A third gear between two shafts',poster:[0,.54],
   checks:[
     {set:gears,expect:{speed:-400,torque:11.52,ratio:3,input:160*Math.PI,loss:6.4*Math.PI}},
@@ -29,7 +31,7 @@ const episode:Episode={
     {
       title:'Count the teeth passing through',
       description:'The 18-tooth pinion completes three turns while the 54-tooth gear completes one. Each mesh reverses rotation. With 1,200 rpm input the direct output is −400 rpm.',
-      shots:[diagram(0,gears),machine(3,gears),trace(5,1,gears)],
+      shots:[detail(0,'rolling',gears),machine(3,gears),trace(5,1,gears)],
       lines:[
         'Count teeth as they pass the contact point.',
         'Each tooth of the driver advances the next gear by one tooth.',
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'Follow one tooth through two meshes',
       description:'With a single idler, the first speed ratio contains its tooth count in the denominator. The second contains the same count in the numerator. Their product still has magnitude 18/54.',
-      shots:[machine(0,idler),diagram(2,idler),pair(4,'speed','Direct',gears,'With idler',idler)],
+      shots:[machine(0,idler),detail(2,'cancel',idler),pair(4,'speed','Direct',gears,'With idler',idler)],
       lines:[
         'Add the idler. The direct reversal becomes two reversals.',
         'The output now turns with the input.',
@@ -68,7 +70,7 @@ const episode:Episode={
     {
       title:'Pay for each mesh',
       description:'The ideal torque is 12 N·m. At 96% efficiency per mesh the direct train gives 11.52 N·m. The idler train delivers 11.06 N·m at a combined efficiency of 92.16%.',
-      shots:[diagram(0,ideal,1,1),trace(2,0,gears),pair(3,'torque','Direct',gears,'With idler',idler)],
+      shots:[diagram(0,ideal,1,1),detail(1,'losses',gears),pair(4,'torque','Direct',gears,'With idler',idler)],
       lines:[
         say('The ideal answer is 12 N·m.', 'The ideal answer is twelve newton meters.'),
         'Restore the losses. Multiply by the fraction of power that survives each mesh.',

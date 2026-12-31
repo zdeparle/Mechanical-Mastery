@@ -31,7 +31,7 @@ export default {
     "A factor only has meaning with a stated loading path."),
   response:[
     "One possible load path scales the mean and alternating stresses together. On a Goodman diagram that moves the stress point along a ray from the origin. A second holds a fixed tensile mean while the alternating stress rises. Its point moves vertically if amplitude is on the vertical axis.",
-    "I would use the second path only after checking that preload and thermal strain stay fixed as payload varies. If the warmer rail pulls the end plates apart, it increases tension in the cooler tie. Measure temperatures and preload over the actual duty before choosing the path. Check peak stress against yield as a separate condition.",
+    "I would use the second path only after checking that preload and thermal strain stay fixed as payload varies. The warmer rail pushes the end plates apart. The cooler tie stretches, so its tensile stress rises. Measure temperatures and preload over the actual duty before choosing the path. Check peak stress against yield as a separate condition.",
   ],
   record:"Record the two load paths and the corresponding decision. Identify whether temperature, preload and repeated cable load actually scale together.",
   diagram:drawing("Stress history at the warm mount",

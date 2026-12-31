@@ -75,6 +75,8 @@ export function Header(){
   const db=useVault()
   const access=useAccount()
   const initials=access.user?.handle.slice(0,2).toUpperCase()
+  const firstLook=(section===''&&!db.get('journey')||section==='welcome')&&db.scope==='guest'
+  const direct=firstLook&&(access.mode==='private'||access.mode==='local')
   const menuRef=useRef<HTMLDivElement>(null)
   const trigger=useRef<HTMLButtonElement>(null)
   useEffect(()=>{setSearch(false);setMenu(false)},[url])
@@ -105,9 +107,10 @@ export function Header(){
     <div className="utilities" ref={menuRef} onBlur={e=>{
       if(e.relatedTarget instanceof Node&&!e.currentTarget.contains(e.relatedTarget))setMenu(false)
     }}>
-      <button ref={trigger} className="profile" title="Account and workshop menu" aria-label={menu?'Close account and workshop menu':(initials||'My desk')+' · Account and workshop menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>
+      {direct&&<Link className="guest-account" href="/account">Sign in <ArrowUpRight size={21}/></Link>}
+      <button ref={trigger} className={direct?'profile compact-drawer':'profile'} title="Account and workshop menu" aria-label={menu?'Close account and workshop menu':(initials||'My desk')+' · Account and workshop menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>
         {menu?<X size={23}/>:<><span className="mobile-menu"><Menu/></span>
-        {section===''&&!db.get('journey')&&db.scope==='guest'?<span className="guest-link">My desk <ArrowUpRight size={21}/></span>:<span className="avatar">{initials||<UserRound size={20}/>}</span>}</>}
+        {firstLook?<span className="guest-link">My desk <ArrowUpRight size={21}/></span>:<span className="avatar">{initials||<UserRound size={20}/>}</span>}</>}
       </button>
       {menu&&<nav tabIndex={-1} className="nav-drawer" aria-label="All areas"><Link href="/account" onClick={()=>setMenu(false)}>{access.user?'@'+access.user.handle:'Account & sign in'}<UserRound size={16}/></Link>{access.user&&<button disabled={access.syncing||!access.connected} onClick={()=>accounts.sync()}>{access.syncing?'Syncing…':!access.connected?'Offline':db.dirty?'Sync now · '+db.dirty+' local':'Sync now'}</button>}<button aria-haspopup="dialog" onClick={()=>{trigger.current?.focus();setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
     </div>

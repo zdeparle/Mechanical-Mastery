@@ -1,0 +1,120 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.239
+Hold a freshly printed
+corner sideways to the light.
+
+00:00:03.479 --> 00:00:07.628
+Several faint ridges follow the edge.
+Each one is shallower than the last.
+
+00:00:07.988 --> 00:00:12.308
+Imagine the nozzle swaying sideways while
+it prints forward at constant speed.
+
+00:00:12.668 --> 00:00:16.295
+If we doubled the mass of the head,
+how would the ridge spacing change?
+
+00:00:18.725 --> 00:00:23.314
+Move the head 0.40 mm off center.
+Release it from rest.
+
+00:00:23.674 --> 00:00:25.557
+The spring pulls it toward the middle.
+
+00:00:25.797 --> 00:00:30.066
+At center, the spring force vanishes.
+The moving head carries straight through.
+
+00:00:30.426 --> 00:00:34.029
+A damper resists that motion and
+takes energy from each swing.
+
+00:00:34.389 --> 00:00:37.851
+On the graph, measure time from
+one positive peak to the next.
+
+00:00:38.975 --> 00:00:41.589
+We find a period just
+under 10 milliseconds.
+
+00:00:41.829 --> 00:00:45.689
+One divided by that period in
+seconds gives cycles per second.
+
+00:00:46.049 --> 00:00:48.060
+That’s about 101 hertz.
+
+00:00:48.300 --> 00:00:53.122
+At 100 mm/s, each cycle would
+mark nearly 1 mm of wall.
+
+00:00:53.482 --> 00:00:57.201
+As a check, compare several crests
+over a longer stretch of wall.
+
+00:00:57.561 --> 00:01:01.580
+Count the gaps. Five consecutive
+crests span four periods.
+
+00:01:02.683 --> 00:01:05.643
+Compare a trial spring with
+the simulated reference.
+
+00:01:05.883 --> 00:01:09.533
+The trial peaks fall later each
+time. We need a stiffer spring.
+
+00:01:09.893 --> 00:01:14.351
+Without damping, angular frequency is
+the square root of stiffness over mass.
+
+00:01:14.711 --> 00:01:19.130
+For light damping, estimate it by
+multiplying the observed hertz by two pi.
+
+00:01:19.490 --> 00:01:23.784
+Square that rate and multiply by the
+known mass. What stiffness do you get?
+
+00:01:26.225 --> 00:01:29.423
+Near 80 kN/m, the timing lines up.
+
+00:01:29.663 --> 00:01:31.524
+Our peaks still fade too quickly.
+
+00:01:31.764 --> 00:01:36.206
+Reduce the damping ratio from four
+percent of critical to two percent.
+
+00:01:36.566 --> 00:01:41.530
+The next positive peak now
+reaches about 0.353 mm.
+
+00:01:41.890 --> 00:01:46.551
+The spacing tells us about frequency.
+The fading tells us about energy loss.
+
+00:01:47.642 --> 00:01:53.742
+At fixed damping ratio and stiffness,
+doubling mass multiplies period by √2.
+
+00:01:54.102 --> 00:01:56.544
+The ridges spread out by that same factor.
+
+00:01:56.784 --> 00:02:00.380
+Now halve both the original
+mass and the original stiffness.
+
+00:02:00.740 --> 00:02:06.046
+The ratio stays fixed. At the same damping
+ratio, the entire trace matches again.
+
+00:02:06.406 --> 00:02:10.360
+Which quantity would you measure
+independently before ordering a new spring?
+
+00:02:10.860 --> 00:02:15.200
+An independent mass measurement would
+let us recover stiffness from the period.

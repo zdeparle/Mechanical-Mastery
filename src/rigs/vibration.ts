@@ -1,5 +1,7 @@
 import { angular, choiceIndex, finite, nonnegative, positive, range, transitionGap } from './physics'
-import { control, eq, eventGrid, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import { control, eq, eventGrid, fmt, rig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import { forcedPlate, freePlate } from './vibration-echo'
+import { beltPlate, spoolPlate } from './vibration-drive'
 import type { Plot, Point, Values } from './types'
 
 const textbook='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -42,7 +44,19 @@ function pulleyRecord(v:Values){
   return {travel,shaft,landmark:grid.landmark}
 }
 
-const belt=measurementRig({
+function beltBounds(v:Values,z:ReturnType<typeof pulley>){
+  const end=pulley(v).x*1000
+  const turn=v.rate<0&&v.speed>0?-v.speed/(v.rate*v.duration):0
+  const peak=turn>0&&turn<1?pulley(v,turn).x*1000:0
+  return {lo:Math.min(0,end),hi:Math.max(0,end,peak),position:z.x*1000}
+}
+
+const belt=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>{
+    const z=pulley(v,t),prior=baseline&&pulley(baseline,t)
+    beltPlate(p,v,z,beltBounds(v,z),prior&&baseline?{z:prior,travel:beltBounds(baseline,prior)}:undefined)
+  },
   id:'07-01',title:'From motor turns to print travel',
   question:'A larger pulley moves more belt per turn. Does it also change how fast the motor turns?',
   instruction:'Increase pulley pitch radius from 10 to 20 mm with the same motor command. Compare net turns and final belt position.',
@@ -85,7 +99,10 @@ export function rotorDrive(v:Values,t=1){
   const omega=alpha*time,a=alpha*radius
   return {time,load,total,alpha,omega,a,speed:omega*radius,force:m*a,energy:total*omega**2/2}
 }
-const spool=measurementRig({
+const spool=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>spoolPlate(p,v,rotorDrive(v,t),rotorDrive(v),
+    baseline&&{q:rotorDrive(baseline,t),end:rotorDrive(baseline)}),
   id:'07-02',title:'One pulse, three pulleys',
   question:'With the same motor torque, does a larger pulley always accelerate the print head faster?',
   instruction:'Try pulley radii of 5, 10 and 20 mm. Which gives the greatest head acceleration? Compare the reflected inertia at each radius.',
@@ -153,7 +170,14 @@ function releaseFeedback(v:Values,error:number) {
     : 'The reference test used 0.20 kg. Restore that known mass before fitting stiffness.'
   return error<.002?'The traces agree within 0.002 mm RMS. Try scaling stiffness and mass together to see what the fit cannot determine.':'Align several peaks before comparing their heights. Wrong stiffness shifts the phase a little more with each cycle.'
 }
-export const ringing=measurementRig({
+function releaseOffset(v:Values){
+  const q=printMode(v)
+  return (s:number)=>v.amplitude*release(q,s)
+}
+export const ringing=rig({
+  paint:(p,v,t,{baseline})=>freePlate(p,v,toolheadResponse(v,t*span),{
+    time:t*span,span,error:releaseOffset(v),prior:baseline&&releaseOffset(baseline)
+  },v.trace?simulated:undefined),
   id:'07-03',title:'The echo behind the corner',
   question:'Double the toolhead mass. Will the spacing between ripples double too?',
   instruction:'Change toolhead mass from 0.20 to 0.40 kg. Read natural frequency and damped period before and after, then compare the ratios.',
@@ -230,7 +254,9 @@ function amplitudeSweep(v:Values,q:ReturnType<typeof inputShape>):Point[] {
   for(let i=-40;i<=40;i++)hz.add(q.resonance+i*.05)
   return [...hz].sort((a,b)=>a-b).map(f=>[f,q.harmonic(f).amplitude*1000])
 }
-const ghost=measurementRig({
+const ghost=rig({
+  paint:(p,v,t,{baseline})=>forcedPlate(p,v,t,inputShape(v),
+    baseline&&{q:inputShape(baseline),frequency:baseline.frequency}),
   id:'07-04',title:'Cancel the corner echo',
   question:'Can a second command quiet the print head without slowing the whole print?',
   instruction:'Compare one command, two equal parts and a damping-compensated pair. Which leaves the smallest residual? Check what happens to command duration.',

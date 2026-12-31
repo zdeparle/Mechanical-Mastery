@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.485
+Suppose the camera fan is already as
+loud as the sound crew will allow.
+
+00:00:04.845 --> 00:00:07.320
+The bare case is dissipating 20 W.
+
+00:00:07.560 --> 00:00:10.517
+Its base sits 50 K above the studio air.
+
+00:00:10.757 --> 00:00:14.173
+We can add thin metal fins
+without changing the fan setting.
+
+00:00:14.533 --> 00:00:18.735
+Will a square centimeter at a cool
+fin tip do as much as one at the base?
+
+00:00:21.100 --> 00:00:24.552
+Look along one fin. Heat travels
+outward through the metal.
+
+00:00:24.912 --> 00:00:27.648
+Some leaves for the air
+before it reaches the tip.
+
+00:00:27.888 --> 00:00:31.456
+The tip runs cooler, so the local
+temperature difference is smaller.
+
+00:00:31.816 --> 00:00:34.992
+Imagine the whole fin held at
+the hotter base temperature.
+
+00:00:35.352 --> 00:00:39.712
+Actual heat flow divided by that
+ideal flow is the fin efficiency.
+
+00:00:40.808 --> 00:00:44.220
+Start with 200 cm² of exposed base.
+
+00:00:44.580 --> 00:00:48.787
+Add 500 cm² of fins at 80% efficiency.
+
+00:00:49.147 --> 00:00:53.233
+The fins count as 400 cm²
+at the base temperature.
+
+00:00:53.593 --> 00:00:58.271
+That makes 600 cm² in total, or 0.060 m².
+
+00:00:58.631 --> 00:01:04.009
+At 40% efficiency those same fins
+count as just 200 square centimeters.
+
+00:01:04.369 --> 00:01:09.043
+A cooler tip reduces the useful area
+even if all the metal stays in place.
+
+00:01:10.142 --> 00:01:16.644
+Back at 80% efficiency, multiply 0.060
+m² by the convection coefficient.
+
+00:01:17.004 --> 00:01:19.775
+Here we use 20 W/(m²·K).
+
+00:01:20.015 --> 00:01:23.817
+That buys 1.20 W of cooling
+per kelvin above the air.
+
+00:01:24.177 --> 00:01:30.396
+Divide 20 W by 1.20 W/K.
+The required rise is nearly 17 K.
+
+00:01:30.756 --> 00:01:35.418
+With 25 °C air, the base
+reaches about 41.7 °C.
+
+00:01:36.517 --> 00:01:39.720
+A smaller enclosure has room
+for half as much fin area.
+
+00:01:39.960 --> 00:01:42.419
+Keep the same efficiency
+for this estimate.
+
+00:01:42.659 --> 00:01:46.359
+What coefficient would recover
+the original cooling performance?
+
+00:01:46.859 --> 00:01:49.918
+Match the product of
+coefficient and effective area.
+
+00:01:52.058 --> 00:01:55.548
+The smaller array needs 30 W/(m²·K).
+
+00:01:55.908 --> 00:01:57.806
+The two base temperatures agree.
+
+00:01:58.046 --> 00:02:02.432
+That coefficient describes heat transfer.
+It doesn’t specify a fan speed.
+
+00:02:02.792 --> 00:02:07.616
+Now halve the fin efficiency on the larger
+array. Check how much warmer the base gets.
+
+00:02:07.976 --> 00:02:11.946
+What temperature and noise measurements
+would you make before choosing a fan?
+
+00:02:12.446 --> 00:02:15.775
+Compare base and inlet
+temperatures at equal power.
+
+00:02:16.015 --> 00:02:20.135
+Record sound level from the same
+microphone position in both tests.

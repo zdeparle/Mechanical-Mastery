@@ -190,19 +190,19 @@ function Detail({s,rows}:{s:Selection,rows:Log}){
     <section className="sheet stack">
       <h3>Check one observation</h3>
       <p>Enter the controlling result for this row. A later edit replaces these values. Keep earlier observations and exceptions in the weekly log.</p>
-      {r.id==='R1'&&<label className="field">Does the record show complete coverage?
+      {r.id==='R1'&&<label className="field">What does the field record show?
         <select value={e.coverage} onChange={event=>update({coverage:event.target.value as Evidence['coverage']})}>
-          <option value="">Unverified</option><option value="yes">Yes</option><option value="no">No</option>
+          <option value="">Unverified</option><option value="yes">Complete coverage</option><option value="no">Incomplete coverage</option>
         </select>
       </label>}
       {r.id==='R4'&&<>
-        <p>Use elapsed times from the same valid start at rest. Count the later event once. A missing timestamp leaves this test open.</p>
+        <p>Use elapsed times from the same valid start at rest. Count the later event once. One event definitely past 18 s rules out a pass, even if the other timestamp is missing.</p>
         <label className="design-check"><input type="checkbox" checked={e.coverage==='yes'}
           onChange={event=>update({coverage:event.target.checked?'yes':''})}/>
           <span>The record already reports the time until both events. The separate times stay on file.</span>
         </label>
       </>}
-      {r.id==='R5'&&<small>Use temperature differences. Keep the missed peak separate from the two-sided instrument error.</small>}
+      {r.id==='R5'&&<small>Use temperature differences. Keep the missed peak separate from the two-sided instrument error. Leave the extra rise blank if its upper bound is unknown.</small>}
       {fields[r.id].map(([key,label,unit])=>{
         const combined=r.id==='R4'&&e.coverage==='yes'
         const input=combined&&key==='value'?'extra':key

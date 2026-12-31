@@ -45,8 +45,14 @@ export default withDrive({
       'A timeline exposes which timing assumption the estimate needs.')
   ],
   practice:[
-    num('The archive gives one station 54 min of usable time and requires 36 accepted sheets. Find the largest allowable average time per accepted sheet.','Time budget','s',90,.01,'Convert the window to seconds first.',[
-      t('The station has 54 × 60 = 3240 s. Sharing this time among 36 accepted sheets leaves an average budget of 3240/36 = 90 s.')],'At this mean the whole window is occupied.',[[1.5,'That is the time in minutes.']]),
+    {
+      ...num('The archive gives one station 54 min of usable time and requires 36 accepted sheets. Find the largest allowable average time per accepted sheet.','Time budget','s',90,0,'Convert the window to seconds first.',[
+        t('The station has 54 × 60 = 3240 s. Sharing this time among 36 accepted sheets leaves an average budget of 3240/36 = 90 s.')],'At this mean the whole window is occupied.',[[1.5,'That is the time in minutes.']]),
+      context:'specified limit',limitFeedback:{
+        below:'This mean leaves some of the 54 minutes unused. Find the mean that uses the whole block.',
+        above:'At this mean, 36 accepted sheets take longer than the available 54 minutes.',
+      },
+    },
     discrete(num('A log has 45 attempts on 45 different sheets. Exactly 80% yield a correctly linked image meeting every check. How many distinct accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
       t('Multiply 45 by 0.80 to get 36.')],'Nine attempts consumed time without producing an accepted result.'),{count:['sheet','sheets','accepted sheets']}),
     decide('An operator suggests buying a faster motor because a job feels slow. Which record most directly tests the proposed explanation?',[

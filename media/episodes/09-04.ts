@@ -1,9 +1,11 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { cycleCuts } from '../art/film-cylinder'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const bare={hot:500,cold:300,ratio:2,recovery:0}
 const recycle={...bare,recovery:80}
 const ideal={...bare,recovery:100}
 const episode:Episode={
+  illustrations:cycleCuts,
   id:'09-04',title:'The heat we can use twice',poster:[2,.47],
   checks:[
     {set:bare,expect:{cycle:57.63146322,heatIn:351.9402235,heatOut:294.3087603,efficiency:16.37535563,entropy:.2771487539}},
@@ -39,7 +41,7 @@ const episode:Episode={
     {
       title:'A subtraction of areas',
       description:'The hot expansion delivers 144.08 J. The cold compression requires 86.45 J of work input. Their difference is the clockwise area of the pressure–volume loop.',
-      shots:[trace(0,0,bare),diagram(2,bare,.25,.5),diagram(4,bare,.75,1)],
+      shots:[detail(0,'loop',bare),diagram(2,bare,.25,.5),diagram(4,bare,.75,1)],
       lines:[
         'Expansion takes place at higher pressure at every matching volume.',
         'That means more work comes out than goes back in.',
@@ -51,7 +53,7 @@ const episode:Episode={
     {
       title:'A store inside our boundary',
       description:'Without recovery the engine delivers 57.63 J per cycle at 16.38% efficiency. The example then switches to 80% recovery and pauses one quarter of the way through the cycle, just after fixed-volume heating. How much energy has left the store?',
-      shots:[trace(0,1,bare),machine(2,recycle,.5,.75),machine(3,recycle,0,.25),diagram(4,recycle,.25,.25)],
+      shots:[trace(0,1,bare),detail(2,'charge',recycle),detail(3,'discharge',recycle),diagram(4,recycle,.25,.25)],
       lines:[
         say('About 58 joules of net work gives just over 16% efficiency.', 'About fifty eight joules of net work gives just over sixteen percent efficiency.'),
         'Look for heat we can keep inside the engine.',
@@ -77,7 +79,7 @@ const episode:Episode={
     {
       title:'The reservoir limit',
       description:'The ideal reversible ceiling is 1 − 300/500 = 40%. The cold reservoir gains Qc/Tc in entropy and the hot reservoir loses Qh/Th. At perfect recovery those changes cancel for this ideal loop.',
-      shots:[trace(0,2,ideal),sweep(2,'recovery','entropy',80,100,bare),diagram(5,ideal,1,1)],
+      shots:[trace(0,2,ideal),detail(2,'entropy',bare),diagram(5,ideal,1,1)],
       lines:[
         'Subtract the cold to hot absolute temperature ratio from one.',
         say('The reversible ceiling here is 40%.', 'The reversible ceiling here is forty percent.'),

@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { pulseCuts } from '../art/forces-transfer'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const triangle={profile:1,duration:.4,mass:12,speed:2}
 const steady={...triangle,profile:0}
@@ -6,6 +7,7 @@ const halfSine={...triangle,profile:2}
 const early={...triangle,profile:3}
 const stretched={...triangle,duration:.6}
 const episode:Episode={
+  illustrations:pulseCuts,
   id:'03-04',title:'What can a force average hide?',poster:[0,.62],
   checks:[
     {set:steady,expect:{peak:60,mean:60,impulse:-24,stroke:.4}},
@@ -31,7 +33,7 @@ const episode:Episode={
     {
       title:'The momentum to remove',
       description:'A 12 kg cart moving right at 2 m/s has momentum of +24 kg·m/s. Its momentum after the stop is zero. The signed impulse is −24 N·s.',
-      shots:[machine(0,triangle,0,.35),trace(3,0,steady,true,[0])],
+      shots:[machine(0,triangle,0,.35),detail(3,'momentum',steady)],
       lines:[
         'Start with the same incoming motion for every run.',
         say('The 12 kg sled travels right at 2 m/s.', 'The twelve kilogram sled travels right at two meters per second.'),
@@ -56,7 +58,7 @@ const episode:Episode={
     {
       title:'The force at the peak',
       description:'With the same base and area a triangle needs twice the height. The brake force on the sled reaches −120 N halfway through the stop. Its mean magnitude is still 60 N.',
-      shots:[trace(0,0,triangle,true,[0]),machine(2,triangle,.5,.5),pair(3,'peak','Flat force',steady,'Triangle',triangle,'diagram')],
+      shots:[detail(0,'peak',triangle),machine(2,triangle,.5,.5),pair(3,'peak','Flat force',steady,'Triangle',triangle,'diagram')],
       lines:[
         'At the original height, the triangle would have only half the area.',
         'Double the height to make up the difference.',
@@ -79,7 +81,7 @@ const episode:Episode={
     {
       title:'What the graph can settle',
       description:'Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A ramp with its peak at the start uses only 0.267 m, but begins at 120 N. It fails both the peak and initial-force conditions.',
-      shots:[trace(0,0,halfSine),machine(2,halfSine),pair(3,'stroke','Centered peak',triangle,'Early peak',early),trace(5,1,early,true)],
+      shots:[detail(0,'sine',halfSine),machine(2,halfSine),pair(3,'stroke','Centered peak',triangle,'Early peak',early),trace(5,1,early,true)],
       lines:[
         'For a half sine, multiply the mean by half of pi to find the peak.',
         say('That gives just over 94 N.', 'That gives just over ninety four newtons.'),

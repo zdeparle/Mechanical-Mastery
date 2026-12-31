@@ -1,0 +1,244 @@
+{
+  "id": "04-02",
+  "title": "The overhanging light",
+  "version": "8fe781560e7337eb",
+  "asset": "04-02-8fe781560e7337eb.mp4",
+  "duration": 130.375,
+  "poster": "/films/04-02.webp",
+  "captions": "/films/04-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Past the roller",
+      "description": "A lamp moves along a six-meter track supported by a pin at the left and a roller four meters from the pin. Travel stops directly above the roller, with two meters of track still available."
+    },
+    {
+      "time": 17.958,
+      "title": "Isolate the track",
+      "description": "The track is modeled as weightless. The lamp applies 600 N downward at 3 m. The pin at A can supply horizontal and vertical force. The roller at B can push upward."
+    },
+    {
+      "time": 37.792,
+      "title": "Choose a pivot",
+      "description": "Taking moments about A eliminates the unknown pin force. The roller must counter the lamp’s clockwise moment of 1,800 N·m. Its four-meter arm requires 450 N upward."
+    },
+    {
+      "time": 67,
+      "title": "One more meter of travel",
+      "description": "The lamp pauses directly over the roller at 4 m. Its next stop is at 5 m, where its moment about the pin will be 3,000 N·m clockwise."
+    },
+    {
+      "time": 84.375,
+      "title": "What the pin must do",
+      "description": "At the five-meter mark the roller pushes upward with 750 N. The lamp contributes 600 N downward, leaving a required 150 N downward force from the pin. The reactions sum to the lamp weight."
+    },
+    {
+      "time": 101.208,
+      "title": "A wider support spacing",
+      "description": "Moving the roller to the far end puts the five-meter load back between the supports. The pin now carries 100 N upward. Adding another roller instead would introduce a third unknown vertical force."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.591,
+      "text": "Watch the two supports as the lamp travels to the right."
+    },
+    {
+      "start": 3.831,
+      "end": 6.59,
+      "text": "The pin on the left carries less and less of the weight."
+    },
+    {
+      "start": 6.83,
+      "end": 9.382,
+      "text": "Stop with the lamp directly over the roller."
+    },
+    {
+      "start": 9.622,
+      "end": 11.864,
+      "text": "The track continues past that support."
+    },
+    {
+      "start": 12.434,
+      "end": 15.891,
+      "text": "If the lamp goes farther, which way must the pin act on the track?"
+    },
+    {
+      "start": 18.308,
+      "end": 21.078,
+      "text": "Bring the lamp back to 3 m and park it there."
+    },
+    {
+      "start": 21.318,
+      "end": 25.077,
+      "text": "Draw only the forces on the track. Neglect the track’s own weight."
+    },
+    {
+      "start": 25.437,
+      "end": 28.178,
+      "text": "The lamp applies 600 N straight down."
+    },
+    {
+      "start": 28.418,
+      "end": 31.782,
+      "text": "The pin can push or pull. The roller can only push up."
+    },
+    {
+      "start": 32.022,
+      "end": 37.03,
+      "text": "There’s no other horizontal force to balance, so the pin’s horizontal force is zero."
+    },
+    {
+      "start": 38.142,
+      "end": 41.844,
+      "text": "Take moments about the pin. Its own force passes through that point."
+    },
+    {
+      "start": 42.204,
+      "end": 45.556,
+      "text": "The lamp gives 1,800 N·m clockwise."
+    },
+    {
+      "start": 45.796,
+      "end": 49.288,
+      "text": "The roller produces the opposing moment with a four meter arm."
+    },
+    {
+      "start": 49.648,
+      "end": 53.476,
+      "text": "Divide by 4 m to get 450 N upward."
+    },
+    {
+      "start": 53.836,
+      "end": 56.534,
+      "text": "That leaves 150 N for the pin."
+    },
+    {
+      "start": 56.774,
+      "end": 60.207,
+      "text": "Check about the roller. The lamp acts 1 m to its left."
+    },
+    {
+      "start": 60.567,
+      "end": 66.239,
+      "text": "Its 600 N·m moment balances 150 N at the pin, 4 m away."
+    },
+    {
+      "start": 67.35,
+      "end": 71.47,
+      "text": "Move the light back over the roller. All the weight passes through that support."
+    },
+    {
+      "start": 71.83,
+      "end": 73.914,
+      "text": "Now plan one more meter of travel."
+    },
+    {
+      "start": 74.154,
+      "end": 78.348,
+      "text": "At 5 m, the lamp produces 3,000 N·m clockwise."
+    },
+    {
+      "start": 78.708,
+      "end": 82.319,
+      "text": "Use the same roller arm. What force does that leave at the pin?"
+    },
+    {
+      "start": 84.725,
+      "end": 87.863,
+      "text": "The roller supplies 750 N upward."
+    },
+    {
+      "start": 88.103,
+      "end": 89.678,
+      "text": "That’s more than the lamp weighs."
+    },
+    {
+      "start": 89.918,
+      "end": 93.05,
+      "text": "The remaining 150 N must point down."
+    },
+    {
+      "start": 93.29,
+      "end": 96.057,
+      "text": "The minus sign tells us what the anchor has to do."
+    },
+    {
+      "start": 96.297,
+      "end": 100.458,
+      "text": "A loose foot at that end would lose contact as the lamp crossed the roller."
+    },
+    {
+      "start": 101.558,
+      "end": 105.265,
+      "text": "Leave the lamp at five meters. Move the roller to the far end."
+    },
+    {
+      "start": 105.625,
+      "end": 107.561,
+      "text": "The roller now has a longer arm."
+    },
+    {
+      "start": 107.801,
+      "end": 111.031,
+      "text": "The pin pushes up again, this time with 100 N."
+    },
+    {
+      "start": 111.391,
+      "end": 113.651,
+      "text": "What if we kept both rollers and the pin?"
+    },
+    {
+      "start": 114.151,
+      "end": 117.111,
+      "text": "For three contacts, we’d need to know the support heights."
+    },
+    {
+      "start": 117.471,
+      "end": 120.587,
+      "text": "We’d also need to know how the track and supports deform."
+    },
+    {
+      "start": 120.827,
+      "end": 125.26,
+      "text": "Vertical force balance and one moment balance give only two equations."
+    },
+    {
+      "start": 125.62,
+      "end": 129.622,
+      "text": "Taking moments about a different point just combines those equations."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "04-02-predict-1",
+      "time": 17.338,
+      "resume": 17.958,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Beyond the roller, will the force from the anchored pin point up, down or neither?",
+      "preset": {
+        "position": 4,
+        "load": 600,
+        "span": 4
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "04-02-calculate-4",
+      "time": 83.755,
+      "resume": 84.375,
+      "fraction": 0.8,
+      "kind": "calculate",
+      "prompt": "Calculate both signed vertical reactions for the lamp at 5 m. Take upward as positive.",
+      "preset": {
+        "position": 5,
+        "load": 600,
+        "span": 4
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

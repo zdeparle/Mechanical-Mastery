@@ -99,27 +99,3 @@ export function rig(spec:RigSpec):Rig {
     }
   }
 }
-
-/** Numeric experiments use the learner's plot/table view as their primary UI.
- * Existing canvas clients can still request the first six live readings.
- * Return the same unrounded solver outputs to plots, grading and comparisons.
- */
-export function measurementRig(spec:Omit<RigSpec,'paint'|'presentation'>):Rig {
-  return rig({
-    ...spec,presentation:'readings',
-    paint:(p,v,t,{baseline})=>{
-      const {metrics}=spec.solve(v,t)
-      const other=baseline?spec.solve(baseline,t).metrics:[]
-      p.label('Quantity',45,42,undefined,26,'left')
-      if(baseline)p.label('Saved',647,42,undefined,26,'right')
-      p.label('Now',910,42,undefined,26,'right')
-      metrics.slice(0,6).forEach((m,i)=>{
-        const y=110+72*i
-        p.text(m.label,45,y,undefined,32,'left',343)
-        const was=other.find(r=>r.key===m.key&&r.unit===m.unit)
-        if(was)p.value(fmt(was.value,was.digits)+' '+was.unit,647,y,undefined,29,'right',242)
-        p.value(fmt(m.value,m.digits)+' '+m.unit,910,y,undefined,32,'right',baseline?242:430)
-      })
-    }
-  })
-}

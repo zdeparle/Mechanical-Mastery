@@ -1,0 +1,241 @@
+{
+  "id": "06-04",
+  "title": "Stand the rail on end",
+  "version": "e205df27de69acea",
+  "asset": "06-04-e205df27de69acea.mp4",
+  "duration": 134.417,
+  "poster": "/films/06-04.webp",
+  "captions": "/films/06-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A new direction of loading",
+      "description": "A two-meter mast made from the rail section is compressed through its center. Pins restrain both ends against sideways motion and allow rotation. The drawn bow represents a possible mode, with an arbitrary amplitude."
+    },
+    {
+      "time": 19.708,
+      "title": "Either side is available",
+      "description": "Rotating the 40 × 10 mm section interchanges its two principal directions. The smaller second moment remains 3,333 mm⁴. The ideal elastic threshold stays at 1.645 kN."
+    },
+    {
+      "time": 46.875,
+      "title": "Where the threshold comes from",
+      "description": "For a pinned elastic column the first bending shape is a half sine wave. A sideways offset produces a moment from the compressive force. At the critical load this balances the elastic restoring moment."
+    },
+    {
+      "time": 79.417,
+      "title": "Spend the same area twice?",
+      "description": "Solid rectangles share an area of 400 mm². Raising the section depth makes the width smaller. The lower of the two principal bending stiffnesses reaches its greatest value when they are equal."
+    },
+    {
+      "time": 97.25,
+      "title": "Take away the top guide",
+      "description": "For the next comparison, replace the two pins with a fixed base and a free tip. The effective length of the same physical mast will double."
+    },
+    {
+      "time": 112.458,
+      "title": "What the bow can tell you",
+      "description": "The effective length is now four meters. The theoretical threshold falls to a quarter, below the three-kilonewton demand. The idealized mode cannot predict real deflection or certify a mast."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.044,
+      "text": "Stand a longer piece of our camera rail upright."
+    },
+    {
+      "start": 3.284,
+      "end": 6.949,
+      "text": "Press straight down through the center. Both ends can turn on pins."
+    },
+    {
+      "start": 7.309,
+      "end": 10.737,
+      "text": "The outline shows a way this slender mast could bow sideways."
+    },
+    {
+      "start": 11.097,
+      "end": 13.91,
+      "text": "Remember how much a quarter turn helped the camera?"
+    },
+    {
+      "start": 14.41,
+      "end": 17.617,
+      "text": "Would turning this mast about its length raise the buckling load?"
+    },
+    {
+      "start": 20.058,
+      "end": 22.924,
+      "text": "The camera bent the rail in one particular plane."
+    },
+    {
+      "start": 23.164,
+      "end": 26.108,
+      "text": "An unbraced mast has another direction available."
+    },
+    {
+      "start": 26.348,
+      "end": 29.213,
+      "text": "Turn the section and its weak direction turns with it."
+    },
+    {
+      "start": 29.453,
+      "end": 34.602,
+      "text": "The smaller second moment stays near 3,333 mm⁴."
+    },
+    {
+      "start": 34.962,
+      "end": 40.314,
+      "text": "Both orientations reach the same threshold, about 1.64 kN."
+    },
+    {
+      "start": 40.674,
+      "end": 46.111,
+      "text": "Both pieces are 2 m long. Their steel has a modulus of 200 GPa."
+    },
+    {
+      "start": 47.225,
+      "end": 50.119,
+      "text": "Imagine a small sideways bow between the pins."
+    },
+    {
+      "start": 50.359,
+      "end": 54.094,
+      "text": "The compressive load now acts at a distance from the bent centerline."
+    },
+    {
+      "start": 54.454,
+      "end": 58.782,
+      "text": "That extra moment tends to increase the bow. Elastic bending resists it."
+    },
+    {
+      "start": 59.142,
+      "end": 62.153,
+      "text": "For the first pinned mode, the shape is half a sine wave."
+    },
+    {
+      "start": 62.393,
+      "end": 65.427,
+      "text": "Balancing those moments gives Euler’s critical load."
+    },
+    {
+      "start": 65.667,
+      "end": 69.635,
+      "text": "It scales with the weaker bending stiffness divided by length squared."
+    },
+    {
+      "start": 69.995,
+      "end": 73.635,
+      "text": "For the pinned case, multiply that ratio by the square of pi."
+    },
+    {
+      "start": 73.995,
+      "end": 78.643,
+      "text": "You can check its dimensions. Bending stiffness is force times length squared."
+    },
+    {
+      "start": 79.767,
+      "end": 83.257,
+      "text": "Keep the same 400 mm² of solid area."
+    },
+    {
+      "start": 83.617,
+      "end": 85.606,
+      "text": "Add depth and the width has to shrink."
+    },
+    {
+      "start": 85.846,
+      "end": 89.541,
+      "text": "Follow the lower of the two stiffnesses as the proportions change."
+    },
+    {
+      "start": 89.901,
+      "end": 92.485,
+      "text": "They meet at a square, 20 mm on each side."
+    },
+    {
+      "start": 92.725,
+      "end": 96.5,
+      "text": "The two-pin threshold is now 6.58 kN."
+    },
+    {
+      "start": 97.6,
+      "end": 100.246,
+      "text": "Keep the square and change the end restraints."
+    },
+    {
+      "start": 100.486,
+      "end": 103.528,
+      "text": "Clamp the base and leave the top free to move sideways."
+    },
+    {
+      "start": 103.768,
+      "end": 107,
+      "text": "For this ideal cantilever the effective length doubles."
+    },
+    {
+      "start": 107.24,
+      "end": 110.402,
+      "text": "What fraction of the original critical load remains?"
+    },
+    {
+      "start": 112.808,
+      "end": 116.458,
+      "text": "Doubling effective length puts a factor of four in the denominator."
+    },
+    {
+      "start": 116.818,
+      "end": 121.06,
+      "text": "That brings the threshold down to about 1.64 kN."
+    },
+    {
+      "start": 121.42,
+      "end": 123.884,
+      "text": "The original load exceeds that value."
+    },
+    {
+      "start": 124.124,
+      "end": 128.379,
+      "text": "The drawn bow tells you the shape of the mode. Its size is arbitrary."
+    },
+    {
+      "start": 128.739,
+      "end": 133.667,
+      "text": "A real check needs the initial crookedness, load alignment and actual restraints."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "06-04-predict-1",
+      "time": 19.088,
+      "resume": 19.708,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "The mast is unbraced in both directions. What does a quarter turn do to its first buckling load?",
+      "preset": {
+        "height": 10,
+        "length": 2,
+        "load": 3,
+        "ends": 0
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "06-04-calculate-5",
+      "time": 111.838,
+      "resume": 112.458,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "With a fixed base and a free tip, will the square mast still have an ideal threshold above 3 kN?",
+      "preset": {
+        "height": 20,
+        "length": 2,
+        "load": 3,
+        "ends": 0
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { trialCuts } from '../art/film-tolerance'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const simple={model:0,alpha:80,cad:39.95,tolerance:.08,hot:60}
 const separate={...simple,model:1}
@@ -6,6 +7,7 @@ const trial={...separate,cad:39.92,tolerance:.06,hot:55}
 const extrapolate={...trial,hot:70}
 const wider={...trial,cad:39.98}
 const episode:Episode={
+  illustrations:trialCuts,
   id:'12-04',title:'A model that gets the direction wrong',poster:[0,.6],
   checks:[
     {set:simple,expect:{error:.0912392,min:.14975,max:.35007177},tolerance:1e-7},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'Check a case with a known answer',
       description:'The fixture starts with a 40.00 mm slot and a 39.74 mm tongue at 20 °C. If both expand at 23 µm/(m·K), the 0.26 mm gap grows by only 0.000239 mm over 40 K.',
-      shots:[diagram(0,simple,0,0),machine(2,simple),trace(4,0,simple)],
+      shots:[detail(0,'equal',simple),trace(4,0,simple)],
       lines:[
         'At the starting temperature, the predicted change must be zero.',
         'Next give both materials the same expansion coefficient.',
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'Compare a residual with its bound',
       description:'Residual is predicted change minus observed change. The simulated change at 60 °C is −0.091 mm. The stated error bound is ±0.005 mm at each of four temperatures.',
-      shots:[trace(0,0,simple),diagram(3,simple,1,1)],
+      shots:[diagram(0,simple,1,1),detail(1,'difference',simple)],
       lines:[
         'Subtract each simulated observation from the corresponding prediction.',
         'That difference is the residual.',
@@ -53,8 +55,8 @@ const episode:Episode={
     },
     {
       title:'Different materials, different rates',
-      description:'The first residual exceeds +0.091 mm. Using separate rates of 23 and 80 µm/(m·K) for frame and tongue yields a largest absolute residual of 0.001224 mm over the four simulated points.',
-      shots:[trace(0,0,simple),machine(2,separate),trace(3,0,separate)],
+      description:'At 60 °C the common-rate model gives a residual of +0.091239 mm. Using separate rates of 23 and 80 µm/(m·K) for frame and tongue yields a largest absolute residual of 0.001224 mm over the four simulated points.',
+      shots:[detail(0,'residuals',simple),machine(2,separate),detail(3,'residuals',separate)],
       lines:[
         'The positive residual is more than eighteen times the allowed error.',
         'The common expansion rate fails this comparison.',
@@ -68,7 +70,7 @@ const episode:Episode={
     {
       title:'A separate production drawing',
       description:'The new part uses 39.92 mm design width, 0.50% shrinkage and a ±0.06 mm print bound. The printed expansion rate can vary by ±3 µm/(m·K). From 20 to 55 °C the limiting gaps are 0.116 and 0.360 mm.',
-      shots:[machine(0,trial),trace(2,1,trial),pair(4,'min','Original width',trial,'Wider body',wider,'diagram')],
+      shots:[machine(0,trial),detail(2,'production',trial),pair(4,'min','Original width',trial,'Wider body',wider,'diagram')],
       lines:[
         'Move from the reference fixture to a different production drawing.',
         'Allow for shrinkage, variation in printed width and uncertainty in expansion rate.',
@@ -80,7 +82,7 @@ const episode:Episode={
     {
       title:'Beyond the comparison data',
       description:'Extending the same model to 70 °C gives a minimum gap near 0.0805 mm. The highest comparison temperature was 60 °C. This is extrapolation, and the gap estimate falls below the 0.10 mm criterion.',
-      shots:[pair(0,'min','Within range',trial,'Beyond range',extrapolate),trace(2,1,extrapolate),diagram(4,extrapolate,1,1)],
+      shots:[pair(0,'min','Within range',trial,'Beyond range',extrapolate),detail(2,'production',extrapolate),diagram(5,extrapolate,1,1)],
       lines:[
         say('Now ask for operation at 70 degrees Celsius.', 'Now ask for operation at seventy degrees Celsius.'),
         'The predicted minimum falls below our requirement.',

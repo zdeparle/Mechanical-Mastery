@@ -358,6 +358,8 @@ In [Physics II Final B](https://mechanical-mastery-git-rebuild-785528-zachary-de
 
 **Reporting a limiting size.** The instructions beside a drawing field distinguish an exact limit from an estimate with a tolerance. A millimeter reading of 4.50 and a micrometer reading of 4500 describe the same length. If a conversion would repeat indefinitely, keep at least 12 significant digits or enter the exact value in the original units. A nearby value on the wrong side of a clearance boundary can violate the drawing.
 
+**An exact boundary can be a time or an angle.** In Senior Design II, calibrate the angular readout using its zero offset and slope. Then check whether the request is for any indication beyond the target or the indication exactly at the target. On the final, preserve the two groups in the comparison of elapsed times. First calculate the saving within each group. Then solve for the longest revised time that achieves the requested average. An answer slightly earlier can meet the requirement while missing the boundary the question asks for.
+
 ## Publishing a pair of exams
 
 1. Start with [the exam schema](../src/degree/types.ts). Save both forms in `src/degree/assess/{subject}`. Keep the seven-week and cumulative coverage separate. Give each question a specific week for review, a reasoned solution and an independent check.

@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.982
+A pump supplies two coolers.
+The meter sits beside the pump.
+
+00:00:04.342 --> 00:00:07.810
+Open a bypass that sends some
+water straight back to the return.
+
+00:00:08.170 --> 00:00:09.691
+The meter reading climbs.
+
+00:00:09.931 --> 00:00:11.879
+What do you think happens at the coolers?
+
+00:00:14.308 --> 00:00:17.777
+The pump supplies less head as
+flow increases along this curve.
+
+00:00:18.137 --> 00:00:20.770
+The piping needs more head as flow rises.
+
+00:00:21.010 --> 00:00:25.311
+The two curves meet where the available
+head exactly covers the losses.
+
+00:00:25.671 --> 00:00:29.915
+With the bypass shut, we get
+about 11.35 liters per minute.
+
+00:00:30.275 --> 00:00:34.808
+In this closed loop, every meter climbed
+on the way out comes back on the return.
+
+00:00:35.168 --> 00:00:39.051
+The pump supplies 7.49 m
+of head at this crossing.
+
+00:00:39.411 --> 00:00:45.247
+Subtract 1.93 m in the common
+pipe and 5.56 m remain.
+
+00:00:46.350 --> 00:00:48.538
+Subtract the loss in the common pipe.
+
+00:00:48.778 --> 00:00:53.028
+Both coolers connect to the same pair
+of junctions, so their head drops match.
+
+00:00:53.388 --> 00:00:57.038
+Each branch loses head in
+proportion to its own flow squared.
+
+00:00:57.398 --> 00:01:01.235
+Cooler B has 2.25 times
+the resistance of A.
+
+00:01:01.595 --> 00:01:04.632
+How many times as much water
+goes through the easier path?
+
+00:01:07.058 --> 00:01:09.697
+Take the square root of
+the resistance ratio.
+
+00:01:09.937 --> 00:01:13.734
+The easier path carries one and a half
+times the flow of the harder path.
+
+00:01:14.094 --> 00:01:17.349
+That divides the total into
+three parts and two parts.
+
+00:01:17.589 --> 00:01:20.598
+Cooler A gets about
+6.81 liters per minute.
+
+00:01:20.958 --> 00:01:23.210
+Cooler B gets 4.54.
+
+00:01:24.183 --> 00:01:28.081
+Open the third path. The flow
+now has a way around the coolers.
+
+00:01:28.441 --> 00:01:33.002
+The system curve falls. Its crossing
+moves to higher flow and lower pump head.
+
+00:01:33.362 --> 00:01:37.342
+The common pipe carries more water,
+so it takes a larger share of that head.
+
+00:01:37.702 --> 00:01:40.564
+This leaves even less for
+the parallel branches.
+
+00:01:40.804 --> 00:01:42.368
+Both coolers lose flow.
+
+00:01:43.350 --> 00:01:48.049
+A now gets 5.29 liters
+per minute. B gets 3.53.
+
+00:01:48.409 --> 00:01:52.469
+The remaining 4.32 liters per
+minute bypass both coolers.
+
+00:01:52.829 --> 00:01:55.623
+Add all three and we recover
+the reading at the pump.
+
+00:01:55.863 --> 00:01:59.305
+Where would you place a second
+meter to test this diagnosis?
+
+00:01:59.805 --> 00:02:03.589
+Place it on the bypass. Subtract
+that reading from total flow.
+
+00:02:03.949 --> 00:02:07.904
+The difference tells us how much water
+actually reaches the pair of coolers.
+
+00:02:08.264 --> 00:02:11.537
+We still need a heat transfer
+model to predict temperatures.

@@ -77,6 +77,64 @@ test('Question givens and requested conditions agree with the lesson controls ac
   assert.equal(applied, 25)
 })
 
+test('Partial inputs do not stand in for matched loads, selected positions or final dimensions', async () => {
+  const keys = [
+    '02-02#1', '02-02#5', '03-01#1', '03-01#4', '04-02#1', '04-03#1',
+    '05-01#1', '06-03#7', '07-01#1', '08-01#4', '08-02#1', '08-02#4',
+    '09-01#1', '09-02#1', '09-03#1', '09-04#1', '10-01#1', '10-02#1',
+    '10-02#4', '10-03#4', '10-04#1', '11-01#1', '11-02#1', '12-03#1',
+    '12-03#3', '12-03#5',
+  ]
+  for (const key of keys) {
+    for (const { set } of [{set: {}}, ...(requestedRuns[key] ?? [])]) {
+      for (const t of [0, 0.5, 0.999]) {
+        const trial = await experiment(key, set, t)
+        assert.equal(trial.heading, 'At this instant', key)
+        assert.match(trial.text, /Read at end/, key)
+      }
+      assert.doesNotMatch((await experiment(key, set)).text, /Read at end/, key)
+    }
+  }
+  const shrinkage = await experiment('12-03#5', { bead: 0.45 }, 0)
+  close(shrinkage.get('margin'), 0.01)
+  assert.match(shrinkage.text, /shrinkage/)
+  const marks = await experiment('05-02#4')
+  assert.match(marks.text, /0\.125 mm.*fixed reference.*100\.125 mm/)
+})
+
+test('Equal tightening torque isolates the nut factor only when stiffness and torque match', async () => {
+  const baseline = await experiment('08-02#1')
+  const slippery = await experiment('08-02#1', {factor: 0.16})
+  const dry = await experiment('08-02#1', {factor: 0.24})
+  close(slippery.get('extension') / baseline.get('extension'), 1.25)
+  close(dry.get('extension') / baseline.get('extension'), 5 / 6)
+  assert.match(slippery.text, /lower nut factor gives more/)
+  assert.match(dry.text, /higher nut factor gives less/)
+  const range = await experiment('08-02#1', {scatter: 20})
+  close(range.get('highStretch'), slippery.get('extension'))
+  close(range.get('lowStretch'), dry.get('extension'))
+  assert.match(range.text, /possible stretches/)
+})
+
+test('A moving shutter reaches the selected instant only at the end of playback', async () => {
+  for (const section of [1, 5]) {
+    const code = '02-02#' + section
+    const shutter = section === 1 ? 25 : 75
+    for (const t of [0, 0.5, 0.999]) {
+      const early = await experiment(code, { shutter }, t)
+      close(early.get('time'), 0.4 + (0.04 * shutter - 0.4) * t)
+      assert.equal(early.heading, 'At this instant')
+      assert.match(early.text, /100%/)
+    }
+    const click = await experiment(code, { shutter })
+    assert.equal(click.heading, 'Your run')
+    close(click.get('time'), 0.04 * shutter)
+    close(click.get('before'), section === 1 ? 0.72 : 0.44)
+    close(click.get('local'), section === 1 ? 0.8 : 0.4)
+    close(click.get('after'), section === 1 ? 0.8 : 0.36)
+  }
+})
+
 test('A catch on the outbound leg does not settle the return question', async () => {
   const falling = Math.sqrt((2 * 0.30625) / 9.81)
   const outward = await experiment('01-04#6', { release: 2.75 - falling })

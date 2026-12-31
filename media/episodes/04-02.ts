@@ -1,4 +1,6 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, diagram, machine, pair, say, sweep, type Episode } from '../storyboard'
+
+import { freeTrack, lampPivot, plannedStation, heldFoot, thirdSupport } from '../art/lampTrack'
 
 const light={position:3,load:600,span:4}
 const roller={...light,position:4}
@@ -6,6 +8,7 @@ const over={...light,position:5}
 const wide={...over,span:6}
 const episode:Episode={
   id:'04-02',title:'The overhanging light',poster:[0,.64],
+  illustrations:{freeTrack,lampPivot,plannedStation,heldFoot,thirdSupport},
   checks:[
     {set:light,expect:{left:150,right:450,moment:-1800}},
     {set:roller,expect:{left:0,right:600}},
@@ -29,7 +32,7 @@ const episode:Episode={
     {
       title:'Isolate the track',
       description:'The track is modeled as weightless. The lamp applies 600 N downward at 3 m. The pin at A can supply horizontal and vertical force. The roller at B can push upward.',
-      shots:[diagram(0,light),diagram(3,light,1,1)],
+      shots:[machine(0,roller,1,.75),detail(1,'freeTrack',light)],
       lines:[
         say('Bring the lamp back to 3 m and park it there.', 'Bring the lamp back to three meters and park it there.'),
         'Draw only the forces on the track. Neglect the track’s own weight.',
@@ -41,7 +44,7 @@ const episode:Episode={
     {
       title:'Choose a pivot',
       description:'Taking moments about A eliminates the unknown pin force. The roller must counter the lamp’s clockwise moment of 1,800 N·m. Its four-meter arm requires 450 N upward.',
-      shots:[diagram(0,light,1,1),machine(3,light,.66,1)],
+      shots:[detail(0,'lampPivot',light),machine(6,light,1,1,'About B     600 N × 1 m = 150 N × 4 m')],
       lines:[
         'Take moments about the pin. Its own force passes through that point.',
         say('The lamp gives 1,800 N·m clockwise.', 'The lamp gives eighteen hundred newton meters clockwise.'),
@@ -55,7 +58,7 @@ const episode:Episode={
     {
       title:'One more meter of travel',
       description:'The lamp pauses directly over the roller at 4 m. Its next stop is at 5 m, where its moment about the pin will be 3,000 N·m clockwise.',
-      shots:[machine(0,over,.6,.8),diagram(2,over,.8,.8)],
+      shots:[machine(0,over,.6,.8),detail(1,'plannedStation',over),diagram(3,over,.8,.8,'Parked at 4 m     /     Predict the reactions at 5 m')],
       lines:[
         'Move the light back over the roller. All the weight passes through that support.',
         'Now plan one more meter of travel.',
@@ -66,7 +69,7 @@ const episode:Episode={
     {
       title:'What the pin must do',
       description:'At the five-meter mark the roller pushes upward with 750 N. The lamp contributes 600 N downward, leaving a required 150 N downward force from the pin. The reactions sum to the lamp weight.',
-      shots:[diagram(0,over,.8,1),machine(2,over,1,1),trace(4,0,over)],
+      shots:[diagram(0,over,.8,1),machine(2,over,1,1),detail(3,'heldFoot',over)],
       lines:[
         say('The roller supplies 750 N upward.', 'The roller supplies seven hundred fifty newtons upward.'),
         'That’s more than the lamp weighs.',
@@ -78,7 +81,7 @@ const episode:Episode={
     {
       title:'A wider support spacing',
       description:'Moving the roller to the far end puts the five-meter load back between the supports. The pin now carries 100 N upward. Adding another roller instead would introduce a third unknown vertical force.',
-      shots:[sweep(0,'span','left',4,6,over),pair(2,'left','Spacing 4 m',over,'Spacing 6 m',wide,'diagram')],
+      shots:[sweep(0,'span','left',4,6,over),pair(2,'left','Spacing 4 m',over,'Spacing 6 m',wide,'diagram'),detail(3,'thirdSupport',wide),pair(7,'left','Spacing 4 m',over,'Spacing 6 m',wide,'diagram')],
       lines:[
         'Leave the lamp at five meters. Move the roller to the far end.',
         'The roller now has a longer arm.',

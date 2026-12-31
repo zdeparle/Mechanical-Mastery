@@ -72,7 +72,12 @@ export default {
     },
   ],
   practice:[
-    {kind:'number',label:'Axial force',unit:'N',value:1000,abs:0.5,slips:[
+    {kind:'number',label:'Axial force',unit:'N',value:1000,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:'At this force all three active faces together transmit less than 30 N·m at impending slip.',
+        above:'This load provides more capacity than required. Find the force at which the three faces just supply 30 N·m.',
+      },
+      slips:[
         {value:3000,feedback:'This is the force required with a single active face. Three faces share the torque.'},
       ],prompt:'An ideal axially compressed stack has three active friction interfaces with equal normal load. Uniform wear applies from 20 to 60 mm radius. For μ = 0.25, find the axial force required for 30 N·m torque.',hint:'The same axial force passes through each interface in this stack.',
       solution:[

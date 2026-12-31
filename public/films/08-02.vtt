@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.889
+Two bolts hold this
+gearbox cover in place.
+
+00:00:03.129 --> 00:00:06.755
+With matching finishes and the same
+wrench setting, they stretch equally.
+
+00:00:07.115 --> 00:00:10.633
+Now imagine a finish that
+reduces friction on bolt one.
+
+00:00:10.873 --> 00:00:13.299
+Would the two bolts
+still pull equally hard?
+
+00:00:15.725 --> 00:00:18.902
+Tightening draws the faces
+together and stretches the bolt.
+
+00:00:19.262 --> 00:00:23.033
+The elastic bolt tries to shorten
+again. That squeezes the joint.
+
+00:00:23.393 --> 00:00:25.764
+We call the initial bolt tension preload.
+
+00:00:26.004 --> 00:00:30.342
+Applied torque has to overcome friction
+in the threads and under the turning face.
+
+00:00:30.702 --> 00:00:33.529
+So the wrench reading alone
+leaves us with an estimate.
+
+00:00:34.517 --> 00:00:38.493
+Use a dimensionless nut factor to
+represent the turning conditions.
+
+00:00:38.853 --> 00:00:42.894
+Divide torque by the product of the
+nut factor and nominal diameter.
+
+00:00:43.254 --> 00:00:48.676
+For this example, use 0.20
+and a diameter of 0.010 m.
+
+00:00:49.036 --> 00:00:52.744
+At 24 N·m the estimate is 12 kN.
+
+00:00:53.104 --> 00:00:56.170
+A smaller factor in the
+denominator means more preload.
+
+00:00:57.142 --> 00:01:00.007
+Let the nut factor vary by
+twenty percent either way.
+
+00:01:00.247 --> 00:01:04.109
+That puts it between 0.16 and 0.24.
+
+00:01:04.469 --> 00:01:08.071
+Keep torque and diameter fixed.
+Work out the preload at each end.
+
+00:01:08.431 --> 00:01:12.149
+Will those loads sit equally
+far from our original estimate?
+
+00:01:14.558 --> 00:01:18.803
+The smaller factor gives 15 kN.
+The larger gives 10.
+
+00:01:19.163 --> 00:01:23.392
+That puts us three above nominal on
+one side and two below on the other.
+
+00:01:23.752 --> 00:01:26.572
+Taking the reciprocal made
+the limits asymmetric.
+
+00:01:26.812 --> 00:01:31.277
+These are bounds. We have no information
+about how often either one occurs.
+
+00:01:31.637 --> 00:01:35.347
+For the stretch check use 58
+square millimeters of tensile area.
+
+00:01:35.707 --> 00:01:41.473
+The steel modulus is 200 GPa.
+The active bolt length here is 40 mm.
+
+00:01:42.600 --> 00:01:46.248
+An independent measurement of bolt
+stretch could narrow the estimate.
+
+00:01:46.608 --> 00:01:51.120
+Divide tension by tensile area for
+stress, then by modulus for strain.
+
+00:01:51.480 --> 00:01:54.171
+Multiply by active length for extension.
+
+00:01:54.411 --> 00:01:57.723
+Our nominal bolt stretches
+about 41 micrometers.
+
+00:01:57.963 --> 00:02:02.291
+A bolt twice as long stretches
+twice as far under the same force.
+
+00:02:02.651 --> 00:02:06.521
+If the faces settle afterward,
+the bolt can shorten and lose tension.
+
+00:02:06.881 --> 00:02:11.082
+A real installation needs its own
+verified tightening procedure.

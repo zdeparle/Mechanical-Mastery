@@ -15,7 +15,7 @@ export default {
      t("This is an assembly stiffness, so keep the fixture configuration with the result.")],
     "An infinitely rigid fixture would give equal displacement readings."),
   calculation:numerical(
-    "A prismatic elastic coupon has original area 40 mm² and gauge length 120 mm. As tensile load rises from 200 N to 1,000 N, local extension increases by 12 μm while grip separation increases by 18 μm. Use the local gauge data to find the tensile modulus in the linear range.",
+    "An elastic dog-bone coupon has a uniform original cross section of 40 mm² over its 120 mm gauge length. As tensile load rises from 200 N to 1,000 N, local extension increases by 12 μm while grip separation increases by 18 μm. Use the local gauge data to find the tensile modulus in the linear range.",
     "Tensile modulus","GPa",200,0.01,"Divide the stress increment by the strain measured between the two marks.",
     [t("The stress increment is 800/40 = 20 MPa. The gauge strain increment is 0.012/120 = 0.0001.","E=\\frac{20\\ {\\rm MPa}}{0.0001}=200\\,000\\ {\\rm MPa}"),
      t("This is 200 GPa. The grip reading spans other deforming parts.")],
@@ -35,7 +35,7 @@ export default {
   ],
   record:"Identify which distance the calibration transducer spans and whether the reference includes grip compliance.",
   diagram:drawing("Two ways to measure elongation",
-    "Grips hold a dog-bone coupon in tension. Local gauge marks are 120 mm apart. Local extension is 12 micrometers and grip separation changes by 18 micrometers.",213,<>
+    "Grips hold a dog-bone coupon in tension. The two marks are 120 mm apart on the straight, uniform gauge section. Local extension is 12 micrometers and grip separation changes by 18 micrometers.",213,<>
     {path('M64 72H102Q128 72 128 89H292Q292 72 318 72H356V136H318Q292 136 292 119H128Q128 136 102 136H64Z',1.7,ink,wash)}
     {hatch(51,64,40,80)}{hatch(329,64,40,80)}{path('M137 84V124 M283 84V124',2,inside)}
     {arrow(50,104,8,104)}{arrow(370,104,412,104)}

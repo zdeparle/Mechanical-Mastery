@@ -74,7 +74,12 @@ export default {
         {text:'The shim adds twice the rate in newtons when the rate is expressed in N/mm.'},
         {text:'The stress increment has the same sign and magnitude at both endpoints.'},
       ],check:'If the initial setup lost contact during part of the motion, the range argument would need revision.'},
-    {kind:'number',label:'Allowable mean stress',unit:'MPa',value:240,abs:0.05,slips:[
+    {kind:'number',label:'Allowable mean stress',unit:'MPa',value:240,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:'This mean leaves the point inside the fatigue line. Hold the amplitude fixed and use the remaining allowance.',
+        above:'With the stated amplitude this mean takes the utilization above one.',
+      },
+      slips:[
         {value:320,feedback:'The diagram has unequal axis intercepts. Normalize each coordinate by its own intercept.'},
       ],prompt:'A spring fatigue screen uses A = 200 MPa, B = 400 MPa and U ≤ 1. At a fixed shear amplitude of 80 MPa, find the largest mean stress on this line.',hint:'The alternating component uses a fraction of the available utilization.',
       solution:[

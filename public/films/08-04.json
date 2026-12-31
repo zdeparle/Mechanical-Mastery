@@ -1,0 +1,254 @@
+{
+  "id": "08-04",
+  "title": "A joint at the two ends of the wrench range",
+  "version": "26bc7a97c93e6e1c",
+  "asset": "08-04-26bc7a97c93e6e1c.mp4",
+  "duration": 135.5,
+  "poster": "/films/08-04.webp",
+  "captions": "/films/08-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "One cover, many cycles",
+      "description": "A simulated gearbox mount experiences a repeating separating force between 1 and 11 kN. The bolt takes 20% of each change while the joint remains closed."
+    },
+    {
+      "time": 17.083,
+      "title": "How much of the pull reaches the bolt?",
+      "description": "With a fixed nut factor of 0.20 and torque of 20 N·m, preload is 10 kN. Contact persists. The 1 to 11 kN pull gives bolt tensions from 10.2 to 12.2 kN."
+    },
+    {
+      "time": 37.083,
+      "title": "Split the range in half",
+      "description": "The midpoint force is 11.2 kN. The alternating force is half the range. Both act on the same effective tensile area of 58 mm²."
+    },
+    {
+      "time": 53.292,
+      "title": "Two terms in a fatigue screen",
+      "description": "The amplitude is 17.24 MPa and the mean is 193.10 MPa. The example uses an endurance strength of 100 MPa and an ultimate strength of 800 MPa. The modified Goodman index is 0.414."
+    },
+    {
+      "time": 85.792,
+      "title": "A loss of contact at one extreme",
+      "description": "A ±20% spread in the nut factor puts the lowest preload near 8.33 kN. At the top of the cycle the members could lose 8.80 kN of clamp, so this joint opens."
+    },
+    {
+      "time": 105.75,
+      "title": "Different bolts set the two limits",
+      "description": "At 22 N·m the smallest remaining clamp is 0.367 kN and the largest index is 0.495. At 28 N·m the index rises to 0.575. Reducing torque to 14 N·m permits separation and shifts the largest index to the low-preload end."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.039,
+      "text": "Every turn of the drive pulls on the cover and lets it relax again."
+    },
+    {
+      "start": 4.399,
+      "end": 7.58,
+      "text": "We can tighten the bolt harder to keep the faces together."
+    },
+    {
+      "start": 7.94,
+      "end": 11.735,
+      "text": "Would that also make the bolt less vulnerable to repeated loading?"
+    },
+    {
+      "start": 12.235,
+      "end": 15.273,
+      "text": "Follow both the top and bottom of each stress cycle."
+    },
+    {
+      "start": 17.433,
+      "end": 20.288,
+      "text": "Begin with exactly 10 kN of preload."
+    },
+    {
+      "start": 20.528,
+      "end": 23.922,
+      "text": "The bolt picks up one fifth of the pull while the faces touch."
+    },
+    {
+      "start": 24.282,
+      "end": 30.522,
+      "text": "An external cycle from 1 to 11 kN adds 0.2 to 2.2 kN."
+    },
+    {
+      "start": 30.882,
+      "end": 32.42,
+      "text": "Add the preload at each end."
+    },
+    {
+      "start": 32.66,
+      "end": 36.335,
+      "text": "The difference between the two bolt forces is only two kilonewtons."
+    },
+    {
+      "start": 37.433,
+      "end": 39.548,
+      "text": "The midpoint tells us the mean tension."
+    },
+    {
+      "start": 39.788,
+      "end": 43.683,
+      "text": "The distance from the midpoint to either extreme gives the amplitude."
+    },
+    {
+      "start": 44.043,
+      "end": 47.221,
+      "text": "Divide each by the same tensile area to get stress."
+    },
+    {
+      "start": 47.461,
+      "end": 51.241,
+      "text": "Use 58 square millimeters. What is the alternating stress?"
+    },
+    {
+      "start": 53.642,
+      "end": 59.38,
+      "text": "The amplitude is about 17 MPa. The mean is about 193."
+    },
+    {
+      "start": 59.74,
+      "end": 63.896,
+      "text": "In a modified Goodman check, divide amplitude by endurance strength."
+    },
+    {
+      "start": 64.256,
+      "end": 66.621,
+      "text": "Divide mean stress by ultimate strength."
+    },
+    {
+      "start": 66.861,
+      "end": 72.909,
+      "text": "Our teaching values are 100 MPa for endurance and 800 MPa for ultimate."
+    },
+    {
+      "start": 73.269,
+      "end": 76.862,
+      "text": "Together these fractions add up to about 0.41."
+    },
+    {
+      "start": 77.222,
+      "end": 82.249,
+      "text": "Increasing preload while contact holds raises the mean and leaves the range alone."
+    },
+    {
+      "start": 82.609,
+      "end": 85.155,
+      "text": "These strengths apply only to the example."
+    },
+    {
+      "start": 86.142,
+      "end": 88.769,
+      "text": "Allow a twenty percent spread in the nut factor."
+    },
+    {
+      "start": 89.009,
+      "end": 93.104,
+      "text": "At the lowest preload, the joint opens briefly near the top of the cycle."
+    },
+    {
+      "start": 93.464,
+      "end": 95.837,
+      "text": "The bolt must then take the entire pull."
+    },
+    {
+      "start": 96.077,
+      "end": 99.737,
+      "text": "At the other extreme, the larger preload raises the mean stress."
+    },
+    {
+      "start": 100.097,
+      "end": 103.677,
+      "text": "Can we keep both joints closed without driving that mean too high?"
+    },
+    {
+      "start": 106.1,
+      "end": 110.375,
+      "text": "At 22 N·m, our weakest joint keeps a little clamping force."
+    },
+    {
+      "start": 110.735,
+      "end": 114.7,
+      "text": "The strongest tightening gives the largest index, just under our limit."
+    },
+    {
+      "start": 115.06,
+      "end": 118.245,
+      "text": "More torque pushes the mean too high for this exercise."
+    },
+    {
+      "start": 118.485,
+      "end": 122.847,
+      "text": "At low torque the faces separate and the stress swing grows as preload falls."
+    },
+    {
+      "start": 123.207,
+      "end": 125.926,
+      "text": "Now the weakest tightening governs both checks."
+    },
+    {
+      "start": 126.166,
+      "end": 130.419,
+      "text": "This screen cannot tell us how many cycles a threaded bolt will survive."
+    },
+    {
+      "start": 130.779,
+      "end": 134.732,
+      "text": "A real assessment also needs thread geometry and the loading history."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "08-04-predict-1",
+      "time": 16.463,
+      "resume": 17.083,
+      "fraction": 0.5,
+      "kind": "predict",
+      "prompt": "While contact holds, how will extra preload change the mean bolt stress and its alternating component?",
+      "preset": {
+        "torque": 20,
+        "scatter": 0,
+        "fraction": 0.2,
+        "minimum": 1,
+        "maximum": 11
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "08-04-calculate-3",
+      "time": 52.672,
+      "resume": 53.292,
+      "fraction": 0.5,
+      "kind": "calculate",
+      "prompt": "Find the stress amplitude and mean for bolt forces of 10.2 and 12.2 kN. Use 58 mm².",
+      "preset": {
+        "torque": 20,
+        "scatter": 0,
+        "fraction": 0.2,
+        "minimum": 1,
+        "maximum": 11
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "08-04-design-5",
+      "time": 105.13,
+      "resume": 105.75,
+      "fraction": 0.5,
+      "kind": "design",
+      "prompt": "Vary torque only. Retain 0.30 kN of clamp across the spread and keep the example index below 0.50.",
+      "preset": {
+        "torque": 20,
+        "scatter": 20,
+        "fraction": 0.2,
+        "minimum": 1,
+        "maximum": 11
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

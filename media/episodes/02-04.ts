@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { markerCuts } from '../art/calculus-command'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const first={duration:4,v1:.8,v2:.8,v3:.4,limit:.7,accel:.7}
 const ceiling={...first,v1:.7,v2:.7,v3:.7}
@@ -6,6 +7,7 @@ const balanced={...first,v1:.65,v2:.7,v3:.65}
 const alternate={...first,v1:.6,v2:.7,v3:.7}
 const short={...balanced,duration:3}
 const episode:Episode={
+  illustrations:markerCuts,
   id:'02-04',title:'A move the motor can follow',poster:[0,.62],
   checks:[
     {set:first,expect:{peak:.8,acceleration:.8,error:0,stop:2,capacity:2.1}},
@@ -34,7 +36,7 @@ const episode:Episode={
     {
       title:'What each marker buys',
       description:'The command contains four equal one-second ramps between rest, three adjustable velocities and rest. Each inner marker supplies half its height to each of two neighboring trapezoids.',
-      shots:[trace(0,0,first,true,[0]),diagram(3,first)],
+      shots:[detail(0,'halves',first),diagram(3,first)],
       lines:[
         'The controller joins three adjustable speeds with straight lines.',
         'At the start and finish, velocity is fixed at zero.',
@@ -69,16 +71,16 @@ const episode:Episode={
     },
     {
       title:'Compare the proposed programs',
-      description:'Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration.',
-      shots:[diagram(0,balanced),trace(2,2,balanced),pair(3,'acceleration','Balanced',balanced,'Asymmetric',alternate,'diagram'),
-        pair(5,'stop','All at 0.66',{...balanced,v1:.66,v2:.66,v3:.66},'Lowest peak',{...balanced,v1:.66,v2:.67,v3:.67},'diagram')],
+      description:'Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration. For an exact 2.000 m stop the lowest possible peak speed is ⅔ m/s with continuous inputs. Allowing a 10 mm undershoot lowers that bound to 1.990/3 m/s.',
+      shots:[detail(0,'trim',balanced),trace(2,2,balanced),pair(3,'acceleration','Balanced',balanced,'Asymmetric',alternate,'diagram'),
+        pair(5,'stop','All at 0.66',{...balanced,v1:.66,v2:.66,v3:.66},'Exact 2 m stop',{...balanced,v1:.66,v2:.67,v3:.67},'diagram')],
       lines:[
         say('Lower each outer marker by 0.05 m/s.', 'Lower each outer marker by zero point zero five meters per second.'),
         'That removes exactly the extra area.',
         say('The steepest ramp is now 0.65 m/s².', 'The steepest ramp is now zero point six five meters per second squared.'),
         'Taking the whole correction from the first marker also works.',
         'That version uses all the available braking acceleration.',
-        'To minimize peak speed, share the whole trip as evenly as possible.',
+        'To minimize peak speed for an exact two-meter stop, share the trip equally.',
         say('Three equal markers would need ⅔ m/s each.', 'Three equal markers would need two thirds of a meter per second each.'),
         say('On the sliders, try 0.66, 0.67 and 0.67 m/s. The sum is still two.', 'On the sliders, try zero point six six, zero point six seven and zero point six seven meters per second. The sum is still two.'),
       ],
@@ -97,7 +99,7 @@ const episode:Episode={
     {
       title:'A bound before trial and error',
       description:'Enter 0.525, 0.70 and 0.525 m/s to reach the greatest displacement of 1.3125 m. Using only the 0.01 m/s slider steps limits the outer markers to 0.52 m/s and the stop to 1.305 m.',
-      shots:[trace(0,0,short),machine(2,{...short,v1:.52,v2:.7,v3:.52})],
+      shots:[detail(0,'limit',short),machine(2,{...short,v1:.52,v2:.7,v3:.52})],
       lines:[
         say('The outer velocities can reach at most 0.525 m/s.', 'The outer velocities can reach at most zero point five two five meters per second.'),
         say('Even with perfect adjustment, that gives just over 1.31 m.', 'Even with perfect adjustment, that gives just over one point three one meters.'),

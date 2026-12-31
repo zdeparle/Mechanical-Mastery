@@ -150,6 +150,6 @@ export default {
      ['Fit one new constant acceleration through the first and last points.','One fitted constant fixes the average but cannot reproduce unequal gains in equal times.','acceleration']],
     'Subtract successive speeds in time order.',
     'With equal frame spacing, equal changes in velocity would give equal interval accelerations.',
-    b?'The gains are 3, 1 and 0.2 m/s. A growing resistance could explain the falling net acceleration. Check the force model before adjusting the clock origin.':'The gains are 3, 5 and 7 m/s. The downward acceleration grows. A shifted clock or a different constant acceleration cannot fit all four observations.',
+    b?'The gains are 3, 1 and 0.2 m/s. A growing resistance could explain why the average downward acceleration falls from one interval to the next. Check the force model before adjusting the clock origin.':'The gains are 3, 5 and 7 m/s. The average downward acceleration grows from one interval to the next. A shifted clock or a different constant acceleration cannot fit all four observations.',
     {assumptions:'Constant mass. All motion is downward during this record. The apparatus can apply forces in addition to weight. Treat the readings and frame intervals as exact.'}),
 } satisfies Checks

@@ -16,8 +16,9 @@ export const corrections: Record<string, Revision> = {
   },
   '02-04': {
     previous: 'read-cb1a1a19f98c2366',
-    current: 'read-7e040da9b24325d0',
+    current: 'read-2003bd8fd0c60296',
     older: [
+      {previous: 'read-7e040da9b24325d0'},
       {
         previous: 'read-a21c05f114f9c4f7',
       },
@@ -46,7 +47,8 @@ export const corrections: Record<string, Revision> = {
   },
   '05-02': {
     previous: 'read-e9925734b1b49ab8',
-    current: 'read-79fc5c869a9f6dcc',
+    current: 'read-6a7e8c48aaee9def',
+    older: [{previous: 'read-79fc5c869a9f6dcc'}],
   },
   '06-03': {
     previous: 'read-89c5869235787514',
@@ -62,8 +64,17 @@ export const corrections: Record<string, Revision> = {
     ],
   },
   '08-02': {
-    previous: 'read-55bb848fae0b685d',
-    current: 'read-6fa14d139f13cae5',
+    previous: 'read-6fa14d139f13cae5',
+    current: 'read-383babf3be17caab',
+    older: [{previous: 'read-55bb848fae0b685d'}],
+  },
+  '08-04': {
+    previous: 'read-94d91bb331738899',
+    current: 'read-9a56e934e62ea572',
+  },
+  '12-04': {
+    previous: 'read-522debea4523010b',
+    current: 'read-31b610502282565b',
   },
   '09-04': {
     previous: 'read-e98831ad9cbbfdb9',

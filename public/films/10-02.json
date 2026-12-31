@@ -1,0 +1,246 @@
+{
+  "id": "10-02",
+  "title": "Two hoses and two buckets",
+  "version": "0636a23d99914fb8",
+  "asset": "10-02-0636a23d99914fb8.mp4",
+  "duration": 134.833,
+  "poster": "/films/10-02.webp",
+  "captions": "/films/10-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Two buckets fill together",
+      "description": "Two flow controllers divide the incoming water equally. Hose A has an 8 mm bore. Hose B has a 16 mm bore. Each would fill an identical bucket in the same time."
+    },
+    {
+      "time": 18.75,
+      "title": "Balance the junction",
+      "description": "The supply delivers 12 L/min of water at 1,000 kg/m³. This is 0.20 kg/s. With no leakage or accumulation, the mass leaving the junction matches the mass entering."
+    },
+    {
+      "time": 40.875,
+      "title": "One second of flow",
+      "description": "Each hose carries 6 L/min, or 0.0001 m³/s. The circular bore area is π times diameter squared divided by four. The larger hose has four times the area."
+    },
+    {
+      "time": 74.333,
+      "title": "Redistribute the flow",
+      "description": "Dividing each flow by the bore area gives about 1.99 m/s in A and 0.497 m/s in B. The ratio of mean speeds is four to one."
+    },
+    {
+      "time": 95.292,
+      "title": "Set the two controllers",
+      "description": "Of five equal parts, A receives one and B receives four. At a 20% share to A, flows are 2.4 and 9.6 L/min. The two mean velocities are about 0.796 m/s."
+    },
+    {
+      "time": 111.792,
+      "title": "Take away the controllers",
+      "description": "Sending all the flow to B is consistent with conservation, as is sending 80% to A. In an uncontrolled system the pressure loss of each branch and the boundary pressures determine the actual split."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.922,
+      "text": "Two hoses fill equal buckets in exactly the same time."
+    },
+    {
+      "start": 4.162,
+      "end": 7.476,
+      "text": "One hose has twice the inside diameter of the other."
+    },
+    {
+      "start": 7.716,
+      "end": 9.598,
+      "text": "The valves hold each flow steady."
+    },
+    {
+      "start": 9.838,
+      "end": 13.77,
+      "text": "Imagine collecting one second’s flow inside a length of each hose."
+    },
+    {
+      "start": 14.13,
+      "end": 16.687,
+      "text": "Which hose would need the longer length to hold it?"
+    },
+    {
+      "start": 19.1,
+      "end": 21.916,
+      "text": "Start with conservation of mass at the junction."
+    },
+    {
+      "start": 22.156,
+      "end": 25.84,
+      "text": "Water stays at the same density. Nothing collects in the fitting."
+    },
+    {
+      "start": 26.2,
+      "end": 30.534,
+      "text": "The volume rates leaving through the two hoses must add up to the supply rate."
+    },
+    {
+      "start": 30.894,
+      "end": 35.774,
+      "text": "We supply 12 liters per minute, or 0.20 kilograms of water per second."
+    },
+    {
+      "start": 36.134,
+      "end": 40.096,
+      "text": "Half goes down each hose because our controllers enforce that split."
+    },
+    {
+      "start": 41.225,
+      "end": 44.273,
+      "text": "Imagine the volume passing a section in one second."
+    },
+    {
+      "start": 44.513,
+      "end": 47.035,
+      "text": "Spread it across the bore as a short cylinder."
+    },
+    {
+      "start": 47.275,
+      "end": 52.383,
+      "text": "Divide volume by area. The resulting length tells you how far the mean flow travels."
+    },
+    {
+      "start": 52.743,
+      "end": 56.953,
+      "text": "Double the diameter and that circular area grows by a factor of four."
+    },
+    {
+      "start": 57.313,
+      "end": 60.426,
+      "text": "The same volume now occupies a quarter of the length."
+    },
+    {
+      "start": 60.666,
+      "end": 65.03,
+      "text": "Use 8 mm for the small bore and 16 mm for the large one."
+    },
+    {
+      "start": 65.39,
+      "end": 69.205,
+      "text": "A dye speck might run faster at the center or slower near a wall."
+    },
+    {
+      "start": 69.565,
+      "end": 73.556,
+      "text": "Our calculation averages across the entire circular opening."
+    },
+    {
+      "start": 74.683,
+      "end": 78.979,
+      "text": "Water in the small hose moves at nearly 2 m/s on average."
+    },
+    {
+      "start": 79.339,
+      "end": 82.798,
+      "text": "In the larger hose it moves at about half a meter per second."
+    },
+    {
+      "start": 83.158,
+      "end": 85.888,
+      "text": "We can change the split without changing the total."
+    },
+    {
+      "start": 86.128,
+      "end": 90.822,
+      "text": "To make the speeds match, send four times as much water through the larger area."
+    },
+    {
+      "start": 91.182,
+      "end": 93.216,
+      "text": "What share should go to the smaller hose?"
+    },
+    {
+      "start": 95.642,
+      "end": 98.448,
+      "text": "Divide the supply into five equal parts."
+    },
+    {
+      "start": 98.688,
+      "end": 102.22,
+      "text": "Send one part to the smaller bore and four to the larger one."
+    },
+    {
+      "start": 102.58,
+      "end": 104.583,
+      "text": "Set the share to A at 20%."
+    },
+    {
+      "start": 104.823,
+      "end": 106.369,
+      "text": "The speed curves meet there."
+    },
+    {
+      "start": 106.609,
+      "end": 111.023,
+      "text": "The mean velocities agree even though the buckets would now fill at different rates."
+    },
+    {
+      "start": 112.142,
+      "end": 115.462,
+      "text": "Close the small branch. The large one takes everything."
+    },
+    {
+      "start": 115.702,
+      "end": 118.779,
+      "text": "Send most of the supply through the small branch instead."
+    },
+    {
+      "start": 119.019,
+      "end": 121.774,
+      "text": "Both choices satisfy the junction balance."
+    },
+    {
+      "start": 122.014,
+      "end": 126.675,
+      "text": "Remove the flow controllers and we have no way to select one from continuity alone."
+    },
+    {
+      "start": 127.035,
+      "end": 129.986,
+      "text": "What pressure information would let us predict the split?"
+    },
+    {
+      "start": 130.486,
+      "end": 134.086,
+      "text": "We’d need the end pressures and a loss relation for each branch."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "10-02-predict-1",
+      "time": 18.13,
+      "resume": 18.75,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Compare the mean water velocities when the same volume passes through each hose every second.",
+      "preset": {
+        "boreA": 8,
+        "boreB": 16,
+        "share": 50,
+        "flow": 12
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "10-02-calculate-4",
+      "time": 94.672,
+      "resume": 95.292,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Keep 12 L/min total. Find the percentage to send through A so that both mean velocities match.",
+      "preset": {
+        "boreA": 8,
+        "boreB": 16,
+        "share": 50,
+        "flow": 12
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

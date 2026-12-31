@@ -1,0 +1,244 @@
+{
+  "id": "08-03",
+  "title": "What keeps the faces together?",
+  "version": "de8eea30a0ec8945",
+  "asset": "08-03-de8eea30a0ec8945.mp4",
+  "duration": 129.208,
+  "poster": "/films/08-03.webp",
+  "captions": "/films/08-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Pull as hard as the preload",
+      "description": "One bolt clamps two members together. Its initial tension is 12 kN. An external force will pull the members apart along the axis of the bolt."
+    },
+    {
+      "time": 16.042,
+      "title": "Two forces on one half",
+      "description": "On one isolated half, the bolt pulls toward the joint. The compressed faces push apart in the same direction as the external pull. Bolt tension equals external pull plus remaining clamp."
+    },
+    {
+      "time": 33.5,
+      "title": "The bolt stretches as the members relax",
+      "description": "While contact persists, the bolt elongates by the same amount that member compression decreases. The bolt stiffness divided by total stiffness gives its fraction of the additional load."
+    },
+    {
+      "time": 55.583,
+      "title": "Check both sides of the balance",
+      "description": "An 8 kN external pull adds 2 kN to bolt tension and removes 6 kN of clamp. The difference between 14 kN of tension and 6 kN of remaining compression equals the pull."
+    },
+    {
+      "time": 78.208,
+      "title": "The contact force reaches zero",
+      "description": "The threshold is 12/0.75 = 16 kN. After contact is lost, the faces cannot carry tension. The bolt then takes the full external pull. The model predicts no gap width."
+    },
+    {
+      "time": 107.167,
+      "title": "A changed stiffness ratio",
+      "description": "With a bolt share of one half, a 16 kN pull now leaves 4 kN of clamp. The bolt tension rises to 20 kN and the separation threshold moves to 24 kN."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.541,
+      "text": "Imagine trying to slide a feeler gauge between the two halves of this joint."
+    },
+    {
+      "start": 4.901,
+      "end": 7.923,
+      "text": "The bolt squeezes them together with 12 kN."
+    },
+    {
+      "start": 8.163,
+      "end": 12.013,
+      "text": "Apply a pull of exactly the same size along the bolt axis."
+    },
+    {
+      "start": 12.373,
+      "end": 13.981,
+      "text": "Is that enough to open a gap?"
+    },
+    {
+      "start": 16.392,
+      "end": 18.439,
+      "text": "Isolate the upper half of the joint."
+    },
+    {
+      "start": 18.679,
+      "end": 22.274,
+      "text": "The bolt pulls it down. The compressed lower face pushes it up."
+    },
+    {
+      "start": 22.634,
+      "end": 24.575,
+      "text": "Our applied pull also points up."
+    },
+    {
+      "start": 24.815,
+      "end": 29.462,
+      "text": "For balance, bolt tension must equal that pull plus the remaining contact force."
+    },
+    {
+      "start": 29.822,
+      "end": 32.855,
+      "text": "We need one more relation to find both unknowns."
+    },
+    {
+      "start": 33.85,
+      "end": 36.972,
+      "text": "Represent the bolt and the clamped members as two springs."
+    },
+    {
+      "start": 37.332,
+      "end": 41.752,
+      "text": "While they stay in contact, the bolt stretches as the compressed members recover."
+    },
+    {
+      "start": 42.112,
+      "end": 44.713,
+      "text": "The changes in length have equal magnitude."
+    },
+    {
+      "start": 44.953,
+      "end": 48.888,
+      "text": "Each spring changes its force by its own stiffness times that motion."
+    },
+    {
+      "start": 49.248,
+      "end": 52.466,
+      "text": "Here the bolt contributes a quarter of the total stiffness."
+    },
+    {
+      "start": 52.826,
+      "end": 54.929,
+      "text": "It picks up a quarter of the applied pull."
+    },
+    {
+      "start": 55.933,
+      "end": 59.065,
+      "text": "Pull with 8 kN. The bolt picks up 2."
+    },
+    {
+      "start": 59.305,
+      "end": 62.125,
+      "text": "The remaining 6 kN relieves compression."
+    },
+    {
+      "start": 62.365,
+      "end": 66.158,
+      "text": "That leaves 14 kN in the bolt and 6 at the faces."
+    },
+    {
+      "start": 66.518,
+      "end": 69.393,
+      "text": "Subtract them. We recover the applied pull."
+    },
+    {
+      "start": 69.633,
+      "end": 72.054,
+      "text": "Now match the pull to the original preload."
+    },
+    {
+      "start": 72.294,
+      "end": 76.131,
+      "text": "We still have 3 kN of clamp. How much pull would use it all?"
+    },
+    {
+      "start": 78.558,
+      "end": 80.735,
+      "text": "Divide the preload by three quarters."
+    },
+    {
+      "start": 80.975,
+      "end": 83.692,
+      "text": "At 16 kN, compression runs out."
+    },
+    {
+      "start": 83.932,
+      "end": 87.931,
+      "text": "The faces can push against one another. They can’t pull each other back."
+    },
+    {
+      "start": 88.291,
+      "end": 91.879,
+      "text": "Past that point, every extra unit of force goes into the bolt."
+    },
+    {
+      "start": 92.239,
+      "end": 96.645,
+      "text": "We can identify separation here. We would need another model for the gap width."
+    },
+    {
+      "start": 97.005,
+      "end": 101.603,
+      "text": "At 20 kN of pull, the bolt carries all 20 and the clamp reads zero."
+    },
+    {
+      "start": 101.963,
+      "end": 106.412,
+      "text": "Continuing the original straight line would give a fictitious tensile contact."
+    },
+    {
+      "start": 107.517,
+      "end": 110.56,
+      "text": "Increase the bolt’s stiffness relative to the members."
+    },
+    {
+      "start": 110.8,
+      "end": 113.651,
+      "text": "A larger share of the pull now goes into the bolt."
+    },
+    {
+      "start": 113.891,
+      "end": 117.142,
+      "text": "That leaves more contact force at the same external load."
+    },
+    {
+      "start": 117.382,
+      "end": 120.898,
+      "text": "What does that trade cost if the pull repeats thousands of times?"
+    },
+    {
+      "start": 121.398,
+      "end": 124.909,
+      "text": "A larger share of every load change now reaches the bolt."
+    },
+    {
+      "start": 125.149,
+      "end": 128.435,
+      "text": "We should check the resulting stress range as well as the clamp."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "08-03-predict-1",
+      "time": 15.422,
+      "resume": 16.042,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "If the separating force equals the original bolt tension, will the faces still press together?",
+      "preset": {
+        "load": 0,
+        "preload": 12,
+        "fraction": 0.25
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "08-03-calculate-4",
+      "time": 77.588,
+      "resume": 78.208,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "If each additional kilonewton removes 0.75 kN of clamp, at what total pull does compression reach zero?",
+      "preset": {
+        "load": 12,
+        "preload": 12,
+        "fraction": 0.25
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

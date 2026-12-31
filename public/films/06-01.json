@@ -1,0 +1,249 @@
+{
+  "id": "06-01",
+  "title": "A cut through the track",
+  "version": "cda0a8229aad40e3",
+  "asset": "06-01-cda0a8229aad40e3.mp4",
+  "duration": 135.25,
+  "poster": "/films/06-01.webp",
+  "captions": "/films/06-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Just before the wheel",
+      "description": "A 100 N carriage rests halfway along a one-meter rail. A section line advances from the left support to one centimeter before the point load."
+    },
+    {
+      "time": 18.917,
+      "title": "Keep the left piece",
+      "description": "A pin and roller each push upward with 50 N. The cut exposes the right face of the left piece. On that face positive shear points downward and positive moment acts counterclockwise."
+    },
+    {
+      "time": 37.458,
+      "title": "Turn balance into a graph",
+      "description": "As the cut moves right the left reaction gets a longer arm. The required counterclockwise moment rises at 50 N·m per meter, reaching 24.5 N·m at the 0.49 m cut."
+    },
+    {
+      "time": 67.958,
+      "title": "Cross the contact",
+      "description": "The point load enters the free body as the cut crosses the wheel. Shear drops from +50 N to −50 N. Moment remains continuous at 25 N·m. At the load the display reports the right-hand shear."
+    },
+    {
+      "time": 91.542,
+      "title": "Shift the peak",
+      "description": "Moving the carriage to 0.85 m changes the pin and roller reactions. The cut approaches from the left, still short of the wheel."
+    },
+    {
+      "time": 106,
+      "title": "Point load or contact patch?",
+      "description": "The off-center section reaches 12.75 N·m just under the wheel. A single, ideal force produces a shear jump. Distributed contact pressure would spread that change over a finite distance."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.405,
+      "text": "Leave the carriage parked. Move the cut through the rail."
+    },
+    {
+      "start": 3.645,
+      "end": 6.768,
+      "text": "We’re asking what the metal has to transmit across this line."
+    },
+    {
+      "start": 7.128,
+      "end": 8.679,
+      "text": "Stop just before the wheel."
+    },
+    {
+      "start": 8.919,
+      "end": 12.59,
+      "text": "Imagine taking the next step, across the point where the load acts."
+    },
+    {
+      "start": 12.95,
+      "end": 16.858,
+      "text": "Which reading would you expect to jump, the shear force or the bending moment?"
+    },
+    {
+      "start": 19.267,
+      "end": 22.641,
+      "text": "Treat the rail as weightless, supported by a pin and a roller."
+    },
+    {
+      "start": 23.001,
+      "end": 25.856,
+      "text": "Each carries half of the centered 100 N load."
+    },
+    {
+      "start": 26.096,
+      "end": 28.308,
+      "text": "Isolate the piece to the left of the cut."
+    },
+    {
+      "start": 28.548,
+      "end": 33.766,
+      "text": "The pin pushes up with 50 N. The cut face has to push down with 50 N."
+    },
+    {
+      "start": 34.126,
+      "end": 36.807,
+      "text": "On this face, call downward shear positive."
+    },
+    {
+      "start": 37.808,
+      "end": 39.781,
+      "text": "Take moments about the cut itself."
+    },
+    {
+      "start": 40.021,
+      "end": 42.973,
+      "text": "The shear force at the cut has no arm about that point."
+    },
+    {
+      "start": 43.213,
+      "end": 47.829,
+      "text": "The pin force turns the piece clockwise. The exposed face must oppose that turn."
+    },
+    {
+      "start": 48.189,
+      "end": 53.262,
+      "text": "At 0.49 m the moment is 50 times 0.49."
+    },
+    {
+      "start": 53.622,
+      "end": 57.213,
+      "text": "That’s 24.5 N·m, counterclockwise."
+    },
+    {
+      "start": 57.573,
+      "end": 59.584,
+      "text": "There’s a useful check on units here."
+    },
+    {
+      "start": 59.824,
+      "end": 62.959,
+      "text": "The slope of moment against position has units of force."
+    },
+    {
+      "start": 63.199,
+      "end": 67.183,
+      "text": "In a region with constant shear the moment graph must be a straight line."
+    },
+    {
+      "start": 68.308,
+      "end": 72.031,
+      "text": "Cross the wheel. Its whole downward force joins the left piece."
+    },
+    {
+      "start": 72.391,
+      "end": 76.067,
+      "text": "Shear falls from positive 50 to negative 50 N."
+    },
+    {
+      "start": 76.427,
+      "end": 80.38,
+      "text": "Exactly at the wheel this display takes the value immediately to the right."
+    },
+    {
+      "start": 80.74,
+      "end": 83.863,
+      "text": "The new force starts with zero lever arm about the cut."
+    },
+    {
+      "start": 84.103,
+      "end": 87.503,
+      "text": "So the moment stays continuous at 25 N·m."
+    },
+    {
+      "start": 87.863,
+      "end": 90.883,
+      "text": "Its slope changes sign. That’s where the peak occurs."
+    },
+    {
+      "start": 91.892,
+      "end": 94.173,
+      "text": "Roll the carriage toward the right support."
+    },
+    {
+      "start": 94.413,
+      "end": 97.238,
+      "text": "The left pin now carries only 15 N."
+    },
+    {
+      "start": 97.478,
+      "end": 100.28,
+      "text": "The wheel sits at 0.85 m."
+    },
+    {
+      "start": 100.52,
+      "end": 104.061,
+      "text": "Use the free body on the left to predict the new peak moment."
+    },
+    {
+      "start": 106.35,
+      "end": 110.24,
+      "text": "Multiply 15 N by 0.85 m."
+    },
+    {
+      "start": 110.48,
+      "end": 114.478,
+      "text": "The peak is 12.75 N·m, right under the wheel."
+    },
+    {
+      "start": 114.838,
+      "end": 119.091,
+      "text": "The load stayed the same. Its position changed the demand on the metal."
+    },
+    {
+      "start": 119.451,
+      "end": 122.673,
+      "text": "A real wheel spreads pressure over a small contact patch."
+    },
+    {
+      "start": 122.913,
+      "end": 125.819,
+      "text": "How would that change the vertical step in the shear graph?"
+    },
+    {
+      "start": 126.319,
+      "end": 130.363,
+      "text": "A finite pressure would spread the drop across the width of the contact."
+    },
+    {
+      "start": 130.723,
+      "end": 134.48,
+      "text": "Integrating that pressure over the footprint still gives the wheel load."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "06-01-predict-1",
+      "time": 18.297,
+      "resume": 18.917,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "When the cut crosses the point load, which of the two internal actions will jump?",
+      "preset": {
+        "load": 100,
+        "cut": 0.49,
+        "position": 0.5
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "06-01-calculate-5",
+      "time": 105.38,
+      "resume": 106,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "For this off-center load, what is the largest bending moment? Where is it?",
+      "preset": {
+        "load": 100,
+        "cut": 0.8,
+        "position": 0.85
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

@@ -23,8 +23,15 @@ export async function buildOffline(source:string){
   for(const key of ['index.html','src/views/Practice.tsx','src/account/Panel.tsx','src/views/Settings.tsx'])include(key)
   const files=(await readdir('dist/assets')).filter(p=>/\.(js|css|woff2)$/.test(p)).map(s=>'/assets/'+s)
   const readers=(await readdir('dist/films')).filter(p=>/^\d\d-0[1-4]\.read\.json$/.test(p)).map(s=>'/films/'+s)
+  // Keep only the sizes that this browser actually used. A revised
+  // drawing changes the edition even when its public path stays the same.
+  const plates=(await readdir('dist/covers')).filter(p=>/^[a-z0-9-]+\.webp$/.test(p)).sort()
   const core=await readFile('scripts/service-worker.js','utf8')
   const hash=createHash('sha256').update(JSON.stringify(files)).update(core)
+  for(const plate of plates){
+    files.push('/covers/'+plate)
+    hash.update(plate).update(await readFile('dist/covers/'+plate))
+  }
   const textFiles=await publishEdition(await readFile('dist/handbook.json','utf8'),readers)
   hash.update(JSON.stringify(textFiles)).update(policy).update(source)
   const revision=hash.digest('hex').slice(0,16)

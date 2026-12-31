@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.922
+Two hoses fill equal buckets
+in exactly the same time.
+
+00:00:04.162 --> 00:00:07.476
+One hose has twice the
+inside diameter of the other.
+
+00:00:07.716 --> 00:00:09.598
+The valves hold each flow steady.
+
+00:00:09.838 --> 00:00:13.770
+Imagine collecting one second’s
+flow inside a length of each hose.
+
+00:00:14.130 --> 00:00:16.687
+Which hose would need the
+longer length to hold it?
+
+00:00:19.100 --> 00:00:21.916
+Start with conservation
+of mass at the junction.
+
+00:00:22.156 --> 00:00:25.840
+Water stays at the same density.
+Nothing collects in the fitting.
+
+00:00:26.200 --> 00:00:30.534
+The volume rates leaving through the two
+hoses must add up to the supply rate.
+
+00:00:30.894 --> 00:00:35.774
+We supply 12 liters per minute,
+or 0.20 kilograms of water per second.
+
+00:00:36.134 --> 00:00:40.096
+Half goes down each hose because
+our controllers enforce that split.
+
+00:00:41.225 --> 00:00:44.273
+Imagine the volume passing
+a section in one second.
+
+00:00:44.513 --> 00:00:47.035
+Spread it across the
+bore as a short cylinder.
+
+00:00:47.275 --> 00:00:52.383
+Divide volume by area. The resulting length
+tells you how far the mean flow travels.
+
+00:00:52.743 --> 00:00:56.953
+Double the diameter and that circular
+area grows by a factor of four.
+
+00:00:57.313 --> 00:01:00.426
+The same volume now occupies
+a quarter of the length.
+
+00:01:00.666 --> 00:01:05.030
+Use 8 mm for the small bore
+and 16 mm for the large one.
+
+00:01:05.390 --> 00:01:09.205
+A dye speck might run faster at
+the center or slower near a wall.
+
+00:01:09.565 --> 00:01:13.556
+Our calculation averages across
+the entire circular opening.
+
+00:01:14.683 --> 00:01:18.979
+Water in the small hose moves
+at nearly 2 m/s on average.
+
+00:01:19.339 --> 00:01:22.798
+In the larger hose it moves at
+about half a meter per second.
+
+00:01:23.158 --> 00:01:25.888
+We can change the split
+without changing the total.
+
+00:01:26.128 --> 00:01:30.822
+To make the speeds match, send four times
+as much water through the larger area.
+
+00:01:31.182 --> 00:01:33.216
+What share should go to the smaller hose?
+
+00:01:35.642 --> 00:01:38.448
+Divide the supply into five equal parts.
+
+00:01:38.688 --> 00:01:42.220
+Send one part to the smaller
+bore and four to the larger one.
+
+00:01:42.580 --> 00:01:44.583
+Set the share to A at 20%.
+
+00:01:44.823 --> 00:01:46.369
+The speed curves meet there.
+
+00:01:46.609 --> 00:01:51.023
+The mean velocities agree even though the
+buckets would now fill at different rates.
+
+00:01:52.142 --> 00:01:55.462
+Close the small branch.
+The large one takes everything.
+
+00:01:55.702 --> 00:01:58.779
+Send most of the supply through
+the small branch instead.
+
+00:01:59.019 --> 00:02:01.774
+Both choices satisfy the junction balance.
+
+00:02:02.014 --> 00:02:06.675
+Remove the flow controllers and we have no
+way to select one from continuity alone.
+
+00:02:07.035 --> 00:02:09.986
+What pressure information
+would let us predict the split?
+
+00:02:10.486 --> 00:02:14.086
+We’d need the end pressures and
+a loss relation for each branch.

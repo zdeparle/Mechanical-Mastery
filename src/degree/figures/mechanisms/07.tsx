@@ -1,4 +1,4 @@
-import {drawing, ink, paper, wash, red, gray, path, rect, circle, label, axis, arrow, hatch, coil, type Figures} from '../Ink'
+import {drawing, ink, paper, wash, red, gray, motion, path, rect, circle, label, axis, arrow, hatch, coil, type Figures} from '../Ink'
 
 export default {
   'example-2': drawing("Two convex profiles in normal contact",
@@ -15,9 +15,13 @@ export default {
     {label(210,218,'25 mm into page')}
   </>),
   'example-3': drawing("A clearance in the second contact",
-    "Two unilateral springs support the same approaching face. A touches initially and has stiffness 100 N/μm. B has 6 μm clearance and stiffness 200 N/μm. The total normal force to be applied is 1800 N. The gap is enlarged.", 237, <>
-    {hatch(51,187,287,13)}{rect(51,56,287,19,wash,ink)}
-    {arrow(194,13,194,56,red)}{label(210,32,'Apply 1800 N',red,'start')}
+    "A vertical guide keeps the plate parallel to its base. The plate approaches both unilateral springs by the same distance d. A touches initially and has stiffness 100 N/μm. B has 6 μm clearance and stiffness 200 N/μm. The total normal force to be applied is 1800 N. The gap is enlarged.", 237, <>
+    {hatch(13,187,325,13)}{rect(22,17,14,170,paper,ink)}
+    {rect(43,56,295,19,wash,ink)}
+    {rect(14,39,30,53,wash,ink,2)}{path('M22 39V92 M36 39V92',1,gray)}
+    {path('M45 47L62 30H75',1,gray)}{label(81,35,'Guide',ink,'start')}
+    {arrow(63,84,63,111,motion)}{label(80,104,'d',motion)}
+    {arrow(193,13,193,56,red)}{label(210,32,'Apply 1800 N',red,'start')}
     <g transform="translate(116 75) rotate(90)">{coil(0,0,112,5,12)}</g>
     <g transform="translate(270 103) rotate(90)">{coil(0,0,84,5,12)}</g>
     {path('M104 75H128 M258 103H282',2.4)}

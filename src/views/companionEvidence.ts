@@ -47,7 +47,7 @@ export function evidenceFor(r: Rig, section: number, reading: Comparison): Findi
     })
     return setup(observation.feedback + ' For this question, reset ' + restore.join(', ') + '.')
   }
-  if (question.finish && t < 1) return stop(question.finish)
+  if (question.finish && t < 1) return stop(question.finish + ' Choose “Read at end” and compare again.')
   const metric = (key: string) => {
     const hit = observation.metrics.find((m) => m.key === key)
     if (!hit) throw Error('Missing ' + key + ' for ' + code)
@@ -236,7 +236,6 @@ export function evidenceFor(r: Rig, section: number, reading: Comparison): Findi
           '. Their signed sum balances the lamp. A loose foot could not pull down.',
       )
     case '04-03#1':
-      if (!t) return stop('Apply the load before comparing compression in the inclined bars.')
       return result(
         'Each rafter reads ' +
           show('rafter') +
@@ -293,7 +292,8 @@ export function evidenceFor(r: Rig, section: number, reading: Comparison): Findi
       return result(
         'At zero stress the remaining extension is ' +
           show('set') +
-          '. Add it to the original 100 mm to locate the witness line.',
+          '. That is the gap between the moving mark and its fixed reference. The final gauge length is 100 mm plus this gap, or ' +
+          readable(100 + get('set'), 4) + ' mm.',
       )
     case '05-03#3':
       return result(
@@ -431,6 +431,20 @@ export function evidenceFor(r: Rig, section: number, reading: Comparison): Findi
           near('steady', 0.025),
       )
     }
+    case '08-02#1':
+      if (v.scatter > 0)
+        return result(
+          'At 24 N·m the possible stretches run from ' +
+            show('lowStretch') + ' to ' + show('highStretch') +
+            '. The lower nut factor produces the longer stretch.',
+        )
+      if (v.factor !== 0.2)
+        return result(
+          'The stretch at K = ' + readable(v.factor, 4) + ' is ' + show('extension') +
+            '. Compare that with the original bolt at K = 0.20. At fixed torque, a ' +
+            (v.factor < 0.2 ? 'lower nut factor gives more tension and stretch.' : 'higher nut factor gives less tension and stretch.'),
+        )
+      return result('These bolts have the same nut factor and stiffness. Reduce the nut factor on one bolt and compare the stretches at 24 N·m.')
     case '08-02#4':
       if (v.scatter === 0 && [0.16, 0.24].some((k) => transitionGap(k, v.factor) === 0))
         return result(

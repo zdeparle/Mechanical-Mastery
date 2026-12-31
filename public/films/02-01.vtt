@@ -1,0 +1,126 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.219
+Watch the carriage come to rest.
+
+00:00:02.459 --> 00:00:06.046
+The pointer moved from 0 to 2 m in 4 s.
+
+00:00:06.406 --> 00:00:08.925
+Suppose we replace the
+tape along this track.
+
+00:00:09.165 --> 00:00:12.018
+The new tape reads 3 m
+at the starting point.
+
+00:00:12.258 --> 00:00:16.633
+If the motor repeats the same move,
+what happens to the average velocity?
+
+00:00:19.058 --> 00:00:24.519
+The final frame reads 5 m. Dividing
+that by 4 s would count extra travel.
+
+00:00:24.879 --> 00:00:26.389
+Read the first frame too.
+
+00:00:26.629 --> 00:00:29.734
+Subtract the earlier position
+from the later position.
+
+00:00:29.974 --> 00:00:33.262
+Both tapes give a rise of 2 m over 4 s.
+
+00:00:33.502 --> 00:00:37.663
+Either way, the average
+velocity is +0.50 m/s.
+
+00:00:38.023 --> 00:00:41.891
+The tempting shortcut gives 1.25 m/s.
+
+00:00:42.251 --> 00:00:44.527
+That would beat the
+fastest part of the move.
+
+00:00:44.767 --> 00:00:48.513
+A common offset cancels as soon
+as we subtract the two readings.
+
+00:00:49.642 --> 00:00:52.309
+Join the two endpoint
+marks with a straight line.
+
+00:00:52.549 --> 00:00:55.863
+The slope of that line represents
+the average rate of change.
+
+00:00:56.223 --> 00:01:00.375
+Follow the actual curve. It starts
+nearly horizontal, then steepens.
+
+00:01:00.735 --> 00:01:02.879
+The velocity trace explains why.
+
+00:01:03.119 --> 00:01:07.550
+The motor starts from rest, speeds up,
+then slows down again before stopping.
+
+00:01:08.642 --> 00:01:11.283
+The editor only needs the
+middle half of the take.
+
+00:01:11.523 --> 00:01:14.690
+At 1 s, the pointer reads 3.40 m.
+
+00:01:14.930 --> 00:01:17.830
+At 3 s, it reads 4.80 m.
+
+00:01:18.070 --> 00:01:21.278
+Which time interval belongs
+under that change in position?
+
+00:01:23.683 --> 00:01:27.066
+Use 2 s. That’s the difference
+between the two times.
+
+00:01:27.426 --> 00:01:30.733
+The middle average is 0.70 m/s.
+
+00:01:30.973 --> 00:01:32.927
+Compare the first second with the last.
+
+00:01:33.167 --> 00:01:37.901
+Each window has the same width, but the
+last one covers only half as much ground.
+
+00:01:38.261 --> 00:01:44.073
+In the first second we covered
+0.40 m. In the last, just 0.20 m.
+
+00:01:45.183 --> 00:01:48.363
+Here’s a loop that brings the
+dolly back to its first mark.
+
+00:01:48.723 --> 00:01:50.184
+Join the endpoints again.
+
+00:01:50.424 --> 00:01:53.990
+The line is horizontal.
+The average velocity is zero.
+
+00:01:54.230 --> 00:01:56.990
+The wheels still covered
+ground in both directions.
+
+00:01:57.230 --> 00:02:01.061
+If you were choosing the motor, what
+part of the trace would you inspect next?
+
+00:02:01.561 --> 00:02:05.386
+Read the highest speed in either direction,
+then check the steepest ramp.
+
+00:02:05.746 --> 00:02:10.070
+To size the motor you also need the
+moving mass and resisting forces.

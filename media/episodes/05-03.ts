@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { linkCuts } from '../art/materials-drive'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const pairOfTies={slack:.05,load:6,areaA:80,areaB:160,length:500}
 const before={...pairOfTies,load:1}
@@ -6,6 +7,7 @@ const touch={...pairOfTies,load:1.6}
 const tight={...pairOfTies,slack:0}
 const late={...pairOfTies,slack:.2}
 const episode:Episode={
+  illustrations:linkCuts,
   id:'05-03',title:'The tie that joins late',poster:[0,.5],
   checks:[
     {set:before,expect:{A:1,B:0,extension:.03125,threshold:1.6}},
@@ -32,7 +34,7 @@ const episode:Episode={
     {
       title:'Turn geometry into stiffness',
       description:'Both ties are 500 mm long. Tie A has 80 mm² area and 200 GPa modulus. Tie B has 160 mm² area and 70 GPa modulus. Their axial stiffnesses are 32 and 22.4 kN/mm.',
-      shots:[diagram(0,pairOfTies,0,.22),machine(3,pairOfTies,.22,.25)],
+      shots:[diagram(0,pairOfTies,0,.22),detail(3,'stiffness',pairOfTies),machine(5,pairOfTies,.22,.25)],
       lines:[
         'Force balance tells us the two tensions must add up to the applied pull.',
         'To split the load we need to know how each tie stretches.',
@@ -57,7 +59,7 @@ const episode:Episode={
     {
       title:'Share the next increment',
       description:'First contact occurs at 1.6 kN, with B carrying zero. Beyond contact both ties receive the same additional extension. Their combined incremental stiffness is 54.4 kN/mm.',
-      shots:[diagram(0,touch,1,1),machine(2,pairOfTies,1.6/6,1),trace(4,0,pairOfTies)],
+      shots:[detail(0,'seated',touch),machine(2,pairOfTies,1.6/6,1),trace(4,0,pairOfTies)],
       lines:[
         say('It takes 1.6 kN to close the gap.', 'It takes one point six kilonewtons to close the gap.'),
         'At that instant, the second tie still carries zero.',
@@ -69,7 +71,7 @@ const episode:Episode={
     {
       title:'An extra pull after contact',
       description:'At a 6 kN pull, the excess over first contact is 4.4 kN. The extra extension is 4.4/54.4 mm. A reaches 4.188 kN and B reaches 1.812 kN. Together they balance the applied pull.',
-      shots:[trace(0,0,pairOfTies),diagram(2,pairOfTies,1,1),machine(4,pairOfTies,1,1)],
+      shots:[detail(0,'increment',pairOfTies),diagram(2,pairOfTies,1,1),machine(4,pairOfTies,1,1)],
       lines:[
         say('Pull to 6 kN. That’s 4.4 beyond contact.', 'Pull to six kilonewtons. That’s four point four beyond contact.'),
         say('Dividing by the combined stiffness gives about 0.081 mm more travel.', 'Dividing by the combined stiffness gives about zero point zero eight one millimeters more travel.'),
@@ -81,7 +83,7 @@ const episode:Episode={
     {
       title:'A pin that never seats',
       description:'With no gap, B carries 2.47 kN at the same pull. With a 0.20 mm slot, A alone stretches only 0.1875 mm. The pin never reaches the shoulder.',
-      shots:[pair(0,'B','Snug pin',tight,'Original slot',pairOfTies),sweep(2,'slack','B',.05,.2,pairOfTies),machine(4,late,1,1)],
+      shots:[pair(0,'B','Snug pin',tight,'Original slot',pairOfTies),detail(2,'longSlot',pairOfTies),machine(4,late,1,1)],
       lines:[
         'Fit a snug pin and the wider tie starts helping earlier.',
         'It still gains force more slowly because its stiffness is lower.',

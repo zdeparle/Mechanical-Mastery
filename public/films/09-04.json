@@ -1,0 +1,246 @@
+{
+  "id": "09-04",
+  "title": "The heat we can use twice",
+  "version": "cf8f9fc848648e77",
+  "asset": "09-04-cf8f9fc848648e77.mp4",
+  "duration": 135.375,
+  "poster": "/films/09-04.webp",
+  "captions": "/films/09-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "At the same mark again",
+      "description": "A sealed charge returns to its initial state after four steps. Two strokes move the piston through the same range of volumes in opposite directions. The other two steps hold it still."
+    },
+    {
+      "time": 14.75,
+      "title": "Trace the four legs",
+      "description": "The gas heats at fixed volume to 500 K, expands at that temperature to twice the volume, cools at fixed volume to 300 K and compresses at 300 K. The loop runs clockwise."
+    },
+    {
+      "time": 33.667,
+      "title": "A subtraction of areas",
+      "description": "The hot expansion delivers 144.08 J. The cold compression requires 86.45 J of work input. Their difference is the clockwise area of the pressure–volume loop."
+    },
+    {
+      "time": 54.833,
+      "title": "A store inside our boundary",
+      "description": "Without recovery the engine delivers 57.63 J per cycle at 16.38% efficiency. The example then switches to 80% recovery and pauses one quarter of the way through the cycle, just after fixed-volume heating. How much energy has left the store?"
+    },
+    {
+      "time": 83.083,
+      "title": "Less heat in, the same work out",
+      "description": "At 80% recovery, external heat input drops to 185.65 J and heat rejection drops to 128.02 J. The same 57.63 J of work now corresponds to 31.04% efficiency."
+    },
+    {
+      "time": 101.625,
+      "title": "The reservoir limit",
+      "description": "The ideal reversible ceiling is 1 − 300/500 = 40%. The cold reservoir gains Qc/Tc in entropy and the hot reservoir loses Qh/Th. At perfect recovery those changes cancel for this ideal loop."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.55,
+      "text": "Watch the piston travel out and back."
+    },
+    {
+      "start": 2.79,
+      "end": 6.907,
+      "text": "The gas finishes at exactly its starting temperature, pressure and volume."
+    },
+    {
+      "start": 7.267,
+      "end": 9.413,
+      "text": "The piston is back at its starting mark."
+    },
+    {
+      "start": 9.653,
+      "end": 12.673,
+      "text": "Could we still have delivered useful work to the outside?"
+    },
+    {
+      "start": 15.1,
+      "end": 18.728,
+      "text": "Heat the trapped gas at fixed volume to 500 kelvin."
+    },
+    {
+      "start": 19.088,
+      "end": 22.444,
+      "text": "Keep it hot as the piston moves out and the volume doubles."
+    },
+    {
+      "start": 22.804,
+      "end": 26.703,
+      "text": "Lock the piston again. Cool the gas back to its starting temperature."
+    },
+    {
+      "start": 27.063,
+      "end": 29.146,
+      "text": "Compress it at 300 kelvin."
+    },
+    {
+      "start": 29.386,
+      "end": 32.926,
+      "text": "Only the two curved parts of this loop involve piston motion."
+    },
+    {
+      "start": 34.017,
+      "end": 37.863,
+      "text": "Expansion takes place at higher pressure at every matching volume."
+    },
+    {
+      "start": 38.223,
+      "end": 40.911,
+      "text": "That means more work comes out than goes back in."
+    },
+    {
+      "start": 41.151,
+      "end": 44.682,
+      "text": "The hot stroke delivers about 144 joules."
+    },
+    {
+      "start": 45.042,
+      "end": 47.486,
+      "text": "The return costs about 86 joules."
+    },
+    {
+      "start": 47.726,
+      "end": 52.781,
+      "text": "With 352 joules of heat from outside, what fraction becomes net work?"
+    },
+    {
+      "start": 55.183,
+      "end": 59.897,
+      "text": "About 58 joules of net work gives just over 16% efficiency."
+    },
+    {
+      "start": 60.257,
+      "end": 62.877,
+      "text": "Look for heat we can keep inside the engine."
+    },
+    {
+      "start": 63.117,
+      "end": 66.285,
+      "text": "During cooling, store some of the heat that the gas gives up."
+    },
+    {
+      "start": 66.645,
+      "end": 68.811,
+      "text": "Return it during the next heating step."
+    },
+    {
+      "start": 69.051,
+      "end": 73.444,
+      "text": "This store is called a regenerator. Include it inside the engine boundary."
+    },
+    {
+      "start": 73.804,
+      "end": 77.12,
+      "text": "At 80% recovery, pause just before expansion."
+    },
+    {
+      "start": 77.36,
+      "end": 82.323,
+      "text": "Read the change in the store. A negative value means it has supplied heat to the gas."
+    },
+    {
+      "start": 83.433,
+      "end": 87.085,
+      "text": "Recover eighty percent of the fixed volume heating requirement."
+    },
+    {
+      "start": 87.445,
+      "end": 90.283,
+      "text": "The hot reservoir now supplies much less heat."
+    },
+    {
+      "start": 90.523,
+      "end": 93.957,
+      "text": "The piston follows the same path, so the work stays the same."
+    },
+    {
+      "start": 94.317,
+      "end": 97.253,
+      "text": "Efficiency climbs to about 31%."
+    },
+    {
+      "start": 97.493,
+      "end": 100.719,
+      "text": "Can further recovery push it all the way to a hundred percent?"
+    },
+    {
+      "start": 101.975,
+      "end": 105.893,
+      "text": "Subtract the cold to hot absolute temperature ratio from one."
+    },
+    {
+      "start": 106.253,
+      "end": 108.833,
+      "text": "The reversible ceiling here is 40%."
+    },
+    {
+      "start": 109.073,
+      "end": 113.702,
+      "text": "For each reservoir, divide its signed heat gain by its absolute temperature."
+    },
+    {
+      "start": 114.062,
+      "end": 118.845,
+      "text": "Add those entropy changes. The gas and store both return to their initial states."
+    },
+    {
+      "start": 119.205,
+      "end": 123.529,
+      "text": "Only in the perfect limit does total entropy generation reach zero here."
+    },
+    {
+      "start": 123.889,
+      "end": 126.919,
+      "text": "A real engine also needs time to exchange heat."
+    },
+    {
+      "start": 127.159,
+      "end": 129.717,
+      "text": "Work per cycle alone can’t tell us power."
+    },
+    {
+      "start": 129.957,
+      "end": 134.607,
+      "text": "An efficiency above that ceiling would require negative entropy generation."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "09-04-predict-1",
+      "time": 14.13,
+      "resume": 14.75,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "What must differ between expansion and compression for this closed loop to deliver positive work?",
+      "preset": {
+        "hot": 500,
+        "cold": 300,
+        "ratio": 2,
+        "recovery": 0
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "09-04-calculate-3",
+      "time": 54.213,
+      "resume": 54.833,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Estimate cycle efficiency. Subtract the compression work before dividing by the 352 J external heat input.",
+      "preset": {
+        "hot": 500,
+        "cold": 300,
+        "ratio": 2,
+        "recovery": 0
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

@@ -1,0 +1,231 @@
+{
+  "id": "08-02",
+  "title": "Two bolts at one wrench setting",
+  "version": "b4253eaf8d445751",
+  "asset": "08-02-b4253eaf8d445751.mp4",
+  "duration": 131.833,
+  "poster": "/films/08-02.webp",
+  "captions": "/films/08-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The same wrench setting",
+      "description": "Two matching bolts hold a gearbox cover. At first, both receive the same torque with the same finish. Predict what changes if bolt 1 receives a lower-friction finish."
+    },
+    {
+      "time": 15.375,
+      "title": "A stretched bolt makes a clamp",
+      "description": "Tightening stretches the bolt and compresses the members. The tensile force remaining before an external load is applied is called preload."
+    },
+    {
+      "time": 34.167,
+      "title": "Put friction in the estimate",
+      "description": "An empirical nut factor K relates torque, nominal diameter and preload through T = K d F. A 10 mm diameter is 0.010 m. With K = 0.20, 24 N·m gives 12 kN."
+    },
+    {
+      "time": 56.792,
+      "title": "A symmetric spread in one input",
+      "description": "The marker stays at the nominal value, 0.20. Read either side of it on the curve. A ±20% spread in the nut factor reaches 0.16 and 0.24. No probabilities have been assigned."
+    },
+    {
+      "time": 74.208,
+      "title": "Check the ends of the range",
+      "description": "The low nut factor produces 15 kN. The high factor produces 10 kN. Relative to a nominal 12 kN, those departures are +25% and about −16.7%."
+    },
+    {
+      "time": 102.25,
+      "title": "A second way to observe the load",
+      "description": "At 12 kN the elastic extension is 41.38 µm over an active length of 40 mm, using 58 mm² tensile area and 200 GPa modulus. Doubling active length doubles stretch at fixed preload."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.889,
+      "text": "Two bolts hold this gearbox cover in place."
+    },
+    {
+      "start": 3.129,
+      "end": 6.755,
+      "text": "With matching finishes and the same wrench setting, they stretch equally."
+    },
+    {
+      "start": 7.115,
+      "end": 10.633,
+      "text": "Now imagine a finish that reduces friction on bolt one."
+    },
+    {
+      "start": 10.873,
+      "end": 13.299,
+      "text": "Would the two bolts still pull equally hard?"
+    },
+    {
+      "start": 15.725,
+      "end": 18.902,
+      "text": "Tightening draws the faces together and stretches the bolt."
+    },
+    {
+      "start": 19.262,
+      "end": 23.033,
+      "text": "The elastic bolt tries to shorten again. That squeezes the joint."
+    },
+    {
+      "start": 23.393,
+      "end": 25.764,
+      "text": "We call the initial bolt tension preload."
+    },
+    {
+      "start": 26.004,
+      "end": 30.342,
+      "text": "Applied torque has to overcome friction in the threads and under the turning face."
+    },
+    {
+      "start": 30.702,
+      "end": 33.529,
+      "text": "So the wrench reading alone leaves us with an estimate."
+    },
+    {
+      "start": 34.517,
+      "end": 38.493,
+      "text": "Use a dimensionless nut factor to represent the turning conditions."
+    },
+    {
+      "start": 38.853,
+      "end": 42.894,
+      "text": "Divide torque by the product of the nut factor and nominal diameter."
+    },
+    {
+      "start": 43.254,
+      "end": 48.676,
+      "text": "For this example, use 0.20 and a diameter of 0.010 m."
+    },
+    {
+      "start": 49.036,
+      "end": 52.744,
+      "text": "At 24 N·m the estimate is 12 kN."
+    },
+    {
+      "start": 53.104,
+      "end": 56.17,
+      "text": "A smaller factor in the denominator means more preload."
+    },
+    {
+      "start": 57.142,
+      "end": 60.007,
+      "text": "Let the nut factor vary by twenty percent either way."
+    },
+    {
+      "start": 60.247,
+      "end": 64.109,
+      "text": "That puts it between 0.16 and 0.24."
+    },
+    {
+      "start": 64.469,
+      "end": 68.071,
+      "text": "Keep torque and diameter fixed. Work out the preload at each end."
+    },
+    {
+      "start": 68.431,
+      "end": 72.149,
+      "text": "Will those loads sit equally far from our original estimate?"
+    },
+    {
+      "start": 74.558,
+      "end": 78.803,
+      "text": "The smaller factor gives 15 kN. The larger gives 10."
+    },
+    {
+      "start": 79.163,
+      "end": 83.392,
+      "text": "That puts us three above nominal on one side and two below on the other."
+    },
+    {
+      "start": 83.752,
+      "end": 86.572,
+      "text": "Taking the reciprocal made the limits asymmetric."
+    },
+    {
+      "start": 86.812,
+      "end": 91.277,
+      "text": "These are bounds. We have no information about how often either one occurs."
+    },
+    {
+      "start": 91.637,
+      "end": 95.347,
+      "text": "For the stretch check use 58 square millimeters of tensile area."
+    },
+    {
+      "start": 95.707,
+      "end": 101.473,
+      "text": "The steel modulus is 200 GPa. The active bolt length here is 40 mm."
+    },
+    {
+      "start": 102.6,
+      "end": 106.248,
+      "text": "An independent measurement of bolt stretch could narrow the estimate."
+    },
+    {
+      "start": 106.608,
+      "end": 111.12,
+      "text": "Divide tension by tensile area for stress, then by modulus for strain."
+    },
+    {
+      "start": 111.48,
+      "end": 114.171,
+      "text": "Multiply by active length for extension."
+    },
+    {
+      "start": 114.411,
+      "end": 117.723,
+      "text": "Our nominal bolt stretches about 41 micrometers."
+    },
+    {
+      "start": 117.963,
+      "end": 122.291,
+      "text": "A bolt twice as long stretches twice as far under the same force."
+    },
+    {
+      "start": 122.651,
+      "end": 126.521,
+      "text": "If the faces settle afterward, the bolt can shorten and lose tension."
+    },
+    {
+      "start": 126.881,
+      "end": 131.082,
+      "text": "A real installation needs its own verified tightening procedure."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "08-02-predict-1",
+      "time": 14.755,
+      "resume": 15.375,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "At the same tightening torque, which bolt would you expect to stretch more? Explain what friction changes.",
+      "preset": {
+        "torque": 24,
+        "factor": 0.2,
+        "scatter": 0,
+        "length": 40
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "08-02-calculate-4",
+      "time": 73.588,
+      "resume": 74.208,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Evaluate 24 N·m / (K × 0.010 m) with K = 0.16 and K = 0.24. Which end gives the greater pull?",
+      "preset": {
+        "torque": 24,
+        "factor": 0.2,
+        "scatter": 0,
+        "length": 40
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

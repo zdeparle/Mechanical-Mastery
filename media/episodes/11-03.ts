@@ -1,4 +1,6 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, diagram, machine, pair, say, sweep, type Episode } from '../storyboard'
+
+import { grayFinish, absoluteScale, fourthPowers, netRadiation } from '../art/graySurface'
 
 const cool={emissivity:.9,surface:80,surroundings:25,area:200}
 const low={...cool,emissivity:.3}
@@ -7,6 +9,7 @@ const lowWarm={...warm,emissivity:.3}
 const equal={...cool,surface:25}
 const episode:Episode={
   id:'11-03',title:'The finish that trades heat',poster:[1,.66],
+  illustrations:{grayFinish,absoluteScale,fourthPowers,netRadiation},
   checks:[
     {set:cool,expect:{net:7.809914,emit:15.875269,absorb:8.065355,Ts:353.15,Tw:298.15}},
     {set:low,expect:{net:2.603305}},
@@ -31,7 +34,7 @@ const episode:Episode={
     {
       title:'What the finish controls',
       description:'As the case warms to 80 °C, emission rises while absorbed radiation from the wall stays constant. The model considers only radiation from a diffuse gray case inside a uniform black enclosure.',
-      shots:[machine(0,cool),diagram(2,cool,1,1)],
+      shots:[machine(0,cool),detail(2,'grayFinish',cool)],
       lines:[
         'The outgoing arrow grows. The energy absorbed from the wall stays the same.',
         'We’re isolating radiation in a large enclosure.',
@@ -43,7 +46,7 @@ const episode:Episode={
     {
       title:'Use an absolute scale',
       description:'Converting the case and wall temperatures to kelvins gives 353.15 K and 298.15 K. The radiative balance uses the difference of their fourth powers. The exposed area is 0.020 m².',
-      shots:[diagram(0,cool,1,1),trace(3,0,cool)],
+      shots:[detail(0,'absoluteScale',cool),detail(3,'fourthPowers',cool)],
       lines:[
         'The emitted power depends on the fourth power of absolute temperature.',
         say('The 80 °C case is at 353.15 K.', 'The eighty degree case is at three hundred fifty three point one five kelvins.'),
@@ -58,7 +61,7 @@ const episode:Episode={
     {
       title:'Read the net power',
       description:'The case emits about 15.88 W and absorbs about 8.07 W. The difference is 7.81 W outward. Reducing emissivity from 0.90 to 0.30 divides both contributions by three.',
-      shots:[machine(0,cool,1,1),sweep(2,'emissivity','net',.9,.3,cool),pair(4,'net','Emissivity 0.90',cool,'Emissivity 0.30',low)],
+      shots:[machine(0,cool,1,1),detail(1,'netRadiation',cool),pair(4,'net','Emissivity 0.90',cool,'Emissivity 0.30',low)],
       lines:[
         say('Almost 16 W leaves the case. Just over 8 W is absorbed.', 'Almost sixteen watts leaves the case. Just over eight watts is absorbed.'),
         say('The difference is 7.81 W outward.', 'The difference is seven point eight one watts outward.'),

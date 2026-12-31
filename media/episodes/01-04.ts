@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { gate } from '../art/gate'
+import { ask, detail, diagram, machine, say, trace, type Episode } from '../storyboard'
 
 const late={release:3.5,height:1.22625,reverse:3,out:1,back:.5,sensor:0}
 const returnPass={...late,release:3}
@@ -7,6 +8,7 @@ const outward={...encoder,release:2.25}
 const short={...encoder,height:.30625}
 const adjusted={...short,release:3.25}
 const episode:Episode={
+  illustrations:gate,
   id:'01-04',title:'Catch it on the way back',poster:[0,.55],
   checks:[
     {set:late,expect:{fall:.5,arrival:4,miss:-.25,x:2.5}},
@@ -34,7 +36,7 @@ const episode:Episode={
     {
       title:'The falling parcel',
       description:'The carton starts at rest. Ignoring air resistance, the downward speed grows in proportion to time after release. Its height above the tray follows a parabola.',
-      shots:[diagram(0,late,.875,1),trace(3,1,late)],
+      shots:[diagram(0,late,.875,1),detail(3,'fallingSpeed',late),detail(6,'launch',late)],
       lines:[
         'Freeze the belt in your mind and look only at the vertical gap.',
         'The carton starts from rest. Ignore air resistance.',
@@ -49,7 +51,7 @@ const episode:Episode={
     {
       title:'The time between release and arrival',
       description:'For a 1.22625 m gap and g = 9.81 m/s², twice the gap divided by g is 0.25 s². Taking the positive square root gives 0.50 s of flight.',
-      shots:[diagram(0,late,.875,.875),diagram(3,late,.875,1)],
+      shots:[diagram(0,late,.875,.875),detail(1,'flightTime',late)],
       lines:[
         say('The gap is just over 1.22 m.', 'The gap is just over one point two two meters.'),
         'Use the full value on the dial. Double it and divide by gravity.',
@@ -73,7 +75,7 @@ const episode:Episode={
     {
       title:'A good catch and a bad reading',
       description:'Releasing at 3 s gives contact at 3.50 s. The path counter shows 3.25 m at contact while the actual position is 2.75 m. A signed encoder tracks the return correctly.',
-      shots:[machine(0,returnPass),diagram(2,returnPass,1,1),machine(4,encoder,.73,1)],
+      shots:[machine(0,returnPass),detail(2,'readings',returnPass),machine(4,encoder,.73,1)],
       lines:[
         say('The centers meet at 3.50 s.', 'The centers meet at three and a half seconds.'),
         'Open the gate at the reversal, half a second earlier.',
@@ -85,7 +87,7 @@ const episode:Episode={
     {
       title:'Two ways through the same point',
       description:'An earlier opening at 2.25 s also centers the parcel, this time on the outward pass. A lower chute changes the flight time. The acceptance band is 0.10 m either side of center.',
-      shots:[pair(0,'arrival','Outbound',outward,'Returning',encoder),machine(2,short)],
+      shots:[detail(0,'crossings',encoder),machine(2,short)],
       lines:[
         say('Opening at 2.25 s also centers the carton.', 'Opening at two point two five seconds also centers the carton.'),
         'That catches it on the outward pass, so it misses our timing requirement.',

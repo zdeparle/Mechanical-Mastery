@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.516
+There’s no net heat leaving
+this case by radiation.
+
+00:00:03.756 --> 00:00:05.485
+Yet both arrows are still there.
+
+00:00:05.725 --> 00:00:10.015
+The case and the wall have the same
+temperature. Each sends energy to the other.
+
+00:00:10.375 --> 00:00:12.868
+Now warm the case while
+the wall stays cool.
+
+00:00:13.108 --> 00:00:14.431
+Which arrow will grow?
+
+00:00:16.850 --> 00:00:21.414
+The outgoing arrow grows. The energy
+absorbed from the wall stays the same.
+
+00:00:21.774 --> 00:00:24.890
+We’re isolating radiation
+in a large enclosure.
+
+00:00:25.130 --> 00:00:29.745
+Emissivity compares this surface with a
+perfect thermal emitter at its temperature.
+
+00:00:30.105 --> 00:00:33.027
+Our finish has an emissivity of 0.90.
+
+00:00:33.267 --> 00:00:38.496
+In this gray surface model, it also absorbs
+that fraction of the incident radiation.
+
+00:00:39.600 --> 00:00:43.547
+The emitted power depends on the
+fourth power of absolute temperature.
+
+00:00:43.907 --> 00:00:48.315
+The 80 °C case is at 353.15 K.
+
+00:00:48.675 --> 00:00:52.211
+The wall is at 298.15 K.
+
+00:00:52.571 --> 00:00:56.174
+Raise each temperature to the
+fourth power before subtracting.
+
+00:00:56.534 --> 00:01:01.211
+Multiply by the Stefan–Boltzmann constant,
+emissivity and exposed area.
+
+00:01:01.571 --> 00:01:04.294
+Use 0.020 m² for this panel.
+
+00:01:04.534 --> 00:01:10.254
+The constant in SI units
+is about 5.67 × 10⁻⁸.
+
+00:01:10.614 --> 00:01:15.307
+Fourth powers of the Celsius readings
+would even spoil the ratio of the rates.
+
+00:01:16.433 --> 00:01:20.844
+Almost 16 W leaves the case.
+Just over 8 W is absorbed.
+
+00:01:21.204 --> 00:01:24.076
+The difference is 7.81 W outward.
+
+00:01:24.316 --> 00:01:27.266
+Now try a finish with a
+third of that emissivity.
+
+00:01:27.506 --> 00:01:29.857
+Both rates shrink in the same proportion.
+
+00:01:30.097 --> 00:01:33.707
+Net radiative cooling
+drops to about 2.60 W.
+
+00:01:34.683 --> 00:01:36.642
+Keep the case at eighty degrees.
+
+00:01:36.882 --> 00:01:40.462
+Now imagine the nearby wall is at 100 °C.
+
+00:01:40.822 --> 00:01:44.905
+Before you move that setting, choose a
+finish to reduce heat entering the case.
+
+00:01:45.265 --> 00:01:47.919
+Which sign do you expect
+on the net power reading?
+
+00:01:50.350 --> 00:01:52.990
+The incoming rate passes
+the outgoing rate.
+
+00:01:53.230 --> 00:01:57.161
+The original finish
+now gains about 3.91 W.
+
+00:01:57.521 --> 00:02:01.446
+The lower emissivity
+reduces that gain to 1.30 W.
+
+00:02:01.806 --> 00:02:05.241
+For a real coating, look up its
+thermal infrared properties.
+
+00:02:05.601 --> 00:02:09.889
+Two finishes that look equally black to
+your eye can behave quite differently here.
+
+00:02:10.249 --> 00:02:13.051
+A useful check is to swap
+the two temperatures.
+
+00:02:13.291 --> 00:02:16.917
+The signed rate reverses with
+exactly the same magnitude.

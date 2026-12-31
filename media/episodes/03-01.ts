@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { bodies } from '../art/forces-contact'
+import { ask, detail, diagram, machine, pair, say, type Episode } from '../storyboard'
 
 const cart={boundary:0,pull:30,angle:30,drag:8,mass:12}
 const instrument={...cart,boundary:1}
 const bare={...cart,boundary:2}
 const coast={...instrument,pull:0}
 const episode:Episode={
+  illustrations:bodies,
   id:'03-01',title:'What pulls the instrument?',poster:[0,.4],
   checks:[
     {set:cart,expect:{bodyMass:12,sumX:15*Math.sqrt(3)-8,sumY:0,normal:102.72}},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'An inventory across the boundary',
       description:'A free-body diagram encloses both sled and instrument. External forces come from the cable, Earth and floor. The two opposing mount forces act inside this boundary.',
-      shots:[diagram(0,cart,1,1),trace(4,0,cart)],
+      shots:[diagram(0,cart,1,1),detail(4,'contact',cart)],
       lines:[
         'First draw a larger boundary around the whole assembly.',
         'Make a free-body diagram by keeping each force that crosses the boundary.',
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'The cable’s contribution',
       description:'Right and up count as positive. At 30° above horizontal, a 30 N tension supplies about 25.98 N forward and 15 N upward. The floor supplies 102.72 N upward and 8 N backward.',
-      shots:[diagram(0,cart,0,1),machine(3,cart,1,1)],
+      shots:[detail(0,'components',cart),machine(3,cart,1,1)],
       lines:[
         say('The 30 N pull slopes up at 30°.', 'The thirty newton pull slopes up at thirty degrees.'),
         say('Its sine component lifts with 15 N.', 'Its sine component lifts with fifteen newtons.'),
@@ -81,7 +83,7 @@ const episode:Episode={
     {
       title:'The cable goes slack',
       description:'With zero cable tension the sled still slides to the right. The prescribed resistance slows it. The mount now exerts about 1.33 N to the left on the instrument.',
-      shots:[trace(0,1,instrument),machine(2,coast,1,1),diagram(3,coast,1,1)],
+      shots:[detail(0,'ease',instrument),machine(2,coast,1,1),diagram(3,coast,1,1)],
       lines:[
         'Ease the tension away while the sled is still sliding to the right.',
         'Watch the mount force pass through zero.',

@@ -7,7 +7,7 @@ export default [
       'At 10 kg the requirements become +87 and −63 N. A lacks 2 N forward. Repeat bidirectional settled endpoint measurements against the functional reference with the new payload.',
     ],
     excerpt: 'B scored 0.95 at every weighting, so I chose it despite its slightly larger error.',
-    diagnosis: 'The weighted preferences apply after mandatory screens. A 0.100 mm endpoint bound does not satisfy the 0.080 mm requirement.',
+    diagnosis: 'The weighted preferences apply after mandatory screens. B reaches 0.100 mm of endpoint error in the specified duty. That observation exceeds the 0.080 mm requirement.',
     revision: 'Remove B from the 8 kg comparison. Record the weight at which A and C exchange rank and keep endpoint verification separate after the load change.',
   },
   {

@@ -1,4 +1,6 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { ask, detail, diagram, machine, pair, say, sweep, type Episode } from '../storyboard'
+
+import { finGradient, areaLedger, heatSlope, fanTest } from '../art/finBench'
 
 const fins={h:20,fins:500,efficiency:.8,power:20,ambient:25}
 const bare={...fins,fins:0}
@@ -7,6 +9,7 @@ const small={...fins,fins:250}
 const fast={...small,h:30}
 const episode:Episode={
   id:'11-02',title:'A quiet cooling fan',poster:[1,.56],
+  illustrations:{finGradient,areaLedger,heatSlope,fanTest},
   checks:[
     {set:bare,expect:{effective:200,source:75,conductance:.4,rise:50}},
     {set:fins,expect:{effective:600,source:41.6666667,conductance:1.2,rise:16.6666667,fins:13.3333333}},
@@ -31,7 +34,7 @@ const episode:Episode={
     {
       title:'Why the tip matters',
       description:'Heat conducts from the base toward the tips and leaves the fins by convection along the way. Fin efficiency compares actual heat flow with a fin held everywhere at base temperature.',
-      shots:[machine(0,fins),diagram(2,fins,1,1)],
+      shots:[machine(0,fins),detail(1,'finGradient',fins)],
       lines:[
         'Look along one fin. Heat travels outward through the metal.',
         'Some leaves for the air before it reaches the tip.',
@@ -43,7 +46,7 @@ const episode:Episode={
     {
       title:'Count the useful area',
       description:'The base has 200 cm² of exposed surface. At 80% efficiency, a physical fin area of 500 cm² contributes 400 cm² to the effective area. Together they give 0.060 m².',
-      shots:[sweep(0,'fins','effective',0,500,fins),diagram(3,fins,1,1)],
+      shots:[detail(0,'areaLedger',fins)],
       lines:[
         say('Start with 200 cm² of exposed base.', 'Start with two hundred square centimeters of exposed base.'),
         say('Add 500 cm² of fins at 80% efficiency.', 'Add five hundred square centimeters of fins at eighty percent efficiency.'),
@@ -56,7 +59,7 @@ const episode:Episode={
     {
       title:'Temperature at steady power',
       description:'Restore 80% fin efficiency. The mean convection coefficient times the 0.060 m² effective area gives 1.20 W/K. A 20 W heat load needs a temperature difference of 16.67 K. The resulting base temperature is 41.67 °C.',
-      shots:[machine(0,fins),pair(3,'source','Bare base',bare,'With fins',fins)],
+      shots:[detail(0,'heatSlope',fins),pair(4,'source','Bare base',bare,'With fins',fins)],
       lines:[
         say('Back at 80% efficiency, multiply 0.060 m² by the convection coefficient.', 'Back at eighty percent efficiency, multiply six hundredths of a square meter by the convection coefficient.'),
         say('Here we use 20 W/(m²·K).', 'Here we use twenty watts per square meter per kelvin.'),
@@ -79,7 +82,7 @@ const episode:Episode={
     {
       title:'Test the airflow assumption',
       description:'At 80% fin efficiency, the smaller array at h = 30 W/(m²·K) matches the larger one at h = 20. Both bases reach 41.67 °C. The final trial returns to the larger array at h = 20 but lowers fin efficiency to 40%. Its base reaches 50 °C.',
-      shots:[sweep(0,'h','source',20,30,small),pair(2,'source','Larger array',fins,'Smaller array',fast),trace(4,0,low)],
+      shots:[sweep(0,'h','source',20,30,small),pair(1,'source','Larger array',fins,'Smaller array',fast),detail(3,'fanTest',low)],
       lines:[
         say('The smaller array needs 30 W/(m²·K).', 'The smaller array needs thirty watts per square meter per kelvin.'),
         'The two base temperatures agree.',

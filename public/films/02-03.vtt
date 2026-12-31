@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.185
+Put a mark on the floor under the lens
+when the carriage changes direction.
+
+00:00:04.545 --> 00:00:06.202
+The wheels start rolling back.
+
+00:00:06.442 --> 00:00:09.958
+On the graph the velocity line
+has just crossed below zero.
+
+00:00:10.318 --> 00:00:14.742
+Should the area below that line add to
+the final position, or take away from it?
+
+00:00:15.242 --> 00:00:18.438
+Would you give the same answer
+for the distance the wheels roll?
+
+00:00:20.850 --> 00:00:23.342
+Read one second of the command at a time.
+
+00:00:23.582 --> 00:00:25.497
+The first second makes a triangle.
+
+00:00:25.737 --> 00:00:31.388
+Half of 1 s times 0.80 m/s gives 0.40 m.
+
+00:00:31.748 --> 00:00:33.886
+The units work because seconds cancel.
+
+00:00:34.126 --> 00:00:38.136
+The next second is a rectangle,
+worth another 0.80 m.
+
+00:00:38.496 --> 00:00:41.536
+So far we’ve moved 1.20 m to the right.
+
+00:00:42.517 --> 00:00:45.776
+The next ramp crosses zero
+between the programmed points.
+
+00:00:46.016 --> 00:00:51.993
+Velocity falls from +0.80 to −0.40 m/s.
+
+00:00:52.353 --> 00:00:54.863
+Two thirds of that
+change brings it to zero.
+
+00:00:55.103 --> 00:00:59.152
+That gives the exact instant of
+reversal because the ramp is straight.
+
+00:00:59.512 --> 00:01:04.251
+Split the area there. The first triangle
+adds to position, the second subtracts.
+
+00:01:04.611 --> 00:01:08.555
+The two triangle bases
+last ⅔ and ⅓ of a second.
+
+00:01:08.915 --> 00:01:15.474
+They contribute about
++0.267 m and −0.067 m.
+
+00:01:16.600 --> 00:01:19.135
+For displacement alone there’s a shortcut.
+
+00:01:19.375 --> 00:01:23.181
+Average the signed velocities at
+the ends of each straight segment.
+
+00:01:23.541 --> 00:01:26.700
+Multiply that average
+by the segment duration.
+
+00:01:26.940 --> 00:01:30.830
+The third second contributes +0.20 m.
+
+00:01:31.190 --> 00:01:35.801
+The last ramp runs from the negative
+marker back to rest. Finish the sum.
+
+00:01:38.100 --> 00:01:41.861
+The last triangle contributes −0.20 m.
+
+00:01:42.221 --> 00:01:44.937
+That puts the lens back at 1.20 m.
+
+00:01:45.177 --> 00:01:48.489
+For rolling distance, count
+every triangle by its size.
+
+00:01:48.729 --> 00:01:51.751
+The wheels rolled about 1.73 m.
+
+00:01:51.991 --> 00:01:56.156
+Integrate velocity for displacement.
+Integrate speed for distance.
+
+00:01:57.267 --> 00:02:00.870
+Try two equal triangles,
+one above zero and one below.
+
+00:02:01.110 --> 00:02:02.765
+Their signed areas cancel.
+
+00:02:03.005 --> 00:02:05.187
+The carriage returns to its starting mark.
+
+00:02:05.427 --> 00:02:08.165
+The wheel still rolls the
+full length of both legs.
+
+00:02:08.405 --> 00:02:12.886
+On a real controller, check the path between
+samples before treating it as straight.

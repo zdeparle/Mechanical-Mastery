@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { sorter } from '../art/sorter'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const belt={angle:30,speed:1.2,seconds:2}
 const north={...belt,angle:90}
 const west={...belt,angle:150}
 const south={...belt,angle:-30}
 const episode:Episode={
+  illustrations:sorter,
   id:'01-02',title:'The diagonal sorter',poster:[0,.51],
   checks:[
     {set:belt,expect:{vx:1.039230485,vy:.6,x:2.078460969,y:1.2}},
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'Read the triangle',
       description:'The velocity arrow points 30° counterclockwise from east. Its horizontal projection is adjacent to the angle. The vertical projection is opposite. Their signed lengths are the velocity components.',
-      shots:[machine(0,belt),diagram(1,belt)],
+      shots:[machine(0,belt),diagram(1,belt),detail(2,'components',belt)],
       lines:[
         say('Set the heading back to 30° north of east.', 'Set the heading back to thirty degrees north of east.'),
         'The long arrow tells you speed and direction together. That’s velocity.',
@@ -55,7 +57,7 @@ const episode:Episode={
     {
       title:'From speed to offset',
       description:'A 1.2 m/s belt at 30° gives 1.039 m/s east and 0.600 m/s north. After two seconds the offsets are about 2.08 m east and 1.20 m north.',
-      shots:[diagram(0,belt,1,1),trace(3,0,belt),machine(5,belt,1,1)],
+      shots:[detail(0,'resolution',belt),trace(3,0,belt),detail(5,'pathLength',belt),machine(7,belt,1,1)],
       lines:[
         'The east component sits next to our angle. Use cosine there.',
         say('1.2 times the cosine of 30° gives about 1.04 m/s.', 'One point two times the cosine of thirty degrees gives about one point zero four meters per second.'),
@@ -82,7 +84,7 @@ const episode:Episode={
     {
       title:'What the gate misses',
       description:'The second run ends west of the origin with the same north offset. Reflecting across the east axis instead gives identical east readings for two different drop zones.',
-      shots:[pair(0,'x','30°',belt,'150°',west,'diagram'),pair(2,'x','30°',belt,'−30°',south,'diagram'),pair(4,'y','30°',belt,'−30°',south,'diagram')],
+      shots:[pair(0,'x','30°',belt,'150°',west,'diagram'),pair(2,'x','30°',belt,'−30°',south,'diagram'),detail(3,'reflection',belt),pair(6,'y','30°',belt,'−30°',south,'diagram')],
       lines:[
         'Both cartons move north. The second travels west.',
         say('Its east offset is about −2.08 m.', 'Its east offset is about minus two point zero eight meters.'),

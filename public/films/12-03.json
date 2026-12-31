@@ -1,0 +1,262 @@
+{
+  "id": "12-03",
+  "title": "A pocket between two printed walls",
+  "version": "fafa2b20693e143b",
+  "asset": "12-03-fafa2b20693e143b.mp4",
+  "duration": 134.125,
+  "poster": "/films/12-03.webp",
+  "captions": "/films/12-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The slider fits the guide",
+      "description": "A printed slide has a centered pocket and two narrow walls. The outer width fits the guide. Each wall must also have room for four complete toolpaths."
+    },
+    {
+      "time": 16.333,
+      "title": "From the file to the finished part",
+      "description": "The drawing width is 39.90 mm. At 0.50% shrinkage the nominal finished width is 39.7005 mm. A separate ±0.08 mm process bound applies after shrinkage."
+    },
+    {
+      "time": 40.292,
+      "title": "The thinnest pair of walls",
+      "description": "The maximum finished pocket is 36.20 mm wide and centered. Subtract its width from the smallest outside dimension and divide the remainder between the two walls."
+    },
+    {
+      "time": 60.583,
+      "title": "Check the outside fit",
+      "description": "About 1.710 mm of wall is available, while four paths need 1.80 mm. A 40.10 mm outside width in the file provides enough wall but leaves a tight gap of only 0.0005 mm."
+    },
+    {
+      "time": 85.5,
+      "title": "A setting inside the wall",
+      "description": "Keeping the original body, the largest theoretical pitch is 1.71025/4 mm. Available pitch settings advance in 0.01 mm increments. Both outer fit limits stay fixed."
+    },
+    {
+      "time": 100.583,
+      "title": "Inspect the actual path",
+      "description": "At a pitch of 0.42 mm, four paths leave 0.03025 mm of margin. At 0.43 mm the wall falls short by 0.00975 mm. This geometric check assumes a centered pocket and a known effective pitch."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.028,
+      "text": "The slide fits between its guides, but the print plan has a problem."
+    },
+    {
+      "start": 4.388,
+      "end": 7.036,
+      "text": "Look along either side of the central pocket."
+    },
+    {
+      "start": 7.276,
+      "end": 9.848,
+      "text": "We want four full perimeter paths in each wall."
+    },
+    {
+      "start": 10.088,
+      "end": 14.255,
+      "text": "If we widen the body to give them room, which dimension needs another check?"
+    },
+    {
+      "start": 16.683,
+      "end": 19.958,
+      "text": "We need the finished width, including our allowance for shrinkage."
+    },
+    {
+      "start": 20.318,
+      "end": 23.818,
+      "text": "The design file calls for 39.90 mm."
+    },
+    {
+      "start": 24.178,
+      "end": 27.168,
+      "text": "Suppose the print loses half a percent of that width."
+    },
+    {
+      "start": 27.408,
+      "end": 30.431,
+      "text": "Multiply by the fraction left after shrinkage."
+    },
+    {
+      "start": 30.671,
+      "end": 36.221,
+      "text": "Subtract the full 0.08 mm process bound for the smallest body."
+    },
+    {
+      "start": 36.581,
+      "end": 39.668,
+      "text": "We have about 39.62 mm left."
+    },
+    {
+      "start": 40.642,
+      "end": 45.359,
+      "text": "Use the largest permitted pocket. Its size already refers to the finished part."
+    },
+    {
+      "start": 45.719,
+      "end": 48.245,
+      "text": "Subtract the pocket from the narrowest body."
+    },
+    {
+      "start": 48.485,
+      "end": 52.025,
+      "text": "Because the pocket is centered, each wall gets half of what remains."
+    },
+    {
+      "start": 52.385,
+      "end": 56.457,
+      "text": "Each full path needs a pitch of 0.45 mm."
+    },
+    {
+      "start": 56.817,
+      "end": 58.492,
+      "text": "Do four fit on either side?"
+    },
+    {
+      "start": 60.933,
+      "end": 65.327,
+      "text": "We have about 1.71 mm. The paths need 1.80."
+    },
+    {
+      "start": 65.687,
+      "end": 68.654,
+      "text": "The wall is short by roughly ninety micrometers."
+    },
+    {
+      "start": 68.894,
+      "end": 71.768,
+      "text": "Increase the drawing width by two tenths of a millimeter."
+    },
+    {
+      "start": 72.008,
+      "end": 74.046,
+      "text": "We gain the wall thickness we needed."
+    },
+    {
+      "start": 74.286,
+      "end": 76.845,
+      "text": "The tightest sliding gap almost disappears."
+    },
+    {
+      "start": 77.085,
+      "end": 84.755,
+      "text": "The closest pair has just 0.0005 mm of gap. We need at least 0.10 mm."
+    },
+    {
+      "start": 85.85,
+      "end": 88.97,
+      "text": "Restore the original body width and leave the guides alone."
+    },
+    {
+      "start": 89.33,
+      "end": 92.269,
+      "text": "Divide the available wall by the four paths we need."
+    },
+    {
+      "start": 92.509,
+      "end": 94.447,
+      "text": "This gives an upper bound on pitch."
+    },
+    {
+      "start": 94.687,
+      "end": 98.51,
+      "text": "Which way should you round when the next larger step breaks the requirement?"
+    },
+    {
+      "start": 100.933,
+      "end": 106.187,
+      "text": "A pitch of 0.42 mm fits with about 30 micrometers to spare."
+    },
+    {
+      "start": 106.547,
+      "end": 109.559,
+      "text": "One step wider and the fourth path runs out of room."
+    },
+    {
+      "start": 109.799,
+      "end": 114.595,
+      "text": "The ideal pitch is only an estimate of how a slicer places neighboring lines."
+    },
+    {
+      "start": 114.955,
+      "end": 117.872,
+      "text": "Inspect the proposed toolpath and print a test wall."
+    },
+    {
+      "start": 118.112,
+      "end": 121.257,
+      "text": "A pocket shifted to one side would make one wall thinner."
+    },
+    {
+      "start": 121.497,
+      "end": 124.86,
+      "text": "Which alignment tolerance is missing from this calculation?"
+    },
+    {
+      "start": 125.36,
+      "end": 129.63,
+      "text": "Specify the position of the pocket center relative to the outer faces."
+    },
+    {
+      "start": 129.99,
+      "end": 133.367,
+      "text": "An offset takes space from one wall and gives it to the other."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "12-03-predict-1",
+      "time": 15.713,
+      "resume": 16.333,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Would a wider outside dimension help both the wall requirement and the tightest sliding fit?",
+      "preset": {
+        "bead": 0.45,
+        "paths": 4,
+        "pocket": 36.2,
+        "cad": 39.9,
+        "shrink": 0.5,
+        "tolerance": 0.08
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "12-03-calculate-3",
+      "time": 59.963,
+      "resume": 60.583,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Compare one wall of a 39.6205 mm body around a 36.20 mm pocket with the pitch required by four paths.",
+      "preset": {
+        "bead": 0.45,
+        "paths": 4,
+        "pocket": 36.2,
+        "cad": 39.9,
+        "shrink": 0.5,
+        "tolerance": 0.08
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "12-03-design-5",
+      "time": 99.963,
+      "resume": 100.583,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Choose the largest available full-path pitch that fits this wall. Keep all four paths and the original body.",
+      "preset": {
+        "bead": 0.45,
+        "paths": 4,
+        "pocket": 36.2,
+        "cad": 39.9,
+        "shrink": 0.5,
+        "tolerance": 0.08
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

@@ -89,7 +89,11 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A sorting-station study uses equal group sizes and all trials succeed. The group using the original design first averages 75 s on the original and 56 s on the revision. In the reverse order, the original averages 68 s when used second. Allow a common additive period effect, a group offset and no carryover. What is the largest revised-first group mean that gives an estimated saving of at least 14 s, using equally weighted within-group differences of original minus revised?',
-      label:'Largest revised-first mean', unit:'s', value:75-56+68-2*14, abs:0.05,
+      label:'Largest revised-first mean', unit:'s', value:75-56+68-2*14, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:'The paired mean saving exceeds the target at this time. Find the longest time that still achieves 14 s.',
+        above:'This time makes the average of the two within-group savings smaller than 14 s.',
+      },
       slips:[
         {value:54,feedback:'This requires the reverse order alone to save 14 s. The target applies to the combined comparison.'},
         {value:61,feedback:'Subtracting 14 s from 75 s compares different groups in the first period. A group offset can shift that contrast.'},

@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { separationCuts } from '../art/film-transmission'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const joint={load:8,preload:12,fraction:.25}
 const idle={...joint,load:0}
@@ -7,6 +8,7 @@ const touch={...joint,load:16}
 const open={...joint,load:20}
 const stiff={...touch,fraction:.5}
 const episode:Episode={
+  illustrations:separationCuts,
   id:'08-03',title:'What keeps the faces together?',poster:[0,.65],
   checks:[
     {set:idle,expect:{bolt:12,clamp:12,gain:0}},
@@ -31,7 +33,7 @@ const episode:Episode={
     {
       title:'Two forces on one half',
       description:'On one isolated half, the bolt pulls toward the joint. The compressed faces push apart in the same direction as the external pull. Bolt tension equals external pull plus remaining clamp.',
-      shots:[diagram(0,idle,1,1),diagram(2,joint,0,.6),machine(4,joint,.6,1)],
+      shots:[diagram(0,idle,1,1),detail(2,'balance',joint),machine(4,joint,.6,1)],
       lines:[
         'Isolate the upper half of the joint.',
         'The bolt pulls it down. The compressed lower face pushes it up.',
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'The bolt stretches as the members relax',
       description:'While contact persists, the bolt elongates by the same amount that member compression decreases. The bolt stiffness divided by total stiffness gives its fraction of the additional load.',
-      shots:[diagram(0,joint),machine(3,joint,.2,1),trace(4,0,joint)],
+      shots:[detail(0,'recovery',joint),trace(4,0,joint)],
       lines:[
         'Represent the bolt and the clamped members as two springs.',
         'While they stay in contact, the bolt stretches as the compressed members recover.',
@@ -69,7 +71,7 @@ const episode:Episode={
     {
       title:'The contact force reaches zero',
       description:'The threshold is 12/0.75 = 16 kN. After contact is lost, the faces cannot carry tension. The bolt then takes the full external pull. The model predicts no gap width.',
-      shots:[diagram(0,touch,1,1),trace(2,0,open),machine(4,open,.8,1)],
+      shots:[diagram(0,touch,1,1),detail(2,'contact',open),machine(4,open,1,1)],
       lines:[
         'Divide the preload by three quarters.',
         say('At 16 kN, compression runs out.', 'At sixteen kilonewtons, compression runs out.'),

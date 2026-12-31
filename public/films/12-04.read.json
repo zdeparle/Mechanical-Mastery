@@ -1,6 +1,6 @@
 {
   "id": "12-04",
-  "version": "522debea4523010b",
+  "version": "31b610502282565b",
   "title": "A model that gets the direction wrong",
   "chapters": [
     {
@@ -74,7 +74,7 @@
     },
     {
       "title": "Different materials, different rates",
-      "description": "The first residual exceeds +0.091 mm. Using separate rates of 23 and 80 µm/(m·K) for frame and tongue yields a largest absolute residual of 0.001224 mm over the four simulated points.",
+      "description": "At 60 °C the common-rate model gives a residual of +0.091239 mm. Using separate rates of 23 and 80 µm/(m·K) for frame and tongue yields a largest absolute residual of 0.001224 mm over the four simulated points.",
       "lines": [
         "The positive residual is more than eighteen times the allowed error.",
         "The common expansion rate fails this comparison.",

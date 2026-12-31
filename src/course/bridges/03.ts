@@ -68,7 +68,7 @@ export default [
   {
     id:'03-04',
     title:'Did the landing force exceed the sensor range?',
-    scene:'A 4 kg package moving downward at 2.52 m/s comes to rest on a moving platform in 0.21 s. The sensor reads upward contact force and tops out at 80 N. Only gravity and contact act. Take g = 9.81 m/s². Must the force have exceeded the range?',
+    scene:'A 4 kg package descends at 2.52 m/s onto a platform. In 0.21 s the package’s vertical velocity relative to the floor reaches zero. The sensor reads upward contact force and tops out at 80 N. Only gravity and contact act. Take g = 9.81 m/s². Must the force have exceeded the range?',
     estimate:'The stationary package alone takes nearly 40 N of the range. During landing the platform must also remove its downward momentum.',
     steps:[
       'Take up as positive. Momentum rises from −10.08 kg·m/s to zero. The mean net force is +10.08 N·s ÷ 0.21 s = +48 N.',

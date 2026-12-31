@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { gasCuts } from '../art/film-cylinder'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const sealed={valve:0,volume:2.4,temperature:300,surroundings:100}
 const regulated={...sealed,valve:1}
@@ -7,6 +8,7 @@ const outside={...sealed,surroundings:80}
 const compressed={...regulated,volume:.6}
 const warm={...regulated,temperature:600}
 const episode:Episode={
+  illustrations:gasCuts,
   id:'09-01',title:'The pressure gauge barely moves',poster:[0,.72],
   checks:[
     {set:sealed,t:0,expect:{n:.05,p:103.9307827,gauge:3.9307827,volume:1.2}},
@@ -32,7 +34,7 @@ const episode:Episode={
     {
       title:'Close the valve',
       description:'The sealed cylinder starts with 0.050 mol of ideal gas at 300 K and 1.20 L. Outside pressure is 100 kPa. The actuator controls the volume even when the pressures differ.',
-      shots:[machine(0,sealed,0,0),diagram(2,sealed,0,0)],
+      shots:[detail(0,'inventory',sealed),diagram(2,sealed,0,0)],
       lines:[
         'Start again with the valve shut. Count the gas trapped beneath the piston.',
         say('We have 0.050 mol at 300 kelvin in 1.20 liters.', 'We have zero point zero five moles at three hundred kelvin in one point two liters.'),
@@ -46,7 +48,7 @@ const episode:Episode={
     {
       title:'Choose the pressure reference',
       description:'An absolute pressure of 103.93 kPa is just 3.93 kPa above the surroundings. Gauge pressure subtracts the local outside pressure. Changing that reference leaves the sealed gas state unchanged.',
-      shots:[diagram(0,sealed,0,0),machine(3,held,1,1),pair(4,'gauge','Outside 100 kPa',held,'Outside 80 kPa',{...held,surroundings:80})],
+      shots:[diagram(0,sealed,0,0),detail(3,'reference',held),pair(4,'gauge','Outside 100 kPa',held,'Outside 80 kPa',{...held,surroundings:80})],
       lines:[
         'A gauge often measures the difference from the pressure outside.',
         say('Subtract 100 kPa. The gauge reads only about 4.', 'Subtract a hundred kilopascals. The gauge reads only about four.'),
@@ -70,7 +72,7 @@ const episode:Episode={
     {
       title:'Below the air outside',
       description:'Doubling the sealed volume halves the absolute pressure to 51.97 kPa. Gauge pressure is −48.03 kPa. At the same final volume the regulator would instead admit 0.050 mol.',
-      shots:[machine(0,sealed,1,1),trace(2,0,regulated),trace(4,1,regulated)],
+      shots:[machine(0,sealed,1,1),detail(3,'filling',regulated),trace(5,1,regulated)],
       lines:[
         say('The gas ends near 52 kPa absolute.', 'The gas ends near fifty two kilopascals absolute.'),
         say('That’s about −48 kPa on the gauge.', 'That’s about negative forty eight kilopascals on the gauge.'),
@@ -83,7 +85,7 @@ const episode:Episode={
     {
       title:'When the flow reverses',
       description:'Regulated compression to 0.60 L at 300 K expels 0.025 mol. On a different run, doubling both absolute temperature and volume at fixed pressure leaves the final amount unchanged.',
-      shots:[machine(0,compressed),trace(2,1,compressed),pair(3,'change','Cool expansion',regulated,'Warm expansion',warm)],
+      shots:[machine(0,compressed),machine(1,warm),detail(3,'enthalpy',regulated),pair(5,'change','Cool expansion',regulated,'Warm expansion',warm)],
       lines:[
         'Push inward instead and the regulator lets gas out.',
         'The amount inside follows volume divided by absolute temperature.',

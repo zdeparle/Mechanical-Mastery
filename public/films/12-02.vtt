@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.466
+A simulated gauge says this
+slide has 0.12 mm of clearance.
+
+00:00:05.826 --> 00:00:08.453
+The lower limit is 0.10 mm.
+
+00:00:08.693 --> 00:00:10.114
+Would you accept the slide?
+
+00:00:10.614 --> 00:00:13.262
+Would you accept every
+slide built to this drawing?
+
+00:00:15.683 --> 00:00:19.124
+Start with the drawing.
+Follow a line across the assembly.
+
+00:00:19.484 --> 00:00:22.255
+The frame sets a span of 52 mm.
+
+00:00:22.495 --> 00:00:25.793
+Two guide strips each take six
+millimeters from the opening.
+
+00:00:26.153 --> 00:00:29.729
+Subtract both strips and the
+printed tongue from the frame span.
+
+00:00:30.089 --> 00:00:34.340
+At nominal dimensions we
+have 0.26 mm of clearance.
+
+00:00:34.700 --> 00:00:42.550
+The printed tongue is 39.74 mm
+wide. Its bound is ±0.08 mm.
+
+00:00:42.910 --> 00:00:51.527
+Allow ±0.04 mm on the frame
+and ±0.02 mm on each strip.
+
+00:00:51.887 --> 00:00:58.089
+Our allowed range is 0.10 to 0.45 mm,
+including both endpoints.
+
+00:00:59.183 --> 00:01:03.029
+For the tightest fit, shrink the frame
+and enlarge everything inside it.
+
+00:01:03.389 --> 00:01:06.710
+This time each of the two
+strips has its own tolerance.
+
+00:01:06.950 --> 00:01:09.757
+Add their two bounds to the
+frame and tongue bounds.
+
+00:01:09.997 --> 00:01:13.512
+Together they could consume 0.16 mm.
+
+00:01:13.872 --> 00:01:18.714
+The drawing allows gaps
+from 0.10 to 0.42 mm.
+
+00:01:19.074 --> 00:01:21.397
+Those limits fit inside the requirement.
+
+00:01:22.392 --> 00:01:24.874
+Now look at the particular
+slide on the bench.
+
+00:01:25.114 --> 00:01:28.541
+Our gauge reads 0.01 mm high.
+
+00:01:28.781 --> 00:01:31.185
+Subtract that known bias from the reading.
+
+00:01:31.425 --> 00:01:34.523
+Then allow for the remaining
+error in either direction.
+
+00:01:34.763 --> 00:01:37.778
+What range of true gaps would
+explain this reading alone?
+
+00:01:40.183 --> 00:01:43.606
+Our corrected estimate is 0.11 mm.
+
+00:01:43.846 --> 00:01:48.867
+The interval runs from 0.09 to 0.13 mm.
+
+00:01:49.227 --> 00:01:54.077
+That range overlaps the drawing limits.
+The gauge alone leaves the decision open.
+
+00:01:54.437 --> 00:01:58.037
+A better gauge with half the error
+bound could resolve this case.
+
+00:01:58.397 --> 00:02:00.627
+We would need evidence
+for that smaller bound.
+
+00:02:00.867 --> 00:02:06.352
+With the smaller bound,
+the interval becomes 0.10 to 0.12 mm.
+
+00:02:07.475 --> 00:02:10.590
+Relax the bound on each
+strip by ten micrometers.
+
+00:02:10.830 --> 00:02:13.483
+The drawing now allows
+some gaps below the limit.
+
+00:02:13.723 --> 00:02:17.265
+One slide can still measure
+comfortably inside the requirement.
+
+00:02:17.625 --> 00:02:23.234
+Restore the original strip tolerance
+and try a reading of 0.02 mm.
+
+00:02:23.594 --> 00:02:29.301
+The intervals no longer overlap. Recheck the
+gauge, the datums and the actual part sizes.

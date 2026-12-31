@@ -50,7 +50,7 @@ export default {
     'Account for the torque that changes speed and the torque used to oppose drag.',
     'Use drive torque = Iα + resisting torque.',
     'The inward movement lowers inertia, and reducing drag lowers the opposing torque. Either reduces the required drive torque at the specified acceleration. A different initial speed alone changes neither term.',
-    {assumptions:'Constant inertia in each trial. The resisting torque opposes motion and is independent of speed.'})],
+    {assumptions:'The rotor turns in the positive direction throughout. Inertia is constant in each trial. Drag opposes rotation and is independent of speed.'})],
   '07-01-concept':[()=>one(
     'Two marks sit 30 mm and 90 mm from a fixed hub. The disk runs at a steady nonzero speed until both marks have completed one quarter of a turn. Which quantity has the same value for the two marks?',
     'Angle swept since the start',

@@ -84,7 +84,12 @@ export default {
         {text:'The deflection pattern is mirrored about the gear station.'},
         {text:'The two one-sided slopes agree by continuity and are opposite by symmetry. Both must be zero.'},
       ],check:'A gear aligned in angle can still experience a center-distance change due to this displacement.'},
-    {kind:'number',label:'Required diameter',unit:'mm',value:30,abs:0.02,slips:[
+    {kind:'number',label:'Required diameter',unit:'mm',value:30,abs:0,context:'length limit',
+      limitFeedback:{
+        below:'A shaft this small still deflects more than 0.200 mm in the beam model.',
+        above:'The larger section reduces the deflection below 0.200 mm. Find the diameter at equality.',
+      },
+      slips:[
         {value:58.59375,feedback:'This uses a first power of the deflection ratio. The circular bending inertia scales with diameter to the fourth.'},
       ],prompt:'A uniform solid circular shaft of diameter 24 mm deflects 0.48828125 mm at a gear under a prescribed transverse force. Use small-deflection beam bending with rigid supports. With the same material, geometry apart from diameter, and load, what uniform diameter reduces the calculated deflection to 0.200 mm?',hint:'Deflection is inversely proportional to d⁴. Solve the diameter ratio using a fourth root.',
       solution:[

@@ -20,6 +20,33 @@ test('typesetting a measurement preserves the case of each SI symbol',()=>{
   }
 })
 
+test('Both hidden-solution rail predictions draw the experiment at the exact checkpoint settings',async()=>{
+  const e=await screenplay('06-01')
+  const rig=await loadRig(e.id)
+  const ctx=createCanvas(1280,720).getContext('2d') as unknown as Pen
+  const probes=e.scenes.filter(s=>s.decision)
+  assert.equal(probes.length,2)
+  for(const scene of probes){
+    const prompt=scene.decision!
+    const shot=scene.shots.at(-1)!
+    assert.equal(shot.cut.type,'detail')
+    const draw=e.illustrations![shot.cut.name]
+    assert.equal(typeof draw,'function')
+    for(const p of [0,.2,.5,.75,1]){
+      let calls=0
+      draw(ctx,p,{...rig,draw(c,w,h,v,t,options){
+        calls++
+        assert.equal(c,ctx)
+        assert.deepEqual([w,h,options?.view],[1280,720,prompt.camera])
+        assert.deepEqual(rig.normalize(v),rig.normalize(prompt.preset))
+        if(p===1)assert.equal(t,1)
+        rig.draw(c,w,h,v,t,options)
+      }},shot.set!)
+      assert.equal(calls,1)
+    }
+  }
+})
+
 /** Deliberately artificial in-memory clock. Never use it as a recording length. */
 function fixture(){
   const e:Episode={id:'01-02',title:'Unit test',poster:[0,.5],

@@ -1,6 +1,6 @@
 {
   "id": "02-04",
-  "version": "7e040da9b24325d0",
+  "version": "2003bd8fd0c60296",
   "title": "A move the motor can follow",
   "chapters": [
     {
@@ -101,14 +101,14 @@
     },
     {
       "title": "Compare the proposed programs",
-      "description": "Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration.",
+      "description": "Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration. For an exact 2.000 m stop the lowest possible peak speed is ⅔ m/s with continuous inputs. Allowing a 10 mm undershoot lowers that bound to 1.990/3 m/s.",
       "lines": [
         "Lower each outer marker by 0.05 m/s.",
         "That removes exactly the extra area.",
         "The steepest ramp is now 0.65 m/s².",
         "Taking the whole correction from the first marker also works.",
         "That version uses all the available braking acceleration.",
-        "To minimize peak speed, share the whole trip as evenly as possible.",
+        "To minimize peak speed for an exact two-meter stop, share the trip equally.",
         "Three equal markers would need ⅔ m/s each.",
         "On the sliders, try 0.66, 0.67 and 0.67 m/s. The sum is still two."
       ],
@@ -125,7 +125,7 @@
         "fraction": 1,
         "comparison": {
           "first": "All at 0.66",
-          "second": "Lowest peak",
+          "second": "Exact 2 m stop",
           "preset": {
             "v1": 0.66,
             "v2": 0.67,

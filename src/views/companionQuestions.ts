@@ -49,10 +49,12 @@ export const questions: Record<string, Question> = {
   '02-02#1': ask(
     'interval',
     'The shutter opens at 1 s. Velocity rises uniformly from rest to 0.80 m/s over that second and holds for the next.',
+    'Move playback to 100% to put the shutter at the 1 s join. Then vary the spacing between frames.',
   ),
   '02-02#5': ask(
     'shutter interval',
-    'Velocity falls uniformly from 0.80 m/s at 2 s to rest at 4 s. Each neighboring interval lasts 200 ms.',
+    'Velocity falls uniformly from 0.80 m/s at 2 s to rest at 4 s. Start with 200 ms on either side of the click.',
+    'Move playback to 100% to reach the selected shutter time. The 75% setting places the click at 3 s.',
   ),
   '02-03#1': ask('', 'Velocity below the axis means travel back toward the starting end.'),
   '02-03#4': ask(
@@ -72,8 +74,16 @@ export const questions: Record<string, Question> = {
     'v1 v2 v3',
     'Start and finish at rest. Keep the speed and acceleration caps at 0.70 m/s and 0.70 m/s².',
   ),
-  '03-01#1': ask('boundary', 'The instrument moves with the sled. Only the sled touches the floor.'),
-  '03-01#4': ask('boundary', 'The cable pulls at 30 N, 30° above horizontal. Floor drag is 8 N.'),
+  '03-01#1': ask(
+    'boundary',
+    'The instrument moves with the sled. Only the sled touches the floor.',
+    'Let the cable reach its full pull before tracing the force through the mount.',
+  ),
+  '03-01#4': ask(
+    'boundary',
+    'The cable pulls at 30 N, 30° above horizontal. Floor drag is 8 N.',
+    'The cable is still taking up load. Use the full 30 N pull to calculate the force on the instrument.',
+  ),
   '03-02#1': ask('mass record', 'A constant brake opposes motion until rest and then releases.'),
   '03-02#4': ask(
     'mass record',
@@ -105,13 +115,18 @@ export const questions: Record<string, Question> = {
   '04-02#1': ask(
     'position',
     'A pin anchors the left end at 0 m. A roller supports the track at 4 m. Neglect track weight.',
+    'The control selects the final lamp position. Check the pin force when the lamp reaches that mark.',
   ),
   '04-02#4': ask(
     '',
     'A 600 N lamp hangs from a weightless track. The pin is at 0 m and the roller at 4 m.',
     'The example pauses over the roller. Read at the end for the reactions at 5 m.',
   ),
-  '04-03#1': ask('height', 'Take a symmetric pin-jointed triangle under a fixed downward load at the apex.'),
+  '04-03#1': ask(
+    'height',
+    'Take a symmetric pin-jointed triangle under a fixed downward load at the apex.',
+    'The load is still rising. Compare the two roofs under the full 600 N load.',
+  ),
   '04-03#5': ask(
     'height',
     'The feet are 4 m apart. A 600 N load acts vertically at the centered apex.',
@@ -129,7 +144,11 @@ export const questions: Record<string, Question> = {
     'position push prediction',
     'Keep the 600 N lamp, 200 N centered base and 2 m push height. The feet are 4 m apart.',
   ),
-  '05-01#1': ask('area gauge', 'Compare two uniform coupons under centered tension.'),
+  '05-01#1': ask(
+    'area gauge',
+    'Compare two uniform coupons under centered tension.',
+    'Wait until both coupons have the same force and extension before comparing the two cross sections.',
+  ),
   '05-01#4': ask(
     'gauge',
     'Use engineering strain based on the original mark spacing.',
@@ -138,7 +157,7 @@ export const questions: Record<string, Question> = {
   '05-02#1': ask('peak', 'The model unloads along the elastic slope. It has a tensile yield plateau.'),
   '05-02#4': ask(
     '',
-    'The original spacing is 100 mm. Peak strain is 0.25%. The plateau stress is 250 MPa and the elastic modulus is 200 GPa.',
+    'The gauge starts at 100 mm. The moving mark lines up with a fixed line on the scale before loading. Peak strain is 0.25%, the plateau stress is 250 MPa and the elastic modulus is 200 GPa.',
     'Continue until the applied stress returns to zero.',
   ),
   '05-03#1': ask(
@@ -166,6 +185,7 @@ export const questions: Record<string, Question> = {
   '06-03#7': ask(
     'edge flip magnification',
     'The section is 40 mm by 10 mm. Keep the load, supports and camera position unchanged.',
+    'The carriage has yet to reach the center. Measure the drop with the lens at 0.50 m.',
   ),
   '06-03#10': ask(
     'height',
@@ -179,6 +199,7 @@ export const questions: Record<string, Question> = {
   '07-01#1': ask(
     'radius',
     'The belt stays in mesh. Assume the motor can supply the torque needed to follow its command.',
+    'Run the motor for the entire 0.25 s command. Give both pulleys the same rotation before comparing travel.',
   ),
   '07-01#3': ask(
     '',
@@ -215,14 +236,17 @@ export const questions: Record<string, Question> = {
   '08-01#4': ask(
     'efficiency',
     'The 18-tooth driver receives 4 N·m. One idler transmits power to the 54-tooth output.',
+    'The input torque is still rising. Compare the two output readings at the full 4 N·m input.',
   ),
   '08-02#1': ask(
     'factor scatter',
     'Use identical bolt geometry and elastic stiffness. Assume less friction gives a lower nut factor.',
+    'Compare elongations at the same tightening torque. Bring both bolts to 24 N·m.',
   ),
   '08-02#4': ask(
     'factor scatter',
     'The interval applies to K. Keep the diameter and tightening torque fixed.',
+    'The wrench has yet to reach 24 N·m. Evaluate the preload limits at that torque.',
   ),
   '08-03#1': ask(
     'load',
@@ -241,7 +265,11 @@ export const questions: Record<string, Question> = {
     'torque',
     'Use a 10 mm bolt, 58 mm² tensile area, K = 0.20 ±20% and a 1 to 11 kN pull. The bolt takes 20% of each extra load before separation. Add stress amplitude / 100 MPa to mean stress / 800 MPa.',
   ),
-  '09-01#1': ask('valve', 'Consider whether gas has to enter or leave. Assume no reaction or phase change.'),
+  '09-01#1': ask(
+    'valve',
+    'Consider whether gas has to enter or leave. Assume no reaction or phase change.',
+    'Follow the piston until the gas occupies twice its initial volume. Check the temperature and pressure at that point.',
+  ),
   '09-01#4': ask(
     '',
     'Use 0.050 mol at 300 K and R = 8.31446 J/(mol·K).',
@@ -250,13 +278,18 @@ export const questions: Record<string, Question> = {
   '09-02#1': ask(
     'process',
     'Begin from the same ideal-gas state. Compare isothermal, constant-pressure and reversible adiabatic expansions.',
+    'Allow each path to cover the full change in volume before comparing the areas under the curves.',
   ),
   '09-02#3': ask(
     '',
     'Assume a slow expansion from 1.20 to 2.40 L. Count work by the gas as positive.',
     'Read the work after the full expansion.',
   ),
-  '09-03#1': ask('order', 'Follow a sealed gas. The only work crosses the moving piston face.'),
+  '09-03#1': ask(
+    'order',
+    'Follow a sealed gas. The only work crosses the moving piston face.',
+    'Complete both steps so the two routes finish at the same pressure and volume.',
+  ),
   '09-03#3': ask(
     '',
     'Neglect changes in bulk kinetic and gravitational energy.',
@@ -265,14 +298,24 @@ export const questions: Record<string, Question> = {
   '09-04#1': ask(
     'hot cold ratio',
     'The constant-volume legs move no piston. Follow work around one entire cycle.',
+    'Trace all four legs back to the starting state before using the enclosed area to determine net work.',
   ),
   '09-04#3': ask('', 'Take the two quoted work values as magnitudes. The cycle has no heat recovery.'),
-  '10-01#1': ask('cover', 'The gauge reads pressure at the tank bottom relative to the outside air.'),
+  '10-01#1': ask(
+    'cover',
+    'The gauge reads pressure at the tank bottom relative to the outside air.',
+    'The water has yet to reach the specified depth. Compare both gauge readings with 2 m of water in the tank.',
+  ),
   '10-01#4': ask('', 'The added 10 kPa is relative to atmosphere. Use ρ = 1,000 kg/m³ and g = 9.81 m/s².'),
-  '10-02#1': ask('boreA boreB', 'The hoses have circular bores of 8 and 16 mm. Each carries 6 L/min.'),
+  '10-02#1': ask(
+    'boreA boreB',
+    'The hoses have circular bores of 8 and 16 mm. Each carries 6 L/min.',
+    'Let the flow reach 6 L/min in each hose. With the pump off both speeds are zero, whatever the bores.',
+  ),
   '10-02#4': ask(
     'share',
     'Hose A has an 8 mm bore and hose B a 16 mm bore. This manifold meters each branch independently.',
+    'Use 12 L/min total. At zero flow every split gives zero speed in both hoses.',
   ),
   '10-03#1': ask(
     'flow',
@@ -281,16 +324,22 @@ export const questions: Record<string, Question> = {
   '10-03#4': ask(
     '',
     'Use a 2 m lift and a 6 m pipe of 12 mm bore. Take V ≈ 1.768 m/s, Darcy f ≈ 0.02812, total K = 3 and g = 9.81 m/s².',
+    'The pipe losses depend on speed. Use the specified flow of 12 L/min before adding the head terms.',
   ),
   '10-04#1': ask(
     'bypass',
     'The pump serves two coolers in parallel. The bypass rejoins the return without passing through either cooler.',
+    'Use the full speed setting for both bypass conditions. A different pump speed changes the flow through each cooler.',
   ),
   '10-04#3': ask(
     '',
     'Each branch loses head in proportion to flow squared. Use resistance coefficients 0.12 and 0.27 m/(L/min)² for A and B respectively.',
   ),
-  '11-01#1': ask('thickness k', 'The source keeps supplying heat through one pad and one imperfect contact.'),
+  '11-01#1': ask(
+    'thickness k',
+    'The source keeps supplying heat through one pad and one imperfect contact.',
+    'The heat input is still below 20 W. Compare the temperature rises with both pads carrying the full heat rate.',
+  ),
   '11-01#5': ask(
     'contact',
     'Use a sink at 35 °C and a 2 mm pad of conductivity 0.80 W/(m·K) over 100 cm². Assume steady conduction.',
@@ -299,6 +348,7 @@ export const questions: Record<string, Question> = {
   '11-02#1': ask(
     'fins efficiency',
     'Compare a patch at the fin tip with an equal patch near the base under the same airflow.',
+    'Compare the fin arrangements at the same heat input of 20 W.',
   ),
   '11-02#5': ask('h', 'The exposed base has 200 cm² of area and the fins have efficiency 0.80.'),
   '11-03#1': ask(
@@ -331,11 +381,20 @@ export const questions: Record<string, Question> = {
     'Separate the actual gap on one slide from the range across all permitted part combinations.',
   ),
   '12-02#4': ask('', 'Bias means indication minus true gap. The minimum permitted clearance is 0.10 mm.'),
-  '12-03#1': ask('cad', 'Keep the guides and the finished pocket size fixed.'),
-  '12-03#3': ask('', 'Take all widths as finished dimensions. The pocket is centered.'),
+  '12-03#1': ask(
+    'cad',
+    'Keep the guides and the finished pocket size fixed.',
+    'Let the assumed shrinkage reach 0.50% before comparing the tightest fit and thinnest wall.',
+  ),
+  '12-03#3': ask(
+    '',
+    'Take all widths as finished dimensions. The pocket is centered.',
+    'The part has not reached its specified shrinkage. Use the narrowest finished width of 39.6205 mm.',
+  ),
   '12-03#5': ask(
     'bead',
     'The narrowest body is 39.6205 mm across a centered 36.20 mm pocket. Available pitches increase in 0.01 mm steps.',
+    'Check all four paths after the full 0.50% shrinkage. A pitch that fits earlier may be too wide for the finished wall.',
   ),
   '12-04#1': ask(
     'hot',

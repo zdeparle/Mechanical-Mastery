@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { cycleCuts } from '../art/materials-coupon'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const strip={peak:.25,yield:250,modulus:200,length:100}
 const small={...strip,peak:.1}
@@ -6,6 +7,7 @@ const just={...strip,peak:.125}
 const strong={...strip,yield:300}
 const longer={...strip,peak:.4,length:200}
 const episode:Episode={
+  illustrations:cycleCuts,
   id:'05-02',title:'Will the marks come back together?',poster:[0,.58],
   checks:[
     {set:small,expect:{peak:200,strain:0,set:0}},
@@ -20,7 +22,7 @@ const episode:Episode={
   scenes:[
     {
       title:'Two marks on a tensile strip',
-      description:'Two witness marks start 100 mm apart. A small pull and release returns the strip to its starting length. The next run stretches it further under displacement control.',
+      description:'The strip has a 100 mm gauge length. Its right gauge mark lines up with a fixed mark on a scale. The two lines coincide again after a small stretch and release. The next pull takes the strip beyond yield.',
       shots:[machine(0,small),machine(2,strip,0,.5)],
       lines:[
         'Draw a fine line across a metal strip and a fixed scale beside it.',
@@ -32,7 +34,7 @@ const episode:Episode={
     {
       title:'The slope of the first pull',
       description:'The initial elastic slope is 200 GPa. A strain of 0.10%, or 0.001 as a fraction, produces 200 MPa of tensile stress, below the 250 MPa yield level.',
-      shots:[diagram(0,small,0,.5),trace(2,0,small),machine(4,small,.5,1)],
+      shots:[diagram(0,small,0,.5),detail(2,'slope',small),machine(4,small,.5,1)],
       lines:[
         'Begin with the smaller pull.',
         'In the elastic range, stress grows in proportion to strain.',
@@ -56,7 +58,7 @@ const episode:Episode={
     },
     {
       title:'Release from twice the yield strain',
-      description:'The maximum strain is 0.25%. Release begins at 250 MPa. The unloading line is parallel to the initial elastic line. Its horizontal travel gives the recoverable strain.',
+      description:'Release begins at 0.25% strain and 250 MPa. The unloading line runs parallel to the initial elastic line. Its horizontal travel gives the recoverable strain. Compare the mark on the strip with the fixed mark on the scale.',
       shots:[machine(0,strip,.5,.5),diagram(2,strip,.5,.63)],
       lines:[
         say('Stop at 0.25% strain.', 'Stop at zero point two five percent strain.'),
@@ -67,8 +69,8 @@ const episode:Episode={
     },
     {
       title:'Read the intercept',
-      description:'A strain of 0.125% recovers. The remaining strain of 0.125% leaves a 0.125 mm permanent extension over the 100 mm gauge, even though the stress has returned to zero.',
-      shots:[trace(0,0,strip),machine(2,strip,.5,1),pair(4,'set','At first yield',just,'Beyond yield',strip),machine(5,longer,.5,1)],
+      description:'Strain falls by 0.125 percentage points. A plastic strain of 0.125% remains at zero stress. The final gauge length is 100.125 mm, so the moving mark now lies 0.125 mm past its fixed reference.',
+      shots:[detail(0,'recovery',strip),detail(2,'set',strip),pair(4,'set','At first yield',just,'Beyond yield',strip),machine(5,longer,.5,1)],
       lines:[
         'We recover exactly the elastic part that brought us to yield.',
         'That’s half of the peak strain in this run.',

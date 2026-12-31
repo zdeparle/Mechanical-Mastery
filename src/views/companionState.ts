@@ -15,7 +15,13 @@ export const order=(i:number)=>String(i+1).padStart(2,'0')
 export const sec=(t:number)=>Math.round(t*1000)/1000
 export const clamp=(n:number,max:number)=>Math.min(max,Math.max(0,Number.isFinite(n)?n:0))
 export const chapterIndex=(items:{time:number}[],t:number)=>Math.max(0,items.findLastIndex(ch=>ch.time<=t))
-export const cueIndex=(film:Film,t:number)=>film.cues.findIndex(c=>c.start<=t&&t<c.end)
+// Compare on the WebVTT millisecond clock. A browser can report
+// 132.051999 s after seeking to 132.052, and JSON can store the same
+// cue boundary as a binary approximation. Keep exclusive end times.
+export function cueIndex(film:Film,t:number){
+  const now=sec(t)
+  return film.cues.findIndex(c=>sec(c.start)<=now&&now<sec(c.end))
+}
 export const decisionFor=(film:Film,index:number)=>film.decisions.find(d=>chapterIndex(film.chapters,d.time)===index)
 // A later heading can give away the answer before the first prediction.
 // Keep the full heading once reached. Older films with their own titles retain

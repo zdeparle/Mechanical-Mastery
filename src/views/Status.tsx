@@ -19,6 +19,17 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Follow a change through the machine',
+    changes:[
+      ['/lab/07-03','Where did the ridges come from?','Change the stiffness and damping of the printer head. Compare the ripples behind a corner under the same raking light.'],
+      ['/lab/10-04','Watch the bypass','Open the bypass valve. Compare the total flow with the flow through each cooler.'],
+      ['/watch/12-04','Can you trust the simulation?','Compare a carriage model with four simulated observations, then ask what the evidence says about a hotter day.'],
+      ['/watch/02-03','What counts as negative area?','Watch a camera reverse and decide which reading tells you where it stops.'],
+      ['/lab/12-02','Which slides can you accept?','Compare the gauge reading and its uncertainty with both edges of the tolerance band.'],
+      ['/lab/03-01','One force, two bodies','Draw the boundary around the full sled, then isolate the instrument. Follow the force at the mount.']
+    ]
+  },
+  {
     title:'Watch the rail bend',
     changes:[
       ['/watch/06-03','Why does the shot drift?','Watch the roofline as the camera moves. Pause to predict where it will dip most, then try the same shot with the rail on edge.'],
@@ -451,7 +462,7 @@ async function inventory():Promise<Inventory>{
       targets:Object.keys(targets).length,adjustments:Object.values(studies).flat().length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
       stepChecks:skills.reduce((n,s)=>n+stepChecks(s.id).length,0),comparisons:skills.reduce((n,s)=>n+contrastFor(s.id).length,0)/2,
       faults:Object.keys(cases).length,coached:coaches.filter(Boolean).length,probes:coaches.reduce((sum,c)=>sum+(c?.probes.length??0),0),
-      illustrated:lessons.filter(l=>l.rig.presentation!=='readings').length,challenges:lessons.filter(l=>l.rig.challenge).length,
+      illustrated:lessons.filter(l=>typeof l.rig.draw==='function').length,challenges:lessons.filter(l=>l.rig.challenge).length,
       families:slots.length*lessons.length,readings:Object.keys(readers).length,chapterForms:chapters.length*2,examForms:2,
       projects:Object.keys(import.meta.glob('../projects/index.tsx')).length?3:0,films:manifest.films.length}}
   }
@@ -502,7 +513,7 @@ export function Status(){
   },[fresh])
   return <div className="page narrow flow">
     <Tag>Working edition / {__BUILD__}</Tag><h1>Build log</h1>
-    <p className="lead">Find lessons by textbook page and keep a note beside the original question. All 48 workshop lessons have written guides. Watch the camera move along its rail, then pause the film to test your prediction.</p>
+    <p className="lead">All 48 workshop lessons now have a narrated film and an illustrated reading. Pause at a question, try the machine and compare your result with the recorded run.</p>
     <div className="between">
       <p className="caption" role="status">{v?.built?(fresh?'New build available':'Built')+' · '+new Date(v.built).toLocaleString()+' local time · '+v.version:!v&&!error?'Checking the latest edition…':''}</p>
       {fresh?<button className="primary" onClick={()=>location.reload()}>Open newer edition</button>:<button className="link" onClick={retry}>Check for updates</button>}
@@ -549,7 +560,7 @@ export function Status(){
       {!!v.counts.probes&&<p>After an error, the coach can choose from {v.counts.probes} short follow-up questions. Each includes a result from the relevant simulation.</p>}
       {!!v.counts.setups&&<p>The question bank covers {v.counts.setups} distinct setups. Changing a number alone still counts as the same setup.</p>}
       {!!v.counts.ambiguous&&<p>In {v.counts.ambiguous} fault investigations, two different changes can produce the same first pair of readings. Choose another measurement to separate them.</p>}
-      <p>Of the {v.counts.models} experiments, {v.counts.illustrated} include technical drawings. The others use controls, readings and data tables. The short camera demonstration runs in the browser. The <Link href="/watch/06-03">narrated rail lesson</Link> has ten chapters and four places to stop and try a setup.</p>
+      <p>All {v.counts.illustrated} workshop experiments have technical drawings. Choose Machine, Diagram or Readings only to study the same setup. The short camera demonstration runs in the browser. The <Link href="/watch/06-03">narrated rail lesson</Link> has ten chapters and four places to stop and try a setup.</p>
       <p className="caption">{v.counts.instances?'The build checker ran '+v.counts.instances.toLocaleString()+' sample questions, validated the prerequisite graph and exercised each model. ':''}The counts show what’s included. No design certification or independent expert review is implied.</p>
       </>}
     </section>

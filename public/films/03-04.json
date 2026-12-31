@@ -1,0 +1,256 @@
+{
+  "id": "03-04",
+  "title": "What can a force average hide?",
+  "version": "43e8c96e75712aca",
+  "asset": "03-04-43e8c96e75712aca.mp4",
+  "duration": 133.5,
+  "poster": "/films/03-04.webp",
+  "captions": "/films/03-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The report gives one number",
+      "description": "The simulated brake report for a 0.40 s stop lists a mean braking magnitude of 60 N. The instrument has an equivalent sled force limit of 100 N at every instant."
+    },
+    {
+      "time": 16.083,
+      "title": "The momentum to remove",
+      "description": "A 12 kg cart moving right at 2 m/s has momentum of +24 kg·m/s. Its momentum after the stop is zero. The signed impulse is −24 N·s."
+    },
+    {
+      "time": 38.333,
+      "title": "Equal area in less space",
+      "description": "The rectangular force history has magnitude 60 N. A symmetric triangular pulse lasts just as long. Both must enclose the same signed area below zero."
+    },
+    {
+      "time": 56.542,
+      "title": "The force at the peak",
+      "description": "With the same base and area a triangle needs twice the height. The brake force on the sled reaches −120 N halfway through the stop. Its mean magnitude is still 60 N."
+    },
+    {
+      "time": 72.5,
+      "title": "Two ways to lower the peak",
+      "description": "A longer triangular stop would consume 0.60 m. At the original duration the peak would exceed the limit. A different pulse shape could spread the impulse more evenly."
+    },
+    {
+      "time": 96.625,
+      "title": "What the graph can settle",
+      "description": "Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A ramp with its peak at the start uses only 0.267 m, but begins at 120 N. It fails both the peak and initial-force conditions."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.081,
+      "text": "The simulated sled comes to rest in four tenths of a second."
+    },
+    {
+      "start": 4.441,
+      "end": 7.101,
+      "text": "Average braking force, 60 N."
+    },
+    {
+      "start": 7.341,
+      "end": 11.099,
+      "text": "For this instrument, the sled force must stay below 100 N."
+    },
+    {
+      "start": 11.459,
+      "end": 14.007,
+      "text": "Would you accept that stop from the average alone?"
+    },
+    {
+      "start": 16.433,
+      "end": 19.521,
+      "text": "Start with the same incoming motion for every run."
+    },
+    {
+      "start": 19.761,
+      "end": 23.443,
+      "text": "The 12 kg sled travels right at 2 m/s."
+    },
+    {
+      "start": 23.803,
+      "end": 26.771,
+      "text": "Multiply mass by velocity to get momentum."
+    },
+    {
+      "start": 27.011,
+      "end": 30.502,
+      "text": "A stop without rebound takes that momentum down to zero."
+    },
+    {
+      "start": 30.742,
+      "end": 34.304,
+      "text": "That takes an impulse of −24 N·s."
+    },
+    {
+      "start": 34.664,
+      "end": 37.682,
+      "text": "Impulse is the signed area under the force history."
+    },
+    {
+      "start": 38.683,
+      "end": 42.047,
+      "text": "Spread that impulse evenly across four tenths of a second."
+    },
+    {
+      "start": 42.407,
+      "end": 45.213,
+      "text": "A rectangle 60 N deep does the job."
+    },
+    {
+      "start": 45.453,
+      "end": 49.173,
+      "text": "Now imagine ramping the force up from zero and back down."
+    },
+    {
+      "start": 49.413,
+      "end": 52.3,
+      "text": "We have the same duration and need the same area."
+    },
+    {
+      "start": 52.54,
+      "end": 54.481,
+      "text": "How tall must the triangle be?"
+    },
+    {
+      "start": 56.892,
+      "end": 60.363,
+      "text": "At the original height, the triangle would have only half the area."
+    },
+    {
+      "start": 60.723,
+      "end": 62.928,
+      "text": "Double the height to make up the difference."
+    },
+    {
+      "start": 63.168,
+      "end": 66.995,
+      "text": "The force reaches 120 N halfway through the stop."
+    },
+    {
+      "start": 67.355,
+      "end": 71.733,
+      "text": "The average is exactly the one in our report. The peak breaks the limit."
+    },
+    {
+      "start": 72.85,
+      "end": 76.561,
+      "text": "Stretch the triangle to six tenths of a second and the peak falls."
+    },
+    {
+      "start": 76.921,
+      "end": 82.419,
+      "text": "That uses 0.60 m of track. We only have 0.45 m."
+    },
+    {
+      "start": 82.779,
+      "end": 86.509,
+      "text": "Return to the original duration and consider a change of shape."
+    },
+    {
+      "start": 86.869,
+      "end": 90.556,
+      "text": "We need more area than a triangle can give at the allowed height."
+    },
+    {
+      "start": 90.916,
+      "end": 94.566,
+      "text": "Can you meet both limits while starting and ending at zero force?"
+    },
+    {
+      "start": 96.975,
+      "end": 100.995,
+      "text": "For a half sine, multiply the mean by half of pi to find the peak."
+    },
+    {
+      "start": 101.355,
+      "end": 103.796,
+      "text": "That gives just over 94 N."
+    },
+    {
+      "start": 104.036,
+      "end": 107.206,
+      "text": "The stop takes forty centimeters. Both limits hold."
+    },
+    {
+      "start": 107.446,
+      "end": 111.265,
+      "text": "Move a triangular peak to the very beginning and the distance shrinks."
+    },
+    {
+      "start": 111.625,
+      "end": 116.042,
+      "text": "Early braking saves track. Starting at peak force breaks the zero-force rule."
+    },
+    {
+      "start": 116.402,
+      "end": 118.861,
+      "text": "A flexible mount could amplify the shock."
+    },
+    {
+      "start": 119.101,
+      "end": 123.263,
+      "text": "I’d measure acceleration at the instrument before relying on this result."
+    },
+    {
+      "start": 123.623,
+      "end": 128.222,
+      "text": "Remember the area argument. Any stop here needs the same momentum change."
+    },
+    {
+      "start": 128.582,
+      "end": 132.747,
+      "text": "To predict a collision with another moving body, include its momentum too."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "03-04-predict-1",
+      "time": 15.463,
+      "resume": 16.083,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Could a 60 N mean hide a peak above 100 N? Sketch a possible force history.",
+      "preset": {
+        "profile": 0,
+        "duration": 0.4,
+        "mass": 12,
+        "speed": 2
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "03-04-calculate-3",
+      "time": 55.922,
+      "resume": 56.542,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Find the peak for a triangular stop of the same 0.40 s duration. Will the sled force stay below 100 N?",
+      "preset": {
+        "profile": 0,
+        "duration": 0.4,
+        "mass": 12,
+        "speed": 2
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "03-04-design-5",
+      "time": 96.005,
+      "resume": 96.625,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Choose a pulse that fits 0.45 m of track, stays under 100 N and starts and ends at zero force.",
+      "preset": {
+        "profile": 1,
+        "duration": 0.4,
+        "mass": 12,
+        "speed": 2
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

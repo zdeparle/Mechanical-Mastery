@@ -78,7 +78,18 @@ export function Instrument({b,only=false}:{b:Bench,only?:boolean}){
   const [large,enlarge]=useState(false)
   const [prefs]=usePrefs()
   const view=prefs.detail==='diagram'?'diagram':s.view
-  const paper=r.presentation!=='readings'||r.id==='06-03'
+  // A reading-only view hides the picture temporarily. The saved run
+  // retains its mechanical view, position, camera and comparison.
+  const [tableFor,read]=useState<string|null>(null)
+  const table=!only&&tableFor===r.id
+  type View='machine'|'diagram'|'readings'
+  const options:[View,string][]=prefs.detail==='diagram'
+    ?[['diagram','Diagram'],['readings','Readings only']]
+    :[['machine','Machine'],['diagram','Diagram'],['readings','Readings only']]
+  function changeView(next:View){
+    read(next==='readings'?r.id:null)
+    if(next!=='readings'&&prefs.detail!=='diagram'&&next!==s.view)b.patch({view:next})
+  }
   const picture=<div className="rig-art surface">
     <Canvas label={result.description} quality={prefs.detail==='auto'?2:1} draw={(c,w,h)=>{
       if(r.id==='06-03'&&view==='machine')drawCamera(c,w,h,{edge:!!v.edge,position:v.position*playback.t,magnification:v.magnification,flip:!!v.flip,explode:s.explode,loupe:false})
@@ -87,14 +98,17 @@ export function Instrument({b,only=false}:{b:Bench,only?:boolean}){
     {!large&&<button className="icon enlarge-rig" aria-label="Enlarge figure" onClick={()=>enlarge(true)}><Maximize2 size={18}/></button>}
   </div>
   return <div className="stack instrument">
-    {paper&&<div>
-      {!only&&<div className="between">{prefs.detail!=='diagram'&&<Select label="View" value={view} set={value=>b.patch({view:value})} options={[[ 'machine','Machine'],['diagram','Diagram']]}/>}<span className="caption">Simulation {r.id==='06-03'?' · sag ×'+v.magnification:''}</span></div>}
-      {picture}
-    </div>}
+    <div>
+      {!only&&<div className="between">
+        <Select<View> label="View" value={table?'readings':view} set={changeView} options={options}/>
+        <span className="caption">Simulation{!table&&r.id==='06-03'?' · sag ×'+v.magnification:''}</span>
+      </div>}
+      {!table&&picture}
+    </div>
     {result.warning&&<p className="inkline" role="status">{result.warning}</p>}
     <MetricList result={result} baseline={reference}/>
     {!only&&<><RigPlayback b={b}/>
-      {(r.assembly||r.id==='06-03')&&view==='machine'&&<div className="stack-tight">
+      {!table&&(r.assembly||r.id==='06-03')&&view==='machine'&&<div className="stack-tight">
         <Slider label="Assembly separation" value={s.explode} min={0} max={1} step={.01} set={explode=>b.patch({explode})} format={v=>v===1?'Exploded':v===0?'Assembled':digits(100*v,0)+'%'}/>
         {r.id!=='06-03'&&<Slider label="Viewing angle" value={s.azimuth} min={12} max={45} set={azimuth=>b.patch({azimuth})} unit="°"/>}
       </div>}

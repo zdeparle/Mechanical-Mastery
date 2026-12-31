@@ -47,10 +47,11 @@ function ceiling(low:number,high:number,limit:number,unit:string):Result{
  * remains the author's. Never infer it from the number of filled fields. */
 export function compare(id:RequirementId,e:Evidence):Result{
   const numbers={value:0,second:0,bound:0,extra:0}
+  const absent=new Set<Field>()
   for(const [key,label,unit] of fields[id]){
     if(id==='R4'&&key==='second'&&e.coverage==='yes')continue
     const value=(id==='R4'&&key==='value'&&e.coverage==='yes'?e.extra:e[key]).trim()
-    if(!value)return missing
+    if(!value){absent.add(key);continue}
     if(!unit){
       const count=Number(value)
       if(!/^\d+$/.test(value)||!Number.isSafeInteger(count)||id==='R6'&&count>12)
@@ -67,6 +68,25 @@ export function compare(id:RequirementId,e:Evidence):Result{
     numbers[key]=parsed.value
   }
   const {value:v,second:y,bound:b,extra}=numbers
+  // A single counterexample can defeat a requirement even when the full
+  // margin is unknown. Never substitute zero for an unreported observation.
+  if(absent.size){
+    if(id==='R1'){
+      if(e.coverage==='no')return {kind:'outside',detail:'The field is incomplete. Pitch alone cannot restore coverage.'}
+      const xMissing=absent.has('value')
+      const pitch=xMissing?y:v
+      if(absent.size===1&&difference(.1,pitch)<0)
+        return {kind:'outside',detail:(xMissing?'Y':'X')+' pitch '+fmt(pitch)+' mm exceeds 0.100 mm on its own.'}
+    }
+    if(id==='R4'&&e.coverage!=='yes'&&!absent.has('bound')&&absent.size===1){
+      const fileOnly=absent.has('value')
+      const low=(fileOnly?y:v)-b
+      if(difference(18,low)<0)return {kind:'outside',low,detail:(fileOnly?'File verification':'Parking')+' took at least '+fmt(low)+' s. Both events had to finish within 18 s.'}
+    }
+    if(id==='R5'&&absent.size===1&&absent.has('extra')&&difference(2,v-b)<0)
+      return {kind:'outside',low:v-b,detail:'The rise was at least '+fmt(v-b)+' K. A missed peak could only make it higher.'}
+    return missing
+  }
   switch(id){
     case 'R1':{
       const margin=difference(.1,Math.max(v,y))

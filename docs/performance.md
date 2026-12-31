@@ -1,16 +1,18 @@
 # Delivery, performance and capacity
 
-## Phone lab · 29 December 2026 · 2a8b0b7b
+## Phone lab · 31 December 2026 · paired roadster plates
 
 Run `npm run build` followed by `npm run profile:mobile`. The command starts a local preview, makes three cold Chromium visits per page and writes a local report in `.cache/mobile-lab.json`. Adjust `MM_SAMPLES` from 1 to 10 for repeated measurements. The simulated phone has a 390 × 844 CSS pixel viewport, 2× pixel ratio, touch input, 4× CPU slowdown, 150 ms latency, 1.6 Mb/s down and 750 kb/s up. Cache and service workers are disabled. The results below are medians from one local run.
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 1,284 ms | 1,270 ms | 0.001 | 40 ms | 489,114 |
-| Night shoot | 628 ms | 1,804 ms | 0.001 | 80 ms | 524,842 |
-| Motion lesson | 640 ms | 2,012 ms | 0.001 | 32 ms | 430,184 |
+| Public home | 3,232 ms | 1,313 ms | 0.001 | 40 ms | 838,710 |
+| Night shoot | 644 ms | 1,814 ms | 0.001 | 72 ms | 534,320 |
+| Motion lesson | 608 ms | 2,046 ms | 0.001 | 32 ms | 443,251 |
 
-The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
+The largest paint on the homepage is the motorcycle. It missed the 2.5 s target in all three samples. Both lesson pages painted text first. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These local observations cannot establish a population percentile, field INP or performance on physical handsets. Network routing and compression can differ. A mutation observer records the first frame with a laid-out control. The report also includes the time at which the automation found it and a list of public resources.
+
+### Earlier measurements · 29 December 2026
 
 Direct links to lessons and reading views now request the corresponding chapter of worked comparisons with the rest of that lesson. The dedicated rail opening, scene reader, math review and general tools skip that request. Compared with the preceding build the motion lesson reached its first control 81 ms earlier, while home and the camera took 26 and 61 ms longer. The transfer increased by roughly 4 kB on each page. These three-sample medians can vary with the host. A visible control is measured at layout, which can precede the paint by a frame.
 
@@ -20,14 +22,14 @@ In an earlier comparison using the same first-frame method, moving the entry scr
 
 ## Monthly scenarios
 
-Assume each learner makes ten cold page visits at the largest observed transfer above. At 515,265 bytes per visit this gives 5.15 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
+Assume ten cold visits per learner at the largest measured transfer of 838,710 bytes. This gives 8.39 MB per learner before later interactions. A learner who also watches ten minutes at the measured library rate of 493.12 kb/s consumes 36.98 MB of video. The web player requests films on demand. The [release files](https://github.com/zdeparle/Mechanical-Mastery/releases/tag/workshop-v2) travel from GitHub separately from the application and private accounts.
 
-| Monthly learners | Ten cold page visits each | Ten minutes of future video each | Combined estimate |
+| Monthly learners | Ten cold page visits each | Ten minutes of video each | Combined estimate |
 | ---: | ---: | ---: | ---: |
-| 100 | 0.52 GB | 5.45 GB | 5.97 GB |
-| 1,000 | 5.15 GB | 54.54 GB | 59.69 GB |
+| 100 | 0.84 GB | 3.70 GB | 4.54 GB |
+| 1,000 | 8.39 GB | 36.98 GB | 45.37 GB |
 
-Totals use unrounded values and decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and deployment traffic can increase these totals. An entire course viewing at the proof size would consume about 567 GB for 1,000 people. [Film notes](films.md) give the measured input. There is no authorized public media store in this estimate.
+Totals use unrounded values and decimal GB. Replaying, seeking, retries, interactions and downloads can increase these totals. A single complete run through the library would use 40.12 GB for 100 learners and 401.20 GB for 1,000 before overhead. The [film inventory](../public/films/manifest.json) gives each measured size and duration. [GitHub’s release policy](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas) sets a per-file limit of 2 GiB. Each of these video files is well below it.
 
 ## Private sync budget
 
@@ -38,6 +40,6 @@ For a separate sizing exercise, suppose every learner uses an account, averages 
 | 100 | 10 MB | 0.20 GB | 2,000 | 1,000 |
 | 1,000 | 100 MB | 2.00 GB | 20,000 | 10,000 |
 
-[Vercel Blob’s Hobby allowance](https://vercel.com/docs/vercel-blob/usage-and-pricing) includes 1 GB of monthly storage, 10 GB of transfers, 10,000 simple and 2,000 advanced operations. The 1,000-account scenario exceeds both operation allowances. Even 100 accounts can reach the write allowance at 20 uploads each, before other usage. Track the team’s actual totals. Browser saves work without a cloud write. The workshop batches pending edits and leaves unsent changes local if the service becomes unavailable.
+[Vercel Blob’s Hobby allowance](https://vercel.com/docs/vercel-blob/usage-and-pricing) includes 1 GB of monthly storage, 10 GB of transfers, 10,000 simple and 2,000 advanced operations. The 1,000-account scenario exceeds both operation allowances. Even 100 accounts can reach the write allowance at 20 uploads each, before other usage. Track the team’s actual totals. Browser saves work without a cloud write. The workshop batches pending edits and leaves unsent changes local if the service becomes unavailable. If the allowance runs out, Vercel pauses access to Blob for 30 days. The public films and the local guest notebook remain separate from account storage.
 
 The current plan is [Hobby](https://vercel.com/docs/plans/hobby) for personal noncommercial use. Budgeted incremental spend is $0. Free usage is finite and service may pause at a limit. The public repository’s [standard GitHub Actions runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions) run checks on changes. No paid compute, plan upgrade, paid database, narration or media delivery is assumed. Obtain approval before enabling additional metered services or spending money.

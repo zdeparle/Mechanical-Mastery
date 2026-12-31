@@ -1,0 +1,240 @@
+{
+  "id": "02-02",
+  "title": "How fast at the shutter click?",
+  "version": "9aa966370aec7682",
+  "asset": "02-02-9aa966370aec7682.mp4",
+  "duration": 129.5,
+  "poster": "/films/02-02.webp",
+  "captions": "/films/02-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Three frames, two estimates",
+      "description": "The shutter clicks one second into a four-second camera move. Comparing the click with frames 0.20 s earlier and later produces different average velocities."
+    },
+    {
+      "time": 18.917,
+      "title": "The earlier frame",
+      "description": "Between 0.80 s and 1.00 s the carriage moves from 0.256 m to 0.400 m. The average velocity over the interval is 0.72 m/s. The following interval has a constant velocity of 0.80 m/s."
+    },
+    {
+      "time": 37.667,
+      "title": "Move the frames inward",
+      "description": "Reducing the spacing to 20 ms raises the earlier slope to 0.792 m/s. At 1 ms it is 0.7996 m/s. The later slope stays fixed because that part of the position graph is straight."
+    },
+    {
+      "time": 58.958,
+      "title": "A corner in velocity",
+      "description": "The velocity is continuous at one second. Its slope changes from +0.80 m/s² to zero. The acceleration therefore has two distinct one-sided limits at this idealized join."
+    },
+    {
+      "time": 78.75,
+      "title": "Click during the slowdown",
+      "description": "A new click is planned at three seconds. Here velocity slopes down steadily across the click. The two surrounding 200 ms intervals will give different estimates again."
+    },
+    {
+      "time": 92.25,
+      "title": "How close is close enough?",
+      "description": "The earlier and later estimates are 0.44 and 0.36 m/s. They bracket the true local velocity of 0.40 m/s. In real measurements shrinking the frame spacing can magnify position error."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.96,
+      "text": "Pause the carriage at the instant the shutter clicks."
+    },
+    {
+      "start": 3.2,
+      "end": 7.527,
+      "text": "One frame just before the click and one just after it give us two short trips."
+    },
+    {
+      "start": 7.887,
+      "end": 9.903,
+      "text": "Each lasts 200 ms."
+    },
+    {
+      "start": 10.143,
+      "end": 13.182,
+      "text": "The earlier trip gives a smaller average velocity."
+    },
+    {
+      "start": 13.422,
+      "end": 16.843,
+      "text": "What would happen to that disagreement if we brought the frames closer?"
+    },
+    {
+      "start": 19.267,
+      "end": 21.552,
+      "text": "Start with the earlier frame and the click."
+    },
+    {
+      "start": 21.792,
+      "end": 26.018,
+      "text": "The carriage moved 144 mm in 0.20 s."
+    },
+    {
+      "start": 26.378,
+      "end": 30.098,
+      "text": "That gives a slope of 0.72 m/s."
+    },
+    {
+      "start": 30.458,
+      "end": 33.733,
+      "text": "The next interval gives 0.80 m/s."
+    },
+    {
+      "start": 34.093,
+      "end": 37.014,
+      "text": "Each estimate describes its own interval correctly."
+    },
+    {
+      "start": 38.017,
+      "end": 41.508,
+      "text": "Leave the click at the same instant. Shorten both intervals."
+    },
+    {
+      "start": 41.868,
+      "end": 47.803,
+      "text": "At 20 ms, the earlier estimate rises to 0.792 m/s."
+    },
+    {
+      "start": 48.163,
+      "end": 50.697,
+      "text": "At one millisecond the gap is barely visible."
+    },
+    {
+      "start": 50.937,
+      "end": 53.041,
+      "text": "Both sides approach the same slope."
+    },
+    {
+      "start": 53.281,
+      "end": 58.183,
+      "text": "That limiting slope is the derivative of position, our instantaneous velocity."
+    },
+    {
+      "start": 59.308,
+      "end": 62.395,
+      "text": "Now inspect the velocity graph at the same click."
+    },
+    {
+      "start": 62.635,
+      "end": 65.142,
+      "text": "Just before it, the motor is still speeding up."
+    },
+    {
+      "start": 65.382,
+      "end": 67.6,
+      "text": "Just after it, velocity holds steady."
+    },
+    {
+      "start": 67.84,
+      "end": 72.925,
+      "text": "The acceleration changes from 0.80 m/s² to zero."
+    },
+    {
+      "start": 73.285,
+      "end": 77.995,
+      "text": "At this sharp corner there’s no single acceleration that describes both sides."
+    },
+    {
+      "start": 79.1,
+      "end": 82.685,
+      "text": "Move the click to 3 s, three quarters of the way through the shot."
+    },
+    {
+      "start": 83.045,
+      "end": 84.705,
+      "text": "The carriage is slowing down there."
+    },
+    {
+      "start": 84.945,
+      "end": 87.579,
+      "text": "Which interval should now give the higher estimate?"
+    },
+    {
+      "start": 88.079,
+      "end": 90.444,
+      "text": "Predict the velocity at the click itself."
+    },
+    {
+      "start": 92.6,
+      "end": 98.822,
+      "text": "The earlier estimate is 0.44 m/s. The later one is 0.36."
+    },
+    {
+      "start": 99.182,
+      "end": 102.451,
+      "text": "They close in on 0.40 m/s."
+    },
+    {
+      "start": 102.691,
+      "end": 105.075,
+      "text": "These simulated positions are exact."
+    },
+    {
+      "start": 105.315,
+      "end": 110.45,
+      "text": "With real frames even a small reading error gets divided by that tiny time interval."
+    },
+    {
+      "start": 110.81,
+      "end": 114.392,
+      "text": "Check the camera resolution before trusting your shortest interval."
+    },
+    {
+      "start": 114.752,
+      "end": 117.563,
+      "text": "Suppose a single frame is off by 1 mm."
+    },
+    {
+      "start": 117.803,
+      "end": 124.233,
+      "text": "Over 200 ms that shifts our slope by just 0.005 m/s."
+    },
+    {
+      "start": 124.593,
+      "end": 128.745,
+      "text": "Over 1 ms the same error shifts it by a whole meter per second."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "02-02-predict-1",
+      "time": 18.297,
+      "resume": 18.917,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "As frame spacing shrinks, do these two estimates approach a single velocity?",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": 0.4,
+        "shutter": 25,
+        "interval": 200
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "02-02-calculate-5",
+      "time": 91.63,
+      "resume": 92.25,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Set the shutter to 75%. Estimate the velocity there and compare the two neighboring slopes.",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": 0.4,
+        "shutter": 25,
+        "interval": 200
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

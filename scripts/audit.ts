@@ -170,7 +170,8 @@ for(const s of skills){
   counts.faults++
   if(ambiguous)counts.ambiguous++
   counts.models++
-  if(r.presentation!=='readings')counts.illustrated++
+  assert.equal(typeof r.draw,'function',r.id+' needs a drawing')
+  counts.illustrated++
   if(r.challenge){
     assert(r.challenge.check(r.challenge.answer).pass&&r.challenge.check(r.challenge.alternate,true).pass,s.id+' unsolved brief')
     for(const twist of [false,true]){
@@ -235,6 +236,7 @@ counts.families=ids.size
 counts.probes=probes.size
 counts.setups=settings.size
 counts.scenarios=distinct.count
+assert.equal(counts.illustrated,skills.length)
 assert.equal(counts.faults,skills.length)
 assert.equal(counts.shortStudies,skills.length)
 assert.equal(counts.shortPrompts,skills.length*2)

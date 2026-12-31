@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { shutterCuts } from '../art/calculus-lens'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const shutter={duration:4,v1:.8,v2:.8,v3:.4,shutter:25,interval:200}
 const near={...shutter,interval:20}
@@ -6,6 +7,7 @@ const close={...shutter,interval:1}
 const later={...shutter,shutter:50}
 const smooth={...shutter,shutter:75}
 const episode:Episode={
+  illustrations:shutterCuts,
   id:'02-02',title:'How fast at the shutter click?',poster:[0,.47],
   checks:[
     {set:shutter,expect:{time:1,local:.8,before:.72,after:.8,aLeft:.8,aRight:0}},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'The earlier frame',
       description:'Between 0.80 s and 1.00 s the carriage moves from 0.256 m to 0.400 m. The average velocity over the interval is 0.72 m/s. The following interval has a constant velocity of 0.80 m/s.',
-      shots:[trace(0,0,shutter),machine(3,shutter,1,1)],
+      shots:[detail(0,'frames',shutter),machine(3,shutter,1,1)],
       lines:[
         'Start with the earlier frame and the click.',
         say('The carriage moved 144 mm in 0.20 s.', 'The carriage moved a hundred forty four millimeters in two tenths of a second.'),
@@ -54,7 +56,7 @@ const episode:Episode={
     {
       title:'A corner in velocity',
       description:'The velocity is continuous at one second. Its slope changes from +0.80 m/s² to zero. The acceleration therefore has two distinct one-sided limits at this idealized join.',
-      shots:[trace(0,1,shutter),trace(3,2,shutter)],
+      shots:[detail(0,'corner',shutter),trace(3,2,shutter)],
       lines:[
         'Now inspect the velocity graph at the same click.',
         'Just before it, the motor is still speeding up.',
@@ -77,7 +79,7 @@ const episode:Episode={
     {
       title:'How close is close enough?',
       description:'The earlier and later estimates are 0.44 and 0.36 m/s. They bracket the true local velocity of 0.40 m/s. In real measurements shrinking the frame spacing can magnify position error.',
-      shots:[diagram(0,smooth,1,1),sweep(2,'interval','before',200,1,smooth)],
+      shots:[diagram(0,smooth,1,1),sweep(2,'interval','before',200,1,smooth),detail(3,'uncertainty',smooth),machine(7,{...smooth,interval:1},1,1)],
       lines:[
         say('The earlier estimate is 0.44 m/s. The later one is 0.36.', 'The earlier estimate is zero point four four meters per second. The later one is zero point three six.'),
         say('They close in on 0.40 m/s.', 'They close in on zero point four meters per second.'),

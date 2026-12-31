@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { workCuts } from '../art/forces-transfer'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const stop={stroke:.8,mass:12,speed:2}
 const close={...stop,stroke:.4}
 const long={...stop,stroke:1.6}
 const fast={...stop,speed:4}
 const episode:Episode={
+  illustrations:workCuts,
   id:'03-03',title:'How fast the brake takes energy',poster:[0,.45],
   checks:[
     {set:stop,t:0,expect:{absorbed:0,kinetic:24,power:-60}},
@@ -41,7 +43,7 @@ const episode:Episode={
     {
       title:'A force over a distance',
       description:'Over 0.80 m the brake exerts 30 N in the direction opposite travel. Its work on the sled is −24 J. The same transfer is +24 J into the brake.',
-      shots:[machine(0,stop,0,.6),diagram(2,stop,.6,1),sweep(4,'stroke','brake',.8,1.6,stop)],
+      shots:[detail(0,'work',stop),diagram(2,stop,.6,1),sweep(4,'stroke','brake',.8,1.6,stop)],
       lines:[
         'Track the work of the braking force on the sled.',
         'The force is constant and points against the motion, so its work is negative.',
@@ -53,7 +55,7 @@ const episode:Episode={
     {
       title:'Halfway through the stop',
       description:'The brake force stays at 30 N while the sled slows. Its power on the sled starts at −60 W and reaches zero. The positive absorption rate has the same magnitude.',
-      shots:[machine(0,stop,0,.4),trace(2,1,stop),diagram(4,stop,.5,.5)],
+      shots:[detail(0,'spacing',stop),trace(2,1,stop),diagram(4,stop,.5,.5)],
       lines:[
         'Power tells us how quickly energy moves.',
         'As the sled slows, it covers less ground in each tenth of a second.',
@@ -65,7 +67,7 @@ const episode:Episode={
     {
       title:'Read the remaining energy',
       description:'At 0.40 s the sled has 6 J left and the brake has absorbed 18 J. The area of the power triangle is 24 J. A constant 30 W would transfer the same total in 0.80 s.',
-      shots:[diagram(0,stop,.5,.5),trace(2,0,stop),trace(3,1,stop,true)],
+      shots:[detail(0,'remaining',stop),trace(2,0,stop),trace(3,1,stop,true)],
       lines:[
         'Halve the speed and its square falls to a quarter.',
         say('Just 6 joules remain. The brake already has 18.', 'Just six joules remain. The brake already has eighteen.'),
@@ -78,7 +80,7 @@ const episode:Episode={
     {
       title:'Two ratings for one brake',
       description:'Doubling stroke halves peak power. Doubling approach speed at fixed stroke multiplies kinetic energy by four, brake force by four and peak power by eight.',
-      shots:[pair(0,'peak','Original stroke',stop,'Twice the stroke',long),sweep(2,'speed','brake',2,4,stop),pair(4,'peak','Original speed',stop,'Twice the speed',fast)],
+      shots:[pair(0,'peak','Original stroke',stop,'Twice the stroke',long),sweep(2,'speed','brake',2,4,stop),pair(4,'peak','Original speed',stop,'Twice the speed',fast),detail(5,'repeat',fast),pair(7,'peak','Original speed',stop,'Twice the speed',fast)],
       lines:[
         'The longer stop buys a lower peak power requirement.',
         'Keep the original stroke and double the approach speed instead.',

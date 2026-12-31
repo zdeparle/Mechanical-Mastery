@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.846
+This triangular frame has two sloping
+bars and a tie across the bottom.
+
+00:00:05.206 --> 00:00:08.151
+Hang 600 N from the joint at the top.
+
+00:00:08.391 --> 00:00:10.622
+Each foot carries 300 N.
+
+00:00:10.862 --> 00:00:13.351
+The frame needs to fit
+under a lower ceiling.
+
+00:00:13.591 --> 00:00:17.272
+If we lower the top joint,
+will either sloping bar feel more force?
+
+00:00:19.683 --> 00:00:21.745
+Look at one sloping bar, the rafter.
+
+00:00:21.985 --> 00:00:25.138
+Ignore its weight and let
+each end turn freely on a pin.
+
+00:00:25.378 --> 00:00:28.480
+Those two pin forces have
+to be equal and opposite.
+
+00:00:28.720 --> 00:00:32.455
+If they acted along different lines,
+the bar would have a turning moment.
+
+00:00:32.815 --> 00:00:36.665
+So both forces act along the bar.
+We call it a two-force member.
+
+00:00:37.767 --> 00:00:40.848
+Try a 1 m rise over the same 4 m span.
+
+00:00:41.088 --> 00:00:42.816
+Isolate the pin at the top.
+
+00:00:43.056 --> 00:00:46.528
+The weight pulls it down.
+Each rafter has to push up on it.
+
+00:00:46.888 --> 00:00:49.514
+That makes both rafters
+compression members.
+
+00:00:49.754 --> 00:00:53.718
+By symmetry each needs a
+vertical component of 300 N.
+
+00:00:54.078 --> 00:00:55.890
+Their sideways pushes cancel.
+
+00:00:56.892 --> 00:00:59.187
+Trace one rafter from a foot to the top.
+
+00:00:59.427 --> 00:01:02.212
+For every meter up,
+it runs two meters across.
+
+00:01:02.452 --> 00:01:05.067
+The force triangle has
+the same proportions.
+
+00:01:05.307 --> 00:01:09.803
+That gives 600 N horizontally
+and 300 N vertically.
+
+00:01:10.163 --> 00:01:14.994
+Combine those perpendicular
+components to get about 671 N.
+
+00:01:15.354 --> 00:01:18.587
+One bar carries more force
+than the entire lamp weighs.
+
+00:01:18.827 --> 00:01:23.576
+Compare the original 2 m rise.
+There the rafter was at 45°.
+
+00:01:23.936 --> 00:01:29.410
+It needed only 424 N of compression
+to deliver the same upward push.
+
+00:01:30.517 --> 00:01:32.731
+Move to the bottom joint on the roller.
+
+00:01:32.971 --> 00:01:36.595
+The rafter pushes that joint outward.
+The tie pulls it back in.
+
+00:01:36.955 --> 00:01:40.306
+That’s 600 N of tension with a 1 m rise.
+
+00:01:40.666 --> 00:01:43.879
+Halve the rise again.
+How much tension would you expect?
+
+00:01:46.308 --> 00:01:49.411
+Now the horizontal run
+is four times the rise.
+
+00:01:49.651 --> 00:01:54.495
+The tie carries 1,200 N.
+Each foot still carries 300 N.
+
+00:01:54.855 --> 00:01:59.403
+As the roof flattens, it takes more
+compression to get the same upward component.
+
+00:01:59.763 --> 00:02:03.391
+A perfectly flat pair of axial
+bars can’t supply it at all.
+
+00:02:03.751 --> 00:02:07.832
+Before using the shallow design, check
+whether the compressed bars can buckle.

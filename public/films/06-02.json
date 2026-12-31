@@ -1,0 +1,241 @@
+{
+  "id": "06-02",
+  "title": "The balance line",
+  "version": "21560ed6dc0cab7b",
+  "asset": "06-02-21560ed6dc0cab7b.mp4",
+  "duration": 134.458,
+  "poster": "/films/06-02.webp",
+  "captions": "/films/06-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A line through a rectangle",
+      "description": "The top flange and stem initially line up to form a 10 × 55 mm solid rectangle. A horizontal line sweeps up from the foot. The section balances halfway up."
+    },
+    {
+      "time": 19.75,
+      "title": "Two rectangles, one datum",
+      "description": "A 40 × 5 mm flange rests above a 4 × 50 mm stem. Taking heights from the bottom of the stem puts the two part centers at 52.5 and 25 mm."
+    },
+    {
+      "time": 46.75,
+      "title": "Weight by area",
+      "description": "Each rectangle contains 200 mm². Their equal areas put the section centroid halfway between their own centers, at 38.75 mm above the foot. The full height is 55 mm."
+    },
+    {
+      "time": 66.292,
+      "title": "Move each contribution",
+      "description": "Each local second moment is about its own center. The shift to the common parallel axis adds area times the square of 13.75 mm for each part. The tall stem makes the larger local contribution."
+    },
+    {
+      "time": 93.125,
+      "title": "Double the stem area",
+      "description": "The flange stays fixed while the stem is about to widen from 4 to 8 mm. The two center heights remain unchanged but the areas will no longer match."
+    },
+    {
+      "time": 106.75,
+      "title": "Same line, different stiffness",
+      "description": "Widening the stem to 8 mm gives a centroid of 34.17 mm. Halving the original flange width instead gives the same centroid. The wider version places twice as much material at every height."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.056,
+      "text": "Imagine balancing a thin slice of this beam on a straight edge."
+    },
+    {
+      "start": 4.416,
+      "end": 7.004,
+      "text": "The metal has the same density everywhere."
+    },
+    {
+      "start": 7.244,
+      "end": 10.457,
+      "text": "For a plain rectangle the balance line runs halfway up."
+    },
+    {
+      "start": 10.697,
+      "end": 14.309,
+      "text": "Now widen just the strip across the top to make a capital T."
+    },
+    {
+      "start": 14.669,
+      "end": 17.687,
+      "text": "Before you calculate, which way will the balance line move?"
+    },
+    {
+      "start": 20.1,
+      "end": 23.753,
+      "text": "The line moves up. For this example, narrow the stem as well."
+    },
+    {
+      "start": 24.113,
+      "end": 27.597,
+      "text": "The stem is 4 mm wide and 50 mm tall."
+    },
+    {
+      "start": 27.957,
+      "end": 31.994,
+      "text": "Above it sits a flange 40 mm wide and 5 mm thick."
+    },
+    {
+      "start": 32.354,
+      "end": 34.968,
+      "text": "Measure both centers from the bottom of the stem."
+    },
+    {
+      "start": 35.208,
+      "end": 41.154,
+      "text": "The stem center is at 25 mm. The flange center is at 52.5 mm."
+    },
+    {
+      "start": 41.514,
+      "end": 46.01,
+      "text": "End the stem at the underside of the flange to avoid counting any area twice."
+    },
+    {
+      "start": 47.1,
+      "end": 50.126,
+      "text": "Each part has 200 mm² of area."
+    },
+    {
+      "start": 50.366,
+      "end": 53.796,
+      "text": "Equal areas balance at equal distances from the line."
+    },
+    {
+      "start": 54.036,
+      "end": 56.336,
+      "text": "Here we can average the two center heights."
+    },
+    {
+      "start": 56.576,
+      "end": 60.384,
+      "text": "That puts the centroid at 38.75 mm."
+    },
+    {
+      "start": 60.744,
+      "end": 65.533,
+      "text": "For a uniform elastic beam in pure bending, this is also the neutral axis."
+    },
+    {
+      "start": 66.642,
+      "end": 70.141,
+      "text": "In the second moment of area, distance from the axis is squared."
+    },
+    {
+      "start": 70.501,
+      "end": 74.503,
+      "text": "Start with the second moment of each rectangle about its own center."
+    },
+    {
+      "start": 74.863,
+      "end": 78.656,
+      "text": "Then add its area times the square of the shift to the shared axis."
+    },
+    {
+      "start": 79.016,
+      "end": 83.327,
+      "text": "Both centers are 13.75 mm from the line."
+    },
+    {
+      "start": 83.687,
+      "end": 88.051,
+      "text": "The shift terms match. The tall stem contributes more around its own center."
+    },
+    {
+      "start": 88.411,
+      "end": 92.346,
+      "text": "Slide the reference line. The second moment is smallest at the centroid."
+    },
+    {
+      "start": 93.475,
+      "end": 95.633,
+      "text": "Suppose the stem gets twice as wide."
+    },
+    {
+      "start": 95.873,
+      "end": 98.629,
+      "text": "Its center stays put. Its area doubles."
+    },
+    {
+      "start": 98.869,
+      "end": 102.58,
+      "text": "Count the stem’s center height twice and the flange’s center height once."
+    },
+    {
+      "start": 102.94,
+      "end": 104.691,
+      "text": "Where should the new centroid be?"
+    },
+    {
+      "start": 107.1,
+      "end": 112.446,
+      "text": "Divide the weighted sum by 3. The result is about 34.17 mm."
+    },
+    {
+      "start": 112.806,
+      "end": 115.82,
+      "text": "Now compare a second section with half of both widths."
+    },
+    {
+      "start": 116.06,
+      "end": 119.405,
+      "text": "Every horizontal strip has half the area at the same height."
+    },
+    {
+      "start": 119.765,
+      "end": 121.453,
+      "text": "The balance line stays put."
+    },
+    {
+      "start": 121.693,
+      "end": 125.66,
+      "text": "What happens to bending stiffness if both sections use the same metal?"
+    },
+    {
+      "start": 126.16,
+      "end": 129.165,
+      "text": "Each patch has half the area at the same lever arm."
+    },
+    {
+      "start": 129.405,
+      "end": 133.7,
+      "text": "The narrower section has half the second moment and half the bending stiffness."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "06-02-predict-1",
+      "time": 19.13,
+      "resume": 19.75,
+      "fraction": 0.5,
+      "kind": "predict",
+      "prompt": "If you widen the top flange and leave the stem alone, where does the centroid move?",
+      "preset": {
+        "flange": 10,
+        "thickness": 5,
+        "depth": 50,
+        "web": 10
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "06-02-calculate-5",
+      "time": 106.13,
+      "resume": 106.75,
+      "fraction": 0.7045454545454546,
+      "kind": "calculate",
+      "prompt": "For an 8 mm stem, find the height of the centroid above the foot. Keep the original flange.",
+      "preset": {
+        "flange": 40,
+        "thickness": 5,
+        "depth": 50,
+        "web": 4
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

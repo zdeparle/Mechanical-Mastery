@@ -1,6 +1,6 @@
 {
   "id": "08-04",
-  "version": "94d91bb331738899",
+  "version": "9a56e934e62ea572",
   "title": "A joint at the two ends of the wrench range",
   "chapters": [
     {
@@ -126,7 +126,7 @@
         "At 22 N·m, our weakest joint keeps a little clamping force.",
         "The strongest tightening gives the largest index, just under our limit.",
         "More torque pushes the mean too high for this exercise.",
-        "Go far enough the other way and separation makes the alternating stress jump.",
+        "At low torque the faces separate and the stress swing grows as preload falls.",
         "Now the weakest tightening governs both checks.",
         "This screen cannot tell us how many cycles a threaded bolt will survive.",
         "A real assessment also needs thread geometry and the loading history."

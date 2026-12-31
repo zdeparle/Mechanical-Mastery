@@ -76,7 +76,12 @@ export default {
         {text:'Both the moment vector and the marked material point undergo the same rotation.'},
         {text:'Their relative phase is constant. This idealized moment contributes a mean stress with no alternating part.'},
       ],check:'A second force fixed in the housing could add an alternating component to the same point.'},
-    {kind:'number',label:'Life multiplier',unit:'',value:1.25,abs:0.005,slips:[
+    {kind:'number',label:'Proportional load multiplier',unit:'',value:1.25,abs:0,context:'specified limit',
+      limitFeedback:{
+        below:'This load multiplier leaves the stress point inside the Goodman line. Increase both components together.',
+        above:'At this load multiplier the scaled stresses exceed the Goodman boundary for the target life.',
+      },
+      slips:[
         {value:0.8,feedback:'The sum of the two ratios is the utilization. The load multiplier is its reciprocal.'},
       ],prompt:'The adjusted alternating equivalent is 96 MPa and adjusted mean equivalent is 100 MPa in the stated Goodman model. Use Sₙ = 160 MPa and Sᵤ = 500 MPa. Find the multiplier if both stress terms increase proportionally.',hint:'Find the utilization first and solve for the common scale needed to reach unity.',
       solution:[
@@ -88,8 +93,8 @@ export default {
     deliverables:['Tabulate the nominal bending and shear stresses, peak equivalent stress and two load multipliers for all diameters.','Pick the smallest listed diameter that passes the stated model. Find the continuous diameter bound from the governing criterion if all factors stay fixed.','For the 28 mm option a revised shoulder is independently estimated to give Kf = 1.40 with Kₜ = 1.53 and unchanged torsional factor. Recheck it and identify evidence needed to rely on that refinement.'],
     review:[
         {text:'The original Kf is 1.60. Nominal bending stresses in MPa are 92.10, 72.44, 58.00 and 47.16. The respective steady shear magnitudes are 33.16, 26.08, 20.88 and 16.98 MPa.'},
-        {text:'Elastic peak equivalents are 186.83, 146.95, 117.66 and 95.66 MPa. The yield multipliers are 1.93, 2.45, 3.06 and 3.76. The life multipliers are 0.930, 1.183, 1.477 and 1.817.'},
-        {text:'The 30 mm choice is the first passing diameter. With constant factors both multipliers scale as d³. With nlife(28) evaluated before rounding, the continuous life bound is d ≥ 28[1.50/nlife(28)]^(1/3) ≈ 28.14 mm. The yield check already passes at 28 mm. Rounding the 28 mm multiplier to one decimal before comparison would hide the miss.'},
+        {text:'Elastic peak equivalents are 186.83, 146.95, 117.66 and 95.66 MPa. The yield multipliers are 1.93, 2.45, 3.06 and 3.76. At the target life, the proportional load multipliers from the fatigue screen are 0.930, 1.183, 1.477 and 1.817.'},
+        {text:'The 30 mm choice is the first passing diameter. With constant factors both multipliers scale as d³. Using the unrounded fatigue multiplier at 28 mm gives d ≥ 28[1.50/nlife(28)]^(1/3), about 28.14231 mm. At 28.14 mm the multiplier is only 1.49963. A diameter specified in 0.01 mm steps must reach at least 28.15 mm under these assumptions. The yield check already passes at 28 mm.'},
         {text:'At 28 mm with the revised factors the fatigue utilization falls to about 0.6044, giving n ≈ 1.65. For the revised elastic check, combine 1.53 × 58.00 MPa in bending with 1.5 × 20.88 MPa in shear. The equivalent peak is about 104.01 MPa and nᵧ ≈ 3.46. Thus both revised checks pass the illustrative 1.50 threshold at 28 mm. Confirm the revised fillet geometry, achievable finish, stress basis and applicable material data before relying on the improvement.'},
       ]},
   readings:[

@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.550
+Watch the piston travel out and back.
+
+00:00:02.790 --> 00:00:06.907
+The gas finishes at exactly its starting
+temperature, pressure and volume.
+
+00:00:07.267 --> 00:00:09.413
+The piston is back at its starting mark.
+
+00:00:09.653 --> 00:00:12.673
+Could we still have delivered
+useful work to the outside?
+
+00:00:15.100 --> 00:00:18.728
+Heat the trapped gas at
+fixed volume to 500 kelvin.
+
+00:00:19.088 --> 00:00:22.444
+Keep it hot as the piston moves
+out and the volume doubles.
+
+00:00:22.804 --> 00:00:26.703
+Lock the piston again. Cool the gas
+back to its starting temperature.
+
+00:00:27.063 --> 00:00:29.146
+Compress it at 300 kelvin.
+
+00:00:29.386 --> 00:00:32.926
+Only the two curved parts of
+this loop involve piston motion.
+
+00:00:34.017 --> 00:00:37.863
+Expansion takes place at higher
+pressure at every matching volume.
+
+00:00:38.223 --> 00:00:40.911
+That means more work comes
+out than goes back in.
+
+00:00:41.151 --> 00:00:44.682
+The hot stroke delivers about 144 joules.
+
+00:00:45.042 --> 00:00:47.486
+The return costs about 86 joules.
+
+00:00:47.726 --> 00:00:52.781
+With 352 joules of heat from outside,
+what fraction becomes net work?
+
+00:00:55.183 --> 00:00:59.897
+About 58 joules of net work
+gives just over 16% efficiency.
+
+00:01:00.257 --> 00:01:02.877
+Look for heat we can
+keep inside the engine.
+
+00:01:03.117 --> 00:01:06.285
+During cooling, store some of
+the heat that the gas gives up.
+
+00:01:06.645 --> 00:01:08.811
+Return it during the next heating step.
+
+00:01:09.051 --> 00:01:13.444
+This store is called a regenerator.
+Include it inside the engine boundary.
+
+00:01:13.804 --> 00:01:17.120
+At 80% recovery, pause
+just before expansion.
+
+00:01:17.360 --> 00:01:22.323
+Read the change in the store. A negative
+value means it has supplied heat to the gas.
+
+00:01:23.433 --> 00:01:27.085
+Recover eighty percent of the
+fixed volume heating requirement.
+
+00:01:27.445 --> 00:01:30.283
+The hot reservoir now
+supplies much less heat.
+
+00:01:30.523 --> 00:01:33.957
+The piston follows the same path,
+so the work stays the same.
+
+00:01:34.317 --> 00:01:37.253
+Efficiency climbs to about 31%.
+
+00:01:37.493 --> 00:01:40.719
+Can further recovery push it all
+the way to a hundred percent?
+
+00:01:41.975 --> 00:01:45.893
+Subtract the cold to hot absolute
+temperature ratio from one.
+
+00:01:46.253 --> 00:01:48.833
+The reversible ceiling here is 40%.
+
+00:01:49.073 --> 00:01:53.702
+For each reservoir, divide its signed
+heat gain by its absolute temperature.
+
+00:01:54.062 --> 00:01:58.845
+Add those entropy changes. The gas and
+store both return to their initial states.
+
+00:01:59.205 --> 00:02:03.529
+Only in the perfect limit does total
+entropy generation reach zero here.
+
+00:02:03.889 --> 00:02:06.919
+A real engine also needs
+time to exchange heat.
+
+00:02:07.159 --> 00:02:09.717
+Work per cycle alone can’t tell us power.
+
+00:02:09.957 --> 00:02:14.607
+An efficiency above that ceiling would
+require negative entropy generation.

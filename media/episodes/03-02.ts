@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { brakingCuts } from '../art/forces-contact'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const sled={mass:12,brake:36,speed:2,record:2}
 const heavy={...sled,mass:24}
 const sameStop={...heavy,brake:72}
 const fast={...sled,speed:4}
 const episode:Episode={
+  illustrations:brakingCuts,
   id:'03-02',title:'When the brake lets go',poster:[0,.24],
   checks:[
     {set:sled,t:.25,expect:{speed:.5,a:-3,x:.625}},
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'A finite line on a velocity graph',
       description:'The velocity ramp falls from 2 m/s to zero in two thirds of a second. The controller removes the force at rest, so the velocity trace then runs along the time axis.',
-      shots:[trace(0,0,sled),machine(2,sled,.25,.38),diagram(4,sled,.38,1)],
+      shots:[trace(0,0,sled),detail(2,'lift',sled),diagram(4,sled,.38,1)],
       lines:[
         say('We started at 2 m/s.', 'We started at two meters per second.'),
         'Divide that speed by the rate we’re losing it.',
@@ -56,7 +58,7 @@ const episode:Episode={
     {
       title:'Track under the triangle',
       description:'The area under the velocity graph is a triangle with height 2 m/s and base 2/3 s. It represents 2/3 m of travel. The horizontal part at zero velocity adds no distance.',
-      shots:[trace(0,0,sled,true),trace(3,1,sled),machine(4,sled,1,1)],
+      shots:[detail(0,'triangle',sled),trace(3,1,sled),machine(4,sled,1,1)],
       lines:[
         'Measure the area under the sloping part.',
         'Half the starting speed times the stopping time gives the distance.',
@@ -83,7 +85,7 @@ const episode:Episode={
     {
       title:'A different way to double the time',
       description:'At the original mass and brake setting, increasing the starting speed to 4 m/s doubles both height and base. The stopping distance rises to 8/3 m.',
-      shots:[pair(0,'stop','Heavier load',heavy,'Faster approach',fast),trace(2,0,fast,true),machine(4,fast)],
+      shots:[pair(0,'stop','Heavier load',heavy,'Faster approach',fast),detail(2,'doubled',fast),machine(4,fast)],
       lines:[
         'Put the original sled back. This time double its speed.',
         'It takes just as long to stop as the heavy sled did.',

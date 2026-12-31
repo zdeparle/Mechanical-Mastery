@@ -1,0 +1,241 @@
+{
+  "id": "09-01",
+  "title": "The pressure gauge barely moves",
+  "version": "83f3eb9376841d9f",
+  "asset": "09-01-83f3eb9376841d9f.mp4",
+  "duration": 135.458,
+  "poster": "/films/09-01.webp",
+  "captions": "/films/09-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Something crosses the boundary",
+      "description": "An actuator draws a piston outward, doubling the gas volume at constant temperature. The pressure reading stays steady. A valve connects the cylinder to a pressure regulator."
+    },
+    {
+      "time": 14.125,
+      "title": "Close the valve",
+      "description": "The sealed cylinder starts with 0.050 mol of ideal gas at 300 K and 1.20 L. Outside pressure is 100 kPa. The actuator controls the volume even when the pressures differ."
+    },
+    {
+      "time": 46.5,
+      "title": "Choose the pressure reference",
+      "description": "An absolute pressure of 103.93 kPa is just 3.93 kPa above the surroundings. Gauge pressure subtracts the local outside pressure. Changing that reference leaves the sealed gas state unchanged."
+    },
+    {
+      "time": 72.708,
+      "title": "Double the sealed volume",
+      "description": "The sealed gas stays at 300 K. Its amount is fixed, so the pressure times the volume stays constant as the piston moves from 1.20 to 2.40 L."
+    },
+    {
+      "time": 88.5,
+      "title": "Below the air outside",
+      "description": "Doubling the sealed volume halves the absolute pressure to 51.97 kPa. Gauge pressure is −48.03 kPa. At the same final volume the regulator would instead admit 0.050 mol."
+    },
+    {
+      "time": 110.167,
+      "title": "When the flow reverses",
+      "description": "Regulated compression to 0.60 L at 300 K expels 0.025 mol. On a different run, doubling both absolute temperature and volume at fixed pressure leaves the final amount unchanged."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.952,
+      "text": "Watch the gauge while the piston draws back."
+    },
+    {
+      "start": 3.192,
+      "end": 6.44,
+      "text": "The space inside doubles. The pressure stays steady."
+    },
+    {
+      "start": 6.68,
+      "end": 8.736,
+      "text": "The temperature reading stays put too."
+    },
+    {
+      "start": 8.976,
+      "end": 12.056,
+      "text": "Could the same amount of ideal gas still be inside?"
+    },
+    {
+      "start": 14.475,
+      "end": 18.362,
+      "text": "Start again with the valve shut. Count the gas trapped beneath the piston."
+    },
+    {
+      "start": 18.722,
+      "end": 23.992,
+      "text": "We have 0.050 mol at 300 kelvin in 1.20 liters."
+    },
+    {
+      "start": 24.352,
+      "end": 29.718,
+      "text": "For an ideal gas, multiply the amount by the gas constant and absolute temperature."
+    },
+    {
+      "start": 30.078,
+      "end": 32.935,
+      "text": "Divide by the volume to get absolute pressure."
+    },
+    {
+      "start": 33.175,
+      "end": 36.065,
+      "text": "That gives about 104 kPa."
+    },
+    {
+      "start": 36.305,
+      "end": 40.824,
+      "text": "The gas constant is about 8.314 J per mole per kelvin."
+    },
+    {
+      "start": 41.184,
+      "end": 45.721,
+      "text": "Since a kilopascal times a liter equals a joule, we can use liters directly."
+    },
+    {
+      "start": 46.85,
+      "end": 50.293,
+      "text": "A gauge often measures the difference from the pressure outside."
+    },
+    {
+      "start": 50.653,
+      "end": 54.915,
+      "text": "Subtract 100 kPa. The gauge reads only about 4."
+    },
+    {
+      "start": 55.275,
+      "end": 57.497,
+      "text": "Use absolute pressure in the gas law."
+    },
+    {
+      "start": 57.737,
+      "end": 62.298,
+      "text": "Change only the outside pressure and a gauge reading can change all by itself."
+    },
+    {
+      "start": 62.658,
+      "end": 65.387,
+      "text": "The actuator holds the piston where we put it."
+    },
+    {
+      "start": 65.627,
+      "end": 71.948,
+      "text": "At 80 kPa outside, the same trapped gas reads almost 24 kPa on the gauge."
+    },
+    {
+      "start": 73.058,
+      "end": 76.88,
+      "text": "Pull the piston back slowly, keeping the gas at its starting temperature."
+    },
+    {
+      "start": 77.24,
+      "end": 79.919,
+      "text": "With the valve closed, the amount stays fixed."
+    },
+    {
+      "start": 80.159,
+      "end": 83.522,
+      "text": "The product of absolute pressure and volume stays fixed too."
+    },
+    {
+      "start": 83.882,
+      "end": 86.697,
+      "text": "Predict both pressure readings at twice the volume."
+    },
+    {
+      "start": 88.85,
+      "end": 92.094,
+      "text": "The gas ends near 52 kPa absolute."
+    },
+    {
+      "start": 92.334,
+      "end": 95.785,
+      "text": "That’s about −48 kPa on the gauge."
+    },
+    {
+      "start": 96.145,
+      "end": 99.324,
+      "text": "The air outside is pushing harder than the gas inside."
+    },
+    {
+      "start": 99.564,
+      "end": 103.665,
+      "text": "Now reconnect the regulator and repeat the stroke at the original pressure."
+    },
+    {
+      "start": 104.025,
+      "end": 107.424,
+      "text": "The volume doubles. The amount inside doubles with it."
+    },
+    {
+      "start": 107.664,
+      "end": 109.519,
+      "text": "Gas had to enter through the valve."
+    },
+    {
+      "start": 110.517,
+      "end": 113.681,
+      "text": "Push inward instead and the regulator lets gas out."
+    },
+    {
+      "start": 113.921,
+      "end": 118.254,
+      "text": "The amount inside follows volume divided by absolute temperature."
+    },
+    {
+      "start": 118.614,
+      "end": 122.831,
+      "text": "So doubling both quantities together can leave the final amount unchanged."
+    },
+    {
+      "start": 123.191,
+      "end": 126.907,
+      "text": "If gas does flow across the boundary, it carries energy with it."
+    },
+    {
+      "start": 127.267,
+      "end": 129.692,
+      "text": "Where would that energy enter your accounting?"
+    },
+    {
+      "start": 130.192,
+      "end": 134.717,
+      "text": "Record an energy flow with each mass stream. The gas carries enthalpy across."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "09-01-predict-1",
+      "time": 13.505,
+      "resume": 14.125,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "At constant temperature and pressure, what must cross the cylinder boundary when the volume doubles?",
+      "preset": {
+        "valve": 1,
+        "volume": 2.4,
+        "temperature": 300,
+        "surroundings": 100
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "09-01-calculate-4",
+      "time": 87.88,
+      "resume": 88.5,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Find the final absolute and gauge pressures at 2.40 L, with the gas sealed and 100 kPa outside.",
+      "preset": {
+        "valve": 0,
+        "volume": 2.4,
+        "temperature": 300,
+        "surroundings": 100
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

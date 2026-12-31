@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.656
+Follow the red mark under that carton.
+
+00:00:03.486 --> 00:00:04.719
+Stop the belt there.
+
+00:00:05.259 --> 00:00:07.561
+The panel says 1,800 m.
+
+00:00:07.801 --> 00:00:09.428
+Would that trip fit on this bench?
+
+00:00:09.928 --> 00:00:14.769
+The motor ran for 3 s at
+a belt speed of 0.60 m/s.
+
+00:00:15.129 --> 00:00:18.202
+Before you change a setting,
+estimate where the carton ought to be.
+
+00:00:20.642 --> 00:00:23.182
+Start the clock as the
+center crosses zero.
+
+00:00:23.422 --> 00:00:26.131
+In 1 s the belt moves 0.60 m.
+
+00:00:26.371 --> 00:00:30.596
+For this run, the drive holds a steady
+speed and the carton grips the belt.
+
+00:00:30.956 --> 00:00:34.049
+Mark off a second strip of
+that length. Then a third.
+
+00:00:34.559 --> 00:00:36.780
+The end falls just short of 2 m.
+
+00:00:37.767 --> 00:00:41.586
+On this graph, read time across the
+bottom and distance up the side.
+
+00:00:41.946 --> 00:00:44.601
+Equal steps in time give equal rises.
+
+00:00:44.841 --> 00:00:46.509
+That makes the slope constant.
+
+00:00:46.749 --> 00:00:50.713
+Multiply 0.60 m/s by 3 s.
+
+00:00:51.073 --> 00:00:53.954
+The seconds cancel.
+We’re left with a distance.
+
+00:00:54.404 --> 00:00:57.139
+Exactly 1.80 m in this model.
+
+00:00:58.142 --> 00:00:59.758
+Now look at the drive roller.
+
+00:00:59.998 --> 00:01:02.614
+The encoder counts increments of rotation.
+
+00:01:02.854 --> 00:01:07.075
+Its calibration assigns one millimeter
+of belt travel to each count.
+
+00:01:07.435 --> 00:01:10.039
+There are 1,000 of those
+little steps in a meter.
+
+00:01:10.279 --> 00:01:13.634
+So 1.80 m gives us 1,800 counts.
+
+00:01:13.994 --> 00:01:17.194
+The panel put the wrong unit
+after a perfectly good number.
+
+00:01:18.308 --> 00:01:21.857
+If the operator wants meters,
+write the conversion this way up.
+
+00:01:22.217 --> 00:01:25.635
+One meter on top. 1,000 mm underneath.
+
+00:01:25.875 --> 00:01:28.882
+Both lengths are equal,
+so this fraction is worth one.
+
+00:01:29.122 --> 00:01:31.455
+Watch the two versions side by side.
+
+00:01:31.695 --> 00:01:35.614
+Changing the display leaves the
+stop in precisely the same place.
+
+00:01:36.725 --> 00:01:38.562
+Reset both readings to zero.
+
+00:01:38.802 --> 00:01:41.183
+Even the faulty panel passes that check.
+
+00:01:41.423 --> 00:01:45.018
+Set the speed to 0.50 m/s. Give it 2 s.
+
+00:01:45.378 --> 00:01:47.319
+What should the raw
+count be when you stop?
+
+00:01:49.725 --> 00:01:52.415
+1,000 counts for exactly 1 m.
+
+00:01:52.655 --> 00:01:55.317
+A mark on the belt gives
+you an independent check.
+
+00:01:55.557 --> 00:01:58.449
+Suppose the roller spins
+against a jammed belt.
+
+00:01:58.849 --> 00:02:02.021
+The encoder can keep counting
+while the carton stands still.
+
+00:02:02.381 --> 00:02:05.069
+If you saw that, where would
+you put a second sensor?
+
+00:02:05.569 --> 00:02:09.583
+Mount a light gate at the delivery point.
+A carton must cross it to count.

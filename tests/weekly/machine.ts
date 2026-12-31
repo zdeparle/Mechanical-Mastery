@@ -39,7 +39,10 @@ export const oracles:Record<string,()=>Record<number,number>>={
     const u=(x:number,s:number)=>((x+s)*20-x*20)/400+((x+s)*20+x*20)/640
     near(u(4.3,8),.91875);near(u(5.3,8),.98125)
     near(root(x=>u(x+.5,8)-1,0,15),5.1);near(root(s=>u(6.5,s)-1,0,10),7.308,.001)
-    return {1:(140*2+40*2)/2,3:root(m=>80/200+m/400-1,0,400),4:root(x=>18-(x+.5+8)-3,0,18)}
+    // Use the exact intercept for the decimal field, checked by bisection.
+    const mean=(200-80)*400/200
+    near(root(m=>80/200+m/400-1,0,400),mean)
+    return {1:(140*2+40*2)/2,3:mean,4:root(x=>18-(x+.5+8)-3,0,18)}
  },
  '05':()=>{
     const F=(kb:number,km:number,a:number)=>root(f=>a-f/kb-f/km,-1,100)
@@ -68,7 +71,10 @@ export const oracles:Record<string,()=>Record<number,number>>={
  '09':()=>{
    near(root(t=>4-40*(1-exp(-t/100)),1,30),10.536,.001)
    for(const [i,t] of [8,12,20].entries()) {let T=0;for(let k=0;k<500;k++)T=T*exp(-t/100)+4;near(T,[52.03,35.37,22.07][i]!,.005)}
-   return {1:30/area(r=>3*.25*r/.04,.02,.06),2:area(t=>16*(100-12*t/.12),0,1),4:root(t=>t*.75+3-t,0,40)}
+   // Integrate the wear model independently, then submit the exact N·mm balance.
+   const force=30000/(3*.25*((20+60)/2))
+   near(30/area(r=>3*.25*r/.04,.02,.06),force)
+   return {1:force,2:area(t=>16*(100-12*t/.12),0,1),4:root(t=>t*.75+3-t,0,40)}
  },
  '10':()=>{
     for(const [i,g] of [2,4,8].entries()){

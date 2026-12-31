@@ -4,11 +4,11 @@
 
 Each lesson has a written explanation at `/watch/XX-XX?mode=read`. Every chapter includes the action in words and a way to open the relevant model. The text edition is usable without media. The film inventory in `public/films/manifest.json` is the publication boundary. An empty array means zero released films.
 
-All 48 workshop lessons have written editions. The [camera-rail film](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/watch/06-03) is the first published recording. Its ten chapters run for 132 seconds. Four questions stop the action, and 42 cues connect the spoken explanation to captions and the searchable transcript. The first cut of the same lesson ran for 130 seconds. Keep that cut separate from the published edition so its earlier timing cannot change a learner’s place.
+All 48 workshop lessons have narrated recordings, caption tracks and written editions. The [camera-rail film](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/watch/06-03) runs for 132 seconds. Four questions stop the action, and 42 cues connect the spoken explanation to captions and the searchable transcript. Keep earlier cuts separate so a change in timing cannot silently move a learner to a different scene.
 
 ## Editorial and engineering review
 
-The written edition currently contains 298 sections, 1,627 lines of narration, 719 planned shots, 105 ungraded questions and 275 numerical checks across 48 lessons. Thirty-nine sections end with a comparison. Each of those experiments offers both original setups and a column for the learner’s own readings. These counts refer to source material. A shot plan does not establish playback or timing.
+The 48 scripts contain 298 sections, 17,062 spoken words in 1,627 lines, 736 planned shots, 105 ungraded questions and 275 numerical checks. Thirty-nine sections end with a comparison. Each of those experiments offers both original setups and a column for the learner’s own readings. The rendered edition contains 1,630 cues. A caption can include a meaningful sound without spoken words.
 
 I reviewed each manuscript against its study objective, rig conventions and a delayed transfer prompt. The table records representative corrections from that pass. The numerical checks compare stated results with the live model. The separate guide tests include independent calculations. Neither process constitutes outside expert review.
 
@@ -110,7 +110,9 @@ The browser tests cover reading without a movie, a 24 mm bracket constraint, cha
 
 Run `MM_LIVE_FILMS=1 npm run e2e -- tests/browser/library.spec.ts` for every available film in the three installed engines. Set `MM_SCREEN=06-03,11-01` to select specific published lessons for a local check. The main-branch workflow always checks the full inventory in Chrome. Each screening starts in an empty guest profile. It checks native caption timing, changes chapters from the transcript, opens each decision, compares the actual lab readings and returns to the film.
 
-The 132-second rail recording is 12,037,476 bytes. A full play averages about 730 kb/s including audio. One complete viewing by 100 learners transfers about 1.20 GB. For 1,000 it transfers about 12.04 GB. At the same file size for all 48 lessons, those groups would use about 57.8 GB and 578 GB respectively, before overhead and replay. Replace these projections with the sum of measured file sizes when the catalogue is complete.
+Together the 48 active 720p files contain 156,208 frames at 24 fps, or 1 hour 48 minutes 29 seconds to the nearest second. The 401,195,465 bytes include narration and machine sounds. A complete viewing uses about 401 MB, before replays and download overhead. The example in the [capacity report](performance.md) uses the measured average of 493.12 kb/s. The rail film alone is 12,037,476 bytes. Count active editions from the manifest, since the [GitHub release](https://github.com/zdeparle/Mechanical-Mastery/releases/tag/workshop-v2) also retains earlier cuts.
+
+On 31 December each current file passed a full download digest check and a partial request through the redirect. In Chromium, WebKit and Firefox, the 48 player journeys per engine exercised 105 decision stops per engine. The test compares the caption track with the transcript and checks that the destination experiment opens. These automated checks establish delivery and interaction. Technical interpretation and listening review are separate.
 
 ## Attribution and limits
 

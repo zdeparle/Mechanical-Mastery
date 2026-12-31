@@ -1,16 +1,16 @@
 {
   "id": "08-02",
-  "version": "6fa14d139f13cae5",
+  "version": "383babf3be17caab",
   "title": "Two bolts at one wrench setting",
   "chapters": [
     {
       "title": "The same wrench setting",
-      "description": "Two nominally identical mounting bolts receive the same torque in a simulated joint. Surface conditions alter the relationship between applied torque and tensile preload.",
+      "description": "Two matching bolts hold a gearbox cover. At first, both receive the same torque with the same finish. Predict what changes if bolt 1 receives a lower-friction finish.",
       "lines": [
-        "The wrench clicks twice at the same setting.",
-        "One bolt in our model has a lower friction finish than the other.",
-        "Both hold down the same gearbox cover.",
-        "Would you expect them to pull equally hard on that cover?"
+        "Two bolts hold this gearbox cover in place.",
+        "With matching finishes and the same wrench setting, they stretch equally.",
+        "Now imagine a finish that reduces friction on bolt one.",
+        "Would the two bolts still pull equally hard?"
       ],
       "decision": {
         "kind": "predict",
@@ -69,7 +69,7 @@
     },
     {
       "title": "A symmetric spread in one input",
-      "description": "With a ±20% spread around 0.20, the nut factor ranges from 0.16 to 0.24. Both endpoints are possible in the model. No probabilities have been assigned.",
+      "description": "The marker stays at the nominal value, 0.20. Read either side of it on the curve. A ±20% spread in the nut factor reaches 0.16 and 0.24. No probabilities have been assigned.",
       "lines": [
         "Let the nut factor vary by twenty percent either way.",
         "That puts it between 0.16 and 0.24.",

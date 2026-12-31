@@ -15,19 +15,19 @@ export default {
      t("With this mass the inertial term is ±4 N. Both runs imply 15 N of resistance.")],
     "The slope of pull against acceleration has the units of mass."),
   calculation:numerical(
-    "The same bridge passes a mark twice at the same positive velocity. At +1.5 m/s² the rightward drive force is 26 N. At −1.5 m/s² it is 17 N. Only the pull and a constant opposing drag act horizontally. Find the drag magnitude.",
+    "A scanner bridge of unknown mass passes a mark twice, moving right at the same speed both times. Take right as positive. The drive pulls right with 26 N at +1.5 m/s² and 17 N at −1.5 m/s². Only the pull and a constant opposing drag act horizontally. Find the drag magnitude.",
     "Drag","N",21.5,0.01,"Take the combination that cancels the opposite inertia terms.",
     [t("Each record contains the same resistance. The acceleration terms have equal magnitude and opposite signs.","D=\\frac{26+17}{2}=21.5\\ {\\rm N}"),
      t("The difference puts the inertial force at 4.5 N in each trial.")],
     "A 3 kg moving mass accounts for the difference at the stated accelerations.",
     [[4.5,"Half the difference gives the inertial contribution."]]),
   judgment:decide(
-    "The second record was collected with the carriage moving left, though the acceleration column still reads −1.5 m/s². Which assumption should the team revisit first?",[
+    "A separate test compares two passes at the same mark and speed. The bridge moves right with acceleration +1.5 m/s² on the first pass and left with acceleration −1.5 m/s² on the return. A technician takes right as positive and averages the two signed drive forces to estimate drag. Which assumption needs checking?",[
       ["Drag has the same signed value in both records.","Friction can reverse when velocity reverses, so the average need no longer isolate resistance."],
       ["The force unit changes when velocity changes sign.","A sign convention leaves the newton unchanged."],
       ["The mass becomes negative on the return.","Inertia keeps the same positive mass."],
     ],0,"Distinguish the direction of motion from the direction of acceleration.",
-    [t("The original cancellation assumes matched drag. Repeat the second run with forward velocity and negative acceleration at the same mark.")],
+    [t("With equal resistance magnitudes in both directions, the signed pulls are D + ma and −(D + ma). Their average is zero even when drag is appreciable. To isolate drag, repeat the test with the same velocity at the mark and opposite accelerations.")],
     "Pair trials by position and velocity as well as acceleration."),
   response:[
     "Let the common resistance be D and the moving mass m. At the same forward speed, the two signed pulls are D + ma and D − ma. Average them to recover D. Half their difference is ma.",

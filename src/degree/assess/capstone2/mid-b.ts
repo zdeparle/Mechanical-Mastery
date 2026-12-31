@@ -88,7 +88,11 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A projected angle sensor indicates 1.8° at true 0° and 88.2° at true 90°. A controller must stop at a true 62.5°. With a linear calibration over this interval, find the indication to use as its stopping threshold.',
-      label:'Indicated threshold', unit:'°', value:61.8, abs:0.003,
+      label:'Indicated threshold', unit:'°', value:61.8, abs:0, context:'specified limit',
+      limitFeedback:{
+        below:'With this reading the true angle is below target. Apply the offset and the gain to the requested angle.',
+        above:'The positive calibration slope puts this indication beyond the target angle. Check the zero offset and the span.',
+      },
       slips:[
         {value:60,feedback:'The offset remains present in the indicated value at the stopping point.'},
         {value:(62.5-1.8)/.96,feedback:'That inverse map answers what true angle a given sensor reading represents.'},

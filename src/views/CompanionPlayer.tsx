@@ -225,7 +225,7 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
   function read(){pause();onRead(ch)}
   function jump(t:number){goTo(t);focusMovie()}
   function findLine(){
-    const index=Math.max(0,f.cues.findLastIndex(c=>c.start<=at.current))
+    const index=Math.max(0,f.cues.findLastIndex(c=>sec(c.start)<=sec(at.current)))
     search('')
     requestAnimationFrame(()=>{
       const line=transcript.current?.querySelector<HTMLButtonElement>('[data-line="'+index+'"]')
@@ -262,14 +262,13 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
           onPlaying={()=>{setPlaying(true);see(id,'film')}}
           onPause={()=>{setPlaying(false);persist(at.current,true)}}
           onEnded={()=>{callback.current();setPlaying(false);persist(at.current,true)}}
-          onSeeking={e=>{hold.current=true;update(clamp(e.currentTarget.currentTime,f.duration))}}
-          onSeeked={e=>{hold.current=false;update(clamp(e.currentTarget.currentTime,f.duration))}}>
+          onSeeking={e=>{hold.current=true;update(clamp(sec(e.currentTarget.currentTime),f.duration))}}
+          onSeeked={e=>{hold.current=false;update(clamp(sec(e.currentTarget.currentTime),f.duration))}}>
           {/* The release host redirects range requests to generic binary storage.
               Declare the format before WebKit decides whether to start decoding. */}
           <source type="video/mp4" src={source} onError={()=>onFail(ch)}/>
           <track kind="captions" src={f.captions} srcLang="en" label="English"/>
         </video>
-        {!playing&&time===0&&<button className="watch-start" aria-label="Start playback" onClick={()=>void play()}><Play fill="currentColor" size={24}/> Play</button>}
         {prefs.captions&&<div aria-hidden="true" className="watch-captions">{spoken>=0&&<span>{f.cues[spoken].text}</span>}</div>}
       </div>
       <div className="watch-strip">
@@ -277,7 +276,10 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
           aria-valuetext={stamp(time)+' of '+stamp(f.duration)+' · '+current.title} onChange={e=>goTo(e.target.valueAsNumber)}/>
         <div className="between">
           <div className="row">
-            <button className="icon" aria-label={toggleLabel} title={toggleLabel} onClick={toggle}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button>
+            <button className="watch-toggle" aria-label={toggleLabel} title={toggleLabel} onClick={toggle}>
+              {playing?<Pause size={19} fill="currentColor"/>:<Play size={19} fill="currentColor"/>}
+              <span>{toggleLabel.split(' ')[0]}</span>
+            </button>
             <span className="mono">{stamp(time)} / {stamp(f.duration)}</span>
             <button className="icon" aria-label={muteLabel} title={muteLabel} onClick={mute}>{sound.muted||!volume?<VolumeX/>:<Volume2/>}</button>
             <input type="range" min="0" max="1" step=".05" aria-label="Volume" value={sound.muted?0:volume} onChange={e=>setSound({muted:false,volume:e.target.valueAsNumber})}/>

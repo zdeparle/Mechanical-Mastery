@@ -500,9 +500,12 @@ M('06',['=18','800\\ \\mathrm{rpm}','560\\ \\mathrm{rpm}','−800 rpm'],()=>{
   close(0-common/(24+planet),-800)
   close(24*(1400-800)+60*(560-800),0)
 })
-M('07',['1000 N','800 N','399 MPa','564 MPa','√2'],()=>{
+M('07',['guide resists the moment','1000 N','800 N','399 MPa','564 MPa','√2'],()=>{
   const def=rootOf(d=>100*max(0,d)+200*max(0,d-6)-1800,0,18)
   close(def,10)
+  // The centered load would force equal reactions on a free plate. The
+  // guided model instead balances a couple of 200 N times the half-span.
+  close(100*def-200*(def-6),200)
   const pressures=[]
   for(const [R,F,p] of [[10,100*def,399],[4,200*(def-6),564]]){
     const w=F/20,a=sqrt(4*w*R/(1e5*PI))

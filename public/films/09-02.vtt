@@ -1,0 +1,132 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.117
+Pull the piston through the
+same stroke three times.
+
+00:00:03.357 --> 00:00:06.034
+Reset the gas to the same
+state before each run.
+
+00:00:06.274 --> 00:00:10.302
+Hold temperature steady on the first
+run and pressure steady on the second.
+
+00:00:10.662 --> 00:00:14.647
+For the last run, insulate the
+cylinder and let it expand reversibly.
+
+00:00:15.007 --> 00:00:18.726
+Which path keeps the highest pressure
+after the piston starts moving?
+
+00:00:21.142 --> 00:00:23.449
+Focus on a short step of the piston.
+
+00:00:23.689 --> 00:00:28.000
+Multiply the gas pressure by the
+piston area to find the outward force.
+
+00:00:28.360 --> 00:00:31.152
+Multiply again by the
+small distance moved.
+
+00:00:31.392 --> 00:00:34.411
+Area times distance gives
+the increase in volume.
+
+00:00:34.651 --> 00:00:39.093
+On a pressure against volume plot,
+each thin strip represents work by the gas.
+
+00:00:39.453 --> 00:00:42.658
+Assume a sealed charge of
+ideal gas and a slow stroke.
+
+00:00:42.898 --> 00:00:47.417
+All three paths begin at the same pressure.
+Compare them at equal volumes.
+
+00:00:48.517 --> 00:00:51.401
+At constant pressure the strips
+all have the same height.
+
+00:00:51.641 --> 00:00:56.723
+Multiply about 104 kPa
+by the 1.20 liter change.
+
+00:00:57.083 --> 00:00:59.909
+A kilopascal times a
+liter gives one joule.
+
+00:01:00.149 --> 00:01:01.622
+How much work do you get?
+
+00:01:02.122 --> 00:01:06.829
+What must happen to the absolute temperature
+as the sealed gas doubles in volume?
+
+00:01:09.267 --> 00:01:12.495
+The rectangle gives about 125 joules.
+
+00:01:12.855 --> 00:01:15.312
+Temperature doubles to 600 kelvin.
+
+00:01:15.552 --> 00:01:19.695
+Hold temperature fixed instead and
+pressure falls as volume grows.
+
+00:01:20.055 --> 00:01:25.211
+Integrating one over volume gives the
+natural logarithm of the volume ratio.
+
+00:01:25.571 --> 00:01:30.281
+Multiply that by the initial pressure
+and volume. We get about 86 joules.
+
+00:01:30.641 --> 00:01:33.617
+Heat enters throughout to
+keep the temperature steady.
+
+00:01:34.600 --> 00:01:38.235
+Finally, insulate the cylinder
+and let it expand reversibly.
+
+00:01:38.595 --> 00:01:41.770
+The work has to come from
+the gas’s internal energy.
+
+00:01:42.010 --> 00:01:46.921
+Its temperature falls. Its pressure drops
+faster than in the constant temperature run.
+
+00:01:47.281 --> 00:01:50.889
+We get about 75.5 joules,
+the smallest area.
+
+00:01:51.249 --> 00:01:54.621
+Equal piston travel gave us
+three different amounts of work.
+
+00:01:55.725 --> 00:01:59.220
+Reverse the motion and compress
+the gas at constant temperature.
+
+00:01:59.580 --> 00:02:02.860
+Volume decreases, so work
+by the gas changes sign.
+
+00:02:03.100 --> 00:02:05.274
+The surroundings now supply the work.
+
+00:02:05.514 --> 00:02:10.065
+Our curves assume a slowly moving
+piston and a well defined gas pressure.
+
+00:02:10.425 --> 00:02:13.707
+Would they describe a sudden
+release into an empty chamber?
+
+00:02:14.207 --> 00:02:18.498
+A free expansion into a vacuum does
+no work against an outside pressure.

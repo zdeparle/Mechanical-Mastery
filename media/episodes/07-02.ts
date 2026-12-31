@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { inertiaCuts } from '../art/vibration-drive'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const motor={radius:10,mass:.2,rotor:20,torque:.08,drag:.02,duration:20}
 const small={...motor,radius:5}
@@ -6,6 +7,7 @@ const large={...motor,radius:20}
 const heavy={...motor,mass:.4}
 const optimum={...heavy,radius:7}
 const episode:Episode={
+  illustrations:inertiaCuts,
   id:'07-02',title:'Which pulley wins a short sprint?',poster:[0,.47],
   checks:[
     {set:motor,expect:{load:20,total:40,a:15,alpha:1500,force:3,speed:.3,energy:.018}},
@@ -31,7 +33,7 @@ const episode:Episode={
     {
       title:'The torque the belt takes back',
       description:'The motor supplies 0.08 N·m and drag consumes 0.02 N·m. The remaining 0.06 N·m must accelerate the rotating shaft and the translating head through the belt.',
-      shots:[diagram(0,motor,0,.55),machine(3,motor,.55,1)],
+      shots:[detail(0,'torques',motor),machine(3,motor,.55,1)],
       lines:[
         say('The motor supplies 0.08 N·m.', 'The motor supplies zero point zero eight newton meters.'),
         say('Drag takes 0.02, leaving 0.06 N·m.', 'Drag takes zero point zero two, leaving zero point zero six newton meters.'),
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'Why radius enters twice',
       description:'The linear acceleration equals pitch radius times angular acceleration. Multiplying the head force by that radius again gives a load torque equal to mass times radius squared times angular acceleration.',
-      shots:[machine(0,motor),diagram(2,motor,1,1)],
+      shots:[detail(0,'twice',motor),diagram(3,motor,1,1)],
       lines:[
         'For every unit of angular acceleration, a larger radius gives more head acceleration.',
         'So the force to achieve it grows with radius.',
@@ -55,7 +57,7 @@ const episode:Episode={
     {
       title:'Convert before dividing',
       description:'At 10 mm the moving mass contributes 20 kg·mm². The shaft contributes another 20 kg·mm². This is 0.000040 kg·m² in total, giving 1,500 rad/s² angular acceleration.',
-      shots:[diagram(0,motor,0,1),trace(3,1,motor),machine(4,motor,1,1)],
+      shots:[detail(0,'units',motor),trace(3,1,motor),machine(4,motor,1,1)],
       lines:[
         say('At 10 mm, the head adds 20 kilogram square millimeters.', 'At ten millimeters, the head adds twenty kilogram square millimeters.'),
         'The motor and pulley contribute the same amount again.',
@@ -81,7 +83,7 @@ const episode:Episode={
     {
       title:'A heavier tool',
       description:'Maximum acceleration occurs when reflected load inertia matches fixed shaft inertia. Doubling the head mass shifts the optimum radius from 10 mm to about 7.07 mm.',
-      shots:[trace(0,0,motor),sweep(2,'radius','a',10,7,heavy),machine(3,optimum)],
+      shots:[detail(0,'match',motor),sweep(2,'radius','a',10,7,heavy),machine(3,optimum)],
       lines:[
         'Look at the top of the curve. The two inertia contributions are equal there.',
         'Fit a heavier tool and the balance point moves.',

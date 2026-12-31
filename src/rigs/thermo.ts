@@ -1,5 +1,6 @@
 import { choiceIndex, gasConstant as R, ideal, positive, range, transitionGap } from './physics'
-import { control, eq, fmt, lerp, measurementRig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { control, eq, fmt, lerp, rig, metric, plot, level, pointSeries, preset, select, series, source } from './factory'
+import { cylinderDrawing, processDrawing, orderDrawing, cycleDrawing } from './thermo-process'
 import type { Point, Values } from './types'
 
 const text='https://openstax.org/books/university-physics-volume-2/pages/'
@@ -60,7 +61,9 @@ export function cylinder(v:Values,t=1) {
   const n=v.valve?p*V/(R*T):N
   return {V,T,p,n,gauge:transitionGap(p,positive(v.surroundings)*1000)}
 }
-const piston=measurementRig({
+const piston=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>cylinderDrawing(p,v,cylinder(v,t),cylinder(v,0),baseline&&cylinder(baseline,t)),
   id:'09-01',title:'What stays inside the cylinder?',
   question:'Push the piston out to twice the volume at the same temperature. Must pressure fall by half?',
   instruction:'Switch the boundary from “Sealed charge” to “Pressure regulator”. Compare absolute pressure and the amount of gas after the same piston travel.',
@@ -101,7 +104,10 @@ export function gasProcess(v:Values,t=1):Account {
   const W=v.process===0?N*R*T0*logarithm:v.process===1?N*R*T0*(ratio-1):-U
   return {V,T,p:ideal(N,T,V),W,Q:U+W,U}
 }
-const paths=measurementRig({
+const paths=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>processDrawing(p,v,gasProcess(v,t),t,
+    p.diagram?states(u=>gasProcess(v,u)):[],baseline&&gasProcess(baseline,t)),
   id:'09-02',title:'Three ways to move one piston',
   question:'The piston reaches the same volume on three runs. Which run cools the gas as it expands?',
   instruction:'Run all three processes to the same volume. Compare the final gas temperatures and work by the gas. Which run cools during expansion?',
@@ -158,7 +164,11 @@ function pathFeedback(v:Values,t:number,delta:number) {
   if(t===.5)return 'End of the first leg. '+(v.order?volumeLeg:thermalLeg)
   return (t<.5)!==Boolean(v.order)?thermalLeg:volumeLeg
 }
-const books=measurementRig({
+const books=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>orderDrawing(p,v,twoLeg(v,t),t,
+    p.diagram?states(u=>twoLeg(v,u)):[],p.diagram?states(u=>twoLeg({...v,order:1-v.order},u)):[],
+    baseline&&twoLeg(baseline,t)),
   id:'09-03',title:'Two paths to one piston stop',
   question:'Two runs end at the same pressure, volume and temperature. Did they need the same heat input?',
   instruction:'Try “Temperature first” and then “Volume first”. Compare work by the gas, heat input and change in stored energy at the end of both runs.',
@@ -210,7 +220,19 @@ export function pistonCycle(v:Values,t=1) {
   const toCold=loss*cooling-N*R*cold*Math.log(volumeLow)
   return {T,V,p:ideal(N,T,V),W,U,Q,store,fromHot,toCold,work,heatIn,heatOut,efficiency,ceiling,generated,peak:ideal(N,hot,V0)}
 }
-const cycle=measurementRig({
+function cyclePhase(t:number){
+  return t===0?'Starting state':t===1?'Back at the starting state':
+    t===.25?'End of heating':t===.5?'End of hot expansion':t===.75?'End of cooling':
+    ['Heating at fixed volume','Hot expansion','Cooling at fixed volume','Cold compression'][Math.floor(4*t)]
+}
+const cycle=rig({
+  assembly:true,
+  paint:(p,v,t,{baseline})=>{
+    const state={...v,recovery:v.recovery/100}
+    cycleDrawing(p,v,pistonCycle(state,t),t,p.diagram?states(u=>pistonCycle(state,u),120):[],cyclePhase(t),
+      -pistonCycle({...state,recovery:1},.25).store,
+      baseline&&pistonCycle({...baseline,recovery:baseline.recovery/100},t))
+  },
   id:'09-04',title:'Closing the engine loop',
   question:'Could the same piston loop deliver the same work with less heat from the burner?',
   instruction:'Raise heat recovery from 0% to 90%. Read the net work per cycle and heat supplied by the hot side. Which changes more?',
@@ -228,9 +250,7 @@ const cycle=measurementRig({
   solve:(v,t)=>{
     const state={...v,recovery:v.recovery/100}
     const z=pistonCycle(state,t),samples=states(u=>pistonCycle(state,u),120)
-    const phase=t===0?'Starting state':t===1?'Back at the starting state':
-      t===.25?'End of heating':t===.5?'End of hot expansion':t===.75?'End of cooling':
-      ['Heating at fixed volume','Hot expansion','Cooling at fixed volume','Cold compression'][Math.floor(4*t)]
+    const phase=cyclePhase(t)
     return {
       metrics:[metric('cycle','Net work per cycle','J',z.work,4),metric('heatIn','Heat from hot side per cycle','J',z.heatIn,4),metric('heatOut','Heat to cold side per cycle','J',z.heatOut,4),metric('efficiency','Cycle efficiency','%',z.efficiency*100,4),metric('ceiling','Carnot ceiling','%',z.ceiling*100,4),metric('entropy','Entropy generated per cycle','J/K',z.generated,6),metric('peak','Peak pressure','kPa',z.peak/1e3,3),
         ...readings(z,'Gas energy change'),metric('store','Store energy change','J',z.store,4),

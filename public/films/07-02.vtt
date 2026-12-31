@@ -1,0 +1,123 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.846
+The large pulley moves more belt per turn.
+
+00:00:03.086 --> 00:00:06.335
+Now give the motor a fixed torque
+for just twenty milliseconds.
+
+00:00:06.695 --> 00:00:09.887
+It has to accelerate the pulley
+and the printer head from rest.
+
+00:00:10.247 --> 00:00:16.617
+The head is 0.20 kg. Hold motor
+and pulley inertia at 20 kg·mm².
+
+00:00:16.977 --> 00:00:21.233
+Does the largest pulley still give us the
+fastest head at the end of that pulse?
+
+00:00:23.642 --> 00:00:26.996
+The motor supplies 0.08 N·m.
+
+00:00:27.236 --> 00:00:32.258
+Drag takes 0.02, leaving 0.06 N·m.
+
+00:00:32.618 --> 00:00:34.836
+Some of that torque accelerates the shaft.
+
+00:00:35.076 --> 00:00:38.656
+The rest appears as belt force
+acting through the pulley radius.
+
+00:00:39.016 --> 00:00:42.984
+What sets that force? The mass of
+the head times its acceleration.
+
+00:00:44.100 --> 00:00:49.681
+For every unit of angular acceleration, a
+larger radius gives more head acceleration.
+
+00:00:50.041 --> 00:00:52.763
+So the force to achieve
+it grows with radius.
+
+00:00:53.003 --> 00:00:55.595
+And that force acts
+through a longer lever arm.
+
+00:00:55.835 --> 00:01:01.039
+The motor feels the head as an extra
+rotational inertia, mass times radius squared.
+
+00:01:01.399 --> 00:01:05.504
+If the radius doubles, by what factor
+does this part of the inertia grow?
+
+00:01:07.933 --> 00:01:11.558
+At 10 mm, the head adds 20
+kilogram square millimeters.
+
+00:01:11.918 --> 00:01:14.727
+The motor and pulley contribute
+the same amount again.
+
+00:01:14.967 --> 00:01:18.019
+Divide the sum by a million
+to use meters throughout.
+
+00:01:18.259 --> 00:01:22.745
+Net torque over total
+inertia gives 1,500 rad/s².
+
+00:01:23.105 --> 00:01:28.068
+Multiply by radius in meters.
+The head gains 15 m/s².
+
+00:01:28.428 --> 00:01:33.117
+At 20 mm the head alone
+contributes 80 kg·mm².
+
+00:01:34.225 --> 00:01:37.118
+Doubling the radius
+quadruples the load inertia.
+
+00:01:37.358 --> 00:01:42.285
+The motor spins up too slowly to recover
+the advantage of a larger circumference.
+
+00:01:42.645 --> 00:01:45.746
+Halving the original radius
+wastes travel per turn.
+
+00:01:45.986 --> 00:01:49.476
+Both alternatives give just 12 m/s².
+
+00:01:49.836 --> 00:01:51.717
+The middle pulley wins this sprint.
+
+00:01:51.957 --> 00:01:59.239
+Over 20 ms, compare 0.24 m/s
+with the winner’s 0.30 m/s.
+
+00:02:00.350 --> 00:02:04.822
+Look at the top of the curve. The two
+inertia contributions are equal there.
+
+00:02:05.182 --> 00:02:07.652
+Fit a heavier tool and
+the balance point moves.
+
+00:02:07.892 --> 00:02:11.209
+For twice the mass, try a
+radius near seven millimeters.
+
+00:02:11.449 --> 00:02:14.187
+Our comparison kept the
+shaft inertia fixed.
+
+00:02:14.427 --> 00:02:19.426
+A real swap changes the pulley’s own
+inertia. Recalculate that contribution too.

@@ -1,10 +1,12 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { orderCuts } from '../art/film-cylinder'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const heatFirst={order:0,temperature:450,ratio:1.5}
 const moveFirst={...heatFirst,order:1}
 const flat={...heatFirst,temperature:300}
 const compress={...heatFirst,ratio:.8}
 const episode:Episode={
+  illustrations:orderCuts,
   id:'09-03',title:'The price of moving the piston first',poster:[1,.65],
   checks:[
     {set:heatFirst,t:.5,expect:{pressure:155.8961741,work:0,heat:155.8961741,stored:155.8961741}},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'Heating against a stop',
       description:'At fixed volume the gas heats from 300 to 450 K. The pressure rises but the piston stays still. The internal energy change is nCᵥΔT with Cᵥ = 2.5R.',
-      shots:[machine(0,heatFirst,0,.5),trace(2,0,heatFirst,false,[0]),diagram(4,heatFirst,.5,.5)],
+      shots:[detail(0,'fixedVolume',heatFirst),trace(2,0,heatFirst,false,[0]),diagram(4,heatFirst,.5,.5)],
       lines:[
         'Hold the piston against a stop while we heat the gas.',
         'The pressure rises. The piston goes nowhere.',
@@ -45,7 +47,7 @@ const episode:Episode={
     {
       title:'An expansion at the higher temperature',
       description:'The piston now moves slowly at 450 K. Its volume grows by a factor of 1.5. Isothermal work is nRT ln 1.5, or 75.85 J, and requires the same heat input on this leg.',
-      shots:[machine(0,heatFirst,.5,1),trace(2,1,heatFirst),diagram(4,heatFirst,1,1)],
+      shots:[machine(0,heatFirst,.5,1),detail(2,'replaceWork',heatFirst),diagram(4,heatFirst,1,1)],
       lines:[
         say('Keep the temperature at 450 kelvin while the volume grows by half.', 'Keep the temperature at four hundred and fifty kelvin while the volume grows by half.'),
         'For an ideal gas, internal energy depends only on temperature at fixed amount.',
@@ -68,7 +70,7 @@ const episode:Episode={
     {
       title:'Move while the gas is cooler',
       description:'Expanding at 300 K instead gives 50.57 J of work. Heating at fixed volume still adds 155.90 J of internal energy. The second route needs 206.46 J of heat in total.',
-      shots:[machine(0,moveFirst,0,.5),trace(2,0,moveFirst),machine(3,moveFirst,.5,1),pair(4,'heat','Heat first',heatFirst,'Move first',moveFirst,'diagram')],
+      shots:[machine(0,moveFirst,0,.5),detail(1,'compare',moveFirst),machine(3,moveFirst,.5,1),pair(4,'heat','Heat first',heatFirst,'Move first',moveFirst,'diagram')],
       lines:[
         'Swap the order. Move the piston while the gas is cooler.',
         'At each volume, the lower temperature gives lower pressure.',
@@ -81,7 +83,7 @@ const episode:Episode={
     {
       title:'When the advantage changes sides',
       description:'If the volume ratio falls below one, the piston compresses the gas. Moving it at the hotter temperature requires more work input. At unity ratio the order has no effect.',
-      shots:[trace(0,0,compress),machine(2,compress,.5,1),trace(4,1,compress)],
+      shots:[detail(0,'reverse',compress),machine(2,compress,.5,1),trace(4,1,compress)],
       lines:[
         'Try ending at a smaller volume.',
         'Higher pressure now means the surroundings do more work on the gas.',

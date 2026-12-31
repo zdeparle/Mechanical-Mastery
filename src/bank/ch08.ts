@@ -38,7 +38,7 @@ const gearbox=book('https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html',pa
     'Separate the measurements set by the mesh from those set by power flow.',
     'At fixed ratio and input speed, lower delivered power means less output torque.',
     'Each revolution still advances the same teeth. With fixed input power and output speed, a larger share of the power becomes loss and less torque reaches the load.'), ()=>many(
-    'A technician inserts one external idler between a motor pinion and an output gear. Both end gears, input speed and input torque stay fixed. Each mesh passes 95% of its incoming power. Which changes follow?',
+    'A motor pinion drives an output gear directly. A technician moves the shafts apart so only an external idler connects them. The end gears keep their tooth counts. Input speed and torque stay the same. Each mesh passes 95% of its incoming power. Which changes follow?',
     ['The output reverses relative to its old direction.','The output torque magnitude falls.'],
     [['The output speed magnitude falls by 5%.','Power loss enters torque at a fixed kinematic speed ratio. Tooth counts still determine speed.','loss-speed'],
      ['The idler tooth count now sets the overall ratio.','Its tooth count appears once above and once below the line when the two ratios are multiplied.','idler'],

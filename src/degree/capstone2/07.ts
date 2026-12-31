@@ -47,13 +47,25 @@ export default withDrive({
   practice:[
     discrete(num('A rehearsal covers 36 passes with nine independent reference locations recorded per pass. How many coordinate comparisons should the export contain?','Expected comparisons','',324,0,'Count each location within each pass.',[
       t('36 × 9 = 324 comparisons.')],'A count alone cannot confirm that the right positions were included.'),{count:['comparison','comparisons','record','records']}),
-    num('A duration measurement has a total error bound of 0.04 s. What is the largest measured time that demonstrates conformity to an 18 s upper limit?','Guarded threshold','s',17.96,.0001,'Reserve the comparison bound inside the limit.',[
-      t('18 − 0.04 = 17.96 s.')],'The total bound already includes both endpoint errors.'),
+    {
+      ...num('A duration measurement has a total error bound of 0.04 s. What is the largest measured time that demonstrates conformity to an 18 s upper limit?','Guarded threshold','s',17.96,0,'Reserve the comparison bound inside the limit.',[
+        t('18 − 0.04 = 17.96 s.')],'The total bound already includes both endpoint errors.'),
+      context:'specified limit',limitFeedback:{
+        below:'This measurement would pass with room to spare. Find the largest reading whose upper bound still passes.',
+        above:'Adding the measurement bound puts a possible duration above 18 s. This reading cannot establish a pass.',
+      },
+    },
     decide('A reference check fails after a block of evaluations. The failure time within the block is unknown. Which response preserves the strongest defensible record?',[
       ['Retain the passing results and repeat the failed checks.','The suspected drift applies regardless of outcome.'],['Hold comparisons since the last good check for review.','This preserves raw evidence without relying on an unverified reference.'],['Classify the entire block as defective products.','Reference failure alone does not prove a product failure.']],1,'Identify the last time the measurement chain was supported.',[
       t('Reestablish the reference and repeat the affected comparisons under a documented recovery plan.')],'Independent unaffected records can remain usable.'),
-    num('The sheet rise limit is 2 K. Allow 0.12 K comparison error and 0.15 K additional missed-peak allowance. Find the largest measured rise that establishes compliance by addition.','Guarded rise','ΔK',1.73,.0001,'Treat the two bounds as distinct.',[
-      t('2 − 0.12 − 0.15 = 1.73 K.')],'Confirm the peak allowance applies across the whole field.')
+    {
+      ...num('The sheet rise limit is 2 K. Allow 0.12 K comparison error and 0.15 K additional missed-peak allowance. Find the largest measured rise that establishes compliance by addition.','Guarded rise','ΔK',1.73,0,'Treat the two bounds as distinct.',[
+        t('2 − 0.12 − 0.15 = 1.73 K.')],'Confirm the peak allowance applies across the whole field.'),
+      context:'specified limit',limitFeedback:{
+        below:'Both additions still leave room below 2 K. Find the reading that uses all of the allowance.',
+        above:'The reading and both allowances together permit a rise above 2 K. That leaves compliance unproven.',
+      },
+    }
   ],
   assignment:assignment('Decide whether to start the campaign','The B2 rehearsal recovers all 36 job IDs but only 318 of 324 expected reference readings. One camera clock restarts mid-block with no shared marker after the restart. Position references have independent clocks. A known repeated-row fault is rejected correctly. The new calibration was fitted on the nominal evaluation chart.',
     ['Give a decision by affected claim and distinguish data loss from a demonstrated product failure.','Calculate the missing fraction and specify an automatic completeness check.','Write recovery conditions for timing and registration.'],[

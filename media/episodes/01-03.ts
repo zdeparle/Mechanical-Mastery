@@ -1,9 +1,11 @@
-import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
+import { returnStroke } from '../art/returnStroke'
+import { ask, detail, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
 const route={reverse:3,out:1,back:.5,seconds:5}
 const home={...route,reverse:2,seconds:6}
 const beyond={...home,back:1}
 const episode:Episode={
+  illustrations:returnStroke,
   id:'01-03',title:'The returning tray',poster:[0,.5],
   checks:[
     {set:route,t:.4,expect:{x:2,distance:2,velocity:1}},
@@ -29,7 +31,7 @@ const episode:Episode={
     {
       title:'The return trip',
       description:'The tray travels three meters right and one meter left. The position returns to 2 m. The path counter continues upward to 4 m because every part of the route adds to distance.',
-      shots:[machine(0,route,.6,1),diagram(2,route,1,1),trace(4,0,route)],
+      shots:[machine(0,route,.6,1),detail(2,'twoPasses',route),trace(5,0,route)],
       lines:[
         'Here it comes, moving left.',
         {text:'Stop there. The index is back over the same mark.',pause:.69},
@@ -43,7 +45,7 @@ const episode:Episode={
     {
       title:'Give the return a sign',
       description:'Rightward motion is positive. Speed is 1 m/s for three seconds and 0.5 m/s for two seconds on the return. The signed velocity jumps from +1 to −0.5 m/s at the idealized reversal.',
-      shots:[diagram(0,route,0,.6),trace(2,1,route),diagram(4,route,.6,1)],
+      shots:[diagram(0,route,0,.6),detail(2,'signedAreas',route),diagram(5,route,.6,1)],
       lines:[
         'Take right as positive and start at zero.',
         say('The tray travels at 1 m/s for 3 s.', 'The tray travels at one meter per second for three seconds.'),
@@ -56,7 +58,7 @@ const episode:Episode={
     {
       title:'Two averages',
       description:'Signed displacement is 3 m minus 1 m. Path length is 3 m plus 1 m. Dividing each by the full five seconds gives a mean velocity of +0.40 m/s and mean speed of 0.80 m/s.',
-      shots:[trace(0,0,route),machine(3,route,1,1)],
+      shots:[detail(0,'twoAverages',route),detail(2,'meanRates',route),machine(5,route,1,1)],
       lines:[
         'For displacement, add the signed changes.',
         'For distance, add the lengths of the two legs.',
@@ -81,7 +83,7 @@ const episode:Episode={
     {
       title:'Past zero',
       description:'The six-second trip ends at the origin with four meters on the distance counter. A faster return carries the tray two meters to the left of where it started.',
-      shots:[machine(0,home,1/3,1),pair(2,'x','Return 0.50 m/s',home,'Return 1.00 m/s',beyond),trace(4,1,beyond)],
+      shots:[machine(0,home,1/3,1),pair(2,'x','Return 0.50 m/s',home,'Return 1.00 m/s',beyond),detail(4,'reversal',beyond)],
       lines:[
         'The two displacements cancel. Average velocity is zero.',
         say('The bearings still carried the tray through 4 m of travel.', 'The bearings still carried the tray through four meters of travel.'),

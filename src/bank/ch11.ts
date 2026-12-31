@@ -695,7 +695,7 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
     'Compare the two ratios P/G and C/G.',
     'Only P and G set the final rise. Only C and G set the time constant. Increasing G reduces both quantities, while P and C affect separate readings.',
     {assumptions:'Uniform body, steady power before cutoff and fixed air temperature. Properties stay constant in each run.'}), ()=>match(
-    'A sensor starts at 60 °C in a 20 °C bath. Match the remaining fraction of its initial temperature excess to the absolute reading on the display.',
+    'A sensor starts at 60 °C in a 20 °C bath. Match the remaining fraction of its initial temperature excess to the display reading in °C.',
     [['All of the original excess','60 °C'],['Half of the original excess','40 °C'],['One quarter of the original excess','30 °C']],
     'Apply the fraction to the initial temperature difference. Then restore the bath temperature.',
     'The initial excess is 40 K.',

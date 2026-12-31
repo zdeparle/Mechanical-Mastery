@@ -1,0 +1,132 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.450
+The gearbox gives us the speed we want.
+The output turns the wrong way.
+
+00:00:04.810 --> 00:00:08.180
+We have room to move the shafts
+apart and slip in one more gear.
+
+00:00:08.540 --> 00:00:10.774
+Will the extra gear fix the direction?
+
+00:00:11.274 --> 00:00:13.848
+And if it does,
+what happens to speed and torque?
+
+00:00:16.267 --> 00:00:18.665
+Count teeth as they
+pass the contact point.
+
+00:00:18.905 --> 00:00:22.524
+Each tooth of the driver advances
+the next gear by one tooth.
+
+00:00:22.884 --> 00:00:26.413
+Our driver has 18 teeth.
+The output has 54.
+
+00:00:26.653 --> 00:00:29.598
+Three turns at the input
+give one turn at the output.
+
+00:00:29.838 --> 00:00:34.482
+At 1,200 rpm in, we get 400 rpm out.
+
+00:00:34.842 --> 00:00:37.183
+The minus sign records the reversal.
+
+00:00:38.183 --> 00:00:41.949
+Add the idler. The direct
+reversal becomes two reversals.
+
+00:00:42.189 --> 00:00:44.315
+The output now turns with the input.
+
+00:00:44.555 --> 00:00:47.759
+In the first ratio, divide
+by the idler tooth count.
+
+00:00:47.999 --> 00:00:50.899
+In the next, multiply
+by that very same count.
+
+00:00:51.139 --> 00:00:54.218
+It cancels. We keep the
+three to one reduction.
+
+00:00:54.458 --> 00:00:58.778
+The geometry still matters. If shafts
+stay in place, the idler has to fit.
+
+00:00:59.138 --> 00:01:03.399
+A different tooth count can move the
+contact even when the ratio stays put.
+
+00:01:04.517 --> 00:01:07.328
+For a moment give every
+mesh perfect efficiency.
+
+00:01:07.568 --> 00:01:11.344
+Power is torque times angular
+speed in radians per second.
+
+00:01:11.704 --> 00:01:15.356
+With no losses, the slower shaft
+must deliver the same power.
+
+00:01:15.716 --> 00:01:18.031
+The input supplies 4 N·m.
+
+00:01:18.271 --> 00:01:21.113
+What torque can the output
+deliver at a third of the speed?
+
+00:01:23.517 --> 00:01:26.165
+The ideal answer is 12 N·m.
+
+00:01:26.405 --> 00:01:31.307
+Restore the losses. Multiply by the
+fraction of power that survives each mesh.
+
+00:01:31.667 --> 00:01:34.118
+The first mesh leaves 96%.
+
+00:01:34.358 --> 00:01:38.132
+After two meshes, 92.16% gets through.
+
+00:01:38.492 --> 00:01:41.748
+That gives about 11.06 N·m.
+
+00:01:41.988 --> 00:01:46.964
+Compare a direct mesh.
+That version delivers 11.52 N·m.
+
+00:01:47.324 --> 00:01:53.900
+At 96% efficiency per mesh, adding the
+idler increases total loss by about 19 W.
+
+00:01:55.017 --> 00:01:59.156
+Exchange the driver and output gears.
+More speed now costs us torque.
+
+00:01:59.516 --> 00:02:02.778
+One detail matters if you try
+this with a different train.
+
+00:02:03.138 --> 00:02:08.488
+Return to the original driver with its idler.
+The same gear makes both middle contacts.
+
+00:02:08.848 --> 00:02:11.640
+What if two different gears
+shared that middle shaft?
+
+00:02:12.140 --> 00:02:14.935
+Write both ratios before
+you cancel anything.
+
+00:02:15.175 --> 00:02:19.271
+Different tooth counts on the intermediate
+shaft would leave an extra factor.

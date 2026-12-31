@@ -51,8 +51,14 @@ export default withDrive({
     decide('A structural report supplies only the maximum displacement magnitude. What is still needed to assess recorded X error?',[
       ['Material yield strength and the peak bending stress.','Elastic stress capacity does not map motion to a coordinate.'],['Total supported mass and its distribution on the frame.','Mass cannot resolve local relative displacement.'],['Relative motion and rotation mapped to the read point.','Use lever arms and optical sensitivity to map translation and rotation to the observed X coordinate.']],2,'Identify the two ends of the coordinate loop.',[
       t('Common translation and perpendicular motion can have very different effects on the image.')],'Check whether the reported maximum is even at the optical point.'),
-    num('The structural allowance is 20 µm. Bounds for direct X, angular and mapped height errors are 9, 6 and 2 µm. Find the remaining worst-case allowance.','Unused allowance','μm',3,.001,'Allow the three errors to align.',[
-      t('The combined bound is 17 µm and the remaining allowance is 3 µm.')],'Use the same coordinate for all terms.')
+    {
+      ...num('The structural allowance is 20 µm. Bounds for direct X, angular and mapped height errors are 9, 6 and 2 µm. Find the remaining worst-case allowance.','Unused allowance','μm',3,0,'Allow the three errors to align.',[
+        t('The combined bound is 17 µm and the remaining allowance is 3 µm.')],'Use the same coordinate for all terms.'),
+      context:'length limit',limitFeedback:{
+        below:'The three known bounds and this allowance still leave part of the budget unused.',
+        above:'The three error bounds plus this amount exceed 20 µm when all effects align.',
+      },
+    }
   ],
   assignment:assignment('Review a proposed bridge section','Use a simple span of 0.60 m, central load 20 N and EI = 3,000 N·m². Across the field |k| ≤ 0.20. A 100 mm offset sees a 90 µrad rotation bound. Direct X error is bounded by 7 µm. Keep all three effects within 20 µm.',
     ['Derive the governing sum and test the proposed section.','Find the maximum offset that works without a stiffness change.','Compare it with the stiffness needed at the original offset. Specify a measurement that distinguishes these mechanisms.'],[

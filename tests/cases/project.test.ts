@@ -133,3 +133,51 @@ test('the design log finds isolated forecasts and keeps the text saved at reveal
   assert.ok(!records.includes('Later change'))
   assert.deepEqual(logRows(fake({[key]:{text:''},[draft]:'Late draft'})).flatMap(w=>w.forecasts),[])
 })
+
+test('a counterexample can defeat a requirement before every field is known',()=>{
+  const base:Evidence={...noEvidence,source:'B1 short field',condition:'First replay',claim:'failed',
+    reason:'One required check failed.',next:'Keep the trace, then retest with a new identifier.'}
+  const examples:[RequirementId,Partial<Evidence>,RegExp][]=[
+    ['R1',{value:'80 µm',coverage:'no'},/incomplete/],
+    ['R1',{coverage:'no'},/incomplete/],
+    ['R1',{value:'101 µm'},/X pitch/],
+    ['R1',{second:'0.101',coverage:'yes'},/Y pitch/],
+    ['R4',{value:'19 s',bound:'200 ms'},/Parking took at least 18.8 s/],
+    ['R4',{second:'18.21',bound:'.2'},/verification took at least 18.01 s/],
+    ['R5',{value:'2.5 ΔK',bound:'0.18 Δ°F'},/at least 2.4 K/]
+  ]
+  for(const [id,patch,detail] of examples){
+    const row={...base,...patch}
+    const comparison=compare(id,row)
+    assert.equal(comparison.kind,'outside')
+    assert.match(comparison.detail,detail)
+    assert.equal(comparison.high,undefined)
+    assert.equal(comparison.margin,undefined)
+    assert.equal(checkClaim(id,row),'')
+    assert.ok(checkClaim(id,{...row,claim:'supported'}))
+    assert.ok(checkClaim(id,{...row,claim:'open'}))
+    const saved=exportNotebook(fake({[evidenceKey('B1',id)]:row}))
+    assert.match(saved,detail)
+    assert.match(saved,/No entry/)
+    assert.doesNotMatch(saved,/Guarded margin|Unresolved ·/)
+  }
+})
+
+test('missing data never count as a zero bound or as a pass',()=>{
+  const incomplete:[RequirementId,Partial<Evidence>][]=[
+    ['R1',{value:'0.100',coverage:'yes'}],['R1',{second:'99 µm'}],
+    ['R4',{value:'18.2',bound:'0.2'}],['R4',{second:'18.3'}],
+    ['R4',{value:'19',second:'20',bound:'.1',coverage:'yes'}],
+    ['R4',{value:'18.2',second:'18.3',coverage:'yes',extra:'19'}],
+    ['R5',{value:'2.1',bound:'.1'}],['R5',{value:'2.1',extra:'0'}],['R5',{value:'1',bound:'0'}],
+  ]
+  for(const [id,patch] of incomplete){
+    const row={...noEvidence,...patch}
+    assert.equal(compare(id,row).kind,'empty',id)
+  }
+  for(const [id,patch] of [
+    ['R1',{second:'5 s',coverage:'no'}],
+    ['R4',{second:'19',bound:'−1'}],
+    ['R5',{value:'2.5',bound:'1 mm'}]
+  ] as const)assert.equal(compare(id,{...noEvidence,...patch}).kind,'invalid')
+})

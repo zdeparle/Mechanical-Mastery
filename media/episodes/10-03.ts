@@ -1,4 +1,5 @@
-import { ask, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
+import { pipeCuts } from '../art/film-fluid'
+import { ask, detail, diagram, machine, pair, say, sweep, trace, type Episode } from '../storyboard'
 
 const pipe={flow:12,bore:12,length:6,lift:2,roughness:15,fittings:3}
 const stopped={...pipe,flow:0}
@@ -6,6 +7,7 @@ const broad={...pipe,bore:16}
 const fast={...pipe,flow:18}
 const longer={...pipe,length:12}
 const episode:Episode={
+  illustrations:pipeCuts,
   id:'10-03',title:'Can the pump reach the upper tank?',poster:[0,.52],
   checks:[
     {set:stopped,expect:{head:2,major:0,minor:0,power:0}},
@@ -30,7 +32,7 @@ const episode:Episode={
     {
       title:'Choose the two surfaces',
       description:'Both free surfaces see the same room pressure. Speeds at the surfaces are negligible. Mechanical energy per unit weight changes by the elevation rise plus losses in the connecting pipe.',
-      shots:[diagram(0,stopped,1,1),machine(3,pipe,0,1)],
+      shots:[detail(0,'surfaces',stopped),machine(3,pipe,0,1)],
       lines:[
         'Choose the two free surfaces as the ends of our energy balance.',
         'The pressure terms cancel. Both tanks vent to the same room.',
@@ -42,7 +44,7 @@ const episode:Episode={
     {
       title:'The cost of moving water',
       description:'At 12 L/min in a 12 mm bore, mean water velocity is 1.768 m/s. With kinematic viscosity 10⁻⁶ m²/s the Reynolds number is about 21,221. A roughness of 15 µm gives a Darcy factor near 0.0281.',
-      shots:[machine(0,pipe),diagram(2,pipe,1,1),trace(4,0,pipe,false,[1,2])],
+      shots:[machine(0,pipe),detail(2,'wall',pipe)],
       lines:[
         say('Ask for 12 liters per minute through a 12 mm bore.', 'Ask for twelve liters per minute through a twelve millimeter bore.'),
         say('Flow divided by area gives a speed near 1.77 m/s.', 'Flow divided by area gives a speed near one point seven seven meters per second.'),
@@ -57,7 +59,7 @@ const episode:Episode={
     {
       title:'Build up the required head',
       description:'Velocity head is speed squared over twice gravity. Straight-pipe loss is that head times the Darcy factor times length over diameter. Fittings add three velocity heads in this example.',
-      shots:[diagram(0,pipe,1,1),trace(2,0,pipe,false,[1,2,3]),machine(4,pipe,1,1)],
+      shots:[machine(0,pipe,1,1),detail(1,'losses',pipe)],
       lines:[
         'Divide speed squared by twice gravity to get velocity head.',
         'The pipe consumes that head times the friction factor times length over diameter.',
@@ -69,7 +71,7 @@ const episode:Episode={
     {
       title:'An extra four millimeters of bore',
       description:'Total head is 4.719 m. Multiplying by the weight of water delivered per second gives 9.26 W of hydraulic power. A 16 mm bore reduces head to 2.702 m at the same flow.',
-      shots:[trace(0,0,pipe),sweep(3,'bore','head',12,16,pipe),pair(4,'power','Narrow pipe',pipe,'Wider pipe',broad)],
+      shots:[detail(0,'power',pipe),sweep(3,'bore','head',12,16,pipe),pair(4,'power','Narrow pipe',pipe,'Wider pipe',broad)],
       lines:[
         say('The pump needs about 4.72 m of head.', 'The pump needs about four point seven two meters of head.'),
         'Multiply by the weight of water delivered each second.',

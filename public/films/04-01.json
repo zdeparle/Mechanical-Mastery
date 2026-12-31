@@ -1,0 +1,271 @@
+{
+  "id": "04-01",
+  "title": "Where the pull acts",
+  "version": "ad4a494f324eda47",
+  "asset": "04-01-ad4a494f324eda47.mp4",
+  "duration": 137.375,
+  "poster": "/films/04-01.webp",
+  "captions": "/films/04-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The same spring scale",
+      "description": "A socket holds the left end of a wrench still. A pull of 100 N at the other end points first straight up and then 30° above the handle. Its magnitude and attachment point stay fixed."
+    },
+    {
+      "time": 19.375,
+      "title": "Aim through the socket",
+      "description": "As the pull rotates into line with the handle, its infinite line of action crosses the socket center. The turning moment then falls to zero while the horizontal force stays at 100 N."
+    },
+    {
+      "time": 34.917,
+      "title": "Resolve the pull",
+      "description": "A right triangle resolves the 100 N pull into a component along the handle and a 50 N component perpendicular to it. A curved arrow shows positive rotation counterclockwise around the socket."
+    },
+    {
+      "time": 56.583,
+      "title": "The shortest arm",
+      "description": "The full force line extends behind the grip. The perpendicular dropped from the socket meets that line 0.15 m from the socket. Using this distance with the full 100 N gives the same 15 N·m."
+    },
+    {
+      "time": 77,
+      "title": "Pull back toward the socket",
+      "description": "The hook stays 0.30 m to the right of the socket. The 100 N pull now points up and to the left, 150° counterclockwise from the handle."
+    },
+    {
+      "time": 90.542,
+      "title": "Two settings that work",
+      "description": "Two diagrams show the same positive moment. Moving below the handle makes the moment negative. The plot crosses zero when the pull passes through the socket."
+    },
+    {
+      "time": 106.583,
+      "title": "Cancel the moment",
+      "description": "Two equal and opposite parallel forces, offset by 0.30 m, create a clockwise couple of 15 N·m. It cancels the pull moment. The socket still has to balance the net force."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.678,
+      "text": "The socket holds this wrench still. Pull straight up at the hole."
+    },
+    {
+      "start": 4.038,
+      "end": 7.639,
+      "text": "With 100 N, you get 30 N·m of turning effect."
+    },
+    {
+      "start": 7.999,
+      "end": 10.785,
+      "text": "That turning effect about a point is called a moment."
+    },
+    {
+      "start": 11.025,
+      "end": 13.709,
+      "text": "Keep the same tension, and lower the line of pull."
+    },
+    {
+      "start": 13.949,
+      "end": 17.316,
+      "text": "At 30°, how much of the original moment remains?"
+    },
+    {
+      "start": 19.725,
+      "end": 21.451,
+      "text": "Take that change all the way."
+    },
+    {
+      "start": 21.691,
+      "end": 25.375,
+      "text": "Aim along the handle and trace the force line backward through the socket."
+    },
+    {
+      "start": 25.735,
+      "end": 28.017,
+      "text": "You could pull hard enough to stretch the handle."
+    },
+    {
+      "start": 28.327,
+      "end": 31.047,
+      "text": "Yet the turning effect about the socket is zero."
+    },
+    {
+      "start": 31.287,
+      "end": 34.289,
+      "text": "The direction has to enter the calculation somewhere."
+    },
+    {
+      "start": 35.267,
+      "end": 36.974,
+      "text": "Come back to 30°."
+    },
+    {
+      "start": 37.214,
+      "end": 40.731,
+      "text": "Split the force into one part along the wrench and one across it."
+    },
+    {
+      "start": 41.091,
+      "end": 43.678,
+      "text": "Only the part across the wrench gives a moment here."
+    },
+    {
+      "start": 43.918,
+      "end": 47.995,
+      "text": "Its size is 100 N times the sine of 30°."
+    },
+    {
+      "start": 48.355,
+      "end": 51.749,
+      "text": "That gives 50 N upward on a 0.30 m handle."
+    },
+    {
+      "start": 52.109,
+      "end": 55.839,
+      "text": "The product is positive 15 N·m, counterclockwise."
+    },
+    {
+      "start": 56.933,
+      "end": 59.788,
+      "text": "Here’s a useful check when you can see the line of pull."
+    },
+    {
+      "start": 60.028,
+      "end": 61.927,
+      "text": "Extend that line past the hand."
+    },
+    {
+      "start": 62.167,
+      "end": 64.504,
+      "text": "From the socket, draw the shortest path to it."
+    },
+    {
+      "start": 64.994,
+      "end": 69.035,
+      "text": "This perpendicular distance is the moment arm, 0.15 m."
+    },
+    {
+      "start": 69.395,
+      "end": 72.883,
+      "text": "Because the arm already accounts for the angle, use the full force."
+    },
+    {
+      "start": 73.243,
+      "end": 76.377,
+      "text": "Using half the force again would count the angle twice."
+    },
+    {
+      "start": 77.35,
+      "end": 78.731,
+      "text": "Keep the hook in that hole."
+    },
+    {
+      "start": 78.971,
+      "end": 82.902,
+      "text": "Swing the pull over to 150°, measured from the right."
+    },
+    {
+      "start": 83.262,
+      "end": 85.704,
+      "text": "The horizontal component has reversed."
+    },
+    {
+      "start": 85.944,
+      "end": 88.489,
+      "text": "What happens to the sign and size of the moment?"
+    },
+    {
+      "start": 90.892,
+      "end": 93.09,
+      "text": "The vertical component still points up."
+    },
+    {
+      "start": 93.33,
+      "end": 96.397,
+      "text": "Both settings give positive 15 N·m."
+    },
+    {
+      "start": 96.637,
+      "end": 99.511,
+      "text": "An inverse problem can have two valid angles."
+    },
+    {
+      "start": 99.751,
+      "end": 102.957,
+      "text": "To reverse the turning direction, put the pull below the handle."
+    },
+    {
+      "start": 103.317,
+      "end": 105.922,
+      "text": "That portion of the curve lies below zero."
+    },
+    {
+      "start": 106.933,
+      "end": 111.532,
+      "text": "Now apply a pair of equal and opposite forces on separate parallel lines."
+    },
+    {
+      "start": 111.892,
+      "end": 115.097,
+      "text": "They cancel as forces, but both turn the wrench clockwise."
+    },
+    {
+      "start": 115.457,
+      "end": 116.741,
+      "text": "That pair is a couple."
+    },
+    {
+      "start": 117.381,
+      "end": 121.938,
+      "text": "A couple of minus 15 N·m cancels our original turning effect."
+    },
+    {
+      "start": 122.298,
+      "end": 126.686,
+      "text": "The hand still pulls. What force must the socket supply to hold the wrench?"
+    },
+    {
+      "start": 127.186,
+      "end": 133.406,
+      "text": "At O, the socket pushes back with 100 N. The two force lines are 0.15 m apart."
+    },
+    {
+      "start": 133.766,
+      "end": 136.732,
+      "text": "Moment balance and force balance are separate checks."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "04-01-predict-1",
+      "time": 18.755,
+      "resume": 19.375,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "What fraction of the straight-up turning effect survives at 30°?",
+      "preset": {
+        "force": 100,
+        "angle": 30,
+        "length": 0.3,
+        "couple": 0
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "04-01-calculate-5",
+      "time": 89.922,
+      "resume": 90.542,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "What signed moment does the 150° pull produce about the left socket?",
+      "preset": {
+        "force": 100,
+        "angle": 150,
+        "length": 0.3,
+        "couple": 0
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

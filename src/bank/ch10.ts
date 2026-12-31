@@ -68,7 +68,7 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
   debug:({pick})=>{
     const length=pick(4,6,8), angle=pick(30,45,60), drop=length*Math.sin(angle*Math.PI/180)
     return calc(
-      `A line full of still water descends ${length} m along a slope ${angle}° below horizontal. A worksheet uses pipe length as pressure head. Find the actual pressure rise.`,
+      `A pipe full of still water is ${length} m long. It runs ${angle}° below horizontal. A worksheet uses pipe length as pressure head. Find the actual pressure rise.`,
       'kPa',pressure(1000,g,drop)/1000,[
         [g*length,'The sloped pipe length exceeds the vertical drop. Project onto the gravity direction.','projection'],
         [length*Math.sin(angle*Math.PI/180),'This is vertical head in meters. Multiply by weight per volume to get pressure.','unit']],

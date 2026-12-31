@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.044
+Stand a longer piece of
+our camera rail upright.
+
+00:00:03.284 --> 00:00:06.949
+Press straight down through the center.
+Both ends can turn on pins.
+
+00:00:07.309 --> 00:00:10.737
+The outline shows a way this
+slender mast could bow sideways.
+
+00:00:11.097 --> 00:00:13.910
+Remember how much a quarter
+turn helped the camera?
+
+00:00:14.410 --> 00:00:17.617
+Would turning this mast about its
+length raise the buckling load?
+
+00:00:20.058 --> 00:00:22.924
+The camera bent the rail
+in one particular plane.
+
+00:00:23.164 --> 00:00:26.108
+An unbraced mast has
+another direction available.
+
+00:00:26.348 --> 00:00:29.213
+Turn the section and its
+weak direction turns with it.
+
+00:00:29.453 --> 00:00:34.602
+The smaller second moment
+stays near 3,333 mm⁴.
+
+00:00:34.962 --> 00:00:40.314
+Both orientations reach the
+same threshold, about 1.64 kN.
+
+00:00:40.674 --> 00:00:46.111
+Both pieces are 2 m long. Their
+steel has a modulus of 200 GPa.
+
+00:00:47.225 --> 00:00:50.119
+Imagine a small sideways
+bow between the pins.
+
+00:00:50.359 --> 00:00:54.094
+The compressive load now acts at a
+distance from the bent centerline.
+
+00:00:54.454 --> 00:00:58.782
+That extra moment tends to increase
+the bow. Elastic bending resists it.
+
+00:00:59.142 --> 00:01:02.153
+For the first pinned mode,
+the shape is half a sine wave.
+
+00:01:02.393 --> 00:01:05.427
+Balancing those moments
+gives Euler’s critical load.
+
+00:01:05.667 --> 00:01:09.635
+It scales with the weaker bending
+stiffness divided by length squared.
+
+00:01:09.995 --> 00:01:13.635
+For the pinned case, multiply
+that ratio by the square of pi.
+
+00:01:13.995 --> 00:01:18.643
+You can check its dimensions. Bending
+stiffness is force times length squared.
+
+00:01:19.767 --> 00:01:23.257
+Keep the same 400 mm² of solid area.
+
+00:01:23.617 --> 00:01:25.606
+Add depth and the width has to shrink.
+
+00:01:25.846 --> 00:01:29.541
+Follow the lower of the two
+stiffnesses as the proportions change.
+
+00:01:29.901 --> 00:01:32.485
+They meet at a square, 20 mm on each side.
+
+00:01:32.725 --> 00:01:36.500
+The two-pin threshold is now 6.58 kN.
+
+00:01:37.600 --> 00:01:40.246
+Keep the square and
+change the end restraints.
+
+00:01:40.486 --> 00:01:43.528
+Clamp the base and leave the
+top free to move sideways.
+
+00:01:43.768 --> 00:01:47.000
+For this ideal cantilever
+the effective length doubles.
+
+00:01:47.240 --> 00:01:50.402
+What fraction of the original
+critical load remains?
+
+00:01:52.808 --> 00:01:56.458
+Doubling effective length puts a
+factor of four in the denominator.
+
+00:01:56.818 --> 00:02:01.060
+That brings the threshold
+down to about 1.64 kN.
+
+00:02:01.420 --> 00:02:03.884
+The original load exceeds that value.
+
+00:02:04.124 --> 00:02:08.379
+The drawn bow tells you the shape
+of the mode. Its size is arbitrary.
+
+00:02:08.739 --> 00:02:13.667
+A real check needs the initial crookedness,
+load alignment and actual restraints.

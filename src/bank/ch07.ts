@@ -312,7 +312,7 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
       {label:'Inertia',min:0,purpose:'interpretation',figure:b?undefined:plot('Angular acceleration (rad/s²)','Torque (N·m)',inputs,'Motor response above constant drag.')})
   },
   mixed:twoApplications(({b})=>many(
-    `A drive needs a shorter ${b?'spin-up':'speed ramp'} at unchanged load torque and the same start and end speeds. Which changes could shorten it?`,
+    `${b?'A drive needs a shorter spin-up.':'A drive must reach a higher speed in less time.'} Keep the load torque and both endpoint speeds fixed. Which changes could shorten the ramp?`,
     ['Increase available drive torque.','Move adjustable balance masses closer to the axle.'],
     [['Move the same masses outward.','Increasing inertia lowers angular acceleration at a given net torque.','radius'],
      ['Run the same torque for longer.','That extends the ramp and changes the final speed.','objective']],
