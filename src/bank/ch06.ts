@@ -459,15 +459,21 @@ const area=book('https://engineeringstatics.org/Chapter_10.html','Uniform sectio
     const b=pick(20,24,30), h=pick(40,48,50), t=pick(2,3,4)
     const outer=ix(b/1000,h/1000)*1e12, inner=ix((b-2*t)/1000,(h-2*t)/1000)*1e12
     const fraction=(outer-inner)/outer
+    // At 24 × 48 × 3 mm the removed and retained percentages both
+    // round to 50. Ask for a tenth and keep the two bands separate.
+    const closePair=Math.abs(fraction-.5)<.0025
     return calc(
-      `A solid ${b} mm wide × ${h} mm high rung becomes a hollow tube with the same outer dimensions and a ${t} mm uniform wall. Corners are square. What percentage of the original horizontal centroidal I remains?`,
+      `A solid ${b} mm wide × ${h} mm high rung becomes a hollow tube with the same outer dimensions and a ${t} mm uniform wall. Corners are square. What percentage of the original horizontal centroidal I remains?`+
+        (closePair?' Report the percentage to one decimal place.':''),
       '%',100*fraction,[
         [100*(1-fraction),'This is the fraction removed with the core. Account for the walls that remain.','difference'],
         [100*(1-(b-2*t)*(h-2*t)/(b*h)),'This is the remaining area fraction. The outer walls count more heavily in I.','mass-geometry']],
-      'Both the original and the removed rectangle share the requested axis.',
+      closePair?'Both rectangles share the requested axis. Keep the full values until you round the final percentage.':'Both the original and the removed rectangle share the requested axis.',
       'Subtract the inner bh³/12 from the outer value, then divide by the outer value.',
-      `The opening is ${b-2*t} × ${h-2*t} mm. The fraction left is 1 − ${fmt(inner,7)}/${fmt(outer,7)} ≈ ${fmt(100*fraction)}%. Removing material near the axis costs relatively little bending stiffness.`,
-      {label:'I retained',min:0,max:100})
+      `The opening is ${b-2*t} × ${h-2*t} mm. The fraction left is 1 − ${fmt(inner,7)}/${fmt(outer,7)} ≈ ${fmt(100*fraction)}%. `+
+        (closePair?`The walls retain ${(100*fraction).toFixed(1)}% of I. The opening accounts for ${(100*(1-fraction)).toFixed(1)}%. `:'')+
+        'Removing material near the axis costs relatively little bending stiffness.',
+      {label:'I retained',min:0,max:100,...(closePair?{version:4,setup:'primary' as const,abs:.05,rel:0}:{})})
   }, ({pick})=>{
     const w=pick(30,20,40), t=pick(4,6,3), center=pick(10,15,20)
     const A=w*t, local=ix(w/1000,t/1000)*1e12

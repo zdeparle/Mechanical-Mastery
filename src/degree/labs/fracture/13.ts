@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fracture/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Does a coating increase crack advance?',
   question:'Two finishing routes were trialed on three material lots. A pooled comparison makes the new coating look worse. Would the same conclusion hold if both routes supplied the intended production mix?',
   predict:'Sketch how unequal exposure to a difficult lot could reverse the apparent direction of a treatment effect when all coupons are pooled.',

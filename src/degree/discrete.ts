@@ -173,6 +173,14 @@ function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
       const perKW=41868n*45359237n
       return [scale===1||scale===.001?factor(1000*scale)*perKW:3600n*10n**12n,0n]
     }
+    case 'heat transfer coefficient':{
+      // Convert Btu/(h·ft²·°F) by (4186.8 × 0.45359237)/(3600 × 0.3048²)
+      // W/(m²·K). The heat and temperature-difference factors of 5/9 cancel.
+      const perSI=36000n*3048n**2n
+      if(scale===1||scale===1000)return [factor(scale)*perSI,0n]
+      if(u.key==='Btu/(h·ft2·°F)')return [41868n*45359237n,0n]
+      throw RangeError('Unsupported heat transfer coefficient scale.')
+    }
     case 'quadratic head loss coefficient':
     case 'specific energy':return [factor(scale),0n]
     case 'frequency':

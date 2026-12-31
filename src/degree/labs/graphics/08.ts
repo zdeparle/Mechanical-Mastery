@@ -63,7 +63,7 @@ export default {
   report:assignment('Separate a setup correction from a release decision',
     'The supplier proposes shifting the programmed hole centers oppositely to the measured mean deviation on the next plate. Determine what that can and cannot establish about the current pattern.',
     ['List the datum-frame failures and worst diameter excess.', 'Calculate the actual first-row spacing between holes one and three.', 'Specify an independent check on a newly produced plate after the proposed correction.'],[
-      t('The worst diameter exceeds the allowed value by about 25.54 μm. Four fixed-frame axes fail even though every centered axis passes.'),
+      t('Holes 2, 3, 5 and 6 exceed the 100 μm zone diameter in the datum frame. Hole 6 misses by the most, about 25.54 μm. Centering the pattern would make every axis appear to pass.'),
       t('The first-row extreme centers differ by 80 mm in basic x and 20 μm more in x deviation. Their y coordinates match. Actual spacing is 80.020 mm and survives any common translation.'),
       t('A repeatable machine offset could be compensated by −48 and −20 μm in the program. A new datum-referenced measurement must verify the result, including any spacing change. The current plate retains its original deviations.'),
     ]),

@@ -338,7 +338,7 @@ export function rover(revised = false): Case {
       'A miniature rover has one take to clear a crater. Choose the lightest rail that keeps the lift in frame.',
     job: revised
       ? 'The director has changed the shot. The prop enters already moving at a steady 1 m/s. Which rail would you order now?'
-      : 'The set looks lunar. Gravity on the soundstage is 10 m/s² for this exercise. Which cut can carry the shot with the least steel?',
+      : 'The lunar rover hangs above a film set. Use 10 m/s² for gravity in the studio. Which rail can support the lift with the least steel?',
     given: [
       'A stationary 50 kg trolley sits halfway along a 3 m simply supported rail. One ideal vertical line lifts the 150 kg prop. Drive efficiency is 80%. Use g = 10 m/s².',
       revised
@@ -353,8 +353,8 @@ export function rover(revised = false): Case {
     controls,
     start: { section: 1 },
     playSeconds: 8,
-    trace:
-      'Watch one second of the lift over eight seconds of playback. The design checks always use the worst point of the entire take.',
+    trace: (seconds) =>
+      `The full replay shows 1 s of lift in ${seconds} s. Each design check uses the most demanding instant of the lift.`,
     formulas: [
       eq`T=m_p(g+a),\quad P=T+m_tg,\quad \mathcal{P}_{in}=\frac{Tv}{\eta}`,
       eq`w=\rho bhg,\quad I=\frac{bh^3}{12},\quad R_A=R_B=\frac{P+wL}{2}`,

@@ -129,7 +129,7 @@ export default {
         'At fixed B the revised variance is (53/3)/12 + 2.5/24 = 1.576389 μm², yielding 1.256 μm standard error. The planning choice survives.',
       ),
       t(
-        'Solving B/12 + W/24 ≤ 1.30² gives W ≤ 392/75 μm², with a cutoff of about 5.227 μm². Check for drift or shared cure conditions across successive batches. These two held batches alone do not establish a stable variance.',
+        'Solving B/12 + W/24 ≤ 1.30² gives W ≤ 392/75 μm², so 5.226 μm² clears the limit while 5.227 μm² just exceeds it. Check for drift or shared cure conditions across successive batches. These two held batches alone do not establish a stable variance.',
       ),
     ],
   ),

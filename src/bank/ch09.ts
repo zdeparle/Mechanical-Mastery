@@ -733,19 +733,25 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       `The room receives ${fmt(Q*hot/cold)} J in the reversible limit. Subtract the ${Q} J removed from the cold space for a minimum input of ${fmt(Q/idealCOP)} J.`,
       {label:'Minimum work',min:0,source:carnotRef})
   }, ({pick})=>{
-    const hot=pick(500,625,450), cold=300, Q=pick(1500,1600,1800), W=pick(450,600,330)
+    // Do not reissue the chapter calculation with different numbers.
+    // Recover the unmetered input from a run, then test the possible gain.
+    const hot=pick(500,625,450), cold=300, Q=pick(1200,1750,1950), W=pick(288,590,390)
+    const cycles=pick(5,4,6),out=Q-W
     const best=Q*carnot(hot,cold)
-    return calc(
-      `A waste-heat engine takes ${Q} J per cycle from a ${hot} K source, rejects heat to a ${cold} K sink and delivers ${W} J of work. How much additional work could a reversible engine deliver per cycle using the same heat input?`,
-      'J',best-W,[
-        [best,'That is the total reversible work. The existing engine already delivers part of it.','reference'],
-        [Q-W,'Even a reversible engine rejects some heat to the sink. The full rejected amount cannot become extra work.','energy-limit'],
-        [Q*cold/hot,'That is the minimum possible rejected heat. Compare the two work outputs to find the improvement.','reference']],
-      'First find the upper bound on the fraction of source heat that becomes work.',
-      'Multiply the reversible efficiency 1 − Tcold/Thot by the supplied heat, then subtract the measured work.',
-      `At best, ${fmt(best)} J becomes work. Relative to ${W} J this leaves ${fmt(best-W)} J of possible improvement. The reversible engine must still reject ${fmt(Q-best)} J per cycle.`,
-      {label:'Additional work',min:0,source:carnotRef})
-  }),
+    return vector(
+      `The heat input meter on a waste-heat engine failed. The engine runs between a ${hot} K source and a ${cold} K sink. How much heat does it draw per cycle? With the same input and reservoirs, how much extra work could a reversible engine deliver per cycle?`,
+      [['Heat drawn per cycle','J',Q,{min:0}],['Extra work per cycle','J',best-W,{min:0}]],[
+        [[cycles*Q,cycles*(best-W)],'These totals cover the entire run. Report both transfers for one complete cycle.','cycle-count'],
+        [[out,out*carnot(hot,cold)-W],'The sink meter omits energy that left as shaft work. Trace both outputs back to the heat source.','energy-balance'],
+        [[Q,best],'That is the total reversible work. The existing engine already delivers part of it.','reference'],
+        [[Q,out],'Even a reversible engine rejects heat. The full rejected amount cannot become extra work.','energy-limit'],
+        [[Q,Q*cold/hot],'That is the minimum rejected heat. How much less is it than the measured rejection?','heat']],
+      'Both meters count energy leaving the engine. What must enter to restore the initial state at the end of each cycle?',
+      'Add the two meter totals and divide by the cycle count. A reversible engine rejects the fraction Tcold/Thot of that input. Compare its rejection with the recorded value per cycle.',
+      `Each cycle sends ${out} J to the sink and ${W} J to the shaft. The missing reading is ${out} + ${W} = ${Q} J per cycle. At the reversible limit the sink still receives ${Q} × ${cold}/${hot} = ${fmt(Q-best)} J. Reducing rejection from ${out} J to ${fmt(Q-best)} J frees ${fmt(best-W)} J of extra work. The new output would be ${fmt(best)} J per cycle.`,
+      {source:carnotRef,figure:table(['Complete cycles','Heat to sink (J)','Net shaft work (J)'],[[cycles,cycles*out,cycles*W]],
+        'Meter totals for one run of identical cycles. The engine exchanges heat only with the two reservoirs and delivers work only to the shaft.')})
+  },4),
   test1:({b,pick})=>{
     const C=pick(300,280,320), eta=b?.45:.4, hot=C/(1-eta)
     return calc(

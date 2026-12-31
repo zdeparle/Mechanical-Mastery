@@ -70,7 +70,7 @@ export default {
     ['Report predicted minus observed straight and local losses separately.', 'Recover the total forecast error.', 'Convert the 26 kPa budget to a fitting coefficient allowance.'],[
       t('The low-speed Darcy factor predicts 0.024 times 6/0.040 times 4.50 = 16.20 kPa. The actual straight loss is 13.50 kPa, an overprediction of 2.70 kPa.'),
       t('The retained fitting coefficient predicts 2.60 times 4.50 = 11.70 kPa. The fitted jump is 12.15 kPa, so this term contributes −0.45 kPa of error. Together the errors give +2.25 kPa.'),
-      t('After 13.50 kPa of straight loss the remaining budget is 12.50 kPa. Dividing by 4.50 kPa gives a maximum K of about 2.778. Verify this margin over additional flow rates before using it outside the recorded point.'),
+      t('After 13.50 kPa of straight loss the remaining budget is 12.50 kPa. The coefficient must satisfy K ≤ 12.50/4.50 = 25/9. At three decimal places, 2.777 fits. Rounding up to 2.778 gives 26.001 kPa and exceeds the budget. Verify this margin over additional flow rates before using it outside the recorded point.'),
     ]),
   readings:[
     reading('Purdue ME 309 · Pipe Flows · Major and Minor Head Losses, The Moody Plot, and Shaft Head','https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_Losses_Reading.pdf','Review how distributed friction and a local loss share a velocity basis in the mechanical energy balance.'),

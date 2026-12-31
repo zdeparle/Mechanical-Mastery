@@ -1,5 +1,6 @@
 import {PreviousScores} from './PreviousScores'
 import {AccountPanel} from '../account/Panel'
+import {useAccount} from '../account/client'
 import {useState,useRef} from 'react'
 import {useVault,usePrefs,useSaved,defaults,vault} from '../core/vault'
 import type {Prefs} from '../core/vault'
@@ -22,6 +23,9 @@ function downloadFile(contents:unknown,name:string){
 }
 function DataPanel(){
   const db=useVault(),file=useRef<HTMLInputElement>(null)
+  const {user}=useAccount()
+  const account=user?.id===db.scope?user:null
+  const destination=<strong className="break-word">{account?'@'+account.handle:'your guest workspace'}</strong>
   const [msg,say]=useState(''),[error,warn]=useState('')
   const [pending,confirm]=useState<Entry[]|null>(null)
   const [reset,ask]=useState(false)
@@ -52,7 +56,7 @@ function DataPanel(){
       <p>Save a private recovery file before clearing local data. It contains the original text where readable. Keep it for inspection or a later repair. This file can’t be imported as progress.</p>
       <button className="link" onClick={recover}>Download recovery file</button>
     </section>}
-    <p>Save an export before clearing this browser or changing devices. It contains answers, notes and settings. Keep it somewhere private.</p>
+    <p>Exports and imports apply to {destination}. Save an export before clearing this browser or changing devices. It contains answers, notes and settings. Keep it private.</p>
     <div className="actions">
       <button className="secondary" onClick={downloadArchive}>Export my work</button>
       <button className="link" onClick={()=>file.current?.click()}>Import a copy</button>
@@ -61,8 +65,10 @@ function DataPanel(){
     {db.scope==='guest'&&<button className="link" onClick={()=>ask(true)}>Clear guest work on this device</button>}
     <p role="status">{msg}</p>{error&&<p role="alert">{error}</p>}
     {pending&&<Modal title="Merge this export?" close={()=>confirm(null)}><div className="stack">
-      <p>Found {pending.length} saved records. Newer notes and settings replace older copies with the same ID. Separate attempts keep their IDs. Duplicate submissions count once.</p>
-      <div className="actions"><button className="primary" onClick={()=>{const n=db.merge(pending);say(n+' records updated.');confirm(null)}}>Merge work</button><button className="link" onClick={()=>confirm(null)}>Cancel</button></div>
+      <p>Merge {pending.length} saved {pending.length===1?'record':'records'} into {destination}? {account?'Changes will sync to your other devices.':'Changes stay in this browser.'}</p>
+      <p>Newer notes and settings replace older copies with the same ID. Separate attempts keep their IDs. Each submitted test counts once.</p>
+      {pending.some(e=>e.value===null)&&<p>This export includes deletions. A newer deletion can remove an older entry here. <button className="link" onClick={downloadArchive}>Export current work first</button></p>}
+      <div className="actions"><button className="primary" onClick={()=>{const n=db.merge(pending);say(n===0?'No records changed.':n===1?'1 record updated.':n+' records updated.');confirm(null)}}>Merge work</button><button className="link" onClick={()=>confirm(null)}>Cancel</button></div>
     </div></Modal>}
     {reset&&<Modal title="Clear guest work?" close={()=>ask(false)}><div className="stack">
       <p>This removes your guest notes, settings, test answers and progress from this browser. Keep a copy if you’ll need to undo it.</p>

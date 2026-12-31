@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/chemistry/01'
 import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which fraction belongs on the hydrate inventory?',
   question:
     'A supplier describes a blend as 65% of the more hydrated salt. Does the mass record support that number as a fraction of formula units, and is the blend uniform across later samples?',

@@ -24,7 +24,9 @@ async function load(p: Page, entries: Entry[]) {
 async function merge(p: Page, entries: Entry[]) {
   await load(p, entries)
   await button(p, 'Merge work').click()
-  await expect(p.locator('#data')).toContainText(entries.length + ' records updated.')
+  await expect(p.locator('#data')).toContainText(
+    entries.length === 1 ? '1 record updated.' : entries.length + ' records updated.',
+  )
 }
 
 async function download(p: Page, label: string) {
@@ -102,6 +104,9 @@ test('a revision replays alone, then checks the exact original when it arrives',
   const a = submit('rover', { ...fresh(rover), choice: 2, numeric: '2.25 kW' }, 'prior', 1, true)
   const b = submit('rover', { ...revision(a), choice: 1, numeric: '1.875 kW' }, 'updated', 1, false)
   await merge(p, [row(b, 22)])
+  await load(p, [row(b, 22)])
+  await button(p, 'Merge work').click()
+  await expect(p.locator('#data')).toContainText('No records changed.')
   await p.goto('/progress')
   await expect(review(p, b)).toContainText('Review · ' + b.total + ' / 5 points')
   await expect(review(p, b).getByRole('link', { name: 'How to compare a second design' })).toHaveAttribute(

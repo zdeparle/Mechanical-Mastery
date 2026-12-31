@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/numerical/01'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'The logger says two pulses arrived together',
   question:
     'An event logger preserves total elapsed time but sometimes reports coincident pulses. Can a change in number representation recover every interval?',

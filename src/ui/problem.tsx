@@ -10,6 +10,7 @@ import {Plate,accent,ink,mint} from '../rigs/plate'
 import {Canvas,Fold,Slider} from './base'
 import {workshopSources} from './workshopSources'
 import {AnswerFigure} from './answerFigures'
+import {ObservationPlot} from './observationPlot'
 import './problem.css'
 
 export const statusText=(a:Attempt)=>a.reveal?'Solution shown':a.unsure?'Marked unsure':a.grade.status==='invalid'?'Incomplete entry':a.grade.status==='unanswered'?'Unanswered':a.grade.status==='partial'?'Partly correct':a.grade.correct?a.confidence==='guess'?'Correct guess':'Correct':'Incorrect'
@@ -34,12 +35,17 @@ export function EvidenceFigure({figure:f,after=false}:{figure?:Figure,after?:boo
   </figure>
   const lines=f.kind==='plot'?f.points:f.rows
   const headers=f.kind==='plot'?[f.x,f.y]:f.headers
-  return <figure className="stack-tight"><figcaption>{f.alt}</figcaption><div className="scroll" tabIndex={0} role="region" aria-label="Problem data"><table>
+  const readings=<div className="scroll" tabIndex={0} role="region" aria-label="Problem data"><table>
     <thead><tr>{headers.map((h,j)=><th key={j}>{h}</th>)}</tr></thead>
     <tbody>{lines.map((row,i)=><tr key={i}>{row.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>
-  </table></div></figure>
+  </table></div>
+  return <figure className="stack-tight"><figcaption>{f.alt}</figcaption>
+    {f.kind==='plot'?<div className="observation-data"><ObservationPlot figure={f}/>{readings}</div>:readings}
+  </figure>
 }
 function Tolerance({field:f,id}:{field:Field,id:string}){
+  if(f.boundary==='exact-v1')return <small id={id}>Give the exact result. For a repeating unit conversion, keep at least 12 significant digits.</small>
+  if(f.boundary)return <small id={id}>Estimate the {f.boundary==='minimum-v1'?'minimum':'maximum'} within ±{readable(f.rel*100,5)}%. This allowance applies only to the calculation.</small>
   return <small id={id}>Tolerance ±{f.abs} {f.unit}{f.rel?' or '+readable(f.rel*100,5)+'%, whichever is larger':''}</small>
 }
 function Quantity({field:f,value,set,label,problem,station}:{field:Field,value:string,set:(s:string)=>void,label?:string,problem?:string,station?:{x:number,note:string}}){
@@ -128,10 +134,12 @@ export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:
 }
 export function Solution({item:m}:{item:Item}){
   const title=workshopSources.get(m.source)
+  const boundary=m.kind==='number'?m.field.boundary:undefined
   return <div className="stack-tight break-word">
     <p><strong>{m.kind==='design'?'One design that works':'Worked answer'}</strong></p>
-    <p>{answerText(m,m.key)}</p>
+    <p>{boundary&&boundary!=='exact-v1'?'Approximately ':''}{answerText(m,m.key)}</p>
     <p>{m.solution}</p>
+    {boundary&&boundary!=='exact-v1'&&<p>For a setting in fixed steps, use the full calculation and round {boundary==='minimum-v1'?'up to meet the minimum':'down to stay within the maximum'}.</p>}
     <small>{title?<a href={m.source} target="_blank" rel="noreferrer">{title}<span className="sr"> (opens in a new tab)</span></a>:m.source}</small>
   </div>
 }

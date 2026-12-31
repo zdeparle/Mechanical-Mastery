@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/linear/10'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Predict the ready fraction of a tool pool',
   question:
     'A shop rotates tools between ready and service states. Does the normal transfer matrix support a six-cycle readiness target, and can it be reused for a different shift?',
@@ -82,7 +84,7 @@ export default {
       '%',
       75 * (1 - 0.6 ** 6),
       0.00055,
-      'The initial ready deviation from its stationary value is −75 percentage points.',
+      'Subtract the stationary ready percentage from the all-service starting value. Apply the departure multiplier six times, then add the stationary percentage back.',
       [
         t(
           'The initial vector is (75,25) − 75(1,−1). After six cycles the stationary part remains and the deviation is multiplied by 0.60⁶.',

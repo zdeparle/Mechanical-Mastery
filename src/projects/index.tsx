@@ -4,7 +4,9 @@ import { Link, go, shortDate, useRoute } from '../core/route'
 import { uid, useVault } from '../core/vault'
 import { useJourney } from '../core/shelf'
 import { Action, Back, Fold, Journal, Mark, Tag } from '../ui/base'
-import { Desk, SavedReview, Specs, Worked } from './display'
+import { Desk, SavedReview, Worked } from './display'
+import { Preview } from './plates'
+import './projects.css'
 import type { Transport } from '../ui/controls'
 import { Data, Metrics, settings } from './readouts'
 import {
@@ -39,6 +41,15 @@ import {
 } from './review'
 import type { Case, ProjectKey, Report } from './types'
 
+function ProjectTitle({ c }: { c: Case }) {
+  const stop = c.title.lastIndexOf(' ')
+  return (
+    <>
+      {c.title.slice(0, stop)} <em>{c.title.slice(stop + 1)}</em>
+    </>
+  )
+}
+
 const projects: ProjectKey[] = ['rover', 'ghost', 'cooling']
 const skills = { rover: '06-03', ghost: '07-04', cooling: '11-04' }
 const helpKey = (c: Case) => 'projectHelp:' + c.id + ':' + Number(c.revised) + ':' + edition
@@ -64,11 +75,13 @@ function Directory({ missing }: { missing: boolean }) {
   const db = useVault()
   const history = portfolio(db.list('portfolio:'))
   return (
-    <div className="page flow">
+    <div className="page flow project-directory">
       <Back href="/lab">Workshop</Back>
       <header className="stack-tight">
         <Tag>Three design reviews</Tag>
-        <h1>Design projects</h1>
+        <h1>
+          Design <em>projects</em>
+        </h1>
         {missing && <p role="status">That project is unavailable. Choose one of the three current briefs.</p>}
         <p className="lead">
           Make a recommendation for the film crew. Run the test, defend a choice and return to the same
@@ -81,10 +94,12 @@ function Directory({ missing }: { missing: boolean }) {
           const saved = workspace(id, (key) => db.entry(key), history)
           const latest = history.rows.find((row) => row.data.project === id)
           return (
-            <section className="spread head-rule" key={id}>
+            <section className="project-entry head-rule" key={id}>
               <div className="stack-tight">
                 <Tag>Project {c.number}</Tag>
-                <h2>{c.title}</h2>
+                <h2>
+                  <ProjectTitle c={c} />
+                </h2>
                 <p>{c.intro}</p>
                 <Action href={address(id)}>
                   {saved.draft
@@ -95,6 +110,7 @@ function Directory({ missing }: { missing: boolean }) {
                 </Action>
                 <DraftNotice saved={saved} />
               </div>
+              <Preview c={c} />
               <div className="stack">
                 <h3>Useful experiments</h3>
                 {c.lessons.map(([key, label]) => (
@@ -131,8 +147,18 @@ function Statement({
   comparison: Comparison['data']
 }) {
   const [issue, show] = useState('')
+  const field = useRef<HTMLInputElement>(null)
   const { test } = report
-  const numeric = parseQuantity(draft.numeric, test.unit)
+  const numeric = useMemo(() => parseQuantity(draft.numeric, test.unit), [draft.numeric, test.unit])
+  const evidence = useMemo(
+    () =>
+      comparison ? (
+        <Data table={{ ...comparison.data, title: 'Evidence for your review' }} />
+      ) : (
+        <Metrics now={report.result} />
+      ),
+    [comparison, report],
+  )
   const update = (d: Partial<Draft>) => {
     show('')
     patch(d)
@@ -145,6 +171,7 @@ function Statement({
         const problem = invalidReason(report, draft)
         if (problem) {
           show(problem)
+          if ('error' in numeric) field.current?.focus()
           return
         }
         try {
@@ -156,7 +183,9 @@ function Statement({
     >
       <div className="stack-tight">
         <Tag>Design review / {draft.revised ? 'Adaptation' : 'Original brief'}</Tag>
-        <h2>Defend your choice</h2>
+        <h2 id="project-statement" tabIndex={-1}>
+          Defend your choice
+        </h2>
         <p>The review uses your current settings and checks the full test, wherever you paused the replay.</p>
       </div>
       <div className="spread">
@@ -182,6 +211,9 @@ function Statement({
             {test.numerical}
             <input
               required
+              ref={field}
+              aria-describedby={'project-units' + (issue && 'error' in numeric ? ' project-form-error' : '')}
+              aria-invalid={(!!issue && 'error' in numeric) || undefined}
               maxLength={100}
               spellCheck={false}
               autoComplete="off"
@@ -190,7 +222,12 @@ function Statement({
             />
           </label>
           {'value' in numeric && numeric.value <= 0 && <p role="status">{directionCheck(test)}</p>}
-          <small>
+          {issue && 'error' in numeric && (
+            <p className="project-issue" id="project-form-error" role="alert">
+              {issue}
+            </p>
+          )}
+          <small id="project-units">
             Use {test.unit} or an equivalent unit. A bare number uses {test.unit}. Tolerance ±{test.tolerance}{' '}
             {test.unit}.
           </small>
@@ -209,13 +246,7 @@ function Statement({
           ) : (
             <p>Try two designs before committing. Keep a baseline to see the difference in the readings.</p>
           )}
-          <Fold title="Use the readings in your explanation">
-            {comparison ? (
-              <Data table={{ ...comparison.data, title: 'Evidence for your review' }} />
-            ) : (
-              <Metrics now={report.result} />
-            )}
-          </Fold>
+          <Fold title="Use the readings in your explanation">{evidence}</Fold>
           <button type="button" className="link" onClick={() => focusSection('project-comparison')}>
             Review the comparison
           </button>
@@ -250,7 +281,7 @@ function Statement({
             {draft.revised ? 'Submit revised design' : 'Submit design'}
           </button>
         </div>
-        {issue && <p role="alert">{issue}</p>}
+        {issue && !('error' in numeric) && <p role="alert">{issue}</p>}
         <small>
           Your draft saves as you work. Each submitted review keeps its own settings, answers and results on
           the project shelf.
@@ -394,8 +425,62 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   const pageId = (kind: 'note' | 'bookmark') =>
     projectEntryId(id, review?.id, (key) => db.entry<{ route: string }>(kind + ':' + key))
   const pageTitle = review?.title ?? c.title + ' · working draft'
+  const opening = (
+    <header className="project-heading stack-tight">
+      <Tag>
+        <span>
+          Project {c.number} / {c.revised ? 'Changed conditions' : 'Original brief'}
+          <span className={review ? undefined : 'project-status'}>
+            {' '}
+            / {review ? 'Saved review' : 'Working draft'}
+          </span>
+        </span>
+      </Tag>
+      <h1>
+        <ProjectTitle c={c} />
+      </h1>
+      <p className="lead">{c.job}</p>
+      {!review && c.revised && draft.origin && originalAvailable && (
+        <Link href={address(id, draft.origin.id)}>Read the original decision</Link>
+      )}
+      {origin && savedAnswers && (
+        <div className="stack-tight">
+          <p>
+            The original settings and answers are saved in this {review ? 'review' : 'draft'}. The separate
+            review is unavailable.
+          </p>
+          <Fold title="Read the saved original answers">
+            <div className="stack">
+              <small>{settings(base, origin.values)}</small>
+              {savedAnswers.map(([part, points, prompt, response]) => (
+                <div className="stack-tight" key={part}>
+                  <b>
+                    {part} · {points}/1
+                  </b>
+                  <p>{prompt}</p>
+                  <blockquote>{response}</blockquote>
+                </div>
+              ))}
+              {!review && baseline?.sourceId !== origin.id && (
+                <button
+                  className="link"
+                  onClick={() => {
+                    compare({ revised: false, values: origin.values, sourceId: origin.id })
+                    requestAnimationFrame(() => focusSection('project-comparison'))
+                  }}
+                >
+                  Compare with these original settings
+                </button>
+              )}
+            </div>
+          </Fold>
+        </div>
+      )}
+      {!review && <DraftNotice saved={saved} />}
+    </header>
+  )
   return (
-    <div className="page flow">
+    <div className="page flow project-page">
       <div className="between">
         <Back href="/projects">Design projects</Back>
         <div className="row tools">
@@ -403,49 +488,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           <Journal id={pageId('note')} title={pageTitle} />
         </div>
       </div>
-      <header className="rig-head stack-tight">
-        <Tag>
-          Project {c.number} / {c.revised ? 'Changed conditions' : 'Original brief'} /{' '}
-          {review ? 'Saved review' : 'Working draft'}
-        </Tag>
-        <h1>{c.title}</h1>
-        <p className="lead">{c.job}</p>
-        {!review && c.revised && draft.origin && originalAvailable && (
-          <Link href={address(id, draft.origin.id)}>Read the original decision</Link>
-        )}
-        {origin && savedAnswers && (
-          <div className="stack-tight">
-            <p>
-              The original settings and answers are saved in this {review ? 'review' : 'draft'}. The separate
-              review is unavailable.
-            </p>
-            <Fold title="Read the saved original answers">
-              <div className="stack">
-                <small>{settings(base, origin.values)}</small>
-                {savedAnswers.map(([part, points, prompt, response]) => (
-                  <div className="stack-tight" key={part}>
-                    <b>{part} · {points}/1</b>
-                    <p>{prompt}</p>
-                    <blockquote>{response}</blockquote>
-                  </div>
-                ))}
-                {!review && baseline?.sourceId !== origin.id && (
-                  <button
-                    className="link"
-                    onClick={() => {
-                      compare({ revised: false, values: origin.values, sourceId: origin.id })
-                      requestAnimationFrame(() => focusSection('project-comparison'))
-                    }}
-                  >
-                    Compare with these original settings
-                  </button>
-                )}
-              </div>
-            </Fold>
-          </div>
-        )}
-        {!review && <DraftNotice saved={saved} />}
-      </header>
+      {review && opening}
       {review && (
         <>
           {first && review.id !== first.id && (
@@ -486,8 +529,8 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           <Worked c={c} submitted={report} seen={markHelp} />
         </>
       )}
-      <Specs c={c} />
       <Desk
+        opening={review ? undefined : opening}
         c={c}
         draft={draft}
         report={report}

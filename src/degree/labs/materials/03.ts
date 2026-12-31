@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/materials/03'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which grain population puts more boundary inside a part?',
   question:
     'A process report uses one average grain size to estimate interface area. Can that shortcut reverse the ranking of two microstructures in a boundary-sensitive transport study?',

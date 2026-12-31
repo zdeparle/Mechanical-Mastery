@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/robotics/09'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can two joint torque channels share one mass matrix?',
   question:'An arm identification routine returns different coupling terms when the two acceleration tests are exchanged. Does the discrepancy support a proposed correction to the second torque channel?',
   predict:'Predict which entries of a two-joint mass matrix must agree, even when the joints carry very different loads. What would a constant gain error do to one row?',

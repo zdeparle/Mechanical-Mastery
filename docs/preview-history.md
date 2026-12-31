@@ -292,3 +292,9 @@ The clean build passed 2,584 checks and 556 Python replays. [GitHub verification
 In the local comparison the same camera stalled under software rendering after a reader switched from a term design to Night shoot. The next revision uses the studio’s own center frames when all camera and rail settings match. It keeps the moving shot live. The [GitHub checks](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53039347119) included separate disconnection and refresh tests for the written pulley lesson. A clean build passed 2,584 tests and 556 Python checks. GitHub recorded 860 browser passes, 95 skips and two WebKit timeouts. Both involved opening an exercise, one from Physics I and one from the final design timetable.
 
 [Local comparisons](performance.md#opening-a-problem-in-webkit--31-december-2026) isolated repeated width calculations in the worked steps. The next revision limits those calculations to each step. The original browser deadlines remain in place.
+
+### Camera holds and problem drawings · 31 December 2026, 22:05 UTC
+
+[Commit f68b59a5](https://github.com/zdeparle/Mechanical-Mastery/commit/f68b59a50435b1286cffa3d86743fbf1cfa6f45a) added twelve matched studio frames for the camera rail, precise workshop inputs and drawings of the learner’s own answers. The protected preview returned 1,122 responses totaling 32,353,366 bytes. All 49 cover files matched the local edition. Four hosted browser checks included leaving Night shoot as a guest and resuming it.
+
+The clean local build passed 2,589 tests and 556 Python checks. [GitHub verified the update](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53045652320) with 901 browser passes and 95 skips. The two WebKit paths that timed out on the preceding build passed with the original deadlines.

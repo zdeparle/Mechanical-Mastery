@@ -66,7 +66,7 @@ export default {
     'Keep path geometry fixed and multiply all seven boundary speeds by one positive factor. Find the largest factor compatible with 45 N under the model.',
     ['Explain how each acceleration scales.', 'Calculate the allowed factor and test a factor of 0.95.', 'Describe one missing physical effect that could alter the peak.'],[
       t('Both tangential acceleration and lateral acceleration scale with the square of the speed factor. The force magnitudes scale by that same square.'),
-      t('The limiting factor is the square root of 45 divided by 49.0049, about 0.9583. A factor of 0.95 gives about 44.23 N.'),
+      t('If F is the original peak in newtons, the largest speed factor is √(45/F). At four decimals, 0.9582 clears the limit and 0.9583 exceeds it. Scaling by 0.95 gives about 44.23 N.'),
       t('A real transition can exchange load through guide compliance or excite a flexible mode. Confirm one-sided force predictions with a resolved transition model before generalizing this screen.'),
     ]),
   readings:[

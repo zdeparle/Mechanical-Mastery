@@ -100,7 +100,7 @@ export default {
         ],
       ],
       1,
-      'Use the corrected inventory at each warm state and compare it with the permitted interval of 99 to 101 mmol.',
+      'Find the amount at each warm state using the corrected volume. Compare each with the calibration amount, allowing 1% on either side.',
       [
         t(
           'At the same volume and temperature the ratio of the two warm pressures is also the ratio of their inferred amounts.',

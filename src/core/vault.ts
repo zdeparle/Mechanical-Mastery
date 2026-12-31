@@ -7,6 +7,9 @@ import type {Entry,Archive} from './records'
 
 const namespace='mechanical-mastery-v2', fallback='mm2:journal:', scopeKey='mm2:scope'
 const clock=()=>Date.now()
+// Only a server reply can settle a hand-in in an account. An earlier
+// timestamp on a phone or in an export does not undo that receipt.
+const settledHandIn=(scope:string,key:string,pending:boolean)=>scope!=='guest'&&!pending&&handInRecord(key)
 export const uid=():string=>globalThis.crypto?.randomUUID?.()??clock().toString(36)+'-'+Math.random().toString(36).slice(2)
 // A restored tab can stay open for weeks. A later study day gets its own
 // session even without a navigation or reload. Elapsed time is checked
@@ -156,33 +159,52 @@ export class Vault{
     }
     if(changed)this.notify()
   }
-  async switchTo(scope:string,forgetPrevious=false){
+  async switchTo(scope:string,forgetPrevious:boolean|'synced'=false){
     if(!/^(guest|[A-Za-z0-9_-]{10,80})$/.test(scope))throw Error('Invalid profile')
     await this.flush()
     const prev=this.scope
-    if(forgetPrevious&&prev!=='guest')await this.clear(prev,false)
+    const cleared=forgetPrevious&&prev!=='guest'?await this.clear(prev,false,forgetPrevious==='synced'):false
     this.scope=scope;storage.set(scopeKey,scope);await this.load(scope)
     this.channel?.postMessage({id:this.id,switch:true});this.notify()
+    return cleared
   }
-  async clear(scope=this.scope,announce=true){
+  async clear(scope=this.scope,announce=true,onlySynced=false){
     await this.flush()
     const prefix=scope+'/'
+    // A second tab can save while sign-out is in flight. Keep that
+    // account's local copy if a change is still waiting for the server.
+    const waiting=()=>onlySynced&&(this.scope===scope&&this.dirty>0||storage.scan(fallback+prefix).some(key=>{
+      const row=decodeJournal(storage.get(key))
+      return storedRow(scope,key.slice(fallback.length),row)&&row.pending
+    }))
+    if(waiting())return false
     if(this.db){
       const tx=this.db.transaction('entries','readwrite')
-      await new Promise<void>((resolve,reject)=>{
-        tx.oncomplete=()=>resolve()
+      const cleared=await new Promise<boolean>((resolve,reject)=>{
+        const store=tx.objectStore('entries')
+        const range=IDBKeyRange.bound(prefix,prefix+'\uffff')
+        let erased=false
+        const erase=()=>{store.delete(range);erased=true}
+        tx.oncomplete=()=>resolve(erased)
         tx.onabort=tx.onerror=()=>reject(tx.error)
-        tx.objectStore('entries').delete(IDBKeyRange.bound(prefix,prefix+'\uffff'))
+        if(!onlySynced){erase();return}
+        // Read and delete in one transaction. Broadcasts can arrive after
+        // the other tab's database write has already committed.
+        const check=store.getAll(range)
+        check.onsuccess=()=>{if(!waiting()&&!check.result.some(row=>row?.pending===true))erase()}
       })
+      if(!cleared||waiting())return false
     }
     for(const key of storage.scan(fallback+prefix))storage.remove(key)
     if(scope===this.scope){
       this.resetIndex()
       if(announce){this.notify();this.channel?.postMessage({id:this.id,switch:true})}
     }
+    return true
   }
   private accept(e:Entry,pending:boolean,authoritative=false,local=false){
     const old=this.records.get(e.key)
+    if(old&&pending&&settledHandIn(this.scope,e.key,this.pending.has(e.key)))return false
     const ack=old?.rev===e.rev&&!pending&&this.pending.has(e.key)
     if(!ack&&!newer(e,old)&&!(authoritative&&handInRecord(e.key)&&e.rev!==old?.rev))return false
     this.records.set(e.key,e)
@@ -229,8 +251,11 @@ export class Vault{
           kept=hold(scope,uid(),'database',row.path,existing)
           st.add(kept)
           st.put(row)
-        }else if(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&handInRecord(e.key)))st.put(row)
-        else if(scope===this.scope&&this.accept(existing.record,existing.pending))this.notify()
+        }else{
+          const settled=settledHandIn(scope,e.key,existing.pending)
+          if(!(pending&&settled)&&(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&handInRecord(e.key))))st.put(row)
+          else if(scope===this.scope&&this.accept(existing.record,existing.pending,settled))this.notify()
+        }
       }
       tx.oncomplete=()=>{
         if(saved&&storage.get(journal)===backup)storage.remove(journal)

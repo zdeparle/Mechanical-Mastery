@@ -423,7 +423,7 @@ export function coolingCase(revised = false): Case {
       'A sealed camera overheats on a long take. Diagnose the heat path and choose the least fan power that keeps it running.',
     job: revised
       ? 'A second camera arrives from the hot stage. The room is now 40 °C and the camera produces 22 W. A fresh inspection is on the bench. Does your original repair still make sense?'
-      : 'At full fan speed a sealed 24 W camera still overheats in the 35 °C studio. Is the air path obstructed or is heat trapped at the interface?',
+      : 'A sealed 24 W camera overheated in the 35 °C studio even with the fan at full speed. Is the inlet blocked, or is heat trapped at the interface?',
     given: [
       `The camera and external heat sink start at ${ambient} °C. All ${heat} W of internal heat must cross one interface and reach the room through the sink. The fan sits outside the enclosure.`,
       'The healthy interface has resistance 0.20 K/W. Poor seating raises that resistance. An inlet obstruction raises the resistance to airflow. Exactly one fault is present. Use the full-speed inspection to find which one.',
@@ -437,8 +437,8 @@ export function coolingCase(revised = false): Case {
     controls,
     start: start(revised),
     playSeconds: 12,
-    trace:
-      'Follow half an hour of heating over twelve seconds. The acceptance check uses steady temperature even when the replay ends earlier.',
+    trace: (seconds) =>
+      `The full replay shows 30 min of heating in ${seconds} s. The limit applies at steady state, even if the camera is still warming when the replay ends.`,
     formulas: [
       eq`\Delta p_f=60s^2-250000Q^2,\quad \Delta p_s=bQ^2,\quad \Delta p_f=\Delta p_s`,
       eq`P_f=\frac{\Delta p_s Q}{0.35},\qquad h=4.5+17.5\sqrt{Q/0.010}`,

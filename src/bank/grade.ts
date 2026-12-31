@@ -1,7 +1,8 @@
 import type { Answer, Control, Field, Grade, Item, Readout } from './types'
 import { close, quantityParts, unitDetails } from './units'
 import { evaluate } from './simulations'
-import { readQuantity, valueText } from './readings'
+import { boundaryText, readQuantity, valueText } from './readings'
+import { drawingLimit, specifiedLimit } from '../degree/discrete'
 
 function scored(score: number, feedback: string, pattern?: string): Grade {
   return {status:score===1?'correct':score>0?'partial':'incorrect',score,correct:score===1,feedback,pattern}
@@ -94,6 +95,25 @@ function entry(item: Item, texts: string[]): number[] | Grade {
   return values
 }
 
+// Parse validity and physical bounds have already been checked in entry.
+// Compare the actual decimal (including a converted unit), not its binary
+// approximation. Only a repeating unit conversion gets rounding room.
+function atBoundary(item:Item,index:number,field:Field,text:string,key:string) {
+  const value=boundaryText(item,index,text)
+  const target=Number(key)
+  if(!Number.isFinite(target))return false
+  try {
+    return unitDetails(field.unit)?.dimension==='length'
+      ?drawingLimit(value,target,field.unit):specifiedLimit(value,target,field.unit)
+  } catch(error) {
+    // A malformed imported snapshot must not turn an unsupported dimension
+    // into a pass, or stop the other questions from being graded.
+    if(error instanceof RangeError)return false
+    throw error
+  }
+}
+const nearBoundary='Keep all digits through the calculation. Use the exact result in the requested unit. For a repeating unit conversion, keep at least 12 significant digits.'
+
 /** Readouts only. No pass indicator is returned before an answer is submitted. */
 export function simulate(item: Item, answer: Answer): Readout[] {
   if (item.kind!=='design' || !Array.isArray(answer) || answer.some(v=>typeof v!=='string')) return []
@@ -110,7 +130,11 @@ export function grade(item: Item, answer: Answer): Grade {
     const values=entry(item,[answer])
     if (!Array.isArray(values)) return values
     const x=values[0]
-    if (item.values.some(y=>close(x,y,item.field))) return success()
+    const near=item.values.some(y=>close(x,y,item.field))
+    if (item.field.boundary==='exact-v1') {
+      if(atBoundary(item,0,item.field,answer,String(item.key)))return success()
+      if(near)return scored(0,nearBoundary)
+    } else if(near)return success()
     const error=item.errors.find(e=>close(x,Number(e.answer),item.field))
     if (error) return scored(0,error.clue,error.pattern)
     if (item.values.some(y=>close(-x,y,item.field))) return scored(0,'The magnitude fits. Check the sign against the positive direction or transfer specified in this problem.', 'sign')
@@ -140,12 +164,14 @@ export function grade(item: Item, answer: Answer): Grade {
     const fields=item.kind==='vector'?item.fields:item.xs.map(()=>item.field)
     const values=entry(item,answer)
     if (!Array.isArray(values)) return values
-    const correct=values.map((x,i)=>close(x,item.values[i],fields[i]))
+    const correct=values.map((x,i)=>fields[i].boundary==='exact-v1'
+      ?atBoundary(item,i,fields[i],answer[i],key[i]):close(x,item.values[i],fields[i]))
     if (correct.every(Boolean)) return success()
     const error=item.errors.find(e=>Array.isArray(e.answer) && values.every((x,i)=>close(x,Number(e.answer[i]),fields[i])))
     const i=correct.indexOf(false)
     const where=item.kind==='sketch' ? 'At '+item.xLabel+' = '+item.xs[i] : item.fields[i].label
-    return scored(correct.filter(Boolean).length/values.length,error?.clue??where+' — '+item.hints[0],error?.pattern)
+    const near=fields[i].boundary==='exact-v1'&&close(values[i],item.values[i],fields[i])
+    return scored(correct.filter(Boolean).length/values.length,error?.clue??where+' — '+(near?nearBoundary:item.hints[0]),error?.pattern)
   }
   if (answer.some(s=>!item.choices.some(o=>o.id===s)) || new Set(answer).size!==answer.length) return invalid('Choose distinct entries from the list.')
   if (item.kind==='multi' || item.kind==='fbd') {

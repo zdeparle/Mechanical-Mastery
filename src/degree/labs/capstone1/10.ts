@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/capstone1/10'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Which patch controls the wait before a rescan?',
   question:
     'A reader requests another scan of the same disposable drawing. A dark patch warms more than a pale one on the first pass. Can the team set the rescan interval from that first peak alone?',

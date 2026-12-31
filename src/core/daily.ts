@@ -3,9 +3,9 @@ import {familiarOnly} from './transfer'
 import {dayComparison} from './practice'
 import type {PracticeSlot} from '../bank/blueprint'
 import {skills,skillFor,titleFor,chapterFor} from '../course/catalog'
-import {gaps,ready,reviewList} from './study'
+import {encounteredAt,gaps,ready,reviewList} from './study'
 import type {Book,Journey,Mode,Submission} from './study'
-import {reportGuide} from './report'
+import {currentPlacement,reportGuide} from './report'
 
 export type DailyTask={
   kind:'recall'|'trial'|'quiz'|'mix'
@@ -77,13 +77,22 @@ function focus(book:Book,goal:Mode,last:Journey|undefined,placement:Submission|u
     if(prereq&&goal!=='build')return {id:prereq,reason:'A recent miss here may explain where '+prior.title.toLowerCase()+' got difficult.'}
     return {id:prior.id,reason:'Test the idea you left open. Your original setup stays in place.'}
   }
-  if(goal==='refresh'&&placement?.kind==='placement'&&last?.route==='/session/'+placement.id){
-    const guide=reportGuide(placement.rows,book)
-    if(guide.tried.length>guide.excluded.length)return {id:guide.step.id,reason:guide.why}
-  }
   const compared=comparedTrials(options.plans??[])
   const misses=Object.values(book).filter(e=>e.repair&&(!compared.has(e.skill)||e.repair.at>compared.get(e.skill)!))
     .sort((a,b)=>b.repair!.at-a.repair!.at)
+  if(goal==='refresh'&&currentPlacement(book,last,placement)){
+    // Work arriving from another device can supersede the report. Keep
+    // its recorded answers intact while planning from current evidence.
+    const newer=misses.find(e=>e.repair!.confidence!=='guess'&&encounteredAt(e.repair!)>placement.at)
+    if(newer)return {id:newer.skill,reason:'A more recent check turned up a difficulty here. Compare two runs before trying another problem.'}
+    const live=placement.rows.filter(a=>{
+      const e=book[a.item.skill]
+      return !e||!ready(book,a.item.skill)||!!e.repair||!e.eligible.some(r=>encounteredAt(r)>placement.at)
+    })
+    const guide=reportGuide(live,book)
+    if(guide.tried.length>guide.excluded.length&&(!ready(book,guide.step.id)||book[guide.step.id].repair)&&
+      (compared.get(guide.step.id)??-Infinity)<placement.at)return {id:guide.step.id,reason:guide.why}
+  }
   if(goal==='refresh'&&misses.length)return {id:misses[0].skill,reason:'Try the idea behind a recent miss on a machine before checking it again.'}
   const order=goal==='build'?buildSequence:skills.map(s=>s.id)
   const learning=order.filter(id=>!ready(book,id))

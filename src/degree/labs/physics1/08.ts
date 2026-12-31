@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/physics1/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Where does the rotor give up energy and get it back?',
   question:'A drive reaches exactly the predicted final speed. Does its energy balance also close over each sector of one indexed move?',
   predict:'Define the residual as the observed change in rotor kinetic energy minus the net work predicted by the model. A spring missing from the model stores energy in one sector and returns it in the next. Predict the sign of each residual.',

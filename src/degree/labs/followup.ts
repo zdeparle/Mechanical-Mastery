@@ -27,6 +27,33 @@ type PublicFields = {
 type BeforeRelease = {check?:string,solution?:Record<number,string>}
 
 export const followup:Record<string,PublicFields>={
+  'chemistry/05':{
+    reportBrief:"For this check, question the reported temperature instead of the gas amount. If check 6 contains the calibration amount, what uniform temperature would explain its pressure at the fitted total volume? Compare the pressure discrepancy at the reported temperature with the rounding bound.",
+  },
+  'computing/06':{
+    predict:"Flow increases with position on both branches. At every interior calibration position the closing branch gives more flow. If a map averages the two curves, what sign do you expect for predicted minus observed flow on each branch? Which branch needs the smaller position for an intermediate target flow?",
+  },
+  'energy/03':{
+    reportBrief:"Each group mixes separately. Before withdrawal, some liquid from the lower group leaks into the upper group and equilibrates there. How much can enter before the upper group falls below 345 K? Check a 25 kg leak.",
+  },
+  'fluids/09':{
+    method:"Each synthetic run holds Froude number and relative roughness fixed. Forces are rounded to 0.00001 N. Treat the other inputs as exact. Establish the trend on runs 1 through 5. Reserve runs 6 and 7, with a more viscous liquid, to test the interpretation.",
+  },
+  'machine/09':{
+    predict:"Imagine the clutch is fully locked and both shafts turn at the same positive speed while transmitting torque. Predict the signs of input power, power delivered to the output and ideal frictional heating. Which changes if the input runs faster?",
+  },
+  'materials/13':{
+    reportBrief:"Suppose a later calibration assigns an additive bound of ±2 GPa to each fitted coupon modulus. Keep the original predictions fixed. Test the full observed intervals against the lower limits and the 5% discrepancy rule.",
+  },
+  'mechatronics/05':{
+    reportBrief:"Allow each controller synchronization mark to be off by ±0.03 ms. Keep sensor times exact and the mapping affine. The actual use delay may be 0.01 ms longer. Receipt and selection use the same exact controller clock. Does the source timestamp policy meet the motion allowance under these conditions?",
+  },
+  'vibrations/06':{
+    reportBrief:"Calculate both quadratures under the proposed model. Compare the coupled solution with a correction using only the diagonal influence on the cosine components. Keep the decision on using the model separate from these calculations.",
+  },
+  'controls/13':{
+    reportBrief:"In trial 6, does reducing either source on its own always reduce motion? Record all three candidate peaks for that trial and name a check on the phase reference.",
+  },
   'calc2/09':{
     predict:"Each coarse interval gains a midpoint reading. Under linear interpolation, how would an upward change at a midpoint affect area? How would a downward change affect it? Could the mean radius settle the question?",
     taskPrompts:{
@@ -156,7 +183,7 @@ export const followup:Record<string,PublicFields>={
   },
   'diffeq/13':{
     title:"Does the insulated-bar model conserve the inferred mean temperature?",
-    question:"Three probes track the temperature in an insulated bar. Can one diffusion model explain both the changing profile and the heat stored along its length?",
+    question:"Three probes track temperatures in a bar intended to be insulated. Can one diffusion model explain both the changing profile and the energy stored along its length?",
   },
   'physics2/02':{
     method:"The two synthetic probes report signed fields on opposite faces to the nearest 10 V/m. Use the first four pairs to estimate the contribution from the film. Hold out stations 5 and 6 after the electrode shift.",
@@ -228,6 +255,7 @@ export const followup:Record<string,PublicFields>={
     question:"A fixture has a high-load mode and an idle mode. Can one capacitor setting improve power factor in both modes without producing leading current?",
   },
   'statistics/08':{
+    reportBrief:"For a new independent screen, calculate the mean trigger and verify the detection probabilities for nine parts, your proposed minimum and one fewer than that minimum. Use the standard normal cumulative distribution or check your work against the program in the review. Document what could invalidate the calculation.",
     question:"A grinding team specifies one nine-part inspection to detect an increase in bore diameter. If a second sample becomes available later, which decision still carries the original false alarm rate?",
   },
   'fluids/03':{
@@ -238,6 +266,10 @@ export const followup:Record<string,PublicFields>={
     },
   },
   'fluids/06':{
+    context:{
+      0:"Take a stationary control volume containing only the water. Cut the jet at the inlet, follow the wetted face of the plate and cut the outward sheet at the exit. Positive x points from nozzle to plate. Water density is 1000 kg/m³. Treat the inlet velocity as axial and uniform within each concentric ring. Use meters for the radii.",
+      1:"The free jet and departing sheet are at atmospheric pressure. All water exits with zero x velocity. Assume steady flow and neglect every other axial force on the water. The plate removes axial momentum from the water. The water exerts the opposite force Fₓ on the plate, along positive x.",
+    },
     method:"Use the full synthetic traverse of the 20 mm jet. The radii are exact and speeds are rounded to 0.1 m/s. Assume uniform velocity within each annulus. Compare each nominal plate force with a separate scale using an absolute tolerance of 0.20 N.",
     taskPrompts:{
       4:"Which nominal plate force estimate agrees with the independent scale within the specified tolerance?",
@@ -255,9 +287,11 @@ export const followup:Record<string,PublicFields>={
     question:"A horizontal water jet reaches a plate that turns the flow sideways. Does a uniform-speed model or a ring-by-ring momentum balance better account for the observed force?",
   },
   'mechanisms/03':{
+    reportBrief:"Treat your fitted crank radius as exact. A different measurement method could change the inferred d by up to 0.10 mm. Evaluate the range of possible L and the effect on the symmetry test.",
     method:"These synthetic readings have exact angles and positions rounded to 0.001 mm. Fit the rigid linkage over 0° through 180°. Use the last three positions to test return symmetry without adjusting the fit.",
   },
   'mechanisms/06':{
+    reportBrief:"Keep the 24-tooth sun and fitted ring. Hold the ring fixed and predict the logged carrier speeds for sun speeds of +480 and −480 rpm. Compare the constant-bias model with a second model that also adds the final test residual (logged minus predicted) whenever the true carrier speed is negative.",
     optionText:{
       4:{
         0:"The speed error shows gear efficiency fell.",
@@ -319,6 +353,7 @@ export const followup:Record<string,PublicFields>={
     ],
   },
   'manufacture/08':{
+    reportBrief:"Treat the sixth gauge reading as the patch mean. Challenge one assumption at a time. How much would the mapped area or the assigned starting volume have to change to reconcile the measurements?",
     method:"Use the exact synthetic edge components in mm and a total gauge error bound of ±0.01 mm including rounding. Check the first five gauges against the mapped patch areas. Use the corner geometry to predict its thickness before checking that gauge.",
   },
   'manufacture/12':{
@@ -350,6 +385,7 @@ export const followup:Record<string,PublicFields>={
     },
   },
   'vibrations/13':{
+    reportBrief:"Make a copy of the command log. At any interior sample that fails the rounding check, substitute the inferred force rounded to the nearest newton. Starting with the two initial zero positions, advance the recurrence through 200 ms without rounding intermediate results. Then halve the time step in the error analysis only.",
     title:"Does the command log explain the displacement history?",
     method:"The stated update generated the synthetic motion from rest. Times and logged command values are exact. Positions are rounded to 0.01 mm with an absolute error bound of 0.005 mm. Compare inferred and logged forces from 20 through 100 ms before testing the remaining interior samples.",
   },
@@ -382,6 +418,7 @@ export const followup:Record<string,PublicFields>={
     question:"A constant-strain triangle export reports a shear strain and a shear stress. Can both describe the affine displacement field reconstructed from the nodal record?",
   },
   'fea/10':{
+    reportBrief:"Treat the three finest exported readings as independently rounded within the stated bounds. Keep the middle value consistent in both differences. If the leading error law fitted to the first four exports held exactly, would the last correction stay within 0.002 μm?",
     question:"The reporting panel displays a precision much coarser than the solver export. How much can the two records tell us about convergence at a fixed physical point?",
     taskPrompts:{
       3:"Keep the order supported by the first four exports fixed. Apply it to the last two fine exports. What limiting displacement does the formula give? Report the arithmetic result to five decimal places in μm.",
@@ -394,6 +431,8 @@ export const followup:Record<string,PublicFields>={
     },
   },
   'mechatronics/03':{
+    reportBrief:"Use only the stated timestamp rounding to bound the corrected speed over the first interval of pass 2. For this comparison, treat the pitch divided by the displayed full period of pass 2 as a fixed reference. Does your entire speed interval lie within 2 percent of that reference?",
+    method:"Synthetic edge times record two steady traverses. Each timestamp is rounded to the nearest 0.1 µs. Use the first complete cycle in pass 1 for calibration, the second for repeatability and pass 2 for transfer.",
     stages:[
       {
         id:"transfer",
@@ -411,6 +450,7 @@ export const followup:Record<string,PublicFields>={
     },
   },
   'energy/07':{
+    reportBrief:"Compare runs 4 and 6 under the 20 K rule. The topping cycle takes 12000 kW of external fuel energy and generates 4500 kW net before recovery. The bottoming system delivers 24 percent of recovered heat as electric power before extra auxiliaries of 28 kW in run 4 or 42 kW in run 6.",
     stages:[
       {
         id:"allocation",
@@ -502,6 +542,7 @@ export const followup:Record<string,PublicFields>={
     },
   },
   'robotics/09':{
+    method:"The synthetic log gives the two indicated joint torques to the nearest 0.001 N·m. Accelerations are exact inputs to a coupled rigid-body model. Identify the model from rows 1 through 4. Use rows 5 and 6 to test the fit.",
     context:{
       2:"Use opposite accelerations to remove c. A reciprocal fit must also predict the mixed tests. For an independent calibration of channel 2, the reference applies exact torques of −3 and +3 N·m. Indications are rounded to 0.01 N·m. Retain the pure gain only if both absolute residuals are at most 0.01 N·m.",
     },

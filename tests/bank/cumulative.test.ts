@@ -133,8 +133,10 @@ function solve(p:Problem):string|RegExp {
       const [W,F,h,mu]=read
       assert.ok(F>0&&F<mu*W,'sliding would prevent the requested tipping threshold')
       // The vertical ground resultant must shift to the leading edge.
-      const eccentricity=F/W*h
-      return 200*eccentricity+' cm'
+      // Keep the moment in N·cm until the final division.
+      const moment=F*Math.round(100*h)
+      approx(100*h,Math.round(100*h))
+      return 2*moment/W+' cm'
     }
     case '05-01': {
       const [n,d,kN]=read

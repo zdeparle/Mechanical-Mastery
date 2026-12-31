@@ -26,6 +26,10 @@ export type Field = {
   /** Absolute tolerance is in the displayed unit. Relative is a fraction. */
   abs: number
   rel: number
+  /** Snapshot the reporting rule. Older issued fields retain their
+   * original tolerance. A minimum or maximum estimate is a calculation,
+   * never permission to use its rounded value as a machine setting. */
+  boundary?: 'exact-v1' | 'minimum-v1' | 'maximum-v1'
   /** Inclusive bounds for physically possible values, not answer tolerances. */
   min?: number
   max?: number

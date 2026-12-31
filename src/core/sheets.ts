@@ -7,7 +7,7 @@ import {responseKey,sameResponse} from './exposure'
 import {variationWindow as cycle} from '../bank/types'
 import type {Answer,Item,Slot,Form,Grade} from '../bank/types'
 import {attempted,exposed,reviewChoices,dayAt} from './study'
-import type {Activity,Attempt,Book,Confidence,Submission} from './study'
+import type {Activity,Attempt,Book,Confidence,Encounter,Submission} from './study'
 /** A transient preference for an existing case. The sheet saves the actual
  * generated Item, never the preference or a caller-supplied question. */
 export type RecheckHint={seed:number,form:Form}
@@ -17,6 +17,8 @@ export type Response={
   item:Item,answer:Answer,confidence:Confidence,flag:boolean,unsure:boolean,
   hints:number,reveal:boolean,tries:number,graded:Attempt|null,first:Attempt|null,
   reasoning:string,notes:string,revision?:number
+  /** Null means unseen on a new sheet. An absent field indicates an older draft. */
+  presented?:Encounter|null
 }
 export type Sheet={
   id:string,version:2,title:string,kind:Activity,form:Form,
@@ -75,7 +77,7 @@ export const placementPlan=():Plan=>({kind:'placement',title:'Find a starting po
 function diagnosticOrder(qs:Response[],history:Attempt[]){
   if(qs.length>=12)return []
   const diagnostics=history.filter(a=>a.item.slot==='diagnostic')
-  const fresh=(q:Response)=>!duplicates(q.item,diagnostics)
+  const fresh=(q:Response)=>!duplicates(q.item,diagnostics)&&!familiarAnswer(q.item,diagnostics)
   const pass=(q:Response)=>!q.unsure&&q.confidence!=='guess'&&fresh(q)&&grade(q.item,q.answer).correct
   const wins=qs.filter(pass).length
   if(qs.length>=6&&(wins<=1||qs.length>=9&&wins<qs.length&&Math.abs(wins/qs.length-.5)>.18))return []
@@ -90,9 +92,10 @@ function diagnosticOrder(qs:Response[],history:Attempt[]){
   }
   const times=(s:string)=>visits.get(s)?.size??0
   const latest=qs.at(-1)
-  const missed=latest&&!latest.unsure&&hasResponse(latest)&&fresh(latest)&&!grade(latest.item,latest.answer).correct
+  const status=latest&&fresh(latest)?validate(latest).status:undefined
+  const missed=status==='incorrect'||status==='partial'
   const dependencies=missed?latest!.item.prerequisites.filter(id=>!seen.has(id)):[]
-  const breadth=!latest||pass(latest)||!fresh(latest)
+  const breadth=!latest||pass(latest)||!status||status==='invalid'
   const path=breadth?broad:foundation
   const candidates=[...new Set([...path,...skills.map(s=>s.id)])].filter(id=>!seen.has(id)&&!dependencies.includes(id))
   candidates.sort((a,b)=>{
@@ -111,13 +114,24 @@ export async function diagnosticQuestion(qs:Response[],history:Attempt[]){
   for(const skill of diagnosticOrder(qs,history)){
     const rows=history.filter(r=>r.item.skill===skill&&r.item.slot==='diagnostic')
     const item=await freshItem({skill,slot:'diagnostic'},rows,new Set(rows.map(r=>r.question)).size)
-    if(!duplicates(item,rows))return item
+    if(!duplicates(item,rows)&&!familiarAnswer(item,rows))return item
     fallback??=item
   }
   return fallback
 }
 export const initialAnswer=(item:Item):Answer=>item.kind==='number'||item.kind==='single'?'':[]
-export const response=(item:Item):Response=>({item,answer:initialAnswer(item),confidence:'',flag:false,unsure:false,hints:0,reveal:false,tries:0,graded:null,first:null,reasoning:'',notes:''})
+export const response=(item:Item):Response=>({item,answer:initialAnswer(item),confidence:'',flag:false,unsure:false,hints:0,reveal:false,tries:0,graded:null,first:null,reasoning:'',notes:'',presented:null})
+const encounter=(at:number):Encounter=>({at,day:dayAt(at)})
+// An older draft may already have shown every question. Its start time is
+// the safe lower bound. A newly generated variant has its own encounter.
+export const firstEncounter=(s:Sheet,q:Response)=>q.presented??encounter(s.started)
+export function present(sheet:Sheet,now:number):Sheet{
+  // The review page includes every prompt, even the skipped ones.
+  const visible=(q:Response,i:number)=>q.presented===null&&(sheet.review||sheet.index===i)
+  if(!sheet.questions.some(visible))return sheet
+  const presented=encounter(now)
+  return {...sheet,questions:sheet.questions.map((q,i)=>visible(q,i)?{...q,presented}:q)}
+}
 // An issued problem retains its identity through edits, hints and retries.
 export const questionId=(s:Sheet,i=s.index)=>{
   const revision=s.questions[i].revision??0
@@ -238,7 +252,7 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
   }
   // Only JSON values cross tabs, offline caches or the account boundary.
   const sheet:Sheet={id,version:2,title:plan.title,kind:plan.kind,form:plan.form,started:now,deadline:plan.timed?now+plan.minutes*60000:0,origin:plan.origin??'',brief:plan.brief,returnTo:plan.returnTo??'',index:0,review:false,finished:0,questions:pool.map(response)}
-  return JSON.parse(JSON.stringify(sheet)) as Sheet
+  return JSON.parse(JSON.stringify(present(sheet,now))) as Sheet
 }
 export const expired=(sheet:Sheet,now:number)=>!!sheet.deadline&&floorTime(sheet,now)>=sheet.deadline
 export const secondsLeft=(sheet:Sheet,now:number)=>Math.max(0,Math.ceil((sheet.deadline-floorTime(sheet,now))/1000))
@@ -253,7 +267,9 @@ export function finish(sheet:Sheet,session:string,now:number):Submission{
   const at=late?sheet.deadline:floorTime(sheet,now)
   const rows=sheet.questions.map((q,i):Attempt=>{
     const x=sheet.id+'-'+i
-    return {id:x,question:x,session,at,day:dayAt(at),activity:sheet.kind,item:q.item,
+    // Expiry may hand in a paper that never reached its last questions.
+    const presented=q.presented||hasResponse(q)?firstEncounter(sheet,q):undefined
+    return {id:x,question:x,session,at,day:dayAt(at),presented,activity:sheet.kind,item:q.item,
       answer:q.unsure?initialAnswer(q.item):q.answer,confidence:q.unsure?'guess':q.confidence,unsure:q.unsure,grade:validate(q),hints:0,reveal:false,try:1}
   })
   return JSON.parse(JSON.stringify({id:sheet.id,at,rows,title:sheet.title,kind:sheet.kind,form:sheet.form,

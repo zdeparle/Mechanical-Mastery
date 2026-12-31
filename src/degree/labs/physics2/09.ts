@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/physics2/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Why does the flux drift after a round trip?',
   question:
     'A pickup coil returns to the same position in a static field. Integration of its raw voltage suggests that the linked flux changes on every trip. Should the motion model be revised?',

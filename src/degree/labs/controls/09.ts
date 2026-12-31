@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/controls/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Which derivative signal keeps the slide drive out of saturation?',
   question:
     'An offline replay shows a force spike whenever the position command changes. Can changing only the derivative input eliminate clipping on both command edges?',

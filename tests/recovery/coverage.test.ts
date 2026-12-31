@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {getItem,grade,scenarioId,setupId,slots,type Item} from '../../src/bank'
 import {skills} from '../../src/course/catalog'
+import {probeFor} from '../../src/course/coach'
 import {sameResponse} from '../../src/core/exposure'
 import {assemble,canPreferRecheck} from '../../src/core/sheets'
 import {withPrior} from '../../src/core/study'
@@ -95,6 +96,28 @@ test('each distinct practice error also has a reachable fresh counterpart in its
     }
   }
   assert.equal(examples,1623)
-  assert.equal(positions,4287)
+  // Each of the three failed-meter runs adds checks for the cycle count
+  // and the unmetered inlet balance.
+  assert.equal(positions,4293)
   t.diagnostic(examples+' practice scenarios and '+positions+' authored misses')
+})
+
+test('a missing inlet meter distinguishes five wrong decisions across two independent runs',async()=>{
+  const before=await getItem('09-04','transfer',1),after=await getItem('09-04','transfer',3)
+  assert.equal(before.errors.length,5)
+  assert.notEqual(scenarioId(before),scenarioId(after))
+  const comparisons:Record<string,string>={'cycle-count':'200 J','energy-balance':'600 J',heat:'90 J'}
+  for(const [i,error] of before.errors.entries()){
+    const source=answer(before,0,{error:i})
+    const coach=await probeFor(source)
+    if(error.pattern&&Object.hasOwn(comparisons,error.pattern)){
+      assert.equal(coach?.topic,error.pattern)
+      assert.equal(coach?.right,comparisons[error.pattern])
+    }
+    assert.equal(matchingRule(source,after)?.pattern,error.pattern)
+    assert.ok(direct(relation(source,after)))
+    for(const [j] of after.errors.entries()){
+      assert.equal(sameError(source,answer(after,2,{error:j})),i===j)
+    }
+  }
 })

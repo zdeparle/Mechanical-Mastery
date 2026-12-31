@@ -2,14 +2,15 @@ import {useState} from 'react'
 import {ArrowDown,ArrowRight,Search} from 'lucide-react'
 import {useRoute,Link} from '../core/route'
 import {chapters,skills,skillFor,chapterFor,titleFor} from '../course/catalog'
-import {useBook} from '../core/shelf'
+import {lastVisit,useBook} from '../core/shelf'
+import {sessionGoal} from '../core/report'
 import {subjects,workedCases} from '../course/handbook'
 import {mathTitles} from '../refresh/catalog'
 import {mathMatch} from './MathReview'
 import {useHandbook} from '../course/useHandbook'
-import {useSaved} from '../core/vault'
+import {useSaved,useVault} from '../core/vault'
 import {gaps,ready} from '../core/study'
-import type {Mode} from '../core/study'
+import type {Mode,Submission} from '../core/study'
 import {Action,Fold,Tag} from '../ui/base'
 import {Select} from '../ui/controls'
 import './learn.css'
@@ -17,9 +18,11 @@ import './learn.css'
 export function Learn(){
   const {id,query}=useRoute()
   const [q,search]=useState(query.get('q')??'')
-  const [goal,choose]=useSaved<Mode>('goal','build')
   const [view,set]=useState<'topics'|'map'|'list'>(id==='map'?'map':'topics')
-  const book=useBook()
+  const book=useBook(),db=useVault(),last=lastVisit()
+  const latest=last?.route.startsWith('/session/')?db.get<Submission>('submit:'+last.route.slice(9)):undefined
+  const suggested=sessionGoal(book,undefined,last,latest)
+  const [goal,choose]=useSaved<Mode>('goal',suggested)
   const active=Boolean(q.trim())
   const {value:articles,error,retry}=useHandbook(active)
   const match=new Set(subjects(q,articles).map(s=>s.id))
@@ -38,7 +41,11 @@ export function Learn(){
       <aside className="stack controls-info">
         <h2 className="subhead">Where to begin</h2>
         <Select label="My goal" value={goal} set={choose} options={[[ 'foundations','Learn in order'],['refresh','Refresh'],['build','Build']]}/>
-        {goal==='foundations'?<><p>{first?'Start with the first open skill whose groundwork you’ve covered.':'All 48 skills have independent evidence. Keep them fresh with short reviews.'}</p>
+        {goal==='refresh'&&suggested==='refresh'?<>
+          <p>Your placement check gives you a starting point. New work can change the suggested experiment.</p>
+          <Action href="/today#plan">Plan from my results</Action>
+          <Link href="/placement">Take another check</Link>
+        </>:goal==='foundations'?<><p>{first?'Start with the first open skill whose groundwork you’ve covered.':'All 48 skills have independent evidence. Keep them fresh with short reviews.'}</p>
           <Action href={first?'/lesson/'+first.id:'/practice'}>{first?.title??'Find a review'}</Action></>:goal==='refresh'?<>
           <p>Try a few problems across the course. The check adapts as you answer. Skip any problem or stop whenever you like.</p>
           <Action href="/placement">Find a starting point</Action></>:<>

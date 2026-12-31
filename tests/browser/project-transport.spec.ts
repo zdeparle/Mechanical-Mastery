@@ -55,3 +55,26 @@ test('returning from the changed brief starts a clean, paused replay', async ({ 
   await expect(frame(p)).toHaveValue('1')
   await expect(button(p, 'Submit design')).toBeVisible()
 })
+
+test('Playback speed changes screen time while the physical clock keeps its reading', async ({ page: p }) => {
+  for (const [id, duration, physical] of [
+    ['rover', 8, '1 s of lift'],
+    ['ghost', 12, 'a 120 ms scan'],
+    ['cooling', 12, '30 min of heating'],
+  ] as const) {
+    await p.goto('/projects/' + id)
+    const player = replay(p)
+    const speed = player.getByRole('group', { name: 'Replay speed' })
+    await frame(p).fill('0.375')
+    const reading = await frame(p).getAttribute('aria-valuetext')
+    expect(reading).toBeTruthy()
+    for (const [choice, factor] of [['2×', 0.5], ['½×', 2], ['¼×', 4], ['1×', 1]] as const) {
+      await speed.getByRole('button', { name: choice, exact: true }).press('Enter')
+      await expect(player).toContainText(`The full replay shows ${physical} in ${factor * duration} s.`)
+      await expect(frame(p)).toHaveAttribute('aria-valuetext', reading!)
+      await player.getByRole('button', { name: 'Reverse replay' }).press('Enter')
+      await expect(player).toContainText(`The full replay shows ${physical} in ${factor * duration} s.`)
+      await expect(frame(p)).toHaveValue('0.375')
+    }
+  }
+})

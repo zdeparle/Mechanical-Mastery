@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/practice/05'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Does the second pallet station earn its extra investment?',
   question:
     'A compact machining cell and a twin-pallet cell meet the same delivery commitment. The compact cell has a higher standalone percentage return. Which cell creates more value at the project rate?',

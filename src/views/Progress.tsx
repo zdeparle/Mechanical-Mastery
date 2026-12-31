@@ -54,7 +54,8 @@ function SkillEvidence({e}:{e:Evidence}){
         <div className="ruled-row"><dt>Retries</dt><dd>{retries.length}</dd></div>
         <div className="ruled-row"><dt>New applications after a week</dt><dd>{delayed.length?delayed.filter(unaided).length+' of '+delayed.length+' correct':'None yet'}</dd></div>
       </dl>
-      <p className="caption">Changing one number can give you a fresh calculation. To show transfer, the task must also change the machine, the decision or the way the information is presented.</p>
+      <p className="caption">Changing the numbers in the same setup only counts as fresh work if the result changes too. To show transfer, the task must also change the machine, the decision or the way the information is presented.</p>
+      <p className="caption">The review clock uses the day you first saw the question. Handing in a saved response a week later keeps your score but cannot show a week of recall.</p>
       <div>{e.rows.toReversed().filter(a=>attempted(a)||a.reveal).map(a=><Fold key={a.id} title={shortDate(a.at)+' · '+statusText(a)+' · '+(e.eligible.some(r=>a.id===r.id)?'Independent evidence':'Practice')}>
         <ReviewItem a={a}/><small>Case {a.item.id} · v{a.item.version} · {a.item.form} / {a.item.seed}</small>
       </Fold>)}</div>

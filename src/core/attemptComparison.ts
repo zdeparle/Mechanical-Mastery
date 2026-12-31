@@ -1,6 +1,6 @@
 import {comparable} from '../bank/blueprint'
 import {scenarioId,setupIds} from '../bank/scenario'
-import {attempted,first} from './study'
+import {attempted,encounteredAt,first} from './study'
 import type {Attempt,Book,Submission} from './study'
 
 export type Change='recovered'|'holding'|'revisit'|'unresolved'
@@ -21,6 +21,11 @@ function sameConditions(a:Submission,b:Submission){
 // The bank explicitly marks a second cumulative setup as version 2. Only
 // this paired alternative can cross versions. Silent key changes cannot.
 function compatibleVersions(a:Attempt['item'],b:Attempt['item']){
+  // A new sheet can ask for an exact limit where the earlier sheet
+  // awarded a point within a tolerance. Both marks stand. They cannot
+  // measure a change in performance against a single grading rule.
+  if(a.kind==='number'&&b.kind==='number'&&a.field.boundary!==b.field.boundary)return false
+  if(a.kind==='vector'&&b.kind==='vector'&&a.fields.some((f,i)=>f.boundary!==b.fields[i]?.boundary))return false
   if(a.version===b.version)return true
   const [base,retake]=a.version<b.version?[a,b]:[b,a]
   return base.slot==='exam'&&base.version===1&&base.setup==='primary'&&
@@ -31,7 +36,7 @@ function skip(before:Attempt,after:Attempt,book:Book):Exclusion|undefined {
   if(!attempted(before)||!attempted(after))return 'omission'
   if([before,after].some(a=>a.prior==='question'))return 'repeat'
   if([before,after].some(a=>!first(a)||a.confidence==='guess'||a.unsure))return 'support'
-  if(scenarioId(before.item)===scenarioId(after.item))return 'repeat'
+  if(encounteredAt(after)<=before.at||scenarioId(before.item)===scenarioId(after.item))return 'repeat'
   if([before,after].some(a=>!book[a.item.skill]?.firsts.some(q=>q.id===a.id)))return 'repeat'
 }
 export function compareSubmission(report:Submission,history:Submission[],book:Book){

@@ -57,7 +57,7 @@ export interface Case {
   controls: Control[]
   start: Values
   playSeconds: number
-  trace: string
+  trace: (playbackSeconds: number) => string
   formulas: string[]
   theory: string[]
   exceptions: string[]

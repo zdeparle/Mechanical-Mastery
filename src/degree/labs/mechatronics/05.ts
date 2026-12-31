@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechatronics/05'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Which position should the actuator use?',
   question:'A newer position packet arrives before an older one. Can accepting the last arrival violate the position error budget even when every packet arrives intact?',
   predict:'At one update, imagine two packets waiting. Predict which timestamp determines the age of the physical measurement and which timestamp determines whether it is available yet.',

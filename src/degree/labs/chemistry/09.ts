@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/chemistry/09'
 import {withWords} from '../../unitWords'
 import {reported} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Does the same half-time fit a weaker tracer signal?',
   question:
     'Two candidate rate laws fit the first and last optical readings in a reference run. Which law can predict a second run that starts with half the tracer concentration?',

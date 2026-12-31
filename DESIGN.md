@@ -130,6 +130,12 @@ When the carriage is still, use the studio frame for that exact position, orient
 
 When the learner predicts a reading, withhold that value from axes, dimension labels, accessible descriptions and printed tables alike. After the check, show the measurements next to the original forecast. A changed design has a second plate with the same datum. In a two-course problem, present the references for each method beside its own solution.
 
+### Drawing a design decision
+
+Each project has a machine and two related plots. Start with the question the drawing should let someone answer. Show the rover in relation to its hoist and give the rail section its own dimensioned end view. Show the cutting tool above the face it actually leaves. Leave the airflow outside the sealed camera. Use a broken line for the requested profile and a continuous line for the computed response. Label each axis with its quantity and unit, distinguish curves without relying on color and carry the same instant through all three views.
+
+For a small screen, move the legend and the measured value clear of the working area. Enlarge the drawing without starting the mechanism. Keep the underlying readings available at the same controls. Closing an enlargement returns the reader to the control that opened it. A previous design keeps its geometry even while the reader experiments on a new one.
+
 ## Review before release
 
 Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.

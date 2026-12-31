@@ -280,3 +280,17 @@ Local passes covered Chromium at 360 px in Paper and 768 px in Dark, WebKit at 3
 An open paper can point to missing fields, conflicting units, duplicated ordering choices and unavailable design settings. [Entry review](../src/core/entryReview.ts) has no need for an expected value, solution, error clue or simulated result. The test can still be handed in. A valid wrong answer receives no special treatment before submission.
 
 Design controls retain the exact typed text through a reload. A convertible unit can place the slider at the corresponding setting. If an entry cannot be used, the readings are withheld and the starting slider position is labeled. Tests exercise all 948 allowed positions across 38 design configurations, including converted readings close to an integer mark. Whole-number entries remain discrete. The parser distinguishes an explicit gauge reference from an absolute pressure, a temperature change from a thermodynamic temperature and a symmetric half-width from a signed nominal size.
+
+### Grading a limit
+
+A 10 mm bolt must hold between 12 and 20 kN of preload. The nut factor can lie anywhere from 0.16 to 0.22. With the simplified relation T = KFd, the highest nut factor gives the lowest preload for a specified torque. At that end, 0.22 × 12,000 × 0.010 gives a minimum of 26.4 N·m. The lowest factor sets the other end at 0.16 × 20,000 × 0.010 = 32 N·m. A 26.3 N·m setting could leave the bolt below the minimum. Rounding to the nearest whole unit would change the decision.
+
+The [field rule](../src/bank/boundary.ts) travels with the issued question. For a finite decimal, compare the submitted value in the requested units before rounding to binary floating point. A unit conversion with a nonterminating decimal has a separate allowance. For a calculated estimate involving a root, logarithm, π or repeating quotient, the question identifies the boundary and requests agreement within 0.05%. Credit for the estimate does not establish that a proposed setting would pass. The worked solution explains when to round down to respect a maximum or up to respect a minimum.
+
+The [limit checks](../tests/bank/decision-bands.test.ts) cover 1,201 exact cases, 339 estimates and 1,345 equivalent entries in other units. The [comparison history](../src/core/attemptComparison.ts) keeps earlier marks visible and leaves out pairs graded under different limit rules when it reports a change in performance.
+
+### Reading a supplied trace
+
+The [observation plot](../src/ui/observationPlot.tsx) presents the points printed in the problem. Use the table beneath it for exact values and keyboard access. Separate positions in an encoder calibration or a fixture setup stay separate. For a continuous record, a line joins consecutive readings. Neither view displays a fit or the target answer. The [plot tests](../tests/bank/observations.test.ts) compare coordinates, scales and labels in 620 deliveries across 24 families.
+
+In the alternate heat-engine transfer, a shaft meter and the rejected heat cover several cycles. The learner has to find the work per cycle and recover the heat input before judging a change. A missed cycle count and a missed energy balance call for different [follow-up questions](../src/course/coach/chapters/09.ts). The earlier single-entry version keeps its original answer and feedback on resume.

@@ -1,10 +1,11 @@
 import {floorTime,testClock} from './testTime'
-import {assemble,finish,expired,sealed,validate,questionId,diagnosticQuestion,freshItem,response} from './sheets'
+import {assemble,finish,expired,sealed,validate,questionId,diagnosticQuestion,freshItem,response,present,firstEncounter,hasResponse} from './sheets'
+import {scenarioId} from '../bank/scenario'
 import type {Sheet,Plan,Response} from './sheets'
 import {uid,vault,sessionId} from './vault'
 import {makeAttempt,record,historyRows} from './shelf'
 import type {Attempt,Submission} from './study'
-import {dayAt,withPrior} from './study'
+import {dayAt,withPrior,exposed} from './study'
 
 export const draftKey=(id:string)=>'sheet:'+id
 export const reportKey=(id:string)=>'submit:'+id
@@ -13,6 +14,28 @@ export function unfinished(){
 }
 export function openSheet(id:string){return vault.get<Sheet>(draftKey(id))}
 export function getReport(id:string){return vault.get<Submission>(reportKey(id))}
+// Two papers can be open at once. The same prompt can also return after
+// a skip with no solution. Carry its earliest display into the new attempt
+// without creating a scored response or marking a blank as a revealed answer.
+function atGrading(sheet:Sheet){
+  const history=historyRows()
+  const open=unfinished().filter(s=>s.id!==sheet.id)
+  return (a:Attempt)=>{
+    const prior=withPrior(a,history)
+    if(!a.presented||!exposed(a)||prior.prior==='question')return prior
+    const prompt=scenarioId(a.item)
+    let earliest=a.presented
+    for(const r of history){
+      if(r.item.id===a.item.id&&r.presented&&r.presented.at<earliest.at&&scenarioId(r.item)===prompt)earliest=r.presented
+    }
+    for(const s of open)for(const q of s.questions){
+      if(q.item.id!==a.item.id||!q.presented&&!hasResponse(q))continue
+      const seen=firstEncounter(s,q)
+      if(seen.at<earliest.at&&scenarioId(q.item)===prompt)earliest=seen
+    }
+    return earliest===a.presented?prior:{...prior,presented:earliest}
+  }
+}
 export async function startSheet(plan:Plan){
   const scope=vault.scope
   const sheet=await assemble(plan,historyRows(),uid())
@@ -27,8 +50,7 @@ export function submit(id:string,now?:number){
   if(!s||!sealed(s.kind))return
   const at=floorTime(s,now??testClock(s))
   const report=finish(s,sessionId(dayAt(expired(s,at)?s.deadline:at)),at)
-  const history=historyRows()
-  report.rows=report.rows.map(a=>withPrior(a,history))
+  report.rows=report.rows.map(atGrading(s))
   if(!vault.put(reportKey(id),report))return getReport(id)
   // Keep the original questions and notes on the device for post-test review.
   vault.put(draftKey(id),{...s,finished:report.at,review:false})
@@ -39,7 +61,7 @@ export function amend(id:string,delta:Partial<Sheet>,now?:number){
   if(!s||s.finished||getReport(id))return false
   const at=floorTime(s,now??testClock(s))
   if(expired(s,at)){submit(id,at);return false}
-  return vault.put(draftKey(id),{...s,...delta,...(s.deadline?{observed:at}:{})})
+  return vault.put(draftKey(id),present({...s,...delta,...(s.deadline?{observed:at}:{})},at))
 }
 export function edit(s:Sheet,delta:Partial<Response>){
   const prior=openSheet(s.id)
@@ -63,7 +85,8 @@ export function gradePractice(s:Sheet){
   const g=validate(q)
   if(g.status==='invalid'||g.status==='unanswered')return g.feedback
   const n=q.tries+1,id=questionId(s)
-  const a=withPrior(makeAttempt(id,q.item,q.answer,g,s.kind,q.confidence,q.hints,false,n,undefined,id+'-try-'+n),historyRows())
+  const answer=makeAttempt(id,q.item,q.answer,g,s.kind,q.confidence,q.hints,false,n,undefined,id+'-try-'+n)
+  const a=atGrading(s)({...answer,presented:firstEncounter(s,q)})
   if(edit(s,{tries:n,first:q.first??a,graded:a}))record(a)
 }
 export function assist(s:Sheet,reveal:boolean){
@@ -72,7 +95,7 @@ export function assist(s:Sheet,reveal:boolean){
   const hints=Math.min(2,q.hints+(reveal?0:1))
   const id=questionId(s)
   const event=makeAttempt(id,q.item,q.answer,{correct:false,score:0,status:'unanswered',feedback:reveal?'Opened the solution.':'Used a hint.'},s.kind,q.confidence,hints,reveal,q.tries+1,undefined,id+(reveal?'-solution':'-hint-'+hints))
-  if(edit(s,{hints,reveal}))record(event)
+  if(edit(s,{hints,reveal}))record({...event,presented:firstEncounter(s,q)})
 }
 export function markExplanation(a:Attempt){
   if(a.grade.status!=='unanswered'&&a.grade.status!=='invalid')return

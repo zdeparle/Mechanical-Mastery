@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/mechanisms/13'
 import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Does reversing the shaft cancel bearing duty?',
   question:'A transfer axis rotates forward, dwells under load and returns. Its signed turn counter suggests little net motion. Does the proposed bearing meet a 2,000-hour rating-life screen?',
   predict:'Predict which quantities reverse sign with the shaft and which count rolling exposure regardless of direction. Decide how a loaded dwell should enter a revolution-based calculation.',

@@ -69,13 +69,25 @@ function originalUnit(id: ProjectKey) {
   originalUnits.set(id, current)
   return current
 }
+// A draft is validated on every keypress. Only retain the control
+// definitions for each brief, never an answer, draft, profile or grade.
+const controlSets = new Map<string, Case['controls']>()
+function controlsFor(id: ProjectKey, revised: boolean) {
+  const key = id + ':' + Number(revised)
+  let controls = controlSets.get(key)
+  if (!controls) {
+    controls = cases[id](revised).controls
+    controlSets.set(key, controls)
+  }
+  return controls
+}
 /** Import only declared fields. Never execute a formula, render markup or navigate using stored input. */
 export function readDraft(id: ProjectKey, input: unknown, submission?: string): Draft | null {
   try {
     if (!draftShape(id, input, submission)) return null
     const d = input as Draft
-    const c = cases[id](d.revised)
-    const select = (v: Values) => validValues(c.controls, v)
+    const controls = controlsFor(id, d.revised)
+    const select = (v: Values) => validValues(controls, v)
     const { baseline, origin } = d
     if (origin && 'error' in parseQuantity(origin.answer.numeric, originalUnit(id))) return null
     return {

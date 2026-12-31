@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fracture/10'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Will staggered test starts change a survival decision?',
   question:'A seal study ends for every remaining unit at calendar hour 100. A reviewer wants a survival estimate at 75 operating hours. Can a constant-rate forecast stand in for the empirical estimate?',
   predict:'Before seeing any ages, decide how a unit installed at hour 60 and still running at the shutdown should contribute to the record.',

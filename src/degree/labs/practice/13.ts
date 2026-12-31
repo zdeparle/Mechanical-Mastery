@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/practice/13'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which denominator belongs in the latch report?',
   question:
     'A release memo uses repeated cycles of the same latches to claim fewer than 5% of production units will fail an eight-cycle sequence. Can a reviewer sign that statement?',

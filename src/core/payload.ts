@@ -36,10 +36,13 @@ const settings=(v:unknown)=>object(v)&&Object.keys(v).length<=40&&Object.values(
 const optional=(v:unknown,test:(w:unknown)=>boolean)=>v===undefined||test(v)
 const fields=(v:Dict,names:string[],test:(w:unknown)=>boolean)=>names.every(name=>test(v[name]))
 const times=(v:unknown)=>int(v,0,8e15)
+const encounter=(v:unknown)=>object(v)&&times(v.at)&&int(v.day,-1e8,1e8)&&
+  Math.abs(Number(v.day)-Math.floor(Number(v.at)/86400000))<=1
 const coaching=(id:string,v:unknown)=>object(v)&&named(v.probe)&&String(v.probe).startsWith(id+'-')
   &&one(v.choice,'','a','b','?')&&bool(v.checked)&&(!v.checked||!!v.choice)
 function quantity(v:unknown){
   return object(v)&&text(v.label)&&text(v.unit)&&num(v.abs,0)&&num(v.rel,0)&&optional(v.max,num)&&optional(v.min,num)
+    &&optional(v.boundary,x=>one(x,'exact-v1','minimum-v1','maximum-v1'))
 }
 function shape(f:unknown){
   if(!object(f)||!text(f.alt))return false
@@ -71,14 +74,15 @@ function item(v:unknown):boolean{
 const confidence=(v:unknown)=>one(v,'','guess','maybe','sure')
 const activity=(v:unknown)=>one(v,'lesson','review','mix','placement','chapter','cumulative','repair','transfer')
 function attempt(v:unknown):boolean{
-  if(!object(v)||!named(v.id)||!named(v.question)||!named(v.session)||!times(v.at)||!int(v.day,-1e8,1e8)||!activity(v.activity)||
+  if(!object(v)||!named(v.id)||!named(v.question)||!named(v.session)||!times(v.at)||!int(v.day,-1e8,1e8)||!optional(v.presented,encounter)||!activity(v.activity)||
     !item(v.item)||!answer(v.answer)||!optional(v.unsure,bool)||!optional(v.prior,x=>one(x,'setup','question'))||!confidence(v.confidence)||!int(v.hints,0,10)||!bool(v.reveal)||!int(v.try,0))return false
   const g=v.grade
   return object(g)&&one(g.status,'unanswered','invalid','incorrect','partial','correct')&&bool(g.correct)&&num(g.score,0,1)&&text(g.feedback)&&optional(g.pattern,text)
 }
 function response(q:unknown){
   return object(q)&&item(q.item)&&answer(q.answer)&&confidence(q.confidence)&&bool(q.flag)&&bool(q.unsure)&&int(q.tries)&&int(q.hints,0,10)&&bool(q.reveal)&&
-    (q.first===null||attempt(q.first))&&(q.graded===null||attempt(q.graded))&&text(q.reasoning)&&text(q.notes)&&optional(q.revision,x=>int(x,0,1e6))
+    (q.first===null||attempt(q.first))&&(q.graded===null||attempt(q.graded))&&text(q.reasoning)&&text(q.notes)&&optional(q.revision,x=>int(x,0,1e6))&&
+    optional(q.presented,v=>v===null||encounter(v))
 }
 function experiment(v:unknown){
   return object(v)&&settings(v.values)&&num(v.t,0,1)&&one(v.view,'machine','diagram')&&(v.baseline===null||settings(v.baseline))&&text(v.baselineTitle)&&num(v.explode,0,1)&&num(v.azimuth,12,45)

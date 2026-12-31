@@ -75,7 +75,7 @@ export default {
     'Using the stated timestamp rounding only, conservatively bound the corrected speed of the first pass 2 interval. Compare it with the 2 percent window around a specified 800 mm/s reference.',
     ['Propagate worst-case interval errors in both passes.', 'Give the resulting speed interval and screening decision.', 'Describe one follow-up that tests dynamic response.'],[
       t('A difference between two timestamps has at most 0.1 µs of rounding error. Conservatively vary the 22, 100 and 11 µs intervals independently even though two share a reference.'),
-      t('The low estimate is 40000 times 21.9 divided by 100.1 and 11.1, about 788.40 mm/s. The high estimate is 40000 times 22.1 divided by 99.9 and 10.9, about 811.82 mm/s. Both are inside the window.'),
+      t('The low estimate is 40000 times 21.9 divided by 100.1 and 11.1, about 788.40 mm/s. The high estimate is 40000 times 22.1 divided by 99.9 and 10.9, about 811.82 mm/s. The full pitch takes 50 µs, so the fixed reference is 800 mm/s. Both limits lie inside the 784 to 816 mm/s window.'),
       t('Use a synthetic accelerating traverse with known phase locations and an independent speed history. Compare the interval average with speed at its reporting instant to expose the timing lag.'),
     ]),
   readings:[

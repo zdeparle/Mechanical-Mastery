@@ -65,7 +65,7 @@ export default {
     'Suppose the sixth gauge reading is trusted as the patch mean. Determine whether uncertainty in the mapped area or in the starting patch assignment could account for the mismatch.',
     ['Calculate the starting volume implied by the measured mean and recorded area.', 'Find the alternative final area that conserves the original volume.', 'Specify an independent registration or thickness check.'],[
       t('Multiplying 0.66 mm by 300 mm² gives 198 mm³, 18 mm³ or 10 percent above the recorded starting volume. Even 0.65 mm implies 195 mm³.'),
-      t('At the original 180 mm³, a mean of 0.66 mm requires a developed area of about 272.73 mm². Recheck the actual marked boundary and its three-dimensional shape.'),
+      t('At 180 mm³ the same mean requires an area of about 272.73 mm², roughly 9.1% below the mapped 300 mm². Neither adjustment is available under the exact starting assumptions. Recheck the marked boundary and its three-dimensional shape.'),
       t('A thickness map registered to the original corner marks can test whether a few point readings were mistaken for a true area mean. Also verify the original gauge in that patch.'),
     ]),
   readings:[

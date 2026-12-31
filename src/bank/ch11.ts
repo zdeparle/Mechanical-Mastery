@@ -217,7 +217,7 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
     const eta=pick(.7,.6,.8,.5), A=pick(.2,.15,.3,.24), base=.04
     const Q=convection(20,base+eta*A,60,30)
     return calc(
-      `A sink has ${A} m² of fins and ${base} m² of exposed base. A worksheet treats the whole sink as 60 °C. Correct its heat rate for fin efficiency ${eta}, air at 30 °C and h = 20 W/(m²·K).`,
+      `A sink has ${A} m² of fins and ${base} m² of exposed base. The base stays at 60 °C. A worksheet assumes the fins stay at that temperature too. Correct its heat rate for fin efficiency ${eta}, air at 30 °C and h = 20 W/(m²·K).`,
       'W',Q,[
         [600*(base+A),'This includes each fin tip at the base temperature. Apply the fin efficiency to the fin area.','fin-area'],
         [600*(base+A)*eta,'Only the fins have a temperature drop along their length. Keep the exposed base at full value.','fin-area'],

@@ -356,6 +356,8 @@ function SubmittedAnswer({a,index,note,flag}:{a:Attempt,index:number,note?:strin
     {read&&<div className="stack">
       <ReviewItem a={a}/>
       {note&&<p>Your notes · {note}</p>}
+      {a.grade.correct&&a.prior==='question'&&<p>You earned the point. This question or its answer has come up in the same setup before, so it adds no new evidence of independence.</p>}
+      {attempted(a)&&a.presented&&a.presented.day<a.day&&<p>First shown {calendarLabel(a.presented.day)}. We use that day to check recall, even when you hand in the paper later.</p>}
       {a.confidence==='guess'&&a.grade.correct&&<p>You marked this as a guess. Your test earns the point. A new case can show whether you can choose the same method independently.</p>}
       {missed(a)&&<RepairProbe attempt={a}/>}
       <div className="stack-tight"><p>Skill evidence · {e.state}</p><Link href={'/progress/'+a.item.skill}>Inspect the evidence</Link></div>

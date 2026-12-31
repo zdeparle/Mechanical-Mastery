@@ -258,10 +258,11 @@ test('like tasks require matching family, demand, purpose, response type and num
     const second=await getItem(id,slot,1)
     if(!comparable(first,second))exclusions.push(first.id)
   }
-  assert.equal(exclusions.length,21)
+  assert.equal(exclusions.length,22)
   assert.ok(exclusions.includes('01-01-debug'),'selected response changes to a numerical entry')
   assert.ok(exclusions.includes('06-03-mixed'),'a fifth candidate changes the visible decision set')
   assert.ok(exclusions.includes('04-03-transfer'),'one unknown changes to two components')
+  assert.ok(exclusions.includes('09-04-transfer'),'a single work calculation changes to a two-field meter balance')
   const design=await getItem('06-03','test2')
   assert.ok(design.kind==='design')
   assert.equal(comparable(design,{...design,simulator:'different'}),false)

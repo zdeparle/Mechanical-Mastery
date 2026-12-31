@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/statistics/08'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Does a second inspection get a second chance to trigger?',
   question:
     'A grinding team specifies one nine-part screen for an upward shift in bore diameter. A second sample gives a different result. Which claim can carry the original false alarm rate?',

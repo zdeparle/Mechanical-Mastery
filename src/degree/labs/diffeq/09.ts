@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/diffeq/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Does the flow regulator retain a positive equilibrium?',
   question:
     'A proposed change lowers the conductance of a modeled flow outlet. Can the system still maintain a positive steady flow, and how does the existing operating point respond to small disturbances?',

@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/thermo/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Do two property channels describe the same boiling state?',
   question:'A simulator logs specific volume and specific enthalpy during evaporation and condensation. Both channels put every row inside the saturation dome, yet their quality estimates disagree. Can a sample delay explain the record?',
   predict:'At fixed saturation pressure, take the gap as enthalpy inferred from the current volume minus logged enthalpy. If the enthalpy channel lags by one sample, what sign do you expect as vapor fraction rises, then falls? How would a constant offset behave?',

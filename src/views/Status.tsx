@@ -19,6 +19,19 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Put the design to the test',
+    changes:[
+      ['/projects/ghost','Why does the print have a second edge?','Follow the cutter across the upright of the letter F. Open Cut edge and compare the raised surface with the profile the operator asked for.'],
+      ['/projects/rover','Can the hoist lift the rover?','Watch the cable wind in. Switch to Loads. Why does the rail carry more than the tension in the line?'],
+      ['/projects/cooling','Follow heat out of the camera','Pull air past the fins on a sealed case. Compare the temperatures of the module and its heat sink over half an hour.'],
+      ['/courses/physics2/lab-09','Read the winding before opening the log','Trace the turns of the coil and find the reference for the voltage. Each of the 136 investigations now opens with a drawing of its setup.'],
+      ['/courses/vibrations/lab-13','Find the missing command','The force log and the motion disagree. Use three consecutive positions to check one entry. How much of the difference could come from rounding?'],
+      ['/courses/thermo/lab-13','Does the refrigerator use less power?','Compare two cycles at the same refrigerant flow rate. Include the auxiliary loads before you choose one.'],
+      ['/test/08?form=A','How narrow is the torque range?','Try the bolt question on Form A. Check both ends of the range. A small error can put the preload outside its limits.'],
+      ['/placement','Decide where to pick up','Try a few questions from memory. If you haven’t chosen a goal, Today uses your answers to suggest a place to start.']
+    ]
+  },
+  {
     title:'See what your answer describes',
     changes:[
       ['/test/03?form=A','Draw the forces you chose','In the first problem on Form A, select a force and watch its arrow appear. Try a different direction. You can revise your diagram before handing in the paper.'],

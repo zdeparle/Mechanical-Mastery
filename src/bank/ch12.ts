@@ -70,12 +70,15 @@ const fits=book(fitsRef,fitRule,{
   apply:({pick})=>{
     const width=pick(30,40,25), gap=pick(.08,.12,.09), tx=pick(.03,.05,.02), ty=pick(.07,.09,.08)
     const {min,max}=fitLimits(width/1000,tx/1000,(width-gap)/1000,ty/1000,20)
+    // The drawing gives both widths and both deviations in whole
+    // micrometers. Remove cancellation noise from the SI calculation.
+    const least=Math.round(min*1e6),most=Math.round(max*1e6)
     return vector(
       `A slot is ${width.toFixed(2)} ± ${tx} mm. Its tongue is ${(width-gap).toFixed(2)} ± ${ty} mm. Find the tightest and loosest signed clearances in micrometers.`,
-      [['Tightest','μm',min*1e6,microns],['Loosest','μm',max*1e6,microns]],[
+      [['Tightest','μm',least,microns],['Loosest','μm',most,microns]],[
         [[1000*(gap+tx-ty),1000*(gap-tx+ty)],'Pair the smallest opening with the largest tongue. The two limiting errors can act in opposite directions.','extremes'],
         [[gap*1000,gap*1000],'Both readings here use nominal geometry. Test what happens when the allowed deviations line up.','nominal'],
-        [[max*1e6,min*1e6],'The lowest signed clearance belongs in the tightest field.','reference']],
+        [[most,least],'The lowest signed clearance belongs in the tightest field.','reference']],
       'Choose one pair that takes up as much space as possible, then reverse both size choices.',
       `Nominal gap is ${1000*gap} μm. Each end moves away from that value by ${fmt(1000*(tx+ty))} μm.`,
       `The smallest slot with the widest tongue gives ${fmt(min*1e6)} μm. The opposite combination gives ${fmt(max*1e6)} μm. Some allowed pairs can bind.`,

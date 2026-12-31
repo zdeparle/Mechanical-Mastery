@@ -1,6 +1,7 @@
 import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } from './types'
 import { chapterSeconds, examProfile, isPracticeSlot, practiceProfile } from './blueprint'
 import { printedNote } from './assessmentNotes'
+import { issueBoundary } from './boundary'
 
 type Body<T> = T extends Base ? Omit<T, keyof Base> : never
 type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
@@ -23,9 +24,9 @@ export function book(source: string, assumptions: string, families: Book['famili
 /** A retake should still ask for a decision after the learner has
  * seen the first application. Both settings share one evidence family. The
  * original branch keeps its own signed/directional data variants. */
-export function twoApplications(first: Family, next: Family): Family {
+export function twoApplications(first: Family, next: Family, alternateVersion=2): Family {
   return context=> context.b
-    ? {...next(context),version:2,setup:'alternate'}
+    ? {...next(context),version:alternateVersion,setup:'alternate'}
     : first({...context,b:context.pick(false,true)})
 }
 /** A second practice setup for an existing calculation. Keep each form's
@@ -208,5 +209,6 @@ export function buildItem(chapter: Chapter, skill: string, slot: Slot, seed=0, f
     prerequisites,difficulty,purpose:'concept',application,seconds,...draft,
   }
   item.assumptions=printedNote(id,item.assumptions)
+  issueBoundary(item)
   return item
 }

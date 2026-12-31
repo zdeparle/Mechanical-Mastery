@@ -1,10 +1,20 @@
 import {skills,skillFor,titleFor} from '../course/catalog'
 import {attempted,unaided} from './study'
-import type {Attempt,Book} from './study'
+import type {Attempt,Book,Journey,Mode,Submission} from './study'
 
 export const mismatch=(a:Attempt)=>attempted(a)&&(a.confidence==='sure'&&!a.grade.correct||a.confidence==='guess'&&a.grade.correct)
 export const missed=(a:Attempt)=>attempted(a)&&!a.grade.correct
 const keys=(rows:Attempt[])=>[...new Set(rows.map(a=>a.item.skill))]
+
+/** A direct placement link carries a suggestion, never a saved goal.
+ * A blank, guessed or previously disclosed answer cannot set a default. */
+export function currentPlacement(book:Book,last?:Journey,paper?:Submission):paper is Submission{
+  return paper?.kind==='placement'&&last?.route==='/session/'+paper.id&&
+    paper.rows.some(a=>book[a.item.skill]?.firsts.some(r=>r.id===a.id&&r.confidence!=='guess'))
+}
+export function sessionGoal(book:Book,chosen?:Mode,last?:Journey,paper?:Submission):Mode{
+  return chosen??(currentPlacement(book,last,paper)?'refresh':'build')
+}
 
 /** Preserve the scope of this submission. A skipped question, an unsure
  * response and a topic never offered say different things about coverage. */

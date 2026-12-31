@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/measure/07'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Can the spectral report reproduce the vibration meter?',
   question:
     'A short periodic record shows one prominent interior line. Its calculated RMS is inside the limit while an independent digital meter reports a higher value. Was a contribution lost?',

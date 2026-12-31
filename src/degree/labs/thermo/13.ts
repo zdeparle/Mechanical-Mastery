@@ -67,7 +67,7 @@ export default {
     'With the stated proposed cycle and flow fixed, find how much auxiliary electrical power is compatible with a package COP of 3.00. Then ask how much would match the baseline package COP.',
     ['Compute both auxiliary ceilings.', 'Quantify the reduction from the proposed 0.120 kW.', 'Identify one compressor assumption to examine before changing the design.'],[
       t('A COP of 3.00 permits 5.25/3 = 1.75 kW total. Subtracting motor demand leaves 0.08333 kW for auxiliaries. At least 0.03667 kW must be removed.'),
-      t('To match the baseline COP, the allowance is 5.25/3.09633 minus 1.66667, about 0.02889 kW. This requires a cut of about 0.09111 kW.'),
+      t('Use the unrounded baseline COP, 4.50/(1.29/0.90 + 0.020). Matching it leaves 5.25 divided by that COP minus 1.50/0.90, or 13/450 kW for auxiliaries. At five decimals, allow at most 0.02888 kW and cut at least 0.09112 kW.'),
       t('Check mass flow at the new suction density, compressor efficiency and the actual external loads. An energy balance by itself cannot establish that the compressor can operate at the prescribed flow.'),
     ]),
   readings:[

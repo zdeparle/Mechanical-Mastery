@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/manufacture/02'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'A casting clock that starts too soon',
   question:'A cooling study times solidification from a shared trigger instead of local filling. Can a constant time offset account for both mold finishes?',
   predict:'Imagine doubling the geometric modulus of a region under a square-law cooling model. Predict how a constant positive offset changes the ratio of the two displayed times.',

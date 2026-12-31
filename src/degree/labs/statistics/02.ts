@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/statistics/02'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Which packing line meets the incoming mix?',
   question:
     'Two lines handle both light and heavy assemblies. The planner wants to reserve one line for a new order. Are the two historical on-time percentages enough to choose?',

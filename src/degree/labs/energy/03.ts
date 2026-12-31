@@ -67,7 +67,7 @@ export default {
     'Before withdrawal, some of the 312 K liquid leaks into the already mixed 348 K upper group. The added mass remains there and equilibrates. Find the maximum entrainment compatible with the 345 K threshold and test a 25 kg leak.',
     ['Solve the upper-group energy balance at the limiting temperature.', 'Evaluate the 25 kg case.', 'Specify an observation that can distinguish unwanted mixing from external heat loss.'],[
       t('Cooling 250 kg by 3 K releases 3135 kJ. Each kilogram entering at 312 K needs a 33 K rise, or 137.94 kJ, to reach 345 K.'),
-      t('The limiting addition is 3135/137.94 or about 22.73 kg. With 25 kg the upper pool reaches (250 times 348 + 25 times 312)/275 = 344.73 K. It fails despite the extra mass.'),
+      t('The largest addition is 3135/137.94 = 250/11 kg. At 0.01 kg increments, 22.72 kg meets the limit and 22.73 kg would cool the pool below 345 K. With 25 kg the upper pool reaches (250 times 348 + 25 times 312)/275 = 344.73 K. It fails despite the extra mass.'),
       t('Compare both groups’ mass and temperature histories. Internal exchange conserves total stored energy in the ideal tank. A falling total calls for a separate search for heat loss or an unrecorded stream.'),
     ]),
   readings:[

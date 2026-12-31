@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fea/10'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did the mesh converge or did the display run out of digits?',
   question:'A report claims zero discretization error because three mesh levels display the same displacement. Can a more precise export support that conclusion?',
   predict:'Predict how rounding three successive results affects a ratio of their differences. Which mesh levels are most vulnerable if each refinement reduces the true change?',

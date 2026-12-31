@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/mechatronics/08'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Can a pause between moves lower the winding peak?',
   question:'Two versions of an inspection cycle deliver the same two current pulses and the same total rest time. Both pass a first-cycle temperature screen. Which schedule can keep repeating?',
   predict:'Predict whether changing the order of identical intervals alters the mean squared current. Then predict whether the highest temperature in a long run must also stay unchanged.',
@@ -66,8 +68,8 @@ export default {
   report:assignment('Which constraint limits a higher current?',
     'The scheduler keeps the intervals in schedule 2 but proposes increasing both pulse magnitudes to 4.10 A. Assume the thermal parameters stay fixed. Determine the maximum common pulse amplitude under the mean and peak screens.',
     ['Calculate separate current limits from the two screens.', 'Decide whether to proceed at 4.10 A.', 'Define an independent test that could reveal a missing thermal state.'],[
-      t('For pulse magnitude I the mean rise is 1.5 times I squared. The mean limit gives a maximum of about 4.0825 A.'),
-      t('The periodic peak is 3 times I squared divided by 1 + f. The peak limit permits about 4.1396 A. A 4.10 A pulse reaches 25.215 K mean rise, failing the tighter mean screen.'),
+      t('For pulse magnitude I the mean rise is 1.5 times I squared. The mean limit gives a ceiling of √(25/1.5) A. At four decimals 4.0824 A fits, while 4.0825 A produces slightly more than 25 K.'),
+      t('The periodic peak is 3 times I squared divided by 1 + f. Its current ceiling is √[32(1 + f)/3] A, about 4.1396 A. A 4.10 A pulse passes the peak test but reaches 25.215 K mean rise, so decline the increase.'),
       t('Compare early and late cooling slopes on a logarithmic rise scale in a separate long synthetic record. A changing slope can reveal additional time constants or temperature-dependent losses.'),
     ]),
   readings:[

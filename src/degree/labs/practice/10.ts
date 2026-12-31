@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/practice/10'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'Who waits longer at the new ferry gate?',
   question:
     'A faster ticket gate shortens the total queue but changes service at the staffed counter. Which proposal meets both the public-value test and the commitments to individual rider groups?',

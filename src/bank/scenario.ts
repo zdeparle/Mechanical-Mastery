@@ -23,6 +23,12 @@ export function scenarioId(item: Item): string {
 // The older mount question gave away the direction of the mass change.
 // Keep only its six frequency records familiar after removing that cue.
 function earlierStem({id,stem,figure}:Item){
+  // Asking for a decimal place separates the two rounded fractions but
+  // does not make the same tube an unseen problem for earlier learners.
+  if(id==='06-02-transfer')return stem.replace(/ Report the percentage to one decimal place\.$/,'')
+  // Clarifying a datum or a fixed temperature does not create new evidence.
+  if(id==='10-01-concept')return stem.replace(' m below the same surface. How large',' m below it. How large')
+  if(id==='11-02-debug')return stem.replace('The base stays at 60 °C. A worksheet assumes the fins stay at that temperature too.','A worksheet treats the whole sink as 60 °C.')
   if(id!=='07-03-exam'||figure?.kind!=='table'||stem!=='A replacement tool is fitted without changing the mount stiffness. Use the frequency record to infer the ratio of new to original effective mass.')return stem
   const f=Number(figure.rows[0]?.[1]),replacement=Number(figure.rows[1]?.[1])
   return [30,45,60].includes(f)&&(replacement===f/2||replacement===f*2/3)
@@ -35,6 +41,7 @@ function earlierLabel(id:string,text:string){
   if(id==='04-02-exam')return text.replace(/^Sum of both reactions, peaking at (200|360|480) N$/,'Both supports, $1 N total')
   if(id==='06-04-exam'&&text==='Use the measured bow and update each moment arm from the fixed load line.')return 'Use the measured bow and include moments from the displaced load line.'
   if(id==='09-01-test2'&&text==='Keep both time stamps. The probes agree at each sample. Both readings rise.')return 'Keep both time stamps. The probes agree while the gas warms.'
+  if(id==='09-04-debug'&&text==='Total reservoir entropy would fall. The cycle is impossible.')return 'Energy balances but the two reservoirs would lose entropy in total. The figures are impossible.'
   return text
 }
 
@@ -98,6 +105,7 @@ function setupOf(item:Item):Setup {
   if(hasWorkshop(item.skill,item.slot)&&(item.setup==='workshop'||!item.setup&&item.version===3))return 'workshop'
   if(!hasAlternate(item.skill,item.slot))return 'primary'
   if(item.setup==='primary'||item.setup==='alternate')return item.setup
+  if(item.id==='09-04-transfer'&&item.version===4&&item.kind==='vector')return 'alternate'
   // Only the historical paired application branches used v2 to mark this
   // distinction. Future content revisions carry an explicit, stable setup.
   return item.version===2?'alternate':'primary'

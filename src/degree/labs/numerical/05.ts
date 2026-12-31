@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/numerical/05'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Which pump command survives a bounded root search?',
   question:
     'The test stand needs a 12.000 kPa pressure drop. Can a solver respect the measured bracket and produce a usable command when the drive accepts only hundredths of a litre per minute?',

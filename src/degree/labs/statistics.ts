@@ -1,4 +1,30 @@
 import {readSelection,type VisibleTable,type Selection} from './record'
+import type {InvestigationEntry} from './types'
+
+type Missing={column:number,rows:boolean[],label:string,note:string}
+export type AnalysisTable=VisibleTable&{missing?:Missing}
+
+/** Some records keep a numeric code in a field that was never measured.
+ * Preserve the source table and CSV. A missing field excludes the row only
+ * for analyses that actually use its column, including restored selections. */
+export function analysisTable(row:Pick<InvestigationEntry,'course'|'week'>,r:VisibleTable):AnalysisTable{
+  const id=row.course+'/'+row.week
+  const missing:Missing|undefined=id==='chemistry/13'?{
+    column:1,rows:r.rows.map(p=>p[1]===0),label:'Unknown ratio',
+    note:'Pair 5 has no assigned ratio. The fit skips that pair when you select the ratio column. Its zero in the CSV marks an unknown.'
+  }:id==='physics2/06'?{
+    column:2,rows:r.rows.map(p=>p[1]===1),label:'No sample time',
+    note:'Settled readings have no sample time. The fit skips them when you select time. The sweep starts with a genuine zero at row 4.'
+  }:undefined
+  if(!missing)return r
+  const rows=r.rows.map((p,i)=>missing.rows[i]?p.map((n,j)=>j===missing.column?null:n):p)
+  return {...r,rows,missing}
+}
+
+export function missingField(r:AnalysisTable,{x,y}:Selection){
+  const m=r.missing
+  return m&&(x===m.column||y===m.column)?m:undefined
+}
 
 function centered(a:number[]){
   const offset=a[0],diff=a.map(v=>v-offset)

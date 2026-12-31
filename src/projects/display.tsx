@@ -1,10 +1,22 @@
-import { useMemo, useState, type ReactNode, type RefObject } from 'react'
+import {
+  memo,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  useRef,
+  type ReactNode,
+  type RefObject,
+} from 'react'
 import { Link, digits, readable } from '../core/route'
 import { Fold, Tag } from '../ui/base'
 import { Equation } from '../ui/math'
 import { Data, Metrics, settings } from './readouts'
-import { CrestGuide, PrinterResults } from './printer'
+import { CrestGuide as Guide, PrinterResults as Results } from './printer'
 import { Frame } from './replay'
+import { ReleasePlot } from './plates'
+import { MountSection as Joint } from './plates/mount'
+import { PowerOffExperiment } from './plates/decay'
 import { ValueInput } from '../ui/rig'
 import type { Transport } from '../ui/controls'
 import { address, type Draft, type Preserved, type Submission } from './review'
@@ -16,19 +28,35 @@ import { sensitivity } from './sensitivity'
 import { titleFor } from '../course/catalog'
 import type { Case, Report, Table, Values } from './types'
 
-export function Specs({ c }: { c: Case }) {
+const CrestGuide = memo(Guide)
+const PrinterResults = memo(Results)
+const MountSection = memo(Joint)
+const PanelInputs = memo(Controls)
+const OpeningInputs = memo(PrimaryControls)
+
+export const Specs = memo(function Specs({ c }: { c: Case }) {
   return (
     <div className="stack">
       <section className="head-rule stack">
-        <h2>Constraint sheet</h2>
-        {c.given.map((g) => (
-          <p key={g}>{g}</p>
-        ))}
-        <ul>
-          {c.requirements.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
+        <h2 id="project-spec" tabIndex={-1}>
+          Constraint sheet
+        </h2>
+        <div className="project-specs">
+          <div className="stack-tight">
+            <h3>Test conditions</h3>
+            {c.given.map((g) => (
+              <p key={g}>{g}</p>
+            ))}
+          </div>
+          <div className="stack-tight">
+            <h3>What must pass?</h3>
+            <ul>
+              {c.requirements.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
       <div className="folds">
         <Fold title="Allowed changes">
@@ -70,7 +98,7 @@ export function Specs({ c }: { c: Case }) {
       </div>
     </div>
   )
-}
+})
 function Rubric({ optimize }: { optimize: boolean }) {
   return (
     <div className="stack-tight">
@@ -130,7 +158,15 @@ function MoreData({ table }: { table: Table }) {
   const [seen, setSeen] = useState(false)
   return (
     <Fold title={table.title + ' · ' + table.rows.length + ' rows'} whenOpened={() => setSeen(true)}>
-      {seen && <Data table={table} />}
+      {seen &&
+        (table.title === 'Reduced power-off test' ? (
+          <div className="project-power split">
+            <PowerOffExperiment />
+            <Data table={table} />
+          </div>
+        ) : (
+          <Data table={table} />
+        ))}
     </Fold>
   )
 }
@@ -177,14 +213,20 @@ function Controls({
   if (c.id === 'ghost')
     return (
       <>
-        <h3>Fit the release</h3>
+        <h3 id="project-fit" tabIndex={-1}>
+          Fit the release
+        </h3>
+        <small>The simulated record is solid. The dashed line follows your two settings.</small>
+        <ReleasePlot v={v} />
         {render('fitHz', 'fitZ')}
         <p>
           Current fit error is <b>{digits(report.result[0].value, 5)} mm RMS</b>. Aim for 0.008 mm or less.
         </p>
         <CrestGuide values={v} matched={report.limits[0].pass} />
-        <h3>Change the drive</h3>
-        {render('mass', 'stiffness', 'profile')}
+        <h3 id="project-drive" tabIndex={-1}>
+          Change the drive
+        </h3>
+        {render('mass', 'stiffness')}
         {v.profile === 0 ? (
           <p>One step sends the whole rise at once. Select a split command to adjust its spacing.</p>
         ) : (
@@ -192,19 +234,19 @@ function Controls({
         )}
         <h3>Probe the mount</h3>
         {render('probe')}
+        <MountSection load={v.probe} />
         <p>
           {report.tables[1].rows
             .filter((r) => String(r[0]).includes('probe'))
             .map((r) => `Bolt ${r[1]} kN · clamp ${r[2]} kN · ${r[3]}`)}
         </p>
-        <small>The probe leaves the service load unchanged.</small>
+        <small>The probe leaves the {c.revised ? 14 : 8} kN service load unchanged.</small>
       </>
     )
   if (c.id === 'cooling')
     return (
       <>
-        <h3>Choose the repair</h3>
-        {render('repair', 'speed')}
+        <h3>Check the studio conditions</h3>
         <p>
           Study the full-speed inspection before changing the air path. The fan curve updates at each setting.
         </p>
@@ -215,11 +257,57 @@ function Controls({
         </Fold>
       </>
     )
+  return null
+}
+
+function jump(id: string) {
+  const target = document.getElementById(id)
+  target?.focus({ preventScroll: true })
+  target?.scrollIntoView({ block: 'start' })
+}
+
+function PrimaryControls({ c, v, change, report }: Parameters<typeof Controls>[0]) {
+  const keys = c.id === 'rover' ? ['section'] : c.id === 'cooling' ? ['repair', 'speed'] : ['profile']
   return (
     <>
-      <h3>Choose a cut</h3>
-      {render('section')}
-      <p>Running mass · {digits(report.result[1].value, 2)} kg with the stationary trolley and prop.</p>
+      <Fieldset c={c} v={v} change={change} keys={keys} />
+      {c.id === 'rover' && (
+        <small>
+          Running mass · {digits(report.result[1].value, 2)} kg with the stationary trolley and prop.
+        </small>
+      )}
+      {c.id === 'ghost' && (
+        <small>
+          {v.profile === 0
+            ? 'The whole rise starts at once.'
+            : 'The second step starts ' + v.delay + ' ms after the first.'}{' '}
+          The release test always uses the original head.
+        </small>
+      )}
+      <div className="project-jumps">
+        {c.id === 'ghost' && (
+          <>
+            <button type="button" className="link" onClick={() => jump('project-fit')}>
+              Fit the release
+            </button>
+            <button type="button" className="link" onClick={() => jump('project-drive')}>
+              Tune the drive
+            </button>
+          </>
+        )}
+        <button type="button" className="link" onClick={() => jump('project-spec')}>
+          Constraints
+        </button>
+        <button type="button" className="link" onClick={() => jump('project-results')}>
+          {c.id === 'cooling' ? 'Full-speed inspection' : 'Test results'}
+        </button>
+        <button type="button" className="link" onClick={() => jump('project-comparison')}>
+          Compare
+        </button>
+        <button type="button" className="link" onClick={() => jump('project-statement')}>
+          Defend your choice
+        </button>
+      </div>
     </>
   )
 }
@@ -237,6 +325,7 @@ type DeskProps = {
   cursor: RefObject<Transport | null>
   recordKey?: string
   children?: ReactNode
+  opening?: ReactNode
 }
 export function Desk({
   c,
@@ -246,6 +335,7 @@ export function Desk({
   patch,
   compare,
   children,
+  opening,
   review,
   context,
   point,
@@ -254,14 +344,57 @@ export function Desk({
 }: DeskProps) {
   const [reset, setReset] = useState(0)
   const before = context.data?.before
+  // Validated drafts are copied whenever a replay cursor is saved.
+  // A cursor edit alone must not rebuild the 481-point cut surface.
+  const values = useMemo(() => draft.values, [c, JSON.stringify(draft.values)])
   const main = c.id === 'rover' ? 1 : 0
-  const change = (key: string, n: number) => patch?.(controlEdit(c, draft, { ...draft.values, [key]: n }))
+  // Editing the defense must preserve the current vault writer without
+  // rebuilding every calibrated slider and its surrounding equations.
+  const apply = useRef(patch)
+  useLayoutEffect(() => {
+    apply.current = patch
+  }, [patch])
+  const endorsed = draft.endorsed
+  const change = useCallback(
+    (key: string, n: number) => {
+      apply.current?.(controlEdit(c, { values, endorsed }, { ...values, [key]: n }))
+    },
+    [c, values, endorsed],
+  )
   return (
     <>
-      <div className="bench-layout">
+      <Frame
+        c={c}
+        v={values}
+        opening={opening}
+        setup={
+          patch ? (
+            <OpeningInputs c={c} v={values} report={report} change={change} />
+          ) : (
+            <>
+              <h3>Submitted settings</h3>
+              <p>{settings(c, draft.values)}</p>
+            </>
+          )
+        }
+        report={report}
+        baseline={before}
+        main
+        key={reset + ':' + (draft.origin?.id ?? '')}
+        recordKey={recordKey}
+        review={review ?? undefined}
+        value={point}
+        cursor={cursor}
+        onStop={patch ? (t) => patch({ t }) : undefined}
+      />
+
+      <Specs c={c} />
+      <div className="bench-layout project-tests">
         <div className="flow">
           <section className="head-rule stack" style={{ width: '100%' }}>
-            <h2>Test results</h2>
+            <h2 id="project-results" tabIndex={-1}>
+              Test results
+            </h2>
             {c.id === 'ghost' ? (
               <PrinterResults report={report} before={before} />
             ) : (
@@ -280,23 +413,21 @@ export function Desk({
             context={context}
             review={review}
           />
-          <Frame
-            c={c}
-            report={report}
-            baseline={before}
-            main
-            key={reset + ':' + (draft.origin?.id ?? '')}
-            recordKey={recordKey}
-            review={review ?? undefined}
-            value={point}
-            cursor={cursor}
-            onStop={patch ? (t) => patch({ t }) : undefined}
-          />
+          <div className="actions">
+            <button className="link" type="button" onClick={() => jump('project-replay')}>
+              {patch ? 'Return to the controls' : 'Return to the replay'}
+            </button>
+            {patch && (
+              <button className="link" type="button" onClick={() => jump('project-statement')}>
+                Go to design review
+              </button>
+            )}
+          </div>
         </div>
         <aside className="side-form">
           {patch ? (
             <>
-              <Controls c={c} v={draft.values} report={report} change={change} />
+              <PanelInputs c={c} v={values} report={report} change={change} />
               <button
                 className="subtle"
                 onClick={() => {
@@ -309,11 +440,7 @@ export function Desk({
               </button>
             </>
           ) : (
-            <>
-              <h3>Submitted settings</h3>
-              <p>{settings(c, draft.values)}</p>
-              {c.id === 'ghost' && <CrestGuide values={draft.values} matched={report.limits[0].pass} />}
-            </>
+            c.id === 'ghost' && <CrestGuide values={values} matched={report.limits[0].pass} />
           )}
           {children}
         </aside>
@@ -348,7 +475,7 @@ export function SavedReview({
   const { draft, score, original } = run
   const { test, decision } = report
   const next = nextPractice(c, report, run)
-  const check = sensitivity(c, draft.values)
+  const check = useMemo(() => sensitivity(c, draft.values), [c, draft.values])
   return (
     <section className="stack head-rule">
       <Tag>
@@ -464,15 +591,20 @@ export function SavedReview({
 export function Worked({ c, submitted, seen }: { c: Case; submitted: Report; seen: () => void }) {
   const [show, reveal] = useState(false),
     [index, select] = useState(-1)
+  const first = useRef<HTMLButtonElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const inspected = useRef<HTMLHeadingElement>(null)
   const current = c.examples[index]
   const report = useMemo(() => (current ? c.run(current.values) : null), [c, current])
   if (!show)
     return (
       <div className="stack-tight">
         <button
+          ref={first}
           className="secondary"
           onClick={() => {
             seen()
+            requestAnimationFrame(() => heading.current?.focus())
             reveal(true)
           }}
         >
@@ -486,7 +618,9 @@ export function Worked({ c, submitted, seen }: { c: Case; submitted: Report; see
   return (
     <div className="stack head-rule">
       <Tag>Worked comparisons / {c.revised ? 'Revised' : 'Original'}</Tag>
-      <h2>What changes the decision?</h2>
+      <h2 ref={heading} tabIndex={-1}>
+        What changes the decision?
+      </h2>
       {c.explanation.map((s) => (
         <p key={s}>{s}</p>
       ))}
@@ -494,19 +628,28 @@ export function Worked({ c, submitted, seen }: { c: Case; submitted: Report; see
         <div key={option.name} className="stack-tight sub-rule">
           <h3>{option.name}</h3>
           <p>{option.why}</p>
-          <button className="link" aria-pressed={i === index} onClick={() => select(i)}>
+          <button
+            className="link"
+            aria-pressed={i === index}
+            onClick={() => {
+              select(i)
+              requestAnimationFrame(() => inspected.current?.focus())
+            }}
+          >
             Inspect {option.name.toLowerCase()}
           </button>
         </div>
       ))}
       {current && report && (
         <div className="stack">
-          <h3>{current.name}</h3>
+          <h3 tabIndex={-1} ref={inspected}>
+            {current.name}
+          </h3>
           <p>{settings(c, current.values)}</p>
           <small>Baseline · Your submitted settings on the same brief.</small>
           <Metrics now={report.result} base={submitted.result} />
           <Limits report={report} reveal />
-          <Frame key={index} c={c} report={report} baseline={submitted} value={0} />
+          <Frame key={index} c={c} v={current.values} report={report} baseline={submitted} value={0} />
         </div>
       )}
       <button
@@ -514,6 +657,7 @@ export function Worked({ c, submitted, seen }: { c: Case; submitted: Report; see
         onClick={() => {
           select(-1)
           reveal(false)
+          requestAnimationFrame(() => first.current?.focus())
         }}
       >
         Close worked comparisons

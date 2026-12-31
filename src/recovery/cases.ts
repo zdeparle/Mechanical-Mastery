@@ -1,7 +1,7 @@
 import type {Item} from '../bank/types'
 import {grade} from '../bank/grade'
 import {scenarioId,setupId} from '../bank/scenario'
-import {attempted,first,sortAttempts,unaided} from '../core/study'
+import {attempted,encounteredAt,first,sortAttempts,unaided} from '../core/study'
 import type {Attempt,Book,Evidence} from '../core/study'
 import type {Cause} from './steps'
 import {authoredRule,decisionFor,matchingRule,sameError} from './decisions'
@@ -137,15 +137,17 @@ function entriesFor(e:Evidence,resolved:ReadonlySet<string>):Entry[] {
     const certainSignal=result.fresh&&unguessedMiss(a)
     if (certainSignal)result.repeated=repeatedClue(a,wrong)
     const fits=(b:Attempt)=>direct(relation(a,b.item))&&nextCase(a,b)
-    const later=wins.find(b=>b.at>a.at&&fits(b))
-    const prior=wins.find(b=>b.at<a.at&&fits(b))
+    // Finishing an older draft today says nothing about a response to
+    // feedback received after its question was already visible.
+    const later=wins.find(b=>encounteredAt(b)>a.at&&fits(b))
+    const prior=wins.find(b=>b.at<encounteredAt(a)&&fits(b))
     // A different error on a question that could also test this step
     // cannot be used as evidence that this particular error returned.
     const generic=numericRule(a)
-    const again=wrong.find(b=>b.at>a.at&&
+    const again=wrong.find(b=>encounteredAt(b)>a.at&&
       (!a.grade.pattern||sameError(a,b)||generic&&generic===numericRule(b))&&fits(b))
     const loss=again??(certainSignal?a:undefined)
-    if (later&&(!loss||later.at>loss.at)) {
+    if (later&&(!loss||encounteredAt(later)>loss.at)) {
       result.status='checked'
       result.success=later
     } else if (later&&loss&&later.at===loss.at) {
@@ -158,7 +160,7 @@ function entriesFor(e:Evidence,resolved:ReadonlySet<string>):Entry[] {
       result.setback=loss
     }
     if (result.status!=='checked') {
-      result.related=wins.find(b=>b.at>a.at&&!direct(relation(a,b.item))&&nextCase(a,b))
+      result.related=wins.find(b=>encounteredAt(b)>a.at&&!direct(relation(a,b.item))&&nextCase(a,b))
       result.practice=practice.find(b=>b.at>a.at&&(a.question===b.question||direct(relation(a,b.item))))
     }
     return result

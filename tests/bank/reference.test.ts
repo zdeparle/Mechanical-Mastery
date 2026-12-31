@@ -355,7 +355,7 @@ test('delayed transfer has an independently solved second setting in every skill
     '08-01':'−450', '08-02':'17.2 kN',            // −3/8 turn; stretch growth .020 mm
     '08-03':'4', '08-04':'200 MPa',               // 30.4/8 rounds up; amplitude 100 MPa
     '09-01':'0.006 kg', '09-02':'1.5 bar',        // 32 − 24 − 2; 1200 kPa·L over 8 L
-    '09-03':'260 J', '09-04':'150 J',             // 500 J in less 240 J out; 600 less 450
+    '09-03':'260 J', '09-04':['1200 J','192 J'],  // 500 J in less 240 J out; (4560 + 1440) / 5, then 480 less 288
     '10-01':'80 N', '10-02':'18 mL/s',            // area ratio 1/9; .90 × 20 mL/s
     '10-03':'2 m', '10-04':'10 L/min',            // 19.62 kPa dissipated; each path at 5 L/min
     '11-01':'2400 μm', '11-02':'30 W/(m²·K)',    // pad 1.5 K/W; 60 W over .1 m² and 20 K
@@ -366,7 +366,7 @@ test('delayed transfer has an independently solved second setting in every skill
   a.equal(Object.keys(expected).length,47)
   for(const [id,answer] of Object.entries(expected)){
     const item=await getItem(id,'transfer',0,'B')
-    a.equal(item.version,2)
+    a.equal(item.version,id==='09-04'?4:2)
     a.ok(grade(item,answer).correct,id+' '+item.stem)
   }
   const boundary=await getItem('03-01','transfer',0,'B')

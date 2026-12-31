@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/practice/01'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How many scanning shifts does the order actually consume?',
   question:
     'A shop can send all parts to a scanning service or rent a scanner by the shift. Does an apparent saving survive the delivery schedule and the work displaced from the inspection bench?',
@@ -129,7 +131,7 @@ export default {
         'The room allocation cancels. The external invoice, rental setup, shift charge, per-scan cost and displaced contribution change with the route.',
       ),
       t(
-        'For six releases, divide 213.50 by 11 to get about 19.41 USD per shift. For eight, divide 317 by 15 to get about 21.13 USD per shift. The assumed 20 lies between these boundaries.',
+        'The thresholds are 213.50/11 USD per shift for six releases and 317/15 USD for eight. At whole cents, rental can absorb 19.40 and 21.13 USD respectively. At 19.41 USD, eleven shifts already cost a cent too much. The assumed 20 lies between the thresholds.',
       ),
       t(
         'One extra shift consumes another 90 USD including displaced work. The eight-release advantage becomes −73 USD. Verify whether setup or calibration can consume a separately billed shift.',

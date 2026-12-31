@@ -63,7 +63,7 @@ export default {
   report:assignment('Plan an independent reversal test',
     'Preserve the 24-tooth sun and fitted ring. Predict a run with the ring fixed at zero and sun speeds of +480 and −480 rpm. Compare a constant bias with an extra −12 rpm reading error whenever the true carrier speed is negative.',
     ['List both predictions in each direction.', 'Construct a sum of the paired readings that cancels the ideal change in speed.', 'State what a failed pair would and would not reveal.'],[
-      t('The true speeds are +120 and −120 rpm. Under a common +15 rpm bias the readings would be 135 and −105 rpm. The additional negative-direction error changes the latter to −117 rpm.'),
+      t('The true speeds are +120 and −120 rpm. Under a common +15 rpm bias the readings would be 135 and −105 rpm. The final test residual is −177 − (−165) = −12 rpm. Adding it only in reverse changes the second reading to −117 rpm.'),
       t('The paired sum is 30 rpm in the constant-bias model and 18 rpm under the second hypothesis. Compare with a separate speed reference.'),
       t('A failed sum challenges the constant-bias description but does not prove that speed direction alone is causal. Repeat at several magnitudes and verify the actual ring constraint.'),
     ]),

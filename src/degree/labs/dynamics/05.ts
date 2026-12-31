@@ -67,7 +67,7 @@ export default {
   report:assignment('Set the baseline requirement for another pulse',
     'Assume a future pulse has the same mass and duration. Allocate at most half of the 0.010 m/s error allowance to residual constant baseline uncertainty.',
     ['Find the maximum allowable baseline error.', 'Estimate the coefficient of restitution against the stationary pad using the independent track.', 'Propose a test sensitive to pulse-shape errors missed by impulse closure.'],[
-      t('A constant baseline error adds speed error equal to its force magnitude times 0.006 s divided by 0.500 kg. The 0.005 m/s allocation permits about 0.4167 N.'),
+      t('A constant baseline error adds speed error equal to its force magnitude times 0.006 s divided by 0.500 kg. The 0.005 m/s allocation permits (0.005 × 0.500)/0.006 = 5/12 N. If the bound is specified to four decimal places, 0.4166 N fits and 0.4167 N exceeds it.'),
       t('For a stationary surface the ratio of separating speed to approach speed is 0.742 divided by 2.400, about 0.3092.'),
       t('A synchronized velocity observation inside the contact interval can check a partial impulse. Verify timing and bandwidth before assigning a mismatch to the pad model.'),
     ]),

@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/numerical/09'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Which estimate of a damping loop should the solver report?',
   question:
     'A quadrature routine integrates the area inside a loading cycle. How many samples does it need to resolve a loss limit of 17.075 mJ on a known calibration curve?',

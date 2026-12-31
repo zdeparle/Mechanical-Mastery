@@ -40,7 +40,13 @@ The [review record](tests/cases/edited.json) covers changes in 64 problems. Twen
 
 The browser check covered each stage of all 68 problems, the text download, a copy that works without JavaScript and 136 printed copies. Each Letter and A4 copy used three pages. The [update rehearsal](scripts/check-case-upgrade.ts) kept a marked answer, a second attempt and an older draft separate across an offline update.
 
-Next, review the 136 investigations. Check the setup, the observations still hidden and the report students take away. Compare each model with the assumptions in the assigned reading.
+The [investigation review](docs/degree.md#working-with-supplied-data) covered 136 investigations across 34 courses. Each investigation now has a setup drawing. All 36 new drawings were checked on the live page, in print and with scripts disabled. The local browser pass compared 7,513 displayed fields across 2,005 rows, 266 CSV downloads, 136 reports and all 546 submitted answers. Graphics week 8 needed a second run after a timeout. The analysis checks exercised 19,068 choices of columns and rows, including the difference between a genuine zero and a code for a missing reading.
+
+The [project drawings](docs/projects.md#read-the-machine-and-the-graph) let the learner compare three machines with the corresponding measurements in both briefs. The [evidence rules](docs/evidence.md#when-the-learner-first-saw-a-question) distinguish a late submission from a new application. The browser checks covered placement, retakes and an eight-day delay in three engines. A Firefox offline reload can now recover when the browser misses the event that normally restarts sync.
+
+The [workshop test review](docs/bank.md#grading-a-limit) checked 1,201 exact and 339 estimated limits. The 1,345 conversion checks include answers entered in other units. A separate [plot review](tests/bank/observations.test.ts) covers 620 deliveries with readings to chart. Saved papers retain the conditions in force when they were issued.
+
+Next, finish checking the revised filmed explanations against their actual lab settings. Keep earlier films, saved questions, notes and time marks available from the editions in which the learner used them.
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.
 
@@ -115,7 +121,7 @@ During development publish verified updates to the protected workshop branch eac
 - [Five-minute sessions](docs/sessions.md) connect each prediction to two measured cases. The 48 comparisons and 48 follow-ups keep their own responses. An earlier agenda keeps its original question and row order.
 - [Fault investigations](docs/faults.md) now include 288 decisions about a missing instrument, across 48 rigs and three changes per rig. Check a second measurement when two settings fit.
 - [Design reviews](docs/design.md) keep the exact proposal seen by the learner. Each of the 24 briefs has a separate single-control exercise. A failing valve at every marked setting can still pass at 22% between marks.
-- [Follow-up questions](docs/coach.md) now include 365 ungraded comparisons. The [mistake notebook](docs/retrieval.md) finds a fresh check on the same decision for 960 of 960 opening errors and 2,418 of 2,418 sampled error positions. These are synthetic coverage checks.
+- [Follow-up questions](docs/coach.md) now include 368 ungraded comparisons. The [mistake notebook](docs/retrieval.md) finds a fresh check on the same decision for 960 of 960 opening errors and 2,420 of 2,420 sampled error positions. These are synthetic coverage checks.
 - [Worked comparisons](docs/guides.md) pair each lesson with a second problem and one change of conditions. [Answers over time](docs/evidence.md) connects earlier misses, later solutions and the actual responses behind each milestone.
 - [Camera decisions](docs/rail.md) cover the height limit, flanges, a scanning probe and contact with a third support. A unit-load solution is checked against an independent displacement calculation over 5,040 configurations.
 - [Project reviews](docs/portfolio.md) check saved results before replay. The printer experiment separates free decay, a forced response and errors on the top face. [Practice](docs/retrieval.md) checks for previous exposure before offering a fresh problem.

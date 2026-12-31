@@ -9,7 +9,7 @@ export function settings(c: Case, v: Values) {
     .join(' · ')
 }
 
-export function Metrics({ now, base }: { now: Metric[]; base?: Metric[] }) {
+export const Metrics = memo(function Metrics({ now, base }: { now: Metric[]; base?: Metric[] }) {
   return (
     <dl className="ledger">
       {now.map((m) => {
@@ -32,7 +32,7 @@ export function Metrics({ now, base }: { now: Metric[]; base?: Metric[] }) {
       })}
     </dl>
   )
-}
+})
 
 export const Data = memo(function Data({ table }: { table: Table }) {
   return (

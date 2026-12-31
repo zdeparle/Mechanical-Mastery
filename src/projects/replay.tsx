@@ -1,8 +1,9 @@
-import { useEffect, useImperativeHandle, useState, type RefObject } from 'react'
+import { useEffect, useImperativeHandle, useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Play, Pause, RotateCcw } from 'lucide-react'
 import { useSaved } from '../core/vault'
 import { Select, useTransport, type Transport } from '../ui/controls'
-import type { Case, Report } from './types'
+import { Illustration, LiftLimits } from './plates'
+import type { Case, Report, Values } from './types'
 import type { Submission } from './review'
 import { Metrics } from './readouts'
 import { clipWindow, physicalTime, pinAt, pinId, readPin } from './timeline'
@@ -17,6 +18,9 @@ type ReplayProps = {
   cursor?: RefObject<Transport | null>
   recordKey?: string
   main?: boolean
+  v: Values
+  opening?: ReactNode
+  setup?: ReactNode
 }
 
 type PinProps = {
@@ -80,7 +84,20 @@ function ReplayNote({ review, report, t, seek, clip }: PinProps) {
 /** All controls share one physical clock. Bounded replays stop automatically
  * and never start on arrival, including when opened from a timestamped note.
  */
-export function Frame({ c, report, baseline, value, onStop, review, cursor, main, recordKey }: ReplayProps) {
+export function Frame({
+  c,
+  report,
+  baseline,
+  value,
+  onStop,
+  review,
+  cursor,
+  main,
+  recordKey,
+  v,
+  opening,
+  setup,
+}: ReplayProps) {
   const [local, setLocal] = useState(value)
   // Saved reviews and worked examples have local clocks. Only a working
   // draft owns a deferred, profile-bound cursor write on navigation.
@@ -120,82 +137,113 @@ export function Frame({ c, report, baseline, value, onStop, review, cursor, main
     if (!player.playing && ((player.rate > 0 && t === 0) || (player.rate < 0 && t === 1))) player.seek(1 - t)
   }
   const complete = player.rate > 0 ? t >= 1 : t <= 0
-  const time = physicalTime(report, t)
+  const time = useMemo(() => physicalTime(report, t), [report, t])
+  const readings = useMemo(() => report.live(t), [report, t])
+  const old = useMemo(() => baseline?.live(t), [baseline, t])
+  const Heading = opening ? 'h2' : 'h3'
   return (
     <section
       className="stack"
       style={{ width: '100%' }}
       aria-label={main ? 'Design replay' : 'Worked replay'}
     >
-      <h3 id={main ? 'project-replay' : undefined} tabIndex={main ? -1 : undefined}>
-        Replay the test
-      </h3>
-      <p>{c.trace}</p>
-      <Metrics now={report.live(t)} base={baseline?.live(t)} />
-      <p className="inkline">{report.caption(t)}</p>
-      {c.id === 'ghost' && (
-        <span className="sr" role="status" aria-atomic="true">
-          {jump && jump.report === report && jump.at === t && !player.playing
-            ? `${jump.name} · ${time}. ${report.caption(t)}`
-            : ''}
-        </span>
-      )}
-      {baseline && <p className="caption">Baseline at the same time · {baseline.caption(t)}</p>}
-      <div
-        className="row"
-        style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr) auto' }}
-        role="group"
-        aria-label="Test replay"
-      >
-        <button
-          className="icon"
-          type="button"
-          aria-label={player.playing ? 'Pause' : complete ? 'Replay' : 'Play'}
-          onClick={() => {
-            setClip(null)
-            setJump(null)
-            player.toggle()
-          }}
-        >
-          {player.playing ? (
-            <Pause fill="currentColor" />
-          ) : complete ? (
-            <RotateCcw />
-          ) : (
-            <Play fill="currentColor" />
-          )}
-        </button>
-        <input
-          type="range"
-          style={{ minWidth: 0 }}
-          min="0"
-          max="1"
-          step=".0001"
-          aria-label="Test replay position"
-          aria-valuetext={time}
-          value={t}
-          onChange={(e) => seek(e.currentTarget.valueAsNumber)}
-        />
-        <span className="mono">{time}</span>
+      <div className={'project-spread' + (opening ? ' project-opening' : '')}>
+        {opening}
+        <div className="project-view">
+          <Heading
+            className="project-replay-title mono"
+            id={main ? 'project-replay' : undefined}
+            tabIndex={main ? -1 : undefined}
+          >
+            Replay the test
+          </Heading>
+          <Illustration
+            c={c}
+            v={v}
+            t={t}
+            pause={() => {
+              if (player.playing) player.pause()
+            }}
+          />
+          <div
+            className="project-scrub row"
+            style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0,1fr) auto' }}
+            role="group"
+            aria-label="Test replay"
+          >
+            <button
+              className="icon"
+              type="button"
+              aria-label={player.playing ? 'Pause' : complete ? 'Replay' : 'Play'}
+              onClick={() => {
+                setClip(null)
+                setJump(null)
+                player.toggle()
+              }}
+            >
+              {player.playing ? (
+                <Pause fill="currentColor" />
+              ) : complete ? (
+                <RotateCcw />
+              ) : (
+                <Play fill="currentColor" />
+              )}
+            </button>
+            <input
+              type="range"
+              style={{ minWidth: 0 }}
+              min="0"
+              max="1"
+              step=".0001"
+              aria-label="Test replay position"
+              aria-valuetext={time}
+              value={t}
+              onChange={(e) => seek(e.currentTarget.valueAsNumber)}
+            />
+            <span className="mono">{time}</span>
+          </div>
+        </div>
+        {setup && (
+          <aside aria-label="Project settings" className="project-settings stack-tight">
+            {setup}
+          </aside>
+        )}
+        <div className="project-run stack-tight">
+          <div className="project-speed row">
+            <button type="button" className="link" aria-pressed={player.rate < 0} onClick={reverse}>
+              Reverse replay
+            </button>
+            <Select<number>
+              label="Replay speed"
+              value={Math.abs(player.rate)}
+              set={(n) => {
+                setClip(null)
+                player.speed(Math.sign(player.rate) * n)
+              }}
+              options={[
+                [0.25, '¼×'],
+                [0.5, '½×'],
+                [1, '1×'],
+                [2, '2×'],
+              ]}
+            />
+          </div>
+
+          <small>{c.trace(c.playSeconds / Math.abs(player.rate))}</small>
+          {c.id === 'rover' && <LiftLimits v={v} revised={c.revised} t={t} />}
+        </div>
       </div>
-      <div className="row">
-        <button type="button" className="link" aria-pressed={player.rate < 0} onClick={reverse}>
-          Reverse replay
-        </button>
-        <Select<number>
-          label="Replay speed"
-          value={Math.abs(player.rate)}
-          set={(n) => {
-            setClip(null)
-            player.speed(Math.sign(player.rate) * n)
-          }}
-          options={[
-            [0.25, '¼×'],
-            [0.5, '½×'],
-            [1, '1×'],
-            [2, '2×'],
-          ]}
-        />
+      <div className="project-readings stack">
+        <Metrics now={readings} base={old} />
+        <p className="inkline">{report.caption(t)}</p>
+        {c.id === 'ghost' && (
+          <span className="sr" role="status" aria-atomic="true">
+            {jump && jump.report === report && jump.at === t && !player.playing
+              ? `${jump.name} · ${time}. ${report.caption(t)}`
+              : ''}
+          </span>
+        )}
+        {baseline && <p className="caption">Baseline at the same time · {baseline.caption(t)}</p>}
       </div>
       <div className="actions">
         {report.events?.map(([at, name]) => (

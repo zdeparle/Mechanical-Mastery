@@ -1,14 +1,15 @@
-import {isPracticeSlot} from '../bank/blueprint'
 import {setupId} from '../bank/scenario'
 import type {Field,Item} from '../bank/types'
 
 // A different set of givens can still accept the very same answer. Keep
-// this comparison inside one authored practice setup, with its own response
+// this comparison inside one authored setup, with its own response
 // format, quantities and units. Equal numbers on unrelated tasks say nothing
 // about prior exposure. The key stays in memory and never enters a URL or save.
 const reading=(field:Field,value:number)=>[field.label,field.unit,Number(value.toPrecision(12))]
 export function responseKey(item:Item):string|undefined {
-  if(!item.stem||(!isPracticeSlot(item.slot)&&item.slot!=='transfer'))return
+  // The solution on a submitted exam or diagnostic can also carry over.
+  // Earlier compact snapshots lack enough information to compare answers.
+  if(!item.stem)return
   const key=(value:unknown)=>JSON.stringify([setupId(item),item.kind,item.application,value])
   switch(item.kind) {
     case 'number':

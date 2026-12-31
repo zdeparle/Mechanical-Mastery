@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/fea/13'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
 export default {
+  drawing,
   title:'Did the solver follow the loaded branch?',
   question:'Several nonlinear solve attempts at the same applied force report a tiny final displacement change. Which candidates represent stable force-controlled equilibria, and which one follows the original unloaded branch?',
   predict:'Imagine a force-displacement curve with two positive-slope branches and a negative-slope middle segment. Predict whether a zero force residual alone establishes stability.',

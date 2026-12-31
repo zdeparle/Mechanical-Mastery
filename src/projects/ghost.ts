@@ -682,8 +682,8 @@ export function ghost(revised = false): Case {
     controls,
     start,
     playSeconds: 12,
-    trace:
-      'One scan lasts 120 ms. Playback slows it by a factor of 100. Each millisecond corresponds to 0.10 mm of travel. The two release readings come from a separate calibration at the same elapsed time.',
+    trace: (seconds) =>
+      `The full replay shows a 120 ms scan in ${seconds} s. The cutter travels 0.10 mm each millisecond. The release readings come from a separate calibration at the same elapsed time.`,
     formulas: [
       eq`\omega_n=\sqrt{k/m},\quad \alpha=\zeta\omega_n,\quad \omega_d=\omega_n\sqrt{1-\zeta^2}`,
       eq`\delta=\frac{\ln(X_0/X_N)}{N},\quad\zeta=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}`,

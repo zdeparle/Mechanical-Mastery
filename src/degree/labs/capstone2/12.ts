@@ -1,8 +1,10 @@
+import drawing from '../../figures/labs/capstone2/12'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Does a second identifier check save station time?',
   question:
     'A confirmation step increases average time per attempt. Can it reduce the station time needed per correctly identified, readable drawing?',

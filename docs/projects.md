@@ -10,6 +10,18 @@ The shelf stores `portfolio:<id>` records through the shared vault. `project:<pr
 
 Each original review offers four points. The selected physical explanation and a quantity checked in compatible units earn one each. Any feasible solution earns the full design point when there is no secondary objective. For an optimization, feasibility earns half and matching the minimum earns the remaining half. The fourth point is explicitly self-assessed against a criterion after writing a comparison. No text classifier is used. The revised review preserves the linked original result. Each of the four new checks contributes one quarter of the fifth point. Shelf status describes whether the design met its requirements, including an objective where applicable. Opening a worked comparison, a missed calculation or a missed model explanation marks subsequent attempts on the same brief as supported. These records do not claim independent course mastery.
 
+## Read the machine and the graph
+
+Use the time control to choose the instant, then switch views without moving the clock. Each replay gives the physical duration and the time it takes to watch at the selected speed. Playing it backwards leaves the readings at each instant unchanged. Enlarging the drawing pauses the replay. The table gives the values used to draw each trace. Both the original and revised briefs use the same model for the drawing and the numerical checks.
+
+| Project | Drawing | First comparison | Second comparison |
+| --- | --- | --- | --- |
+| Rover | Hoist and rail section | Trolley load and line tension | Stress and sag as fractions of their own limits |
+| Ghost print | Cutter crossing the upright of an F | Actual and requested heights along the face | The recorded release and the fitted response |
+| Cooling | Cutaway of the sealed case, fins and fan | Temperature of the camera module and heat sink | Fan and duct behavior |
+
+The drawing labels enlarged movement and illustrative motion. The failure notes and comparison views keep their own settings. A new control setting changes the draft and leaves an earlier submission intact.
+
 ## Inspect a decision
 
 The first review can be a failed trial. Progress opens each submission at its saved time. The replay action selects a reproducible decision point and waits for input. It can be the frame just past a limit, the worst release-fit sample, the last drive step or the end of the test. Go forward, reverse, select an exact event or play a short interval around a reading. A short replay covers 12% of the trace at quarter speed and stops. At either end the interval shifts inward. Reduced-motion users can inspect static readings without starting playback.
@@ -52,7 +64,7 @@ The simulated calibration starts 0.4 mm from equilibrium with zero velocity. A 0
 
 **Separate force test.** The selected head’s natural frequency, free ringing rate, force peak and decay rate appear once the release fit meets its limit. The direct test applies a sinusoid of 1 N amplitude with the command filter bypassed. The displacement amplitude in metres is `1/√((k − mω²)² + (cω)²)`, with `c = 2ζ√(km)`. It peaks at `f_n√(1 − 2ζ²)` for this lightly damped mode. Comparing the force table at the same mass and stiffness before and after a split isolates the origin of the improvement. A split can cancel commanded vibration while the response to an external force remains unchanged. See [Texas Tech’s harmonic force response](https://www.myweb.ttu.edu/shan/harmonic1.html).
 
-The raised stroke of an F is sampled across the edge at 100 mm/s. The full table gives travel, nominal height, computed tool position, signed error and the matching unshaped error. The user paused visualization production, so a separate embossed-letter rendering remains deferred. The model uses instantaneous ideal step commands and preserves a fixed damping ratio through damper adjustment. It ignores finite acceleration, material recovery and contact dynamics. The [NASA input shaping record](https://ntrs.nasa.gov/citations/19950024365) motivates canceling residual vibration with delayed commands.
+The raised stroke of an F is sampled across the edge at 100 mm/s. The full table gives travel, nominal height, computed tool position, signed error and the matching unshaped error. The cutter view enlarges height by a factor of two. A dashed line follows the intended face. The solid edge follows the tool response. The model uses instantaneous ideal step commands and preserves a fixed damping ratio through damper adjustment. It ignores finite acceleration, material recovery and contact dynamics. The [NASA input shaping record](https://ntrs.nasa.gov/citations/19950024365) motivates canceling residual vibration with delayed commands.
 
 At a command spacing of half a damped period, the second step cancels the surviving first motion if its weight relative to the first is `exp(−αd)`. The residual is the envelope magnitude at the last command. The settling time includes the entire command duration and the remaining time for that bound to fall to 0.020 mm. The initial 0.400 mm step alone takes about 237 ms to settle. A weighted pair at 4.97 ms yields about 0.0002 mm residual and settles by the final command. A lighter, stiffer design at 0.180 kg and 110 kN/m works with 4.02 ms spacing.
 

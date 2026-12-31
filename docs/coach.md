@@ -6,7 +6,7 @@ The learner’s choice in this comparison has no point value. A later independen
 
 ## Selection
 
-The 12 chapter manuscripts under `src/course/coach/chapters` contain 365 short comparisons across 48 skills. Each manuscript loads separately. The public selector is `await probeFor(attempt)` from `src/course/coach`. The view is `<RepairProbe attempt={attempt} />` in `src/views/Coach.tsx`.
+The 12 chapter manuscripts under `src/course/coach/chapters` contain 368 short comparisons across 48 skills. Each manuscript loads separately. The public selector is `await probeFor(attempt)` from `src/course/coach`. The view is `<RepairProbe attempt={attempt} />` in `src/views/Coach.tsx`.
 
 1. Only incorrect or partially correct submitted attempts qualify. An invalid value needs entry feedback. An unanswered item supplies no evidence. Session views withhold the comparison during a sealed assessment.
 2. A grade pattern usually chooses a comparison within the skill. A few signals have a more precise meaning on a particular setup. For instance, an offset in a tensile tester calls for the slope between two readings, while an offset in the tie experiment can represent slack. It is a possible explanation to check. The learner sees no assigned misconception or pattern label.
@@ -63,7 +63,7 @@ Other changed setups ask for a different physical check. One uses two temperatur
 
 ## Verification
 
-Across 11,520 generated questions, the current suite submits 64,236 synthetic misses, including 1,578 partial responses. It encounters 828 distinct skill and signal pairs. Eighteen families also produce misses with no specific signal. These counts describe grader and comparison coverage. They contain no learner records.
+Across 11,520 generated questions, the current suite submits 64,188 synthetic misses, including 1,614 partial responses. It encounters 831 distinct skill and signal pairs. Eighteen families also produce misses with no specific signal. These counts describe grader and comparison coverage. They contain no learner records.
 
 Run `node --import tsx --test tests/coach/*.test.ts` and `node_modules/.bin/tsc --noEmit` from the repository root. The coach checks sample 480 question families across both forms and 12 seeds each. They exercise authored errors, sign reversals, powers of ten, untagged and partial outcomes, fallback topics, stored replies and all simulated readings. They compare every displayed unit and numerical reference, check the control increments and confirm the trials leave the lab defaults untouched. A restricted-input test rejects any attempt by the selector to read hidden question material. Markup checks cover all disclosure states and choices.
 

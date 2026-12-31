@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/circuits/13'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Which converter codes justify changing the indicator?',
   question:
     'A displacement monitor flickers near its threshold. Can a pair of integer code limits prevent unsupported state changes without ignoring a real excursion?',
@@ -119,7 +121,7 @@ export default {
         ],
       ],
       1,
-      'Check the true voltages at the six transitions and derive the lowest possible code at 1330 mV and the highest at 1230 mV.',
+      'Check the reference voltage whenever the indicator changes state. Find the lowest possible code at 1330 mV and the highest at 1230 mV.',
       [
         t(
           'The on transitions have reference values 1320, 1315 and 1330 mV. The off transitions have 1248, 1238 and 1230 mV.',

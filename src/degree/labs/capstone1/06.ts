@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/capstone1/06'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
 export default {
+  drawing,
   title: 'Which file path costs least when the forecast is wrong?',
   question:
     'Three file handling concepts share a scanner. The archive cannot predict how often its network will be busy. Which concept gives up the fewest preference points in its worst operating state?',
@@ -60,7 +62,7 @@ export default {
       '',
       25 / 57,
       0.00055,
-      'Obtain the busy score gap with the same subtraction order and average the two gaps.',
+      'Subtract in the same order in both states. Weight the busy gap by p and the quiet gap by 1 − p. At a tie the weighted sum is zero.',
       [
         t(
           'In state 2, path 1 is 8 s slower and still costs one extra hour. The gap becomes −12 − 4 = −16.',

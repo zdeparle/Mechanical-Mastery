@@ -36,8 +36,11 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
     }
     case '02-02-apply':return [a+c*(b/1000)]
     case '02-04-exit':{
-      const t=[0,a,a+b,a+b+c],v=[0,d,d,0]
-      return [v.slice(1).reduce((s,y,i)=>s+(t[i+1]-t[i])*(v[i]+y)/2,0)]
+      // Integrate the three trapezoids in ms × mm/s. Preserve the
+      // specified decimal rather than submitting binary roundoff.
+      const dt=[a,b,c].map(x=>Math.round(x*1000)),peak=Math.round(d*1000)
+      const v=[0,peak,peak,0]
+      return [dt.reduce((s,t,i)=>s+t*(v[i]+v[i+1]),0)/2e6]
     }
     case '03-02-apply':{
       assert.ok(b*c<0)
@@ -148,12 +151,13 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
       return [intercept/c]
     }
     case '12-02-apply':{
+      const microns=table.map(x=>Math.round(x*1000))
       const gaps=Array.from({length:16},(_,mask)=>{
         let sum=0
-        for(let j=0;j<4;j++)sum+=(j===0?1:-1)*(table[2*j]+((mask>>j)&1?1:-1)*table[2*j+1])
+        for(let j=0;j<4;j++)sum+=(j===0?1:-1)*(microns[2*j]+((mask>>j)&1?1:-1)*microns[2*j+1])
         return sum
       })
-      return [(Math.max(...gaps)+Math.min(...gaps))/2,(Math.max(...gaps)-Math.min(...gaps))/2]
+      return [(Math.max(...gaps)+Math.min(...gaps))/2000,(Math.max(...gaps)-Math.min(...gaps))/2000]
     }
     case '12-02-exit':return [Math.sqrt(a*a+(-b)**2)]
     case '12-03-exit':{
@@ -163,10 +167,11 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
     }
     case '12-03-apply':{
       let minimum=Infinity
-      for(const width of [a-b,a+b])for(const center of [-d,d]){
-        minimum=Math.min(minimum,center-c/2+width/2,width/2-center-c/2)
+      const [stock,tol,cut,offset]=[a,b,c,d].map(x=>Math.round(x*1000))
+      for(const width of [stock-tol,stock+tol])for(const center of [-offset,offset]){
+        minimum=Math.min(minimum,center-cut/2+width/2,width/2-center-cut/2)
       }
-      return [minimum]
+      return [minimum/1000]
     }
     case '12-03-debug':{
       // Enumerate permitted nominal sizes on a 0.001 mm grid and test

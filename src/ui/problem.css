@@ -3,6 +3,18 @@
 .problem .field select{width:100%}
 .problem .step-note{padding-bottom:.8rem}
 .problem .handle{aspect-ratio:16/9;position:relative}
+.observation-data{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;break-inside:avoid}
+.observation-data>.scroll{flex:1 1 14rem;min-width:0}
+.observation-data td{font:500 .94rem/1.4 var(--mono);text-align:right}
+.observation-data th{text-align:right;overflow-wrap:anywhere}
+.observation-plot{flex:1.45 1 18rem;min-width:0;max-width:26rem;margin-inline:auto;
+  display:grid;gap:.35rem;font:500 max(.85rem,13px)/1.35 var(--mono);font-variant-numeric:tabular-nums}
+.observation-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.observation-plot text{font:500 15.2px var(--mono);font-variant-numeric:tabular-nums}
+.observation-plot span{overflow-wrap:anywhere}
+.observation-plot span:last-child{text-align:center}
+@media print{.observation-plot{max-width:19rem;color:#181816;--paper:white;--rule:#999;--oxide:#83230f}}
+@media(forced-colors:active){.observation-plot{forced-color-adjust:none;color:CanvasText;--paper:Canvas;--rule:GrayText;--oxide:LinkText}}
 .handle canvas{position:absolute;inset:0}
 .problem .field small{font-weight:400}
 .answer-body{max-width:45rem}

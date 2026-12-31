@@ -123,7 +123,7 @@ export default {
     {assumptions:'Two very large reservoirs at constant absolute temperatures. No heat is stored in the link and no work is exchanged.'}),
   '09-04-debug':({b})=>one(
     'An engine takes 900 J per cycle at 600 K, rejects '+(b?'540 J and delivers 360 J':'360 J and delivers 540 J')+' of work. The sink is at 300 K. Which conclusion applies?',
-    b?'The figures conserve energy and imply positive entropy generation.':'Energy balances but the two reservoirs would lose entropy in total. The figures are impossible.',
+    b?'The figures conserve energy and imply positive entropy generation.':'Total reservoir entropy would fall. The cycle is impossible.',
     [['Energy balances, so the cycle must be reversible.','Reversibility also requires zero entropy generation. Add the changes of both reservoirs.','entropy'],
      ['Some energy is missing from the cycle.','Add the heat rejected to the work delivered. Compare the sum with the heat drawn from the source.','energy'],
      [b?'The efficiency exceeds the reversible limit.':'The efficiency is below the reversible limit.','The limiting efficiency is 1 − 300/600 = 0.50. Compare work divided by heat input with that value.','limit']],

@@ -10,6 +10,10 @@ Start in guest mode. The browser saves work immediately. Open **Settings → Exp
 4. On a shared computer, use **Sign out & clear** while connected. This syncs outstanding edits before removing the active browser copy. **Keep a local copy & leave** switches to guest mode and queues revocation if offline. Use it only on a trusted device. Sign back into the same account in this browser to recover the pending edits.
 5. **Remove this account** requires the password and explicit confirmation. It removes the private server document and this device’s account scope. Guest records, downloaded exports and other devices’ offline copies remain separate. Remove those copies on the corresponding devices.
 
+### If the browser misses a reconnection
+
+After an offline reload the browser can regain its connection without telling the open page. The visible page checks the browser’s local connection flag at intervals for up to 34 seconds. It checks again when you return to the page or use a key or pointer. These checks make no network requests while the flag remains offline. If the flag is stale, use **Sync now**. The service confirms the signed-in identity before sending any pending work. Sign back into the same account if the session has ended.
+
 ## Submitted work and saved readings
 
 The clock on a timed chapter test or cumulative exam runs while the learner visits another page. A background listener submits expired sheets when the app is active or returns to the foreground. If the browser was closed or the device was asleep, the next session uses the original deadline for the report. Study mode and untimed sheets have no deadline. These are self-administered checks.

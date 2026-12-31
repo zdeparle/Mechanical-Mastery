@@ -3,6 +3,7 @@ import {Link,useRoute,go} from '../core/route'
 import {uid,useSaved,useVault,usePrefs} from '../core/vault'
 import {remember} from '../core/shelf'
 import {dayLink,dayPlan,makeDay,ongoing,selectedTrial,suggestedRoute,taskName,todayKey,todayRoute,type Today} from '../core/daily'
+import {sessionGoal} from '../core/report'
 import {reviewList,schedule,dayAt,attempted,calendarLabel,gaps,type Mode,type Submission,type Book,type Journey} from '../core/study'
 import {reviewLabel} from '../core/transfer'
 import {experiments} from '../course/experiments'
@@ -14,7 +15,8 @@ import {Select} from '../ui/controls'
 export default function SessionPlan({book,studying,last,latest}:{book:Book,studying:boolean,last?:Journey,latest?:Submission}){
   const db=useVault(),{hash}=useRoute()
   const [minutes,duration]=useSaved('minutes',15)
-  const [goal]=useSaved<Mode>('goal','build')
+  const chosen=db.get<Mode>('goal')
+  const goal=sessionGoal(book,chosen,last,latest)
   const [prefs]=usePrefs()
   const plan=schedule(book,minutes,goal,last)
   const reviews=prefs.reminders?plan.reviews:[]
@@ -50,6 +52,7 @@ export default function SessionPlan({book,studying,last,latest}:{book:Book,study
         {open.length>1&&<Link href="/notebook#sessions">All study sessions ({open.length} open)</Link>}
       </div>}
       <Tag>{active?'Make a separate plan':'Plan this session'}</Tag><h2 id="plan" tabIndex={-1}>How long do you have?</h2>
+      {!experiment&&!chosen&&goal==='refresh'&&<p className="caption">Your placement check guides this session. <Link href="/learn">Choose a different goal</Link></p>}
       <Select label="Choose a session length" options={[[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']]} value={minutes} set={duration}/>
       <label className="field">Choose an experiment
         <select id={'experiment-'+(experiment??'auto')} value={experiment??''}

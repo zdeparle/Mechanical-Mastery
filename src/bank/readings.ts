@@ -31,6 +31,7 @@ function pressureReference(item:Item): Reference | undefined {
       case '09-02-apply:primary':
       case '09-02-exit:primary':
       case '09-02-transfer:alternate': return 'absolute'
+      case '08-03-transfer:primary':
       case '09-02-debug:primary':
       case '10-01-apply:primary':
       case '10-01-exit:primary':
@@ -48,6 +49,18 @@ function pressureLabel(suffix:string) {
   return {unit:marked[1],reference:/^a/iu.test(marked[2]??marked[3])?'absolute':'gauge'}
 }
 
+/** Use after readQuantity has verified physical units and the datum. Keep
+ * the literal decimal, even where the parsed number would round it. */
+export function boundaryText(item:Item,position:number,text:string) {
+  const literal=valueText(item,position,text)
+  const reference=pressureReference(item)
+  if (!reference)return literal
+  const parts=quantityParts(literal)
+  if ('error' in parts)return literal
+  const given=pressureLabel(parts.suffix)
+  return given?.reference===reference?parts.literal+' '+given.unit:literal
+}
+
 /** Add only the physical conventions of the requested field. A written
  * pressure reference confirms the datum, without supplying an offset. */
 export function readQuantity(item:Item, position:number, text:string, unit:string):Parsed {
@@ -61,7 +74,7 @@ export function readQuantity(item:Item, position:number, text:string, unit:strin
       pattern:'outside-model',
     }
   }
-  if (!('error' in parsed) || parsed.pattern!=='unit' || (unit!=='Pa' && unit!=='kPa')) return parsed
+  if (!('error' in parsed) || parsed.pattern!=='unit' || (unit!=='Pa' && unit!=='kPa' && unit!=='MPa')) return parsed
   const reference=pressureReference(item)
   if (!reference) return parsed
   const parts=quantityParts(text)

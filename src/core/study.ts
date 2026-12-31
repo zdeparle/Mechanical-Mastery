@@ -6,12 +6,16 @@ export const DAY=86400000
 export type Confidence='sure'|'maybe'|'guess'|''
 export type Activity='lesson'|'review'|'mix'|'placement'|'chapter'|'cumulative'|'repair'|'transfer'
 export type Mode='foundations'|'refresh'|'build'
+/** First exposure to this prompt, in the calendar where it was shown.
+ * Hand-in, marks and feedback keep the original attempt timestamp. */
+export type Encounter={at:number,day:number}
 export type Attempt={
   id:string
   question:string
   session:string
   at:number
   day:number
+  presented?:Encounter
   activity:Activity
   item:Item
   answer:Answer
@@ -52,6 +56,10 @@ export function withPrior(a:Attempt,history:Attempt[]):Attempt{
 }
 export const first=(r:Attempt)=>attempted(r)&&r.prior!=='question'&&!r.hints&&!r.reveal&&r.try===1
 export const unaided=(r:Attempt)=>first(r)&&r.grade.correct&&r.confidence!=='guess'
+// A saved answer cannot get younger when a sheet is reopened or submitted.
+// Preserve legacy results when only the grading instant was recorded.
+export const encounteredAt=(a:Attempt)=>Math.min(a.at,a.presented?.at??a.at)
+const encounteredDay=(a:Attempt)=>Math.min(a.day,a.presented?.day??a.day)
 export const sortAttempts=(a:Attempt,b:Attempt)=>a.at-b.at||a.id.localeCompare(b.id)
 export function uniqueAttempts(rows:Attempt[]){
   return [...new Map(rows.map(r=>[r.id,r])).values()].sort(sortAttempts)
@@ -96,9 +104,10 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
     used.add(key)
     if(response)responses.add(response)
     setups.add(setup)
+    const when=encounteredAt(a),date=encounteredDay(a)
     // Help on a due recall postpones that one check. It is practice, so
     // don't advance the interval or infer an error from a requested hint.
-    if(fresh&&dueDay!==undefined&&a.day>=dueDay&&['review','transfer','repair'].includes(a.activity)&&
+    if(fresh&&dueDay!==undefined&&date>=dueDay&&['review','transfer','repair'].includes(a.activity)&&
       (helped||a.confidence==='guess'&&a.grade.correct)){
       dueDay=a.day+1
       checkAgain=a
@@ -107,7 +116,7 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
     // answer on another device. Lexical order of IDs cannot confer credit.
     if(!fresh||!first(a)||helped)continue
     firsts.push(a)
-    const later=independent!==undefined&&a.session!==session&&a.day-day>=7&&a.at-independent>=7*DAY
+    const later=independent!==undefined&&a.session!==session&&date-day>=7&&when-independent>=7*DAY
     if(later)delayed.push(a)
     if(unfamiliar&&a.item.application)newApplications.push(a)
     if(!unaided(a)){
@@ -135,7 +144,7 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
     if(a.item.slot==='transfer')transfer=a.at
     // A batch exam is one instant. Another result in the same batch
     // cannot demonstrate recovery after receiving that feedback.
-    if(repair&&a.at>repair.at)repair=undefined
+    if(repair&&when>repair.at)repair=undefined
     if(independent===undefined&&families.size>=2&&application){
       independent=a.at;session=a.session;day=base=a.day
       checkAgain=undefined
@@ -149,14 +158,14 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
     }
     // A late return advances only one rung. A local date change while traveling
     // cannot turn a second success on that same scheduled date into two checks.
-    if(dueDay!==undefined&&a.day>=dueDay&&a.day>lastCheck){
-      lastCheck=a.day
+    if(dueDay!==undefined&&date>=dueDay&&date>lastCheck){
+      lastCheck=date
       checkAgain=undefined
       if(independent===undefined){dueDay=undefined;continue}
       const next=reviewDays[index+1]
       const step=next===undefined?30:next-reviewDays[index]
       if(next!==undefined)index++
-      dueDay=Math.max(base+reviewDays[index],a.day+step)
+      dueDay=Math.max(base+reviewDays[index],date+step)
     }
   }
   const today=timer.day(now)
@@ -215,7 +224,7 @@ export function summary(book:Book){
   const novel=all.flatMap(e=>e.newApplications.filter(a=>e.delayed.includes(a)))
   const recovery=all.filter(e=>{
     const miss=e.firsts.find(r=>!r.grade.correct)
-    return miss&&e.eligible.some(a=>a.at>miss.at&&miss.question!==a.question)
+    return miss&&e.eligible.some(a=>encounteredAt(a)>miss.at&&miss.question!==a.question)
   })
   const count=(rows:Attempt[])=>({n:rows.length,correct:rows.filter(unaided).length})
   return {first:count(firsts),delayed:count(delayed),transfer:count(firsts.filter(a=>a.item.slot==='transfer')),novel:count(novel),

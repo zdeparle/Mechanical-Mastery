@@ -125,7 +125,7 @@ function LabReport({row,lab,view,replies}:Props&{view:TrialState}&History){
     {review&&<div className="sheet stack"><h3>Compare your reasoning</h3><Steps rows={a.review}/></div>}
   </section>
 }
-function MakeForecast({row,trial,index}:{row:InvestigationEntry,trial:Trial,index:1|2}){
+function MakeForecast({row,trial,index,ready}:{row:InvestigationEntry,trial:Trial,index:1|2,ready:boolean}){
   const [draft,save]=useSaved(labKey(row,`forecast${index}`),'')
   const [,lock]=useSaved<Forecast|undefined>(labKey(row,`release${index}`),undefined)
   const db=useVault()
@@ -150,9 +150,9 @@ function MakeForecast({row,trial,index}:{row:InvestigationEntry,trial:Trial,inde
     </p>}
     <div className="actions">
       <button type="button" className="primary" onClick={reveal}>{hasText?'Save forecast and reveal':'Reveal without a forecast'}</button>
-      <Link href="#problems">Go to questions</Link>
+      {ready?<Link href="#problems">Go to questions</Link>:<Link href="#record">Review observations</Link>}
     </div>
-    <small>Opening this trial keeps your forecast as written. You can revise your explanation in the report.</small>
+    <small>{!ready&&'The first questions open with this comparison. '}Opening this trial keeps your forecast as written. You can revise your explanation in the report.</small>
   </section>
 }
 
@@ -176,7 +176,7 @@ function Comparisons({row,view,replies,earlier}:History&{row:InvestigationEntry,
       </div>}
       {t.defer.length>0&&<Link href={'#problem-'+t.defer[0]}>Use this evidence in problem {t.defer[0]}</Link>}
     </section>)}
-    {trial?<MakeForecast key={trial.id} row={row} trial={trial} index={answer(view.seen.length)}/>:<Link href="#report">Write your report</Link>}
+    {trial?<MakeForecast key={trial.id} row={row} trial={trial} index={answer(view.seen.length)} ready={view.problems.some(p=>!!p.task)}/>:<Link href="#report">Write your report</Link>}
   </section>
 }
 
@@ -244,8 +244,8 @@ function LabReader({row,lab}:Props){
             {view.problems.map(({task,n,waiting,guided:exposed})=>task?
               <Checkpoint key={n} task={task} index={n-1} slot={labKey(row,`q${n}`)} former={row.former?.[n]} guided={guided||review||exposed}/>:
               <section className="head-rule stack-tight" id={'problem-'+n} key={n}>
-                <h3>Problem {n}</h3><p>This question needs the next evidence from the investigation.</p>
-                <Link href="#forecast">Continue to {waiting}</Link>
+                <h3>Problem {n}</h3><p>This question opens after the comparison “{waiting}”.</p>
+                <Link href="#forecast">Go to the next forecast</Link>
               </section>)}
           </section>
           {view.reportReady?<LabReport row={row} lab={lab} view={view} replies={replies} earlier={earlier}/>:

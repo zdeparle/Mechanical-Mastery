@@ -2,6 +2,7 @@ import {findCourse,href} from '../catalog'
 import {assignmentFor} from '../entry/assignment'
 import {csv,labUrl,readSelection,type Selection} from './record'
 import type {Forecast,viewAt} from './sequence'
+import {analysisTable,missingField} from './statistics'
 import type {Investigation,InvestigationEntry} from './types'
 
 export const forecastText=(forecast?:Forecast)=>forecast?.text.trim()?forecast.text:
@@ -37,9 +38,12 @@ export function labReport(row:InvestigationEntry,lab:Investigation,view:ReturnTy
   }
   lines.push('','Synthetic observations',table.title,table.method,'',csv(table).trimEnd().replaceAll('\r\n','\n'),'')
   if(notes.selection){
-    const {x,y,mask}=readSelection(table,notes.selection)
+    const data=analysisTable(row,table)
+    const selected=readSelection(data,notes.selection)
+    const {x,y,mask}=selected
+    const missing=missingField(data,selected)
     const rows=Array.from(mask,(v,i)=>v==='1'?String(i+1):'').filter(Boolean)
-    if(rows.length)lines.push('My table selection','x · '+table.columns[x],'y · '+table.columns[y],'Rows · '+rows.join(', '),'')
+    if(rows.length)lines.push('My table selection','x · '+table.columns[x],'y · '+table.columns[y],'Rows · '+rows.join(', '),...(missing?[missing.note]:[]),'')
   }
   lines.push('My answers')
   for(const {n,task} of view.problems){

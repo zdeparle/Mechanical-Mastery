@@ -1,7 +1,9 @@
+import drawing from '../../figures/labs/computing/02'
 import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
+  drawing,
   title: 'Recover a stage move across a counter rollover',
   question:
     'A positioning stage reverses during a run and its encoder wraps through zero. Which intervals can software reconstruct uniquely, and where must it flag an ambiguous move?',

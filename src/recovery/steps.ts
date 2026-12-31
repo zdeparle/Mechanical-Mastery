@@ -519,6 +519,10 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
   '09-03/reference':{mixed:['energy','Energy change between two states']},
   '09-04/inversion':{test1:['heat','Reservoir temperature ratio']},
   '09-04/boundary':{transfer:['heat','Cooling load and rejected heat']},
+  '09-04/cycle-count':{'transfer*':['energy','Meter totals and energy per cycle']},
+  '09-04/energy-balance':{'transfer*':['energy','Heat input from both recorded outputs']},
+  '09-04/energy-limit':{'transfer*':['heat','Heat that must still reach the sink']},
+  '09-04/heat':{'transfer*':['heat','Minimum rejection and additional work']},
   '09-04/reference':{
     'transfer*':['energy','Extra work available at the reversible limit','gain'],
     test2:['energy','Extra work available at the reversible limit','gain']

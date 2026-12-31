@@ -11,7 +11,7 @@ test('a personal report can be read offline without disclosing any reserved obse
   let reports=0,held=0,exercises=0,observations=0
   for(const row of investigations){
     const lab=await row.read()
-    const selection={x:0,y:1,mask:'1'+'0'.repeat(row.rows-2)+'1'}
+    const selection={x:0,y:lab.record.columns.length-1,mask:'1'+'0'.repeat(row.rows-2)+'1'}
     const answers=lab.tasks.map((q,i)=>q.kind==='number'?'my answer '+i:'0')
     const notes={prediction:'private prediction',report:'private report',replies:[{text:'private forecast'}],answers,selection}
     const source=assignmentFor(href(row.course,row.week))!

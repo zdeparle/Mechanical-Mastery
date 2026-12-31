@@ -3,7 +3,7 @@ import type {Checks} from './attach'
 
 export default {
   '10-01-concept':({b})=>one(
-    'A narrow leg of a tank joins a wide settling chamber below the waterline. A sensor in the leg is 0.30 m below the open surface. A second sensor in the chamber is '+(b?'1.80':'1.50')+' m below it. How large is the second gauge reading relative to the first?',
+    'A narrow leg of a tank joins a wide settling chamber below the waterline. A sensor in the leg is 0.30 m below the open surface. A second sensor in the chamber is '+(b?'1.80':'1.50')+' m below the same surface. How large is the second gauge reading relative to the first?',
     b?'Six times as large.':'Five times as large.',
     [[b?'Five times as large.':'Four times as large.','That compares the depth increase with the initial depth. Include the pressure already present at the first sensor.','change'],
      [b?'One sixth as large.':'One fifth as large.','The second sensor is deeper. Divide its depth by that of the first sensor.','ratio'],

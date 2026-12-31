@@ -3,7 +3,7 @@ import {Download} from 'lucide-react'
 import {useSaved} from '../../core/vault'
 import {studyNumber} from '../mark'
 import {clearSelection,readSelection,toggleRow,csv,labKey,canUse,type VisibleTable,type Selection} from './record'
-import {analyze} from './statistics'
+import {analyze,analysisTable,missingField,type AnalysisTable} from './statistics'
 import type {InvestigationEntry} from './types'
 
 function ScrollTable({name,children}:{name:string,children:ReactNode}){
@@ -31,34 +31,40 @@ export function DataDownload({r,row}:{r:VisibleTable,row:InvestigationEntry}){
     <Download size={16} aria-hidden/> Download CSV
   </a>
 }
-type TableProps={r:VisibleTable,selection?:Selection,onSelect?:(n:number)=>void,print?:boolean}
-export function Observations({r,selection,onSelect,print=false}:TableProps){
+const observed=(n:number)=>String(n).replaceAll('-','−')
+function unavailable(reason?:string){
+  return <span role="img" aria-label={reason??'Reserved reading'} className="lab-missing">{reason?'—':'…'}</span>
+}
+type TableProps={r:VisibleTable,eligible?:string,selection?:Selection,onSelect?:(n:number)=>void,print?:boolean}
+export function Observations({r,eligible,selection,onSelect,print=false}:TableProps){
   const table=<table className="lab-table" aria-label={r.title}>
     <thead><tr><th scope="col">{selection?'Use':'Row'}</th>{r.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
     <tbody>{r.rows.map((row,i)=>{
       const checked=selection?.mask[i]==='1'
-      const available=!selection||canUse(row,selection)
+      const available=!selection||(eligible?eligible[i]==='1':canUse(row,selection))
       return <tr key={i} data-included={checked||undefined}>
         <th scope="row">{selection?<label><input type="checkbox" disabled={!available} checked={checked} aria-label={'Use row '+(i+1)} onChange={()=>onSelect?.(i)}/>{i+1}</label>:i+1}</th>
-        {row.map((n,j)=><td key={j}>{n===null?<span role="img" aria-label="Reserved reading" className="lab-missing">…</span>:String(n).replaceAll('-','−')}</td>)}
+        {row.map((n,j)=><td key={j}>{n===null?unavailable():observed(n)}</td>)}
       </tr>
     })}</tbody>
   </table>
   return print?table:<ScrollTable name="Recorded values">{table}</ScrollTable>
 }
-const display=(n:number|null)=>n===null?'…':studyNumber(n,7)
+// A single tick matters when comparing nanosecond timestamps around a
+// billion. Keep observations verbatim and round only calculated values.
+const display=(n:number)=>studyNumber(n,Math.abs(n)>=1e8?14:10)
 export function TableTools({r,row}:{r:VisibleTable,row:InvestigationEntry}){
   const [stored,save]=useSaved(labKey(row,'analysis'),clearSelection(r))
-  const selected=readSelection(r,stored)
+  const data=analysisTable(row,r)
+  const selected=readSelection(data,stored)
+  const missing=missingField(data,selected)
   const [active,show]=useState(selected.mask.includes('1'))
   const partial=r.rows.some(v=>v.includes(null))
-  const pairing=r.rows.map(v=>canUse(v,selected)?'1':'0').join('')
-  const result=active?analyze(r,selected):undefined
-  const fit=result?.fit
-  const {x,y}=selected
+  const pairing=data.rows.map(v=>canUse(v,selected)?'1':'0').join('')
+  const result=active?analyze(data,selected):undefined
   function axis(name:'x'|'y',value:number){
     const other=name==='x'?'y':'x'
-    save(readSelection(r,{...selected,[name]:value,[other]:value===selected[other]?selected[name]:selected[other]}))
+    save(readSelection(data,{...selected,[name]:value,[other]:value===selected[other]?selected[name]:selected[other]}))
   }
   return <div className="stack">
     {partial&&<p className="lab-key"><strong>…</strong> marks a reserved reading. Its CSV cell is empty. The fit uses only rows with both selected values available.</p>}
@@ -74,16 +80,27 @@ export function TableTools({r,row}:{r:VisibleTable,row:InvestigationEntry}){
           {r.columns.map((c,i)=><option key={c} value={i}>{c}</option>)}
         </select>
       </label>)}</div>
+      {missing&&<p className="lab-key">{missing.note}</p>}
       <div className="actions">
         <button className="link" type="button" onClick={()=>save({...selected,mask:pairing})} disabled={!pairing.includes('1')}>{pairing.includes('0')?'Use available rows':'Use all rows'}</button>
         <button className="link" type="button" onClick={()=>save({...selected,mask:'0'.repeat(r.rows.length)})}>Clear rows</button>
         <small role="status">{result?.n??0} of {r.rows.length} rows selected</small>
       </div>
     </div>}
-    <Observations r={r} selection={active?selected:undefined} onSelect={i=>save(toggleRow(selected,i))}/>
-    {active&&<div className="stack-tight analysis-reading">
+    <Observations r={r} eligible={pairing} selection={active?selected:undefined} onSelect={i=>save(toggleRow(selected,i))}/>
+    {active&&<FitResults r={data} selected={selected} result={result}/>}
+  </div>
+}
+export function FitResults({r,selected,result}:{r:AnalysisTable,selected:Selection,result:ReturnType<typeof analyze>}){
+  const {x,y}=selected
+  const fit=result?.fit
+  const missing=missingField(r,selected)
+  const rounded=fit?.r2!==undefined&&display(fit.r2)==='1'&&fit.values.some(v=>v.used&&v.residual!==0)
+  return <div className="stack-tight analysis-reading">
       <h3>Results for {r.columns[y]}</h3>
-      {!result?<p>Choose at least one row above for the mean. A fit needs two different x values.</p>:<>
+      {!result?<p>{r.rows.some(p=>canUse(p,selected))?
+        'Choose at least one row above for the mean. A fit needs two different x values.':
+        'These columns have no complete pair of readings yet. Change a column or open the next comparison.'}</p>:<>
         <dl className="ledger">
           <div><dt>Mean of y</dt><dd>{display(result.mean)}</dd></div>
           <div><dt>Sample standard deviation of y</dt><dd>{result.sd!==undefined?display(result.sd):'Needs two rows'}</dd></div>
@@ -94,7 +111,7 @@ export function TableTools({r,row}:{r:VisibleTable,row:InvestigationEntry}){
           <dl className="ledger">
             <div><dt>Intercept a</dt><dd>{display(fit.intercept)}</dd></div>
             <div><dt>Slope b</dt><dd>{display(fit.slope)}</dd></div>
-            <div><dt>R² for selected rows</dt><dd>{fit.r2===undefined?'Constant y':display(fit.r2)}</dd></div>
+            <div><dt>R² for selected rows</dt><dd>{fit.r2===undefined?'Constant y':rounded?'≈ 1':display(fit.r2)}</dd></div>
           </dl>
           {result.n===2&&<small>Two distinct points always determine a straight line. They cannot establish that the relationship is linear.</small>}
           <details className="residuals">
@@ -104,16 +121,23 @@ export function TableTools({r,row}:{r:VisibleTable,row:InvestigationEntry}){
               <table className="lab-table">
                 <caption>{r.columns[y]} against {r.columns[x]}</caption>
                 <thead><tr><th scope="col">Row</th><th scope="col">Use</th><th scope="col">Observed</th><th scope="col">Prediction</th><th scope="col">Residual</th></tr></thead>
-                <tbody>{fit.values.map((v,i)=><tr key={i}>
-                  <th scope="row">{i+1}</th><td>{v.used?'Fit':v.predicted===null?'Input reserved':v.outside?'Extrapolation':v.residual===null?'Response reserved':'Held out'}</td>
-                  <td>{display(r.rows[i][y])}</td><td>{display(v.predicted)}</td><td>{display(v.residual)}</td>
-                </tr>)}</tbody>
+                <tbody>{fit.values.map((v,i)=>{
+                  const omitted=missing?.rows[i]?missing:undefined
+                  const reading=r.rows[i][y]
+                  const use=v.used?'Fit':omitted?.label??(v.predicted===null?'Input reserved':
+                    v.residual===null?'Response reserved':v.outside?'':'Held out')
+                  return <tr key={i}>
+                    <th scope="row">{i+1}</th><td>{use}{v.outside&&(use?' · Extrapolation':'Extrapolation')}</td>
+                    <td>{reading!==null?observed(reading):unavailable(omitted?.column===y?omitted.label:undefined)}</td>
+                    <td>{v.predicted!==null?display(v.predicted):unavailable(omitted?.column===x?omitted.label:undefined)}</td>
+                    <td>{v.residual!==null?display(v.residual):unavailable(omitted?.label)}</td>
+                  </tr>
+                })}</tbody>
               </table>
             </ScrollTable>
           </details>
         </>}
-        <small>Calculations use the supplied numbers before display rounding. A useful fit still needs a physical explanation.</small>
+        <small>Calculations use the supplied numbers before display rounding. Tiny residuals can come from arithmetic rounding alone. A useful fit still needs a physical explanation.</small>
       </>}
-    </div>}
   </div>
 }

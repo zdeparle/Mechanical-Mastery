@@ -1,6 +1,8 @@
+import drawing from '../../figures/labs/calc2/01'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
+  drawing,
   title: 'How much energy is in one pulse?',
   question:
     'A heater has a power meter and an energy counter. Do they agree to within 0.20 J over a pulse?',

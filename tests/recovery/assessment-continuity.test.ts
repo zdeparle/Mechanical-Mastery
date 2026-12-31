@@ -107,8 +107,8 @@ test('the same clearance seed can restore an old draft, original submission and 
   t.diagnostic(replays+' restored clearance responses in two archive schemas')
 })
 
-test('previously exposed settings prompt fresh measurements without adding skills or unsealing tests',async t=>{
-  let deliveries=0
+test('new measurements preserve test marks and distinguish a known response from a fresh one',async t=>{
+  let deliveries=0,reused=0
   for(const task of changedTasks){
     const {slot,skill}=task
     const formsToTest=slot==='exam'?forms.filter(f=>f===(Number(skill[4])%2?'A':'B')):forms
@@ -129,7 +129,15 @@ test('previously exposed settings prompt fresh measurements without adding skill
         assert.equal(item.skill,skill)
         assert.ok(!seen.has(scenarioId(item)),item.id)
         const next=withPrior(answer(item,1),history)
-        assert.equal(next.prior,'setup',item.id)
+        // A new table can still ask for the same winning frame or stop.
+        // Compare actual labels separately from the production key.
+        const known=history.some(a=>setupId(a.item)===setupId(item)&&
+          answerText(a.item,a.item.key)===answerText(item,item.key))
+        assert.equal(next.prior,known?'question':'setup',item.id)
+        assert.ok(next.grade.correct)
+        assert.equal(next.grade.score,1)
+        assert.equal(record([...history,next])[skill].eligible.some(a=>a.id===next.id),!known)
+        if(known)reused++
         seen.add(scenarioId(item))
         history.push(next)
         deliveries++
@@ -142,7 +150,9 @@ test('previously exposed settings prompt fresh measurements without adding skill
       assert.equal(evidence.independent,undefined)
     }
   }
-  t.diagnostic(deliveries+' fresh measurements after exposure to every older setting')
+  assert.equal(deliveries,380)
+  assert.equal(reused,40)
+  t.diagnostic(deliveries+' new measurements after earlier solutions, '+(deliveries-reused)+' distinct responses')
 })
 
 test('each additional miss keeps the same coached decision and leaves the assessed answer out of its probe',async t=>{

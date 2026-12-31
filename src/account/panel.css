@@ -1,6 +1,6 @@
-.identity h3,.break-word{overflow-wrap:anywhere}
+.identity h3,.identity dialog p,.break-word{overflow-wrap:anywhere}
 .identity .primary,.identity .secondary,.identity .segmented{align-self:flex-start}
 .identity .field small{font-weight:440}
 .identity .row:has(input[type=radio]),.identity .row:has(input[type=checkbox]){display:grid;grid-template-columns:1.2em minmax(0,1fr);align-items:start;gap:.66em;min-height:42px;align-content:center}
 .identity .row input[type=radio],.identity .row input[type=checkbox]{margin-top:.15em}
-.recovery-code{user-select:all;overflow-wrap:anywhere;white-space:normal;font-size:1.09rem}
+.identity .recovery-code{user-select:all;overflow-wrap:anywhere;white-space:normal;font-size:1rem;letter-spacing:0;padding:.68em .72em}

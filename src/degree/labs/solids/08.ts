@@ -56,7 +56,7 @@ export default {
       ['Pass because the chord-relative deflection peaks at 1.800 mm.','The housing reference stays horizontal and the support chord does not.'],
       ['Fail because the clearance limit is crossed between stations.','The predicted downward displacement reaches approximately 1.8085 mm near x of 0.6343 m.']
     ],2,
-      'Evaluate the absolute height at the zero-slope location, then compare with the largest magnitude among the discrete readings.',[
+      'Evaluate the fitted height at the zero-slope location and at the listed stations. Use the same housing reference throughout.',[
       t('The chord height at the minimum is approximately −0.01716 mm and the local bending sag is about 1.79134 mm.'),
       t('Together they give −1.80849 mm. The model exceeds the allowed magnitude by about 3.49 μm.'),
     ],'This small modeled excess calls for independent resolution and model-error checks before a physical conclusion.'),
@@ -64,7 +64,7 @@ export default {
   report:assignment('Specify the confirmation survey',
     'Recommend one additional probe location and show how to test whether a discrepancy comes from chord tilt or a change in stiffness.',
     ['Compare the held-out slopes at x of 0.4 and 0.8 m.', 'Give the chord-relative sags at those stations.', 'Specify the new probe and state how a common height bias would affect the housing check.'],[
-      t('The two slopes are −3 and +2 mrad. Their mean is −0.5 mrad, equal to the chord tilt. Their half difference in magnitude is 2.5 mrad.'),
+      t('The two slopes are −3 and +2 mrad. Their mean is −0.5 mrad, equal to the chord tilt. The bending contribution on the right is half the signed difference, (2 − (−3))/2 = 2.5 mrad. A change in chord tilt shifts both slopes equally and leaves that difference unchanged.'),
       t('The chord heights at 0.4 and 0.8 m are +0.1 and −0.1 mm. Subtracting measured heights gives 1.5333 mm of sag on either side.'),
       t('Place the additional probe near 0.6343 m and reference it independently to the housing. A common offset cancels in the fitted relative sag but moves every absolute clearance by that offset.'),
     ]),

@@ -2,7 +2,7 @@ import {useSyncExternalStore} from 'react'
 import {vault} from '../core/vault'
 import {transferable} from '../core/records'
 import type {Entry} from '../core/records'
-import {batchLimit,maxBody} from './protocol'
+import {batchLimit,maxBody,nameRule} from './protocol'
 import type {User,PublicState,Recovery,SyncResult,AccountMode} from './protocol'
 
 export class AccountError extends Error{
@@ -32,7 +32,9 @@ function keep(key:string,value?:string){
 function offlineIdentity():{user:User,mode:AccountMode,last:number}|null{
   try{
     const a=JSON.parse(read(profileKey)??'null')
-    return a?.user?.id===vault.scope&&a.user.expires>Date.now()&&['local','private'].includes(a.mode)?a:null
+    if(a?.user?.id!==vault.scope||vault.scope==='guest'||!Number.isSafeInteger(a.user.expires)||a.user.expires<=Date.now()||
+      typeof a.user.handle!=='string'||!nameRule.test(a.user.handle)||!['local','private'].includes(a.mode))return null
+    return {user:a.user,mode:a.mode,last:Number.isSafeInteger(a.last)&&a.last>0&&a.last<8e15?a.last:0}
   }catch{return null}
 }
 const size=(v:unknown)=>new TextEncoder().encode(JSON.stringify(v)).byteLength
@@ -49,7 +51,6 @@ export function portion(entries:Entry[]){
   return batch
 }
 export async function send<T>(body?:Record<string,unknown>):Promise<T>{
-  if(!navigator.onLine)throw new AccountError(offline)
   const cancel=new AbortController()
   const timeout=setTimeout(()=>cancel.abort(),25000)
   try{
@@ -74,6 +75,7 @@ class Session {
   private timer=0
   private inFlight?:Promise<boolean>
   private connecting?:Promise<void>
+  private confirmed=''
   private tabChange=false
   private retries=0
   private lastTry=0
@@ -99,67 +101,112 @@ class Session {
       this.patch({user:null,recovery:''})
       void vault.flush().finally(()=>location.reload())
     }
-    window.addEventListener('online',()=>{
-      this.patch({connected:true})
+    // Firefox can change navigator.onLine without dispatching 'online'
+    // after an offline reload. Check the local flag for a bounded period
+    // and again on return or interaction. No interval or network probes.
+    const delays=[1000,3000,6000,12000,12000]
+    let hintTimer=0
+    const reconnect=()=>{
+      clearTimeout(hintTimer)
+      if(this.tabChange||this.state.connected||this.connecting)return
       if(this.state.user||read(logoutKey)||this.state.mode==='unavailable')void this.discover(true)
+      else this.patch({connected:true})
+    }
+    const check=(step=0)=>{
+      clearTimeout(hintTimer)
+      if(this.tabChange||this.state.connected||document.hidden)return
+      if(navigator.onLine){reconnect();return}
+      if(step<delays.length)hintTimer=window.setTimeout(()=>check(step+1),delays[step])
+    }
+    const resume=()=>{if(!this.state.connected)check()}
+    window.addEventListener('online',reconnect)
+    window.addEventListener('offline',()=>{
+      clearTimeout(this.timer)
+      this.confirmed=''
+      this.patch({connected:false})
+      check()
     })
-    window.addEventListener('offline',()=>this.patch({connected:false,status:offline}))
+    window.addEventListener('focus',resume)
+    window.addEventListener('pageshow',resume)
+    window.addEventListener('pointerdown',resume)
+    window.addEventListener('keydown',resume)
     document.addEventListener('visibilitychange',()=>{
+      if(!this.state.connected){check();return}
       // An idle guest never polls the server. Active profiles pull on return.
       if(!this.state.user||!navigator.onLine)return
-      if(document.hidden&&vault.dirty&&Date.now()-this.lastTry>=45000)void this.sync()
-      else if(!document.hidden&&Date.now()-this.lastTry>=120000)void this.sync()
+      if(document.hidden&&vault.dirty&&Date.now()-this.lastTry>=45000)void this.transfer()
+      else if(!document.hidden&&Date.now()-this.lastTry>=120000)void this.transfer()
     })
     const persisted=offlineIdentity()
     // When online, confirm the cookie before displaying cached personal work.
     // A browser with a cleared or expired session must open the guest desk.
-    if(persisted&&!navigator.onLine)this.patch({...persisted,connected:false,status:offline})
-    else this.patch({connected:navigator.onLine})
-    if(read(logoutKey)||vault.scope!=='guest'||read(profileKey))void this.discover(true)
+    if(persisted&&!navigator.onLine&&!read(logoutKey)){
+      this.patch({...persisted,connected:false})
+      check()
+      return
+    }
+    this.patch({connected:navigator.onLine})
+    if(!this.state.connected)check()
+    if(read(logoutKey)||vault.scope!=='guest'||read(profileKey))void this.discover()
   }
   async discover(force=false){
     if(this.connecting)return this.connecting
     if(!force&&this.state.mode!=='loading')return
-    this.connecting=this.identify().finally(()=>{this.connecting=undefined})
+    // A cached profile is enough to work offline, never to send records.
+    // This also holds for edits or visibility changes during a slow GET.
+    this.confirmed=''
+    this.patch({syncing:true,issue:''})
+    this.connecting=this.identify(force).finally(()=>{
+      this.connecting=undefined
+      if(this.state.syncing&&!this.inFlight)this.patch({syncing:false})
+    })
     return this.connecting
   }
-  private async identify(){
+  private async identify(force:boolean){
+    const scope=vault.scope
     const pending=read(logoutKey)
     try{
+      if(!force&&!navigator.onLine)throw new AccountError(offline)
       if(pending){
         try{await send({action:'logout',account:pending})}
         catch(e){if(!(e instanceof AccountError&&['expired','account-changed'].includes(e.code)))throw e}
         keep(logoutKey)
       }
       const {mode,user}=await send<PublicState>()
-      if(this.tabChange)return
-      if(user){
+      if(this.tabChange||vault.scope!==scope)return
+      if(user&&(scope==='guest'||scope===user.id)){
         await this.activate(user,mode)
-        await this.sync()
+        await this.transfer()
       }else{
         const lost=vault.scope!=='guest'
         if(lost)await this.detach(false)
         this.patch({mode,user:null,connected:true,status:'',issue:lost?'Sign in to reopen this account. Its unsynced work remains in this browser.':''})
       }
     }catch(e){
-      if(this.tabChange)return
+      if(this.tabChange||vault.scope!==scope)return
       const local=offlineIdentity()
       if(!local&&vault.scope!=='guest')await this.detach(false)
-      this.patch({mode:local?.mode??'unavailable',user:local?.user??null,issue:e instanceof Error?e.message:offline})
+      this.patch({mode:local?.mode??'unavailable',user:local?.user??null,issue:e instanceof Error?e.message:offline,
+        connected:navigator.onLine,...(force&&!navigator.onLine?{status:'The account service didn’t respond. Your work is still on this device.'}:{})})
     }
   }
   private async activate(user:User,mode:AccountMode,code=''){
     if(vault.scope!==user.id){await vault.switchTo(user.id);this.cursor=0}
-    this.patch({user,mode,status:'',issue:'',connected:true,recovery:code||this.state.recovery})
+    const same=this.state.user?.id===user.id
+    const last=same?this.state.last:offlineIdentity()?.last??0
+    this.confirmed=user.id
+    this.patch({user,mode,last,status:'',issue:'',connected:true,recovery:code||(same?this.state.recovery:'')})
     this.saveProfile()
   }
-  private async detach(purge:boolean){
+  private async detach(purge:boolean|'synced'){
     clearTimeout(this.timer)
+    this.confirmed=''
     this.cursor=0
     this.retries=0
     keep(profileKey)
-    if(vault.scope!=='guest')await vault.switchTo('guest',purge)
+    const cleared=vault.scope!=='guest'&&await vault.switchTo('guest',purge)
     this.patch({...initial,mode:this.state.mode,connected:navigator.onLine})
+    return cleared
   }
   private configured():AccountMode{
     if(this.state.mode==='loading'||this.state.mode==='unavailable')throw new AccountError('Wait for account storage to connect before continuing.')
@@ -173,7 +220,7 @@ class Session {
     const guest=merge?vault.export().entries.filter(e=>e.value!==null):[]
     await this.activate(user,this.configured(),code)
     if(guest.length)vault.merge(guest)
-    await this.sync()
+    await this.transfer()
   }
   async rotate(password:string){
     if(!this.state.user)return
@@ -197,25 +244,40 @@ class Session {
     if(id!==vault.scope)return
     if(vault.dirty&&!keepOffline&&(!await this.sync()||vault.dirty))throw new AccountError('Some work is still local. Sync first, or choose to keep a local copy.')
     try{
+      if(!this.state.connected)throw new AccountError(offline)
       await send({action:'logout',account:id})
     }catch(e){
-      if(e instanceof AccountError&&e.code==='expired'){await this.detach(!vault.dirty);return}
-      if(!keepOffline)throw e
-      keep(logoutKey,id)
+      if(!(e instanceof AccountError&&e.code==='expired')){
+        if(!keepOffline)throw e
+        keep(logoutKey,id)
+      }
     }
-    await this.detach(!keepOffline)
-    this.patch({status:keepOffline?'Guest mode. Account work stays in this browser. Sign back in to reopen it.':'Signed out. Account data was cleared from this browser.'})
+    const cleared=await this.detach(keepOffline?false:'synced')
+    this.patch({status:cleared?'Signed out. Account data was cleared from this browser.':
+      keepOffline?'Guest mode. Account work stays in this browser. Sign back in to reopen it.':
+        'Signed out. A change was still waiting to sync, so the account copy stayed in this browser. Sign back in to sync it before clearing this device.'})
   }
   private schedule(){
-    if(!this.state.user||!navigator.onLine)return
+    if(!this.confirmed||!this.state.user||!this.state.connected||!navigator.onLine)return
     clearTimeout(this.timer)
     // Idle edits coalesce. One upload can include many note edits or control changes.
     const ms=Math.max(15000,this.lastTry+90000-Date.now())
-    this.timer=window.setTimeout(()=>void this.sync(),ms)
+    this.timer=window.setTimeout(()=>void this.transfer(),ms)
   }
   async sync(){
+    const id=this.state.user?.id
+    if(!id||id!==vault.scope||this.tabChange)return false
+    // A deliberate retry may succeed even while the browser reports
+    // offline. Confirm the session before sending any pending records.
+    if(this.connecting||this.confirmed!==id||!this.state.connected||!navigator.onLine||this.state.issue){
+      await this.discover(true)
+      return this.state.user?.id===id&&this.state.connected&&!this.state.issue
+    }
+    return this.transfer()
+  }
+  private async transfer(){
     if(this.inFlight)return this.inFlight
-    if(!this.state.user||this.state.user.id!==vault.scope)return false
+    if(!this.state.connected||!this.state.user||this.state.user.id!==vault.scope||this.confirmed!==vault.scope)return false
     clearTimeout(this.timer)
     this.inFlight=this.exchange(this.state.user.id).finally(()=>{this.inFlight=undefined})
     return this.inFlight
@@ -226,7 +288,7 @@ class Session {
     try{
       let pages=0,more=true
       while(more&&++pages<=150){
-        if(account!==vault.scope||this.tabChange)return false
+        if(account!==vault.scope||this.confirmed!==account||this.tabChange)return false
         const changes=portion(vault.changes())
         const result=await send<SyncResult>({action:'sync',account,cursor:this.cursor,changes})
         if(account!==vault.scope||this.tabChange)return false
@@ -244,7 +306,7 @@ class Session {
       }
       if(more)throw new AccountError('There’s more work to sync. Choose Sync now to continue.','pages')
       this.retries=0
-      this.patch({last:Date.now(),issue:'',status:'',connected:true})
+      this.patch({last:Date.now(),issue:'',status:''})
       this.saveProfile()
       if(vault.dirty)this.schedule()
       return true
@@ -259,7 +321,7 @@ class Session {
         if(navigator.onLine&&this.retries<4&&['offline','busy','unavailable','limited'].includes(problem.code)){
           const wait=problem.code==='limited'?600000:30000*(2**this.retries)
           this.retries++
-          this.timer=window.setTimeout(()=>void this.sync(),wait)
+          this.timer=window.setTimeout(()=>void this.transfer(),wait)
         }
       }
       return false
