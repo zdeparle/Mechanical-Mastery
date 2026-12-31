@@ -48,7 +48,7 @@ export default [
     id:'09-03',
     title:'Can an insulated gas gain energy while lifting a load?',
     scene:'A sealed, insulated cylinder contains a gas and a paddle wheel. The wheel has inertia 0.010 kg·m² and slows from 120 rad/s to rest, stirring the gas. The gas delivers 30 J through the piston. Neglect heat exchange with the wheel, height changes and bulk gas motion at both endpoints. Does the gas gain internal energy?',
-    estimate:'Count the spinning wheel inside the boundary. Its stored energy can supply the piston work.',
+    estimate:'Treat the gas and wheel as one system. Assume a disconnected drive and lossless bearings. Compare the wheel’s kinetic energy with piston work.',
     steps:[
       'The wheel loses ½ × 0.010 × 120² = 72 J of rotational energy.',
       'For gas and wheel together, heat in is zero and work out is 30 J. The total energy change is −30 J.',

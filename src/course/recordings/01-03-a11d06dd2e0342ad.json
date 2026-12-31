@@ -1,0 +1,256 @@
+{
+  "id": "01-03",
+  "title": "The returning tray",
+  "version": "a11d06dd2e0342ad",
+  "asset": "01-03-a11d06dd2e0342ad.mp4",
+  "duration": 131.292,
+  "poster": "/films/01-03.webp",
+  "captions": "/films/01-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The second pass",
+      "description": "A tray heads right along a straight belt. The moving index reaches the two-meter mark and continues toward the reversal point. The position and distance counters agree during this outward leg."
+    },
+    {
+      "time": 16.75,
+      "title": "The return trip",
+      "description": "The tray travels three meters right and one meter left. The position returns to 2 m. The path counter continues upward to 4 m because every part of the route adds to distance."
+    },
+    {
+      "time": 38.708,
+      "title": "Give the return a sign",
+      "description": "Rightward motion is positive. Speed is 1 m/s for three seconds and 0.5 m/s for two seconds on the return. The signed velocity jumps from +1 to −0.5 m/s at the idealized reversal."
+    },
+    {
+      "time": 61.208,
+      "title": "Two averages",
+      "description": "Signed displacement is 3 m minus 1 m. Path length is 3 m plus 1 m. Dividing each by the full five seconds gives a mean velocity of +0.40 m/s and mean speed of 0.80 m/s."
+    },
+    {
+      "time": 84.458,
+      "title": "Get the tray home",
+      "description": "A new cycle reverses at two seconds and ends at six seconds. The outward speed is still 1 m/s. The return speed stays at 0.5 m/s."
+    },
+    {
+      "time": 98.125,
+      "title": "Past zero",
+      "description": "The six-second trip ends at the origin with four meters on the distance counter. A faster return carries the tray two meters to the left of where it started."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.39,
+      "text": "Keep your eye on the 2 m mark."
+    },
+    {
+      "start": 2.63,
+      "end": 4.643,
+      "text": "The tray passes it on the way out."
+    },
+    {
+      "start": 4.883,
+      "end": 7.368,
+      "text": "At the next whole meter the drive will reverse."
+    },
+    {
+      "start": 7.608,
+      "end": 10.699,
+      "text": "Imagine stopping the tray when it comes back to that mark."
+    },
+    {
+      "start": 11.169,
+      "end": 14.686,
+      "text": "Will both counters show the same numbers you saw on the way out?"
+    },
+    {
+      "start": 17.1,
+      "end": 18.799,
+      "text": "Here it comes, moving left."
+    },
+    {
+      "start": 19.039,
+      "end": 22.234,
+      "text": "Stop there. The index is back over the same mark."
+    },
+    {
+      "start": 22.924,
+      "end": 24.935,
+      "text": "The position reads 2 m again."
+    },
+    {
+      "start": 25.175,
+      "end": 27.374,
+      "text": "The trip counter now reads 4 m."
+    },
+    {
+      "start": 27.614,
+      "end": 30.901,
+      "text": "Both readings are useful. They answer different questions."
+    },
+    {
+      "start": 31.261,
+      "end": 33.818,
+      "text": "For a pickup location you need the position."
+    },
+    {
+      "start": 34.058,
+      "end": 37.937,
+      "text": "For a wear estimate you need every millimeter that slid past the guide."
+    },
+    {
+      "start": 39.058,
+      "end": 41.577,
+      "text": "Take right as positive and start at zero."
+    },
+    {
+      "start": 41.817,
+      "end": 45.405,
+      "text": "The tray travels at 1 m/s for 3 s."
+    },
+    {
+      "start": 45.765,
+      "end": 49.006,
+      "text": "The first part of this velocity trace sits above zero."
+    },
+    {
+      "start": 49.246,
+      "end": 52.72,
+      "text": "On the way back, velocity is −0.50 m/s."
+    },
+    {
+      "start": 53.08,
+      "end": 57.139,
+      "text": "Over 2 s this contributes −1 m of displacement."
+    },
+    {
+      "start": 57.499,
+      "end": 60.555,
+      "text": "Displacement tells you how much the position changed."
+    },
+    {
+      "start": 61.558,
+      "end": 63.882,
+      "text": "For displacement, add the signed changes."
+    },
+    {
+      "start": 64.122,
+      "end": 66.528,
+      "text": "For distance, add the lengths of the two legs."
+    },
+    {
+      "start": 66.768,
+      "end": 69.944,
+      "text": "Now divide each result by the full five seconds."
+    },
+    {
+      "start": 70.184,
+      "end": 75.578,
+      "text": "Average velocity is 2 over 5, or +0.40 m/s."
+    },
+    {
+      "start": 75.938,
+      "end": 80.359,
+      "text": "Average speed is 4 over 5, or 0.80 m/s."
+    },
+    {
+      "start": 80.719,
+      "end": 83.819,
+      "text": "The tray never actually travels at either average."
+    },
+    {
+      "start": 84.808,
+      "end": 86.394,
+      "text": "Move the reversal earlier."
+    },
+    {
+      "start": 86.634,
+      "end": 89.63,
+      "text": "Give the tray 2 s out and 4 s back."
+    },
+    {
+      "start": 89.87,
+      "end": 92.535,
+      "text": "The return still runs at half the outward speed."
+    },
+    {
+      "start": 92.775,
+      "end": 96.045,
+      "text": "Where will it finish? What will the average velocity be?"
+    },
+    {
+      "start": 98.475,
+      "end": 102.122,
+      "text": "The two displacements cancel. Average velocity is zero."
+    },
+    {
+      "start": 102.362,
+      "end": 105.721,
+      "text": "The bearings still carried the tray through 4 m of travel."
+    },
+    {
+      "start": 106.081,
+      "end": 109.235,
+      "text": "Double the return speed and the index goes past home."
+    },
+    {
+      "start": 109.475,
+      "end": 113.542,
+      "text": "The final position is negative. The distance counter keeps climbing."
+    },
+    {
+      "start": 113.902,
+      "end": 117.59,
+      "text": "That sharp corner in velocity hides the real motor turnaround."
+    },
+    {
+      "start": 117.95,
+      "end": 121.895,
+      "text": "To estimate the force during reversal, what time interval would you need?"
+    },
+    {
+      "start": 122.395,
+      "end": 126.13,
+      "text": "Measure how long it actually takes the tray to change velocity."
+    },
+    {
+      "start": 126.49,
+      "end": 130.529,
+      "text": "A shorter reversal gives a larger average force for the same change."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "01-03-predict-1",
+      "time": 16.13,
+      "resume": 16.75,
+      "fraction": 0.6,
+      "kind": "predict",
+      "prompt": "Which reading will repeat at the two-meter mark, position or total distance?",
+      "preset": {
+        "reverse": 3,
+        "out": 1,
+        "back": 0.5,
+        "seconds": 5
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "01-03-calculate-5",
+      "time": 97.505,
+      "resume": 98.125,
+      "fraction": 0.3333333333333333,
+      "kind": "calculate",
+      "prompt": "Predict the final position and mean velocity for this six-second cycle.",
+      "preset": {
+        "reverse": 2,
+        "out": 1,
+        "back": 0.5,
+        "seconds": 6
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

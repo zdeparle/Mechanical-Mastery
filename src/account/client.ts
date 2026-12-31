@@ -237,12 +237,17 @@ class Session {
     await this.detach(true)
     this.patch({status:'Account deleted. Your separate guest workspace is open.'})
   }
-  async leave(keepOffline=false){
+  async leave(keepOffline=false,acceptLoss=false){
     const id=this.state.user?.id
     if(!id||id!==vault.scope)return
     await this.inFlight
     if(id!==vault.scope)return
     if(vault.dirty&&!keepOffline&&(!await this.sync()||vault.dirty))throw new AccountError('Some work is still local. Sync first, or choose to keep a local copy.')
+    await vault.flush()
+    if(keepOffline&&vault.needsStorage)await vault.retryStorage()
+    if(id!==vault.scope)return
+    const missing=keepOffline&&vault.needsStorage
+    if(missing&&!acceptLoss)throw new AccountError('Some edits are in this tab only. Export your work before leaving.')
     try{
       if(!this.state.connected)throw new AccountError(offline)
       await send({action:'logout',account:id})
@@ -254,6 +259,7 @@ class Session {
     }
     const cleared=await this.detach(keepOffline?false:'synced')
     this.patch({status:cleared?'Signed out. Account data was cleared from this browser.':
+      missing?'Guest mode. Some edits could not be saved here. Sign back in to reopen saved work or import your export.':
       keepOffline?'Guest mode. Account work stays in this browser. Sign back in to reopen it.':
         'Signed out. A change was still waiting to sync, so the account copy stayed in this browser. Sign back in to sync it before clearing this device.'})
   }
@@ -286,6 +292,7 @@ class Session {
     this.lastTry=Date.now()
     this.patch({syncing:true,issue:''})
     try{
+      if(vault.needsStorage)await vault.retryStorage()
       let pages=0,more=true
       while(more&&++pages<=150){
         if(account!==vault.scope||this.confirmed!==account||this.tabChange)return false
@@ -301,6 +308,8 @@ class Session {
         })
         vault.merge([...result.changes,...ack],true)
         await vault.flush()
+        if(account!==vault.scope||this.tabChange)return false
+        if(vault.needsStorage)throw new AccountError('This browser could not keep a local copy. Export your work, check device storage and sync again.','storage-local')
         this.cursor=result.cursor
         more=result.more||changes.length>=batchLimit||vault.dirty>0&&changes.length>0&&vault.changes().some(e=>!changes.some(p=>p.key===e.key))
       }

@@ -2,7 +2,7 @@ import type { Answer, Control, Field, Grade, Item, Readout } from './types'
 import { close, quantityParts, unitDetails } from './units'
 import { evaluate } from './simulations'
 import { boundaryText, readQuantity, valueText } from './readings'
-import { drawingLimit, specifiedLimit } from '../degree/discrete'
+import { drawingLimit, specifiedLimit, wholeCount } from '../degree/discrete'
 
 function scored(score: number, feedback: string, pattern?: string): Grade {
   return {status:score===1?'correct':score>0?'partial':'incorrect',score,correct:score===1,feedback,pattern}
@@ -30,13 +30,14 @@ function inputs(item: Item): (Field|Control)[] {
   }
 }
 
-// A converted slider setting can land a few ulps off a marked value. Use
-// one canonical setting for limits, readouts, feasibility and feedback.
-// A typed fraction in the slider's own whole-number scale is never rounded.
-function controlMark(c: Control, text: string, value: number): number | undefined {
+// The nearest tick is only a candidate. Check the unrounded entry against
+// that tick, then use one value for the slider, readings and feasibility.
+function controlMark(c: Control, text: string, value: number, grid:Item['grid']): number | undefined {
   const index=Math.round((value-c.min)/c.step)
   if (!Number.isSafeInteger(index)) return
   const mark=c.min+index*c.step
+  if(grid==='whole-v1')return Number.isSafeInteger(mark)&&exactSetting(text,mark,c.unit)?mark:undefined
+  // Existing snapshots compared the converted floating-point number.
   if (value===mark) return mark
   const roundoff=32*Number.EPSILON*Math.max(Math.abs(value),Math.abs(mark),c.step)
   if (Math.abs(mark-value)>Math.min(roundoff,c.step*1e-7)) return
@@ -51,13 +52,14 @@ function readField(item: Item, i: number, field: Field|Control, text: string, se
   const {label,unit,min,max} = field
   const parsed = readQuantity(item,i,text,unit)
   if ('error' in parsed) return invalid((several?label+' — ':'')+parsed.error,parsed.pattern)
-  if ((unit==='bolts'||unit==='counts') && !Number.isSafeInteger(parsed.value)) {
+  if ((unit==='bolts'||unit==='counts') && (!Number.isSafeInteger(parsed.value)
+      || item.grid==='whole-v1'&&!wholeCount(text))) {
     return invalid(unit==='bolts'
       ?'Use a whole number of bolts. Check whether that many can hold the required compression.'
       :'Use a whole number of encoder counts. Check the gear ratio and the fraction of one turn.',
     'outside-model')
   }
-  const mark='step' in field ? controlMark(field,text,parsed.value) : parsed.value
+  const mark='step' in field ? controlMark(field,text,parsed.value,item.grid) : parsed.value
   const value=mark??parsed.value
   if ((min!==undefined && value<min) || (max!==undefined && value>max)) {
     const range = min!==undefined && max!==undefined ? 'in ['+min+', '+max+']' : min!==undefined ? 'at least '+min : 'at most '+max
@@ -67,6 +69,12 @@ function readField(item: Item, i: number, field: Field|Control, text: string, se
     return invalid('Set '+label+' in increments of '+field.step+' '+unit+'.','outside-model')
   }
   return value
+}
+
+/** Canonical slider position without looking at the solution or running the model. */
+export function selectedSetting(item:Extract<Item,{kind:'design'}>,i:number,text:string) {
+  const value=readField(item,i,item.controls[i],text,item.controls.length>1)
+  return typeof value==='number'?value:undefined
 }
 
 /** Zero-based fields that need attention before hand-in. Read only the
@@ -98,19 +106,20 @@ function entry(item: Item, texts: string[]): number[] | Grade {
 // Parse validity and physical bounds have already been checked in entry.
 // Compare the actual decimal (including a converted unit), not its binary
 // approximation. Only a repeating unit conversion gets rounding room.
-function atBoundary(item:Item,index:number,field:Field,text:string,key:string) {
-  const value=boundaryText(item,index,text)
-  const target=Number(key)
+function exactSetting(value:string,target:number,unit:string) {
   if(!Number.isFinite(target))return false
   try {
-    return unitDetails(field.unit)?.dimension==='length'
-      ?drawingLimit(value,target,field.unit):specifiedLimit(value,target,field.unit)
+    return unitDetails(unit)?.dimension==='length'
+      ?drawingLimit(value,target,unit):specifiedLimit(value,target,unit)
   } catch(error) {
     // A malformed imported snapshot must not turn an unsupported dimension
     // into a pass, or stop the other questions from being graded.
     if(error instanceof RangeError)return false
     throw error
   }
+}
+function atBoundary(item:Item,index:number,field:Field,text:string,key:string) {
+  return exactSetting(boundaryText(item,index,text),Number(key),field.unit)
 }
 const nearBoundary='Keep all digits through the calculation. Use the exact result in the requested unit. For a repeating unit conversion, keep at least 12 significant digits.'
 

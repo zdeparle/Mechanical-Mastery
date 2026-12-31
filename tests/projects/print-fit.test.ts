@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { compareDesign } from '../../src/projects/comparison'
-import { crestNumbers, crestPair, fitRelease, ghost } from '../../src/projects/ghost'
+import { crestNumbers, crestPair, fitRelease, ghost, residualText } from '../../src/projects/ghost'
 import type { Report } from '../../src/projects/types'
 
 const near = (actual: number, expected: number, tolerance = 1e-10) =>
@@ -9,6 +9,20 @@ const near = (actual: number, expected: number, tolerance = 1e-10) =>
 const readings = (report: Report) => Object.fromEntries(report.result.map((m) => [m.key, m.value]))
 const forceData = (report: Report) => report.tables.find((t) => t.title.startsWith('Separate force test'))
 const modeKeys = ['fn', 'fd', 'peak', 'decay']
+
+test('Rounded fit error keeps the direction of the miss at the 8 µm limit', () => {
+  const c = ghost()
+  const v = { ...c.start, fitHz: 100.5, fitZ: 1.91 }
+  const report = c.run(v)
+  const rms = readings(report).rms
+  near(rms, 0.008002193, 1e-9)
+  assert.equal(report.limits[0].pass, false)
+  assert.equal(residualText(rms, 5), 'just over 0.008')
+  const comparison = compareDesign(c, v, report, { revised: false, values: c.start })
+  assert.equal(comparison.data.rows[0].at(-1), 'just over 0.008')
+  assert.equal(residualText(0.007998, 5), 'just under 0.008')
+  assert.equal(residualText(0.008, 5), '0.00800')
+})
 
 test('Each pair of printed crests recovers the original damping and frequency within the fit allowance', () => {
   const c = ghost()

@@ -45,7 +45,19 @@
 .watch-transcript button:focus-visible{outline-offset:-3px}
 .watch-player input[type=search]{display:block;width:100%}
 .watch-tools button,.watch-tools label,.watch-player .link{min-height:42px}
+/* Open a saved range with its recording and transport in easy reach. */
+.watch-archive{padding-top:.75rem;gap:1rem;max-width:calc(1200px + 2 * var(--pad))}
+.watch-archive .watch-head{gap:.65rem}
+.watch-archive .watch-head>.between{flex-wrap:nowrap;padding-bottom:.25rem;gap:.45rem}
+.watch-archive .watch-head .row,.watch-archive .back-link svg{flex:none}
+.watch-edition{border-bottom:1px solid var(--rule);row-gap:0;font-size:.95rem}
+.watch-edition a{display:inline-flex;align-items:center;min-height:42px}
+.watch-archive .watch-intro{gap:.25rem}
 @media(max-width:800px){
+ .watch-archive,.watch-archive .watch-player{gap:.5rem}
+ .watch-archive .watch-intro,.watch-edition{font-size:max(.86rem,14px)}
+ .watch-archive .watch-intro strong{font-variant-numeric:tabular-nums}
+ .watch-archive .watch-head h1{max-width:none}
  .watch-content{grid-template-columns:100%;gap:2.5rem}
  .watch-book .watch-toc{grid-row:2}
  .watch-book .watch-leaf{grid-row:1}
@@ -66,4 +78,5 @@
  .watch-next{gap:1rem}
  .watch-next .primary{font-size:1rem}
 }
+@media(max-width:365px){.watch-archive .watch-intro{font-size:max(.8rem,13px)}}
 @media(forced-colors:active){.watch-toc button[aria-current],.watch-transcript button[aria-current],.watch-stage button[aria-pressed=true]{outline:2px solid currentColor}}

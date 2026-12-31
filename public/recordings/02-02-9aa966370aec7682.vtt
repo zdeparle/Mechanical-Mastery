@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.960
+Pause the carriage at the
+instant the shutter clicks.
+
+00:00:03.200 --> 00:00:07.527
+One frame just before the click and one
+just after it give us two short trips.
+
+00:00:07.887 --> 00:00:09.903
+Each lasts 200 ms.
+
+00:00:10.143 --> 00:00:13.182
+The earlier trip gives a
+smaller average velocity.
+
+00:00:13.422 --> 00:00:16.843
+What would happen to that disagreement
+if we brought the frames closer?
+
+00:00:19.267 --> 00:00:21.552
+Start with the earlier
+frame and the click.
+
+00:00:21.792 --> 00:00:26.018
+The carriage moved 144 mm in 0.20 s.
+
+00:00:26.378 --> 00:00:30.098
+That gives a slope of 0.72 m/s.
+
+00:00:30.458 --> 00:00:33.733
+The next interval gives 0.80 m/s.
+
+00:00:34.093 --> 00:00:37.014
+Each estimate describes
+its own interval correctly.
+
+00:00:38.017 --> 00:00:41.508
+Leave the click at the same instant.
+Shorten both intervals.
+
+00:00:41.868 --> 00:00:47.803
+At 20 ms, the earlier
+estimate rises to 0.792 m/s.
+
+00:00:48.163 --> 00:00:50.697
+At one millisecond the
+gap is barely visible.
+
+00:00:50.937 --> 00:00:53.041
+Both sides approach the same slope.
+
+00:00:53.281 --> 00:00:58.183
+That limiting slope is the derivative
+of position, our instantaneous velocity.
+
+00:00:59.308 --> 00:01:02.395
+Now inspect the velocity
+graph at the same click.
+
+00:01:02.635 --> 00:01:05.142
+Just before it, the motor
+is still speeding up.
+
+00:01:05.382 --> 00:01:07.600
+Just after it, velocity holds steady.
+
+00:01:07.840 --> 00:01:12.925
+The acceleration changes
+from 0.80 m/s² to zero.
+
+00:01:13.285 --> 00:01:17.995
+At this sharp corner there’s no single
+acceleration that describes both sides.
+
+00:01:19.100 --> 00:01:22.685
+Move the click to 3 s, three
+quarters of the way through the shot.
+
+00:01:23.045 --> 00:01:24.705
+The carriage is slowing down there.
+
+00:01:24.945 --> 00:01:27.579
+Which interval should now
+give the higher estimate?
+
+00:01:28.079 --> 00:01:30.444
+Predict the velocity at the click itself.
+
+00:01:32.600 --> 00:01:38.822
+The earlier estimate is 0.44
+m/s. The later one is 0.36.
+
+00:01:39.182 --> 00:01:42.451
+They close in on 0.40 m/s.
+
+00:01:42.691 --> 00:01:45.075
+These simulated positions are exact.
+
+00:01:45.315 --> 00:01:50.450
+With real frames even a small reading error
+gets divided by that tiny time interval.
+
+00:01:50.810 --> 00:01:54.392
+Check the camera resolution before
+trusting your shortest interval.
+
+00:01:54.752 --> 00:01:57.563
+Suppose a single frame is off by 1 mm.
+
+00:01:57.803 --> 00:02:04.233
+Over 200 ms that shifts our
+slope by just 0.005 m/s.
+
+00:02:04.593 --> 00:02:08.745
+Over 1 ms the same error shifts
+it by a whole meter per second.

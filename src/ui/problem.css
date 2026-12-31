@@ -58,6 +58,7 @@
 .problem .answer-body fieldset>small[role=alert]{display:block;margin-bottom:.7rem}
 @media(forced-colors:active){
   .problem :is(.segmented button[aria-pressed=true],.marker[aria-current]){text-decoration:underline .15em;text-underline-offset:.2em}
+  .answer-plate svg{forced-color-adjust:none;color:CanvasText;--paper:Canvas;--rule:GrayText;--oxide:LinkText}
 }
 
 /* Numbered arrows and sampled traces are learner work, including on a sealed paper. */

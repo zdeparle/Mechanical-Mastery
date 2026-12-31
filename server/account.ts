@@ -12,6 +12,9 @@ const pack=promisify(gzip),unpack=promisify(gunzip)
 const ttl=30*24*60*60*1000
 const maxRaw=24*1024*1024
 const maxStored=4*1024*1024
+// A new session or a replacement key must still fit after a successful
+// study update. Keep the existing hard bounds for every stored document.
+const accountReserve=8192
 const salt=()=>randomBytes(16).toString('hex')
 const hash=(data:string)=>createHash('sha256').update(data).digest('hex')
 const token=()=>randomBytes(32).toString('base64url')
@@ -62,20 +65,39 @@ function issue(a:Account,time:number,code?:string):Operation{
   a.sessions=[...a.sessions.filter(s=>s.expires>time).slice(-7),{fingerprint:hash(secret),expires}]
   return {body:{user:user(a,expires),...(code?{code}:{})},cookie:keyFor(a.handle)+'.'+secret}
 }
-async function encode(a:Account){
+type Footprint={raw:number,stored:number}
+async function encode(a:Account,prior?:Footprint){
+  // A previously accepted document can already be in the reserve. Allow
+  // it to shrink over several updates without allowing new growth there.
+  const rawLimit=prior?Math.max(maxRaw-accountReserve,prior.raw):maxRaw
+  const storedLimit=prior?Math.max(maxStored-accountReserve,prior.stored):maxStored
   const bytes=Buffer.from(JSON.stringify(a))
-  if(bytes.byteLength>maxRaw)throw accountLimit()
-  const data=await pack(bytes,{level:6})
-  if(data.byteLength>maxStored)throw accountLimit()
+  if(bytes.byteLength>rawLimit)throw accountLimit()
+  let data=await pack(bytes,{level:6})
+  if(data.byteLength>storedLimit&&!prior)data=await pack(bytes,{level:9})
+  if(data.byteLength>storedLimit)throw accountLimit()
   return data
 }
-async function decode(bytes:Uint8Array,key:string):Promise<Account>{
+async function sessionDocument(a:Account){
+  // Before the reserve, even a second login could exceed the limit.
+  // Keep the newly issued session. Only retire an older session when
+  // required to fit the unchanged study data, oldest first as in issue().
+  for(;;){
+    try{return await encode(a)}
+    catch(e){
+      if(!(e instanceof Failure)||e.code!=='storage'||a.sessions.length<2)throw e
+      a.sessions.shift()
+    }
+  }
+}
+async function decode(bytes:Uint8Array,key:string){
   if(bytes.byteLength>maxStored)throw accountLimit()
-  const a=JSON.parse((await unpack(bytes,{maxOutputLength:maxRaw})).toString('utf8'))
+  const raw=await unpack(bytes,{maxOutputLength:maxRaw})
+  const a=JSON.parse(raw.toString('utf8'))
   if(a?.schema!==1||!nameRule.test(a.handle)||keyFor(a.handle)!==key||!/^[a-f0-9]{32}$/.test(a.id)||
     !Array.isArray(a.sessions)||!Array.isArray(a.entries)||!Number.isSafeInteger(a.revision)||
     !a.entries.every((x:Journal['entries'][number])=>Number.isSafeInteger(x?.revision)&&transferable(x.entry)))throw retry()
-  return a as Account
+  return {account:a as Account,raw:raw.byteLength,stored:bytes.byteLength}
 }
 export class Accounts {
   private hashes=0
@@ -91,7 +113,7 @@ export class Accounts {
     if(!credentials)return missing
     const cell=await this.store.read(credentials.key)
     if(!cell)return missing
-    const a=await decode(cell.value,credentials.key)
+    const {account:a}=await decode(cell.value,credentials.key)
     const session=a.sessions.find(s=>s.expires>this.clock()&&equal(s.fingerprint,credentials.fingerprint))
     return session?{body:{mode:this.store.mode,user:user(a,session.expires)}}:missing
   }
@@ -108,7 +130,7 @@ export class Accounts {
       const pass=creating?await this.expensive(()=>derive(password)):undefined
       for(let attempt=0;attempt<4;attempt++){
         const cell=await this.store.read(key)
-        const saved=cell?await decode(cell.value,key):undefined
+        const saved=cell?(await decode(cell.value,key)).account:undefined
         if(isNew&&saved)throw new Failure(409,'That username is unavailable. Choose a different one or sign in.','taken')
         if(action==='login')await this.expensive(()=>authenticate(password,saved))
         if(action==='recover'&&(!saved||!equal(saved.recovery,hash(codeValue(entered)))))throw denied()
@@ -116,7 +138,7 @@ export class Accounts {
         const account:Account=saved??{schema:1,handle,id:salt(),password:pass!,recovery:'',created:time,entries:[],revision:0,sessions:[]}
         if(creating&&pass&&code){account.password=pass;account.recovery=hash(codeValue(code));account.sessions=[]}
         const reply=issue(account,time,code)
-        if(await this.store.replace(key,cell?.etag??null,await encode(account)))return reply
+        if(await this.store.replace(key,cell?.etag??null,await sessionDocument(account)))return reply
       }
       throw retry()
     }
@@ -131,7 +153,8 @@ export class Accounts {
       const cell=await this.store.read(auth.key)
       if(!cell)throw ended()
       const time=this.clock()
-      const {a}=check(await decode(cell.value,auth.key),auth.fingerprint,time)
+      const prior=await decode(cell.value,auth.key)
+      const {a}=check(prior.account,auth.fingerprint,time)
       if(a.id!==payload.account)throw conflict()
       if(action==='delete'||action==='rotate'){
         const pass=value(payload.password)
@@ -156,7 +179,7 @@ export class Accounts {
       if(!request)throw conflict()
       const {changed,result}=synchronize(a,request)
       if(a.entries.length>35000)throw accountLimit()
-      if(!changed||await this.store.replace(auth.key,cell.etag,await encode(a)))return {body:result}
+      if(!changed||await this.store.replace(auth.key,cell.etag,await encode(a,prior)))return {body:result}
     }
     throw retry()
   }

@@ -11,7 +11,7 @@ export default [
     estimate:'The whole link averages 0.1008/84 = 0.0012, or 1,200 microstrain. The shorter section must stretch more per millimeter to bring the average up.',
     steps:[
       'One microstrain is one part per million. The first section extends by 63 mm × 900/1,000,000 = 0.0567 mm.',
-      'Subtract extensions. The last 21 mm gains 0.1008 − 0.0567 = 0.0441 mm.',
+      'The stretches add because the sections meet without slip. The last 84 − 63 = 21 mm gains 0.1008 − 0.0567 = 0.0441 mm.',
       'Its mean strain is 0.0441/21 = 0.0021, or 2,100 microstrain. It exceeds the limit.',
     ],
     check:'Weight the two strains by their original lengths. Three quarters at 900 and one quarter at 2,100 recover 1,200 microstrain.',
@@ -32,7 +32,7 @@ export default [
     estimate:'The second pull ends short of the first peak. Part of its indicated strain is already present before reloading.',
     steps:[
       'The first pull reaches yield at 264 MPa ÷ 120,000 MPa = 0.22% strain. Unloading recovers that much and leaves 0.20%.',
-      'Reloading to 0.35% adds only 0.15% elastic strain. The stress reaches 120,000 MPa × 0.0015 = 180 MPa.',
+      'Reloading to 0.35% adds 0.35 − 0.20 = 0.15 percentage points of strain. The stress is 120,000 MPa × 0.0015 = 180 MPa, below yield.',
     ],
     check:'Yield resumes at 0.20% + 0.22% = 0.42%. Unloading from 0.35% therefore returns to the same 0.20% permanent strain.',
     pivot:decide(
@@ -51,7 +51,7 @@ export default [
     scene:'Two parallel, linearly elastic rods attach a rigid plate to a wall. Both start stress free and carry tension or compression. A frictionless guide prevents tilt. Ignore buckling. Heating would lengthen A by 0.153 mm and B by 0.045 mm if free. Axial stiffness is 11 kN/mm for A and 22 kN/mm for B. Where does the unloaded plate settle?',
     estimate:'A wants to grow farther. The stiffer rod B should hold the plate closer to its own free position.',
     steps:[
-      'The two ends at the plate advance together by x millimeters. Elastic stretch equals actual movement minus free growth.',
+      'The two ends at the plate advance together by x millimeters. Subtract each free growth from x to find elastic stretch. A negative difference means compression.',
       'Use tension as positive. Force balance gives 11(x − 0.153) + 22(x − 0.045) = 0 in kN. The plate advances 0.081 mm.',
     ],
     check:'A shortens 0.072 mm relative to its free length. It pushes with 0.792 kN. B stretches 0.036 mm beyond its free length and pulls equally hard.',
@@ -71,7 +71,7 @@ export default [
     scene:'Two cams share a uniform round shaft. A motor between them drives both. The left cam takes 72 N·m at 0.40 m from the motor. The right takes 48 N·m at 0.60 m. Each cam may lag the motor by at most 0.70° at steady speed. Use elastic torsion with GJ = 2,000 N·m².',
     estimate:'The shorter length carries more torque. An instrument comparing the cams could miss a lag common to both.',
     steps:[
-      'Cut each side separately. Neglect losses. Each segment transmits only its own cam torque. Measure both lags from the motor.',
+      'Cut each side separately and neglect losses. At steady speed each segment carries the torque of its own cam. Measure both lags from the motor.',
       'Left lag is TL/(GJ) = 72 × 0.40/2,000 = 0.0144 rad. Right lag is 48 × 0.60/2,000 = 0.0144 rad.',
       'Each lags by 0.0144 × 180/π ≈ 0.825°. Both exceed the timing limit.',
     ],

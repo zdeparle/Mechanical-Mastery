@@ -1,0 +1,132 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.201
+The simulated tensile test
+gives you two readings.
+
+00:00:03.441 --> 00:00:05.203
+The pull was 6 kN.
+
+00:00:05.443 --> 00:00:09.973
+Two marks on a metal strip
+moved 0.12 mm farther apart.
+
+00:00:10.333 --> 00:00:14.346
+Another strip gives exactly those
+readings. It’s longer and thicker.
+
+00:00:14.706 --> 00:00:17.478
+Which dimensions would you
+need to compare the tests?
+
+00:00:19.892 --> 00:00:23.329
+Start with the thinner strip.
+Imagine cutting across the middle.
+
+00:00:23.689 --> 00:00:26.883
+The material at the cut has
+to transmit the entire pull.
+
+00:00:27.123 --> 00:00:31.550
+Spread that force over the original
+cross section to get engineering stress.
+
+00:00:31.910 --> 00:00:35.324
+Divide 6,000 N by 50 square millimeters.
+
+00:00:35.564 --> 00:00:38.766
+That gives 120 N per square millimeter.
+
+00:00:39.126 --> 00:00:42.183
+Each newton per square
+millimeter is one megapascal.
+
+00:00:43.183 --> 00:00:45.008
+Keep the load cell reading fixed.
+
+00:00:45.248 --> 00:00:49.820
+If the cut exposes twice the area,
+each square millimeter carries half as much.
+
+00:00:50.180 --> 00:00:52.592
+Stress drops to 60 MPa.
+
+00:00:52.832 --> 00:00:56.053
+That comparison tells us how
+to interpret the load cell.
+
+00:00:56.293 --> 00:00:59.175
+The marks on the surface
+answer a different question.
+
+00:01:00.183 --> 00:01:03.695
+Use the original spacing between
+the marks as your gauge length.
+
+00:01:04.055 --> 00:01:06.902
+Here the marks began 100 mm apart.
+
+00:01:07.142 --> 00:01:11.422
+Divide extension by that original
+spacing. The length units cancel.
+
+00:01:11.782 --> 00:01:17.147
+That gives a strain of 0.0012, or 0.12%.
+
+00:01:17.507 --> 00:01:20.942
+What if the same extension
+came from a span twice as long?
+
+00:01:23.350 --> 00:01:26.993
+Now the fraction is 0.0006.
+
+00:01:27.233 --> 00:01:31.377
+That’s 0.06%, or 600 microstrain.
+
+00:01:31.737 --> 00:01:34.469
+One microstrain means
+one part in a million.
+
+00:01:34.709 --> 00:01:37.798
+Now double the area too and
+read both channels again.
+
+00:01:38.038 --> 00:01:41.249
+Each normalized value is
+half its original size.
+
+00:01:41.489 --> 00:01:46.657
+One check is to work backward.
+Take 600 parts per million of 200 mm.
+
+00:01:47.017 --> 00:01:49.920
+That recovers the measured
+change between our marks.
+
+00:01:50.892 --> 00:01:54.650
+To match the original stress,
+double the pull on the larger section.
+
+00:01:55.010 --> 00:01:58.548
+To match the strain, double the
+extension over the longer gauge.
+
+00:01:58.908 --> 00:02:01.686
+We can enter those readings
+independently here.
+
+00:02:01.926 --> 00:02:06.675
+Whether a real coupon produces that
+pair depends on its material response.
+
+00:02:07.035 --> 00:02:11.552
+And if the strip necks down, where might
+this average conceal a high local stress?
+
+00:02:12.052 --> 00:02:15.406
+The narrowest section carries the
+same force through less metal.
+
+00:02:15.766 --> 00:02:19.248
+We’d need its current area to
+estimate the local average there.

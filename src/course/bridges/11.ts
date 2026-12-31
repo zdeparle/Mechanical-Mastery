@@ -28,7 +28,7 @@ export default [
     id:'11-02',
     title:'Which heat sink exceeds the temperature limit?',
     scene:'Two identical modules sit in one airstream. Each rejects 24 W entirely to the air. At this flow, each sink transfers 2 W per kelvin of base temperature above its own inlet. Well-mixed air enters the first at 22 °C. Use 0.004 kg/s and constant specific heat 1,000 J/(kg·K). Does either base exceed 38 °C at steady operation?',
-    estimate:'The sink tests used fresh inlet air. The rear module receives air already warmed by the front one.',
+    estimate:'The rear inlet draws the whole stream after it mixes. Assume no leakage or heat loss between sinks.',
     steps:[
       'Each base runs 24/2 = 12 K above its inlet. The front base reaches 34 °C.',
       'The air carries 0.004 × 1,000 = 4 W/K. The first 24 W raises its temperature by 6 K.',
@@ -51,7 +51,7 @@ export default [
     scene:'A 0.040 m² black coupon face is held at 350 K in vacuum. The face sends 25% of its radiation toward a 450 K black window and the rest toward a 290 K black lining. These are its view factors. Does this face gain or lose heat by radiation?',
     estimate:'A weighted temperature average gives 330 K. Radiation weights the hotter window much more strongly.',
     steps:[
-      'Use the view fractions to weight emitted power per area. The surroundings act like a black wall at (0.25 × 450⁴ + 0.75 × 290⁴) raised to the one-quarter power, about 353.16 K.',
+      'Calculate the incoming radiation per square meter. By reciprocity, each wall supplies its emitted flux multiplied by its view fraction from the coupon. The surroundings act like a black wall at (0.25 × 450⁴ + 0.75 × 290⁴) raised to the one-quarter power, about 353.16 K.',
       'Take outward power as positive. With σ = 5.67 × 10⁻⁸ W/(m²·K⁴), the exchange is σ × 0.040 × (350⁴ − 353.16⁴) ≈ −1.25 W. The face gains heat.',
     ],
     check:'Cover the window with the cool lining. The wall then sits below the coupon temperature everywhere, so heat leaves.',

@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.926
+The lens stops exactly on its mark.
+The controller still rejects the move.
+
+00:00:05.286 --> 00:00:07.878
+Look at the speed during
+the first half of the take.
+
+00:00:08.118 --> 00:00:11.135
+The ceiling is 0.70 m/s.
+
+00:00:11.375 --> 00:00:15.407
+The acceleration limit is 0.70 m/s².
+
+00:00:15.767 --> 00:00:19.074
+Can we respect both limits and
+still reach the mark on time?
+
+00:00:21.475 --> 00:00:25.390
+The controller joins three adjustable
+speeds with straight lines.
+
+00:00:25.750 --> 00:00:28.657
+At the start and finish,
+velocity is fixed at zero.
+
+00:00:28.897 --> 00:00:32.661
+Each adjustable marker contributes
+to two neighboring trapezoids.
+
+00:00:33.021 --> 00:00:35.070
+It supplies half its height on each side.
+
+00:00:35.310 --> 00:00:39.781
+Add all three inner velocities and
+multiply by the width of one interval.
+
+00:00:40.141 --> 00:00:42.392
+That gives the signed
+distance to the stop.
+
+00:00:43.392 --> 00:00:48.122
+We can change velocity by
+0.70 m/s in each second.
+
+00:00:48.482 --> 00:00:52.337
+That lets the first marker reach the
+speed ceiling straight from rest.
+
+00:00:52.697 --> 00:00:54.705
+Put all three markers at the ceiling.
+
+00:00:54.945 --> 00:00:57.859
+The final ramp can still
+bring the carriage to rest.
+
+00:00:58.099 --> 00:01:02.206
+This reaches 2.10 m.
+We have 10 cm to spare.
+
+00:01:03.308 --> 00:01:04.983
+Leave the middle marker alone.
+
+00:01:05.223 --> 00:01:08.887
+Share the excess area equally
+between the first and last markers.
+
+00:01:09.247 --> 00:01:13.240
+Check the slopes into and out of the
+flat part as well as the starting ramp.
+
+00:01:13.600 --> 00:01:15.872
+How far should each
+outer marker come down?
+
+00:01:18.308 --> 00:01:22.681
+Lower each outer marker by 0.05 m/s.
+
+00:01:23.041 --> 00:01:25.470
+That removes exactly the extra area.
+
+00:01:25.710 --> 00:01:30.181
+The steepest ramp is now 0.65 m/s².
+
+00:01:30.541 --> 00:01:33.882
+Taking the whole correction from
+the first marker also works.
+
+00:01:34.242 --> 00:01:37.887
+That version uses all the
+available braking acceleration.
+
+00:01:38.127 --> 00:01:42.423
+To minimize peak speed for an exact
+two-meter stop, share the trip equally.
+
+00:01:42.783 --> 00:01:46.714
+Three equal markers would need ⅔ m/s each.
+
+00:01:47.074 --> 00:01:55.407
+On the sliders, try 0.66, 0.67 and
+0.67 m/s. The sum is still two.
+
+00:01:56.517 --> 00:01:59.353
+Suppose the director cuts
+a second from the shot.
+
+00:01:59.593 --> 00:02:02.364
+Each interval now lasts
+three quarters of a second.
+
+00:02:02.604 --> 00:02:06.099
+The first and last ramps can no
+longer reach the speed ceiling.
+
+00:02:06.459 --> 00:02:10.361
+Find an upper bound on the distance
+before trying settings at random.
+
+00:02:12.642 --> 00:02:17.991
+The outer velocities can
+reach at most 0.525 m/s.
+
+00:02:18.351 --> 00:02:23.087
+Even with perfect adjustment,
+that gives just over 1.31 m.
+
+00:02:23.447 --> 00:02:28.274
+Type the outer values to reach that limit.
+The sliders alone stop a little short.
+
+00:02:28.634 --> 00:02:31.413
+Ask for a longer take or
+bring the target closer.

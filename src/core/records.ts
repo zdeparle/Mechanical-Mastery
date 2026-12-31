@@ -42,11 +42,53 @@ export function newer(next:Entry,old?:Entry){
   const order=next.at-old.at || (next.rev>old.rev?1:-1)
   return handInRecord(next.key)?order<0:order>0
 }
+export const maxArchiveBytes=32e6
+const maxArchiveRecords=35000
+
+// Reopening an expired draft can create an automatic submission. Keep
+// an existing receipt with its draft, even across a file boundary.
+export const isReport=(entry:Entry)=>/^(submit|coursegrade):/.test(entry.key)
+function* groups(entries:Entry[]){
+  const pairs=new Map<string,Entry>()
+  for(const e of entries)if(/^(sheet|submit|coursepaper|coursegrade):/.test(e.key))pairs.set(e.key,e)
+  for(const e of entries){
+    if(!pairs.has(e.key)){yield [e];continue}
+    const split=e.key.indexOf(':'),prefix=e.key.slice(0,split),suffix=e.key.slice(split)
+    const other=prefix==='sheet'?'submit':prefix==='submit'?'sheet':prefix==='coursepaper'?'coursegrade':'coursepaper'
+    const pair=pairs.get(other+suffix)
+    if(!pair)yield [e]
+    else if(isReport(e))yield [e,pair]
+  }
+}
+
+/** A guest can study for years without a server quota. Keep every file
+ * readable by the original v2 importer. Count the UTF-8 bytes of each
+ * whole entry, its comma and the archive envelope, including the date. */
+export function archiveParts(copy:Archive):Archive[]{
+  const encoder=new TextEncoder()
+  const bytes=(x:unknown)=>encoder.encode(JSON.stringify(x)).byteLength
+  const envelope=bytes({...copy,entries:[]})
+  const parts:Archive[]=[]
+  let entries:Entry[]=[],size=envelope
+  for(const group of groups(copy.entries)){
+    const n=group.reduce((sum,entry)=>sum+bytes(entry),group.length-1)
+    if(entries.length+group.length>maxArchiveRecords||size+n+(entries.length?1:0)>maxArchiveBytes){
+      parts.push({...copy,entries})
+      entries=[];size=envelope
+    }
+    size+=n+(entries.length?1:0)
+    entries.push(...group)
+  }
+  if(!parts.length)return [copy]
+  parts.push({...copy,entries})
+  return parts
+}
 export function parseArchive(text:string):Entry[]{
-  if(text.length>32e6)throw Error('This file is larger than 32 MB. Select one workshop export at a time.')
+  if(text.length>maxArchiveBytes)throw Error('This file is larger than 32 MB. Select one workshop export at a time.')
   const data=JSON.parse(text)
   if(data?.app!=='mechanical-mastery'||![1,2].includes(data.schema)||!Array.isArray(data.entries))throw Error('Select a Mechanical Mastery progress export.')
   const entries:Entry[]=data.schema===1?data.entries.map((r:Entry,i:number)=>({...r,rev:r.rev||'v1-'+i+'-'+r.at})):data.entries
-  if(entries.length>35000||!entries.every(transferable))throw Error('Some records are incomplete. The copy on this device has not changed.')
+  if(entries.length>maxArchiveRecords)throw Error('This file has more than 35,000 records. Import one part at a time.')
+  if(!entries.every(transferable))throw Error('Some records are incomplete. The copy on this device has not changed.')
   return entries
 }

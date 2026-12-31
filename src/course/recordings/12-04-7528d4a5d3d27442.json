@@ -1,0 +1,243 @@
+{
+  "id": "12-04",
+  "title": "A model that gets the direction wrong",
+  "version": "7528d4a5d3d27442",
+  "asset": "12-04-7528d4a5d3d27442.mp4",
+  "duration": 140.708,
+  "poster": "/films/12-04.webp",
+  "captions": "/films/12-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The gap goes the other way",
+      "description": "Four simulated observations on a reference fixture show gap changes of −0.023, −0.046, −0.069 and −0.091 mm at 30, 40, 50 and 60 °C. One model predicts a slight increase."
+    },
+    {
+      "time": 17.583,
+      "title": "Check a case with a known answer",
+      "description": "The fixture starts with a 40.00 mm slot and a 39.74 mm tongue at 20 °C. If both expand at 23 µm/(m·K), the 0.26 mm gap grows by only 0.000239 mm over 40 K."
+    },
+    {
+      "time": 39.667,
+      "title": "Compare a residual with its bound",
+      "description": "Residual is predicted change minus observed change. The simulated change at 60 °C is −0.091 mm. The stated error bound is ±0.005 mm at each of four temperatures."
+    },
+    {
+      "time": 61.75,
+      "title": "Different materials, different rates",
+      "description": "At 60 °C the common-rate model gives a residual of +0.091239 mm. Using separate rates of 23 and 80 µm/(m·K) for frame and tongue yields a largest absolute residual of 0.001224 mm over the four simulated points."
+    },
+    {
+      "time": 89.75,
+      "title": "A separate production drawing",
+      "description": "The new part uses 39.92 mm design width, 0.50% shrinkage and a ±0.06 mm print bound. The printed expansion rate can vary by ±3 µm/(m·K). From 20 to 55 °C the limiting gaps are 0.116 and 0.360 mm."
+    },
+    {
+      "time": 113.125,
+      "title": "Beyond the comparison data",
+      "description": "Extending the same model to 70 °C gives a minimum gap near 0.0805 mm. The highest comparison temperature was 60 °C. This is extrapolation, and the gap estimate falls below the 0.10 mm criterion."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.787,
+      "text": "The simulation predicts more room as our slide warms up."
+    },
+    {
+      "start": 4.027,
+      "end": 7.459,
+      "text": "A second set of simulated results says the gap closes."
+    },
+    {
+      "start": 7.699,
+      "end": 11.78,
+      "text": "Both start with exactly the same dimensions at room temperature."
+    },
+    {
+      "start": 12.14,
+      "end": 15.496,
+      "text": "Which assumption would you investigate before changing the drawing?"
+    },
+    {
+      "start": 17.933,
+      "end": 21.272,
+      "text": "At the starting temperature, the predicted change must be zero."
+    },
+    {
+      "start": 21.632,
+      "end": 25.285,
+      "text": "Next give both materials the same expansion coefficient."
+    },
+    {
+      "start": 25.525,
+      "end": 28.724,
+      "text": "Every length scales by the same fraction, including the gap."
+    },
+    {
+      "start": 29.084,
+      "end": 33.829,
+      "text": "It starts at 0.26 mm and grows by less than a micrometer."
+    },
+    {
+      "start": 34.189,
+      "end": 38.901,
+      "text": "The program passes that check. The simulated observations still disagree."
+    },
+    {
+      "start": 40.017,
+      "end": 44.318,
+      "text": "Subtract each simulated observation from the corresponding prediction."
+    },
+    {
+      "start": 44.678,
+      "end": 46.693,
+      "text": "That difference is the residual."
+    },
+    {
+      "start": 46.933,
+      "end": 51.628,
+      "text": "At 60 degrees Celsius the observed gap shrank by 91 micrometers."
+    },
+    {
+      "start": 51.988,
+      "end": 55.906,
+      "text": "Our prediction was +0.239 micrometers."
+    },
+    {
+      "start": 56.266,
+      "end": 59.659,
+      "text": "Could a five micrometer error explain the discrepancy?"
+    },
+    {
+      "start": 62.1,
+      "end": 66.072,
+      "text": "The positive residual is more than eighteen times the allowed error."
+    },
+    {
+      "start": 66.432,
+      "end": 69.331,
+      "text": "The common expansion rate fails this comparison."
+    },
+    {
+      "start": 69.571,
+      "end": 72.588,
+      "text": "Let the printed material expand faster than the frame."
+    },
+    {
+      "start": 72.828,
+      "end": 77.388,
+      "text": "Now even the largest residual is below two micrometers in magnitude."
+    },
+    {
+      "start": 77.748,
+      "end": 81.022,
+      "text": "That shows consistency with these four simulated points."
+    },
+    {
+      "start": 81.262,
+      "end": 84.092,
+      "text": "We still owe the design a test with real parts."
+    },
+    {
+      "start": 84.332,
+      "end": 88.979,
+      "text": "We used 80 parts per million per kelvin for the print and 23 for its frame."
+    },
+    {
+      "start": 90.1,
+      "end": 93.326,
+      "text": "Move from the reference fixture to a different production drawing."
+    },
+    {
+      "start": 93.686,
+      "end": 98.674,
+      "text": "Allow for shrinkage, variation in printed width and uncertainty in expansion rate."
+    },
+    {
+      "start": 99.034,
+      "end": 102.938,
+      "text": "Combine the largest tongue with the fastest growth and the smallest slot."
+    },
+    {
+      "start": 103.298,
+      "end": 108.836,
+      "text": "At 55 degrees Celsius we keep about 0.116 mm of clearance."
+    },
+    {
+      "start": 109.196,
+      "end": 112.505,
+      "text": "A slightly wider body would consume much of that margin."
+    },
+    {
+      "start": 113.475,
+      "end": 116.822,
+      "text": "Now ask for operation at 70 degrees Celsius."
+    },
+    {
+      "start": 117.062,
+      "end": 119.898,
+      "text": "The predicted minimum falls below our requirement."
+    },
+    {
+      "start": 120.138,
+      "end": 123.402,
+      "text": "We’ve also gone beyond every comparison temperature."
+    },
+    {
+      "start": 123.642,
+      "end": 127.422,
+      "text": "Set aside fresh parts and record the prediction before testing them."
+    },
+    {
+      "start": 127.782,
+      "end": 130.274,
+      "text": "Which result would make you abandon this model?"
+    },
+    {
+      "start": 130.774,
+      "end": 135.532,
+      "text": "A repeatable result outside the combined bounds would demand investigation."
+    },
+    {
+      "start": 135.892,
+      "end": 139.936,
+      "text": "Check the measuring setup and the material assumptions before tuning again."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "12-04-predict-1",
+      "time": 16.963,
+      "resume": 17.583,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "If the slot and tongue expand by equal fractions, which way should their small starting gap change?",
+      "preset": {
+        "model": 0,
+        "alpha": 80,
+        "cad": 39.95,
+        "tolerance": 0.08,
+        "hot": 60
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "12-04-calculate-3",
+      "time": 61.13,
+      "resume": 61.75,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Use predicted change minus simulated change at 60 °C. Check the sign and compare with the ±0.005 mm bound.",
+      "preset": {
+        "model": 0,
+        "alpha": 80,
+        "cad": 39.95,
+        "tolerance": 0.08,
+        "hot": 60
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

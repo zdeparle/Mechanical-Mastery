@@ -1,0 +1,234 @@
+{
+  "id": "10-01",
+  "title": "How deep does the gauge think we are?",
+  "version": "be447046e5870203",
+  "asset": "10-01-be447046e5870203.mp4",
+  "duration": 129.917,
+  "poster": "/films/10-01.webp",
+  "captions": "/films/10-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The reading jumps",
+      "description": "A pressure tap sits two meters below a still water surface. The tank initially vents to the room. Closing the lid lets gas pressure above the surface change independently of water level."
+    },
+    {
+      "time": 17.292,
+      "title": "Cut out a column of liquid",
+      "description": "A vertical column extends from the surface to the tap. The upward pressure force at its base balances the force on top plus the weight of the liquid. The sides contribute no vertical force."
+    },
+    {
+      "time": 39.375,
+      "title": "A meter of water",
+      "description": "For water at 1,000 kg/m³ and gravity of 9.81 m/s², one meter adds 9.81 kPa. A vented surface has zero gauge pressure. The tap reads 19.62 kPa gauge at two meters."
+    },
+    {
+      "time": 72.208,
+      "title": "Change only the lid pressure",
+      "description": "Gas pressure above the water rises to 10 kPa gauge. The pressure rise due to the water remains the same. The added gas pressure shifts every point on the depth profile."
+    },
+    {
+      "time": 87.667,
+      "title": "One extra meter that isn’t there",
+      "description": "The bottom gauge reads 29.62 kPa. This is about 3.02 m of water head. Subtracting the surface gauge reading of 10 kPa recovers the true 2 m depth."
+    },
+    {
+      "time": 106.542,
+      "title": "Change the liquid",
+      "description": "A lighter coolant with density 800 kg/m³ adds only 15.696 kPa over two meters. A water-calibrated gauge would understate the depth. A changing density with depth would require a new calculation."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.446,
+      "text": "Imagine a tank that uses one pressure gauge to report the water level."
+    },
+    {
+      "start": 4.806,
+      "end": 8.648,
+      "text": "A technician closes the lid and adds a little air above the water."
+    },
+    {
+      "start": 9.008,
+      "end": 12.809,
+      "text": "The gauge jumps. The water line stays exactly where it was."
+    },
+    {
+      "start": 13.169,
+      "end": 15.212,
+      "text": "What would the level indicator report?"
+    },
+    {
+      "start": 17.642,
+      "end": 21.096,
+      "text": "Picture a thin vertical column of water ending at the tap."
+    },
+    {
+      "start": 21.456,
+      "end": 25.291,
+      "text": "Pressure at the bottom pushes up. Pressure at the top pushes down."
+    },
+    {
+      "start": 25.651,
+      "end": 28.953,
+      "text": "The difference in those forces must carry the weight of the water."
+    },
+    {
+      "start": 29.313,
+      "end": 33.2,
+      "text": "Double the column area and both the pressure forces and the weight double."
+    },
+    {
+      "start": 33.56,
+      "end": 38.62,
+      "text": "Divide through by area. Only density, gravity and depth remain in the pressure rise."
+    },
+    {
+      "start": 39.725,
+      "end": 41.813,
+      "text": "Start with the tank vented to the room."
+    },
+    {
+      "start": 42.053,
+      "end": 44.495,
+      "text": "Gauge pressure at the surface is zero."
+    },
+    {
+      "start": 44.735,
+      "end": 48.34,
+      "text": "Each meter of water adds 9.81 kPa."
+    },
+    {
+      "start": 48.7,
+      "end": 53.234,
+      "text": "Two meters gives us 19.62 kPa above room pressure."
+    },
+    {
+      "start": 53.594,
+      "end": 58.141,
+      "text": "A level indicator divides that pressure by the weight of water per cubic meter."
+    },
+    {
+      "start": 58.501,
+      "end": 61.663,
+      "text": "For water, use 1,000 kilograms per cubic meter."
+    },
+    {
+      "start": 61.903,
+      "end": 66.849,
+      "text": "Multiply by gravity to get 9,810 newtons per cubic meter."
+    },
+    {
+      "start": 67.209,
+      "end": 71.458,
+      "text": "The downward weight per volume is the pressure rise for each meter of depth."
+    },
+    {
+      "start": 72.558,
+      "end": 75.635,
+      "text": "Now raise the gas pressure by 10 kPa."
+    },
+    {
+      "start": 75.875,
+      "end": 78.376,
+      "text": "The whole pressure profile shifts by that amount."
+    },
+    {
+      "start": 78.616,
+      "end": 81.589,
+      "text": "Add the gas contribution to the pressure from the water."
+    },
+    {
+      "start": 81.829,
+      "end": 85.614,
+      "text": "How many meters of water would produce that reading in a vented tank?"
+    },
+    {
+      "start": 88.017,
+      "end": 91.203,
+      "text": "The gauge reads 29.62 kPa."
+    },
+    {
+      "start": 91.443,
+      "end": 94.838,
+      "text": "That represents 3.02 m of water head."
+    },
+    {
+      "start": 95.198,
+      "end": 98.459,
+      "text": "The indicator invents a little over a meter of water."
+    },
+    {
+      "start": 98.699,
+      "end": 102.109,
+      "text": "Add a second tap above the surface and subtract its pressure."
+    },
+    {
+      "start": 102.469,
+      "end": 105.78,
+      "text": "The difference isolates the weight of the liquid column again."
+    },
+    {
+      "start": 106.892,
+      "end": 109.187,
+      "text": "Replace the water with a lighter coolant."
+    },
+    {
+      "start": 109.427,
+      "end": 112.591,
+      "text": "The two taps still remove the effect of the lid pressure."
+    },
+    {
+      "start": 112.831,
+      "end": 115.928,
+      "text": "But a water calibration now reports too little depth."
+    },
+    {
+      "start": 116.168,
+      "end": 119.768,
+      "text": "Which measurement would you need if the coolant had settled into layers?"
+    },
+    {
+      "start": 120.268,
+      "end": 124.383,
+      "text": "Find the density and thickness of each layer, then add the pressure rises."
+    },
+    {
+      "start": 124.743,
+      "end": 129.16,
+      "text": "A single pressure difference cannot locate an unknown interface and surface."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "10-01-predict-1",
+      "time": 16.672,
+      "resume": 17.292,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "If the gauge assumes an open tank, will extra gas pressure make the indicated water depth too high or too low?",
+      "preset": {
+        "depth": 2,
+        "cover": 0,
+        "density": 1000
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "10-01-calculate-4",
+      "time": 87.047,
+      "resume": 87.667,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Convert the total gauge pressure into meters of water head. Compare that number with the true two-meter depth.",
+      "preset": {
+        "depth": 2,
+        "cover": 10,
+        "density": 1000
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

@@ -14,6 +14,7 @@ import { Equation } from '../ui/math'
 import { Data, Metrics, settings } from './readouts'
 import { CrestGuide as Guide, PrinterResults as Results } from './printer'
 import { Frame } from './replay'
+import { residualText } from './ghost'
 import { ReleasePlot } from './plates'
 import { MountSection as Joint } from './plates/mount'
 import { PowerOffExperiment } from './plates/decay'
@@ -220,7 +221,7 @@ function Controls({
         <ReleasePlot v={v} />
         {render('fitHz', 'fitZ')}
         <p>
-          Current fit error is <b>{digits(report.result[0].value, 5)} mm RMS</b>. Aim for 0.008 mm or less.
+          Current fit error is <b>{residualText(report.result[0].value, 5)} mm RMS</b>. Aim for 0.008 mm or less.
         </p>
         <CrestGuide values={v} matched={report.limits[0].pass} />
         <h3 id="project-drive" tabIndex={-1}>

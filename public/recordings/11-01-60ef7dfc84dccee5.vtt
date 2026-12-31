@@ -1,0 +1,123 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.757
+Look at the thin pad
+under the electronics.
+
+00:00:02.997 --> 00:00:06.959
+All the heat from the module has to
+pass through that pad and its joint.
+
+00:00:07.319 --> 00:00:11.007
+At 20 W the module settles at 50 °C.
+
+00:00:11.367 --> 00:00:13.567
+The sink stays at 35 °C.
+
+00:00:13.807 --> 00:00:17.966
+Would a pad with twice the conductivity
+cut that temperature rise in half?
+
+00:00:20.392 --> 00:00:22.746
+Trace the section from
+the source to the sink.
+
+00:00:22.986 --> 00:00:25.636
+The sloping part of the
+graph belongs to the pad.
+
+00:00:25.876 --> 00:00:29.341
+The sudden drop at the seam
+represents imperfect contact.
+
+00:00:29.581 --> 00:00:32.837
+Even apparently flat surfaces
+touch at small patches.
+
+00:00:33.077 --> 00:00:37.768
+Here we put all that resistance into
+one interface of negligible thickness.
+
+00:00:38.128 --> 00:00:42.121
+The pad conductivity is 0.80 W/(m·K).
+
+00:00:42.481 --> 00:00:46.607
+For the joint, we’ll use the specified
+temperature drop per watt directly.
+
+00:00:47.725 --> 00:00:52.224
+The pad is 2 mm thick,
+over an area of 100 cm².
+
+00:00:52.584 --> 00:00:57.836
+In meters, that’s 0.002 m and 0.010 m².
+
+00:00:58.196 --> 00:01:01.545
+Divide thickness by the product
+of conductivity and area.
+
+00:01:01.785 --> 00:01:05.034
+The pad resistance is 0.25 K/W.
+
+00:01:05.274 --> 00:01:08.430
+At 20 W, the drop through the pad is 5 K.
+
+00:01:09.558 --> 00:01:13.354
+In steady operation, no heat
+accumulates between these layers.
+
+00:01:13.714 --> 00:01:18.441
+The same 20 W crosses a joint
+with 0.50 K/W of resistance.
+
+00:01:18.801 --> 00:01:20.937
+That accounts for the other 10 K.
+
+00:01:21.177 --> 00:01:24.890
+Double the conductivity.
+Only the drop inside the pad halves.
+
+00:01:25.250 --> 00:01:28.689
+The module still reaches 47.5 °C.
+
+00:01:28.929 --> 00:01:34.825
+That leaves 12.5 K out of the original
+15 K, or five sixths of the rise.
+
+00:01:35.933 --> 00:01:37.559
+Put the original pad back.
+
+00:01:37.799 --> 00:01:42.768
+Suppose better seating cuts
+contact resistance to 0.10 K/W.
+
+00:01:43.128 --> 00:01:46.881
+Find the new seam drop. Then work
+back from the sink to the source.
+
+00:01:49.142 --> 00:01:51.223
+The new seam drop is 2 K.
+
+00:01:51.463 --> 00:01:56.426
+Add that and the pad drop to
+35 °C. The result is 42 °C.
+
+00:01:56.786 --> 00:01:59.332
+Reseating this joint made
+the bigger difference.
+
+00:01:59.572 --> 00:02:02.908
+Now imagine a metal screw
+carrying heat around the pad.
+
+00:02:03.148 --> 00:02:05.817
+Would the full twenty watts
+still cross each layer?
+
+00:02:06.317 --> 00:02:10.097
+Heat now has two parallel paths
+between the same temperatures.
+
+00:02:10.457 --> 00:02:14.387
+Add the heat rates. Only the share
+through the pad crosses that seam.

@@ -111,10 +111,12 @@ test('cooling limits preserve finite SI decimals and allow rounding only for rep
   const coefficient=24/(20*.08)
   const imperial=coefficient*3600*.3048**2/(4186.8*.45359237)
   assert.equal(coefficient,15)
-  for(const value of ['15','15 W/(m²·K)','0.015 kW/(m²·K)','15 W/(m²·°C)',imperial.toPrecision(12)+' Btu/(h·ft²·°F)'])
+  for(const value of ['15','15 W/(m²·K)','0.015 kW/(m²·K)','15 W/(m²·°C)',
+    imperial.toPrecision(12)+' Btu/(h·ft²·°F)',imperial.toPrecision(12)+' Btu/(hft²°F)'])
     assert.ok(grade(h,value).correct,value)
   for(const value of ['14.99999999999999999','15.00000000000000001','0.0150000000000000001 kW/(m²·K)',
-    '0.0149999999999999999 kW/(m²·K)',(imperial-1e-8)+' Btu/(h·ft²·°F)',(imperial+1e-8)+' Btu/(h·ft²·°F)'])
+    '0.0149999999999999999 kW/(m²·K)',(imperial-1e-8)+' Btu/(h·ft²·°F)',(imperial+1e-8)+' Btu/(h·ft²·°F)',
+    (imperial-1e-8)+' Btu/(hft²°F)',(imperial+1e-8)+' Btu/(hft²°F)'])
     assert.equal(grade(h,value).status,'incorrect',value)
   const repeating=await getItem('11-02','exit')
   assert.ok(repeating.kind==='number')

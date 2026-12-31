@@ -90,7 +90,7 @@ export function Reading({lesson:l,bench,prediction,firstChoice,reason,practice,e
   const [start]=useState(()=>readingStart(id))
   useLayoutEffect(()=>restoreReading(start),[start])
   return <>
-    <ReadingArticle lesson={l} opened={start?.opened} equation={<Equation value={r.formula}/>}
+    <ReadingArticle lesson={l} opened={start?.opened} equation={<Equation value={r.formula} wrap/>}
       prediction={prediction} firstChoice={firstChoice}
       experiment={<Trials bench={bench} keep={saveReading}/>} samples={<Samples bench={bench}/>}
       onCheck={()=>see(id,'explained')} reason={reason} practice={practice} extra={extra}

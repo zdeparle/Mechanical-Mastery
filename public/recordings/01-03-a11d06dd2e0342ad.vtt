@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.390
+Keep your eye on the 2 m mark.
+
+00:00:02.630 --> 00:00:04.643
+The tray passes it on the way out.
+
+00:00:04.883 --> 00:00:07.368
+At the next whole meter
+the drive will reverse.
+
+00:00:07.608 --> 00:00:10.699
+Imagine stopping the tray when
+it comes back to that mark.
+
+00:00:11.169 --> 00:00:14.686
+Will both counters show the same
+numbers you saw on the way out?
+
+00:00:17.100 --> 00:00:18.799
+Here it comes, moving left.
+
+00:00:19.039 --> 00:00:22.234
+Stop there. The index is
+back over the same mark.
+
+00:00:22.924 --> 00:00:24.935
+The position reads 2 m again.
+
+00:00:25.175 --> 00:00:27.374
+The trip counter now reads 4 m.
+
+00:00:27.614 --> 00:00:30.901
+Both readings are useful.
+They answer different questions.
+
+00:00:31.261 --> 00:00:33.818
+For a pickup location
+you need the position.
+
+00:00:34.058 --> 00:00:37.937
+For a wear estimate you need every
+millimeter that slid past the guide.
+
+00:00:39.058 --> 00:00:41.577
+Take right as positive and start at zero.
+
+00:00:41.817 --> 00:00:45.405
+The tray travels at 1 m/s for 3 s.
+
+00:00:45.765 --> 00:00:49.006
+The first part of this
+velocity trace sits above zero.
+
+00:00:49.246 --> 00:00:52.720
+On the way back, velocity is −0.50 m/s.
+
+00:00:53.080 --> 00:00:57.139
+Over 2 s this contributes
+−1 m of displacement.
+
+00:00:57.499 --> 00:01:00.555
+Displacement tells you how
+much the position changed.
+
+00:01:01.558 --> 00:01:03.882
+For displacement, add the signed changes.
+
+00:01:04.122 --> 00:01:06.528
+For distance, add the
+lengths of the two legs.
+
+00:01:06.768 --> 00:01:09.944
+Now divide each result
+by the full five seconds.
+
+00:01:10.184 --> 00:01:15.578
+Average velocity is 2
+over 5, or +0.40 m/s.
+
+00:01:15.938 --> 00:01:20.359
+Average speed is 4 over 5, or 0.80 m/s.
+
+00:01:20.719 --> 00:01:23.819
+The tray never actually
+travels at either average.
+
+00:01:24.808 --> 00:01:26.394
+Move the reversal earlier.
+
+00:01:26.634 --> 00:01:29.630
+Give the tray 2 s out and 4 s back.
+
+00:01:29.870 --> 00:01:32.535
+The return still runs at
+half the outward speed.
+
+00:01:32.775 --> 00:01:36.045
+Where will it finish?
+What will the average velocity be?
+
+00:01:38.475 --> 00:01:42.122
+The two displacements cancel.
+Average velocity is zero.
+
+00:01:42.362 --> 00:01:45.721
+The bearings still carried the
+tray through 4 m of travel.
+
+00:01:46.081 --> 00:01:49.235
+Double the return speed and
+the index goes past home.
+
+00:01:49.475 --> 00:01:53.542
+The final position is negative.
+The distance counter keeps climbing.
+
+00:01:53.902 --> 00:01:57.590
+That sharp corner in velocity
+hides the real motor turnaround.
+
+00:01:57.950 --> 00:02:01.895
+To estimate the force during reversal,
+what time interval would you need?
+
+00:02:02.395 --> 00:02:06.130
+Measure how long it actually
+takes the tray to change velocity.
+
+00:02:06.490 --> 00:02:10.529
+A shorter reversal gives a larger
+average force for the same change.

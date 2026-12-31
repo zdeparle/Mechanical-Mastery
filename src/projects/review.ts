@@ -1,4 +1,4 @@
-import { parseQuantity, close } from '../bank/units'
+import { parseProjectQuantity, close } from '../bank/units'
 import { rover } from './rover'
 import { ghost } from './ghost'
 import { coolingCase } from './cooling'
@@ -89,7 +89,7 @@ export function readDraft(id: ProjectKey, input: unknown, submission?: string): 
     const controls = controlsFor(id, d.revised)
     const select = (v: Values) => validValues(controls, v)
     const { baseline, origin } = d
-    if (origin && 'error' in parseQuantity(origin.answer.numeric, originalUnit(id))) return null
+    if (origin && 'error' in parseProjectQuantity(origin.answer.numeric, originalUnit(id))) return null
     return {
       ...statement(d),
       edition,
@@ -119,7 +119,7 @@ export function readDraft(id: ProjectKey, input: unknown, submission?: string): 
 
 export function score(result: Report, answer: Statement): Score {
   const { test } = result
-  const parsed = parseQuantity(answer.numeric, test.unit)
+  const parsed = parseProjectQuantity(answer.numeric, test.unit)
   const numerical = 'value' in parsed && close(parsed.value, test.target, { abs: test.tolerance, rel: 0 })
   const model = answer.choice === test.answer
   const feasible = result.limits.every((l) => l.pass)
@@ -139,7 +139,7 @@ export function score(result: Report, answer: Statement): Score {
 export function invalidReason(result: Report, answer: Statement): string {
   if (!Number.isInteger(answer.choice) || answer.choice < 0 || answer.choice >= result.test.options.length)
     return 'Choose a physical explanation before submitting.'
-  const parsed = parseQuantity(answer.numeric, result.test.unit)
+  const parsed = parseProjectQuantity(answer.numeric, result.test.unit)
   if ('error' in parsed) {
     if (parsed.pattern === 'unit' && result.test.unit === 'K/W' && /W\s*\/\s*(?:K|°C)/i.test(answer.numeric))
       return 'Watts per kelvin measures conductance. Report resistance as the temperature drop per watt.'

@@ -14,7 +14,7 @@ export default [
       'The upward component opens the latch. The rightward component closes it. The moment is 48 × 100 − 36 × 75 = 2,100 N·mm, or +2.10 N·m.',
       'B swaps the components. Its moment is 48 × 75 − 36 × 100 = 0 N·mm.',
     ],
-    check:'The line from pin to B passes through the pivot when extended backward.',
+    check:'Extend the line from B through the pin. It passes through the pivot, leaving zero perpendicular arm.',
     pivot:decide(
       'Lower B by 4 mm. The spring stays taut. Which way does it now tend to turn the latch?',
       'Clockwise, toward closed.',
@@ -33,7 +33,7 @@ export default [
     steps:[
       'Call the upward components L and R. At 45° each horizontal component has the same magnitude as its vertical partner.',
       'Vertical balance gives L + R = 420 N. Horizontal balance gives R − L = 126 N. Thus R = 273 N and L = 147 N.',
-      'The right roller carries 273 N up and 273 N left. The combined force is 273√2 ≈ 386 N, above the cap.',
+      'The right roller supplies 273 N up and 273 N left. Compare the resultant, 273√2 ≈ 386 N, with the 350 N cap. The right roller fails this check.',
     ],
     check:'Every force passes through the center, so none adds a turning moment there.',
     pivot:decide(
@@ -53,9 +53,9 @@ export default [
     estimate:'The cable must resist the sideways load while also pulling down. Its tension will exceed 384 N.',
     steps:[
       'Isolate the top bar with both joints. The cut crosses two vertical posts and the cable. Only the cable can resist the horizontal load.',
-      'The diagonal spans 1.30 m. Its leftward component is tension times 1.20/1.30. Balance requires 384 × 1.30/1.20 = 416 N, over the limit.',
+      'The diagonal spans √(1.20² + 0.50²) = 1.30 m. Its leftward component is tension times 1.20/1.30. Balance requires 384 × 1.30/1.20 = 416 N, over the limit.',
     ],
-    check:'Its downward component is 160 N. The ratio 160/384 matches the cable slope of 0.50/1.20.',
+    check:'Its downward component is 160 N. The ratio 160/384 matches the cable slope of 0.50/1.20. The right post supplies the balancing upward force.',
     pivot:decide(
       'Replace the load with 192 N to the left at that same joint. Can the original cable now brace the rack?',
       'No. The cable goes slack as the rack sways left.',
@@ -72,10 +72,10 @@ export default [
     scene:'A rigid 660 N instrument case rests on a level floor. Its 0.90 m base extends 0.42 m right of the weight line. A cable pulls from 1 m above the right edge. Tension T gives 0.8T right and 0.6T up. With static friction coefficient 0.50, slowly raise T. Which motion starts first?',
     estimate:'The vertical component acts through the tipping edge. It still reduces the force pressing the case into the floor.',
     steps:[
-      'The floor pushes up with 660 N − 0.6T. Impending slip requires 0.8T = 0.50(660 N − 0.6T), giving T = 300 N.',
+      'Vertical balance leaves a normal force of 660 N − 0.6T. Impending slip requires 0.8T = 0.50(660 N − 0.6T), giving T = 300 N.',
       'At lift, the right edge takes the whole floor reaction. Balance moments there. T would need to reach 660 N × 0.42 m ÷ (0.8 × 1 m) = 346.5 N.',
     ],
-    check:'Sliding comes first. At that instant the overturning moment is 240 N·m, below the restoring 277.2 N·m.',
+    check:'Sliding comes first. With 480 N normal force, friction reaches 240 N. The overturning moment is 240 N·m, below the restoring 277.2 N·m.',
     pivot:decide(
       'Route the cable horizontally from the same fitting and repeat from rest. Which motion starts first?',
       'The left edge lifts first.',

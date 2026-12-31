@@ -71,6 +71,22 @@ test('different boundary rules retain both marks without claiming a gain or loss
     assert.equal(later.grade.score,1)
   }
 })
+test('a changed setting rule preserves both hand-ins without making them evidence of a gain or loss',async()=>{
+  const {a,b}=await attempts()
+  const earlier=a.rows.find(r=>r.item.id==='06-03-test2')!
+  const later=b.rows.find(r=>r.item.id===earlier.item.id)!
+  const matched=result(a,b)!
+  assert.ok(matched.pairs.some(p=>p.before===earlier&&p.after===later))
+  assert.equal(earlier.item.grid,'whole-v1')
+  delete earlier.item.grid
+  const changed=result(a,b)!
+  assert.equal(changed.excluded.structure,matched.excluded.structure+1)
+  assert.equal(changed.pairs.length,matched.pairs.length-1)
+  assert.equal(earlier.grade.score,1)
+  assert.equal(later.grade.score,1)
+  for(const value of [a,b])
+    assert.ok(transferable({key:'submit:'+value.id,at:value.at,rev:'r0',value}))
+})
 test('compare only the last earlier matching form and a known identical duration, preserving old records',async()=>{
   const {a,b}=await attempts(true)
   assert.equal(b.limitSeconds,3600)

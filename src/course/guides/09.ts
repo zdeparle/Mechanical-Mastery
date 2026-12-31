@@ -111,11 +111,11 @@ export default [
   example:{
     brief:'A Stirling engine cycles 0.050 mol of ideal gas between reservoirs at 575 K and 325 K with volume ratio 2.20 and 85% heat recovery. Find net work, thermal efficiency and entropy generated per cycle.',
     estimate:'Even a reversible cycle is limited to 1 − 325/575 ≈ 43.48% efficiency. Some heat still crosses a finite temperature gap, so expect a lower value.',
-    model:'Use reversible isothermal strokes joined by constant-volume heating and cooling. Take Cᵥ = 2.5R and R = 8.31446 J/(mol·K). The store returns 85% of the constant-volume heat.',
+    model:'Use reversible isothermal strokes joined by constant-volume heating and cooling. Take Cᵥ = 2.5R. Keep R = 8.31446262 J/(mol·K) through the calculation so you can reproduce the last millijoule. The store returns 85% of the constant-volume heat.',
     steps:[
       'The hot leg delivers nRTₕ ln(2.20) ≈ 188.473 J. The cold leg consumes nRT꜀ ln(2.20) ≈ 106.528 J. Their difference is 81.945 J.',
       'The gas has zero internal energy change on each isotherm, so expansion requires 188.473 J of heat. Warming at fixed volume needs another nCᵥ(575 − 325) ≈ 259.827 J. The hot reservoir supplies only 15% of that, about 38.974 J.',
-      'External heat in is 188.473 + 38.974 ≈ 227.448 J using the unrounded terms. Divide 81.945 by 227.448 to obtain 36.03%.',
+      'Add the hot stroke and the unrecovered warming load before rounding. With two extra decimal places the sum is 188.47348 + 38.97404 = 227.44752 J, or 227.448 J. Divide 81.945 by 227.448 to obtain 36.03%.',
       'The cold side receives 227.448 − 81.945 ≈ 145.503 J. Its entropy gain minus the hot-side loss is 145.503/325 − 227.448/575 ≈ 0.05214 J/K.'
     ],
     result:'The cycle delivers 81.945 J at about 36.03% efficiency. Its positive entropy generation is consistent with the incomplete recovery.',

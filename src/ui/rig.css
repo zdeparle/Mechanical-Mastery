@@ -35,6 +35,24 @@
 .table-series tr[aria-current=true]>*{font-weight:700;background:var(--wash)}
 .table-series tr[aria-current=true]>th{box-shadow:inset 3px 0 var(--accent)}
 .table-series caption{font-family:var(--mono);text-align:left;padding:.6rem 0}
+/* Wrap independent statements between relations. The original MathML
+   remains intact. Long individual terms still scroll within the column. */
+.workshop-math .katex-display{width:max-content;margin-inline:auto}
+.workshop-math .relation-line{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.64em 1.55em;
+  width:max-content;max-width:100%;margin:.7em 0
+}
+.workshop-math .relation-line .katex-display{margin:0;flex:none}
+@media screen{
+  .workshop-math .equation[data-pan]{overscroll-behavior-inline:contain}
+  .workshop-math .equation[data-pan]::after{
+    content:"";display:block;position:sticky;left:0;height:.2rem;margin-top:.5rem;
+    background:linear-gradient(90deg,var(--rule) 0 var(--equation-start),var(--oxide) var(--equation-start) var(--equation-end),var(--rule) var(--equation-end) 100%)
+  }
+}
+@media screen and (forced-colors:active){
+  .workshop-math .equation[data-pan]::after{forced-color-adjust:none;--rule:Canvas;--oxide:CanvasText;outline:1px solid CanvasText}
+}
 table caption{text-align:left}
 .instrument .ledger{gap:.97rem 1.12rem}
 .ledger dd,.ledger dt{overflow-wrap:anywhere}

@@ -11,6 +11,7 @@ import {see,useBook,useJourney} from '../core/shelf'
 import {chapterFor,nextSkill} from '../course/catalog'
 import type {Decision,Guide} from '../course/teaching'
 import type {LessonRecord} from '../course/book'
+import type {Plates} from '../course/plates/pen'
 import {checkStep} from '../course/stepFeedback'
 import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
 import {WithLesson} from '../ui/load'
@@ -75,11 +76,12 @@ export function Pick({data,value,set,predict=false}:{data:Decision,value:PickSta
     </>}
   </div>
 }
-export function Example({guide:g}:{guide:Guide}){
+export function Example({guide:g,plate}:{guide:Guide,plate?:Plates['example']}){
   const w=g.example
   return <article className="stack explain">
     <Tag>Worked example</Tag>
     <h3>{w.brief}</h3>
+    {plate?.()}
     <div><h4>Estimate</h4><p>{w.estimate}</p></div>
     <div><h4>Choose a model</h4><p>{w.model}</p></div>
     <ol className="derivation">{w.steps.map((s,i)=><li key={i}><span>{s}</span></li>)}</ol>
@@ -239,6 +241,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
   }
   const comparison=g&&s.prediction.original?<div className="inkline stack-tight">
     <p><b>Your prediction</b> · {label(g.prediction,s.prediction.original)}</p>
+    {s.prediction.original!=='a'&&<p>{g.prediction.clue}</p>}
     <p>{g.prediction.why}</p>
   </div>:null
   return <div className={'page flow guide'+(read?' reading narrow':'')}>
@@ -300,12 +303,12 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
       <h2 className="subhead">Your setup</h2><Instrument b={b} only/>
       <small>These are your last settings. The worked example uses the case described in the question.</small>
       <Fold title="Compare with your setup"><Inputs b={b}/></Fold></div>
-      <div className="stack"><Example guide={g}/>
-        {later&&<WorkedCase study={later} extra={extra}/>}
+      <div className="stack"><Example guide={g} plate={l.plates?.example}/>
+        {later&&<WorkedCase study={later} extra={extra} plate={l.plates?.comparison}/>}
         {next('practice','Take the last step')}</div>
     </div>:step==='practice'?<div className="split">
       <div className="stack"><h2>Your turn</h2><p>Try the next case before opening the example.</p>
-        <Fold title="Review the example" whenOpened={()=>{patch({finishHint:true});see(id,'worked')}}><Example guide={g}/></Fold></div>
+        <Fold title="Review the example" whenOpened={()=>{patch({finishHint:true});see(id,'worked')}}><Example guide={g} plate={l.plates?.example}/></Fold></div>
       <div className="stack"><Finish g={g} s={s} patch={patch}/>{next('quiz','Close notes & start quiz')}</div>
     </div>:step==='quiz'?<Action href={'/quiz/'+id}>Start the quiz</Action>:<Reflection g={g} s={s} patch={patch}/>}
     {!read&&<MathPanel id={id} onOpen={()=>{if(b.playback.playing)b.playback.pause()}}/>}

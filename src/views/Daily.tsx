@@ -55,7 +55,7 @@ function Decision({plan,lesson}:{plan:Today,lesson:LessonRecord}){
         <div className="inkline stack-tight"><b>{g.prediction.prompt}</b><p>You chose “{label(g.prediction,trial.prediction)}”.</p></div>
         {trial.interpret&&<div className="stack-tight"><p>{g.prediction.why}</p>
           <Fold title="Check the assumptions"><ModelNote r={r} links={false}/></Fold>
-          {plan.minutes>5&&<Fold title="Work an example"><Example guide={g}/></Fold>}</div>}
+          {plan.minutes>5&&<Fold title="Work an example"><Example guide={g} plate={lesson.plates?.example}/></Fold>}</div>}
       </>}
     </div>
     {trial.opened?<div className="stack head-rule">
@@ -105,7 +105,7 @@ function Task({plan,step}:{plan:Today,step:DailyTask}){
     }catch{warn('The problems couldn’t load. Reconnect to try again, or skip this step.')}
     finally{wait(false)}
   }
-  if(step.kind==='trial')return <WithLesson id={step.skills[0]}>{lesson=><Decision lesson={lesson} plan={plan}/>}</WithLesson>
+  if(step.kind==='trial')return <WithLesson id={step.skills[0]} withPlates={plan.minutes>5}>{lesson=><Decision lesson={lesson} plan={plan}/>}</WithLesson>
   return <section className="stack head-rule">
     <h2>{step.kind==='quiz'?'Check the idea on your own':step.kind==='recall'?'One question from memory':'Which model fits?'}</h2>
     <p>{step.kind==='quiz'?'Three questions and an exit task.':step.kind==='recall'?'Decide what matters before reaching for an equation.':'Use the clues in each problem to choose a method.'} Hints and worked solutions are available. We record when you use them.</p>

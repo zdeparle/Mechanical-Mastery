@@ -8,12 +8,12 @@ export default [
     id:'02-01',
     title:'Which threading insert lasts for the whole batch?',
     scene:'Insert A loses 8.4 µm of tip height while threading 168 parts in 12 min. Insert B loses 11.4 µm threading 285 identical parts in 9.5 min. Each repeats its steady production and wear rates. Which fresh insert can thread 200 parts within a 9 µm wear allowance?',
-    estimate:'The allowance works out to just under 0.05 µm per part. B lost more height over a larger batch.',
+    estimate:'The allowance is 9 µm / 200 = 0.045 µm per part. A larger batch can hide a lower wear rate per part.',
     steps:[
       'Measure wear against part count. For A, 8.4 µm ÷ 168 = 0.050 µm per part. For B, 11.4 µm ÷ 285 = 0.040 µm per part.',
       'Over 200 parts, A loses 10 µm and B loses 8 µm. Choose B for this batch.',
     ],
-    check:'The clock gives the opposite ranking. A loses 0.70 µm/min and B loses 1.20 µm/min. B finishes parts faster.',
+    check:'The clock reverses the ranking. A loses 0.70 µm/min and B loses 1.20 µm/min, but B cuts 30 parts per minute against A’s 14.',
     pivot:decide(
       'A trial now requires eight uninterrupted minutes of cutting at the same rates, with the same 9 µm allowance. Which insert lasts?',
       'A lasts the full eight minutes.',
@@ -28,13 +28,13 @@ export default [
     id:'02-02',
     title:'Did the press exceed the speed limit at the trigger?',
     scene:'A press follows x = 6 + 17t³, with position x in millimeters and time t in seconds. At the 1 s trigger the allowed speed is 51.5 mm/s. Two exact readings, 0.25 s before and after, suggest 52.06 mm/s. Should the controller flag this instant?',
-    estimate:'The press speeds up ever more rapidly. The later reading may pull the average above the speed at the trigger.',
+    estimate:'The rising curve gets steeper. The later reading may raise the average above the speed at the trigger.',
     steps:[
       'Call the interval between the trigger and each reading h. The centered slope is [x(1 + h) − x(1 − h)] ÷ (2h). The starting offset cancels.',
       'Expand the cubes. Their difference is 6h + 2h³. Dividing gives a slope of 17(3 + h²) mm/s when h is entered in seconds.',
       'As h approaches zero, the speed approaches 51 mm/s. At the trigger the press stays under the limit.',
     ],
-    check:'Putting h = 0.25 back in gives 52.0625 mm/s, the reported interval reading before rounding.',
+    check:'Putting h = 0.25 back in gives 52.0625 mm/s. This interval average cannot settle a limit at one instant.',
     pivot:decide(
       'Keep the trigger fixed and halve both sampling intervals. What happens to the excess above the true speed for this command?',
       'It falls to one quarter.',
@@ -55,7 +55,7 @@ export default [
       'Find a function whose slope is 6 + x²/48. One choice is 6x + x³/144, since the derivative of x³ is 3x².',
       'Subtract its value at zero from its value at 24. The opening is 144 + 96 = 240 mm², short by 20 mm².',
     ],
-    check:'The average width is 10 mm. Halfway along, the actual width is only 9 mm.',
+    check:'The average width is 10 mm. The midpoint width is only 9 mm. Using that strip alone would underestimate the opening.',
     pivot:decide(
       'A machinist replaces the curve with two straight tapers through those same end and midpoint widths. Does the opening pass now?',
       'It still falls short at 252 mm².',
@@ -76,7 +76,7 @@ export default [
       'Try the locks on either side. At 4.0 mm the gaps are 6.0 and 7.2 mm. At 4.5 mm they are 6.5 and 5.7 mm.',
       'Lock at 4.0 mm. It leaves at least 6.0 mm, beating the nearer setting.',
     ],
-    check:'Farther left the opening gap shrinks. Farther right the closing gap shrinks. Neither direction can improve the result.',
+    check:'Moving 0.3 mm below the crossing costs 0.3 mm of clearance. Moving 0.2 mm above it costs 0.6 mm. The two slopes matter.',
     pivot:decide(
       'A replacement screw adjusts continuously but may drift by ±0.2 mm. Which nominal setting gives more guaranteed clearance?',
       '4.2 mm',

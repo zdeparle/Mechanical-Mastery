@@ -38,7 +38,14 @@ const quotients=new Set(['08-02-test1','08-03-transfer','09-04-test1','11-02-exi
 const preserves=(key:number,value:number)=>Number.isFinite(key)&&Number.isFinite(value)
   &&Math.abs(value-key)<=16*Number.EPSILON*Math.abs(key)
 
+// Only the workshop's discrete controls use this entry rule. A measured
+// diameter or an estimate of a theoretical limit keeps its own tolerance.
+const controlUnits=new Set(['s','mm','kN','%','W/(m²·K)'])
 export function issueBoundary(item:Item) {
+  if(item.kind==='design'&&item.controls.every(c=>controlUnits.has(c.unit)
+    &&Number.isSafeInteger(c.min)&&Number.isSafeInteger(c.step)))item.grid='whole-v1'
+  if(item.kind==='number'&&(item.field.unit==='bolts'||item.field.unit==='counts')
+    &&item.field.abs===0&&item.field.rel===0)item.grid='whole-v1'
   if(item.kind!=='number'&&item.kind!=='vector')return
   const tag=item.id+':'+item.setup
   if(!exact.has(tag)&&!minimum.has(tag)&&!maximum.has(tag))return

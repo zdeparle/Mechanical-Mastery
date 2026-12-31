@@ -1,6 +1,8 @@
 import type {ReactNode} from 'react'
+import {panAcross} from '../ui/pan'
 import {ChevronDown} from 'lucide-react'
 import type {LessonRecord} from '../course/book'
+import type {Plates} from '../course/plates/pen'
 import type {Bridge} from '../course/bridges'
 import {titleFor} from '../course/catalog'
 import {Link} from '../core/route'
@@ -53,12 +55,13 @@ function PaperCheck({decision:d,part,opened}:{decision:Decision,part:string,open
 export type Extra={input:ReactNode,expanded:boolean,toggle:(show:boolean)=>void}
 
 /** Use the same case, question and source on the machine and in print. */
-export function WorkedCase({study:c,extra,opened,article=false}:{study:Bridge,extra?:Extra,opened?:Set<string>,article?:boolean}){
+export function WorkedCase({study:c,extra,opened,article=false,plate}:{study:Bridge,extra?:Extra,opened?:Set<string>,article?:boolean,plate?:Plates['comparison']}){
   return <details data-reveal="comparison" className="fold worked-case" open={extra?.expanded}
     onToggle={e=>extra?.toggle(e.currentTarget.open)}>
     <summary id="case"><span><small>Another case</small><br/>{c.title}</span><ChevronDown size={17} aria-hidden="true"/></summary>
     <div className="stack">
       <p>{c.scene}</p>
+      {plate?.()}
       <div className="stack-tight"><h4>Estimate</h4><p>{c.estimate}</p></div>
       <ol className="derivation">{c.steps.map((line,i)=><li key={i}><span>{line}</span></li>)}</ol>
       <p className="inkline">{c.check}</p>
@@ -111,7 +114,7 @@ function TrialInputs({rig:r,comparison:c}:{rig:Rig,comparison:ReadingComparison}
   </Reveal>
 }
 export function ReadingTable({comparison:c}:{comparison:ReadingComparison}){
-  return <div className="scroll" role="region" tabIndex={0} aria-label="Simulated readings">
+  return <div className="scroll" role="region" tabIndex={0} aria-label="Simulated readings" onKeyDown={panAcross}>
     <table>
       <caption>Simulation · {c.caption}</caption>
       <thead><tr><th scope="col">Trial</th>{c.rows[0].readings.map(m=><th scope="col" key={m.key}>{m.label}</th>)}</tr></thead>
@@ -141,6 +144,7 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
       {experiment}
       <Reveal name="prediction" title="Compare with your prediction" onOpen={onCheck}>
         {firstChoice&&<p><b>Your first prediction</b> · {firstChoice}</p>}
+        {g&&firstChoice&&firstChoice!==g.prediction.right&&<p>{g.prediction.clue}</p>}
         {g&&<><p><strong>{g.prediction.right}</strong></p><p>{g.prediction.why}</p></>}
         <p>{comparison.interpretation}</p>
       </Reveal>
@@ -163,13 +167,14 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
       <section className="stack explain">
         <h3>Worked example</h3>
         <p className="lead">{w.brief}</p>
+        {l.plates?.example()}
         <div className="stack-tight"><h4>Estimate</h4><p>{w.estimate}</p></div>
         <div className="stack-tight"><h4>Choose a model</h4><p>{w.model}</p></div>
         <ol className="derivation">{w.steps.map((s,i)=><li key={i}><span>{s}</span></li>)}</ol>
         <p className="inkline">{w.result}</p>
         <div className="stack-tight"><h4>Check the result</h4><p>{w.check}</p></div>
       </section>
-      {l.comparison&&<WorkedCase study={l.comparison} extra={extra} opened={opened} article/>}
+      {l.comparison&&<WorkedCase study={l.comparison} extra={extra} opened={opened} article plate={l.plates?.comparison}/>}
       <Reveal name="practice" title="Extra practice" onOpen={onWorked}>{practice}{(!practice||opened)&&<PaperPractice guide={g} opened={opened}/>}</Reveal>
       <section className="stack">
         <h3>What changed?</h3>

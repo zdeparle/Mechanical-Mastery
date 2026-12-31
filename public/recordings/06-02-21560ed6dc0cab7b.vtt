@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.056
+Imagine balancing a thin slice
+of this beam on a straight edge.
+
+00:00:04.416 --> 00:00:07.004
+The metal has the same density everywhere.
+
+00:00:07.244 --> 00:00:10.457
+For a plain rectangle the
+balance line runs halfway up.
+
+00:00:10.697 --> 00:00:14.309
+Now widen just the strip across
+the top to make a capital T.
+
+00:00:14.669 --> 00:00:17.687
+Before you calculate, which
+way will the balance line move?
+
+00:00:20.100 --> 00:00:23.753
+The line moves up. For this example,
+narrow the stem as well.
+
+00:00:24.113 --> 00:00:27.597
+The stem is 4 mm wide and 50 mm tall.
+
+00:00:27.957 --> 00:00:31.994
+Above it sits a flange 40
+mm wide and 5 mm thick.
+
+00:00:32.354 --> 00:00:34.968
+Measure both centers from
+the bottom of the stem.
+
+00:00:35.208 --> 00:00:41.154
+The stem center is at 25 mm.
+The flange center is at 52.5 mm.
+
+00:00:41.514 --> 00:00:46.010
+End the stem at the underside of the
+flange to avoid counting any area twice.
+
+00:00:47.100 --> 00:00:50.126
+Each part has 200 mm² of area.
+
+00:00:50.366 --> 00:00:53.796
+Equal areas balance at equal
+distances from the line.
+
+00:00:54.036 --> 00:00:56.336
+Here we can average
+the two center heights.
+
+00:00:56.576 --> 00:01:00.384
+That puts the centroid at 38.75 mm.
+
+00:01:00.744 --> 00:01:05.533
+For a uniform elastic beam in pure bending,
+this is also the neutral axis.
+
+00:01:06.642 --> 00:01:10.141
+In the second moment of area,
+distance from the axis is squared.
+
+00:01:10.501 --> 00:01:14.503
+Start with the second moment of
+each rectangle about its own center.
+
+00:01:14.863 --> 00:01:18.656
+Then add its area times the square
+of the shift to the shared axis.
+
+00:01:19.016 --> 00:01:23.327
+Both centers are 13.75 mm from the line.
+
+00:01:23.687 --> 00:01:28.051
+The shift terms match. The tall stem
+contributes more around its own center.
+
+00:01:28.411 --> 00:01:32.346
+Slide the reference line. The second
+moment is smallest at the centroid.
+
+00:01:33.475 --> 00:01:35.633
+Suppose the stem gets twice as wide.
+
+00:01:35.873 --> 00:01:38.629
+Its center stays put. Its area doubles.
+
+00:01:38.869 --> 00:01:42.580
+Count the stem’s center height twice
+and the flange’s center height once.
+
+00:01:42.940 --> 00:01:44.691
+Where should the new centroid be?
+
+00:01:47.100 --> 00:01:52.446
+Divide the weighted sum by 3.
+The result is about 34.17 mm.
+
+00:01:52.806 --> 00:01:55.820
+Now compare a second section
+with half of both widths.
+
+00:01:56.060 --> 00:01:59.405
+Every horizontal strip has half
+the area at the same height.
+
+00:01:59.765 --> 00:02:01.453
+The balance line stays put.
+
+00:02:01.693 --> 00:02:05.660
+What happens to bending stiffness
+if both sections use the same metal?
+
+00:02:06.160 --> 00:02:09.165
+Each patch has half the
+area at the same lever arm.
+
+00:02:09.405 --> 00:02:13.700
+The narrower section has half the second
+moment and half the bending stiffness.

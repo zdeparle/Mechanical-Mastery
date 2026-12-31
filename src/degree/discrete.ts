@@ -60,6 +60,13 @@ function native(literal:string,by:Scale){
   return n%d===0n?n/d:null
 }
 
+/** Use after the quantity parser has identified the counted object.
+ * All its aliases represent one object, so the decimal itself must be whole. */
+export function wholeCount(answer:string){
+  const parts=quantityParts(answer)
+  return !('error' in parts)&&native(parts.literal,{numerator:1,denominator:1})!==null
+}
+
 /** A drawing limit has a finite decimal representation in its native unit.
  * Convert both lengths to picometers without rounding the typed value.
  * An equivalent reading in a unit such as inches can be a repeating
@@ -178,7 +185,8 @@ function ticks(u:NonNullable<ReturnType<typeof unitDetails>>):[bigint,bigint]{
       // W/(m²·K). The heat and temperature-difference factors of 5/9 cancel.
       const perSI=36000n*3048n**2n
       if(scale===1||scale===1000)return [factor(scale)*perSI,0n]
-      if(u.key==='Btu/(h·ft2·°F)')return [41868n*45359237n,0n]
+      // The registry also accepts the compact product Btu/(hft²°F).
+      if(scale===unitDetails('Btu/(h·ft²·°F)')?.scale)return [41868n*45359237n,0n]
       throw RangeError('Unsupported heat transfer coefficient scale.')
     }
     case 'quadratic head loss coefficient':

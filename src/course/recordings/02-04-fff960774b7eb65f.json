@@ -1,0 +1,282 @@
+{
+  "id": "02-04",
+  "title": "A move the motor can follow",
+  "version": "fff960774b7eb65f",
+  "asset": "02-04-fff960774b7eb65f.mp4",
+  "duration": 152.042,
+  "poster": "/films/02-04.webp",
+  "captions": "/films/02-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A perfect stop with a bad command",
+      "description": "The dolly starts at rest, travels two meters in four seconds and stops exactly on the target. The original command exceeds both the speed and acceleration limits."
+    },
+    {
+      "time": 21.125,
+      "title": "What each marker buys",
+      "description": "The command contains four equal one-second ramps between rest, three adjustable velocities and rest. Each inner marker supplies half its height to each of two neighboring trapezoids."
+    },
+    {
+      "time": 43.042,
+      "title": "Find the farthest stop",
+      "description": "At four seconds each interval is one second wide. The acceleration bound permits a 0.70 m/s change per interval. Holding all three markers at 0.70 m/s reaches 2.10 m."
+    },
+    {
+      "time": 62.958,
+      "title": "Remove just enough area",
+      "description": "The goal is a stop within 10 mm of two meters. The current command travels 100 mm too far. Reducing the outer markers can remove area without exceeding the acceleration bound."
+    },
+    {
+      "time": 77.958,
+      "title": "Compare the proposed programs",
+      "description": "Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration. For an exact 2.000 m stop the lowest possible peak speed is ⅔ m/s with continuous inputs. Allowing a 10 mm undershoot lowers that bound to 1.990/3 m/s."
+    },
+    {
+      "time": 116.167,
+      "title": "A second disappears",
+      "description": "The shorter take leaves 0.75 s per interval. Each outer marker lies one ramp away from rest. Check both its allowable slope and the speed ceiling."
+    },
+    {
+      "time": 132.292,
+      "title": "A bound before trial and error",
+      "description": "Enter 0.525, 0.70 and 0.525 m/s to reach the greatest displacement of 1.3125 m. Using only the 0.01 m/s slider steps limits the outer markers to 0.52 m/s and the stop to 1.305 m."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.926,
+      "text": "The lens stops exactly on its mark. The controller still rejects the move."
+    },
+    {
+      "start": 5.286,
+      "end": 7.878,
+      "text": "Look at the speed during the first half of the take."
+    },
+    {
+      "start": 8.118,
+      "end": 11.135,
+      "text": "The ceiling is 0.70 m/s."
+    },
+    {
+      "start": 11.375,
+      "end": 15.407,
+      "text": "The acceleration limit is 0.70 m/s²."
+    },
+    {
+      "start": 15.767,
+      "end": 19.074,
+      "text": "Can we respect both limits and still reach the mark on time?"
+    },
+    {
+      "start": 21.475,
+      "end": 25.39,
+      "text": "The controller joins three adjustable speeds with straight lines."
+    },
+    {
+      "start": 25.75,
+      "end": 28.657,
+      "text": "At the start and finish, velocity is fixed at zero."
+    },
+    {
+      "start": 28.897,
+      "end": 32.661,
+      "text": "Each adjustable marker contributes to two neighboring trapezoids."
+    },
+    {
+      "start": 33.021,
+      "end": 35.07,
+      "text": "It supplies half its height on each side."
+    },
+    {
+      "start": 35.31,
+      "end": 39.781,
+      "text": "Add all three inner velocities and multiply by the width of one interval."
+    },
+    {
+      "start": 40.141,
+      "end": 42.392,
+      "text": "That gives the signed distance to the stop."
+    },
+    {
+      "start": 43.392,
+      "end": 48.122,
+      "text": "We can change velocity by 0.70 m/s in each second."
+    },
+    {
+      "start": 48.482,
+      "end": 52.337,
+      "text": "That lets the first marker reach the speed ceiling straight from rest."
+    },
+    {
+      "start": 52.697,
+      "end": 54.705,
+      "text": "Put all three markers at the ceiling."
+    },
+    {
+      "start": 54.945,
+      "end": 57.859,
+      "text": "The final ramp can still bring the carriage to rest."
+    },
+    {
+      "start": 58.099,
+      "end": 62.206,
+      "text": "This reaches 2.10 m. We have 10 cm to spare."
+    },
+    {
+      "start": 63.308,
+      "end": 64.983,
+      "text": "Leave the middle marker alone."
+    },
+    {
+      "start": 65.223,
+      "end": 68.887,
+      "text": "Share the excess area equally between the first and last markers."
+    },
+    {
+      "start": 69.247,
+      "end": 73.24,
+      "text": "Check the slopes into and out of the flat part as well as the starting ramp."
+    },
+    {
+      "start": 73.6,
+      "end": 75.872,
+      "text": "How far should each outer marker come down?"
+    },
+    {
+      "start": 78.308,
+      "end": 82.681,
+      "text": "Lower each outer marker by 0.05 m/s."
+    },
+    {
+      "start": 83.041,
+      "end": 85.47,
+      "text": "That removes exactly the extra area."
+    },
+    {
+      "start": 85.71,
+      "end": 90.181,
+      "text": "The steepest ramp is now 0.65 m/s²."
+    },
+    {
+      "start": 90.541,
+      "end": 93.882,
+      "text": "Taking the whole correction from the first marker also works."
+    },
+    {
+      "start": 94.242,
+      "end": 97.887,
+      "text": "That version uses all the available braking acceleration."
+    },
+    {
+      "start": 98.127,
+      "end": 102.423,
+      "text": "To minimize peak speed for an exact two-meter stop, share the trip equally."
+    },
+    {
+      "start": 102.783,
+      "end": 106.714,
+      "text": "Three equal markers would need ⅔ m/s each."
+    },
+    {
+      "start": 107.074,
+      "end": 115.407,
+      "text": "On the sliders, try 0.66, 0.67 and 0.67 m/s. The sum is still two."
+    },
+    {
+      "start": 116.517,
+      "end": 119.353,
+      "text": "Suppose the director cuts a second from the shot."
+    },
+    {
+      "start": 119.593,
+      "end": 122.364,
+      "text": "Each interval now lasts three quarters of a second."
+    },
+    {
+      "start": 122.604,
+      "end": 126.099,
+      "text": "The first and last ramps can no longer reach the speed ceiling."
+    },
+    {
+      "start": 126.459,
+      "end": 130.361,
+      "text": "Find an upper bound on the distance before trying settings at random."
+    },
+    {
+      "start": 132.642,
+      "end": 137.991,
+      "text": "The outer velocities can reach at most 0.525 m/s."
+    },
+    {
+      "start": 138.351,
+      "end": 143.087,
+      "text": "Even with perfect adjustment, that gives just over 1.31 m."
+    },
+    {
+      "start": 143.447,
+      "end": 148.274,
+      "text": "Type the outer values to reach that limit. The sliders alone stop a little short."
+    },
+    {
+      "start": 148.634,
+      "end": 151.413,
+      "text": "Ask for a longer take or bring the target closer."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "02-04-predict-1",
+      "time": 20.505,
+      "resume": 21.125,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Can this four-second move cover two meters if it starts and stops at rest under both limits?",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": 0.4,
+        "limit": 0.7,
+        "accel": 0.7
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "02-04-design-4",
+      "time": 77.338,
+      "resume": 77.958,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Adjust the two outer markers symmetrically. Stop within 10 mm of the target without exceeding either limit.",
+      "preset": {
+        "duration": 4,
+        "v1": 0.7,
+        "v2": 0.7,
+        "v3": 0.7,
+        "limit": 0.7,
+        "accel": 0.7
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "02-04-calculate-6",
+      "time": 131.672,
+      "resume": 132.292,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "What is the farthest possible stop in three seconds under these two limits?",
+      "preset": {
+        "duration": 3,
+        "v1": 0.65,
+        "v2": 0.7,
+        "v3": 0.65,
+        "limit": 0.7,
+        "accel": 0.7
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

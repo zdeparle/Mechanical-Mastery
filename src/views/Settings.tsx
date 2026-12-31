@@ -4,15 +4,12 @@ import {useAccount} from '../account/client'
 import {useState,useRef} from 'react'
 import {useVault,usePrefs,useSaved,defaults,vault} from '../core/vault'
 import type {Prefs} from '../core/vault'
-import {parseArchive} from '../core/records'
-import type {Entry} from '../core/records'
+import {archiveParts,maxArchiveBytes,parseArchive} from '../core/records'
+import type {Archive,Entry} from '../core/records'
 import {Link} from '../core/route'
 import {Modal,Tag} from '../ui/base'
 import {Select} from '../ui/controls'
 
-export function downloadArchive(){
-  downloadFile(vault.export(),'mechanical-mastery')
-}
 function downloadFile(contents:unknown,name:string){
   const data=JSON.stringify(contents)
   const url=URL.createObjectURL(new Blob([data],{type:'application/json'}))
@@ -29,11 +26,28 @@ function DataPanel(){
   const [msg,say]=useState(''),[error,warn]=useState('')
   const [pending,confirm]=useState<Entry[]|null>(null)
   const [reset,ask]=useState(false)
+  const [parts,split]=useState<Archive[]>([])
+  const [saving,wait]=useState(false)
+  const downloadArchive=()=>{
+    const copies=archiveParts(vault.export())
+    if(copies.length===1)downloadFile(copies[0],'mechanical-mastery')
+    else split(copies)
+  }
+  const merge=async()=>{
+    if(!pending||saving)return
+    wait(true)
+    try{
+      const n=await db.restore(pending)
+      say(n===0?'No records changed.':n===1?'1 record updated.':n+' records updated.')
+    }catch{
+      warn('The import could not finish. Some changes may be in this tab only. Keep the original file, export your current work and check browser storage before retrying.')
+    }finally{wait(false);confirm(null)}
+  }
   const load=async(f?:File)=>{
     if(!f)return
     warn('');say('')
     try{
-      if(f.size>32e6)throw Error('Select an export smaller than 32 MB.')
+      if(f.size>maxArchiveBytes)throw Error('Select an export no larger than 32 MB.')
       confirm(parseArchive(await f.text()))
     }catch(e){warn(e instanceof SyntaxError?'That file is not readable JSON. Your saved work is unchanged.':e instanceof Error?e.message:'The file couldn’t be read.')}
     finally{if(file.current)file.current.value=''}
@@ -64,13 +78,23 @@ function DataPanel(){
     </div>
     {db.scope==='guest'&&<button className="link" onClick={()=>ask(true)}>Clear guest work on this device</button>}
     <p role="status">{msg}</p>{error&&<p role="alert">{error}</p>}
-    {pending&&<Modal title="Merge this export?" close={()=>confirm(null)}><div className="stack">
+    {parts.length>0&&<Modal title="Save all parts of your export" close={()=>split([])}><div className="stack">
+      <p>This workspace needs {parts.length} files. Download each part and keep them together. Check that you have them all before clearing any work.</p>
+      {parts.map((part,i)=><button className="secondary" key={i}
+        onClick={()=>downloadFile(part,'mechanical-mastery-'+part.exported+'-part-'+(i+1)+'-of-'+parts.length)}>
+        Save part {i+1} of {parts.length}
+      </button>)}
+      <p>To restore this copy, choose <strong>Import a copy</strong> for each file in turn. Merging a part twice keeps the same attempts.</p>
+      <button className="link" onClick={()=>split([])}>Return</button>
+    </div></Modal>}
+    {pending&&!parts.length&&<Modal title="Merge this export?" close={()=>{if(!saving)confirm(null)}}><div className="stack">
       <p>Merge {pending.length} saved {pending.length===1?'record':'records'} into {destination}? {account?'Changes will sync to your other devices.':'Changes stay in this browser.'}</p>
       <p>Newer notes and settings replace older copies with the same ID. Separate attempts keep their IDs. Each submitted test counts once.</p>
-      {pending.some(e=>e.value===null)&&<p>This export includes deletions. A newer deletion can remove an older entry here. <button className="link" onClick={downloadArchive}>Export current work first</button></p>}
-      <div className="actions"><button className="primary" onClick={()=>{const n=db.merge(pending);say(n===0?'No records changed.':n===1?'1 record updated.':n+' records updated.');confirm(null)}}>Merge work</button><button className="link" onClick={()=>confirm(null)}>Cancel</button></div>
+      {!saving&&pending.some(e=>e.value===null)&&<p>This export includes deletions. A newer deletion can remove an older entry here. <button className="link" onClick={downloadArchive}>Export current work first</button></p>}
+      {saving&&<p role="status">Saving the imported work. Keep this tab open.</p>}
+      <div className="actions"><button className="primary" disabled={saving} onClick={merge}>Merge work</button><button className="link" disabled={saving} onClick={()=>confirm(null)}>Cancel</button></div>
     </div></Modal>}
-    {reset&&<Modal title="Clear guest work?" close={()=>ask(false)}><div className="stack">
+    {reset&&!parts.length&&<Modal title="Clear guest work?" close={()=>ask(false)}><div className="stack">
       <p>This removes your guest notes, settings, test answers and progress from this browser. Keep a copy if you’ll need to undo it.</p>
       {db.setAside>0&&<p>This will also remove the entries set aside for recovery. <button className="link" onClick={recover}>Download recovery file</button></p>}
       <div className="actions"><button className="primary" onClick={downloadArchive}>Export first</button><button className="link" onClick={clear}>Clear guest data</button><button className="link" onClick={()=>ask(false)}>Cancel</button></div>

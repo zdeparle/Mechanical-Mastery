@@ -1,0 +1,241 @@
+{
+  "id": "07-01",
+  "title": "A pulley turn becomes a line of print",
+  "version": "7e9305a14de389bf",
+  "asset": "07-01-7e9305a14de389bf.mp4",
+  "duration": 136,
+  "poster": "/films/07-01.webp",
+  "captions": "/films/07-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A tooth beside a pencil mark",
+      "description": "A motor pulley pulls a belt attached to the printer head. A pulley tooth curves around the shaft while the toolhead follows a straight guide."
+    },
+    {
+      "time": 18.25,
+      "title": "Measure the arc at the belt",
+      "description": "At a pitch radius of 10 mm the belt advances 20π mm per positive revolution. The calculation assumes no slip and no belt extension."
+    },
+    {
+      "time": 50.5,
+      "title": "The motor speeds up",
+      "description": "A constant ramp of 600 rpm per second raises motor speed from 300 to 450 rpm in 0.25 s. The area under the straight speed ramp gives the shaft rotation after unit conversion."
+    },
+    {
+      "time": 69.25,
+      "title": "From turns to travel",
+      "description": "The mean of 300 and 450 rpm is 375 rpm, or 6.25 turns per second. The pulley turns 1.5625 times and moves the toolhead 98.17 mm. A 20 mm radius doubles that travel."
+    },
+    {
+      "time": 86.25,
+      "title": "Which acceleration reaches the head?",
+      "description": "At a steady 300 rpm the tangential acceleration is zero. A point on the pulley still has inward acceleration of about 9.87 m/s². Only the first component drives the straight belt run."
+    },
+    {
+      "time": 105.167,
+      "title": "The mark comes home",
+      "description": "A new command ramps from +300 to −300 rpm in half a second. The head advances 39.27 mm before reversing. The net displacement is zero at the end, with velocity still negative."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.498,
+      "text": "Put a pencil mark on a printer belt beside one tooth of its drive pulley."
+    },
+    {
+      "start": 4.858,
+      "end": 9.093,
+      "text": "Run a short move. The tooth goes round. The head draws a straight line."
+    },
+    {
+      "start": 9.453,
+      "end": 13.558,
+      "text": "Suppose we send the very same turns to a pulley twice as large."
+    },
+    {
+      "start": 13.918,
+      "end": 16.159,
+      "text": "How far along the guide will the head go?"
+    },
+    {
+      "start": 18.6,
+      "end": 21.582,
+      "text": "Use the pitch radius, where the pulley drives the belt."
+    },
+    {
+      "start": 21.822,
+      "end": 25.98,
+      "text": "With no slip, each full turn feeds one circumference onto the straight run."
+    },
+    {
+      "start": 26.34,
+      "end": 30.538,
+      "text": "A 10 mm radius gives just under 63 mm per turn."
+    },
+    {
+      "start": 30.898,
+      "end": 34.95,
+      "text": "For part of a turn, multiply the angle in radians by the radius."
+    },
+    {
+      "start": 35.31,
+      "end": 38.559,
+      "text": "One radian feeds exactly one radius of belt."
+    },
+    {
+      "start": 38.799,
+      "end": 44.635,
+      "text": "An encoder that counts 500 ticks per turn assigns 1/500 turn to each tick."
+    },
+    {
+      "start": 44.995,
+      "end": 49.756,
+      "text": "Here each tick stands for about 0.126 mm of belt travel."
+    },
+    {
+      "start": 50.85,
+      "end": 53.168,
+      "text": "Start at 300 revolutions per minute."
+    },
+    {
+      "start": 53.408,
+      "end": 57.559,
+      "text": "Over a quarter second the motor climbs steadily to 450."
+    },
+    {
+      "start": 57.919,
+      "end": 59.978,
+      "text": "Find the area under that speed ramp."
+    },
+    {
+      "start": 60.218,
+      "end": 64.456,
+      "text": "Average the two speeds, then divide by sixty to get turns per second."
+    },
+    {
+      "start": 64.816,
+      "end": 67.186,
+      "text": "How many turns fit into the quarter second?"
+    },
+    {
+      "start": 69.6,
+      "end": 72.544,
+      "text": "The average is six and a quarter turns per second."
+    },
+    {
+      "start": 72.784,
+      "end": 77.355,
+      "text": "Multiply by a quarter second. We get 1.5625 turns."
+    },
+    {
+      "start": 77.715,
+      "end": 80.372,
+      "text": "That feeds about 98 mm of belt."
+    },
+    {
+      "start": 80.612,
+      "end": 85.49,
+      "text": "Double the radius and we feed twice as much, provided the motor follows the command."
+    },
+    {
+      "start": 86.6,
+      "end": 88.468,
+      "text": "Hold the shaft at a steady speed."
+    },
+    {
+      "start": 88.708,
+      "end": 91.562,
+      "text": "The toolhead now moves at constant velocity."
+    },
+    {
+      "start": 91.802,
+      "end": 95.386,
+      "text": "A pulley tooth keeps changing direction, even at constant speed."
+    },
+    {
+      "start": 95.746,
+      "end": 99.725,
+      "text": "Its inward acceleration is speed squared divided by radius."
+    },
+    {
+      "start": 100.085,
+      "end": 104.408,
+      "text": "The guide keeps the head moving straight. It follows the belt’s tangential motion."
+    },
+    {
+      "start": 105.517,
+      "end": 109.463,
+      "text": "Try a ramp that crosses through zero to the same speed in reverse."
+    },
+    {
+      "start": 109.823,
+      "end": 111.638,
+      "text": "The two signed areas cancel."
+    },
+    {
+      "start": 111.878,
+      "end": 114.819,
+      "text": "The head first moves right, then comes all the way back."
+    },
+    {
+      "start": 115.059,
+      "end": 118.372,
+      "text": "Our belt mark is home. The motor is still turning backward."
+    },
+    {
+      "start": 118.732,
+      "end": 122.222,
+      "text": "Would you send that command if the next line had to start from rest?"
+    },
+    {
+      "start": 122.722,
+      "end": 125.446,
+      "text": "Check final speed as well as final position."
+    },
+    {
+      "start": 125.686,
+      "end": 131.191,
+      "text": "Halfway through, speed is zero but the head is still 39.3 mm from home."
+    },
+    {
+      "start": 131.551,
+      "end": 135.221,
+      "text": "A sensor that reports only “home” would miss the backward motion."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "07-01-predict-1",
+      "time": 17.63,
+      "resume": 18.25,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Hold the motor’s rotation fixed. What changes about head travel if the pitch radius doubles?",
+      "preset": {
+        "radius": 10,
+        "speed": 300,
+        "rate": 600,
+        "duration": 0.25
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "07-01-calculate-3",
+      "time": 68.63,
+      "resume": 69.25,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Find the net turns during the 0.25 s ramp. Multiply by the circumference to get toolhead travel.",
+      "preset": {
+        "radius": 10,
+        "speed": 300,
+        "rate": 600,
+        "duration": 0.25
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

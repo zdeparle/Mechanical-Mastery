@@ -136,6 +136,12 @@ Each project has a machine and two related plots. Start with the question the dr
 
 For a small screen, move the legend and the measured value clear of the working area. Enlarge the drawing without starting the mechanism. Keep the underlying readings available at the same controls. Closing an enlargement returns the reader to the control that opened it. A previous design keeps its geometry even while the reader experiments on a new one.
 
+### A drawing beside the estimate
+
+A worked example needs its own figure. Draw the forces where they act, separate the section view from the side view and label the distance between the support centers. A second setup deserves a new drawing. If a point load becomes a distributed load, preserve its total and the span, then draw both distributions to make the changed condition legible.
+
+Put the caption under the figure. Include every given needed to read the picture by ear. Stop before the inference the learner has to make. Check the drawing at 320 pixels and on a printed page. For high contrast, keep dimension text independent of fills and use a visible line style for each reference.
+
 ## Review before release
 
 Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.

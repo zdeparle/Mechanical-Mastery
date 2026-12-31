@@ -1,0 +1,245 @@
+{
+  "id": "10-03",
+  "title": "Can the pump reach the upper tank?",
+  "version": "d80dfc257894ac59",
+  "asset": "10-03-d80dfc257894ac59.mp4",
+  "duration": 135.167,
+  "poster": "/films/10-03.webp",
+  "captions": "/films/10-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Two meters of lift",
+      "description": "A pump connects two large vented tanks through a six-meter pipe. The upper water surface is two meters higher than the lower one. The pipe is already full of water."
+    },
+    {
+      "time": 15.167,
+      "title": "Choose the two surfaces",
+      "description": "Both free surfaces see the same room pressure. Speeds at the surfaces are negligible. Mechanical energy per unit weight changes by the elevation rise plus losses in the connecting pipe."
+    },
+    {
+      "time": 35.167,
+      "title": "The cost of moving water",
+      "description": "At 12 L/min in a 12 mm bore, mean water velocity is 1.768 m/s. With kinematic viscosity 10⁻⁶ m²/s the Reynolds number is about 21,221. A roughness of 15 µm gives a Darcy factor near 0.0281."
+    },
+    {
+      "time": 71.375,
+      "title": "Build up the required head",
+      "description": "Velocity head is speed squared over twice gravity. Straight-pipe loss is that head times the Darcy factor times length over diameter. Fittings add three velocity heads in this example."
+    },
+    {
+      "time": 93.5,
+      "title": "An extra four millimeters of bore",
+      "description": "Total head is 4.719 m. Multiplying by the weight of water delivered per second gives 9.26 W of hydraulic power. A 16 mm bore reduces head to 2.702 m at the same flow."
+    },
+    {
+      "time": 117.417,
+      "title": "Two changes with different signatures",
+      "description": "Doubling length doubles only the straight-pipe loss. Raising flow increases straight-pipe and fitting losses. Static lift stays fixed. The transition between laminar and turbulent flow is only illustrative."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.029,
+      "text": "The upper tank sits two meters above the lower one."
+    },
+    {
+      "start": 3.269,
+      "end": 6.511,
+      "text": "A pump can just support a column of water two meters high."
+    },
+    {
+      "start": 6.871,
+      "end": 9.228,
+      "text": "Connect the tanks through a long narrow pipe."
+    },
+    {
+      "start": 9.468,
+      "end": 13.095,
+      "text": "How much water can we deliver uphill with those two meters of head?"
+    },
+    {
+      "start": 15.517,
+      "end": 19.206,
+      "text": "Choose the two free surfaces as the ends of our energy balance."
+    },
+    {
+      "start": 19.566,
+      "end": 23.02,
+      "text": "The pressure terms cancel. Both tanks vent to the same room."
+    },
+    {
+      "start": 23.38,
+      "end": 26.612,
+      "text": "Each surface moves so slowly we can neglect its speed."
+    },
+    {
+      "start": 26.852,
+      "end": 31.45,
+      "text": "The pump has to supply the height gain and replace energy lost along the route."
+    },
+    {
+      "start": 31.81,
+      "end": 34.517,
+      "text": "At two meters of head, the height gain uses it all."
+    },
+    {
+      "start": 35.517,
+      "end": 38.839,
+      "text": "Ask for 12 liters per minute through a 12 mm bore."
+    },
+    {
+      "start": 39.199,
+      "end": 44.34,
+      "text": "Flow divided by area gives a speed near 1.77 m/s."
+    },
+    {
+      "start": 44.7,
+      "end": 49.098,
+      "text": "Multiply speed by diameter and divide by kinematic viscosity."
+    },
+    {
+      "start": 49.458,
+      "end": 53.456,
+      "text": "The Reynolds number exceeds twenty thousand. This flow is turbulent."
+    },
+    {
+      "start": 53.816,
+      "end": 58.298,
+      "text": "Use that number and relative wall roughness to find the Darcy friction factor."
+    },
+    {
+      "start": 58.658,
+      "end": 62.108,
+      "text": "Our 6 m pipe has a roughness of 15 micrometers."
+    },
+    {
+      "start": 62.468,
+      "end": 67.389,
+      "text": "The Colebrook relation gives a Darcy factor close to 0.028."
+    },
+    {
+      "start": 67.749,
+      "end": 70.714,
+      "text": "Fittings have a combined loss coefficient of 3."
+    },
+    {
+      "start": 71.725,
+      "end": 75.513,
+      "text": "Divide speed squared by twice gravity to get velocity head."
+    },
+    {
+      "start": 75.873,
+      "end": 80.749,
+      "text": "The pipe consumes that head times the friction factor times length over diameter."
+    },
+    {
+      "start": 81.109,
+      "end": 86.659,
+      "text": "Here that costs 2.24 m. Fittings add another 0.48 m."
+    },
+    {
+      "start": 87.019,
+      "end": 88.811,
+      "text": "Include the elevation rise."
+    },
+    {
+      "start": 89.051,
+      "end": 91.416,
+      "text": "How much head does the pump need at this flow?"
+    },
+    {
+      "start": 93.85,
+      "end": 97.036,
+      "text": "The pump needs about 4.72 m of head."
+    },
+    {
+      "start": 97.276,
+      "end": 100.547,
+      "text": "Multiply by the weight of water delivered each second."
+    },
+    {
+      "start": 100.787,
+      "end": 104.482,
+      "text": "That gives about 9.26 watts delivered to the water."
+    },
+    {
+      "start": 104.842,
+      "end": 107.872,
+      "text": "Widen the pipe four millimeters. The speed drops."
+    },
+    {
+      "start": 108.112,
+      "end": 112.249,
+      "text": "Both losses shrink, even though we deliver the same volume each minute."
+    },
+    {
+      "start": 112.609,
+      "end": 116.663,
+      "text": "At 16 mm bore we need only 2.70 m of head."
+    },
+    {
+      "start": 117.767,
+      "end": 121.331,
+      "text": "Double the length alone. Only the straight pipe term doubles."
+    },
+    {
+      "start": 121.691,
+      "end": 124.397,
+      "text": "Increase flow instead and both losses grow."
+    },
+    {
+      "start": 124.637,
+      "end": 126.973,
+      "text": "The elevation term stays fixed throughout."
+    },
+    {
+      "start": 127.213,
+      "end": 129.504,
+      "text": "At low flow, check the regime again."
+    },
+    {
+      "start": 129.744,
+      "end": 134.413,
+      "text": "The transition to turbulence depends on disturbances that this curve leaves out."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "10-03-predict-1",
+      "time": 14.547,
+      "resume": 15.167,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Would two meters of pump head sustain any positive flow against two meters of lift in this pipe?",
+      "preset": {
+        "flow": 0,
+        "bore": 12,
+        "length": 6,
+        "lift": 2,
+        "roughness": 15,
+        "fittings": 3
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "10-03-calculate-4",
+      "time": 92.88,
+      "resume": 93.5,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Add static lift, straight-pipe loss and fitting loss. How much pump head is required at 12 L/min?",
+      "preset": {
+        "flow": 12,
+        "bore": 12,
+        "length": 6,
+        "lift": 2,
+        "roughness": 15,
+        "fittings": 3
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

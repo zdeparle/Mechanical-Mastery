@@ -103,7 +103,7 @@ export default [
  investigate:'Use 500 cm² fins, h = 25 W/(m²·K), emissivity 0, power 12 W, air 24 °C and initial case 72 °C. With the run at 100%, set Record length to 40, 80 and 120 s in turn. Repeat at zero power. Compare each last reading with the temperature the case approaches.',
  explain:[
   'One temperature represents the whole body. Thermal capacity C tells how many joules raise that temperature by a kelvin. The rate of stored energy change equals power in minus convection and radiation out.',
-  'With radiation off, the conductance G = hA is constant. The balance is C dT/dt = P − G(T − Tₐ). Set the derivative to zero to find equilibrium T∞ = Tₐ + P/G.',
+  'With radiation off, use the effective area A in the conductance G = hA. Count the exposed base in full and each square centimeter of fin at 80%. The balance is C dT/dt = P − G(T − Tₐ). Set the derivative to zero to find equilibrium T∞ = Tₐ + P/G.',
   'Subtract equilibrium first. Every time constant τ = C/G reduces the difference by a factor of e. Divide by the starting difference before taking the logarithm. A plot of ln[(T − T∞)/(T₀ − T∞)] against time has slope −1/τ. If the case starts at equilibrium there is no decay to fit.',
   'Radiation adds a fourth-power term. Changing airflow or strong internal gradients can also bend that line. Before identifying a coefficient from one sensor, check that a uniform case temperature is plausible.',
  ],
@@ -111,7 +111,7 @@ export default [
  example:{
   brief:'A camera with thermal capacity 60 J/K starts at 72 °C in 24 °C air. Its electronics still supply 12 W. It exposes 200 cm² of base plus 500 cm² of fins at 80% efficiency. With h = 25 W/(m²·K), estimate case temperature after 80 s.',
   estimate:'The initial loss exceeds the power supply. The case should cool toward a limit above 24 °C. Check how many time constants fit into the record.',
-  model:'Use one temperature, constant properties and steady air conditions. Neglect radiation and fin thermal mass. Use the given effective area throughout the cooling interval.',
+  model:'Use one temperature, constant properties and steady air conditions. Neglect radiation and fin thermal mass. Hold the convection coefficient and fin efficiency fixed throughout the cooling interval.',
   steps:[
    'The effective area is (200 + 0.8 × 500)/10,000 = 0.060 m². The conductance is 25 × 0.060 = 1.50 W/K.',
    'Equilibrium is 24 + 12/1.50 = 32 °C. The time constant is 60/1.50 = 40 s.',

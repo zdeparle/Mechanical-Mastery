@@ -1,0 +1,241 @@
+{
+  "id": "02-03",
+  "title": "The area below zero",
+  "version": "49a4cdfcdaae1ac9",
+  "asset": "02-03-49a4cdfcdaae1ac9.mp4",
+  "duration": 133.667,
+  "poster": "/films/02-03.webp",
+  "captions": "/films/02-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The wheels keep counting",
+      "description": "A camera dolly heads right, slows and then reverses. The drive command is a graph of signed velocity against time. The curve passes below zero before the last velocity marker."
+    },
+    {
+      "time": 20.5,
+      "title": "Build two seconds of travel",
+      "description": "The first velocity ramp rises from rest to 0.80 m/s in one second. Its triangular area contributes 0.40 m. The next second contributes a rectangle worth 0.80 m."
+    },
+    {
+      "time": 42.167,
+      "title": "Split the crossing",
+      "description": "Between two and three seconds the velocity changes linearly from +0.80 to −0.40 m/s. Zero occurs two thirds of the way through that interval, at about 2.67 s."
+    },
+    {
+      "time": 76.25,
+      "title": "The shortcut for signed area",
+      "description": "For a straight ramp, average the endpoint velocities and multiply by elapsed time. The final ramp starts at −0.40 m/s and ends at rest one second later."
+    },
+    {
+      "time": 97.75,
+      "title": "Two different totals",
+      "description": "The last two seconds cancel in signed displacement. The lens stops 1.20 m to the right of its start. Its 22/15 m rightward and 4/15 m leftward add up to 26/15 m of rolling distance, about 1.73 m."
+    },
+    {
+      "time": 116.917,
+      "title": "Make the two lobes match",
+      "description": "A symmetric command sends the dolly 0.80 m right and 0.80 m left. It returns to its original position after 1.60 m of wheel travel."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.185,
+      "text": "Put a mark on the floor under the lens when the carriage changes direction."
+    },
+    {
+      "start": 4.545,
+      "end": 6.202,
+      "text": "The wheels start rolling back."
+    },
+    {
+      "start": 6.442,
+      "end": 9.958,
+      "text": "On the graph the velocity line has just crossed below zero."
+    },
+    {
+      "start": 10.318,
+      "end": 14.742,
+      "text": "Should the area below that line add to the final position, or take away from it?"
+    },
+    {
+      "start": 15.242,
+      "end": 18.438,
+      "text": "Would you give the same answer for the distance the wheels roll?"
+    },
+    {
+      "start": 20.85,
+      "end": 23.342,
+      "text": "Read one second of the command at a time."
+    },
+    {
+      "start": 23.582,
+      "end": 25.497,
+      "text": "The first second makes a triangle."
+    },
+    {
+      "start": 25.737,
+      "end": 31.388,
+      "text": "Half of 1 s times 0.80 m/s gives 0.40 m."
+    },
+    {
+      "start": 31.748,
+      "end": 33.886,
+      "text": "The units work because seconds cancel."
+    },
+    {
+      "start": 34.126,
+      "end": 38.136,
+      "text": "The next second is a rectangle, worth another 0.80 m."
+    },
+    {
+      "start": 38.496,
+      "end": 41.536,
+      "text": "So far we’ve moved 1.20 m to the right."
+    },
+    {
+      "start": 42.517,
+      "end": 45.776,
+      "text": "The next ramp crosses zero between the programmed points."
+    },
+    {
+      "start": 46.016,
+      "end": 51.993,
+      "text": "Velocity falls from +0.80 to −0.40 m/s."
+    },
+    {
+      "start": 52.353,
+      "end": 54.863,
+      "text": "Two thirds of that change brings it to zero."
+    },
+    {
+      "start": 55.103,
+      "end": 59.152,
+      "text": "That gives the exact instant of reversal because the ramp is straight."
+    },
+    {
+      "start": 59.512,
+      "end": 64.251,
+      "text": "Split the area there. The first triangle adds to position, the second subtracts."
+    },
+    {
+      "start": 64.611,
+      "end": 68.555,
+      "text": "The two triangle bases last ⅔ and ⅓ of a second."
+    },
+    {
+      "start": 68.915,
+      "end": 75.474,
+      "text": "They contribute about +0.267 m and −0.067 m."
+    },
+    {
+      "start": 76.6,
+      "end": 79.135,
+      "text": "For displacement alone there’s a shortcut."
+    },
+    {
+      "start": 79.375,
+      "end": 83.181,
+      "text": "Average the signed velocities at the ends of each straight segment."
+    },
+    {
+      "start": 83.541,
+      "end": 86.7,
+      "text": "Multiply that average by the segment duration."
+    },
+    {
+      "start": 86.94,
+      "end": 90.83,
+      "text": "The third second contributes +0.20 m."
+    },
+    {
+      "start": 91.19,
+      "end": 95.801,
+      "text": "The last ramp runs from the negative marker back to rest. Finish the sum."
+    },
+    {
+      "start": 98.1,
+      "end": 101.861,
+      "text": "The last triangle contributes −0.20 m."
+    },
+    {
+      "start": 102.221,
+      "end": 104.937,
+      "text": "That puts the lens back at 1.20 m."
+    },
+    {
+      "start": 105.177,
+      "end": 108.489,
+      "text": "For rolling distance, count every triangle by its size."
+    },
+    {
+      "start": 108.729,
+      "end": 111.751,
+      "text": "The wheels rolled about 1.73 m."
+    },
+    {
+      "start": 111.991,
+      "end": 116.156,
+      "text": "Integrate velocity for displacement. Integrate speed for distance."
+    },
+    {
+      "start": 117.267,
+      "end": 120.87,
+      "text": "Try two equal triangles, one above zero and one below."
+    },
+    {
+      "start": 121.11,
+      "end": 122.765,
+      "text": "Their signed areas cancel."
+    },
+    {
+      "start": 123.005,
+      "end": 125.187,
+      "text": "The carriage returns to its starting mark."
+    },
+    {
+      "start": 125.427,
+      "end": 128.165,
+      "text": "The wheel still rolls the full length of both legs."
+    },
+    {
+      "start": 128.405,
+      "end": 132.886,
+      "text": "On a real controller, check the path between samples before treating it as straight."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "02-03-predict-1",
+      "time": 19.88,
+      "resume": 20.5,
+      "fraction": 0.79,
+      "kind": "predict",
+      "prompt": "How will the area below the time axis affect displacement and total distance?",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": -0.4
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "02-03-calculate-4",
+      "time": 97.13,
+      "resume": 97.75,
+      "fraction": 0.75,
+      "kind": "calculate",
+      "prompt": "Where will the lens stop after four seconds? Count the signed area of the last ramp.",
+      "preset": {
+        "duration": 4,
+        "v1": 0.8,
+        "v2": 0.8,
+        "v3": -0.4
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

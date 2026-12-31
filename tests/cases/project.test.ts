@@ -76,6 +76,28 @@ test('senior design values use the same acceptance rules as the final assignment
   assert.ok(checkClaim('R5',{...rows.R5,claim:'failed'}))
   assert.ok(checkClaim('R2',{...rows.R2,source:''}))
 })
+test('a missing record cannot explain away a definite miss or invalid data',()=>{
+  const base:Evidence={...noEvidence,claim:'missing',reason:'Awaiting another run',next:'Recover the record'}
+  const cases:[RequirementId,Partial<Evidence>][]=[
+    ['R1',{coverage:'no'}],['R2',{value:'82 µm',bound:'1 µm'}],['R3',{value:'27',bound:'1'}],
+    ['R4',{value:'19 s',bound:'0.1 s'}],['R5',{value:'2.3',bound:'0.1'}],['R6',{value:'11'}],['R7',{value:'35'}]
+  ]
+  for(const [id,patch] of cases){
+    assert.equal(checkClaim(id,base),'')
+    const row={...base,...patch}
+    assert.match(checkClaim(id,row),/outside the limit/)
+    const board=readBoard(fake({[evidenceKey('B3',id)]:row}),'B3')
+    assert.equal(board.open,0)
+    assert.equal(board.unfinished,7)
+    assert.deepEqual(board.rows[id],row)
+    assert.equal(checkClaim(id,{...row,claim:'failed',condition:'Worst case',source:'Physical test B3'}),'')
+  }
+  for(const claim of ['open','missing','supported','failed'] as const){
+    assert.match(checkClaim('R5',{...base,claim,bound:'0.1 s'}),/Correct the observation/)
+    assert.match(checkClaim('R7',{...base,claim,value:'7.5'}),/whole count/)
+  }
+})
+
 test('boundary, uncertainty, units and identity cannot be bypassed by a favorable point estimate',()=>{
   const check=(id:RequirementId,patch:Partial<Evidence>)=>compare(id,{...noEvidence,...patch}).kind
   for(const r of requirements)assert.equal(check(r.id,{}),'empty')

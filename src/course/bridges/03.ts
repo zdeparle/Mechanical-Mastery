@@ -10,7 +10,7 @@ export default [
     scene:'A bench scale carries a 62 N fixture, including its clamp, and a 13 N tile. The screw presses the tile vertically down with 225 N. Nothing touches the assembly except the scale. Once the operator lets go, what do the tile bed and the scale each support?',
     estimate:'The bed has to resist the screw. The scale supported the entire assembly even before the screw was tightened.',
     steps:[
-      'Draw the stationary tile alone. Its bed must push up with 225 + 13 = 238 N.',
+      'On the stationary tile, the screw force and weight both point down. Its bed must push up with 225 + 13 = 238 N.',
       'Enclose the fixture and tile together. Both sides of the screw and bed contacts now lie inside the boundary. Only the weights and the scale reaction remain.',
       'The scale pushes up with 62 + 13 = 75 N.',
     ],
@@ -31,7 +31,7 @@ export default [
     estimate:'With the pusher removed, resistance alone would slow the block at 18 N ÷ 7.5 kg = 2.4 m/s². The pusher slows faster.',
     steps:[
       'Take right as positive. Suppose contact holds. The block would need a net force of 7.5 kg × (−3.6 m/s²) = −27 N.',
-      'Call the push P. Solving P − 18 N = −27 N gives P = −9 N. The pusher has no grip to pull the block back. Contact opens immediately.',
+      'Call the forward push P. Contact requires P ≥ 0. Solving P − 18 N = −27 N gives P = −9 N. The pusher cannot pull, so contact opens immediately.',
     ],
     check:'Both still move right after 0.20 s. Their separation grows to ½ × (3.6 − 2.4) × 0.20² = 0.024 m.',
     pivot:decide(
@@ -51,7 +51,7 @@ export default [
     estimate:'The pad slips over the strip by less than a meter each second. Expect less than 32 W of heating.',
     steps:[
       'Use each surface’s velocity in the lab frame. Friction pulls left on the faster pad, doing work at −32 N × 1.40 m/s = −44.8 W.',
-      'The opposite force pulls the strip forward. It receives +32 N × 0.55 m/s = +17.6 W.',
+      'The reaction pulls the strip forward, supplying +32 N × 0.55 m/s = +17.6 W. Equal and opposite forces act at different speeds here.',
       'Together the surfaces convert 44.8 − 17.6 = 27.2 W into thermal energy.',
     ],
     check:'Multiply friction by slip speed. The result is 32 × (1.40 − 0.55) = 27.2 W. A stationary strip would give 44.8 W of heating.',
@@ -72,7 +72,7 @@ export default [
     estimate:'The stationary package alone takes nearly 40 N of the range. During landing the platform must also remove its downward momentum.',
     steps:[
       'Take up as positive. Momentum rises from −10.08 kg·m/s to zero. The mean net force is +10.08 N·s ÷ 0.21 s = +48 N.',
-      'Gravity supplies −39.24 N throughout. The contact must average 48 + 39.24 = 87.24 N upward.',
+      'Gravity supplies −4 kg × 9.81 m/s² = −39.24 N throughout. The sensor sees contact alone, averaging 48 + 39.24 = 87.24 N upward.',
     ],
     check:'Even a constant 80 N contact would leave only 40.76 N to stop the package. The contact force must peak above 80 N.',
     pivot:decide(

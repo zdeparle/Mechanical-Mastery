@@ -32,8 +32,20 @@ test('All 48 reading routes have a text-equivalent experiment, equation and opti
     await expect(text.locator('canvas,video'),id).toHaveCount(0)
     await expect(disclosure(page,'Extra practice'),id).toBeVisible()
     await expect(text.getByRole('heading',{name:'Finish the calculation'}),id).toBeHidden()
+    // The second scene is a different set of givens. It stays folded until requested.
+    const diagrams=text.locator('figure.worked-plate')
+    await expect(diagrams.first().locator('figcaption'),id).toBeVisible()
+    await expect(diagrams.nth(1),id).toBeHidden()
     await expand(page,'Another case')
     await expect(text.locator('.worked-case').getByRole('group'),id).toBeVisible()
+    await expect(diagrams.nth(1).locator('figcaption'),id).toBeVisible()
+    const views=await diagrams.evaluateAll(items=>items.map(figure=>{
+      const svg=figure.querySelector('svg')!
+      const width=svg.getBoundingClientRect().width
+      return width>0&&width<=figure.clientWidth+1&&figure.scrollWidth<=figure.clientWidth+1&&
+        svg.getAttribute('aria-hidden')==='true'&&!!figure.querySelector('figcaption')?.textContent?.trim()
+    }))
+    expect(views,id).toEqual([true,true])
     await noOverflow(page)
   }
   expect(errors).toEqual([])

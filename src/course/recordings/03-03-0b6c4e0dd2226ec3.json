@@ -1,0 +1,239 @@
+{
+  "id": "03-03",
+  "title": "How fast the brake takes energy",
+  "version": "0b6c4e0dd2226ec3",
+  "asset": "03-03-0b6c4e0dd2226ec3.mp4",
+  "duration": 128.042,
+  "poster": "/films/03-03.webp",
+  "captions": "/films/03-03.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Room for a gentler stop",
+      "description": "A loaded sled enters a level braking zone. The brake setting is adjusted for each run so the sled stops at the far end. The available stroke changes while the approach speed stays fixed."
+    },
+    {
+      "time": 15.25,
+      "title": "What arrives at the brake",
+      "description": "The 12 kg sled approaches at 2 m/s. Its translational kinetic energy is half the mass times speed squared, or 24 J. This model omits wheel rotation and other losses."
+    },
+    {
+      "time": 36.208,
+      "title": "A force over a distance",
+      "description": "Over 0.80 m the brake exerts 30 N in the direction opposite travel. Its work on the sled is −24 J. The same transfer is +24 J into the brake."
+    },
+    {
+      "time": 56.625,
+      "title": "Halfway through the stop",
+      "description": "The brake force stays at 30 N while the sled slows. Its power on the sled starts at −60 W and reaches zero. The positive absorption rate has the same magnitude."
+    },
+    {
+      "time": 77.083,
+      "title": "Read the remaining energy",
+      "description": "At 0.40 s the sled has 6 J left and the brake has absorbed 18 J. The area of the power triangle is 24 J. A constant 30 W would transfer the same total in 0.80 s."
+    },
+    {
+      "time": 98.5,
+      "title": "Two ratings for one brake",
+      "description": "Doubling stroke halves peak power. Doubling approach speed at fixed stroke multiplies kinetic energy by four, brake force by four and peak power by eight."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.39,
+      "text": "This brake has to bring a loaded sled to rest before the end of the track."
+    },
+    {
+      "start": 4.75,
+      "end": 7.747,
+      "text": "We can give it twice as much room and turn the force down."
+    },
+    {
+      "start": 8.107,
+      "end": 10.471,
+      "text": "The new stop will certainly feel gentler."
+    },
+    {
+      "start": 10.711,
+      "end": 13.18,
+      "text": "Does that mean the brake will take in less energy?"
+    },
+    {
+      "start": 15.6,
+      "end": 18.604,
+      "text": "Begin at the entrance to the original braking zone."
+    },
+    {
+      "start": 18.844,
+      "end": 22.345,
+      "text": "Kinetic energy is half the mass times the square of the speed."
+    },
+    {
+      "start": 22.705,
+      "end": 26.853,
+      "text": "For 12 kg at 2 m/s that gives 24 joules."
+    },
+    {
+      "start": 27.213,
+      "end": 30.292,
+      "text": "Once the sled stops, its kinetic energy is zero."
+    },
+    {
+      "start": 30.532,
+      "end": 35.46,
+      "text": "Ignore wheel rotation, rebound and other losses. The brake receives the difference."
+    },
+    {
+      "start": 36.558,
+      "end": 39.029,
+      "text": "Track the work of the braking force on the sled."
+    },
+    {
+      "start": 39.269,
+      "end": 43.528,
+      "text": "The force is constant and points against the motion, so its work is negative."
+    },
+    {
+      "start": 43.888,
+      "end": 48.303,
+      "text": "Over 0.80 m, how much force takes away 24 joules?"
+    },
+    {
+      "start": 48.803,
+      "end": 52.013,
+      "text": "Divide energy by stroke. We need 30 N."
+    },
+    {
+      "start": 52.253,
+      "end": 55.868,
+      "text": "Double the stroke and half that force does exactly the same work."
+    },
+    {
+      "start": 56.975,
+      "end": 59.354,
+      "text": "Power tells us how quickly energy moves."
+    },
+    {
+      "start": 59.594,
+      "end": 63.482,
+      "text": "As the sled slows, it covers less ground in each tenth of a second."
+    },
+    {
+      "start": 63.842,
+      "end": 68.124,
+      "text": "Multiply force by the instantaneous speed to get the absorption rate."
+    },
+    {
+      "start": 68.484,
+      "end": 71.022,
+      "text": "It starts at 60 watts and falls to zero."
+    },
+    {
+      "start": 71.262,
+      "end": 75.021,
+      "text": "Halfway through the stop by time, how much energy is still in the sled?"
+    },
+    {
+      "start": 77.433,
+      "end": 80.111,
+      "text": "Halve the speed and its square falls to a quarter."
+    },
+    {
+      "start": 80.351,
+      "end": 83.599,
+      "text": "Just 6 joules remain. The brake already has 18."
+    },
+    {
+      "start": 83.839,
+      "end": 85.858,
+      "text": "You can check the total a second way."
+    },
+    {
+      "start": 86.098,
+      "end": 88.804,
+      "text": "Take the area between the power line and zero."
+    },
+    {
+      "start": 89.044,
+      "end": 93.936,
+      "text": "The triangle averages 30 watts of absorption over 0.80 s."
+    },
+    {
+      "start": 94.296,
+      "end": 97.845,
+      "text": "Watts times seconds brings us back to 24 joules."
+    },
+    {
+      "start": 98.85,
+      "end": 102.003,
+      "text": "The longer stop buys a lower peak power requirement."
+    },
+    {
+      "start": 102.243,
+      "end": 105.522,
+      "text": "Keep the original stroke and double the approach speed instead."
+    },
+    {
+      "start": 105.882,
+      "end": 109.344,
+      "text": "Four times the energy calls for four times the braking force."
+    },
+    {
+      "start": 109.704,
+      "end": 112.157,
+      "text": "That force acts at twice the starting speed."
+    },
+    {
+      "start": 112.397,
+      "end": 114.236,
+      "text": "Peak power rises eightfold."
+    },
+    {
+      "start": 114.476,
+      "end": 118.07,
+      "text": "For repeated stops, track the rate at which the brake can shed heat."
+    },
+    {
+      "start": 118.43,
+      "end": 123.691,
+      "text": "If each 96 J stop repeats every 12 s, that’s 8 W on average."
+    },
+    {
+      "start": 124.051,
+      "end": 127.289,
+      "text": "The brake still has to handle the brief peak on every arrival."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "03-03-predict-1",
+      "time": 14.63,
+      "resume": 15.25,
+      "fraction": 0.26,
+      "kind": "predict",
+      "prompt": "If the sled enters at the same speed, what happens to the energy absorbed when you double the stroke?",
+      "preset": {
+        "stroke": 1.6,
+        "mass": 12,
+        "speed": 2
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "03-03-calculate-4",
+      "time": 76.463,
+      "resume": 77.083,
+      "fraction": 0.5,
+      "kind": "calculate",
+      "prompt": "When the speed has fallen to 1 m/s, how much of the original 24 J is still in motion?",
+      "preset": {
+        "stroke": 0.8,
+        "mass": 12,
+        "speed": 2
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

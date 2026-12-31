@@ -1,0 +1,269 @@
+{
+  "id": "01-01",
+  "title": "The impossible delivery",
+  "version": "50b2e4b143ce5136",
+  "asset": "01-01-50b2e4b143ce5136.mp4",
+  "duration": 130.333,
+  "poster": "/films/01-01.webp",
+  "captions": "/films/01-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "A parcel on a short belt",
+      "description": "A carton travels from zero to the last few divisions of a two-meter tape. A red pointer below its center meets the tape. The encoder display reports 1,800 m."
+    },
+    {
+      "time": 20.292,
+      "title": "One second at a time",
+      "description": "Three adjacent 0.60 m strips build up the three-second trip. They end 0.20 m short of the two-meter mark. Each interval is the same because speed is constant."
+    },
+    {
+      "time": 37.417,
+      "title": "The slope of the trace",
+      "description": "Displacement grows along a straight line. Its rise over one second is 0.60 m. Multiplying a rate of 0.60 m/s by three seconds gives 1.80 m."
+    },
+    {
+      "time": 57.792,
+      "title": "Where the number comes from",
+      "description": "A schematic encoder wheel turns. A magnified section of the tape subdivides 10 mm into ten single-millimeter marks. The new scale expresses the same travel with a larger number."
+    },
+    {
+      "time": 77.958,
+      "title": "Repair the display",
+      "description": "One panel retains the raw count and labels it mm. Another divides by 1,000 and labels the quotient m. Both cartons cross the center mark together."
+    },
+    {
+      "time": 96.375,
+      "title": "An independent check",
+      "description": "A fresh run uses 0.50 m/s and two seconds. At rest both indicators start at zero. This alone does not test their scale."
+    },
+    {
+      "time": 109.375,
+      "title": "What if the roller slips?",
+      "description": "The one-meter check ends at 1,000 counts. A separate sketch then shows the roller moving while a jammed belt stays put. A mark on the belt would expose this new fault."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.656,
+      "text": "Follow the red mark under that carton."
+    },
+    {
+      "start": 3.486,
+      "end": 4.719,
+      "text": "Stop the belt there."
+    },
+    {
+      "start": 5.259,
+      "end": 7.561,
+      "text": "The panel says 1,800 m."
+    },
+    {
+      "start": 7.801,
+      "end": 9.428,
+      "text": "Would that trip fit on this bench?"
+    },
+    {
+      "start": 9.928,
+      "end": 14.769,
+      "text": "The motor ran for 3 s at a belt speed of 0.60 m/s."
+    },
+    {
+      "start": 15.129,
+      "end": 18.202,
+      "text": "Before you change a setting, estimate where the carton ought to be."
+    },
+    {
+      "start": 20.642,
+      "end": 23.182,
+      "text": "Start the clock as the center crosses zero."
+    },
+    {
+      "start": 23.422,
+      "end": 26.131,
+      "text": "In 1 s the belt moves 0.60 m."
+    },
+    {
+      "start": 26.371,
+      "end": 30.596,
+      "text": "For this run, the drive holds a steady speed and the carton grips the belt."
+    },
+    {
+      "start": 30.956,
+      "end": 34.049,
+      "text": "Mark off a second strip of that length. Then a third."
+    },
+    {
+      "start": 34.559,
+      "end": 36.78,
+      "text": "The end falls just short of 2 m."
+    },
+    {
+      "start": 37.767,
+      "end": 41.586,
+      "text": "On this graph, read time across the bottom and distance up the side."
+    },
+    {
+      "start": 41.946,
+      "end": 44.601,
+      "text": "Equal steps in time give equal rises."
+    },
+    {
+      "start": 44.841,
+      "end": 46.509,
+      "text": "That makes the slope constant."
+    },
+    {
+      "start": 46.749,
+      "end": 50.713,
+      "text": "Multiply 0.60 m/s by 3 s."
+    },
+    {
+      "start": 51.073,
+      "end": 53.954,
+      "text": "The seconds cancel. We’re left with a distance."
+    },
+    {
+      "start": 54.404,
+      "end": 57.139,
+      "text": "Exactly 1.80 m in this model."
+    },
+    {
+      "start": 58.142,
+      "end": 59.758,
+      "text": "Now look at the drive roller."
+    },
+    {
+      "start": 59.998,
+      "end": 62.614,
+      "text": "The encoder counts increments of rotation."
+    },
+    {
+      "start": 62.854,
+      "end": 67.075,
+      "text": "Its calibration assigns one millimeter of belt travel to each count."
+    },
+    {
+      "start": 67.435,
+      "end": 70.039,
+      "text": "There are 1,000 of those little steps in a meter."
+    },
+    {
+      "start": 70.279,
+      "end": 73.634,
+      "text": "So 1.80 m gives us 1,800 counts."
+    },
+    {
+      "start": 73.994,
+      "end": 77.194,
+      "text": "The panel put the wrong unit after a perfectly good number."
+    },
+    {
+      "start": 78.308,
+      "end": 81.857,
+      "text": "If the operator wants meters, write the conversion this way up."
+    },
+    {
+      "start": 82.217,
+      "end": 85.635,
+      "text": "One meter on top. 1,000 mm underneath."
+    },
+    {
+      "start": 85.875,
+      "end": 88.882,
+      "text": "Both lengths are equal, so this fraction is worth one."
+    },
+    {
+      "start": 89.122,
+      "end": 91.455,
+      "text": "Watch the two versions side by side."
+    },
+    {
+      "start": 91.695,
+      "end": 95.614,
+      "text": "Changing the display leaves the stop in precisely the same place."
+    },
+    {
+      "start": 96.725,
+      "end": 98.562,
+      "text": "Reset both readings to zero."
+    },
+    {
+      "start": 98.802,
+      "end": 101.183,
+      "text": "Even the faulty panel passes that check."
+    },
+    {
+      "start": 101.423,
+      "end": 105.018,
+      "text": "Set the speed to 0.50 m/s. Give it 2 s."
+    },
+    {
+      "start": 105.378,
+      "end": 107.319,
+      "text": "What should the raw count be when you stop?"
+    },
+    {
+      "start": 109.725,
+      "end": 112.415,
+      "text": "1,000 counts for exactly 1 m."
+    },
+    {
+      "start": 112.655,
+      "end": 115.317,
+      "text": "A mark on the belt gives you an independent check."
+    },
+    {
+      "start": 115.557,
+      "end": 118.449,
+      "text": "Suppose the roller spins against a jammed belt."
+    },
+    {
+      "start": 118.849,
+      "end": 122.021,
+      "text": "The encoder can keep counting while the carton stands still."
+    },
+    {
+      "start": 122.381,
+      "end": 125.069,
+      "text": "If you saw that, where would you put a second sensor?"
+    },
+    {
+      "start": 125.569,
+      "end": 129.583,
+      "text": "Mount a light gate at the delivery point. A carton must cross it to count."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "01-01-predict-1",
+      "time": 19.672,
+      "resume": 20.292,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "About how far should the center travel on this belt in three seconds?",
+      "preset": {
+        "speed": 0.6,
+        "seconds": 3,
+        "sensor": 0
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "01-01-calculate-6",
+      "time": 108.755,
+      "resume": 109.375,
+      "fraction": 0,
+      "kind": "calculate",
+      "prompt": "How many raw counts should this two-second run produce?",
+      "preset": {
+        "speed": 0.5,
+        "seconds": 2,
+        "sensor": 0
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

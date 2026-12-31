@@ -108,7 +108,8 @@ function SamplePlate({xs,points,label,unit,xLabel}:{xs:number[],points:(Sample|n
   for(const v of [low,high,...entered.map(p=>p.y)]){
     if(levels.every(t=>Math.abs(y(t)-y(v))>=23))levels.push(v)
   }
-  const left=Math.max(38,...levels.map(v=>10+mark(v).length*10))
+  // Include extra tracking for readers who increase letter spacing.
+  const left=Math.max(38,...levels.map(v=>13+mark(v).length*12))
   const x=(v:number)=>left+(358-left)*(v-xmin)/(xmax-xmin||1)
   // These exercise types specify straight segments. A pressure record
   // supplies readings at individual volumes, not a linear gas law.

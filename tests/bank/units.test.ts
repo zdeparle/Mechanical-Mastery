@@ -2,6 +2,7 @@
 import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
 import { convertQuantity as convert, getItem, parseQuantity, slots, unitChoices } from '../../src/bank'
+import { parseProjectQuantity } from '../../src/bank/units'
 import { skills } from '../../src/course/catalog'
 import { loadRig } from '../../src/rigs'
 
@@ -170,5 +171,19 @@ test('selectors reject an unqualified gallon, incompatible quantities, overflow 
   assert.equal(convert(0,'mm','m'),0)
   for(const [text,unit] of [['1 gal','L'],['2 lb','N'],['3 paths','teeth'],['4 % rated','% of move'],['1 × m','m']]) {
     assert.ok('error' in parseQuantity(text,unit),text)
+  }
+})
+
+test('the project reader accepts equivalent spellings without revising issued exams',()=>{
+  const cases:[string,string,number][]=[
+    ['1.8 °F/W','K/W',1],['1000 cycles per second','kHz',1],['1 hertz','min⁻¹',60],
+    ['1 cycle/s','min⁻¹',60],['1 kilowatts','kW',1],['0.7 kelvins per watt','K/kW',700],
+    ['2.25 kN·m/s','W',2250],['700 Δ°C kW^-1','K/W',.7]
+  ]
+  for(const [input,unit,expected] of cases){
+    assert.ok('error' in parseQuantity(input,unit),input)
+    const parsed=parseProjectQuantity(input,unit)
+    assert.ok('value' in parsed,input)
+    near(parsed.value,expected,input)
   }
 })

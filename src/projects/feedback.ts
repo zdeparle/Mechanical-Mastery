@@ -1,4 +1,4 @@
-import { close, parseQuantity } from '../bank/units'
+import { close, parseProjectQuantity } from '../bank/units'
 import { fmt } from '../rigs/factory'
 import { cameraTest } from './cooling'
 import { cases, score, type Origin, type Submission } from './review'
@@ -148,7 +148,7 @@ function patterns(c: Case, r: Report): Pattern[] {
 /** Existing submissions, including old signed answers, remain readable. */
 export function quantityFeedback(c: Case, r: Report, raw: string): string {
   const { test } = r
-  const parsed = parseQuantity(raw, test.unit)
+  const parsed = parseProjectQuantity(raw, test.unit)
   if ('error' in parsed) return parsed.error
   const x = parsed.value
   const near = (v: number) => close(x, v, { abs: test.tolerance, rel: 0 })

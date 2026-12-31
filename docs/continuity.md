@@ -218,3 +218,15 @@ In the [paired problem check](../scripts/check-pair-upgrade.ts), begin with an e
 Senior Design II Final A has two successive corrections. [The history check](../tests/assessment/issueHistory.ts) steps back from the current edition through each recorded predecessor. A broken or circular chain fails verification. Each earlier form retains its own question wording, number formatting, diagrams and answer rules. A student returning to an open paper should see the same deadline and the exact problem they left. Opening a new sitting uses the current paper. The [assessment tests](../tests/assessment/limit-editions.test.ts) replay earlier entries that would now be outside the stated limit.
 
 The 16 [retained weekly questions](../src/degree/earlier.json) in this revision also keep earlier work readable. A correction to an exercise or its numerical boundary never earns a new independent attempt on the student's behalf.
+
+## Large exports and interrupted saves
+
+Open **Settings → Export my work** before clearing a browser or moving to another device. If the export opens a list, save every numbered file and keep the set together. Each file contains at most 35,000 records and 32,000,000 bytes of UTF-8 JSON. A timed test and its original hand-in stay in the same file.
+
+On the new device, open **Settings → Import a copy**. Check the destination before each merge. You can restore the files in any order in a guest workspace, including while offline once the app is available. Merge every file before opening an exercise. If the process stops, repeat the interrupted file. Repeating a file keeps the same attempts. Check a result and a saved note before erasing the earlier device.
+
+If you see **Check browser storage**, keep the tab open and export your work. Free space or restore permission for the browser to save data. Retry the import or choose **Sync now**. When neither the journal nor the database accepts a write, a change may exist only in the open tab. A failure to keep a local copy stops the sync cursor at the last confirmed page.
+
+The account limits remain 35,000 records, 24 MiB uncompressed and 4 MiB compressed. New study writes leave 8 KiB free at each byte limit for session changes and account recovery. Accounts already within that margin can reduce their size. On a very full older account, a new sign-in may close the oldest session to preserve the original records. Sign in again there if needed. If a sync reaches the limit, keep an export of work from the device with the latest changes.
+
+The [recovery checks](../tests/browser/storage-recovery.spec.ts) restore downloaded files on a fresh guest profile, reload and compare every revision. [Server tests](../tests/account/capacity.test.ts) also keep earlier sessions and account recovery in view when a valid older record leaves almost no free space. These tests use generated data.

@@ -269,7 +269,7 @@ export function ShortSession({ plan, lesson, set, complete, last }: Steps) {
                 </Fold>
                 {plan.minutes > 5 && (
                   <Fold title="Work an example">
-                    <Example guide={guide!} />
+                    <Example guide={guide!} plate={lesson.plates?.example} />
                   </Fold>
                 )}
               </>

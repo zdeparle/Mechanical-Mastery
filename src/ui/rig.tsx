@@ -182,7 +182,7 @@ export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){
         onClick={()=>set(selection==='event'?[landmark.index]:'event')}>Follow {landmark.label.toLowerCase()}</button>
       {index(0)===landmark.index&&<small>{landmark.label} · sample {landmark.index+1}</small>}
     </div>}
-    <div className="scroll"><table aria-label={plot.title+' · selected sample'}><thead><tr><th scope="col">Trace</th><th scope="col">{plot.xLabel}</th><th scope="col">{plot.yLabel}</th></tr></thead>
+    <div className="scroll" role="region" aria-label={'Data for '+plot.title} tabIndex={0} onKeyDown={panAcross}><table aria-label={plot.title+' · selected sample'}><thead><tr><th scope="col">Trace</th><th scope="col">{plot.xLabel}</th><th scope="col">{plot.yLabel}</th></tr></thead>
       <tbody aria-live={playing?'off':'polite'} aria-atomic="true">{series.map((s,i)=>{
         const at=index(i),pair=s.points[at],label=s.sampleLabels?.[at]
         return <tr key={i}><th scope="row">{s.label}{label&&<small> · {label}</small>}</th><td>{pair?value(pair[0])+' '+plot.xUnit:'—'}</td><td>{pair?value(pair[1])+' '+plot.yUnit:'—'}</td></tr>
@@ -203,7 +203,7 @@ export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){
 export function ModelNote({r,links=true}:{r:Rig,links?:boolean}){
   return <div className="stack">
     <h2 className="subhead">Inside the calculation</h2>
-    <Equation value={r.formula}/>
+    <Equation value={r.formula} wrap/>
     <p>{r.symbols}</p><p>{r.derive}</p>
     <div className="folds">
       <Fold title="Assumptions and signs"><p>{r.assumptions}</p><p>{r.sign}</p></Fold>

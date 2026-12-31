@@ -1,5 +1,7 @@
 import {loadRig} from '../rigs'
 import {bridgeFor,type Bridge} from './bridges'
+import {platesFor} from './plates'
+import type {Plates} from './plates/pen'
 import type {Rig} from '../rigs/types'
 import {courseVersion,skillFor} from './catalog'
 import type {Guides,Guide} from './teaching'
@@ -24,15 +26,17 @@ export async function guideFor(id:string){
   const read=guides[id.slice(0,2)]
   return read?(await read()).default.find(s=>s.id===id):undefined
 }
-export async function getLesson(id:string,withCase=true){
+export async function getLesson(id:string,withCase=true,withPlates=withCase){
   const skill=skillFor(id)
   if(!skill)throw RangeError('No such lesson')
-  const [rig,guide,comparison]=await Promise.all([loadRig(id),guideFor(id),withCase?bridgeFor(id):undefined])
-  return recordFor(rig,guide,comparison)
+  const [rig,guide,comparison,plates]=await Promise.all([
+    loadRig(id),guideFor(id),withCase?bridgeFor(id):undefined,withPlates?platesFor(id):undefined
+  ])
+  return recordFor(rig,guide,comparison,plates)
 }
-export function recordFor(rig:Rig,guide?:Guide,comparison?:Bridge){
+export function recordFor(rig:Rig,guide?:Guide,comparison?:Bridge,plates?:Plates){
   const skill=skillFor(rig.id)!
-  return {...skill,version:courseVersion,guide,rig,comparison,approval:'working edition' as const,
+  return {...skill,version:courseVersion,guide,rig,comparison,plates,approval:'working edition' as const,
     objective:guide?.objective??rig.instruction,instructions:guide?.investigate??rig.instruction,
     families:slots.map(slot=>rig.id+'-'+slot),reviewDays,
     media:{edition:'/films/'+rig.id+'.json',companion:'/films/'+rig.id+'.read.json'},

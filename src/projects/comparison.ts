@@ -1,5 +1,6 @@
 import type { Entry } from '../core/records'
 import { readable } from '../rigs/format'
+import { residualText } from './ghost'
 import {
   address,
   cases,
@@ -147,7 +148,10 @@ export function compareDesign(
       ...experiments.map((r) => {
         const m = row(r, key)
         if (m.unit !== reference.unit) throw new RangeError('Comparison units must agree.')
-        return number(m.value, m.digits)
+        const text = number(m.value, m.digits)
+        return (key === 'rms' || key === 'residual') && Number(text) === 0.008
+          ? residualText(m.value, m.digits)
+          : text
       }),
     ]
   })
@@ -189,7 +193,7 @@ export function compareDesign(
       ? `With the same rail, ${delta(before, held, 'stress', 'peak stress')} when the acceleration changes.`
       : c.id === 'ghost'
         ? `With the same controls, ${delta(before, held, 'residual', 'the final residual')} when the adapter and return edge change together.`
-        : `At the same settings, ${delta(before, held, 'module', 'the steady module temperature')}. The new room, input power and fault all contribute.`
+        : `At the same settings, ${delta(before, held, 'module', 'the steady module temperature')}. The room temperature, heat input and initial fault have changed. Check whether the same repair also gives the same airflow and contact resistance.`
     : ''
   const result =
     controls.length === 0

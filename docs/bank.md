@@ -279,7 +279,13 @@ Local passes covered Chromium at 360 px in Paper and 768 px in Dark, WebKit at 3
 
 An open paper can point to missing fields, conflicting units, duplicated ordering choices and unavailable design settings. [Entry review](../src/core/entryReview.ts) has no need for an expected value, solution, error clue or simulated result. The test can still be handed in. A valid wrong answer receives no special treatment before submission.
 
-Design controls retain the exact typed text through a reload. A convertible unit can place the slider at the corresponding setting. If an entry cannot be used, the readings are withheld and the starting slider position is labeled. Tests exercise all 948 allowed positions across 38 design configurations, including converted readings close to an integer mark. Whole-number entries remain discrete. The parser distinguishes an explicit gauge reference from an absolute pressure, a temperature change from a thermodynamic temperature and a symmetric half-width from a signed nominal size.
+Design controls keep the typed value through a reload. The slider, simulated readings and grader use the same marked setting. If the entry falls between marks or outside the range, the slider shows its labeled starting position and the readings stay blank until the learner corrects it. A quantity can contain up to 100 characters, including its unit. Longer pasted entries trigger a warning so that dropping a final digit or unit cannot change the result.
+
+A rail depth of 24 mm can be entered as 0.024 m. In inches the decimal repeats, so 0.944881889764 in also selects that mark. Keep at least 12 significant digits when a unit conversion repeats. A terminating conversion must be exact. The [entry checks](../tests/bank/design-entry.test.ts) exercise all 948 allowed positions across 38 designs, including 3,672 converted readings and 1,896 pasted fractions that would round to a mark in floating-point arithmetic.
+
+Bolts and encoder counts are whole quantities. On a newly issued question, even 4.000000000000000001 bolts calls for a correction. Entering three bolts is a valid response that the engineering model can assess. Each question saves its entry rule. Older papers retain the original checks and marks, and the comparison report skips pairs that used different rules. Measurement tolerances remain as printed.
+
+The parser distinguishes a gauge reading from an absolute pressure, a temperature change from a thermodynamic temperature and a symmetric half-width from a signed nominal size.
 
 ### Grading a limit
 

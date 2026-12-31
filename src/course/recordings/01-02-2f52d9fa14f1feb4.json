@@ -1,0 +1,244 @@
+{
+  "id": "01-02",
+  "title": "The diagonal sorter",
+  "version": "2f52d9fa14f1feb4",
+  "asset": "01-02-2f52d9fa14f1feb4.mp4",
+  "duration": 136,
+  "poster": "/films/01-02.webp",
+  "captions": "/films/01-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The gate sees one direction",
+      "description": "Viewed from overhead, the sorter carries a parcel northeast. A gate that reads only the east coordinate sees a shorter trip than the parcel actually makes along the belt."
+    },
+    {
+      "time": 17.75,
+      "title": "A flat trace",
+      "description": "At a heading of 90° the parcel moves due north. Its north coordinate rises at 1.2 m/s and the east coordinate stays at zero. Due south would give the same east reading."
+    },
+    {
+      "time": 35.333,
+      "title": "Read the triangle",
+      "description": "The velocity arrow points 30° counterclockwise from east. Its horizontal projection is adjacent to the angle. The vertical projection is opposite. Their signed lengths are the velocity components."
+    },
+    {
+      "time": 53.458,
+      "title": "From speed to offset",
+      "description": "A 1.2 m/s belt at 30° gives 1.039 m/s east and 0.600 m/s north. After two seconds the offsets are about 2.08 m east and 1.20 m north."
+    },
+    {
+      "time": 91.167,
+      "title": "Mirror the belt",
+      "description": "The sorter is about to turn from 30° to 150°. This reflection across the north axis preserves one component while reversing the other. Both runs last two seconds."
+    },
+    {
+      "time": 106.625,
+      "title": "What the gate misses",
+      "description": "The second run ends west of the origin with the same north offset. Reflecting across the east axis instead gives identical east readings for two different drop zones."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 3.046,
+      "text": "Follow the carton diagonally across the sorter."
+    },
+    {
+      "start": 3.286,
+      "end": 6.748,
+      "text": "The gate beside it only tracks motion to the right or left."
+    },
+    {
+      "start": 7.108,
+      "end": 10.137,
+      "text": "Imagine turning the entire belt before the next run."
+    },
+    {
+      "start": 10.377,
+      "end": 12.987,
+      "text": "Could a moving carton look stationary to this gate?"
+    },
+    {
+      "start": 13.597,
+      "end": 15.947,
+      "text": "Pick a direction that would make that happen."
+    },
+    {
+      "start": 18.1,
+      "end": 22.32,
+      "text": "Point the belt north. On this plan, north is up and east is right."
+    },
+    {
+      "start": 22.68,
+      "end": 24.652,
+      "text": "Run it without changing the speed."
+    },
+    {
+      "start": 24.892,
+      "end": 28.248,
+      "text": "The east reading stays at zero while the north reading climbs."
+    },
+    {
+      "start": 28.608,
+      "end": 32.09,
+      "text": "The carton still covers 2.4 m in 2 s."
+    },
+    {
+      "start": 32.45,
+      "end": 34.689,
+      "text": "Pointing south also fools the gate."
+    },
+    {
+      "start": 35.683,
+      "end": 38.497,
+      "text": "Set the heading back to 30° north of east."
+    },
+    {
+      "start": 38.737,
+      "end": 43.026,
+      "text": "The long arrow tells you speed and direction together. That’s velocity."
+    },
+    {
+      "start": 43.386,
+      "end": 46.385,
+      "text": "Drop a perpendicular from its tip to the east axis."
+    },
+    {
+      "start": 46.625,
+      "end": 48.985,
+      "text": "Those two shorter arrows are components."
+    },
+    {
+      "start": 49.225,
+      "end": 52.578,
+      "text": "Start with the angle at the tail. Which side lies next to it?"
+    },
+    {
+      "start": 53.808,
+      "end": 57.751,
+      "text": "The east component sits next to our angle. Use cosine there."
+    },
+    {
+      "start": 58.111,
+      "end": 64.533,
+      "text": "1.2 times the cosine of 30° gives about 1.04 m/s."
+    },
+    {
+      "start": 64.893,
+      "end": 68.322,
+      "text": "For north, the sine gives 0.60 m/s."
+    },
+    {
+      "start": 68.682,
+      "end": 71.765,
+      "text": "Multiply each component by the same two seconds."
+    },
+    {
+      "start": 72.005,
+      "end": 76.902,
+      "text": "The offsets are about 2.08 m east and 1.20 m north."
+    },
+    {
+      "start": 77.262,
+      "end": 81.278,
+      "text": "Square the offsets and add. The square root gives the diagonal trip."
+    },
+    {
+      "start": 81.638,
+      "end": 86.387,
+      "text": "Use both offsets. Adding them as lengths gives 3.28 m."
+    },
+    {
+      "start": 86.747,
+      "end": 90.419,
+      "text": "That would trace two sides of the triangle instead of the actual belt."
+    },
+    {
+      "start": 91.517,
+      "end": 93.425,
+      "text": "Keep the clock and motor settings."
+    },
+    {
+      "start": 93.665,
+      "end": 98.181,
+      "text": "The next heading will be 150°, counterclockwise from east."
+    },
+    {
+      "start": 98.541,
+      "end": 101.169,
+      "text": "Sketch the new arrow in the upper left quadrant."
+    },
+    {
+      "start": 101.409,
+      "end": 104.556,
+      "text": "Which number on the position display needs a minus sign?"
+    },
+    {
+      "start": 106.975,
+      "end": 110.308,
+      "text": "Both cartons move north. The second travels west."
+    },
+    {
+      "start": 110.548,
+      "end": 114.246,
+      "text": "Its east offset is about −2.08 m."
+    },
+    {
+      "start": 114.606,
+      "end": 116.776,
+      "text": "Now reflect across the other axis."
+    },
+    {
+      "start": 117.016,
+      "end": 120.654,
+      "text": "Compare positive 30° with negative 30°."
+    },
+    {
+      "start": 121.014,
+      "end": 124.784,
+      "text": "The gate reads the same east offset for two different drop zones."
+    },
+    {
+      "start": 125.144,
+      "end": 127.984,
+      "text": "What else would you measure to tell those routes apart?"
+    },
+    {
+      "start": 128.484,
+      "end": 135.246,
+      "text": "Read the north coordinate. Its sign switches between +1.20 m and −1.20 m."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "01-02-predict-1",
+      "time": 17.13,
+      "resume": 17.75,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "At what heading would the east coordinate stay fixed while the carton moves?",
+      "preset": {
+        "angle": 30,
+        "speed": 1.2,
+        "seconds": 2
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "01-02-calculate-5",
+      "time": 106.005,
+      "resume": 106.625,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Predict both signed offsets at 150°, then turn the belt to check them.",
+      "preset": {
+        "angle": 30,
+        "speed": 1.2,
+        "seconds": 2
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

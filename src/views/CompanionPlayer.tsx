@@ -9,8 +9,8 @@ import {FullScreen,stamp} from '../ui/controls'
 import type {Decision,Film} from '../../media/types'
 import type {Rig} from '../rigs'
 import {
-  acknowledge,chapterIndex,clamp,clipRoute,crossed,cueIndex,decisionFor,enterFilm,indexTitle,
-  none,order,positionKey,replayAt,responseKey,sec
+  acknowledge,chapterIndex,clamp,clipRoute,clipStamp,crossed,cueIndex,decisionFor,enterFilm,indexTitle,
+  none,order,positionKey,readingCue,replayAt,responseKey,sec
 } from './companionState'
 import type {FilmClip,FilmPlace,ResponseRecord,VideoEdition} from './companionState'
 import {Workshop} from './CompanionLab'
@@ -34,7 +34,7 @@ function SaveClip({film,time,close}:{film:Film,time:number,close:()=>void}){
     }catch{warn('Choose a start of zero or later and an end after the start, within this film.')}
   }
   return <Modal title="Save a clip" close={close}>{saved?
-    <div className="stack"><p role="status"><Check size={18}/> Saved “{saved.title}” from {stamp(saved.start)} to {stamp(saved.end)}.</p>
+    <div className="stack"><p role="status"><Check size={18}/> Saved “{saved.title}” from {clipStamp(saved.start)} to {clipStamp(saved.end)}.</p>
       <div className="actions"><button className="primary" onClick={close}>Return to film</button><Link href="/notebook">Open notebook</Link></div></div>:
     <form className="stack" onSubmit={e=>{e.preventDefault();keep()}}>
       <label className="field">Clip name<input required maxLength={120} value={title} onChange={e=>name(e.target.value)}/></label>
@@ -115,7 +115,7 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
       if(segment&&(t<segment.start||t>=segment.end))limit(undefined)
     }
     update(t)
-    if(el&&el.readyState>=1&&Math.abs(el.currentTime-t)>.001)el.currentTime=t
+    if(el&&el.readyState>=1&&sec(el.currentTime)!==sec(t))el.currentTime=t
     persist(t,true)
   }
   function askNow(d:Decision){
@@ -237,18 +237,22 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
   const muteLabel=sound.muted||!volume?'Unmute':'Mute'
   const filter=find.trim().toLocaleLowerCase()
   const matches=f.cues.map((cue,i)=>({cue,i})).filter(({cue})=>!filter||cue.text.toLocaleLowerCase().includes(filter))
+  const details=<p className="caption">{proof?'Local proof · ':''}{stamp(f.duration)} · {f.chapters.length} chapters · {f.decisions.length} questions</p>
+  const range=segment&&<strong>Saved clip · {clipStamp(segment.start)} – {clipStamp(segment.end)}</strong>
+  const clipTools=segment&&<div className="actions">
+    <button className="link" onClick={()=>goTo(segment.start,false)}>Back to clip start</button>
+    <button className="link" onClick={()=>limit(undefined)}>Watch full film</button>
+  </div>
   return <div className="watch-player stack">
-    <div className="between">
-      <p className="caption">{proof?'Local proof · ':''}{stamp(f.duration)} · {f.chapters.length} chapters · {f.decisions.length} questions</p>
+    <div className="between watch-intro">
+      {edition.archive&&range?range:details}
       <button className="link" onClick={read}>Skip to text</button>
     </div>
     {entry.previous&&<p role="status" className="inkline">This clip belongs to another edition. You can browse the current chapter list.</p>}
-    {segment&&<div className="actions"><strong>Saved clip · {stamp(segment.start)} – {stamp(segment.end)}</strong>
-      <button className="link" onClick={()=>goTo(segment.start,false)}>Back to clip start</button>
-      <button className="link" onClick={()=>limit(undefined)}>Watch full film</button></div>}
+    {segment&&!edition.archive&&<div className="actions">{range}{clipTools}</div>}
     <div className="watch-stage" ref={area} role="group" aria-label="Film player">
       <div className="watch-frame">
-        <video aria-label={f.title} aria-describedby="watch-keys" ref={movie} playsInline preload="metadata" poster={f.poster}
+        <video aria-label={f.title} aria-describedby="watch-keys" ref={movie} playsInline preload="metadata" poster={f.poster||undefined}
           onClick={toggle} onKeyDown={keyboard} tabIndex={0}
           onError={e=>{if(e.target===e.currentTarget)onFail(ch)}}
           onLoadedMetadata={e=>{
@@ -293,6 +297,7 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
       </div>
     </div>
     <span id="watch-keys" className="sr">When focused on the film, Space plays or pauses. Left and Right seek five seconds. C toggles captions, M mutes and F toggles full screen.</span>
+    {edition.archive&&segment&&<div className="between">{details}{clipTools}</div>}
     {notice&&<p role="status">{notice}</p>}
     <div className="between watch-tools">
       <div className="actions">
@@ -332,7 +337,8 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
     </div>
     {save&&<SaveClip film={f} time={time} close={()=>store(false)}/>}
     {pending&&<Modal title={'Question at '+stamp(pending.time)} close={closeQuestion}>
-      <div className="stack"><Workshop r={r} index={decisionIndex(pending)} version={f.version} prompt={pending} figure={pending}/>
+      <div className="stack"><Workshop r={r} index={decisionIndex(pending)} version={f.version}
+        origin={edition.archive?readingCue(edition.archive,decisionIndex(pending)):undefined} prompt={pending} figure={pending}/>
         <p className="small">The film continues with the recorded settings. You can revisit this question from the chapter list.</p>
         <button className="primary" onClick={()=>continueAfter(pending)}><Play size={18}/> Resume film</button>
       </div>

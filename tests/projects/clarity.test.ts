@@ -1,8 +1,33 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { coolingCase } from '../../src/projects/cooling'
+import { cameraTest, coolingCase } from '../../src/projects/cooling'
+import { compareDesign } from '../../src/projects/comparison'
+import { ghost, printRun } from '../../src/projects/ghost'
 import { quantityFeedback } from '../../src/projects/feedback'
 import { rover, sections } from '../../src/projects/rover'
+
+test('Design questions allow a quiet return and a repaired joint that eliminates the fault', () => {
+  const revised = ghost(true)
+  const delay = Math.PI * 1000 / Math.sqrt((100000 / 0.32) * (1 - 0.02 ** 2))
+  const settings = { ...revised.start, mass: 0.2, stiffness: 100, fitHz: 100.658, fitZ: 2, profile: 2, delay }
+  const tool = printRun(settings, true)
+  assert.ok(tool.leadingResidual < 1e-14 && tool.residual < 1e-14)
+  const test = revised.run(settings).test
+  assert.match(test.question, /any step spacing/)
+  assert.match(test.options[1], /always/)
+  const cool = coolingCase(true)
+  const values = { ...cool.start, repair: 1, speed: 0 }
+  const first = cameraTest(values, false)
+  const second = cameraTest(values, true)
+  assert.equal(second.R, first.R)
+  assert.equal(second.UA, first.UA)
+  assert.equal(second.flow, first.flow)
+  const difference = second.ambient - first.ambient + (second.heat - first.heat) * (first.R + 1 / first.UA)
+  assert.ok(Math.abs(second.module - first.module - difference) < 1e-12)
+  const report = compareDesign(cool, values, cool.run(values), { revised: false, values })
+  assert.match(report.change, /0\.156 °C/)
+  assert.match(report.change, /same airflow and contact resistance/)
+})
 
 test('Rover feedback distinguishes lifting the trolley from including its weight in the rail load', () => {
   for (const revised of [false, true]) {

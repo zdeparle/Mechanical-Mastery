@@ -91,8 +91,18 @@ test('Project scores · separate calculation, physical model, constraints and ex
         .find((s) => s.feasible && !s.optimized)
       assert.equal(half?.design, 0.5)
     }
-    const converted = { rover: '2250 W', ghost: '16000 N', cooling: '700 K/kW' }[id]
-    assert.equal(score(result, { ...answer, numeric: converted }).numerical, true)
+    const spellings = {
+      rover: ['2250 W', '2.25 kN·m/s', '2.25 kN m s^-1', '2250 kN·mm/s', '2250000 N·mm·s⁻¹', '2250 kg·m²/s³'],
+      ghost: ['16000 N', '16 kN', '16000 kg m s^-2'],
+      cooling: ['700 K/kW', '700 K·kW⁻¹', '0.7 Δ°C/W', '0.70 ΔK/W', '700 Δ°C kW^-1', '1.26 °F/W', '1260 Δ°F/kW', '0.7 degC/W'],
+    }[id]
+    for (const numeric of spellings) {
+      const copy = { ...answer, numeric }
+      assert.ok(!invalidReason(result, copy), numeric)
+      assert.equal(score(result, copy).numerical, true, numeric)
+    }
+    const other = { rover: '2.25 kN·m·s', ghost: '16 kN·s', cooling: '0.7 W/K' }[id]
+    assert.ok(invalidReason(result, { ...answer, numeric: other }), other)
   }
 })
 test('Project portfolio · immutable decision, revised credit, archival validation and round trip', () => {

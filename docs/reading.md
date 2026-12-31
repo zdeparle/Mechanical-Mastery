@@ -19,3 +19,11 @@ For example, 07-01 uses positive rotation to advance a 12 mm radius belt. A ramp
 Run `node --import tsx --test tests/reading/*.test.ts` for the independent calculations, input availability, text equivalents and actual script-free markup. Run `node --import tsx media/manuscripts.ts --check --all` after changing a rig or companion. The latter checks text and numerical examples without synthesizing audio or making films.
 
 With a development or preview server already running, set `MM_TEST_URL` to its local origin and run `npx playwright test tests/browser/reading.spec.ts`. The suite visits the reading routes at phone width and exercises the saved study, guided handoff and keyboard controls. A separate test loads the public article body directly with JavaScript disabled. It checks native disclosure behavior independently of the host. Verify the published HTML and HTTP routing separately when reviewing a deployment.
+
+## Two drawings for each worked example pair
+
+Consider the rail and the shelf in lesson 06-03. On the first drawing a 100 N camera stays at the center of the same steel rail as the section turns. On the second, the section stays fixed. The learner must decide whether a 192 N box and a distributed load of the same total weight give the same midspan sag. Give each example its own dimension lines, load placement and supports.
+
+The 48 [pairs of drawings](../src/course/plates) appear beside the corresponding givens, before the estimate or the clue. Each figure has a written caption with the givens needed to interpret it. The model under investigation can have other settings. Keep its current readings out of these drawings. The second problem opens under **Another case** or through a direct link ending in `#case`. The same drawings appear in the script-free article and on paper.
+
+[Content checks](../tests/guides/plates.test.ts) cover both illustrations in all 48 lessons. [Browser checks](../tests/browser/reading.spec.ts) open each article at 320 pixels, inspect the first figure and open the second with the keyboard. When editing a question, check the dimensions, labels, caption and drawing separately against its text.

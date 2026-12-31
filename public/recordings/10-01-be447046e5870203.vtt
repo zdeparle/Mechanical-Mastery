@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.446
+Imagine a tank that uses one pressure
+gauge to report the water level.
+
+00:00:04.806 --> 00:00:08.648
+A technician closes the lid and
+adds a little air above the water.
+
+00:00:09.008 --> 00:00:12.809
+The gauge jumps. The water line
+stays exactly where it was.
+
+00:00:13.169 --> 00:00:15.212
+What would the level indicator report?
+
+00:00:17.642 --> 00:00:21.096
+Picture a thin vertical column
+of water ending at the tap.
+
+00:00:21.456 --> 00:00:25.291
+Pressure at the bottom pushes up.
+Pressure at the top pushes down.
+
+00:00:25.651 --> 00:00:28.953
+The difference in those forces
+must carry the weight of the water.
+
+00:00:29.313 --> 00:00:33.200
+Double the column area and both the
+pressure forces and the weight double.
+
+00:00:33.560 --> 00:00:38.620
+Divide through by area. Only density, gravity
+and depth remain in the pressure rise.
+
+00:00:39.725 --> 00:00:41.813
+Start with the tank vented to the room.
+
+00:00:42.053 --> 00:00:44.495
+Gauge pressure at the surface is zero.
+
+00:00:44.735 --> 00:00:48.340
+Each meter of water adds 9.81 kPa.
+
+00:00:48.700 --> 00:00:53.234
+Two meters gives us 19.62
+kPa above room pressure.
+
+00:00:53.594 --> 00:00:58.141
+A level indicator divides that pressure
+by the weight of water per cubic meter.
+
+00:00:58.501 --> 00:01:01.663
+For water, use 1,000
+kilograms per cubic meter.
+
+00:01:01.903 --> 00:01:06.849
+Multiply by gravity to get
+9,810 newtons per cubic meter.
+
+00:01:07.209 --> 00:01:11.458
+The downward weight per volume is the
+pressure rise for each meter of depth.
+
+00:01:12.558 --> 00:01:15.635
+Now raise the gas pressure by 10 kPa.
+
+00:01:15.875 --> 00:01:18.376
+The whole pressure profile
+shifts by that amount.
+
+00:01:18.616 --> 00:01:21.589
+Add the gas contribution to
+the pressure from the water.
+
+00:01:21.829 --> 00:01:25.614
+How many meters of water would
+produce that reading in a vented tank?
+
+00:01:28.017 --> 00:01:31.203
+The gauge reads 29.62 kPa.
+
+00:01:31.443 --> 00:01:34.838
+That represents 3.02 m of water head.
+
+00:01:35.198 --> 00:01:38.459
+The indicator invents a
+little over a meter of water.
+
+00:01:38.699 --> 00:01:42.109
+Add a second tap above the
+surface and subtract its pressure.
+
+00:01:42.469 --> 00:01:45.780
+The difference isolates the
+weight of the liquid column again.
+
+00:01:46.892 --> 00:01:49.187
+Replace the water with a lighter coolant.
+
+00:01:49.427 --> 00:01:52.591
+The two taps still remove the
+effect of the lid pressure.
+
+00:01:52.831 --> 00:01:55.928
+But a water calibration now
+reports too little depth.
+
+00:01:56.168 --> 00:01:59.768
+Which measurement would you need if
+the coolant had settled into layers?
+
+00:02:00.268 --> 00:02:04.383
+Find the density and thickness of each
+layer, then add the pressure rises.
+
+00:02:04.743 --> 00:02:09.160
+A single pressure difference cannot
+locate an unknown interface and surface.

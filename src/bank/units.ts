@@ -503,7 +503,35 @@ export function quantityParts(raw:string,unit='') {
 /** A saved assessment retains the unit rules it had when first issued. */
 export type ReportingContext='length ratio'|'revolutions'|'nonperiodic rate'|'length limit'|'specified limit'
 
+// The three workshop projects use an explicit set of additional spellings.
+// Issued papers and earlier weeks keep their own word and symbol rules.
+const projectReadings=new Map<string,Unit>()
+function projectUnits(base:string,aliases:string,factor=1) {
+  const known=convert.get(normalize(base))!
+  for(const alias of aliases.split('|')){
+    const key=normalize(alias)
+    if(projectReadings.has(key)||convert.has(key))throw new Error('Ambiguous project unit '+alias)
+    projectReadings.set(key,{...known,scale:known.scale*factor})
+  }
+}
+projectUnits('Hz','cycle/s|hertz|Hertz|cycles per second|cycle per second')
+projectUnits('W','kN·mm/s|kg·m²/s³|kN·mm·s⁻¹|kNmm/s')
+projectUnits('kW','kilowatt|kilowatts|kN·m/s|kN·m·s⁻¹|kNm/s')
+projectUnits('mW','N·mm/s|N·mm·s⁻¹|Nmm/s')
+projectUnits('K/W','ΔK/W|Δ°C/W|degC/W|ΔC/W|ΔK·W⁻¹|Δ°C·W⁻¹|kelvin per watt|kelvins per watt')
+projectUnits('K/kW','ΔK/kW|Δ°C/kW|degC/kW|ΔC/kW|K·kW⁻¹|°C·kW⁻¹|ΔK·kW⁻¹|Δ°C·kW⁻¹')
+// A temperature rise per watt is an interval and has no temperature offset.
+projectUnits('K/W','°F/W|Δ°F/W|degF/W|°F·W⁻¹|Δ°F·W⁻¹',5/9)
+projectUnits('K/kW','°F/kW|Δ°F/kW|°F·kW⁻¹|Δ°F·kW⁻¹',5/9)
+
+export function parseProjectQuantity(raw:string,unit:string):Parsed {
+  return readQuantity(raw,unit,undefined,projectReadings)
+}
+
 export function parseQuantity(raw: string, unit: string,context?: ReportingContext): Parsed {
+  return readQuantity(raw,unit,context)
+}
+function readQuantity(raw:string,unit:string,context?:ReportingContext,extra?:ReadonlyMap<string,Unit>):Parsed {
   const parts=quantityParts(raw,unit)
   if ('error' in parts) return parts
   const {given,suffix}=parts
@@ -511,7 +539,7 @@ export function parseQuantity(raw: string, unit: string,context?: ReportingConte
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
   if (!suffix) return { value: given }
   const key=normalize(suffix)
-  let from = reportedUnit(key,unit,context)
+  let from = reportedUnit(key,unit,context)??extra?.get(key)
   if(context==='length ratio'&&target.dimension==='ratio'&&from?.dimension==='length slope')
     from={...from,dimension:'ratio'}
   if(context==='revolutions'&&unit==='rev'&&/^(revolution|revolutions)$/i.test(key))

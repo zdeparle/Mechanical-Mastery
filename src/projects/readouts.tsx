@@ -1,6 +1,10 @@
 import { memo } from 'react'
 import { digits } from '../core/route'
+import { residualText } from './ghost'
 import type { Case, Metric, Table, Values } from './types'
+
+const reading = (m: Metric) =>
+  m.key === 'rms' || m.key === 'residual' ? residualText(m.value, m.digits) : digits(m.value, m.digits)
 
 export function settings(c: Case, v: Values) {
   return c.controls
@@ -18,12 +22,12 @@ export const Metrics = memo(function Metrics({ now, base }: { now: Metric[]; bas
           <div key={m.key}>
             <dt>{m.label}</dt>
             <dd>
-              {digits(m.value, m.digits)} <span className="mini">{m.unit}</span>
+              {reading(m)} <span className="mini">{m.unit}</span>
             </dd>
             {old && (
               <dd style={{ font: 'inherit', letterSpacing: 'inherit' }}>
                 <small>
-                  Baseline {digits(old.value, old.digits)} {m.unit}
+                  Baseline {reading(old)} {m.unit}
                 </small>
               </dd>
             )}

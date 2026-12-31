@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.705
+Line up the marks at
+both ends of the shaft.
+
+00:00:02.945 --> 00:00:06.936
+Apply torque slowly. The input mark
+moves ahead of the output mark.
+
+00:00:07.296 --> 00:00:10.099
+The coupling can tolerate
+just two degrees of lag.
+
+00:00:10.339 --> 00:00:15.430
+Start with a solid 20 mm shaft,
+1 m long, carrying 90 N·m.
+
+00:00:15.790 --> 00:00:18.534
+The shear modulus is 80 GPa.
+
+00:00:18.774 --> 00:00:22.375
+Could you cut the twist in half with
+the same length and mass of metal?
+
+00:00:24.808 --> 00:00:27.689
+Imagine a radius drawn
+on each end of the shaft.
+
+00:00:27.929 --> 00:00:33.186
+As the ends twist, material near the rim
+travels farther than material near the axis.
+
+00:00:33.546 --> 00:00:38.438
+In a uniform circular shaft the elastic
+shear stress grows linearly with radius.
+
+00:00:38.798 --> 00:00:42.619
+Here the outer surface
+reaches about 57 MPa.
+
+00:00:42.979 --> 00:00:47.109
+That clears our 65 MPa limit.
+What about the alignment?
+
+00:00:48.350 --> 00:00:50.804
+Each short length adds
+a little more rotation.
+
+00:00:51.044 --> 00:00:56.156
+First multiply torque by length. Divide
+by shear modulus, then by polar moment.
+
+00:00:56.516 --> 00:00:58.534
+That gives the twist in radians.
+
+00:00:58.774 --> 00:01:02.827
+Convert to degrees and we
+find 4.10° over one meter.
+
+00:01:03.187 --> 00:01:06.758
+The shaft meets the stress limit and
+misses the alignment requirement.
+
+00:01:07.850 --> 00:01:11.411
+Increase the outside diameter to 25 mm.
+
+00:01:11.651 --> 00:01:14.718
+The twist drops, but the
+solid shaft has grown heavier.
+
+00:01:14.958 --> 00:01:17.487
+Bore out the center to
+bring the mass back down.
+
+00:01:17.727 --> 00:01:20.290
+Circle area scales with diameter squared.
+
+00:01:20.530 --> 00:01:24.547
+What bore leaves exactly as much
+metal as the original cross section?
+
+00:01:26.975 --> 00:01:31.938
+Subtract 20 squared from 25
+squared. That leaves 225.
+
+00:01:32.298 --> 00:01:36.954
+The square root is 15 mm,
+or 60% of the outside diameter.
+
+00:01:37.314 --> 00:01:38.727
+The masses now match.
+
+00:01:38.967 --> 00:01:43.343
+Material farther out carries greater
+shear and acts through a longer lever arm.
+
+00:01:43.703 --> 00:01:47.982
+The polar moment counts each small
+patch of area times its radius squared.
+
+00:01:48.342 --> 00:01:50.372
+Our tube more than doubles that moment.
+
+00:01:51.350 --> 00:01:53.868
+Twist falls to 1.93°.
+
+00:01:54.108 --> 00:01:57.077
+The surface shear is about 34 MPa.
+
+00:01:57.317 --> 00:01:59.764
+Both checks pass for this uniform tube.
+
+00:02:00.004 --> 00:02:03.040
+Open the bore one more step
+and watch the index marks.
+
+00:02:03.280 --> 00:02:05.577
+The angular lag exceeds the limit again.
+
+00:02:05.817 --> 00:02:09.680
+If the coupling needs a keyway,
+where would you investigate local stress?
+
+00:02:10.180 --> 00:02:14.343
+Start at the root of the slot.
+The uniform round-shaft model ends there.

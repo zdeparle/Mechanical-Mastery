@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.787
+The simulation predicts more
+room as our slide warms up.
+
+00:00:04.027 --> 00:00:07.459
+A second set of simulated
+results says the gap closes.
+
+00:00:07.699 --> 00:00:11.780
+Both start with exactly the same
+dimensions at room temperature.
+
+00:00:12.140 --> 00:00:15.496
+Which assumption would you investigate
+before changing the drawing?
+
+00:00:17.933 --> 00:00:21.272
+At the starting temperature,
+the predicted change must be zero.
+
+00:00:21.632 --> 00:00:25.285
+Next give both materials the
+same expansion coefficient.
+
+00:00:25.525 --> 00:00:28.724
+Every length scales by the same
+fraction, including the gap.
+
+00:00:29.084 --> 00:00:33.829
+It starts at 0.26 mm and grows
+by less than a micrometer.
+
+00:00:34.189 --> 00:00:38.901
+The program passes that check.
+The simulated observations still disagree.
+
+00:00:40.017 --> 00:00:44.318
+Subtract each simulated observation
+from the corresponding prediction.
+
+00:00:44.678 --> 00:00:46.693
+That difference is the residual.
+
+00:00:46.933 --> 00:00:51.628
+At 60 degrees Celsius the observed
+gap shrank by 91 micrometers.
+
+00:00:51.988 --> 00:00:55.906
+Our prediction was +0.239 micrometers.
+
+00:00:56.266 --> 00:00:59.659
+Could a five micrometer error
+explain the discrepancy?
+
+00:01:02.100 --> 00:01:06.072
+The positive residual is more than
+eighteen times the allowed error.
+
+00:01:06.432 --> 00:01:09.331
+The common expansion rate
+fails this comparison.
+
+00:01:09.571 --> 00:01:12.588
+Let the printed material
+expand faster than the frame.
+
+00:01:12.828 --> 00:01:17.388
+Now even the largest residual is
+below two micrometers in magnitude.
+
+00:01:17.748 --> 00:01:21.022
+That shows consistency with
+these four simulated points.
+
+00:01:21.262 --> 00:01:24.092
+We still owe the design
+a test with real parts.
+
+00:01:24.332 --> 00:01:28.979
+We used 80 parts per million per kelvin
+for the print and 23 for its frame.
+
+00:01:30.100 --> 00:01:33.326
+Move from the reference fixture
+to a different production drawing.
+
+00:01:33.686 --> 00:01:38.674
+Allow for shrinkage, variation in printed
+width and uncertainty in expansion rate.
+
+00:01:39.034 --> 00:01:42.938
+Combine the largest tongue with the
+fastest growth and the smallest slot.
+
+00:01:43.298 --> 00:01:48.836
+At 55 degrees Celsius we keep
+about 0.116 mm of clearance.
+
+00:01:49.196 --> 00:01:52.505
+A slightly wider body would
+consume much of that margin.
+
+00:01:53.475 --> 00:01:56.822
+Now ask for operation
+at 70 degrees Celsius.
+
+00:01:57.062 --> 00:01:59.898
+The predicted minimum falls
+below our requirement.
+
+00:02:00.138 --> 00:02:03.402
+We’ve also gone beyond every
+comparison temperature.
+
+00:02:03.642 --> 00:02:07.422
+Set aside fresh parts and record
+the prediction before testing them.
+
+00:02:07.782 --> 00:02:10.274
+Which result would make
+you abandon this model?
+
+00:02:10.774 --> 00:02:15.532
+A repeatable result outside the combined
+bounds would demand investigation.
+
+00:02:15.892 --> 00:02:19.936
+Check the measuring setup and the
+material assumptions before tuning again.

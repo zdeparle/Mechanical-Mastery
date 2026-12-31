@@ -592,12 +592,12 @@ function report(input: Values, revised: boolean): Report {
     ],
     test: {
       question: revised
-        ? 'The second edge arrives while the first is still ringing. Which prediction accounts for that history?'
+        ? 'Which method predicts the return for any step spacing, even if the tool is still ringing?'
         : 'Which observation tells you the vibration frequency in the release test?',
       options: revised
         ? [
             'Subtract a delayed copy of the first response, keeping its phase.',
-            'Start the second edge from rest.',
+            'Assume the tool always starts the return from rest.',
             'Add both absolute peak heights at the last command.',
           ]
         : [

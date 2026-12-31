@@ -60,6 +60,7 @@ function SignIn(){
         <label className="row"><input type="radio" name="merge" checked={merge} onChange={()=>choose(true)}/>Copy guest work into my account</label>
         {merge&&<small>Copies notes, test history, settings and saved experiments. Anyone using this browser can still open the guest copy. For shared notes, the newer edit wins. Each submitted test counts once.</small>}
       </fieldset>}
+      {db.needsStorage&&<label className="row"><input type="checkbox" required/>I understand that opening an account can discard guest edits saved only in this tab.</label>}
       {mode==='register'&&<small>Work in an account syncs to private storage when online. <Link href="/about#privacy">How data is handled</Link></small>}
       <div className="actions"><button className="primary" type="submit" disabled={busy||!connected}>{busy?'Connecting…':headings[mode]} <ArrowRight size={17}/></button></div>
       {error&&<p role="alert">{error}</p>}
@@ -102,8 +103,8 @@ function SignedIn(){
   const close=()=>{if(busy)return;select('');password('');warn('');confirm(false)}
   if(!user)return null
   const pending=db.dirty
-  const canKeep=!connected||pending>0||!!issue||!!error
-  const syncState=syncing?'Syncing…':pending?pending+' local '+(pending===1?'change':'changes'):
+  const canKeep=!connected||pending>0||!!issue||!!error||db.needsStorage
+  const syncState=syncing?'Syncing…':db.needsStorage?'Check browser storage':pending?pending+' local '+(pending===1?'change':'changes'):
     !connected?'Offline':issue?'Sync incomplete':last?'Up to date':'Ready to sync'
   const perform=async(keep=false)=>{
     if(busy)return
@@ -111,7 +112,7 @@ function SignedIn(){
     try{
       if(action==='delete')await accounts.remove(pw)
       if(action==='rotate')await accounts.rotate(pw)
-      if(action==='logout')await accounts.leave(keep)
+      if(action==='logout')await accounts.leave(keep,forget)
       select('');password('');confirm(false)
       focusAccount()
     }catch(e){warn(e instanceof Error?e.message:'Couldn’t complete this request.')}
@@ -125,7 +126,8 @@ function SignedIn(){
       </div>
       {last>0&&<small>Last sync {new Date(last).toLocaleString()}</small>}
     </div>
-    <p>{connected?'Edits save here first. Before switching devices, choose Sync now here and wait for the update. Then sync on the other device to pick up where you left off.':
+    <p>{db.needsStorage?'Some changes could not be saved in this browser. Export your work before closing this tab.':
+      connected?'Edits save here first. Before switching devices, choose Sync now here and wait for the update. Then sync on the other device to pick up where you left off.':
       'Your work stays in this browser while you’re offline. If you’ve reconnected, choose Sync now to check your account and send any waiting changes.'}</p>
     <div className="actions"><button className="link" onClick={()=>select('logout')}>Sign out</button><button className="link" disabled={!connected} onClick={()=>select('rotate')}>Replace recovery key</button></div>
     <Fold title="Remove this account"><p><Link href="/settings#data">Export your work</Link> first if you want to keep a copy.</p>
@@ -138,13 +140,16 @@ function SignedIn(){
           <label className="row"><input type="checkbox" required checked={forget} onChange={e=>confirm(e.target.checked)}/>I understand this can’t be undone.</label>
         </>:action==='rotate'?<p>Your current recovery key will stop working. Other sessions will end. Save the new key before closing this tab.</p>:<>
           <p>{connected?'Sign out & clear syncs pending edits, removes your account copy from this browser and reopens the guest workspace.':'Reconnect to sync your edits and clear this browser’s account copy.'}</p>
-          {canKeep&&<p>On a device you trust, you can keep a local copy and switch to guest mode. Sign back in here to sync unsent changes. Avoid this option on a shared computer.</p>}
+          {db.needsStorage?<>
+            <p>Some edits are in this tab only. <Link href="/settings#data" onClick={close}>Export your work</Link> before leaving. Previously saved account data may stay on this device.</p>
+            <label className="row"><input type="checkbox" checked={forget} onChange={e=>confirm(e.target.checked)}/>I understand that leaving without syncing may discard unsaved edits.</label>
+          </>:canKeep&&<p>On a device you trust, you can keep a local copy and switch to guest mode. Sign back in here to sync unsent changes. Avoid this option on a shared computer.</p>}
         </>}
         {action!=='rotate'&&db.setAside>0&&<p>A local copy includes entries set aside for recovery. <Link href="/settings#data" onClick={close}>Download the recovery file</Link> before clearing this browser.</p>}
         {action!=='logout'&&<label className="field">Current password<input name="password" type="password" autoComplete="current-password" required maxLength={128} value={pw} onChange={e=>password(e.target.value)}/></label>}
         {error&&<p role="alert">{error}</p>}
         <div className="actions"><button className="primary" type="submit" disabled={busy||action==='delete'&&!forget||!connected}>{busy?'Working…':action==='delete'?'Permanently delete':action==='rotate'?'Issue new key':'Sign out & clear'}</button>
-          {action==='logout'&&canKeep&&<button className="link" disabled={busy} type="button" onClick={()=>perform(true)}>Keep a local copy & leave</button>}
+          {action==='logout'&&canKeep&&<button className="link" disabled={busy||db.needsStorage&&!forget} type="button" onClick={()=>perform(true)}>{db.needsStorage?'Leave without syncing':'Keep a local copy & leave'}</button>}
           <button className="link" disabled={busy} type="button" onClick={close}>Cancel</button></div>
       </form>
     </Modal>}
@@ -152,6 +157,7 @@ function SignedIn(){
 }
 export function AccountPanel(){
   const state=useAccount()
+  const db=useVault()
   const [open,show]=useState(location.pathname==='/account')
   const {user,mode,status,issue,recovery}=state
   useEffect(()=>{void accounts.discover()},[])
@@ -159,7 +165,8 @@ export function AccountPanel(){
     <h2 id="account-heading" tabIndex={-1}>{user?'Your account':'Guest workspace'}</h2>
     {mode==='local'&&<div className="inkline"><strong>Local development</strong><p>This server uses a local test database. Accounts here are separate from Vercel.</p></div>}
     {mode==='private'&&location.host.includes('-git-')&&<p className="caption">Preview workspace · The public site keeps a separate account database.</p>}
-    {!user&&<p>Guest work stays in this browser. You can start a lesson immediately or bring in progress from an export.</p>}
+    {!user&&<p>{db.needsStorage?'Some guest edits are in this tab only. Export your work before opening an account or closing this tab.':
+      'Guest work stays in this browser. You can start a lesson immediately or bring in progress from an export.'}</p>}
     {status&&<p role="status">{status}</p>}
     {!state.connected&&!user&&<p role="status">Your browser reports that you’re offline. If you’ve reconnected, check again to create or reopen an account.</p>}
     {issue&&state.connected&&<p role="alert">{issue}</p>}

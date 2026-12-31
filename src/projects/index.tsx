@@ -23,7 +23,7 @@ import { portfolio, workspace } from './portfolio'
 import { DraftNotice, reason, UnavailableReviews } from './availability'
 import { pointAt, visitRoute } from './timeline'
 import { directionCheck, originalResponses } from './feedback'
-import { parseQuantity } from '../bank/units'
+import { parseProjectQuantity } from '../bank/units'
 import type { Comparison } from './evidence'
 import {
   address,
@@ -149,7 +149,7 @@ function Statement({
   const [issue, show] = useState('')
   const field = useRef<HTMLInputElement>(null)
   const { test } = report
-  const numeric = useMemo(() => parseQuantity(draft.numeric, test.unit), [draft.numeric, test.unit])
+  const numeric = useMemo(() => parseProjectQuantity(draft.numeric, test.unit), [draft.numeric, test.unit])
   const evidence = useMemo(
     () =>
       comparison ? (

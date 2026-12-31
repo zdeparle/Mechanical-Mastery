@@ -1,7 +1,7 @@
 import {useId} from 'react'
-import type {EntryIssue} from '../core/entryReview'
-import {inspectFields} from '../bank/grade'
-import {simulate,answerText,parseQuantity} from '../bank'
+import {entryDraftLimit,lengthIssue,type EntryIssue} from '../core/entryReview'
+import {selectedSetting} from '../bank/grade'
+import {simulate,answerText} from '../bank'
 import type {Item,Answer,Field,Figure} from '../bank'
 import type {Attempt} from '../core/study'
 import {readable,Link} from '../core/route'
@@ -44,17 +44,20 @@ export function EvidenceFigure({figure:f,after=false}:{figure?:Figure,after?:boo
   </figure>
 }
 function Tolerance({field:f,id}:{field:Field,id:string}){
+  if((f.unit==='bolts'||f.unit==='counts')&&f.rel===0&&f.abs===0)
+    return <small id={id}>Enter a whole number of {f.unit==='bolts'?'bolts':'encoder counts'}.</small>
   if(f.boundary==='exact-v1')return <small id={id}>Give the exact result. For a repeating unit conversion, keep at least 12 significant digits.</small>
   if(f.boundary)return <small id={id}>Estimate the {f.boundary==='minimum-v1'?'minimum':'maximum'} within ±{readable(f.rel*100,5)}%. This allowance applies only to the calculation.</small>
   return <small id={id}>Tolerance ±{f.abs} {f.unit}{f.rel?' or '+readable(f.rel*100,5)+'%, whichever is larger':''}</small>
 }
 function Quantity({field:f,value,set,label,problem,station}:{field:Field,value:string,set:(s:string)=>void,label?:string,problem?:string,station?:{x:number,note:string}}){
+  problem=lengthIssue(value)??problem
   const id=useId(),note=station?.note??id+'-tolerance',error=problem?id+'-error':undefined
   const name=(label??f.label)+(f.unit?' ('+f.unit+')':'')
   return <div className="field">
     <label htmlFor={id}>{station?<><span aria-hidden="true">{station.x}</span><span className="sr">{name}</span></>:name}</label>
     {problem&&<small className="oxide" role="alert" id={error}>{problem}</small>}
-    <input id={id} aria-invalid={error?true:undefined} aria-describedby={error?error+' '+note:note} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={value} onChange={e=>set(e.currentTarget.value)} placeholder={station?'Value':f.unit?'Value or value with unit':'Enter a value'}/>
+    <input id={id} aria-invalid={error?true:undefined} aria-describedby={error?error+' '+note:note} maxLength={entryDraftLimit} type="text" autoCapitalize="off" spellCheck={false} value={value} onChange={e=>set(e.currentTarget.value)} placeholder={station?'Value':f.unit?'Value or value with unit':'Enter a value'}/>
     {!station&&<Tolerance field={f} id={note}/>}
   </div>
 }
@@ -77,30 +80,30 @@ export function Fields({item:m,value,set,issues=[]}:{item:Item,value:Answer,set:
   </fieldset>
   if(m.kind==='design'){
     const current=list.length?list:m.controls.map(c=>String(c.initial))
-    const invalid=inspectFields(m,current)
-    const values=invalid.length?[]:simulate(m,current)
+    const values=simulate(m,current)
     return <div className="stack">
       {m.controls.map((c,i)=>{
-        const n=parseQuantity(current[i]??'',c.unit)
-        const active=!invalid.includes(i)&&'value' in n?n.value:undefined
+        const active=selectedSetting(m,i,current[i]??'')
+        const warning=lengthIssue(current[i])??issue(i)
         const change=(value:string)=>set(current.map((s,j)=>i===j?value:s))
         const id=group+'-design-'+i
         return <div className="stack-tight" key={i}>
           <div className="design-entry">
             <Slider label={c.label} value={active??c.initial} min={c.min} max={c.max} step={c.step} unit={c.unit} hideValue set={v=>change(String(v))}/>
-            <input type="text" aria-label={c.label+' value'} aria-describedby={id} autoCapitalize="off" spellCheck={false} maxLength={100}
+            <input type="text" aria-label={c.label+' value'} aria-describedby={id} autoCapitalize="off" spellCheck={false} maxLength={entryDraftLimit}
               value={current[i]??''} onFocus={e=>e.target.select()} onChange={e=>change(e.currentTarget.value)}
               aria-invalid={active===undefined?true:undefined}/>
           </div>
           <div id={id} className="stack-tight">
             <small>{active!==undefined&&<strong>{readable(active,8)} {c.unit} · </strong>}Range {c.min}–{c.max} {c.unit} in steps of {c.step} {c.unit}</small>
-            {active===undefined&&<small className="oxide" role={issue(i)?'alert':undefined}>{issue(i)??'Check the value and units.'} The slider shows its starting position. Your entry is saved. Edit it or move the slider.</small>}
+            {m.grid==='whole-v1'&&c.unit!=='%'&&<small>For a repeating unit conversion, keep at least 12 significant digits.</small>}
+            {active===undefined&&<small className="oxide" role={warning?'alert':undefined}>{warning??'Check the value and units.'} The slider shows its starting position. Your entry is saved. Edit it or move the slider.</small>}
           </div>
         </div>
       })}
-      <div className="sheet stack-tight">
+      <div className="sheet stack-tight" role="region" aria-label="Simulated readings">
         <span className="mini">Simulated readings</span>
-        <dl className="ledger">{values.map((m,i)=><div key={i}><dt>{m.label}</dt><dd>{readable(m.value,6)} {m.unit}</dd></div>)}</dl>
+        <dl className="ledger" aria-live="polite" aria-atomic="true">{values.map((m,i)=><div key={i}><dt>{m.label}</dt><dd>{readable(m.value,6)} {m.unit}</dd></div>)}</dl>
         {!values.length&&<p>Check your setting against the allowed increments.</p>}
       </div>
       {!list.length&&<>

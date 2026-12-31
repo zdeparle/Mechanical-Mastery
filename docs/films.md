@@ -117,3 +117,11 @@ On 31 December each current file passed a full download digest check and a parti
 ## Attribution and limits
 
 The project scripts, worked examples and descriptions are original. Their scientific references travel with each lesson. The voice uses [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) under Apache 2.0, with the [af_heart voice](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) and local sherpa-onnx synthesis. Model weights and speech runtime binaries are separate workstation dependencies. The source contains original procedural machine sounds and no music. Caption planning follows [W3C guidance on captions](https://www.w3.org/WAI/media/av/captions/). Questions interrupt a demonstration to invite a prediction or calculation. They never establish proficiency or create a graded attempt.
+
+## Keeping a saved excerpt through an edit
+
+A learner may save the few seconds just before a question. Changing the length of an earlier scene can move a different question into that interval. A saved excerpt keeps its recording version and both time marks. On opening it, the player checks the range against that recording and offers the earlier question, transcript, captions and decision record. A separate link opens the current lesson.
+
+Before publishing an edit, retain the outgoing MP4 at its existing release address. Save the outgoing cue sheet in `src/course/recordings` and its caption file in `public/recordings`, using the complete versioned asset stem for both. Add the cue sheet to the [explicit list](../src/views/filmHistory.ts). The first such list covers all 48 original workshop recordings. Excerpts load on request. A missing or invalid recording cannot silently open a different cut.
+
+Run the [metadata tests](../tests/companion/filmHistory.test.ts) and [saved-clip journeys](../tests/browser/saved-clips.spec.ts). They simulate a later edit, check the old prompt after returning from the lab and check caption selection and recovery from a failed video request. Also play a real earlier link when changing the published cut.

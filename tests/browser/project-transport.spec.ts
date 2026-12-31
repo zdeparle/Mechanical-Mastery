@@ -40,6 +40,25 @@ for (const id of ['rover', 'ghost', 'cooling']) {
   )
 }
 
+test('a borderline fit discloses which side of the printed error limit the tool reaches', async ({ page: p }) => {
+  await p.setViewportSize({ width: 360, height: 800 })
+  await p.goto('/projects/ghost')
+  const enter = async (name: string, value: string) => {
+    const box = p.getByRole('textbox', { name: name + ' value', exact: true })
+    await box.fill(value)
+    await box.press('Enter')
+  }
+  await enter('Fit natural frequency', '100.5')
+  await enter('Fit damping ratio', '1.91')
+  const fit = p.locator('p').filter({ hasText: 'Current fit error is' })
+  await expect(fit).toContainText('just over 0.008 mm RMS')
+  await enter('Fit damping ratio', '1.9101')
+  await expect(fit).toContainText('just under 0.008 mm RMS')
+  await p.reload()
+  await expect(fit).toContainText('just under 0.008 mm RMS')
+  expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+})
+
 test('returning from the changed brief starts a clean, paused replay', async ({ page: p }) => {
   await p.goto('/projects/ghost')
   const form = p.locator('form')

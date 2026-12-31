@@ -24,7 +24,7 @@ export default [
       'Expand the tongue. 39.950 × (1 + 80 × 10⁻⁶ × 35) = 40.061860 mm. Subtract it from the hot opening.'
     ],
     result:'The free gap is about −0.00464 mm. The tight pair predicts roughly 4.64 µm of interference even though it cleared at room temperature.',
-    check:'The tongue grows 0.11186 mm while the slot grows about 0.03222 mm. Their difference consumes 0.07964 mm. The 0.075 mm starting gap closes near 52.96 °C. Try 52 and 53 °C.'
+    check:'The tongue grows 0.11186 mm while the slot grows about 0.03222 mm. Their difference consumes 0.07964 mm. The 0.075 mm starting gap closes near 52.96 °C. Enter this example’s two widths and both bounds. Compare Tightest gap at 52 and 53 °C with the replay at 100%.'
   },
   finish:{prompt:'A different pair starts with 0.160 mm total gap. The opening grows 0.035 mm while the insert grows 0.092 mm. What total gap remains?',unit:'mm',answer:.103,tolerance:.0005,hint:'Growth of the opening adds space. Growth of the insert uses it.',solution:'0.160 + 0.035 − 0.092 = 0.103 mm of total clearance.'},
   setup:d('The fit is inspected at 20 °C and used at 5 °C. Both linear expansion coefficients stay positive. How should the dimensions be updated?','Use −15 K for both parts, then subtract their new widths.','Use +15 K for both parts because the coefficients are positive.','The coefficients describe change per kelvin of warming. Cooling gives a negative change in length. With unequal coefficients the cold clearance can differ from the warm one.','Write service temperature minus inspection temperature before using either coefficient.'),
@@ -41,7 +41,7 @@ export default [
   explain:[
     'Start from the distance between frame datums. Each strip projects into that space. Subtract both strip thicknesses and the carriage width. Two physical strips mean two contributions, even when both carry the same drawing callout.',
     'For a guaranteed size limit, combine the extremes that shrink the gap together. Statistical cancellation would require evidence about the manufacturing process and an accepted probability of an out-of-limit assembly.',
-    'With independent standard uncertainties u₁ and u₂, the standard uncertainty of a difference is √(u₁² + u₂²). A standard uncertainty describes spread. Here the drawing gives hard bounds, so both limits can be reached together.',
+    'For independent measurements with standard uncertainties u₁ and u₂, the standard uncertainty of their difference is √(u₁² + u₂²). That describes spread. The drawing gives hard limits. No constraint rules out the worst combination, so allow all the adverse extremes at once.',
     'A known high gauge bias shifts a reading downward when corrected. The residual error bound surrounds that corrected value. In this exercise the whole interval must fit inside the acceptance limits before a gauge-based pass.'
   ],
   reason:d('The corrected gauge interval sits completely outside the range allowed by the stack. Which action follows?','Recheck the datum, calibration and actual part sizes.','Average the centers of the two intervals and use that value.','No gap satisfies both descriptions. Averaging incompatible evidence conceals a violated assumption.','Is there any single clearance that belongs to both intervals?'),
@@ -52,7 +52,7 @@ export default [
     steps:[
       'Nominal gap = 52.00 − 6.00 − 6.00 − 39.77 = 0.230 mm.',
       'The stack can vary by 0.030 + 2 × 0.015 + 0.070 = 0.130 mm either way.',
-      'The permitted range is 0.100 to 0.360 mm. Its lower endpoint lies exactly on the inclusive limit.',
+      'These dimensions give a gap from 0.100 to 0.360 mm. Its lower endpoint lies exactly on the inclusive limit.',
       'Correct the indication. 0.115 − 0.005 = 0.110 mm. With residual error, this gauge supports 0.095 through 0.125 mm.'
     ],
     result:'The size stack fits within the stated limits if every part conforms. The gauge alone cannot confirm this particular slide at the lower boundary. A smaller error bound may separate the inspected interval from the limit.',
@@ -124,7 +124,7 @@ export default [
       'At 60 °C the tight gap is 39.98 × 1.00092 − 39.79045 × 1.00324 ≈ 0.097411 mm.'
     ],
     result:'The fixture check passes and the nominal assembly clears. The tightest allowed assembly falls about 2.59 µm short of the 0.10 mm minimum. The drawing cannot guarantee the gap.',
-    check:'The four readings allow about 68.44–93.61, 74.74–87.32, 76.83–85.22 and 77.25–83.54 µm/(m·K) respectively. Their overlap includes 78. At the initial 20 °C alone, every coefficient predicts the same starting gap and none can be ruled out.'
+    check:'The four readings allow about 68.44–93.61, 74.74–87.32, 76.83–85.22 and 77.25–83.54 µm/(m·K) respectively. Their overlap includes 78. Keep the unrounded bounds for decisions. For example, 77.25 is just outside the overlap. Rounding inward to three decimal places gives 77.253–83.543 µm/(m·K). At 20 °C alone, every coefficient predicts the same starting gap.'
   },
   finish:{prompt:'At a held-out temperature a model predicts a gap change of −0.083 mm. The comparison reading is −0.090 mm with a ±0.005 mm bound. Give the signed residual, prediction minus observation.',unit:'mm',answer:.007,tolerance:.0001,hint:'Subtract the whole negative observation. A positive answer means the model left too much room.',solution:'−0.083 − (−0.090) = +0.007 mm. Its magnitude would exceed a ±0.005 mm bound.'},
   setup:d('The new service limit is 75 °C and the existing comparison data stop at 60 °C. What release check addresses the new risk directly?','Predict the tight clearance first, then hot-soak a separate tight pair to 75 °C and measure gap and running force.','Refit the model to the same 60 °C endpoint until its residual is exactly zero.','An extrapolation needs evidence in the new range. A hot test can reveal warping or changing material behavior missing from a linear coefficient.','Which test would expose a change that begins at 65 °C?'),

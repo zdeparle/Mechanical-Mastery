@@ -1,0 +1,258 @@
+{
+  "id": "03-01",
+  "title": "What pulls the instrument?",
+  "version": "f6f0b7531460fbe9",
+  "asset": "03-01-f6f0b7531460fbe9.mp4",
+  "duration": 135.625,
+  "poster": "/films/03-01.webp",
+  "captions": "/films/03-01.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "One cable, two bodies",
+      "description": "A taut cable pulls a loaded sled upward and to the right. The sled slides right on a level floor. A two-kilogram instrument sits in a rigid mount on its deck."
+    },
+    {
+      "time": 17.292,
+      "title": "An inventory across the boundary",
+      "description": "A free-body diagram encloses both sled and instrument. External forces come from the cable, Earth and floor. The two opposing mount forces act inside this boundary."
+    },
+    {
+      "time": 40.458,
+      "title": "The cable’s contribution",
+      "description": "Right and up count as positive. At 30° above horizontal, a 30 N tension supplies about 25.98 N forward and 15 N upward. The floor supplies 102.72 N upward and 8 N backward."
+    },
+    {
+      "time": 56.583,
+      "title": "Share an acceleration",
+      "description": "About 18 N accelerates the combined 12 kg assembly at about 1.50 m/s². The rigid mount constrains the instrument to have the same horizontal acceleration."
+    },
+    {
+      "time": 78.792,
+      "title": "A force appears on the cut",
+      "description": "The instrument diagram includes the mount and weight. On the instrument the mount pushes about 3 N right and 19.62 N up. On the sled the contact components reverse."
+    },
+    {
+      "time": 107.542,
+      "title": "The cable goes slack",
+      "description": "With zero cable tension the sled still slides to the right. The prescribed resistance slows it. The mount now exerts about 1.33 N to the left on the instrument."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.624,
+      "text": "Follow the cable to the eye on the sled."
+    },
+    {
+      "start": 2.864,
+      "end": 5.63,
+      "text": "It ends well short of the instrument on top."
+    },
+    {
+      "start": 5.87,
+      "end": 8.838,
+      "text": "Pull the sled harder and the instrument speeds up with it."
+    },
+    {
+      "start": 9.198,
+      "end": 11.781,
+      "text": "Imagine cutting around the instrument alone."
+    },
+    {
+      "start": 12.021,
+      "end": 15.237,
+      "text": "Which contact gives it the horizontal force it needs?"
+    },
+    {
+      "start": 17.642,
+      "end": 20.799,
+      "text": "First draw a larger boundary around the whole assembly."
+    },
+    {
+      "start": 21.039,
+      "end": 25.282,
+      "text": "Make a free-body diagram by keeping each force that crosses the boundary."
+    },
+    {
+      "start": 25.642,
+      "end": 28.649,
+      "text": "Earth pulls down. The cable pulls forward and up."
+    },
+    {
+      "start": 28.889,
+      "end": 31.2,
+      "text": "The floor pushes up and resists sliding."
+    },
+    {
+      "start": 31.44,
+      "end": 35.557,
+      "text": "The mount pushes on the instrument. The instrument pushes back on the sled."
+    },
+    {
+      "start": 35.917,
+      "end": 39.713,
+      "text": "Both forces act inside our boundary, so they cancel in this sum."
+    },
+    {
+      "start": 40.808,
+      "end": 43.718,
+      "text": "The 30 N pull slopes up at 30°."
+    },
+    {
+      "start": 43.958,
+      "end": 46.591,
+      "text": "Its sine component lifts with 15 N."
+    },
+    {
+      "start": 46.831,
+      "end": 48.986,
+      "text": "That much of the weight comes off the floor."
+    },
+    {
+      "start": 49.226,
+      "end": 52.047,
+      "text": "Cosine gives nearly 26 N forward."
+    },
+    {
+      "start": 52.287,
+      "end": 55.812,
+      "text": "Take away 8 N for the prescribed floor resistance."
+    },
+    {
+      "start": 56.933,
+      "end": 61.532,
+      "text": "Net force equals the mass inside the boundary times its acceleration."
+    },
+    {
+      "start": 61.892,
+      "end": 66.067,
+      "text": "Divide about 18 N by the loaded mass of 12 kg."
+    },
+    {
+      "start": 66.427,
+      "end": 69.976,
+      "text": "That’s about 1.5 m/s² to the right."
+    },
+    {
+      "start": 70.336,
+      "end": 72.542,
+      "text": "The mount holds both bodies together."
+    },
+    {
+      "start": 72.782,
+      "end": 76.708,
+      "text": "What forward force would give just 2 kg that acceleration?"
+    },
+    {
+      "start": 79.142,
+      "end": 81.718,
+      "text": "The instrument needs about 3 N forward."
+    },
+    {
+      "start": 81.958,
+      "end": 85.759,
+      "text": "The mount supplies all of it. It also carries the instrument’s weight."
+    },
+    {
+      "start": 86.119,
+      "end": 88.705,
+      "text": "The cable never crosses this smaller boundary."
+    },
+    {
+      "start": 88.945,
+      "end": 92.466,
+      "text": "Now isolate the sled. The instrument pushes back and down."
+    },
+    {
+      "start": 92.826,
+      "end": 96.79,
+      "text": "These two opposite contact forces belong on different diagrams."
+    },
+    {
+      "start": 97.15,
+      "end": 103.673,
+      "text": "Add the two horizontal net forces. About 15 N plus 3 N recovers our 18 N."
+    },
+    {
+      "start": 104.033,
+      "end": 106.903,
+      "text": "That closes the force balance across both bodies."
+    },
+    {
+      "start": 107.892,
+      "end": 111.334,
+      "text": "Ease the tension away while the sled is still sliding to the right."
+    },
+    {
+      "start": 111.694,
+      "end": 113.913,
+      "text": "Watch the mount force pass through zero."
+    },
+    {
+      "start": 114.153,
+      "end": 118.01,
+      "text": "Drag slows the sled. The mount has to slow the instrument too."
+    },
+    {
+      "start": 118.37,
+      "end": 120.831,
+      "text": "Its horizontal force now points left."
+    },
+    {
+      "start": 121.071,
+      "end": 123.313,
+      "text": "Loosen the mount and the case might slip."
+    },
+    {
+      "start": 123.553,
+      "end": 126.293,
+      "text": "Which step in our calculation would you lose first?"
+    },
+    {
+      "start": 126.793,
+      "end": 131.007,
+      "text": "We could no longer give the instrument the same acceleration as the sled."
+    },
+    {
+      "start": 131.367,
+      "end": 134.871,
+      "text": "We’d need a separate account of the contact during sliding."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "03-01-predict-1",
+      "time": 16.672,
+      "resume": 17.292,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Draw the horizontal forces on the instrument alone. Where does each one enter its case?",
+      "preset": {
+        "boundary": 0,
+        "pull": 30,
+        "angle": 30,
+        "drag": 8,
+        "mass": 12
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "03-01-calculate-4",
+      "time": 78.172,
+      "resume": 78.792,
+      "fraction": 1,
+      "kind": "calculate",
+      "prompt": "Use the shared acceleration to find the force of the mount on the instrument. Then switch the boundary.",
+      "preset": {
+        "boundary": 0,
+        "pull": 30,
+        "angle": 30,
+        "drag": 8,
+        "mass": 12
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

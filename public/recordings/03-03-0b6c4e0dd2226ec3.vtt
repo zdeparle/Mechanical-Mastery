@@ -1,0 +1,126 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.390
+This brake has to bring a loaded sled
+to rest before the end of the track.
+
+00:00:04.750 --> 00:00:07.747
+We can give it twice as much
+room and turn the force down.
+
+00:00:08.107 --> 00:00:10.471
+The new stop will certainly feel gentler.
+
+00:00:10.711 --> 00:00:13.180
+Does that mean the brake
+will take in less energy?
+
+00:00:15.600 --> 00:00:18.604
+Begin at the entrance to
+the original braking zone.
+
+00:00:18.844 --> 00:00:22.345
+Kinetic energy is half the mass
+times the square of the speed.
+
+00:00:22.705 --> 00:00:26.853
+For 12 kg at 2 m/s that gives 24 joules.
+
+00:00:27.213 --> 00:00:30.292
+Once the sled stops,
+its kinetic energy is zero.
+
+00:00:30.532 --> 00:00:35.460
+Ignore wheel rotation, rebound and other
+losses. The brake receives the difference.
+
+00:00:36.558 --> 00:00:39.029
+Track the work of the
+braking force on the sled.
+
+00:00:39.269 --> 00:00:43.528
+The force is constant and points against
+the motion, so its work is negative.
+
+00:00:43.888 --> 00:00:48.303
+Over 0.80 m, how much
+force takes away 24 joules?
+
+00:00:48.803 --> 00:00:52.013
+Divide energy by stroke. We need 30 N.
+
+00:00:52.253 --> 00:00:55.868
+Double the stroke and half that
+force does exactly the same work.
+
+00:00:56.975 --> 00:00:59.354
+Power tells us how quickly energy moves.
+
+00:00:59.594 --> 00:01:03.482
+As the sled slows, it covers less
+ground in each tenth of a second.
+
+00:01:03.842 --> 00:01:08.124
+Multiply force by the instantaneous
+speed to get the absorption rate.
+
+00:01:08.484 --> 00:01:11.022
+It starts at 60 watts and falls to zero.
+
+00:01:11.262 --> 00:01:15.021
+Halfway through the stop by time,
+how much energy is still in the sled?
+
+00:01:17.433 --> 00:01:20.111
+Halve the speed and its
+square falls to a quarter.
+
+00:01:20.351 --> 00:01:23.599
+Just 6 joules remain.
+The brake already has 18.
+
+00:01:23.839 --> 00:01:25.858
+You can check the total a second way.
+
+00:01:26.098 --> 00:01:28.804
+Take the area between
+the power line and zero.
+
+00:01:29.044 --> 00:01:33.936
+The triangle averages 30 watts
+of absorption over 0.80 s.
+
+00:01:34.296 --> 00:01:37.845
+Watts times seconds brings
+us back to 24 joules.
+
+00:01:38.850 --> 00:01:42.003
+The longer stop buys a lower
+peak power requirement.
+
+00:01:42.243 --> 00:01:45.522
+Keep the original stroke and
+double the approach speed instead.
+
+00:01:45.882 --> 00:01:49.344
+Four times the energy calls for
+four times the braking force.
+
+00:01:49.704 --> 00:01:52.157
+That force acts at twice
+the starting speed.
+
+00:01:52.397 --> 00:01:54.236
+Peak power rises eightfold.
+
+00:01:54.476 --> 00:01:58.070
+For repeated stops, track the rate
+at which the brake can shed heat.
+
+00:01:58.430 --> 00:02:03.691
+If each 96 J stop repeats every
+12 s, that’s 8 W on average.
+
+00:02:04.051 --> 00:02:07.289
+The brake still has to handle
+the brief peak on every arrival.

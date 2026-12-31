@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.405
+Leave the carriage parked.
+Move the cut through the rail.
+
+00:00:03.645 --> 00:00:06.768
+We’re asking what the metal has
+to transmit across this line.
+
+00:00:07.128 --> 00:00:08.679
+Stop just before the wheel.
+
+00:00:08.919 --> 00:00:12.590
+Imagine taking the next step,
+across the point where the load acts.
+
+00:00:12.950 --> 00:00:16.858
+Which reading would you expect to jump,
+the shear force or the bending moment?
+
+00:00:19.267 --> 00:00:22.641
+Treat the rail as weightless,
+supported by a pin and a roller.
+
+00:00:23.001 --> 00:00:25.856
+Each carries half of
+the centered 100 N load.
+
+00:00:26.096 --> 00:00:28.308
+Isolate the piece to the left of the cut.
+
+00:00:28.548 --> 00:00:33.766
+The pin pushes up with 50 N.
+The cut face has to push down with 50 N.
+
+00:00:34.126 --> 00:00:36.807
+On this face,
+call downward shear positive.
+
+00:00:37.808 --> 00:00:39.781
+Take moments about the cut itself.
+
+00:00:40.021 --> 00:00:42.973
+The shear force at the cut
+has no arm about that point.
+
+00:00:43.213 --> 00:00:47.829
+The pin force turns the piece clockwise.
+The exposed face must oppose that turn.
+
+00:00:48.189 --> 00:00:53.262
+At 0.49 m the moment is 50 times 0.49.
+
+00:00:53.622 --> 00:00:57.213
+That’s 24.5 N·m, counterclockwise.
+
+00:00:57.573 --> 00:00:59.584
+There’s a useful check on units here.
+
+00:00:59.824 --> 00:01:02.959
+The slope of moment against
+position has units of force.
+
+00:01:03.199 --> 00:01:07.183
+In a region with constant shear the
+moment graph must be a straight line.
+
+00:01:08.308 --> 00:01:12.031
+Cross the wheel. Its whole downward
+force joins the left piece.
+
+00:01:12.391 --> 00:01:16.067
+Shear falls from positive
+50 to negative 50 N.
+
+00:01:16.427 --> 00:01:20.380
+Exactly at the wheel this display takes
+the value immediately to the right.
+
+00:01:20.740 --> 00:01:23.863
+The new force starts with
+zero lever arm about the cut.
+
+00:01:24.103 --> 00:01:27.503
+So the moment stays continuous at 25 N·m.
+
+00:01:27.863 --> 00:01:30.883
+Its slope changes sign.
+That’s where the peak occurs.
+
+00:01:31.892 --> 00:01:34.173
+Roll the carriage toward
+the right support.
+
+00:01:34.413 --> 00:01:37.238
+The left pin now carries only 15 N.
+
+00:01:37.478 --> 00:01:40.280
+The wheel sits at 0.85 m.
+
+00:01:40.520 --> 00:01:44.061
+Use the free body on the left
+to predict the new peak moment.
+
+00:01:46.350 --> 00:01:50.240
+Multiply 15 N by 0.85 m.
+
+00:01:50.480 --> 00:01:54.478
+The peak is 12.75 N·m,
+right under the wheel.
+
+00:01:54.838 --> 00:01:59.091
+The load stayed the same. Its position
+changed the demand on the metal.
+
+00:01:59.451 --> 00:02:02.673
+A real wheel spreads pressure
+over a small contact patch.
+
+00:02:02.913 --> 00:02:05.819
+How would that change the
+vertical step in the shear graph?
+
+00:02:06.319 --> 00:02:10.363
+A finite pressure would spread the
+drop across the width of the contact.
+
+00:02:10.723 --> 00:02:14.480
+Integrating that pressure over the
+footprint still gives the wheel load.

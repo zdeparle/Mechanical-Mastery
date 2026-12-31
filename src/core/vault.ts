@@ -1,11 +1,12 @@
 import {clearLocalFiles} from './localFiles'
 import {useCallback,useSyncExternalStore} from 'react'
 import type {Dispatch,SetStateAction} from 'react'
-import {handInRecord,newer,transferable,validKey} from './records'
+import {handInRecord,isReport,newer,transferable,validKey} from './records'
 import {decodeJournal,hold,incoming,isHeld,rescueCopy,storedRow,type Held} from './localRecords'
 import type {Entry,Archive} from './records'
 
 const namespace='mechanical-mastery-v2', fallback='mm2:journal:', scopeKey='mm2:scope'
+const missingCopy='Autosave failed. Some work is in this tab only. Export your progress before leaving the page.'
 const clock=()=>Date.now()
 // Only a server reply can settle a hand-in in an account. An earlier
 // timestamp on a phone or in an export does not undo that receipt.
@@ -70,6 +71,8 @@ export class Vault{
   sheetSnapshot=()=>this.sheetVersion
   private resetIndex(){
     clearLocalFiles()
+    this.unsaved.clear()
+    if(this.problem===missingCopy)this.problem=''
     this.records.clear();this.pending.clear();this.held.clear();this.localEdits.clear()
     this.evidenceVersion++;this.sheetVersion++
   }
@@ -77,6 +80,10 @@ export class Vault{
   private channel?:BroadcastChannel
   private start?:Promise<void>
   private pending=new Set<string>()
+  // A record is recoverable after either the journal write or the database
+  // commit. This set tracks failures of both, separately from account sync.
+  private unsaved=new Set<string>()
+  get needsStorage(){return this.unsaved.size>0}
   private writes=new Set<Promise<void>>()
   private id=uid()
   scope='guest'
@@ -216,6 +223,18 @@ export class Vault{
     if(pending)this.pending.add(e.key);else this.pending.delete(e.key)
     return true
   }
+  private durability(scope:string,e:Entry,saved:boolean){
+    if(this.scope!==scope||this.records.get(e.key)?.rev!==e.rev)return
+    if(saved){
+      if(!this.unsaved.delete(e.key)||this.unsaved.size)return
+      if(this.problem===missingCopy)this.problem=''
+    }else{
+      this.unsaved.add(e.key)
+      if(this.problem===missingCopy)return
+      this.problem=missingCopy
+    }
+    this.notify()
+  }
   private persist(e:Entry,pending:boolean,authoritative=false,broadcast=true){
     const scope=this.scope
     const row={path:scope+'/'+e.key,record:e,pending,authoritative}
@@ -232,9 +251,10 @@ export class Vault{
       }
     }
     const saved=protectedOld&&storage.set(journal,backup)
+    if(saved)this.durability(scope,e,true)
     if(broadcast)this.channel?.postMessage({id:this.id,scope,record:e,pending,authoritative})
     if(!this.db){
-      if(!saved)this.problem='Your browser has no storage space left. Export your work now.'
+      if(!saved)this.durability(scope,e,false)
       return
     }
     const db=this.db
@@ -259,6 +279,7 @@ export class Vault{
       }
       tx.oncomplete=()=>{
         if(saved&&storage.get(journal)===backup)storage.remove(journal)
+        if(!saved)this.durability(scope,e,true)
         if(kept&&scope===this.scope){
           this.held.delete('database:'+row.path)
           this.retain(kept)
@@ -268,11 +289,18 @@ export class Vault{
       }
       tx.onabort=tx.onerror=()=>reject(tx.error)
     }).catch(()=>{
-      if(!saved){this.problem='Autosave failed. Export your progress before leaving the page.';this.notify()}
+      if(!saved)this.durability(scope,e,false)
     })
     this.writes.add(write);void write.finally(()=>this.writes.delete(write))
   }
   async flush(){await Promise.all([...this.writes])}
+  async retryStorage(){
+    for(const key of this.unsaved){
+      const e=this.records.get(key)
+      if(e)this.persist(e,this.pending.has(key),settledHandIn(this.scope,key,this.pending.has(key)),false)
+    }
+    await this.flush()
+  }
   put<T>(key:string,value:T){
     if(!validKey(key))throw Error('Invalid workshop record.')
     const prev=this.records.get(key)
@@ -289,11 +317,46 @@ export class Vault{
     if(pending)this.onDirty?.()
     return true
   }
-  merge(entries:Entry[],server=false){
+  /** Bound the in-flight journal during a large restore. A page can be
+   * retried safely after interruption because each record keeps its revision. */
+  async restore(entries:Entry[]){
+    const scope=this.scope
+    // Earlier exports can place an expired draft before its submission.
+    // Install original reports before timers can observe a partial restore.
+    const reports=entries.filter(isReport)
+    entries=[...reports,...entries.filter(e=>!isReport(e))]
+    let count=0
+    for(let i=0;i<entries.length;){
+      const first=i
+      let bytes=0
+      // Wait for all receipts to commit before attempting any drafts.
+      // A failed receipt and a successful draft in the same batch would
+      // otherwise permit an automatic regrade after a restart.
+      const end=Math.min(first+128,first<reports.length?reports.length:entries.length)
+      while(i<end&&bytes<800000)bytes+=JSON.stringify(entries[i++]).length
+      const page=entries.slice(first,i)
+      count+=this.merge(page,false,true)
+      await this.flush()
+      if(scope!==this.scope||page.some(e=>this.unsaved.has(e.key)))throw Error('Restore interrupted.')
+    }
+    return count
+  }
+  merge(entries:Entry[],server=false,repair=false){
     let count=0
     const pending=!server&&this.scope!=='guest'
     for(const e of entries){
-      if(!transferable(e)||!this.accept(e,pending,server))continue
+      if(!transferable(e))continue
+      if(!this.accept(e,pending,server)){
+        if(!repair)continue
+        // A second import may repeat an edit that survived only in memory.
+        // Retry the local value without changing the winning revision.
+        const current=this.unsaved.has(e.key)&&this.records.get(e.key)
+        if(!current||current.rev!==e.rev)continue
+        const waiting=this.pending.has(e.key)
+        this.persist(current,waiting,settledHandIn(this.scope,e.key,waiting),false)
+        count++
+        continue
+      }
       this.persist(e,pending,server);count++
     }
     if(count){this.notify();if(pending)this.onDirty?.()}

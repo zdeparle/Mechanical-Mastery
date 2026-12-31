@@ -9,7 +9,7 @@ export default [
  investigate:'Set a 12 mm pitch radius, 180 rpm initial speed, −600 rpm/s ramp and 0.40 s duration. Scrub slowly past 75% of the move. Compare the sign of belt velocity with the sign of belt position.',
  explain:[
   'Count positive shaft turns in the direction that moves the head right. A full turn feeds one circumference of belt. An angle of one radian feeds one pitch radius. That is why x = rθ needs radians.',
-  'The signed belt velocity is rω. A marked tooth also accelerates toward the axle at rω². On a straight guide the head can travel steadily while that tooth continually changes direction.',
+  'The belt moves at rω along the straight guide. A tooth on the pulley has tangential acceleration rα and inward acceleration rω². Even at steady speed the tooth keeps changing direction while the head continues straight.',
   'The signed area under angular velocity gives net angle. To find the total distance traveled, split a reversing ramp at zero speed and add the magnitudes of the two areas.',
  ],
  reason:d('Why can the position be positive while the velocity is negative?','Earlier rightward travel still exceeds the return travel.','The controller must have switched the sign of the position channel.','At 0.40 s on the specified 12 mm pulley run, the nozzle is still 30.16 mm right of its start. Its negative velocity tells you that distance is shrinking.','Locate the head relative to the start before asking which way it points.'),
@@ -48,7 +48,7 @@ export default [
  reason:d('The rotor spins up twice as fast with a smaller pulley. Is that enough to prove the head accelerates faster?','No. Multiply angular acceleration by the new radius first.','Yes. The head gains speed at exactly the shaft’s angular rate.','Angular acceleration is measured in radians per second squared. The linear result needs a length.','Compare one radian of travel at each pitch radius.'),
  example:{
   brief:'A drive pulley with 15 mm pitch radius moves a 0.16 kg toolhead. Rotor inertia is 24 kg·mm². The motor supplies 0.11 N·m against 0.02 N·m drag for 15 ms from rest. Find head speed at release.',
-  estimate:'The head contributes an inertia comparable with the rotor. Ignoring either one could put the result well off target.',
+  estimate:'At a radius of 15 mm the head contributes tens of kg·mm² of inertia, much like the rotor. A calculation that leaves either out will overestimate the speed.',
   model:'Use constant positive net torque, fixed rotor inertia, negligible belt mass and no slip. Both rotor and head start at rest.',
   steps:[
    'Reflect the head to the shaft. Its contribution is 0.16 × 15² = 36 kg·mm². Add the rotor to obtain 60 kg·mm².',
@@ -118,8 +118,8 @@ export default [
   steps:[
    'The undamped rate is ωₙ = √(72,000/0.32) ≈ 474.34 rad/s. Multiply by √(1 − 0.035²) to get 474.05 rad/s. A half turn of phase takes π/474.05 ≈ 6.63 ms.',
    'The first swing retains a fraction a = exp(−0.035 × 474.34 × 0.00663) ≈ 0.896. Let u be the first fraction. Balance au = 1 − u, giving u = 1/(1 + a) ≈ 0.5275.',
-   'Check the corner in the rig at 6.63 ms. Equal parts leave a residual bound of 0.02086 mm, close to half the 0.40 mm step times (1 − a). Compensation cuts that bound to 0.000258 mm. Rounding the delay prevents a perfect cancellation.',
-   'For the 75 Hz test, read 0.29445 mm with Single command. The phase lag is φ = 2π × 75 × 0.00663 ≈ 3.1243 rad, nearly half a turn.',
+   'Check the corner in the rig at 6.63 ms. Equal parts leave a residual bound of 0.02086 mm, close to 0.20(1 − a) mm. Compensation cuts the bound to 0.000258 mm. The two amplitudes now match, but the free swing advances 474.051 × 0.00663 ≈ 3.14296 rad, just beyond π.',
+   'For the 75 Hz test, the unfiltered static deflection is 1.5/72,000 m, or 0.020833 mm. With frequency ratio r = 2π × 75/474.34 ≈ 0.99346, the dynamic denominator √[(1 − r²)² + (2ζr)²] is about 0.07075. Divide the static deflection by that factor, keeping the intermediate values unrounded, to check the 0.29445 mm reading for Single command. The drive phase lag over the delay is φ = 2π × 75 × 0.00663 ≈ 3.1243 rad.',
    'The two sine contributions have relative sizes u and 1 − u. Adding them as vectors at angle φ scales the single response by √(1 − 4u(1 − u) sin²(φ/2)). For u = 0.50 this gives 0.00864. For u ≈ 0.52749 it gives 0.05565.',
    'Multiply each factor by 0.29445 mm. Equal parts give 0.00254 mm steady amplitude. Compensation gives 0.01639 mm.',
    'Add the delay to the original command. Both versions take 86.63 ms.',

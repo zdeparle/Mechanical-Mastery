@@ -1,0 +1,238 @@
+{
+  "id": "11-02",
+  "title": "A quiet cooling fan",
+  "version": "99ec1572e7be96a1",
+  "asset": "11-02-99ec1572e7be96a1.mp4",
+  "duration": 140.875,
+  "poster": "/films/11-02.webp",
+  "captions": "/films/11-02.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "Leave the fan alone",
+      "description": "A 200 cm² bare case dissipates 20 W into air held at 25 °C. With the convection coefficient fixed at 20 W/(m²·K), the base settles at 75 °C."
+    },
+    {
+      "time": 20.75,
+      "title": "Why the tip matters",
+      "description": "Heat conducts from the base toward the tips and leaves the fins by convection along the way. Fin efficiency compares actual heat flow with a fin held everywhere at base temperature."
+    },
+    {
+      "time": 40.458,
+      "title": "Count the useful area",
+      "description": "The base has 200 cm² of exposed surface. At 80% efficiency, a physical fin area of 500 cm² contributes 400 cm² to the effective area. Together they give 0.060 m²."
+    },
+    {
+      "time": 69.792,
+      "title": "Temperature at steady power",
+      "description": "Restore 80% fin efficiency. The mean convection coefficient times the 0.060 m² effective area gives 1.20 W/K. A 20 W heat load needs a temperature difference of 16.67 K. The resulting base temperature is 41.67 °C."
+    },
+    {
+      "time": 96.167,
+      "title": "A smaller enclosure",
+      "description": "Only 250 cm² of fins fit on a revised case. Fin efficiency stays at 80%. The exposed base still covers 200 cm² and the heat load remains 20 W."
+    },
+    {
+      "time": 111.708,
+      "title": "Test the airflow assumption",
+      "description": "At 80% fin efficiency, the smaller array at h = 30 W/(m²·K) matches the larger one at h = 20. Both bases reach 41.67 °C. The final trial returns to the larger array at h = 20 but lowers fin efficiency to 40%. Its base reaches 50 °C."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 4.485,
+      "text": "Suppose the camera fan is already as loud as the sound crew will allow."
+    },
+    {
+      "start": 4.845,
+      "end": 7.32,
+      "text": "The bare case is dissipating 20 W."
+    },
+    {
+      "start": 7.56,
+      "end": 10.517,
+      "text": "Its base sits 50 K above the studio air."
+    },
+    {
+      "start": 10.757,
+      "end": 14.173,
+      "text": "We can add thin metal fins without changing the fan setting."
+    },
+    {
+      "start": 14.533,
+      "end": 18.735,
+      "text": "Will a square centimeter at a cool fin tip do as much as one at the base?"
+    },
+    {
+      "start": 21.1,
+      "end": 24.552,
+      "text": "Look along one fin. Heat travels outward through the metal."
+    },
+    {
+      "start": 24.912,
+      "end": 27.648,
+      "text": "Some leaves for the air before it reaches the tip."
+    },
+    {
+      "start": 27.888,
+      "end": 31.456,
+      "text": "The tip runs cooler, so the local temperature difference is smaller."
+    },
+    {
+      "start": 31.816,
+      "end": 34.992,
+      "text": "Imagine the whole fin held at the hotter base temperature."
+    },
+    {
+      "start": 35.352,
+      "end": 39.712,
+      "text": "Actual heat flow divided by that ideal flow is the fin efficiency."
+    },
+    {
+      "start": 40.808,
+      "end": 44.22,
+      "text": "Start with 200 cm² of exposed base."
+    },
+    {
+      "start": 44.58,
+      "end": 48.787,
+      "text": "Add 500 cm² of fins at 80% efficiency."
+    },
+    {
+      "start": 49.147,
+      "end": 53.233,
+      "text": "The fins count as 400 cm² at the base temperature."
+    },
+    {
+      "start": 53.593,
+      "end": 58.271,
+      "text": "That makes 600 cm² in total, or 0.060 m²."
+    },
+    {
+      "start": 58.631,
+      "end": 64.009,
+      "text": "At 40% efficiency those same fins count as just 200 square centimeters."
+    },
+    {
+      "start": 64.369,
+      "end": 69.043,
+      "text": "A cooler tip reduces the useful area even if all the metal stays in place."
+    },
+    {
+      "start": 70.142,
+      "end": 76.644,
+      "text": "Back at 80% efficiency, multiply 0.060 m² by the convection coefficient."
+    },
+    {
+      "start": 77.004,
+      "end": 79.775,
+      "text": "Here we use 20 W/(m²·K)."
+    },
+    {
+      "start": 80.015,
+      "end": 83.817,
+      "text": "That buys 1.20 W of cooling per kelvin above the air."
+    },
+    {
+      "start": 84.177,
+      "end": 90.396,
+      "text": "Divide 20 W by 1.20 W/K. The required rise is nearly 17 K."
+    },
+    {
+      "start": 90.756,
+      "end": 95.418,
+      "text": "With 25 °C air, the base reaches about 41.7 °C."
+    },
+    {
+      "start": 96.517,
+      "end": 99.72,
+      "text": "A smaller enclosure has room for half as much fin area."
+    },
+    {
+      "start": 99.96,
+      "end": 102.419,
+      "text": "Keep the same efficiency for this estimate."
+    },
+    {
+      "start": 102.659,
+      "end": 106.359,
+      "text": "What coefficient would recover the original cooling performance?"
+    },
+    {
+      "start": 106.859,
+      "end": 109.918,
+      "text": "Match the product of coefficient and effective area."
+    },
+    {
+      "start": 112.058,
+      "end": 115.548,
+      "text": "The smaller array needs 30 W/(m²·K)."
+    },
+    {
+      "start": 115.908,
+      "end": 117.806,
+      "text": "The two base temperatures agree."
+    },
+    {
+      "start": 118.046,
+      "end": 122.432,
+      "text": "That coefficient describes heat transfer. It doesn’t specify a fan speed."
+    },
+    {
+      "start": 122.792,
+      "end": 127.616,
+      "text": "Now halve the fin efficiency on the larger array. Check how much warmer the base gets."
+    },
+    {
+      "start": 127.976,
+      "end": 131.946,
+      "text": "What temperature and noise measurements would you make before choosing a fan?"
+    },
+    {
+      "start": 132.446,
+      "end": 135.775,
+      "text": "Compare base and inlet temperatures at equal power."
+    },
+    {
+      "start": 136.015,
+      "end": 140.135,
+      "text": "Record sound level from the same microphone position in both tests."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "11-02-predict-1",
+      "time": 20.13,
+      "resume": 20.75,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "How much cooling should you credit to fin area that stays cooler than the base?",
+      "preset": {
+        "h": 20,
+        "fins": 0,
+        "efficiency": 0.8,
+        "power": 20,
+        "ambient": 25
+      },
+      "camera": "diagram"
+    },
+    {
+      "id": "11-02-design-5",
+      "time": 111.088,
+      "resume": 111.708,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "With 250 cm² of fins, restore the original conductance of 1.20 W/K by changing h.",
+      "preset": {
+        "h": 20,
+        "fins": 250,
+        "efficiency": 0.8,
+        "power": 20,
+        "ambient": 25
+      },
+      "camera": "diagram"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

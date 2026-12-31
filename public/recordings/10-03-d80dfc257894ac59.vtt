@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.029
+The upper tank sits two
+meters above the lower one.
+
+00:00:03.269 --> 00:00:06.511
+A pump can just support a
+column of water two meters high.
+
+00:00:06.871 --> 00:00:09.228
+Connect the tanks through
+a long narrow pipe.
+
+00:00:09.468 --> 00:00:13.095
+How much water can we deliver uphill
+with those two meters of head?
+
+00:00:15.517 --> 00:00:19.206
+Choose the two free surfaces as
+the ends of our energy balance.
+
+00:00:19.566 --> 00:00:23.020
+The pressure terms cancel.
+Both tanks vent to the same room.
+
+00:00:23.380 --> 00:00:26.612
+Each surface moves so slowly
+we can neglect its speed.
+
+00:00:26.852 --> 00:00:31.450
+The pump has to supply the height gain
+and replace energy lost along the route.
+
+00:00:31.810 --> 00:00:34.517
+At two meters of head,
+the height gain uses it all.
+
+00:00:35.517 --> 00:00:38.839
+Ask for 12 liters per
+minute through a 12 mm bore.
+
+00:00:39.199 --> 00:00:44.340
+Flow divided by area gives
+a speed near 1.77 m/s.
+
+00:00:44.700 --> 00:00:49.098
+Multiply speed by diameter and
+divide by kinematic viscosity.
+
+00:00:49.458 --> 00:00:53.456
+The Reynolds number exceeds twenty
+thousand. This flow is turbulent.
+
+00:00:53.816 --> 00:00:58.298
+Use that number and relative wall roughness
+to find the Darcy friction factor.
+
+00:00:58.658 --> 00:01:02.108
+Our 6 m pipe has a
+roughness of 15 micrometers.
+
+00:01:02.468 --> 00:01:07.389
+The Colebrook relation gives
+a Darcy factor close to 0.028.
+
+00:01:07.749 --> 00:01:10.714
+Fittings have a combined
+loss coefficient of 3.
+
+00:01:11.725 --> 00:01:15.513
+Divide speed squared by twice
+gravity to get velocity head.
+
+00:01:15.873 --> 00:01:20.749
+The pipe consumes that head times the
+friction factor times length over diameter.
+
+00:01:21.109 --> 00:01:26.659
+Here that costs 2.24 m.
+Fittings add another 0.48 m.
+
+00:01:27.019 --> 00:01:28.811
+Include the elevation rise.
+
+00:01:29.051 --> 00:01:31.416
+How much head does the
+pump need at this flow?
+
+00:01:33.850 --> 00:01:37.036
+The pump needs about 4.72 m of head.
+
+00:01:37.276 --> 00:01:40.547
+Multiply by the weight of
+water delivered each second.
+
+00:01:40.787 --> 00:01:44.482
+That gives about 9.26 watts
+delivered to the water.
+
+00:01:44.842 --> 00:01:47.872
+Widen the pipe four millimeters.
+The speed drops.
+
+00:01:48.112 --> 00:01:52.249
+Both losses shrink, even though we
+deliver the same volume each minute.
+
+00:01:52.609 --> 00:01:56.663
+At 16 mm bore we need only 2.70 m of head.
+
+00:01:57.767 --> 00:02:01.331
+Double the length alone.
+Only the straight pipe term doubles.
+
+00:02:01.691 --> 00:02:04.397
+Increase flow instead
+and both losses grow.
+
+00:02:04.637 --> 00:02:06.973
+The elevation term stays fixed throughout.
+
+00:02:07.213 --> 00:02:09.504
+At low flow, check the regime again.
+
+00:02:09.744 --> 00:02:14.413
+The transition to turbulence depends on
+disturbances that this curve leaves out.

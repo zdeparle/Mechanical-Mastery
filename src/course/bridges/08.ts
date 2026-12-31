@@ -50,7 +50,7 @@ export default [
     scene:'One bolt preloads a cover to 5.0 kN. Bolt stiffness is 80 kN/mm and member stiffness is 240 kN/mm. During warm-up the bolt would freely grow 0.030 mm more than the grip. With fixed elastic stiffnesses and no settling, will the joint stay closed under 4.5 kN of concentric pull?',
     estimate:'The bolt grows farther than the grip. Look for a loss of initial stretch before applying the pull.',
     steps:[
-      'As preload falls, the bolt contracts elastically and the members recover compression. Their combined travel per kN is 1/80 + 1/240 = 1/60 mm/kN.',
+      'As preload falls, the bolt loses elastic stretch and the compressed grip springs back. Together they accommodate 1/80 + 1/240 = 1/60 mm per kN lost.',
       'The mismatch removes 0.030 × 60 = 1.8 kN. Warm preload is 3.2 kN.',
       'The bolt takes 80/(80 + 240) = 0.25 of each added load while closed. Clamp reaches zero at 3.2/0.75 = 4.27 kN. The cover opens.',
     ],

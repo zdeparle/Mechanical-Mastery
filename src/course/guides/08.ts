@@ -96,7 +96,7 @@ export default [
         'Divide the force bounds by 232 kN/mm. The two extensions are 0.0500 mm and about 0.08333 mm.'
       ],
       result:'The wrench setting corresponds to an estimated stretch from 50.0 to 83.3 μm. Nominal stretch is 62.5 μm.',
-      check:'The upper stretch is one third above nominal, the lower one fifth below. With zero scatter both become 62.5 μm. The exercise bounds cannot set an installation torque for real hardware.'
+      check:'A 25% drop in K raises stretch by one third. A 25% rise in K reduces it by one fifth. With zero scatter both become 62.5 μm. The exercise bounds cannot set an installation torque for real hardware.'
     },
     finish:{
       prompt:'A calibrated elastic section has stiffness 232 kN/mm and carries 10.0 kN of tension. Find the resulting extension in micrometers.',

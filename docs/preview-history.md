@@ -298,3 +298,9 @@ In the local comparison the same camera stalled under software rendering after a
 [Commit f68b59a5](https://github.com/zdeparle/Mechanical-Mastery/commit/f68b59a50435b1286cffa3d86743fbf1cfa6f45a) added twelve matched studio frames for the camera rail, precise workshop inputs and drawings of the learner’s own answers. The protected preview returned 1,122 responses totaling 32,353,366 bytes. All 49 cover files matched the local edition. Four hosted browser checks included leaving Night shoot as a guest and resuming it.
 
 The clean local build passed 2,589 tests and 556 Python checks. [GitHub verified the update](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53045652320) with 901 browser passes and 95 skips. The two WebKit paths that timed out on the preceding build passed with the original deadlines.
+
+### Three design reviews · 31 December 2026, 22:52 UTC
+
+[Commit de7e1cdb](https://github.com/zdeparle/Mechanical-Mastery/commit/de7e1cdb26de55fecaefa59b1745c278fade088e) added three views of each project and 136 laboratory setups. On the protected preview the replay held the same instant through each change of view. The check included a lift in the rover studio, the 3D printer after a return stroke and the camera cooling test. All four tested laboratory drawings could be enlarged by keyboard. Both temporary browsers recovered the same test, including one with an interruption. The test account was deleted after the check.
+
+The public-content check on that preview covered 1,122 responses and 32,684,786 bytes. All 49 cover files matched. A clean local build passed 2,629 tests and 556 Python checks. [GitHub reported](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53051194477) 949 browser passes and 95 skips.

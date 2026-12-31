@@ -4,6 +4,14 @@ import {inspectFields} from '../bank/grade'
 export type EntryIssue={index:number,label:string,message:string}
 type ResponseText={item:Item,answer:Answer,unsure:boolean}
 
+// The archive holds 400 characters per field, while the quantity parser
+// accepts 100. Give a long paste room to fail visibly. Cutting it off at
+// 100 could silently remove a digit, a sign in an exponent or the unit.
+export const entryDraftLimit=400
+export function lengthIssue(raw?:string){
+  if(raw&&raw.length>100)return 'Use at most 100 characters, including the unit.'
+}
+
 /** A sealed paper may point at blank fields and invalid syntax. Never
  * show a score, a hint or the result of checking a model or answer key. */
 export function reviewEntry({item,answer,unsure}:ResponseText):EntryIssue[]{
@@ -27,6 +35,8 @@ export function reviewEntry({item,answer,unsure}:ResponseText):EntryIssue[]{
     const field=item.kind==='vector'?item.fields[i]:item.kind==='design'?item.controls[i]:item.field
     const unit=field.unit?' '+field.unit:''
     const label=item.kind==='sketch'?item.xLabel+' = '+item.xs[i]+' · '+field.label:field.label
+    const length=lengthIssue(values[i])
+    if(length)return {index:i,label,message:length}
     const missing=!values[i]?.trim()
     const range=field.min!==undefined&&field.max!==undefined?' from '+field.min+' to '+field.max:
       field.min!==undefined?' no lower than '+field.min:field.max!==undefined?' no higher than '+field.max:''

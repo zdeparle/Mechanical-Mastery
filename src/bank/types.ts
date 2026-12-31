@@ -44,6 +44,9 @@ export type Base = {
   version: number
   /** Stable within this family. Older saved questions may predate this field. */
   setup?: Setup
+  /** Apply exact decimal checks to counts and marked settings. Keep this
+   * rule outside controls, which identify the problem a learner saw. */
+  grid?: 'whole-v1'
   seed: number
   form: Form
   stem: string

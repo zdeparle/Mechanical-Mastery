@@ -165,7 +165,7 @@ function CapturedRun({r,index,route,values,time,note}:{r:Rig,index:number,route:
   </>
 }
 
-type Props={r:Rig,version:string,index:number,figure:Figure,prompt?:Prompt,onBegin?:()=>void,written?:boolean}
+type Props={r:Rig,version:string,index:number,figure:Figure,prompt?:Prompt,onBegin?:()=>void,written?:boolean,origin?:string}
 
 /** Revisit a kept response from inside the explanation. A draft is still
  * editable on its own page and is never presented as a committed prediction. */
@@ -189,7 +189,7 @@ export function Recall({r,version,index,prompt,reopen}:{r:Rig,version:string,ind
   </Fold>
 }
 /** An experiment has a separate key so exploring a chapter never overwrites the free lab. */
-export function Workshop({r,version,index,figure,prompt,onBegin,written}:Props){
+export function Workshop({r,version,index,figure,prompt,onBegin,written,origin}:Props){
   const question=written&&prompt?questionFor(r.id,index+1):undefined
   const requested=question?requestedRuns[r.id+'#'+(index+1)]:undefined
   const givens=useId()
@@ -228,7 +228,7 @@ export function Workshop({r,version,index,figure,prompt,onBegin,written}:Props){
     say('Your trial is ready below the experiment button.')
   }
   const action={r,figure,storage,capture,requested,question:question?index+1:undefined}
-  const route=version.startsWith('read-')?readingRoute(r.id,index):'/watch/'+r.id+'?chapter='+(index+1)
+  const route=origin??(version.startsWith('read-')?readingRoute(r.id,index):'/watch/'+r.id+'?chapter='+(index+1))
   return <div className="stack watch-check">
     {prompt&&<>
       <h3>{labels[prompt.kind]}</h3>

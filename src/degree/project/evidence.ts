@@ -108,12 +108,14 @@ export const outcome={empty:'No comparison yet',invalid:'Check the input',within
 export function checkClaim(id:RequirementId,r:Evidence){
   const comparison=compare(id,r)
   if(!r.claim)return 'Choose a disposition for this requirement.'
+  if(comparison.kind==='invalid')return 'Correct the observation before deciding. '+comparison.detail
+  if(comparison.kind==='outside'&&(r.claim==='open'||r.claim==='missing'))
+    return 'The observation is outside the limit. If this condition applies, record a failure. Otherwise check the source and the condition.'
   if(!r.reason.trim())return 'Explain the scope and limits of the evidence.'
   if(r.claim==='missing')return r.next.trim()?'':'Identify the record you need.'
   if(!r.source.trim()||!r.condition.trim())return 'Identify the source and operating condition.'
   if(r.claim==='supported'&&comparison.kind!=='within')return 'The entered observation does not support a pass. Check the values or keep this requirement open.'
   if(r.claim==='failed'&&comparison.kind!=='outside')return 'Cite a definite failure and enter the observation that establishes it.'
-  if(r.claim==='open'&&comparison.kind==='outside')return 'Your observation shows a failure. Explain whether this condition belongs to the requirement.'
   if(r.claim!=='supported'&&!r.next.trim())return 'Specify the next investigation.'
   return ''
 }

@@ -46,6 +46,12 @@ The [project drawings](docs/projects.md#read-the-machine-and-the-graph) let the 
 
 The [workshop test review](docs/bank.md#grading-a-limit) checked 1,201 exact and 339 estimated limits. The 1,345 conversion checks include answers entered in other units. A separate [plot review](tests/bank/observations.test.ts) covers 620 deliveries with readings to chart. Saved papers retain the conditions in force when they were issued.
 
+The [written workshops](docs/reading.md#two-drawings-for-each-worked-example-pair) have 96 drawings across 48 lessons. Each example uses its own load, dimensions and caption. [The project review](docs/projects.md#independent-checks-of-the-design-reviews) checked 446 designs against separate calculations. The [worksheet controls](tests/bank/design-entry.test.ts) check converted answers against exact marks. A typed setting, the displayed trial and the saved answer use the same mark.
+
+The [Senior Design notebook](src/degree/project/evidence.ts) flags a contradiction when a learner reports a definite failure and marks the evidence as missing. The draft stays editable. [Checks of all seven requirements](tests/cases/project.test.ts) include an incomplete scan, a missed mark and a late file.
+
+The [film archive](docs/films.md#keeping-a-saved-excerpt-through-an-edit) protects saved clips when a later cut moves a question. [Backup and recovery](docs/continuity.md#large-exports-and-interrupted-saves) cover a long course of study and accounts close to their storage limit.
+
 Next, finish checking the revised filmed explanations against their actual lab settings. Keep earlier films, saved questions, notes and time marks available from the editions in which the learner used them.
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.

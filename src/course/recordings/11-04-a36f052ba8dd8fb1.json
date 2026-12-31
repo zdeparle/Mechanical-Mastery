@@ -1,0 +1,254 @@
+{
+  "id": "11-04",
+  "title": "The cooldown fingerprint",
+  "version": "a36f052ba8dd8fb1",
+  "asset": "11-04-a36f052ba8dd8fb1.mp4",
+  "duration": 132.5,
+  "poster": "/films/11-04.webp",
+  "captions": "/films/11-04.vtt",
+  "chapters": [
+    {
+      "time": 0,
+      "title": "The minute after shutdown",
+      "description": "The simulated camera case cools from 80 °C to about 42 °C in its first minute without power. The air stays at 20 °C and the fan setting stays fixed."
+    },
+    {
+      "time": 17.083,
+      "title": "What drives the cooling?",
+      "description": "The graph extends to two minutes. A reference at 20 °C marks the air temperature. The vertical gap between the case temperature and the reference gets smaller."
+    },
+    {
+      "time": 33.708,
+      "title": "A rate that keeps changing",
+      "description": "The model treats the case as one uniform temperature. Its effective convecting area is 0.050 m². With h at 20 W/(m²·K), the case loses one watt for every kelvin above ambient."
+    },
+    {
+      "time": 59.208,
+      "title": "One time constant",
+      "description": "Heat capacity divided by thermal conductance is 60 s. Every 60 s the excess above room temperature falls to about 37% of its previous value."
+    },
+    {
+      "time": 79.333,
+      "title": "Find the missing coefficient",
+      "description": "A second simulated curve uses a hidden coefficient. The trial curve at h = 12 W/(m²·K) falls more slowly. Both runs use the same initial temperature, effective area and heat capacity."
+    },
+    {
+      "time": 94.5,
+      "title": "When the fit tells you nothing",
+      "description": "At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every coefficient predicts the same flat line. Returning to the initial conditions with 10 W input changes the eventual case temperature to 30 °C."
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.35,
+      "end": 2.611,
+      "text": "Power off. Leave the fan running."
+    },
+    {
+      "start": 2.851,
+      "end": 6.304,
+      "text": "The case starts at 80 °C in a 20 °C room."
+    },
+    {
+      "start": 6.664,
+      "end": 10.129,
+      "text": "A minute later the case is down to about 42 °C."
+    },
+    {
+      "start": 10.489,
+      "end": 12.609,
+      "text": "Leave the fan alone for one more minute."
+    },
+    {
+      "start": 13.029,
+      "end": 15.015,
+      "text": "Should you expect the same drop again?"
+    },
+    {
+      "start": 17.433,
+      "end": 19.338,
+      "text": "Look at the gap between the two lines."
+    },
+    {
+      "start": 19.578,
+      "end": 22.66,
+      "text": "That gap is the temperature difference driving convection."
+    },
+    {
+      "start": 23.02,
+      "end": 27.139,
+      "text": "The smaller it gets, the less heat the same airflow carries away per second."
+    },
+    {
+      "start": 27.499,
+      "end": 30.789,
+      "text": "After 2 min the case is still near 28 °C."
+    },
+    {
+      "start": 31.149,
+      "end": 33.052,
+      "text": "The second drop was much smaller."
+    },
+    {
+      "start": 34.058,
+      "end": 38.158,
+      "text": "Treat the case as one temperature. For now, ignore radiation."
+    },
+    {
+      "start": 38.518,
+      "end": 42.84,
+      "text": "The fins and base give 0.050 m² of effective area."
+    },
+    {
+      "start": 43.2,
+      "end": 47.142,
+      "text": "Use a film coefficient of 20 W/(m²·K)."
+    },
+    {
+      "start": 47.502,
+      "end": 50.609,
+      "text": "Multiplying those two numbers gives a watt per kelvin."
+    },
+    {
+      "start": 50.849,
+      "end": 54.964,
+      "text": "At shutdown the 60 K difference drives 60 W of cooling."
+    },
+    {
+      "start": 55.324,
+      "end": 58.435,
+      "text": "A minute later, just over twenty two watts leave the case."
+    },
+    {
+      "start": 59.558,
+      "end": 63.382,
+      "text": "The case stores 60 J for each kelvin of temperature rise."
+    },
+    {
+      "start": 63.742,
+      "end": 66.566,
+      "text": "Divide that heat capacity by the conductance."
+    },
+    {
+      "start": 66.806,
+      "end": 69.682,
+      "text": "You get 60 s, the cooling time constant."
+    },
+    {
+      "start": 69.922,
+      "end": 74.451,
+      "text": "After each time constant, about 37% of the excess remains."
+    },
+    {
+      "start": 74.811,
+      "end": 78.582,
+      "text": "Remember to add the room temperature back before reading the thermometer."
+    },
+    {
+      "start": 79.683,
+      "end": 83.264,
+      "text": "Here’s a second simulated cooldown. One setting is hidden."
+    },
+    {
+      "start": 83.624,
+      "end": 85.892,
+      "text": "Area and heat capacity stayed fixed."
+    },
+    {
+      "start": 86.132,
+      "end": 89.356,
+      "text": "Compare the early slopes. Our trial case stays hotter."
+    },
+    {
+      "start": 89.596,
+      "end": 92.417,
+      "text": "Which way would you move the convection coefficient?"
+    },
+    {
+      "start": 94.85,
+      "end": 98.604,
+      "text": "Raise the coefficient and compare the error across the whole run."
+    },
+    {
+      "start": 98.964,
+      "end": 103.086,
+      "text": "Both curves coincide at 24 W/(m²·K)."
+    },
+    {
+      "start": 103.446,
+      "end": 107.737,
+      "text": "That fit depends on knowing the area and heat capacity independently."
+    },
+    {
+      "start": 108.097,
+      "end": 110.407,
+      "text": "Now start the test at room temperature."
+    },
+    {
+      "start": 111.067,
+      "end": 114.78,
+      "text": "Every coefficient fits. The flat line can’t tell them apart."
+    },
+    {
+      "start": 115.14,
+      "end": 119.316,
+      "text": "For another test, choose a warm start and check for hot spots in the case."
+    },
+    {
+      "start": 119.676,
+      "end": 123.023,
+      "text": "Return to the original airflow and leave ten watts running."
+    },
+    {
+      "start": 123.383,
+      "end": 127.635,
+      "text": "Now the case approaches 30 °C, ten degrees above the air."
+    },
+    {
+      "start": 127.995,
+      "end": 131.758,
+      "text": "After 1 min we still read 48.4 °C."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "11-04-predict-1",
+      "time": 16.463,
+      "resume": 17.083,
+      "fraction": 1,
+      "kind": "predict",
+      "prompt": "Will the second minute remove more, less or the same amount of heat as the first?",
+      "preset": {
+        "h": 20,
+        "fins": 375,
+        "emissivity": 0,
+        "power": 0,
+        "ambient": 20,
+        "start": 80,
+        "duration": 60,
+        "trace": 0
+      },
+      "camera": "machine"
+    },
+    {
+      "id": "11-04-design-5",
+      "time": 93.88,
+      "resume": 94.5,
+      "fraction": 1,
+      "kind": "design",
+      "prompt": "Tune h until the whole simulated cooldown agrees within 0.50 K root mean square error.",
+      "preset": {
+        "h": 12,
+        "fins": 375,
+        "emissivity": 0,
+        "power": 0,
+        "ambient": 20,
+        "start": 80,
+        "duration": 60,
+        "trace": 1
+      },
+      "camera": "machine"
+    }
+  ],
+  "credit": "Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx."
+}

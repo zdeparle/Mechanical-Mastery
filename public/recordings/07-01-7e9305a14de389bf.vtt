@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.498
+Put a pencil mark on a printer belt
+beside one tooth of its drive pulley.
+
+00:00:04.858 --> 00:00:09.093
+Run a short move. The tooth goes round.
+The head draws a straight line.
+
+00:00:09.453 --> 00:00:13.558
+Suppose we send the very same
+turns to a pulley twice as large.
+
+00:00:13.918 --> 00:00:16.159
+How far along the guide will the head go?
+
+00:00:18.600 --> 00:00:21.582
+Use the pitch radius, where
+the pulley drives the belt.
+
+00:00:21.822 --> 00:00:25.980
+With no slip, each full turn feeds one
+circumference onto the straight run.
+
+00:00:26.340 --> 00:00:30.538
+A 10 mm radius gives just
+under 63 mm per turn.
+
+00:00:30.898 --> 00:00:34.950
+For part of a turn, multiply the
+angle in radians by the radius.
+
+00:00:35.310 --> 00:00:38.559
+One radian feeds exactly
+one radius of belt.
+
+00:00:38.799 --> 00:00:44.635
+An encoder that counts 500 ticks per
+turn assigns 1/500 turn to each tick.
+
+00:00:44.995 --> 00:00:49.756
+Here each tick stands for
+about 0.126 mm of belt travel.
+
+00:00:50.850 --> 00:00:53.168
+Start at 300 revolutions per minute.
+
+00:00:53.408 --> 00:00:57.559
+Over a quarter second the
+motor climbs steadily to 450.
+
+00:00:57.919 --> 00:00:59.978
+Find the area under that speed ramp.
+
+00:01:00.218 --> 00:01:04.456
+Average the two speeds, then divide
+by sixty to get turns per second.
+
+00:01:04.816 --> 00:01:07.186
+How many turns fit into
+the quarter second?
+
+00:01:09.600 --> 00:01:12.544
+The average is six and a
+quarter turns per second.
+
+00:01:12.784 --> 00:01:17.355
+Multiply by a quarter second.
+We get 1.5625 turns.
+
+00:01:17.715 --> 00:01:20.372
+That feeds about 98 mm of belt.
+
+00:01:20.612 --> 00:01:25.490
+Double the radius and we feed twice as much,
+provided the motor follows the command.
+
+00:01:26.600 --> 00:01:28.468
+Hold the shaft at a steady speed.
+
+00:01:28.708 --> 00:01:31.562
+The toolhead now moves
+at constant velocity.
+
+00:01:31.802 --> 00:01:35.386
+A pulley tooth keeps changing
+direction, even at constant speed.
+
+00:01:35.746 --> 00:01:39.725
+Its inward acceleration is
+speed squared divided by radius.
+
+00:01:40.085 --> 00:01:44.408
+The guide keeps the head moving straight.
+It follows the belt’s tangential motion.
+
+00:01:45.517 --> 00:01:49.463
+Try a ramp that crosses through
+zero to the same speed in reverse.
+
+00:01:49.823 --> 00:01:51.638
+The two signed areas cancel.
+
+00:01:51.878 --> 00:01:54.819
+The head first moves right,
+then comes all the way back.
+
+00:01:55.059 --> 00:01:58.372
+Our belt mark is home.
+The motor is still turning backward.
+
+00:01:58.732 --> 00:02:02.222
+Would you send that command if the
+next line had to start from rest?
+
+00:02:02.722 --> 00:02:05.446
+Check final speed as
+well as final position.
+
+00:02:05.686 --> 00:02:11.191
+Halfway through, speed is zero but
+the head is still 39.3 mm from home.
+
+00:02:11.551 --> 00:02:15.221
+A sensor that reports only “home”
+would miss the backward motion.
