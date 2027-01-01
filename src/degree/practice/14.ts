@@ -136,7 +136,7 @@ print(max(eligible))`,
       kind: 'number',
       label: 'Annual saving',
       unit: 'USD/yr',
-      value: 1800,
+      value: 1700,
       abs: 0.005,
       slips: [
         {
@@ -145,10 +145,10 @@ print(max(eligible))`,
         },
       ],
       prompt:
-        'At equal accepted output a design avoids 12000 kWh annually at USD 0.20 per kWh of avoidable cost. It adds USD 600 per year of maintenance. With no other effects, find annual net saving.',
+        'A new drive saves 12,000 kWh per year at the same production rate and yield. The plant pays USD 0.20 for each additional kWh. Maintenance costs rise by USD 700 a year. If all other costs stay fixed, how much does the plant save each year?',
       hint: 'Multiply physical consumption avoided by the marginal tariff before subtracting maintenance.',
       solution: [
-        { text: 'The avoided electricity charge is USD 2400 per year. Subtracting the new annual maintenance cost leaves USD 1800 per year.' },
+        { text: 'The avoided electricity charge is USD 2400 per year. Subtracting USD 700 for maintenance leaves USD 1700 per year.' },
       ],
       check:
         'The annual improvement remains positive because the avoided bill exceeds the additional maintenance.',

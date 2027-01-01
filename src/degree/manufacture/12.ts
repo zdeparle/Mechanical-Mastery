@@ -67,10 +67,10 @@ print(cpk(9), cpk(0))`,output:'1.25 2.0',explain:'Taking the smaller distance se
       ],check:'For a subgroup of one the same method would return 10.2 μm.'},
     {kind:'number',label:'Within-process capability index',unit:'',value:1.2,abs:0.002,slips:[
         {value:1.53333,feedback:'This is potential capability based on total width and ignores the actual center.'},
-      ],prompt:'A stable diameter error has an estimated mean of +8 μm and within-process standard deviation of 5 μm. Individual limits are −20 and +26 μm. Compute Cpk.',hint:'Compute both distances from the mean before dividing by three standard deviations.',
+      ],prompt:'A stable diameter error has an estimated mean of +16 μm and within-process standard deviation of 10 μm. Individual limits are −40 and +52 μm. Compute Cpk.',hint:'Compute both distances from the mean before dividing by three standard deviations.',
       solution:[
-        {text:'The upper distance is 18 μm and the lower distance is 28 μm.'},
-        {text:'The smaller distance divided by 15 μm gives 1.20.'},
+        {text:'The upper distance is 52 − 16 = 36 μm and the lower distance is 16 − (−40) = 56 μm.'},
+        {text:'Divide the smaller distance by three standard deviations. The index is 36/30 = 1.20.'},
       ],check:'The upper side controls even though the lower specification is closer to zero.'},
     {kind:'choice',correct:0,options:[
         {text:'Source-specific stability and tail estimates.',feedback:'The future mix and the recent change both matter to the forecast.'},

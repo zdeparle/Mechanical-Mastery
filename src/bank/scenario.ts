@@ -1,5 +1,5 @@
 import type { Item, Setup, Slot } from './types.js'
-import { checkFor } from './checks/index.js'
+import { checkCard, checkFor } from './checks/index.js'
 import { previousNote } from './assessmentNotes.js'
 
 // Exposure follows the actual question. A new random seed or a permutation
@@ -170,6 +170,8 @@ const transfers:Record<string,[string,string]>={
 
 export function setupLabel(item:Item):string {
   const setup=setupOf(item)
+  const card=checkCard(item)
+  if(card)return card[2]
   if(setup==='workshop')return checkFor(item.id)?.[2]??'Workshop'
   if(item.slot==='transfer'&&transfers[item.skill])return transfers[item.skill][setup==='alternate'?1:0]
   if(setup==='data')return item.figure?.kind==='plot'?'Recorded trace':'Data table'

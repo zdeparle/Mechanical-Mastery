@@ -1,0 +1,12 @@
+[
+  {"id":"circuits/final-b","before":"74f4956f1c3bd299","after":"2dc016a64b369154","slots":[{"slot":3,"fields":["prompt"]}]},
+  {"id":"fea/final-a","before":"9df3d20b7f555776","after":"8b2c39b6a7f9a88c","slots":[{"slot":18,"fields":["options"]}]},
+  {"id":"fracture/final-b","before":"fa8c2f6a734d92a4","after":"6119a6ce5dd8c8cf","slots":[{"slot":10,"fields":["check","hint","prompt","solution"]}]},
+  {"id":"materials/final-b","before":"bdd665b10d8fe875","after":"a47535c0ee664f48","slots":[{"slot":11,"fields":["hint","prompt","solution"]}]},
+  {"id":"measure/final-b","before":"cc7ffd41b2db24fb","after":"db54ed03db9caa4c","slots":[{"slot":8,"fields":["prompt","slips","solution"]}]},
+  {"id":"mechatronics/final-b","before":"163ea97dd9f0805a","after":"020380a4076a1717","slots":[{"slot":8,"fields":["check","options","prompt","solution"]}]},
+  {"id":"numerical/final-b","before":"5361da25f69116de","after":"3b3a3b5faa745e4d","slots":[{"slot":11,"fields":["check","prompt"]}]},
+  {"id":"solids/final-b","before":"7df6494a53654b61","after":"f8a36aae34bd6d91","slots":[{"slot":12,"fields":["prompt"]}]},
+  {"id":"statics/final-a","before":"e4fe6e5fa04e2c2e","after":"3f83af8650ebf160","slots":[{"slot":11,"fields":["check","hint","prompt","solution"]}]},
+  {"id":"statistics/mid-b","before":"4caf3ddc588b5c83","after":"626f19781538e3f4","slots":[{"slot":10,"fields":["prompt","slips","solution","value"],"old":4,"next":3.278719262151}]}
+]

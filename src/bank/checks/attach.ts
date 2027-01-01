@@ -1,7 +1,7 @@
 import type {Chapter,Family} from '../author'
 import {isPracticeSlot,practiceProfile} from '../blueprint'
 import type {Slot} from '../types'
-import {checkFor} from './index'
+import {checkFor,newPractice} from './index'
 
 export type Checks=Record<string,Family>
 // A reversal changes the readings, relationships or procedure within an
@@ -49,7 +49,7 @@ export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={
     families[slot]=context=>{
       if(!context.pick(false,false,!workshop,workshop,!workshop))
         return original(context)
-      return {...make(context),purpose,setup,version:workshop?3:2}
+      return {...make(context),purpose,setup,...(newPractice(id)?{revision:2 as const}:{}),version:workshop?3:2}
     }
   }
   for(const [id,make] of Object.entries(reviews)){
@@ -70,7 +70,7 @@ export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={
       const fives=id==='01-04-apply'||(id==='02-04-mixed'&&!context.b)
       const cycle=fives?longCycle:preserveEleven.has(id)?early:ordinary
       if(!context.pick(...cycle))return original(context)
-      return {...make(context),purpose,setup,version:setup==='workshop'?3:2}
+      return {...make(context),purpose,setup,...(newPractice(id)?{revision:2 as const}:{}),version:setup==='workshop'?3:2}
     }
   }
   return chapter

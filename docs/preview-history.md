@@ -304,3 +304,9 @@ The clean local build passed 2,589 tests and 556 Python checks. [GitHub verified
 [Commit de7e1cdb](https://github.com/zdeparle/Mechanical-Mastery/commit/de7e1cdb26de55fecaefa59b1745c278fade088e) added three views of each project and 136 laboratory setups. On the protected preview the replay held the same instant through each change of view. The check included a lift in the rover studio, the 3D printer after a return stroke and the camera cooling test. All four tested laboratory drawings could be enlarged by keyboard. Both temporary browsers recovered the same test, including one with an interruption. The test account was deleted after the check.
 
 The public-content check on that preview covered 1,122 responses and 32,684,786 bytes. All 49 cover files matched. A clean local build passed 2,629 tests and 556 Python checks. [GitHub reported](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53051194477) 949 browser passes and 95 skips.
+
+### Workshop explanations · 31 December 2026, 23:39 UTC
+
+[Commit a9e1d6d1](https://github.com/zdeparle/Mechanical-Mastery/commit/a9e1d6d1e3fbd8fa81520bd4ecb0e8376440b8bb) brought paired worked drawings to each of the 48 lessons. The protected preview served 1,122 public responses totaling 33,542,272 bytes. All 49 cover files matched. Eight worked drawings were checked at desktop and phone widths. A guest completed the first repair. An account resumed an interrupted test on another browser and was removed afterward.
+
+The clean build passed 2,666 tests and 556 Python checks. [The GitHub run](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53056654507) reported 993 passes, 97 skips and two failures. The lab check counted each visual line as another equation. The phone menu closed before keyboard focus reached its first link in WebKit. The next changes check the complete mathematical source once per rig and handle the first Tab in an open drawer.

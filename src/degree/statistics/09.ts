@@ -212,11 +212,11 @@ print(d, mean(d), round(stdev(d), 4))`,
         { value: 3, feedback: 'The two individual standard errors add in quadrature under independence.' },
       ],
       prompt:
-        'Independent samples give standard deviations 3 and 8 N and sample sizes 9 and 16, respectively. Find the Welch standard error for their mean difference to three decimal places.',
+        'Nine coupons cut from one batch and sixteen fresh coupons from another have sample standard deviations of 3 N and 8 N, respectively. Treat all breaking loads as independent. Without pooling the variances, estimate the standard error of the difference in means to three decimal places.',
       hint: 'Add the two estimated variances of the sample means and take the square root.',
       solution: [
         {
-          text: 'The estimated variance is 3²/9 + 8²/16 = 1 + 4 = 5 N². The standard error is √5 ≈ 2.236 N.',
+          text: 'The Welch calculation keeps a variance estimate for each batch. The estimated variance of the difference is 3²/9 + 8²/16 = 1 + 4 = 5 N². The standard error is √5 ≈ 2.236 N.',
         },
       ],
       check: 'The result exceeds either separate standard error but is below their sum.',

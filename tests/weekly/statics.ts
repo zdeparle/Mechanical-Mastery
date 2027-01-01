@@ -88,7 +88,7 @@ export const oracles:Record<string,()=>Record<number,number>>={
       near(M(6),0);near(M(p),C?16.1056:19.5425,.00005)
       near(M(4+1e-8),C?20:17.333333,.000001)
    }
-   return {1:4-area(x=>3*x,0,2),2:-2+area(x=>6-8*x/3,0,3),4:root(x=>6-1.5*x*x,0,3)}
+   return {1:4-area(x=>3*x,0,2),2:-2+area(x=>7-10*x/3,0,3),4:root(x=>6-1.5*x*x,0,3)}
  },
  '11':()=>{
    const slip=(mu:number)=>root(p=>mu*(900-.6*p)-.8*p,0,500)

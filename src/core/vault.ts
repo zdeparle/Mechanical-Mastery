@@ -2,7 +2,7 @@ import {clearLocalFiles} from './localFiles'
 import {useCallback,useSyncExternalStore} from 'react'
 import type {Dispatch,SetStateAction} from 'react'
 import {handInRecord,isReport,newer,transferable,validKey} from './records'
-import {decodeJournal,hold,incoming,isHeld,rescueCopy,storedRow,type Held} from './localRecords'
+import {decodeJournal,hold,incoming,isHeld,rescueCopy,storedRow,type Held,type Stored} from './localRecords'
 import type {Entry,Archive} from './records'
 
 const namespace='mechanical-mastery-v2', fallback='mm2:journal:', scopeKey='mm2:scope'
@@ -24,6 +24,8 @@ const storage={
   scan(prefix:string){const rr:string[]=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix))rr.push(k)}}catch{/* IDB may still work. */}return rr}
 }
 type Subscriber=()=>void
+type ReadyWrite={row:Stored,journal:string,backup:string,saved:boolean}
+type WriteGroup={rows:ReadyWrite[],paths:Set<string>,chars:number}
 export type {Stored} from './localRecords'
 const req=<T>(r:IDBRequest<T>)=>new Promise<T>((ok,fail)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)})
 function openDb(){
@@ -235,7 +237,7 @@ export class Vault{
     }
     this.notify()
   }
-  private persist(e:Entry,pending:boolean,authoritative=false,broadcast=true){
+  private persist(e:Entry,pending:boolean,authoritative=false,broadcast=true,batch?:WriteGroup){
     const scope=this.scope
     const row={path:scope+'/'+e.key,record:e,pending,authoritative}
     const journal=fallback+row.path
@@ -257,39 +259,69 @@ export class Vault{
       if(!saved)this.durability(scope,e,false)
       return
     }
-    const db=this.db
-    const write=new Promise<void>((resolve,reject)=>{
+    const prepared={row,journal,backup,saved}
+    if(!batch){this.commit(scope,[prepared]);return}
+    // Queue distinct paths together. A second edit of the same path must
+    // observe the first one's commit, exactly as it does with single edits.
+    if(batch.rows.length&&(batch.rows.length>=128||batch.chars+backup.length>256000||batch.paths.has(row.path))){
+      this.commit(scope,batch.rows)
+      batch.rows=[];batch.paths.clear();batch.chars=0
+    }
+    batch.rows.push(prepared);batch.paths.add(row.path);batch.chars+=backup.length
+  }
+  private commit(scope:string,rows:ReadyWrite[]){
+    const db=this.db!
+    const apply=(group:ReadyWrite[])=>new Promise<void>((resolve,reject)=>{
       const tx=db.transaction('entries','readwrite')
       const st=tx.objectStore('entries')
-      const read=st.get(row.path)
-      let kept:Held|undefined
-      read.onsuccess=()=>{
-        const existing:unknown=read.result
-        if(existing===undefined)st.put(row)
-        else if(!storedRow(scope,row.path,existing)){
-          // One transaction guarantees a failed backup cannot erase the original.
-          kept=hold(scope,uid(),'database',row.path,existing)
-          st.add(kept)
-          st.put(row)
-        }else{
-          const settled=settledHandIn(scope,e.key,existing.pending)
-          if(!(pending&&settled)&&(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&handInRecord(e.key))))st.put(row)
-          else if(scope===this.scope&&this.accept(existing.record,existing.pending,settled))this.notify()
-        }
-      }
+      const kept:Held[]=[]
+      tx.onabort=()=>reject(tx.error)
       tx.oncomplete=()=>{
-        if(saved&&storage.get(journal)===backup)storage.remove(journal)
-        if(!saved)this.durability(scope,e,true)
-        if(kept&&scope===this.scope){
-          this.held.delete('database:'+row.path)
-          this.retain(kept)
+        for(const {row,journal,backup,saved} of group){
+          if(saved&&storage.get(journal)===backup)storage.remove(journal)
+          if(!saved)this.durability(scope,row.record,true)
+        }
+        if(kept.length&&scope===this.scope){
+          for(const restored of kept){
+            this.held.delete('database:'+restored.original)
+            this.retain(restored)
+          }
           this.notify()
         }
         resolve()
       }
-      tx.onabort=tx.onerror=()=>reject(tx.error)
-    }).catch(()=>{
-      if(!saved)this.durability(scope,e,false)
+      for(const {row} of group){
+        const read=st.get(row.path)
+        read.onsuccess=()=>{
+          const existing:unknown=read.result
+          const {record:e,pending,authoritative}=row
+          if(existing===undefined)st.put(row)
+          else if(!storedRow(scope,row.path,existing)){
+            // The original and its replacement share a transaction.
+            const copy=hold(scope,uid(),'database',row.path,existing)
+            kept.push(copy)
+            st.add(copy)
+            st.put(row)
+          }else{
+            const settled=settledHandIn(scope,e.key,existing.pending)
+            if(!(pending&&settled)&&(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&handInRecord(e.key))))st.put(row)
+            else if(scope===this.scope&&this.accept(existing.record,existing.pending,settled))this.notify()
+          }
+        }
+      }
+    })
+    const failed=({row,saved}:ReadyWrite)=>{
+      if(!saved)this.durability(scope,row.record,false)
+    }
+    // Keep a single storage failure local to that row. Do not rewrite or
+    // rebroadcast journals when retrying the rolled-back transaction.
+    const write=apply(rows).catch(async()=>{
+      if(rows.length===1){failed(rows[0]);return}
+      await Promise.all(rows.map(item=>{
+        const {record}=item.row
+        if(scope!==this.scope||this.entry(record.key)?.rev!==record.rev)return
+        return apply([item]).catch(()=>failed(item))
+      }))
     })
     this.writes.add(write);void write.finally(()=>this.writes.delete(write))
   }
@@ -344,6 +376,7 @@ export class Vault{
   merge(entries:Entry[],server=false,repair=false){
     let count=0
     const pending=!server&&this.scope!=='guest'
+    const batch:WriteGroup={rows:[],paths:new Set(),chars:0}
     for(const e of entries){
       if(!transferable(e))continue
       if(!this.accept(e,pending,server)){
@@ -353,12 +386,13 @@ export class Vault{
         const current=this.unsaved.has(e.key)&&this.records.get(e.key)
         if(!current||current.rev!==e.rev)continue
         const waiting=this.pending.has(e.key)
-        this.persist(current,waiting,settledHandIn(this.scope,e.key,waiting),false)
+        this.persist(current,waiting,settledHandIn(this.scope,e.key,waiting),false,batch)
         count++
         continue
       }
-      this.persist(e,pending,server);count++
+      this.persist(e,pending,server,true,batch);count++
     }
+    if(batch.rows.length)this.commit(this.scope,batch.rows)
     if(count){this.notify();if(pending)this.onDirty?.()}
     return count
   }

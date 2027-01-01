@@ -148,10 +148,23 @@ export function familiarAnswer(item:Item,history:readonly Attempt[]){
   return history.some(row=>exposed(row)&&sameResponse(row.item,item))
 }
 
+/** The forward wrench problem labels the angle. The inverse problem
+ * accepts that angle or its supplement. Never use a labeled given as
+ * the next independent answer, in either order on a mixed sheet. */
+function repeatsWrenchAngle(candidate:Item,pool:readonly Item[]){
+  if(candidate.id!=='04-01-apply'&&candidate.id!=='04-01-debug')return false
+  return pool.some(earlier=>{
+    if(earlier.id===candidate.id||earlier.skill!=='04-01')return false
+    const [forward,inverse]=candidate.slot==='apply'?[candidate,earlier]:[earlier,candidate]
+    return forward.id==='04-01-apply'&&forward.figure?.kind==='wrench'&&
+      inverse.id==='04-01-debug'&&grade(inverse,String(forward.figure.angle)).correct
+  })
+}
+
 /** Used for both preview and delivery, with the current history at issue
  * time. An older saved answer, hint or solution may have just arrived. */
 export function canPreferRecheck(item:Item,history:readonly Attempt[],pool:readonly Item[]=[]){
-  if(!learningSlot(item.slot)||pool.some(p=>p.id===item.id))return false
+  if(!learningSlot(item.slot)||pool.some(p=>p.id===item.id)||repeatsWrenchAngle(item,pool))return false
   const setup=setupId(item),scenario=scenarioId(item)
   for(const row of history){
     if(row.item.id!==item.id||!exposed(row))continue
@@ -165,7 +178,7 @@ export function canPreferRecheck(item:Item,history:readonly Attempt[],pool:reado
   }
   return true
 }
-export async function freshItem(spec:Request,history:Attempt[],start=0,strictForm=false){
+export async function freshItem(spec:Request,history:Attempt[],start=0,strictForm=false,pool:readonly Item[]=[]){
   const rows=history.filter(a=>a.item.skill===spec.skill&&a.item.slot===spec.slot)
   const used=new Map<string,number>(),setups=new Set<string>(),responses=new Set<string>()
   for(const a of rows){
@@ -184,6 +197,7 @@ export async function freshItem(spec:Request,history:Attempt[],start=0,strictFor
   let unused:Item|undefined,familiar:Item|undefined,oldest:Item|undefined,stamp=Infinity
   for(const f of forms)for(let j=0;j<cycle;j++){
     const item=await getItem(spec.skill,spec.slot,start+j,f)
+    if(repeatsWrenchAngle(item,pool))continue
     const seen=used.get(scenarioId(item))
     if(seen===undefined){
       const response=responses.size?responseKey(item):undefined
@@ -225,7 +239,7 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
     }
     // A revealed skip, its explanation and any retries are one issuance.
     const seed=base||new Set(prior.filter(h=>h.item.slot===spec.slot&&h.item.form===plan.form).map(h=>h.question)).size
-    const item=await freshItem({...spec,form:plan.form},prior,seed,sealedTest)
+    const item=await freshItem({...spec,form:plan.form},prior,seed,sealedTest,pool)
     const used=pool.filter(q=>q.skill===spec.skill).map(q=>q.slot)
     // A depleted family cannot advance a recall. Search the other scheduled
     // practice families before falling back to a clearly labelled repeat.
@@ -233,7 +247,7 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
       let repeat:Item|undefined
       for(const slot of spec.alternatives){
         if(slot===item.slot||used.includes(slot)||!learningSlot(slot))continue
-        const other=await freshItem({skill:spec.skill,slot},prior)
+        const other=await freshItem({skill:spec.skill,slot},prior,0,false,pool)
         if(!duplicates(other,prior)&&!familiarAnswer(other,prior))return other
         repeat??=other
       }

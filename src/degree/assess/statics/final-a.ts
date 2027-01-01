@@ -168,7 +168,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'A straight beam has a pin at the left end and vertical reactions from rollers at midspan and the right end. All contacts stay active. A known vertical force acts at a known point between the pin and midspan. What further information permits a unique split of vertical reactions?',
+      prompt:'A flexible beam of length L is pinned at its left end. Ignore its weight. Roller guides above and below the beam at midspan and the right end allow horizontal motion and rotation only. A force P acts downward at a known distance a from the pin, with 0 < a < L/2. What else is needed to find the net vertical reaction at each support?',
       correct:2,
       options:[
         {text:'Use three moment balances, one about each support.',feedback:'For parallel reactions, shifting the moment center adds only a multiple of vertical force balance.'},
@@ -176,12 +176,12 @@ export default {
         {text:'Relate beam flexure to the prescribed support displacements.',feedback:'The three vertical unknowns need one relation beyond force and moment balance. Support displacement conditions provide it with a stiffness model.'},
         {text:'Move the given vertical force to midspan and solve the revised balance.',feedback:'An arbitrary move changes the applied moment. Matching the original moment would still leave the same redundancy.'},
       ],
-      hint:'Count independent vertical force and moment equations. Then ask what prevents an arbitrary redistribution of reaction among the three points.',
+      hint:'Count the independent equilibrium equations for the vertical reactions. What does each guide require of the beam as it bends?',
       solution:[
-        {text:'Let the reactions be A, B and C from left to right. Equilibrium supplies two independent equations for the three vertical unknowns.',math:String.raw`A+B+C=P,\qquad B(L/2)+CL=Pa`},
-        {text:'A stiffness model relates loads to deflections. Enforcing the prescribed elevation at the intermediate support supplies the additional compatibility equation.'},
+        {text:'Call the net vertical reactions A, B and C from left to right. Take upward as positive. Either roller in a guide can transmit the reaction, so its sign is unknown.',math:String.raw`A+B+C=P,\qquad B(L/2)+CL=Pa`},
+        {text:'Temporarily remove the middle guide and apply its unknown force B to the beam. Use the flexural rigidity to calculate the midspan deflection under P and B. The guide requires that deflection to vanish. This compatibility condition determines B, leaving two equilibrium equations for A and C.'},
       ],
-      check:'Adding vertical forces in the proportions +1, −2, +1 changes neither resultant nor moment. This is the reaction freedom that compatibility must resolve.',
+      check:'Adding forces in the proportions +1, −2, +1 preserves both equilibrium equations but changes the deflection. A negative reaction at a guide means its upper roller presses down on the beam.',
     }},
     {week:'08',task:{
       kind:'choice',

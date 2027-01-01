@@ -10,6 +10,8 @@ import {Plate,accent,ink,mint} from '../rigs/plate'
 import {Canvas,Fold,Slider} from './base'
 import {workshopSources} from './workshopSources'
 import {AnswerFigure} from './answerFigures'
+import {Diagram} from '../degree/figures/Ink'
+import {practicePlate} from './practicePlate'
 import {ObservationPlot} from './observationPlot'
 import './problem.css'
 
@@ -39,6 +41,11 @@ export function EvidenceFigure({figure:f,after=false}:{figure?:Figure,after?:boo
     <thead><tr>{headers.map((h,j)=><th key={j}>{h}</th>)}</tr></thead>
     <tbody>{lines.map((row,i)=><tr key={i}>{row.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>
   </table></div>
+  const plate=f.kind==='table'?practicePlate(f):undefined
+  if(plate)return <div className="practice-reading">
+    <Diagram item={plate} folio="Problem drawing"/>
+    <details><summary>Read the measurements</summary>{readings}</details>
+  </div>
   return <figure className="stack-tight"><figcaption>{f.alt}</figcaption>
     {f.kind==='plot'?<div className="observation-data"><ObservationPlot figure={f}/>{readings}</div>:readings}
   </figure>

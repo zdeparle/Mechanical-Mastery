@@ -98,7 +98,8 @@ test('each distinct practice error also has a reachable fresh counterpart in its
   assert.equal(examples,1623)
   // Each of the three failed-meter runs adds checks for the cycle count
   // and the unmetered inlet balance.
-  assert.equal(positions,4293)
+  // Six practice decisions add one error on each of two forms.
+  assert.equal(positions,4305)
   t.diagnostic(examples+' practice scenarios and '+positions+' authored misses')
 })
 

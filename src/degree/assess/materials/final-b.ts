@@ -169,16 +169,16 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A model uses an additive increase in yield stress from grain refinement and cold work. At fixed solute content the grain-size term is k/√d, with k = 240 MPa·√μm. A measured yield stress rises by 92 MPa between states with grain sizes 64 and 16 μm. Attribute the balance of the increase to cold work in this model. How much stress does that contribution add?',
+      prompt:'Grain refinement and cold work together raise the measured yield stress of an alloy by 92 MPa. The grain size d falls from 64 to 16 μm at fixed solute content. Use an additive model with grain-size term k/√d, where k = 240 MPa·√μm. How much of the increase does this model attribute to cold work?',
       label:'Cold-work increment', unit:'MPa', value:62, abs:0.08,
       slips:[
         {value:32,feedback:'This subtracts the full final grain-size term. The initial specimen also had a grain-size contribution.'},
         {value:30,feedback:'This is the increment from grain refinement. The requested term is what remains.'},
       ],
-      hint:'Take the difference of both yield equations before assigning the unknown contribution.',
+      hint:'Calculate the grain-size term in both states. How much of the measured increase does the change in that term explain?',
       solution:[
-        {text:'Only the change in the grain-size term contributes to the measured increase.',math:String.raw`\Delta\sigma_g=240(1/\sqrt{16}-1/\sqrt{64})=30\ \mathrm{MPa}`},
-        {text:'Use the assumed additive model to isolate the remaining change.',math:String.raw`\Delta\sigma_{\rm cw}=92-30=62\ \mathrm{MPa}`},
+        {text:'The grain-size term rises from 30 to 60 MPa. Subtract its initial value to isolate the contribution from refinement.',math:String.raw`\Delta\sigma_g=240(1/\sqrt{16}-1/\sqrt{64})=30\ \mathrm{MPa}`},
+        {text:'The model assigns the rest of the measured increase to cold work.',math:String.raw`\Delta\sigma_{\rm cw}=92-30=62\ \mathrm{MPa}`},
       ],
       check:'The two changes recover 92 MPa. The attribution depends on the stipulated additive model and exclusion of other mechanisms.',
     }},

@@ -24,7 +24,7 @@ export default [
   {
     week: '03',
     criteria: [
-      'An empty-to-empty queue with 6000 arrivals and 5998 departures implies two lost entries. The file has two excess copies and lacks two distinct identities. Location of the duplication remains unknown.',
+      'Two of the 6,000 arrivals have no recorded departure. If the counts are complete, two entries were lost in the queue. Check the departure log before assigning a cause. The file contains two excess copies and lacks two distinct identities.',
       'Replay a missing input, a legal permutation and a repeated identity. Reject loss and duplication. For allowed reordering restore the complete position map before accepting.',
       'Keep the affected attempt unaccepted. Preserve trace, identity map, fault and analysis revision. Assign any retry a new attempt ID linked to the same sheet.',
     ],
@@ -118,7 +118,7 @@ export default [
     ],
     excerpt: 'The whole 87 µm error scales with arm length, so I predicted 29 µm after the change.',
     diagnosis: 'Only the rotation contribution scales with the specified offset. Other signed contributions stay fixed in this prediction.',
-    revision: 'Subtract the change in offset times the inferred angle from the old error. The resulting 67 µm central estimate is compatible with the independent 68 µm reading.',
+    revision: 'Use the signed change in offset. Moving from 150 to 50 mm gives −100 mm. Multiplying by +0.20 mrad gives −20 µm. Add that change to +87 µm. The predicted +67 µm agrees with the independent +68 µm reading within their bounds.',
   },
   {
     week: '12',

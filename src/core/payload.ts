@@ -53,6 +53,7 @@ function shape(f:unknown){
 function item(v:unknown):boolean{
   if(!object(v)||!skill(v.skill)||!text(v.slot)||v.id!==v.skill+'-'+v.slot||!int(v.version,1)||!int(v.seed)||
     !one(v.slot,'concept','apply','debug','exit','mixed','transfer','test1','test2','exam','diagnostic')||
+    !optional(v.revision,x=>x===2)||
     !optional(v.grid,rule=>rule==='whole-v1'&&(v.kind==='design'||
       v.kind==='number'&&object(v.field)&&one(v.field.unit,'counts','bolts')))||
     !optional(v.difficulty,x=>int(x,1,3))||!optional(v.purpose,x=>one(x,'concept','calculation','model','interpretation'))||

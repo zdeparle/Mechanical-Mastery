@@ -83,11 +83,11 @@ export default {
         {text:'Subtract 6 kN from +4 kN to obtain −2 kN.'},
       ],check:'Shear changes sign within the interval, so an interior moment extremum is possible.'},
     {kind:'number',label:'Signed end moment',unit:'kN·m',value:4,abs:0.01,
-      prompt:'At the start of a 3.00 m interval M = −2.00 kN·m. Shear changes linearly from +6.00 to −2.00 kN, with no concentrated couple. Find the moment at the far end using dM/dx = V.',
+      prompt:'At the start of a 3.00 m interval M = −2.00 kN·m. Shear changes linearly from +7.00 to −3.00 kN, with no concentrated couple. Find the moment at the far end using dM/dx = V.',
       hint:'Use signed area. The average of the endpoint values is exact for a linear shear function.',
       slips:[{value:6,feedback:'The area gives a change in moment. Include the starting level.'}],
       solution:[
-        {text:'Average shear is +2.00 kN. Over 3.00 m that adds +6.00 kN·m.'},
+        {text:'Average shear is (7.00 − 3.00)/2 = +2.00 kN. Over 3.00 m that adds +6.00 kN·m.'},
         {text:'Starting from −2.00 kN·m gives +4.00 kN·m.'},
       ],check:'The last portion has negative shear. The peak moment occurs before the interval ends.'},
     {kind:'choice',prompt:'A continuous beam rests on an interior roller. There is no hinge in the beam and no applied couple there. What is necessarily true in the concentrated-reaction model?',

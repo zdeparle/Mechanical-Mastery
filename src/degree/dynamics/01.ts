@@ -84,9 +84,10 @@ export default {
       ],check:'A vertical speed can be nonzero there if the horizontal velocity vanishes and the acceleration constraint is satisfied.'},
     {kind:'number',label:'Horizontal acceleration',unit:'m/s²',value:-1.8,abs:0.002,slips:[
         {value:0,feedback:'Constant length eliminates the rate of extension. It still allows an inward relative acceleration.'},
-      ],prompt:'Two sliders on perpendicular axes through one origin are joined by a rigid link. At x = 0.80 m and y = 0, the horizontal velocity is zero and the vertical velocity is +1.20 m/s. Find the required horizontal acceleration.',hint:'Differentiate the length constraint twice. Retain the squared speed terms at alignment.',
+      ],prompt:'Two sliders on perpendicular axes through one origin are joined by a rigid link. At x = 0.80 m and y = 0, the vertical slider moves upward at 1.20 m/s. Find the required horizontal acceleration.',hint:'Differentiate the length constraint twice. Retain the squared speed terms at alignment.',
       solution:[
-        {text:'The acceleration condition becomes 0.80ẍ = −1.20², with y = 0 eliminating the vertical acceleration term.'},
+        {text:'Differentiate x² + y² = L² once. At y = 0, the equation x ẋ + y ẏ = 0 requires ẋ = 0 because x is positive.'},
+        {text:'Differentiate again before setting y and ẋ to zero. The acceleration condition becomes 0.80ẍ = −1.20², with y = 0 eliminating the vertical acceleration term.'},
         {text:'The result is −1.80 m/s².'},
       ],check:'Reversing vertical velocity would leave this instantaneous acceleration unchanged.'},
   ],

@@ -15,9 +15,10 @@ export type Answer = string | string[]
 export type Choice = { id: string; label: string }
 export type Difficulty = 1 | 2 | 3
 export type Purpose = 'concept' | 'calculation' | 'model' | 'interpretation'
+export type Apparatus='platform'|'hanger'|'trigger'|'bellows'|'probe'|'mixer'|'tank'|'plates'|'elbow'
 export type Figure =
   | { kind: 'plot'; x: string; y: string; points: [number, number][]; alt: string }
-  | { kind: 'table'; headers: string[]; rows: string[][]; alt: string }
+  | { kind: 'table'; headers: string[]; rows: string[][]; alt: string; apparatus?:Apparatus }
   | { kind: 'wrench'; angle: number; length: number; force: number; alt: string }
 export type Field = {
   label: string
@@ -44,6 +45,9 @@ export type Base = {
   version: number
   /** Stable within this family. Older saved questions may predate this field. */
   setup?: Setup
+  /** Revision of the issued practice question within an existing setup.
+   * Keep the setup version valid for readers with older saved work. */
+  revision?: 2
   /** Apply exact decimal checks to counts and marked settings. Keep this
    * rule outside controls, which identify the problem a learner saw. */
   grid?: 'whole-v1'

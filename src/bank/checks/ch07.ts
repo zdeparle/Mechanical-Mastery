@@ -1,4 +1,4 @@
-import {calc,fmt,table} from '../author'
+import {apparatus,calc,fmt,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -55,15 +55,19 @@ export default {
       {label:'Waiting time',min:0})
   },
   '07-04-apply':({b})=>{
-    const first=b?.14:.09,second=b?.08:.04
+    const bench=b?.12:.08,field=b?.08:.1,elapsed=b?1.2:1.5,fraction=b?25:20
+    const interval=elapsed*bench/field,total=2*interval
     return calc(
-      `Two instruments have equal undamped natural frequencies. Their damping ratios are ${first} for the bench instrument and ${second} for the field instrument. After a tap each must reach 5% of its own initial envelope amplitude. Find the ratio of field settling time to bench settling time.`,
-      '',first/second,[
-        [second/first,'The field instrument has less damping and needs longer. The ratio of settling times inverts the ratio of decay rates.','inversion'],
-        [1,'A shared natural frequency does not fix the rate of decay. The damping ratios differ.','frequency-decay']],
-      'Use the free response envelope normalized by its initial value.',
-      'The normalized envelope is exp(−ζωₙt). At the same threshold, ζωₙt must have the same value in each trial.',
-      `Each settling time is ln(20)/(ζωₙ). The logarithm and frequency cancel, giving t_field/t_bench = ${first}/${second} = ${fmt(first/second)}. The field instrument takes longer.`,
-      {label:'Field / bench time',min:0})
+      `A bench sensor with damping ratio ${bench} takes ${elapsed} s to reach ${fraction}% of its initial envelope amplitude. A field sensor has the same undamped natural frequency and damping ratio ${field}. How many seconds after release does its envelope reach ${fmt(fraction**2/100)}% of its own initial amplitude?`,
+      's',total,[
+        [interval,`At this time the field sensor is down to ${fraction}%. What fraction of that amplitude must remain at the target?`,'interval-count'],
+        [2*elapsed*field/bench,'The decay rate scales with damping ratio. A higher rate takes less time to reach the same fraction.','inversion'],
+        [2*elapsed,'This counts two reductions at the bench rate. Even with identical natural frequencies, the two decay rates differ.','frequency-decay']],
+      'What fraction remains if you apply the bench reduction twice in succession?',
+      'The envelope fraction is exp(−ζωₙt). For one equal fraction the two values of ζt agree. Count how many equal intervals the field sensor needs.',
+      `One reduction to ${fraction}% takes ${elapsed} × ${bench}/${field} = ${fmt(interval)} s in the field. The target fraction is (${fraction}/100)². It takes two equal intervals to get there, or ${fmt(total)} s after release.`,
+      {figure:apparatus('trigger',[['Bench damping ratio',bench],['Observed interval (s)',elapsed],['Bench target (%)',fraction],['Field damping ratio',field],['Field target (%)',fraction**2/100]],
+        'The bench trace decays from its initial envelope to a measured fraction. The field sensor starts a separate clock and uses its own target. Both share the same natural frequency.'),
+        label:'Elapsed time',min:0,assumptions:'Both sensors have a single underdamped mode and decay freely from a nonzero envelope. Model the continuous envelope, independent of oscillation phase.'})
   },
 } satisfies Checks

@@ -49,7 +49,7 @@ export const oracles:Record<string,()=>Record<number,number>>={
    const n=(e:number)=>root(n=>.005*(2*n)**-.1+.30*(2*n)**-.5-e,50,1e7)
    near(n(.00499054),5000,.5);near(n(.00155594),500000,60)
    near(1/(12/n(.00499054)+10000/n(.00155594)),44.64,.01)
-   return {1:50*(.010-800/200000),2:root(n=>.30/sqrt(2*n)-.003,10,1e5),4:(100*50000+500*4000)/(4000*50000)}
+   return {1:50*(.010-800/200000),2:root(n=>.20/sqrt(2*n)-.0025,10,1e5),4:(100*50000+500*4000)/(4000*50000)}
  },
  '07':()=>{
     const cycles=(a:number,b:number,s:number,y:number)=>area(x=>1/(1e-11*(s*y*sqrt(PI*x))**3),a*.001,b*.001)

@@ -1,4 +1,4 @@
-import {calc,fmt,one,table} from '../author'
+import {apparatus,calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -63,16 +63,19 @@ export default {
       {assumptions:'Steady incompressible flow. The passage has one inlet and one outlet, no leakage and no accumulation. Use mean normal speeds.'})
   },
   '10-02-exit':({b})=>{
-    const a=b?7:11,c=b?11:16,out=b?31:17,area=b?.5:.4,net=a+c-out,rate=net/area/60
+    const incoming=b?34:29,area=b?.4:.5,start=b?180:220,end=b?195:208,seconds=b?30:20
+    const storage=area*(end-start)*60/seconds,drain=incoming-storage
     return calc(
-      'Two rinse lines deliver '+a+' and '+c+' L/min into a tank. A drain removes '+out+' L/min. The tank has a constant horizontal area of '+area+' m². What signed vertical speed should a surface tracker report in mm/s, with upward positive?',
-      'mm/s',rate,[
-        [-rate,'Compare the combined inflow with the drain. A positive net inflow raises the surface.','sign'],
-        [rate*60,'The flow readings cover one minute. Divide the level change in that minute by the number of seconds.','time']],
-      'Mark the two incoming streams positive and the outgoing stream negative.',
-      'One liter spread over one square meter gives a depth of one millimeter.',
-      'The net inflow is '+net+' L/min. Over '+area+' m², this changes the level by '+fmt(net/area)+' mm per minute, or '+fmt(rate)+' mm/s. The surface '+(rate>0?'rises.':'falls.'),
-      {label:'Surface speed',assumptions:'All streams carry incompressible water. The tank stays partly full. The listed streams are the only flows across its boundary.'})
+      `A tank receives ${incoming} L/min through a metered feed. Its horizontal area is ${area} m². The level changes from ${start} mm to ${end} mm over ${seconds} s. What average flow leaves through the unmetered drain? Report outflow as positive.`,
+      'L/min',drain,[
+        [incoming+storage,end>start?'The level rises. Some of the feed stays in the tank, so the drain carries less than the feed supplies.':'The level falls. Some of the stored water leaves too, so the drain carries more than the feed supplies.','sign'],
+        [incoming-storage/60,'The feed is a rate per minute. Put the measured storage change on the same time basis.','time']],
+      'Keep the sign of the measured level change when you calculate the change in storage.',
+      'One millimeter over one square meter is one liter. Inflow minus outflow equals the signed rate of increase of stored volume.',
+      `Storage changes by ${area} × (${end} − ${start}) = ${fmt(area*(end-start))} L in ${seconds} s. That is ${fmt(storage)} L/min. Outflow is ${incoming} − (${fmt(storage)}) = ${fmt(drain)} L/min. The level ${end>start?'rises because the drain carries less than the feed.':'falls because the drain carries more than the feed.'}`,
+      {figure:apparatus('tank',[['Feed (L/min)',incoming],['Area (m²)',area],['Initial level (mm)',start],['Final level (mm)',end],['Elapsed time (s)',seconds]],
+        'Two readings share the same tank and level datum. The metered inlet is above the water and the unmetered drain is below the surface.'),
+        label:'Drain flow',min:0,assumptions:'The tank has vertical sides and contains incompressible water. The feed is steady. The tank stays partly full, with no other flows or evaporation.'})
   },
   '10-03-concept':({b})=>one(
     'Two water-pressure taps on a pipe of constant bore are 2.0 m apart vertically. The downstream tap is '+(b?'above':'below')+' the upstream tap. What is downstream pressure minus upstream pressure if loss and shaft work are negligible?',

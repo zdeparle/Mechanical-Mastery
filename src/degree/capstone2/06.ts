@@ -45,10 +45,10 @@ export default withDrive({
       'More consecutive polls increase the persistence needed for detection.')
   ],
   practice:[
-    num('A fault is visible at every subsequent poll. Poll period is 2 ms. Three consecutive detections are needed, followed by up to 4 ms scheduling and 6 ms response. Bound delay from fault onset.','Delay bound','ms',16,.001,'Include a full period for the first observation.',[
-      t('Worst delay is 3 × 2 + 4 + 6 = 16 ms.')],'This assumes no separate age threshold.',[[14,'The fault can begin just after a poll.']]),
-    num('A head travels at constant 50 mm/s throughout a 16 ms monitoring delay. Find the distance traveled in that interval.','Delay travel','mm',.8,.0001,'Convert milliseconds to seconds.',[
-      t('50 × 0.016 = 0.80 mm.')],'No later braking motion is included.'),
+    num('A persistent fault can start at any instant. The controller polls every 2 ms and needs three consecutive detections. Scheduling can then take up to 4 ms and response up to 6 ms. Both delays can reach their maxima together. Find the smallest guaranteed upper bound on delay from fault onset.','Delay bound','ms',16,.001,'Include a full period for the first observation.',[
+      t('The first poll can be almost 2 ms away. Two more polls take 4 ms. The total delay can therefore approach 2 + 4 + 4 + 6 = 16 ms.')],'This assumes no separate age threshold.',[[14,'The fault can begin just after a poll.']]),
+    num('A second carriage travels at a constant 40 mm/s throughout a 20 ms monitoring delay. Find the distance traveled in that interval.','Delay travel','mm',.8,.0001,'Convert milliseconds to seconds.',[
+      t('Travel is 40 × 0.020 = 0.80 mm.')],'No later braking motion is included.'),
     decide('A timed-out write may already have saved the image. The simulated service remembers completed operations by job and attempt ID. Which recovery can confirm one accepted copy without creating a duplicate?',[
       ['Resend under a fresh ID and wait for confirmation.','This can create a second record for one sheet.'],['Treat the original write as successful on timeout.','The file might never have arrived.'],['Query the original ID and retry under it if needed.','The receiver can recognize an already completed operation.']],2,'Consider both possible outcomes of the first request.',[
       t('Persist the requested identity and require a matching completion record before acceptance.')],'Exercise both delivery histories in the replay.'),

@@ -52,8 +52,8 @@ export default {
     num('What total series resistance gives critical damping for L = 50 mH and C = 20 μF?','Critical resistance','Ω',100,.05,'Set the damping ratio to one.',[
       t('Compute 2√(0.050/0.000020) = 100 Ω.')],
       'Count the winding and source resistance toward this total.'),
-    num('A series circuit has total R = 100 Ω, L = 10 mH and C = 1 μF. Find the damping ratio.','Damping ratio','',.5,.001,'Divide actual series resistance by the critical resistance.',[
-      t('Critical resistance is 200 Ω. The ratio is 100/200 = 0.50.')],
+    num('A second series circuit has total R = 80 Ω, L = 6.4 mH and C = 1 μF. Find the damping ratio.','Damping ratio','',.5,.001,'Divide actual series resistance by the critical resistance.',[
+      t('The critical resistance is 2√(0.0064/0.000001) = 160 Ω. The ratio is 80/160 = 0.50.')],
       'The two poles are complex with negative real parts.'),
     decide('A series RLC circuit has damping ratio 0.80. Compare its free response with its steady capacitor voltage during a fixed-amplitude source-voltage sweep. What is possible?',[
       ['Free oscillation with no positive-frequency gain peak.','The free response can oscillate below ζ = 1, while the voltage peak disappears above 1/√2.'],['No free oscillation at this damping ratio.','That threshold refers to one forced response.'],['A capacitor voltage peak at the free frequency.','The transfer function numerator depends on the observed quantity.']],0,'Compare the discriminant of the characteristic equation with the peak condition for voltage gain.',[

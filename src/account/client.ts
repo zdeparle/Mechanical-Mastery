@@ -3,6 +3,7 @@ import {vault} from '../core/vault'
 import {transferable} from '../core/records'
 import type {Entry} from '../core/records'
 import {batchLimit,maxBody,nameRule} from './protocol'
+import {localSnapshot} from './snapshot'
 import type {User,PublicState,Recovery,SyncResult,AccountMode} from './protocol'
 
 export class AccountError extends Error{
@@ -71,6 +72,7 @@ class Session {
   private state:State=initial
   private watchers=new Set<()=>void>()
   private cursor=0
+  private smallReads=false
   private registered=false
   private timer=0
   private inFlight?:Promise<boolean>
@@ -191,7 +193,7 @@ class Session {
     }
   }
   private async activate(user:User,mode:AccountMode,code=''){
-    if(vault.scope!==user.id){await vault.switchTo(user.id);this.cursor=0}
+    if(vault.scope!==user.id){await vault.switchTo(user.id);this.cursor=0;this.smallReads=false}
     const same=this.state.user?.id===user.id
     const last=same?this.state.last:offlineIdentity()?.last??0
     this.confirmed=user.id
@@ -291,14 +293,29 @@ class Session {
   private async exchange(account:string){
     this.lastTry=Date.now()
     this.patch({syncing:true,issue:''})
+    const current=()=>account===vault.scope&&this.confirmed===account&&!this.tabChange
+    let readAhead=false
     try{
       if(vault.needsStorage)await vault.retryStorage()
       let pages=0,more=true
       while(more&&++pages<=150){
-        if(account!==vault.scope||this.confirmed!==account||this.tabChange)return false
+        if(!current())return false
         const changes=portion(vault.changes())
-        const result=await send<SyncResult>({action:'sync',account,cursor:this.cursor,changes})
-        if(account!==vault.scope||this.tabChange)return false
+        readAhead=!changes.length&&!this.smallReads
+        let snapshot:string|undefined
+        // Compare only when this request covers every pending change. An
+        // offline edit can be acknowledged without downloading the rest.
+        if(!this.smallReads&&this.cursor===0&&!vault.needsStorage&&vault.dirty===changes.length){
+          const entries=vault.export().entries
+          if(entries.length>batchLimit){
+            const revision=vault.snapshot()
+            const check=await localSnapshot(account,entries)
+            if(!current())return false
+            if(revision===vault.snapshot())snapshot=check
+          }
+        }
+        const result=await send<SyncResult>({action:'sync',account,cursor:this.cursor,changes,...(readAhead?{readAhead:true}:{}),snapshot})
+        if(!current())return false
         if(account!==result.account||!Number.isSafeInteger(result.cursor)||result.cursor<this.cursor||
           !Array.isArray(result.changes)||!result.changes.every(transferable)||!Array.isArray(result.acknowledged))throw new AccountError('The sync response couldn’t be verified. Local records were kept.','invalid')
         // A local edit made during the round trip must stay pending.
@@ -306,10 +323,18 @@ class Session {
           const e=vault.entry(key)
           return e?.rev===rev?[e]:[]
         })
-        vault.merge([...result.changes,...ack],true)
-        await vault.flush()
-        if(account!==vault.scope||this.tabChange)return false
-        if(vault.needsStorage)throw new AccountError('This browser could not keep a local copy. Export your work, check device storage and sync again.','storage-local')
+        // Keep the same maximum number of in-flight local writes on a
+        // large download. Commit its cursor only after the last batch.
+        const incoming=[...result.changes,...ack]
+        let offset=0
+        do{
+          const end=readAhead?offset+batchLimit:incoming.length
+          vault.merge(incoming.slice(offset,end),true)
+          await vault.flush()
+          if(!current())return false
+          if(vault.needsStorage)throw new AccountError('This browser could not keep a local copy. Export your work, check device storage and sync again.','storage-local')
+          offset=end
+        }while(offset<incoming.length)
         this.cursor=result.cursor
         more=result.more||changes.length>=batchLimit||vault.dirty>0&&changes.length>0&&vault.changes().some(e=>!changes.some(p=>p.key===e.key))
       }
@@ -322,6 +347,9 @@ class Session {
     }catch(e){
       if(account!==vault.scope)return false
       const problem=e instanceof AccountError?e:new AccountError('Your work stayed on this device. Check your connection and try again.')
+      // Let a slow link or a browser that ran out of space resume from
+      // the same cursor with the original pages. No extra retry timer.
+      if(readAhead&&['offline','invalid','too-large','storage-local'].includes(problem.code))this.smallReads=true
       if(['expired','account-changed'].includes(problem.code)){
         await this.detach(false)
         this.patch({issue:problem.message})

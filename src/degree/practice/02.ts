@@ -150,27 +150,27 @@ print([round(r, 3) for r in rates])`,
     {
       kind: 'choice',
       prompt:
-        'A supplier labels a rate “8% annual, compounded quarterly.” The contract explicitly calls 8% a nominal annual rate. Which periodic rate belongs in a quarterly schedule?',
+        'A supplier offers a loan at a nominal annual rate of 10%, compounded quarterly. Which periodic rate belongs in a quarterly payment schedule?',
       hint: 'Distinguish a nominal annual quote from a one-year growth factor.',
       options: [
-        { text: '8% every quarter.', feedback: 'The quoted rate is annualized.' },
+        { text: '10% every quarter.', feedback: 'The quoted rate is annualized.' },
         {
-          text: 'The fourth root of 1.08 minus one.',
-          feedback: 'This conversion treats 8% as an effective annual rate.',
+          text: 'The fourth root of 1.10 minus one.',
+          feedback: 'This conversion treats 10% as an effective annual rate.',
         },
         {
-          text: '2% every quarter.',
+          text: '2.5% every quarter.',
           feedback: 'The nominal rate divided by four gives the specified periodic rate.',
         },
       ],
       correct: 2,
       solution: [
         {
-          text: 'Each quarter applies 0.08/4 = 0.02. The annual growth factor is 1.02⁴, giving about 8.2432% effective annually.',
+          text: 'The quarterly rate is 0.10/4 = 0.025. After four quarters the growth factor is 1.025⁴, an effective annual rate of about 10.3813%.',
         },
       ],
       check:
-        'Four simple increments total 8%, but quarterly compounding also earns the intermediate increments.',
+        'The effective annual rate exceeds 10% because interest earns interest over the remaining quarters.',
     },
     {
       kind: 'number',

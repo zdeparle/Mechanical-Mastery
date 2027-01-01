@@ -37,7 +37,7 @@ verify('Statistics',b,[
  N(R(s=>9*.18**2/s**2-2.70,.05,2)),
  N(sqrt((sum(pos.map(x=>x*x))-sum(pos)**2/4)/3)),
  C(0,'At least one trial occurs. For a success probability approaching one, the mean index must tend to one.'),
- N(1000*Math.hypot(.004*sin(T),(.002/.0002)*(2*sin(T+.0001)-2*sin(T-.0001)))),
+ N(1000*Math.hypot(.004*sin(T),(.0015/.0002)*(2*sin(T+.0001)-2*sin(T-.0001)))),
  C(2,'With zero-count mass above .8, discreteness is material and the complete binomial model is known.'),
  // Enumerate four independent ±0.80 errors. Their mean-square error uses only their first two moments.
  N(sqrt((.6-2*.4)**2*.0625+(.6-.4)**2*.25+.6**2*.375+(.6+.4)**2*.25+(.6+2*.4)**2*.0625))

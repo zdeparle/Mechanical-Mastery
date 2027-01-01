@@ -1,11 +1,11 @@
-import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } from './types'
+import type { Answer, Apparatus, Base, Choice, Control, Field, Figure, Form, Item, Slot } from './types'
 import { chapterSeconds, examProfile, isPracticeSlot, practiceProfile } from './blueprint'
 import { printedNote } from './assessmentNotes'
 import { issueBoundary } from './boundary'
 
 type Body<T> = T extends Base ? Omit<T, keyof Base> : never
 type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
-type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'|'version'|'setup'>>
+type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'|'version'|'setup'|'revision'>>
 type Draft = Content & Body<Item> & Settings
 type Distractor<T> = [response: T, clue: string, pattern?: string]
 type Numeric = Settings & Partial<Field> & { also?: number[] }
@@ -69,6 +69,11 @@ export function plot(x: string, y: string, points: [number,number][], alt: strin
 }
 export function table(headers: string[], rows: (string|number)[][], alt: string): Figure {
   return {kind:'table',headers,rows:rows.map(row=>row.map(String)),alt}
+}
+/** Older readers can display the measurements as a plain data table.
+ * The drawing uses only the printed givens, never the expected answer. */
+export function apparatus(name:Apparatus,rows:[string,number|string][],alt:string):Figure{
+  return {kind:'table',headers:['Observation','Value'],rows:rows.map(row=>row.map(String)),alt,apparatus:name}
 }
 function field(label: string, unit: string, limits: Partial<Field>={}): Field {
   return {label,unit,abs:1e-8,rel:0.005,...limits}

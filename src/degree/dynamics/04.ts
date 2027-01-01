@@ -76,13 +76,13 @@ export default {
         {text:'Drive power is 480 W. Of this, 300 W goes into resistance.'},
       ],check:'The difference is consistent with a net accelerating force of 45 N.'},
     {kind:'choice',correct:0,options:[
-        {text:'200 N as the maximum.',feedback:'The power ceiling divided by speed gives 200 N, below the force ceiling.'},
-        {text:'400 N as the maximum.',feedback:'That force would require 2.4 kW at this speed.'},
-        {text:'600 N as the maximum.',feedback:'This exceeds both the force limit and the force possible at 1.2 kW.'},
-      ],prompt:'On a level track a motor supplies up to 400 N and 1.2 kW of mechanical power. Ignoring any separate speed limit, which force can it supply at 6 m/s in the forward direction?',hint:'Test the candidate force against both limits at the stated speed.',
+        {text:'300 N as the maximum.',feedback:'The power ceiling divided by speed gives 300 N, below the force ceiling.'},
+        {text:'400 N as the maximum.',feedback:'That force would require 2.0 kW at this speed.'},
+        {text:'600 N as the maximum.',feedback:'This exceeds both the force limit and the force possible at 1.5 kW.'},
+      ],prompt:'A cart on a level track has a drive limited to 400 N of force and 1.5 kW of mechanical power. What is the greatest forward force it can supply at 5 m/s?',hint:'Test the candidate force against both limits at the stated speed.',
       solution:[
-        {text:'The crossover speed is 1200/400 = 3 m/s.'},
-        {text:'At 6 m/s the power limit is active. The largest forward force is 1200/6 = 200 N.'},
+        {text:'The crossover speed is 1500/400 = 3.75 m/s.'},
+        {text:'At 5 m/s the power limit is active. The largest forward force is 1500/5 = 300 N.'},
       ],check:'At rest the force ceiling would limit the drive even though mechanical power is zero.'},
     {kind:'number',label:'Time to target',unit:'s',value:2.77259,abs:0.003,slips:[
         {value:1.5,feedback:'Ignoring drag would give a constant acceleration of 5 m/s². Here acceleration falls with speed.'},

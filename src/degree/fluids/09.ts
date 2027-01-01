@@ -48,11 +48,11 @@ export default {
     num('A passage has diameter 0.030 m and mean speed 1.50 m/s. The liquid kinematic viscosity is 1.5 × 10⁻⁶ m²/s. Find the diameter Reynolds number.','Reynolds number','',30000,1,'Use UL/ν directly when kinematic viscosity is supplied.',[
       t('The diameter Reynolds number is 1.50 × 0.030/(1.5 × 10⁻⁶) = 30000.')],
       'No density is needed once ν is given.'),
-    num('A submerged prototype travels at 3 m/s. A geometrically similar model is one quarter as long. They use the same fluid at the same temperature. Match Reynolds number. Find model speed.','Model speed','m/s',12,.01,'The products UL must agree.',[
-      t('The model needs four times the prototype speed, or 12 m/s.')],
-      'A same-speed trial would have only a quarter of the target Re.',[[1.5,'That speed would match Froude number under equal gravity.']]),
-    num('A one-sixteenth-length flume model represents a prototype flowing at 12 m/s. Gravity is the same. Find the model speed for equal Froude number.','Model speed','m/s',3,.001,'Match speed divided by the square root of gravity times length.',[
-      t('Speed scales with the square root of length. The model speed is 12/4 = 3 m/s.')],
+    num('A submerged prototype travels at 4 m/s. A geometrically similar model is one third as long. Both use the same fluid at the same temperature. What model speed matches the Reynolds number?','Model speed','m/s',12,.01,'The products UL must agree.',[
+      t('The model needs three times the prototype speed, or 12 m/s.')],
+      'A same-speed trial would have only one third of the target Re.',[[4/Math.sqrt(3),'That speed would match Froude number under equal gravity.']]),
+    num('A flume model has one twenty-fifth the length of the prototype. The prototype flow speed is 15 m/s. Gravity is the same. Find the model speed for equal Froude number.','Model speed','m/s',3,.001,'Match speed divided by the square root of gravity times length.',[
+      t('Speed scales with the square root of length. The model speed is 15/5 = 3 m/s.')],
       'Smaller gravity-wave models operate at lower speeds.'),
     decide('A model matches global Reynolds number and shape. Its wall roughness height has the same absolute value as that of a body ten times longer. Which issue remains?',[
       ['Relative roughness is ten times larger on the model.','The dimensionless roughness height must use the corresponding length.'],['The roughness effect has been matched exactly.','Equal absolute dimensions violate the length scaling.'],['Reynolds number already includes roughness height.','Re uses fluid properties, characteristic speed and the chosen reference length.']],0,'Compare the ratios of roughness height to body length.',[

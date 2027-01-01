@@ -39,9 +39,9 @@ export default {
       'The feed shortfall and collection shortfall act on different bases.')
   ],
   practice:[
-    discrete(num('Balance Fe + O₂ → Fe₂O₃ with the smallest positive whole numbers. Give the coefficient on O₂.','Oxygen coefficient','',3,0,'Use a multiple of both two and three oxygen atoms.',[
-      t('Oxygen arrives in pairs and enters the product in groups of three. The smallest shared count is six atoms, so the O₂ coefficient is 6/2 = 3. Two formula units of Fe₂O₃ then require four Fe atoms.')],
-      'All coefficients share no factor greater than one.'),{count:['coefficient']}),
+    discrete(num('Ethanol burns completely in oxygen. Balance C₂H₅OH + O₂ → CO₂ + H₂O with the smallest positive whole numbers. What coefficient belongs on O₂?','Oxygen coefficient','',3,0,'Start with one mole of ethanol. Balance carbon and hydrogen before counting oxygen atoms.',[
+      t('Two carbon atoms require 2 CO₂ and six hydrogen atoms require 3 H₂O. The products contain seven oxygen atoms. Ethanol supplies one. The remaining six come from O₂, so its coefficient is 6/2 = 3.')],
+      'The balance C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O conserves all three elements.'),{count:['coefficient']}),
     num('In 2A + 3B → C, a closed batch starts with 0.80 mol A, 1.05 mol B and no C. Assuming this is the only reaction, find the theoretical maximum amount of C.','Product','mol',.35,.0005,'Find the product each reactant could supply if the other were in excess.',[
       t('Each mole of C consumes 2 mol A and 3 mol B. The A inventory allows 0.80/2 = 0.40 mol C.'),
       t('B can supply only 1.05/3 = 0.35 mol C. At that point B runs out and production stops.')],

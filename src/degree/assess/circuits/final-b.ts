@@ -39,7 +39,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'In a source-free coil model a constant opposing clamp voltage Vc is active until current first reaches zero. The series winding has L = 24 mH, R = 6.0 Ω and initial current 1.2 A. Determine Vc for a zero crossing exactly 4.0 ms after opening. Use the stated equation while current is positive, with no other terms.',
+      prompt:'At switch opening, a winding carries 1.2 A. Its inductance is 24 mH and its resistance is 6.0 Ω. A clamp applies a constant opposing voltage Vc while the current is positive. Using the stated equation with no other terms, find Vc so the current first reaches zero exactly 4.0 ms after opening.',
       math:String.raw`L\frac{di}{dt}=-Ri-V_c`,
       label:'Opposing voltage', unit:'V', value:7.2/(Math.E-1), abs:0.006,
       slips:[

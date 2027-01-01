@@ -121,10 +121,10 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A slow drive emits approximately one decoded edge per 300 ms. A 10 ms fixed-window count estimate is usually zero and occasionally very large. Which modification gives useful steady-speed estimates under smooth motion while avoiding a false continued reading at a stop?',
+      prompt:'A slow shaft produces one decoded encoder edge roughly every 300 ms. Counting edges in 10 ms windows gives mostly zero speed estimates with occasional spikes. Which change improves the steady-speed estimate and limits how long the last reading can persist after a stop?',
       correct:0,
       options:[
-        {text:'Time adjacent edges and expire the estimate after a specified silence.',feedback:'Event timing retains subwindow motion information, and explicit aging handles prolonged absence of an edge.'},
+        {text:'Time adjacent edges and expire the estimate after a specified silence.',feedback:'The interval between edges gives the time to travel one count. A timeout limits how long the controller trusts the last interval.'},
         {text:'Shorten the counting interval and report rest for empty windows.',feedback:'Shortening the window makes empty intervals more frequent. A quiet window does not imply no motion.'},
         {text:'Retain the last nonzero window estimate until the next reversal.',feedback:'That value can persist at rest indefinitely and retains the coarse window quantization.'},
         {text:'Scale each window count by four after decoding all edges.',feedback:'Scaling an existing count cannot recover new event timing or independent resolution.'},
@@ -132,9 +132,9 @@ export default {
       hint:'Compare the observation interval with the expected time between adjacent edges.',
       solution:[
         {text:'For a known angular increment, time-stamped edges give a local mean.',math:String.raw`\bar\omega=\Delta\theta/(t_j-t_{j-1})`},
-        {text:'Require valid order and direction and track the age of the latest estimate. A long silence should enter an explicitly defined stale state.'},
+        {text:'At steady speed, roughly 30 counting windows pass between edges. The first few empty windows after a stop look the same as normal rotation. Once the allowed time since the last edge has elapsed, mark the speed estimate as stale.'},
       ],
-      check:'An interval estimate also averages changing speed. Its effective time and latency matter in feedback.',
+      check:'A timeout shorter than a normal edge interval can flag a moving shaft. A longer timeout delays the warning after a stop. An expired estimate alone cannot establish zero speed.',
     }},
     {week:'13',task:{
       kind:'number',

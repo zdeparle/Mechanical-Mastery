@@ -22,7 +22,7 @@ export default {
     "The opposite extreme gives 34 μm of diametral clearance.",
     [[3,"That is the one-sided gap when centered. The question asks for a diameter difference."]])},
   judgment:decide(
-    "A matched sleeve and shaft pass a trial. The drawing admits an interference pair, and the customer must be able to install any spare without sorting. What is still required?",[
+    "On a later revision, a matched sleeve and shaft pass a trial. The revised drawing admits an interference pair, and the customer must be able to install any spare without sorting. What is still required?",[
       ["Mark the two successful parts with the same serial number.","That helps keep a matched pair together but does not address any spare."],
       ["Repeat the test ten times with the same pair.","Repetition leaves the limits of the other parts unchanged."],
       ["Revise the limits or interface and verify the worst permitted combination.","Interchangeability is a statement about the entire allowed set."],

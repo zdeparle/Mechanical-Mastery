@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {ArrowUpRight,ChevronRight,Menu,Search,UserRound,X} from 'lucide-react'
 import {Link,useRoute} from '../core/route'
 import {hits,subjects,workedCases} from '../course/handbook'
@@ -79,7 +79,7 @@ export function Header(){
   const direct=firstLook&&(access.mode==='private'||access.mode==='local')
   const menuRef=useRef<HTMLDivElement>(null)
   const trigger=useRef<HTMLButtonElement>(null)
-  useEffect(()=>{setSearch(false);setMenu(false)},[url])
+  useLayoutEffect(()=>{setSearch(false);setMenu(false)},[url])
   useEffect(()=>{
     const shortcut=(e:KeyboardEvent)=>{
       if(e.key==='Escape'){if(menu){setMenu(false);trigger.current?.focus()};return}
@@ -108,7 +108,16 @@ export function Header(){
       if(e.relatedTarget instanceof Node&&!e.currentTarget.contains(e.relatedTarget))setMenu(false)
     }}>
       {direct&&<Link className="guest-account" href="/account">Sign in <ArrowUpRight size={21}/></Link>}
-      <button ref={trigger} className={direct?'profile compact-drawer':'profile'} title="Account and workshop menu" aria-label={menu?'Close account and workshop menu':(initials||'My desk')+' · Account and workshop menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>
+      <button ref={trigger} className={direct?'profile compact-drawer':'profile'} title="Account and workshop menu" aria-label={menu?'Close account and workshop menu':(initials||'My desk')+' · Account and workshop menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}
+        onKeyDown={e=>{
+          // Enter an open drawer at its first destination even when the
+          // browser omits links from the normal Tab order.
+          if(!menu||e.key!=='Tab'||e.shiftKey||e.metaKey||e.ctrlKey||e.defaultPrevented)return
+          const first=menuRef.current?.querySelector<HTMLAnchorElement>('.nav-drawer a[href]')
+          if(!first)return
+          e.preventDefault()
+          first.focus()
+        }}>
         {menu?<X size={23}/>:<><span className="mobile-menu"><Menu/></span>
         {firstLook?<span className="guest-link">My desk <ArrowUpRight size={21}/></span>:<span className="avatar">{initials||<UserRound size={20}/>}</span>}</>}
       </button>

@@ -153,17 +153,17 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'A laser spot has transverse position y = L sin θ. Nominal values are L = 2.00 m and θ = 30°. Their small errors are uncorrelated with standard deviations 0.0040 m and 0.0020 rad respectively. Use first-order propagation to estimate the standard deviation of y in millimeters.',
-      label:'Position uncertainty', unit:'mm', value:4, abs:0.005,
+      prompt:'A laser spot has transverse position y = L sin θ. Nominal values are L = 2.00 m and θ = 30°. Their small errors are uncorrelated with standard deviations 0.0040 m and 0.0015 rad respectively. Use first-order propagation to estimate the standard deviation of y in millimeters.',
+      label:'Position uncertainty', unit:'mm', value:Math.sqrt(10.75), abs:0.005,
       slips:[
-        {value:2+2*Math.sqrt(3),feedback:'This adds the two standard deviation contributions directly. Their errors are uncorrelated, so add variances.'},
-        {value:2*Math.sqrt(3),feedback:'This includes angular uncertainty alone. The length also varies.'},
+        {value:2+1.5*Math.sqrt(3),feedback:'This adds the two standard deviation contributions directly. Their errors are uncorrelated, so add variances.'},
+        {value:1.5*Math.sqrt(3),feedback:'This includes angular uncertainty alone. The length also varies.'},
       ],
       hint:'Use the derivatives with respect to length and angle. The angular standard deviation is already in radians.',
       solution:[
         {text:'Keep first-order terms in the two perturbations. The angle derivative assumes radians. The covariance term vanishes because the two errors are uncorrelated.',math:String.raw`\delta y\approx\sin\theta\,\delta L+L\cos\theta\,\delta\theta`},
-        {text:'The length contribution is 0.5(0.0040) m. The angular contribution is 2 cos(30°)(0.0020) m.',math:String.raw`\operatorname{Var}(y)\approx(\sin\theta\,\sigma_L)^2+(L\cos\theta\,\sigma_\theta)^2`},
-        {text:'Express the two contributions in millimeters before combining them.',math:String.raw`\sigma_y\approx\sqrt{2^2+(2\sqrt3)^2}=4.00\ \mathrm{mm}`},
+        {text:'A 4.0 mm length uncertainty contributes 4 sin(30°) = 2 mm in the transverse direction. The angular contribution is 2000 cos(30°)(0.0015) = 1.5√3 mm.',math:String.raw`\operatorname{Var}(y)\approx(\sin\theta\,\sigma_L)^2+(L\cos\theta\,\sigma_\theta)^2`},
+        {text:'Add the variances in square millimeters and take the square root.',math:String.raw`\sigma_y\approx\sqrt{2^2+(1.5\sqrt3)^2}\ \mathrm{mm}=\sqrt{10.75}\ \mathrm{mm}\approx3.279\ \mathrm{mm}`},
       ],
       check:'The estimate exceeds either individual contribution but is below their direct sum. For large angular errors a first-order approximation would require a separate check.',
     }},

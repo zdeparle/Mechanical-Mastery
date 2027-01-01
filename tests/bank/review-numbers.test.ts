@@ -48,7 +48,7 @@ function reference(q:Item) {
     case '09-04-exit':verify((c-x)/d,a/b);assert.ok(x>0&&x<c);break
     case '10-01-exit':verify(b*9.81*x,a*1000);break
     case '10-02-apply':verify(Math.PI*a**2*b/4,Math.PI*x**2*c/4);assert.ok(x>0&&x<a);break
-    case '10-02-exit':verify(x*60*d+c,a+b);break
+    case '10-02-exit':verify(c+e*(a-x)/(60*b),d);assert.ok(x>0);break
     case '10-04-exit':verify(a+x*b*b,c);break
     case '11-01-apply':verify(x-a*c-a*d-a*e,b);break
     case '11-01-exit':verify(b+a*(x+d),c);assert.ok(x>0);break

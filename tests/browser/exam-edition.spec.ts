@@ -165,11 +165,19 @@ test('the new slide drawing follows its edition through a sitting and a marked p
   // At high magnification a single relation can still exceed the page width.
   await inequalities.evaluate(n=>n.style.fontSize='210%')
   await expect.poll(()=>inequalities.evaluate(n=>n.scrollWidth-n.clientWidth)).toBeGreaterThan(1)
-  await inequalities.press('End')
+  // The browser has measured the enlarged line. Now verify the reader
+  // exposes it for keyboard use before sending a key to the page.
+  await expect(inequalities).toHaveAttribute('tabindex','0')
+  await expect(inequalities).toHaveAccessibleDescription(/Home and End/)
+  await inequalities.focus()
+  await expect(inequalities).toBeFocused()
+  await p.keyboard.press('End')
   await expect.poll(()=>inequalities.evaluate(n=>n.scrollWidth-n.scrollLeft-n.clientWidth)).toBeLessThanOrEqual(1)
-  await inequalities.press('Home')
+  await expect(inequalities).toBeFocused()
+  await p.keyboard.press('Home')
   await expect.poll(()=>inequalities.evaluate(n=>n.scrollLeft)).toBe(0)
   await inequalities.evaluate(n=>n.style.removeProperty('font-size'))
+  await expect.poll(()=>inequalities.evaluate(n=>n.tabIndex)).toBe(-1)
   const reading=p.locator('#answers .exam-reading')
   await expect(reading).toContainText('Shigley’s Mechanical Engineering Design · 11th edition · Section 1–14 · pp. 28–29')
   await expect(reading.locator('a')).toHaveAttribute('href','/courses/machine/12#textbook')

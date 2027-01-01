@@ -10,7 +10,7 @@ export default {
     t("In a two-dimensional section let A be at x = 0 and B at x = b. Assume a rigid bar in full contact at these two points. For signed vertical departures hₐ and hᵦ, the height error at station x is","e(x)=h_A+\\frac{x}{b}(h_B-h_A)"),
     t("Beyond B the interpolation becomes an extrapolation. A third pad can change which pair is in contact. State the simulated fixture contacts before interpreting a remote indicator.")),
   worked:example("Move an indicator inside the contacts",
-    "Two contacts are 180 mm apart. Their vertical departures are +4 μm and −8 μm from a common reference. What will a rigid line through them read 60 mm from the first contact?",
+    "Two contacts are 180 mm apart. Their vertical departures are +4 μm and −8 μm from a common reference. What will a rigid line through them read 60 mm from the first contact toward the second?",
     [t("The indicator lies one third of the way from the first contact to the second.","e(60)=4+\\frac{60}{180}(-8-4)=0\\ \\mu{\\rm m}"),
      t("A perfect reading at that station can coexist with a tilted bar.")],
     "The full pad separation must recover the second departure, −8 μm."),

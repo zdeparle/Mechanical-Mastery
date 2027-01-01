@@ -83,7 +83,7 @@ test('small deficits and proposed fractional counts receive no credit even with 
     ['calc2/05#4','7.999 panels'],['machine/01#4','1440001 cycles'],
     ['assess/manufacture/final-a#20','148.99'],['assess/capstone1/final-b#11','796799 bits'],
     ['assess/computing/final-b#9','6.999 s'],['assess/machine/final-b#14','899.9%'],
-    ['capstone1/02#2','23.9999'],['assess/physics2/final-b#3','25000000000.5 electrons']
+    ['capstone1/02#2','19.9999'],['assess/physics2/final-b#3','25000000000.5 electrons']
   ]){
     const q=fields.get(key)!
     assert(q,key)

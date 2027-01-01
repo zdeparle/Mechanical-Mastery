@@ -193,7 +193,7 @@ export function compareDesign(
       ? `With the same rail, ${delta(before, held, 'stress', 'peak stress')} when the acceleration changes.`
       : c.id === 'ghost'
         ? `With the same controls, ${delta(before, held, 'residual', 'the final residual')} when the adapter and return edge change together.`
-        : `At the same settings, ${delta(before, held, 'module', 'the steady module temperature')}. The room temperature, heat input and initial fault have changed. Check whether the same repair also gives the same airflow and contact resistance.`
+        : `At the same settings, ${delta(before, held, 'module', 'the steady module temperature')}. The room temperature and heat input have changed. Does the same intervention give the same airflow and contact resistance? Use the new inspection readings to check your diagnosis.`
     : ''
   const result =
     controls.length === 0

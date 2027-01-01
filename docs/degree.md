@@ -316,6 +316,14 @@ Some results must land on a specific increment. A beam deflection can use a tole
 
 Drawing limits have a separate exact check. Convert the given length and the exact key to nanometers as fractions. Compare without rounding if the requested unit can express the answer as a terminating decimal. If the conversion repeats, such as 12.05 mm in inches, allow a relative difference of at most 5 × 10⁻¹². Retaining 12 significant digits is sufficient. Whole setting and stock increments have their own exact checks.
 
+## Reviewing a problem set as a whole
+
+Read the blank sheet before reading the solutions. Work each question from the data a student sees. Read the later questions, diagrams, captions and assignment as well. Would one of them supply the result of an earlier question? Does a projection, sign or loading assumption change which answer is defensible?
+
+A review of 2,107 exercises in the 476 weeks led to 34 revised weekly problems. In Physics I the horizontal force reverses during the stroke. Defining the positive direction makes it possible to integrate through the reversal. In Senior Design a file timestamp alone cannot establish the end of a cycle. The head must also be parked. Both events now appear in the applicable timing check.
+
+Ten [exam editions](../tests/assessment/decision-editions.json) clarify a design decision, change an input or remove a cue. Two have new drawings. In Statics, captive guides restrain the beam both upward and downward. In Measurement, the same reference acts on both instruments. Readers can compare results without guessing the contact constraints or the correlation. The [continuity check](../tests/assessment/decision-editions.test.ts) opens and grades both versions of each paper. It compares all 192 questions, including the 182 unchanged ones. The Statistics uncertainty problem alone has a different numerical answer. Prior attempts retain their original tolerance and key.
+
 ## Preserving earlier work
 
 The [earlier guided examples](../src/degree/tutorial/earlier.json) retain the original problem, both prompts and their answer choices. A student who answered the first prompt and left a draft at the second can still read both. An option position from a previous edition never fills the revised question. See the [two-release check](continuity.md#reopening-a-revised-week).

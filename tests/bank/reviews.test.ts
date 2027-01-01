@@ -88,8 +88,9 @@ function check(q:Item) {
     case '08-03-debug':assert.equal(answer.includes('pressures pass'),Math.min(a,b,c)>d);break
     case '08-04-debug':near(x,(a-(-a))/2);near(y,(b-b)/2);break
     case '09-01-exit':
-      near(x,a)
-      assert.equal(answer.startsWith('A receives zero.'),q.stem.includes('In B '))
+      near(x+b,a)
+      near(y,c)
+      assert.match(answer,/shaft work and .*electrical work/)
       break
     case '09-01-mixed':{
       const uniform=data.every(([,l,r])=>l===r)
@@ -129,12 +130,21 @@ function check(q:Item) {
       break
     }
     case '11-02-mixed':{
-      const fluxA=c*(b-a),fluxB=e*(d-a)
-      assert.ok(fluxA>0&&fluxB>0)
-      near(fluxB/fluxA,answer.includes('/')?x/y:x)
+      const hB=digits(q.stem)[6]
+      const first=c*e*(d-b),second=x*hB*(f-b)
+      assert.ok(first>0&&second>0)
+      near(first+second,a)
+      assert.match(answer,/rejecting heat/)
       break
     }
-    case '12-03-mixed':assert.equal(answer.includes('soluble support'),q.stem.includes('Joining separate pieces is forbidden'));break
+    case '12-03-mixed':{
+      assert.ok(a<b&&x>=b)
+      const seal=q.stem.match(/The (upper|rear) face must remain/)![1]
+      assert.ok(!answer.includes(seal+' face'))
+      assert.match(answer,/flush port on the (upper|rear) face into the elbow/)
+      assert.match(answer,/after inspection/)
+      break
+    }
     case '12-04-concept':assert.equal(answer.includes('physical comparison is still missing'),q.stem.includes('No physical strip'));break
     case '12-04-debug':near(Math.abs((b-a)/(c-b)),3);assert.equal(answer.includes('change direction'),(c-b)*(b-a)<0);break
     case '01-02-mixed':{

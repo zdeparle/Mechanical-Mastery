@@ -9,6 +9,8 @@ import {Canvas,Fold,Modal,Slider,useSize} from './base'
 import {panAcross} from './pan'
 import {Equation} from './math'
 import {Select,useTransport} from './controls'
+import {SampleGraph} from './SampleGraph'
+import {stationName,traceKind} from './trace'
 import './rig.css'
 
 type BenchState={values:Values,t:number,view:'machine'|'diagram',baseline:Values|null,baselineTitle:string,explode:number,azimuth:number}
@@ -173,7 +175,7 @@ export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){
   const value=(n:number)=>Math.abs(n)<.00001&&n!==0||Math.abs(n)>1e6?n.toExponential(3):readable(n,6)
   return <div className="stack-tight">
     <h3 className="minor">{plot.title}</h3>
-    <p className="caption">{plot.xLabel} {plot.xUnit} · {plot.yLabel} {plot.yUnit}</p>
+    <SampleGraph plot={plot} index={index} select={select}/>
     {comparison&&<p className="caption">{comparison.note}</p>}
     {series.map((s,i)=>(independent||!i)&&s.points.length>1&&
       <Slider key={s.label} label={independent?s.label+' sample':'Sample'} min={1} max={s.points.length} step={1} value={index(i)+1} set={v=>select(i,v-1)}/>)}
@@ -184,7 +186,7 @@ export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){
     </div>}
     <div className="scroll" role="region" aria-label={'Data for '+plot.title} tabIndex={0} onKeyDown={panAcross}><table aria-label={plot.title+' · selected sample'}><thead><tr><th scope="col">Trace</th><th scope="col">{plot.xLabel}</th><th scope="col">{plot.yLabel}</th></tr></thead>
       <tbody aria-live={playing?'off':'polite'} aria-atomic="true">{series.map((s,i)=>{
-        const at=index(i),pair=s.points[at],label=s.sampleLabels?.[at]
+        const at=index(i),pair=s.points[at],label=stationName(traceKind(plot),s,i,at)
         return <tr key={i}><th scope="row">{s.label}{label&&<small> · {label}</small>}</th><td>{pair?value(pair[0])+' '+plot.xUnit:'—'}</td><td>{pair?value(pair[1])+' '+plot.yUnit:'—'}</td></tr>
       })}</tbody>
     </table></div>
@@ -194,7 +196,7 @@ export function TableReadout({plot,playing=false}:{plot:Plot,playing?:boolean}){
         <p className="caption">Samples follow each trace in order. A returning curve may visit the same horizontal coordinate twice.</p>
         {series.map((s,i)=><div key={i} className="scroll table-series" role="region" tabIndex={0} aria-label={s.label}>
           <table><caption>{s.label}</caption><thead><tr><th scope="col">#</th><th scope="col">{plot.xLabel} {plot.xUnit}</th><th scope="col">{plot.yLabel} {plot.yUnit}</th></tr></thead>
-            <tbody>{s.points.map(([x,y],row)=><tr key={row} aria-current={index(i)===row||undefined}><th scope="row">{row+1}{s.sampleLabels?.[row]&&<small> · {s.sampleLabels[row]}</small>}{landmark?.index===row&&<small> · {landmark.label}</small>}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
+            <tbody>{s.points.map(([x,y],row)=><tr key={row} aria-current={index(i)===row||undefined}><th scope="row">{row+1}{stationName(traceKind(plot),s,i,row)&&<small> · {stationName(traceKind(plot),s,i,row)}</small>}{landmark?.index===row&&<small> · {landmark.label}</small>}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
           </table></div>)}
       </>}
     </details>

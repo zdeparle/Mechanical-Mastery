@@ -393,7 +393,7 @@ function experiment(input: Values, revised: boolean): Report {
       tolerance: 0.005,
       calculation: `At steady state the full ${q.heat} W crosses the contact. Divide the ${fmt(found.module - found.sink, 3)} K temperature difference by ${q.heat} W to obtain ${fmt(found.R)} K/W.`,
       defend: revised
-        ? 'Which inference from the earlier case changed? Cite a reading and compare the electrical cost of your chosen speed with the next higher or lower setting.'
+        ? 'Which diagnosis do the new readings support? Cite one measurement and compare fan power at your chosen speed with the next higher or lower setting.'
         : 'Which intervention do you recommend? Compare its steady thermal margin and fan power with the nearest competing setting.',
       criterion:
         'I located the thermal bottleneck with a reading and weighed a temperature margin against the power of another speed setting.',

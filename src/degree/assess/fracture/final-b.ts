@@ -156,7 +156,7 @@ export default {
     }},
     {week:'14',task:{
       kind:'choice',
-      prompt:'In a fictional bracket review, the terminal force record is consistent with two possible remaining-section sizes. A prior negative inspection has high sensitivity for one candidate crack size and low sensitivity for the other. The sensitivity is below unity for both. No prior size distribution is available. Which inference is supported?',
+      prompt:'A simulated bracket fails at a load consistent with two crack growth histories. They predict different crack sizes at an earlier inspection that found no crack. The inspection had high sensitivity for one predicted size and low sensitivity for the other. Both were below 100%. No prior odds are available. Which inference is supported?',
       correct:1,
       options:[
         {text:'A negative inspection rules out the more detectable size.',feedback:'A nonzero miss probability means even that size can produce a negative result.'},
@@ -164,12 +164,12 @@ export default {
         {text:'Matching the terminal load gives both sizes equal probability.',feedback:'Compatibility is not equal probability. Detection evidence can favor one size.'},
         {text:'The larger miss likelihood normalizes to certainty for the less detectable size.',feedback:'A likelihood comparison alone does not establish certainty, particularly when both likelihoods are positive.'},
       ],
-      hint:'Compare the probability of the observed inspection result under each possible size, then identify what is needed to invert the conditioning.',
+      hint:'Under each history, how likely was a miss at the time of inspection? What other information would you need to compare the probabilities of the histories after that miss?',
       solution:[
-        {text:'For a given flaw size a the negative likelihood is',math:String.raw`P(-\mid a)=1-P_{\rm det}(a)`},
-        {text:'The ratio of these likelihoods updates a prior odds ratio. Preserve both size histories and note which evidence could discriminate between them.'},
+        {text:'For each history, use its predicted crack size a at the earlier inspection. A miss M has probability equal to one minus the detection probability.',math:String.raw`P(M\mid a)=1-P_{\rm det}(a)`},
+        {text:'Call the histories L and H for low and high sensitivity. A miss is more likely under L, so the likelihood ratio exceeds one. It raises the odds of L relative to H. The final odds still depend on the starting odds.',math:String.raw`\frac{P(L\mid M)}{P(H\mid M)}=\frac{P(L)}{P(H)}\,\frac{P(M\mid L)}{P(M\mid H)}`},
       ],
-      check:'If the two candidates referred to different inspection access conditions, detection calibration would also need to match those conditions.',
+      check:'If both histories predicted the same size at the earlier inspection under identical conditions, a miss would leave their odds unchanged even if the cracks grew at different rates later.',
     }},
     {week:'04',task:{
       kind:'number',

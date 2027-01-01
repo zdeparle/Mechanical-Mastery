@@ -1,5 +1,21 @@
 # Delivery, performance and capacity
 
+## Syncing a course record
+
+A synthetic full-course profile included 25,210 records from 34 subjects, the workshop and 224 additional mixed practice sets. Its export was 19,196,451 bytes. The following timings use desktop engines at 320 × 680 on the same Mac, with local SQLite and the production offline worker. Each cell gives one observation before and one after grouping browser writes and enabling the complete-account comparison. Both versions already use larger read pages. These are local measurements under load.
+
+| Engine | First sync with installation, ms | Reopen unchanged, ms | Reconnect after editing one assignment, ms |
+| --- | ---: | ---: | ---: |
+| Chromium | 5,848 → 3,842 | 2,816 → 1,303 | 2,797 → 795 |
+| WebKit | 7,945 → 4,399 | 2,426 → 878 | 2,839 → 789 |
+| Firefox | 9,051 → 5,021 | 3,033 → 1,019 | 3,312 → 1,298 |
+
+A new device still downloads the work. In a separate in-memory store test, the [larger read pages](../tests/account/read-ahead.test.ts) reduced the request count for a first sync from 91 to 13. The server read 47,123,024 compressed bytes internally, down from 329,861,168 bytes. The resulting JSON was about 19.2 MB either way.
+
+On an unchanged reload, the sync responses totaled 105 bytes instead of 19,197,713. In a separate check the learner opened the last week of Senior Design II online, disconnected, edited the assignment and reloaded it offline. On reconnect each browser sent one changed record and received 189 bytes in one response. All 25,209 other records matched. Before that change the same operation used 14 responses totaling 19,197,967 bytes. These figures exclude a separate identity check, HTTP headers and transport compression.
+
+The browser still validates the full local profile. Offline opening, export and incremental sync showed no consistent speedup. The provider can still read a full private document even when the reply is short. These timings cannot predict its latency, usage charges or a physical phone’s speed. See [the sync contract](continuity.md#sync-contract) and [recovery tests](../tests/browser/refresh.spec.ts).
+
 ## Phone lab · 31 December 2026 · paired roadster plates
 
 Run `npm run build` followed by `npm run profile:mobile`. The command starts a local preview, makes three cold Chromium visits per page and writes a local report in `.cache/mobile-lab.json`. Adjust `MM_SAMPLES` from 1 to 10 for repeated measurements. The simulated phone has a 390 × 844 CSS pixel viewport, 2× pixel ratio, touch input, 4× CPU slowdown, 150 ms latency, 1.6 Mb/s down and 750 kb/s up. Cache and service workers are disabled. The results below are medians from three cold starts on the paired-cover version before the smaller images and font subsets.

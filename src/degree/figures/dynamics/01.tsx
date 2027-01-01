@@ -44,14 +44,14 @@ export default {
     {span(111,309,247,214,'1.20 m')}
   </>),
   'problem-4': drawing("The pins in horizontal alignment",
-    "Two perpendicular slides meet at the left pin. At this instant the left pin moves up at 1.20 m/s and the right pin is 0.80 m away on a horizontal link. The right pin has zero speed.", 197, <>
+    "Two perpendicular slides meet at the left pin. At this instant the left pin moves up at 1.20 m/s and the right pin is 0.80 m away on a horizontal link. Slider B at the right pin travels in a horizontal guide.", 197, <>
     {path('M91 13V144 M109 13V104H398 M109 122H398',1.6,gray)}
     {axis(100,10,100,154)}{axis(34,113,397,113)}
     {rect(82,90,36,46,wash,ink,4)}{rect(304,96,48,34,wash,ink,4)}
     {path('M100 113H328',18)}{path('M100 113H328',14,paper)}
     {circle(100,113,6,paper,red,2)}{circle(328,113,6)}
     {arrow(100,84,100,23,motion)}{label(124,44,'1.20 m/s',motion,'start')}
-    {label(328,81,'Zero speed',motion)}
+    {label(328,81,'Slider B',ink)}
     {span(100,328,181,143,'0.80 m')}
   </>),
 } satisfies Figures

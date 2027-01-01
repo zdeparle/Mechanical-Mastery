@@ -210,6 +210,10 @@ test('A changed brief compares first, same settings under new conditions and the
     const now = b.run(best.values)
     const result = compareDesign(b, best.values, now, next.baseline!)
     assert.equal(result.changedBrief, true)
+    if(id==='cooling'){
+      assert.match(result.change,/new inspection readings/)
+      assert.doesNotMatch(result.change,/fault|blocked|reseat|clear the inlet/i)
+    }
     assert.deepEqual(result.before.result, a.run(start.values).result)
     assert.deepEqual(result.held.result, b.run(start.values).result)
     assert.equal(result.data.headers.length, 4)

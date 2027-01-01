@@ -39,7 +39,7 @@ export function dayAt(stamp:number,offsetMinutes=new Date(stamp).getTimezoneOffs
 export const clock:Clock={now:()=>Date.now(),day:dayAt}
 export const reviewDays=[1,3,7,14,30] as const
 export const calendarLabel=(day:number)=>new Date((day+.5)*DAY).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
-export const identity=(item:Item)=>item.id+'/'+item.form+'/'+item.version+'/'+item.seed
+export const identity=(item:Item)=>item.id+'/'+item.form+'/'+item.version+'/'+item.seed+(item.revision?'/r'+item.revision:'')
 export const attempted=(r:Attempt)=>['correct','partial','incorrect'].includes(r.grade.status)
 export const exposed=(r:Attempt)=>attempted(r)||r.reveal||r.hints>0
 /** Record what was already on this desk when the answer was made.

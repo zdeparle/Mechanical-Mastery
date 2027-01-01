@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {skills} from '../../src/course/catalog'
+import {loadRig} from '../../src/rigs'
 test('release surfaces route, wrap and show the built-in reader',async({page:p,browserName})=>{
   test.setTimeout(105000)
   const widths=[360,390,768,1440]
@@ -26,7 +27,16 @@ test('every control panel loads with readings and source notes',async({page:p,br
   for(const {id} of skills){
     await p.goto('/lab/'+id)
     await p.locator('.instrument .ledger dd').first().waitFor()
-    await expect(p.locator('main .katex')).toHaveCount(1)
+    // Paired relations may wrap into several lines on a phone. The reader
+    // must still get the complete expression exactly once.
+    const equation=p.locator('main').getByRole('group',{name:'Equation',exact:true})
+    await expect(equation,id).toHaveCount(1)
+    await expect(equation.locator('math'),id).toHaveCount(1)
+    const source=equation.locator('math annotation[encoding="application/x-tex"]')
+    await expect(source,id).toHaveCount(1)
+    expect(await source.textContent(),id).toBe((await loadRig(id)).formula)
+    await expect(equation.locator('.katex-html').first(),id).toBeVisible()
+    await expect(equation.locator('.katex-error'),id).toHaveCount(0)
     await expect(p.locator('main')).toContainText('Engineering references')
     await expect(p.locator('main')).not.toContainText('NaN')
     await p.evaluate(()=>document.fonts.ready)

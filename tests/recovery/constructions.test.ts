@@ -98,8 +98,8 @@ test('every new practice error has a different gradeable counterpart without ear
       issued++
     }
   }
-  assert.equal(positions.size,85)
-  assert.equal(issued,1336)
+  assert.equal(positions.size,88)
+  assert.equal(issued,1384)
   t.diagnostic(positions.size+' new positions, '+issued+' follow-up problems issued')
 })
 

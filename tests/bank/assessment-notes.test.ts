@@ -34,6 +34,39 @@ function earlier(q:Item){
   return old
 }
 
+test('the specimen leaves both reference dimensions for the learner, while braking stays rectilinear',async()=>{
+  const setups=new Set<string>()
+  for(const form of forms)for(let seed=0;seed<20;seed++){
+    const specimen=await getItem('05-01','mixed',seed,form)
+    const cart=await getItem('03-02','mixed',seed,form)
+    assert(specimen.setup)
+    setups.add(specimen.setup)
+    if(specimen.stem.startsWith('A lab measures')){
+      assert.match(specimen.assumptions,/centered axial load/)
+      assert.doesNotMatch(specimen.assumptions,/area|cross section|length/i)
+    }else{
+      if(specimen.setup==='alternate')assert.match(specimen.assumptions,/extension (?:are|as) positive/)
+      assert.equal(previousNote(specimen.id,specimen.assumptions),specimen.assumptions)
+    }
+    assert.match(cart.assumptions,/straight, level track/)
+    assert.match(cart.assumptions,/no vertical acceleration/)
+    const audit=await getItem('05-01','debug',seed,form)
+    if(audit.setup==='primary'){
+      assert.match(audit.assumptions,/centered tensile test/)
+      assert.doesNotMatch(audit.assumptions,/original|before loading|current area/i)
+    }
+    for(const q of [cart,specimen,audit]){
+      const old=earlier(q)
+      assert.equal(printedNote(q.id,old.assumptions),q.assumptions)
+      assert.equal(scenarioId(old),scenarioId(q))
+      assert.equal(setupId(old),setupId(q))
+      assert.ok(comparable(old,q))
+      assert.deepEqual(grade(old,old.key),grade(q,q.key))
+    }
+  }
+  assert.deepEqual(setups,new Set(['primary','alternate']))
+})
+
 test('a clarified instrument, span or option preserves earlier exposure and saved grading',async t=>{
   const notes=new Set<string>(),choices=new Set<string>()
   let changed=0

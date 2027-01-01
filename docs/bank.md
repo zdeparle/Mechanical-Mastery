@@ -68,6 +68,14 @@ The ways of answering still vary. A includes five typed numbers and a choice bet
 
 The caller checks exposure, timing, hints, reveals and first attempts separately. Repeating an identical question meets the structural comparison rule while providing no new independent evidence. A new setup in the same family can support a fresh application without supplying another family. The levels express expected reasoning demands. Establishing statistical equivalence would require learner data.
 
+## When a shortcut gives the right answer
+
+On the air bearing, an unpowered test tells the learner how much disturbance persists when the drives start. The target acceleration sets the magnitude of the net force. The east drive fixes one component. The north thruster must supply the other and overcome that disturbance. Both forms distinguish all three magnitudes. Each intermediate result earns feedback that identifies the quantity it represents.
+
+Nine revised practice situations use measured data and dimensioned drawings. The [drawing code](../src/ui/practicePlate.tsx) reads the stored table, including the sign of the change and the units. A malformed or incomplete table never substitutes a different machine. Both variants can be reopened and enlarged by keyboard. The [history tests](../tests/bank/practice-independence.test.ts) keep the original attempt, marking and explanation separate from its replacement. They also check that the forward wrench drawing does not label either accepted angle in the following inverse problem.
+
+For an envelope measured on two instruments, check the time for one field interval against twice the bench interval. If those times coincide, a marker cannot say which shortcut produced that entry. For a tank, check the direction in the feedback as well as the sign of the result. A rising level means average outflow is less than inflow.
+
 ## Exposure and setup identity
 
 The scheduler can ask three different questions about an encounter.

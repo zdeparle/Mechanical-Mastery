@@ -61,9 +61,9 @@ export default {
     num('A rectangular wing has span 2.4 m and chord 0.30 m. Calculate its aspect ratio.','Aspect ratio','',8,.001,'For a rectangle divide span by chord.',[
       t('Area is 0.72 m². Span squared divided by area gives 5.76/0.72 = 8.')],
       'This calculation uses the full span.',[[4,'Using only one half of the span understates the ratio.']]),
-    num('For CL = 0.80, AR = 8 and span efficiency 0.80, estimate the induced drag coefficient.','Induced coefficient','',.031830988618379075,.000005,'Square the lift coefficient and divide by π e AR.',[
-      t('Substitution gives 0.64/(6.4π) = 0.031831.')],
-      'The coefficient stays positive when the lift direction is reversed in this symmetric model.',[[.02546479,'The ideal elliptical value omits the stated efficiency penalty.']]),
+    num('A second wing flies at CL = 0.90. Its aspect ratio is 9 and its span efficiency is 0.90. Estimate the induced drag coefficient.','Induced coefficient','',.031830988618379075,.000005,'Square the lift coefficient and divide by π e AR.',[
+      t('The square of the lift coefficient is 0.81. Dividing by π × 0.90 × 9 gives 0.031831.')],
+      'The coefficient stays positive when the lift direction is reversed in this symmetric model.',[[.02864789,'An elliptical loading with e = 1 would give this result. The measured efficiency is lower.']]),
     decide('A designer adds chord while preserving span, lift, dynamic pressure and span efficiency. What happens to predicted dimensional induced drag?',[
       ['It increases because aspect ratio falls.','The required lift coefficient falls too.'],['It decreases in direct proportion to lift coefficient.','The change in area also affects the reference force and aspect ratio.'],['It stays fixed because L/b, dynamic pressure and span efficiency stay fixed.','The fixed-lift formula contains only lift, pressure, span and efficiency.']],2,'Eliminate both CL and AR from the dimensional drag expression.',[
       t('The mean lift per span L/b stays fixed. Substituting CL = L/(qS) and AR = b²/S gives Dᵢ = (L/b)²/(πeq). The detailed spanwise load can change. Keeping e fixed is a separate assumption.')],

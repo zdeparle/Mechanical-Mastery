@@ -10,7 +10,7 @@ export default {
     t("For a round, smooth shaft in a constant transverse bending moment M, the surface bending stress varies sinusoidally with material angle θ measured from the tensile extreme. The section modulus is πd³/32.","\\sigma(\\theta)=\\frac{32 M}{\\pi d^3}\\cos\\theta"),
     t("One full turn gives one bending cycle. An eccentric optical target can also repeat once per turn. Compare phases with a shaft index and change the load to distinguish a geometric offset from elastic deflection.")),
   worked:example("Read the strain history",
-    "At the point of greatest tensile bending a gauge records +180 με. Assume pure elastic bending, no axial load and a fixed bending plane. What readings are expected one quarter and one half revolution later?",
+    "At the point of greatest tensile bending a gauge records +180 με. A round shaft rotates under a constant bending moment fixed in the housing. Assume pure elastic bending and no axial load. What readings are expected one quarter and one half revolution later?",
     [t("The marked fiber rotates onto the neutral axis, then reaches the opposite extreme.","\\varepsilon(\\pi/2)=0,\\qquad \\varepsilon(\\pi)=-180\\ \\mu\\varepsilon"),
      t("Over a full rotation the mean is zero and the range is 360 με.")],
     "The range is twice the amplitude."),

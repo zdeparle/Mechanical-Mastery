@@ -3,6 +3,7 @@ import {papers} from '../../src/degree/papers'
 import type {Publication} from '../../src/degree/paper'
 import entries from './new-editions.json'
 import clarifications from './limit-editions.json'
+import decisionEntries from './decision-editions.json'
 
 export type Revision={
   id:string,before:string,after:string,
@@ -11,6 +12,7 @@ export type Revision={
 export const revisions:Revision[]=entries
 
 export const limits:Revision[]=clarifications
+export const decisions:Revision[]=decisionEntries
 
 /** Step back through one issue at a time. Check both ends of each link.
  * Historical comparisons keep their exact baseline after another release. */
@@ -26,7 +28,7 @@ function previous(current:Publication,changes:Revision[]){
  * backwards from the public form so an orphaned or cyclic link fails. */
 export function limitHistory(current:Publication){
   assert(current.current)
-  const remaining=limits.filter(r=>r.id===current.course+'/'+current.id)
+  const remaining=[...limits,...decisions].filter(r=>r.id===current.course+'/'+current.id)
   const history=[current]
   while(remaining.length){
     const head=history.at(-1)!

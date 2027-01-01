@@ -57,7 +57,16 @@ async function item(key:string){
       assert(row.former?.[index+1].some(v=>original.includes(v)),key)
     }
     assert.notEqual(original,slot)
-    assert.equal(earlier[original].prompt,task.prompt,key)
+    if(key==='weekly/capstone2/04/4'){
+      const beforeClarification='coursework:capstone2:04:q4-43fa25c13bc9'
+      const row=weeks.find(r=>r.course===course&&r.id===week)!
+      assert(row.former?.[index+1].includes(beforeClarification.split('-')[1]))
+      assert.equal(earlier[beforeClarification].reason,'prompt')
+      assert.equal(earlier[original].prompt,earlier[beforeClarification].prompt)
+      assert.equal(task.prompt,earlier[original].prompt.replace(
+        'what measured error magnitude can still be accepted against 80 µm?',
+        'what is the largest measured error magnitude that can be accepted against an 80 µm limit?'))
+    }else assert.equal(earlier[original].prompt,task.prompt,key)
     assert(!earlier[slot])
   }else{
     assert.equal(kind,'recall')

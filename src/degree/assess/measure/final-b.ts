@@ -119,15 +119,15 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A temperature difference is formed from two channels with independent repeat standard uncertainties 0.20 and 0.15 K. Each also contains exactly the same additive reference error of standard uncertainty 0.50 K with unit sensitivity. The reference is independent of both repeat errors. Find expanded uncertainty of the difference for k = 2.',
+      prompt:'Two temperature channels have independent repeat errors with standard uncertainties of 0.20 and 0.15 K. The same additive reference error enters both readings with coefficient +1. It has standard uncertainty 0.60 K and is independent of both repeat errors. Find the expanded uncertainty of the temperature difference for k = 2.',
       label:'Expanded uncertainty', unit:'ΔK', value:0.5, abs:0.001,
       slips:[
         {value:0.25,feedback:'That is standard uncertainty after the shared reference cancels. Apply the specified factor.'},
-        {value:1.5,feedback:'That treats the two occurrences of the same reference error as independent. Subtract the channel equations first.'},
+        {value:2*Math.sqrt(0.20**2+0.15**2+2*0.60**2),feedback:'That treats the two occurrences of the same reference error as independent. Subtract the channel equations first.'},
       ],
       hint:'Give the shared reference a single symbol in both readings.',
       solution:[
-        {text:'The difference contains the two repeat errors with opposite signs and no common reference term.',math:String.raw`(e_1+b)-(e_2+b)=e_1-e_2`},
+        {text:'Write b for the shared reference error. Its 0.60 K standard uncertainty drops out because both channels respond to b in exactly the same way.',math:String.raw`(e_1+b)-(e_2+b)=e_1-e_2`},
         {text:'Independent repeat variances add before applying the expansion factor.',math:String.raw`U=2\sqrt{0.20^2+0.15^2}=0.50\ \mathrm K`},
       ],
       check:'The absolute temperature of either channel is still affected by the reference error even when their difference is protected from it.',

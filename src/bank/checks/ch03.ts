@@ -1,4 +1,4 @@
-import {calc,fbd,fmt} from '../author'
+import {apparatus,calc,fbd,fmt} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -34,16 +34,21 @@ export default {
       {label:'Net force'})
   },
   '03-02-exit':({b})=>{
-    const mass=b?8:3,x=b?60:24,y=b?32:45,resultant=Math.hypot(x,y)
+    const m=b?6:4,east=b?30:12,drift=b?2:0.5,goal=b?13:5
+    const required=m*goal,north=Math.sqrt(required**2-east**2),thrust=north+m*drift
     return calc(
-      `A platform of mass ${mass} kg floats on an air bearing. Two thrusters act in the horizontal plane, one east at ${x} N and one north at ${y} N. No other horizontal forces act. Find the magnitude of its acceleration.`,
-      'm/s²',resultant/mass,[
-        [(x+y)/mass,'Adding the magnitudes assumes parallel thrust. The platform has perpendicular acceleration components.','vector-sum'],
-        [x/mass,'That is the acceleration toward the east. Include the northward component in the magnitude.','axis']],
-      'Treat east and north as independent perpendicular axes.',
-      'Combine the thrusts by the Pythagorean theorem, then divide by platform mass.',
-      `The resultant is √(${x}² + ${y}²) = ${resultant} N. Dividing by ${mass} kg gives ${fmt(resultant/mass)} m/s². It exceeds either individual acceleration component.`,
-      {label:'Acceleration magnitude',min:0,assumptions:'Rigid platform translating without rotation. Vertical reactions balance the weight. Treat the laboratory as inertial.'})
+      `With its drives off, a ${m} kg platform on an air bearing accelerates south at ${drift} m/s². An east thruster now supplies ${east} N. How much north thrust will give an acceleration of magnitude ${goal} m/s² with a northward component?`,
+      'N',thrust,[
+        [required,'That is the magnitude of the net force. The east drive supplies one component. How much of the net force points north, and what is opposing the north thruster?','component'],
+        [north,'That is the net northward component. The southward force you measured with the drives off still acts.','initial-condition'],
+        [required-east+m*drift,'That difference treats east and north as collinear. Draw the net force as the hypotenuse and the east force as one leg.','vector-sum'],
+        [required+m*drift,'Only the part of the required acceleration along the north axis comes from net north force. The east drive is already contributing.','axis']],
+      'First use the unpowered test to find the persistent southward force.',
+      'Resolve the required net force into east and north components. The north thruster must also overcome the original southward force.',
+      `The unpowered test gives ${m*drift} N south. The target resultant is ${m} × ${goal} = ${required} N. Its north component is √(${required}² − ${east}²) = ${north} N. The motor must supply ${north} + ${m*drift} = ${thrust} N north.`,
+      {figure:apparatus('platform',[['Platform mass (kg)',m],['South drift (m/s²)',drift],['East thrust (N)',east],['Target magnitude (m/s²)',goal]],
+        'Top view. The unpowered platform accelerates south. The powered test adds an east thrust and an unknown north thrust through the mass center.'),
+        label:'North thrust',min:0,assumptions:'The horizontal disturbance measured in the unpowered test stays constant. The drives act through the mass center. The platform stays level and does not rotate. Use an inertial floor frame.'})
   },
   '03-03-apply':({b})=>{
     const peak=b?670:420,mm=b?24:18,stroke=mm/1000

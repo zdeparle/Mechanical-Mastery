@@ -255,6 +255,6 @@ export const values: Record<string, () => number[]> = {
     }
     expect(4 * sin(pi / 4) * cos(40 * pi * 0.0125) + 2 * sin(pi / 2) * cos(80 * pi * 0.0125), -2, 9)
     expect((0.3 / (10 * pi)) * 1000, 9.549, 3)
-    return [sqrt(80 / 0.05), 40 / ((2 * 0.8) / 3), sqrt(80 ** 2 / 20 ** 2)]
+    return [sqrt(80 / 0.05), 45 / ((2 * 0.9) / 3), sqrt(80 ** 2 / 20 ** 2)]
   },
 }

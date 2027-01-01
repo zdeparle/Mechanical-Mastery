@@ -1,6 +1,7 @@
 import {calc,fmt,table,vector} from '../author'
 import type {Checks} from './attach'
 
+const cutter='https://web.mae.ufl.edu/designlab/Advanced%20Manufacturing/Helical_Machining_Guidebook.pdf#page=18'
 const uncertainty='https://physics.nist.gov/cuu/Uncertainty/combination.html'
 const stack='https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7'
 
@@ -58,7 +59,7 @@ export default {
       'Check which tools can cut at the required depth.',
       'For a tool that reaches, the tightest unrelieved inside radius equals half its diameter.',
       `The ${small} mm tool stops short of the required ${depth} mm depth. The ${fits} mm cutter reaches the floor and leaves a minimum radius of ${fits}/2 = ${fits/2} mm.`,
-      {label:'Minimum radius',min:0,figure:table(['Diameter (mm)','Usable reach (mm)'],[[small,depth-3],[fits,depth+4]],'Tool access from the top only.'),
+      {label:'Minimum radius',min:0,source:cutter,figure:table(['Diameter (mm)','Usable reach (mm)'],[[small,depth-3],[fits,depth+4]],'Tool access from the top only.'),
         assumptions:'Ideal round cutters with parallel sides. The channel is wider than either cutter. Ignore deflection, tool wear and tolerance. The listed reach includes holder clearance.'})
   },
   '12-03-apply':({b})=>{

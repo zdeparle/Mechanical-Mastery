@@ -191,7 +191,7 @@ export default {
   practice: [
     {
       kind: 'choice',
-      prompt: 'Which route removes the extra factor of x in one step?',
+      prompt: 'Which change of variable immediately gives an elementary exponential integral?',
       math: String.raw`\int_0^1 x e^{-3x^2}\,dx`,
       options: [
         {

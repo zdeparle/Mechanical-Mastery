@@ -44,10 +44,10 @@ export default withDrive({
       'The measured value is hypothetical until a separate observation is available.')
   ],
   practice:[
-    num('Targets at 30 and 150 mm move +6 and +30 µm in one load change. Find the signed small rotation.','Small rotation','mrad',.2,.0001,'The slope in µm per mm is numerically the angle in mrad.',[
+    num('A load change moves two targets by +6 and +30 µm at heights of 30 and 150 mm respectively. A positive rotation increases displacement with height. Find the signed small rotation.','Small rotation','mrad',.2,.0001,'The slope in µm per mm is numerically the angle in mrad.',[
       t('Take rotation as positive when displacement increases with height. The rise is 24 µm over 120 mm, so the small rotation is +0.20 mrad.')],'Both positive displacements fit a rotation about zero height.'),
-    num('The X residual is +87 µm at 150 mm offset. Hold all other terms and the +0.20 mrad rotation fixed. Predict the residual at 50 mm offset.','Revised residual','μm',67,.001,'Use new minus old offset.',[
-      t('The change is −100 × 0.20 = −20 µm. Predicted residual is +67 µm.')],'Shortening the arm reduces this positive term.'),
+    num('On a second fixture the X residual is +87 µm at an offset of 150 mm. The rotation is +0.25 mrad. Its contribution to the residual is the signed product of offset and rotation. Hold the rotation and all other contributions fixed. Predict the residual at a 70 mm offset.','Revised residual','μm',67,.001,'Use new minus old offset.',[
+      t('Changing the offset by 70 − 150 = −80 mm changes the residual by −80 × 0.25 = −20 µm. Add this to +87 µm to obtain +67 µm.')],'Shortening the arm reduces this positive term.'),
     decide('A mount revision removes the observed warm-corner error. Which earlier test most clearly needs review before its evidence can be carried forward?',[
       ['The calculation converting row counts to decimal megabytes.','The unit definition is unchanged.'],['The record of revision labels included in the chart set.','The names do not describe motion.'],['Old-mount motion during ring-down and exposure.','A different mass distribution or stiffness can change dynamic performance.']],2,'Trace which result depends on physical geometry.',[
       t('Compare the old dynamic model with measured or simulated B3 behavior under the same excitation.')],'Review neighboring interfaces before limiting the test scope.'),

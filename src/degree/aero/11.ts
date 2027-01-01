@@ -51,9 +51,9 @@ export default {
     num('Air with γ = 1.4 is at 100 kPa absolute and M = 0.50. Find dynamic pressure in pascals.','Dynamic pressure','Pa',17500,.01,'Use γ p M²/2 with p in Pa.',[
       t('Use the absolute pressure of 100 kPa. Dynamic pressure is 0.7 × 100 × 0.25 = 17.5 kPa, or 17500 Pa.')],
       'An isentropic probe would measure a different pressure difference.',[[18621.2638,'That is the ideal impact pressure.']]),
-    decide('Two transducers have gauge readings of 20 kPa at the total port and 0 kPa at the static port relative to a 100 kPa atmosphere. Which ratio belongs in the ideal Mach calculation?',[
-      ['20 divided by zero.','The gauge reference is not a vacuum.'],['120 divided by 100.','The absolute total and static pressures are 120 and 100 kPa.'],['20 divided by 100.','This ratio represents the pressure increment divided by static pressure.']],1,'Reconstruct absolute pressure at both ports before taking a ratio.',[
-      t('The common offset cancels in subtraction but remains essential to the ratio. The correct value is 1.20.')],
+    decide('Two transducers have gauge readings of 25 kPa at the total port and 0 kPa at the static port relative to a 100 kPa atmosphere. Which ratio belongs in the ideal Mach calculation?',[
+      ['25 divided by zero.','The gauge reference is not a vacuum.'],['125 divided by 100.','The absolute total and static pressures are 125 and 100 kPa.'],['25 divided by 100.','This ratio represents the pressure increment divided by static pressure.']],1,'Reconstruct absolute pressure at both ports before taking a ratio.',[
+      t('Add the atmospheric pressure to each reading before dividing. The ratio is (100 + 25)/(100 + 0) = 1.25.')],
       'At zero speed the ideal ratio approaches one.'),
     num('A subsonic Pitot-static probe gives absolute ratio pt/p = 1.20. Assume ideal isentropic deceleration with γ = 1.4. Find Mach number.','Mach number','',.5170711949922852,.0001,'Raise 1.20 to 2/7 before subtracting one.',[
       t('The result is √[5(1.20^(2/7) − 1)] ≈ 0.51707.')],

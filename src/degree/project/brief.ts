@@ -11,7 +11,7 @@ export const builds:{id:Build,name:string,scope:string}[]=[
 ]
 export type Requirement={id:RequirementId,title:string,rule:string,question:string,week:string}
 export const requirements:Requirement[]=[
-  {id:'R1',title:'Coverage',rule:'Cover a 600 × 400 mm field. Nominal pitch in X and Y must each be at most 0.100 mm.',question:'Which record links every intended cell to a unique exposure and stored sample?',week:'03'},
+  {id:'R1',title:'Coverage',rule:'Cover a 600 × 400 mm field. Nominal pitch in X and Y must each be at most 0.100 mm.',question:'Which record links each intended cell to the correct exposure and a unique stored sample?',week:'03'},
   {id:'R2',title:'Registration',rule:'Keep the absolute registered X error at or below 80 µm at every specified fiducial.',question:'Was calibration frozen before the independent chart was read? Which mark controls the comparison?',week:'08'},
   {id:'R3',title:'Exposure travel',rule:'Limit object-plane travel to 25 µm during every exposure.',question:'What bounds movement inside each exposure, including any motion between samples?',week:'09'},
   {id:'R4',title:'Automatic time',rule:'Within 18 s of a valid start at rest, the head must park and the file must be verified.',question:'Which of the two events came last? Check the clock origin before combining timestamps.',week:'09'},

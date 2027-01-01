@@ -19,6 +19,26 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Read both sides of the line',
+    changes:[
+      ['/lab/06-01','Why are there two shear values at midspan?','Move the sample to the camera. Step across the load with an arrow key. The cut stays at the same station while the force changes sign.'],
+      ['/lab/11-01','Measure the drop across a joint','Take a reading on each face of the contact. How much of the temperature drop comes from the joint itself?'],
+      ['/lab/09-04','Can pressure change while volume stays fixed?','Follow a vertical leg of the cycle. Compare the work on that leg with the work during expansion.'],
+      ['/lab/02-02','Time the shutter','Narrow the interval between the two frames. Read the time of each exposure before estimating the speed at the middle one.'],
+      ['/courses/statics/final-a','Can a support pull down?','Use the drawing in question 11 to decide which reactions the guides can exert on the beam.'],
+      ['/courses/measure/final-b','Do the two instruments share a reference?','Trace the path from the reference to both readings in question 8. Decide which uncertainty remains in the difference.']
+    ]
+  },
+  {
+    title:'Work from a drawing',
+    changes:[
+      ['/lesson/06-03/text#case','Try the same load on a shelf','The load stays at 192 N. Predict how the sag will change when you spread it over the shelf instead of placing it at the center.'],
+      ['/lesson/11-04/text','When will the camera cool?','Sketch where the temperature will settle before you calculate a time. The camera still draws power.'],
+      ['/lesson/08-03/text#case','Will the warm joint stay shut?','Compare how far the bolt and the grip would grow if they were free. Then put the joint back together.'],
+      ['/lesson/02-02/text#case','Read the travel of a press','Compare the line through two measured positions with the slope at the instant between them.']
+    ]
+  },
+  {
     title:'Put the design to the test',
     changes:[
       ['/projects/ghost','Why does the print have a second edge?','Follow the cutter across the upright of the letter F. Open Cut edge and compare the raised surface with the profile the operator asked for.'],

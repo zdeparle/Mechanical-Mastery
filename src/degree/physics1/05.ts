@@ -57,7 +57,7 @@ export default {
   ],
   practice:[
     {kind:'number',label:'Exit speed',unit:'m/s',value:Math.sqrt(12),abs:0.01,
-      prompt:'A 3 kg cart moving right at 2 m/s enters a 4 m track. The net rightward force in newtons is 9 − 3x with x in meters from entry. What speed does it have at the far end?',
+      prompt:'A 3 kg cart moving right at 2 m/s enters a 4 m track. Take right as positive. The net horizontal force in newtons is 9 − 3x, where x is distance in meters from the entry point. What speed does it have at the far end?',
       hint:'Integrate the signed force. Check whether the negative part near the exit could exhaust the kinetic energy.',
       slips:[{value:Math.sqrt(8),feedback:'This uses only the work on the track. Include the kinetic energy at entry.'},{value:12,feedback:'That number is the squared speed, and also happens to equal the work in joules. Recover speed from kinetic energy.'}],
       solution:[

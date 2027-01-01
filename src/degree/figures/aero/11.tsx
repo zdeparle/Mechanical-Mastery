@@ -23,8 +23,8 @@ export default {
     {label(210,238,'Separate passages · schematic',gray,'middle',14)}
   </>),
   'problem-3':drawing("Two gauge channels on one probe",
-    "The probe faces the incoming stream. The nose channel reads 20 kPa gauge and the side channel reads 0 kPa gauge. The same atmosphere at 100 kPa serves both as their reference.",243,<>
-    {probe('20 kPa','0 kPa')}
+    "The probe faces the incoming stream. The nose channel reads 25 kPa gauge and the side channel reads 0 kPa gauge. The same atmosphere at 100 kPa serves both as their reference.",243,<>
+    {probe('25 kPa','0 kPa')}
     {label(115,47,'Gauge readings')}
     {label(210,230,'Atmosphere 100 kPa',gray)}
   </>),

@@ -1,4 +1,4 @@
-import {calc,fmt,one,table} from '../author'
+import {apparatus,calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -55,17 +55,23 @@ export default {
       b?'P spans 30 to 42 μm. Its lower endpoint is permitted. Q spans 72 to 82 μm, straddling the upper limit of 80 μm. Accept P and hold Q.':'P spans 18 to 26 μm, straddling the lower limit of 20 μm. Q spans 52 to 60 μm and reaches the allowed upper endpoint. Hold P and accept Q.',
       {figure:table(['Gap','Reading (μm)','± bound (μm)'],rows,'Two corrected gap measurements with hard error bounds.'),assumptions:'Treat the stated error bounds as hard limits. Use the same decision rule for both readings.'})
   },
-  '12-03-mixed':({b})=>one(
-    'A printed valve body contains a bent passage that requires temporary support. No straight tool can reach the bend. '+(b?'Two flush ports are available and the shop has a qualified soluble support. Joining separate pieces is forbidden.':'No flush ports are allowed. The shop has a qualified joining method, and can remove support from exposed channels only.')+' Which plan satisfies those limits?',
-    b?'Print in one piece with soluble support, flush through both ports and verify that the passage is clear.':'Print the channel open in two pieces, remove support, inspect and join the pieces.',
-    [['Thicken the wall alongside the bend.','Changing the outside thickness creates no route from the support to an exit.','tool-access'],
-     ['Keep the trapped support and reduce the layer height.','Finer layers do not provide the required removal operation.','process'],
-     ['Increase the internal volume while keeping solid mechanical supports around the bend.','More space inside still leaves the removal route blocked. Check how material can leave the part.','tool-access'],
-     ['Insert a short rigid cutter along the inlet to remove all material around the bend.','A shorter straight cutter cannot follow the curved passage. Confirm a continuous route for the tool or for the dissolved support.','reach']],
-    'Trace a removal path all the way from the bend to the exterior.',
-    b?'A straight cutter cannot turn the corner. Check whether a qualified removal medium can reach both ends.':'The shop can reach an open face before joining. Check which order preserves that access.',
-    b?'The two ports permit circulation of the qualified removal medium. Soluble support can leave through the ports while the part remains one piece. Confirm removal before release.':'Opening the channel along the joining plane exposes the support before assembly. Remove it and inspect both surfaces before the qualified join closes the passage.',
-    {assumptions:'Fictional process constraints. The finished channel must be clear. Both proposed build orientations need temporary support. Use only the removal or joining routes explicitly allowed.'}),
+  '12-03-mixed':({b})=>{
+    const clearance=b?8:6,land=b?'rear':'upper',seal=b?'upper':'rear',port=b?9:7
+    return one(
+      `A printed elbow contains loose support granules. The outlet is wide enough for flushing but the inlet is only ${clearance-2} mm wide. The shop requires two connected openings, each at least ${clearance} mm clear. The ${seal} face must remain an unbroken seal. Which change permits removal?`,
+      `Add a ${port} mm flush port on the ${land} face into the elbow and plug it after inspection.`,
+      [['Thicken the outer wall around the bend and leave both openings as drawn.', 'More wall thickness does not improve access. The inlet is still too narrow for the fixture.','tool-access'],
+       ['Keep the openings and print with thinner layers.','The flushing fixture still needs two usable openings. Layer thickness does not change the clear opening on the drawing.','process'],
+       [`Add a ${port} mm blind pocket on the ${land} face, stopping just short of the passage.`, 'A wide blind pocket leaves a wall between the fixture and the granules. Check for a continuous path.','tool-access'],
+       ['Run a rigid straight lance in through the outlet and around the bend.','A straight lance reaches only the straight leg. It cannot turn into the hidden leg or provide a second opening.','reach'],
+       [`Add a ${port} mm flush port on the ${seal} face into the elbow.`, 'That route reaches the elbow, but the sealing face must remain continuous. Locate the opening on a free surface.','constraint']],
+      'Mark the seal on the drawing first. Then trace the flow route from a fixture connection to the outlet.',
+      'Check both clear diameters and the connection to the passage. A blind feature can be wide enough without ever breaking through.',
+      `The existing inlet is ${clearance-2} mm across, below the ${clearance} mm requirement. The ${port} mm port on the ${land} face reaches the passage without interrupting the ${seal} seal. Flush to the outlet, verify clearance, then close the new port.`,
+      {figure:apparatus('elbow',[['Inlet (mm)',clearance-2],['Fixture minimum (mm)',clearance],['Proposed port (mm)',port],['Sealing face',seal]],
+        'The elbow turns through a right angle from a narrow inlet to a wide outlet. The upper and rear faces border the end of the inlet leg. The hatched seal must stay intact.'),
+        assumptions:'The process is qualified for loose granules only. A port drilled from either face can reach the end of the inlet leg. Leave all original dimensions unchanged. A tested plug is available for a service port on the free face.'})
+  },
   '12-04-apply':({b})=>{
     const feature=b?'A press loads a plate through a pad of measured width 12 mm. The model uses a point load.':'A formed clip has a measured inside bend radius of 2 mm. The model uses a sharp inside corner.'
     const peaks=b?[61,80,104]:[42,64,80]

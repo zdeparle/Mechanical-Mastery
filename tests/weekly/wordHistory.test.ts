@@ -55,8 +55,24 @@ async function lookup(key:string,{before,after}:Change):Promise<Exercise>{
   if(kind==='weekly'){
     const row=weeks.find(w=>w.course===course&&w.id===place)!
     const task=(await row.read()).practice[i]
-    assert.equal(row.problems[i],after)
-    originalSlot(key,problemKey(row,i),row.former?.[i+1],before,task)
+    const slot=problemKey(row,i),history=row.former?.[i+1]
+    if(key==='weekly/diffeq/14/3'){
+      // The later string has a new span and wave speed. The three editions
+      // ask for the same frequency, but only the last two accept written units.
+      assert.equal(row.problems[i],'99e36eca8c29')
+      assert(history?.includes(after)&&history.includes(before))
+      const second=stubs[slot.replace(row.problems[i],after)]
+      assert.equal(second.reason,'prompt')
+      assert.equal(task.kind,'number')
+      if(task.kind!=='number')throw Error(key)
+      assert.equal(task.value,3*40/(2*.8))
+      assert.equal(task.value,3*45/(2*.9))
+      assert.notEqual(second.prompt,task.prompt)
+      originalSlot(key,slot,history,before,{...task,prompt:second.prompt})
+    }else{
+      assert.equal(row.problems[i],after)
+      originalSlot(key,slot,history,before,task)
+    }
     return task
   }
   if(kind==='data'){

@@ -45,9 +45,9 @@ export default {
       'Throttling leaves the enthalpy unchanged, so the condenser outlet is also at 235 kJ/kg. Its duty is 0.20(430 − 235) = 39 kW. That includes 28 from the cabinet, 2 from the line and 9 from compression.')
   ],
   practice:[
-    num('An insulated compressor receives vapor at 400 kJ/kg. Its reversible discharge would be at 435 kJ/kg. Find actual discharge enthalpy for efficiency 0.70.','Discharge enthalpy','kJ/kg',450,.02,'Apply efficiency to the reversible enthalpy rise.',[
-      t('The reversible rise is 35 kJ/kg. Adding 35/0.70 to 400 gives 450 kJ/kg.')],
-      'The actual rise exceeds 35 kJ/kg.',[[424.5,'Multiplying the reversible rise by efficiency understates required work.']]),
+    num('Vapor enters an insulated compressor at 410 kJ/kg. Isentropic compression to the discharge pressure would leave it at 438 kJ/kg. With an isentropic efficiency of 0.80, what is its actual discharge enthalpy? Neglect changes in speed and elevation.','Discharge enthalpy','kJ/kg',445,.02,'Apply efficiency to the reversible enthalpy rise.',[
+      t('The ideal rise is 438 − 410 = 28 kJ/kg. Dividing by 0.80 gives a rise of 35 kJ/kg. The discharge enthalpy is 410 + 35 = 445 kJ/kg.')],
+      'The actual rise exceeds the ideal rise by 7 kJ/kg.',[[432.4,'Multiplying the reversible rise by efficiency understates required work.']]),
     decide('A pure fluid equilibrates downstream of a steady throttle at a known subcritical saturation pressure and temperature. What further check can determine its vapor quality?',[
       ['Repeat the temperature reading with more digits.','Liquid and vapor share an equilibrium temperature at this pressure.'],['Verify that outlet enthalpy equals a known inlet value.','The flow balance gives downstream enthalpy, which can be compared to both saturation limits.'],['Set the exit entropy equal to inlet entropy.','Throttling generates entropy in the usual adiabatic valve.']],1,'Which property follows from a steady energy balance with negligible heat and work?',[
       t('With negligible kinetic and potential changes the inlet and outlet enthalpies agree. Saturated endpoints at the outlet pressure then fix quality.')],

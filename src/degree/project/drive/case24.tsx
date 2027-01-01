@@ -22,12 +22,12 @@ export default {
     "At the boundary the normalized terms add to one.",
     [[2.5,"That answer sets the tensile mean to zero."]]),
   judgment:decide(
-    "An assembly preload fixes the tensile mean at 100 MPa. The alternating amplitude is 80 MPa and scales with payload alone. With endurance limit 200 MPa and ultimate strength 500 MPa, which payload factor reaches the Goodman line?",[
-      ["2.0, since the mean remains at 100 MPa.","The allowable amplitude is 200(1 − 100/500) = 160 MPa. This is twice the present amplitude."],
-      ["1.667, since the original point has the same coordinates.","That factor assumes proportional changes to both stress components."],
-      ["2.5, since preload is independent of payload.","A fixed mean still consumes part of the fatigue margin."],
+    "On a second mount, assembly preload fixes the tensile mean at 125 MPa. The alternating amplitude is 75 MPa and scales with payload alone. With endurance limit 200 MPa and ultimate strength 500 MPa, which payload factor reaches the Goodman line?",[
+      ["2.0, since the mean remains at 125 MPa.","The allowable amplitude is 200(1 − 125/500) = 150 MPa. This is twice the present amplitude."],
+      ["1.6, since both stresses increase with payload.","The calculation 1/(75/200 + 125/500) would scale both stresses. The preload stays fixed."],
+      ["2.667, since preload is independent of payload.","Dividing 200 by 75 uses the full endurance limit. A fixed tensile mean still consumes part of the margin."],
     ],0,"Move vertically at fixed mean stress.",
-    [t("The new loading rule changes the path through the diagram. Increasing amplitude alone allows 160 MPa at this mean. Review yielding and any change of contact state before relying on the result.")],
+    [t("The new loading rule changes the path through the diagram. At the fixed mean, the amplitude can rise to 150 MPa. The payload multiplier is 150/75 = 2. Review yielding and any change of contact state before relying on the result.")],
     "A factor only has meaning with a stated loading path."),
   response:[
     "One possible load path scales the mean and alternating stresses together. On a Goodman diagram that moves the stress point along a ray from the origin. A second holds a fixed tensile mean while the alternating stress rises. Its point moves vertically if amplitude is on the vertical axis.",

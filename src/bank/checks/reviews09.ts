@@ -1,4 +1,4 @@
-import {calc,fmt,one,table} from '../author'
+import {apparatus,calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -25,17 +25,23 @@ export default {
     'Check which interactions the wall blocks and which changes the moving diaphragm allows.',
     b?'The bath receives heat from a fixed amount of gas. The inward stroke reduces the occupied volume. The gas is a closed system.':'The bath supplies heat to a fixed amount of gas. The outward stroke increases the occupied volume. The gas is a closed system.',
     {assumptions:'The boundary follows the gas surface. The bath exchanges heat with the gas through a conducting wall.'}),
-  '09-01-exit':({b})=>one(
-    'Two rigid, insulated enclosures contain air and a resistor. In '+(b?'B':'A')+' the battery is outside and the leads cross the wall. The other battery is inside. Each resistor receives '+(b?'45':'30')+' J. What energy enters each complete enclosure through its wall?',
-    b?'A receives zero. B receives 45 J of electrical work.':'A receives 30 J of electrical work. B receives zero.',
-    [['Both receive electrical work through their walls.','One battery lies inside its system. That battery’s delivery to the resistor is an internal transfer.','boundary'],
-     ['Both receive mechanical work because the air pressure rises.','Changing pressure cannot move either rigid wall. There is no moving-boundary work.','work'],
-     ['Both receive heat through their walls from the resistors.','The resistors are inside both enclosures. Their heating of nearby air stays inside the selected boundaries.','heat'],
-     ['Neither receives energy because both walls are insulated.','Insulation excludes heat crossing the walls. It still allows electrical work through the leads.','heat']],
-    'Draw each wall as the complete system boundary. Place the battery on the correct side.',
-    'Locate the electrical leads that enter from outside. A resistor can heat air without heat crossing the enclosure.',
-    'Only enclosure '+(b?'B receives 45 J':'A receives 30 J')+' from outside. In the other system chemical energy decreases while internal thermal energy increases. The net energy entering that entire enclosure is zero.',
-    {assumptions:'Closed systems, stationary rigid insulated walls, negligible lead losses and no other energy inputs or outputs.'}),
+  '09-01-exit':({b})=>{
+    const input=b?90:60,loss=b?15:12,heater=b?20:15,cell=b?8:6,shaft=input-loss
+    return one(
+      `An external motor takes in ${input} J of electricity, loses ${loss} J to the room and turns a paddle inside a rigid, insulated tank. A separate pair of leads delivers ${heater} J to a heater inside. A sealed sensor inside the tank draws ${cell} J from its own cell. For the tank and its contents, what enters through the wall?`,
+      `${shaft} J of shaft work and ${heater} J of electrical work.`,
+      [[`${shaft} J of shaft work and ${heater+cell} J of electrical work.`, 'The sensor and its cell are both inside. Their electrical exchange crosses no part of the tank wall.','boundary'],
+       [`Only ${heater} J of electrical work because the tank is rigid.`, 'A rotating shaft can transmit work through a stationary wall. A rigid tank rules out volume change.','work'],
+       [`${shaft} J of shaft work and ${heater} J of heat.`, 'Trace the heater leads across the wall. Electrical energy becomes thermal energy on the inside.','heat'],
+       [`Only ${shaft} J of shaft work because the tank is insulated.`, 'Insulation limits heat transfer. It leaves the electrical connection intact.','heat'],
+       [`${input} J of shaft work and ${heater} J of electrical work.`, 'The motor sits outside. Only the portion remaining after its losses reaches the shaft at the wall.','balance']],
+      'Trace each connection where it crosses the wall. Keep the motor losses on the room side.',
+      'Remove the loss from the motor input to get the shaft work. Classify the energy on the heater leads at the wall.',
+      `The motor delivers ${input} − ${loss} = ${shaft} J through the shaft. The leads carry another ${heater} J of electrical work. In total ${shaft+heater} J enters as work. The sensor draws from an internal cell. That exchange and the heat from the element to the fluid stay inside the tank.`,
+      {figure:apparatus('mixer',[['Motor input (J)',input],['Loss to room (J)',loss],['Lead input (J)',heater],['Internal cell output (J)',cell]],
+        'The system encloses a paddle, a heating element and a self-powered sensor. A shaft enters from the external motor. Separate electrical leads cross the wall to the heating element.'),
+        assumptions:'The motor finishes at the same stored energy as it began. Ignore shaft and lead losses. The stated shaft and leads are the only connections. No mass crosses the wall.'})
+  },
   '09-01-mixed':({b})=>one(
     'Two thermometers in a gas vessel report the listed readings. Which statement belongs in the record?',
     b?'The probes agree at each sample. Both read higher at the second sample.':'The probes differ by 12 K at both samples. Each probe gives the same reading at both sample times.',

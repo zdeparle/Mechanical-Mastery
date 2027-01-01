@@ -1,4 +1,4 @@
-import {calc,fmt,one,table} from '../author'
+import {apparatus,calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -53,17 +53,24 @@ export default {
       'The drop limit is 55 − 19 = 36 K. At '+P+' W the full path may have '+fmt(total)+' K/W. Subtracting the connections leaves '+fmt(total-r)+' K/W for the strap.',
       {label:'Strap resistance',min:0,assumptions:'Steady one-dimensional heat flow. All power leaves through the strap and its two end connections.'})
   },
-  '11-02-mixed':({b})=>one(
-    'Equal-area plates face air at 20 °C. A is at 50 °C with h = 10 W/(m²·K). B is at '+(b?'26 °C with h = 40':'40 °C with h = 20')+' W/(m²·K). How does the heat leaving B compare with that leaving A?',
-    b?'B rejects 0.8 times A’s rate.':'B rejects 4/3 of A’s rate.',
-    [[b?'B rejects four times A’s rate.':'B rejects twice A’s rate.','This uses the coefficient ratio alone. B also has a smaller temperature rise above the air.','coefficient'],
-     [b?'B rejects one fifth of A’s rate.':'B rejects two thirds of A’s rate.','That compares temperature differences alone. Include the different convection coefficients.','coefficient'],
-     ['The numerical plate area is needed.','The same area multiplies both rates. In the ratio it cancels.','inversion'],
-     ['Their heat rates are equal.','Opposing changes in coefficient and temperature difference cancel exactly only for reciprocal ratios.','ratio'],
-     ['B absorbs heat because its coefficient is higher.','The coefficient is positive. Both plates are above the air temperature and send heat into it.','coefficient']],
-    'Subtract the air temperature from each surface temperature.',
-    'Compute heat flux h(Tsurface − Tair) before comparing the equal-area plates.',
-    'A gives 10 × 30 = 300 W/m². B gives '+(b?'40 × 6 = 240 W/m². The heat rate ratio is 240/300 = 0.8.':'20 × 20 = 400 W/m². The heat rate ratio is 400/300 = 4/3.')+' Both fluxes point into the air.'),
+  '11-02-mixed':({b})=>{
+    const t=b?26:40,h=b?40:20,flux=h*(t-20),area=120/flux
+    return one(
+      `A housing rejects 180 W to air at 20 °C. Panel A has area 0.20 m², surface temperature 50 °C and h = 10 W/(m²·K). Panel B runs at ${t} °C with h = ${h} W/(m²·K). What exposed area must B have to carry the remaining load?`,
+      `${fmt(area)} m², rejecting heat to the air.`,
+      [[`${fmt(120/(h*t))} m², rejecting heat to the air.`, 'This treats the Celsius reading on B as a temperature difference. Subtract the air temperature before multiplying by the coefficient.','coefficient'],
+       [`${fmt(120/(10*(t-20)))} m², rejecting heat to the air.`, 'The air temperature is shared. The two local convection coefficients differ.','coefficient'],
+       ['0.20 m² because both panels face the same air.','Exposure to the same air does not make the two required areas equal. Check the heat carried by each panel.','inversion'],
+       [`${fmt(90/flux)} m², with each panel rejecting 90 W.`, 'A shared air stream does not split the load evenly. Calculate the rate at A from its area, coefficient and temperature difference.','ratio'],
+       ['Panel B absorbs heat from the air.','Compare the surface and air temperatures at B. The coefficient affects the rate, while the temperatures determine direction.','coefficient'],
+       [`${fmt(180/flux)} m², rejecting heat to the air.`, 'That area would remove the whole load at B. First account for the heat carried by panel A.','balance']],
+      'Calculate what A already removes before sizing B.',
+      'Subtract the heat leaving through A from the total. Divide that remainder by the heat flux from B.',
+      `A rejects 10 × 0.20 × (50 − 20) = 60 W. The remaining 120 W leaves through B at ${h} × (${t} − 20) = ${flux} W/m². Its area is 120/${flux} = ${fmt(area)} m². Both surfaces are warmer than the air.`,
+      {figure:apparatus('plates',[['Heat load (W)',180],['Air (°C)',20],['A area (m²)',.20],['A surface (°C)',50],['A coefficient (W/m² K)',10],['B surface (°C)',t],['B coefficient (W/m² K)',h]],
+        'The housing has two separate exposed surfaces in the same air. Panel A has a measured area. The drawing leaves the area of panel B unspecified.'),
+        assumptions:'Steady state. The two exposed faces cool by convection alone. Each panel has a uniform surface temperature and convection coefficient.'})
+  },
   '11-03-apply':({b})=>{
     const temps=b?[[290,320],[410,440]]:[[420,440],[310,330]]
     const higher=b?'South':'North',lower=b?'North':'South'

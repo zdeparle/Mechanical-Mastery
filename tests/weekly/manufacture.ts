@@ -90,7 +90,7 @@ export const oracles:Record<string,()=>Record<number,number>>={
   assert.deepEqual(groups.map(x=>x.reduce((a,b)=>a+b,0)/4),[12,13,17,13])
   assert.deepEqual(groups.map(x=>Math.max(...x)-Math.min(...x)),[5,6,4,16])
   near(30/(6*(6/2.059)),1.716,.001);near(12/(3*(6/2.059)),1.373,.001)
-  return {1:3+3*sqrt(9*2.4**2/81),2:(46-2*abs(8-3))/(6*5),4:root(s=>2.059*s-10.295,1,20)}
+  return {1:3+3*sqrt(9*2.4**2/81),2:(92-2*abs(16-6))/(6*10),4:root(s=>2.059*s-10.295,1,20)}
  },
  '13':()=>{
   const y=.90*.95*.96

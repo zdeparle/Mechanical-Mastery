@@ -116,6 +116,14 @@ A drawing can enlarge within its own column. Keep the page at reading width. Sho
 
 Use a fixed scale inside an enlarged drawing. Give the title and keyboard focus outline separate space. When a dimension line continues off the edge, show a position bar and two directional controls. Move less than a viewport at a time to keep one feature in view. Hide the movement controls and instructions when the whole figure fits.
 
+### Choosing a point on a graph
+
+Keep the drawing, the moving instrument and the learner’s sample distinct. A dashed guide with a triangular head follows the run. A ring marks the chosen row. Moving the instrument must leave the chosen row available for comparison. Print the row with its axis labels and units, including a face or approach direction where needed. Let a tap, the arrow keys and the sample table address the same measurements. Leave space between the focus outline and the printed value.
+
+A connecting stroke makes a physical claim. At a point force, show both one-sided shear limits with open ends. At a thermal joint, show the temperature of each real face with a closed end. On a pressure–volume cycle, keep the constant-volume legs and indicate traversal direction. Preserve coincident and reversed abscissas in the order the experiment produced them.
+
+Each illustrated practice question takes its dimensions from the copy in the student’s hands. Label every force by direction and every dimension by unit. Describe the fixed constraints and the measurement task without revealing the result. Keep the readable data next to the plate when the figure is enlarged.
+
 ### Moving from the drawing to a measurement
 
 Start the film with the observation that the learner can repeat. In the rail lesson the roofline crosses a fixed guide. Hold the field of view, load, origin and camera speed steady between takes. Trace the movement to its cause in the section drawing and carry the same sign convention back to the measurement. State when a displacement has been enlarged.

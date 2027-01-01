@@ -65,7 +65,7 @@ export default withDrive({
     decide('Two distinct standards define a line exactly. Which observation most directly challenges its adequacy across the travel?',[
       ['Recalculate the two fitted residuals at full precision.','They are fixed by the fit.'],['Retest fresh standards across the field in varied order.','New positions can reveal curvature and repeated checks can expose drift.'],['Retain extra slope digits when converting position.','Numerical display cannot expose model discrepancy.']],1,'Look for data absent from the parameter fit.',[
       t('Keep the coefficients fixed while observing additional references.')],'Retain the original order and timestamps.'),
-    reported(num('Two distinct bounded comparison contributions are 5 and 8 µm. Under worst-case addition, what measured error magnitude can still be accepted against 80 µm?','Measured limit','μm',67,0,'Subtract both contributions from the outer limit.',[
+    reported(num('Two distinct bounded comparison contributions are 5 and 8 µm. Under worst-case addition, what is the largest measured error magnitude that can be accepted against an 80 µm limit?','Measured limit','μm',67,0,'Subtract both contributions from the outer limit.',[
       t('The combined bound is 13 µm. The central magnitude may reach 67 µm.')],'Both contributions must be distinct and in the same object coordinate.'), 'length limit')
   ],
   assignment:assignment('Freeze a calibration and challenge it','B2 indications at 0, 300 and 600 mm reference positions are 0.030, 300.120 and 600.210 mm. A separate 450.000 mm check mark gives 450.245 mm. Use an affine model, a 6 µm total comparison bound after inversion and the 80 µm absolute criterion.',

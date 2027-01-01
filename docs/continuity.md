@@ -109,6 +109,16 @@ The reader verifies the workspace, key, revision and value of each stored entry 
 - Server revisions order delivery independently of learner clocks. Each upload carries at most 280 keys and 1,800,000 bytes including the envelope. Replies page outgoing records and confirm exact revisions. A new edit made in flight remains pending. Conditional writes retry a competing commit up to four attempts. The account document is capped at 35,000 records, 24 MiB uncompressed and 4 MiB compressed. Export before exceeding the limit.
 - This is a formative course. Answer snapshots permit offline review. The learner’s own browser can read them. Never rely on this system for proctored assessment.
 
+### A full course history on a second device
+
+A download without pending uploads can request up to 4,096 entries per response. A byte budget normally stops a page first. A single valid large entry can still travel on its own. Upload limits and the format on disk stay the same. Older clients and servers can continue to use ordinary pages. A failed page never advances the saved cursor.
+
+On a fresh connection with more than 280 entries, the two sides can compare the complete account after applying any pending changes that fit the first request. The [browser](../src/account/snapshot.ts) and authenticated [service](../server/sync.ts) compare digests that include the account, keys, revisions, contents and deletions. This check is transient. Every upload still needs an acknowledgement, and each changed document requires a successful conditional write. Conflicting, missing or unequal data take the ordinary download path. No digest permits access to an account.
+
+The browser groups local writes in transactions of at most 128 different keys, splitting at repeated paths or 256,000 serialized characters. A single larger row travels alone. A failed group is retried one record at a time, keeping revision checks and the recovery journal active. See [measurements on a full course record](performance.md#syncing-a-course-record).
+
+Open the pages you intend to use offline on each device before disconnecting. Sync transfers your work. A device also needs the page and its supporting files to display that work.
+
 ## Server and operations
 
 `npm run dev` and `npm run preview` lazily open `.server/workshop.sqlite` on loopback using Node 24. The database file has owner-only permissions. Its `user_version` is 1. Stop local writers before copying the file for a migration test. Test a copy in a separate checkout. An unknown schema fails closed. Preserve the original file when restoring. Local development uses synthetic accounts only.

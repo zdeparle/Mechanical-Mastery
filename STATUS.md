@@ -6,6 +6,14 @@ The development branch is `rebuild/workshop` in `zdeparle/Mechanical-Mastery`. T
 
 On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` and verified against GitHub. The original site and 35 tests were checked before the rewrite. The working branch starts from the rollback point. The original storage keys remain intact.
 
+## Course and workshop checkpoint · 1 January 2027
+
+The [weekly review](docs/degree.md#reviewing-a-problem-set-as-a-whole) revised 34 exercises across the course sequence. The 136 current exams retain 735 earlier editions. Two new drawings show a pair of captive supports and the shared temperature reference.
+
+The [coach](docs/coach.md) has 371 comparisons. Three new questions check the component force from an air jet, motor losses and a two-path heat balance.
+
+Nine [practice questions](docs/bank.md#when-a-shortcut-gives-the-right-answer) use new decisions and drawings. The [lab graphs](docs/rigs.md#reading-two-values-at-the-same-position) now distinguish an abrupt change from a connected path. The [account comparison](docs/performance.md#syncing-a-course-record) measures an unchanged profile and an offline edit among 25,210 entries.
+
 ## Content and code checkpoint · 31 December 2026
 
 The [updated workshop](docs/rigs.md#handling-a-measurement) lets a learner enlarge a drawing, set a value between slider marks, and recover from entering a value outside the instrument’s range. [Answer drawings](docs/bank.md#drawing-an-answer) use only the selected forces and entered values. A review of the 48 workshops covered 384 guided states, 846 numerical comparisons with the solver, and 432 quiz states. The narrow-screen pass covered 24 force and graph layouts in light and dark themes.
@@ -127,7 +135,7 @@ During development publish verified updates to the protected workshop branch eac
 - [Five-minute sessions](docs/sessions.md) connect each prediction to two measured cases. The 48 comparisons and 48 follow-ups keep their own responses. An earlier agenda keeps its original question and row order.
 - [Fault investigations](docs/faults.md) now include 288 decisions about a missing instrument, across 48 rigs and three changes per rig. Check a second measurement when two settings fit.
 - [Design reviews](docs/design.md) keep the exact proposal seen by the learner. Each of the 24 briefs has a separate single-control exercise. A failing valve at every marked setting can still pass at 22% between marks.
-- [Follow-up questions](docs/coach.md) now include 368 ungraded comparisons. The [mistake notebook](docs/retrieval.md) finds a fresh check on the same decision for 960 of 960 opening errors and 2,420 of 2,420 sampled error positions. These are synthetic coverage checks.
+- [Follow-up questions](docs/coach.md) now include 368 ungraded comparisons. The [mistake notebook](docs/retrieval.md) finds a fresh check on the same decision for 960 of 960 opening errors and 2,426 of 2,426 sampled error positions. These are synthetic coverage checks.
 - [Worked comparisons](docs/guides.md) pair each lesson with a second problem and one change of conditions. [Answers over time](docs/evidence.md) connects earlier misses, later solutions and the actual responses behind each milestone.
 - [Camera decisions](docs/rail.md) cover the height limit, flanges, a scanning probe and contact with a third support. A unit-load solution is checked against an independent displacement calculation over 5,040 configurations.
 - [Project reviews](docs/portfolio.md) check saved results before replay. The printer experiment separates free decay, a forced response and errors on the top face. [Practice](docs/retrieval.md) checks for previous exposure before offering a fresh problem.

@@ -135,7 +135,18 @@ function selector(item:Item,rule:Rule){
   }
 }
 
+// These intermediate results are specific to the second practice edition.
+// Two forms can test the same step without claiming a link to a test error.
+const addedSteps:Record<string,Step>={
+  '03-02-exit/component':{cause:'direction',step:'North thrust versus the magnitude of the resultant'},
+  '03-02-exit/initial-condition':{cause:'balance',step:'Allowing for the measured disturbance in the drive force'},
+  '07-04-apply/interval-count':{cause:'motion',step:'Counting equal reductions in envelope amplitude'}
+}
 export function checkStep(item:Item,rule:Rule){
+  if(item.revision===2&&rule.pattern&&checkCard(item)){
+    const extra=addedSteps[item.id+'/'+rule.pattern]
+    if(extra)return extra
+  }
   const card=checkCard(item)
   const steps=decisions.get(card?item.id+':'+card[0]:item.id)
   const key=steps&&selector(item,rule)

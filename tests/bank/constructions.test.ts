@@ -46,7 +46,14 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
       assert.ok(b*c<0)
       return [(a*c-a*b)/d]
     }
-    case '03-02-exit':return [Math.hypot(b/a,c/a)]
+    case '03-02-exit':{
+      // Solve for a nonnegative net north component, then put back the disturbance.
+      const motor=a*(b+Math.sqrt(d*d-(c/a)**2))
+      assert.ok(motor>a*b)
+      assert.notEqual(motor,a*d)
+      near(Math.hypot(c/a,motor/a-b),d)
+      return [motor]
+    }
     case '03-03-apply':{
       let work=0
       for(let i=0;i<100;i++)work+=b*(i+.5)/100*a/1e5
@@ -58,7 +65,10 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
       // Shift the reference to midway between the two force lines.
       return [-(a/2000)*x-(a/-2000)*-x]
     }
-    case '05-01-exit':return [1000*b/(a*Math.PI*(c/2)**2)]
+    case '05-01-exit':{
+      const left=1000*b*(1-c/a)
+      return [(1000*b-left)*4/(Math.PI*d*d)]
+    }
     case '05-03-apply':{
       const [x,f,y,g]=table
       const k=(g-f)/(y-x)
@@ -114,8 +124,10 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
       return [high]
     }
     case '07-04-apply':{
-      const time=(zeta:number)=>-Math.log(c/100)/(zeta*30)
-      return [time(b)/time(a)]
+      const omega=-Math.log(c/100)/(a*b)
+      const elapsed=-Math.log(e/100)/(omega*d)
+      near(Math.exp(-omega*d*elapsed),e/100)
+      return [elapsed]
     }
     case '08-02-apply':return [b/c-a/c]
     case '08-02-exit':{
@@ -129,8 +141,10 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
       return [(stress(c)-stress(0))/2]
     }
     case '09-03-apply':{
-      const force=1000*(a-b)/(c/1000)
-      return [force/d/1000]
+      const load=(at:number)=>b*d+e*at
+      let work=0
+      for(let i=0;i<100;i++)work+=load((i+.5)/100)*c/1e5
+      return [a+work]
     }
     case '10-01-apply':{
       const area=.02
@@ -143,8 +157,10 @@ function reference({id,stem,figure}:Pick<Item,'id'|'stem'|'figure'>):number[]{
       return [workPerMinute/60*100/d]
     }
     case '11-04-exit':{
-      const tau=c/d
-      return [-(a-b)/tau]
+      const tau=c/d,steady=a+e*tau
+      const power=d*(steady-b)
+      assert.ok(power>0)
+      return [power]
     }
     case '12-01-exit':{
       const intercept=b+c*a

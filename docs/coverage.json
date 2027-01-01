@@ -26,7 +26,7 @@
     "workedCases": 48,
     "assessmentSetups": 921,
     "scenarios": 2650,
-    "coachingComparisons": 365,
+    "coachingComparisons": 371,
     "shortStudies": 48,
     "shortPrompts": 96,
     "channelChecks": 288,
@@ -68,14 +68,17 @@
     "workedCases": "48 additional calculations and changes of condition, accessible both in the lesson and in print",
     "shortSessions": "48 two-run predictions, 43 single-input changes and 5 changes of time, each with a follow-up. Two editions of the saved session are supported.",
     "assessment": "three-engine learner journeys, answer keys and 24,000 seeded variants",
-    "rechecks": "960 direct checks among 960 synthetic opening errors and 2418 among 2418 sampled error positions",
+    "rechecks": "960 direct checks among 960 synthetic opening errors and 2426 among 2426 sampled error positions",
     "progress": "paired past answers on comparable decisions, milestone evidence and later setbacks checked against original records",
     "investigations": "48 cases, 144 changed settings, 9 cases can require a further observation and 288 checks with one surviving instrument",
-    "coaching": "365 follow-ups with computed readings and 247 setup-specific routes, including 144 with contextual signal matching",
+    "coaching": "371 follow-ups with computed readings and 249 setup-specific routes, including 146 with contextual signal matching",
     "accounts": "local recovery and isolation verified, hosted private account passed offline handoff, second browser submission and deletion",
     "accessibility": "keyboard and motion paths, automated accessibility checks on 44 routes in light and dark themes, manual review in progress",
     "devices": "three browser engines on Mac and a throttled phone profile, physical devices unverified",
     "undergraduateStudy": "See the generated inventory for current weekly lessons, worked examples, practice, assignments and available forms. Incomplete subjects do not count as full sequences.",
+    "weeklyAudit": "476 weeks and 2107 problems reviewed for givens and adjacent cues. The printed-answer check covers all 1461 numeric solutions.",
+    "examContinuity": "136 current forms, 735 retained editions. The ten latest revised papers include 192 questions and two updated drawings.",
+    "graphs": "Distinct jump limits, contact faces and cycle paths with keyboard and touch sampling. See tests/rigs/trace-layout.test.ts and tests/browser/trace-graph.spec.ts.",
     "production": "preserved original, pending release checks"
   }
 }

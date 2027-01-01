@@ -53,13 +53,13 @@ export default withDrive({
         above:'At this mean, 36 accepted sheets take longer than the available 54 minutes.',
       },
     },
-    discrete(num('A log has 45 attempts on 45 different sheets. Exactly 80% yield a correctly linked image meeting every check. How many distinct accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
-      t('Multiply 45 by 0.80 to get 36.')],'Nine attempts consumed time without producing an accepted result.'),{count:['sheet','sheets','accepted sheets']}),
+    discrete(num('A pilot run covers 40 different sheets, each attempted once. Exactly 80% yield a correctly linked image meeting every check. How many distinct accepted sheets enter the productivity calculation?','Accepted sheets','',32,0,'Use only the attempts meeting all checks.',[
+      t('The record contains 40 × 0.80 = 32 accepted sheets.')],'The other eight attempts used station time too.'),{count:['sheet','sheets','accepted sheets']}),
     decide('An operator suggests buying a faster motor because a job feels slow. Which record most directly tests the proposed explanation?',[
       ['The highest motor speed available for this carriage.','A catalog misses other parts of the job.'],['Per-job times from carriage travel through file review.','Matched events show how much of the occupied interval the motor could change.'],['A daily count of jobs still waiting at noon.','A queue alone cannot identify its cause.']],1,'Find the fraction of time exposed to the proposed change.',[
       t('Observe the handoffs before attributing the delay to a component.')],'Keep unusually slow jobs in the record.'),
-    num('A serial station currently averages 120 s per accepted sheet. How many minutes must be removed from a batch of 36 to reach 90 s per accepted sheet?','Batch reduction','min',18,.001,'Sum the time saved on all sheets.',[
-      t('36 × (120 − 90) = 1,080 s = 18 min.')],'The batch would fall from 72 to 54 min.')
+    num('At a second station the operator reduces the mean time per accepted sheet from 108 s to 72 s. All jobs run in sequence. How many minutes does the operator save on a batch of 30 accepted sheets?','Batch reduction','min',18,.001,'Sum the time saved on all sheets.',[
+      t('Each sheet saves 108 − 72 = 36 s. The batch saves 30 × 36 = 1,080 s = 18 min.')],'The batch time drops from 54 min to 36 min.')
   ],
   assignment:assignment('Write the project charter','The custodian allows only expendable flat facsimiles in development. The operator has 54 usable minutes for 36 accepted images. The reader must distinguish 12 marked revision details on a 600 × 400 mm test drawing. Today a typical uninterrupted job takes 24 s to load, 20 s to acquire, 16 s to return and 60 s to review and file, all serial. Rework has yet to be observed.',
     ['Draw a one-sheet timeline and a boundary around the proposed service.','Write one outcome for each role and two questions the figures cannot settle.','Estimate the best possible gain from faster acquisition alone. Start a list of assumptions to revisit.'],[

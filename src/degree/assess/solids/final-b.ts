@@ -182,7 +182,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'number',
-      prompt:'A beam spans 1.2 m from a fixed-height pin on the left to a roller on the right. Both supports start level. The roller settles 2 mm. Pure bending then maintains constant positive curvature 0.012 m⁻¹ along the beam. In small-deflection theory, find the signed height of the midpoint relative to the original support line. Take upward as positive.',
+      prompt:'A beam spans 1.2 m from a fixed-height pin on the left to a roller on the right. Both supports start level. The roller settles 2 mm. Take x positive to the right and y positive upward. In small-deflection theory, pure bending then gives a constant curvature κ = d²y/dx² = +0.012 m⁻¹. Find the signed height of the midpoint relative to the original support line.',
       label:'Midpoint displacement', unit:'mm', value:-3.16, abs:0.005,
       slips:[
         {value:-2.16,feedback:'This gives the midpoint displacement relative to the settled chord. Include the movement of that chord.'},

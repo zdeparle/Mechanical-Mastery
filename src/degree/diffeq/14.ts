@@ -182,9 +182,9 @@ export default {
       abs: 0.0005,
       slips: [{ value: 150, feedback: 'Three half-wavelengths fit the length. Include the factor of two.' }],
       prompt:
-        'A string of length 0.8 m is fixed at both ends and has wave speed 40 m/s. Find the third natural frequency in hertz.',
+        'A different string spans 0.90 m between fixed ends. A pulse travels along it at 45 m/s. Find the third natural frequency in hertz.',
       hint: 'Use three half-wavelengths over the string length.',
-      solution: [{ text: 'The third frequency is 3c/(2L) = 120/1.6 = 75 Hz.' }],
+      solution: [{ text: 'The third frequency is 3c/(2L) = 135/1.80 = 75 Hz.' }],
       check: 'The fundamental is 25 Hz. The third harmonic has three times that frequency.',
     },
     {

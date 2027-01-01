@@ -170,9 +170,9 @@ print(new, sum(new))`,
           feedback: 'A local violation can occur even when the energy balance is exact.',
         },
         {
-          text: 'Whether a step made a local temperature weight negative.',
+          text: 'Whether the time step lets a cell lose more energy than it can release before it reaches the old minimum.',
           feedback:
-            'A conservative exchange can still transfer more energy than a cell should lose in one step.',
+            'An oversized step can give a negative weight to the initial cell temperature. The sum of the fluxes can still balance.',
         },
         {
           text: 'Whether the temperature origin should be changed to kelvins.',
@@ -196,15 +196,15 @@ print(new, sum(new))`,
       abs: 0.005,
       slips: [
         {
-          value: 42,
+          value: 18,
           feedback:
-            'The finite-volume update retains part of the old center value. Evaluate each face difference from the old center.',
+            'Those are the two neighbor contributions alone. The original center temperature also enters with weight 1 − 2r.',
         },
       ],
       prompt:
-        'An interior cell at 60 °C has neighbors at 20 and 40 °C. Use one explicit diffusion step with r = 0.2, equal conductances and no source. Find its new temperature.',
+        'On a different mesh, a cell at 60 °C has neighbors at 28 and 44 °C. The two faces have equal conductance and there is no heat source. Find the cell temperature after one explicit diffusion step with r = 0.25.',
       hint: 'Add r times the two signed neighbor-minus-center differences.',
-      solution: [{ text: 'The change is 0.2[(20 − 60) + (40 − 60)] = −12 K. The new value is 48 °C.' }],
+      solution: [{ text: 'The change is 0.25[(28 − 60) + (44 − 60)] = −12 K. The new value is 48 °C.' }],
       check: 'It lies between the smallest and largest old temperatures.',
     },
     {

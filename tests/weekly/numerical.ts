@@ -246,7 +246,7 @@ export const values: Record<string, () => number[]> = {
     expect((100 / 3) * (1 + 2 * exp(-1.8)), 44.353, 3)
     expect((0.4 * 0.0015 ** 2) / 1.2e-5, 0.075, 3)
     expect((10 * 68 + 30 * 24) / 40, 35, 6)
-    return [(8e-6 * 0.1) / 2e-3 ** 2, transfer([20, 60, 40], 0.2)[1], 1 / (2 + 2)]
+    return [(8e-6 * 0.1) / 2e-3 ** 2, transfer([28, 60, 44], 0.25)[1], 1 / (2 + 2)]
   },
   '14'() {
     const rho = (sqrt(5) - 1) / 2

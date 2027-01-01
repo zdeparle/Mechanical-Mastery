@@ -1,19 +1,21 @@
-import {calc,fmt,table} from '../author'
+import {apparatus,calc,fmt,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
   '05-01-exit':({b})=>{
-    const n=b?8:5,d=b?14:12,total=b?138:85
-    const area=Math.PI*(d/2)**2,per=total*1000/n,stress=per/area
+    const span=b?900:800,load=b?24:32,arm=b?300:500,d=b?10:12
+    const force=load*1000*arm/span,area=Math.PI*(d/2)**2,stress=force/area
     return calc(
-      `A lifting frame hangs from ${n} identical round rods. A load equalizer distributes a total tensile force of ${total} kN evenly among them. Each solid rod has a diameter of ${d} mm. What nominal tensile stress acts in one rod?`,
+      `Two vertical rods suspend a horizontal bar at pins ${span} mm apart. A ${load} kN load hangs between them, ${arm} mm from the left pin. The right rod has a solid circular section of diameter ${d} mm. What is its average tensile stress?`,
       'MPa',stress,[
-        [n*stress,'That estimate sends the entire load through one rod. Count the parallel load paths before using one rod’s area.','boundary'],
-        [stress/4,'The circular area uses the square of the radius. Recheck the stated diameter.','radius']],
-      'Choose either the whole bundle or a single rod. Use force and area for that same choice.',
-      'For one rod, divide the total tension by the rod count. Divide that force in newtons by πd²/4 in square millimeters.',
-      `The equalizer puts ${fmt(per)} N in each rod. Its cross section is π(${d/2})² = ${fmt(area)} mm². The nominal stress is ${fmt(stress)} N/mm², or ${fmt(stress)} MPa.`,
-      {label:'Tensile stress',min:0})
+        [load*1000/area,'The left rod also carries load. Take moments about its pin to isolate the tension on the right.','boundary'],
+        [stress/4,'The stated dimension runs all the way across the rod. Check the radius used in the area.','radius']],
+      'Sketch the two upward tensions and the load. Where can you sum moments to remove the unknown left tension?',
+      'Balance moments about the left pin. Divide the right reaction in newtons by the circular area in square millimeters.',
+      `The right rod supplies ${load*1000} × ${arm}/${span} = ${force} N. Its area is π × ${d/2}² = ${fmt(area)} mm². The average stress is ${force}/${fmt(area)} = ${fmt(stress)} MPa. The remaining ${load*1000-force} N acts at the left pin.`,
+      {figure:apparatus('hanger',[['Pin spacing (mm)',span],['Load (kN)',load],['From left pin (mm)',arm],['Right rod diameter (mm)',d]],
+        'Two vertical rods hold a horizontal bar at the end pins. The downward load acts at the marked distance from the left pin. A circular section belongs to the right rod.'),
+        label:'Right rod stress',min:0,assumptions:'The light bar is at rest. Ignore the weights of the bar and rods. The rods carry axial loads only. Use nominal rod dimensions away from the pins.'})
   },
   '05-03-apply':({b})=>{
     const x=b?.25:.24,y=b?.4:.34,f=b?8.5:5.5,g=b?14.65:8

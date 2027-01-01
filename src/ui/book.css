@@ -163,6 +163,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;height:20px;width:20px;b
 input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;background:var(--accent);border:1px solid var(--oxide)}
 .slider{display:grid;align-items:center;column-gap:.85rem;grid-template-columns:minmax(0,1fr) auto;font-family:var(--mono);letter-spacing:-.025em;font-size:.93rem}
 .slider>input[type=range],.slider small{grid-column:1/-1}
+.slider>input[type=range]:focus-visible{outline-offset:-3px}
 .slider .manual{display:inline-flex;gap:.46em;align-items:baseline}
 .slider .manual input[type=text]{font-size:max(16px,1em);font-family:var(--mono);width:5.6em;padding:.28em .45em;text-align:right;background:transparent}
 .slider .full-reading input[type=text]{width:calc(11ch + 1em)}

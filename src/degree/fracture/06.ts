@@ -65,13 +65,13 @@ export default {
         {text:'Total amplitude is 0.005. Elastic amplitude is 400/200000 = 0.002.'},
         {text:'The difference is 0.003, or 0.30%.'},
       ],check:'The elastic and plastic amplitudes sum to the original 0.50% amplitude.'},
-    {kind:'number',label:'Cycles to endpoint',unit:'load cycles',value:5000,abs:1,slips:[
-        {value:10000,feedback:'That value is the number of reversals. Each complete cycle has two.'},
-      ],prompt:'Assume a plastic-dominated calibration εₐ,ₚ = 0.30(2Nf)^−0.5. For εₐ,ₚ = 0.0030, find cycles Nf to the stated endpoint.',hint:'Solve for the number of reversals first.',
+    {kind:'number',label:'Cycles to endpoint',unit:'load cycles',value:3200,abs:1,slips:[
+        {value:6400,feedback:'That value is the number of reversals. Each complete cycle has two.'},
+      ],prompt:'A different coupon obeys the plastic strain calibration εₐ,ₚ = 0.20(2Nf)^−0.5. At an amplitude of 0.0025, how many cycles Nf does the calibration predict before failure?',hint:'Solve for the number of reversals first.',
       solution:[
-        {text:'Rearranging gives √(2Nf) = 0.30/0.0030 = 100.'},
-        {text:'Squaring gives 2Nf = 10000, hence Nf = 5000 cycles.'},
-      ],check:'Substituting 5000 cycles reproduces the supplied plastic amplitude.'},
+        {text:'Rearranging gives √(2Nf) = 0.20/0.0025 = 80.'},
+        {text:'Squaring gives 2Nf = 6400 reversals. Two reversals make one full cycle, so Nf = 3200 cycles.'},
+      ],check:'The strain amplitude is dimensionless. Substituting 3200 cycles gives 0.0025, or 0.25%.'},
     {kind:'choice',correct:1,options:[
         {text:'The sum predicts greater damage when overloads occur first.',feedback:'The equation has no sequence-dependent state to represent that effect.'},
         {text:'The predicted damage sum stays the same.',feedback:'Reordering the same terms preserves the sum. Actual material response can retain history.'},

@@ -220,7 +220,7 @@ print(between, within, between+within)`,
       hint: 'The selected identities represent a larger population of possible parts.',
       options: [
         {
-          text: 'A random effect shared by readings on one part.',
+          text: 'One offset drawn for each part, shared by all readings of that part.',
           feedback: 'This estimates between-part variation for the population represented by the sample.',
         },
         {

@@ -290,8 +290,8 @@ export default {
       options:[
         {text:'Finite element 28 °C, continuum 32 °C.',feedback:'The interior node solves to 28 °C. A straight segment from there to the right boundary misses the temperature rise within the element.'},
         {text:'Finite element 32 °C, continuum 32 °C.',feedback:'The exact heat loads recover the interior nodal temperature. The evaluation point lies between nodes, where the interpolation is linear.'},
-        {text:'Finite element 24 °C, continuum 32 °C.',feedback:'A straight line between the two boundary values omits the interior node and the heat generated in the slab.'},
-        {text:'Finite element 25 °C, continuum 32 °C.',feedback:'This includes only the short element’s contribution to the shared node. The longer one contributes another 24 W.'},
+        {text:'Finite element 32 °C, continuum 28 °C.',feedback:'The two fields are reversed. Uniform heat generation makes the exact profile curve above the straight line joining the nodes.'},
+        {text:'Finite element 28 °C, continuum 28 °C.',feedback:'The two end temperatures of the longer element agree. Its linear interpolation is flat, but the exact profile rises inside the element. Evaluate the supplied expression at s = 1/2.'},
       ],
       hint:'Scale each conductance inversely with element length. Split each element’s heat production equally between its two nodes, then interpolate to the requested point.',
       solution:[

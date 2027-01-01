@@ -177,7 +177,7 @@ export default {
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'A design parameter z must lie in [0, 10]. Take one projected gradient step from z = 8 with step length 0.50 for the displayed objective. Projection means clipping only the proposed new point to the feasible interval. Return the new feasible z.',
+      prompt:'A design parameter z must lie in [0, 10]. To minimize J, take one projected gradient descent step from z = 8 with step length 0.50. Apply the full step before clipping the proposed point to the feasible interval. What is the new feasible z?',
       math:String.raw`J(z)=2(z-3)^2+1`,
       label:'New feasible point', unit:'', value:0, abs:0,
       slips:[
@@ -190,7 +190,7 @@ export default {
         {text:'The tentative step has crossed the minimum at 3 and gone outside the feasible interval. Projection returns a feasible iterate. It does not promise that this single update finds the minimizing point.',math:String.raw`J(0)=19,\qquad J(3)=1`},
         {text:'The closest feasible point to −2 is the lower endpoint.',math:String.raw`z_+=\min(10,\max(0,-2))=0`},
       ],
-      check:'The cost drops from 51 to 19. The gradient at zero points toward further improvement in the feasible positive direction when negated, so this is an intermediate iterate.',
+      check:'The cost drops from 51 to 19. At z = 0 the derivative is −12, so a small step to the right can still reduce the cost.',
     }},
     {week:'05',task:{
       kind:'number',

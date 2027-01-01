@@ -5,6 +5,10 @@
 type Change={previous:string,current:string}
 const changes=new Map<string,Change>()
 
+clarify('Cylindrical end mill approaching from above. The part allows local relief beyond the ends of the locating faces.',{
+  '12-03-concept':'The cylindrical end mill approaches from above. Keep the marked straight locating faces unchanged. Extra stock surrounds each corner.',
+})
+
 function clarify(previous:string,updated:Record<string,string>){
   for(const [id,current] of Object.entries(updated)){
     if(changes.has(id))throw Error('Duplicate assessment note '+id)
@@ -46,6 +50,7 @@ clarify('The sled weighs 100 N and the taut rope carries 40 N. Use a particle mo
 })
 
 clarify('Use the shop floor as an inertial frame with right and up positive. Ignore air resistance. Only the contacts and drives named in the question act, in addition to gravity. Mass stays constant throughout each observation.',{
+  '03-02-mixed':'The cart brakes on a straight, level track. The braking force is horizontal and the cart has no vertical acceleration. Mass is constant. Use the floor as an inertial frame.',
   '03-02-diagnostic':'The track is straight and level. Mass stays constant. Use the floor as an inertial frame.',
   '03-02-test1':'Use the floor frame, right positive. The mass and horizontal acceleration stay constant.',
   '03-02-test2':'Both crates remain in contact and translate together without rotating. The floor is level. Ignore drag and friction.',
@@ -72,6 +77,8 @@ clarify('Straight planar bars, frictionless pins, loads at joints only and negli
 })
 
 clarify('Uniform specimen under centered axial loading. Tension and extension are positive. Unless stated, use engineering stress and strain based on the original cross section and gauge length.',{
+  '05-01-debug':'Take a snapshot during a centered tensile test on a coupon. Treat the cross section as uniform at each instant.',
+  '05-01-mixed':'A centered axial load acts on a straight, uniform coupon. Assume it stays straight throughout the test.',
   '05-01-diagnostic':'Center both pulls. Use the original cross sections.',
 })
 

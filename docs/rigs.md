@@ -10,6 +10,16 @@ A typed setting can lie between slider marks. Press Enter to apply a valid edit 
 
 A local check at 320 pixels with large text and reduced motion covered 48 labs, 156 presets and 157 trials. All 202 invalid numerical entries retained focus and remained in view. The comparison included 199 settings between marks. These are browser measurements with synthetic input.
 
+## Reading two values at the same position
+
+Open **Shear across the load** in the first bending experiment. The top and bottom ends at the load are hollow. Select the lower one and press the left arrow on **Sample**. At 0.50 m, the reading changes from −50 N to 50 N. The two limits describe neighboring cuts. Joining them would suggest intermediate shear values at a point force. Take the carriage weight to zero and the jump disappears.
+
+Try the same comparison at the seam in the cooling experiment. With 20 W passing through 0.50 K/W, the two faces are 10 K apart. Both are defined, so both ends are solid. Decreasing the contact resistance to zero brings them together. A vertical leg of a sealed cycle has a different meaning again. It records a succession of states at fixed volume, and it stays connected.
+
+In [the sampling control](../src/ui/SampleGraph.tsx), a ring marks the chosen reading. When available, a dashed guide follows the live instrument between samples. A shutter window can have three readings while its position trace has 81. The two sliders are independent. In the pump experiment, following the crossing selects the solver’s operating point. A tap on a different row releases that selection without moving the live run.
+
+[Layout checks](../tests/rigs/trace-layout.test.ts) include presets, control limits, three run positions and two graph widths. [Browser checks](../tests/browser/trace-graph.spec.ts) exercise both sides of a change, touch and keyboard sampling, narrow screens, high contrast and a one-millisecond camera interval. A separate local audit exercised 1,069 settings, 12,828 solves and 2,774,528 samples across the 48 experiments. It checked the computed traces, their domains and markings. It does not establish the accuracy of a physical instrument.
+
 ## Contract and scope
 
 A playback fraction of 0–1 maps to physical time or to a quasi-static sweep as specified on the model card. A five-second replay can therefore represent a different physical duration. All calculations use raw numbers through grading. Display precision is a separate decision. The entry boundary checks every declared range, selector and discrete count. A missing field uses its authored default. A supplied invalid value raises a range error. Every trace and table is simulated. None claims independent experimental validation.
