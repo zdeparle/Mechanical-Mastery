@@ -60,7 +60,7 @@ const firstRetake:Record<string,[Pair,Pair]>={
   '01-01':[[16.2,10.8],[/^About 540 kg$/,/^About 389 kg$/]], // 2160 parts per hour
   '01-02':[[4.5,-4.5],[120/Math.sqrt(3),120]], // signed 3–4–5 triangle and oblique loads
   '01-03':[[[3,7,7,5],[3,-1,-1,1]],['4 s','3 s']],
-  '01-04':[[5,-10],[3.2,6.05]],                // positive velocity triangles at g = 10
+  '01-04':[[.8,-.9],[3.2,6.05]],               // −2.2 − (−3), −1.5 − (−.6) at the second release
 
   '02-01':[[29,44],[/^The sensor adds the same zero offset/,/^The reported position stays frozen/]],
   '02-02':[[33,27.6],[15/6,28/8]],             // first derivative vanishes at each turn
@@ -71,7 +71,7 @@ const firstRetake:Record<string,[Pair,Pair]>={
             [/^Weight /,/^Floor normal /,/^Rope tension \(53\.13° below the left/]],['100 N','200 N']],
   '03-02':[[24,-36],[8,12]],                   // only B's 4 kg sees contact as the sole drive
   '03-03':[['120 J','−210 J'],[35,52.5]],      // mean press force 175 N
-  '03-04':[[600,300],[/^It moves left with momentum magnitude 10/,/^It moves right with momentum magnitude 10/]],
+  '03-04':[[600,300],[/^It moves right with momentum magnitude 19/,/^It moves right with momentum magnitude 8/]],
 
   '04-01':[[30,-30],[[-120,-36],[120,36]]],
   '04-02':[[/^Both reactions are positive and the left/,/^Only the left pad carries/],[3.75,2]],
@@ -111,7 +111,7 @@ const firstRetake:Record<string,[Pair,Pair]>={
   '10-04':[[.06,.07],[interval(64,69),interval(92,97)]],
 
   '11-01':[[43.5,37],[1.075,.9]],             // 9 W through 1.5 K/W or 1 K/W
-  '11-02':[[20,40],[interval(7,7),interval(3,3)]],
+  '11-02':[[20,40],[interval(17,17),interval(18,18)]],
   '11-03':[[68,51],['1000 cm²','1200 cm²']],
   '11-04':[[60/Math.LN2,75/Math.LN2],[45-20/Math.E,35-15/Math.E]], // one time constant
 

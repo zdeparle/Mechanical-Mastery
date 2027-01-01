@@ -3,8 +3,29 @@ import type {Item} from '../../bank/types'
 /** A family can move between decisions. A sealed tank and a sampling
  * volume share a skill, yet their follow-up questions differ. A signal is
  * scoped here only if its usual interpretation changes in this setup. */
-type Rule={topic:string,signals?:string[]}
+type Rule={topic:string,signals?:string[],revision?:2}
 export const setupTopics:Record<string,Rule>={
+  '01-04-test1:data':{topic:'observer',revision:2},
+  '01-04-test1:prose':{topic:'observer',revision:2},
+  '02-02-transfer:primary':{topic:'rate-order',revision:2},
+  '03-04-test2:data':{topic:'last-pulse',revision:2},
+  '03-04-test2:prose':{topic:'last-pulse',revision:2},
+  '04-01-exam:primary':{topic:'couple-origin',revision:2},
+  '05-04-transfer:primary':{topic:'twist-power',revision:2},
+  '06-03-exam:primary':{topic:'section-pair',revision:2},
+  '07-04-transfer:primary':{topic:'step-decay',revision:2},
+  '10-04-transfer:primary':{topic:'curve-gap',revision:2},
+  '11-02-test2:data':{topic:'fin-area',revision:2},
+  '11-02-test2:prose':{topic:'fin-area',revision:2},
+  '01-04-debug:workshop':{topic:'observer'},
+  '02-02-exit:workshop':{topic:'slowing',signals:['sign','initial-condition']},
+  '03-04-apply:workshop':{topic:'last-pulse'},
+  '04-01-mixed:workshop':{topic:'couple-origin'},
+  '05-04-apply:workshop':{topic:'rim-length',signals:['radius']},
+  '06-03-debug:alternate':{topic:'section-pair'},
+  '07-04-apply:workshop':{topic:'ridge-count',signals:['inversion','half-cycle']},
+  '10-04-apply:workshop':{topic:'shift',signals:['reference']},
+  '11-02-exit:workshop':{topic:'fin-area'},
   '01-01-concept:workshop':{topic:'dimension'},
   '01-01-exit:alternate':{topic:'travel-units',signals:['inversion','time-base','calibration']},
   '01-01-transfer:alternate':{topic:'time-base'},
@@ -206,7 +227,6 @@ export const setupTopics:Record<string,Rule>={
   '10-04-exit:alternate':{topic:'static-offset',signals:['shape','elevation']},
   '10-04-mixed:alternate':{topic:'intersection'},
   '10-04-mixed:workshop':{topic:'header',signals:['boundary','constraint','exponent']},
-  '10-04-transfer:primary':{topic:'shape'},
   '11-01-apply:alternate':{topic:'series-temperature',signals:['sign','reference']},
   '11-01-concept:workshop':{topic:'gradient'},
   '11-01-debug:alternate':{topic:'common-junction',signals:['shared-path','series','parallel','parallel-branch']},
@@ -256,9 +276,15 @@ export const setupTopics:Record<string,Rule>={
   '12-04-transfer:alternate':{topic:'leakage'},
 }
 
-type Context=Pick<Item,'skill'>&Partial<Pick<Item,'slot'|'setup'>>
+// The instructor index contains the routes for the current edition.
+// A saved earlier question retains its own comparison. All but one
+// of these twelve settings originally used the ordinary slot topic.
+type Context=Pick<Item,'skill'>&Partial<Pick<Item,'slot'|'setup'|'revision'>>
 export function setupRule(item:Context){
   if(!item.slot||!Object.hasOwn(item,'setup')||!item.setup)return
-  const key=item.skill+'-'+item.slot+':'+item.setup
-  return Object.hasOwn(setupTopics,key)?setupTopics[key]:undefined
+  const id=item.skill+'-'+item.slot,key=id+':'+item.setup
+  if(!Object.hasOwn(setupTopics,key))return
+  const rule=setupTopics[key]
+  if(!rule.revision||Object.hasOwn(item,'revision')&&item.revision===rule.revision)return rule
+  if(key==='10-04-transfer:primary')return {topic:'shape'}
 }

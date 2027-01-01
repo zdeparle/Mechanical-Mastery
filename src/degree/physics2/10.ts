@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/10'
+import {components} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/10'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[components],
   id: '10',
   title: 'Inductance, oscillation and AC response',
 

@@ -12,6 +12,7 @@ import {buildAt,builds,designUrl,requirements,selection,type Build,type Selectio
 import {checkClaim,claims,compare,decisionKey,evidenceKey,fields,noDecision,noDefense,noEvidence,outcome,
   type Claim,type Decision,type Defense,type Evidence} from './evidence'
 import {defensePrompts,exportNotebook,logRows,readBoard,timeline} from './log'
+import {articles,path as drive} from './assembly/record'
 import './project.css'
 
 type Log=ReturnType<typeof logRows>
@@ -203,6 +204,7 @@ function Detail({s,rows}:{s:Selection,rows:Log}){
         </label>
       </>}
       {r.id==='R5'&&<small>Use temperature differences. Keep the missed peak separate from the two-sided instrument error. Leave the extra rise blank if its upper bound is unknown.</small>}
+      {r.id==='R7'&&<small>For a record that ends early with fewer than 36 acceptances, leave the count blank. Enter the elapsed time and partial count under Condition, keep the claim open and request the remaining record. A verified 36th acceptance by the deadline already establishes the minimum.</small>}
       {fields[r.id].map(([key,label,unit])=>{
         const combined=r.id==='R4'&&e.coverage==='yes'
         const input=combined&&key==='value'?'extra':key
@@ -264,6 +266,7 @@ export default function Notebook(){
   const db=useVault()
   const s=selection(useRoute().query)
   const rows=logRows(db),board=readBoard(db,s.build)
+  const drives=articles(db)
   const assignments=rows.filter(r=>r.assignment.trim()).length
   const started=rows.filter(r=>r.started)
   const reports=rows.filter(r=>r.report?.trim()).length
@@ -283,6 +286,7 @@ export default function Notebook(){
       <Link href="#entry">01 · Weekly decisions</Link>
       <Link href="#matrix">02 · Evidence matrix</Link>
       <Link href="#defense">03 · Recommendation</Link>
+      <Link href="#assembly">AX · Drive study</Link>
     </nav>
     <div className="stack-tight head-rule">
       <b>{assignments} of {timeline.length} assignments started</b>
@@ -318,6 +322,13 @@ export default function Notebook(){
       <aside className="head-rule stack">{narrow?<Fold title={'Project index · '+logCount}>{contents}</Fold>:contents}</aside>
       <div className="steps">
         <Fold title="Read the scanner requirements"><Requirements/></Fold>
+        <section id="assembly" className="head-rule stack-tight">
+          <Tag>Separate assembly study / AX</Tag>
+          <h2>The pulley beyond the bearing</h2>
+          <p>Specify the drive, then check it at a higher cable pull. Compare your prediction with one simulated reading. AX results stay separate from D1 and B-series evidence.</p>
+          <Link href={drive}>{drives.length?'Continue the drive study':'Choose a scanner drive'}</Link>
+          {drives.map(a=><Link key={a.base.id} className="ruled-row" href={a.link}><span>{a.base.id}<small>{a.status}</small></span><ArrowRight size={17} aria-hidden/></Link>)}
+        </section>
         <WeekLog s={s} rows={rows}/>
         <Index s={s} board={board}/>
         <Detail s={s} rows={rows}/>

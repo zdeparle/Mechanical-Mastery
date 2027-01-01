@@ -1,11 +1,11 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations11'
 import reviews from './checks/reviews11'
-import checks from './checks/ch11'
+import checks,{followups} from './checks/ch11'
 
 import { convection, cooling, radiation, stefanBoltzmann } from '../rigs/physics'
 import { filmR, parallelR, slabR, timeToFraction } from './relations'
-import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, apparatus, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const circuits='https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node118.html'
@@ -293,18 +293,30 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       {label:'Coefficient',min:0,purpose:'interpretation',figure:b?undefined:plot('Surface temperature (°C)','Heat rate (W)',[[25,0],[35,q1],[45,q2]],'Heater power required at three surface temperatures.')})
   },
   test2:({b,pick})=>{
-    const P=b?pick(12,9,20):pick(12,16,20), T=b?35:30, limit=b?60:55, A=b?.15:.10
-    const h=Math.ceil(P/(A*(limit-T)))
+    const P=b?pick(46.5,65.25,76.5):pick(28.5,40.5,46)
+    const T=b?pick(35,32,27):pick(30,28,24), limit=T+pick(25,25,b?30:20)
+    const base=b?pick(.03,.045,.025):pick(.04,.04,.045), fin=b?.20:.10
+    const clean=b?pick(60,75,50):pick(60,80,80), loss=pick(0,b?30:25,0)
+    const eta=clean*(1-loss/100)/100
+    const service=loss?` Fouling reduces fin output by ${loss}% relative to clean operation at the same h and temperatures. The exposed base is unaffected.`:''
+    const efficiency=loss?`The fins retain ${100-loss}% of their clean output. Use ${clean/100} × ${1-loss/100} = ${eta} for the fin factor. `:''
+    const A=base+eta*fin, threshold=P/(A*(limit-T)), h=Math.ceil(threshold)
+    const uncorrected=Math.ceil(P/((base+fin*(loss?clean/100:1))*(limit-T)))
+    const wall=(setting:number)=>T+P*filmR(setting,A)
     return design(
-      b?`Set the lowest whole-number air coefficient that keeps the display face at or below the listed limit while rejecting ${P} W.`:
-        `Set the lowest whole-number air coefficient that lets a 0.10 m² radiator reject ${P} W in 30 °C air while staying at or below 55 °C.`,
-      'film',[P,T,limit,A],[slider('Coefficient','W/(m²·K)',1,20,1,2)],[h],
-      [[[2],'At this setting the air layer has too much resistance. Increase h and inspect the face temperature.','coefficient'],
-       [[20],'That meets the thermal limit. Reduce h until the next lower setting would overheat.','optimization']],
-      'Increase h until the face temperature first reaches the limit or lower.',
-      'Round P/[A(Tlimit − Tair)] upward to the next allowed setting.',
-      `At h = ${h} W/(m²·K), the equilibrium temperature is ${fmt(T+P/(h*A))} °C. At ${h-1} it reaches ${fmt(T+P/((h-1)*A))} °C, so the lower setting fails.`,
-      b?{figure:table(['Air','Face limit','Area'],[['35 °C','60 °C','0.15 m²']],'Display cooling requirement.')}:{})
+      b?`A finned display housing must reject ${P} W.${service} Select the lowest whole convection coefficient h that meets the base temperature limit.`:
+        `A finned radiator rejects ${P} W to ${T} °C air. It has ${base} m² of exposed base and ${fin.toFixed(2)} m² of fin surface. ${loss?'Clean fin':'Fin'} efficiency is ${clean}%.${service} Set the lowest whole convection coefficient h that holds the base at or below ${limit} °C.`,
+      'film',[P,T,limit,A,base,fin],[slider('Air coefficient','W/(m²·K)',1,24,1,2)],[h],[
+        [[uncorrected],loss?`That would work with clean fins. After fouling, the base reaches ${fmt(wall(uncorrected))} °C at this setting. Reduce only the fin contribution.`:
+          `Treating every fin as hot as the base overstates heat removal. At this setting the base reaches ${fmt(wall(uncorrected))} °C. Account for fin efficiency.`,'fin-credit'],
+        [[h-1],`The base would reach ${fmt(wall(h-1))} °C. Compare that with the limit before rounding the required h to a whole setting.`,'film-limit'],
+        [[24],'This setting passes the temperature check. Test weaker cooling to find the first value that meets the limit.','film-minimum']],
+      'Separate the exposed base area from the area of the fins. Which part runs cooler than the base?',
+      loss?'Multiply the clean efficiency by the fraction of output left. Apply this factor to the fin area before adding the exposed base.':
+        'Use A = Abase + η Afin. At the limiting temperature, hA times the allowed temperature rise must carry the full load.',
+      `${efficiency}Effective area = ${base} + ${eta} × ${fin} = ${fmt(A)} m². The allowed rise is ${limit-T} K, so h must reach ${fmt(threshold)} W/(m²·K). At ${h-1} the base reaches ${fmt(wall(h-1))} °C. At ${h} it reaches ${fmt(wall(h))} °C. Select ${h} W/(m²·K).`,
+      {revision:2,assumptions:'Steady convection only. The exposed base is isothermal. Use one average h for the fins and base. Assume the measured fin performance holds across the settings. Both meters use the base temperature limit. The ideal fin meter assumes the entire fin stays at base temperature.',
+        ...(b?{figure:apparatus('radiator',[['Air temperature (°C)',T],['Base limit (°C)',limit],['Exposed base (m²)',base],['Fin surface (m²)',fin],[loss?'Clean fin efficiency (%)':'Fin efficiency (%)',clean]],'The areas exclude the joints between fins and base.')}:{})})
   },
   mixed:twoApplications(({b})=>many(
     `A ${b?'blower duct':'fan shroud'} changes shape. Which observations help determine the new average h under steady conditions? Select all inputs needed.`,
@@ -716,4 +728,4 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
   },
 })
 
-export default withChecks({'11-01':conduction,'11-02':air,'11-03':glow,'11-04':transient} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'11-01':conduction,'11-02':air,'11-03':glow,'11-04':transient} satisfies Chapter,checks,variations,reviews,followups)

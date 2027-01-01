@@ -5,6 +5,7 @@ import {Fold} from '../../ui/base'
 import {Measured} from '../Measured'
 import {useStudyHelp} from '../useStudyHelp'
 import {Diagram,type Drawing} from '../figures/Ink'
+import {WarmUps} from './Preparation'
 import {assignmentFor} from './assignment'
 import {Equation} from '../Equation'
 import {Steps} from '../WeekReader'
@@ -122,7 +123,8 @@ export function Refresher({repair}:{repair:Entry['repair']}){
     <h3>{repair.title}</h3>
     <p>{repair.why}</p>
     <Steps rows={repair.steps}/>
-    <Link href={repair.url}>Study the underlying idea</Link>
+    <WarmUps items={repair.preparation} Steps={Steps} live/>
+    <Link href={repair.url}>{repair.related??'Study the underlying idea'}</Link>
     <AssignedReading url={repair.url}/>
   </section>
 }

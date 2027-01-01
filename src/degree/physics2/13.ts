@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/13'
+import {pathLength} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/13'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[pathLength],
   id: '13',
   title: 'Polarization, interference and displacement',
 

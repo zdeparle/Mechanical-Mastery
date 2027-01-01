@@ -6,6 +6,22 @@ const pickup=(t:number)=>[74+316*t,80-39*Math.cos(2*Math.PI*t)] as const
 const clock=(t:number)=>[74+316*t,200-20*Math.cos(4*Math.PI*t)] as const
 const driveA=(t:number)=>[62+320*t,207-10*(8+3*Math.cos(2*Math.PI*t)+4*Math.sin(4*Math.PI*t))] as const
 const driveB=(t:number)=>[62+320*t,207-10*(8+7*Math.cos(2*Math.PI*t))] as const
+const pressureWave=(t:number)=>[72+298*t,60-25*Math.cos(4*Math.PI*t)] as const
+const patchArea=(t:number)=>[72+298*t,187-45*Math.sin(2*Math.PI*t)**2] as const
+
+export const model={edition:'283d342ab94a', ...drawing('A common angle scale for pressure and area',
+  'Two aligned graphs show the given pressure P above and patch area A below over a full revolution. Pressure varies about p. Area begins at a. Vertical dashed guides mark quarter turns.',245,<>
+  {axes(72,105,12,394,72,105)}{axes(72,208,118,394,72,208)}
+  {label(29,26,'P')}{label(16,119,'A')}
+  {[0,1,2,3,4].map((n)=><g key={n}>
+    {n>0&&guide('M'+(72+74.5*n)+' 24V209')}
+    {tx(72+74.5*n,208,['0','π/2','π','3π/2','2π'][n])}
+  </g>)}
+  {axis(72,60,370,60)}
+  {path(trace(pressureWave,0,1),2.5,red)}{path(trace(patchArea,0,1),2.5,green)}
+  {ty(72,60,'p')}{ty(72,187,'a')}{ty(72,142,'a + b')}{label(403,229,'θ')}
+</>)}
+
 export default {
   'example-4':drawing('One turn, two sampling scales',
     'Aligned angle axes show the pickup displacement above and the time spent per unit angle below. The timing law peaks at zero, a half turn and one full turn. The lower axis shows the factor 2π dt/dθ in seconds.',273,<>

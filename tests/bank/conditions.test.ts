@@ -63,10 +63,12 @@ test('each new condition changes the answer while preserving the setup, demand a
       delivered++
     }
   }
-  assert.equal(unique.size,135)
+  assert.equal(unique.size,136)
   const kinds=[...unique.values()].map(x=>x.kind)
   const sizes=['single','multi','match','order','number'].map(kind=>kinds.filter(k=>k===kind).length)
-  assert.deepEqual(sizes,[77,28,20,6,4])
+  assert.deepEqual(sizes,[78,28,20,6,4])
+  assert.equal(delivered,410)
+  assert.equal(possible,1324)
   t.diagnostic(delivered+' new deliveries checked on both forms, '+possible+' possible choice and sequence responses')
 })
 

@@ -93,7 +93,17 @@ export default {
      ['It stays fixed because the encoder still reports millimeters.','The length of one count is unchanged. Its contribution per second depends on the elapsed time as well.','scale']],
     'Keep the position-difference error fixed. Change only the denominator of the velocity estimate.',
     'Write the contribution as δx/Δt. Compare it with δx/(3Δt).',
-    'The same error is divided by three times as much time. Its contribution to the slope is therefore a third as large. A longer interval can also hide real short-lived motion.'),null],
+    'The same error is divided by three times as much time. Its contribution to the slope is therefore a third as large. A longer interval can also hide real short-lived motion.'),
+  ()=>one(
+    'A stage moves only to the left. Its speed briefly rises, then falls. A logger estimates velocity from the first and last positions of a window spanning that burst. Which comparison with the peak speed must hold?',
+    'The estimate is negative and its magnitude is below the peak speed.',
+    [['The estimate is positive because the stage slows at the end.','Slowing affects the slope of the velocity trace. Check the sign of the displacement across the window.','sign'],
+     ['Its direction is unknowable because a wider interval magnifies position noise.','These readings are exact. Even a fixed count error contributes less per second when the interval grows.','noise'],
+     ['It equals the negative of the peak speed.','Between the readings some travel occurs more slowly than the peak. The slope between endpoints includes that slower motion.','mean-instant']],
+    'Separate the direction of travel from the size of the speed.',
+    'The estimate is displacement divided by the duration of the window. Include the slower portions as well as the burst.',
+    'Every segment contributes negative displacement. A speed that is strictly below the peak for part of the interval gives a lower mean magnitude.',
+    {revision:2,assumptions:'Right is positive. Velocity varies smoothly and the two position readings are exact.'})],
   '02-03-concept':[()=>one(
     'A robot starts at x = −2 m. Its velocity record encloses 7 m of area above zero and 3 m of area below zero. Where does it finish?',
     'At x = +2 m',

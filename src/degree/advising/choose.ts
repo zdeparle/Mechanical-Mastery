@@ -1,7 +1,10 @@
 import {entryPath} from '../entry/record'
-import {labDraft,labStep,nextStep} from '../record/plan'
+import {finishWeek,labDraft,labStep,nextStep} from '../record/plan'
 import type {CourseRecord,WeeklyRecord} from '../record/track'
 import type {Action,Finding,Findings} from './findings'
+import {calendarLabel} from '../../core/study'
+import {level} from './transfer/record'
+import {planPath} from './path'
 
 function unfinished(row:WeeklyRecord){
   const draft=row.set.items.filter(q=>q.editing).map(q=>({action:'Continue problem '+q.number,path:q.path,at:q.touchedAt,
@@ -14,6 +17,16 @@ function unfinished(row:WeeklyRecord){
   if(row.pair?.pending)draft.push({action:'Continue the two-part problem',reason:row.pair.title,...row.pair.pending})
   const lab=labDraft(row)
   if(lab)draft.push(lab)
+  if(row.report.draftAt>=0&&!row.report.seen)draft.push({action:'Continue the assignment',at:row.report.draftAt,
+    path:row.report.path,reason:'Your written work is saved. Check the assumptions before comparing it with the review.'})
+  const {field,project}=row
+  if(field&&field.at>=0&&(!field.compared||!field.decision||!field.repeat)){
+    draft.push({action:'Continue field notes',at:field.at,path:field.path,reason:field.title})
+  }
+  if(project&&project.at>=0&&(!project.version||!project.decision||!project.basis||!project.next)){
+    draft.push({action:'Continue your design decision',at:project.at,path:project.path,
+      reason:'Return to the design notebook to record the evidence and what would make you reconsider.'})
+  }
   return draft.sort((a,b)=>b.at-a.at)[0]
 }
 function destination(row:WeeklyRecord):Action{
@@ -34,19 +47,24 @@ export function choose(book:CourseRecord,report:Findings,week?:string){
   const next=nextStep(book)
   const target=goal&&destination(goal)
   const urgent=book.active.length>0||book.ready>0
-  const working=urgent||book.rows.some(row=>row.active)||book.finished.length>0||book.checks.some(q=>q.tried||q.skipped)
+  const methods=[...(report.methods??[])].sort((a,b)=>
+    Number(b.method.week===week)-Number(a.method.week===week)||Number(b.reviewDue)-Number(a.reviewDue)||
+    (a.next?.due??Infinity)-(b.next?.due??Infinity))
+  const working=urgent||!!methods.length||book.rows.some(row=>row.active)||book.finished.length>0||book.checks.some(q=>q.tried||q.skipped)
   // A destination limits the evidence we compare. Checking another week's
   // problems should never displace a deliberately selected line of study.
   const scope=goal?[goal]:book.rows
   const draft=scope.map(unfinished).filter(d=>!!d).sort((a,b)=>b.at-a.at)[0]
   const checkedAt=(r:WeeklyRecord)=>Math.max(r.set.at,report.assessedAt?.[r.row.id]??-1,
+    r.row.id==='01'?report.entryAt??-1:-1,
     ...r.memory.filter(m=>m.answered&&!m.skipped).map(m=>m.at))
   const current=Math.max(-1,...scope.flatMap(r=>[
-    checkedAt(r),r.lab?.at??-1,r.formula?.at??-1,...r.links.map(l=>l.at)
+    checkedAt(r),r.lab?.at??-1,r.formula?.checkedAt??-1,...r.links.map(l=>l.at)
   ]),goal?-1:book.finished[0]?.finished??-1)
   const editing=draft&&draft.at>=current
   const heading:Action=target??(!urgent&&editing?draft:next)
   const relevant=report.items.filter(item=>{
+    if(item.earlier)return false
     if(goal&&item.week!==goal.row.id)return false
     if((item.pairTime??item.at)<current)return false
     // Answering the partner keeps a pair together unless a newer check
@@ -55,12 +73,6 @@ export function choose(book:CourseRecord,report:Findings,week?:string){
     return !row||item.at>=checkedAt(row)
   })
   if(goal)relevant.sort((a,b)=>b.at-a.at)
-  const distinct=new Set<string>()
-  const options=report.items.filter(item=>{
-    if(distinct.has(item.path))return false
-    distinct.add(item.path)
-    return true
-  })
   // A new opening check can have a later date than every numbered lesson.
   const signal=urgent?undefined:relevant.find(item=>!editing||item.at>draft.at)
   const milestone=!editing&&!goal&&report.continuation&&report.continuation.at>=current?report.continuation:undefined
@@ -69,8 +81,12 @@ export function choose(book:CourseRecord,report:Findings,week?:string){
   const alternate=primary.path===heading.path||(!goal&&heading.path===book.rows[0]?.path)?undefined:heading
   const start:Action={action:'Check prerequisites',path:entryPath(book.c.id),
     reason:'Three short questions sample the starting skills for this course. You can skip any question.'}
-  return {primary,alternate,signal,goal,working,start,
-    others:options.filter(item=>item.path!==signal?.path),missing:report.missing,samples:report.samples,all:options}
+  // "all" is the current group only. An older result still belongs in
+  // the record, even if another method shares its lesson or worked example.
+  const unresolved=report.items
+  return {primary,alternate,signal,goal,working,start,finish:finishWeek(book,goal),methods,
+    others:unresolved.filter(item=>item!==signal),missing:report.missing,samples:report.samples,
+    all:unresolved.filter(item=>!item.earlier),unresolved,returns:report.returns??{}}
 }
 export type Selection=ReturnType<typeof choose>
 
@@ -84,10 +100,26 @@ export function goalSummary(book:CourseRecord,report:Selection){
     goal?'Week '+goal.row.id+' · '+goal.row.title:'Following saved work','',
     ...(signal?[signal.label]:[]),primary.action,primary.reason,safePath(primary.path)]
   if(alternate)text.push('',alternate.action,safePath(alternate.path))
+  if(report.finish){
+    const {week,title,items,model}=report.finish
+    text.push('','Finish week '+week+' · '+title)
+    for(const item of items)text.push(item.action+' · '+item.reason,safePath(item.path))
+    if(model)text.push('Explain your model · '+model)
+  }
+  if(report.others.length){
+    text.push('','More to revisit')
+    for(const item of report.others)text.push(item.label,safePath(item.path))
+  }
+  if(report.methods.length){
+    text.push('','Apply the method',planPath(book.c.id,goal?.row.id)+'#applications')
+    for(const e of report.methods)text.push(e.method.title+' · '+level(e)+
+      (e.reviewDue?' · Review due':e.next?' · Next on '+calendarLabel(e.next.due):''))
+  }
   if(report.samples.length){
     text.push('','Starting skills')
     for(const sample of report.samples)text.push(sample.title+' · '+sample.first+
-      (sample.second?' · Follow-up · '+sample.second:''),sample.url)
+      (sample.second?' · Follow-up · '+sample.second:'')+
+      (sample.recheck?' · Review on '+calendarLabel(sample.recheck.due):''),sample.url)
   }
   text.push('','These checks sample individual methods. They do not establish proficiency in a whole course.')
   return text.join('\n')+'\n'

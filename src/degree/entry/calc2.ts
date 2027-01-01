@@ -1,3 +1,4 @@
+import {product,scale,endpoints,period} from './bridges/calc2'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -5,6 +6,7 @@ export default [
   {
     skill: 'Differentiate a product with a changing inner variable',
     repair: {
+      preparation:[product], related:'Related example · Slopes and tangents',
       title: 'Track both contributions to the slope',
       why: 'Integration by parts starts with the product rule. A missing term can leave a perfectly plausible but incorrect work integral.',
       url: '/lesson/02-02/text',
@@ -45,6 +47,7 @@ export default [
   {
     skill: 'Recover a signed change from a rate',
     repair: {
+      preparation:[scale,endpoints], related:'Related example · Accumulated change',
       title: 'Carry the lower limit through the calculation',
       why: 'Work and flow totals depend on the direction of the transfer. Losing a sign or the lower endpoint changes the physical prediction.',
       url: '/lesson/02-03/text',
@@ -85,6 +88,7 @@ export default [
   {
     skill: 'Read a phase in radians and reduce a squared wave',
     repair: {
+      preparation:[period], related:'Related example · Phase lag in degrees',
       title: 'Count cycles of the quantity being integrated',
       why: 'A heating calculation may use the square of a signal. Its period and mean differ from those of the original wave.',
       url: '/math/07-04',

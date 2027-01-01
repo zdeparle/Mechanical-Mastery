@@ -1,6 +1,25 @@
-import {drawing,label,path,rect,circle,axis,arrow,paper,ink,gray,wash,red,inside,type Figures} from '../Ink'
+import {green,hatch,drawing,label,path,rect,circle,axis,arrow,paper,ink,gray,wash,red,inside,type Figures} from '../Ink'
+
+export const model={edition:'4b51d2fe9322', ...drawing('Power paths at a stationary plate',
+  'Incident power W travels to the right. Part is reflected directly backward and part passes through. The plate absorbs power P as heat and feels an axial force F. Rays are offset vertically for clarity. Arrow lengths do not encode power.',198,<>
+  {hatch(195,32,23,135)}
+  {arrow(38,75,194,75,green)}{label(102,62,'incident W',green)}
+  {arrow(194,122,38,122,red)}{label(110,146,'reflected',red)}
+  {arrow(219,75,382,75,green)}{label(305,62,'transmitted',green)}
+  {arrow(219,122,296,122,ink)}{label(308,128,'F')}
+  {label(206,20,'plate')}{label(206,188,'absorbed P')}
+</>)}
 
 export default {
+  assignment:drawing('Energy paths at the opaque target',
+    'A uniform plane wave falls normally on a 10 cm² target. The RMS electric field is 200 V/m. The target reflects 30 percent of the incident power, absorbs 70 percent and transmits none. The outgoing and incoming rays are offset for clarity.',212,<>
+    {hatch(268,30,18,147)}
+    {[49,84,119,154].map(x=><g key={x}>{path(`M${x} 44V99`,1.4,green)}</g>)}
+    {arrow(169,73,265,73,green)}{label(133,26,'200 V/m RMS',green)}
+    {arrow(266,140,63,140,red)}{label(159,165,'30% reflected',red)}
+    {path('M278 102L317 76H341',1.1)}{label(352,66,'70%')}{label(353,94,'absorbed')}
+    {label(268,199,'10 cm²')}
+  </>),
   'example-1':drawing('Looking into the capacitor gap',
     'An axial view into the gap of a circular vacuum capacitor. The plate edge lies at radius 30 mm. A dashed concentric circle marks the contour of radius 10 mm. The charging current is 0.12 A.',295,<>
     {circle(155,139,117,wash)}

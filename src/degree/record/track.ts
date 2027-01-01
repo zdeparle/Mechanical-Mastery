@@ -19,6 +19,10 @@ import {deriveAt} from '../derivations'
 import {formulaProgress} from '../algebra/record'
 import {trail,early,roundPath} from '../recall/record'
 import {pendingOrder,type Script} from '../paper'
+import {fieldNotes} from '../field'
+import {history as fieldHistory,key as fieldKey} from '../field/progress'
+import {fromLesson,isDesign} from '../project/brief'
+import {decisionKey,hasDecision,type Decision} from '../project/evidence'
 
 type Book=Pick<Vault,'get'|'entry'>
 export {recordPath} from './path'
@@ -50,7 +54,8 @@ function counts(db:Book,keys:string[],path:string,former?:Record<number,string[]
 }
 
 function assignment(db:Book,row:WeekEntry){
-  const draft=db.get<string>(workbookKey(row.course,row.id,'notes'))
+  const entry=db.entry<string>(workbookKey(row.course,row.id,'notes'))
+  const draft=entry?.value
   const copy=db.get<Copy>(copyKey(row))
   const started=!!draft?.trim()||!!copy?.text.trim()
   const pub=writing.find(g=>g.course===row.course)
@@ -62,10 +67,29 @@ function assignment(db:Book,row:WeekEntry){
   // An older review can be closed again. A stored false flag is still
   // evidence of opening it, even if the student did the work on paper.
   const seen=!!copy||db.get<boolean>(workbookKey(row.course,row.id,'review'))!==undefined
-  return {started,seen,available:!!item,checked:shown+revisit,total:notes.length,
+  return {started,seen,draftAt:draft?.trim()?entry!.at:-1,available:!!item,checked:shown+revisit,total:notes.length,
     shown,revisit,unread,commented:!!critique?.response.trim(),
     revised:!!draft?.trim()&&!!copy?.text.trim()&&draft!==copy.text,
     path:href(row.course,row.id)+'#assignment'}
+}
+
+function notebook(db:Book,row:WeekEntry){
+  const study=fieldNotes.find(r=>r.course===row.course&&r.week===row.id)
+  if(!study)return
+  const {recent}=fieldHistory(db,study)
+  const r=recent.row
+  const compared=!!db.get(fieldKey(r,'a-first'))
+  const decision=!!db.get<string>(fieldKey(r,'argument'))?.trim()
+  const repeat=!!db.get<string>(fieldKey(r,'challenge'))?.trim()
+  return {title:r.title,path:recent.resume,at:recent.at,compared,decision,repeat}
+}
+
+function design(db:Book,row:WeekEntry){
+  if(!isDesign(row.course))return
+  const draft=db.entry<Decision>(decisionKey(row.course,row.id))
+  const note=draft?.value
+  return {path:fromLesson(row.course,row.id),at:note&&hasDecision(note)?draft!.at:-1,
+    version:!!note?.version.trim(),decision:!!note?.decision.trim(),basis:!!note?.basis.trim(),next:!!note?.next.trim()}
 }
 
 function investigation(db:Book,unit:WeekEntry){
@@ -127,6 +151,8 @@ export function detailsFor(db:Book,row:WeekEntry,today:number){
   const example=tutorial?{path:path+'#'+exampleId(tutorial.example),...exampleProgress(db,tutorial)}:null
   const set=counts(db,row.problems.map((_,i)=>problemKey(row,i)),path,row.former)
   const report=assignment(db,row)
+  const field=notebook(db,row)
+  const project=design(db,row)
   const lab=investigation(db,row)
   const pair=extended(db,row)
   const links=pairedProblems.filter(r=>r.to===row.course&&r.after===row.id).map(r=>connectionProgress(db,r))
@@ -141,8 +167,8 @@ export function detailsFor(db:Book,row:WeekEntry,today:number){
     lab&&(lab.questions.missed+lab.questions.guided+lab.questions.revealed)||pair&&pair.checked>pair.first)
   const active=!!(links.some(link=>link.at>=0)||formula&&formula.at>=0||example&&example.at>=0||set.items.some(i=>i.opened)||report.started||report.seen||
     lab&&(lab.pending||lab.questions.items.some(i=>i.opened)||lab.prediction||lab.report||lab.released)||
-    pair?.pending||pair?.checked||memory.length)
-  return {row,path,set,report,lab,pair,links,memory,revisit,active,example,formula}
+    pair?.pending||pair?.checked||memory.length||(field?.at??-1)>=0||(project?.at??-1)>=0)
+  return {row,path,set,report,lab,pair,links,memory,revisit,active,example,formula,field,project}
 }
 export type WeeklyRecord=ReturnType<typeof detailsFor>
 export type QuestionTallies=WeeklyRecord['set']
@@ -168,7 +194,7 @@ export function courseRecord(db:Book,c:Course,history:ExamLog,today:number){
   const examples=rows.flatMap(r=>r.example?[r.example]:[])
   const formulae=rows.flatMap(w=>w.formula?[w.formula]:[])
   const connected=rows.flatMap(r=>r.links)
-  return {c,rows,active,finished,checks,connected,
+  return {c,rows,active,finished,checks,connected,today,
     formulae:formulae.length,derived:formulae.filter(q=>q.submitted).length,derivedFirst:formulae.filter(q=>q.independent).length,
     decisions:examples.reduce((n,e)=>n+e.tried,0),
     passedOver:examples.reduce((n,e)=>n+e.skipped,0),

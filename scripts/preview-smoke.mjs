@@ -4,6 +4,8 @@
  * standard input only. The optional account check uses one disposable
  * workspace and deletes it before the test exits. --signed-only repeats the
  * account checks in fresh browser contexts without relying on guest drafts.
+ * Use --production with MM_EXPECTED set to the deployed commit. The public
+ * release check uses only the original address and never requests a token.
  */
 import {createInterface} from 'node:readline'
 import {randomUUID} from 'node:crypto'
@@ -12,13 +14,15 @@ import {resolve,join} from 'node:path'
 import {chromium} from '@playwright/test'
 
 const local=process.argv.includes('--local')
-const allowed=local?'http://127.0.0.1:5285':'https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app'
+const production=process.argv.includes('--production')
+if(production&&(local||!/^[a-f0-9]{8,40}$/.test(process.env.MM_EXPECTED??'')))throw Error('Provide the public commit in MM_EXPECTED.')
+const allowed=production?'https://mechanical-mastery.vercel.app':local?'http://127.0.0.1:5285':'https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app'
 const signedOnly=process.argv.includes('--signed-only')
 const check=signedOnly||process.argv.includes('--account')
 const screenshots=process.env.MM_SHOTS
 const sha=process.env.MM_EXPECTED
 async function access(){
-  if(local)return allowed
+  if(local||production)return allowed
   const io=createInterface({input:process.stdin,terminal:false})
   console.log('Waiting for preview access')
   const link=await new Promise(ok=>io.once('line',line=>ok(line.trim())))
@@ -157,6 +161,14 @@ async function checkArticle(){
     await staticWeek.locator('#transfer > details > summary').press('Enter')
     await staticWeek.locator('#transfer > details').getByText(/55.5003/).waitFor()
     console.log('Read the Python week, an assignment, an investigation and a two-part problem without JavaScript')
+    await p.goto(drivePage)
+    const worksheets=p.locator('#parts>details')
+    if(await worksheets.count()!==12||await p.locator('main math').count()!==18)throw Error('static drive')
+    const worksheet=worksheets.filter({hasText:'AX-14-20-H'}).first()
+    await worksheet.locator('summary').first().press('Enter')
+    await worksheet.getByText('AX-14-20-H-02 · Check the calculation at 36 N',{exact:true}).press('Enter')
+    await worksheet.getByText('All six checks met',{exact:false}).filter({visible:true}).first().waitFor()
+    console.log('Opened the second scanner trial without JavaScript')
   }finally{await context.close()}
 }
 async function valve(p,photo=false){
@@ -217,6 +229,67 @@ async function capture(p,slug){
   await p.waitForTimeout(220)
   await p.mouse.move(0,0)
   await p.screenshot({path:resolve(join(screenshots,slug+'.png'))})
+}
+const drivePage='/courses/senior-design/drive'
+const driveURL=drivePage+'?part=AX-14-25-L&pass=drag'
+const driveReason='The 25-tooth pulley buys bearing life at a cost in motor torque.'
+const driveArgument='Both endpoints fit here. Check a fresh mark.'
+async function startDrive(p){
+  stage='select scanner parts'
+  await p.goto(drivePage+'?part=AX-12-20-L&pass=scan')
+  await p.locator('.ax-drive #parts .engineering-plate svg').waitFor()
+  if(await p.locator('#calculation,#observation').count())throw Error('drive answers visible before prediction')
+  await capture(p,'scanner-parts')
+  const form=p.locator('form.ax-form')
+  async function commit(reason,force,estimate){
+    await form.getByRole('textbox',{name:/Prediction and reasoning/}).fill(reason)
+    await form.getByRole('textbox',{name:/Signed reaction/}).fill(force)
+    await form.getByRole('textbox',{name:/life|Guarded margin/}).fill(estimate)
+    await btn(p,'Check my prediction').press('Enter')
+    await p.locator('#feedback').waitFor()
+  }
+  await commit('I assigned the larger reaction to B.','65 N','12466 h')
+  await p.locator('#forecast').filter({hasText:'Revisit the moment'}).waitFor()
+  await p.getByRole('radio',{name:/14 mm/}).check()
+  await p.getByRole('radio',{name:/25 teeth/}).check()
+  await btn(p,'Open AX-14-25-L').press('Enter')
+  await p.locator('#data').filter({hasText:'AX-14-25-L-01'}).waitFor()
+  await p.getByText('Work through the equations',{exact:true}).press('Enter')
+  await commit('The 25-tooth pulley turns more slowly.','−0.065 kN','15582 h')
+  await p.locator('#forecast').filter({hasText:'Guided forecast'}).waitFor()
+  await p.getByRole('combobox',{name:'Alternative to AX-14-25-L'}).selectOption('AX-12-20-L')
+  await p.getByRole('textbox',{name:/Why take/}).fill(driveReason)
+  await p.getByRole('textbox',{name:/A test that could change/}).fill('At the held-out mark, reroute the cable and measure position again.')
+  await btn(p,'Take AX-14-25-L to trial 02').press('Enter')
+  stage='forecast under the changed pull'
+  await p.locator('#parts').filter({hasText:'The cable pulls harder'}).waitFor()
+  if(await p.locator('#observation').count())throw Error('trial reading visible before forecast')
+  await commit('The added drag consumes some margin.','−68 N','0.00641 mm')
+  await p.locator('#forecast').filter({hasText:'Position margin · Agrees'}).waitFor()
+  await p.locator('#observation').filter({hasText:'−64 ± 6 µm'}).waitFor()
+  await p.getByRole('combobox',{name:/Absolute error/}).selectOption('within')
+  await p.getByRole('combobox',{name:/Signed reading/}).selectOption('consistent')
+  await p.getByRole('combobox',{name:/Proposed next/}).selectOption('extend')
+  await p.getByRole('textbox',{name:/evidence support/}).fill(driveArgument)
+  if(await p.locator('#verdict').count())throw Error('trial answer visible during a draft')
+}
+async function continueDrive(p){
+  stage='resume the two-load scanner trial'
+  await p.goto(driveURL+'#observation')
+  await p.locator('#forecast').filter({hasText:'0.00641 mm (6.41 µm)'}).waitFor()
+  const decision=p.getByRole('textbox',{name:/evidence support/})
+  if(await decision.inputValue()!==driveArgument||await p.locator('#verdict').count())throw Error('trial draft was changed')
+  await btn(p,'Check both comparisons').press('Enter')
+  await p.locator('#verdict').filter({hasText:'Within the limit'}).waitFor()
+  await p.locator('#verdict').filter({hasText:'The intervals overlap'}).waitFor()
+  await p.locator('#verdict').evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
+  await capture(p,'scanner-observation')
+  await p.getByText('Reopen your first decision',{exact:true}).press('Enter')
+  await p.locator('#defense .ax-own').filter({hasText:driveReason}).waitFor()
+  await p.goto(drivePage+'?part=AX-14-25-L&pass=scan#forecast')
+  await p.locator('#forecast').filter({hasText:'Guided forecast'}).waitFor()
+  await p.locator('#forecast').filter({hasText:'−0.065 kN (−65 N)'}).waitFor()
+  console.log('Recovered two hardware choices, the guided prediction and a blind trial judgment on a second device')
 }
 async function checkGuest(a){
   stage='statics plan and worked cable check'
@@ -527,7 +600,8 @@ async function checkGuest(a){
   await a.getByRole('region',{name:'Fluid mechanics',exact:true}).getByRole('link',{name:'Revisit problem 2'}).waitFor()
   for(const [course,entry] of [
     ['measure','0.54 kW'],['manufacture','20 μm'],['circuits','0.0075 V'],
-    ['controls','158 μm'],['robotics','650 mm'],['mechatronics','400 μs'],['heat','100 K/kW'],['practice','1800'],['energy','240000 W'],
+    // 12,000 kWh × USD 0.20/kWh less USD 700 of annual maintenance.
+    ['controls','158 μm'],['robotics','650 mm'],['mechatronics','400 μs'],['heat','100 K/kW'],['practice','1700'],['energy','240000 W'],
     ['aero','8400 mN'],['capstone1','260 ms'],['capstone2','0.007 mm']
   ]){
     stage='fourteenth week of '+course
@@ -622,6 +696,7 @@ async function checkGuest(a){
   await btn(learner,'Compare my reasoning').click()
   await learner.getByText(/force line passes through the socket/).waitFor()
   await learner.getByText('Check a simulated reading',{exact:true}).click()
+  await btn(learner,'Save this reading and open the lab').waitFor()
   await learner.getByText('Check one step',{exact:true}).evaluate(h=>h.scrollIntoView({block:'center'}))
   await capture(learner,'coach')
   stage='math refresher'
@@ -1002,7 +1077,9 @@ try{
     await distanceEntry.press('Enter')
     await a.locator('#problem-2 [role="status"]').filter({hasText:'Correct'}).waitFor()
     await a.locator('#problem-2').getByRole('button',{name:'Show solution',exact:true}).click()
-    await a.locator('#return-practice a').click()
+    const schedule=a.locator('#return-practice')
+    await schedule.getByRole('link',{name:'Review your methods in the study plan'}).waitFor()
+    await schedule.getByRole('link',{name:'View review schedule'}).click()
     await btn(a,'Start question 1').waitFor()
     await capture(a,'review-schedule')
     await btn(a,'Start question 1').click()
@@ -1151,6 +1228,12 @@ try{
     await a.getByLabel('How sure are you?').selectOption('unsure')
     await btn(a,'Check answer').click()
     await a.locator('#response').filter({hasText:'Correct with a hint'}).waitFor()
+    await a.locator('#check summary').filter({hasText:'Warm-up · Read a tangent from a polynomial'}).press('Enter')
+    const tangent=a.locator('#check form').filter({hasText:'Check the warm-up'}).filter({hasText:'Find the signed velocity at 2 s'})
+    await tangent.locator('input').fill('-12')
+    await tangent.locator('input').press('Enter')
+    await tangent.getByRole('status').filter({hasText:'Correct.'}).waitFor()
+    await a.locator('#response').filter({hasText:'Correct with a hint'}).waitFor()
     await a.getByRole('link',{name:'Try the follow-up'}).click()
     await a.getByRole('radio',{name:/Both intervals average/}).check()
     await btn(a,'Check answer').click()
@@ -1192,6 +1275,7 @@ try{
     await a.locator('#evidence [data-comparison=overlap]').filter({hasText:'1.71 to 2.03 K'}).waitFor()
     await a.locator('#evidence .sheet').evaluate(h=>h.scrollIntoView({block:'start'}))
     await capture(a,'project-thermal')
+    await startDrive(a)
     stage='private extended problem'
     await a.goto('/courses/robotics/case-07')
     const argument='Velocity transforms by rotation. Relative joint rates must respect both limits.'
@@ -1378,7 +1462,10 @@ try{
     await b.goto('/courses/physics1/readiness?skill=1#check')
     await b.locator('#response').filter({hasText:'Correct with a hint'}).filter({hasText:'Felt unsure'}).waitFor()
     await b.locator('#review').filter({hasText:'First question · Skipped'}).filter({hasText:'Follow-up · Correct without a hint'}).waitFor()
-    if(await b.locator('#check input').count())throw Error('immutable response replaced')
+    if(await b.locator('#check input:visible, #check form.stack input, #check select').count())throw Error('immutable response replaced')
+    const practice=b.locator('#check form').filter({hasText:'Check the warm-up'})
+    if(!await practice.count())throw Error('prerequisite practice missing')
+    for(const box of await practice.locator('input').all())if(await box.inputValue())throw Error('scratch answer transferred')
     console.log('Recovered prerequisite confidence, hint, skip and a separate follow-up on another device')
     stage='resumed investigation'
     await b.goto('/courses/physics1/lab-02')
@@ -1409,6 +1496,7 @@ try{
     if(await b.getByRole('textbox',{name:'Your decision',exact:true}).inputValue()!==thermalNote||
        await b.getByLabel('Extra possible missed peak').inputValue()!=='0.10')throw Error('project transfer')
     console.log('Recovered the senior design decision and the temperature interval on another device')
+    await continueDrive(b)
     stage='resumed two-part problem'
     await b.goto('/courses/robotics/case-07')
     await b.locator('#main-argument summary').filter({hasText:/4 of 4 correct without help/}).waitFor()

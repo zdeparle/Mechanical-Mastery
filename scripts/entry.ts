@@ -22,7 +22,7 @@ export async function publicEntry(){
     }
     if(type==='courses'){
       include('src/degree/Courses.tsx')
-      if(id==='senior-design')include('src/degree/project/Notebook.tsx')
+      if(id==='senior-design')include(mode==='drive'?'src/degree/project/assembly/Drive.tsx':'src/degree/project/Notebook.tsx')
       else if(id?.startsWith('term-')&&mode==='design'){
         include('src/degree/termReview/DesignPage.tsx')
         include('src/degree/termReview/0'+id.slice(5)+'.ts')

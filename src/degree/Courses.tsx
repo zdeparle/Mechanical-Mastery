@@ -13,7 +13,7 @@ import {problemKey,workbookKey,type WeekEntry} from './mark'
 import {practiceWork} from './first'
 import {weeks} from './editions'
 import {investigations} from './investigations'
-import {scanner,isDesign,fromLesson} from './project/brief'
+import {scanner,isDesign,fromLesson,assemblyPath,assemblyTitle} from './project/brief'
 import {readiness} from './readiness'
 import {entryPath} from './entry/record'
 import {extended} from './extended'
@@ -50,6 +50,7 @@ const StudySheet=lazy(()=>import('./review/Review'))
 const RecordPage=lazy(()=>import('./record/Record'))
 const StudyPlan=lazy(()=>import('./advising/StudyPlan'))
 const Notebook=lazy(()=>import('./project/Notebook'))
+const Drive=lazy(()=>import('./project/assembly/Drive'))
 const TermPlan=lazy(()=>import('./TermPlan').then(m=>({default:m.TermPlan})))
 const PairReader=lazy(()=>import('./connections/PairReader'))
 const Readiness=lazy(()=>import('./entry/Readiness'))
@@ -186,6 +187,7 @@ function Outline({course:c}:{course:Course}){
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
         <p className="caption">Each week includes readings, worked examples, practice and an assignment. Plan several study sessions.</p>
         {isDesign(c.id)&&<Link href={fromLesson(c.id,'01')}>Senior design notebook</Link>}
+        {isDesign(c.id)&&<Link href={assemblyPath}>Scanner drive study</Link>}
         {!!formulae.length&&<Link href="#derivations">Derive a formula</Link>}
         {investigations.some(r=>r.course===c.id)&&<Link href="#investigations">Data investigations</Link>}
         {!!checks.length&&<Link href="#paper-checks">Try it on paper</Link>}
@@ -280,6 +282,7 @@ function Sequence(){
         <p>Follow {courses.length} subjects over eight terms. Each subject has {weeksInTerm} weekly lessons, four data investigations, two extended problems and a take-home assignment every week.</p>
         <p>See how the courses come together in <Link href={href('capstone1','01')}>a scanner for engineering drawings</Link>. Develop the design, then <Link href={href('capstone2','01')}>test the assembled system</Link> using simulated records.</p>
         <Link href={scanner}>Senior design notebook</Link>
+        <Link href={assemblyPath}>Choose a scanner drive</Link>
         <Link href="/courses#book-index">Look up a textbook page</Link>
         <label className="field">Find a subject<input ref={field} type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(pageSize)}}/></label>
         {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found · {passages.length} reading {passages.length===1?'match':'matches'}</small>}
@@ -332,6 +335,7 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const field=mode==='field-notes'?fieldNotes.find(r=>r.course===id):undefined
   const design=mode==='design'?termReviews.find(r=>id==='term-'+r.term):undefined
   const notebook=id==='senior-design'&&!mode
+  const drive=id==='senior-design'&&mode==='drive'
   const timetable=!id&&!mode&&query.has('term')
   const {term,week}=readTerm(query)
   const c=findCourse(id)
@@ -344,14 +348,15 @@ export function Courses({id,mode}:{id:string,mode:string}){
   // Restore the exact reading when moving within a week. Exams name their own edition.
   useEffect(()=>{
     if(paper)return
-    document.title=[sheet?'Study sheet':plan&&c?'Study plan':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:field?.title??design?.title??connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')
-  },[check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet,plan,design,field,paper,hash])
+    document.title=[drive?assemblyTitle:sheet?'Study sheet':plan&&c?'Study plan':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:field?.title??design?.title??connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')
+  },[drive,check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet,plan,design,field,paper,hash,query.toString()])
   if(sheet&&c)return <Suspense fallback={<Loader label="Opening the study sheet…"/>}><StudySheet key={c.id} course={c} library={sheet}/></Suspense>
   if(plan&&c)return <Suspense fallback={<Loader label="Opening your study plan…"/>}><StudyPlan key={c.id} course={c} week={goal}/></Suspense>
   if(record&&c)return <Suspense fallback={<Loader label="Opening your course record…"/>}><RecordPage key={c.id} course={c}/></Suspense>
   if(recall)return <Suspense fallback={<Loader label="Opening your review schedule…"/>}><Recall/></Suspense>
   if(field&&c)return <Suspense fallback={<Loader label="Opening field notes…"/>}><FieldNotes key={field.course} live={field}/></Suspense>
   if(design)return <Suspense fallback={<Loader label="Opening the design review…"/>}><TermDesign key={design.term} live={design}/></Suspense>
+  if(drive)return <Suspense fallback={<Loader label="Opening the drive study…"/>}><Drive/></Suspense>
   if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>
   if(timetable)return <Suspense fallback={<Loader label="Opening the weekly timetable…"/>}><TermPlan term={term} week={week}/></Suspense>
   if(!id&&!mode)return <Sequence/>

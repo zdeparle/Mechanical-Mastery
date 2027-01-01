@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/06'
+import {strip} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/06'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[strip],
   id: '06',
   title: 'Volumes and arc length',
   question:

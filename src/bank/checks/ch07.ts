@@ -71,3 +71,19 @@ export default {
         label:'Elapsed time',min:0,assumptions:'Both sensors have a single underdamped mode and decay freely from a nonzero envelope. Model the continuous envelope, independent of oscillation phase.'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '07-04-apply':({b})=>{
+    const speed=b?210:180, span=b?15:8, count=b?6:5
+    const frequency=(count-1)*speed/span
+    return calc(
+      `A cutter feeds at ${speed} mm/s. The first and last of ${count} consecutive raised ridges on the finished edge are ${span} mm apart. What vibration frequency made this pattern?`,
+      'Hz',frequency,[
+        [1/frequency,'This is the time for one complete cycle in seconds. The readout asks for the number of cycles in a second.','inversion'],
+        [frequency/2,'Successive high ridges are crests on the same side. There is one full cycle between them.','half-cycle']],
+      'Count the gaps from the first ridge to the last, then find the elapsed time.',
+      'Each gap spans one cycle. Divide the number of intervals by the transit time over the marked span.',
+      `The first and last ridges span ${count-1} complete cycles in ${span}/${speed} s. The frequency is ${count-1} × ${speed}/${span} = ${fmt(frequency)} Hz.`,
+      {label:'Vibration frequency',min:0,assumptions:'Feed speed is constant. Each positive crest of one mode leaves a ridge. Tool rotation adds no other marks.'})
+  }
+}

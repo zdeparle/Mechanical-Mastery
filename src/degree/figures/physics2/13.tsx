@@ -1,6 +1,34 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,hatch,ink,gray,wash,motion,inside,type Figures} from '../Ink'
+import {red,green,drawing,label,path,rect,circle,span,axis,arrow,hatch,ink,gray,wash,motion,inside,type Figures} from '../Ink'
+
+function interferometer(withSample:boolean){
+  return <>
+    {rect(26,112,56,34,wash,ink,3)}
+    {hatch(125,17,91,10)}{hatch(334,84,11,91)}
+    {path('M82 129H334M170 27V198',1.8,red)}
+    {path('M144 155L196 103',3,ink)}
+    {path('M105 124L115 129L105 134M249 124L259 129L249 134M285 124L275 129L285 134M165 74L170 64L175 74M165 77L170 87L175 77',1.5,red)}
+    {rect(141,198,58,17,wash,ink,2)}
+    {label(170,237,'readout')}{label(54,101,'source')}
+    {label(238,26,'fixed arm',ink,'start')}
+    {label(363,192,'mirror')}
+    {arrow(334,61,391,61,motion)}{label(356,48,'+x',motion)}
+    {path('M160 139L110 174H71',1.2,gray)}{label(80,196,'splitter')}
+    {withSample?<>{rect(211,99,25,59,'none',green)}{label(219,86,'sample',green)}
+      {span(211,236,182,160,'d')}</>:
+      <>{label(251,106,'n = 1.00027',green)}{label(259,157,'632.8 nm')}</>}
+  </>
+}
+
+export const model={edition:'7e615abd9db7', ...drawing('A sample in the measurement arm',
+  'Light splits into a fixed upper reference path and a right-hand arm with a translating mirror. In the measurement arm the ray crosses a sample of thickness d on the way out and back. Positive mirror travel is to the right.',248,<>
+  {interferometer(true)}
+</>)}
 
 export default {
+  assignment:drawing('A measurement arm in a uniform medium',
+    'A beam of vacuum wavelength 632.8 nm divides at the splitter. The reference arm is fixed. The measurement arm, of index 1.00027, extends to the mirror at right. The detected phase is followed continuously while that mirror moves outward.',248,<>
+    {interferometer(false)}
+  </>),
   'example-1':drawing('Transmission axes in order',
     'Front views of three ideal polarizers. The first axis is vertical, the second is turned 45° clockwise and the third is horizontal. The input is unpolarized light with intensity 80 W/m².',227,<>
     {label(210,30,'Unpolarized input 80 W/m²')}

@@ -245,6 +245,8 @@ test('the 35 new practice pairs each have two reachable scenarios on each form a
 test('the workshop allowlist is restricted to exact registered practice keys',async()=>{
   const listed=exercises.filter(r=>r.setup==='workshop').map(r=>r.id)
   for(const [id,[branch]] of Object.entries(reviews))if(branch==='workshop')listed.push(id)
+  const newThird=['01-04-debug','02-02-exit','03-04-apply','04-01-mixed']
+  listed.push(...newThird,'05-04-apply','07-04-apply','10-04-apply','11-02-exit')
   const actual:string[]=[]
   for(const {id} of skills)for(const slot of slots){
     const allowed=hasWorkshop(id,slot)
@@ -255,7 +257,8 @@ test('the workshop allowlist is restricted to exact registered practice keys',as
     assert.equal(setupIds(id,slot).length,3)
     for(const form of forms)for(const seed of [0,1,2,3,4,5,6,8,9,11,13,18,19,20,103]){
       const q=await getItem(id,slot,seed,form)
-      const expected=Object.hasOwn(reviews,q.id)?reviewExpected(q.id,seed,form):seed%5===3
+      const expected=newThird.includes(q.id)?[5,8].includes(seed%12):
+        Object.hasOwn(reviews,q.id)?reviewExpected(q.id,seed,form):seed%5===3
       assert.equal(q.setup==='workshop',expected,q.id+' '+form+' '+seed)
     }
   }

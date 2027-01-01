@@ -1,5 +1,6 @@
 import {lazy,Suspense,useMemo,useRef,useState} from 'react'
 import {useSaved,useVault} from '../../core/vault'
+import {Diagram,type Drawing} from '../figures/Ink'
 import {Equation} from '../Equation'
 import {useStudyHelp} from '../useStudyHelp'
 import {Fold,Tag} from '../../ui/base'
@@ -14,20 +15,21 @@ import {Given,quantity} from './Display'
 import {pretty} from './dimension'
 import './derive.css'
 
-function Statement({q,id}:{q:Application,id?:string}){
+function Statement({q,id,figure,print=false}:{q:Application,id?:string,figure?:Drawing,print?:boolean}){
   return <>
     <p id={id}>{q.prompt}</p>
     {q.givenMath&&<div className="model-math">{q.givenMath.map(eq=><Equation key={eq} value={eq}/>)}</div>}
+    <Diagram item={figure} print={print} folio="Model"/>
     <Given problem={q}/>
   </>
 }
-function PrintPrompt({q}:{q:Application}){
+function PrintPrompt({q,figure}:{q:Application,figure?:Drawing}){
   return <PrintBlank label="Print this problem">
     <article className="study-print model-print">
       <div className="study-print-line"><strong>Mechanical Mastery</strong><span>Week {q.week}</span></div>
       <p className="study-print-course">{findCourse(q.course)?.title} · Derive a formula</p>
       <h1>{q.title}</h1>
-      <Statement q={q}/>
+      <Statement q={q} figure={figure} print/>
       <h2>{quantity(q)}</h2>
       <p>Derive the expression, check its units and test a limiting case.</p>
       <div className="study-print-lines" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i}/>)}</div>
@@ -87,7 +89,7 @@ function Feedback({result,q}:{result:Verdict,q:Application}){
   </div>
 }
 const keys=[['(','Open parenthesis'],[')','Close parenthesis'],['+','Add'],['−','Subtract'],['×','Multiply'],['/','Divide'],['^','Raise to a power'],['²','Square']]
-export default function Derive({problem:q}:{problem:Application}){
+export default function Derive({problem:q,figure}:{problem:Application,figure?:Drawing}){
   const db=useVault()
   const [draft,save]=useSaved(formulaKey(q,'input'),'')
   const [notes,write]=useSaved(formulaKey(q,'notes'),'')
@@ -126,10 +128,10 @@ export default function Derive({problem:q}:{problem:Application}){
   }
   return <>
     <div className="between">
-      <Tag>Derive a formula</Tag><PrintPrompt q={q}/>
+      <Tag>Derive a formula</Tag><PrintPrompt q={q} figure={figure}/>
     </div>
     <h2 id="derive-title">{q.title}</h2>
-    <Statement q={q} id="derive-question"/>
+    <Statement q={q} figure={figure} id="derive-question"/>
     {older.map(row=><Former key={row.edition} row={row}/>)}
     <Fold title={notes?'Working notes · Saved':'Write out the steps'}>
       <label className="field">Derivation notes

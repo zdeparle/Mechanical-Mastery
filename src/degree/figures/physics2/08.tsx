@@ -1,6 +1,35 @@
-import {drawing,label,path,circle,span,axis,paper,gray,wash,red,inside,arrow,ink,type Figures} from '../Ink'
+import {guide,rise} from '../Plane'
+import {green,motion,drawing,label,path,circle,span,axis,paper,gray,wash,red,inside,arrow,ink,type Figures} from '../Ink'
+
+export const model={edition:'5f3d48997982', ...drawing('Two radii within the return layer',
+  'Cross section normal to z. A central dot marks core current along +z. Crosses mark the return current along −z in the annular layer. Radii x and y lie inside this layer, with readings A and B respectively. Its outer radius is c.',247,<>
+  {circle(159,121,106,wash,ink,1.9)}{circle(159,121,52,paper,ink)}{circle(159,121,24,wash,ink)}
+  {circle(159,121,8,paper,inside)}{circle(159,121,2.4,inside,inside)}
+  {[60,90,120,150,180,210,240,270,300].map(a=><g key={a} transform={`translate(159 121) rotate(${a}) translate(80 0) rotate(${-a})`}>
+   {circle(0,0,8,paper,inside)}{path('M-4 -4L4 4M-4 4L4 -4',1.3,inside)}
+  </g>)}
+  {path('M159 121L214.16 74.72M159 121H250M159 121L235.25 194.63',1.7)}
+  {circle(214.16,74.72,4,red)}{circle(250,121,4,red)}{circle(235.25,194.63,4,green)}
+  {path('M218 74L268 53H295M255 121H295M239 195L268 197H295',1.1,gray)}
+  {label(304,58,'x · A',red,'start')}{label(304,126,'y · B',red,'start')}{label(304,202,'c',green,'start')}
+</>)}
 
 export default {
+  assignment:drawing('Two coaxial coils, viewed in section',
+    'Two equal coils of radius 50 mm have centers 25 mm to either side of z = 0. Equal dot and cross patterns indicate matching current sense. The axial check positions are 0 and +5 mm. The comparison coil at zero is used separately.',254,<>
+    {arrow(27,112,396,112,ink,true,1.5)}{axis(180,12,180,216)}
+    {[133,227].map(x=><g key={x}>
+     {guide(`M${x} 18V206`)}
+     {circle(x,18,10,wash,inside)}{circle(x,18,3,inside,inside)}
+     {circle(x,206,10,wash,inside)}{path(`M${x-5} 201l10 10m-10 0l10 -10`,1.7,inside)}
+    </g>)}
+    {arrow(133,70,171,70,motion)}{arrow(227,70,265,70,motion)}
+    {rise(318,18,112,241,'50 mm')}
+    {circle(180,112,3.3,red)}{circle(189.4,112,3.3,red)}
+    {path('M189.4 116L248 143H261',1.2,red)}{label(272,149,'+5 mm',red,'start')}
+    {label(165,133,'0',red)}{label(399,128,'z')}
+    {span(133,227,240,220,'50 mm')}{label(81,172,'−25 mm')}{label(274,172,'+25 mm')}
+  </>),
   'problem-5':drawing('Probe stations on the coil axis',
     'The coil appears edge-on through its center O. The two wire cross sections are each a from O. The probe visits the positive axis at a and then 2a from O. The current is unchanged.',245,<>
     {axis(34,116,395,116)}

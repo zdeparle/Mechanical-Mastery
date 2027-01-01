@@ -1,8 +1,10 @@
-import figures from '../figures/physics1/03'
+import {eliminate} from '../entry/bridges/physics1'
+import figures,{model} from '../figures/physics1/03'
 import type {Week} from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[eliminate],
   id:'03', title:'Forces and constraints',
   question:'Two spans of one cable lift a cradle. Why can its counterweight move twice as fast as the load?',
   goals:[

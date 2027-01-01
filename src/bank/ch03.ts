@@ -1,7 +1,7 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations03'
 import reviews from './checks/reviews03'
-import checks from './checks/ch03'
+import checks,{followups} from './checks/ch03'
 
 import { book, twoApplications, examRetake, laterRecord, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
@@ -644,18 +644,22 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
       {min:0,label:'Peak force',...(b?{figure:table(['Profile','Duration','Impulse magnitude'],[['Triangle from zero to peak and back','200 ms',J+' N·s']],'Bumper design requirement.')}:{})})
   },
   test2:({b,pick})=>{
-    const m=pick(6,8,10), v=pick(4,5,3), J=m*v, sign=b?-1:1
+    const m=pick(6,8,10,5), v=pick(4,5,3,7)*(b?-1:1)
+    const kick=b?pick(34,57,42,49):pick(-36,-56,-41,-44)
+    const trim=b?pick(-23,-9,-17,8):pick(5,35,15,-6)
+    const rebound=m*v+kick, final=rebound+trim
+    const motion=(p:number)=>`It moves ${p>0?'right':'left'} with momentum magnitude ${Math.abs(p)} N·s.`
     return one(
-      b?`An instrument cart starts with a leftward momentum of ${J} N·s in magnitude. Its brake retracts and recoils as shown. What is the final motion?`:
-        `A cart of mass ${m} kg approaches at +${v} m/s. The bumper delivers −${1.5*J} N·s, then a latch delivers +${J/4} N·s. What is the final motion?`,
-      `It moves ${b?'right':'left'} with momentum magnitude ${J/4} N·s.`,
-      [[`It moves ${b?'left':'right'} with momentum magnitude ${J/4} N·s.`,'The larger pulse reverses the original motion. Check whether the smaller pulse can reverse it again.','sign'],
-       [`It moves ${b?'right':'left'} with momentum magnitude ${J/2} N·s.`,'That is the state just after the first pulse. Carry the latch impulse into the final sum.','initial-condition'],
-       ['It stops completely.','The signed sum of the two pulses must exactly cancel incoming momentum for a complete stop.','net-force']],
-      'Start with signed incoming momentum and update it after each pulse.',
-      `After the larger pulse, the cart has ${-sign*J/2} kg·m/s. Add the signed latch impulse next.`,
-      `The momentum history in kg·m/s is ${sign*J}, ${-sign*J/2}, then ${-sign*J/4}. The final sign points ${b?'right':'left'}. The latch reduces the rebound without arresting it.`,
-      {purpose:'interpretation',...(b?{figure:table(['Stage','Signed impulse (N·s)'],[['Bumper',1.5*J],['Latch',-J/4]],'Horizontal pulse record, in time order.')}:{})})
+      b?'A cart on a test track receives two pulses from its drive coils. Use the run sheet to identify its motion after the second pulse.':
+        `A cart of mass ${m} kg travels at +${v} m/s. Two powered coils deliver consecutive impulses of ${kick} N·s and ${trim>0?'+':''}${trim} N·s. What is the final motion?`,
+      motion(final),[
+        [motion(-final),'The magnitude fits. Check the sign of the momentum left after both pulses on the right-positive axis.','final-sense'],
+        [motion(Math.sign(final)*Math.abs(rebound)),'The direction fits, but that magnitude applies just after the first pulse. Keep both signed impulses in the sum.','last-pulse'],
+        [motion(-Math.sign(final)*Math.abs(rebound)),'That magnitude occurs before the second pulse. Recompute the signed total and use its sign for direction.','pulse-record']],
+      'Find the signed momentum of the arriving cart. Each impulse changes that reading.',
+      `The first coil leaves ${m*v} + (${kick}) = ${rebound} kg·m/s. Add the second impulse with its sign.`,
+      `Momentum starts at ${m*v} kg·m/s. The first pulse changes it to ${rebound} kg·m/s. The second gives ${rebound} + (${trim}) = ${final} kg·m/s. The cart moves ${final>0?'right':'left'}, with momentum magnitude ${Math.abs(final)} N·s.`,
+      {revision:2,purpose:'interpretation',...(b?{figure:table(['Run sheet','Reading'],[['Cart mass',m+' kg'],['Entry velocity',v+' m/s'],['First impulse','+'+kick+' N·s'],['Second impulse',(trim>0?'+':'')+trim+' N·s']],'Horizontal test track with two pulsed coils.')}:{})})
   },
   mixed:twoApplications(({b})=>one(
     `A brief ${b?'bumper impact':'latch engagement'} has an irregular force history. The logger stores only the total impulse and contact duration. Which additional result can be recovered exactly?`,
@@ -696,4 +700,4 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
     'The pair starts with zero total horizontal momentum and retains that total through the rebound. Opposite outgoing momenta permit both carts to move.'))
 })
 
-export default withChecks({'03-01':diagram,'03-02':second,'03-03':energy,'03-04':impulse} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'03-01':diagram,'03-02':second,'03-03':energy,'03-04':impulse} satisfies Chapter,checks,variations,reviews,followups)

@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/02'
+import {cylinder} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/02'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[cylinder],
   id: '02',
   title: 'Electric flux, Gauss’s law and shielding',
 

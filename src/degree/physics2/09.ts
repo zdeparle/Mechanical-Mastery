@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/09'
+import {flux} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/09'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[flux],
   id: '09',
   title: 'Flux change, moving coils and back emf',
 

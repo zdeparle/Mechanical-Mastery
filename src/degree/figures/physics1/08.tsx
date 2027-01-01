@@ -1,6 +1,32 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,hatch,hub,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {paper,drawing,label,path,rect,circle,span,axis,arrow,hatch,hub,ink,gray,wash,red,motion,type Figures} from '../Ink'
+
+export const model={edition:'a5e9e99d9888', ...drawing('Opening offset from a fixed axis',
+  'A thin circular disk of original radius R has a round hole of radius r to the right of its original center O. The centers are distance d apart. The fixed rotation axis passes through O and is normal to the page.',243,<>
+  {circle(190,121,106,wash,ink,2)}
+  {circle(247,121,33,paper,ink,2)}
+  {axis(64,121,316,121)}{axis(190,6,190,237)}
+  {arrow(190,121,115.05,46.05,ink,false,1.4)}
+  {label(139,99,'R')}{circle(190,121,6,paper,ink)}{circle(190,121,2,ink)}{label(174,138,'O')}
+  {arrow(247,121,270.33,97.67,red,false,1.4)}
+  {label(241,104,'r',red)}{circle(247,121,2.5,ink)}
+  {span(190,247,183,131,'d')}
+  {path('M273 140L319 165H332',1.2)}{label(342,170,'hole',ink,'start')}
+</>)}
 
 export default {
+  assignment:drawing('The bare hub and the added annulus',
+    'The same shaft is shown first without the ring and then with a concentric uniform annulus of mass 4.20 kg. The annulus spans radii 0.100 to 0.300 m. The bare fixture geometry is schematic.',227,<>
+    {[102,303].map((x,i)=><g key={x}>
+     {i===1&&<>{circle(x,100,87,wash,ink,2)}{circle(x,100,29,paper,ink,2)}</>}
+     {hub(x,100,29)}
+     {axis(x-95,100,x+95,100)}{axis(x,9,x,192)}
+     {label(x,215,i?'with 4.20 kg ring':'bare fixture')}
+    </g>)}
+    {arrow(303,100,364.52,38.48,red,false,1.5)}
+    {label(300,48,'0.300 m',red)}
+    {arrow(303,100,273.99,100,ink,false,1.3)}
+    {path('M274 101L244 139H223',1.1)}{label(214,144,'0.100 m',ink,'end')}
+  </>),
   'example-1':drawing('Link force at a drop below the pivot',
     'The loaded pin lies 180 mm right of the pivot and 50 mm below it. The one force at the pin has components 40 N to the right and 65 N upward.',272,<>
     {path('M65 118L290 180.5',38,ink)}

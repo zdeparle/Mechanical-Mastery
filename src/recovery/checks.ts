@@ -1,4 +1,5 @@
-import {checkCard,checkIndex} from '../bank/checks'
+import {setupId} from '../bank/scenario'
+import {checkCard,checkIndex,followups} from '../bank/checks'
 import type {Item} from '../bank/types'
 import type {Cause} from './steps'
 
@@ -152,7 +153,28 @@ export function checkStep(item:Item,rule:Rule){
   const key=steps&&selector(item,rule)
   return key?steps?.get(key):undefined
 }
+// These second-edition checks and their papers use a separate tag for
+// each decision. An older answer with the same item id keeps its original
+// role, including its own ordinary check, even after the revision ships.
+const pairedPapers=new Map<string,string>()
+for(const [id,[setup,source]] of Object.entries(followups)){
+  if(source==='transfer')continue
+  const paper=id.slice(0,5)+'-'+source
+  pairedPapers.set(paper,paper)
+  pairedPapers.set(id+':'+setup,paper)
+}
+function paperFor(item:Item){
+  if(item.revision!==2)return
+  return pairedPapers.get(item.id)??pairedPapers.get(item.id+':'+item.setup)
+}
 export function checkPair(a:Item,from:Rule,b:Item,to:Rule):boolean|undefined{
+  const earlier=(item:Item)=>checkCard(item)?.[1]==='transfer'
+  if(earlier(a)||earlier(b)){
+    const old=(item:Item)=>item.slot==='transfer'&&!item.revision&&setupId(item).endsWith(':primary')
+    return from.pattern===to.pattern&&(earlier(a)||old(a))&&(earlier(b)||old(b))
+  }
+  const paper=paperFor(a),other=paperFor(b)
+  if(paper||other)return paper===other&&from.pattern===to.pattern
   const first=checkStep(a,from)
   const second=checkStep(b,to)
   if(first&&second)return first===second

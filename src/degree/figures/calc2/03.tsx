@@ -2,6 +2,27 @@ import {drawing,axis,green,paper,motion,ink,wash,gray,red,circle,rect,arrow,span
 import {trace,guide,tx,ty,axes,rise} from '../Plane'
 
 const speed=(x:number)=>[213+3.28*x,187-126*Math.sqrt(1-(x/50)**2)] as const
+// At 144 units per h, the two cuts are 108 and 192 units from x = 0.
+const loadOrdinate=(s:number)=>146-92*(1+.45*s)/Math.pow(1+s*s,1.5)
+const stripUpper=(s:number)=>[158+144*s,loadOrdinate(s)] as const
+
+export const model={edition:'6fe99a027e0a', ...drawing('Two unequal cuts through a distributed load',
+  'A rigid strip runs from x = −3h/4 to +4h/3. Downward arrows represent w(x) normal to the strip. At the interior datum x = 0 the load per length is q. The profile illustrates b = 0.45. The single support is omitted.',244,<>
+  {rect(50,148,300,15,wash,ink)}
+  {path(trace(stripUpper,-.75,4/3),1.7,red)}
+  {Array.from({length:13},(_,i)=>{const x=50+i*25;return <g key={i}>
+    {arrow(x,loadOrdinate((x-158)/144),x,145,red,false,1.55)}
+  </g>})}
+  {axis(158,29,158,210)}
+  {circle(158,54,3,ink)}
+  {label(139,45,'q')}{label(253,39,'w(x)',red)}
+  {path('M251 45L228 59',1.2,red)}
+  {arrow(30,190,395,190,ink,true,1.3)}
+  {path('M50 166V198M350 166V198',1,gray)}
+  {label(50,220,'−3h/4')}{label(158,220,'0')}{label(350,220,'4h/3')}{label(396,214,'x')}
+  {label(210,16,'illustration at b = 0.45',gray)}
+</>)}
+
 export default {
   'example-1':drawing('A chord off center',
     'A circle of radius 30 mm has a vertical chord at x = 15 mm measured from its center O. The segment between the chord and the right-hand arc is shaded.',291,<>

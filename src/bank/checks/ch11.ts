@@ -1,4 +1,5 @@
-import {apparatus,calc,fmt} from '../author'
+import {filmR} from '../relations'
+import {apparatus,calc,design,fmt,slider} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -18,3 +19,23 @@ export default {
         label:'Heater power',min:0,assumptions:'The probe has one uniform temperature. All heater power enters the probe. Conductance and heat capacity are constant. The bath is well stirred and other thermal paths are negligible.'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '11-02-exit':({b})=>{
+    const actual=b?10:6, ideal=b?16:12, base=b?.05:.06, fins=b?.16:.08
+    const power=b?95.4:54.6, air=b?24:25, limit=air+20
+    const area=base+fins*actual/ideal
+    const threshold=power/(20*area), h=Math.ceil(threshold), nominal=Math.ceil(power/(20*(base+fins)))
+    const temperature=(setting:number)=>air+power*filmR(setting,area)
+    return design(
+      `In a calibration run the fins alone carried ${actual} W. At the same h they would have carried ${ideal} W if hot all the way to the tips. The cooler has ${base} m² of exposed base and ${fins} m² of fins. Now it must reject ${power} W to ${air} °C air. Find the lowest whole h that keeps the base at or below ${limit} °C.`,
+      'film',[power,air,limit,area,base,fins],[slider('Air coefficient','W/(m²·K)',1,36,1,4)],[h],[
+        [[nominal],'That setting gives the fins full credit for their area. Use the measured fraction of the ideal fin heat rate.','fin-credit'],
+        [[h-1],`This setting would put the base at ${fmt(temperature(h-1))} °C. Check the temperature before accepting an integer setting.`,'film-limit'],
+        [[36],'The base is within its limit. A lower setting can still carry the required heat.','film-minimum']],
+      'Use the calibration to find the fraction of the fin area that would be equally effective at base temperature.',
+      `Multiply fin area by ${actual}/${ideal} before adding the bare base. Check the available 20 K temperature rise.`,
+      `The effective area is ${base} + ${fins} × ${actual}/${ideal} = ${fmt(area)} m². Thus h must reach ${fmt(threshold)} W/(m²·K). At ${h-1} the base reaches ${fmt(temperature(h-1))} °C. At ${h} it reaches ${fmt(temperature(h))} °C, so ${h} W/(m²·K) is the first passing setting.`,
+      {assumptions:'Steady convection only. The ideal fin test uses the same base and air temperatures as the measured test. Treat fin efficiency as constant, with uniform base temperature and one average h. Both meters report heat rates at the new base temperature limit. The fin meter gives the ideal rate.'})
+  }
+}

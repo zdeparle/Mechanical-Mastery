@@ -11,6 +11,7 @@ import type {Activity,ActivitySheet,FieldPublication,FieldRow} from './analysis'
 import {Grid,Paper,Results,Sample,Setup,columnLabel,defensePrompt,followPrompt,predictionPrompt,range} from './Content'
 import {compare,inspect,measure,readSet,report,same,target,verdict,type Issue,type Receipt} from './record'
 import {history,key,sources,type Letter} from './progress'
+import {CheckMethod,MotionStudy} from './Brake'
 import './field.css'
 
 type Context={row:FieldRow,a:Activity}
@@ -189,7 +190,7 @@ function Notebook({sheet,live,row}:{sheet:ActivitySheet,live:FieldPublication,ro
         </section>
         <section id="argument" className="head-rule stack">
           <h2>Defend the decision</h2>
-          <p>{a.check}</p>
+          <CheckMethod a={a} compared={!!(b.last||readSet(db,row,a,'a').last)}/>
           <label className="field">{defensePrompt}
             <textarea value={argument} rows={5} maxLength={4000} onChange={e=>defend(e.target.value)}/>
           </label>
@@ -198,6 +199,7 @@ function Notebook({sheet,live,row}:{sheet:ActivitySheet,live:FieldPublication,ro
         <section id="challenge" className="head-rule stack">
           <h2>Change one condition</h2>
           <p>{a.repeat}</p>
+          {a.course==='physics1'&&<MotionStudy/>}
           <label className="field">{followPrompt}
             <textarea value={challenge} rows={4} maxLength={4000} onChange={e=>change(e.target.value)}/>
           </label>

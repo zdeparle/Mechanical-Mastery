@@ -1,10 +1,10 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations05'
 import reviews from './checks/reviews05'
-import checks from './checks/ch05'
+import checks,{followups} from './checks/ch05'
 
 import { axial, shaft } from '../rigs/physics'
-import { book, twoApplications, examRetake, diagnosticPair, laterRecord, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, apparatus, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -567,16 +567,25 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
   },
   transfer:twoApplications(({pick})=>{
     const phi=pick(.45,.6,.35), r=pick(100,80,150)
-    const error=phi*Math.PI/180*r
+    const d=pick(20,24,25), replacement=pick(22,27,30), rise=pick(20,40,25)
+    const ratio=1+rise/100
+    // Any common length and G cancel. Use a 1 m reference shaft with
+    // G = 80 GPa and a 1 N·m baseline to compare elastic twist.
+    const change=shaft(ratio,1,80e9,replacement/1000).twist/shaft(1,1,80e9,d/1000).twist
+    const old=r*phi*Math.PI/180, offset=old*change
     return calc(
-      `A label applicator’s output drum lags its drive by ${phi}° under load. Its working radius is ${r} mm. With no slip, how much label travel is lost along the drum circumference?`,
-      'mm',error,[
-        [r*phi,'A radius multiplied by an angle gives arc length only when the angle is in radians.','angle'],
-        [2*error,'The drum dimension already runs from the center to the label. Multiplying by diameter doubles the arc.','radius']],
-      'Mark the two angular positions on the drum rim.',
-      'The arc spans the fraction φ/360° of a circumference 2πr.',
-      `The lost travel is 2π × ${r} × ${phi}/360 ≈ ${fmt(error)} mm. A modest phase error can move a printed registration mark visibly.`,
-      {label:'Lost travel',min:0,assumptions:'The drum is rigid and the angular lag is due to elastic shaft twist. The label follows the circular working surface without slip.'})
+      `A label drum lags its drive by ${phi}° at steady load. The shop fits a thicker solid shaft, and running torque rises ${rise}%. How far behind its unloaded registration mark is the drum rim now? Give the arc length.`,
+      'mm',offset,[
+        [old,'That arc belongs to the original shaft and load. Compare the two elastic twists.','old-lag'],
+        [old*ratio,'The load change increases twist at fixed stiffness. The diameter changes too.','shaft-change'],
+        [old*ratio*(d/replacement)**3,'The cube of diameter appears in the outer shear stress. The registration mark responds to twist. Check the polar second moment.','twist-power'],
+        [r*phi*change,'This multiplies the radius by an angle in degrees. One turn is 360° or 2π radians.','arc-units']],
+      'Use the old lag as a measurement of elastic twist. Compare the torques and torsional stiffnesses.',
+      'For a solid shaft, twist scales as T/d⁴ at fixed length and shear modulus. Convert the revised angle to radians before finding the arc.',
+      `The new lag is ${phi}° × ${ratio} × (${d}/${replacement})⁴ ≈ ${fmt(phi*change)}°. At the rim this gives ${r} × ${fmt(phi*change)} × π/180 ≈ ${fmt(offset)} mm. This is a fixed phase offset at steady load. It does not accumulate each revolution.`,
+      {revision:2,label:'Rim offset',min:0,seconds:120,
+        assumptions:'Both shafts are solid and circular. They have the same length and shear modulus and stay elastic. Only shaft twist contributes to lag. The rigid drum has the same radius in both runs.',
+        figure:apparatus('drum',[['Original shaft diameter (mm)',d],['Replacement diameter (mm)',replacement],['Drum radius (mm)',r]],'Original and replacement shafts fitted to the same drum.')})
   }, ({pick})=>{
     const diameter=pick(18,22,25), drive=pick(45,60,80), extraction=pick(15,20,25), L=pick(.6,.4,.5)
     const upstream=shaft(drive,L,80e9,diameter/1000).twist, downstream=shaft(drive-extraction,L,80e9,diameter/1000).twist
@@ -657,4 +666,4 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
     {purpose:'model',source:'https://huginn.eng.umd.edu/ebooks/ENES220_2018/resources/_pdfs_/Chapter_9_rev_6_5th_ed_11_6_2017-RJB_and_JWD_6.pdf',assumptions:'Elastic circular shaft with two different diameters and a small measured fillet at the shoulder. Only steady torque acts.'}))
 })
 
-export default withChecks({'05-01':stress,'05-02':yieldPoint,'05-03':bars,'05-04':twist} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'05-01':stress,'05-02':yieldPoint,'05-03':bars,'05-04':twist} satisfies Chapter,checks,variations,reviews,followups)

@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/11'
+import {average} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/11'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[average],
   id: '11',
   title: 'Maxwell’s equations and electromagnetic waves',
 

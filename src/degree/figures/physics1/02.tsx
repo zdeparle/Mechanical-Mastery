@@ -1,6 +1,37 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,hatch,hub,paper,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {guide,axes,rise} from '../Plane'
+import {green,drawing,label,path,rect,circle,span,axis,arrow,hatch,hub,paper,ink,gray,wash,red,motion,type Figures} from '../Ink'
+
+export const model={edition:'f2453f2e56c0', ...drawing('Gate position at release',
+  'A bead launches from O with horizontal speed u and an unspecified upward component. At release the opening is d to the right and h above O. The gate moves right at v while gravity points down.',227,<>
+  {axes(55,161,17,371,30,164)}
+  {label(35,24,'y')}{label(377,182,'x')}
+  {rect(272,13,17,39,wash,ink)}{rect(272,96,17,65,wash,ink)}
+  {axis(232,74,323,74)}
+  {circle(55,161,6,paper,ink,2)}
+  {arrow(62,161,151,161,red)}{label(143,149,'u',red)}
+  {arrow(55,154,55,84,red)}{label(77,95,'?',red)}
+  {arrow(290,29,377,29,motion)}{label(342,20,'v',motion)}
+  {arrow(177,43,177,100,ink)}{label(194,76,'g')}
+  {rise(348,74,161,293,'h')}{span(55,280.5,209,169,'d')}
+  {label(36,181,'O')}
+</>)}
 
 export default {
+  assignment:drawing('Cart and receiver at release',
+    'At release a point package moves upward at 4.90 m/s and rightward at 3.00 m/s relative to the cart. The cart moves right at 0.80 to 1.20 m/s. A receiver moving right at 1.50 m/s has half-width b and center lead d. A dashed second position is 0.50 m lower.',245,<>
+    {axis(19,113,381,113)}
+    {circle(70,113,6,ink)}{arrow(77,113,173,113,red)}{arrow(70,105,70,22,red)}
+    {label(81,31,'4.90 m/s',red,'start')}{label(157,81,'3.00 m/s',red)}{label(157,101,'in cart',red)}
+    {rect(22,122,100,25,wash,ink,3)}{hub(41,156,9)}{hub(104,156,9)}
+    {arrow(126,135,194,135,motion)}{label(180,169,'0.80–1.20 m/s',motion)}
+    {path('M238 113V126H334V113',2,ink)}
+    {path('M238 178V191H334V178',1.8,green,'none','6 4')}
+    {axis(286,70,286,210)}
+    {arrow(252,42,358,42,motion)}{label(304,28,'1.50 m/s',motion)}
+    {span(286,334,81,109,'b')}
+    {rise(351,113,178,334,'0.50 m',6)}
+    {span(70,286,226,198,'d')}{guide('M70 167V198')}
+  </>),
   'example-1':drawing('The instant the part leaves the belt',
     'At release the small part travels right at 1.80 m/s. The tray travels right at 0.60 m/s, with its receiving surface 1.25 m lower. Its unknown center offset is shown in a trial position relative to the vertical through release.',302,<>
     {rect(23,48,135,40,wash,ink,20)}

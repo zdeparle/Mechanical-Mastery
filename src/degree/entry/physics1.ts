@@ -1,3 +1,4 @@
+import {power,accumulate,components,delta} from './bridges/physics1'
 import figuresE1 from '../figures/returns/physics1/E1'
 import figuresE2 from '../figures/returns/physics1/E2'
 import {decide, numerical, text} from '../instruction'
@@ -8,6 +9,7 @@ export default [
     drawings:figuresE1,
     skill: 'Read velocity from a position record',
     repair: {
+      preparation:[power,accumulate], related:'Related example · Reading a tangent',
       title: 'Compare a chord with a tangent',
       why: 'The first motion record mixes isolated readings with a fitted curve. The two support different claims about the velocity.',
       url: '/lesson/02-02/text',
@@ -38,6 +40,7 @@ export default [
     drawings:figuresE2,
     skill: 'Resolve a direction into signed components',
     repair: {
+      preparation:[components], related:'Related example · A moment arm and a reference angle',
       title: 'Name the axis that touches the angle',
       why: 'Gravity and a launch velocity can point along different axes. Their signs have to survive the move from the sketch to the equations.',
       url: '/math/04-01',
@@ -67,6 +70,7 @@ export default [
   {
     skill: 'Distinguish speed from a change in velocity',
     repair: {
+      preparation:[delta], related:'Related example · Braking a sled',
       title: 'Ask what changes during the interval',
       why: 'Choosing forces from the direction of travel alone fails for braking, coasting and cornering.',
       url: '/lesson/03-02/text',

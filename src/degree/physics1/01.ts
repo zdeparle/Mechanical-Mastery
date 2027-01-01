@@ -1,8 +1,10 @@
-import figures from '../figures/physics1/01'
+import {power,accumulate,components,delta} from '../entry/bridges/physics1'
+import figures,{model} from '../figures/physics1/01'
 import type {Week} from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[power,accumulate,components,delta],
   id:'01', title:'Reading motion from a time record',
   question:'A scanner finishes 4 mm from its starting mark. Could its bearings have traveled three times that far?',
   goals:[

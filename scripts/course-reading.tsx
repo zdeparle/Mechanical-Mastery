@@ -6,6 +6,8 @@ import {volumeFor} from '../src/degree/books/volumes'
 import {Measured} from '../src/degree/Measured'
 import {BriefText} from '../src/degree/cases/BriefText'
 import {Sources} from '../src/degree/cases/Sources'
+import {WarmUps,StartingPoint} from '../src/degree/entry/Preparation'
+import {modelFor} from '../src/degree/figures/model'
 import {Diagram} from '../src/degree/figures/Ink'
 import {DesignReading as DriveReading,ReviewMemo} from '../src/degree/project/drive/Reading'
 import {readingId} from '../src/degree/reading-id'
@@ -26,6 +28,7 @@ import {fieldNotes} from '../src/degree/field'
 import type {ActivitySheet} from '../src/degree/field/analysis'
 import {fieldUrl,sources} from '../src/degree/field/progress'
 import {target} from '../src/degree/field/record'
+import {CheckMethod,MotionStudy} from '../src/degree/field/Brake'
 import {Conditions,Grid,Sample,Setup,defensePrompt,predictionPrompt,followPrompt} from '../src/degree/field/Content'
 import {ReviewBooks} from '../src/degree/termReview/ReviewBooks'
 import {termReviews} from '../src/degree/termReview'
@@ -37,7 +40,9 @@ import {Seminar,BookPlan} from '../src/degree/books/Seminar'
 import type {ReadingCheck,Companion} from '../src/degree/books/editions'
 import {courses,findCourse,terms,href,openingWeeks,type Course} from '../src/degree/catalog'
 import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
-import {isDesign,scanner,fromLesson} from '../src/degree/project/brief'
+import {PhaseStudy} from '../src/degree/project/drive/Phase'
+import {phaseWeek} from '../src/degree/project/drive/exposure'
+import {isDesign,scanner,fromLesson,assemblyPath} from '../src/degree/project/brief'
 import {Requirements} from '../src/degree/project/Requirements'
 import {timeline} from '../src/degree/project/log'
 import {caseFor,caseUrl} from '../src/degree/cases/record'
@@ -99,10 +104,11 @@ export function FieldReading({sheet}:{sheet:ActivitySheet}){
       <p>{a.interpret}</p>
     </section>
     <section id="argument" className="head-rule stack">
-      <h2>Defend the decision</h2><p>{a.check}</p><p>{defensePrompt}</p><p>{a.limitation}</p>
+      <h2>Defend the decision</h2><CheckMethod a={a}/><p>{defensePrompt}</p><p>{a.limitation}</p>
     </section>
     <section id="challenge" className="head-rule stack">
       <h2>Change one condition</h2><p>{a.repeat}</p><p>{followPrompt}</p>
+      {a.course==='physics1'&&<MotionStudy/>}
     </section>
     <section id="example" className="head-rule stack"><h2>Check your method</h2><Sample sheet={sheet}/></section>
     <a href={href(c.id,a.week)}>Week {a.week} lesson</a>
@@ -253,6 +259,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
     <section className="stack head-rule">
       <h2>This week’s goals</h2><ul>{w.goals.map(goal=><li key={goal}>{goal}</li>)}</ul>
       <details><summary>What should I know first?</summary><ul>{w.needs.map(goal=><li key={goal}>{goal}</li>)}</ul></details>
+      <WarmUps items={w.preparation} Steps={Steps} weekly/>
     </section>
     {w.sections.map((s,i)=><section className="stack" id={readingId(course.id,w.id,i)} key={s.title}>
       {i===0&&w.drive&&<p className="mini">Machine design · Shigley’s</p>}
@@ -293,6 +300,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
       <h2>{problem.title}</h2>
       <p>{problem.prompt}</p>
       {problem.givenMath?.map(eq=><Formula key={eq} value={eq}/>)}
+      <Diagram item={modelFor(w,problem)} folio="Model"/>
       <Given problem={problem}/>
       <p>Find an expression for {quantity(problem)}. Check a limiting case.</p>
       <details><summary>Formula hint</summary><p>{problem.hint}</p></details>
@@ -309,8 +317,10 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
       {isDesign(course.id)&&<>
         <details><summary>Scanner requirements R1–R7</summary><Requirements/></details>
         <a href={fromLesson(course.id,w.id)}>Senior design notebook</a>
+        {['07','09','14'].includes(w.id)&&<a href={assemblyPath}>Separate assembly study · AX</a>}
       </>}
       <details><summary>Review the assignment</summary><Steps rows={w.assignment.review}/>
+        {phaseWeek(course.id,w.id)&&<PhaseStudy/>}
         {guide&&<>
           <h3>Find the flaw</h3>
           <p>Which step would you question in this sample answer?</p>
@@ -560,6 +570,7 @@ export function ReadinessReading({course,entries}:{course:Course,entries:Entry[]
       <p className="mini">Term {course.term} / {course.title}</p>
       <h1>Prerequisite check</h1>
       <p>Try these questions from memory. Mark any answers you’re unsure about. Open a refresher when you need it, then close the example before trying the follow-up.</p>
+      <StartingPoint course={course.id}/>
       <a href={href(course.id,'01')}>Go straight to week 1</a>
     </div>
     <div id="check" className="flow">{entries.map(({checks,repair,skill,drawings},i)=>
@@ -570,7 +581,8 @@ export function ReadinessReading({course,entries}:{course:Course,entries:Entry[]
           <h3>{repair.title}</h3>
           <p>{repair.why}</p>
           <Steps rows={repair.steps}/>
-          <a href={repair.url}>Study the underlying idea</a>
+          <WarmUps items={repair.preparation} Steps={Steps}/>
+          <a href={repair.url}>{repair.related??'Study the underlying idea'}</a>
           <EarlierReading url={repair.url}/>
         </details>
         <details><summary>Try the follow-up</summary><EntryProblem q={checks[1]} drawing={drawings?.b}/></details>

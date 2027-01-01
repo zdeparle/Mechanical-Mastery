@@ -5,7 +5,7 @@ import {FieldLink} from '../field/Launch'
 import {TermLaunch} from '../termReview/Launch'
 import {useAdvice} from '../advising/useAdvice'
 import {planPath} from '../advising/path'
-import type {Action as Advice,Finding} from '../advising/findings'
+import type {Action as Advice,Finding,ReturnMark} from '../advising/findings'
 import {Action,Back,Fold,Tag} from '../../ui/base'
 import {courses,href,terms,type Course} from '../catalog'
 import {entryPath} from '../entry/record'
@@ -116,8 +116,11 @@ function Questions({set}:{set:QuestionTallies}){
   </ol>
 }
 
-function Week({week:w,signals}:{week:WeeklyRecord,signals:Finding[]}){
+function Week({week:w,signals,marks}:{week:WeeklyRecord,signals:Finding[],marks?:ReturnMark}){
   const {row,report,lab,pair,set}=w
+  // Give the formula one destination, with any advice beside its original result.
+  const formulaNote=signals.find(s=>s.source==='formula'&&s.path===w.formula?.path)
+  const remaining=signals.filter(s=>s!==formulaNote)
   return <details className="record-row">
     <summary>
       <span className="record-id">{row.id}</span>
@@ -136,6 +139,7 @@ function Week({week:w,signals}:{week:WeeklyRecord,signals:Finding[]}){
           <Link href={w.formula.path}>Derive a formula · {w.formula.title}</Link>
           <small> · {w.formula.label}{w.formula.editing&&w.formula.submitted?' · Edited since check':''}
             {w.formula.corrected?' · Corrected':''}</small>
+          {formulaNote&&<p>{formulaNote.reason}</p>}
         </div>}
         {w.example&&<div>
           <Link href={w.example.path}>Guided example</Link>
@@ -143,16 +147,17 @@ function Week({week:w,signals}:{week:WeeklyRecord,signals:Finding[]}){
         </div>}
         <Link href={termUrl(courses.find(c=>c.id===row.course)!.term,Number(row.id))}>See this week across subjects</Link>
       </div>
-      {(signals.length>0||w.memory.length>0)&&<div className="stack-tight">
+      {(remaining.length>0||w.memory.length>0)&&<div className="stack-tight">
         <h4>Review</h4>
-        {signals.map(item=><div className="stack-tight" key={item.path}>
+        {remaining.map(item=><div className="stack-tight" key={item.key}>
           <strong>{item.label}</strong>
           <p>{item.reason}</p>
           <Link href={item.path}>{item.action}</Link>
         </div>)}
+        {marks&&!signals.some(s=>s.source==='recall')&&<p>{marks.objective}</p>}
         {w.memory.map(m=>{
           const note=m.skipped?'Skipped':m.answered?m.helped?'Answered with help':'Answered':m.opened?'In progress':m.ready?'Ready':'Scheduled'
-          const label=(m.part==='a'?'First return':'Second return')+' · '+note+(m.early?' · Opened early':'')
+          const label=(m.part==='a'?'First return':'Second return')+' · '+(marks?.[m.part]??note)+(m.early?' · Opened early':'')
           return m.path?<Link href={m.path} key={m.part}>{label}</Link>:<Link key={m.part} href={reviewPath(row.course)}>{label}</Link>
         })}
       </div>}
@@ -191,7 +196,7 @@ function Week({week:w,signals}:{week:WeeklyRecord,signals:Finding[]}){
   </details>
 }
 
-function WeeklyList({record:r,signals}:{record:CourseRecord,signals:Finding[]}){
+function WeeklyList({record:r,signals,marks}:{record:CourseRecord,signals:Finding[],marks:Record<string,ReturnMark>}){
   const [group,set]=useState<Group>('all')
   const visible=r.rows.filter(w=>groupFor(w,group))
   return <section className="head-rule stack" aria-labelledby="weekly-title">
@@ -207,7 +212,7 @@ function WeeklyList({record:r,signals}:{record:CourseRecord,signals:Finding[]}){
       <div className="record-legend" aria-hidden="true">
         <span>Week</span><span>Lesson</span><span>Checked</span><span>Written work</span>
       </div>
-      {visible.map(w=><Week key={w.row.id} week={w} signals={signals.filter(s=>s.week===w.row.id)}/>)}
+      {visible.map(w=><Week key={w.row.id} week={w} marks={marks[w.row.id]} signals={signals.filter(s=>s.week===w.row.id)}/>)}
     </div>:<div className="stack-tight">
       <p>No weeks match this selection.</p>
       <button className="link" onClick={()=>set('all')}>Show all weeks</button>
@@ -246,9 +251,11 @@ export default function Record({course:c}:{course:Course}){
         <Action href={next.path}>{next.action}</Action>
         </>}
         <Link href={planPath(c.id)}>See study plan</Link>
+        {selection.finish&&<Link href={planPath(c.id,selection.finish.week)+'#finish-week'}>Finish week {selection.finish.week}</Link>}
+        {selection.methods.length>0&&<Link href={planPath(c.id)+'#applications'}>{selection.methods.some(m=>m.reviewDue)?'Review due · ':''}Apply the method</Link>}
         <a className="link more-evidence" href="#record-detail">First attempts and exam papers</a>
       </section>
-      <WeeklyList key={c.id} record={r} signals={selection.all}/>
+      <WeeklyList key={c.id} record={r} signals={selection.unresolved} marks={selection.returns}/>
       <StudyActions record={r} next={next} loading={loading}/>
     </div>
     <div className="head-rule"><TermLaunch term={c.term} compact/></div>

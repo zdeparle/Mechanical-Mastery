@@ -1,4 +1,5 @@
-import {drawing,label,path,rect,circle,arrow,hatch,hub,paper,ink,gray,wash,red,type Figures} from '../Ink'
+import {guide,rise} from '../Plane'
+import {motion,drawing,label,path,rect,circle,arrow,hatch,hub,paper,ink,gray,wash,red,type Figures} from '../Ink'
 
 function frame(external:boolean){
   return <>
@@ -17,7 +18,39 @@ function frame(external:boolean){
   </>
 }
 
+export const model={edition:'28351535cb45', ...drawing('A section through the lifting cable',
+  'The coordinate x increases upward from a point mass m. The cable extends from x = 0 to L. A transverse cut is marked at x = s. All points accelerate up at a. Gravity acts down at g.',246,<>
+  {rect(190,28,16,160,wash,ink)}
+  {Array.from({length:20},(_,i)=><g key={i}>{path(`M191 ${34+8*i}l14 -5`,1,gray)}</g>)}
+  {rect(178,16,40,12,paper,ink,2)}
+  {circle(198,195,9,ink)}{label(198,224,'m')}
+  {path('M149 100H248',1.7,red,'none','9 4')}
+  {label(262,105,'x = s',red,'start')}
+  {arrow(115,195,115,16,ink,true,1.4)}
+  {label(98,24,'x')}{label(94,184,'0')}{guide('M115 195H187M115 28H179')}
+  {rise(64,28,195,109,'L')}
+  {arrow(344,111,344,40,motion)}{label(367,77,'a',motion)}
+  {arrow(344,137,344,208,ink)}{label(367,177,'g')}
+</>)}
+
 export default {
+  assignment:drawing('One moving pulley, one fixed guide',
+    'From an overhead anchor a single cable drops around the cradle pulley, rises over a fixed guide and drops to the counterweight. Both coordinates are positive downward. The gauge is in one span. The cradle mass is 48 kg. Available upward travel of the weight is 1.30 m. Clearances are schematic.',286,<>
+    {hatch(38,16,241,12)}{path('M74 28V41M68 41H80',2)}
+    {path('M169 28V64H188V28Z',1.6,ink,wash)}
+    {rect(105,132,16,68,wash,ink)}
+    {hub(113,132,39)}{hub(178,64,26)}
+    {path('M74 41V132A39 39 0 0 0 152 132V64A26 26 0 0 1 204 64V174',2.7,red)}
+    {rect(67,61,14,30,paper,ink,3)}{path('M70 72h8M70 77h8M70 82h8',1,gray)}
+    {path('M39 54H52L66 69',1.2)}{label(30,44,'gauge')}
+    {rect(55,200,116,39,wash,ink,3)}{label(113,225,'48 kg')}
+    {rect(184,174,40,47,wash,ink,3)}{label(204,202,'m')}
+    {arrow(36,170,36,230,ink,true,1.5)}{label(22,206,'y₁')}
+    {arrow(250,169,250,230,ink,true,1.5)}{label(270,206,'y₂')}
+    {path('M205 64H247L275 43',1,gray)}{label(285,44,'fixed guide',ink,'start')}
+    {rise(290,82,174,226,'1.30 m')}
+    {label(113,264,'cradle')}{label(290,258,'counterweight')}{label(290,278,'20, 21, 22 or 23 kg')}
+  </>),
   'example-2':drawing('Horizontal push on an inclined block',
     'A smooth plane rises 30 degrees to the right. A horizontal actuator pushes the five-kilogram block to the right with 35 N. The force is parallel to the floor.',265,<>
     <g transform="translate(217 138) rotate(-30)">

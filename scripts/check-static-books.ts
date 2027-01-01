@@ -5,6 +5,8 @@ import {weeks} from '../src/degree/editions'
 import {readingId} from '../src/degree/reading-id'
 import {bookPlan} from '../src/degree/books/library'
 import {volumeFor} from '../src/degree/books/volumes'
+import {phaseWeek,strategies} from '../src/degree/project/drive/exposure'
+import {phasePlate} from '../src/degree/project/drive/Phase'
 import {bookTotals} from '../src/degree/books/totals'
 import {books,pages} from '../src/degree/books/editions'
 
@@ -23,7 +25,7 @@ export function checkDiagram(markup:string,label:string){
   }
 }
 export async function checkStaticBooks(){
-  let diagrams=0,illustratedWeeks=0,checked=0
+  let diagrams=0,illustratedWeeks=0,checked=0,followUp=0
   for(const {id} of courses){
     const plan=await bookPlan(id)
     const index=page(href(id))
@@ -61,16 +63,20 @@ export async function checkStaticBooks(){
         assert(text(html).includes(r.record),link)
       }
       const figures=Object.values(week.figures??{})
-      assert.equal(html.match(/class="engineering-plate"/g)?.length??0,figures.length,link)
+      if(week.model)figures.push(week.model)
+      for(const item of week.preparation??[])if(item.figure)figures.push(item.figure)
+      const extra=phaseWeek(id,r.week)?strategies.map(phasePlate):[]
+      assert.equal(html.match(/class="engineering-plate"/g)?.length??0,figures.length+extra.length,link)
       if(figures.length)illustratedWeeks++
       const plates=html.split('<figure class="engineering-plate">').slice(1).map(f=>f.split('</figure>')[0])
-      for(const f of figures){
+      for(const f of [...figures,...extra]){
         assert(f)
         const item=plates.find(plate=>text(plate).includes(f.description))
         assert(item&&text(item).includes(f.name),link+' · '+f.name)
         assert(item.includes('role="img"')&&item.includes('Enlarge diagram')&&item.includes('tabindex="0"'),link)
         checkDiagram(item,link+' · '+f.name)
-        diagrams++
+        if(extra.includes(f))followUp++
+        else diagrams++
       }
       checked++
     }
@@ -78,5 +84,6 @@ export async function checkStaticBooks(){
   assert.equal(checked,bookTotals.passages)
   assert.equal(diagrams,bookTotals.diagrams)
   assert.equal(illustratedWeeks,bookTotals.illustratedWeeks)
-  console.log('Verified script-free weekly study',{checked,diagrams,illustratedWeeks})
+  assert.equal(followUp,strategies.length)
+  console.log('Verified script-free weekly study',{checked,diagrams,illustratedWeeks,followUp})
 }

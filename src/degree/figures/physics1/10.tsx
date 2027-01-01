@@ -1,4 +1,15 @@
-import {drawing,label,path,rect,circle,span,arrow,hatch,support,paper,ink,gray,wash,red,axis,inside,type Figures} from '../Ink'
+import {coil,drawing,label,path,rect,circle,span,arrow,hatch,support,paper,ink,gray,wash,red,axis,inside,type Figures} from '../Ink'
+
+export const model={edition:'d4a295f6ea7c', ...drawing('Tapered tie and compliant fixture in series',
+  'At the left the tie begins with section area a. The axial coordinate increases rightward over length L and the section grows with x. A fixture of stiffness k joins the wide end to the applied pull. The elevation represents the changing area schematically.',203,<>
+  {hatch(39,28,14,126)}{path('M53 73L251 54V126L53 107Z',1.9,ink,wash)}
+  {rect(251,42,12,96,paper,ink)}
+  {coil(263,90,351,6,10)}{arrow(351,90,400,90,red)}
+  {axis(53,90,249,90)}
+  {label(93,58,'area a')}{path('M83 61L55 73',1.2)}
+  {label(163,45,'tie E')}{label(307,63,'k')}
+  {span(53,251,169,137,'L')}{label(53,194,'x = 0')}{label(251,194,'x = L')}
+</>)}
 
 export default {
   'problem-2':drawing('A rigid beam on three taut hangers',

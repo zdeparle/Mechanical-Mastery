@@ -1,9 +1,9 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations01'
 import reviews from './checks/reviews01'
-import checks from './checks/ch01'
+import checks,{followups} from './checks/ch01'
 import { projectileY, radians } from '../rigs/physics'
-import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, apparatus, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -620,18 +620,22 @@ const falling=book(physics+'3-5-free-fall',gravity,{
       {label:'Velocity at first crossing'})
   }),
   test1: ({b,pick})=>{
-    const v=pick(4,7,8,5), t=b?.3:.2
-    const initial=b?-v:v
+    const delay=b?pick(.25,.15,.35,.20):pick(.20,.30,.15,.25)
+    const speed=b?pick(4.25,.6,2.25,5.5):pick(3,2.2,4,2)
+    const first=-10*delay, second=-speed
+    const relative=b?first-second:second-first
     return calc(
-      b?'Use the released marker’s speed and direction in the test record. What is its signed vertical velocity at the reading time?':
-        `A marker leaves the launcher at +${v} m/s. What is its signed vertical velocity ${t} s later?`,
-      'm/s',initial-10*t,[
-        [initial+10*t,'Check the stated upward axis before adding the gravitational change.','sign'],
-        [-10*t,'This gives the gravitational change since release. Add it to the signed release velocity.','initial-condition']],
-      'Write an initial vertical velocity with its sign.',
-      'Gravity contributes −10t m/s for t in seconds.',
-      `Use v = ${initial} − 10 × ${t} = ${initial-10*t} m/s. Gravity reduces the upward component even during descent.`,
-      {label:'Velocity',...(b?{figure:table(['Release speed','Direction','Reading time'],[[v+' m/s','Down','0.30 s']],'A vertical drop test over a deep shaft.')}:{})})
+      b?'Two markers descend in adjacent shafts. Use the release record to find the signed vertical velocity of A relative to B while both fall.':
+        `Marker A drops from rest. After ${delay.toFixed(2)} s, a launcher in the next shaft sends B downward at ${speed} m/s. While both fall, what is B’s signed vertical velocity relative to A?`,
+      'm/s',relative,[
+        [-relative,'That would be the reading from the other marker. Subtract the observer’s velocity from the observed marker’s velocity.','observer'],
+        [b?speed:-speed,'A has already been falling when B leaves its launcher. Compare the two velocities at the same instant.','stagger'],
+        [b?first:-first,'B receives a downward launch speed. It is already moving when its own flight clock starts.','release-speed']],
+      'Freeze the frame as B leaves the launcher. How fast is A moving then?',
+      'Use upward-positive velocities. After B launches, gravity adds the same change in velocity to each marker.',
+      `At B’s release, A moves at −10 × ${delay.toFixed(2)} = ${fmt(first)} m/s and B at ${second} m/s. ${b?'A relative to B':'B relative to A'} gives ${b?fmt(first):second} − (${b?second:fmt(first)}) = ${fmt(relative)} m/s. Later, both velocities decrease by 10 m/s each second. Their difference stays fixed.`,
+      {revision:2,label:b?'A relative to B':'B relative to A',
+        ...(b?{figure:apparatus('drop',[['A released from rest (s)',0],['B launch time (s)',delay],['B downward launch speed (m/s)',speed]],'Two releases timed on one clock.')}:{})})
   },
   test2: ({b,pick})=>{
     const u=b?pick(9,11,7,5):pick(6,8,10,12), t=u/10
@@ -674,4 +678,4 @@ const falling=book(physics+'3-5-free-fall',gravity,{
     {purpose:'model'}))
 })
 
-export default withChecks({'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter,checks,variations,reviews,followups)

@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/11'
+import {geometric} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/11'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[geometric],
   id: '11',
   title: 'Convergence tests for positive series',
   question:

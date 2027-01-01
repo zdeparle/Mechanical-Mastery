@@ -58,3 +58,20 @@ export default {
       {label:'Prototype / original',min:0})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '05-04-apply':({b})=>{
+    const diameter=b?128:120, divisions=b?720:600, count=b?5:3
+    const degrees=360*count/divisions
+    const distance=Math.PI*diameter*count/divisions
+    return calc(
+      `An indexing wheel has ${divisions} equal divisions per revolution. Under torque its timing mark falls ${count} divisions behind. On the ${diameter} mm diameter rim, what arc length separates the two positions?`,
+      'mm',distance,[
+        [degrees*diameter/2,'The angle is in degrees. A radius multiplied by an angle gives arc length only in radians.','angle'],
+        [distance*2,'The wheel size spans the whole disc. Use half that length as the radius.','radius']],
+      'Each division covers the same fraction of a circumference.',
+      'Multiply π times the diameter by the number of missed divisions divided by the total number.',
+      `The lag is ${count}/${divisions} of a turn, or ${fmt(degrees)}°. The arc covers π × ${diameter} × ${count}/${divisions} ≈ ${fmt(distance)} mm.`,
+      {label:'Arc length',min:0,assumptions:'The wheel is rigid. The marks lie on its circular rim. Elastic shaft twist accounts for the entire discrepancy.'})
+  }
+}

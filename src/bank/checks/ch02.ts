@@ -29,3 +29,20 @@ export default {
       {label:'Maximum distance',min:0,assumptions:'The passenger stays in one place on the belt without slipping. There is enough walkway length. Hold all three interval durations fixed.'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '02-02-exit':({b})=>{
+    const start=b?14:9, elapsed=b?2:5, gain=b?1.5:.65
+    const slope=-start+gain*elapsed
+    return calc(
+      `A pressure gauge initially falls at ${start} kPa/s. Its signed rate then increases uniformly by ${gain} kPa/s each second. Find the signed pressure rate after ${elapsed} s.`,
+      'kPa/s',slope,[
+        [-start,'That is the initial reading on the rate channel. Include the increase accumulated since the start.','initial-condition'],
+        [-slope,'The fall is slowing, but pressure is still decreasing. Keep the sign of the rate.','sign'],
+        [(-start+slope)/2,'That is the mean pressure rate over the interval. The pointer changes speed right up to the requested instant.','local-global']],
+      'Draw a straight line for the rate itself. Where does it cross the vertical axis?',
+      'Start with a negative rate. Add the signed change per second multiplied by elapsed time.',
+      `The rate starts at −${start} kPa/s and rises by ${gain} × ${elapsed} = ${fmt(gain*elapsed)} kPa/s. It reaches ${fmt(slope)} kPa/s. A negative rate can increase while the pressure keeps falling.`,
+      {label:'Final pressure rate',assumptions:'Use a positive rate for increasing pressure. The model holds through the last reading.'})
+  }
+}

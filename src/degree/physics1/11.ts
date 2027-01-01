@@ -1,8 +1,10 @@
-import figures from '../figures/physics1/11'
+import {inward} from '../entry/bridges/physics1'
+import figures,{model} from '../figures/physics1/11'
 import type {Week} from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[inward],
   id:'11', title:'Gravity, orbits and escape',
   question:'A probe flies sideways below circular speed. How close to the surface will it come on the next pass?',
   goals:[

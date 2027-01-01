@@ -2,6 +2,8 @@ import {resume} from '../paper'
 import {reviewPath} from '../recall/record'
 import {entryPath} from '../entry/record'
 import {href} from '../catalog'
+import {papers} from '../papers'
+import {defenseFor} from '../advising/model'
 import type {CourseRecord,WeeklyRecord} from './track'
 
 export const groups={
@@ -61,6 +63,59 @@ export function labStep(row:WeeklyRecord){
   if(!lab.report)return {...start,path:lab.path+'#report',
     reason:lab.title+' · Compare the observations with your prediction in the report.'}
 }
+const latestSet=(book:CourseRecord)=>book.rows.filter(r=>r.set.tried>0)
+  .sort((a,b)=>b.set.at-a.set.at||b.row.id.localeCompare(a.row.id))[0]
+
+/** Checking the short set is a handoff to the week's longer work. This
+ * list is optional and separate from the learner's chosen destination. */
+export function finishWeek(book:CourseRecord,selected?:WeeklyRecord){
+  const r=selected??latestSet(book)
+  if(book.active.length||!r||!r.set.total||r.set.tried<r.set.total)return
+  const {row,formula,report,lab,pair,field,project}=r
+  const items:{action:string,path:string,reason:string}[]=[]
+  if(formula&&(!formula.submitted||formula.editing||!formula.correct)){
+    items.push({action:formula.editing?'Check your expression':formula.submitted?'Rework the formula':'Derive the formula',
+      path:formula.path,reason:formula.title})
+  }
+  if(!report.started||!report.seen||report.unread||report.revisit){
+    const action=!report.started?'Write the take-home assignment':report.revisit?'Revise the assignment':'Check your argument'
+    const reason=!report.started?report.seen?'You opened the review. Close it and reconstruct your own argument.':
+      'Write down your assumptions and show how they lead to your decision.':
+      report.revisit?'Return to the points you flagged and cite the evidence for each change.':
+      'Compare your work with the criteria. Mark each point you can justify.'
+    items.push({action,path:report.path,reason})
+  }
+  if(lab){
+    const pending=labStep(r)
+    if(pending)items.push(pending)
+    else if(lab.questions.tried<lab.questions.total||lab.hasTrial||!lab.report){
+      items.push({action:'Start the investigation',path:lab.path,reason:lab.title})
+    }
+  }
+  if(field&&(!field.compared||!field.decision||!field.repeat)){
+    items.push({action:field.at<0?'Open field notes':'Continue field notes',path:field.path,reason:field.title})
+  }
+  if(pair&&(pair.checked<2||pair.pending)){
+    items.push({action:pair.checked||pair.pending?'Continue the two-part problem':'Try the two-part problem',
+      path:pair.pending?.path??pair.path,reason:pair.title})
+  }
+  for(const link of r.links)if(link.checked<2||link.editing){
+    const i=link.items.findIndex(item=>item.editing||!item.tried)
+    items.push({action:'Connect the two subjects',path:link.path+(i>=0?'#problem-'+(i+1):''),reason:link.row.title})
+  }
+  if(project&&(!project.version||!project.decision||!project.basis||!project.next)){
+    items.push({action:'Record the design decision',path:project.path,
+      reason:'Name the scanner revision, cite the evidence and state what would change your decision.'})
+  }
+  const stage=row.id==='07'?'mid':row.id==='14'?'final':undefined
+  if(stage&&papers.some(p=>p.current&&p.course===row.course&&p.id===stage+'-a')&&
+    !book.finished.some(s=>s.form.startsWith(stage+'-'))){
+    items.push({action:stage==='mid'?'Choose a midterm':'Choose a final',path:href(row.course)+'#exams',
+      reason:'Try one paper when you’re ready. Keep the other form for a fresh attempt after review.'})
+  }
+  return {week:row.id,title:row.title,items,model:defenseFor(row.course,row.id)}
+}
+
 export function nextStep(book:CourseRecord){
   const paper=book.active[0]
   if(paper)return {action:'Resume '+paperName(paper.form),path:resume(paper),
@@ -102,7 +157,7 @@ export function nextStep(book:CourseRecord){
     ...(r.lab?[labStep(r)].filter((e):e is NonNullable<typeof e>=>!!e):[]),
     ...(r.pair?.pending?[{...r.pair.pending,action:'Continue the two-part problem',reason:r.pair.title+' · Reopen the case where you left it.'}]:[])
   ]).sort((a,b)=>b.at-a.at)[0]
-  const latest=book.rows.filter(r=>r.set.tried>0).sort((a,b)=>b.set.at-a.set.at||b.row.id.localeCompare(a.row.id))[0]
+  const latest=latestSet(book)
   if(inProgress&&(!latest||inProgress.at>=latest.set.at)){
     return {action:inProgress.action,reason:inProgress.reason,path:inProgress.path}
   }
@@ -130,6 +185,8 @@ export function nextStep(book:CourseRecord){
   const start=book.rows.find(r=>!r.set.tried)
   if(start)return {action:'Read week '+start.row.id,path:start.path,
     reason:book.set.tried?'Work through the next set of examples. Sketch the system and write the units first.':start.row.question}
+  const remaining=finishWeek(book)
+  if(remaining?.items.length)return remaining.items[0]
   const formula=book.rows.find(r=>r.formula&&!r.formula.submitted)
   if(formula?.formula)return {action:'Derive a formula for week '+formula.row.id,path:formula.formula.path,reason:formula.formula.title}
   const missing=book.rows.find(r=>r.lab&&!r.lab.questions.tried)?.lab

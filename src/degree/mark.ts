@@ -2,6 +2,7 @@ import {quantityParts} from '../bank/units'
 import {drawingLimit,specifiedLimit,exactKey,instruction,readQuantity} from './discrete'
 import {wordEntry,wordHint} from './unitWords'
 import type {Exercise} from './types'
+import {workbookKey} from './workbookKey'
 
 export type Work={
   entry:string, tries:number, help:boolean, reveal:boolean, first:'open'|'met'|'miss'|'guided',
@@ -106,7 +107,7 @@ export function record(work:Work,result:Check,guided=false):Work{
   return {...work,first,tries:work.tries+1,submitted:work.entry}
 }
 
-export const workbookKey=(course:string,week:string,part:string)=>'coursework:'+course+':'+week+':'+part
+export {workbookKey}
 export type WeekEntry={
   course:string,id:string,title:string,question:string,examples:number,onPaper?:string,
   former?:Record<number,string[]>,problems:string[],read:()=>Promise<import('./types').Week>

@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/12'
+import {reciprocal} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/12'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[reciprocal],
   id: '12',
   title: 'Refraction, lenses and imaging',
 

@@ -32,3 +32,19 @@ export default {
         source:'https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/Pumps_OperatingPoint_Reading.pdf#page=22'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '10-04-apply':({b})=>{
+    const target=b?15:12, test=b?10:8, head=b?16:13, loss=b?1.6:2.4
+    const rise=loss*(target/test)**2
+    return calc(
+      `A wash pump delivers ${target} L/min at ${head} m head. An added screen loses ${loss} m in a separate test at ${test} L/min. The pump curve H = S − aQ² can shift vertically with a unchanged. How much must the shutoff head S rise to retain the original flow?`,
+      'm',rise,[
+        [head+rise,'That is the required operating head. The question asks how far to shift the entire curve.','reference'],
+        [loss,'That loss was measured at the screen’s test flow. Evaluate the screen at the required wash flow instead.','constraint']],
+      'First scale the screen loss to the wash flow. It is the only change to the circuit.',
+      'At the same target flow, both pump curves have the same aQ² term. Relate their vertical spacing to the extra loss.',
+      `At ${target} L/min the screen costs ${loss} × (${target}/${test})² = ${fmt(rise)} m. Operating head must reach ${fmt(head+rise)} m. Since a and Q are unchanged, S must increase by ${fmt(rise)} m.`,
+      {label:'Increase in shutoff head',min:0,assumptions:'Steady incompressible flow. The screen loss is proportional to flow squared. The rest of the circuit is unchanged.'})
+  }
+}

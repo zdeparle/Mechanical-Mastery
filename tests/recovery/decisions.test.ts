@@ -4,6 +4,7 @@ import {getItem,grade,scenarioId,setupId,type Form,type Item,type Slot} from '..
 import {assemble,canPreferRecheck} from '../../src/core/sheets'
 import {casebook,direct,relation,recheckPlan,recheckSlots} from '../../src/recovery'
 import {authoredRule,decisionFor,matchingRule,sameError} from '../../src/recovery/decisions'
+import {earlierItem} from '../bank/previous-workshop'
 import {answer,at,record} from './examples'
 
 type Branch=Slot|`${Slot}*`
@@ -46,7 +47,9 @@ const separate:[string,Branch,Branch,string][]=[
 test('all 21 previously overbroad comparisons leave the actual earlier step open',async()=>{
   let n=0
   for(const [skill,source,target,pattern] of separate){
-    const candidate=await pick(skill,target)
+    // The original pressure slope and a local position projection
+    // share a tag but require different initial conditions.
+    const candidate=skill==='02-02'?earlierItem('02-02-transfer'):await pick(skill,target)
     const later=answer(candidate,1,{activity:'repair'})
     const different=answer(candidate,1,{error:pattern})
     for(const m of (await pool(skill,source)).filter(row=>row.seed===0)){

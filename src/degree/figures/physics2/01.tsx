@@ -1,6 +1,36 @@
-import {drawing,label,path,circle,span,axis,arrow,paper,ink,gray,red,inside,type Figures} from '../Ink'
+import {guide,axes,rise} from '../Plane'
+import {wash,green,motion,rect,hatch,hub,drawing,label,path,circle,span,axis,arrow,paper,ink,gray,red,inside,type Figures} from '../Ink'
+
+export const model={edition:'012d4b56762b', ...drawing('Two charges on a pivoted arm',
+  'An insulating arm lies along x. The left end at −a carries −q and the right end at a carries +q. At height h above the central pivot O, a fixed charge +Q lies on the y-axis. Dashed lines mark separations only.',230,<>
+  {axes(210,152,10,397,21,177)}
+  {guide('M89 152L210 49L331 152')}
+  {rect(89,146,242,12,wash,ink,3)}
+  {hub(210,152,12)}
+  {[89,210,331].map((x,i)=><g key={x}>
+    {circle(x,i===1?49:152,13,paper,i===0?green:red,2)}
+    {label(x,(i===1?49:152)+5,i===0?'−':'+',i===0?green:red)}
+  </g>)}
+  {label(70,130,'−q',green)}{label(349,130,'+q',red)}
+  {label(240,43,'+Q',red)}{label(232,19,'y')}{label(398,174,'x')}{label(226,179,'O')}
+  {rise(52,49,152,76,'h')}{guide('M76 49H197')}
+  {span(89,210,207,171,'a')}{span(210,331,207,171,'a')}
+</>)}
 
 export default {
+  assignment:drawing('A field region followed by free flight',
+    'In plan the droplet enters along +x at y = 0. Upward arrows on this drawing denote the uniform field toward +y in the first 0.10 m. The final 0.15 m contains no field. The slot is centered at y = −4 mm. Lateral scale is enlarged.',235,<>
+    {rect(92,43,108,114,wash,gray)}
+    {[107,133,159,185].map(x=><g key={x}>{arrow(x,143,x,56,green,false,1.55)}</g>)}
+    {label(148,31,'12 kV/m',green)}
+    {axis(24,100,385,100)}{circle(47,100,9,paper,red,1.7)}{label(47,105,'−',red)}
+    {arrow(58,100,87,100,motion)}{label(56,78,'5 m/s',motion)}
+    {label(260,70,'free flight')}{label(391,105,'x')}
+    {arrow(21,134,21,80,ink,true,1.3)}{label(21,68,'y')}
+    {hatch(358,26,10,105)}{hatch(358,140,10,30)}{axis(334,135.5,384,135.5)}
+    {label(272,140,'−4 mm')}{label(284,161,'±0.5 mm')}
+    {span(92,200,214,164,'0.10 m')}{span(200,363,214,174,'0.15 m')}
+  </>),
   'example-1':drawing('Two fixed charges and a field point',
     'Two identical +2 nC point charges sit on the x-axis at −3 and +3 cm. The field point P lies on the y-axis 4 cm above their midpoint. Only the position lines are drawn.',267,<>
     {axis(21,208,399,208)}{axis(210,17,210,244)}

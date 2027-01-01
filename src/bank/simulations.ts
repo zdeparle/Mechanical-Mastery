@@ -25,12 +25,25 @@ export function evaluate(name: string, params: number[], controls: number[]) {
       }
     }
     case 'film': {
-      const [power,air,limit,area] = params
+      const [power,air,limit,area,base,fins] = params
       const [h] = controls
       const temperature=air+power*filmR(h,area)
+      const checks=[temperature<=limit+1e-9,h===Math.ceil(power/(area*(limit-air)))]
+      // On the fin tasks, a live thermometer would answer the question
+      // without requiring any estimate of fin performance. Show two bench
+      // capacities instead. Earlier four-parameter records keep their meters.
+      if(base!==undefined&&fins!==undefined){
+        const flux=h*(limit-air)
+        return {
+          meters:[meter('Exposed base at the limit',flux*base,'W'),meter('Ideal fins at the limit',flux*fins,'W')],
+          checks,
+          clues:['The cooler falls short at the specified temperature. Check how much of the ideal fin output to count.',
+            'This setting carries the load. Try reducing the coefficient and check both heat rates again.']
+        }
+      }
       return {
         meters:[meter('Surface',temperature,'°C'),meter('Conductance',h*area,'W/K')],
-        checks:[temperature<=limit+1e-9,h===Math.ceil(power/(area*(limit-air)))],
+        checks,
         clues:['The surface is too hot. Increase the coefficient and compare the new temperature with the limit.','The surface passes. Reduce h to the lowest whole-number setting that still passes.']
       }
     }

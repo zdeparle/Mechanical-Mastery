@@ -6,6 +6,7 @@ import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
 import {validAdjustment,validAssessment,validDecision,validProposalDraft} from '../design/schema.js'
 import {validDesignNote} from '../degree/project/validation.js'
+import {validAssembly} from '../degree/project/assembly/validation.js'
 import {fixedExample,validExample} from '../degree/tutorial/validation.js'
 import {fixedPractice} from '../degree/first-validation.js'
 import {validMargin} from '../degree/books/validMargin.js'
@@ -123,6 +124,7 @@ function validValue(key:string,value:unknown):boolean{
       &&int(v.index,0,n-1)&&bool(v.review)&&list(v.rows,r=>object(r)&&text(r.entry,100)&&text(r.notes,2600)
         &&bool(r.flag)&&confidence(r.confidence),n,n)
   }
+  if(v===null&&key.includes(':design-ax1-'))return validAssembly(key,v)
   if(v===null)return !fixedFormula(key)&&!fixedExample(key)&&!fixedPractice(key)&&!fixedCheck(key)&&!fixedRecall(key)&&!fixedDraft(key)&&!['submit','answer','seen'].includes(type)&&!/^coursework:.*:lab-[a-f0-9]{12}-release[12]$/.test(key)
   switch(type){
     case 'coursework':{

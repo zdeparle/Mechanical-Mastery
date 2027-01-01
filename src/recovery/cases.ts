@@ -78,6 +78,9 @@ export function relation(a:Attempt,to:Item):Relation {
   const same=from.id===to.id
   const signal=a.grade.pattern
   const generic=numericRule(a)
+  // Without a reviewed decision link, matching units or task IDs do
+  // not make different editions comparable.
+  if(same&&(generic||!signal)&&from.revision!==to.revision)return 'related'
   const target=generic?comparableNumeric(from,to,generic):signal
     ?!!matchingRule(a,to)
     :same&&setupId(from)===setupId(to)&&from.kind===to.kind&&(!from.purpose||!to.purpose||from.purpose===to.purpose)

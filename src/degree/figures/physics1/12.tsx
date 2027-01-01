@@ -1,6 +1,31 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,hatch,hub,coil,ink,gray,wash,red,type Figures} from '../Ink'
+import {guide,tx,ty,axes} from '../Plane'
+import {motion,drawing,label,path,rect,circle,span,axis,arrow,hatch,hub,coil,ink,gray,wash,red,type Figures} from '../Ink'
+
+export const model={edition:'88147e4435fe', ...drawing('Two moving ends of a spring and damper',
+  'The left-hand base follows y(t) along a horizontal guide. A spring k and a viscous damper c are connected in parallel between the base and the mass m. Coordinate x denotes the mass position. Both coordinates increase to the right.',208,<>
+  {path('M23 154H394',1.8)}
+  {hatch(62,41,18,113)}{rect(244,54,99,100,wash,ink,4)}
+  {coil(80,78,244,9,11)}{label(162,56,'k')}
+  {path('M80 126H128M186 108H128V143H186M152 126H244',2)}
+  {rect(148,111,7,29,ink,ink)}{label(207,120,'c')}
+  {label(293,110,'m')}
+  {arrow(71,24,144,24,motion)}{label(111,16,'y(t)',motion)}
+  {arrow(293,24,366,24,motion)}{label(328,16,'x(t)',motion)}
+  {axis(71,34,71,40)}{axis(293,34,293,54)}
+  {label(71,176,'base')}{label(293,176,'stage')}
+</>)}
 
 export default {
+  assignment:drawing('Successive positive crests',
+    'Three isolated positive maxima of displacement relative to equilibrium occur at 0.10, 0.50 and 0.90 seconds. Their heights are respectively 12, 6 and 3 mm. No intervening path is drawn.',224,<>
+    {axes(67,173,14,404,47,173)}
+    {label(28,21,'mm')}{label(397,199,'s')}
+    {[[0.1,12],[.5,6],[.9,3]].map(([t,x])=>{const a=67+325*t,b=173-11*x;return <g key={t}>
+      {guide(`M67 ${b}H${a}V173`)}{circle(a,b,4.5,red)}
+      {ty(67,b,String(x))}{tx(a,173,t.toFixed(2))}
+    </g>})}
+    {label(260,50,'free response',red)}
+  </>),
   'example-2':drawing('Equal lengths, different mass distributions',
     'Two separate pendulums are shown at the same small angle for comparison. One has a uniform bar rotating about its upper end. The other has a point bob and an ideal light connection. Both lengths are 0.900 m.',297,<>
     {[0,1].map(i=><g key={i} transform={'translate('+194*i+' 0)'}>

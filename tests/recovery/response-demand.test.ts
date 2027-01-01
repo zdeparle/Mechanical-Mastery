@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {earlierDelivery} from '../bank/previous-workshop'
 import {getItem,grade,setupId,scenarioId,type Item,type Slot} from '../../src/bank'
 import {parseArchive} from '../../src/core/records'
 import {assemble,canPreferRecheck,familiarAnswer} from '../../src/core/sheets'
@@ -52,15 +53,17 @@ async function issue(a:Attempt){
   return {plan,item,pick:picks[0]}
 }
 
-test('all 36 uncovered chapter decisions reach a question that demands the same construction or calculation',async t=>{
+test('all 42 original and revised chapter decisions reach a question that demands the same construction or calculation',async t=>{
   let deliveries=0,pairs=0
   const positions=new Set<string>()
   for(const [skill,source,slot,kind] of branches){
-    const sealed=await pool(skill,source)
+    const current=await pool(skill,source)
+    const sealed=skill==='11-02'?[...current,...current.map(q=>earlierDelivery('11-02-test2',q.form,q.seed))]:current
     const ordinary=await pool(skill,slot)
-    const candidates=ordinary.filter(q=>q.setup==='alternate')
-    assert.equal(candidates.length,16)
     for(const original of sealed)for(const [i,error] of original.errors.entries()){
+      const branch=original.id==='11-02-test2'&&original.revision===2?'workshop':'alternate'
+      const candidates=ordinary.filter(q=>q.setup===branch)
+      assert.equal(candidates.length,branch==='workshop'?8:16)
       positions.add(position(original,i))
       const a=answer(original,0,{error:i})
       const {plan,item,pick}=await issue(a)
@@ -70,7 +73,7 @@ test('all 36 uncovered chapter decisions reach a question that demands the same 
       assert.deepEqual(plan.items[0].recheck,{seed:item.seed,form:item.form})
       assert.equal(item.slot,slot)
       assert.equal(item.kind,kind)
-      assert.equal(item.setup,'alternate')
+      assert.equal(item.setup,branch)
       assert.equal(a.grade.pattern,error.pattern)
       assert.ok(!direct(relation(a,ordinary[0])))
       for(const candidate of candidates){
@@ -88,9 +91,9 @@ test('all 36 uncovered chapter decisions reach a question that demands the same 
       deliveries++
     }
   }
-  assert.equal(deliveries,720)
-  assert.equal(positions.size,36)
-  assert.equal(pairs,11520)
+  assert.equal(deliveries,840)
+  assert.equal(positions.size,42)
+  assert.equal(pairs,12480)
   t.diagnostic(deliveries+' reserved misses delivered a practice problem, '+pairs+' independent error pair checks')
 })
 

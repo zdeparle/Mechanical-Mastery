@@ -1,4 +1,5 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,hatch,ink,gray,wash,motion,inside,type Figures} from '../Ink'
+import {rise} from '../Plane'
+import {paper,red,green,drawing,label,path,rect,circle,span,axis,arrow,hatch,ink,gray,wash,motion,inside,type Figures} from '../Ink'
 
 function filled(){
   return <>
@@ -9,7 +10,33 @@ function filled(){
   </>
 }
 
+export const model={edition:'af81071e2f54', ...drawing('A layered dielectric in section',
+  'Two layers of permittivities p and q cover the same plate area A. A plane parallel to the plates separates them. The gap d is fixed. The dimension marked with a question mark is the thickness of the lower-permittivity material p.',199,<>
+  {hatch(41,39,332,11)}{hatch(41,148,332,11)}
+  {rect(41,50,332,39,wash,gray)}
+  {rect(41,89,332,59,paper,gray)}
+  {path('M41 89H373',2,green)}
+  {label(205,76,'p')}{label(205,124,'q')}
+  {label(201,25,'area A')}
+  {rise(21,50,89,39,'?',5)}{rise(390,50,148,374,'d',7)}
+  {label(205,187,'no free charge at interface',green)}
+</>)}
+
 export default {
+  assignment:drawing('Center plate, displaced toward the plus side',
+    'The moving electrode starts on the centerline with a 200 µm gap to each fixed plate. Its actual position is 40 µm toward the plus electrode on the right. Each of the two measured capacitances has a fixed shunt of 2 pF. The shunts are separate.',229,<>
+    {span(75,205,37,60,'200 µm')}{span(205,335,37,60,'200 µm')}
+    {path('M75 61V178M335 61V178',5)}
+    {axis(205,53,205,177)}
+    {path('M231 61V178',5,red)}
+    {label(52,85,'−')}{label(357,85,'+')}
+    {arrow(205,85,231,85,motion,true,1.5)}
+    {label(263,77,'40 µm',motion)}
+    {path('M75 139H142M158 139H231H274M290 139H335M142 126V152M158 126V152M274 126V152M290 126V152',1.8)}
+    {[75,231,335].map(x=><g key={x}>{circle(x,139,3.5,ink)}</g>)}
+    {label(150,117,'2 pF')}{label(282,117,'2 pF')}
+    {label(205,211,'area 200 mm² per side')}
+  </>),
   'example-2':drawing('The same dielectric in two connections',
     'Both diagrams show a fully filled gap after insertion. The left pair has separate open terminals. The right pair remains connected to an ideal 6 V supply. Each started at 6 V with vacuum in the gap.',228,<>
     {filled()}

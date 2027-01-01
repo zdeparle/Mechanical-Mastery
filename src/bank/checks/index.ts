@@ -3,7 +3,7 @@ import {reviews} from './reviews.js'
 
 // Keep only titles and the link to an earlier task in the synchronous
 // index. Statements, answers and solutions live in the chapter chunks.
-type Origin='diagnostic'|'test1'|'test2'|'exam'
+type Origin='diagnostic'|'test1'|'test2'|'exam'|'transfer'
 type Branch='alternate'|'workshop'
 export type Card=[setup:Branch,source:Origin,title:string,comparison:string,also?:Origin[]]
 export const checkIndex:Record<string,Card>={
@@ -44,8 +44,24 @@ export const checkIndex:Record<string,Card>={
   '12-04-exit':['alternate','test1','Scale the error of a displacement model','A measured result and a prediction each have uncertainty. Compare their separation with the uncertainty of the difference.'],
 }
 
+// A later practice problem for each new assessment decision. The ordinary
+// branch used by an earlier paper stays in circulation with its own title.
+export const followups:Record<string,Card>={
+  // These four also serve learners who answered an earlier transfer.
+  // Keep those narrower questions in ordinary practice only.
+  '02-02-exit':['workshop','transfer','Read the pressure instrument','An earlier pressure rate and an acceleration of the pointer determine a later rate.'],
+  '05-04-apply':['workshop','transfer','Locate a mark on an indexing wheel','An angular discrepancy at the shaft appears as a position error at the rim.'],
+  '07-04-apply':['workshop','transfer','Time the ridges on a milled edge','Use a measured length and the pass speed to reconstruct an oscillation rate.'],
+  '10-04-apply':['workshop','transfer','Adjust the head of a wash pump','The flow target stays fixed after an added restriction. Compare the required pump curves.'],
+  '01-04-debug':['workshop','test1','Read the motion from a moving camera','Two moving objects share a clock. Check which velocities to compare in the camera frame.'],
+  '03-04-apply':['workshop','test2','Reconstruct two thrust intervals','Read a force log and follow the momentum through both commands.'],
+  '04-01-mixed':['workshop','exam','Compare two torque sensor readings','A sensor moves on a loading frame. Compare the effect of each load system at its new location.'],
+  '06-03-debug':['alternate','exam','Audit a beam calculation','Use the dimensions of a replacement beam to check the stress and deflection predictions separately.'],
+  '11-02-exit':['workshop','test2','Calibrate a finned cooler','A test measures the heat carried by the fins. Decide how much cooling a new load will require.'],
+}
+export const followupFor=(id:string)=>Object.hasOwn(followups,id)?followups[id]:undefined
 export function checkFor(id:string){
-  return Object.hasOwn(checkIndex,id)?checkIndex[id]:Object.hasOwn(reviews,id)?reviews[id]:undefined
+  return Object.hasOwn(checkIndex,id)?checkIndex[id]:Object.hasOwn(reviews,id)?reviews[id]:followupFor(id)
 }
 // A new question can exercise the same skill in a different way. An
 // issued question keeps its own title, introduction and solution.
@@ -62,6 +78,8 @@ const earlierPractice:Record<string,Card>={
 }
 export const newPractice=(id:string)=>Object.hasOwn(earlierPractice,id)
 export function checkCard(item:Pick<Item,'id'|'setup'|'revision'>){
+  const later=followupFor(item.id)
+  if(later&&item.setup===later[0])return later
   const card=item.revision===undefined&&newPractice(item.id)?earlierPractice[item.id]:checkFor(item.id)
   return item.setup&&card?.[0]===item.setup?card:undefined
 }

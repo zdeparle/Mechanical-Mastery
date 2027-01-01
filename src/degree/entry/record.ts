@@ -73,7 +73,12 @@ export function studyPlan(title:string,rows:Report[],assignment?:typeof import('
       if(r.helped)lines.push('Hint opened')
     }
     lines.push(advice)
-    if(first)lines.push('Review · '+entry.repair.title+' · '+entry.repair.url)
+    if(first){
+      for(const item of entry.repair.preparation??[]){
+        if(item.opening)lines.push('Warm-up · '+item.title+' · '+item.opening.path)
+      }
+      lines.push((entry.repair.related??'Review · '+entry.repair.title)+' · '+entry.repair.url)
+    }
     const reading=first&&assignment?.(entry.repair.url)
     if(reading)lines.push(reading.week,reading.text+' · '+reading.pdf,reading.href)
     lines.push('')

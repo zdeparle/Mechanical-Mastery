@@ -1,4 +1,5 @@
 // Keep this file usable by both the account transport and the local vault.
+import {validAssembly} from './assembly/validation.js'
 type Dict=Record<string,unknown>
 function strings(v:unknown,limits:Record<string,number>):v is Record<string,string>{
   if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==Object.keys(limits).length)return false
@@ -8,6 +9,7 @@ function strings(v:unknown,limits:Record<string,number>):v is Record<string,stri
   })
 }
 export function validDesignNote(key:string,v:unknown){
+  if(key.includes(':design-ax1-'))return validAssembly(key,v)
   if(/^coursework:capstone[12]:(?:0[1-9]|1[0-4]):design-log$/.test(key)){
     return strings(v,{version:80,decision:2200,basis:2500,next:1500,tags:7})&&/^[01]{7}$/.test(v.tags)
   }

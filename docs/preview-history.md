@@ -310,3 +310,9 @@ The public-content check on that preview covered 1,122 responses and 32,684,786 
 [Commit a9e1d6d1](https://github.com/zdeparle/Mechanical-Mastery/commit/a9e1d6d1e3fbd8fa81520bd4ecb0e8376440b8bb) brought paired worked drawings to each of the 48 lessons. The protected preview served 1,122 public responses totaling 33,542,272 bytes. All 49 cover files matched. Eight worked drawings were checked at desktop and phone widths. A guest completed the first repair. An account resumed an interrupted test on another browser and was removed afterward.
 
 The clean build passed 2,666 tests and 556 Python checks. [The GitHub run](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53056654507) reported 993 passes, 97 skips and two failures. The lab check counted each visual line as another equation. The phone menu closed before keyboard focus reached its first link in WebKit. The next changes check the complete mathematical source once per rig and handle the first Tab in an open drawer.
+
+### Force diagrams and workshop readings · 1 January 2027, 00:27 UTC
+
+[Commit b511d31c](https://github.com/zdeparle/Mechanical-Mastery/commit/b511d31cd05118b73d901b5bdcd682a374e04af4) updated the course exercises, force diagrams and five lab readings. The protected branch served 1,122 responses totaling 33,545,118 bytes. The signed-in walkthrough passed after aligning its annual cost comparison with the revised exercise.
+
+The local build passed 2,689 tests and 562 calculation checks. [GitHub verification](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/53062025502) passed, with 1,031 browser checks and 97 skips. The new lab check reads a complete expression even when it wraps onto two lines.

@@ -1,6 +1,30 @@
-import {drawing,label,path,circle,span,axis,paper,ink,gray,wash,inside,type Figures} from '../Ink'
+import {red,rect,arrow,hatch,coil,drawing,label,path,circle,span,axis,paper,ink,gray,wash,inside,type Figures} from '../Ink'
+
+export const model={edition:'29ae3e5d919e', ...drawing('A narrowing resistive trace',
+  'The trace runs from the inlet at u = 0 to the outlet at u = 1. Its cross-sectional area decreases and its resistivity rises along the length L. Terminals maintain a fixed voltage magnitude v. The silhouette represents taper schematically.',198,<>
+  {path('M55 61Q176 89 362 92V114Q176 117 55 145Z',2,ink,wash)}
+  {rect(42,54,13,98,wash,ink,2)}{rect(362,82,13,42,wash,ink,2)}
+  {axis(23,103,396,103)}{path('M48 54V30H159M368 82V30H257',1.5)}
+  {circle(159,30,3)}{circle(257,30,3)}
+  {label(209,35,'v')}{label(85,92,'A')}
+  {label(93,126,'u = 0')}{label(309,79,'u = 1')}
+  {span(55,362,178,153,'L')}
+</>)}
 
 export default {
+  assignment:drawing('A resistive element in a fixed bath',
+    'A current source sets one of two test currents through the sensing element. The voltage is read across the element. A separate thermal path of 1000 K/W links its temperature to the bath. The electrical and thermal connections are distinct.',208,<>
+    {path('M47 74V41H186V59M47 114V149H186V131',1.8)}
+    {circle(47,94,20)}{arrow(47,105,47,83,ink,false,1.4)}
+    <g transform="translate(186 95) rotate(90)">{coil(-36,0,36,4,8)}</g>
+    {label(116,25,'0.50 or 1.00 mA')}
+    {label(137,100,'R(T)')}{label(201,55,'+')}{label(201,147,'−')}
+    {path('M201 95H323',1.7,red,'none','6 4')}
+    {label(260,83,'1000 K/W',red)}
+    {hatch(324,39,22,116)}
+    {path('M347 97H365',1.2)}{label(387,102,'bath')}
+    {label(119,188,'electrical loop')}{label(296,188,'thermal path',red)}
+  </>),
   'example-1':drawing('The signed current record',
     'The plot starts at zero and rises linearly to +6 mA at 2 ms. It holds to 5 ms, when it jumps to −2 mA. That value continues through 9 ms. The horizontal axis is zero current.',252,<>
     {path('M69 21V208M69 152H391',1.6)}

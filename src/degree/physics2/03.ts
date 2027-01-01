@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/03'
+import {gradient} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/03'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[gradient],
   id: '03',
   title: 'Electric potential, work and field gradients',
 

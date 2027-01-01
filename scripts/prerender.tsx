@@ -1,4 +1,6 @@
 import {buildOffline} from './offline'
+import {AssemblyReading} from './assembly-reading'
+import {assemblyPath,assemblyTitle} from '../src/degree/project/brief'
 import {volumeFor} from '../src/degree/books/volumes'
 import {readiness} from '../src/degree/readiness'
 import {entryPath} from '../src/degree/entry/record'
@@ -134,7 +136,11 @@ for(const s of skills){
   </>)
 }
 await page('/courses/recall','Practice from memory','Plan a short review session after working through a lesson.',<RecallReading/>)
-await page('/courses/senior-design','Senior design notebook','Follow the archive scanner across two terms, from the project charter to the final defense.',<DesignReading/>)
+await page('/courses/senior-design','Senior design notebook','Follow the archive scanner across two terms, from the project charter to the final defense.',<>
+  <a href={assemblyPath}>Drive study · {assemblyTitle}</a>
+  <DesignReading/>
+</>)
+await page(assemblyPath,assemblyTitle,'Choose a shaft, pulley and bearing pair for a scanner. Check the design at two loads and test a prediction against an independent mark.',<AssemblyReading/>)
 await page('/courses','Undergraduate coursework','Start with Calculus II and Physics I. Explore the eight-term engineering sequence.',<CatalogReading/>)
 for(const course of courses){
   const rows=weeks.filter(w=>w.course===course.id)

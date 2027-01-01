@@ -1,9 +1,40 @@
-import {drawing,green,ink,circle,label,path,type Figures} from '../Ink'
+import {wash,red,gray,axis,span,drawing,green,ink,circle,label,path,type Figures} from '../Ink'
 import {trace,guide,tx,ty,axes,rise} from '../Plane'
 
 const reciprocal=(u:number)=>[56+310*u,199-140/(1+u)] as const
 const asymptote=(u:number)=>[54+151*(2-u*u),202-38/u] as const
+export const model={edition:'2fc1f2a1b965', ...drawing('The last reading and the unobserved tail',
+  'The sample window runs from zero to T. Five panels illustrate the spacing, with vertical error bars at both ends of each panel. Beyond T the two dashed curves mark positive and negative speed bounds, not a measured path.',226,<>
+  {axes(47,124,13,403,29,186)}
+  {label(27,26,'V')}{label(400,146,'t')}
+  {path('M47 87L89 47L131 65L173 118L215 150L257 105',2.1,green)}
+  {[87,47,65,118,150,105].map((y,i)=><g key={i} transform={`translate(${47+i*42} ${y})`}>
+    {path('M0 -10V10M-4 -10H4M-4 10H4',1.3,ink)}
+    {circle(0,0,3,ink)}
+  </g>)}
+  {guide('M257 17V186')}
+  {[1,-1].map(s=><g key={s}>{path(trace(x=>[x,124+s*84*(210/(x-47))**4],257,394),1.8,red,'none','6 4')}</g>)}
+  {label(326,45,'tail bound',red)}{path('M323 51L295 79',1.1,red)}
+  {label(47,148,'0')}{label(246,147,'T')}{label(132,35,'±d')}
+  {span(47,257,211,168,'recorded window')}
+</>)}
+
 export default {
+  assignment:drawing('Power inside and beyond the sample window',
+    'The exponential power trace starts at 10 W and decays continuously. A vertical cut separates equally spaced retained readings from the dashed continuation. The sketch shows the sampling pattern only. Choose the cutoff and panel count.',218,<>
+    {axes(64,165,13,401,45,180)}
+    {label(26,22,'P (W)')}{ty(64,42,'10')}{label(392,190,'t (s)')}
+    {path(trace(t=>[64+49*t,165-123*Math.exp(-t/2)],0,4)+'V165H64Z',1,gray,wash)}
+    {path(trace(t=>[64+49*t,165-123*Math.exp(-t/2)],0,4),2.3,green)}
+    {path(trace(t=>[64+49*t,165-123*Math.exp(-t/2)],4,6.6),2,red,'none','6 4')}
+    {Array.from({length:9},(_,i)=><g key={i}>
+      {i>0&&guide('M'+(64+24.5*i)+' 165V'+(165-123*Math.exp(-i/4)))}
+      {circle(64+24.5*i,165-123*Math.exp(-i/4),3,ink)}
+    </g>)}
+    {axis(260,38,260,170)}
+    {label(260,28,'cutoff?')}{label(327,108,'tail',red)}{path('M327 114V137L312 151',1,red)}
+    {span(64,260,201,169,'equal spacing')}
+  </>),
   'example-1':drawing('A singular endpoint',
     'The dimensionless function rises without bound as x approaches two from the left. The vertical broken line at two is excluded. A finite plot shows only part of the rise.',241,<>
       {axes(54,202,18,398)}

@@ -53,7 +53,7 @@ const expected:Record<string,string|RegExp>={
   '03-02':'4 m/s²',                          // 32–24–40 N with a 10 kg slide
   '03-03':/^Interval C$/,                    // +120 J, +160 J, −200 J
   '03-04':/^The two outgoing momenta still sum to zero/,
-  '04-01':/^The second force is twice/,
+  '04-01':/^Couple moment stays the same\. Force moment stays the same\.$/,
   '04-02':/^Right support, 360 N/,
   '04-03':/^Member stiffnesses and compatible/,
   '04-04':'480 mm',                          // 192 N·m / 800 N is half the base width

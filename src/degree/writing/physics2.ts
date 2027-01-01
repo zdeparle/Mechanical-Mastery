@@ -59,7 +59,7 @@ export default [
     criteria: [
       'The unloaded divider gives 2 V. With the source shorted, 60 and 40 kΩ in parallel give 24 kΩ at the output.',
       'The meter lowers the final value to 5/3 V. Its capacitor sees 20 kΩ, so τ = 0.20 ms and v(0.50 ms) ≈ 1.530 V.',
-      'The loaded response settles to 1% in 0.921 ms. It never reaches 1.98 V. A 2.376 MΩ meter just meets 1% DC loading, leaving no finite-time allowance.',
+      'The meter settles within 1% of its loaded final voltage in 0.921 ms. It never reaches 1.98 V. A 2.376 MΩ meter just meets 1% DC loading, leaving no finite-time allowance.',
     ],
     excerpt: 'I waited five time constants and reported a reading within 1% of 2 V.',
     diagnosis: 'The exponential transient decays toward the loaded equilibrium. Even complete settling leaves about 16.7% error against 2 V.',

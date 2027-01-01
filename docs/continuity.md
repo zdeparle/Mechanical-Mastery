@@ -240,3 +240,11 @@ If you see **Check browser storage**, keep the tab open and export your work. Fr
 The account limits remain 35,000 records, 24 MiB uncompressed and 4 MiB compressed. New study writes leave 8 KiB free at each byte limit for session changes and account recovery. Accounts already within that margin can reduce their size. On a very full older account, a new sign-in may close the oldest session to preserve the original records. Sign in again there if needed. If a sync reaches the limit, keep an export of work from the device with the latest changes.
 
 The [recovery checks](../tests/browser/storage-recovery.spec.ts) restore downloaded files on a fresh guest profile, reload and compare every revision. [Server tests](../tests/account/capacity.test.ts) also keep earlier sessions and account recovery in view when a valid older record leaves almost no free space. These tests use generated data.
+
+## Opening a saved answer during an update
+
+An update installs only after the complete public shell passes the [worker checks](../scripts/service-worker.js). A redirected file, a sign-in document, an unexpected media type or an integrity failure leaves the working version in place. The new worker can read a previous release’s assets for an open tab. It keeps a single copy of shared files and carries forward optional readings. Account requests and video ranges bypass this cache.
+
+If a new course bundle has yet to arrive when a connection drops, the recovery view can show an existing assignment as read-only text. Reconnect and reopen the week to edit it. Browser eviction or an unvisited lesson can leave a file unavailable. Keep an export for longer interruptions. The [browser tests](../tests/browser/offline-assignment.spec.ts) cover the written work separately from film playback.
+
+The revised Calculus II week 12 bound and Physics II week 6 settling instructions include a note for returning writers. Only the two named ungraded guides use this compatibility rule. It preserves the submitted wording and the comparison copy. The scanner study saves the part number, load case, use of help and first calculations separately. A later note cannot alter the recorded attempt.

@@ -207,7 +207,7 @@ test('a generic numerical sign or scale slip can be rechecked on another instanc
     const [other,matched]=casebook(record([a,b,c]))
     assert.equal(other.status,'open')
     assert.equal(matched.success?.id,c.id)
-    const pressure=answer(await getItem('02-02','transfer'),0,{answer:'-5600'})
+    const pressure=answer(await getItem('02-02','transfer'),0,{answer:'1600'})
     assert.equal(pressure.grade.pattern,'scale')
     assert.equal(relation(pressure,await getItem('02-02','transfer',1)),'related')
     assert.equal(relation(pressure,await getItem('02-02','transfer',2)),'task')

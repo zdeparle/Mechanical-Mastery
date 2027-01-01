@@ -31,3 +31,20 @@ export default {
       {label:'Elapsed time',min:0})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '01-04-debug':({b})=>{
+    const speed=b?4.1:2.1, delay=b?.2:.35
+    const camera=speed-9.8*delay
+    return calc(
+      `A camera launches upward at ${speed} m/s. After ${delay} s a target drops from rest in a parallel shaft. A technician subtracts the two launch velocities. What signed vertical velocity of the target should the camera record at the instant of the drop?`,
+      'm/s',-camera,[
+        [camera,'This is the velocity of the camera relative to the target. Put the camera velocity second in the subtraction.','observer'],
+        [-speed,'The camera has been in flight since its own launch. Compare velocities at the time of the drop.','stagger'],
+        [9.8*delay,'The camera already had an upward velocity when it started its flight. Keep that contribution.','release-speed']],
+      'Consider a frame taken just as the target starts moving. Which device has been accelerating?',
+      'The camera velocity relative to the shaft is its launch velocity minus 9.8 times its flight time in seconds.',
+      `At the drop, the camera moves at ${speed} − 9.8 × ${delay} = ${fmt(camera)} m/s. The target’s velocity relative to the camera is 0 − (${fmt(camera)}) = ${fmt(-camera)} m/s. The launch speeds describe different instants.`,
+      {label:'Target relative to camera',assumptions:'Up is positive. Both launches are specified in the ground frame. The camera is in free flight, with g = 9.8 m/s² downward and no drag.'})
+  }
+}

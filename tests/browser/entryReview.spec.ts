@@ -78,8 +78,10 @@ test('a converted cooling setting drives both the slider and the two physical re
     await field.fill('0.880550918412 '+unit)
     await field.press('Tab')
     await expect(p.getByRole('slider',{name:'Coefficient'})).toHaveValue('5')
-    await expect(meter.getByText('54 °C',{exact:true})).toBeVisible()
-    await expect(meter.getByText('0.5 W/K',{exact:true})).toBeVisible()
+    // At 5 W/(m²·K) and 25 K, 0.04 m² and 0.10 m² give the two unweighted capacities.
+    await expect(meter.locator('dt')).toHaveText(['Exposed base at the limit','Ideal fins at the limit'])
+    await expect(meter.locator('dd')).toHaveText(['5 W','12.5 W'])
+    for(const reading of ['5 W','12.5 W'])await expect(meter.getByText(reading,{exact:true})).toBeVisible()
     await expect(p.locator('main')).not.toContainText(/equilibrium temperature|Worked answer|Incorrect|Partly correct/i)
   }
   await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)

@@ -112,7 +112,7 @@ export function Paper({a}:{a:Activity}){
     </section>
     <section>
       <h2>Defend the decision</h2>
-      <p>{a.check}</p><p>{defensePrompt}</p>
+      <p>{a.course==='physics1'&&<strong>After comparing the rows. </strong>}{a.check}</p><p>{defensePrompt}</p>
       <div className="study-print-lines">{Array.from({length:5},(_,i)=><i key={i}/>)}</div>
     </section>
     <section>

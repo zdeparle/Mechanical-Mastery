@@ -17,6 +17,16 @@ const heart=polar(141,150,30,a=>3*(1+cos(a)))
 const spiral=polar(158,213,56,a=>2*a)
 const outer=polar(278,211,4.55,a=>20+10*a)
 const inner=polar(278,211,4.55,()=>12)
+export const model={edition:'d9e39ac0966e', ...drawing('Distances measured from the right focus',
+  'An ellipse has its major axis horizontal. The right focus is the origin O. The two horizontal rays to the vertices have lengths b to the left and a to the right. The associated directrix x = d lies beyond the right vertex.',244,<>
+  <ellipse cx="155" cy="112" rx="120" ry="96" fill={wash} stroke={ink} strokeWidth="1.8"/>
+  {axis(16,112,401,112)}{axis(227,18,227,217)}
+  {path('M355 12V217',2.1,green)}{label(355,39,'x = d',green)}
+  {arrow(227,112,35,112,red)}{arrow(227,112,275,112,red)}
+  {circle(227,112,4,ink)}{label(226,135,'O')}{label(132,102,'b',red)}{label(250,102,'a',red)}
+  {label(395,100,'x')}{label(356,235,'directrix',green)}
+</>)}
+
 export default {
   'example-1':drawing('A single petal of the rose',
     'Three equal petals meet at the origin. The highlighted petal is centered on the positive x-axis. Its tip has radius 2.',305,<>

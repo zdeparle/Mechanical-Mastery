@@ -24,7 +24,7 @@ function compatibleVersions(a:Attempt['item'],b:Attempt['item']){
   // A new sheet can ask for an exact limit where the earlier sheet
   // awarded a point within a tolerance. Both marks stand. They cannot
   // measure a change in performance against a single grading rule.
-  if(a.grid!==b.grid)return false
+  if(a.revision!==b.revision||a.grid!==b.grid)return false
   if(a.kind==='number'&&b.kind==='number'&&a.field.boundary!==b.field.boundary)return false
   if(a.kind==='vector'&&b.kind==='vector'&&a.fields.some((f,i)=>f.boundary!==b.fields[i]?.boundary))return false
   if(a.version===b.version)return true

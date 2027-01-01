@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/08'
+import {parameter} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/08'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[parameter],
   id: '08',
   title: 'Parametric curves and motion',
   question:

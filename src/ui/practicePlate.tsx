@@ -1,3 +1,4 @@
+import {assessmentPlate} from './assessmentPlates'
 import type {Figure} from '../bank'
 import {drawing,rect,circle,arrow,axis,label,path,span,hub,hatch,coil,ink,paper,wash,gray,green,red,inside,motion,type Drawing} from '../degree/figures/Ink'
 
@@ -14,6 +15,8 @@ export function practicePlate(f:Table):Drawing|undefined{
   const n=values.length,desc=f.alt
   const [a,b,c,d,e,g,h]=values
   switch(f.apparatus){
+    case 'drop':case 'datum':case 'drum':case 'ripple':case 'radiator':
+      return assessmentPlate(f,values)
     case 'platform':{
       if(n!==4)return
       const table=<>

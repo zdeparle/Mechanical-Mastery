@@ -1,4 +1,4 @@
-import {calc,fmt} from '../author'
+import {calc,fmt,table,vector} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -43,3 +43,22 @@ export default {
       {label:'Centroid height',source:'https://engineeringstatics.org/Chapter_07.html'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '06-03-debug':({b})=>{
+    const stress=b?18:30, sag=b?.45:.6
+    const c=b?18:10, next=b?12:15, I=b?48000:12000, replacement=b?24000:36000
+    const change=I/replacement, surface=change*next/c
+    return vector(
+      `A beam worksheet reports peak stress ${stress} MPa and center sag ${sag} mm for section A. Its author uses one common scale factor for both predictions when switching to section B. Enter the corrected values for B.`,
+      [['Peak stress','MPa',stress*surface,{min:0}],['Center sag','mm',sag*change,{min:0}]],[
+        [[stress*change,sag*change],'Sag fits. The outer surface moves relative to the neutral axis. Include the ratio of the two outer distances in the stress.','section-stress'],
+        [[stress*surface,sag*surface],'Stress fits. The distance from the neutral axis enters outer stress. Sag depends on the flexural rigidity EI.','section-sag'],
+        [[stress*change,sag*surface],'The scaling factors have traded places. Separate the outer surface reading from the beam’s curvature.','section-pair']],
+      'The bending moment diagram stays the same. Which reading also depends on the distance to the outer fiber?',
+      'Stress scales as c/I. Sag scales as 1/I here because load, span, supports and E are unchanged.',
+      `The sag ratio is ${I}/${replacement} ≈ ${fmt(change)}, giving ${fmt(sag*change)} mm. The stress ratio includes the distance ratio ${next}/${c}, so the new stress is ${stress} × (${next}/${c}) × (${I}/${replacement}) = ${fmt(stress*surface)} MPa.`,
+      {assumptions:'Same simply supported span, center load and modulus. Neglect shear and self-weight. Use small elastic bending with I about the bending axis and c the greatest distance from that axis.',
+        figure:table(['Section','I (mm⁴)','c (mm)'],[['A',I,c],['B',replacement,next]],'Section properties from the beam drawings.')})
+  }
+}

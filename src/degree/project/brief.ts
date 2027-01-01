@@ -1,4 +1,6 @@
 export const scanner='/courses/senior-design'
+export const assemblyPath=scanner+'/drive'
+export const assemblyTitle='The pulley beyond the bearing'
 export const isDesign=(course:string)=>course==='capstone1'||course==='capstone2'
 export type RequirementId='R1'|'R2'|'R3'|'R4'|'R5'|'R6'|'R7'
 export type Build='D1'|'B1'|'B2'|'B3'|'own'

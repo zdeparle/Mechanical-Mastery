@@ -1,10 +1,11 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations07'
 import reviews from './checks/reviews07'
-import checks from './checks/ch07'
+import checks,{followups} from './checks/ch07'
 
+import { splitStep } from './relations'
 import { angular } from '../rigs/physics'
-import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, diagnosticPair, laterRecord, practiceRetake, apparatus, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -612,15 +613,22 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
   },
   transfer:twoApplications(({pick})=>{
     const v=pick(100,120,150), pitch=pick(2,3,2.5)
-    return calc(
-      `A print head travels at ${v} mm/s after a corner. Under raking light, successive raised ripple crests are ${pitch} mm apart along the travel. Estimate the oscillation frequency recorded by the plastic.`,
-      'Hz',v/pitch,[
-        [pitch/v,'This is the time between crests. Convert that period to cycles per second.','inversion'],
-        [v/(2*pitch),'The measurement already spans crest to crest, one complete cycle.','half-cycle']],
-      'The printer turns a time history into a spatial trace as the head travels.',
-      'Divide the crest spacing by the travel speed to get the time between crests.',
-      `One crest repeats every ${fmt(pitch/v)} s. The recorded oscillation frequency is ${v}/${pitch} = ${fmt(v/pitch)} Hz. A separate test would be needed to locate the forced-response peak.`,
-      {label:'Ripple frequency',min:0,assumptions:'Constant commanded speed along the straight segment. One small lateral vibration cycle produces one ripple, with no unrelated extrusion periodicity.'})
+    const first=pick(.32,.25,.36), last=pick(.04,.09,.16), cycles=pick(3,2,3)
+    const {delay,residual,initial}=splitStep(v,pitch,first,last,cycles)
+    const ms=1000*delay
+    return vector(
+      `A printer leaves fading ridges after a corner. Use the test print to split the next corner command into two positive steps that cancel this vibration. Find the shortest delay and the fraction of the command to send first.`,
+      [['Delay','ms',ms,{min:0}],['First fraction','',initial,{min:0,max:1}]],[
+        [[2*ms,initial],'That interval brings the free swing back to the same phase. The two steps must excite opposite phases.','step-phase'],
+        [[ms,.5],'The two steps would be equal with no decay. Compare the first swing remaining at the delay with the response to the second step.','step-decay'],
+        [[ms,1-initial],'That is the smaller, delayed fraction. The first swing loses amplitude before the second step arrives.','step-order'],
+        [[ms,1/(1+last/first)],'That uses the decay over the entire print record. Count the half cycles between the measured crests.','step-interval']],
+      'One crest spacing represents a full damped period. How much does the amplitude fall in half a period?',
+      `There are ${2*cycles} half cycles between the measured crests. If a is the fraction left after one half cycle and u is sent first, cancellation requires au = 1 − u.`,
+      `One period is ${pitch}/${v} s. The first opposite phase occurs ${fmt(ms)} ms after the first step. The fraction left is a = (${last}/${first})^(1/${2*cycles}) ≈ ${fmt(residual)}. Set au = 1 − u to get u = 1/(1 + a) ≈ ${fmt(initial)}. Send the remaining ${fmt(1-initial)} after the delay.`,
+      {revision:2,seconds:150,
+        assumptions:'One linear, viscously damped mode rings freely. Crest height above the mean is proportional to the amplitude. Travel speed is constant. The steps add to the original command and excite the same mode in proportion to their size.',
+        figure:apparatus('ripple',[['Speed (mm/s)',v],['Crest spacing (mm)',pitch],['First crest height (mm)',first],['Complete cycles between readings',cycles],['Last crest height (mm)',last]],'A surface profile measured along the print path after a corner.')})
   }, ({pick})=>{
     const stat=pick(.4,.6,.45), peak=pick(2,1.5,1.25), z=stat/(2*peak)
     return calc(
@@ -689,4 +697,4 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
   }
 })
 
-export default withChecks({'07-01':spin,'07-02':rotation,'07-03':natural,'07-04':decay} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'07-01':spin,'07-02':rotation,'07-03':natural,'07-04':decay} satisfies Chapter,checks,variations,reviews,followups)

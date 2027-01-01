@@ -25,7 +25,7 @@ const chapters:Record<string,()=>Promise<{default:Guide[]}>>={
 /** The selector cannot consult the graded answer, solution, error clue, test
  * prompt or answer key. The broad topic can use the item family when no signal fits. */
 export type Signal={
-  item:Pick<Attempt['item'],'skill'>&Partial<Pick<Attempt['item'],'slot'|'setup'>>
+  item:Pick<Attempt['item'],'skill'>&Partial<Pick<Attempt['item'],'slot'|'setup'|'revision'>>
   grade:Pick<Attempt['grade'],'status'|'correct'|'pattern'>
 }
 export const eligible=({grade}:Signal)=>!grade.correct&&(grade.status==='incorrect'||grade.status==='partial')

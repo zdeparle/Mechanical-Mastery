@@ -1,8 +1,19 @@
 import {drawing,axis,green,motion,ink,wash,gray,red,circle,arrow,label,hatch,path,type Figures} from '../Ink'
-import {trace,tx,ty,axes} from '../Plane'
+import {guide,trace,tx,ty,axes} from '../Plane'
 
 const loop=(u:number)=>[156+72*(u*u-1),156-22*(u*u*u-u)] as const
 const roll=(u:number)=>[66+45*(u-Math.sin(u)),169-45*(1-Math.cos(u))] as const
+export const model={edition:'b07b82bf41e9', ...drawing('Two vectors at the same instant',
+  'Each panel uses x right and y up. The velocity points right and down with components v and −u. The acceleration points left and up with components −a and b. The two panels use separate scales.',221,<>
+  {axes(48,62,19,185,21,178)}{axes(361,150,19,401,229,181)}
+  {label(185,47,'x')}{label(31,26,'y')}{label(400,174,'x')}{label(381,26,'y')}
+  {guide('M48 62H161V151H48M361 150H249V52H361')}
+  {arrow(48,62,161,151,red)}{arrow(361,150,249,52,green)}
+  {circle(48,62,3,ink)}{circle(361,150,3,ink)}
+  {label(104,52,'v')}{label(30,112,'−u')}{label(305,172,'−a')}{label(381,108,'b')}
+  {label(111,202,'velocity',red)}{label(305,202,'acceleration',green)}
+</>)}
+
 export default {
   'example-1':drawing('A plotting path that crosses itself',
     'The curve passes through the origin twice. It has a small loop to the left and two branches to the right. The horizontal and vertical axis scales differ.',308,<>

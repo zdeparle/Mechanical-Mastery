@@ -45,6 +45,11 @@
   .formula-work{margin-inline:-.45rem;padding:.85rem}
 }
 @media print{
+  .model-print:has(.engineering-plate) .model-givens{margin:5pt 0}
+  .model-print:has(.engineering-plate) .model-givens>div{padding:2pt 0}
+  .model-print:has(.engineering-plate) .model-givens dd{line-height:1.35}
+  .model-print:has(.engineering-plate) .study-print-lines i{height:16pt}
+  .model-print .engineering-plate .plate-paper svg{max-width:255pt}
   .model-print .model-math{gap:0}
   .model-print .model-math .equation{font-size:11pt;padding:1pt 0;margin:0;break-inside:avoid}
   .model-print .model-math .katex-display{margin:3pt auto}

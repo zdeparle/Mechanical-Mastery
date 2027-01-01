@@ -10,6 +10,8 @@ import {Loader,Tag,Action} from './ui/base'
 import {Home} from './views/Home'
 import {useAccount} from './account/client'
 import {volumeFor} from './degree/books/volumes'
+import {findCourse,href} from './degree/catalog'
+import {workbookKey} from './degree/workbookKey'
 const Courses=lazy(()=>import('./degree/Courses').then(m=>({default:m.Courses})))
 const Daily=lazy(()=>import('./views/Daily').then(m=>({default:m.Daily})))
 const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
@@ -35,6 +37,30 @@ const Status=lazy(()=>import('./views/Status').then(m=>({default:m.Status})))
 const Projects=lazy(()=>import('./projects').then(m=>({default:m.Projects})))
 const Companion=lazy(()=>import('./views/Companion').then(m=>({default:m.Companion})))
 const Account=lazy(()=>import('./account/Panel').then(m=>({default:m.Account})))
+function InterruptedPage(){
+  const {id,mode,path,query,hash}=useRoute()
+  const db=useVault()
+  // A changed page bundle may be unavailable offline. Keep the current
+  // reader authoritative. Only the learner's own writing for this exact
+  // week may be shown here, never a paper, mark or earlier solution.
+  const course=path===href(id,mode)&&/^(0[1-9]|1[0-4])$/.test(mode)&&!query.size&&(!hash||hash==='#assignment')?findCourse(id):undefined
+  const notes=course&&db.get<string>(workbookKey(course.id,mode,'notes'))
+  return <div className="page narrow stack">
+    <Tag>Page interrupted</Tag><h1>That page didn’t open.</h1>
+    <p>A course update or an interrupted connection may have left a file unavailable. Reconnect and reload to open the current page.</p>
+    {course&&typeof notes==='string'&&notes.trim()&&<details className="sheet">
+      <summary>Read my saved assignment</summary>
+      <label className="field">{course.title} · Week {mode}
+        <textarea readOnly rows={7} value={notes}/>
+      </label>
+      <p>You can copy this text. Reopen the assignment to keep writing.</p>
+    </details>}
+    <div className="actions">
+      <button className="primary" onClick={()=>location.reload()}>Reload</button>
+      <Link href="/settings#data">Export my work</Link><Link href="/">Go home</Link>
+    </div>
+  </div>
+}
 class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   state={error:false}
   static getDerivedStateFromError(){return {error:true}}
@@ -42,7 +68,7 @@ class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
     // Never transmit answers, URL parameters or account identifiers.
     if(import.meta.env.DEV)console.warn('Page unavailable',error.name)
   }
-  render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
+  render(){return this.state.error?<InterruptedPage/>:this.props.children}
 }
 const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',courses:'Undergraduate coursework',learn:'Lessons',math:'Math refreshers',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',tools:'Engineering tools',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
 export function Missing(){

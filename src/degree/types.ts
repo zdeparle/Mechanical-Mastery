@@ -1,6 +1,6 @@
 /** Course content is versioned separately from workshop skill IDs.
  * Prose is plain text. Display equations contain trusted, authored TeX. */
-import type {Figures} from './figures/Ink'
+import type {Drawing,Figures} from './figures/Ink'
 import type {Passage} from './books/editions'
 import type {ReportingContext} from '../bank/units'
 export type Program={source:string,output:string,explain:string}
@@ -19,7 +19,16 @@ export type Exercise={
   | {kind:'choice',options:{text:string,feedback:string}[],correct:number}
 )
 export type PaperCheck={after:string,title:string,ask:string,steps:Step[],verify:string}
+export type Preparation={
+  title:string
+  example:Step[]
+  practice:Extract<Exercise,{kind:'number'}>
+  figure?:Drawing
+  opening?:{course:string,slug:string,skill:number,path:string}
+}
 export type Week={
+  preparation?:Preparation[]
+  model?:Drawing&{edition:string}
   figures?:Figures
   drive?:{source:Passage,record:string,response:[string,string]}
   /** Two digits, relative to course. */
@@ -36,7 +45,7 @@ export type Week={
   /** Distinct practice tasks. A zero-based index identifies the correct option. */
   practice:Exercise[]
   /** Original take-home application with assumptions and a checkable handoff. */
-  assignment:{title:string,brief:string,deliverables:string[],review:Step[]}
+  assignment:{clarification?:string,title:string,brief:string,deliverables:string[],review:Step[]}
   readings:{title:string,url:string,lookFor:string}[]
 }
 export type Assessment={

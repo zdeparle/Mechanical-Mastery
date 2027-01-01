@@ -47,8 +47,8 @@ test('all new conditions are reachable, retain the old decision and offer a furt
       }
     }
   }
-  assert.equal(tested.size,325)
-  assert.equal(scenarios.size,135)
+  assert.equal(tested.size,328)
+  assert.equal(scenarios.size,136)
   t.diagnostic(issued+' new misses checked, '+comparisons+' two-way comparisons, '+tagged+' tagged response pairs')
 })
 

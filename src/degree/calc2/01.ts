@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/01'
+import {product,scale,endpoints,period} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/01'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[product,scale,endpoints,period],
   id: '01',
   title: 'Integration by parts',
   question:

@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/03'
+import {branch} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/03'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[branch],
   id: '03',
   title: 'Trigonometric substitution',
   question:

@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/07'
+import {cross} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/07'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[cross],
   id: '07',
   title: 'Magnetic force, torque and Hall sensing',
 

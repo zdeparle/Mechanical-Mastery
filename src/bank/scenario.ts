@@ -1,5 +1,5 @@
 import type { Item, Setup, Slot } from './types.js'
-import { checkCard, checkFor } from './checks/index.js'
+import { checkCard, checkFor, followupFor } from './checks/index.js'
 import { previousNote } from './assessmentNotes.js'
 
 // Exposure follows the actual question. A new random seed or a permutation
@@ -9,7 +9,10 @@ export function scenarioId(item: Item): string {
   // Earlier records can predate full item snapshots. Avoid inferring an exact
   // duplicate across those versions when there is no text to compare.
   if (!item.stem) return JSON.stringify([item.id,item.version,item.form,item.seed])
-  const labels = 'choices' in item ? item.choices.map(c=>earlierLabel(item.id,c.label)).sort() : []
+  // Only the distractors changed for the eight fixed-area beam records.
+  // Match their exact statements and givens across the two option grids.
+  const sameBeam=item.id==='06-03-exam'&&item.kind==='single'&&item.stem.startsWith('An optical bench has a solid rectangular tie')
+  const labels = 'choices' in item&&!sameBeam ? item.choices.map(c=>earlierLabel(item.id,c.label)).sort() : []
   const givens = item.kind==='design' ? [item.controls,item.params]
     : item.kind==='sketch' ? [item.xLabel,item.xs]
     : item.kind==='match' ? item.left
@@ -84,7 +87,8 @@ export function practiceRetakeTitle(skill:string,slot:Slot){
 }
 export function hasWorkshop(skill:string,slot:string):boolean{
   if(!['concept','apply','debug','exit','mixed'].includes(slot))return false
-  return checkFor(skill+'-'+slot)?.[0]==='workshop'
+  const id=skill+'-'+slot
+  return checkFor(id)?.[0]==='workshop'||followupFor(id)?.[0]==='workshop'
 }
 const hasAlternate=(skill:string,slot:Slot)=>slot==='transfer'||!!practiceRetakeTitle(skill,slot)||Boolean(Object.hasOwn(paired,slot)&&paired[slot]?.includes(skill))
 
@@ -172,7 +176,9 @@ export function setupLabel(item:Item):string {
   const setup=setupOf(item)
   const card=checkCard(item)
   if(card)return card[2]
-  if(setup==='workshop')return checkFor(item.id)?.[2]??'Workshop'
+  if(setup==='workshop')return followupFor(item.id)?.[2]??checkFor(item.id)?.[2]??'Workshop'
+  if(item.revision===2&&item.id==='02-02-transfer'&&setup==='primary')return 'Valve switch record'
+  if(item.revision===2&&item.id==='10-04-transfer'&&setup==='primary')return 'Fan and filter replacement'
   if(item.slot==='transfer'&&transfers[item.skill])return transfers[item.skill][setup==='alternate'?1:0]
   if(setup==='data')return item.figure?.kind==='plot'?'Recorded trace':'Data table'
   if(setup==='prose')return 'Written brief'

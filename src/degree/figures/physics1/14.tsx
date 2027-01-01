@@ -1,4 +1,4 @@
-import {drawing,label,path,rect,circle,span,arrow,hatch,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {green,axis,drawing,label,path,rect,circle,span,arrow,hatch,ink,gray,wash,red,motion,type Figures} from '../Ink'
 
 const ends=<>
   {rect(29,31,27,36,wash,ink,3)}
@@ -10,7 +10,34 @@ const ends=<>
   {path('M316 37V61M321 35V63M326 37V61',1,gray)}
 </>
 
+export const model={edition:'d4b63de828ee', ...drawing('The direct tone and one reflected wave',
+  'In still air the microphone and source are stationary. The wall on the right moves left with speed u. The outgoing tone f and the echo travel on the same normal line, drawn slightly offset for clarity.',205,<>
+  {hatch(352,31,14,144)}
+  {path('M32 86H49L69 66V136L49 116H32Z',1.9,ink,wash)}
+  {path('M78 83Q93 101 78 119M85 74Q109 101 85 128',1.4,gray)}
+  {axis(100,101,352,101)}{rect(195,87,18,29,wash,ink,9)}
+  {path('M187 103Q187 123 204 123Q221 123 221 103M204 123V143M187 143H221',1.8)}
+  {arrow(114,65,350,65,green)}{arrow(350,151,224,151,red)}
+  {label(180,50,'direct tone f',green)}{label(290,139,'echo',red)}
+  {arrow(351,20,273,20,motion)}{label(254,26,'u',motion)}
+  {label(57,184,'source')}{label(204,184,'microphone')}{label(351,192,'wall')}
+</>)}
+
 export default {
+  assignment:drawing('Two candidate ducts and one moving receiver',
+    'Two ducts share a right-facing opening. The upper duct, open at both ends, is 1.120 m long. The lower one has a closed left end and length 0.560 m. The receiver approaches a right outlet at 4.00 m/s. The two lengths are drawn to the same scale.',226,<>
+    {[0,1].map((n)=>{const x=21+111*n,y=44+106*n;return <g key={n}>
+      {rect(x,y,243-x,8,wash,ink)}{rect(x,y+36,243-x,8,wash,ink)}
+      {n===1&&hatch(x,y+8,8,28)}
+      {span(x,243,y-12,y,n?'0.560 m':'1.120 m')}
+    </g>})}
+    {label(132,113,'open at both ends')}
+    {label(176,218,'closed at left')}
+    {path('M257 52Q271 66 257 80M268 44Q290 66 268 88',1.3,gray)}
+    {rect(355,48,25,36,wash,ink,12)}
+    {arrow(367,106,294,106,motion)}{label(331,131,'4.00 m/s',motion)}
+    {label(343,34,'receiver')}
+  </>),
   'example-3':drawing('Which end moves through the air?',
     'In the upper trial the 680 Hz source moves toward a fixed receiver at 17 m/s. In the lower trial the receiver moves toward a stationary source at 17 m/s. The air is still. The curved marks identify the emitter and do not show crest spacing.',239,<>
     {ends}

@@ -275,11 +275,16 @@ function designLimits(item: Extract<Item,{kind:'design'}>, x:number):boolean {
       break
     }
     case 'film': {
-      const [Q,air,limit,area]=item.params
+      const [Q,air,limit,area,base,fins]=item.params
       const capacity=area*(limit-air)
       expected=x*capacity>=Q && (x-1)*capacity<Q
-      verify(0,air+Q/(x*area))
-      verify(1,x*area)
+      if(item.revision===2){
+        verify(0,base*x*(limit-air))
+        verify(1,fins*x*(limit-air))
+      }else{
+        verify(0,air+Q/(x*area))
+        verify(1,x*area)
+      }
       break
     }
     default:throw new RangeError(item.simulator)
@@ -319,7 +324,8 @@ test('each allowed design setting agrees with an independent limit calculation',
     if(slot==='test2') a.ok(fine[0].every(x=>!fine[1].includes(x)),skill+' A/B ranges overlap')
   }
   a.equal(seen.size,30)
-  a.equal(settings,728)
+  // The six finned-plate designs each add four film settings.
+  a.equal(settings,752)
 })
 
 test('saved rail drawings without a width limit keep their original scoring rule',async()=>{

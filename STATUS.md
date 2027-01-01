@@ -6,6 +6,14 @@ The development branch is `rebuild/workshop` in `zdeparle/Mechanical-Mastery`. T
 
 On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` and verified against GitHub. The original site and 35 tests were checked before the rewrite. The working branch starts from the rollback point. The original storage keys remain intact.
 
+## Scanner trial and coursework · 1 January 2027
+
+The [scanner study](docs/senior-design.md#choosing-a-drive-and-testing-the-prediction) follows twelve assemblies through two trials, then examines exposure timing. The [first courses](docs/degree.md#starting-calculus-ii-and-physics) have 51 short warm-ups and 74 more diagrams. The [study plan](docs/degree.md#following-a-method-after-a-short-set) now keeps a missed method open when a different problem goes well.
+
+The workshop has 2,673 scenarios in 480 families, 930 setups and 384 short coaching comparisons. [Earlier attempts](docs/retrieval.md#returning-to-earlier-work) stay attached to their original question. The [offline update](docs/continuity.md#opening-a-saved-answer-during-an-update) can reopen a saved assignment for reading while its new editor is unavailable.
+
+The [previous branch preview](docs/preview-history.md) passed all 1,031 applicable browser checks on GitHub. The original public version remains in place pending release checks.
+
 ## Course and workshop checkpoint · 1 January 2027
 
 The [weekly review](docs/degree.md#reviewing-a-problem-set-as-a-whole) revised 34 exercises across the course sequence. The 136 current exams retain 735 earlier editions. Two new drawings show a pair of captive supports and the shared temperature reference.

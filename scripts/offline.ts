@@ -28,6 +28,14 @@ export async function buildOffline(source:string){
   const plates=(await readdir('dist/covers')).filter(p=>/^[a-z0-9-]+\.webp$/.test(p)).sort()
   const core=await readFile('scripts/service-worker.js','utf8')
   const hash=createHash('sha256').update(JSON.stringify(files)).update(core)
+  // Install only the exact public shell built here. A sign-in page can
+  // return 200, sometimes even with a script's original content type.
+  const integrity:Record<string,string>={}
+  for(const path of required){
+    if(!files.includes(path))throw Error('Unknown shell dependency '+path)
+    integrity[path]='sha256-'+createHash('sha256').update(await readFile('dist'+path)).digest('base64')
+  }
+  hash.update(JSON.stringify(integrity))
   for(const plate of plates){
     files.push('/covers/'+plate)
     hash.update(plate).update(await readFile('dist/covers/'+plate))
@@ -36,7 +44,7 @@ export async function buildOffline(source:string){
   hash.update(JSON.stringify(textFiles)).update(policy).update(source)
   const revision=hash.digest('hex').slice(0,16)
   const shell=source.replace('<!--spread-->','<main class="page narrow"><p>Opening the workshop from this device…</p></main>')
-  const boot='const session='+JSON.stringify({revision,shell,policy,required:[...required],files:[...files,...textFiles,'/mark.svg']})+'\n'
+  const boot='const session='+JSON.stringify({revision,shell,policy,required:[...required],integrity,files:[...files,...textFiles,'/mark.svg']})+'\n'
   await writeFile('dist/sw.js',boot+core)
   console.log('Offline shell · '+required.size+' public assets. Private endpoints excluded.')
 }

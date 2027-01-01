@@ -1,3 +1,4 @@
+import {direction,distance,normal,element} from './bridges/physics2'
 import figuresE1 from '../figures/returns/physics2/E1'
 import figuresE3 from '../figures/returns/physics2/E3'
 import {decide, numerical, text} from '../instruction'
@@ -8,6 +9,7 @@ export default [
     drawings:figuresE1,
     skill: 'Project a vector onto a signed axis',
     repair: {
+      preparation:[direction], related:'Review vectors in Multivariable calculus',
       title: 'Normalize the direction first',
       why: 'Fields and forces are vectors. The projection from Multivariable Calculus isolates the part a probe measures along its own axis.',
       url: '/courses/calc3/01',
@@ -37,6 +39,7 @@ export default [
   {
     skill: 'Rescale an inverse-square force',
     repair: {
+      preparation:[distance], related:'Review gravity in Physics I',
       title: 'Form a force ratio before inserting distances',
       why: 'The separation dependence in the gravity law reappears in the magnitude of an electric force. The direction depends on the source and test object.',
       url: '/courses/physics1/11',
@@ -67,6 +70,7 @@ export default [
     drawings:figuresE3,
     skill: 'Integrate a normal component over a surface',
     repair: {
+      preparation:[normal,element], related:'Review surface integrals in Multivariable calculus',
       title: 'Count what crosses the chosen face',
       why: 'Flux through an oriented surface depends only on the normal part of a field. A flow example from Multivariable Calculus makes the sign visible.',
       url: '/courses/calc3/13',

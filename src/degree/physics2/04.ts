@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/04'
+import {gap} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/04'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[gap],
   id: '04',
   title: 'Capacitive sensing, dielectrics and stored energy',
 

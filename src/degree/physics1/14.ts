@@ -1,8 +1,10 @@
-import figures from '../figures/physics1/14'
+import {phase} from '../entry/bridges/physics1'
+import figures,{model} from '../figures/physics1/14'
 import type {Week} from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[phase],
   id:'14', title:'Standing waves, sound and interference',
   question:'A tube shows peaks at 150, 450 and 750 Hz. Can those three observations identify whether one end is closed?',
   goals:[

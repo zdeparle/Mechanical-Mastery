@@ -70,8 +70,9 @@ test('every specified assessment miss gets a fresh check and another after the s
       assert.equal(entry.success?.id,history[2].id,label)
     }
   }
-  assert.equal(examples,1027)
-  assert.equal(positions,2564)
+  // Two additional coil records and two additional reference shifts.
+  assert.equal(examples,1031)
+  assert.equal(positions,2590)
   assert.equal(deliveries,2*positions)
   t.diagnostic(examples+' protected scenarios, '+positions+' authored misses and '+deliveries+' actual notebook deliveries')
 })
@@ -95,11 +96,13 @@ test('each distinct practice error also has a reachable fresh counterpart in its
       positions++
     }
   }
-  assert.equal(examples,1623)
+  assert.equal(examples,1642)
   // Each of the three failed-meter runs adds checks for the cycle count
   // and the unmetered inlet balance.
   // Six practice decisions add one error on each of two forms.
-  assert.equal(positions,4305)
+  // Nine paired applications and one added signed trace keep old
+  // assignments reachable while checking the revised calculations.
+  assert.equal(positions,4380)
   t.diagnostic(examples+' practice scenarios and '+positions+' authored misses')
 })
 

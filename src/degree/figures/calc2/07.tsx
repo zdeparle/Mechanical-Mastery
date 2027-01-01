@@ -7,6 +7,21 @@ function surface(x:number,y:number,end:number){
   return <g>{path('M'+x+' '+y+'H'+end,1.8,green)}
     {path('M'+(mid-11)+' '+(y+5)+'h22m-15 4h8',1.2,green)}</g>
 }
+export const model={edition:'d4ed674e590d', ...drawing('Triangular window in elevation and section',
+  'In elevation the horizontal top edge of width b is at the free surface. The sides converge to a tip h below it. A side section shows liquid on the left and gas at one pressure on the right. No resultant or line of action is shown.',239,<>
+  {span(30,200,34,60,'b')}
+  {path('M30 66H200L115 195Z',2,ink,wash)}
+  {path('M65 119H165L159 128H71Z',1.2,gray,paper)}
+  {rise(222,66,195,202,'h')}
+  {path('M253 66H335V195H253Z',1.2,gray,wash)}
+  {path('M25 66H206M250 66H335',2,green)}
+  {path('M256 75h30M262 81h18M268 87h6',1.3,green)}
+  {rect(335,66,8,129,paper,ink)}
+  {label(290,127,'liquid')}{label(376,127,'gas')}{label(289,38,'surface',green)}
+  {path('M289 44V62',1.2,green)}
+  {label(115,226,'elevation')}{label(325,226,'section')}
+</>)}
+
 export default {
   'example-1':drawing('Lift to a fixed outlet',
     'Elevation of an open tank. The original depth is 2 m and the final depth is 0.50 m. The atmospheric discharge is 3 m above the floor. The cylinder has diameter 1 m.',315,<>

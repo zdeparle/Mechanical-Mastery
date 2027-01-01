@@ -8,6 +8,7 @@ import {parseArchive,transferable} from '../../src/core/records'
 import {casebook,direct,recheckOrigin,recheckPlan,recheckSlots,relation,shortlist,
   stepFor,taskTitle,type Entry,type Recheck} from '../../src/recovery'
 import {authoredRule,decisionFor,matchingRule} from '../../src/recovery/decisions'
+import {followups} from '../../src/bank/checks'
 import {reviews} from '../../src/bank/checks/reviews'
 import {comparison,connection} from '../../src/recovery/connections'
 import {answer,at,record} from './examples'
@@ -175,7 +176,7 @@ test('the full seed cycle has a readable possible cause for every tagged respons
       seen.add(title);applications.set(id,seen)
     }else titles.add(title)
   }
-  assert.equal(titles.size,288+Object.keys(reviews).length)
+  assert.equal(titles.size,288+Object.keys(reviews).length+Object.keys(followups).length)
   assert.equal(applications.size,48)
   assert.ok([...applications.values()].every(names=>names.size===2))
   assert.equal(stepFor('unknown-token').cause,'unknown')

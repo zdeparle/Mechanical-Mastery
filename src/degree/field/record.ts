@@ -87,6 +87,7 @@ export function report(db:Book,r:FieldRow,a:Activity){
     if(last&&(!first||last.prediction!==first.prediction||!same(last.cells,first.cells)))record(name+' · Latest comparison',last.cells,last)
     if(!fresh)record(name+' · Unchecked draft',cells)
   }
-  lines.push('',a.interpret,a.check,'My decision',note('argument'),'',a.repeat,'New conditions',note('challenge'),'',a.limitation)
+  if(a.course!=='physics1'||parts.some(part=>readSet(db,r,a,part).last))lines.push('',a.interpret,a.check)
+  lines.push('My decision',note('argument'),'',a.repeat,'New conditions',note('challenge'),'',a.limitation)
   return lines.join('\n')+'\n'
 }

@@ -26,7 +26,7 @@ export function formulaProgress(db:Readable,q:FormulaRow){
   const key=(p:Part)=>formulaKey(q,p)
   const first=db.entry<Response>(key('first'))
   const checked=db.entry<Response>(key('last'))
-  const last=checked?.value?checked:first
+  const last=checked?.value&&(!first?.value||checked.at>=first.at)?checked:first
   const input=db.entry<string>(key('input'))
   const notes=db.entry<string>(key('notes'))
   const hint=db.entry<boolean>(key('hint'))
@@ -35,11 +35,14 @@ export function formulaProgress(db:Readable,q:FormulaRow){
     e?.value&&(typeof e.value!=='string'||e.value.trim())?e.at:-1))
   const editing=!!input&&input.value!==null&&(last?.value?input.value!==last.value.entry:!!input.value.trim())
   const seenHelp=!!(hint?.value||solution?.value)
-  const independent=!!first?.value?.correct&&!first.value.guided
+  // The saved support and the immutable first answer can synchronize in
+  // either order. Opening a solution after checking does not change a mark.
+  const guided=!!first?.value&&(first.value.guided||[hint,solution].some(h=>h?.value&&h.at<=first.at))
+  const independent=!!first?.value?.correct&&!guided
   const revisit=first?.value?!independent:seenHelp
-  const label=first?.value?first.value.guided?'First check with help':
+  const label=first?.value?guided?'First check with help':
     independent?'Correct on first check':'First check missed':
     seenHelp?'Help opened':editing?'Formula draft':notes?.value?.trim()?'Working notes saved':'Untried'
-  return {title:q.title,path:formulaPath(q),at,editing,seenHelp,independent,revisit,
+  return {title:q.title,path:formulaPath(q),at,checkedAt:last?.value?last.at:-1,editing,seenHelp,independent,revisit,
     submitted:!!first?.value,correct:!!last?.value?.correct,corrected:!!first?.value&&!first.value.correct&&!!last?.value?.correct,label}
 }

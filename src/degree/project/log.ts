@@ -1,4 +1,5 @@
 import type {Vault} from '../../core/vault'
+import {assemblyNotes} from './assembly/record'
 import {href} from '../catalog'
 import {driveList} from '../books/design'
 import {pages} from '../books/editions'
@@ -129,5 +130,6 @@ export function exportNotebook(db:Storage){
       if(defense[key].trim())lines.push('',defensePrompts[key],defense[key])
     }
   }
+  lines.push(...assemblyNotes(db))
   return lines.join('\n')+'\n'
 }

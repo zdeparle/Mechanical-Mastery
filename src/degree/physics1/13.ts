@@ -1,8 +1,10 @@
-import figures from '../figures/physics1/13'
+import {fixed} from '../entry/bridges/physics1'
+import figures,{model} from '../figures/physics1/13'
 import type {Week} from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[fixed],
   id:'13', title:'Traveling waves and energy transport',
   question:'A pulse returns inverted from a splice. What can its timing, amplitude and energy tell you about the other line?',
   goals:[

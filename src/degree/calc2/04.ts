@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/04'
+import {factors} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/04'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[factors],
   id: '04',
   title: 'Partial fractions and method selection',
   question:

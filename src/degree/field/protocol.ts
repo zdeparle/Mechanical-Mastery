@@ -7,9 +7,22 @@ export function protocolNote(course:string,rows:number[][]):string|undefined{
     case 'calc2':
       if(rows.some(([d,,f])=>f!==(d===0?1:1.25)))return 'Check each rise against the length ratio. Sloping up or down changes the distance by the same amount.'
       break
-    case 'physics1':
-      if(rows.some(([v])=>v===3))return 'Use the 3 m/s run to set the line. Choose three other speeds to test it.'
+    case 'physics1': {
+      // The rig reports stroke to four decimal places. The line through
+      // its 3 m/s calibration is exact to hundredths on this speed grid.
+      const checks:string[]=[]
+      const predictions:number[]=[],readings:number[]=[]
+      rows.forEach(([v,p,x],i)=>{
+        if(!near(p,.5*v))predictions.push(i+1)
+        if(Math.abs(x-v*v/6)>.00005+1e-12)readings.push(i+1)
+      })
+      const where=(r:number[])=>(r.length===1?'row ':'rows ')+r.join(', ')
+      if(rows.some(([v])=>v===3))checks.push('Use the 3 m/s run to set the line. Choose three other speeds to test it.')
+      if(predictions.length)checks.push('Recalculate the straight-line estimate in '+where(predictions)+' from the 3 m/s calibration. Keep hundredths of a meter.')
+      if(readings.length)checks.push('Recheck Stopping stroke in '+where(readings)+' for the listed speeds at 12 kg, 36 N and 2 s. Copy all displayed decimals.')
+      if(checks.length)return checks.join(' ')
       break
+    }
     case 'computing':
       if(rows.some(([t,x,y])=>x!==+(t>300)||y!==+(t>=350)))return 'Check the two flags against the elapsed milliseconds. Round only the second test, taking an exact half upward.'
       if(!rows.some(([t])=>t===300)||!rows.some(([t])=>t>300&&t<350)||!rows.some(([t])=>t>350))return 'Include 300 ms, one duration from 301 to 349 ms and one above 350 ms.'

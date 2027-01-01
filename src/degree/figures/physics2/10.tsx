@@ -1,4 +1,5 @@
-import {drawing,label,path,circle,coil,ink,inside,type Figures} from '../Ink'
+import {ty,axes} from '../Plane'
+import {red,green,arrow,drawing,label,path,circle,coil,ink,inside,type Figures} from '../Ink'
 
 function winding(x:number,y:number,angle=0){
   return <g transform={'translate('+x+' '+y+') rotate('+angle+')'}>
@@ -6,7 +7,30 @@ function winding(x:number,y:number,angle=0){
   </g>
 }
 
+export const model={edition:'c2e3305ca420', ...drawing('Initial slopes on the same winding',
+  'A series resistance and inductance connect from the positive reference terminal on the left to the negative terminal on the right. Current i is positive to the right. Voltage u produces initial slope a above zero. The lower voltage v produces signed slope b below zero.',207,<>
+  {path('M38 58H83M182 58H233M329 58H376',1.8)}
+  {coil(83,58,182,6,8)}{winding(281,58)}
+  {circle(38,58,4)}{circle(376,58,4)}{label(19,64,'+')}{label(395,64,'−')}
+  {label(131,36,'R')}{label(280,32,'L')}{arrow(185,36,231,36,red)}{label(207,24,'i',red)}
+  {axes(95,174,80,381,75,174)}
+  {path('M95 126L218 90M95 126L218 157',2.3,green)}{circle(95,126,4,ink)}
+  {ty(95,126,'i')}{label(226,95,'u · slope a',green,'start')}{label(226,162,'v · slope b',green,'start')}
+  {label(367,195,'time')}
+</>)}
+
 export default {
+  assignment:drawing('Series circuit with a sinusoidal drive',
+    'A 2 V RMS source drives a 5 Ω resistor, a 50 mH inductor and a 20 µF capacitor in a single series loop. The 15 V RMS criterion applies separately to the inductor and capacitor.',203,<>
+    {circle(54,111,24)}
+    {path('M37 111Q45 93 54 111T71 111',1.7,red)}
+    {path('M54 87V55H85M172 55H211M307 55H362V101M362 119V166H54V135',1.9)}
+    {coil(85,55,172,5,9)}{label(129,34,'5 Ω')}
+    {winding(259,55)}{label(261,29,'50 mH')}
+    {path('M340 101H384M340 119H384',2.5)}{label(298,116,'20 µF')}
+    {label(134,117,'2 V RMS',red)}
+    {label(213,192,'500 or 1000 rad/s')}
+  </>),
   'example-1':drawing('A step across the series winding',
     'At time zero a switch closes to put an ideal 4 V source across an 8 Ω resistor in series with a 40 mH inductor. The current starts at zero.',247,<>
     {path('M54 125V71H101M158 71H190M286 71H345V94M345 190V213H54V163',1.85)}

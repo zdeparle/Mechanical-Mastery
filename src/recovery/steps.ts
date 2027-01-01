@@ -1,4 +1,5 @@
 import type {Item} from '../bank/types'
+import {checkCard} from '../bank/checks'
 import {practiceRetakeTitle,setupId,setupLabel} from '../bank/scenario'
 import {isPracticeSlot} from '../bank/blueprint'
 import {titleFor} from '../course/catalog'
@@ -8,6 +9,7 @@ import {titleFor} from '../course/catalog'
  * Each line gives the bank signal followed by a learner-facing phrase. */
 const groups = [
   ['units','Units, scale and ratios',`
+arc-units Radian measure for rim travel
 dimension Physical dimensions
 quantity The measured quantity
 quantity-unit Quantity and unit
@@ -44,6 +46,8 @@ baseline Starting level
 offset Offset from the reference
 absolute Absolute reading
 direction Direction
+observer Velocity in the observer’s frame
+final-sense Direction of motion after both impulses
 sign Sign convention
 reverse Reversing direction
 reversal Change of direction
@@ -57,6 +61,13 @@ relative-motion Relative motion
 cancellation Opposing contributions
 symmetry Conditions for symmetry`],
   ['change','Graphs, rates and accumulation',`
+stagger Time elapsed before the second release
+release-speed Velocity already present at release
+level-rate Matching values and unequal one-sided rates
+incoming-rate Incoming rate versus a change at the switch
+rate-order Order of subtraction across a switch
+clock-origin Which clock to use for a local slope
+rate-change Comparing both one-sided rates
 axis-scale Scale of a plot
 slope Slope of a trace
 intercept Intercept
@@ -125,6 +136,9 @@ parallel-branch Parallel branch
 shared-path Shared path
 gap Gap between parts`],
   ['balance','Forces and moments',`
+couple-origin Effect of a reference point on a pure couple
+force-origin Signed arm from the reporting point to a force
+load-systems Effect of moving the reporting point for different resultants
 force Force
 net-force Resultant force
 force-motion Force and motion
@@ -162,6 +176,8 @@ moving-support Motion of a support
 load Applied load
 rigidity Rigid-body assumption`],
   ['energy','Energy, work and momentum',`
+last-pulse Momentum magnitude after the last impulse
+pulse-record Signed momentum through both intervals
 energy Energy
 energy-balance Energy balance
 energy-limit Available energy
@@ -179,6 +195,12 @@ efficiency Efficiency
 conservation Conservation law
 mass-energy Mass and energy balances`],
   ['materials','Stress, stiffness and connections',`
+old-lag Change in elastic lag under a new operating load
+shaft-change Torsional stiffness of a replacement shaft
+twist-power Diameter dependence of twist and shear stress
+section-stress Stress change from a new section modulus
+section-sag Deflection change from a new flexural rigidity
+section-pair Distinct section properties for stress and sag
 strength Material strength
 stiffness Stiffness
 equilibrium-stiffness Equilibrium and stiffness
@@ -205,6 +227,10 @@ range-amplitude Range and amplitude
 amplitude Amplitude
 imperfection Geometric imperfection`],
   ['motion','Rotation, gearing and vibration',`
+step-phase Time to the first opposite phase
+step-decay Unequal step sizes after amplitude decay
+step-order Which step loses amplitude before cancellation
+step-interval Amplitude retained over a half cycle
 inertia Inertia
 angular-linear Rotation and linear motion
 radial Radial component
@@ -226,6 +252,10 @@ critical Critical condition
 critical-damping Critical damping
 overdamped Overdamped motion`],
   ['flow','Pressure and flow',`
+curve-gap Different head losses from shutoff to the same flow
+duty-head Operating head versus shutoff head
+intercept-change Change in the intercept between fan curves
+fall-order Which fan loses more head as flow rises
 pressure Pressure
 force-pressure Force and pressure
 weight-pressure Weight and pressure
@@ -243,6 +273,9 @@ pump-curve Pump curve
 intersection Operating point
 shutoff Pump shutoff`],
   ['heat','Thermodynamics and heat transfer',`
+fin-credit Effective area of the fin surfaces
+film-limit Whole coefficient and the base temperature limit
+film-minimum Lowest whole setting for a finned cooler
 heat Heat transfer
 heat-temperature Heat and temperature
 temperature Temperature
@@ -576,7 +609,8 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
 function distinction(item:Item,signal?:string){
   const group=item.skill+'/'+signal
   const branches=Object.hasOwn(distinctions,group)?distinctions[group]:undefined
-  const slot=item.slot+(setupId(item).endsWith(':alternate')?'*':'')
+  // A dedicated practice check can revisit a retired transfer error.
+  const slot=checkCard(item)?.[1]==='transfer'?'transfer':item.slot+(setupId(item).endsWith(':alternate')?'*':'')
   const branch=branches&&Object.hasOwn(branches,slot)?branches[slot]:undefined
   if(branch)return {key:branch[2]??slot,cause:branch[0],step:branch[1]}
   return {key:'',...stepFor(signal,item.skill)}

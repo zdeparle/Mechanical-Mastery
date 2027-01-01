@@ -14,6 +14,7 @@ import {indexFieldNotes} from './field-index'
 import {indexTermReviews} from './term-index'
 import {indexTimetable} from './timetable-index'
 import {indexConnections} from './connection-index'
+import {annotationEdition} from './assignment-edition'
 import {indexDerivations} from './derivation-index'
 import {publicTitle,sequence} from '../src/degree/labs/sequence'
 
@@ -126,6 +127,17 @@ for(const course of courses){
         assert(place==='assignment'||(/^(?:example|problem|solution|section)-[1-9]\d*$/.test(place)&&Number(n)<=max),where)
         assert(fig&&fig.name.trim()&&fig.description.trim().length>=32&&fig.lines,where)
         assert(Number.isFinite(fig.height)&&fig.height>=50&&(fig.width??420)>=240,where)
+        diagrams++
+      }
+    }
+    if(row.model){
+      assert(/^[a-f0-9]{12}$/.test(row.model.edition)&&row.model.description.trim().length>=32&&row.model.lines,dir+'/'+file)
+      diagrams++
+    }
+    for(const prep of row.preparation??[]){
+      assert(prep.title.trim()&&prep.example.length>=2&&prep.practice.hint&&prep.practice.check,dir+'/'+file)
+      if(prep.figure){
+        assert(prep.figure.description.trim().length>=32&&prep.figure.lines,dir+'/'+file)
         diagrams++
       }
     }
@@ -454,7 +466,7 @@ for(const {id:course} of courses){
     writingWeeks++
     evidence+=criteria.length
     // The student keeps the same first draft when a review is improved.
-    const edition=createHash('sha256').update(text([a.title,a.deliverables,excerpt])).digest('hex').slice(0,12)
+    const edition=annotationEdition(course,week,a,excerpt)
     return {week,edition,size:criteria.length}
   }))
   guides.push('  {'+text({course,items}).slice(1,-1)+",read:()=>import('./writing/"+course+"').then(m=>m.default)},")

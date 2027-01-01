@@ -1,7 +1,7 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations06'
 import reviews from './checks/reviews06'
-import checks from './checks/ch06'
+import checks,{followups} from './checks/ch06'
 import { beam } from '../rail/model'
 import { euler, ix, reactions } from '../rigs/physics'
 import { book, twoApplications, examRetake, laterRecord, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
@@ -202,18 +202,31 @@ const rail = book(tables,support,{
     // Cycle both loads through every section even on the assigned exam form.
     const switchLoads=pick(false,false,false,false,true,true,true,true)
     const loadFactor=b!==switchLoads?1.5:2
+    // Each pair of results appears once. Across the four sections, the
+    // correct stress and sag each occupy both ranks equally often.
+    const stress=sigma*loadFactor/2, sag=loadFactor/4
+    const ignoresDepth=pick(false,true,false,true), usesModulus=pick(false,false,true,true)
+    const otherStress=ignoresDepth?sigma*loadFactor:stress/2
+    const otherSag=usesModulus?loadFactor/2:loadFactor/8
+    const pair=(s:number,d:number)=>`${fmt(s)} MPa and ${fmt(d)} of the former sag`
+    const stressClue=ignoresDepth
+      ?'Scaling stress by load alone leaves the old section modulus in place. Recalculate I/c.'
+      :'Check the outer fiber distance in Mc/I. It doubles even though the area is fixed.'
+    const sagClue=usesModulus
+      ?'Sag uses the full second moment I. The section modulus I/c belongs in the stress calculation.'
+      :'An eightfold increase in I would keep the width fixed. Here the area stays fixed.'
     return one(
       `An optical bench has a solid rectangular tie with vertical depth ${h} mm, fixed area and baseline peak stress ${sigma} MPa. The depth doubles at the same span and elastic modulus. The center load rises by a factor of ${loadFactor}. What happens to peak stress and sag?`,
-      `${fmt(sigma*loadFactor/2)} MPa and ${loadFactor/4} of the former sag`,
+      pair(stress,sag),
       [
-        [`${fmt(sigma*loadFactor/4)} MPa and ${loadFactor/4} of the former sag`,'The outer fiber has moved twice as far from the neutral axis. The stress calculation includes that extra factor of two.','stress-sag'],
-        [`${fmt(sigma*loadFactor/2)} MPa and ${loadFactor/8} of the former sag`,'The depth doubled at constant area. Check the new width.','fixed-width'],
-        [`${fmt(sigma*loadFactor)} MPa and ${loadFactor} times the former sag`,'That scaling applies to an unchanged section. Doubling the depth at fixed area also changes its bending stiffness.','mass-geometry'],
+        [pair(otherStress,sag),'The sag fits. '+stressClue,'section-stress'],
+        [pair(stress,otherSag),'The stress fits. '+sagClue,'section-sag'],
+        [pair(otherStress,otherSag),'Revisit both readings. '+stressClue+' '+sagClue,'section-pair'],
       ],
       'Track changes to M, c and I separately.',
       'At fixed area, doubling depth quadruples I and doubles c.',
       `Stress ratio = ${loadFactor} × 2 / 4 and sag ratio = ${loadFactor} / 4. That gives ${fmt(sigma*loadFactor/2)} MPa at the face and ${loadFactor/4} of the initial sag.`,
-      {purpose:'calculation',source:bending})
+      {revision:2,purpose:'calculation',source:bending})
   }
 })
 
@@ -725,4 +738,4 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
     {purpose:'model',assumptions:'Slender, elastic column with a known initial bow. The applied compressive force acts on the straight line between the two pinned ends. Ignore lateral loads.'}))
 })
 
-export default withChecks({'06-01':shear,'06-02':area,'06-03':rail,'06-04':mast} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'06-01':shear,'06-02':area,'06-03':rail,'06-04':mast} satisfies Chapter,checks,variations,reviews,followups)

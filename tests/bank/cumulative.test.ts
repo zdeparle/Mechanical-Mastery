@@ -106,6 +106,15 @@ function solve(p:Problem):string|RegExp {
     case '03-04':
       return stem.includes('equal and opposite') ? /outgoing momenta still sum to zero/ : /total horizontal momentum is unchanged/
     case '04-01':
+      if(p.figure?.kind==='table'&&p.figure.apparatus==='datum'){
+        // Choose unit upward force. An equal couple has no net force,
+        // so its change under translation is P × 0. P_y drops out too.
+        const [before,x]=table(p).rows.map(([,value])=>Number(value))
+        assert.ok(before>0&&Number.isFinite(x))
+        const after=before-x
+        const change=after<0?'reverses':after>before?'increases':after<before?'decreases':'stays the same'
+        return exact('Couple moment stays the same. Force moment '+change+'.')
+      }
       // Equal signed moments require reciprocal arm and force ratios.
       if(stem.includes('twice the arm'))return /second force is half/
       assert.match(stem,/half the arm/)
@@ -346,7 +355,7 @@ function solve(p:Problem):string|RegExp {
   }
 }
 
-test('all 232 cumulative scenarios agree with an independent reading of the printed problem',async t=>{
+test('all 234 cumulative scenarios agree with an independent reading of the printed problem',async t=>{
   const cases=new Set<string>(),seen=new Set<string>()
   let decisions=0,numerical=0
   for(const {id} of skills) {
@@ -377,8 +386,8 @@ test('all 232 cumulative scenarios agree with an independent reading of the prin
     }
   }
   assert.equal(seen.size,48)
-  assert.equal(cases.size,232)
+  assert.equal(cases.size,234)
   assert.equal(numerical,37)
-  assert.equal(decisions,195)
+  assert.equal(decisions,197)
   t.diagnostic(numerical+' independently computed entries and '+decisions+' decisions from the printed records or model assumptions')
 })

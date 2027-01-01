@@ -1,7 +1,7 @@
 import type {Chapter,Family} from '../author'
 import {isPracticeSlot,practiceProfile} from '../blueprint'
 import type {Slot} from '../types'
-import {checkFor,newPractice} from './index'
+import {checkFor,followupFor,newPractice} from './index'
 
 export type Checks=Record<string,Family>
 // A reversal changes the readings, relationships or procedure within an
@@ -14,7 +14,7 @@ const preserveEleven=new Set(['05-03-exit','06-01-debug','12-04-mixed'])
 
 /** A chapter supplies only the writing. Neither the source assessment
  * function nor its seed is passed into the new practice problem. */
-export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={},reviews:Checks={}):Chapter {
+export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={},reviews:Checks={},followups:Checks={}):Chapter {
   for(const [id,branches] of Object.entries(variations)){
     const skill=id.slice(0,5),slot=id.slice(6) as Slot
     if(!chapter[skill]||!(isPracticeSlot(slot)||slot==='transfer')||skill+'-'+slot!==id)
@@ -72,6 +72,22 @@ export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={
       if(!context.pick(...cycle))return original(context)
       return {...make(context),purpose,setup,...(newPractice(id)?{revision:2 as const}:{}),version:setup==='workshop'?3:2}
     }
+  }
+  for(const [id,make] of Object.entries(followups)){
+    const skill=id.slice(0,5),slot=id.slice(6) as Slot
+    const card=followupFor(id)
+    if(!card||!chapter[skill]||!isPracticeSlot(slot)||skill+'-'+slot!==id)
+      throw RangeError('Unknown follow-up '+id)
+    const {families}=chapter[skill],original=families[slot],setup=card[0]
+    const {purpose}=practiceProfile(skill,slot)
+    // The two earlier review checks occupy residues 6 and 11 of 12.
+    // Leave them and all original conditions available on both forms.
+    // Each existing five-seed selector leaves its middle residue free.
+    const cycle=['05-04-apply','07-04-apply','10-04-apply','11-02-exit'].includes(id)?[false,false,false,true,false]:
+      Array.from({length:12},(_,i)=>i===5||i===8)
+    families[slot]=context=>context.pick(...cycle)
+      ? {...make(context),purpose,setup,...(card[1]==='transfer'?{}:{revision:2 as const}),version:setup==='workshop'?3:2}
+      : original(context)
   }
   return chapter
 }

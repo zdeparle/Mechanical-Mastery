@@ -1,10 +1,10 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations10'
 import reviews from './checks/reviews10'
-import checks from './checks/ch10'
+import checks,{followups} from './checks/ch10'
 
 import { gravity as g, pressure, pumpIntersection } from '../rigs/physics'
-import { boreArea, darcyLoss, head } from './relations'
+import { boreArea, darcyLoss, head, shutoffAt } from './relations'
 import { book, twoApplications, examRetake, diagnosticPair, practiceRetake, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
@@ -615,16 +615,23 @@ const network=book(pumpRef,curveRule,{
       {min:0,label:'Second loss',source:pipeRef})
   },
   transfer:twoApplications(({pick})=>{
-    const old=pick(12,15,18), added=pick(2,3,4)
+    const old=pick(12,15,18), added=pick(2,3,4), rate=pick(12,15,10)
+    const a=pick(.02,.025,.035), b=pick(.03,.02,.05)
+    const original=shutoffAt(old,rate,a), replacement=shutoffAt(old+added,rate,b)
+    const rise=replacement-original
     return calc(
-      `A fume hood needs the same air volume rate after a filter change. At that rate the old fan delivered ${old} m of air head. The new filter requires ${added} m more. If fan shutoff head is S and the curve is H = S − 0.02Q², by how much must S rise?`,
-      'm',added,[
-        [old+added,'That is the new operating head. The request is for the change in the curve intercept.','reference'],
-        [Math.sqrt(added/.02),'This inverts a quadratic loss as if the rate changed. The target flow is fixed.','constraint']],
-      'Compare the old and new fan curves at exactly the same horizontal position.',
-      'Since the flow is fixed, subtracting the two head equations cancels the quadratic term.',
-      `The operating head must rise from ${old} to ${old+added} m. At fixed Q the entire rise comes from the intercept, so ΔS = ${added} m.`,
-      {min:0,label:'Rise in S',assumptions:'Low-speed air at constant density. Both fan settings have the same quadratic coefficient in the stated units. All other flow paths and losses are unchanged.'})
+      `A fume hood must still draw ${rate} L/s after a filter and fan replacement. At that flow the new filter needs ${added} m more air head. Each fan follows H = S − aQ². By how much must the replacement fan’s shutoff head S exceed the old one?`,
+      'm',rise,[
+        [added,'That is the extra head at the target flow. The curves have different coefficients, so their separation changes with flow.','curve-gap'],
+        [old+added,'That is the new operating head. Work back to zero flow on each fan curve.','duty-head'],
+        [replacement,'That is the replacement shutoff head. Compare it with the original intercept.','intercept-change'],
+        [added+(a-b)*rate**2,'Check which curve drops farther from shutoff to the operating point. A larger a requires adding back a larger drop.','fall-order']],
+      'Mark the two operating heads at the same flow. Which fan loses more head between shutoff and that flow?',
+      'For each fan, S = H + aQ². Use the appropriate coefficient before subtracting the original intercept.',
+      `At ${rate} L/s the head rises from ${old} to ${old+added} m. The old intercept is ${old} + ${a} × ${rate}² = ${fmt(original)} m. The new one is ${old+added} + ${b} × ${rate}² = ${fmt(replacement)} m. Their difference is ${fmt(rise)} m. The ${b>a?'steeper':'flatter'} replacement curve makes this ${b>a?'more':'less'} than the filter penalty alone.`,
+      {revision:2,min:0,label:'Rise in S',seconds:120,
+        assumptions:'Steady, low-speed air at constant density. H and S are meters of air head and Q is in L/s. The rest of the flow path is unchanged.',
+        figure:table(['Fan','a in m/(L/s)²','Head at target flow'],[['Original',a,old+' m'],['Replacement',b,'To be determined']],'Fan curves and original operating point.')})
   }, ({pick})=>{
     const S=pick(10,18,16), lift=pick(2,3,4), a=pick(.04,.05,.03), branch=pick(.16,.2,.12)
     const all=pumpIntersection(S,a,lift,branch/4).flow
@@ -708,4 +715,4 @@ const network=book(pumpRef,curveRule,{
     'One branch carries two thirds of its former rate. Its head loss drops to (2/3)² = 4/9 of the old value. All branches share this same header head difference.')),
 })
 
-export default withChecks({'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter,checks,variations,reviews,followups)

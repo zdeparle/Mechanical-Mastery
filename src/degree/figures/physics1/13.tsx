@@ -1,9 +1,20 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {trace,guide,tx,ty,axes} from '../Plane'
+import {green,drawing,label,path,rect,circle,span,axis,arrow,ink,gray,wash,red,motion,type Figures} from '../Ink'
 
 const wave=Array.from({length:151},(_,j)=>{
   const x=76+2*j,y=126-71*Math.cos(j*Math.PI/60)
   return (j?'L':'M')+x+' '+y.toFixed(2)
 }).join('')
+
+export const model={edition:'627b8efee843', ...drawing('A pulse at a fixed sensor',
+  'Time t increases to the right. The given displacement at one point on the string is zero outside 0 to T and follows a rounded pulse of peak A inside. This graph is a time record at one position.',214,<>
+  {axes(74,165,14,401,23,165)}
+  {label(52,21,'y')}{label(395,187,'t')}
+  {path(trace(u=>[74+263*u,165-121*16*u*u*(1-u)**2],0,1),2.5,green)}
+  {path('M24 165H74M337 165H387',2.5,green)}
+  {guide('M74 44H205.5')}{ty(74,44,'A')}
+  {tx(74,165,'0')}{tx(337,165,'T')}{label(208,203,'time record')}
+</>)}
 
 export default {
   'example-1':drawing('A string at the instant t = 0',

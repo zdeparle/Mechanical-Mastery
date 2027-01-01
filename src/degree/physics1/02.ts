@@ -1,8 +1,10 @@
-import figures from '../figures/physics1/02'
+import {roots} from '../entry/bridges/physics1'
+import figures,{model} from '../figures/physics1/02'
 import type {Week} from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[roots],
   id:'02', title:'Projectiles and moving observers',
   question:'Where should a moving tray be when a part leaves the conveyor above it?',
   goals:[

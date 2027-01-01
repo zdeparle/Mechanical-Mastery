@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/14'
+import {pitch} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/14'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[pitch],
   id: '14',
   title: 'Diffraction and optical encoder resolution',
 

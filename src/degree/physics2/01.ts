@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/01'
+import {direction,distance,normal,element} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/01'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[direction,distance,normal,element],
   id: '01',
   title: 'Charge, electric fields and superposition',
 

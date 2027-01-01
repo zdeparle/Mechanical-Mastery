@@ -318,8 +318,10 @@ const retakes:Record<string,[Item['slot'],string]>={
   '11-02-exit':['test2','The sensor housing needs a cooling setting. Check the surface limit and whether a weaker setting would suffice.'],
 }
 export function connection(from:Item,to:Item) {
-  if(from.skill!==to.skill||!Object.hasOwn(column,from.slot))return
+  if(from.skill!==to.skill)return
   const check=checkCard(to)
+  if(check?.[1]==='transfer')return from.slot==='transfer'&&!from.revision&&setupId(from).endsWith(':primary')?check[3]:undefined
+  if(!Object.hasOwn(column,from.slot))return
   if(check)return check[1]===from.slot||check[4]?.some(slot=>slot===from.slot)?check[3]:undefined
   if(practiceRetakeTitle(to.skill,to.slot)&&setupId(to).endsWith(':alternate')){
     const pair=retakes[to.id]
@@ -390,5 +392,10 @@ export function comparison(from:Item,to:Item) {
   const pair=pairs[from.skill]
   if(!pair)return
   const [a,b,line]=pair,x=branch(from),y=branch(to)
-  if((x===a&&y===b)||(x===b&&y===a))return line
+  if((x===a&&y===b)||(x===b&&y===a)){
+    const transfer=from.slot==='transfer'?from:to
+    if(transfer.revision===2&&transfer.id==='02-02-transfer')return 'The focus stage needs one tangent. At the valve, compare slopes on the two sides of the switch.'
+    if(transfer.revision===2&&transfer.id==='05-04-transfer')return 'The shaft report asks for twist in one test. The drum needs the rim movement after both torque and shaft size change.'
+    return line
+  }
 }

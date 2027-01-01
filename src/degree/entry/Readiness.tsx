@@ -5,6 +5,7 @@ import {Action,Back,Fold,Loader,Tag} from '../../ui/base'
 import {go,Link,useRoute} from '../../core/route'
 import {findCourse,href,type Course} from '../catalog'
 import {PaperProblems,PrintBlank} from '../Worksheet'
+import {StartingPoint} from './Preparation'
 import {assignmentFor} from './assignment'
 import {EarlierCheck} from './archive/Archive'
 import {AssignedReading,Question,Refresher} from './Question'
@@ -48,7 +49,8 @@ function ReviewList({course,rows}:{course:Course,rows:Report[]}){
         {initial!=='open'&&<Link href={entryLink(course.id,i,'followup')}>Follow-up · {descriptions[followup]}</Link>}
       </div>
       {initial!=='open'&&<>
-        <Link href={entry.repair.url}>Review · {entry.repair.title}</Link>
+        {entry.repair.preparation?.map(p=>p.opening&&<Link key={p.title} href={p.opening.path}>Warm-up · {p.title}</Link>)}
+        <Link href={entry.repair.url}>{entry.repair.related??'Review · '+entry.repair.title}</Link>
         <AssignedReading url={entry.repair.url}/>
       </>}
     </section>)}
@@ -95,6 +97,7 @@ function Reader({row,entries}:{row:SubjectCheck,entries:Entry[]}){
       <Tag>Term {course.term} / {course.title}</Tag>
       <h1>Prerequisite check</h1>
       <p className="lead">Try three questions from memory. Review a worked example, then try a fresh problem.</p>
+      <StartingPoint course={course.id}/>
       <div className="actions"><Link href={href(course.id,'01')}>Go straight to week 1</Link>
         <Worksheet course={course} entries={entries}/>
       </div>

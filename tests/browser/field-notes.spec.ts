@@ -131,7 +131,24 @@ test('bounded observations leave ambiguous evidence open and simulations explain
   await expect(p.getByText(/Pause playback and move Run position/)).toBeVisible()
   await expect(p.locator('#prediction a')).toHaveAttribute('href','/lab/03-02')
   await expect(p.locator('#prediction a')).toHaveAttribute('target','_blank')
-  await expect(p.locator('.fn-copy')).toHaveCount(0)
+  await expect(p.locator('[data-grid] .fn-copy')).toHaveCount(0)
+  const optional=p.locator('summary').filter({hasText:'Optional measurement · Track a moving mark'})
+  const check=p.locator('summary').filter({hasText:'After your comparison · Check by energy'})
+  await expect(optional).toBeVisible()
+  await expect(check).toHaveCount(0)
+  await optional.press('Enter')
+  await expect(p.getByText(/Can the first second of motion predict/)).toBeVisible()
+  await expect(p.getByText(/These are invented positions on a 1 mm scale/)).toBeHidden()
+  await optional.press('Enter')
+  for(const [i,row] of [[1,.5,.1667],[2,1,.6667],[4,2,2.6667]].entries()){
+    for(const [j,x] of row.entries())await read(p,i,j).fill(String(x))
+  }
+  await expect(check).toHaveCount(0)
+  await click(p,'Compare set A')
+  await expect(current(p)).toContainText('Outside the limit')
+  await check.press('Enter')
+  await expect(p.getByText(/Does your difference change sign/)).toBeVisible()
+  await fits(p)
 })
 
 test.describe('Paper alternative',()=>{

@@ -67,6 +67,7 @@ test('a signed velocity may vanish, and a malformed expression never counts as a
   await expect(weeks.locator('a[href$="#derive"]')).toHaveCount(1)
   await weeks.locator('summary').first().press('Enter')
   await expect(weeks).toContainText('First check missed · Corrected')
+  await expect(weeks).toContainText('You corrected the formula after feedback.')
   const save=p.waitForEvent('download')
   await p.getByRole('button',{name:'Download study record'}).click()
   const text=await readFile(await (await save).path(),'utf8')

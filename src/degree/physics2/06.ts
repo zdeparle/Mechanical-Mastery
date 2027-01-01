@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/06'
+import {logarithm} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/06'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[logarithm],
   id: '06',
   title: 'Loop balances, meter loading and RC transients',
 
@@ -242,13 +244,14 @@ export default {
     },
   ],
   assignment: {
+    clarification: 'An earlier prompt could mean the first 1% of the rise. Here the meter has 1% left to go. Keep any earlier timing and label which threshold it describes.',
     title: 'Choose a sampling delay and audit the target',
     brief:
       'A 5 V step drives a 60 kΩ upper and 40 kΩ lower resistor. A meter connected across the lower resistor has 120 kΩ input resistance in parallel with 10 nF initially at zero volts. A report requests a value within 1% of the unloaded final voltage. Treat all sources and elements as ideal except the specified meter loading.',
     deliverables: [
-      'Obtain the unloaded voltage and resistance seen at the output with the source set to zero and meter removed.',
+      'With the meter disconnected, find the steady output for a 5 V input. Then set the ideal voltage source to zero and find the resistance seen from the output.',
       'Include the meter and find the final voltage, time constant and indicated voltage after 0.50 ms.',
-      'Find the delay to reach 1% of the loaded step. Decide whether any delay meets the unloaded target and give a minimum meter resistance for 1% DC loading error.',
+      'How long until the meter first reads 99% of its loaded final voltage? Can waiting achieve the unloaded target? Find the minimum input resistance for at most 1% DC loading error.',
     ],
     review: [
       {

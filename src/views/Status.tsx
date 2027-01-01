@@ -19,6 +19,17 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Will the scanner hold its position?',
+    changes:[
+      ['/courses/senior-design/drive','Choose a scanner drive','Try two combinations of shaft, pulley and bearings. Take one into a second trial. Does the reading support your design?'],
+      ['/courses/capstone2/01#assignment','Where does the first exposure land?','Open the assignment review. Compare two trigger settings that give the same spacing but place every image on opposite sides of its intended center.'],
+      ['/courses/capstone1/09#assignment','Time a complete pass','Work back from the opening delay to the first trigger. Give the scanner enough room to reach cruise speed before that point.'],
+      ['/courses/senior-design#assembly','Keep the two trials together','Revisit your designs and download your decisions, from the first forecast through the final defense.'],
+      ['/test/11?form=A','What part of a fin does the cooling?','The fin tip runs cooler than the base. Use the efficiency of the fin to decide how much air cooling the assembly needs.'],
+      ['/test/01?form=B','Two objects in free fall','One object has a head start. Decide which measurements you need to describe their relative motion.']
+    ]
+  },
+  {
     title:'Read both sides of the line',
     changes:[
       ['/lab/06-01','Why are there two shear values at midspan?','Move the sample to the camera. Step across the load with an arrow key. The cut stays at the same station while the force changes sign.'],

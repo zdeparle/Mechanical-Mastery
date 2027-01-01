@@ -1,6 +1,21 @@
 import {drawing,axis,green,motion,ink,wash,gray,red,circle,rect,arrow,span,label,path,type Figures} from '../Ink'
 import {trace,guide,tx,ty,axes,rise} from '../Plane'
 
+export const model={edition:'5ae5464d7fb4', ...drawing('Profile and end view of the reflector',
+  'The side profile has x increasing to the right and radius r upward. Its ends have factors u and v. In the end view the curved face lies between concentric rim arcs and spans an angle f about the axis. Straight edges show the radial limits.',219,<>
+  {axes(30,166,17,203,30,166)}{label(18,23,'r')}{label(201,187,'x')}
+  {guide(trace(r=>[30+r*r/142,166-r],0,54))}
+  {path(trace(r=>[30+r*r/142,166-r],54,140),3,red)}
+  {path('M50.54 112V166M168.03 26V166',1,gray,'none','4 4')}
+  {circle(50.54,112,3.5,ink)}{circle(168.03,26,3.5,ink)}
+  {label(86,117,'z = u')}{label(127,24,'z = v')}
+  {path('M391 114A83 83 0 1 0 249.31 172.69L285.37 136.63A32 32 0 1 1 340 114Z',1.8,ink,wash)}
+  {path('M391 114A83 83 0 1 0 249.31 172.69M340 114A32 32 0 1 0 285.37 136.63',2,red)}
+  {circle(308,114,3,ink)}{path('M308 114H340M308 114L285.37 136.63',1,gray)}
+  {path('M359 114A51 51 0 1 0 271.94 150.06',1.4,ink)}{label(308,81,'f')}
+  {label(107,207,'side profile')}{label(312,207,'end view')}
+</>)}
+
 export default {
   'example-1':drawing('Footprint and one transverse section',
     'In plan the circular base has radius 3 cm. A chord at a chosen x is drawn perpendicular to the x-axis. The separate section is an equilateral triangle with that same chord as its base.',243,<>

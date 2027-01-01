@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/13'
+import {ratio} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/13'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[ratio],
   id: '13',
   title: 'Power series and endpoints',
   question:

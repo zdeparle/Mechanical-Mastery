@@ -1,6 +1,31 @@
-import {drawing,label,path,rect,circle,axis,arrow,hatch,hub,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {paper,drawing,label,path,rect,circle,axis,arrow,hatch,hub,ink,gray,wash,red,motion,type Figures} from '../Ink'
+
+export const model={edition:'f97648ac6799', ...drawing('Positive directions at the belt',
+  'The upright wheel has radius R. Rightward translation of the center and belt and counterclockwise rotation are the positive conventions for v, u and w. The axes do not fix the signs of the initial velocities.',234,<>
+  {circle(199,99,74,wash,ink,2.2)}{hub(199,99,15)}
+  {rect(43,173,312,22,wash,ink,11)}{hub(54,184,8)}{hub(344,184,8)}
+  {arrow(199,99,323,99,motion)}{label(331,91,'+v',motion)}
+  {arrow(139,212,272,212,motion)}{label(296,218,'+u',motion)}
+  {path('M146 25A91 91 0 0 0 108 99',2,motion)}{path('M102 88L108 99L115 89',2,motion)}
+  {label(102,34,'+w',motion)}
+  {arrow(199,99,146.67,151.33,ink,false,1.3)}{label(159,121,'R')}
+  {circle(199,173,3.5,red)}
+</>)}
 
 export default {
+  assignment:drawing('Three routes for the same 10.0 N pull',
+    'Three separate trials use the same outer rolling radius 0.150 m and inner hub radius 0.090 m. The arrows are horizontal and point right. The cord touches the top or bottom of the hub. In the middle trial a bearing transfers force through the axis. No friction direction is assumed.',221,<>
+    {[74,210,346].map((x,i)=><g key={i} transform={`translate(${x} 104)`}>
+      {label(0,-74,['upper cord','bearing','lower cord'][i])}
+      {hatch(-59,50,118,9)}
+      {circle(0,0,50,wash,ink,2)}
+      {circle(0,0,30,paper,ink,1.8)}{hub(0,0,9)}
+      {axis(-57,0,56,0)}{axis(0,-56,0,49)}
+      {arrow(0,30*(i-1),66,30*(i-1),red)}
+      {circle(0,30*(i-1),2.7,red)}
+      {label(0,90,['+0.090 m','0','−0.090 m'][i])}
+    </g>)}
+  </>),
   'example-1':drawing('A thin hoop on a fixed incline',
     'The plane rises 22.5 degrees toward the right. A thin hoop of radius R starts from rest on it. The radius drawn to the point of contact is perpendicular to the incline.',265,<>
     <g transform="translate(200 161) rotate(-22.5)">

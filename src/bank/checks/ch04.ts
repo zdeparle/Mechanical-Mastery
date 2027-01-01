@@ -1,4 +1,4 @@
-import {calc,fmt} from '../author'
+import {calc,fmt,one} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -17,3 +17,22 @@ export default {
       {label:'Net couple'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '04-01-mixed':({b})=>{
+    const couple=b?18:12, push=b?60:40, height=b?.5:.4, shift=b?-.1:.15
+    const force=-push*(height-shift), original=-push*height
+    const scaled=couple*(height-shift)/height
+    const pair=(a:number,c:number)=>`A = ${fmt(a)} N·m and B = ${fmt(c)} N·m`
+    return one(
+      `Two torque sensors move from the floor to a reference line ${Math.abs(shift)} m ${b?'below':'above'} it. Test A applies a pure couple of +${couple} N·m. Test B applies a ${push} N push to the right at a height of ${height} m above the floor. Which new readings belong in the log?`,
+      pair(couple,force),[
+        [pair(scaled,force),'B fits. The height of its push does not set the arm of the force pair in A. The two lines making up a couple keep their separation.','couple-origin'],
+        [pair(couple,original),'A fits. The B reading here is still taken about floor level. Measure the perpendicular distance from the new reference.','force-origin'],
+        [pair(scaled,original),'A couple and a single push respond differently when the sensor moves. Check which load has a nonzero resultant force.','load-systems']],
+      'Compare the resultant force in A with the one in B. No applied loads move with the sensors.',
+      'For B, a rightward push above the reporting point gives a clockwise moment. Measure the new vertical arm.',
+      `The force pair in A still gives +${couple} N·m. In B the push now acts ${fmt(height-shift)} m above the sensor. Its moment is −${push} × ${fmt(height-shift)} = ${fmt(force)} N·m.`,
+      {assumptions:'Both sensors report the applied load moment in a vertical plane. Counterclockwise is positive. The force and couple remain fixed in space.'})
+  }
+}

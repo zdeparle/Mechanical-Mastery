@@ -207,14 +207,15 @@ test('both cumulative forms preserve the same workload by purpose and sample com
       const calculations=tasks.filter(i=>i.kind==='single' && i.purpose==='calculation')
       assert.deepEqual(calculations.map(i=>i.skill),form==='A'?['06-03']:[])
       assert.equal(tasks.filter(i=>i.figure?.kind==='plot').length,form==='A'?3:1)
-      assert.equal(b.data,form==='B'?5:seed%2?6:7)
+      // The datum change now carries a two-dimensional location on every A paper.
+      assert.equal(b.data,form==='B'?5:seed%2?7:8)
       representation[form].add(b.data)
     }
     assert.equal(used.size,48)
   }
-  assert.equal(evidence.size,232)
-  assert.deepEqual(representation,{A:new Set([6,7]),B:new Set([5])})
-  t.diagnostic('Two 24-task blueprints, 960 deliveries and 232 scenarios. Each form has 38 estimated minutes before review.')
+  assert.equal(evidence.size,234)
+  assert.deepEqual(representation,{A:new Set([7,8]),B:new Set([5])})
+  t.diagnostic('Two 24-task blueprints, 960 deliveries and 234 scenarios. Each form has 38 estimated minutes before review.')
 })
 
 test('matched tasks retain the same response demand across chapter representations',async()=>{
@@ -258,7 +259,8 @@ test('like tasks require matching family, demand, purpose, response type and num
     const second=await getItem(id,slot,1)
     if(!comparable(first,second))exclusions.push(first.id)
   }
-  assert.equal(exclusions.length,22)
+  assert.equal(exclusions.length,23)
+  assert.ok(exclusions.includes('07-04-transfer'),'the print-path timing and command split require two entries')
   assert.ok(exclusions.includes('01-01-debug'),'selected response changes to a numerical entry')
   assert.ok(exclusions.includes('06-03-mixed'),'a fifth candidate changes the visible decision set')
   assert.ok(exclusions.includes('04-03-transfer'),'one unknown changes to two components')

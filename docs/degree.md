@@ -126,7 +126,7 @@ The [course list](../src/degree/books/volumes.ts) generally uses the most freque
 
 ### Drawings beside problems
 
-Every subject has diagrams in all fourteen weeks. The [illustration index](../src/degree/books/totals.ts) counts 1,124 weekly drawings. They show the quantities a reader needs to connect a calculation to the physical arrangement. Labels in the drawing agree with the question. The description gives the same information in words.
+Every subject has diagrams in all fourteen weeks. The [illustration index](../src/degree/books/totals.ts) counts 1,198 weekly drawings. They show the quantities a reader needs to connect a calculation to the physical arrangement. Labels in the drawing agree with the question. The description gives the same information in words.
 
 In [the reversing truss](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/07#example-3), trace the force from joint D across the top bar to the cable before revealing the solution. In [the hatch calculation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/07#assignment), read both water depths from the same surface and draw the outside pressure separately.
 
@@ -399,3 +399,19 @@ When a paper changes, record its previous and current editions in [the amendment
 The [computing course](../src/degree/computing/01.ts) starts with ordinary arithmetic. Students predict the output of a short, self-contained Python 3 example, compare the printed output line by line and read the explanation. The prediction carries no credit. They can copy the code for a local experiment. The website treats typed predictions as text. It never passes them to an interpreter.
 
 Use the Python standard library only. Include all input data in the snippet. Do not read local files, access the network or use a learner’s answer in the snippet. Run `npm run check:programs` with Python 3 installed. The developer check executes only the fixed examples in isolated Python processes, compares their output against the lesson and requires at least two per computing week. [Numerical regression tests](../tests/core/computing.test.ts) separately compute each numerical practice answer and the bounds in the drive project.
+
+## Starting Calculus II and physics
+
+A student can start [Calculus II](/courses/calc2/01) and [Physics I](/courses/physics1/01) together. Physics II comes after mechanics and multivariable calculus. The entry checks identify a useful starting point. Each of these subjects has four short opening exercises and a further exercise in each of the next thirteen weeks. A student who is comfortable with the material can go straight to the lesson.
+
+For example, the [charge exercise](/courses/physics2/01#warm-up-line-charge) starts with a short arc. Decide how a small angle determines its length. Write an expression for the charge on the arc, then compute the total for a different distribution. If your result has units of charge per meter, go back to the length element before looking at the solution. The [warm-ups](../src/degree/entry/bridges/) keep practice separate from evidence of independent work.
+
+All 42 derivations and 42 assignments in these subjects have diagrams in both the browser and the printed material. In the Physics I braking exercise, make a prediction for each speed under both models before comparing the columns. Both models give 1.50 m at 3 m/s. A second speed separates a line fitted to that observation from the energy balance. A mistake in one column leaves the first comparison available for review.
+
+## Following a method after a short set
+
+After a short set, the plan offers the relevant assignment and derivation. A data investigation, a related course, a project record or a paper can also be due. Opening the example leaves the assignment open. A paper in progress takes precedence.
+
+A correct substitution cannot clear a missed product rule in a different problem. The [method list](../src/degree/advising/transfer/catalog.ts) links the product rule, the field of a charged arc, a launch constraint and ion separation to four new applications apiece. The study plan looks for two distinct correct first attempts made confidently and without help. The next test of retention must first open at least seven full days after independence. Leaving an early attempt in a tab for a week cannot qualify.
+
+There are 476 scheduled weekly problems with two return exercises apiece. One further problem has the launch applications. The remaining 1,630 short problems offer a paper repeat. Repeating a problem on paper carries no new credit. The three other method series start from specific work outside these short sets.

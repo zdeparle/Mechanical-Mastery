@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/08'
+import {circuit} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/08'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[circuit],
   id: '08',
   title: 'Magnetic fields from currents',
 

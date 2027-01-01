@@ -65,9 +65,12 @@ test('all allowed settings keep the same measurements, score and correction in e
       }
     }
   }
-  assert.equal(seen.size,38)
-  assert.equal(settings,948)
-  assert.ok(passes>=394 && misses>=3278)
+  // Two new bench calibrations at 36 settings. The six finned plates
+  // each have four more available settings than their predecessors.
+  assert.equal(seen.size,40)
+  assert.equal(settings,1044)
+  assert.equal(passes,398)
+  assert.equal(misses,3466)
   t.diagnostic(settings+' settings, '+routes+' readings ('+passes+' passing, '+misses+' failing), '+offGrid+' off-grid neighbors, '+pasted+' pasted fractions')
 })
 

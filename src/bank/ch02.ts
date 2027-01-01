@@ -1,9 +1,10 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations02'
 import reviews from './checks/reviews02'
-import checks from './checks/ch02'
+import checks,{followups} from './checks/ch02'
 
 import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { rateJump } from './relations'
 import type { Chapter } from './author'
 
 const calculus='https://openstax.org/books/calculus-volume-1/pages/'
@@ -266,18 +267,25 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
       {label:'Centered velocity',figure:table(['Time (s)','Position (mm)'],[[t-h,fmt(left)],[t,c],[t+h,fmt(right)]],'Position samples equally spaced in time.')})
   },
   transfer:twoApplications(({pick})=>{
-    const a=pick(8,6,10), b=pick(.4,.25,.5), t=pick(3,4,2)
-    const rate=-a+2*b*t
+    const a=pick(8,6,10), c=pick(.4,.25,.5), t=pick(3,4,2), k=pick(4,7,5.5)
+    const p=100-a*t+c*t*t
+    const {before,after,jump}=rateJump(-a,c,t,-k)
     return calc(
-      `A pressure logger fits p(t) = 100 − ${a}t + ${b}t² kPa over the first 5 s of a leak test. Find the signed pressure change per second exactly ${t} s after opening.`,
-      'kPa/s',rate,[
-        [-a,'That is the initial slope. The quadratic term changes the rate during the test.','initial-condition'],
-        [-rate,'Pressure is falling at this instant. Keep the sign of the time derivative.','sign'],
-        [-a+b*t,'That is the mean over the interval since opening. The requested reading is local.','local-global']],
-      'The instrument needs the slope of its fitted pressure curve at one time.',
-      `Differentiate the fit to obtain dp/dt = −${a} + ${fmt(2*b)}t.`,
-      `At ${t} s, dp/dt = −${a} + ${fmt(2*b)} × ${t} = ${fmt(rate)} kPa/s. The pressure falls more slowly than it did at opening.`,
-      {label:'Pressure rate',assumptions:'Time in seconds. Use the fit only on its stated interval.'})
+      `A valve switches at t = ${t} s. The logger resets its clock to τ = 0 at the switch. Find the signed jump in pressure rate, just after minus just before the switch.`,
+      'kPa/s',jump,[
+        [0,'Both fits reach the same pressure at the switch. Compare the slopes there as a separate check.','level-rate'],
+        [-jump,'Check the subtraction order. Start with the slope on the reset clock and subtract the incoming slope.','rate-order'],
+        [a-k,'The first fit starts at t = 0. Its slope changes before the switch. Use the time on the original clock for that side.','clock-origin'],
+        [before,'That is the rate just before switching. The change also depends on the tangent at the start of the second fit.','incoming-rate'],
+        [after,'This is the outgoing slope alone. The rate has a value on each side of the switch.','rate-change']],
+      'Draw a tangent on each side of the switch. What time should you use for each slope?',
+      `The incoming slope is −${a} + ${fmt(2*c)}t. On the reset clock, evaluate the outgoing slope at τ = 0.`,
+      `The fits meet at ${fmt(p)} kPa. Just before switching, dp/dt = −${a} + ${fmt(2*c)} × ${t} = ${fmt(before)} kPa/s. The outgoing slope at τ = 0 is ${after} kPa/s. The jump is ${after} − (${fmt(before)}) = ${fmt(jump)} kPa/s. Pressure is continuous, but the two slopes disagree. There is no single derivative at the switch.`,
+      {revision:2,label:'Jump in pressure rate',assumptions:'Both clocks run in seconds. Each pressure fit is valid on its own side of the switching instant.',
+        figure:table(['Clock interval (s)','Pressure (kPa)'],[
+          [`0 ≤ t ≤ ${t}`,`100 − ${a}t + ${c}t²`],
+          ['0 ≤ τ ≤ 1',`${fmt(p)} − ${k}τ − 0.6τ²`]
+        ],'Pressure fits on the original clock and the reset clock.')})
   }, ({pick})=>{
     const a=pick(12,15,18), k=pick(2,3,4), target=pick(4,6,8), t=(a-target)/k
     return calc(
@@ -699,4 +707,4 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
     'The replacement improves both criteria. Any positive weight on each would favor it, although the size of a combined benefit still depends on the weights.'))
 })
 
-export default withChecks({'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter,checks,variations,reviews,followups)

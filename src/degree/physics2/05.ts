@@ -1,8 +1,10 @@
-import figures from '../figures/physics2/05'
+import {signedRate} from '../entry/bridges/physics2'
+import figures,{model} from '../figures/physics2/05'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[signedRate],
   id: '05',
   title: 'Current, resistance and Joule heating',
 

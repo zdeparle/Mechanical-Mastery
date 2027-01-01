@@ -32,6 +32,7 @@ export function writeup(db:Pick<Vault,'get'>,row:Place,work:Week['assignment'],i
   const original=db.get<Copy>(copyKey(row))
   const current=db.get<string>(workbookKey(row.course,row.id,'notes'))??''
   const lines=[work.title,'Mechanical Mastery · '+href(row.course,row.id)+'#assignment','',work.brief,'']
+  if(work.clarification&&(current.trim()||original))lines.push(work.clarification,'')
   if(original)lines.push(original.reviewed?'Saved after opening the review':'At first review',
     original.text.trim()?original.text:'No text saved.','')
   lines.push('Current work',current.trim()?current:'No text entered.','','Self-assessment')

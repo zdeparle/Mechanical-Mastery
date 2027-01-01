@@ -1,6 +1,30 @@
-import {drawing,label,path,rect,circle,span,axis,arrow,hatch,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {trace,guide,tx,ty,axes} from '../Plane'
+import {green,hub,drawing,label,path,rect,circle,span,axis,arrow,hatch,ink,gray,wash,red,motion,type Figures} from '../Ink'
+
+export const model={edition:'5372b89946aa', ...drawing('Path and applied force at an intermediate point',
+  'The path starts at the origin and ends at (L, h). A representative point has coordinates (Lu², hu). The horizontal component of the force is pu and the vertical component is −q. Component scales are illustrative.',229,<>
+  {axes(52,174,11,396,33,189)}
+  {label(27,22,'y')}{label(396,197,'x')}
+  {path(trace(t=>[52+279*t*t,174-139*t],0,1),2.3,green)}
+  {guide('M52 35H331V174')}
+  {circle(331,35,3.5,ink)}{label(365,32,'u = 1')}
+  {circle(169.88,83.65,4,ink)}
+  {arrow(175,83.65,272,83.65,red)}{arrow(169.88,89,169.88,157,red)}
+  {label(270,72,'pu',red)}{label(148,137,'−q',red)}
+  {ty(52,35,'h')}{tx(331,174,'L')}{label(36,197,'O')}
+  {label(186,215,'fixed axes')}
+</>)}
 
 export default {
+  assignment:drawing('Rail and shuttle during the forward move',
+    'A 12 kg shuttle is shown partway through a 6.0 m move lasting 3.0 s. Resistance of 12 N acts to the left. Positive motion is right. The drive can exchange power in either direction.',205,<>
+    {rect(47,113,322,12,wash,ink,2)}{hatch(67,125,37,10)}{hatch(313,125,37,10)}
+    {rect(150,57,120,37,wash,ink,4)}{hub(168,103,10)}{hub(252,103,10)}
+    {label(210,81,'12 kg')}{arrow(146,75,56,75,red)}{label(97,60,'12 N',red)}
+    {arrow(276,76,367,76,motion)}{label(319,61,'+x',motion)}
+    {axis(47,94,47,158)}{axis(369,94,369,158)}{span(47,369,178,143,'6.0 m')}
+    {label(210,25,'move time 3.0 s')}
+  </>),
   'example-1':drawing('Two paths to the same corner',
     'Both paths go from (0, 0) to (0.60, 0.30) m. One is a smooth parabola tangent to the horizontal at the origin. The broken route goes straight up first, then right. The applied horizontal force increases with height.',282,<>
     {axis(77,214,77,29)}{axis(52,204,390,204)}

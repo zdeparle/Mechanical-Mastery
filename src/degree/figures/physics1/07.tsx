@@ -1,6 +1,35 @@
-import {drawing,label,path,span,arrow,hub,ink,gray,wash,red,motion,type Figures} from '../Ink'
+import {guide,tx,ty,axes} from '../Plane'
+import {green,rect,circle,coil,drawing,label,path,span,arrow,hub,ink,gray,wash,red,motion,type Figures} from '../Ink'
+
+export const model={edition:'6b9b7a4e79a5', ...drawing('Pucks at first contact',
+  'Puck m approaches along +x and puck n along +y. The disks touch on a line from the first center to the second whose rightward and upward components are in the ratio 3 to 4. The arrows show incoming velocities only.',244,<>
+  {circle(151,167,51,wash,ink,2)}{circle(212.2,85.4,51,wash,ink,2)}
+  {guide('M151 167H212.2V85.4')}{path('M151 167L212.2 85.4',1.7,ink)}
+  {arrow(151,167,282,167,motion)}{arrow(212.2,85.4,212.2,11,motion)}
+  {circle(151,167,3,ink)}{circle(212.2,85.4,3,ink)}
+  {circle(181.6,126.2,3.7,red)}
+  {label(128,156,'m')}{label(236,82,'n')}
+  {label(290,159,'v',motion)}{label(232,18,'u',motion)}
+  {label(182,190,'3')}{label(234,150,'4')}
+  {axes(40,82,22,100)}{label(25,29,'y')}{label(101,101,'x')}
+  {path('M185 127L279 115H300',1.2,red)}{label(309,120,'contact',red,'start')}
+</>)}
 
 export default {
+  assignment:drawing('Impact speeds and bumper force on B',
+    'Two carts approach along a rail, A from the left at 3.00 m/s and B from the right at 0.400 m/s. A separate 4.00 N pull acts leftward on A. The bumper force on B rises from zero to 325 N at 3 ms, then falls to zero at 8 ms.',251,<>
+    {rect(89,43,91,28,wash,ink,3)}{rect(225,43,105,28,wash,ink,3)}
+    {label(134,63,'A')}{label(277,63,'B')}
+    {hub(104,79,8)}{hub(165,79,8)}{hub(241,79,8)}{hub(314,79,8)}
+    {coil(180,57,225,3,6)}{path('M55 87H364',2)}
+    {arrow(95,30,180,30,motion)}{arrow(319,30,264,30,motion)}
+    {label(135,18,'3.00 m/s',motion)}{label(288,18,'0.400 m/s',motion)}
+    {arrow(88,57,28,57,red)}{label(48,46,'4.00 N',red)}
+    {axes(83,207,109,390,83,207)}
+    {guide('M83 128H185V207')}{path('M83 207L185 128L355 207',2.5,green)}
+    {ty(83,128,'325 N')}{tx(83,207,'0')}{tx(185,207,'3')}{tx(355,207,'8')}
+    {label(390,228,'ms')}{label(303,131,'force on B',green)}
+  </>),
   'example-1':drawing('Forces during bumper contact',
     'With right positive the bumper force rises from zero to 600 N and returns linearly to zero by 12.0 ms. The peak time is illustrative. A separate leftward 10.0 N force acts throughout. The second force uses an enlarged vertical scale.',295,<>
     {path('M78 41V147H371M78 175V231M78 183H371',1.5)}

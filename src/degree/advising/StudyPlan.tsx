@@ -1,7 +1,9 @@
-import {useState} from 'react'
+import {lazy,Suspense,useState} from 'react'
 import {ArrowRight,Download} from 'lucide-react'
-import {go,Link} from '../../core/route'
-import {Action,Back,Fold,Tag} from '../../ui/base'
+import {go,Link,useRoute} from '../../core/route'
+import {useVault} from '../../core/vault'
+import {calendarLabel} from '../../core/study'
+import {Action,Back,Fold,Loader,Tag} from '../../ui/base'
 import {courses,href,terms,type Course} from '../catalog'
 import {weeks} from '../editions'
 import {entryPath} from '../entry/record'
@@ -13,7 +15,13 @@ import type {CourseRecord} from '../record/track'
 import {planPath,foundations} from './path'
 import {useAdvice} from './useAdvice'
 import {goalSummary,type Selection} from './choose'
+import {history} from '../desk'
+import {methods} from './transfer/catalog'
+import {field} from './transfer/record'
+import {Applications} from './transfer/Applications'
 import './advising.css'
+
+const Practice=lazy(()=>import('./transfer/Practice'))
 
 function Aim({course,week}:{course:Course,week?:string}){
   const [id,setId]=useState(course.id)
@@ -66,7 +74,7 @@ function PriorCourses({course,choice}:{course:Course,choice:Selection}){
     </Fold>}
   </section>
 }
-function StartingSkills({course,choice}:{course:Course,choice:Selection}){
+function StartingSkills({course,choice,today}:{course:Course,choice:Selection,today:number}){
   const n=choice.samples.filter(s=>s.attempted).length
   return <section className="head-rule stack" aria-labelledby="sampled-methods">
     <h2 id="sampled-methods">Starting skills</h2>
@@ -75,11 +83,45 @@ function StartingSkills({course,choice}:{course:Course,choice:Selection}){
       <div className="stack-tight">
         <Link href={s.link}><strong>{s.title}</strong></Link>
         <small>{s.first}{s.second?' · Follow-up · '+s.second:''}</small>
+        {s.recheck&&<small>{today>=s.recheck.due?'Due now':'Review on '+calendarLabel(s.recheck.due)} · Reconstruct the method on paper. The follow-up link reopens your saved answer.</small>}
         <Link className="sample-lesson" href={s.url}>{s.source}</Link>
       </div>
     </li>)}</ol>
     <Link className="link" href={entryPath(course.id)}>Open the prerequisite check</Link>
   </section>
+}
+
+function WeeklyWork({finish}:{finish:NonNullable<Selection['finish']>}){
+  const {week,title,items,model}=finish
+  return <section id="finish-week" className="head-rule stack" aria-labelledby="this-week">
+    <div className="stack-tight">
+      <span className="mini">Week {week} / {title}</span>
+      <h2 id="this-week">Finish this week</h2>
+      <p>{items.length?'You’ve tried the short questions. Choose a longer task while the setup is fresh. You can still move ahead.':
+        'You’ve visited each part of this week. Check your reasoning against the assignment before moving on.'}</p>
+    </div>
+    {!!items.length&&<ol className="sample-list">{items.map(({action,path,reason})=><li key={path}>
+      <div className="stack-tight"><Link href={path}><strong>{action}</strong></Link><small>{reason}</small></div>
+    </li>)}</ol>}
+    {model&&<div className="inkline stack-tight"><strong>Explain your model</strong><p>{model}</p>
+      <small>Use this as a check on your written argument. It carries no automatic mark.</small>
+    </div>}
+  </section>
+}
+
+function PaperCheck({day,today}:{day:number,today:number}){
+  return <small>{day<=today?'Ready to repeat':'Repeat on '+calendarLabel(day)} · Try the original question on paper first. A repeat leaves the first mark in place.</small>
+}
+
+function Earlier({result:r,today}:{result:Selection['others'][number],today:number}){
+  return <div className="stack-tight earlier-result">
+    <strong>{r.label}</strong><p>{r.reason}</p>
+    {r.repeatDay!==undefined&&<PaperCheck day={r.repeatDay} today={today}/>}
+    <div className="actions">
+      <Link href={r.path}>{r.action}</Link>
+      {r.again&&<Link href={r.again.path}>{r.again.label}</Link>}
+    </div>
+  </div>
 }
 
 function save(book:CourseRecord,selection:Selection){
@@ -92,6 +134,19 @@ function save(book:CourseRecord,selection:Selection){
 }
 
 export default function StudyPlan({course,week}:{course:Course,week?:string}){
+  const db=useVault()
+  const ids=useRoute().query.getAll('practice')
+  const method=ids.length===1&&methods.find(m=>m.course===course.id&&m.editions.includes(ids[0]))
+  // A bookmark alone cannot open an unseen application on another profile.
+  if(method&&db.get(field(method,ids[0],'opened'))&&!history(course.id).active.length){
+    return <Suspense fallback={<Loader label="Opening the application…"/>}>
+      <Practice key={ids[0]} method={method} edition={ids[0]} goal={week}/>
+    </Suspense>
+  }
+  return <Plan course={course} week={week}/>
+}
+
+function Plan({course,week}:{course:Course,week?:string}){
   const {book,selection,loading,retry}=useAdvice(course,week)
   const {goal,primary,alternate,signal,others,samples,working,start,missing}=selection
   const first=!working&&!goal
@@ -115,7 +170,8 @@ export default function StudyPlan({course,week}:{course:Course,week?:string}){
           <h2 id="advice-next">{goal&&primary.path===goal.path?goal.row.title:lead.action}</h2>
           {signal&&<strong>{signal.label}</strong>}
           <p>{lead.reason}</p>
-          <div className="actions"><Action href={lead.path}>{first?'Try the first question':signal?.source==='set'?'Open worked examples':signal?'Open the lesson':lead.action}</Action>
+          {signal?.repeatDay!==undefined&&<PaperCheck day={signal.repeatDay} today={book.today}/>}
+          <div className="actions"><Action href={lead.path}>{first?'Try the first question':signal?.source==='set'?'Open worked examples':signal?.source==='formula'?'Open the derivation':signal?'Open the lesson':lead.action}</Action>
             {signal?.again&&<Link href={signal.again.path}>{signal.again.label}</Link>}
             {other&&other.path!==lead.path&&other.path!==signal?.again?.path&&<Link href={other.path}>{other.action}</Link>}
           </div>
@@ -123,17 +179,20 @@ export default function StudyPlan({course,week}:{course:Course,week?:string}){
           {missing&&<div className="stack-tight"><p>Some saved work could not be checked against its original questions. It has been left out of this plan.</p>
             <button type="button" className="link" onClick={retry}>Check again</button></div>}
         </section>
-        {!!others.length&&<section className="head-rule stack">
+        {selection.finish&&<WeeklyWork finish={selection.finish}/>}
+        <Applications results={selection.methods} goal={goal?.row.id}/>
+        {!!others.length&&<section id="revisit" className="head-rule stack">
           <h2>More to revisit</h2>
-          <p>These are earlier results. You can continue with the week you chose at any time.</p>
-          {others.slice(0,3).map(r=><div key={r.path} className="stack-tight earlier-result">
-            <strong>{r.label}</strong><p>{r.reason}</p><Link href={r.path}>{r.action}</Link>
-          </div>)}
+          <p>These methods still need a check. A different problem in the same week may test another skill.</p>
+          {others.slice(0,3).map(r=><Earlier result={r} today={book.today} key={r.key}/>)}
+          {others.length>3&&<Fold title={'Show '+(others.length-3)+' more'}>
+            <div className="stack">{others.slice(3).map(r=><Earlier result={r} today={book.today} key={r.key}/>)}</div>
+          </Fold>}
         </section>}
         <PriorCourses course={course} choice={selection}/>
       </div>
       <aside className="flow" aria-label="Plan details">
-        {samples.length>0&&<StartingSkills course={course} choice={selection}/>}
+        {samples.length>0&&<StartingSkills course={course} choice={selection} today={book.today}/>}
         <section className="head-rule stack">
           <h2>Keep your place</h2>
           <p>Bookmark this page to return to {goal?'week '+goal.row.id:'the current course'}. The link contains your destination. Recommendations use the profile that opens it.</p>

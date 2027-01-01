@@ -86,3 +86,17 @@ For each upper limit, compare the full supported interval with the limit. If its
 A missing observation can prevent acceptance while leaving a specific failure clear. One measured pitch above 0.100 mm rules out the proposed scan. If parking alone took at least 18.2 s after accounting for timing error, the 18 s deadline was missed regardless of the file timestamp. If the observed temperature rise exceeds 2 K even at its lower bound, a missed peak could only strengthen that conclusion. Try the converse in the notebook. A quick parking time alone says nothing about when the file was verified. Leave the claim open until both events have evidence.
 
 Check that the selected article satisfies each claim in the same configuration. Explain how one adverse observation changes the recommendation. Distinguish an acceptable simulated case from any claim about real equipment, real users, conservation, or physical safety. A responsible decision to withhold release is a valid project result.
+
+## Choosing a drive and testing the prediction
+
+[Open the drive study](/courses/senior-design/drive). Select a solid shaft, a pulley and a pair of bearings. The belt pulls outside the span between the bearings. Sketch the load path first. If both reactions in your calculation point up, check the moment about the bearing beside the pulley. Keep the sign in the force balance and take the magnitude for a radial bearing load.
+
+The [design record](../src/degree/project/assembly/record.ts) keeps the first calculation and any use of the method beside the configuration. At 30 N, six of the twelve arrangements clear the modeled limits. Changing the cable route raises the pull to 36 N. Only three of those six still meet every prediction. At fixed belt speed, a larger pulley slows the shaft and extends the calculated bearing life in hours. It also demands more torque and converts the shaft angle into a larger linear error.
+
+Suppose you chose the 14 mm shaft, 25-tooth pulley and H bearings. The position calculation leaves 6.41 µm of margin under the higher load. The supplied observation is −76 ± 6 µm. Part of that interval lies outside the permitted ±80 µm, and the observation interval misses the signed prediction interval by 2.41 µm. Hold the decision open. Describe a repeat measurement that could distinguish a fixture error from an omitted compliance. Two cheaper arrangements have supporting observations. All test data in this study are simulated.
+
+### Setting the camera trigger
+
+The [first integration assignment](/courses/capstone2/01#assignment) asks where the camera collects light. At 50 µm/ms a 0.20 ms delay and half of a 0.40 ms exposure put the center 20 µm beyond the trigger. Getting the first center at 50 µm would require a trigger at 30 µm, halfway between two encoder counts.
+
+Choose a fixed count offset or alternate the offset. A fixed offset preserves the 100 µm pitch with a constant 2 µm displacement. Alternating it gives 96 and 104 µm gaps. The shorter gap demands 520.8 triggers per second. Clearing the 530 Hz limit leaves the spacing error to resolve. Check the last of the 6,000 rows as well as the first pair.

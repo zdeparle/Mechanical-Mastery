@@ -16,8 +16,10 @@ import {NumberEntryHelp} from './NumberEntryHelp'
 import {Conversion} from './Conversion'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
-import {isDesign,fromLesson} from './project/brief'
+import {isDesign,fromLesson,assemblyPath} from './project/brief'
 import {Connections,ReviewLinks} from './connections/Links'
+import {WarmUps} from './entry/Preparation'
+import {modelFor} from './figures/model'
 import {entryPath} from './entry/record'
 import {guidedAt,exampleId} from './tutorial/record'
 import {Guide} from './tutorial/Guide'
@@ -44,6 +46,7 @@ import {rememberStart} from './recall/queue'
 import type {Application} from './algebra/check'
 import {deriveAt} from './derivations'
 const Derive=lazy(()=>import('./algebra/Derive'))
+const PhaseStudy=lazy(()=>import('./project/drive/Phase'))
 const AssignmentReview=lazy(()=>import('./writing/Review'))
 const Earlier=lazy(()=>import('./Earlier'))
 
@@ -149,6 +152,7 @@ function Assignment({a,row,unit}:{a:Week['assignment'],row:WeekEntry,unit:Week})
   const db=useVault()
   const reviewKey=workbookKey(row.course,row.id,'review')
   const [seen,show]=useSaved(reviewKey,false)
+  const [returning]=useState(()=>!!(notes.trim()||db.get(copyKey(row))||db.entry(reviewKey)))
   const [warning,warn]=useState('')
   function toggle(){
     if(!seen&&!db.get(copyKey(row))&&!db.put(copyKey(row),{text:notes,reviewed:!!db.entry(reviewKey)})){
@@ -162,14 +166,21 @@ function Assignment({a,row,unit}:{a:Week['assignment'],row:WeekEntry,unit:Week})
     <Diagram item={unit.figures?.assignment} folio="Assignment"/>
     <ReviewMemo unit={unit}/>
     <ol>{a.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
+    {returning&&a.clarification&&<p className="inkline">{a.clarification}</p>}
     {isDesign(row.course)&&<Fold title="Scanner requirements R1–R7"><Requirements/></Fold>}
     <div className="field"><label htmlFor="assignment-work">Your work</label><textarea id="assignment-work" rows={7} maxLength={12000} value={notes} onChange={e=>save(e.target.value)}/></div>
     <small>Your work saves as you type. {!db.get(copyKey(row))&&!seen?'Opening the review saves a copy for comparison. ':''}You assess your own reasoning.</small>
     {warning&&<p role="alert">{warning}</p>}
     {isDesign(row.course)&&<Link className="link" href={fromLesson(row.course,row.id)}>Log this decision in the project notebook <ArrowRight size={16}/></Link>}
+    {isDesign(row.course)&&['07','09','14'].includes(row.id)&&<div className="inkline stack-tight">
+      <strong>Separate assembly study · AX</strong>
+      <p>{row.course==='capstone1'?'Carry the belt load through the two bearings to the image. Defend one combination of shaft, pulley and bearings.':'Test the drive you chose in the first term. The cable route has changed. Check the same mark before defending the assembly.'}</p>
+      <Link href={assemblyPath+(row.course==='capstone1'?'?pass=scan':'?pass=drag')}>{row.course==='capstone1'?'Choose a scanner drive':'Test the changed cable pull'}</Link>
+    </div>}
     <button className="link" aria-expanded={seen} onClick={toggle}>{seen?'Hide review':'Review the assignment'}</button>
     {seen&&<>
       <div className="sheet stack"><h3>Review your model</h3><Steps rows={a.review}/></div>
+      {row.course==='capstone2'&&row.id==='01'&&<Suspense fallback={<p role="status">Opening the exposure study…</p>}><PhaseStudy live/></Suspense>}
       <Suspense fallback={<p role="status">Opening review…</p>}><AssignmentReview row={row} work={a}/></Suspense>
     </>}
   </section>
@@ -283,6 +294,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
           <Fold title="What should I know first?"><ul>{u.needs.map(s=><li key={s}>{s}</li>)}</ul>
             <ReviewLinks course={row.course} week={row.id}/>
             <Link href="/learn/foundations">Review foundations</Link></Fold>
+          <WarmUps items={u.preparation} Steps={Steps} live weekly/>
         </section>
         {u.sections.map(({title,steps},i)=><section key={title} id={readingId(row.course,row.id,i)} className="stack">
           {i===0&&u.drive&&<Tag>Machine design · Shigley’s</Tag>}
@@ -313,7 +325,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
         </section>
         {formula&&<section className="head-rule stack formula-problem" id="derive">
           <Suspense fallback={<p role="status">Opening the derivation…</p>}>
-            <Derive problem={formula} key={formula.edition}/>
+            <Derive problem={formula} key={formula.edition} figure={modelFor(u,formula)}/>
           </Suspense>
         </section>}
         {study&&<section className="head-rule stack-tight"><Tag>Data investigation</Tag>

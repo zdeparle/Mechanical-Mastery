@@ -1,8 +1,10 @@
-import figures from '../figures/calc2/09'
+import {quadrant} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/09'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[quadrant],
   id: '09',
   title: 'Polar coordinates and area',
   question:

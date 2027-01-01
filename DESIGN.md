@@ -153,3 +153,9 @@ Put the caption under the figure. Include every given needed to read the picture
 ## Review before release
 
 Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.
+
+### A decision across two terms
+
+In the scanner study, keep the selected shaft, pulley and bearings together with the load condition. Carry the same part designation into the notebook and printout. A change from 30 N to 36 N should be easy to spot. Keep predicted displacement, allowed position and the independent observation on a common signed axis. Use distinct labels and end marks so the overlap remains legible in grayscale. Leave space for the writer to name a competing explanation and a test.
+
+For a warm-up, show the worked argument, one new calculation and the separate solution in that order. Put each figure above the part of the argument it supports. On a phone, break a long equality at the next operation and retain the alignment of the terms. Let a reader expand a drawing without losing their place or seeing the result.

@@ -1,9 +1,11 @@
-import figures from '../figures/calc2/12'
+import {parity} from '../entry/bridges/calc2'
+import figures,{model} from '../figures/calc2/12'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
-  figures,
+  figures,model,
+  preparation:[parity],
   id: '12',
   title: 'Alternating series and absolute convergence',
   question:
@@ -302,11 +304,12 @@ export default {
     },
   ],
   assignment: {
+    clarification: 'An earlier prompt left the bound open. If you derived a sharper one, keep it and compare the first count it permits with the count from the first omitted term.',
     title: 'How many signed load terms should be evaluated?',
     brief:
       'A model predicts a force in newtons by adding aₙ = 40(−1)^(n+1)/[n(n + 1)] from n = 1 onward. An implementation evaluates each term with absolute error at most 0.0001 N. Treat the addition of those computed terms as exact. Use the uncorrected computed partial sum as the estimate. Require a guaranteed total absolute error of at most 0.025 N.',
     deliverables: [
-      'Classify convergence and derive a bound containing both the exact alternating remainder and the accumulated evaluation error.',
+      'Classify convergence. Bound the exact tail by the magnitude of the first omitted term, then add the worst-case evaluation errors in the retained terms.',
       'Find the first term count satisfying this combined bound. Demonstrate why smaller counts fail the bound.',
       'The computed sum at that count is 15.4620 N. Use the omitted sign and accumulated evaluation error to give an interval for the exact infinite sum.',
       'Explain whether retaining many more terms is guaranteed to improve this particular worst-case bound.',

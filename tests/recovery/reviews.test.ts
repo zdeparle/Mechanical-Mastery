@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {earlierDelivery} from '../bank/previous-workshop'
 import {getItem,grade,scenarioId,setupId,setupLabel,slots,type Item,type Slot} from '../../src/bank'
 import {reviews} from '../../src/bank/checks/reviews'
 import {practiceRole,reviewed} from '../../src/recovery/reviewed'
@@ -46,7 +47,12 @@ test('every reviewed error has two distinct, independently graded practice respo
   for(const {id} of skills)for(const slot of slots){
     if(recheckSlots.some(s=>s===slot))continue
     for(const form of forms)for(let seed=0;seed<20;seed++){
-      const source=await getItem(id,slot,seed,form)
+      // Run the complete twenty-seed archive for the original reviews.
+      // The replacement decisions have their own targeted checks.
+      const family=id+'-'+slot
+      const source=family==='01-04-test1'||family==='03-04-test2'
+        ? earlierDelivery(family,form,seed)
+        : await getItem(id,slot,seed,form)
       for(const [i,rule] of source.errors.entries()){
         const role=practiceRole(source,rule)
         if(!role)continue

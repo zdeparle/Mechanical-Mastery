@@ -1,9 +1,9 @@
 import {withChecks} from './checks/attach'
 import variations from './checks/variations04'
 import reviews from './checks/reviews04'
-import checks from './checks/ch04'
+import checks,{followups} from './checks/ch04'
 import { torque, reactions } from '../rigs/physics'
-import { book, twoApplications, examRetake, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, apparatus, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const planar = 'Rigid planar parts. Counterclockwise moments and upward forces are positive. Ignore component weight unless stated.'
@@ -165,15 +165,23 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
     'For a vertical force the signed moment is xFᵧ. Change exactly one factor’s sign and keep both magnitudes.',
     'The original moment is positive. Reversing only the load or only its signed horizontal offset changes it to negative with the same magnitude. Reversing both restores the positive moment.',
     {purpose:'model'})),
-  exam: ({b})=>one(
-    `A pedal carries a nonzero force perpendicular to its arm at the tip. A second pedal has ${b?'half':'twice'} the arm length and develops the same signed moment. Compare the perpendicular forces at the tips.`,
-    b?'The second force is twice as large.':'The second force is half as large.',
-    [[b?'The second force is half as large.':'The second force is twice as large.','The required product of arm and force is fixed. Try a one-meter arm.','inversion'],
-     ['The forces must be equal.','A moment alone cannot specify the force until you include the arm.','line-of-action'],
-     ['Both perpendicular forces must be zero.','A perpendicular force has the largest turning effect for its magnitude.','projection']],
-    'Compare equal moments about the pedal axes.',
-    'Divide M = rF by each arm length.',
-    `For perpendicular forces F = M/r. The second arm is ${b?'half':'twice'} as long, so the second force is ${b?'twice':'half'} as large.`)
+  exam: ({pick})=>{
+    const x=pick(1,0,-2,6), y=pick(0,2,0,0)
+    const single=x>4?'reverses':x<0?'increases':x===0?'stays the same':'decreases'
+    const other=x===0?'increases':'stays the same'
+    const changed=x>4?'reverses':x>0?'decreases':'increases'
+    const report=(a:string,b:string)=>`Couple moment ${a}. Force moment ${b}.`
+    return one(
+      'Two rigs give the same positive moment about O. One applies a pure couple. The other applies one upward force. If both moments are reported about P instead, how do they change?',
+      report('stays the same',single),[
+        [report(changed,single),'A couple has zero resultant force. Moving the reporting point changes the two force moments by equal and opposite amounts.','couple-origin'],
+        [report('stays the same',other),'For the upward force, compare the signed horizontal distances from O and P to its line of action.','force-origin'],
+        [report(changed,other),'The resultant force differs between the rigs. Compare the change of reference point for each load system separately.','load-systems']],
+      'Imagine two opposite parallel forces making the couple. Which distance sets their joint moment?',
+      'A pure couple depends on the separation of its force lines. The single force uses the horizontal arm from the reporting point.',
+      `The couple keeps its original moment. For the upward force the signed arm changes from 4 m to ${4-x} m. Its moment ${single}${x>4?' because P lies beyond the force line':y?' because the shift is parallel to the force':''}.`,
+      {revision:2,figure:apparatus('datum',[['Force line, x (m)',4],['New point P, x (m)',x],['New point P, y (m)',y]],'O is the origin. The force points up. Positive x points right and positive y points up.')})
+  }
 })
 
 
@@ -656,4 +664,4 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
   }
 })
 
-export default withChecks({'04-01':lever,'04-02':supports,'04-03':truss,'04-04':feet} satisfies Chapter,checks,variations,reviews)
+export default withChecks({'04-01':lever,'04-02':supports,'04-03':truss,'04-04':feet} satisfies Chapter,checks,variations,reviews,followups)

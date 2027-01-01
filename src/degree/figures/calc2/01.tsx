@@ -1,4 +1,4 @@
-import {drawing,axis,green,ink,wash,gray,red,rect,arrow,span,label,hatch,path,type Figures} from '../Ink'
+import {circle,drawing,axis,green,ink,wash,gray,red,rect,arrow,span,label,hatch,path,type Figures} from '../Ink'
 import {trace,guide,tx,ty,axes} from '../Plane'
 
 // kL and the force scale are both 60 N. The two abscissas are different.
@@ -6,6 +6,21 @@ const force=(s:number)=>60*s*Math.exp(-s)
 const stroke=(s:number)=>[54+155*s,193-6*force(s)] as const
 const pulse=(s:number)=>[54+104*s,192-6*force(s)] as const
 const pressure=(u:number)=>[62+314*u,158-119*Math.cos(Math.PI*u/2)] as const
+// Illustrative envelope with q = 0.42. Both branches share the time axis.
+const envelope=(s:number)=>84*Math.pow(.42,s)
+const cycle=(s:number)=>[60+310*s,118-envelope(s)*Math.cos(2*Math.PI*s)] as const
+
+export const model={edition:'a21e5014f59b', ...drawing('One cycle of carriage velocity',
+  'Velocity V begins at v above zero. A cosine oscillation lies between the two dashed decaying envelopes. At time T the upper envelope and velocity meet at qv. Vertical scale illustrates one choice of q.',230,<>
+  {axes(60,118,12,401,32,217)}
+  {label(36,23,'V')}{label(400,143,'t')}
+  {[1,-1].map(s=><g key={s}>{guide(trace(t=>[60+310*t,118+s*envelope(t)],0,1))}</g>)}
+  {guide('M370 82.72V153.28')}{path(trace(cycle,0,1),2.5,red)}
+  {circle(60,34,3.5,ink)}{circle(370,82.72,3.5,ink)}
+  {label(43,43,'v')}{label(368,67,'qv',red)}{label(41,139,'0')}
+  {tx(370,118,'T')}{label(205,217,'envelope',gray)}{path('M160 211H136L121 189',1,gray)}
+</>)}
+
 export default {
   'example-1':drawing('Force along the stroke',
     'The horizontal axis runs from 0 to 100 mm. The force starts at zero, peaks near 22 N at 50 mm, then declines. The area below the force curve over this stroke is tinted.',239,<>

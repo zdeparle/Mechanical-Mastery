@@ -6,6 +6,7 @@ import {sameResponse} from '../../src/core/exposure'
 import {assemble,canPreferRecheck,freshItem,type Plan} from '../../src/core/sheets'
 import {withPrior,type Attempt} from '../../src/core/study'
 import {casebook,direct,recheckPlan,recheckSlots,relation} from '../../src/recovery'
+import {previousWorkshop} from '../bank/previous-workshop'
 import {answer,at,record} from './examples'
 
 const forms=['A','B'] as const
@@ -17,10 +18,9 @@ async function preceding(id:string,form:Form) {
   assert.ok(recheckSlots.some(x=>x===slot))
   const next=id+':'+reviews[id][0]
   const seen=new Map<string,Item>()
-  for(const seed of [0,1]){
+  for(let seed=0;seed<20;seed++){
     const q=await getItem(skill,slot,seed,form)
-    assert.notEqual(setupId(q),next)
-    seen.set(setupId(q),q)
+    if(setupId(q)!==next&&!seen.has(setupId(q)))seen.set(setupId(q),q)
   }
   assert.deepEqual(new Set([...seen.keys(),next]),new Set(setupIds(skill,slot)))
   const history=[...seen.values()].map((q,i)=>answer(q,0,i?{hints:1}:{reveal:true}))
@@ -66,6 +66,13 @@ async function sourceFor(target:Item):Promise<Attempt> {
   const origin=reviews[target.id][1]
   for(const form of forms)for(let seed=0;seed<20;seed++){
     const q=await getItem(target.skill,origin,seed,form)
+    for(const [error] of q.errors.entries()){
+      const miss=answer(q,1,{error})
+      if(relation(miss,target)==='step')return miss
+    }
+  }
+  // A printed paper may be older than its original practice check.
+  for(const {q} of previousWorkshop)if(q.skill===target.skill&&q.slot===origin){
     for(const [error] of q.errors.entries()){
       const miss=answer(q,1,{error})
       if(relation(miss,target)==='step')return miss

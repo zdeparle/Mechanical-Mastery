@@ -1,4 +1,4 @@
-import {apparatus,calc,fbd,fmt} from '../author'
+import {apparatus,calc,fbd,fmt,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -63,3 +63,21 @@ export default {
       {label:'Elastic energy',min:0,assumptions:'The force acts along the imposed displacement. The flexure remains elastic. Neglect losses, gravity and kinetic energy changes.'})
   },
 } satisfies Checks
+
+export const followups:Checks={
+  '03-04-apply':({b})=>{
+    const start=b?-8.8:6, a=b?35:-45, c=b?-32:35
+    const first=start+a*.4, end=first+c*.5
+    return calc(
+      `A linear motor acts on a shuttle arriving with signed momentum ${start} kg·m/s. The controller records two consecutive force commands. Find the shuttle’s signed momentum at the end of the run.`,
+      'kg·m/s',end,[
+        [-end,'The size fits the log. Check the final direction after adding both signed areas to the arriving momentum.','final-sense'],
+        [Math.sign(end)*Math.abs(first),'The sign fits. The size is the one reached before the last command. Include the area under both force intervals.','last-pulse'],
+        [-Math.sign(end)*Math.abs(first),'This is the first interval’s endpoint. The second force can reverse the motion. Account for its full duration.','pulse-record']],
+      'Think of the record as a pair of rectangles on a force versus time plot.',
+      'Each force multiplied by its duration gives a signed change of momentum. Start from the incoming value.',
+      `The first command adds ${fmt(a*.4)} N·s and leaves ${fmt(first)} kg·m/s. The second adds ${fmt(c*.5)} N·s and leaves ${fmt(end)} kg·m/s. The shuttle ends up traveling ${end<0?'left':'right'}.`,
+      {label:'Final momentum',assumptions:'Right is positive. Each listed force is the constant net force along the straight guide for its full interval.',
+        figure:table(['Command','Force (N)','Duration (s)'],[['I',a,.4],['II',c,.5]],'The motor switches directly from I to II.')})
+  }
+}

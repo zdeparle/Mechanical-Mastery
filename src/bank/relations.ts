@@ -36,6 +36,26 @@ export function carnot(hot: number, cold: number) {
 export const entropyGain = (energyReceived: number, temperature: number) => finite(energyReceived)/positive(temperature)
 
 
+/** At the switch the second fit has its own clock, τ = 0. */
+export function rateJump(initial:number,quadratic:number,switchTime:number,next:number){
+  const before=finite(initial)+2*finite(quadratic)*nonnegative(switchTime)
+  return {before,after:finite(next),jump:next-before}
+}
+
+/** Equal-phase crest readings delimit whole damped cycles. The two
+ * positive command increments add to a unit step. */
+export function splitStep(speed:number,pitch:number,first:number,last:number,cycles:number){
+  if(last>first||!Number.isSafeInteger(cycles))throw RangeError('Use successive decaying crests.')
+  const delay=positive(pitch)/(2*positive(speed))
+  const residual=(positive(last)/positive(first))**(1/(2*positive(cycles)))
+  return {delay,residual,initial:1/(1+residual)}
+}
+
+/** For H = S − aQ², infer the intercept from a duty point.
+ * Supply a in units consistent with the head and volume rate. */
+export const shutoffAt=(head:number,rate:number,fall:number)=>
+  nonnegative(head)+nonnegative(fall)*nonnegative(rate)**2
+
 export const boreArea = (d: number) => Math.PI*positive(d)**2/4
 export const head = (p: number, rho: number, g: number, v=0, z=0) =>
   finite(p)/(positive(rho)*positive(g))+finite(v)**2/(2*g)+finite(z)

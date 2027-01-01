@@ -22,6 +22,10 @@ export function responseKey(item:Item):string|undefined {
     case 'sketch':
       return key([item.xLabel,item.xs,item.values.map(x=>reading(item.field,x))])
     case 'design':
+      // The cooling exercise asks for a unique minimum whole setting.
+      // Changing the load or label alone need not change that answer.
+      if(item.simulator==='film'&&item.controls.length===1&&Array.isArray(item.key)&&item.key.length===1)
+        return key([item.simulator,item.controls[0].unit,Number(item.key[0])])
       // Different constraint sets with overlapping feasible ranges still
       // require a new design decision. Exact repeats use scenarioId.
       return
